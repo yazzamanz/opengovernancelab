@@ -36,7 +36,16 @@ rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
-# When a source could not be read, the very last line names it.
+# The very last line has all of it at once: the step, the exit code, the memory, and the source when one could not be read.
+memory() {  # what the container itself says of its memory (cgroup version 2, else version 1); nothing here can stop the script
+  local at="${OGL_CGROUP_DIR:-/sys/fs/cgroup}" peak limit ended
+  peak=$(cat "$at/memory.peak" 2> /dev/null || cat "$at/memory/memory.max_usage_in_bytes" 2> /dev/null || true)
+  limit=$(cat "$at/memory.max" 2> /dev/null || cat "$at/memory/memory.limit_in_bytes" 2> /dev/null || true)
+  ended=$(cat "$at/memory.events" "$at/memory/memory.oom_control" 2> /dev/null | sed -n 's/^oom_kill //p' | head -n 1 || true)
+  case "$peak" in ''|*[!0-9]*) peak="not known" ;; *) peak="$((peak / 1048576)) MB" ;; esac
+  case "$limit" in ''|*[!0-9]*) limit="no limit known" ;; *) limit="limit $((limit / 1048576)) MB" ;; esac
+  echo "most memory used $peak ($limit), processes ended for lack of memory: ${ended:-not known}"
+}
 rm -f "$WORK/failed-source"
 from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
   local name="$1" code=0
@@ -76,9 +85,7 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
-  if [ -n "$source" ]; then
-    echo "build stopped because of a source, in or after step \"$STEP\": $source could not be read, or its answer did not pass the checks" >&2
-  fi
+  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks}" >&2
   return "$code"
 }
 trap stopped EXIT
@@ -183,12 +190,15 @@ beside ssb ask_ssb
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
 # build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
+# When a page cannot be read, also after two more tries, the comments an earlier build read are used, if they are at most two weeks
+# old: the log says so, and the portal shows the day they were read. With no such comments the build stops.
 # After them, the five pages of its guides that say what a service is (issue #454), at the same pace. They only put the
 # directorate's words where the build has a text of its own, so a page that cannot be read does not stop the build: that
 # service then keeps the other text, and the log says so.
 ask_helsedirektoratet() {
   if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
-    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || return 1
+    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" \
+      ${STORE:+--last-good "$STORE/helsedirektoratet"} || return 1
   fi
   if [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ]; then
     "$PYTHON" -m helsedirektoratet guides --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || echo "[guides] not every page of Helsedirektoratet's guides could be read: those services keep the text the build has"
@@ -294,7 +304,7 @@ echo "[store] reused $reused of $steps steps"
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
-if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[guides\]' "$WORK/helsedirektoratet.log" || true; fi
+if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[\(comments\|guides\)\]' "$WORK/helsedirektoratet.log" || true; fi
 guides=()
 [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ] || guides+=(--service-guides "$HDDIR/helsedirektoratet_guides.jsonl")
 
