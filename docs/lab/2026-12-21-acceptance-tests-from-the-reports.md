@@ -107,7 +107,7 @@ The figures are the script's reading on that day and are not kept up to date her
 
 - The fixtures were typed from the reports by an AI session. Each row says where in the report it stands, so a person can check it; none has been checked by a person yet.
 - Forty indicators are those Menon could measure with public data. They are not a random sample of kommune duties and cannot give a recall figure for the reader as a whole.
-- The duty reader reads laws only. Regulation sections can be found in the graph but are never marked.
+- *Corrected 22 Dec 2026.* This note first said that the duty reader reads laws only. It reads central regulations too since PR #353: 719 sections in 208 regulations, which is fewer than half of those with a duty ([the count](2026-12-22-kommune-duties-in-regulations.md)). Further rules and a reading by two AI models add to both lists ([the count](2026-12-22-more-kommune-duties-rules-and-ai.md)). Local regulations, delegations and instructions are still not read.
 - The page numbers are the report's printed numbers where we checked them, and PDF pages where marked "(PDF)".
 
 ## The workbenches as a script
