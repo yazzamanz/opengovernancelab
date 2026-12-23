@@ -63,6 +63,10 @@
     {
      "method_version": 2,
      "rules": "b24d179562ab31aca766a8e814d2e393206ba60ec167f0ea2d22a9c7c9e16732"
+    },
+    {
+     "method_version": 3,
+     "rules": "e9cdbe4958fef56d501e71152a7f490f6e15e54e1620886d448a6d4f2c3c063f"
     }
    ]
   },
