@@ -1315,6 +1315,16 @@ def _is_list(tag: Tag) -> bool:
     return tag.name in {"ol", "ul"} or _has_class(tag, "listArticle") or _has_class(tag, "defaultList")
 
 
+def _strings_of(tag: Tag) -> Iterable[NavigableString]:
+    """The strings under ``tag``, without those in a footnote mark or a note, however deep it stands (issue #501)."""
+    for child in tag.children:
+        if isinstance(child, Tag):
+            if not _is_skipped(child):
+                yield from _strings_of(child)
+        elif type(child) is NavigableString:
+            yield child
+
+
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
@@ -1328,16 +1338,14 @@ def _ledd_own_text(legal_p: Tag) -> str:
             continue
         if _is_list(child) or _is_skipped(child):
             continue
-        piece = child.get_text(" ", strip=True)
-        if piece:
-            parts.append(piece)
+        parts.extend(piece for text in _strings_of(child) if (piece := text.strip()))
     return _norm_space(" ".join(parts))
 
 
 def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
     """The words of ``node`` and the lists in it, in the order they stand, with a space where a block begins or ends.
 
-    A heading inside a point is a piece of its own. With ``spaced`` the words are joined as ``_ledd_own_text`` joins them.
+    Each ledd inside a point is a piece of its own, and so is a heading (issue #500); the cells of a table are not. With ``spaced`` the words are joined as ``_ledd_own_text`` joins them.
     """
     pieces: list[str | Tag] = []
     words: list[str] = []
@@ -1348,7 +1356,7 @@ def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
         if text:
             pieces.append(text)
 
-    def walk(tag: Tag) -> None:
+    def walk(tag: Tag, in_table: bool = False) -> None:
         for child in tag.children:
             if isinstance(child, NavigableString):
                 words.append(f" {str(child).strip()} " if spaced else str(child))
@@ -1358,10 +1366,13 @@ def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
                     pieces.append(child)
                     continue
                 edge = " " if child.name in _BLOCK_TAGS or child.name in {"br", "th", "blockquote"} else ""
+                ledd = not spaced and not in_table and bool(set(child.get("class") or []) & _LINES_IN_A_POINT)
+                if ledd:
+                    flush()
                 words.append(edge)
-                walk(child)
+                walk(child, in_table or child.name == "table")
                 words.append(edge)
-                if _has_class(child, "miscHeadline") and not spaced:
+                if ledd or (_has_class(child, "miscHeadline") and not spaced):
                     flush()
 
     walk(node)
@@ -1393,6 +1404,8 @@ def _points_of(items: Tag, ledd_key: str | None) -> list[tuple[str, str, str | N
     return blocks
 
 
+# The blocks of words in a point: each is a line.
+_LINES_IN_A_POINT = frozenset({"legalP", "numberedLegalP", "defaultP", "centeredP", "leddfortsettelse"})
 MARGIN_NUMBER = "nummer"  # the kind of a block in an article with its number in the margin
 OTHER_BLOCK = "avsnitt"  # the kind of a text block that the pack does not mark as a ledd or a point
 # Articles that only hold other blocks: text marked as changed, and a section of another act as it is to read.
@@ -1556,7 +1569,7 @@ def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None
 
 def _act_blocks(section: Tag) -> list[tuple[str, str, str | None, str | None]]:
     """The text blocks of a part of an act that has no section markup, without those that only show that something is left out."""
-    return [block for block in _section_blocks(section, act=True) if block[2] or block[0] not in {"– – –", "- - -"}]
+    return [block for block in _section_blocks(section, act=True) if block[1] in {"punkt", MARGIN_NUMBER} or block[0] not in {"– – –", "- - -"}]
 
 
 def _signs(text: str) -> str:
