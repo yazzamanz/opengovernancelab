@@ -9,7 +9,7 @@ workflow for its ``--before``: it fetches the file the workflow keeps, checks th
 than ``OLD_DAYS``, and asks no site for anything.
 
 LINKS is ``data/outside_links.json`` from a folder ``ogl_publish export`` wrote, or from the site that is live: every outside
-address with the places that carry it. Each address is asked once, and two files are written in FOLDER:
+address but Lovdata's with the places that carry it. Each address is asked once, and two files are written in FOLDER:
 
     link_status.jsonl   one record per address: what answered, when it was asked, and which pages carry it
     link_status.json    the day, the counts, and the checksum of the first file
@@ -30,9 +30,8 @@ five seconds and has thousands. So no new address is asked after ``--minutes``. 
 addresses it does not have are asked first, then those asked longest ago, and an address that is not reached keeps its record
 from before, with its own day. One that has never been reached has no record.
 
-**What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there: those addresses are
-only held against the shapes Lovdata uses and against the documents in the export (from Lovdata's packs). regjeringen.no is not
-asked either: rule 2 leaves it to the connector.
+**What is never asked.** lovdata.no (AGENTS.md rule 2), also when another address redirects there; the list does
+not have its addresses. regjeringen.no is not asked either: rule 2 leaves it to the connector.
 
 **The verdicts** (the same words as QA's checker):
 
@@ -96,9 +95,6 @@ VERDICTS = ("ok", "dead", "moved_home", "unclear", "error", "refused", "skipped"
 
 # --- which addresses may be asked ----------------------------------------------------------------------------------------
 
-_LOVDATA = re.compile(r"https://(?:www\.)?lovdata\.no/(?:eli/[^\s?#]+|(?:pro/#|)dokument/[^\s?#]+(?:\?[^\s#]*)?(?:#\S+)?|(?:lov|forskrift)/\S+)?")
-
-
 _BARE = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?:[/?#]\S*)?", re.IGNORECASE)
 
 
@@ -118,7 +114,7 @@ def why_never(url: str) -> str | None:
     if parts.scheme.lower() not in ("http", "https") or not host:
         return "not a web address"
     if is_under(host, "lovdata.no"):
-        return "lovdata.no is not asked by a program; the address " + ("has a form Lovdata uses" if _LOVDATA.fullmatch(url) else "does not have a form Lovdata uses")
+        return "lovdata.no is not asked by a program"
     if is_under(host, "regjeringen.no"):
         return "regjeringen.no is not asked by this program"
     try:
@@ -373,8 +369,7 @@ def check(link: Link, asker: Asker) -> dict[str, Any]:
                 "names_the_form": names_a_form(link.forms, f"{title} {text}") if link.forms and text is not None and verdict == "ok" else None, "why": why}
 
     if never := why_never(whole(link.url)):
-        document = {None: "", True: "; the document it names is in the data", False: "; the document it names is not in the data, which does not say that the address is wrong"}
-        return found("skipped", never + document[link.in_data])
+        return found("skipped", never)
     try:
         steps = 0
         while True:
