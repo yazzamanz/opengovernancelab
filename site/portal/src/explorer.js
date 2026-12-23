@@ -58,15 +58,24 @@ function kostraIndicators(body, code) {
 // the project's connector from Lovdata's pattern, and the words say so; many sections have none, and then only the whole
 // document is linked. Nothing is made up here, and the page itself never asks lovdata.no for anything.
 const LOVDATA_SECTION = /^https:\/\/lovdata\.no\/(?:lov|forskrift)\/\d{4}-\d\d-\d\d(?:-\d+)?\/[^\s"'<>?#\\]+$/u;
+const wholeAtLovdata = d => d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null;
+const ownAtLovdata = s => s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
+const lovdataAddress = (d, s) => ownAtLovdata(s) || wholeAtLovdata(d);
 function atLovdata(d, s, what = "paragrafen") {
-  const whole = d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null;
-  const own = s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
+  const whole = wholeAtLovdata(d), own = ownAtLovdata(s);
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
     own ? [outside(own, "Les " + what + " hos Lovdata"), whole ? " · " : ""] : null,
     whole ? outside(whole, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til " + what + " er satt sammen av prosjektet etter Lovdatas mønster." : "");
+}
+// A picture in the source is never copied. Where one stands, the page says so and where to see it (issue #516).
+function pictureNote(d, row) {
+  if (!row.pictures) return null;
+  const at = lovdataAddress(d, row), one = row.pictures === 1;
+  return el("p", {}, "Her har " + itOf(d)[0] + " " + (one ? "et bilde eller en figur" : number(row.pictures) + " bilder eller figurer") + " som ikke vises her. ",
+    at ? outside(at, one ? "Se det hos Lovdata" : "Se dem hos Lovdata") : (one ? "Se det" : "Se dem") + " hos Lovdata.");
 }
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
@@ -247,6 +256,7 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
+    pictureNote(d, s),
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
@@ -350,6 +360,7 @@ async function outsideText(id) {
     el("h1", { class: "small" }, outsideName(t)),
     el("p", { class: "soft" }, "Denne teksten står utenfor paragrafene i " + itOf(d)[0] + "."),
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
+    t.withheld ? null : pictureNote(d, t),
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
         el("div", { class: "text" }, t.text)]

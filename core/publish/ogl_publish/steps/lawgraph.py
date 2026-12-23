@@ -78,6 +78,7 @@ SECTION = Table(
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: the paragraphs the pack marks as ledd, and the parts of a section divided "
                                                        "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\" (in the text or the margin), "
                                                        "where the ledd stand inside the parts"),
+        Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
     ))
 
@@ -123,6 +124,7 @@ OUTSIDE_TEXT = Table(
                                    "with no text under it, and when it is withheld"),
         Column("characters", "integer", nullable=False, description="how long text is"),
         Column("tables", "integer", nullable=False, description="how many tables the text has"),
+        Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, names an applicant not shown to be an organisation, or has what looks like a name that nobody has read; else null"),
         Column("source_anchor"),
         Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
@@ -259,12 +261,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
         "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
+        "ledd": ledd[n["id"]], "pictures": n.get("pictures") or 0, "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
     build.add(OUTSIDE_TEXT, ({
         "id": n["id"], "document_id": n["law_id"], "ordinal": n["ordinal"], "after_sections": n["after_sections"], "title": n.get("title"),
         "headings_above": n.get("headings_above") or [], "part": n.get("part") or 1, "text": n.get("text"), "characters": len(n.get("text") or ""),
-        "tables": n.get("tables") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
+        "tables": n.get("tables") or 0, "pictures": n.get("pictures") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
         "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
     } for n in nodes.values() if n["type"] == "outside_text"))
     build.add(REFERENCE, references)
