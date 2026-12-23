@@ -162,8 +162,16 @@ ORIGINS = [
                    ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
                   title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
 ]
+services.FEWEST_DESCRIPTIONS = 0
 services.FEWEST_TYPES = services.FEWEST_SERVICES = 1   # the bounds are for the list and the catalogue whole
 TYPE, TYPE_GONE = "service_type:proving", "service_type:gammel-proving"
+
+
+# What the service type is (issue #450), in the words of the small law.
+LAW_SAYS = {"source_type": "law", "passages": [{"ref": "LOV-2001-01-01-1 § 1", "quotes": ["Loven skal sikre prøving."]}]}
+AI_SAYS = {"source_type": "model", "draft": "description-gammel-proving"}   # the text itself comes only through --model-drafts
+AI_DRAFT = {"id": "description-gammel-proving", "kind": "description", "question": None, "written_on": "2026-12-22", "generated_by": {"model": "testmodell", "version": "1"},
+            "review_status": "unreviewed", "outcome": "answered", "claims": [{"text": "Barnet får prøve seg.", "citations": [{"citation": "LOV-2001-01-01-1 § 1"}]}]}
 
 
 def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], **more) -> dict:
@@ -171,13 +179,13 @@ def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], 
     return {"id": key, "type": "service_type", "label_nb": label, "level": "kommune", "recipients_nb": "Barn fra ett år", "kostra_functions": ["201"],
             "service_area": "service_area:proving", "rationale": "Section 2 gives the right.", "open_point": None, "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
             "legal_basis": [{"role": role, "ref": ref, "law": LAW, "section": section, "section_number": ref.rsplit(" ", 1)[-1], "status": "in_force"} for role, ref, section in bases],
-            "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, **more}
+            "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, "description": LAW_SAYS, **more}
 
 
 SERVICE_TYPES = [
     type_record(TYPE, "Prøving for barn", [("right", "LOV-2001-01-01-1 § 2", S2), ("duty", "LOV-2001-01-01-1 § 1", S1)]),
     # written against an older law: the section it names is not in this build under that number
-    type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None),
+    type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None, description=AI_SAYS),
 ]
 CATALOGUE = [
     {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
@@ -1037,6 +1045,90 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
 
 
+def with_drafts(tmp_path: Path, *drafts: dict):
+    """The small build with a file of model drafts, as --model-drafts gives it."""
+    from ogl_publish.steps import modeltext
+    build, path = make_build(tmp_path), tmp_path / "drafts.jsonl"
+    path.write_text("".join(json.dumps(d) + "\n" for d in drafts), "utf-8")
+    build.inputs.append(Input(name=modeltext.INPUT, path=str(path), source="this project's drafts by a language model", licence="Apache-2.0", licence_verified=False, attribution=""))
+    build.input_sha256[modeltext.INPUT] = "d" * 64
+    modeltext.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+def test_a_service_type_says_what_it_is_in_the_laws_words_or_marked_as_written_by_ai(api: Api, tmp_path: Path):
+    """Issue #450. The model's text comes only with --model-drafts; without it the page has nothing to show."""
+    law, without = (get(api, f"/v1/service-types/{t}")["data"]["description"] for t in (TYPE, TYPE_GONE))
+    assert law["source_type"] == "law" and law["generated_by"] is None and law["mark"] is None and law["review_status"] == "unreviewed"
+    assert law["passages"] == [{"text": "Loven skal sikre prøving.", "sections": [{"section_id": S1, "section_number": "1", "section_title": "Formål", "document_id": LAW,
+                                                                                    "document_title": "Lov om prøving", "document_short_title": "Prøveloven"}]}]
+    assert without["source_type"] == "model" and without["passages"] == [] and without["generated_by"] is None
+    body = get(Api(load(with_drafts(tmp_path, AI_DRAFT).write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE_GONE}")
+    model = body["data"]["description"]
+    assert (model["source_type"], model["generated_by"], model["review_status"]) == ("model", {"model": "testmodell", "version": "1"}, "unreviewed")
+    assert model["mark"] == "Skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and [s["section_id"] for p in model["passages"] for s in p["sections"]] == [S1]
+    assert "model_drafts" in {p["input"] for p in body["provenance"]}
+
+
+def test_a_draft_a_service_type_names_that_is_not_among_the_drafts_stops_the_build(tmp_path: Path):
+    failed = [c["check"] for c in with_drafts(tmp_path, dict(AI_DRAFT, id="description-noe-annet")).checks if not c["passed"]]
+    assert failed == ["model text: the draft a service type's description names is among the drafts"]
+
+
+def test_the_committed_drafts_are_the_ones_the_service_types_name_and_each_is_marked():
+    from ogl_ontology.services import load_descriptions
+    from ogl_publish.modeltext import marking_faults
+    folder = Path(__file__).resolve().parents[1] / "core" / "ontology" / "ogl_ontology" / "services" / "data"
+    drafts = [json.loads(line) for line in (folder / "service_type_model_drafts.jsonl").read_text("utf-8").splitlines()]
+    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for e in load_descriptions()["descriptions"].values() if e["source_type"] == "model")
+    assert not [d["id"] for d in drafts if marking_faults(d) or d["kind"] != "description" or not all(c["citations"] for c in d["claims"])]
+
+
+@pytest.mark.parametrize(("quotes", "shown"), [
+    (["Loven skal sikre prøving.", "Andre ledd."], "Loven skal sikre prøving.\nAndre ledd."), (["Andre ledd."], "Andre ledd."),
+    (["Loven skal sikre noe annet."], None), (["skal sikre prøving."], None), (["Loven skal sikre"], None), (["Andre ledd.", "Loven skal sikre prøving."], None),
+])
+def test_a_quote_is_whole_sentences_that_stand_in_the_section_in_that_order(quotes, shown):
+    assert services.quoted("Loven  skal sikre prøving.\nAndre ledd.", quotes) == shown
+
+
+def test_words_left_out_between_two_quotes_are_marked():
+    assert services.quoted("Én. To. Tre.", ["Én.", "Tre."]) == "Én. […] Tre." and services.quoted("Én. To. Tre.", ["Én.", "To."]) == "Én. To."
+
+
+@pytest.mark.parametrize(("quotes", "shown"), [
+    (["Tilbudet skal ha:", "råd,"], "Tilbudet skal ha:\nråd, […]"), (["Tilbudet skal ha:"], "Tilbudet skal ha: […]"),
+    (["råd,", "hjelp og"], "[…] råd,\nhjelp og […]"), (["Tilbudet skal ha:", "råd,", "hjelp og", "mat."], "Tilbudet skal ha:\nråd,\nhjelp og\nmat."), (["Neste ledd."], "Neste ledd."),
+])
+def test_a_quote_that_breaks_into_a_list_says_that_there_is_more(quotes, shown):
+    """QA on PR 453: a list cut after its first item read as the whole list."""
+    assert services.quoted("Tilbudet skal ha:\nråd,\nhjelp og\nmat.\nNeste ledd.", quotes) == shown
+
+
+@pytest.mark.parametrize(("description", "failing"), [
+    (None, "every service type has a description row"),
+    ({"source_type": "ssb"}, "every description names its source"),
+    ({"source_type": "model"}, "names a model's text only when a model wrote it"),
+    ({**LAW_SAYS, "draft": "description-proving"}, "names a model's text only when a model wrote it"),
+    ({**AI_SAYS, "passages": LAW_SAYS["passages"]}, "names a model's text only when a model wrote it"),
+])
+def test_a_description_without_its_source_stops_the_build(tmp_path: Path, monkeypatch, description, failing):
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", [dict(SERVICE_TYPES[0], description=description), SERVICE_TYPES[1]])
+    failed = [c["check"] for c in make_build(tmp_path).checks if not c["passed"]]
+    assert any(failing in check for check in failed), failed
+
+
+def test_a_quote_the_law_no_longer_has_is_left_out_and_counted_and_the_build_goes_on(tmp_path: Path, monkeypatch):
+    gone = {"source_type": "law", "passages": [{"ref": "LOV-2001-01-01-1 § 1", "quotes": ["Loven skulle sikre prøving."]}, {"ref": "LOV-2001-01-01-1 § 77", "quotes": ["Noe."]}]}
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", [dict(SERVICE_TYPES[0], description=gone), SERVICE_TYPES[1]])
+    build = make_build(tmp_path)
+    assert not [c for c in build.checks if not c["passed"]]
+    row = next(r for r in build.rows("service_type_description") if r["service_type_id"] == TYPE)
+    assert row["passages"] == [] and [x["reason"] for x in row["left_out"]] == ["quote_not_in_section", "section_not_in_build"]
+    assert build.notes["services"]["descriptions"]["without_text"] == [TYPE]
+
+
 def test_a_service_type_lists_every_section_of_the_chapters_its_sections_stand_in(tmp_path: Path):
     """Issue #157: what the rest of the chapter says (application, decision, time limits, appeal) belongs with the service. The
     chapter and its sections are Lovdata's own; only the sections the type is read from carry a role, and no role is guessed."""
@@ -1176,7 +1268,7 @@ def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validat
 def test_a_service_type_or_a_catalogue_service_that_does_not_fit_stops_the_build(tmp_path: Path, types: list, catalogue: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
         build.tables.pop(name)
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in catalogue), "utf-8")
@@ -1328,7 +1420,7 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
     (tmp_path / "service_types.jsonl").write_text(json.dumps(type_record(TYPE, "Prøving for barn", bases)) + "\n", "utf-8")

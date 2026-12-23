@@ -57,7 +57,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data."""
+    --retrieved-at is not a file of data. The drafts a model wrote are files of this repository (issues #450 and #160), and they must be there."""
     import argparse
     import re
 
@@ -76,8 +76,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
-    drafts = re.search(r"--model-drafts (\S+)", call).group(1)
-    assert (SCRIPT.parents[1] / drafts).is_file()
+    drafts = re.findall(r"--model-drafts (\S+)", call)
+    assert len(drafts) == 2 and all((SCRIPT.parents[1] / path).is_file() for path in drafts)
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():

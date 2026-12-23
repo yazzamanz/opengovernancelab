@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
@@ -146,7 +147,13 @@ def _build(args: argparse.Namespace) -> int:
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
-        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
+        # Several files are read as one, so that the build has one input for them and one checksum.
+        drafts = args.model_drafts[0]
+        if len(args.model_drafts) > 1:
+            joined = tempfile.TemporaryDirectory()  # kept until the build is written
+            drafts = Path(joined.name) / "joined.jsonl"
+            drafts.write_text("".join(line + "\n" for path in args.model_drafts for line in path.read_text("utf-8").splitlines() if line.strip()), "utf-8")
+        inputs.append(Input(name=modeltext.INPUT, path=str(drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
@@ -281,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, and a kommune's brief by ogl_publish.kommunebrief")
+    build.add_argument("--model-drafts", type=Path, action="append", help="give it once for each file; a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, and a kommune's brief by ogl_publish.kommunebrief")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

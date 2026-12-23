@@ -33,7 +33,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal or summary"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -107,3 +107,8 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
                             if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))
+    # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
+    if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
+        known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
+        build.check_none("model text: the draft a service type's description names is among the drafts",
+                         [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])
