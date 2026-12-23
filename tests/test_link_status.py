@@ -124,23 +124,6 @@ def test_lovdata_is_not_asked_when_another_address_leads_there():
     assert not any("lovdata.no" in url for _, url in web.asked)
 
 
-def test_an_address_at_lovdata_is_held_against_the_shapes_lovdata_uses():
-    good, bad = link_status.why_never("https://lovdata.no/eli/lov/2001/01/01/1"), link_status.why_never("https://lovdata.no/finnes ikke")
-    assert "has a form Lovdata uses" in good and "has a form" in link_status.why_never("https://lovdata.no/dokument/NL/lov/1996-11-29-72?q=petroleumsloven") and "does not have a form" in bad
-
-
-def test_an_address_at_lovdata_is_held_against_the_documents_of_the_export(dist):
-    documents = [["law:2001-01-01-1", "law"], ["forskrift:1905-11-15-1", "forskrift"], ["law:1967-02-10-0", "law"]]
-    links = ["https://lovdata.no/eli/forskrift/1905/11/15/01", "https://lovdata.no/dokument/NL/lov/1967-02-10", "https://lovdata.no/lov/2001-01-01-1/§8",
-             "https://lovdata.no/lov/1956-12-07-1/§4", "https://lovdata.no/"]
-    (dist / "data" / "documents.json").write_text(json.dumps(documents), "utf-8")
-    (dist / "data" / "form_links.json").write_text(json.dumps([{"id": str(n), "target_url": u} for n, u in enumerate(links)]), "utf-8")
-    found = outsidelinks.collect(dist)
-    assert [found[u].in_data for u in links] == [True, True, True, False, None] and found[A].in_data is None
-    record = link_status.check(found[links[3]], link_status.Asker(Web({}), pause=0))
-    assert record["verdict"] == "skipped" and "is not in the data, which does not say that the address is wrong" in record["why"]
-
-
 def test_a_name_that_only_looks_like_lovdata_is_another_site():
     assert link_status.why_never("https://lovdata.no.example.org/x") is None and link_status.why_never("https://minlovdata.no/x") is None
 
@@ -359,7 +342,7 @@ def dist(tmp_path) -> Path:
 
 def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carries_it(dist):
     links = outsidelinks.collect(dist)
-    assert set(links) == {A, "https://register.example.no/1", "https://register.example.no/2", "https://lovdata.no/eli/lov/2001/01/01/1", "https://ut.example.no/side",
+    assert set(links) == {A, "https://register.example.no/1", "https://register.example.no/2", "https://ut.example.no/side",
                           "https://prosjekt.example.no/a?x=1&y=2", "https://prosjekt.example.no/b"}
     assert links[A].places == 2 and links[A].forms == [("LDIR-910", "Skogfond"), (None, "Annet")]
     file = dist / "data" / "forms.json"
@@ -368,6 +351,14 @@ def test_every_outside_link_of_the_export_is_collected_with_the_page_that_carrie
     assert links[A].carried_by[0] == {"file": "data/forms.json", "field": "web_address", "id": "form:1", "page": "#form/form:1"}
     assert links["https://ut.example.no/side"].carried_by == [{"file": "data/doc/law-2001-01-01-1.json", "field": "refers_to", "id": "law:2001-01-01-1", "page": "#document/law:2001-01-01-1"}]
     assert links["https://register.example.no/1"].forms == []
+
+
+def test_the_list_does_not_grow_with_the_sections_of_the_laws(dist):
+    """Every section has its address at Lovdata: with those in it the list was 31.5 MB and no build could be deployed."""
+    before = outsidelinks.rows(outsidelinks.collect(dist))
+    sections = [{"id": f"section:{n}", "lovdata_url": f"https://lovdata.no/lov/2001-01-01-1/§{n}"} for n in range(2000)]
+    (dist / "data" / "doc" / "law-2002-01-01-1.json").write_text(json.dumps({"document": {"id": "law:2002-01-01-1"}, "sections": sections}), "utf-8")
+    assert outsidelinks.rows(outsidelinks.collect(dist)) == before
 
 
 @pytest.mark.parametrize("words, named", [("Skjema LDIR-910 for skogeiere", True), ("Søk om SKOGFOND her", True), ("Om skogbruk", False), ("LDIR-9101", False)])
@@ -394,7 +385,7 @@ def test_dead_links_do_not_fail_the_check_and_the_record_says_when_and_where(dis
     assert code == 0 and not any("lovdata" in url for _, url in web.asked)
     lines = [json.loads(line) for line in (tmp_path / "out" / "link_status.jsonl").read_text("utf-8").splitlines()]
     summary = json.loads((tmp_path / "out" / "link_status.json").read_text("utf-8"))
-    assert summary["verdicts"] == {"ok": 0, "dead": 6, "moved_home": 0, "unclear": 0, "error": 0, "refused": 0, "skipped": 1} and summary["addresses"] == len(lines) == 7
+    assert summary["verdicts"] == {"ok": 0, "dead": 6, "moved_home": 0, "unclear": 0, "error": 0, "refused": 0, "skipped": 0} and summary["addresses"] == len(lines) == 6
     record = next(r for r in lines if r["url"] == A)
     assert set(record) == {"url", "verdict", "http_status", "final_url", "page_title", "names_the_form", "why", "checked_on", "carried_by", "places"}
     assert record["places"] == 2 and record["carried_by"][1]["page"] == "#form/form:2" and record["checked_on"] == summary["checked_on"]

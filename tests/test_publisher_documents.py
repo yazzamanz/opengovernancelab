@@ -403,7 +403,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     if stored:
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
-    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# The law cases asked for at the start.")]
+    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# What the outside links answered")]
     # A 404 is asked again after a wait; the test does not wait.
     step = step.replace("scripts/publisher_documents.py read", "-c 'import sys, time; time.sleep = lambda s: None; sys.path.insert(0, \"scripts\"); import publisher_documents as p; "
                         "p.download.__defaults__ = (2, 0.0, lambda s: None); raise SystemExit(p.main(sys.argv[1:]))' read")
