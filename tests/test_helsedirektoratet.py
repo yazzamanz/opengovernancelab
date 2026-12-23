@@ -186,9 +186,9 @@ def _read(tmp_path, day, monkeypatch):
 
 
 def test_a_page_from_the_cache_keeps_the_day_it_was_read_and_is_read_again_after_a_week(tmp_path, monkeypatch):
-    assert _read(tmp_path, 1, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP, PAGE])
-    assert _read(tmp_path, 7, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP])     # not said to be read on the 7th
-    assert _read(tmp_path, 8, monkeypatch) == ({"2026-12-08"}, "2026-12-08", [commentaries.SITEMAP, PAGE])
+    assert _read(tmp_path, 1, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP, COVER, PAGE])
+    assert _read(tmp_path, 7, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP, COVER])     # not said to be read on the 7th
+    assert _read(tmp_path, 8, monkeypatch) == ({"2026-12-08"}, "2026-12-08", [commentaries.SITEMAP, COVER, PAGE])
 
 
 @pytest.mark.parametrize("stamp", [None, "", "yesterday", "2027-01-01T00:00:00Z"])
@@ -196,4 +196,4 @@ def test_a_page_in_the_cache_with_no_day_that_can_be_believed_is_read_again(tmp_
     _read(tmp_path, 1, monkeypatch)
     (path,) = (tmp_path / "cache").glob("*.read")
     path.unlink() if stamp is None else path.write_text(stamp, "utf-8")
-    assert _read(tmp_path, 2, monkeypatch) == ({"2026-12-02"}, "2026-12-02", [commentaries.SITEMAP, PAGE])
+    assert _read(tmp_path, 2, monkeypatch) == ({"2026-12-02"}, "2026-12-02", [commentaries.SITEMAP, COVER, PAGE])
