@@ -3,14 +3,16 @@
 The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
+The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for them.
 
-The drafts can come in several files; ``lines_of`` reads them as one. Lines of kind ``duty_find`` are not text but a section a
-model pointed at, and are for ``steps.moreduties``.
+The drafts can come in several files, which are read as one.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``NOT_THROUGH_THE_GATE``
-names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
-The tables of the accuracy count (issue #198) are such: they hold answers from fixed lists and no sentence.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
+one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), and the sections AI found a duty in
+(issues #327, #375). ``MARKS_HELD_BY`` names the hard check that holds the marks of each; without that check, passed, the
+table is stopped too.
 """
 
 from __future__ import annotations
@@ -19,20 +21,15 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
+from .. import decisionsheet
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
-from . import accuracy
-from .moreduties import MARKING, is_find, lines_of
+from . import accuracy, moreduties
 
 INPUT = "model_drafts"
-HELD_BY = " Its marks are held by the check: "
-# The tables that carry ``generated_by`` and hold no text for the gate: why, and which hard check holds ``generated_by`` and ``review_status`` there.
-NOT_THROUGH_THE_GATE = {
-    "more_duty": "Sections a model pointed at, with the section's own words." + HELD_BY + MARKING,
-    **{t.name: "Answers from fixed lists, counted on a drawn sample (issue #198)." + HELD_BY + accuracy.MARKING
-       for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
-}
+# Kinds of line another step takes, each with the table it goes to.
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, moreduties.KIND: "more_duty"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -53,14 +50,37 @@ MODEL_TEXT = Table(
     ))
 TABLES = (MODEL_TEXT,)
 
-
 def input_names(files: int) -> list[str]:
     """The names of the inputs when the drafts come in that many files."""
     return [INPUT if n == 1 else f"{INPUT}_{n}" for n in range(1, files + 1)]
 
 
+# Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
+# same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
+NOT_THROUGH_THE_GATE: dict[str, str] = {
+    **{t.name: "the accuracy count (issue #198): answers from fixed lists and no sentence, which its own step checks; it is a count an AI "
+               "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
+                        "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    "more_duty": "sections a model found a duty in (issues #327, #375): the section's own words and no sentence by the model. steps/moreduties.py holds every row "
+                 "unreviewed, and a find by a model with both models, the day and the AI mark.",
+}
+MARKS_HELD_BY: dict[str, str] = {
+    **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    decisionsheet.KIND: "decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
+    "more_duty": moreduties.MARKING,
+}
+
+
+def drafts_of(build: Build, own: str | None = None) -> list[Any]:
+    """The lines of the files of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = moreduties.lines_of(build)
+    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [line for line in lines_of(build) if not is_find(line)]
+    drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):
@@ -98,6 +118,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
     passed = {c["check"] for c in build.checks if c["passed"]}
-    build.check_none("model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate",
-                     sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
-                            and NOT_THROUGH_THE_GATE.get(name, "").partition(HELD_BY)[2] not in passed))
+    build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
+                     sorted(name for name, table in build.tables.items()
+                            if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
+                            and (name not in NOT_THROUGH_THE_GATE or MARKS_HELD_BY[name] not in passed)))
