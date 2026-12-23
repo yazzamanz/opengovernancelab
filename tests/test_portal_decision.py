@@ -57,7 +57,9 @@ def test_what_nobody_has_assessed_is_said_in_the_cell_and_for_all_the_courses():
     cost = next(row for name, row in rows.items() if name.startswith("Hva det koster"))
     assert text(find(cost, "td")[2]).endswith("Ikke vurdert")
     assert "Dette er ikke vurdert for et eneste valg: hva det betyr for ansatte." in text(block)
-    assert "Hva det betyr for ansatte: ikke vurdert" in text(block)   # the weakest ground, for each course
+    assert text(block).count("Ingen har vurdert hva det betyr for ansatte.") == len(find(block, "tr")[-1]["children"]) - 1   # the weakest ground, for each course
+    assert text(find(block, "tr")[-1]["children"][0]) == "Det svakeste grunnlagetAnalyse fra KI"
+    assert "Analyse fra KI Dette mener KI mangler" in text(block)
 
 
 @needs_node
@@ -106,6 +108,7 @@ def test_the_note_has_the_order_of_a_case_paper_and_leaves_the_decision_to_the_p
     heads = [line[3:] for line in note.split("\n") if line.startswith("## ")]
     assert heads[:2] == ["Bakgrunn", "Alternativer"] and heads[-3:] == ["Det vi ikke vet", "Kilder", "Forslag til vedtak"]
     assert note.endswith("## Forslag til vedtak\n(Skrives av den som har saken.)")
+    assert "[Analyse fra KI] Hvor mange som slutter. Kan endre: " in note
     assert "Del: Ikke vurdert." in note and "[Forslag fra KI] Gjør Flytt [2]" in note and "[2] Kommunen skal prøve. Lovdata, Prøveloven § 1. https://lovdata.no/x" in note
 
 

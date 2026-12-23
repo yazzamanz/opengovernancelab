@@ -24,11 +24,13 @@ function decisionSheet(sheet, today) {
   const row = (name, cells) => { const kinds = [...new Set(cells.filter(Boolean).map(s => s.kind))], one = kinds.length === 1;
     return el("tr", {}, el("th", { scope: "row" }, name, one ? el("div", {}, kiTag(kinds[0])) : null),
       cells.map((s, i) => el("td", {}, el("div", { class: "course", "aria-hidden": "true" }, courses[i].title), s ? el("div", {}, one ? null : [kiTag(s.kind), " "], s.text, refs(s.facts)) : blank()))); };
-  const weakest = o => el("div", {}, el("strong", {}, POINT_NAME[o.weakest_point.point]), o.weakest_point.why ? [": ", kiTag(o.weakest_point.why.kind), " ", o.weakest_point.why.text, refs(o.weakest_point.why.facts)] : ": " + NOT_ASSESSED.toLowerCase());
+  // Which ground is the weakest is the model's reading, so the row is marked as that, also where the reason is that nobody has assessed it.
+  const weakest = o => { const { point, why } = o.weakest_point; return why ? el("div", {}, el("strong", {}, POINT_NAME[point]), ": ", why.kind === "analyse" ? null : [kiTag(why.kind), " "], why.text, refs(why.facts))
+    : el("div", {}, "Ingen har vurdert " + POINTS.find(([key]) => key === point)[2] + "."); };
   const table = el("div", { class: "decide-wrap", tabindex: "0", role: "region", "aria-label": "Valgene side om side" }, el("table", { class: "decide" },
     el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Punkt"), courses.map((o, i) => el("th", { scope: "col" }, i ? el("div", {}, kiTag("forslag"), " ", el("span", { class: "soft" }, o.field)) : el("div", { class: "soft" }, "Ingen endring"), o.title)))),
     el("tbody", {}, row("Hva det går ut på", courses.map(o => o.what)), POINTS.map(([key, name]) => row(name, courses.map(o => o.points[key]))), row("Hva taler mot dette?", courses.map(o => o.against)),
-      el("tr", {}, el("th", { scope: "row" }, "Det svakeste grunnlaget"), courses.map(o => el("td", {}, el("div", { class: "course", "aria-hidden": "true" }, o.title), weakest(o)))))));
+      el("tr", {}, el("th", { scope: "row" }, "Det svakeste grunnlaget", el("div", {}, kiTag("analyse"))), courses.map(o => el("td", {}, el("div", { class: "course", "aria-hidden": "true" }, o.title), weakest(o)))))));
   const missing = nobodyAssessed(sheet), old = (Date.parse(today || new Date().toLocaleDateString("sv-SE")) - Date.parse(sheet.written_on)) / 864e5 > DECISION_OLD_DAYS;
   const sections = sheet.facts.flatMap(f => f.sections.map(s => ({ ...s, fact: f })));
   const room = LEGAL_ROOM.map(([role, name, under]) => ({ name, under, rows: sections.filter(s => (s.role || null) === role) })).filter(g => g.rows.length);
@@ -44,7 +46,7 @@ function decisionSheet(sheet, today) {
     room.length ? [el("h2", {}, "Hva loven krever, og hva dere kan velge"), el("p", { class: "soft" }, "KI har lest hva slags krav hver paragraf er. ", notReviewed(), " Siden sier ikke at et valg er lovlig eller ulovlig. Den viser hvilke paragrafer dere må lese."),
       el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
         el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + (/^\p{Lu}/u.test(s.quote) ? "" : "… ") + s.quote + (/[.!?]$/.test(s.quote) ? "" : " …") + "»") : null))))))] : null,
-    el("h2", {}, "Det vi ikke vet"), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
+    el("h2", {}, "Det vi ikke vet"), el("p", { class: "ki-under" }, kiTag("analyse"), " Dette mener KI mangler, og hva svaret kan endre."), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
     el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", here(f) ? el("a", { href: here(f) }, named(f)) : outside(f.url, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))),
     el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Dere vurderer og bestemmer."), reviewIt());
 }
@@ -56,7 +58,7 @@ function decisionNote(sheet) {
   return ["## Bakgrunn", say(sheet.headline), ...sheet.why_now.map(say), "Hvem avgjør: " + (sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke."), "Når: " + (sheet.decide_by ? (sheet.decide_by.date ? "innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist."),
     "## Alternativer", ...courses.map((o, i) => (i ? i + ". " : "") + o.title + ": " + say(o.what)),
     ...[...POINTS.map(([key, name]) => [name, o => o.points[key]]), ["Hva taler mot dette?", o => o.against]].flatMap(([name, of]) => ["## Konsekvenser: " + name, ...courses.map(o => o.title + ": " + say(of(o)))]),
-    "## Det vi ikke vet", ...sheet.unknowns.map(u => u.unknown + " Kan endre: " + u.would_change),
+    "## Det vi ikke vet", ...sheet.unknowns.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change),
     "## Kilder", ...sheet.facts.map((f, i) => "[" + (i + 1) + "] " + f.statement + " " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : "")),
     "## Forslag til vedtak", "(Skrives av den som har saken.)"].join("\n");
 }

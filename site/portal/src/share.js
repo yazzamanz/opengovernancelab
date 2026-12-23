@@ -93,7 +93,7 @@ function takeAway(name) {
     said.replaceChildren(ok ? words : "Nettleseren ville ikke kopiere. Teksten står i boksen under: merk den og kopier selv.");
     byHand.hidden = ok; if (!ok) { byHand.value = text; byHand.focus(); byHand.select(); }
   };
-  const note = el("button", { type: "button", class: "primary" }, "Kopier kort notat");
+  const note = el("button", { type: "button", class: "primary" }, view.querySelector('[data-short^="## "]') ? "Kopier notat til saken" : "Kopier kort notat");   // a note with heads is a case paper, and not short
   note.addEventListener("click", async () => { const text = shortText(); done(await toClipboard(text, shortHtml()), text, "Kopiert, " + number(text.length) + " tegn: det viktigste først, med merker og kilde. Lim inn i saken din."); });
   const all = el("button", { type: "button" }, "Kopier alt på siden");
   all.addEventListener("click", async () => { const text = noteText(); done(await toClipboard(text, noteHtml()), text, "Kopiert, " + number(text.length) + " tegn. Overskrifter, tabeller, forbehold og kilde følger med."); });
