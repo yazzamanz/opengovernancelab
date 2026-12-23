@@ -233,7 +233,7 @@ def test_the_courses_of_the_sheet_may_be_counted_and_an_article_is_no_figure():
     "Det er mer robust enn å dele", "Det er mindre risikabelt enn å dele", "Det er bedre enn å dele", "Dette er det verste valget", "Det gir størst nytte",
     # and the words that recommend without comparing
     "Kommunen burde dele", "Velg å dele", "Det har lønt seg", "Det lønte seg", "Det er lønnsomt", "Deling er å foretrekke", "Vi foretrekker deling", "Vi tilrår deling", "Det er fordelaktig", "Det er klokt å dele",
-    "Det er lurt å dele", "Dette peker seg ut", "Det er optimalt", "Det er en god løsning", "Det er riktig valg", "Dette er førstevalget",
+    "Det er lurt å dele", "Dette peker seg ut", "Det er optimalt", "Det er en god løsning", "Det er den ideelle løsningen", "Det er ideelt", "Det er riktig valg", "Dette er førstevalget",
 ])
 def test_words_that_recommend_or_rank_stop_the_sheet_wherever_they_stand(text: str):
     fault = "sets one option above the others"
@@ -246,7 +246,7 @@ def test_words_that_recommend_or_rank_stop_the_sheet_wherever_they_stand(text: s
 def test_words_that_only_look_like_a_ranking_may_stand():
     for text in ("Det blir flere eldre enn barn", "Tjenesten koster mer enn i dag", "Det blir dyrere enn i dag", "Det blir tryggere enn før", "Andelen er høyere enn hos naboen", "De fleste bor hjemme", "Mest mulig hjelp hjemme",
                  "De nærmeste årene", "Senest 1. januar 2027", "Hjemmetjeneste og helsetjeneste", "Kommunen velger selv", "De eldste trenger mest hjelp", "En klokke i døra",
-                 "Den eneste skolen i vest", "Det kan bli en løsning", "Kravet er lovfestet", "Neste år"):
+                 "Den eneste skolen i vest", "Det kan bli en løsning", "Kravet er lovfestet", "Avtaler med ideelle og private", "Neste år"):
         assert form_faults(changed(lambda s, text=text: s["options"][0]["against"].update(text=f"{text}."))) == [], text
 
 

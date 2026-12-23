@@ -72,8 +72,8 @@ _RANKS = re.compile(
     r"|\bstørst\w* (?:nytte|effekt|gevinst|verdi|virkning|fordel)\w*"
     r"|\banbefal\w*|\btilrå\w*|\bbør\b|\bburde\b|\bvelg\b|\bforetrekk\w*|\bforetrukket\b"
     r"|\bløn(?:ner|ne|net|t|te) seg\b|\blønnsom\w*|\bsvarer seg\b|\bpeker seg ut\b|\butmerker seg\b"
-    r"|\boverleg(?:en|ent|ne)\b|\bgunstig\w*|\bfordelaktig\w*|\bklok(?:t|e|ere)?\b|\blurt\b|\boptimal\w*|\bideell\w*|\bideelt\b|\bsuveren\w*|\bførstevalg\w*"
-    r"|\b(?:bedre|god|godt|gode|riktig|riktige|rett|rette|smart|smarte|fornuftig|fornuftige|naturlig|naturlige) (?:valg|løsning|alternativ|vei)\w*", re.IGNORECASE)
+    r"|\boverleg(?:en|ent|ne)\b|\bgunstig\w*|\bfordelaktig\w*|\bklok(?:t|e|ere)?\b|\blurt\b|\boptimal\w*|\bideelt\b|\bsuveren\w*|\bførstevalg\w*"
+    r"|\b(?:bedre|god|godt|gode|ideell|ideelle|riktig|riktige|rett|rette|smart|smarte|fornuftig|fornuftige|naturlig|naturlige) (?:valg|løsning|alternativ|vei)\w*", re.IGNORECASE)
 # A figure in words. A number word is a figure, whatever it counts ("fire sykepleiere", "fire måneder"); only what stands on the
 # sheet itself may be counted ("de to valgene"). "en" is an article too, so it counts only before a measure of time.
 _SMALL = "en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv"
