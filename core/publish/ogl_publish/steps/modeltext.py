@@ -9,8 +9,8 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
 count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
-the build basis's list of solutions and the ties beside a section (both issue #191). A table in ``ONLY_WHILE_CHECKED`` is let
-through only when the named hard check of its own has passed.
+the build basis's list of solutions (issue #191), the list of services (issue #495) and the ties beside a section (issue #191).
+A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard check of its own has passed.
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND, "section_service_tie")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
+OTHER_KINDS = (decisionsheet.KIND, "service_type", "section_service_tie")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -56,6 +56,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
+                    "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     "section_service_tie": "a chapter or a document tied to a service (issue #191): ids and the law's own chapter titles, no sentence a model wrote. "
                            "steps/services.py holds every line and every row unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
@@ -64,6 +66,7 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
 ONLY_WHILE_CHECKED = {"service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
                       "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"}
 
 

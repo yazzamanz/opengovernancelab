@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_ontology.services import load_draft
+from ogl_ontology.services import read_drafts
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
 from ogl_publish.steps.modeltext import drafts_of
@@ -55,7 +55,7 @@ def test_a_section_the_service_is_read_from_itself_has_no_second_tie_to_it():
 
 
 def test_the_committed_ties_name_known_services_and_broken_lines_are_refused():
-    lines, known = [json.loads(line) for line in COMMITTED.read_text("utf-8").splitlines()], {t["id"] for t in load_draft()["service_types"]}
+    lines, known = [json.loads(line) for line in COMMITTED.read_text("utf-8").splitlines()], {t["id"] for t in read_drafts(COMMITTED.with_name("service_types.jsonl"))["service_types"]}
     assert len(lines) > 200 and tie_faults(lines, known) == []
     assert {(r["generated_by"]["model"], r["generated_by"]["version"], r["review_status"]) for r in lines} == {("Claude Opus", "5.6", "unreviewed")}
     first = lines[0]
@@ -95,7 +95,7 @@ def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_th
     assert regulation["page"] == {"through_chapters": True}
     assert row["service"]["review_status"] == "unreviewed" and row["service"]["registered_services"]
     own = get(api, f"/v1/sections/{S1}/services")["data"] + get(api, f"/v1/sections/{S2}/services")["data"]
-    assert own and all(r["via"] == "section" and r["roles"] and r["generated_by"] is None for r in own)
+    assert own and all(r["via"] == "section" and r["roles"] and r["generated_by"]["model"] and r["drafted"] for r in own)   # the model that wrote the service type's entry (issue #495)
     assert any("never the cost" in c for c in regulation["caveats"]) and len(regulation["caveats"]) == len(regulation["caveats_nb"])
     assert api.answer("GET", "/v1/sections/section:finnes-ikke/services", "")[0] == 404
 
@@ -167,3 +167,11 @@ def test_the_overview_counts_regel_ides_services_and_jumps_to_them():
 
 def test_the_ties_are_let_past_the_guard_only_while_their_own_check_has_passed():
     assert modeltext.ONLY_WHILE_CHECKED["section_service_tie"] == TIES_MARKED
+
+
+@needs_node
+def test_a_tie_read_from_the_section_says_which_model_wrote_the_service_types_entry():
+    direct = dict(TIE, via="section", roles=["right"], chapter_title=None, generated_by={"model": "Claude Fable", "version": "5.2"}, drafted="2026-12-19")
+    said = text(render('(a => sectionServicesBlock(a, { kind: "law" }))', {"data": [direct, TIE], "caveats": []}))
+    assert "KI har også koblet tjenester til paragrafen ut fra lovteksten (Claude Fable 5.2, 19.12.2026)." in said
+    assert "er foreslått av KI (Claude Opus 5.6, 22.12.2026) ut fra overskriftene." in said and "står ikke i dataene" not in said

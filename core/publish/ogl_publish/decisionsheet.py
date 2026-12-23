@@ -334,6 +334,18 @@ def sections_fingerprint(sections: Mapping[str, Mapping[str, Any]]) -> str:
     return hashlib.sha256("\n".join(f"{k}={' '.join((sections[k]['text'] or '').split())}" for k in sorted(sections)).encode()).hexdigest()
 
 
+def cited_sections(sheet: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Mapping[str, Any]], list[tuple[str, str]]]:
+    """Every section the sheet cites, by id, and each citation that leads to none, as (fact, reason). ``check`` counts the same ones."""
+    cited: dict[str, Mapping[str, Any]] = {}
+    missing: list[tuple[str, str]] = []
+    for name in _used(sheet):
+        for citation in sheet["facts"][name]["citations"] if sheet["facts"][name]["from"] == "section" else ():
+            keys, why = sources.resolve({k: v for k, v in citation.items() if k != "role"})
+            cited |= {k: sources.sections[k] for k in keys}
+            missing += [(name, why)] if why else []
+    return cited, missing
+
+
 def _figures_of(fact: Mapping[str, Any]) -> Figures | None:
     return next((f for f in FIGURES.get(fact["table"], ()) if fact["column"] in f.columns), None)
 
