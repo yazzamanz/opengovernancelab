@@ -250,3 +250,9 @@ def test_the_lead_counts_only_what_is_there(ai: int, program: int, borderline: i
     page = {"found": 3, "laws": 1, "found_by_a_model": ai, "found_by_words": program, "borderline": borderline}
     lead = text(render("moreLead", {"__args": [page, {"total": "laws", "plural": "lover"}]}))
     assert lead.endswith(said) and " 0 " not in lead and ("KI" in lead) is bool(ai)
+
+
+def test_a_space_lovdata_puts_before_a_mark_does_not_hide_the_words_and_a_missing_label_does():
+    now = "Kommunen skal etter § 13-7 , jf. § 2 ,\na. føre tilsyn."
+    assert moreduties._spaces("skal etter § 13-7, jf. § 2, a. føre tilsyn") in moreduties._spaces(now)
+    assert moreduties._spaces("jf. § 2, føre tilsyn") not in moreduties._spaces(now)

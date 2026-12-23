@@ -18,6 +18,7 @@ has changed since the model read it falls out by itself. A line that is not mark
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import replace
@@ -87,7 +88,8 @@ def files_with(build: Build, wanted: Callable[[Any], bool]) -> tuple[str, ...]:
 
 
 def _spaces(text: str) -> str:
-    return " ".join(text.split())
+    """One space between words and none before a mark: Lovdata's text gets "§ 13-7 , har" when a reference becomes a link, and the words are the same."""
+    return re.sub(r" (?=[,.;:)])", "", " ".join(text.split()))
 
 
 def mark(line: Mapping[str, Any]) -> str:
