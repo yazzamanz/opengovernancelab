@@ -91,7 +91,7 @@ def test_every_reading_has_a_quote_a_place_and_an_answer_from_both_models():
     assert len(READINGS) >= step.FEWEST and len({r["id"] for r in READINGS}) == len(READINGS)
     for r in READINGS:
         assert r["document"] in step.DOCUMENTS and r["section_id"].startswith("section:") and r["strength"] in step.STRENGTHS, r["id"]
-        assert (r["pdf_page"] or 0) > 0 or r["page_url"].startswith(step.DOCUMENTS[r["document"]]["read_from"] + "/") and "#kapittel-" in r["page_url"], r["id"]
+        assert (r["pdf_page"] or 0) > 0 or r["page_url"].startswith(step.DOCUMENTS[r["document"]]["read_from"]) and re.search(r"#kapittel-|#KAPITTEL_\d", r["page_url"]), r["id"]
         assert 4 <= len(r["quote"].split()) <= 60 and len(r["asks"].split()) <= 28, r["id"]
         assert r["stands_in"] in step.STANDS_IN and r["second_reading"] in step.STANDS_IN, r["id"]
         assert (r["stands_in"] in ("law", "sharper")) == bool(r["law_section_id"] and r["law_quote"]), r["id"]
@@ -215,12 +215,28 @@ def test_the_page_keeps_the_three_voices_apart(site):
 @needs_node
 def test_an_older_edition_and_the_copy_it_was_read_in_are_named_where_the_quote_stands(tmp_path, monkeypatch, records):
     """The owner, 23 Dec 2026: read all external sources. A copy published by somebody else is then named, with its edition."""
+    old = {**step.DOCUMENTS["r35-2026"], "edition": "2020-07-01", "edition_is": "older", "read_from": "https://pvi.no/r35.pdf"}
+    monkeypatch.setattr(step, "DOCUMENTS", {**step.DOCUMENTS, "r35-2020": old})
     build = built_with(tmp_path, monkeypatch, [reading(1, "circular", document="r35-2020"), reading(2, "circular")])
     said = render("requirementsBlock", get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements"))
     words, links = text(said), [a["attrs"]["href"] for a in find(said, "a")]
     assert "R35-00 (utgaven fra 2020) sier: " in words and "H-2/14 sier: " in words
     assert "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret. Vi leste en kopi på pvi.no." in words and "Vi leste en kopi på rodoy.kommune.no." in words
-    assert {step.DOCUMENTS["r35-2020"]["read_from"], step.DOCUMENTS["r35-2020"]["read_from"] + "#page=3", step.DOCUMENTS["r35-2020"]["publisher_url"]} <= set(links)
+    assert {old["read_from"], old["read_from"] + "#page=3", old["publisher_url"]} <= set(links)
+
+
+@needs_node
+def test_a_page_a_person_saved_is_said_to_be_that_and_each_quote_opens_its_place_there(tmp_path, monkeypatch, records):
+    place = step.DOCUMENTS["r35-2026"]["read_from"] + "#KAPITTEL_5-1-2-4"
+    build = built_with(tmp_path, monkeypatch, [reading(1, "circular", document="r35-2026", pdf_page=None, page_url=place)])
+    said = render("requirementsBlock", get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements"))
+    assert "R35-00 sier: " in text(said) and "utgaven fra 8.12.2026. Et menneske lagret siden 23.12.2026, og KI leste den lagrede filen." in text(said) and "en kopi på" not in text(said)
+    assert place in [a["attrs"]["href"] for a in find(said, "a")] and failed(build) == []
+
+
+def test_no_reading_points_at_a_number_only_the_readers_had():
+    """The models read files with numbered paragraphs; a reader of the portal has no such numbers."""
+    assert [r["id"] for r in READINGS if re.search(r"avsnitt \d|lovfil", " ".join((r["asks"], r["difference"] or "", r["elsewhere"] or "")))] == []
 
 
 @needs_node

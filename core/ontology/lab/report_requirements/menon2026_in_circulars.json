@@ -1,6 +1,6 @@
 {
  "about": "Where the circulars that are read hold what KS/Menon's requirements rest on. Set by an AI session; no person has checked it.",
- "read_on": "2026-12-22",
+ "read_on": "2026-12-23",
  "generated_by": {
   "model": "Claude",
   "version": "Opus 5.6"
@@ -12,31 +12,31 @@
    "number": 23,
    "held": "in_part",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [
-    "r35-2020:837:1",
-    "r35-2020:918:1",
-    "r35-2020:1168:1",
-    "r35-2020:1169:1",
-    "r35-2020:1170:1",
-    "r35-2020:555:1",
-    "r35-2020:814:1",
-    "r35-2020:1098:1",
-    "r35-2020:261:1",
-    "r35-2020:2022:1",
-    "r35-2020:578:1"
+    "r35-2026:900:1",
+    "r35-2026:985:1",
+    "r35-2026:1279:1",
+    "r35-2026:1280:1",
+    "r35-2026:1281:1",
+    "r35-2026:590:1",
+    "r35-2026:876:1",
+    "r35-2026:1196:1",
+    "r35-2026:242:1",
+    "r35-2026:2245:1",
+    "r35-2026:616:1"
    ],
-   "note": "KS-rapportens strykningsliste: A2, A3, A4, B1, B2, B3 og C2 er funnet i utgaven fra juli 2020. A1 (inntil-vedtak) kom i en senere uttalelse, A5 gjelder hele rundskrivet, og C1, C3 og C4 er ikke koblet til ett krav."
+   "note": "KS-rapportens strykningsliste: A2, A3, A4, B1, B2, B3 og C2 er funnet i rundskrivet slik det var 8. desember 2026. A1 (inntil-vedtak) står ikke i det; det kom i en egen uttalelse, A5 gjelder hele rundskrivet, og C1, C3 og C4 er ikke koblet til ett krav."
   },
   {
    "number": 25,
    "held": "in_part",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [],
-   "note": "R-35 er lest i utgaven fra juli 2020, ikke i den som gjelder. Direktoratets tolkningsuttalelser er i bygget som en liste over hvilke paragrafer de nevner."
+   "note": "R-35 er lest slik det var 8. desember 2026. Direktoratets tolkningsuttalelser er i bygget som en liste over hvilke paragrafer de nevner."
   },
   {
    "number": 26,
@@ -60,10 +60,10 @@
    "number": 28,
    "held": "in_full",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [
-    "r35-2020:555:1"
+    "r35-2026:590:1"
    ],
    "note": "Kravet står i punkt 4.17.2.4."
   },
@@ -78,21 +78,21 @@
    "number": 30,
    "held": "in_part",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [],
-   "note": "Prosedyre- og dokumentasjonskravene i utgaven fra juli 2020 er lest krav for krav. Grunnlaget nevner ingen bestemte punkter."
+   "note": "Prosedyre- og dokumentasjonskravene i rundskrivet slik det var 8. desember 2026, er lest krav for krav. Grunnlaget nevner ingen bestemte punkter."
   },
   {
    "number": 31,
    "held": "in_full",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [
-    "r35-2020:1168:1",
-    "r35-2020:1169:1",
-    "r35-2020:1170:1"
+    "r35-2026:1279:1",
+    "r35-2026:1280:1",
+    "r35-2026:1281:1"
    ],
    "note": "Tremånedersgrensen og begrensningene for barnefamilier, ungdom og løslatte står i punkt 4.27.2.3."
   },
@@ -100,11 +100,11 @@
    "number": 32,
    "held": "in_full",
    "documents": [
-    "r35-2020"
+    "r35-2026"
    ],
    "readings": [
-    "r35-2020:837:1",
-    "r35-2020:918:1"
+    "r35-2026:900:1",
+    "r35-2026:985:1"
    ],
    "note": "Forbudet står i punkt 4.20.1 og 4.20a.1."
   }
