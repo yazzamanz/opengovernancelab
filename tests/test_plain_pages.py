@@ -22,6 +22,7 @@ from test_rundskriv_comments_portal import needs_node
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site" / "portal"
 BARE = "forskrift:2003-03-03-3"  # a regulation with no sections, as 1,299 documents of the pinned packs are
+LETTER = "forskrift:2003-04-04-4"  # and one whose text is not divided into sections
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +30,10 @@ def folder(tmp_path_factory) -> Path:
     tmp = tmp_path_factory.mktemp("plain")
     graph = small_graph()
     graph["nodes"].append({"id": BARE, "type": "forskrift", "title": "Delegering av myndighet", "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
+    letter = {"type": "outside_text", "law_id": LETTER, "after_sections": 0, "headings_above": [], "part": 1, "tables": 0}
+    graph["nodes"] += [{"id": LETTER, "type": "forskrift", "title": "Vedtak om unntak", "eli": "https://lovdata.no/eli/forskrift/2003/04/04/4", "lov_id": "2003-04-04-4"},
+                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument"},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1"}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -100,7 +105,7 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
     assert files
     for file in (folder / "data" / "doc").glob("*.json"):
         outside = json.loads(file.read_text("utf-8")).get("outside_texts") or []
-        if file.stem == BARE.replace(":", "-"):
+        if file.stem in (BARE.replace(":", "-"), LETTER.replace(":", "-")):
             continue
         text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
         assert ("Vedlegg og annen tekst utenfor paragrafene</h2>" in text) == bool(outside)
@@ -114,6 +119,8 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     text = page_of_year.read_text("utf-8")
     assert f'<h2 id="{anchor}">Delegering av myndighet</h2>' in text and "Vi har bare tittelen, ingen tekst." in text and f"data/doc/{anchor}.json" in text
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
+    own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
+    assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 
 

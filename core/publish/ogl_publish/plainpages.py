@@ -36,6 +36,8 @@ from .api import section_head, section_own_title
 
 FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
+SHORT_CHARACTERS = 5_000  # a document without sections is given whole on its year's page up to this length
+WITHHELD = "Teksten vises ikke, fordi den kan navngi privatpersoner"
 NAMED = 40                # regulations named under one section; the rest are counted
 CHANGES = 200
 DRAFT = "[Ikke validert]"
@@ -330,9 +332,16 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                            + (", og teksten i datafilen som er lenket der." if outside_file else ".")))
         if not whole["sections"]:
             here = _without_sections(lov_id[:4])
-            words = f"Teksten har ingen paragrafer. {number(len(outside))} deler, uten teksten her: {_headings(outside)}." if outside else "Vi har bare tittelen, ingen tekst."
+            if not outside:
+                words = [p("Vi har bare tittelen, ingen tekst.")]
+            elif outside_file and sum(o["characters"] or 0 for o in outside) <= SHORT_CHARACTERS:
+                said = pages.data(outside_file[0])["texts"]
+                words = [x for o in outside for x in ([f"<h3>{escape(o['title'])}</h3>"] if o["title"] else [])
+                         + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
+            else:
+                words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + f". Overskriftene: {_headings(outside)}.")]
             bare[lov_id[:4]].append("\n".join([f'<h2 id="{key.replace(":", "-")}">{escape(titles[key])}</h2>', *(h for h in head if h), intro[1] if whole["last_change"] else "",
-                                               p(words), p("Dataene: ", ", ".join(pages.file(here, f) for f in [f"doc/{key.replace(':', '-')}.json", *outside_file]), ".")]))
+                                               *words, p("Dataene: ", ", ".join(pages.file(here, f) for f in [f"doc/{key.replace(':', '-')}.json", *outside_file]), ".")]))
             continue
         for n, (name, part) in enumerate(zip(names, parts), 1):
             body, chapter = [*head, *(intro if n == 1 else [p(pages.to(name, first, "Innhold og første side"))])], None
@@ -377,7 +386,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
 
 def _headings(outside: list[dict[str, Any]]) -> str:
     """The headings of what stands outside the sections, as the source gives them; the words are in the data file."""
-    said = [escape(" / ".join([*o["headings_above"], o["title"] or "uten overskrift"])) + (" (teksten vises ikke, fordi den kan navngi privatpersoner)" if o["withheld"] else "")
+    said = [escape(" / ".join([*o["headings_above"], o["title"] or "uten overskrift"])) + (f" ({WITHHELD})" if o["withheld"] else "")
             for o in outside[:NAMED]]
     return "; ".join(said) + (f"; og {number(len(outside) - NAMED)} til i datafilen" if len(outside) > NAMED else "")
 
