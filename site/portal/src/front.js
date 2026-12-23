@@ -26,10 +26,12 @@ function linkNote(address) {
   if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
   return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
 }
+// The link alone, or the words where the address was dead. Who calls this says the note in its own place: the workbench's copied text does.
+const linkUnlessDead = (address, words, note = linkNote(address)) => note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
 function outside(address, words) {
   if (!address) return words;
   const note = linkNote(address);
-  const shown = note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+  const shown = linkUnlessDead(address, words, note);
   return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
 }
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
@@ -95,7 +97,7 @@ const NOW = [
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Mange plikter mangler: I forskrifter fant programmet under halvparten av paragrafene med en plikt." },
+    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Den første listen mangler mange: I forskrifter har den under halvparten av paragrafene med en plikt. Flere, også funnet av KI, står på en egen liste." },
   { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],

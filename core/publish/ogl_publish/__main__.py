@@ -25,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -192,11 +192,14 @@ def _build(args: argparse.Namespace) -> int:
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
-        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
-                            licence_verified=False, attribution=DRAFTS))
+        for name, path in zip(modeltext.input_names(len(args.model_drafts)), args.model_drafts):
+            inputs.append(Input(name=name, path=str(path), source="this project's drafts by a language model", licence="Apache-2.0",
+                                licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
+    if args.duties:
+        steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
     if args.service_types:
         steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     if args.graph_accuracy:
@@ -335,7 +338,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, and a service type by ogl_publish.steps.services")
+    build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
+                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, a service type by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

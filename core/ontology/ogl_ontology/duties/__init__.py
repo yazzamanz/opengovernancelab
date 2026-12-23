@@ -120,6 +120,13 @@ def _levels(words: str) -> list[str]:
     return sorted(found)
 
 
+def levels_named(words: str) -> list[str]:
+    """The levels any words name, by the letters or by a body this reader knows. Wider than what the reader marks with: "kommunale organer" names a kommune."""
+    found = set(_levels(words))
+    found |= {"fylkeskommune" if match.group(1) else "kommune" for match in re.finditer(r"(fylkes)?(?:kommun(?!i[ks])|valgstyre|stemmestyre)", words, re.IGNORECASE)}
+    return sorted(found)
+
+
 def _is_the_kommunes(words: str, law_id: str | None) -> bool:
     """False when the law read uses the body's name for somebody else's body. Without a law, only the plain words count."""
     for match in _BODY_LEVEL_RE.finditer(words):
