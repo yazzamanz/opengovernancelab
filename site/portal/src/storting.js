@@ -3,6 +3,11 @@ const sessionWords = s => String(s || "").replace("-", "–");
 const DOCUMENT_KIND = { regjering: "Forslag fra regjeringen", dok8: "Forslag fra representanter", innstilling: "Komiteens innstilling", lovvedtak: "Lovvedtak", lovanmerkning: "Lovanmerkning" };
 const decisionWords = id => { const m = /^(vedtak|beso)-(\d{4})(\d{2})-(\d{3})$/.exec(id || ""); return m ? (m[1] === "vedtak" ? "Lovvedtak " : "Besl. O. nr. ") + Number(m[4]) + " (" + m[2] + "–" + (Number(m[2]) + 1) + ")" : String(id); };
 const sessionsRead = list => "Sesjonene som er lest fra Stortinget: " + list.map(sessionWords).join(" og ") + ". Lovvedtak fra andre sesjoner har ingen sak her.";
+// The day Stortinget was read (issue #432). It is never called current: Stortinget can have written more since.
+function stortingRead(body) {
+  const read = (body.provenance || []).find(p => p.input === "storting_law_cases" && p.retrieved_at);
+  return read ? el("p", { class: "soft" }, "Lest fra Stortinget " + day(read.retrieved_at) + ". Det som er kommet til hos Stortinget etter det, er ikke med.") : null;
+}
 async function lawDecisionsView() {
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
@@ -20,6 +25,7 @@ async function lawDecisionsView() {
   show(trailBar(), el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, "Lovvedtak og saken bak dem i Stortinget"),
     el("p", { class: "lead" }, number(body.page.law_decisions) + " lovvedtak, nyeste først. For hvert vedtak: forslaget, komiteens innstilling, behandlingen i Stortinget og voteringene, slik Stortinget selv oppgir dem."),
     el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Departementets høring før forslaget er ikke koblet på ennå. ", link("horinger", "Se høringene som er åpne nå"), "."),
+    stortingRead(body),
     caveats(body), wrap);
   foot(body);
 }
@@ -63,6 +69,7 @@ async function lawDecisionView(id) {
     d.cases.length > 1 ? el("p", { class: "soft" }, "Stortinget nevner vedtaket i " + number(d.cases.length) + " saker. Alle står under.") : null,
     d.cases.map(oneCase),
     el("p", { class: "soft" }, "Departementets høring før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
+    stortingRead(body),
     caveats(body));
   foot(body);
 }
