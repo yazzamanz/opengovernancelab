@@ -27,8 +27,7 @@ At 1440 px (content about 1336 px wide):
 +----------------------------------------------------------------------------------+
 | < Tilbake til {kommune}                                                          |
 | Arbeidsbenk · {kommune}                                                          |
-| {The decision, as h1}                                                            |
-| Når: {when}                                                                      |
+| Sak foreslått av KI   (the decision and Når: stand in the KI block under 1)      |
 | [1 Saken] [2 Analysen] [3 Alternativene] [4 Teksten]                             |
 |                                                    |                             |
 | 1 Saken                                            | 4 Teksten        (sticky)   |
@@ -53,8 +52,7 @@ At 375 px: one column, nothing sticky, the text last and at its full height.
 ```text
 +---------------------------+
 | < Tilbake til {kommune}   |
-| {The decision, as h1}     |
-| Når: {when}               |
+| Sak foreslått av KI       |
 | [step row, wraps]         |
 | 1 Saken     (KI block)    |
 | 2 Analysen                |
@@ -99,7 +97,7 @@ Numbers in braces, such as {S1}, point to the source list in section 7. "Judgeme
 1. Link `Tilbake til {kommune}` to `#kommune/<code>`; `p.overline` `Arbeidsbenk · {kommune}`; `h1.small` `Hva vil du lage en sak om?`; `p.lead`: `Velg én sak. Du får fakta, alternativer og en tekst du kan lime inn i saksbehandlingssystemet.`
 2. If the browser holds drafts for this kommune: `h2.small` `Utkast i denne nettleseren`, `ul.list` with the title as a link and `Sist endret {dato}`.
 3. With a brief: `h2.small` `Dette må dere ta stilling til`, inside the shared KI block (`kiBlock("proposal", …)` in `ki.js`). `ul.list` of links, each the decision's title, with its `when` under. The order is the brief's.
-   Without a brief: `p.note` `KI har ikke skrevet noe om {kommune}. Du kan lage en sak med tallene for et tjenesteområde.`
+   Without a brief: `p.note` `Det finnes ingen KI-tekst vi kan vise om {kommune}. Du kan lage en sak med tallene for et tjenesteområde.`
 4. `h2.small` `Lag en sak om et tjenesteområde`: `ul.list` of links, one per area of a kommune, in the build's order.
 
 On the kommune page each open decision gets a link last in its fold, class `open`: `Lag en sak av dette`. That gives WB-K1 in four actions: open the decision, `Lag en sak av dette`, choose the area, copy.
@@ -113,8 +111,7 @@ DOM order is reading order at every width. The grid only places the last section
 ```text
 p > a                              Tilbake til {kommune}
 p.overline                         Arbeidsbenk · {kommune}
-h1.small                           {decision title}
-p.wb-when                          <strong>Når:</strong> {when}
+h1.small                           Sak foreslått av KI   (from an area: the question)
 div.tabs.wb-steps[role=group]      four buttons
 div.wb
   div.wb-work
@@ -130,7 +127,7 @@ The page does not get the "Ta med videre" box: two copy buttons with different c
 
 **1. Saken**
 
-- From a decision: the shared KI block, `kiBlock("description", …)`: head `Skrevet av KI`, model and date, `notReviewed()`, and the same again in the foot. Body: tag, the `why` text, sources.
+- From a decision: the shared KI block, `kiBlock("description", …)`: head `Skrevet av KI`, model and date, `notReviewed()`, and the same again in the foot. The decision's title (`h3`) and `Når:` stand first inside it, since AI proposed both (QA's review of `3ca9513`). Under it two fields, `Egen tittel på saken` and `Egen frist`, which take their place in the text. Body: tag, the `why` text, sources.
 - Older than 90 days: the same `p.note` as in `brief.js`, also in the text.
 - Field `Hvilket tjenesteområde gjelder saken?`, a `select`: `Velg område`, the areas, `Ingen av disse`. Needed because a decision in the brief does not name its area. When the brief gets such a field, the choice is filled in and can be changed.
 - From an area (no AI text): `h1` is `Hva skal {kommune} gjøre med {område}?`. `Når:` reads `ikke fylt ut`. Two fields: `Hva skal avgjøres?` (text) and `Når må det avgjøres?` (text). They fill the text's title and date; the `h1` stays.
@@ -169,7 +166,8 @@ Then `fieldset.wb-choice`, `legend` `Hva anbefaler dere?`: one radio per alterna
 
 In this order: what is missing, the button, the status, the box for copying by hand, the preview, the draft line.
 
-- `ul.wb-missing` when it applies: `Innstillingen er ikke fylt ut.` / `Ingen mulige plikter er valgt.` / `Tjenesteområde er ikke valgt.` / `Frist er ikke fylt ut.`
+- `ul.wb-missing` when it applies: `Innstillingen er ikke fylt ut.` / `Ingen mulige plikter er valgt.` / `Tjenesteområde er ikke valgt.` / `Frist er ikke fylt ut.` / `Når saken bør avgjøres, er et forslag fra KI. Dere har ikke skrevet en egen frist.`
+- A title AI proposed has `(forslag fra KI)` after it wherever it stands outside the KI block: the text's title, its alternatives and recommendation, the choices under `Hva anbefaler dere?`, and the list of drafts.
 - `button.primary` `Kopier teksten`
 - `p[role=status]`, empty at first:
   - copied: `Kopiert, {n} tegn. Lim inn i saksbehandlingssystemet. Merking og kilder er med.`
@@ -230,7 +228,7 @@ SAKSFRAMLEGG (UTKAST)
 Tekst merket «fra KI» er skrevet av {modell og versjon}, {dato}. Ingen fagperson har validert den. Kontroller kildene før saken sendes videre.
 
 SAKEN GJELDER
-Frist: {når}
+Forslag fra KI, når saken bør avgjøres: {når} [1]   (or, where the reader has written one: Vår tekst, frist: {frist})
 Analyse fra KI: {hvorfor det må avgjøres} [1] [2]
 
 BAKGRUNN
@@ -296,7 +294,7 @@ The order follows `workbenches.json`. One kommune's guide asks for facts kept cl
 
 ## 5. The same pattern for the other six
 
-What stays: the decision as `h1`, the four steps, the labels, the no-change alternative, the preview, the copy part, the draft in the browser. Every alternative without AI or reviewed text shows as missing, as in 3.2.
+What stays: the decision first, the four steps, the labels, the no-change alternative, the preview, the copy part, the draft in the browser. Every alternative without AI or reviewed text shows as missing, as in 3.2.
 
 | Persona | Opens with | Analysis | Alternatives control | The text | Where the pattern bends |
 |---|---|---|---|---|---|
@@ -317,7 +315,7 @@ Build order: høringsinstans or skjemaeier second (closest to the kommuneleder's
 
 **A battery can check** (at 1440×900 and 375×812, day and night):
 
-1. The `h1`, `Når:` and the first line of why are inside the first screen. With real data.
+1. The decision, `Når:` and the first line of why are inside the first screen. With real data.
 2. On first opening no radio is checked, every `Ta med i teksten` is checked, no duty is ticked.
 3. The clipboard's plain text equals the text of `.wb-preview`, spaces aside. The rich version, with markup removed, has the same words.
 4. Each `[n]` has one row under KILDER and each row is used; numbers run from 1 without gaps; every address starts with `https://`.
