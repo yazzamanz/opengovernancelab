@@ -1073,6 +1073,35 @@ def section_service_types(request: Request) -> Answer:
     return Answer(found, service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
+BUILD_BASIS_IS = ("The build basis says what this build has for building a service, and what is missing: the sections, regulations, rundskriv and figures the "
+                  "build holds, and, for the few services that have one, the rules, data, steps and test cases. That part is written by an AI session, "
+                  "which the answer names, and no person who knows the field has read it. Quotes from laws and regulations are looked up word for word in this "
+                  "build; other sources were read on the day given and are not read again. A part that is missing has not been written; that says nothing about the "
+                  "law. The figure for a KOSTRA function is for the whole function and not for the service.")
+SOLUTIONS_ARE = ("The systems and catalogues are a list an AI session drafted from the publishers' own pages on the day given. It is not complete, and it does not say that "
+                 "a system is good, secure or follows Norwegian rules. A licence is given only where one was read.")
+BUILD_BASIS_TABLES = ("service_build_basis", "service_solution", "service_type", "service_type_basis", "section", "document")
+BUILD_BASIS_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
+                          "meaning": "the law's text is Lovdata's and the figures are SSB's; the basis, the test cases and the list of systems are an AI session's unreviewed draft"}
+
+
+def build_basis(request: Request) -> Answer:
+    """Every service type with what the build has and misses for building it, and the systems and catalogues known (issue #191)."""
+    from . import buildbasis
+    buildbasis.has(request.db)
+    return Answer(buildbasis.overview(request.db), buildbasis.tables(request.db), statements=BUILD_BASIS_STATEMENTS, caveats=(BUILD_BASIS_IS, SOLUTIONS_ARE, SERVICE_TYPES_ARE))
+
+
+def service_type_build_basis(request: Request) -> Answer:
+    """Everything the build has for building one service, and the same as one Markdown text to hand to a team or an AI agent."""
+    from . import buildbasis
+    buildbasis.has(request.db)
+    found = buildbasis.whole(request.db, request.path_args["id"])
+    if found is None:
+        raise ApiError(404, f"no service type has the id {request.path_args['id']!r} in this build")
+    return Answer(found, buildbasis.tables(request.db), statements=BUILD_BASIS_STATEMENTS, caveats=(BUILD_BASIS_IS, SOLUTIONS_ARE, NOT_LEGAL_ADVICE))
+
+
 EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "
               "the laws those sections stand in, the regulations whose header names one of those sections as its basis, the references from one of those "
               "laws to another, and the documents whose last change applies from the most recent days, with what each regulation among them is issued "
@@ -2249,6 +2278,12 @@ NORWEGIAN: dict[str, str] = {
                       "eget tall for landet, og hver sum sier hvor mange kommuner som er med. Kroner per bruker er regnet over kommunene som har "
                       "begge deler. Det staten bruker, det husholdningene betaler utenom kommunens regnskap, og fylkeskommunene er ikke med. "
                       "Kommunens rammetilskudd og skatt er ikke øremerket, så ingenting sier hvem som til slutt betaler for et tjenesteområde."),
+    BUILD_BASIS_IS: ("Grunnlaget viser hva portalen har for å bygge en tjeneste, og hva som mangler: paragrafer, forskrifter, rundskriv og tall, og for noen få "
+                     "tjenester også regler, data, saksgang og testtilfeller. Den delen er skrevet av en KI-økt, som er navngitt, og ingen fagperson har lest den. "
+                     "Sitater fra lov og forskrift slås opp ordrett i hvert bygg. Andre kilder ble lest den dagen som står der, og leses ikke på nytt. At en del mangler, betyr "
+                     "at den ikke er skrevet; det sier ingenting om loven. Tallet for en KOSTRA-funksjon gjelder hele funksjonen, ikke tjenesten."),
+    SOLUTIONS_ARE: ("Løsningene og katalogene er en liste en KI-økt har laget fra utgivernes egne sider den dagen som står der. Den er ikke fullstendig, og den sier ikke at en "
+                    "løsning er god, sikker eller følger norske regler. Lisens står bare der en lisens er lest."),
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av dette prosjektet ut fra lovteksten: "
                         "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
                         "er skrevet av en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
@@ -2361,6 +2396,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COST_ELEMENTS: "Delene summerer seg ikke alltid til SSBs bruttotall; resten vises som ikke fordelt.",
     SERVICE_FIGURES: "Tallene er regnskapstall for hele tjenesteområdet og sier ikke hva én bestemmelse koster.",
     SERVICE_TYPES_ARE: "Tjenestetypene er et ufullstendig, uvalidert utkast skrevet av KI, ikke en oversikt over hva kommunene må tilby.",
+    BUILD_BASIS_IS: "Regler, saksgang og testtilfeller i grunnlaget er KI-utkast som ingen fagperson har lest, og mye mangler.",
+    SOLUTIONS_ARE: "Listen over løsninger er laget av KI, er ikke fullstendig og sier ikke at en løsning er god.",
     CATALOGUE_IS: "Katalogen har bare det organene selv har registrert; koblingen til tjenestetyper er prosjektets uvaliderte lesning.",
     CHANGES_ARE: "En endring er det Lovdatas filer sier; hva den gikk ut på, står ikke her.",
     NOTE_NOT_COMPLETE: "Historikken er ikke fullstendig; en paragraf uten note er ikke dermed uendret.",
@@ -2444,6 +2481,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/service-types", "The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis: unreviewed (value case 5, a draft)",
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
+    Route("/v1/build-basis", "What the build has and misses for building each service, and the systems and catalogues known: an AI session's unreviewed draft (issue #191)",
+          build_basis, (), BUILD_BASIS_TABLES),
+    Route("/v1/service-types/{id}/build-basis", "Everything the build has for building one service: rules, data, steps, test cases, law text, cost and systems, and the same as a "
+          "Markdown brief (issue #191)", service_type_build_basis, (), BUILD_BASIS_TABLES),
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),

@@ -546,8 +546,11 @@ async function staticApi(path, params) {
     if (!parts[1]) return envelope(all, "service_types");
     const found = all.find(t => t.id === parts[1]);
     if (!found) throw new Error("Ingen tjenestetype har id " + parts[1] + " i dette bygget");
+    if (parts[2] === "build-basis") return envelope(await file("build_basis/" + parts[1].replace(/^service_type:/, "") + ".json").catch(missing("Dette bygget har ikke byggegrunnlag for tjenester")), "service_build_basis");
     return envelope(found, "service_type");
   }
+  if (parts[0] === "build-basis")  // what the build has and misses for building each service, and the systems and catalogues known
+    return envelope(await file("build_basis.json").catch(missing("Dette bygget har ikke byggegrunnlag for tjenester")), "build_basis");
   if (parts[0] === "catalogue-services") {  // what public bodies have registered in Felles datakatalog
     const all = await file("catalogue_services.json");
     const [rows, page] = paged(params.authority ? all.filter(r => r.authority_name === params.authority) : all, params);

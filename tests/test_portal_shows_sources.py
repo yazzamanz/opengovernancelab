@@ -18,7 +18,7 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
-    "/v1/decision-sheets": "no decision sheet is in the live build yet; the page for them comes with the workbenches (issue #464)",
+    "/v1/decision-sheets": "the first sheets are in the build; the page for them comes with the workbenches (issue #464)",
     "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
@@ -28,11 +28,14 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
+_SHEET = "a part of a decision sheet; the page for the sheets comes with the workbenches (issue #464)"
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
     ("kor_duty", "source_uri"): _ID, ("kor_link", "duty_id"): _ID, ("service_type_basis", "service_type_id"): _ID,
     ("service_type_description", "service_type_id"): _ID, ("service_type_description", "model_text_id"): _ID,
+    ("service_build_basis", "service_type_id"): _ID,
+    **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
+    ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
     ("regelide_service_basis", "service_id"): _ID, ("regelide_service", "legal_bases_in_build"): "a count of the sections the page lists",
     ("regelide_service_basis", "not_mapped"): "the page says of each address that it does not point to exactly one section; which of the four reasons is for the one who mends it",
     ("regelide_service", "life_events"): "the same life event for every service so far, and the page's heading names it",
@@ -63,8 +66,8 @@ NOT_NAMED = {
     ("section_kostra_indicator", "contents_code"): _ID, ("section_kostra_indicator_kommune", "indicator_id"): _ID,
     ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
     ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
-    **{("model_text", name): _NOT_LIVE for name in ("premise_findings", "claims")},
-    **{("decision_sheet", name): _NOT_LIVE for name in ("headline", "who_decides", "decide_by", "why_now", "as_today", "unknowns")},
+    ("model_text", "claims"): _ANOTHER, ("model_text", "premise_findings"): "for answers to questions; the build has none, only descriptions and decision sheets",
+    **{("decision_sheet", name): _SHEET for name in ("headline", "decide_by", "why_now", "as_today", "unknowns")},
     **{(f"accuracy_{name}", "counted_by"): _ANOTHER for name in ("section", "reference", "link")},
     ("accuracy_figure", "value_case"): _ANOTHER, ("accuracy_figure", "stage"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
