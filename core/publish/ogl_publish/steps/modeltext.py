@@ -8,9 +8,9 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
-the build basis's list of solutions (issue #191) and the list of services (issue #495). A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard
-check of its own has passed.
+count (issue #198), the decision sheets (issue #464) and the kommuner's briefs (issue #160), which have gates of their own,
+Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191) and the list of services (issue #495).
+A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard check of its own has passed.
 """
 
 from __future__ import annotations
@@ -23,14 +23,14 @@ from typing import Any
 
 from ogl_ontology.services import REASONING_ID
 
-from .. import decisionsheet
+from .. import decisionsheet, kommunebrief
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
+OTHER_KINDS = (decisionsheet.KIND, kommunebrief.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -58,6 +58,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
+                       "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
