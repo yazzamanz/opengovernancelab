@@ -51,7 +51,7 @@ function shortSource() {
 }
 // The note's lines: the heading, the page's own marks, what fits, what is said of the whole page, and the source.
 function shortLines() {
-  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
+  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || t.closest(".kommunehode") || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
   const { always, groups } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
   const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
   const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));

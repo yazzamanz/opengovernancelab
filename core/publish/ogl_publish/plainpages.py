@@ -314,6 +314,11 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
         if len(parts) > 1:
             intro.append(p(f"Teksten er lang og står på {len(parts)} sider. Innhold:"))
             intro.append(ul(pages.to(name, pages.section_page[s["id"]], _section_name(s)) for name, part in zip([first] * len(parts), parts) for s in part))
+        outside = whole.get("outside_texts") or []  # annexes and the like: named here, and their words are in a data file of their own (issue #515)
+        outside_file = [f"outside_text/{key.replace(':', '-')}.json"] if any(o["characters"] for o in outside) else []
+        if outside:
+            intro.append(p(f"Dokumentet har også {number(len(outside))} vedlegg eller andre tekster utenfor paragrafene. De står ikke på disse sidene. Overskriftene står nederst på siste side"
+                           + (", og teksten i datafilen som er lenket der." if outside_file else ".")))
         for n, (name, part) in enumerate(zip(names, parts), 1):
             body, chapter = [*head, *(intro if n == 1 else [p(pages.to(name, first, "Innhold og første side"))])], None
             for s in part:
@@ -344,9 +349,14 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                     counted[s["id"]] = {"under": len(under), "refers": refers, "forms": len(forms.get(s["id"], ()))}
             if n < len(parts):
                 body.append(p(pages.to(name, names[n], "Neste side")))
+            elif outside:
+                body.append("<h2>Vedlegg og annen tekst utenfor paragrafene</h2>")
+                body.append(ul([escape(" / ".join([*o["headings_above"], o["title"] or "Uten overskrift"]))
+                                + (" (teksten vises ikke, fordi den kan navngi privatpersoner)" if o["withheld"] else "") for o in outside[:NAMED]]
+                               + ([f"og {number(len(outside) - NAMED)} til i datafilen"] if len(outside) > NAMED else [])))
             pages.write(name, titles[key] + (f", side {n} av {len(parts)}" if len(parts) > 1 else ""), body,
                         ["section"] + (["document_duties" if kind == "law" else "document_duties_in_regulations"] if any(s["id"] in with_duty for s in part) else []),
-                        f"document/{quote(key, safe='')}", [f"doc/{key.replace(':', '-')}.json"])
+                        f"document/{quote(key, safe='')}", [f"doc/{key.replace(':', '-')}.json", *(outside_file if n == len(parts) else [])])
     return counted
 
 
@@ -629,7 +639,7 @@ def _index(pages: _Pages) -> None:
             "<code>#document/law:2005-06-17-64</code>, <code>#section/…</code> og <code>#lab/…</code>: loven med den datoen og det nummeret i " + pages.to(here, "lover.html", "lover") + " eller " + pages.to(here, "forskrifter.html", "forskrifter"),
             "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer")]),
         "<h2>Ikke med på disse sidene</h2>",
-        p("EU-rettsakter, tilsyn, historikken til hver paragraf, etatenes kommentarer til paragrafene, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
+        p("KI-oppsummeringen og nøkkeltallene for hver kommune, vedlegg og annen tekst utenfor paragrafene, EU-rettsakter, tilsyn, historikken til hver paragraf, etatenes kommentarer til paragrafene, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen for hver, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 

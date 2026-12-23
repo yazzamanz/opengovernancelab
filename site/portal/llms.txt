@@ -31,6 +31,7 @@ For whole tables, fetch the data files below; they are plain JSON, served with o
 - [data/documents.json](data/documents.json): every law and regulation, one array per document: id (for example `law:2005-06-17-64`), kind, number, title, short title, then counts.
 - [data/section_ids.txt](data/section_ids.txt): the id of every section.
 - `data/doc/{id}.json`, with the colon in the id written as a hyphen (for example `data/doc/law-2005-06-17-64.json`): one document with its sections, text, references in and out, EU acts and change notes, and, where the build has them, Helsedirektoratet's comments to its sections in the directorate's own words (`section_comments`; the directorate's reading, not the law).
+- `data/outside_text/{id}.json`, named the same way: the words of the document that stand outside its sections, such as annexes and EU acts. `outside_texts` in the document's own file lists them in order, each with its headings and its place among the sections. Only for documents that have some.
 - [data/changes.json](data/changes.json): documents by the day their last change applies from.
 - [data/changed_sections.json](data/changed_sections.json): sections of laws whose note names the law's last change, with the forms and drafts that rest on each.
 - [data/law_decisions.json](data/law_decisions.json): law decisions with the case in Stortinget, its documents, events and votes, for the sessions read.

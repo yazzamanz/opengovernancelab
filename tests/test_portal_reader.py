@@ -24,6 +24,13 @@ from ogl_publish.portal import page as portal_page
 from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 
 ROOT = Path(__file__).resolve().parents[1]
+# Text outside the sections (issue #515): before the first section of the law, after its first, a heading with nothing under it, and a list held back.
+OUTSIDE = [{"id": f"outside_text:{document}:{anchor}", "type": "outside_text", "law_id": document, "ordinal": n, "after_sections": after, "title": title, "headings_above": above,
+            "part": 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
+           for document, n, anchor, after, title, above, words, more in (
+               (LAW, 1, "dokument", 0, None, [], "Kunngjort i dag.", {}), (LAW, 2, "vedlegg-1", 1, "Vedlegg 1", [], "Satser:\nVare | Kroner",
+                {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/KAPITTEL_9", "lovdata_url_built_by": "connector"}),
+               (LAW, 3, "vedlegg-1-1", 1, "Del A", ["Vedlegg 1"], None, {}), (REG, 1, "vedlegg-1", 1, "Vedlegg 1", [], None, {"withheld": "private_persons"}))]
 NODE = shutil.which("node")
 # Where Node is missing on a person's machine the tests are skipped. In CI they must run: a missing Node there fails.
 pytestmark = pytest.mark.skipif(NODE is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
@@ -64,6 +71,7 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
                            "eli": "https://lovdata.no/eli/lov/1999/01/01/9", "lov_id": "1999-01-01-9"})
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
+    graph["nodes"] = [n for n in graph["nodes"] if n["type"] != "outside_text"] + OUTSIDE
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -73,6 +81,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}", {}),
     (f"/documents/{LAW}/sections", {"limit": 200}),
     (f"/documents/{LAW}/referred-by", {"limit": 200}),
+    (f"/documents/{LAW}/outside-texts", {"limit": 200}), *((f"/outside-texts/{t['id']}", {}) for t in OUTSIDE),
     (f"/documents/{LAW}/eu-acts", {"limit": 200}),
     (f"/documents/{REG}/eu-acts", {"limit": 200}),
     (f"/sections/{S1}", {}),
@@ -415,7 +424,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert "rest = [...NOW.filter(c => !mine.includes(c)), REPORT]" in page and "taskGroups(rest, FIRST_THING[role])" in page and "mine.map(taskItem)" in page
     assert "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser." in page
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
-    assert "tjenestene prosjektet har lest ut av lovene (utkast, ikke validert)" in page and "tjenestene loven krever" not in page   # QA on PR 168
+    assert "Lovkravene er et utkast, ikke validert." in page and "tjenestene loven krever" not in page   # QA on PR 168
     used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
     assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
@@ -527,3 +536,39 @@ def test_a_folder_without_the_outside_counts_still_gives_the_duty_candidates(bot
     for answer in (law, regulation):
         assert answer["ok"], answer
         assert answer["body"]["data"] and answer["body"]["page"]["outside_counts"] == []
+
+
+def test_the_texts_outside_the_sections_are_the_apis_and_their_words_are_fetched_only_when_asked_for(both):
+    folder, api = both
+    wanted = [(f"/documents/{LAW}/outside-texts", {"limit": 2}), (f"/documents/{LAW}/outside-texts", {"limit": 2, "after": "2"}), (f"/documents/{REG}/outside-texts", {}),
+              *((f"/outside-texts/{t['id']}", {}) for t in OUTSIDE)]
+    answers, _ = run_reader(folder, wanted)
+    for (route, params), answer in zip(wanted, answers):
+        theirs = from_api(api, route, params)
+        assert answer["ok"] and {k: answer["body"][k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")} == \
+               {k: theirs[k] for k in ("data", "caveats", "caveats_nb", "caveats_nb_short", "provenance", "statements")}, route
+        assert answer["body"].get("page") == theirs.get("page"), route
+    assert "text" not in answers[0]["body"]["data"][0] and [t["body"]["data"]["text"] for t in answers[3:]] == [t["text"] for t in OUTSIDE]
+    own = json.loads((folder / "data" / "doc" / "law-2001-01-01-1.json").read_text("utf-8"))
+    assert [t["id"] for t in own["outside_texts"]] == [t["id"] for t in OUTSIDE[:3]] and "Kroner" not in json.dumps(own)
+    assert api.answer("GET", "/v1/outside-texts/outside_text:law:2001-01-01-1:borte", "")[0] == 404
+    assert api.answer("GET", f"/v1/documents/{LAW}/outside-texts", "after=x")[0] == 400
+
+
+IN_ORDER = '((...x) => el("ul", {}, inOrder(...x)))'
+
+
+def test_the_laws_page_lists_the_texts_between_the_sections_where_the_source_has_them():
+    from test_rundskriv_comments_portal import find, render, text   # that module imports this one
+
+    def shown(sections, last):
+        return [(text(a), a["attrs"]["href"]) for a in find(render(IN_ORDER, {"__args": [sections, OUTSIDE[:3], last]}), "a")]
+
+    one, two = ({"id": f"section:x:{n}", "ordinal": n, "number": str(n), "title": "Navn", "referred_by": 0} for n in (1, 2))
+    names = [name for name, _ in shown([one, two], True)]
+    assert [n[:3] for n in names] == ["Tek", "§ 1", "Ved", "Del", "§ 2"]
+    assert [n[:3] for n, _ in shown([one], False)] == ["Tek", "§ 1"]                    # more sections follow: what stands after § 1 waits for them
+    assert [n[:3] for n, _ in shown([one], True)] == ["Tek", "§ 1", "Ved", "Del"]       # none follow: the rest stands at the end
+    assert [n for n, _ in shown([], True)] == ["Tekst uten overskrift", "Vedlegg 1", "Del A"]   # a document with no sections
+    assert shown([], True)[1][1] == "#section/outside_text%3Alaw%3A2001-01-01-1%3Avedlegg-1"
+    assert "Under: Vedlegg 1" in text(render(IN_ORDER, {"__args": [[], OUTSIDE[:3], True]}))

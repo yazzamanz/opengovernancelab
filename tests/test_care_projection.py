@@ -41,7 +41,7 @@ def built(tmp_path_factory) -> tuple[servicecosts.Build, Api]:
     tmp = tmp_path_factory.mktemp("care")
     build = make_build(tmp)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     (tmp / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS + PLANNING), "utf-8")
     (tmp / "kommune_costs.jsonl").write_text("".join(json.dumps(eldest(c)) + "\n" for c in KOMMUNE_COSTS), "utf-8")

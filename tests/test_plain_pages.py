@@ -89,6 +89,18 @@ def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):
     assert duties and "Kandidat til plikt for kommunen, funnet av et program [Ikke validert]" in text + "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").iterdir())
 
 
+def test_a_law_page_says_what_stands_outside_its_sections(folder):
+    """Annexes have files of their own (issue #515). A page that kept quiet about them would pass for the whole law."""
+    files = {f.stem for f in (folder / "data" / "outside_text").glob("*.json")}
+    assert files
+    for file in (folder / "data" / "doc").glob("*.json"):
+        outside = json.loads(file.read_text("utf-8")).get("outside_texts") or []
+        text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
+        assert ("Vedlegg og annen tekst utenfor paragrafene</h2>" in text) == bool(outside)
+        assert (f"data/outside_text/{file.stem}.json" in text) == any(o["characters"] for o in outside)
+        assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
+
+
 def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
