@@ -114,6 +114,11 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def read_on(path: str | Path) -> str | None:
+    """The day Stortinget was read, in UTC: the earliest among the records. The page shows it, so it is a part of the build."""
+    return min((record["provenance"]["retrieved_at"][:10] for record in _lines(path)), default=None)
+
+
 def _count(value: Any) -> int | None:
     """Stortinget writes -1 where it gives no count. That is no number of votes, so it is empty here."""
     return None if value == -1 else value

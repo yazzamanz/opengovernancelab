@@ -8,12 +8,15 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
+    data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
+    data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
+    data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
@@ -37,6 +40,7 @@ would hold more than ``MAX_FILES`` files.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -45,7 +49,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, outsidelinks, privacy
+from . import api, outsidelinks, privacy, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -118,11 +122,14 @@ def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[
     return db.execute(sql, args).fetchall()
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None) -> dict[str, Any]:
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
 
     ``site_url`` is the address the folder will be served at. With it the feeds of last changes are written
     (``feed/``); a feed needs whole addresses, so without it there is none.
+
+    ``section_history`` is the file ``sectionhistory.advance`` made: the earlier wordings of sections. It is no part of the
+    build, whose id rests on tonight's sources alone; it is carried from the site that is live.
     """
     db = open_readonly(database)
     manifest = manifest_of(db)
@@ -325,6 +332,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_kostra:
         writer.write("data/kostra_functions.json", api.kostra_functions_of(db))
 
+    # --- decision sheets a language model wrote, whole (only when the build was given drafts) --------------------------------
+    has_sheets = api._has_table(db, "decision_sheet")
+    if has_sheets:
+        writer.write("data/decision_sheets.json", {"sheets": api.decision_sheets_of(db), "left_out": api.decision_sheets_left_out(db)})
+
     # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
     has_links = api._has_table(db, "link_status")
     if has_links:
@@ -378,6 +390,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_changed:
         writer.write("data/changed_sections.json", {"totals": api.changed_totals(db), "rows": api.changed_sections_of(db)})
 
+    # --- what sections said before they changed (only when the export is given it) --------------------------------------------
+    if section_history is not None:
+        for name, value in sectionhistory.files(json.loads(section_history.read_text("utf-8"))).items():
+            writer.write(name, value)
+    history_sha256 = hashlib.sha256((out / sectionhistory.FILE).read_bytes()).hexdigest() if section_history is not None else None
+
     # --- the build, its sources, and what every view must say ------------------------------------------------
     # The words left out are named, so a reader knows before searching which words the files cannot find. A search
     # with one of them and other words is answered by the other words.
@@ -407,6 +425,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
@@ -438,6 +457,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
+                       **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
                        **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
@@ -459,6 +479,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
+        sectionhistory.FLAG: section_history is not None,
+        sectionhistory.CHECKSUM: history_sha256,
         "has_screening": has_screening,
         "has_duties": has_duties,
         "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,
@@ -471,6 +493,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_hearings": has_hearings,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_decision_sheets": has_sheets,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
         "has_accuracy": has_accuracy,
@@ -484,8 +507,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,

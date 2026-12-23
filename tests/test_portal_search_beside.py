@@ -74,6 +74,7 @@ def test_the_lists_add_to_what_the_letters_find_and_never_hide_it():
     assert {"Skolefritidsordning (SFO)", "Skoleskyss", "Grunnskoleopplæring", "Trygt og godt skolemiljø"} <= set(services("skole"))
     assert set(services("skule")) == set(services("skole")) and "Plass i barnehage" not in services("skole")
     assert len(services("eldreomsorg")) == 3
+    assert "Opplysning, råd og veiledning, med økonomisk rådgivning" in services("NAV") and len(services("NAV")) == 4
 
 
 @needs_node
