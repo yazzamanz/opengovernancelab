@@ -123,7 +123,7 @@ OUTSIDE_TEXT = Table(
                                    "with no text under it, and when it is withheld"),
         Column("characters", "integer", nullable=False, description="how long text is"),
         Column("tables", "integer", nullable=False, description="how many tables the text has"),
-        Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, or has a birth date, a passport number or a national id in it; else null"),
+        Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, or names an applicant not shown to be an organisation; else null"),
         Column("source_anchor"),
         Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set"),

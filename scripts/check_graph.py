@@ -20,7 +20,7 @@ the packs of that night, which no suite has run on. This runs the checks that mu
   compares each section with the file as it reads it, and names in the graph those where a word is left out;
 - every word of a document that stands outside its sections (annexes and other text) is in the text beside them, in the same
   order (issue #515). The parser compares each document with its file, headings and all, and any difference stops the build;
-- no such text lists private persons, as a sanctions list does, or has a birth date or a national id in it: those are held back (AGENTS.md, section 4, rule 3);
+- no such text lists private persons, as a sanctions list does, has a birth date or a national id in it, or names an applicant that may be a person: those are held back (AGENTS.md, section 4, rule 3);
 - at least nine in ten sections have text, and at least six in ten references land on a node.
 
 Exits 1 with what failed. It prints, and does not judge, what may change from night to night (how many documents,

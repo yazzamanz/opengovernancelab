@@ -125,6 +125,17 @@ def test_a_number_with_the_check_digits_of_a_national_id_is_held_back():
     assert not is_about_private_persons("Vedlegg", "Varenummer | 99999999999", 1)
 
 
+@pytest.mark.parametrize("words, held", [
+    ("5. Etter ein søknad som prof. dr. Fornavn Etternavn og prof. dr. Annet Navn sende inn i medhald av artikkel 14", True),   # as in (EU) 1170/2011 (QA on #535)
+    ("Etter en søknad fra Fornavn Etternavn inngitt i samsvar med artikkel 13", True), ("Etter ein søknad frå Fornavn M. Etternavn, send over i medhald av", True),
+    ("Etter en søknad fra Et Selskap AB og Fornavn Etternavn inngitt", True),
+    ("Etter en søknad fra Et Selskap GmbH inngitt", False), ("Etter ein søknad som Nordisk Sukker A/S sende inn", False),
+    ("Etter en søknad fra Danone, inngitt", False), ("søknaden fra Kommisjonen om dette", False), ("Søknad om støtte fra Norge", False),
+])
+def test_an_applicant_that_may_be_a_person_is_held_back(words, held):
+    assert is_about_private_persons("KOMMISJONSFORORDNING", words, 0) is held
+
+
 def _faults(item: tuple[str, str]) -> tuple[int, list[str]]:
     name, raw = item
     graph = parse_law_html(raw, source=name, validate=False)
