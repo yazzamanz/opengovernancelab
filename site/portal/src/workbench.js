@@ -4,7 +4,7 @@
 // one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
 // through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
 const workbench = (() => {
-  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", found: "Kontroll fra Lovgraf Norge", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
   const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", duty: "wb-maybe", found: "wb-sum", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
   const BY_AI = [LABEL.retold, LABEL.analysis, LABEL.proposal];
   const PROPOSED = " (forslag fra KI)";   // after a title AI has proposed, wherever it stands outside the KI block: in the text, among the choices, in the list of drafts

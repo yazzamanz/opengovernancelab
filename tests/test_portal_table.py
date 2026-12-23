@@ -85,7 +85,7 @@ LINKS = [
 
 @pytest.mark.skipif(NODE is None, reason="node is not installed")
 def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data(tmp_path: Path):
-    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js"))
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js", "storting.js"))
     stand_in = ("const document = { getElementById: () => ({ addEventListener() {}, append() {}, children: [], setAttribute() {} }), createElement: () => ({ setAttribute() {}, append() {}, addEventListener() {} }),"
                 " createTextNode: t => t, querySelector: () => null, documentElement: { dataset: {} } }; const window = {}; const location = { hash: '' }; const localStorage = { getItem: () => null };\n")
     (tmp_path / "run.js").write_text(stand_in + script + f"\n;\nconst rows = formRows({json.dumps(FORMS)}, {json.dumps(LINKS)});\n"
@@ -93,7 +93,7 @@ def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data
     done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-2000:]
     one, two = json.loads(done.stdout)
-    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst; se rundskriv", "documents": ["law:1985-06-21-78", "law:2016-05-27-14"]}
+    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst, lov 21.6.1985 nr. 78; se rundskriv (vi klarte ikke å lese henvisningen)", "documents": ["law:1985-06-21-78", "law:2016-05-27-14"]}
     assert two == {"id": "f2", "found": "", "missing": "", "documents": []}
 
 

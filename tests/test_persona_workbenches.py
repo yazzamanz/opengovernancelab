@@ -117,7 +117,8 @@ FAULTS = {
     "a choice AI proposed without its mark": ('el("span", {}, a.title + (a.option ? PROPOSED : ""))', 'el("span", {}, a.title)', "WB-K1", "W-02 a title and a time"),
     "a recommendation that hides that AI proposed it": ('"Vi anbefaler «" + chosen.title + "»" + (chosen.option ? PROPOSED : "")', '"Vi anbefaler «" + chosen.title + "»"', "WB-K3", "W-02 a proposal of AI's that the reader recommends"),
     "a form said to be without a basis": ('"Oppgitt hjemmel finnes ikke i dataene: " + r.missing', '"Skjemaet mangler hjemmel: " + r.missing', "WB-F1", "W-12 no form is said to be without a basis"),
-    "a basis not in the data called repealed": ('"Oppgitt hjemmel finnes ikke i dataene: Vi fant ikke "', '"Hjemmelen er opphevet: Vi fant ikke "', "WB-F2", "W-12 no basis is called repealed"),
+    "a basis not in the data called repealed": ('". Den finnes ikke i dataene, som har', '". Hjemmelen er opphevet. Den finnes ikke i dataene, som har', "WB-F2", "W-12 no basis is called repealed"),
+    "a basis told by its name and not by the act the register leads to": ('"Registeret viser til " + actOf(l) + " for " + titled(l)', '"Vi fant ikke " + titled(l)', "WB-F2", "the message has the basis as stated"),
     "a way to solve it chosen beforehand": ('r.checked = a.id === ui.s.choice', 'r.checked = true', "WB-F2", "W-04"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
@@ -194,45 +195,74 @@ def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict
     assert "Fristen for å be om å delta er" not in done.stdout   # it has passed
 
 
-def form_matter(links: list[dict], changed: list[dict] = []) -> dict:
-    """What the skjemaeier's workbench makes of one form, from rows made here."""
+def form_source() -> str:
+    cited = re.search(r"function actWords\(.+?\n}\n", (ROOT / "site/portal/src/storting.js").read_text("utf-8"), re.S).group(0)
+    shared = re.search(r"const workbench = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
+    return cited + shared + re.search(r"const formMessage = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_form.js").read_text("utf-8"), re.S).group(0)
+
+
+def form_matter(links: list[dict], changed: list[dict] = [], then: str = "m"):
+    """What the skjemaeier's workbench makes of one form, from rows made here. `then` is what is asked of the matter `m`."""
     helpers = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; }, number = String, sectionHead = n => "§ " + n, docName = (t, s) => s || t;"""
-    source = re.search(r"const formMessage = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_form.js").read_text("utf-8"), re.S).group(0)
+    source = form_source()
     form = {"id": "f1", "title": "Prøveskjema", "number": "P-1", "owner_name": "PRØVEETATEN", "source_uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/1"}
-    base = {"form_id": "f1", "form_title": "Prøveskjema", "owner_name": "PRØVEETATEN", "title_as_written": None, "reference_as_written": None, "section_number": None, "to_id": None, "to_kind": None, "to_document_title": None, "to_document_short_title": None, "target_status": "not_in_current_pack"}
+    base = {"form_id": "f1", "form_title": "Prøveskjema", "owner_name": "PRØVEETATEN", "title_as_written": None, "reference_as_written": None, "section_number": None, "to_id": None, "to_kind": None, "to_document_id": None, "to_document_title": None, "to_document_short_title": None, "target_status": "not_in_current_pack"}
     rows = [{**base, **link} for link in links]
-    done = subprocess.run([NODE, "-e", f"{helpers}\n{source}\nconsole.log(JSON.stringify(formMessage.matterOf({json.dumps(form)}, {json.dumps(rows)}, {json.dumps(changed)}, {{ register: '2026-12-16', laws: null, regulations: null }})))"], capture_output=True, text=True)
+    done = subprocess.run([NODE, "-e", f"{helpers}\n{source}\nconst m = formMessage.matterOf({json.dumps(form)}, {json.dumps(rows)}, {json.dumps(changed)}, {{ register: '2026-12-16', laws: null, regulations: null }});\nconsole.log(JSON.stringify({then}))"], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr[-800:]
     return json.loads(done.stdout)
 
 
+OLD = {"title_as_written": "Lov om noe gammelt", "to_document_id": "law:1994-06-03-15"}
 PLACED = {"to_id": "s1", "to_kind": "section", "section_number": "2", "to_document_title": "Prøveloven", "target_status": "current"}
 
 
 @needs_node
 def test_a_forms_basis_is_told_as_the_register_states_it_and_as_the_data_holds_it():
-    m = form_matter([{"title_as_written": "Lov om noe gammelt", "reference_as_written": "§ 3"}, {"title_as_written": "Lov om noe gammelt", "reference_as_written": "§ 4"}, {"title_as_written": "Uklar lov", "target_status": "unresolved"},
+    m = form_matter([{**OLD, "reference_as_written": "§ 3"}, {**OLD, "reference_as_written": "§ 4"}, {"title_as_written": "Uklar lov", "target_status": "unresolved"},
                      {"title_as_written": "Prøveloven", "reference_as_written": "§ 2", **PLACED}], [{"section_id": "s1", "in_force": "2027-01-01"}, {"section_id": "s9", "in_force": "2027-01-01"}])
-    assert m["short"]["text"] == "Skjemaet oppgir 3 ulike hjemler. 2 av dem finnes ikke i dataene: «Lov om noe gammelt», «Uklar lov»."
+    assert m["short"]["text"] == "Skjemaet oppgir 3 ulike hjemler. 1 av dem finnes ikke i dataene: lov 3.6.1994 nr. 15 («Lov om noe gammelt»). 1 av dem klarte vi ikke å lese: «Uklar lov»."
     assert [f["text"] for f in m["stated"]] == ["Registeret oppgir denne hjemmelen: «Lov om noe gammelt», «§ 3».", "Registeret oppgir denne hjemmelen: «Lov om noe gammelt», «§ 4».", "Registeret oppgir denne hjemmelen: «Uklar lov».", "Registeret oppgir denne hjemmelen: «Prøveloven», «§ 2»."]
-    assert [f["text"] for f in m["found"]] == ["Oppgitt hjemmel finnes ikke i dataene: Vi fant ikke «Lov om noe gammelt» blant gjeldende lover og sentrale forskrifter.", "Vi klarte ikke å lese hvilken lov eller forskrift «Uklar lov» er.",
+    assert [f["text"] for f in m["found"]] == ["Registeret viser til lov 3.6.1994 nr. 15 for «Lov om noe gammelt». Den finnes ikke i dataene, som har gjeldende lover og sentrale forskrifter.", "Vi klarte ikke å lese hvilken lov eller forskrift registeret viser til for «Uklar lov».",
                                                "Oppgitt hjemmel finnes i dataene: § 2 i Prøveloven."]
     assert [f["text"] for f in m["news"]] == ["Den siste endringen av loven, i kraft 1.1.2027, nevner § 2 i Prøveloven. Vi vet ikke om endringen betyr noe for skjemaet."]
     assert m["stated"][0]["refs"][0]["url"] == "https://data.brreg.no/oppgaveregisteret/oppslag/skjema/1" and m["stated"][0]["refs"][0]["date"] == "Slik registeret sto 16.12.2026"
 
 
 @needs_node
+def test_an_act_of_today_with_the_same_name_is_never_said_to_be_missing():
+    """The register leads to the act of 1994, while the act of 2025 has the same name and is in the data (QA on PR #555)."""
+    today = {**PLACED, "form_id": "f2", "form_title": "Nabo", "to_id": "law:2025-06-20-105", "to_kind": "law", "section_number": None, "title_as_written": "Lov om noe gammelt", "to_document_id": "law:2025-06-20-105", "to_document_title": "Lov om noe gammelt"}
+    m = form_matter([OLD, today])
+    said = [m["short"]["text"], *(f["text"] for f in m["found"])]
+    assert all("lov 3.6.1994 nr. 15" in t for t in said) and not any("fant ikke" in t for t in said) and m["shared"] == []
+    # Two names for one act are one basis, and one name for two acts is two.
+    assert len(form_matter([OLD, {**OLD, "title_as_written": "Gammelloven"}])["found"]) == 1
+    assert [f["text"][:42] for f in form_matter([OLD, {**OLD, "to_document_id": "forskrift:1995-02-09-114"}])["found"]] == ["Registeret viser til lov 3.6.1994 nr. 15 f", "Registeret viser til forskrift 9.2.1995 nr"]
+
+
+@needs_node
+def test_the_message_says_what_a_missing_basis_does_not_mean_and_that_no_expert_has_checked_it():
+    def said(links: list[dict]) -> list[str]:
+        return [b["text"] for b in form_matter(links, then="formMessage.textOf(m, formMessage.empty(), '2026-12-23')")]
+    meaning, checked = "betyr ikke at den er opphevet, eller at skjemaet er uten hjemmel.", "Hjemlene er sammenlignet med lovdataene av et program. Ingen fagperson har kontrollert resultatet."
+    assert any(meaning in t and "En gjeldende lov eller forskrift kan ha samme navn." in t for t in said([OLD])) and checked in said([OLD])
+    assert not any(meaning in t for t in said([PLACED])) and checked in said([PLACED])
+
+
+@needs_node
 def test_other_forms_with_the_same_basis_are_counted_and_those_of_another_owner_are_named():
-    old = {"title_as_written": "Lov om noe gammelt"}
-    others = [{"form_id": "f2", "form_title": "Søsken", **old}, {"form_id": "f3", "form_title": "Nabo", "owner_name": "NABOETATEN", "title_as_written": "lov om noe gammelt "}, {"form_id": "f4", "form_title": "Fremmed", "owner_name": "NABOETATEN", **PLACED}]
-    assert [f["text"] for f in form_matter([old, *others])["shared"]] == ["2 andre skjemaer oppgir «Lov om noe gammelt». 1 av dem har en annen eier: «Nabo» (NABOETATEN)."]
-    assert form_matter([old, others[1]])["shared"][0]["text"] == "1 annet skjema oppgir «Lov om noe gammelt». Det har en annen eier: «Nabo» (NABOETATEN)."
-    assert form_matter([old, others[0]])["shared"][0]["text"] == "1 annet skjema oppgir «Lov om noe gammelt». Det har samme eier."
+    old = OLD
+    others = [{"form_id": "f2", "form_title": "Søsken", **old}, {"form_id": "f3", "form_title": "Nabo", "owner_name": "NABOETATEN", **OLD, "title_as_written": "Gammelloven"}, {"form_id": "f4", "form_title": "Fremmed", "owner_name": "NABOETATEN", **PLACED}]
+    assert [f["text"] for f in form_matter([old, *others])["shared"]] == ["2 andre skjemaer oppgir lov 3.6.1994 nr. 15. 1 av dem har en annen eier: «Nabo» (NABOETATEN)."]
+    assert form_matter([old, others[1]])["shared"][0]["text"] == "1 annet skjema oppgir lov 3.6.1994 nr. 15. Det har en annen eier: «Nabo» (NABOETATEN)."
+    assert form_matter([old, others[0]])["shared"][0]["text"] == "1 annet skjema oppgir lov 3.6.1994 nr. 15. Det har samme eier."
     assert form_matter([old, others[0]])["shared"][0]["away"] == 0 and form_matter([old])["shared"] == []
 
 
 @needs_node
-@pytest.mark.parametrize(("links", "says"), [([PLACED], "Skjemaet oppgir 1 hjemmel. Den finnes i dataene."), ([{"title_as_written": "Gammel lov"}], "Skjemaet oppgir 1 hjemmel. Den finnes ikke i dataene: «Gammel lov»."),
+@pytest.mark.parametrize(("links", "says"), [([PLACED], "Skjemaet oppgir 1 hjemmel. Den finnes i dataene."), ([OLD], "Skjemaet oppgir 1 hjemmel. Den finnes ikke i dataene: lov 3.6.1994 nr. 15 («Lov om noe gammelt»)."),
+                                              ([{"title_as_written": "Uklar lov"}], "Skjemaet oppgir 1 hjemmel. Vi klarte ikke å lese hva registeret viser til: «Uklar lov»."),
                                               ([PLACED, {**PLACED, "to_id": "s2"}], "Skjemaet oppgir 2 ulike hjemler. Alle finnes i dataene.")])
 def test_the_short_of_it_is_right_for_one_basis_and_for_several(links: list[dict], says: str):
     assert form_matter(links)["short"]["text"] == says

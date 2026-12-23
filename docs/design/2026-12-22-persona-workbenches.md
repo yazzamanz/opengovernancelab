@@ -318,7 +318,8 @@ Build order: høringsinstans second and skjemaeier third (both built), then utre
 - **1. Saken** has the matter in one sentence (how many bases, how many not in the data, and which), then the register's own words of the form.
 - **2. Analysen** has each basis as stated, what the data holds of each, whether the last change of the law names the section, and other forms with the same basis. Those of another owner are named, since they are the ones to ask with.
 - **3. Alternativene** are the same five for every form, and the reader's own. AI has written nothing, and the page says so. What speaks for and against is the reader's. Under "Rette hjemmelen" the reader finds the law or regulation of today by its name and picks it; the page does not guess which one has taken the place of the old.
-- **An eighth label, `Kontroll fra Lovgraf Norge`,** is for what the program found when it held the register against the law data. It is neither the source's word nor AI's. It has the look of `Regnestykke fra Lovgraf Norge`, the project's other label.
+- **An eighth label, `Funnet av et program`,** is for what the program found when it held the register against the law data. It is neither the source's word nor AI's. It has the look of `Regnestykke fra Lovgraf Norge`, the project's other label. It was first called `Kontroll fra Lovgraf Norge`, which could be read as "verified" (QA on PR #555).
+- **A basis is looked up by the act the register leads to, never by its name.** The text cites that act ("Registeret viser til lov 3.6.1994 nr. 15"), since an act of today often has the same name as the one it took the place of. A reference that could not be read is told as that.
 - **4. Teksten** is an `ENDRINGSMELDING FOR ET SKJEMA (UTKAST)`. It ends with what only the form's owner can confirm.
 
 ## 6. Testing the design

@@ -66,7 +66,9 @@ function formRows(forms, links) {
   const stated = new Map();
   for (const l of links) {
     const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), documents: new Set() }).get(l.form_id);
-    const name = l.title_as_written || l.reference_as_written; if (name) (l.in_build ? row.found : row.missing).add(name);
+    // One not in the data stands with the act the register leads to: an act of today may have the same name.
+    const name = l.title_as_written || l.reference_as_written, act = l.in_build ? "" : l.to_document_id ? ", " + actWords(l.to_document_id.replace(/^law:/, "lov/").replace(":", "/")) : l.target_status === "unresolved" ? " (vi klarte ikke å lese henvisningen)" : "";
+    if (name) (l.in_build ? row.found : row.missing).add(name + act);
     if (l.to_document_id) row.documents.add(l.to_document_id);
   }
   return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), documents: new Set() };
