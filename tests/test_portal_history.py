@@ -188,6 +188,31 @@ def test_a_law_and_a_regulation_of_one_date_and_number_are_not_taken_for_each_ot
     assert found["count"] == 2 and {r.get("doc") or r["document"] for r in found["rows"]} == {law, regulation}
 
 
+@needs_node
+@pytest.mark.parametrize("lost_it, left", [("law:1947-04-26-1", "forskrift:1947-04-26-1"), ("forskrift:1947-04-26-1", "law:1947-04-26-1")])
+@pytest.mark.parametrize("apart", [False, True])
+def test_a_section_one_document_lost_while_the_other_of_that_number_left_is_told_once_and_blames_neither(lost_it, left, apart):
+    """The section stands nowhere now, and its id fits both documents (QA on PR 507, round 3)."""
+    section = "section:1947-04-26-1:paragraf-1"
+    pages = [{"hash": "#section/" + section, "label": "§ 1 Lov om 1 og 17 mai"}]
+    days = [day("2027-01-06", gone_documents=[left]), day("2027-01-05", gone={lost_it: [section]})] if apart else [day("2027-01-05", gone={lost_it: [section]}, gone_documents=[left])]
+    said = text(render(BLOCK, {"__args": [days, pages, {}]}))
+    assert "Én endring i det du sist har sett på:" in said and said.count("§ 1 Lov om 1 og 17 mai") == 1
+    assert "Vi vet ikke om det er paragrafen som er borte, eller hele loven eller forskriften." in said
+    assert "ikke lenger i Lovdatas samling" not in said and "Se i loven" not in said
+    looked_at_both = [{"hash": "#document/" + left, "label": "Den som gikk ut"}, *pages]
+    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", looked_at_both, [], {}]})))
+    assert found["count"] == 2 and [r["label"] for r in found["rows"] if r.get("left")] == ["Den som gikk ut"]
+
+
+@needs_node
+def test_a_section_is_told_once_when_both_documents_of_its_number_left():
+    section = "section:1947-04-26-1:paragraf-1"
+    days = [day("2027-01-05", gone_documents=["law:1947-04-26-1", "forskrift:1947-04-26-1"])]
+    said = text(render(BLOCK, {"__args": [days, [{"hash": "#section/" + section, "label": "§ 1 Lov om 1 og 17 mai"}], {}]}))
+    assert "Én endring i det du sist har sett på:" in said and said.count("§ 1 Lov om 1 og 17 mai") == 1
+
+
 @pytest.fixture(scope="module")
 def used(tmp_path_factory) -> dict:
     tmp = tmp_path_factory.mktemp("history")

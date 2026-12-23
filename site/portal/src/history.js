@@ -103,16 +103,22 @@ function changedSince(days, base, looked) {
     }
   }
   let count = 0;
+  // A section that stands nowhere now, that one document lost, while another with the same date and number left whole: nobody
+  // can tell from the id which of the two the reader looked at. It is told once, in words that are true of both.
+  const lost = [...sections.values()].filter(x => x.kind === "gone" && x.own && x.own.doc === null), told = new Set();
+  const lostElsewhere = (id, doc) => lost.some(x => x.id === id && x.doc !== doc);
   // A whole document that left, or that left and came back: told for the document, and for a section looked at in it.
   const whole = (docs, field, inIt) => { for (const [doc, when] of docs) {
-    const own = looked.documents.get(doc), inside = [...looked.sections].filter(([id, x]) => sameNumber(id, doc) && inIt(x, doc));
+    const own = looked.documents.get(doc), inside = [...looked.sections].filter(([id, x]) => sameNumber(id, doc) && !told.has(id) && inIt(x, doc, id));
     if (!own && !inside.length) continue;
+    for (const [id] of inside) told.add(id);
     count += 1; rows.push({ [field]: doc, day: when, label: own ? own.label : inside.map(([, x]) => x.label).join(", ") });
     for (const [key, x] of [...sections]) if (x.doc === doc) sections.delete(key);
   } };
-  whole(gone, "left", x => x.doc === null);
+  whole(gone, "left", (x, doc, id) => x.doc === null && !lostElsewhere(id, doc));
   whole(returned, "returned", (x, doc) => x.doc === doc);
-  for (const [key, x] of [...sections]) if (x.own) { count += 1; rows.push({ section: x.id, kind: x.kind, doc: x.doc, day: x.day, label: x.own.label, why: x.own.why }); sections.delete(key); }
+  for (const [key, x] of [...sections]) if (x.own) { count += 1; rows.push({ section: x.id, kind: x.kind, doc: x.doc, day: x.day, label: x.own.label, why: x.own.why,
+    unsure: x.own.doc === null && x.kind === "gone" && [...gone.keys()].some(doc => doc !== x.doc && sameNumber(x.id, doc)) }); sections.delete(key); }
   for (const [doc, own] of looked.documents) {
     const mine = [...sections.values()].filter(x => x.doc === doc); if (!mine.length) continue;
     const of = kind => mine.filter(x => x.kind === kind).length, others = rows.some(x => x.section && x.doc === doc);
@@ -129,6 +135,7 @@ function sinceRow(r) {
   if (r.returned) return [r.label, el("div", {}, "Var borte fra samlingen hos oss en tid og er tilbake. Vi vet ikke om teksten er endret.")];
   if (r.document) return [link("document/" + enc(r.document), r.label), el("div", {}, [howMany(r.changed, "Én paragraf er endret", "paragrafer er endret"), howMany(r.added, "Én paragraf er ny", "paragrafer er nye"),
     howMany(r.gone, "Ett paragrafnummer er borte, og paragrafen kan ha fått et nytt", "paragrafnumre er borte, og paragrafene kan ha fått nye")].filter(Boolean).join(". ") + "." + (r.others ? " I tillegg til paragrafene du ser i listen her." : ""))];
+  if (r.unsure) return [r.label, el("div", {}, "Står ikke lenger i samlingen hos oss under dette nummeret. Vi vet ikke om det er paragrafen som er borte, eller hele loven eller forskriften.")];
   if (r.kind === "gone") return [r.label, el("div", {}, "Står ikke lenger under dette nummeret. Den kan ha fått et nytt. ", link("document/" + enc(r.doc), "Se i loven"))];
   return [link("section/" + enc(r.section), r.label), el("div", {}, r.kind === "new" ? "Er ny eller tilbake under dette nummeret." : "Teksten er endret. ", r.kind === "new" ? null : link("section/" + enc(r.section), "Se hva som er nytt"))];
 }
