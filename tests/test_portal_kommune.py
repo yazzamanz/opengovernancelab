@@ -59,6 +59,14 @@ def test_the_choice_of_kommune_stands_first_and_the_groups_are_folded(used: dict
 
 
 @needs_chrome
+def test_the_tile_for_the_services_is_in_plain_words_and_still_says_it_is_a_draft(used: dict):
+    """The owner's rule: no project jargon. "Lest ut av lovene" says how the list was made, not what it is."""
+    (tile,) = [t for t in used["start"]["tiles"] if t.startswith("Tjenester")]
+    assert tile.startswith("Tjenester som lovene pålegger kommunen") and "utkast, ikke validert" in tile
+    assert "Tjenester lest ut av lovene" not in LAB.read_text("utf-8")
+
+
+@needs_chrome
 def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said(used: dict):
     assert used["unknown"] == "Fant ikke én kommune med det navnet. Velg et navn fra listen."
     assert used["oslo"]["hash"] == "#kommune/0301"
