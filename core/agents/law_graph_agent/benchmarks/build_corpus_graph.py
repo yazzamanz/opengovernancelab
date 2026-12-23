@@ -298,6 +298,9 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # fault (issue #100: three-part numbers were cut to two, and thousands of sections then shared one).
             "sections_sharing_a_number_within_a_document": _shared_numbers(nodes),
             "files_left_out": left_out,
+            # Sections where the parser's own comparison with the file found a word that is not in the text (issue #488).
+            # scripts/check_graph.py stops a build when there is one.
+            "sections_with_words_left_out": [section for _, g in parsed for section in g["meta"]["sections_with_words_left_out"]],
             "files_left_out_count": len(left_out),
             "same_document_id": same_id,
             "files_left_out_for_same_document_id": len(dropped),
