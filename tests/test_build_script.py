@@ -7,6 +7,7 @@ graph, with packs and Stortinget's law cases already in place so that nothing is
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -57,7 +58,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data. The drafts a model wrote are a file of this repository (issue #450), and it must be there."""
+    --retrieved-at is not a file of data. The drafts a model wrote are files of this repository; the next test holds them."""
     import argparse
     import re
 
@@ -73,13 +74,25 @@ def test_the_build_script_passes_every_input_the_build_takes():
     # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
     assert '"${publishers[@]}"' in call
     call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
-    drafts = re.search(r"--model-drafts (\S+)", call)
-    assert drafts and (SCRIPT.parents[1] / drafts.group(1)).is_file()
     call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     assert '${guides[@]+"${guides[@]}"}' in call
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
+
+
+def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tmp_path):
+    """The option takes one file, and given twice the last would win without a word: the other texts would be gone from the site."""
+    import json
+
+    script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
+    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"']
+    (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
+    subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
+    joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
+    files = sorted((root / "core").rglob("*model_drafts.jsonl"))
+    assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
+    assert {"description", "decision_sheet"} <= {d["kind"] for d in joined}
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
@@ -168,6 +181,10 @@ def _recorded(tmp_path, fails: str = "") -> tuple[subprocess.CompletedProcess, l
     place = tmp_path / "checkout" / "scripts"
     place.mkdir(parents=True)
     shutil.copy(SCRIPT, place)
+    for drafts in (SCRIPT.parents[1] / "core").rglob("*model_drafts.jsonl"):  # the script joins them; a checkout has them
+        copy = place.parent / drafts.relative_to(SCRIPT.parents[1])
+        copy.parent.mkdir(parents=True)
+        shutil.copy(drafts, copy)
     run = subprocess.run(["bash", str(place / SCRIPT.name)], env=env, capture_output=True, text=True, timeout=60)
     return run, calls.read_text("utf-8").splitlines()
 

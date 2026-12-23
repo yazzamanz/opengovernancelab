@@ -324,6 +324,12 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
 # read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
+
+# The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450)
+# and the decision sheets (issue #464). They are sources in the repository, and no model is called. Each text is let in by its
+# gate or left out; what is wrong in a decision sheet itself stops the build. A new file of drafts is added to this line.
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl > "$WORK/model_drafts.jsonl"
+
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
@@ -339,7 +345,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --regelide "$RIDIR/regelide_services.manifest.json" \
-  --model-drafts core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl \
+  --model-drafts "$WORK/model_drafts.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
