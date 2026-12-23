@@ -105,8 +105,8 @@ async function formsView(outside, narrowed) {
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
 const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
-const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
-  ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
+const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } } }, "Si hva som stemmer og hva som ikke stemmer"),
+  ". Det krever ingen konto, men en lenke til kilden du bygger på. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 // What kind of duty a sentence states, and where in the result chain it steers: a rule's draft (issue #271). The words are those of duty_kinds.json.
 const DUTY_KINDS = { task: "sørge for", right: "rettighet", norm: "norm", competence: "kompetanse", process: "prosess", documentation: "dokumentasjon", organisation: "organisering", plan: "plan", supervision: "tilsyn", appeal: "klage", unknown: "ukjent" };
