@@ -22,13 +22,13 @@ import json
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
+
+from public_services import http
 
 from . import __version__, duties
 
@@ -55,13 +55,12 @@ class NotFound(SourceError):
 
 
 def http_json(address: str, timeout: float = 60.0) -> dict:
-    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-kor/{__version__}", "Accept": "application/json, application/sparql-results+json;q=0.9"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8-sig"))
-    except urllib.error.HTTPError as error:
-        raise (NotFound if error.code in (404, 410) else SourceError)(f"{address}: HTTP {error.code}") from error
-    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as error:
+        status, body = http.read(address, f"opengovernancelab-kor/{__version__}", "application/json, application/sparql-results+json;q=0.9", timeout)
+        if status != 200:
+            raise (NotFound if status in (404, 410) else SourceError)(f"{address}: HTTP {status}")
+        return json.loads(body.decode("utf-8-sig"))
+    except (http.SourceError, ValueError) as error:
         raise SourceError(f"{address} could not be read: {type(error).__name__}: {error}") from error
 
 
