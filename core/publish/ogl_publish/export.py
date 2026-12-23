@@ -22,7 +22,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
-    data/outside_links.json    every outside address in the files, with where it stands: what the link check asks for
+    data/outside_links.json    every outside address in the files but Lovdata's, with where it stands: what the link check asks for
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
@@ -48,7 +48,7 @@ from typing import Any
 from . import api, outsidelinks, privacy
 from .store import manifest_of, open_readonly
 
-MAX_FILE_BYTES = 20 * 1024 * 1024
+MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
 MAX_FILES = 18_000
 SECTIONS_PER_FILE = 2_000
 SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
@@ -511,6 +511,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     db.close()
     links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
     writer.write(outsidelinks.FILE, links)
+    large = [f"{p.relative_to(out).as_posix()} is {p.stat().st_size} bytes" for p in sorted(out.rglob("*")) if p.is_file() and p.stat().st_size > MAX_FILE_BYTES]
+    if large:  # the site's own files and the feeds too, which the writer has not seen
+        raise ExportError(f"the limit is {MAX_FILE_BYTES} bytes for a file: " + "; ".join(large))
     found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
