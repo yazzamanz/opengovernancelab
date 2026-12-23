@@ -27,7 +27,7 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_QUOTE = "the quotes come on the page with the page part of issue #456"
+_QUOTE = "the quotes come on the page with the page part of issue #456; take the reason out when they have"
 _NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
@@ -93,7 +93,9 @@ def test_every_column_of_the_build_is_named_by_a_page_or_has_a_reason():
     tables = {value.name: value for module in modules for value in vars(module).values() if isinstance(value, Table)}
     unnamed = {(name, column.name) for name, table in tables.items() for column in table.columns
                if not re.search(rf"\b{re.escape(column.name)}\b", source)}
-    assert unnamed == set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED"
+    assert not unnamed - set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED"
+    # A reason for a column that a page names by now does no harm: two pull requests can then land in either order.
+    assert set(NOT_NAMED) <= {(name, column.name) for name, table in tables.items() for column in table.columns}, "a reason for a column that is gone"
 
 
 def test_the_pages_of_forms_and_duties_rank_no_body_by_burden():

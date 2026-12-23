@@ -154,17 +154,17 @@ async function formsView(outside, narrowed) {
     { head: "Skjema", value: r => r.title + " " + (r.number || ""), cell: r => [link("form/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null] },
     { head: "Etat", value: r => r.owner_name },
     { head: "Oppgitt hjemmel som er i dataene", value: r => r.found },
-    { head: "Oppgitt hjemmel som ikke finnes i dataene", value: r => r.missing },
+    { head: "Oppgitt hjemmel som vi ikke har", value: r => r.missing },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
     { head: "Timer i året", number: true, value: r => r.hours_per_year, cell: r => r.hours_per_year === null || r.hours_per_year === undefined ? "–" : r.hours_per_year > 0 && r.hours_per_year < 1 ? "under 1" : number(Math.round(r.hours_per_year)) },
   ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
     of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!asks.value || r.asks_for.includes(asks.value)) && (!only.checked || r.missing !== ""),
-    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som ikke finnes i dataene")],
+    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som vi ikke har")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); asks.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
   visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
   show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel som ikke er i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
-    el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som ikke finnes i dataene, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
+    el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
     formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting."),
@@ -362,8 +362,8 @@ const asksWords = r => r.asks_for.map(a => ASKS_FOR[a] || a).join(", ");
 const recipientWords = r => [...new Set(r.statements.map(s => s.recipient_as_written).filter(Boolean))].join(", ") || r.recipients.map(a => RECIPIENT[a] || a).join(", ");
 const reportingSentences = r => el("ul", { class: "plain" }, [...new Set(r.statements.map(s => s.sentence))].map(s => el("li", {}, "«" + s + "»")));
 function reportingOnSection(body) {
-  return el("section", { class: "group", id: "liste-rapportering", "aria-label": "Kandidat: krav om rapportering" }, el("h3", {}, "Kandidat: kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
-    body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker etter ordene: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
+  return el("section", { class: "group", id: "liste-rapportering", "aria-label": "Kan kreve rapportering" }, el("h3", {}, "Kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
+    body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker, slik teksten sier det: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
 }
 async function reportingView() {
   const [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(notThere), everyRow("/reporting-duties").catch(notThere)]);
@@ -384,14 +384,14 @@ async function reportingView() {
     return el("section", { class: "group", id: "kor" }, el("h2", { class: "small" }, "Pliktene staten har registrert"),
       el("ul", { class: "stats", "aria-label": "Tall for rapporteringspliktene" }, figureTile("Rapporteringsplikter", number(rows.length), "fra " + number(new Set(rows.map(r => r.owner_name)).size) + " statlige organer"),
         figureTile("Gjelder kommuner", number(rows.filter(r => r.organisation_forms.KOMM).length), number(rows.filter(r => r.organisation_forms.FYLK).length) + " gjelder fylkeskommuner"),
-        figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller er ikke i dataene")),
+        figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller noe vi ikke har")),
       table, caveats(kor));
   };
   const found = () => {
     const rows = drafts.data, [asks, asksLabel] = choice("rapp-hva", "Ber om", Object.keys(ASKS_FOR), ASKS_FOR), [to, toLabel] = choice("rapp-til", "Mottaker", Object.keys(RECIPIENT), RECIPIENT);
     const table = dataTable("Paragrafer der et program har funnet ord om å rapportere, dokumentere eller føre register. Velg en overskrift for å sortere.", [
       { head: "Paragraf", value: r => docName(r.document_title, r.document_short_title) + " " + sectionHead(r.section_number), cell: r => [link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)), el("div", { class: "soft" }, docName(r.document_title, r.document_short_title))] },
-      { head: "Ber om", value: asksWords }, { head: "Mottaker etter ordene", value: recipientWords }, { head: "Setningen", value: r => r.statements.map(s => s.sentence).join(" "), cell: reportingSentences }],
+      { head: "Ber om", value: asksWords }, { head: "Mottaker, slik teksten sier det", value: recipientWords }, { head: "Setningen", value: r => r.statements.map(s => s.sentence).join(" "), cell: reportingSentences }],
       rows, { id: "rapp", label: "Avgrens på lov eller ord", hint: "f.eks. statsforvalteren", extra: [asksLabel, toLabel], keep: r => (!asks.value || r.asks_for.includes(asks.value)) && (!to.value || r.recipients.includes(to.value)) });
     for (const s of [asks, to]) s.addEventListener("change", table.redraw);
     return el("section", { class: "group", id: "rapp" }, el("h2", { class: "small" }, "Paragrafer som kan kreve rapportering ", notReviewed()),
