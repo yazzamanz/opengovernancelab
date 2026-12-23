@@ -170,7 +170,7 @@ done
 step "law graph"
 stored law-graph --out "$WORK/corpus_graph.json" -- core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
-  --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
+  --out "$WORK/corpus_graph.json" > "$WORK/graph.log"  # in as many processes as there are cores; not said here, as the store compares the command
 tail -n 12 "$WORK/graph.log"
 
 # The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are

@@ -7,8 +7,9 @@
 **What a step rests on is recorded, not listed by hand.** While the step runs, every file it opens for reading and every
 folder it lists is written down (Python's audit events, also in the processes it forks). That covers its inputs, its own
 source files and the data files beside them. Each is written down with a checksum of what it held when it was read, and must
-hold the same when the step has ended. A file the step makes from nothing is no ground; one it adds to and then reads, or adds to
-as its output, keeps the step out of the store. The step's output is kept with those checksums. Next time it is
+hold the same when the step has ended. A file or folder the step makes from nothing is no ground; one it adds to and then reads, or adds to
+as its output, keeps the step out of the store. So does anything that is there and cannot be read: that is not the same as
+nothing being there. The step's output is kept with those checksums. Next time it is
 taken from the store only when all of them have the same checksum, the command is the same, and Python and every installed
 package have the same version. Anything else runs the step.
 
@@ -41,6 +42,7 @@ import platform
 import re
 import runpy
 import shutil
+import stat
 import sys
 import tempfile
 import threading
@@ -84,11 +86,21 @@ def listing_of(folder: Path) -> str:
 
 
 def state_of(kind: str, path: str) -> str | None:
-    """What the store compares for one file or folder; None when it is not there."""
+    """What the store compares for one file or folder; None when nothing is there, and only then. Raises NotKept when something is
+    there and what it holds cannot be told: that is never the same as nothing."""
     try:
-        return listing_of(Path(path)) if kind == "folder" else sha256_of(Path(path))
-    except OSError:
+        mode = os.stat(path).st_mode
+        if kind == "folder":
+            return listing_of(Path(path)) if stat.S_ISDIR(mode) else "not a folder"
+        if stat.S_ISREG(mode):
+            return sha256_of(Path(path))
+    except (FileNotFoundError, NotADirectoryError):
         return None
+    except OSError as error:
+        raise NotKept(f"{path} is there and could not be read ({type(error).__name__})") from error
+    if stat.S_ISDIR(mode):
+        return "a folder"
+    raise NotKept(f"{path} is no ordinary file")
 
 
 class Places:
@@ -132,24 +144,37 @@ class Recorder:
 
     def _note(self, event: str, args: tuple[Any, ...]) -> None:
         if event == "open":
-            path, _mode, flags = args
-            if isinstance(path, int) or path is None:
+            name, _mode, flags = args
+            if isinstance(name, int) or name is None:
                 return
             flags = flags if isinstance(flags, int) else 0
-            path = os.path.abspath(os.fsdecode(path))
-            if flags & (os.O_WRONLY | os.O_RDWR) and (flags & os.O_TRUNC or not os.path.exists(path)):
+            path = self._place(name, getattr(self.here, "beside", None))
+            if path is None:
+                return
+            if flags & (os.O_WRONLY | os.O_RDWR) and flags & os.O_TRUNC:
                 self._write("written", path)  # begun from nothing: what it held before can never be read
+            elif flags & (os.O_WRONLY | os.O_RDWR) and not os.path.lexists(path):
+                self._write("begun", path, "read too" if flags & os.O_RDWR else None)  # from nothing, because nothing was there
             elif flags & os.O_WRONLY:
                 self._write("added to", path, os.path.realpath(path))  # cannot be read through this opening, but still holds the old
             else:
-                self._ground("read", path)
+                self._ground("folder" if os.path.isdir(path) else "read", path)
         elif event in ("os.listdir", "os.scandir"):
-            if not isinstance(args[0], int):
-                self._ground("folder", os.path.abspath(os.fsdecode(args[0] if args[0] is not None else ".")))
+            path = self._place("", args[0]) if isinstance(args[0], int) else self._place(args[0] if args[0] is not None else ".", None)
+            if path is not None:
+                self._ground("folder", path)
+        elif event == "os.mkdir":
+            path = self._place(args[0], args[2])
+            if path is not None and not os.path.lexists(path):
+                self._write("made", path)
         elif event in ("os.rename", "os.link", "os.symlink"):  # what stands at the new place is what stood at the old one
-            old, new = (os.path.abspath(os.fsdecode(a)) for a in args[:2])
+            new = self._place(args[1], args[-1])
             if event == "os.symlink":
-                old = os.path.abspath(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
+                old = None if new is None else os.path.abspath(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
+            else:
+                old = self._place(args[0], args[2])
+            if old is None or new is None:
+                return
             if os.path.isdir(old):
                 self._write("unknown", f"a moved or linked folder, {os.path.basename(old)}")  # its files are not looked through
             else:
@@ -160,6 +185,20 @@ class Recorder:
         elif event in NOT_FOLLOWED:
             self._write("unknown", event)
 
+    def _place(self, name: Any, folder: int | None) -> str | None:
+        """The full path of a name, also of one that is given beside an open folder (``dir_fd``) or as the open folder itself."""
+        name = os.fsdecode(name)
+        if folder is None or folder < 0 or os.path.isabs(name):
+            return os.path.abspath(name)
+        try:
+            base = os.readlink(f"/proc/self/fd/{folder}")
+            if os.path.isdir(base) and os.path.samestat(os.stat(base), os.fstat(folder)):
+                return os.path.abspath(os.path.join(base, name))
+        except OSError:
+            pass
+        self._write("unknown", "an open folder whose place cannot be told")
+        return None
+
     def _ground(self, kind: str, path: str) -> None:
         if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
             with contextlib.suppress(ValueError):
@@ -167,7 +206,10 @@ class Recorder:
                 path = source if os.path.exists(source) else path
         if (kind, path) not in self.seen and not self.places.skip(path):
             self.seen.add((kind, path))
-            self._write(kind, path, state_of(kind, path))
+            try:
+                self._write(kind, path, state_of(kind, path))
+            except NotKept as reason:
+                self._write("unknown", str(reason))
 
     def _write(self, kind: str, what: str, state: str | None = None) -> None:
         os.write(self.file, (json.dumps([kind, what, state]) + "\n").encode("utf-8"))
@@ -189,12 +231,41 @@ def watch_new_programs(recorder: Recorder) -> None:
     _posixsubprocess.fork_exec = fork_exec
 
 
+def watch_opens_beside_a_folder(recorder: Recorder) -> None:
+    """Python's event for an opened file does not say that its name was given beside an open folder (``dir_fd``)."""
+    import posix
+
+    start = os.open
+
+    def open_(path: Any, flags: int, mode: int = 0o777, *, dir_fd: int | None = None) -> int:
+        before = getattr(recorder.here, "beside", None)
+        recorder.here.beside = dir_fd
+        try:
+            return start(path, flags, mode, dir_fd=dir_fd)
+        finally:
+            recorder.here.beside = before
+
+    os.supports_dir_fd.add(open_)
+    os.open = posix.open = open_  # type: ignore[assignment]
+
+
 def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | None]]:
     """[kind, path, state] of everything the step read or listed. The state is None for a place that was not there: it must still
     not be there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
     wrote: set[str] = set()
+    begun: set[str] = set()  # files and folders the step made where nothing was
+    folders: set[str] = set()  # the folders among them
     added_to: set[str] = set()
     rests_on: dict[tuple[str, str], str | None] = {}
+    was_not_there: set[str] = set()  # and that is a ground: with something there, the step would have read or kept it
+    real_outs = [os.path.realpath(out) for out in outs]
+
+    def in_out(path: str) -> bool:
+        return any(path == out or path.startswith(out + os.sep) for out in real_outs)
+
+    def own_folder(path: str) -> str | None:
+        return next((f for f in (path, *map(str, Path(path).parents)) if f in folders), None) if folders else None
+
     for line in log.read_text("utf-8").splitlines():
         kind, path, state = json.loads(line)
         if kind == "unknown":
@@ -204,23 +275,35 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 raise NotKept(f"the step used the database {os.path.basename(path)}")
         elif kind == "written":
             wrote.add(path)
+            begun.discard(path)
+        elif kind == "begun":
+            wrote.add(path)
+            begun.add(path)
+            if state or in_out(os.path.realpath(path)):
+                was_not_there.add(path)
+        elif kind == "made":
+            folders.add(path)
         elif kind == "added to":
             if path not in wrote:
                 added_to.add(state)
         elif kind == "put":
             (wrote.add if state in wrote else wrote.discard)(path)
+        elif kind == "read" and path in wrote:  # a file the step made itself, from nothing, is no ground
+            if path in begun:
+                was_not_there.add(path)
+        elif own := own_folder(path):  # nor is what stands in a folder it made itself
+            was_not_there.add(own)
         elif (kind, path) in rests_on:
             if rests_on[kind, path] != state:  # two processes saw it differently
                 raise NotKept(f"{path} changed while the step ran")
-        elif kind == "folder" or path not in wrote:  # a file the step made itself, from nothing, is no ground
+        else:
             rests_on[kind, path] = state
-    for out in map(os.path.realpath, outs):
-        if any(path == out or path.startswith(out + os.sep) for path in added_to):
-            raise NotKept(f"the step added to what {out} held before")
+    if any(map(in_out, added_to)):
+        raise NotKept("the step added to what its output held before")
     for (kind, path), state in rests_on.items():
         if state_of(kind, path) != state or kind == "read" and os.path.realpath(path) in added_to:
             raise NotKept(f"{path} changed while the step ran")
-    return [[kind, path, state] for (kind, path), state in rests_on.items()]
+    return [[kind, path, state] for (kind, path), state in rests_on.items()] + [["read", path, None] for path in sorted(was_not_there)]
 
 
 def files_under(path: Path) -> list[Path]:
@@ -359,8 +442,9 @@ def main(argv: list[str] | None = None) -> int:
         multiprocessing.set_start_method("fork", force=True)  # a forked process is recorded too; one started anew is not
         try:
             watch_new_programs(recorder)
+            watch_opens_beside_a_folder(recorder)
         except (ImportError, AttributeError):
-            recorder("a new program", ())  # it could start one unseen, so nothing it makes is kept
+            recorder("a new program", ())  # it could do either unseen, so nothing it makes is kept
         sys.addaudithook(recorder)
         out = _Tee(sys.stdout)
         with contextlib.redirect_stdout(out):

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +15,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "scripts" / "step_store.py"
 SCRIPT = ROOT / "scripts" / "netlify_build.sh"
+sys.path.insert(0, str(STORE.parent))
+
+import step_store  # noqa: E402
 
 # A step with its rules in a module of its own, a data file beside it, and an input. It counts its runs in a file.
 STEP = """
@@ -288,6 +292,72 @@ def test_a_step_that_adds_to_its_own_old_output_is_not_kept(step):
     assert (step / "x").read_text() == "old11"
 
 
+SEEN_THROUGH_AN_OPEN_FOLDER = {
+    "listed": "fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY); say(sorted(os.listdir(fd)))",
+    "scanned": "fd = os.open(d, os.O_RDONLY); say(sorted(e.name for e in os.scandir(fd)))",
+    "walked": "say([sorted(files) for _, _, files, _ in os.fwalk(d)])",
+    "a file opened beside it": "fd = os.open(d, os.O_RDONLY); say(os.read(os.open('in.txt', os.O_RDONLY, dir_fd=fd), 9))",
+    "a file opened through posix": "import posix; fd = posix.open(d, os.O_RDONLY); say(os.read(posix.open('in.txt', os.O_RDONLY, dir_fd=fd), 9))",
+    "a file moved beside it": "fd = os.open(d, os.O_RDONLY); os.rename('in.txt', 'at', src_dir_fd=fd, dst_dir_fd=fd); say((d / 'at').read_text()); os.rename(d / 'at', d / 'in.txt')",
+}
+
+
+@pytest.mark.parametrize("how", SEEN_THROUGH_AN_OPEN_FOLDER)
+def test_what_is_seen_through_an_open_folder_is_a_ground(step, how):
+    looker = step / "code" / "looker.py"
+    looker.write_text("import sys, os, pathlib\nout, d = map(pathlib.Path, sys.argv[1:3])\nsay = lambda v: out.write_text(repr(v))\n"
+                      + SEEN_THROUGH_AN_OPEN_FOLDER[how] + "\n", "utf-8")
+    (step / "d").mkdir()
+    (step / "d" / "in.txt").write_text("one", "utf-8")
+    command = (str(looker), str(step / "x"), str(step / "d"))
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0, first.stderr
+    if "moved" not in how:
+        assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "d" / "in.txt").write_text("two", "utf-8")
+    (step / "d" / "more.txt").write_text("", "utf-8")
+    run(step, out="x", command=command)
+    told = (step / "x").read_text()
+    run(step, store=None, out="x", command=command)
+    assert told == (step / "x").read_text() and ("two" in told or "more.txt" in told)
+
+
+def test_what_is_there_and_cannot_be_read_is_not_the_same_as_nothing(tmp_path):
+    os.mkfifo(tmp_path / "pipe")
+    (tmp_path / "loop").symlink_to(tmp_path / "loop")
+    for name in ("pipe", "loop"):
+        with pytest.raises(step_store.NotKept):
+            step_store.state_of("read", str(tmp_path / name))
+    states = [step_store.state_of("read", str(tmp_path)), step_store.state_of("folder", str(tmp_path)), step_store.state_of("folder", str(STORE))]
+    assert None not in states and step_store.state_of("read", str(tmp_path / "none")) is None is step_store.state_of("folder", str(tmp_path / "none"))
+
+
+@pytest.mark.parametrize("code", ["f = open(state, 'a+'); f.write('1'); f.seek(0); say(len(f.read()))",
+                                  "open(state, 'a').write('1'); say(len(state.read_text()))",
+                                  "own = here / 'own'; own.mkdir(exist_ok=True); (own / str(len(os.listdir(own)))).write_text(''); say(len(os.listdir(own)))"])
+def test_that_nothing_was_there_before_is_a_ground_when_the_step_would_have_seen_it(step, code):
+    counter = step / "code" / "counter.py"
+    counter.write_text("import sys, os, pathlib\nout, state = map(pathlib.Path, sys.argv[1:3])\nhere = state.parent\n"
+                       "say = lambda n: out.write_text(str(n))\n" + code + "\n", "utf-8")
+    command = (str(counter), str(step / "x"), str(step / "state"))
+    for expected in "123":
+        run(step, out="x", command=command)
+        assert (step / "x").read_text() == expected
+
+
+def test_an_output_folder_the_step_makes_and_lists_is_taken_when_it_is_not_there(step):
+    lister = step / "code" / "lister.py"
+    lister.write_text("import sys, os, pathlib\nout = pathlib.Path(sys.argv[1])\nout.mkdir(exist_ok=True)\n(out / 'a').write_text('a')\n"
+                      "(out / 'names').write_text(' '.join(sorted(os.listdir(out))))\n", "utf-8")
+    command = (str(lister), str(step / "x"))
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    shutil.rmtree(step / "x")
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "x" / "z").write_text("", "utf-8")
+    run(step, out="x", command=command)
+    assert (step / "x" / "names").read_text() == "a names z"
+
+
 def test_a_file_written_beside_and_moved_in_place_is_no_ground(step):
     mover = step / "code" / "mover.py"
     mover.write_text("import sys, os, pathlib\nout = pathlib.Path(sys.argv[1])\nnew = out.with_name('new')\nnew.write_text('made')\nos.replace(new, out)\nout.read_text()\n", "utf-8")
@@ -295,6 +365,11 @@ def test_a_file_written_beside_and_moved_in_place_is_no_ground(step):
     assert "not kept" not in run(step, out="x", command=command).stderr
     (step / "x").unlink()
     assert "taken from the store" in run(step, out="x", command=command).stderr
+
+
+def test_the_number_of_cores_is_no_part_of_the_law_graphs_command():
+    command = SCRIPT.read_text("utf-8").split("stored law-graph", 1)[1].split("tail -n", 1)[0]
+    assert "nproc" not in command and "--workers" not in command  # another machine would then read every file again
 
 
 def test_each_step_says_in_the_tally_whether_it_was_reused(step):

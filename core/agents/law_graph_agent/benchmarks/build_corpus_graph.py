@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import tarfile
@@ -314,9 +315,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--laws", type=Path, default=DEFAULT_LAWS)
     parser.add_argument("--forskrifter", type=Path, default=DEFAULT_FORSKRIFT)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--workers", type=int, default=1, help="processes that read the files; the graph is the same whatever the number")
+    parser.add_argument("--workers", type=int, default=0, help="processes that read the files, 0 for as many as there are cores; the graph is the same whatever the number")
     args = parser.parse_args(argv)
-    graph = build_corpus_graph(args.laws, args.forskrifter, workers=max(1, args.workers))
+    graph = build_corpus_graph(args.laws, args.forskrifter, workers=args.workers if args.workers > 0 else len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
     print(
