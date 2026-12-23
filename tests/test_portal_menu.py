@@ -69,7 +69,7 @@ frame.addEventListener("load", async () => {
 });
 </script>
 """
-WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "forms-outside", "lab", "om-dataene", "bidra", "utforsk"]
+WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-dataene", "bidra", "utforsk"]
 
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
@@ -82,6 +82,6 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     assert found, done.stderr[-2000:]
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     assert out["front"] == [] and out["back"] == []
-    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Skjemaer=page"],
+    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Stortinget=page"], ["Skjemaer=page"],
                                       ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown

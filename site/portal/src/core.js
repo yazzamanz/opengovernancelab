@@ -145,7 +145,9 @@ function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; 
 // shows the first sentence of each of the first two caveats when those are short. Many caveats open with a sentence of
 // sixty words, and cutting one in the middle could change what it says; then the box says in two short sentences that
 // there are caveats and what they are about. Every caveat stands whole in the fold right under, and a note copied from
-// the page has them all. Short forms written with each caveat are a task for the data (see the pull request).
+// the page has them all. Where the data has a short form written for each caveat (caveats_nb_short, issue #415: the same
+// order and length as caveats_nb), the box shows those of the first two instead, and nothing is cut or guessed here.
+// A short form that is missing for one of the two sends the box back to the first rule.
 const CAVEATS_SHOWN = 2, CAVEAT_SHORT = 160;
 function firstSentence(words) {
   // A full stop, question mark or exclamation mark that a new sentence follows: a space and a capital letter or an opening quote.
@@ -157,7 +159,10 @@ function caveats(body) {
   const norwegian = body.caveats_nb && body.caveats_nb.length, lines = norwegian ? body.caveats_nb : body.caveats;
   if (!lines || !lines.length) return null;
   const lang = norwegian ? {} : { lang: "en" };
-  const firsts = lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = firsts.every(words => words.length <= CAVEAT_SHORT);
+  const written = norwegian && Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === lines.length
+    ? body.caveats_nb_short.slice(0, CAVEATS_SHOWN).map(words => typeof words === "string" ? words.trim() : "") : [];
+  const given = written.length > 0 && written.every(words => words);
+  const firsts = given ? written : lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = given || firsts.every(words => words.length <= CAVEAT_SHORT);
   const all = short && firsts.length === lines.length && firsts.every((words, i) => words === lines[i]);   // nothing was cut: no fold
   const point = short ? el("p", lang, firsts.join(" "))
     : el("p", {}, lines.length === 1 ? "Det er et forbehold om hvordan dette er laget og hva som ikke er med. Les det før du bruker opplysningene."
@@ -186,11 +191,13 @@ const SOURCE_PAGES = [
   ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
   ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
   ["stortinget", "Stortinget", "https://data.stortinget.no/"],
+  ["regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"],
   ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+  ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
@@ -214,7 +221,7 @@ const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.
 const REUSE_GROUNDS = {
   "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
-  "åndsverkloven § 14": "lover, forskrifter og vedtak er uten opphavsrett (åndsverkloven § 14)",
+  "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {

@@ -247,7 +247,7 @@ const exploreView = (() => {
   function blocks(n) {
     const B = [];
     if (n.t === "service") {
-      B.push({ h: "Om tjenesten", body: [el("p", {}, n.recipients || ""), el("p", { class: "kind" }, "Nivå: " + n.level + (n.kostra && n.kostra.length ? " · KOSTRA-funksjon " + n.kostra.join(", ") : ""))],
+      B.push({ h: "Om tjenesten", body: [el("p", {}, n.recipients || ""), el("p", { class: "kind" }, "Nivå: " + n.level + (n.kostra && n.kostra.length ? " · KOSTRA-funksjon " + n.kostra.join(", ") : "")), n.generated_by ? el("p", { class: "xnote" }, "Skrevet av KI (" + aiWrote([n]) + "). Ikke validert.") : null],
         full: () => [el("p", { class: "txt" }, n.recipients || ""), el("p", {}, "Nivå: " + n.level), el("p", {}, "KOSTRA-funksjoner: " + ((n.kostra || []).join(", ") || "ingen oppgitt"))] });
       const bs = link(n, "GRUNNLAG", "out");
       B.push({ h: `Bygger på ${bs.length} paragrafer`, body: list(bs, x => [" ", kind((ROLE[x.e.role] || x.e.role || "") + " · " + ((N[x.n.doc] || {}).name || ""))]),
@@ -561,8 +561,7 @@ const exploreView = (() => {
     }
     // A change in the strip that has focus is brought wholly into the strip: the browser leaves one that shows a sliver at the edge.
     root.querySelector(".tick").addEventListener("focusin", e => e.target.scrollIntoView({ block: "nearest", inline: "nearest" }));
-    $("hear").addEventListener("click", () => modal("Høringer", [el("p", {}, "Høringer er ikke med i bygget ennå. Prosjektet har lesere for regjeringen.no (departementenes høringer) og for Stortingets datatjeneste (komitéhøringer), men bygget som denne siden leser, har dem ikke."),
-      el("p", {}, "Når høringene er med i bygget, kommer de i båndet med sin egen dato fra kilden: høringsfristen eller datoen for komitéhøringen.")]));
+    $("hear").addEventListener("click", () => { location.hash = "horinger"; });
     root.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("open")) { e.stopPropagation(); closeModal(); } });
     $("zin").addEventListener("click", () => zoom(1.3));
     $("zout").addEventListener("click", () => zoom(1 / 1.3));

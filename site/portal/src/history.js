@@ -81,7 +81,7 @@ function lookedAt(pages, types) {
     if ((name === "section" || name === "lab") && !sections.has(id)) sections.set(id, { label: p.label.replace(/^Lab: /, ""), why: null });
     if ((name === "document" || name === "duties-doc") && !documents.has(id)) documents.set(id, { label: p.label });
     if (name === "service-type") for (const t of types.filter(x => x.id === id)) for (const b of t.legal_basis) if (b.section_id && !sections.has(b.section_id))
-      sections.set(b.section_id, { label: sectionHead(b.section_number) + " " + docName(b.document_title, b.document_short_title), why: t.label }); }
+      sections.set(b.section_id, { label: sectionHead(b.section_number) + " " + docName(b.document_title, b.document_short_title), why: t.label, by: t }); }
   return { sections, documents };
 }
 // The changes after `base` in what the reader has looked at. One section is one change, also when both it and its law were
@@ -117,7 +117,7 @@ function changedSince(days, base, looked) {
   } };
   whole(gone, "left", (x, doc, id) => x.doc === null && !lostElsewhere(id, doc));
   whole(returned, "returned", (x, doc) => x.doc === doc);
-  for (const [key, x] of [...sections]) if (x.own) { count += 1; rows.push({ section: x.id, kind: x.kind, doc: x.doc, day: x.day, label: x.own.label, why: x.own.why,
+  for (const [key, x] of [...sections]) if (x.own) { count += 1; rows.push({ section: x.id, kind: x.kind, doc: x.doc, day: x.day, label: x.own.label, why: x.own.why, by: x.own.by,
     unsure: x.own.doc === null && x.kind === "gone" && [...gone.keys()].some(doc => doc !== x.doc && sameNumber(x.id, doc)) }); sections.delete(key); }
   for (const [doc, own] of looked.documents) {
     const mine = [...sections.values()].filter(x => x.doc === doc); if (!mine.length) continue;
@@ -146,7 +146,7 @@ function sinceBlock(kept, base, looked) {
     rows.length ? el("p", {}, (count === 1 ? "Én endring" : number(count) + " endringer") + " i det du sist har sett på:")
       : el("p", {}, "Vi har ikke sett noen endring i lovteksten i det du sist har sett på."),
     rows.length ? el("ul", { class: "list" }, rows.map(r => el("li", {}, sinceRow(r),
-      r.why ? el("div", { class: "soft" }, "Tjenesten «" + r.why + "» bygger på den, slik vi leser loven. ", notReviewed()) : null,
+      r.why ? el("div", { class: "soft" }, "Tjenesten «" + r.why + "» bygger på den, slik KI har lest loven. ", typesByAi([r.by])) : null,
       el("div", { class: "soft" }, "Endret hos oss " + day(r.day))))) : null,
     el("p", { class: "soft" }, "Gjelder de siste sidene du har åpnet. Datoen er dagen Lovdatas fil var ny hos oss, ikke nødvendigvis dagen endringen begynte å gjelde. "
       + (rows.length ? "En forskjell kan også komme av at programmet vårt leser teksten på en ny måte. Det står i så fall på paragrafens side. " : "") + "Bare nettleseren din husker hva du har sett på."));

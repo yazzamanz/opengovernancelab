@@ -147,25 +147,32 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
 
 
 def run_function_totals(out: Path, retrieved_at: str | None = None, get=get_json) -> dict:
-    """The whole country's spending on every KOSTRA function, latest year, as SSB sums it (table 12367, region EAK)."""
+    """The whole country's spending on every KOSTRA function, latest year, as SSB sums it: the kommuner's functions (table 12367,
+    region EAK) and the fylkeskommuner's (table 12368, region EAFK). Both go in one file; each record names its table."""
     from . import pxweb
 
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
-    url = pxweb.data_url(accounts.TOTALS_TABLE, accounts.TOTALS_SELECT)
-    dataset = get(url)
-    pxweb.check(dataset, accounts.TOTALS_TABLE)
-    records = accounts.function_totals(dataset, url, retrieved_at)
-    failures = []
-    if len(records) < FEWEST_FUNCTIONS:
-        failures.append("too_few_functions")
+    records, failures, updated = [], [], {}
+    for table, country, select in ((accounts.TOTALS_TABLE, accounts.COUNTRY, accounts.TOTALS_SELECT),
+                                   (accounts.FYLKE_TOTALS_TABLE, accounts.FYLKE_COUNTRY, accounts.FYLKE_TOTALS_SELECT)):
+        url = pxweb.data_url(table, select)
+        dataset = get(url)
+        pxweb.check(dataset, table)
+        updated[table] = dataset.get("updated")
+        found = accounts.function_totals(dataset, url, retrieved_at, table, country)
+        if len(found) < FEWEST_FUNCTIONS:
+            failures.append("too_few_functions")
+        if len({r["year"] for r in found}) != 1:
+            failures.append("more_than_one_year")
+        records += found
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
-    if len({r["year"] for r in records}) != 1:
-        failures.append("more_than_one_year")
+    failures = sorted(set(failures))
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
         "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "table": accounts.TOTALS_TABLE,
-        "table_updated": dataset.get("updated"), "region": accounts.COUNTRY, "records": len(records),
+        "table_updated": updated[accounts.TOTALS_TABLE], "region": accounts.COUNTRY,
+        "fylkeskommuner": {"table": accounts.FYLKE_TOTALS_TABLE, "table_updated": updated[accounts.FYLKE_TOTALS_TABLE], "region": accounts.FYLKE_COUNTRY}, "records": len(records),
         "year": records[0]["year"] if records else None, "licence": population.LICENCE,
         "outputs": {TOTALS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,
