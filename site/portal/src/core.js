@@ -191,6 +191,7 @@ const SOURCE_PAGES = [
   ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
   ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
   ["stortinget", "Stortinget", "https://data.stortinget.no/"],
+  ["regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"],
   ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
