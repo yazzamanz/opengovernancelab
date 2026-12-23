@@ -204,7 +204,7 @@
   .about li { margin: 4px 0; }
 
   ul.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
   mark { background: var(--mark); color: var(--ink); padding: 0 2px; }   /* the ink also inside soft text: soft on the mark is too weak by night */
   .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
   .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
@@ -400,3 +400,9 @@
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
+  /* the KI block (issue #307): the one box for text a language model wrote */
+  .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
+  .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
+  .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
+  .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
+  .ki-body{padding:18px 20px 14px} .ki-foot{margin:18px 0 0} .ki .ki-body>h2{margin-top:0}

@@ -24,6 +24,7 @@ import re
 import sys
 import tarfile
 from collections import Counter
+from collections.abc import Iterator
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,7 @@ from typing import Any
 from bs4 import BeautifulSoup
 
 from .errors import InputError
+from .kept import Kept
 from .packs import pack_date
 from .parser import parse_law_html
 
@@ -217,25 +219,34 @@ def notes_in(markup: str, source: str) -> tuple[str | None, str | None, list[dic
     return (document["id"] if document else None), (language.group(1).lower() if language else None), notes
 
 
+def _members(pack: Path) -> Iterator[tuple[str, str]]:
+    with tarfile.open(pack) as archive:
+        for member in archive:
+            if member.isfile() and member.name.endswith(".xml"):
+                yield member.name, archive.extractfile(member).read().decode("utf-8", "replace")
+
+
+def _notes_of_file(item: tuple[str, str]) -> tuple[str, tuple[str | None, str | None, list[dict[str, Any]]] | None]:
+    """The file's name with what ``notes_in`` finds, or with None when it has no note."""
+    name, markup = item
+    return name, notes_in(markup, name) if "changesToParent" in markup else None
+
+
 def build(pack: Path, retrieved_at: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     checksum = hashlib.sha256(pack.read_bytes()).hexdigest()
     per_file = []
     files = with_notes = 0
     not_read = []
-    with tarfile.open(pack) as archive:
-        for member in archive:
-            if not member.isfile() or not member.name.endswith(".xml"):
-                continue
-            files += 1
-            markup = archive.extractfile(member).read().decode("utf-8", "replace")
-            if "changesToParent" not in markup:
-                continue
-            law, language, notes = notes_in(markup, member.name)
-            if law is None:
-                not_read.append({"file": member.name, "notes": len(notes), "reason": "the parser builds no law from this file"})
-                continue
-            with_notes += 1
-            per_file.append((member.name, law, language, notes))
+    for name, found in Kept.from_environment("section-notes").each(_members(pack), _notes_of_file):
+        files += 1
+        if found is None:
+            continue
+        law, language, notes = found
+        if law is None:
+            not_read.append({"file": name, "notes": len(notes), "reason": "the parser builds no law from this file"})
+            continue
+        with_notes += 1
+        per_file.append((name, law, language, notes))
     # Two files can give one law (the Constitution in bokmål and nynorsk): one is kept, as in the combined graph.
     by_law: dict[str, list[tuple[str, str, str | None, list[dict[str, Any]]]]] = {}
     for item in per_file:

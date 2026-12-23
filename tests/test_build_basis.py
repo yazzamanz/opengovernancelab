@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from ogl_ontology.services import load_draft
+from ogl_ontology.services import read_drafts
 from ogl_ontology.services import build_basis as bases
 from ogl_ontology.services.engines import ENGINES as CODE   # the code that runs the rules of each basis
 from ogl_publish import buildbasis as read
@@ -19,7 +19,7 @@ from ogl_publish.store import load, open_readonly
 
 from test_publish import BUILD_BASIS, BUILD_SOLUTIONS, S1, S2, TYPE, TYPE_GONE, make_build
 
-KNOWN = [t["id"] for t in load_draft()["service_types"]]
+KNOWN = [t["id"] for t in read_drafts(Path(__file__).resolve().parents[1] / "core/publish/drafts/service_types.jsonl")["service_types"]]
 SHIPPED = bases.load_bases()
 FIRST = SHIPPED["service_type:redusert-foreldrebetaling-i-barnehage"]
 
