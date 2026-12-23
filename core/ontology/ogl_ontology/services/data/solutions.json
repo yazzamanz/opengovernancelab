@@ -1,0 +1,356 @@
+{
+ "generated_by": {
+  "model": "claude-opus-5-6",
+  "version": "2026-12-22"
+ },
+ "review_status": "unreviewed",
+ "note": "Listen er skrevet av en KI-økt. At en løsning hører til en tjeneste, er KI-ens lesning. Den er ikke fullstendig, og den sier ikke at en løsning er god eller følger norske regler.",
+ "solutions": [
+  {
+   "id": "fiks-skatt-inntekt",
+   "title": "Fiks skatte- og inntektsopplysninger",
+   "owner": "KS Digital",
+   "kind": "shared_public",
+   "url": "https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/",
+   "does": "Henter inntekt fra Skatteetaten og summerer den etter reglene for tjenesten. Har nettside for saksbehandlere og API for fagsystemer.",
+   "service_types": [
+    "service_type:redusert-foreldrebetaling-i-barnehage",
+    "service_type:redusert-foreldrebetaling-i-sfo",
+    "service_type:plass-i-sykehjem",
+    "service_type:helse-og-omsorgstjenester-i-hjemmet"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22",
+   "note": "Dekker inntekten, ikke resten av saken. For sykehjem og hjemmetjenester gjelder den egenandelen."
+  },
+  {
+   "id": "digitale-helgeland-foreldrebetaling",
+   "title": "Søknad om redusert foreldrebetaling i Altinn",
+   "owner": "Digitale Helgeland",
+   "kind": "shared_public",
+   "url": "https://digihelgeland.no/blogg/deling-av-data-samarbeid-gjenbruk-og-barekraft-i-skjonn-forening.7089.aspx",
+   "does": "Felles søknad for Bindal, Brønnøy og Sømna. Henter familie og inntekt automatisk og sender saken til arkivet.",
+   "service_types": [
+    "service_type:redusert-foreldrebetaling-i-barnehage",
+    "service_type:redusert-foreldrebetaling-i-sfo"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22",
+   "note": "Bygd i Altinn Studio. Vi har ikke funnet koden publisert."
+  },
+  {
+   "id": "evaka",
+   "title": "eVaka",
+   "owner": "Espoo kommune og andre finske kommuner",
+   "kind": "open_source",
+   "url": "https://github.com/espoon-voltti/evaka",
+   "does": "Fullt system for barnehage: søknad, plass, inntekt, vedtak om betaling og faktura.",
+   "service_types": [
+    "service_type:barnehageplass",
+    "service_type:redusert-foreldrebetaling-i-barnehage"
+   ],
+   "licence": "LGPL-2.1-or-later",
+   "licence_basis": "Prosjektets egen side og EUs OSOR",
+   "checked_on": "2026-12-22",
+   "note": "Laget for finske regler. Oppbygningen av betalingsvedtak kan gjenbrukes, reglene må byttes ut."
+  },
+  {
+   "id": "visma-flyt-barnehage",
+   "title": "Visma Flyt Barnehage",
+   "owner": "Visma",
+   "kind": "commercial",
+   "url": "https://www.visma.com/",
+   "does": "Fagsystem for barnehage. Oppgitt av 120 kommuner i KS Digitals oversikt.",
+   "service_types": [
+    "service_type:barnehageplass",
+    "service_type:redusert-foreldrebetaling-i-barnehage"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "ist-barnehage",
+   "title": "IST Barnehage",
+   "owner": "IST",
+   "kind": "commercial",
+   "url": "https://www.ist.com/no/",
+   "does": "Fagsystem for barnehage. Oppgitt av 44 kommuner i KS Digitals oversikt.",
+   "service_types": [
+    "service_type:barnehageplass",
+    "service_type:redusert-foreldrebetaling-i-barnehage"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "vigilo",
+   "title": "Vigilo",
+   "owner": "Vigilo",
+   "kind": "commercial",
+   "url": "https://vigilo.no/",
+   "does": "Fagsystem og foreldreportal. Oppgitt av 23 kommuner i KS Digitals oversikt.",
+   "service_types": [
+    "service_type:barnehageplass",
+    "service_type:redusert-foreldrebetaling-i-barnehage",
+    "service_type:redusert-foreldrebetaling-i-sfo"
+   ],
+   "licence": null,
+   "licence_basis": null,
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "nav-sosialhjelp-soknad",
+   "title": "Søknad om økonomisk sosialhjelp",
+   "owner": "Nav",
+   "kind": "open_source",
+   "url": "https://github.com/navikt/sosialhjelp-soknad",
+   "does": "Søknaden innbyggere bruker på nav.no. Sendes til kommunen gjennom Fiks.",
+   "service_types": [
+    "service_type:oekonomisk-stoenad"
+   ],
+   "licence": "MIT",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22",
+   "note": "Baksiden ligger i navikt/sosialhjelp-soknad-api, også MIT."
+  },
+  {
+   "id": "fiks-digisos",
+   "title": "Fiks Digisos, klient",
+   "owner": "KS Digital",
+   "kind": "open_source",
+   "url": "https://github.com/ks-no/fiks-digisos-klient",
+   "does": "Kobler kommunens fagsystem til den digitale søknaden og til innsyn i saken.",
+   "service_types": [
+    "service_type:oekonomisk-stoenad"
+   ],
+   "licence": "MIT",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "nav-sosialhjelp-innsyn",
+   "title": "Innsyn i sosialhjelpssaken",
+   "owner": "Nav",
+   "kind": "source_available",
+   "url": "https://github.com/navikt/sosialhjelp-innsyn",
+   "does": "Viser søkeren hvor langt saken har kommet.",
+   "service_types": [
+    "service_type:oekonomisk-stoenad"
+   ],
+   "licence": null,
+   "licence_basis": "GitHub finner ingen kjent lisens i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fiks-bekymringsmelding",
+   "title": "Fiks bekymringsmelding, klient",
+   "owner": "KS Digital",
+   "kind": "source_available",
+   "url": "https://github.com/ks-no/fiks-bekymringsmelding-produsent-klient",
+   "does": "Sender bekymringsmeldinger til riktig barnevernstjeneste.",
+   "service_types": [
+    "service_type:barnevernstiltak"
+   ],
+   "licence": null,
+   "licence_basis": "GitHub finner ingen kjent lisens i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fiks-plan",
+   "title": "Fiks plan, spesifikasjon",
+   "owner": "KS Digital",
+   "kind": "source_available",
+   "url": "https://github.com/ks-no/fiks-plan-specification",
+   "does": "Felles meldingsformat mellom planregister og andre systemer.",
+   "service_types": [
+    "service_type:kommunal-planlegging"
+   ],
+   "licence": null,
+   "licence_basis": "GitHub finner ingen kjent lisens i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fiks-matrikkelfoering",
+   "title": "Fiks matrikkelføring, spesifikasjon",
+   "owner": "KS Digital",
+   "kind": "source_available",
+   "url": "https://github.com/ks-no/fiks-matrikkelfoering-specification",
+   "does": "Felles meldingsformat for å føre i matrikkelen.",
+   "service_types": [
+    "service_type:oppmaalingsforretning-og-matrikkelfoering"
+   ],
+   "licence": null,
+   "licence_basis": "GitHub finner ingen kjent lisens i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "planx",
+   "title": "PlanX",
+   "owner": "Open Systems Lab, med britiske kommuner",
+   "kind": "open_source",
+   "url": "https://github.com/theopensystemslab/planx-new",
+   "does": "Lager veivisere og søknader for plan- og byggesaker ut fra regler.",
+   "service_types": [
+    "service_type:byggesaksbehandling"
+   ],
+   "licence": "MPL-2.0",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22",
+   "note": "Laget for britiske regler."
+  },
+  {
+   "id": "koha",
+   "title": "Koha",
+   "owner": "Koha-fellesskapet",
+   "kind": "open_source",
+   "url": "https://koha-community.org/",
+   "does": "Bibliotekssystem med katalog, utlån og lånere.",
+   "service_types": [
+    "service_type:folkebibliotek"
+   ],
+   "licence": "GPL-3.0",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fixmystreet",
+   "title": "FixMyStreet",
+   "owner": "mySociety",
+   "kind": "source_available",
+   "url": "https://github.com/mysociety/fixmystreet",
+   "does": "Innbyggere melder feil på vei og lys i et kart, og meldingen går til rett etat.",
+   "service_types": [
+    "service_type:kommunale-veier"
+   ],
+   "licence": null,
+   "licence_basis": "GitHub kjenner ikke igjen lisensfila. Les den før bruk.",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "signalen",
+   "title": "Signalen",
+   "owner": "Amsterdam og andre nederlandske kommuner",
+   "kind": "open_source",
+   "url": "https://github.com/Amsterdam/signals",
+   "does": "Tar imot og fordeler meldinger om feil i det offentlige rommet.",
+   "service_types": [
+    "service_type:kommunale-veier"
+   ],
+   "licence": "MPL-2.0",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22"
+  }
+ ],
+ "shared_parts": [
+  {
+   "id": "altinn-studio",
+   "title": "Altinn Studio",
+   "owner": "Digdir",
+   "kind": "open_source",
+   "url": "https://github.com/Altinn/altinn-studio",
+   "does": "Bygg og kjør digitale skjemaer og tjenester med innlogging, signering og meldinger.",
+   "licence": "MIT",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fiks-arkiv",
+   "title": "Fiks arkiv, spesifikasjon",
+   "owner": "KS Digital",
+   "kind": "open_source",
+   "url": "https://github.com/ks-no/fiks-arkiv-specification",
+   "does": "Arkiver saken i kommunens sak- og arkivsystem uansett leverandør.",
+   "licence": "MIT",
+   "licence_basis": "GitHub leser lisensen i kodelageret",
+   "checked_on": "2026-12-22"
+  }
+ ],
+ "catalogues": [
+  {
+   "id": "ks-tjenesteplattform",
+   "title": "Felles tjenesteplattform",
+   "owner": "KS Digital",
+   "country": "Norge",
+   "url": "https://ksdigital.no/tjenestene/prosjekter-i-utvikling/felles-tjenesteplattform-2/",
+   "holds": "Skal bli delingsarena og markedsplass for kommunale løsninger, med felles teknisk plattform og en øvingskommune for KI (SandboKS).",
+   "state": "planned",
+   "note": "Under bygging. Vi har ikke funnet en offentlig systemkatalog fra KS per 22. desember 2026.",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "ks-oversikt",
+   "title": "Oversikt over avtaler og påkobling",
+   "owner": "KS Digital",
+   "country": "Norge",
+   "url": "https://ksdigital.no/wp-content/uploads/2026/08/Offentlig-Oversikt-over-avtaler-og-pakobling.xlsx",
+   "holds": "Hvilket fagsystem hver kommune har oppgitt for barnehage, SFO, sykehjem, hjemmetjenester og flere områder.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "felles-datakatalog",
+   "title": "Felles datakatalog",
+   "owner": "Digdir",
+   "country": "Norge",
+   "url": "https://data.norge.no/",
+   "holds": "Tjenester, datasett og API-er offentlige organer har registrert.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "eu-oss-catalogue",
+   "title": "EU OSS Catalogue",
+   "owner": "EU-kommisjonen",
+   "country": "EU",
+   "url": "https://interoperable-europe.ec.europa.eu/eu-oss-catalogue",
+   "holds": "Åpen kildekode fra offentlig sektor, samlet fra nasjonale kataloger.",
+   "state": "open",
+   "note": "Norge er ikke blant landene den samler fra.",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "developers-italia",
+   "title": "Developers Italia",
+   "owner": "Italias digitaliseringsdepartement",
+   "country": "Italia",
+   "url": "https://catalogo-software.developers.italia.it/",
+   "holds": "Programvare offentlige organer har bygd og deler, med åpent API.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "opencode-de",
+   "title": "openCode",
+   "owner": "ZenDiS",
+   "country": "Tyskland",
+   "url": "https://opencode.de/de",
+   "holds": "Kode og prosjekter fra tysk forvaltning.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "code-gouv-fr",
+   "title": "code.gouv.fr",
+   "owner": "DINUM",
+   "country": "Frankrike",
+   "url": "https://code.gouv.fr/fr/",
+   "holds": "Kode publisert av fransk offentlig sektor.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "offentligkod",
+   "title": "Offentlig kod",
+   "owner": "Nätverket Offentlig kod",
+   "country": "Sverige",
+   "url": "https://offentligkod.se/",
+   "holds": "Åpen programvare svenske kommuner og etater bruker og deler.",
+   "state": "open",
+   "checked_on": "2026-12-22"
+  }
+ ]
+}

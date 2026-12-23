@@ -113,6 +113,10 @@ def main(argv: list[str]) -> int:
                       ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
             if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_service_tie'").fetchone():
                 whole += [(f"/sections/{r[0]}/services", {}) for r in db.execute('SELECT MIN(section_id) FROM "section_service_tie" GROUP BY via ORDER BY via')]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_build_basis'").fetchone():
+            written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
+            without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()
+            whole += [("/build-basis", {})] + [(f"/service-types/{t}/build-basis", {}) for t in dict.fromkeys([written, *(without or ())])]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
             most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
             whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),

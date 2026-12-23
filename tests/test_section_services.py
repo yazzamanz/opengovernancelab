@@ -14,7 +14,7 @@ from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES
 from ogl_publish.build import Build, Input
 from ogl_publish.steps.modeltext import drafts_of
 from ogl_publish.steps import modeltext
-from ogl_publish.steps.services import section_ties, tie_faults
+from ogl_publish.steps.services import TIES_MARKED, section_ties, tie_faults
 from ogl_publish.store import load
 from test_publish import R1, S1, S2, TIES, TYPE, get, make_build
 from test_rundskriv_comments_portal import built, find, render, text  # noqa: F401  (built is a fixture)
@@ -163,3 +163,7 @@ def test_the_overview_counts_regel_ides_services_and_jumps_to_them():
     assert SECTION.count('id: "liste-regelide", tabindex: "-1"') == 1
     # The line of what was not found must not say that there is no service right under a count of Regel-IDE's.
     assert SECTION.count('regelide && regelide.data.length ? "andre tjenester" : "tjenester"') == 1
+
+
+def test_the_ties_are_let_past_the_guard_only_while_their_own_check_has_passed():
+    assert modeltext.ONLY_WHILE_CHECKED["section_service_tie"] == TIES_MARKED
