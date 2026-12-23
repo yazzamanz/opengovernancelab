@@ -26,6 +26,7 @@ source (catalogue, API or file)  ->  rows (CPSV-AP triples)  ->  records + check
 | Norway, Felles datakatalog | `sources/fdk.py` | pass-through | SPARQL endpoint; triples copied unchanged |
 | Finland, Suomi.fi PTV | `sources/ptv.py` | mapped | Open JSON API v11; mapped to CPSV-AP by this module |
 | Any CPSV-AP file | `sources/rdf_file.py` | pass-through | Turtle, N-Triples, RDF/XML, JSON-LD |
+| Norway, Regel-IDE's open service catalogue | `sources/regelide.py` | pass-through | One JSON-LD file at a pinned commit of the Regel-IDE repository (issue #209), read by the RDF file source |
 
 Adding a country means adding one module under `sources/`.
 
@@ -40,6 +41,7 @@ pip install ".[conformance]"     # plus rdflib and pyshacl: file source and SHAC
 ogl-public-services fdk --out data/derived/services
 ogl-public-services ptv --limit 500 --out /tmp/ptv
 ogl-public-services rdf catalogue.ttl --key demo --jurisdiction SE --out /tmp/demo
+ogl-public-services regelide --commit 1837e82729f4bf8b62116a049c8453366ac08971 --out /tmp/regelide
 python -m pytest core/connectors/public_services/tests -q
 ```
 
@@ -145,6 +147,7 @@ the package and is pinned by sha256
 | Felles datakatalog services | CC0-1.0 (claimed) | No. [Tjenestebeskrivelser på data.norge.no](https://data.norge.no/nb/datasets/1c1bea60-90de-3f52-9b2f-0329386a1013) says Creative Commons CC0 1.0 Universal (`dct:license` `http://publications.europa.eu/resource/authority/licence/CC0`). The parent [Felles datakatalog](https://data.norge.no/nb/datasets/134eae07-31bb-3449-8c58-55c8829bd787) dataset says Lisens: Ikke oppgitt |
 | Suomi.fi PTV | CC0-1.0 (claimed) | No. [avoindata.fi](https://avoindata.fi/data/en/dataset/palvelutietovaranto) is a CC0 waiver. PTV terms of use dated 3.9.2026, section 7, say the published data is given for reuse under CC0 |
 | Lovdata current-laws pack | NLOD 2.0 | As stated in this repository's architecture document |
+| Regel-IDE's open service catalogue | NLOD-2.0 | Yes. The catalogue states `dct:license` NLOD 2.0 for itself and each service in the file; a run fails without it |
 
 `licence_verified` stays false. Written confirmation is requested from Digdir and DVV. The SHACL shapes file remains CC BY 4.0; that is the rules file, not the catalogue.
 

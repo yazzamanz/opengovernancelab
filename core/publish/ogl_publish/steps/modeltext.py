@@ -8,7 +8,7 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198) and the decision sheets, which have a gate of their own (issue #464).
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), and Regel-IDE's catalogue (issue #209).
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal or summary"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -54,6 +54,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
+                        "suggested, unreviewed and says what made it\"",
 }
 
 
@@ -105,3 +107,8 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
                             if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))
+    # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
+    if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
+        known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
+        build.check_none("model text: the draft a service type's description names is among the drafts",
+                         [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])
