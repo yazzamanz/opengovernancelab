@@ -206,6 +206,7 @@ def test_the_fetcher_tries_again_and_says_why_it_gave_up():
 def test_the_command_and_the_export_carry_a_wording_over_two_builds(tmp_path: Path, monkeypatch, capsys):
     monkeypatch.chdir(Path(__file__).parents[1])
     database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    database.chmod(0o644)   # a loaded build is read-only; here it stands for one night's build after another
     paths = [r[0] for r in sqlite3.connect(database).execute('SELECT source_path FROM "document"')]
     if None in paths:   # the hand-made graph names no file: give each document one
         with sqlite3.connect(database) as db:

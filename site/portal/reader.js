@@ -453,6 +453,12 @@ async function staticApi(path, params) {
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(missing("Dette bygget har ingen skjemaer"));
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
+  if (parts[0] === "link-status") {  // what the outside links answered when they were last asked; the page itself asks for those it says something of
+    if (!(await file("build.json")).has_link_status) throw new Error("Dette bygget har ingen kontroll av lenkene");
+    const rows = params.verdict === "noted" ? await file("links_noted.json") : (await file("link_status.json")).filter(r => !params.verdict || r.verdict === params.verdict);
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "link_status", page);
+  }
   if (parts[0] === "form-links") { const [rows, page] = paged(await formLinks(), params); return envelope(rows, "form_links", page); }
   if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
   if (parts[0] === "forms" && parts[1]) {

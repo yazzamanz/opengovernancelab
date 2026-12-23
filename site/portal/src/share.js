@@ -252,8 +252,8 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
 }
-window.addEventListener("hashchange", route);
-route();
+// What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).
+readLinkStatus().then(() => { window.addEventListener("hashchange", route); route(); });
 
 // ---- a reader's report (issue #131) ---------------------------------------------------------------------
 // Sent to the function at /api/feedback on the page's own address, which writes it as an issue. Where there is no such
