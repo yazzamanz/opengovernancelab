@@ -259,12 +259,23 @@ def area_link(n: int, area: str, label: str, level: str, group: str, section: st
             "evidence": "Rett til prøving fra fylte ett år.", "link_class": "curated", "method": "curated_age_rule", "confidence": None, "review_status": "unreviewed", **more}
 
 
+def whole_kommune(residents: int, known_before: bool) -> dict:
+    """The kommune as a whole, as ``run_kommune_costs.py`` writes it. Without ``known_before`` SSB has no figure for the year before: the kommune got a new number."""
+    def years(now: float, before: float) -> dict:
+        return {"2024": {"value": before if known_before else None, "country": 1.0}, "2025": {"value": now, "country": 2.3}}
+
+    def people(count: int) -> dict:
+        return {"registered": count, "projected": {"MMMM": {"2030": count + 1, "2040": count + 2}, "LLML": {"2030": count - 1, "2040": count - 2}, "HHMH": {"2030": count + 3, "2040": count + 4}}}
+    return {"key_figures": [{"figure": "net_operating_result", "years": years(-0.4, 3.2)}, {"figure": "free_reserve", "years": years(6.1, 7.9)}, {"figure": "net_loan_debt", "years": years(16.3, 17.5)}],
+            "population": {"year": "2026", "groups": [{"group_id": "group:age:all", **people(residents * 20)}, {"group_id": "group:age:1-5", **people(residents)}, {"group_id": "group:age:80+", **people(residents * 2)}]}}
+
+
 def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None, residents: int) -> dict:
     """A record as ``run_kommune_costs.py`` writes it, with two lines: one with users from SSB and one without."""
     line = {"service_area": AREA, "functions": ["kostra:funksjon:201", "kostra:funksjon:211"], "gross": gross, "net": net, "user_fees": 10, "own_production": gross - 25,
             "purchased_production": 20, "transfers": 3, "not_in_the_split": 2, "operating_income": 60, "net_share_of_kommune_net_pct": 14.7}
     return {"id": f"costs:{code}", "type": "kommune_service_costs", "region_code": code, "region_name": name, "year": "2025", "unit": "1000 NOK",
-            "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}],
+            "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}], **whole_kommune(residents, known_before=users is not None),
             "lines": [dict(line, id="cost:proving", label="Prøving, med lokaler",
                            per_user={"label": "Barn i prøving", "table": "ssb:table:14522", "users": users, "users_year": "2025", "net_kroner": round(net * 1000 / users) if users else None},
                            per_resident={"group_id": "group:age:1-5", "residents": residents, "residents_year": "2026", "net_kroner": round(net * 1000 / residents),
@@ -1590,7 +1601,7 @@ def test_a_service_area_says_what_the_service_is_in_the_projects_unreviewed_word
 def test_parts_of_a_gross_figure_that_do_not_add_up_stop_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     wrong = json.loads(json.dumps(KOMMUNE_COSTS[1]))
     wrong["lines"][0]["transfers"] = 99
@@ -1606,7 +1617,7 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
     assert len(rows) == 12 and {r["cost_id"] for r in rows} == {"cost:proving"} and {r["region_code"] for r in rows} == {"0301", "1820"}
     notes = build.notes["service_areas"]
     assert (notes["forecast_rows"], notes["forecast_years"], notes["forecast_alternatives"], notes["kommuner_with_a_forecast"]) == (12, ["2030", "2040"], ["HHMH", "LLML", "MMMM"], 2)
-    assert sum(1 for c in build.checks if "projecti" in c["check"] or "projected" in c["check"]) == 4 and all(c["passed"] for c in build.checks)
+    assert sum(1 for c in build.checks if "projecti" in c["check"] or "projected" in c["check"]) == 5 and all(c["passed"] for c in build.checks)
 
 
 @pytest.mark.parametrize(("links", "costs", "check"), [
@@ -1625,7 +1636,7 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
 def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in links), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
@@ -1643,7 +1654,7 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
     write_types(tmp_path, [type_record(TYPE, "Prøving for barn", bases)])
@@ -1740,7 +1751,7 @@ def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
 def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
     zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)

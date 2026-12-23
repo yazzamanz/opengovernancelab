@@ -370,8 +370,9 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
 
 # The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450),
-# the decision sheets (issue #464) and the list of services (issue #495). They are sources in the repository, and no model is called. Each text is let in by its
-# gate or left out; what is wrong in a decision sheet or a service itself stops the build. A new file of drafts is added to this line.
+# the decision sheets (issue #464), the briefs for a kommune (issue #160) and the list of services (issue #495). They are
+# sources in the repository, and no model is called. Each text is let in by its gate or left out; what is wrong in a decision
+# sheet or a service itself stops the build. A new file of drafts is added to this line.
 awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
@@ -395,6 +396,23 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
+
+# The outline of every kommune from Kartverket (issues #160 and #318), so that the page can find the reader's kommune from
+# the place. About 70 seconds, four requests at a time. It is a map beside the build and no part of it, so if Kartverket
+# cannot be read the site is published without it and the page does not show the button. The owner said yes to these lines
+# on 22 Dec 2026. Set OGL_KARTVERKET_DIR to a folder that already holds kommunegrenser.json to build without asking.
+step "kommune boundaries (Kartverket)"
+KVDIR="${OGL_KARTVERKET_DIR:-$WORK/kartverket}"
+mkdir -p "$KVDIR"
+borders=()
+if [ -s "$KVDIR/kommunegrenser.json" ] || "$PYTHON" -m kartverket boundaries --out "$KVDIR" > "$WORK/kartverket.log" 2>&1; then
+  borders=(--kommune-borders "$KVDIR/kommunegrenser.json")
+  wc -c "$KVDIR/kommunegrenser.json"
+else
+  tail -n 5 "$WORK/kartverket.log"
+  rm -f "$KVDIR/kommunegrenser.json"
+  echo "Kartverket's boundaries could not be read: the page goes out without the button that finds the kommune" >&2
+fi
 
 step "plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
@@ -434,7 +452,7 @@ if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
