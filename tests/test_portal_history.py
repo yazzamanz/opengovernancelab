@@ -6,6 +6,7 @@ from __future__ import annotations
 import functools
 import html
 import json
+import random
 import re
 import subprocess
 import threading
@@ -47,27 +48,61 @@ def test_the_difference_is_told_word_by_word(before, after, parts):
     assert diff(before, after) == parts
 
 
+TEXTS = ["(1) Første ledd.\n(2) Andre ledd.", "Kommunen skal sørge for nødvendige tjenester, jf. § 3-2.\nKongen kan gi forskrift om innholdet.\n\na) æøå\nb) to  mellomrom", "a b c d e", "", "En."]
+
+
+def altered(text_: str, draw: random.Random) -> str:
+    """The text with words taken out, put in, moved or repeated, and with spaces and line breaks changed."""
+    parts = re.findall(r"\s+|\S+", text_)
+    for _ in range(draw.randint(1, 4)):
+        at = draw.randrange(len(parts) + 1)
+        what = draw.choice(["out", "in", "break", "space", "move", "again"])
+        if what == "in" or not parts:
+            parts[at:at] = [draw.choice(["nytt", "§ 3-2", "\n", " ", "(3)"])]
+            continue
+        at = min(at, len(parts) - 1)
+        if what == "out":
+            del parts[at]
+        elif what == "move":
+            parts.insert(draw.randrange(len(parts)), parts.pop(at))
+        elif what == "again":
+            parts.insert(at, parts[at])
+        else:
+            parts[at] = "\n" if what == "break" else " "
+    return "".join(parts)
+
+
 @needs_node
-def test_both_wordings_can_be_read_out_of_the_difference():
-    before = "Kommunen skal sørge for nødvendige tjenester.\nKongen kan gi forskrift om innholdet."
-    after = "Kommunen skal sørge for forsvarlige og nødvendige tjenester.\nDepartementet gir forskrift om omfang og innhold."
-    parts, squeeze = diff(before, after), lambda t: re.sub(r"\s+", " ", t).strip()
-    assert squeeze("".join(w for k, w in parts if k != "in")) == squeeze(before) and squeeze("".join(w for k, w in parts if k != "out")) == squeeze(after)
+def test_both_wordings_can_be_read_out_of_the_difference_to_the_letter():
+    """QA found line breaks lost (PR 507): a break that goes can change which part of a section is "andre ledd"."""
+    draw = random.Random(466)
+    pairs = [(TEXTS[0], "(1) Første ledd. (2) Andre ledd.\n(3) Nytt."), ("a b c d e", "a\nb c X e"), *((t, u) for t in TEXTS for u in TEXTS)]
+    pairs += [(t, altered(t, draw)) for t in TEXTS for _ in range(120)]
+    found = json.loads(text(render('(pairs => el("p", {}, JSON.stringify(pairs.map(([a, b]) => wordDiff(a, b)))))', {"__args": [pairs]})))
+    for (before, after), parts in zip(pairs, found, strict=True):
+        assert "".join(w for k, w in parts if k != "in") == before and "".join(w for k, w in parts if k != "out") == after, (before, after, parts)
+        assert all(a[0] != b[0] for a, b in zip(parts, parts[1:]))
+
+
+@needs_node
+def test_a_line_break_that_goes_is_shown():
+    shown = render('((a, b) => el("div", {}, diffText(a, b)))', {"__args": [TEXTS[0], "(1) Første ledd. (2) Andre ledd."]})
+    assert "¶ er et linjeskift." in text(shown) and "tatt ut: ¶" in text(shown)
 
 
 @needs_node
 def test_two_very_long_wordings_are_both_shown_whole():
-    long = lambda word: " ".join(f"{word}{i}" for i in range(1500))
+    long = lambda word: " ".join(f"{word}{i}" for i in range(2500))
     assert diff(long("a"), long("b")) is None
     shown = text(render("diffText", {"__args": [long("a"), long("b")]}))
-    assert shown.startswith("Før") and "Etter" in shown and "a1499" in shown and "b1499" in shown
+    assert shown.startswith("Før") and "Etter" in shown and "a2499" in shown and "b2499" in shown
 
 
 @needs_node
 def test_the_block_says_what_the_day_is_and_when_the_keeping_began():
     block = lambda versions: render("earlierWordings", {"__args": [{"since": "2026-12-23", "versions": versions}, {"title": "Formål", "text": "Kommunen skal gi hjelp."}]})
     said = text(block([version()]))
-    assert "Endret 3.1.2027" in said and "ikke nødvendigvis dagen endringen ble vedtatt" in said and "siden 23.12.2026" in said and "lese lovteksten på en ny måte" not in said
+    assert "Endret hos oss 3.1.2027" in said and "ikke nødvendigvis dagen endringen ble vedtatt" in said and "siden 23.12.2026" in said and "lese lovteksten på en ny måte" not in said
     assert "kan komme fra oss og ikke fra loven" in text(block([version(our_reader_changed=True)]))
     assert block([]) is None and block([version(section_gone=True)]) is None
 
@@ -76,21 +111,52 @@ def test_the_block_says_what_the_day_is_and_when_the_keeping_began():
 def test_each_wording_is_held_against_the_next_one():
     versions = [version(text="Kommunen bør gi hjelp.", seen_replaced_on="2027-02-01"), version()]
     said = text(render("earlierWordings", {"__args": [{"since": "2026-12-23", "versions": versions}, {"title": "Formål", "text": "Kommunen skal gi hjelp."}]}))
-    assert "Kommunen børskal gi hjelp." in said and "Kommunen kanbør gi hjelp." in said and "(2)" in said
+    assert "Kommunen tatt ut: børsatt inn: skal gi hjelp." in said and "Kommunen tatt ut: kansatt inn: bør gi hjelp." in said and "(2)" in said
 
 
-SINCE = '((days, base, pages, types) => el("p", {}, JSON.stringify(changedSince(days, base, lookedAt(pages, types)).map(r => ({ ...r, ids: r.ids ? [...r.ids] : undefined })))))'
+SINCE = '((days, base, pages, types) => el("p", {}, JSON.stringify(changedSince(days, base, lookedAt(pages, types)))))'
+BLOCK = '((days, pages) => sinceBlock({ since: "2026-12-01", days }, "2026-12-30", lookedAt(pages, [])))'
+PAGE = {"section": {"hash": "#section/" + S1, "label": "§ 1 Prøveloven"}, "law": {"hash": "#document/" + LAW.replace(":", "%3A"), "label": "Prøveloven"}}
+
+
+def day(d: str, **c) -> dict:
+    return {"day": d, "changed": {}, "new": {}, "gone": {}, "new_documents": [], "gone_documents": [], **c}
 
 
 @needs_node
 def test_since_last_time_counts_what_the_reader_has_looked_at_and_nothing_older():
-    day = lambda d, **c: {"day": d, "changed": {}, "new": {}, "gone": {}, "new_documents": [], "gone_documents": [], **c}
     days = [day("2027-01-05", changed={LAW: [S1, "s2"]}), day("2027-01-03", changed={LAW: [S1, "s3"]}), day("2026-12-24", changed={"law:x": ["gammel"]})]
-    pages = [{"hash": "#document/" + LAW.replace(":", "%3A"), "label": "Prøveloven"}, {"hash": "#service-type/t1", "label": "Hjelp"}, {"hash": "#section/gammel", "label": "Gammel"}]
+    pages = [PAGE["law"], {"hash": "#service-type/t1", "label": "Hjelp"}, {"hash": "#section/gammel", "label": "Gammel"}]
     types = [{"id": "t1", "label": "Hjelp", "legal_basis": [{"section_id": S1, "section_number": "1", "document_title": "Prøveloven", "document_short_title": "Prøveloven"}]}]
-    rows = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", pages, types]})))
-    by = {r.get("section") or r["document"]: r for r in rows}
-    assert set(by) == {S1, LAW} and by[S1]["day"] == "2027-01-05" and by[S1]["why"] == "Hjelp" and sorted(by[LAW]["ids"]) == sorted([S1, "s2", "s3"])
+    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", pages, types]})))
+    by = {r.get("section") or r["document"]: r for r in found["rows"]}
+    assert found["count"] == 3 and set(by) == {S1, LAW} and by[S1]["day"] == "2027-01-05" and by[S1]["why"] == "Hjelp" and by[LAW]["changed"] == 2
+
+
+@needs_node
+def test_one_section_is_one_change_also_when_its_law_was_looked_at():
+    said = text(render(BLOCK, {"__args": [[day("2027-01-05", changed={LAW: [S1]})], [PAGE["section"], PAGE["law"]]]}))
+    assert "Én endring i det du sist har sett på:" in said and "paragraf er endret" not in said
+
+
+@needs_node
+@pytest.mark.parametrize("what, page, words", [
+    ({"new": {LAW: ["s9"]}}, "law", "Én paragraf er ny."),
+    ({"gone": {LAW: ["s2", "s3"]}}, "law", "2 paragrafnumre er borte, og paragrafene kan ha fått nye."),
+    ({"gone": {LAW: [S1]}}, "section", "Står ikke lenger under dette nummeret. Den kan ha fått et nytt."),
+    ({"gone_documents": [LAW]}, "law", "ikke lenger i Lovdatas samling hos oss. Vi vet ikke hvorfor."),
+    ({"gone_documents": [LAW]}, "section", "ikke lenger i Lovdatas samling hos oss. Vi vet ikke hvorfor."),
+])
+def test_what_is_new_or_gone_is_never_called_no_change_and_never_repealed(what, page, words):
+    said = text(render(BLOCK, {"__args": [[day("2027-01-05", **what)], [PAGE[page]]]}))
+    assert words in said and "Vi har ikke sett noen endring" not in said and "opphevet" not in said
+
+
+@needs_node
+def test_the_last_thing_that_happened_is_what_is_told():
+    days = [day("2027-01-07", new_documents=[LAW]), day("2027-01-06", gone_documents=[LAW]), day("2027-01-05", gone={LAW: [S1]}), day("2027-01-04", changed={LAW: [S1]})]
+    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", [PAGE["section"]], []]})))
+    assert found["count"] == 1 and found["rows"][0]["kind"] == "gone"   # the law came back, so it is not said to be gone
 
 
 @pytest.fixture(scope="module")
@@ -126,12 +192,12 @@ def test_a_first_visit_is_told_nothing_and_the_day_is_remembered(used):
 @needs_chrome
 def test_the_sections_page_shows_what_was_taken_out_and_a_note_says_it_in_words(used):
     section = used["section"]
-    assert section["summary"] == "Hva som er endret i teksten (1)" and section["del"] == ["Gammelt ord først."] and section["ins"] == []
+    assert section["summary"] == "Hva som er endret i teksten (1)" and section["del"] == ["tatt ut: Gammelt ord først."] and section["ins"] == []
     assert "[tatt ut: Gammelt ord først.]" in section["note"]
 
 
 @needs_chrome
 def test_a_reader_who_comes_back_is_told_what_changed_and_from_which_day(used):
-    assert used["back"].startswith("Siden 1.1.2020") and "Én endring i lovteksten i det du sist har sett på:" in used["back"]   # not before the keeping began
+    assert used["back"].startswith("Siden 1.1.2020") and "Én endring i det du sist har sett på:" in used["back"]   # not before the keeping began
     assert any(h.startswith("#section/") for h in used["links"]) and used["sameVisit"] == used["back"]
     assert "Vi har ikke sett noen endring i lovteksten i det du sist har sett på." in used["nothing"]

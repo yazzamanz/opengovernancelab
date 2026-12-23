@@ -5,7 +5,7 @@
 //
 // The difference between two wordings, word by word: [["same" | "out" | "in", words], …], or null when the two are so long
 // that comparing them would hold the page up. Then both stand whole.
-const DIFF_MOST = 4e6;
+const DIFF_MOST = 2e7;   // some 4,000 words against 4,000; each cell is two bytes, and the shorter run is never over 4,500
 function wordDiff(before, after) {
   const cut = text => String(text || "").match(/\s+|[^\s]+/g) || [], a = cut(before), b = cut(after);
   let start = 0, enda = a.length, endb = b.length;
@@ -13,7 +13,7 @@ function wordDiff(before, after) {
   while (enda > start && endb > start && a[enda - 1] === b[endb - 1]) { enda--; endb--; }
   const x = a.slice(start, enda), y = b.slice(start, endb), wide = y.length + 1;
   if (x.length * y.length > DIFF_MOST) return null;
-  const longest = new Uint32Array((x.length + 1) * wide);   // the longest run of words the two share, from each place on
+  const longest = new Uint16Array((x.length + 1) * wide);   // the longest run of words the two share, from each place on
   for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--)
     longest[i * wide + j] = x[i] === y[j] ? longest[(i + 1) * wide + j + 1] + 1 : Math.max(longest[(i + 1) * wide + j], longest[i * wide + j + 1]);
   const out = [], put = (kind, word) => { const last = out[out.length - 1]; if (last && last[0] === kind) last[1] += word; else out.push([kind, word]); };
@@ -25,24 +25,31 @@ function wordDiff(before, after) {
     else put("in", y[j++]);
   }
   for (const w of a.slice(enda)) put("same", w);
-  // A lone space between two changed words belongs to both, so that a phrase that was replaced reads as one.
-  const joined = [];
-  for (let k = 0; k < out.length; k++) {
-    const [kind, words] = out[k];
-    if (kind === "same" && !words.trim() && !words.includes("\n") && k && out[k + 1]) { joined.push(["out", words], ["in", words]); continue; }
-    joined.push([kind, words]);
-  }
-  const merged = [];
+  // A lone space between two changed words belongs to both, so that a phrase that was replaced reads as one. Nothing is
+  // dropped: the old wording is "same" and "out" put together, the new one "same" and "in", to the letter (a test holds it).
+  const merged = [], add = (kind, words) => { const last = merged[merged.length - 1]; if (!words) return; if (last && last[0] === kind) last[1] += words; else merged.push([kind, words]); };
   let outs = "", ins = "";
-  const flush = () => { if (outs.trim()) merged.push(["out", outs]); else if (outs && !ins) merged.push(["same", outs]); if (ins.trim()) merged.push(["in", ins]); else if (ins && !outs.trim()) merged.push(["same", ins]); outs = ins = ""; };
-  for (const [kind, words] of joined) { if (kind === "out") outs += words; else if (kind === "in") ins += words; else { flush(); merged.push([kind, words]); } }
+  const flush = () => { if (outs === ins) add("same", outs); else { add("out", outs); add("in", ins); } outs = ins = ""; };
+  out.forEach(([kind, words], k) => {
+    if (kind === "out") outs += words; else if (kind === "in") ins += words;
+    else if (!words.trim() && !words.includes("\n") && k && out[k + 1]) { outs += words; ins += words; }
+    else { flush(); add("same", words); }
+  });
   flush();
   return merged;
+}
+// A part that was taken out or put in, said in a word for those who do not see the line. A line break is shown as ¶, for where
+// one goes the parts of a section can be counted in another way.
+function changedPart(kind, words) {
+  if (kind === "same" || (!words.trim() && !words.includes("\n"))) return words;   // a space more or less is nothing to show
+  const shown = words.replace(/\n/g, "¶\n");
+  return el(kind === "out" ? "del" : "ins", {}, el("span", { class: "unseen" }, kind === "out" ? "tatt ut: " : "satt inn: "), words.trim() ? shown : kind === "out" ? "¶ " : shown);
 }
 function diffText(before, after) {
   const parts = wordDiff(before, after);
   if (!parts) return el("div", {}, el("h4", {}, "Før"), el("div", { class: "text" }, before), el("h4", {}, "Etter"), el("div", { class: "text" }, after));
-  return el("div", { class: "text difftext" }, parts.map(([kind, words]) => kind === "same" ? words : el(kind === "out" ? "del" : "ins", {}, words)));
+  return [parts.some(([kind, words]) => kind !== "same" && words.includes("\n")) ? el("p", { class: "soft" }, "¶ er et linjeskift.") : null,
+    el("div", { class: "text difftext" }, parts.map(([kind, words]) => changedPart(kind, words)))];
 }
 // The block on a section's page. `kept` is { since, versions }, newest first; null or none: nothing is shown and nothing is claimed.
 function earlierWordings(kept, now) {
@@ -50,12 +57,12 @@ function earlierWordings(kept, now) {
   if (!versions.length) return null;
   const after = i => i ? versions[i - 1] : now;
   return el("details", { class: "lawtext earlier" }, el("summary", {}, "Hva som er endret i teksten (" + number(versions.length) + ")"),
-    el("div", { class: "earlier-in" }, el("p", {}, el("del", {}, "Gjennomstreket"), " er tatt ut. ", el("ins", {}, "Understreket"), " er satt inn."),
-      versions.map((v, i) => el("section", {}, el("h3", {}, "Endret " + day(v.seen_replaced_on)),
+    el("div", { class: "earlier-in" }, el("p", { class: "difflegend" }, el("del", {}, "Gjennomstreket"), " er tatt ut. ", el("ins", {}, "Understreket"), " er satt inn."),
+      versions.map((v, i) => el("section", {}, el("h3", {}, "Endret hos oss " + day(v.seen_replaced_on)),
         v.our_reader_changed ? el("p", {}, el("strong", {}, "Les med forbehold. "), "Programmet vårt begynte å lese lovteksten på en ny måte samme natt. Noe av forskjellen kan komme fra oss og ikke fra loven.") : null,
-        v.title !== after(i).title ? el("p", {}, "Tittelen: ", (wordDiff(v.title || "", after(i).title || "") || []).map(([kind, words]) => kind === "same" ? words : el(kind === "out" ? "del" : "ins", {}, words))) : null,
+        v.title !== after(i).title ? el("p", {}, "Tittelen: ", (wordDiff(v.title || "", after(i).title || "") || []).map(([kind, words]) => changedPart(kind, words))) : null,
         diffText(v.text, after(i).text))),
-      el("p", { class: "soft" }, "Datoen er dagen Lovdatas fil var ny hos oss. Det er ikke nødvendigvis dagen endringen ble vedtatt eller begynte å gjelde. Vi har tatt vare på teksten siden " + day(kept.since) + ". Hva som ble endret før det, vises ikke her.")));
+      el("p", { class: "soft" }, "Datoen er dagen Lovdatas fil var ny hos oss. Det er ikke nødvendigvis dagen endringen ble vedtatt eller begynte å gjelde. Vi har tatt vare på teksten siden " + day(kept.since) + ". Hva som ble endret før det, vises ikke her. Hvilke lover som har endret paragrafen, står under «Paragrafens historikk».")));
 }
 // ---- "Siden sist": on the start page, what has changed in the pages the reader has looked at ----------------------------
 // The browser remembers which day's law the reader saw last. Nothing leaves it. Within one visit the list stays as it was.
@@ -77,31 +84,52 @@ function lookedAt(pages, types) {
       sections.set(b.section_id, { label: sectionHead(b.section_number) + " " + docName(b.document_title, b.document_short_title), why: t.label }); }
   return { sections, documents };
 }
-// The changes after `base` that touch them, newest first, each once with its last day.
+// The changes after `base` in what the reader has looked at. One section is one change, also when both it and its law were
+// looked at, and the last thing that happened to it is what is told. A document that has left the data is one change, whole.
+// { rows: what to show, count: how many changes }.
+const ofDocument = (section, doc) => section.split(":")[1] === doc.split(":").slice(1).join(":");
 function changedSince(days, base, looked) {
-  const found = new Map(), note = (key, row) => { if (!found.has(key)) found.set(key, row); };
-  for (const d of days.filter(x => x.day > base)) {
-    for (const [doc, ids] of Object.entries(d.changed)) {
-      for (const id of ids) if (looked.sections.has(id)) note(id, { day: d.day, section: id, ...looked.sections.get(id) });
-      if (looked.documents.has(doc)) { note(doc, { day: d.day, document: doc, ids: new Set(), ...looked.documents.get(doc) }); for (const id of ids) found.get(doc).ids.add(id); }   // a section that changed twice is one
-    }
-    for (const [doc, ids] of Object.entries(d.gone)) for (const id of ids) if (looked.sections.has(id)) note(id, { day: d.day, gone: doc, ...looked.sections.get(id) });
+  const sections = new Map(), gone = new Map(), back = new Set(), rows = [];
+  for (const d of days.filter(x => x.day > base)) {   // newest first
+    for (const doc of d.new_documents) if (!gone.has(doc)) back.add(doc);
+    for (const doc of d.gone_documents) if (!back.has(doc) && !gone.has(doc)) gone.set(doc, d.day);
+    for (const kind of ["changed", "new", "gone"]) for (const [doc, ids] of Object.entries(d[kind])) for (const id of ids)
+      if ((looked.sections.has(id) || looked.documents.has(doc)) && !sections.has(id)) sections.set(id, { kind, doc, day: d.day });
   }
-  return [...found.values()];
+  let count = 0;
+  for (const [doc, when] of gone) {
+    const own = looked.documents.get(doc), inside = [...looked.sections].filter(([id]) => ofDocument(id, doc));
+    if (!own && !inside.length) continue;
+    count += 1; rows.push({ left: doc, day: when, label: own ? own.label : inside.map(([, s]) => s.label).join(", ") });
+    for (const [id, s] of [...sections]) if (s.doc === doc) sections.delete(id);
+  }
+  for (const [id, s] of sections) if (looked.sections.has(id)) { count += 1; rows.push({ section: id, ...s, ...looked.sections.get(id) }); sections.delete(id); }
+  for (const [doc, own] of looked.documents) {
+    const mine = [...sections.values()].filter(s => s.doc === doc); if (!mine.length) continue;
+    const of = kind => mine.filter(s => s.kind === kind).length, others = rows.some(r => r.section && r.doc === doc);
+    count += mine.length; rows.push({ document: doc, day: mine.map(s => s.day).sort().pop(), changed: of("changed"), added: of("new"), gone: of("gone"), others, label: own.label });
+  }
+  return { rows: rows.sort((x, y) => (x.day < y.day ? 1 : x.day > y.day ? -1 : 0)), count };
+}
+const howMany = (n, one, many) => n ? (n === 1 ? one : number(n) + " " + many) : null;
+function sinceRow(r) {
+  if (r.left) return [r.label, el("div", {}, "Loven eller forskriften er ikke lenger i Lovdatas samling hos oss. Vi vet ikke hvorfor.")];
+  if (r.document) return [link("document/" + enc(r.document), r.label), el("div", {}, [howMany(r.changed, "Én paragraf er endret", "paragrafer er endret"), howMany(r.added, "Én paragraf er ny", "paragrafer er nye"),
+    howMany(r.gone, "Ett paragrafnummer er borte, og paragrafen kan ha fått et nytt", "paragrafnumre er borte, og paragrafene kan ha fått nye")].filter(Boolean).join(". ") + "." + (r.others ? " I tillegg til paragrafene du ser i listen her." : ""))];
+  if (r.kind === "gone") return [r.label, el("div", {}, "Står ikke lenger under dette nummeret. Den kan ha fått et nytt. ", link("document/" + enc(r.doc), "Se i loven"))];
+  return [link("section/" + enc(r.section), r.label), el("div", {}, r.kind === "new" ? "Er ny eller tilbake under dette nummeret." : "Teksten er endret. ", r.kind === "new" ? null : link("section/" + enc(r.section), "Se hva som er nytt"))];
 }
 function sinceBlock(kept, base, looked) {
   if (!base || !(looked.sections.size || looked.documents.size)) return null;   // a first visit has nothing to compare with
-  const from = base < kept.since ? kept.since : base, rows = changedSince(kept.days, from, looked);
+  const from = base < kept.since ? kept.since : base, { rows, count } = changedSince(kept.days, from, looked);
   return el("section", { class: "block since", "aria-labelledby": "siden-tittel" }, el("h2", { id: "siden-tittel" }, "Siden " + day(from)),
-    rows.length ? el("p", {}, (rows.length === 1 ? "Én endring" : number(rows.length) + " endringer") + " i lovteksten i det du sist har sett på:")
+    rows.length ? el("p", {}, (count === 1 ? "Én endring" : number(count) + " endringer") + " i det du sist har sett på:")
       : el("p", {}, "Vi har ikke sett noen endring i lovteksten i det du sist har sett på."),
-    rows.length ? el("ul", { class: "list" }, rows.map(r => el("li", {},
-      r.gone ? [r.label, el("div", {}, "Står ikke lenger under dette nummeret. Den kan ha fått et nytt. ", link("document/" + enc(r.gone), "Se i loven"))]
-        : r.section ? [link("section/" + enc(r.section), r.label), el("div", {}, "Teksten er endret. ", link("section/" + enc(r.section), "Se hva som er nytt"))]
-          : [link("document/" + enc(r.document), r.label), el("div", {}, r.ids.size === 1 ? "Én paragraf er endret." : number(r.ids.size) + " paragrafer er endret.")],
+    rows.length ? el("ul", { class: "list" }, rows.map(r => el("li", {}, sinceRow(r),
       r.why ? el("div", { class: "soft" }, "Tjenesten «" + r.why + "» bygger på den, slik vi leser loven. ", notReviewed()) : null,
       el("div", { class: "soft" }, "Endret hos oss " + day(r.day))))) : null,
-    el("p", { class: "soft" }, "Gjelder de siste sidene du har åpnet. Datoen er dagen Lovdatas fil var ny hos oss, ikke nødvendigvis dagen endringen begynte å gjelde. Bare nettleseren din husker hva du har sett på."));
+    el("p", { class: "soft" }, "Gjelder de siste sidene du har åpnet. Datoen er dagen Lovdatas fil var ny hos oss, ikke nødvendigvis dagen endringen begynte å gjelde. "
+      + (rows.length ? "En forskjell kan også komme av at programmet vårt leser teksten på en ny måte. Det står i så fall på paragrafens side. " : "") + "Bare nettleseren din husker hva du har sett på."));
 }
 // Drawn into its place when the answers are there; a build without a history shows nothing.
 async function sinceLast(place, body) {
