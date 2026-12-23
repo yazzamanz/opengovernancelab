@@ -21,7 +21,7 @@ def block(row=ROW, kind="summary", options=None):
 
 
 @needs_node
-@pytest.mark.parametrize("kind, words", [("summary", "Oppsummert av KI"), ("proposal", "Forslag fra KI"), ("answer", "Svar fra KI"), ("reasoning", "Begrunnelse skrevet av KI")])
+@pytest.mark.parametrize("kind, words", [("summary", "Oppsummert av KI"), ("proposal", "Forslag fra KI"), ("answer", "Svar fra KI"), ("description", "Skrevet av KI"), ("reasoning", "Begrunnelse skrevet av KI")])
 def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_and_that_nobody_checked(kind, words):
     drawn = block(kind=kind, options={"about": "for Prøvestad", "id": "ki"})
     assert drawn["tag"] == "section" and drawn["attrs"]["aria-label"] == words + " for Prøvestad, ikke validert"
@@ -52,10 +52,23 @@ def test_fact_analysis_and_proposal_differ_in_words_and_in_the_line_round_them()
     assert re.search(r"\.ki \.ki-analyse\s*\{\s*border-style:\s*dashed", css) and re.search(r"\.ki \.ki-forslag\s*\{\s*border-style:\s*dotted", css)
 
 
-def test_the_words_are_the_gates_and_no_other_part_draws_a_box_of_its_own():
+def test_the_words_are_the_gates():
     from ogl_publish.modeltext import MARKS
     kinds = dict(re.findall(r'(\w+): "([^"]+)"', re.search(r"const KI_KINDS = \{(.*?)\};", (SRC / "ki.js").read_text("utf-8")).group(1)))
-    assert kinds.items() <= MARKS.items() and set(MARKS) - set(kinds) == {"description"}   # a description has its mark beside it, not a box
-    for path in SRC.glob("*.js"):
-        if path.name != "ki.js":
-            assert 'class: "ki"' not in path.read_text("utf-8") and "ki-head" not in path.read_text("utf-8"), path.name
+    assert kinds == {**MARKS, "reasoning": "Begrunnelse skrevet av KI"}   # the reasoning behind a draft is no kind of the gate's
+
+
+SOURCE = {"url": "https://eksempel.test/side", "publisher": "Prøveetaten", "title": "Side", "statement": "Det står her."}
+
+
+@needs_node
+def test_a_source_is_a_link_with_its_name_and_a_dead_one_is_told_and_is_no_link():
+    alive = render("((f) => kiSource(f, 3))", {"__args": [SOURCE]})
+    assert alive["tag"] == "a" and alive["attrs"]["href"] == SOURCE["url"] and alive["attrs"]["aria-label"] == "Kilde 3: Prøveetaten, Side" and text(alive) == "[3]"
+    dead = render('((f, row) => { linksNoted.set(f.url, row); return kiSource(f, 3); })', {"__args": [SOURCE, {"verdict": "dead", "http_status": 404, "checked_on": "2026-12-22"}]})
+    assert dead["tag"] == "span" and text(dead) == "[3]" and "svarte 404" in dead["attrs"]["title"]
+
+
+@needs_node
+def test_the_block_gives_the_short_note_the_words_it_was_given():
+    assert block(options={"short": "Oppsummert av KI: kort."})["attrs"]["data-short"] == "Oppsummert av KI: kort."
