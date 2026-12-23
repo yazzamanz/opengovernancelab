@@ -25,7 +25,7 @@ from ogl_publish.store import load
 
 from test_accessibility_check import NODE, Quiet, needs_browser
 from test_kommune_brief import held, with_briefs
-from test_rundskriv_comments_portal import needs_node
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "workbench_tasks.mjs"
@@ -198,3 +198,18 @@ def test_the_text_counts_the_possible_duties_in_plain_words_also_when_there_is_o
     source = re.search(r"  function pickedOf\(.+?\n  }\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
     done = subprocess.run([NODE, "-e", f"const number = String; {source} process.stdout.write(pickedOf({picked}, {found}, 'Prøveloven'))"], capture_output=True, text=True, check=True)
     assert done.stdout == says
+
+
+@needs_node
+@pytest.mark.parametrize(("verdict", "status", "links", "says"), [
+    (None, None, 1, ""),
+    ("dead", 404, 0, " Lenken svarte 404 da vi sjekket den 22.12.2026."),
+    ("moved_home", 200, 1, " Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."),
+])
+def test_a_dead_source_is_no_link_in_the_copied_text_and_the_text_says_what_it_answered(verdict: str | None, status: int | None, links: int, says: str):
+    source = {"kind": "source", "n": 1, "text": "Prøve: Plan.", "url": "https://example.no/plan", "date": "Lest 22.12.2026."}
+    noted = f"linksNoted.set({json.dumps(source['url'])}, {json.dumps({'verdict': verdict, 'http_status': status, 'checked_on': '2026-12-22'})});" if verdict else ""
+    node = render(f"((b) => {{ {noted} {PAGE}\n return el('div', {{ plain: workbench.plainOf([b]) }}, workbench.drawn([b], false)); }})", source)
+    plain = "[1] Prøve: Plan. https://example.no/plan . Lest 22.12.2026." + says
+    assert node["attrs"]["plain"] == plain and text(node) == plain
+    assert len(find(node, "a")) == links

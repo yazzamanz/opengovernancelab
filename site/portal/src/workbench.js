@@ -349,5 +349,5 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, pickedOf, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
 })();
