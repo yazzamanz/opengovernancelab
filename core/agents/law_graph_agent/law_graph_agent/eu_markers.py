@@ -4,7 +4,9 @@ They say which act brought a passage in: M2 is the second amending act, C1 a cor
 first text. They are no words of the law. The graph keeps them, so that a section's text can be compared with the file.
 They are taken out where the text is read for references and where the text of the page is made.
 
-Left alone: "►EØS … ◄EØS" and "►Norge◄", which show what is adapted for the EEA. That is another mark, and it tells the
+Left alone: "►MX … ◄MX" and "►MZ … ◄MZ". They mark text from an act that applies in the EEA only from a later date: the list in
+the regulation says so ("►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)"). Without the mark
+a rule that is not yet to be followed would read as one that is. Left alone too: "►EØS … ◄EØS" and "►Norge◄", which show what is adapted for the EEA. That is another mark, and it tells the
 reader something about the rule. A mark with a code not listed here is left too.
 """
 
@@ -12,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-_CODE = r"(?:[MCA]\d+|MX|B(?!\w))"
+_CODE = r"(?:[MCA]\d+|B(?!\w))"
 # One mark. The code can stand twice before the next mark or the end ("► M7 M7 ◄"), and an end mark can lack its code.
 _MARK = rf"[►◄]\s*(?:{_CODE})(?:\s+{_CODE}(?=\s*(?:[►◄]|$)))?(?:\s*◄(?!\s*\w))?"
 _MARKS_RE = re.compile(rf"\s*(?:{_MARK}\s*)+")

@@ -20,6 +20,8 @@ from test_nested_lists import p, paragraphs
     ("i henhold ►C1 til artikkel 31", "i henhold til artikkel 31"),
     ("►M2 M1-kjøretøyer og M2 kjøretøyer", "M1-kjøretøyer og M2 kjøretøyer"),   # a class of vehicle is a word of the rule
     ("staten. ◄ B ► EØS Norge ◄ EØS ► B", "staten. ► EØS Norge ◄ EØS"),          # what is adapted for the EEA keeps its mark
+    # text that applies in the EEA only from a later date keeps its mark (forskrift 2015-07-03-870 artikkel 10)
+    ("1. ► MX Næringsmidler kan omsettes ◄ MX ◄ M8", "1. ► MX Næringsmidler kan omsettes ◄ MX"), ("►MZ | E 407 | 300 | ◄MZ", "►MZ | E 407 | 300 | ◄MZ"),
     ("►Norge◄ og Finland", "►Norge◄ og Finland"), ("Kjøretøy i klasse M1 og B", "Kjøretøy i klasse M1 og B"),
 ])
 def test_the_marks_go_and_the_words_stay(written, shown):
