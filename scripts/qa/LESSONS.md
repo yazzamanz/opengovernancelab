@@ -241,3 +241,9 @@ Check: chain.sh now gives each run its own `--basetemp` under `$QA_HOME`. To sto
 QA ran netlify_build.sh twice with one `OGL_WORK_DIR` to test same-day reuse. Run 2 found run 1's Stortinget files in the work folder, started no job, and printed run 1's old log lines, so it looked as if Stortinget was asked again. QA misread this as "asked again, as designed".
 
 Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **new** `OGL_WORK_DIR`, as Netlify does. Read each `[store]` line against the run's own timestamps before saying what it means.
+
+## 2026-12-23: a signal test failed only under QA's own chain (#534)
+
+**What happened.** #534's test sends SIGHUP to netlify_build.sh and expects its HUP trap to exit with 129. The test passed on GitHub and when run by hand. In QA's chain it failed: the exit code was 7, from the build going on to the end. The chain starts under `setsid nohup`, so SIGHUP is ignored from the start. Bash cannot trap a signal that was ignored on entry, and every child inherits that.
+
+**Check.** If a test fails only in the chain, run it under `nohup` without `timeout`; `timeout` resets the signals it handles. Tests that send signals must set the signal back to SIG_DFL in the child themselves.
