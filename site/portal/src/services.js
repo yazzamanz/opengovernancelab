@@ -447,16 +447,18 @@ function sectionServicesBlock(found, d) {
       foldedFrom(registered.map(registeredItem), REGISTERED_SHOWN, n => "Vis de " + number(n) + " andre")) : null,
     caveats(found));
 }
-// Spending and users for those services. A function or a line of cost that the section's own service area already shows is left out.
+// Spending and users for those services. A function or a line of cost that the section's own service area already shows is left
+// out, and `usersAbove` says that the area shows user counts, so that the block below never says there are none.
 function sectionFigures(found, areas) {
   const lines = (areas ? areas.data : []).flatMap(a => a.cost_lines), told = new Set(lines.flatMap(l => l.functions)), known = new Set(lines.map(l => l.id));
   const each = rows => [...new Map(rows).values()];
   return { spending: each(found.data.flatMap(t => t.service.spending).filter(f => !told.has(f.code)).map(f => [f.code, f])),
-           users: each(found.data.flatMap(t => t.service.users).filter(u => !known.has(u.id)).map(u => [u.id, u])) };
+           users: each(found.data.flatMap(t => t.service.users).filter(u => !known.has(u.id)).map(u => [u.id, u])),
+           usersAbove: lines.some(l => l.users) };
 }
 const ACCOUNTS_OF = { kommune: "kommunene", fylkeskommune: "fylkeskommunene" };
 const ssbTable = n => el("a", { href: "https://www.ssb.no/statbank/table/" + n, rel: "noopener" }, "SSB tabell " + n);
-function sectionCostBlock({ spending, users }) {
+function sectionCostBlock({ spending, users, usersAbove }) {
   if (!spending.length && !users.length) return null;
   return el("section", { class: "group", id: "liste-kostnad", tabindex: "-1", "aria-label": "Kostnad og brukere, hele landet" },
     el("h3", {}, "Kostnad og brukere, hele landet"),
@@ -464,8 +466,8 @@ function sectionCostBlock({ spending, users }) {
     spending.length ? foldedFrom(spending.slice().sort((x, y) => y.net - x.net).map(f => el("li", {}, el("strong", {}, f.label), " ", el("span", { class: "tag" }, "KOSTRA " + f.code),
       el("div", {}, kroner(f.net) + " netto brukte " + ACCOUNTS_OF[f.level] + " i " + f.year + (f.gross === null ? "" : " (brutto " + kroner(f.gross) + ")") + ". ", ssbTable(f.ssb_table)))), SERVICES_SHOWN, n => "Vis de " + number(n) + " andre funksjonene") : null,
     users.length ? el("ul", { class: "list" }, users.map(u => el("li", {}, el("strong", {}, number(u.users) + " brukere"), " (" + u.users_label + ", " + u.users_year + ") i " + number(u.kommuner_with_users) + " kommuner med tall. ",
-      link("service-area/" + enc(u.service_area_id), "Se tjenesteområdet"))))
-      : el("p", { class: "soft" }, "Vi har ikke tall for antall brukere av disse tjenestene ennå."));
+      u.users_table ? [ssbTable(u.users_table.replace(/^ssb:table:/, "")), ". "] : null, link("service-area/" + enc(u.service_area_id), "Se tjenesteområdet"))))
+      : el("p", { class: "soft" }, usersAbove ? "Brukertallene står under tjenesteområdet over." : "Vi har ikke tall for antall brukere av disse tjenestene ennå."));
 }
 // ---- Regel-IDE's open service catalogue (issue #209): another's machine proposal, checked by an AI and not by a person ----
 function regelideMark(body) {  // who made the text, said next to the text itself (AGENTS.md rule 4)

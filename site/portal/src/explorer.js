@@ -214,10 +214,12 @@ async function section(id) {
   const layer3 = regs.length ? el("div", {}, el("p", { class: "soft" }, "Henter …")) : null;
   const tied = services ? services.data : [], registered = registeredOf(tied), figures = sectionFigures(services || { data: [] }, areas);
   const areaLines = areas ? areas.data.flatMap(a => a.cost_lines) : [], one = figures.spending.length === 1 ? figures.spending[0] : null;
+  const duties = [duty, further].flatMap(found => found ? found.data : []);   // a section is in one of the two, never in both
   // Everything found around the section, in the order it stands on the page: how many, what, and the block that holds it. A new
   // kind of content is one entry here. What was looked for and not found is named in one line below, never as a row of zeros.
   const around = [
     { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
+    { n: duties.length, label: "kandidater: ord i paragrafen kan legge en plikt på kommunen", one: "kandidat: ord i paragrafen kan legge en plikt på kommunen", target: duty && duty.data.length ? "liste-plikt" : "liste-plikt-flere", mark: notReviewed },
     { n: tied.length, label: "tjenester paragrafen kan gjelde", one: "tjeneste paragrafen kan gjelde: " + (tied.length ? tied[0].service.label : ""), none: services && services.page.through_chapters ? (regelide && regelide.data.length ? "andre tjenester" : "tjenester") : null, target: "liste-tjenestetype", mark: notReviewed },
     { n: registered.length, label: "digitale tjenester og skjemaer kommuner har registrert", one: "digital tjeneste eller skjema en kommune har registrert", none: tied.length ? "digitale tjenester og skjemaer registrert av kommuner" : null, target: "liste-digitale" },
     { n: regelide ? regelide.data.length : 0, label: "tjenester i Regel-IDEs katalog oppgir paragrafen som hjemmel", one: "tjeneste i Regel-IDEs katalog oppgir paragrafen som hjemmel", target: "liste-regelide", mark: notReviewed },
@@ -271,11 +273,11 @@ async function section(id) {
     // Then everything around it, how much and where on the page, so that nobody has to scroll to learn what is there.
     impact,
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
-    duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
+    duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", tabindex: "-1", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
-    further && further.data.length ? el("section", { class: "group", id: "liste-plikt-flere", "aria-label": "Kandidat: plikt for kommunen, funnet på en annen måte" },
+    further && further.data.length ? el("section", { class: "group", id: "liste-plikt-flere", tabindex: "-1", "aria-label": "Kandidat: plikt for kommunen, funnet på en annen måte" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Ordene er paragrafens egne. Ingen person har validert at de legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, further.data.map(moreDutyItem)), caveats(further)) : null,

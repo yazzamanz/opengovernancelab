@@ -130,6 +130,25 @@ def test_a_figure_the_sections_own_service_area_shows_is_not_shown_twice():
     assert render("(a => sectionCostBlock(sectionFigures(a.found, a.areas)) || document.createElement('nothing'))", {"found": FOUND, "areas": areas})["tag"] == "nothing"
 
 
+@needs_node
+def test_users_the_service_area_above_shows_are_never_said_to_be_missing_below():
+    """QA on PR 457: a section with a service area that has users, and a service with the same count, said both the number and that there is none."""
+    users = {"id": "cost:1", "users": 151999, "users_label": "hjemmetjenester", "users_year": "2025", "kommuner_with_users": 350, "users_table": "ssb:table:12003", "service_area_id": "service_area:x"}
+    found = {"data": [dict(TIE, service=dict(SERVICE, users=[users]))], "caveats": []}
+    shown = "(a => sectionCostBlock(sectionFigures(a.found, a.areas)))"
+    said = text(render(shown, {"found": found, "areas": {"data": [{"cost_lines": [dict(users, functions=["254"])]}]}}))
+    assert "Fagopplæring i arbeidslivet" in said and "Vi har ikke tall" not in said and "Brukertallene står under tjenesteområdet over." in said
+    without = text(render(shown, {"found": FOUND, "areas": {"data": [{"cost_lines": [{"id": "cost:2", "functions": ["254"], "users": None}]}]}}))
+    assert "Vi har ikke tall for antall brukere av disse tjenestene ennå." in without
+    own = render(shown, {"found": found, "areas": None})
+    assert "151" in text(own) and "https://www.ssb.no/statbank/table/12003" in [a["attrs"]["href"] for a in find(own, "a")]
+
+
+def test_the_overview_counts_the_duty_candidates_and_jumps_to_them():
+    assert "[duty, further].flatMap(" in SECTION and '"liste-plikt" : "liste-plikt-flere", mark: notReviewed' in SECTION
+    assert SECTION.count('id: "liste-plikt", tabindex: "-1"') == SECTION.count('id: "liste-plikt-flere", tabindex: "-1"') == 1
+
+
 def test_the_page_names_what_it_did_not_find_in_one_line_and_shows_no_row_of_zero():
     assert "around.filter(a => a.n).map(" in SECTION and '"Vi fant ikke " + listed(notFound)' in SECTION and "Det kan likevel finnes." in SECTION
     for empty in ('list("hjemmel", hjemmel, "")', 'list("henviser", henviser, "")', 'list("ut", ut, "")'):
