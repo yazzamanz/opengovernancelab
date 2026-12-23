@@ -2,7 +2,7 @@
 // A language model wrote it before the build, and the gate ogl_publish.decisionsheet let it in; nothing is written here. The
 // page has no score and no best course. It shows what nobody has assessed, and it says of every statement whether it is a
 // fact from a source, an analysis or a proposal. A number in brackets leads to the source. People decide.
-// [the point, its name in the table, the words for it in "Ingen har vurdert …"]
+// [the point, its name in the table, the words for it in "Dette er ikke vurdert for et eneste valg: …"]
 const POINTS = [["law", "Hva loven sier", "hva loven sier"], ["cost", "Hva det koster", "hva det koster"], ["staff", "Hva det betyr for ansatte", "hva det betyr for ansatte"], ["who_gains_who_loses", "Hvem vinner, og hvem taper", "hvem som vinner og taper"],
   ["risk", "Hva kan gå galt", "hva som kan gå galt"], ["can_be_undone", "Kan det gjøres om?", "om det kan gjøres om"]];
 const POINT_NAME = Object.fromEntries(POINTS.map(([key, name]) => [key, name])), NOT_ASSESSED = "Ikke vurdert";
@@ -40,7 +40,7 @@ function decisionSheet(sheet, today) {
       el("div", {}, el("dt", {}, "Når"), el("dd", {}, when ? [when.date ? el("strong", {}, "Innen " + day(when.date) + ". ") : null, kiTag(when.statement.kind), " ", when.statement.text, refs(when.statement.facts)] : "Ingen av kildene oppgir en frist."))),
     el("h2", {}, "Hvorfor nå"), el("ul", { class: "ki-points" }, sheet.why_now.map(s => say(s, "li"))),
     el("h2", {}, "Valgene side om side"),
-    missing.length ? el("p", { class: "decide-missing" }, el("strong", {}, "Ingen har vurdert " + missing.join(", eller ") + ", for noen av valgene."), " Finn ut av det før dere velger.") : null, table,
+    missing.length ? el("p", { class: "decide-missing" }, el("strong", {}, "Dette er ikke vurdert for et eneste valg: " + missing.join(", og ") + "."), " Finn ut av det før dere velger.") : null, table,
     room.length ? [el("h2", {}, "Hva loven krever, og hva dere kan velge"), el("p", { class: "soft" }, "KI har lest hva slags krav hver paragraf er. ", notReviewed(), " Siden sier ikke at et valg er lovlig eller ulovlig. Den viser hvilke paragrafer dere må lese."),
       el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
         el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + (/^\p{Lu}/u.test(s.quote) ? "" : "… ") + s.quote + (/[.!?]$/.test(s.quote) ? "" : " …") + "»") : null))))))] : null,

@@ -56,7 +56,7 @@ def test_what_nobody_has_assessed_is_said_in_the_cell_and_for_all_the_courses():
     rows = {text(find(row, "th")[0]): row for row in find(find(block, "tbody")[0], "tr")}
     cost = next(row for name, row in rows.items() if name.startswith("Hva det koster"))
     assert text(find(cost, "td")[2]).endswith("Ikke vurdert")
-    assert "Ingen har vurdert hva det betyr for ansatte, for noen av valgene." in text(block)
+    assert "Dette er ikke vurdert for et eneste valg: hva det betyr for ansatte." in text(block)
     assert "Hva det betyr for ansatte: ikke vurdert" in text(block)   # the weakest ground, for each course
 
 
