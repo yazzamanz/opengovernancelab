@@ -1,12 +1,14 @@
 """What a team, or an AI agent, needs to build a service: the build basis (issue #191).
 
-``data/build_basis/<service>.json`` holds one service taken all the way: what the service is, the terms, the rates with
+A basis holds one service taken all the way: what the service is, the terms, the rates with
 their dates, the data it needs and where the data is, the rules in the order they apply, the steps, what people decide,
-what it costs, where the sources disagree, what is missing, and test cases with their answers. ``data/solutions.json``
-holds systems that already do a service, and catalogues where more can be found.
+what it costs, where the sources disagree, what is missing, and test cases with their answers. Beside the bases stands a
+list of systems that already do a service, and catalogues where more can be found.
 
-**Every word of it is a draft an AI session wrote.** The file says which model and when (``generated_by``) and is
-``unreviewed``. ``check_basis`` refuses a file that does not say so, a claim with no source, and a rule nobody can follow back.
+**Every word of it is a draft an AI session wrote, so it is read only from the files given with ``--model-drafts``.** A basis
+is many lines there, one for each source, rule, requirement and test and one for each other part (``basis_lines``), and
+``bases_of`` puts them together again; a system is one line (``solution_lines``, ``solutions_of``). No code names the file.
+Each line says which model wrote it and when (``generated_by``) and is ``unreviewed``. ``check_basis`` refuses a basis that does not say so, a claim with no source, and a rule nobody can follow back.
 
 **A quote from a law or a regulation names its section**, and the build looks it up word for word in the text of that
 day (``quotes`` lists them). A quote that is no longer there marks the rule as one to read again. Other sources, such as
@@ -35,12 +37,14 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterable, Iterator, Mapping
-from importlib import resources
 from typing import Any
 
 from ..ids.legal import law_graph_id
 
 PREFIX = "service_type:"
+BASIS, SOLUTION = "service_build_basis", "service_solution"   # the kinds of line in the file of drafts, each named by its table
+EACH = ("sources", "rules", "requirements", "tests")   # parts with one line for each entry; every other part is one line
+PLACES = {"solution": "solutions", "shared_part": "shared_parts", "catalogue": "catalogues"}
 LEGAL = ("law", "regulation")   # kinds of source whose sections are in the law graph
 SOURCE_KINDS = (*LEGAL, "regulation_notes", "interpretation", "guidance", "calculation", "agreement", "api", "statistics", "local_practice")
 SOURCE_STATES = ("current", "older_wording", "partly_outdated", "not_in_force")
@@ -62,21 +66,63 @@ _DOCUMENT = re.compile(r"^(LOV|FOR)-(\d{4}-\d{2}-\d{2}(?:-\d+)?)$")
 _KIND = {"LOV": "lov", "FOR": "forskrift"}
 
 
-def load_bases() -> dict[str, dict[str, Any]]:
-    """Every written build basis, by the id of its service type."""
-    folder = resources.files(__package__).joinpath("data", "build_basis")
-    files = sorted((f for f in folder.iterdir() if f.name.endswith(".json")), key=lambda f: f.name)
+def _line(kind: str, id_: str, record: Mapping[str, Any], rest: Mapping[str, Any]) -> dict[str, Any]:
+    by = record["generated_by"]
+    return {"id": id_.replace("_", "-"), "kind": kind, **rest, "written_on": by["version"], "generated_by": by, "review_status": record["review_status"]}
+
+
+def basis_lines(basis: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The basis as lines for the file of drafts. The first says how many entries each part in ``EACH`` has, so that a lost line is seen."""
+    id_, parts = basis["service_type"], {k: v for k, v in basis.items() if k not in ("service_type", "generated_by", "review_status")}
+    start = "build-basis-" + id_.removeprefix(PREFIX)
+    lines = [_line(BASIS, start, basis, {"service_type": id_, "part": "parts", "content": {p: len(parts[p]) if p in EACH else None for p in parts}})]
+    for part, content in parts.items():
+        entries = [(f"{start}-{part}-{n}", c) for n, c in enumerate(content, 1)] if part in EACH else [(f"{start}-{part}", content)]
+        lines += [_line(BASIS, name, basis, {"service_type": id_, "part": part, "content": c}) for name, c in entries]
+    return lines
+
+
+def solution_lines(found: Mapping[str, Any]) -> list[dict[str, Any]]:
+    return [_line(SOLUTION, "system-" + entry["id"], entry, {"place": place, "content": {k: v for k, v in entry.items() if k not in ("generated_by", "review_status")}})
+            for place, part in PLACES.items() for entry in found[part]]
+
+
+def bases_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Every build basis among the lines, by the id of its service type. ``ValueError`` when a line is missing, there twice or marked otherwise than the rest."""
+    own: dict[str, list[Mapping[str, Any]]] = {}
+    for line in lines:
+        if line.get("kind") == BASIS:
+            own.setdefault(line["service_type"], []).append(line)
     found = {}
-    for file in files:
-        basis = json.loads(file.read_text("utf-8"))
-        if file.name != basis["service_type"].removeprefix(PREFIX) + ".json":
-            raise ValueError(f"{file.name}: the file is named by its service type, {basis['service_type']}")
-        found[basis["service_type"]] = basis
+    for id_, of_it in own.items():
+        first = of_it[0]
+        for line in of_it:
+            _drafted(line["id"], line)
+            if any(line.get(k) != first.get(k) for k in ("generated_by", "written_on")) or line["written_on"] != line["generated_by"]["version"]:
+                raise ValueError(f"{line['id']}: names another model or day than the rest of the basis")
+        if len({line["id"] for line in of_it}) != len(of_it):
+            raise ValueError(f"{id_}: a line is there twice")
+        holds = next((line["content"] for line in of_it if line["part"] == "parts"), None)
+        by_part: dict[str, list[Any]] = {}
+        for line in of_it:
+            by_part.setdefault(line["part"], []).append(line["content"])
+        by_part.pop("parts", None)
+        if holds is None or set(by_part) - set(holds) or any(len(by_part.get(p, [])) != (1 if n is None else n) for p, n in holds.items()):
+            raise ValueError(f"{id_}: a line is missing, or one is there that the first line does not count")
+        found[id_] = {"service_type": id_, "generated_by": first["generated_by"], "review_status": first["review_status"],
+                      **{p: by_part[p][0] if n is None else by_part.get(p, []) for p, n in holds.items()}}
     return found
 
 
-def load_solutions() -> dict[str, Any]:
-    return json.loads(resources.files(__package__).joinpath("data", "solutions.json").read_text("utf-8"))
+def solutions_of(lines: Iterable[Mapping[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """The systems, shared parts and catalogues among the lines, each with the model that wrote it."""
+    found: dict[str, list[dict[str, Any]]] = {part: [] for part in PLACES.values()}
+    for line in lines:
+        if line.get("kind") == SOLUTION:
+            if line.get("place") not in PLACES:
+                raise ValueError(f"{line.get('id')}: its place is one of {', '.join(PLACES)}")
+            found[PLACES[line["place"]]].append({**line["content"], "generated_by": line.get("generated_by"), "review_status": line.get("review_status")})
+    return found
 
 
 def document_id(document: str) -> str:
@@ -256,11 +302,11 @@ def _check_parts_to_build_from(name: str, basis: Mapping[str, Any], rules: set[s
 
 def check_solutions(found: Mapping[str, Any], known: Iterable[str]) -> None:
     known = set(known)
-    _drafted("solutions", found)
     everything = [*found["solutions"], *found["shared_parts"], *found["catalogues"]]
     if len({e["id"] for e in everything}) != len(everything):
         raise ValueError("solutions: an id is used twice")
     for entry in everything:
+        _drafted(f"solutions: {entry['id']}", entry)
         if not entry["url"].startswith("https://") or not _DATE.match(entry["checked_on"]):
             raise ValueError(f"solutions: {entry['id']} has an https address and the day it was looked at")
     for entry in [*found["solutions"], *found["shared_parts"]]:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -11,7 +12,7 @@ from ogl_ontology.services import build_basis as bases
 from ogl_ontology.services import compliance
 from ogl_ontology.services.engines import calculate
 
-SHIPPED = bases.load_bases()
+SHIPPED = bases.bases_of(json.loads(line) for line in (Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines())
 KINDERGARTEN, LICENCE = SHIPPED["service_type:redusert-foreldrebetaling-i-barnehage"], SHIPPED["service_type:skjenkebevilling"]
 
 

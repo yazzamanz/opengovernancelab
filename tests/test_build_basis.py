@@ -14,22 +14,31 @@ from ogl_ontology.services import build_basis as bases
 from ogl_ontology.services.engines import ENGINES as CODE   # the code that runs the rules of each basis
 from ogl_publish import buildbasis as read
 from ogl_publish.export import export
+from ogl_publish.modeltext import marking_faults
 from ogl_publish.steps import buildbasis as step
 from ogl_publish.store import load, open_readonly
 
-from test_publish import BUILD_BASIS, BUILD_SOLUTIONS, S1, S2, TYPE, TYPE_GONE, make_build
+from test_publish import BUILD_BASIS, BUILD_SOLUTIONS, S1, S2, SERVICE_TYPES, TYPE, TYPE_GONE, make_build, type_line
 
-KNOWN = [t["id"] for t in read_drafts(Path(__file__).resolve().parents[1] / "core/publish/drafts/service_types.jsonl")["service_types"]]
-SHIPPED = bases.load_bases()
+ROOT = Path(__file__).resolve().parents[1]
+KNOWN = [t["id"] for t in read_drafts(ROOT / "core/publish/drafts/service_types.jsonl")["service_types"]]
+LINES = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()]
+SHIPPED = bases.bases_of(LINES)
 FIRST = SHIPPED["service_type:redusert-foreldrebetaling-i-barnehage"]
 
 
-def rebuilt(tmp_path: Path, basis: dict):
+def give(tmp_path: Path, lines: list[dict]) -> None:
+    """The service types of the small build and these lines as its file of drafts."""
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(line) + "\n" for line in (*map(type_line, SERVICE_TYPES), *lines)), "utf-8")
+
+
+def rebuilt(tmp_path: Path, basis: dict | None, solutions: dict = BUILD_SOLUTIONS):
     build = make_build(tmp_path)
+    give(tmp_path, [*(bases.basis_lines(basis) if basis else []), *bases.solution_lines(solutions)])
     for name in ("service_build_basis", "service_solution"):
         build.tables.pop(name)
     build.checks.clear()
-    step.run(build, {"build_bases": {TYPE: basis}, "build_solutions": BUILD_SOLUTIONS})
+    step.run(build, {})
     return build
 
 
@@ -38,7 +47,7 @@ def rebuilt(tmp_path: Path, basis: dict):
 def test_the_shipped_files_follow_the_rules():
     for basis in SHIPPED.values():
         bases.check_basis(basis, KNOWN)
-    bases.check_solutions(bases.load_solutions(), KNOWN)
+    bases.check_solutions(bases.solutions_of(LINES), KNOWN)
 
 
 SFO = SHIPPED["service_type:redusert-foreldrebetaling-i-sfo"]
@@ -337,12 +346,50 @@ def test_a_file_that_breaks_a_rule_is_refused(change, words):
 
 
 @pytest.mark.parametrize("change, words", [
-    ({"licence": None}, "open source with a licence"), ({"url": "http://example.no"}, "https"), ({"service_types": ["service_type:finnes-ikke"]}, "known service types")])
+    ({"licence": None}, "open source with a licence"), ({"url": "http://example.no"}, "https"), ({"service_types": ["service_type:finnes-ikke"]}, "known service types"),
+    ({"generated_by": None}, "which model"), ({"review_status": "reviewed"}, "unreviewed")])
 def test_a_solution_that_breaks_a_rule_is_refused(change, words):
     found = copy.deepcopy(BUILD_SOLUTIONS)
     found["solutions"][0].update(change)
     with pytest.raises(ValueError, match=words):
         bases.check_solutions(found, [TYPE])
+
+
+# --- the drafts reach the build only through the option ---------------------------------------------------------------
+
+def test_a_basis_put_in_lines_comes_back_the_same_and_every_line_is_marked():
+    for basis in (*SHIPPED.values(), BUILD_BASIS):
+        lines = bases.basis_lines(basis)
+        assert bases.bases_of(lines) == {basis["service_type"]: basis} and list(bases.bases_of(lines)[basis["service_type"]]) == list(basis)
+        assert not [line["id"] for line in lines if marking_faults(line)]
+    assert not [line["id"] for line in LINES if line["kind"] in (bases.BASIS, bases.SOLUTION) and marking_faults(line)]
+
+
+@pytest.mark.parametrize("change, words", [
+    (lambda lines: lines.pop(), "a line is missing"), (lambda lines: lines.pop(0), "a line is missing"),
+    (lambda lines: lines.append(lines[-1]), "there twice"), (lambda lines: lines[3].update(generated_by=None), "which model"),
+    (lambda lines: lines[3].update(review_status="reviewed"), "unreviewed"), (lambda lines: lines[3].update(part="ukjent"), "does not count"),
+    (lambda lines: lines[3].update(written_on="2026-12-23"), "another model or day"),
+    (lambda lines: lines[3].update(generated_by={"model": "another", "version": "2026-12-22"}), "another model or day")])
+def test_a_line_that_is_lost_or_marked_otherwise_stops_the_build(change, words):
+    lines = copy.deepcopy(bases.basis_lines(BUILD_BASIS))
+    change(lines)
+    with pytest.raises(ValueError, match=words):
+        bases.bases_of(lines)
+
+
+def test_no_code_names_or_packs_a_file_of_bases_or_systems():
+    """Rule 7 as decided on PR #427 and #457: what a model wrote is read only from the files given with --model-drafts."""
+    data = ROOT / "core/ontology/ogl_ontology/services/data"
+    assert not (data / "build_basis").exists() and not (data / "solutions.json").exists()
+
+
+def test_a_build_whose_drafts_hold_no_basis_and_no_systems_says_that_nobody_wrote_them(tmp_path: Path):
+    build = rebuilt(tmp_path, None, {"solutions": [], "shared_parts": [], "catalogues": []})
+    row = next(r for r in build.rows("service_build_basis") if r["service_type_id"] == TYPE)
+    states = {p["part"]: p["state"] for p in row["parts"]}
+    assert row["basis"] is None and row["generated_by"] is None and states["rules"] == states["solutions"] == "missing" and build.rows("service_solution") == []
+    assert all(c["passed"] for c in build.checks)
 
 
 # --- the build ----------------------------------------------------------------------------------------------------
@@ -378,7 +425,7 @@ def test_a_new_duty_in_a_quoted_section_is_listed(tmp_path: Path):
         build.tables.pop(name)
     section = next(r for r in build.rows("section") if r["id"] == S1)
     section["text"] += " Kommunen må svare innen en uke."
-    step.run(build, {"build_bases": {TYPE: BUILD_BASIS}, "build_solutions": BUILD_SOLUTIONS})
+    step.run(build, {})
     row = next(r for r in build.rows("service_build_basis") if r["service_type_id"] == TYPE)
     assert row["requirements_not_placed"] == [{"section_id": S1, "sentence": "Kommunen må svare innen en uke."}]
 
@@ -393,7 +440,7 @@ def test_a_build_without_service_types_has_no_build_basis(tmp_path: Path):
 
 def test_every_system_and_catalogue_says_which_model_wrote_it_and_when(tmp_path: Path):
     build = rebuilt(tmp_path, BUILD_BASIS)
-    assert all(r["generated_by"] == BUILD_SOLUTIONS["generated_by"] and r["review_status"] == "unreviewed" for r in build.rows("service_solution"))
+    assert all(r["generated_by"] == BUILD_BASIS["generated_by"] and r["review_status"] == "unreviewed" for r in build.rows("service_solution"))
     named = {c["check"]: c["passed"] for c in build.checks}
     assert named["build basis: every solution is unreviewed and says which model wrote it and when"]
 

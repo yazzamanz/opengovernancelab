@@ -9,7 +9,7 @@ The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for 
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
 count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
-the build basis's list of solutions (issue #191) and the list of services (issue #495). A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard
+the build bases and their list of solutions (issue #191) and the list of services (issue #495). A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard
 check of its own has passed.
 """
 
@@ -30,7 +30,7 @@ from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND, "service_type")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
+OTHER_KINDS = (decisionsheet.KIND, "service_type", "service_build_basis", "service_solution")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -62,10 +62,13 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
+    "service_build_basis": "what is needed to build a service (issue #191): rules, steps and test cases, not a list of claims. ogl_ontology.services.build_basis "
+                           "wants a source behind every rule, and the build looks each quote from the law up. steps/buildbasis.py holds every row unreviewed, with model and day.",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
-ONLY_WHILE_CHECKED = {"service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+ONLY_WHILE_CHECKED = {"service_build_basis": "build basis: every basis says which model wrote it and is unreviewed",
+                      "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
                       "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"}
 
 

@@ -18,6 +18,8 @@ SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
+# Ours is the drafting. The words of public bodies that some drafts quote are not ours to license, and no publisher states a licence for them.
+DRAFTS_LICENCE = "Apache-2.0 (not stated for the words of public bodies quoted in it)"
 LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
@@ -165,8 +167,9 @@ def _build(args: argparse.Namespace) -> int:
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
-        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
-                            licence_verified=False, attribution=DRAFTS))
+        # The build bases among them (issue #191) quote public bodies' circulars and guides, so the file names the ground those words are reused on.
+        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence=DRAFTS_LICENCE,
+                            licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
     if args.service_types:
