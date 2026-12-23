@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -62,7 +62,8 @@ stopped() {
 trap stopped EXIT
 
 step "install"
-"$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
+# The conformance extra (rdflib, pyshacl) reads Regel-IDE's JSON-LD catalogue and checks it against CPSV-AP-NO (issue #209).
+"$PYTHON" -m pip install --quiet --disable-pip-version-check -e ".[conformance]"
 
 # The sources that are asked over the network, apart from Lovdata's packs, are asked beside the rest: at the pace each one
 # allows they take minutes of waiting, and the law graph can be made meanwhile (issue #432). Each publisher has one job
@@ -90,7 +91,8 @@ KORDIR="${OGL_KOR_DIR:-$WORK/kor}"
 FDKDIR="${OGL_FDK_DIR:-$WORK/fdk}"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 HDDIR="${OGL_HELSEDIR_DIR:-$WORK/helsedirektoratet}"
-mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR"
+RIDIR="${OGL_REGELIDE_DIR:-$WORK/regelide}"
+mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$RIDIR"
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
@@ -122,10 +124,17 @@ if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then beside stor
 # Set OGL_FORMS_DIR (oppgaveregisteret_forms.jsonl and oppgaveregisteret_legal_links.jsonl), OGL_KOR_DIR (kor_duties.jsonl
 # and kor_legal_links.jsonl) or OGL_FDK_DIR (fdk_services.jsonl) to a folder that already holds the files to build without
 # asking.
+# Regel-IDE's open service catalogue (issue #209) is read in the same job, after the catalogue: one JSON-LD file from its
+# repository, one request at a pinned commit, so a newer catalogue comes in only by a reviewed change to REGELIDE_COMMIT. The
+# catalogue states NLOD 2.0 in its own data; the connector stops if it does not, and runs the CPSV-AP-NO SHACL gate. It is a
+# machine proposal checked by an AI, and the build marks every row unreviewed. Set OGL_REGELIDE_DIR to a folder that already
+# holds the connector's regelide_services.manifest.json to build without asking.
+REGELIDE_COMMIT=1837e82729f4bf8b62116a049c8453366ac08971
 ask_registers() {
   if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" || return 1; fi
   if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then "$PYTHON" -m kor duties --out "$KORDIR" || return 1; fi
   if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then "$PYTHON" -m public_services fdk --out "$FDKDIR" || return 1; fi
+  if [ ! -s "$RIDIR/regelide_services.manifest.json" ]; then "$PYTHON" -m public_services regelide --commit "$REGELIDE_COMMIT" --out "$RIDIR" || return 1; fi
 }
 beside registers ask_registers
 
@@ -177,7 +186,7 @@ step "is the graph sound"
 # Reporting forms and the legal basis each one states (Oppgaveregisteret, asked above), and each basis looked up in the two packs.
 step "reporting forms (Oppgaveregisteret)"
 mkdir -p "$WORK/form-links" "$WORK/kor-links"
-wait_for registers "Oppgaveregisteret, KOR or Felles datakatalog"
+wait_for registers "Oppgaveregisteret, KOR, Felles datakatalog or Regel-IDE"
 stored form-links --out "$WORK/form-links/service_law_links_asserted.jsonl" -- core/ontology/lab/run_asserted.py "$FORMS/oppgaveregisteret_legal_links.jsonl" \
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
@@ -243,7 +252,7 @@ wc -l "$WORK/service-areas/group_links.jsonl" "$WORK/service-areas/kommune_servi
 step "services: the project's draft for kommuner, and Felles datakatalog"
 mkdir -p "$WORK/service-types"
 stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
-wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
+wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl" "$RIDIR/regelide_services.jsonl" "$RIDIR/regelide_legal_links.jsonl"
 
 # The last step that can come from the store is done: how many did, in one line of the log.
 reused=$(grep -c '^reused ' "$WORK/store-tally" || true)
@@ -322,6 +331,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
+  --regelide "$RIDIR/regelide_services.manifest.json" \
   --model-drafts "$WORK/model_drafts.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
