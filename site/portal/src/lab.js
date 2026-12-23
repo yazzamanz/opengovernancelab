@@ -207,15 +207,15 @@ async function kommuneView(asked) {
     el("button", { type: "submit" }, "Vis"), chosen ? link("kommune/alle", "Alle kommuner samlet") : null, forget, pickSays);
   const place = locator(kommuner, pick, k => { keep.set("fant", k.code); go(k, true); });
   picker.prepend(place.box);
+  picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
+    const several = k ? [] : kommunerNamed(kommuner, pick.value);
+    if (k) go(k); else if (several.length > 1 && several.length < 7) pickSays.replaceChildren("Flere kommuner passer. Velg: ", ...several.map(s => el("button", { type: "button", onclick: () => go(s) }, s.name)));
+    else pickSays.textContent = pick.value.trim() ? "Fant ikke én kommune med det navnet. Velg et navn fra listen." : "Skriv navnet på kommunen først."; });
   if (!chosen && code !== "alle" && kommuner.length) {   // a mistyped or outdated number is said, and no figures stand under it (issue #461)
     show(trailBar(), el("h1", { class: "small" }, "Vi fant ingen kommune med nummer " + code), el("p", {}, "Numrene endres når kommuner slås sammen eller deles. Velg kommunen din her."), picker);
     foot(areas); return;
   }
   if (!home && !asked) placeAllowed().then(yes => { if (yes && picker.isConnected) borders().then(place.look).catch(() => {}); });
-  picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
-    const several = k ? [] : kommunerNamed(kommuner, pick.value);
-    if (k) go(k); else if (several.length > 1 && several.length < 7) pickSays.replaceChildren("Flere kommuner passer. Velg: ", ...several.map(s => el("button", { type: "button", onclick: () => go(s) }, s.name)));
-    else pickSays.textContent = pick.value.trim() ? "Fant ikke én kommune med det navnet. Velg et navn fra listen." : "Skriv navnet på kommunen først."; });
   // The areas with accounts, a row for each line of cost. The figures are SSB's; the order is the build's, and nothing is ranked.
   const accountRows = withFigures.flatMap(a => { return a.cost_lines.map(l => ({ a, l })); });
   const accountYears = [...new Set(accountRows.map(r => r.l.year))].sort().join(" og ");
