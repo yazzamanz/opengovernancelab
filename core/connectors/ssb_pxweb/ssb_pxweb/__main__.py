@@ -18,6 +18,11 @@ speak to a duty of the kommuner, latest year (issue #233).
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
+With ``--last-good DIR`` the first five keep the files of each good run in DIR. When SSB then cannot be read, the files kept there are
+used, if they are at most 14 days old and for the same set of kommuner, and the run says so in a line that starts with ``[figures]``
+(issue #547). They keep the time they were read, and the portal shows that day. A 401 or 403 is a refusal and no fault that passes:
+then nothing kept is used.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 a source could not be read (nothing is written).
 """
@@ -31,9 +36,10 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from public_services.http import SourceError, get_json
+from public_services import last_good
+from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, indicators, klass, population, regions, users
+from . import __version__, accounts, catalogue, indicators, klass, population, pxweb, regions, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -65,7 +71,7 @@ def _stamp(text: str) -> str:
     return text
 
 
-def run_population(out: Path, on: str, alternatives: list[str], retrieved_at: str | None = None, get=get_json) -> dict:
+def run_population(out: Path, on: str, alternatives: list[str], retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     kommuner = klass.kommuner_at(on, get)
     records, facts = population.build(kommuner, on[:4], alternatives, get, retrieved_at)
@@ -102,15 +108,15 @@ def run_population(out: Path, on: str, alternatives: list[str], retrieved_at: st
     return manifest
 
 
-def run_service_users(out: Path, on: str, retrieved_at: str | None = None, get=get_json) -> dict:
+def run_service_users(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     return _run_tables(out, on, users.TABLES, USERS_FILE, USERS_MANIFEST, retrieved_at, get)
 
 
-def run_accounts(out: Path, on: str, retrieved_at: str | None = None, get=get_json) -> dict:
+def run_accounts(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get)
 
 
-def run_duty_indicators(out: Path, on: str, retrieved_at: str | None = None, get=get_json) -> dict:
+def run_duty_indicators(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     return _run_tables(out, on, indicators.TABLES, INDICATORS_FILE, INDICATORS_MANIFEST, retrieved_at, get)
 
 
@@ -146,10 +152,8 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
     return manifest
 
 
-def run_function_totals(out: Path, retrieved_at: str | None = None, get=get_json) -> dict:
+def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     """The whole country's spending on every KOSTRA function, latest year, as SSB sums it (table 12367, region EAK)."""
-    from . import pxweb
-
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     url = pxweb.data_url(accounts.TOTALS_TABLE, accounts.TOTALS_SELECT)
     dataset = get(url)
@@ -179,7 +183,7 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=get_json
 REGIONS_FILE, REGION_CHANGES_FILE, REGIONS_MANIFEST = "regions.jsonl", "region_changes.jsonl", "ssb_regions.manifest.json"
 
 
-def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=get_json) -> dict:
+def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     """Region codes with validity dates, and Klass's list of changes, for kommune, fylke, fylkeskommune and bydel."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     periods, changes, facts = regions.build(to, get)
@@ -216,7 +220,7 @@ def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=get_jso
 TABLES_FILE, VARIABLES_FILE, TABLES_MANIFEST = "tables.jsonl", "variables.jsonl", "ssb_tables.manifest.json"
 
 
-def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = None, get=get_json) -> dict:
+def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     """SSB's list of tables, and the variables and value codes of the tables named."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     tables, facts = catalogue.tables(get)
@@ -255,6 +259,29 @@ def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = 
     return manifest
 
 
+KEPT = {"population": (RECORDS_FILE, MANIFEST_FILE), "service-users": (USERS_FILE, USERS_MANIFEST), "accounts": (ACCOUNTS_FILE, ACCOUNTS_MANIFEST),
+        "duty-indicators": (INDICATORS_FILE, INDICATORS_MANIFEST), "function-totals": (TOTALS_FILE, TOTALS_MANIFEST)}
+
+
+def _with_last_good(command: str, out: Path, kept: Path, on: str | None, ask) -> dict:
+    """Ask SSB and keep the answer; or, when SSB cannot be read, use the last good one."""
+    records, manifest_file = KEPT[command]
+    try:
+        manifest = ask()
+    except Refused:
+        raise
+    except SourceError as error:
+        try:
+            manifest = last_good.use(kept, out, records, manifest_file, datetime.now(timezone.utc).date(), {"klass_date": on} if on else None)
+        except last_good.NoLastGood as none:
+            raise SourceError(f"{error}; and no earlier figures can be used: {none}") from error
+        print(f"[figures] SSB could not be read, so {records} as it was read on {manifest['retrieved_at'][:10]} is used: {error}")
+        return manifest
+    if manifest["ok"] and (why := last_good.keep(out, kept, records, manifest_file)):
+        print(f"[figures] {records} was not kept for a later build: {why}")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ssb_pxweb", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -288,22 +315,25 @@ def main(argv: list[str] | None = None) -> int:
     cat.add_argument("--out", type=Path, required=True)
     cat.add_argument("--variables", default=",".join(catalogue.DEFAULT_TABLES), help="tables whose variables and value codes are read (default: %(default)s)")
     cat.add_argument("--retrieved-at", type=_stamp)
+    for keeps in (pop, use, acc, ind, tot):
+        keeps.add_argument("--last-good", type=Path, help="a folder that keeps the files of the last good run, for a run in which SSB cannot be read")
     args = parser.parse_args(argv)
+    if args.command == "population" and args.last_good and args.alternatives != pop.get_default("alternatives"):
+        parser.error("--last-good keeps the default alternatives, so it does not go with --alternatives")
+    asks = {
+        "regions": lambda: run_regions(args.out, args.to, args.retrieved_at),
+        "tables": lambda: run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at),
+        "service-users": lambda: run_service_users(args.out, args.date, args.retrieved_at),
+        "duty-indicators": lambda: run_duty_indicators(args.out, args.date, args.retrieved_at),
+        "function-totals": lambda: run_function_totals(args.out, args.retrieved_at),
+        "accounts": lambda: run_accounts(args.out, args.date, args.retrieved_at),
+        "population": lambda: run_population(args.out, args.date, [a for a in args.alternatives.split(",") if a], args.retrieved_at),
+    }
     try:
-        if args.command == "regions":
-            manifest = run_regions(args.out, args.to, args.retrieved_at)
-        elif args.command == "tables":
-            manifest = run_tables(args.out, [t for t in args.variables.split(",") if t], args.retrieved_at)
-        elif args.command == "service-users":
-            manifest = run_service_users(args.out, args.date, args.retrieved_at)
-        elif args.command == "duty-indicators":
-            manifest = run_duty_indicators(args.out, args.date, args.retrieved_at)
-        elif args.command == "function-totals":
-            manifest = run_function_totals(args.out, args.retrieved_at)
-        elif args.command == "accounts":
-            manifest = run_accounts(args.out, args.date, args.retrieved_at)
+        if getattr(args, "last_good", None):
+            manifest = _with_last_good(args.command, args.out, args.last_good, getattr(args, "date", None), asks[args.command])
         else:
-            manifest = run_population(args.out, args.date, [a for a in args.alternatives.split(",") if a], args.retrieved_at)
+            manifest = asks[args.command]()
     except SourceError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

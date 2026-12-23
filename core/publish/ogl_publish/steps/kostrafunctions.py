@@ -66,6 +66,11 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def read_on(path: str | Path) -> str | None:
+    """The day SSB's figures were read, in UTC. The page shows it: a build can use an earlier copy (issue #547)."""
+    return min((at[:10] for record in _lines(path) if (at := (record.get("provenance") or {}).get("retrieved_at"))), default=None)
+
+
 def is_function(code: str) -> bool:
     return len(code) == 3 and code.isdigit()
 

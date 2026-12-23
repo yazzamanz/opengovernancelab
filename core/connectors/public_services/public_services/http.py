@@ -32,6 +32,7 @@ from . import __version__
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 WAITS = (15.0, 60.0)  # seconds before a page is asked for again, the first time and the second
 NOT_BETTER_LATER = frozenset({501, 505})  # the server says that it cannot do what is asked for: asking again does not help
+ONCE_MORE_WAIT = 15.0  # seconds before the one more try after a status in ``once_more``
 LONGEST_WAIT = 120.0  # a source that asks us to wait longer than this is not asked again in the same run
 
 
@@ -41,6 +42,10 @@ class SourceError(RuntimeError):
 
 class NotFound(SourceError):
     """The source answered 404 for this address."""
+
+
+class Refused(SourceError):
+    """The source answered 401 or 403: it does not want to be asked. It is never asked again for that."""
 
 
 class NoAnswer(SourceError):
@@ -87,8 +92,10 @@ def get_json(
     config: HttpConfig = HttpConfig(),
     opener: Opener = _default_opener,
     sleep: Callable[[float], None] = time.sleep,
+    once_more: frozenset[int] = frozenset(),
 ) -> Any:
-    """Fetch ``url`` and return the parsed JSON body."""
+    """Fetch ``url`` and return the parsed JSON body. An answer in ``once_more`` is asked for one more time and no more: it is for a
+    source that at times answers so to a request that is right (issue #547)."""
     request = urllib.request.Request(
         url,
         headers={"Accept": accept, "User-Agent": f"opengovernancelab-public-services/{__version__}"},
@@ -109,8 +116,14 @@ def get_json(
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 raise NotFound(f"HTTP 404 from {url}") from error
+            if error.code in once_more:
+                once_more = once_more - {error.code}
+                last = f"HTTP {error.code} from {url}"
+                if attempt < config.retries:
+                    sleep(ONCE_MORE_WAIT)
+                    continue
             if error.code not in RETRY_STATUS:
-                raise SourceError(f"HTTP {error.code} from {url}") from error
+                raise (Refused if error.code in (401, 403) else SourceError)(f"HTTP {error.code} from {url}") from error
             last = f"HTTP {error.code}"
             retry_after = error.headers.get("Retry-After") if error.headers else None
             if retry_after and retry_after.isdigit():

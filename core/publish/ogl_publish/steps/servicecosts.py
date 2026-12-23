@@ -148,6 +148,11 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def read_on(path: str | Path) -> str | None:
+    """The day SSB's figures were read, in UTC: the earliest among the tables. The page shows it: a build can use an earlier copy (issue #547)."""
+    return min((source["retrieved_at"][:10] for record in _lines(path) for source in record.get("source_details") or () if source.get("retrieved_at")), default=None)
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     links, kommuner = _lines(build.input(LINKS).path), _lines(build.input(COSTS).path)
     sections = {r["id"]: r["document_id"] for r in build.rows("section")}

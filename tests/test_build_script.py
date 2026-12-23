@@ -179,10 +179,10 @@ echo "end $what" >> "$CALLS"
 """
 
 
-def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
+def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
     tmp_path.mkdir(exist_ok=True)
     python, calls = tmp_path / "python", tmp_path / "calls"
-    python.write_text(RECORDING_PYTHON, "utf-8")
+    python.write_text(python_code or RECORDING_PYTHON, "utf-8")
     python.chmod(0o755)
     folders = {name: tmp_path / name for name in ("packs", "lovtidend", "publishers")}
     for folder in folders.values():
@@ -358,3 +358,11 @@ def test_a_build_that_is_ended_from_outside_still_writes_its_last_line(tmp_path,
     run, _ = _recorded(tmp_path, GRAPH_TAKES="30")
     assert run.returncode == code
     assert run.stderr.splitlines()[-1].startswith(f'build stopped: step "law graph", exit code {code}, most memory used ')
+
+
+@needs_bash
+def test_the_last_line_has_the_connectors_own_words_of_what_was_wrong(tmp_path):
+    fake = RECORDING_PYTHON.replace('echo "a stand-in failure of $what"; exit 2', 'echo "error: SSB table 12364: HTTP 400 from https://data.ssb.no/x"; exit 2')
+    assert fake != RECORDING_PYTHON
+    run, _ = _recorded(tmp_path, fails="ssb_pxweb accounts", python_code=fake)
+    assert run.stderr.splitlines()[-1].endswith("SSB could not be read, or its answer did not pass the checks (SSB table 12364: HTTP 400 from https://data.ssb.no/x)")
