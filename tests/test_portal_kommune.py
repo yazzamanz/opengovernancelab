@@ -231,6 +231,13 @@ def test_a_lower_figure_is_never_called_a_saving_and_nothing_is_ranked():
 
 
 @needs_chrome
+def test_a_dead_source_is_no_link_and_is_said_to_be_dead(used: dict):
+    dead = used["deadSource"]
+    assert dead["links"] == 0 and "Lenken svarte 404 da vi sjekket den 22.12.2026." in dead["said"]
+    assert dead["marks"] and all("Lenken svarte 404" in title for title in dead["marks"])
+
+
+@needs_chrome
 def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: dict):
     lines = [line for line in used["shortNote"].split("\n") if line.startswith("- ")]
     assert lines[0].startswith("- Oppsummert av KI, Prøvemodell 1, 22.12.2026. [Ikke validert]")
