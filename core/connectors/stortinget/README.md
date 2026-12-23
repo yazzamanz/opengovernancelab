@@ -62,6 +62,8 @@ It lists the committees' recommendations of every session from 2000-2001 on (`pu
 
 ## Committee hearings (issue #74)
 
+For the list alone, with cases and deadlines but no programme and no inputs, add `--list-only`: one request, written to `stortinget_hearing_list_{session}.jsonl`. The published build uses this.
+
 ```bash
 python -m stortinget hearings 2025-2026 --out data/derived/stortinget
 ```

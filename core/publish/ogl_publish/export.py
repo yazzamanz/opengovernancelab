@@ -29,6 +29,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
+    data/hearings.json         the hearings of Stortinget's committees and the ministries' newest consultations
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
     data/outside_links.json    every outside address in the files but Lovdata's, with where it stands: what the link check asks for
     data/search/index.json     which file holds the words that begin with a given two or three letters
@@ -351,6 +352,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         keys = [r[0] for r in db.execute('SELECT DISTINCT law_decision_id FROM "storting_case_decision" ORDER BY law_decision_id DESC')]
         writer.write("data/law_decisions.json", {"sessions_read": api._sessions_read(db), "decisions": [api.law_decision_of(db, key) for key in keys]})
 
+    # --- hearings and consultations, whole (only when the build has them) ---
+    has_hearings = api._has_table(db, "storting_hearing")
+    if has_hearings:
+        writer.write("data/hearings.json", api.hearings_of(db))
+
     # --- service areas with users and cost: the areas whole, and each line of cost kommune by kommune (only when the build has them) ---
     has_service_areas = api._has_table(db, "service_area_link")
     if has_service_areas:
@@ -491,6 +497,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
+        "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE],
         "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
         "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
@@ -540,7 +547,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        **({"kommune": provenance(*api.KOMMUNE_TABLES)} if kommuner else {}),
-                       "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
+                       "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance(*api.law_decision_tables(db)),
+                       **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
                        **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
@@ -566,6 +574,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_supervision_powers": has_supervision,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
+        "has_hearings": has_hearings,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
         "has_build_basis": has_build_basis,
@@ -585,7 +594,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "caveats_nb_short": {kind: [api.NORWEGIAN_SHORT.get(c) or local_short.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
