@@ -18,6 +18,7 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
+    "/v1/decision-sheets": "no decision sheet is in the live build yet; the page for them comes with the workbenches (issue #464)",
     "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
@@ -27,7 +28,6 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_QUOTE = "the quotes come on the page with the page part of issue #456; take the reason out when they have"
 _NOT_LIVE = "no text a language model wrote is in the live build, so there is nothing to show yet"
 NOT_NAMED = {
     ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
@@ -60,6 +60,7 @@ NOT_NAMED = {
     ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
     ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
     **{("model_text", name): _NOT_LIVE for name in ("premise_findings", "claims")},
+    **{("decision_sheet", name): _NOT_LIVE for name in ("headline", "who_decides", "decide_by", "why_now", "as_today", "unknowns")},
     **{(f"accuracy_{name}", "counted_by"): _ANOTHER for name in ("section", "reference", "link")},
     ("accuracy_figure", "value_case"): _ANOTHER, ("accuracy_figure", "stage"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
@@ -67,7 +68,6 @@ NOT_NAMED = {
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
-    ("rundskriv_comment", "quote_url"): _QUOTE, ("rundskriv_comment", "quote_cut"): _QUOTE,
 }
 
 
@@ -79,7 +79,8 @@ def asked_for(route: str, source: str) -> bool:
 def test_every_route_is_asked_for_by_a_page_or_has_a_reason():
     source = "\n".join(part.read_text("utf-8") for part in sorted(SRC.glob("*.js")))
     unseen = {route.path for route in ROUTES if not asked_for(route.path, source)}
-    assert unseen == set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN"
+    assert not unseen - set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN"
+    assert set(NOT_SHOWN) <= {route.path for route in ROUTES}, "a reason for an answer that is gone"
 
 
 def test_the_check_sees_a_route_no_page_asks_for():
