@@ -121,6 +121,20 @@ Routes: `/v1/law-decisions` (the decisions, newest first, with `page.sessions_re
 
 What it is not: the consultation before the proposal (the government's consultation pages take about 900 slow requests a year to read and are not read in a build; the link from a consultation to its proposition is the next step of issue #121); sessions before the two newest; who voted what; the text of any document.
 
+## Open for input: hearings and consultations (issues #121 and #162)
+
+With `--storting-hearings` the build has `storting_hearing`, and with `--ministry-consultations` also `ministry_consultation`. The build script reads Stortinget's lists for the two newest sessions (`python -m stortinget hearings {session} --list-only`, one request each) and the RSS feed of regjeringen.no (`python -m regjeringen consultation-feed`, one request, and only when the site's robots.txt answers and allows it). On 22 December 2026 that was 497 hearings and 100 consultations.
+
+Route: `/v1/hearings`, both lists whole. The page `#horinger` shows open deadlines first, `#horinger/kommune` those that may concern kommuner, and a law decision's page shows the committee's hearings on its case.
+
+- **The feed has no deadline.** The page says so and links to the consultation. Deadlines need the ministries' own list, which refuses programs; the owner asked for access on 22 December 2026 (`docs/outreach/regjeringen-tilgang.md`). The letter says that the feed is read in the nightly build and that this stops if they object.
+- **A night without the feed is published without it.** The file is then empty, the table is not made, and the page says the ministries' consultations could not be read. If Stortinget does not answer, the build stops.
+- **Open or closed is not in the build.** The page compares the deadline with the reader's clock. Stortinget's own word for the state is not always kept up to date: hearings with a deadline in September still said "Aktiv" in December.
+- **`may_concern_kommuner` is a search for words** (`steps/hearings.py` has the three signs and the list of words), unreviewed, and how often it is right is not measured. Every row is shown with the words it rests on.
+- **Who took part or answered is not read.**
+
+What it is not: consultations from directorates; the text of a consultation paper; what came of a consultation.
+
 ## Reporting forms (issue #117)
 
 `steps/forms.py` adds two tables when the build is given `--forms` and `--form-links`: `form`, one row per reporting form in Brønnøysund's Oppgaveregisteret (the forms state bodies use to collect information from businesses), and `form_link`, one row per legal basis a form states, looked up in the two packs by the resolver the project already has (`core/ontology/lab/run_asserted.py`). On the register as read on 19 December 2026 and the pinned packs: 908 forms from 53 bodies, 2,202 stated bases, 603 sections and 359 documents with at least one form, and 219 forms with a basis that is not in the packs.
