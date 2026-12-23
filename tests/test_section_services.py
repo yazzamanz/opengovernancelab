@@ -129,6 +129,8 @@ def test_a_count_of_the_service_stands_with_ssbs_own_name_and_the_mark_is_on_the
     count = {"id": "ssb:count:laerlinger", "count": 49337, "words": "lærlinger", "contents_label": "Lærlinger (antall)", "ssb_table": "12609", "year": "2025", "generated_by": {"model": "Claude Opus", "version": "5.6"}, "drafted": "2026-12-22"}
     block = render("(a => sectionCostBlock(sectionFigures(a, null)))", {"data": [{**TIE, "service": {**SERVICE, "counts": [count]}}]})
     said = text(block).replace("\u00a0", " ")
+    part = {**count, "contents_label": "Brukarar av omsorgstenester", "part_label": "Støttekontakt"}
+    assert "SSB kaller tallet «Brukarar av omsorgstenester», for «Støttekontakt»." in text(render("(a => sectionCostBlock(sectionFigures(a, null)))", {"data": [{**TIE, "service": {**SERVICE, "counts": [part]}}]}))
     assert "49 337 lærlinger (2025)." in said and "SSB kaller tallet «Lærlinger (antall)»." in said
     assert "At de hører til tjenestene over, er foreslått av KI (Claude Opus 5.6, 22.12.2026). " in said and "Ikke validert" in said and "ikke lest inn" not in said
     assert "https://www.ssb.no/statbank/table/12609" in [a["attrs"]["href"] for a in find(block, "a")]

@@ -18,6 +18,9 @@ KOMMUNER = {"KOKkommuneregion0000": ["EAK"]}          # the whole country in SSB
 FYLKESKOMMUNER = {"KOKfylkesregion0000": ["EAFK"]}    # and in those on fylkeskommuner
 CARE = {"Region": ["0"], "Alder": ["Ialt"]}           # table 11642: every age, in the course of the year
 
+# The variables that say which part of the figure the cell is, such as one kind of care: the figure's own name does not say it.
+PART_OF = ("KOKpasientgruppe0001", "KOKutdanningsniv0000", "TenesteType")
+
 # The id of a count -> SSB's table, the cell's contents code and the value code of every other variable.
 COUNTS: dict[str, tuple[str, str, Mapping[str, list[str]]]] = {
     "elever-videregaaende": ("12609", "KOSkantelevvgo0000", FYLKESKOMMUNER),
@@ -63,6 +66,7 @@ def read(retrieved_at: str, get=get_json, counts: Mapping[str, tuple[str, str, M
         records.append({
             "type": RECORD_TYPE, "id": f"ssb:count:{name}", "table": table, "contents_code": contents,
             "contents_label": pxweb.labels(dataset, "ContentsCode").get(contents, contents), "year": cell["Tid"], "count": value,
+            "part_label": next((pxweb.labels(dataset, v)[cell[v]] for v in PART_OF if v in cell), None),
             "mark": pxweb.statuses(dataset).get(0) if value is None else None,
             "cell": {k: v for k, v in cell.items() if k not in ("ContentsCode", "Tid")},
             "provenance": {"source_url": url, "table_updated": dataset.get("updated"), "retrieved_at": retrieved_at},

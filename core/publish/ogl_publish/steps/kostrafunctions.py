@@ -71,6 +71,7 @@ SERVICE_COUNT = Table(
         Column("id", nullable=False), Column("count", "integer", nullable=False, description="SSB's figure for the whole country"),
         Column("words", nullable=False, description="who or what is counted, in this project's words (a model's draft)"),
         Column("contents_label", nullable=False, description="SSB's own name for the figure"),
+        Column("part_label", description="SSB's own name for the part of it that is counted, such as one kind of care service; null when the figure is the whole"),
         Column("ssb_table", nullable=False), Column("year", nullable=False),
         Column("service_types", "json", nullable=False, description="the draft service types the project ties the count to"),
         Column("source_url", nullable=False), Column("table_updated"),
@@ -147,7 +148,7 @@ def _service_counts(build: Build, records: list[Mapping[str, Any]], lines: list[
             without.append(record["id"])
             continue
         rows.append({
-            "id": record["id"], "count": record["count"], "words": entry["words"], "contents_label": record["contents_label"].strip(), "ssb_table": record["table"],
+            "id": record["id"], "count": record["count"], "words": entry["words"], "contents_label": record["contents_label"].strip(), "part_label": record.get("part_label"), "ssb_table": record["table"],
             "year": record["year"], "service_types": entry["service_types"], "source_url": record["provenance"]["source_url"], "table_updated": record["provenance"].get("table_updated"),
             "link_class": "curated", "review_status": entry["review_status"], "generated_by": entry["generated_by"], "drafted": entry["written_on"]})
     build.add(SERVICE_COUNT, rows)

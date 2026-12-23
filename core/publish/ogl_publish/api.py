@@ -1289,7 +1289,7 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
             'FROM "service_area_cost" AS c WHERE c.users IS NOT NULL ORDER BY c.id'))]
     counted: dict[str, list[dict[str, Any]]] = {}
     if wanted and _has_table(db, "service_count"):
-        for r in map(dict, db.execute('SELECT id, count, words, contents_label, ssb_table, year, generated_by, drafted, service_types FROM "service_count" ORDER BY id')):
+        for r in map(dict, db.execute('SELECT id, count, words, contents_label, part_label, ssb_table, year, generated_by, drafted, service_types FROM "service_count" ORDER BY id')):
             for kind in json.loads(r.pop("service_types")):
                 counted.setdefault(kind, []).append(dict(r, generated_by=json.loads(r["generated_by"])))
     services = {}

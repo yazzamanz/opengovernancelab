@@ -138,6 +138,12 @@ def test_a_count_is_one_cell_with_ssbs_table_label_and_year():
     assert empty["count"] is None and empty["mark"] == ".."
 
 
+def test_a_count_that_is_a_part_of_ssbs_figure_says_which_part():
+    """SSB calls the users of support contacts "Brukarar av omsorgstenester": without the part it reads as everyone who gets care."""
+    (whole,), (part,) = (counts.read("2026-12-22T12:00:00Z", one_cell, {n: counts.COUNTS[n]}) for n in ("laerlinger", "stoettekontakt"))
+    assert (whole["part_label"], part["part_label"]) == (None, "09")   # the test's answer has the code as the label
+
+
 def test_an_answer_with_more_than_the_one_cell_is_refused():
     with pytest.raises(SourceError):
         counts.read("2026-12-22T12:00:00Z", lambda url: dataset(table="12609"), LEARNERS)
