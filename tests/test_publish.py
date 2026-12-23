@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -187,6 +187,28 @@ SERVICE_TYPES = [
     # written against an older law: the section it names is not in this build under that number
     type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None, description=AI_SAYS),
 ]
+# A whole build basis for the first of them, as an AI session would write one: one rule, one step, one test, and a quote from section 1.
+BUILD_BASIS = {"service_type": TYPE, "generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed", "summary": "Barn får prøving.",
+               "definition": {"purpose": "Prøve.", "recipients": "Barn.", "starts_when": "Noen søker.", "ends_with": "Et vedtak.", "not_included": "Voksne."},
+               "sources": [{"id": "lov", "title": "Prøveloven", "publisher": "Lovdata", "kind": "law", "document": "LOV-2001-01-01-1", "state": "current", "read_on": "2026-12-22"},
+                           {"id": "svar", "title": "Svar om prøving", "publisher": "Prøvingsetaten", "kind": "guidance", "url": "https://example.no/svar", "state": "older_wording",
+                            "state_note": "Eldre enn loven.", "read_on": "2026-12-22"}],
+               "terms": [{"term": "Prøving", "meaning": "Å prøve.", "basis": [{"source": "svar"}]}],
+               "parameters": [{"id": "price", "label": "Pris", "unit": "kroner", "values": [{"value": 100}], "basis": [{"source": "svar"}]}],
+               "data_needed": [{"label": "Alder", "from_where": "Folkeregisteret", "access": "API.", "used_by": ["R01"], "basis": [{"source": "svar"}]}],
+               "rules": [{"id": "R01", "title": "Rett til prøving", "kind": "condition", "decided_by": "system", "text": "Barn får prøving.",
+                          "basis": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving."}]}],
+               "process": [{"step": 1, "title": "Vedtak", "who": "system", "does": "Fatter vedtak.", "rules": ["R01"]}], "human_decisions": ["Klager."],
+               "data_protection": [{"text": "Hent bare alder.", "basis": [{"source": "svar"}]}], "costs": [{"text": "Ingen tall.", "basis": []}], "in_use": None,
+               "conflicts": [{"id": "C1", "title": "Uklar alder", "text": "To kilder er uenige.", "suggestion": "Spør.", "who_decides": "Kommunen.", "basis": [{"source": "svar"}]}],
+               "insights": [{"title": "Lik en annen", "text": "Kan deles.", "basis": [{"source": "svar"}]}], "missing": ["Pris for voksne."],
+               "tests": [{"id": "T01", "title": "Ett barn", "kind": "period", "origin": "worked_out", "given": {"applied": "2026-06-15", "year_starts": "2026-08-01"},
+                          "expect": {"from": "2026-08-01", "to": "2027-07-31"}, "source": None}]}
+_ENTRY = {"owner": "Prøveby kommune", "url": "https://example.no/system", "checked_on": "2026-12-22"}
+BUILD_SOLUTIONS = {"generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed",
+                   "solutions": [{**_ENTRY, "id": "proving", "title": "Prøvingssystemet", "kind": "open_source", "licence": "MIT", "does": "Tar imot søknader.", "service_types": [TYPE]}],
+                   "shared_parts": [{**_ENTRY, "id": "skjema", "title": "Skjemabyggeren", "kind": "source_available", "licence": None, "does": "Lager skjemaer."}],
+                   "catalogues": [{**_ENTRY, "id": "katalog", "title": "Katalogen", "state": "open", "holds": "Flere systemer."}]}
 CATALOGUE = [
     {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
      "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
@@ -401,6 +423,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     supervision.run(build, {})
     kor.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
+    buildbasis.run(build, {"build_bases": {TYPE: BUILD_BASIS}, "build_solutions": BUILD_SOLUTIONS})
     changedsections.run(build, {})
     screening.run(build, {})
     return build
