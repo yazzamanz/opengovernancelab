@@ -4,7 +4,7 @@
 // A row is { generated_by: { model, version }, written_on, review_status, mark }; mark is the gate's own line, and stands in the foot. The kinds and the words are those of the gate
 // (ogl_publish.modeltext, MARKS). Inside, a statement is one of three things, told apart by its words and by the line round
 // them (whole, dashed, dotted), so that nothing rests on colour: what a source says, what KI reads out of it, what KI suggests.
-const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI" };
+const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI", reasoning: "Begrunnelse skrevet av KI" };
 const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 function kiMarked(row) {

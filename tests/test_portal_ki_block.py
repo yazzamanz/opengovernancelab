@@ -21,7 +21,7 @@ def block(row=ROW, kind="summary", options=None):
 
 
 @needs_node
-@pytest.mark.parametrize("kind, words", [("summary", "Oppsummert av KI"), ("proposal", "Forslag fra KI"), ("answer", "Svar fra KI")])
+@pytest.mark.parametrize("kind, words", [("summary", "Oppsummert av KI"), ("proposal", "Forslag fra KI"), ("answer", "Svar fra KI"), ("reasoning", "Begrunnelse skrevet av KI")])
 def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_and_that_nobody_checked(kind, words):
     drawn = block(kind=kind, options={"about": "for Prøvestad", "id": "ki"})
     assert drawn["tag"] == "section" and drawn["attrs"]["aria-label"] == words + " for Prøvestad, ikke validert"

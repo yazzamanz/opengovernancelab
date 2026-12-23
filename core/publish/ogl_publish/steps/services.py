@@ -83,6 +83,7 @@ SERVICE_TYPE = Table(
         Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
         Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
         Column("reasoning_text_id", nullable=False, description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text"),
+        Column("grouping", "json", description="why several rules stand as one service, where it was said: text_nb, with generated_by, written_on and review_status of its own; about this project and not about the law"),
         Column("drafted", nullable=False, description="the day the model wrote the entry (YYYY-MM-DD)"), Column("proposed_by", description="who drafted it: an AI session"),
         Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
@@ -158,7 +159,7 @@ def records_sha256(path: str | Path) -> str:
 def as_drafted(entry: Mapping[str, Any]) -> tuple[Any, ...]:
     """What a model wrote of a service type, from a line of the drafts or from the record made of it: the two must say the same."""
     return (entry["id"], entry.get("label_nb"), entry.get("level"), entry.get("recipients_nb"), [(b.get("ref"), b.get("role")) for b in entry.get("legal_basis") or ()],
-            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("generated_by"),
+            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("grouping"), entry.get("generated_by"),
             entry.get("written_on") or entry.get("drafted"))
 
 
@@ -167,7 +168,7 @@ def not_from_the_drafts(build: Build, types: list[dict[str, Any]]) -> list[str]:
     lines = drafts_of(build, SERVICE_TYPE.name)
     drafted = {entry["id"]: as_drafted(entry) for entry in map(entry_of, lines)}
     given = {record["id"]: as_drafted(record) for record in types}
-    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line)}
+    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line) or (line.get("grouping") is not None and marking_faults({"id": "x", **line["grouping"]}))}
                   | {str(k) for k, n in Counter(line.get("id") for line in lines).items() if n > 1})
 
 
@@ -281,7 +282,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
             "kostra_functions": list(record.get("kostra_functions") or []),
             "service_area_id": record.get("service_area") if record.get("service_area") in areas else None,
-            "reasoning_text_id": REASONING_ID + record["id"].removeprefix("service_type:"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
+            "reasoning_text_id": REASONING_ID + record["id"].removeprefix("service_type:"), "grouping": record.get("grouping"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
             "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
             "link_class": record["link_class"], "review_status": record["review_status"],
         })

@@ -119,10 +119,16 @@ function reasoningBlock(t) {
   const r = t.reasoning, heading = "Hvorfor tjenesten bygger på disse paragrafene";
   const claim = c => el("li", {}, c.text, " ", el("span", { class: "ki-refs" }, c.sections.flatMap((s, i) => [i ? ", " : "", describedBy(s)])));
   const cited = r ? r.claims.filter(c => c.sections.length) : [], said = cited.filter(c => !c.question), open = cited.filter(c => c.question);
-  const block = cited.length ? kiBlock("proposal", { ...r, mark: null }, { about: "om paragrafene bak tjenesten" }, el("h2", { class: "small" }, heading),
-    said.length ? [el("p", {}, kiTag("analyse"), " Slik har KI lest paragrafene:"), el("ul", { class: "list" }, said.map(claim))] : null,
+  const block = cited.length ? kiBlock("reasoning", { ...r, mark: null }, { about: "om paragrafene bak tjenesten" }, el("h2", { class: "small" }, heading),
+    said.length ? [el("p", {}, el("span", { class: "tag ki-kind ki-analyse" }, KI_KINDS.reasoning), " Slik har KI lest paragrafene:"), el("ul", { class: "list" }, said.map(claim))] : null,
     open.length ? [el("h3", {}, "Dette er ikke avklart"), el("ul", { class: "list" }, open.map(claim))] : null, reviewIt()) : null;
   return block || el("section", { class: "group" }, el("h2", { class: "small" }, heading), el("p", { class: "soft" }, "Vi har ingen begrunnelse å vise nå. En av paragrafene kan være endret siden den ble skrevet."));
+}
+// Why several rules stand as one service: said of this project's list and not of the law, so it has a place outside the reasoning.
+function groupingBlock(t) {
+  const g = t.grouping;
+  return g && kiMarked(g) ? el("section", { class: "group" }, el("h2", { class: "small" }, "Slik har vi gruppert tjenestene"), el("p", {}, g.text_nb),
+    el("p", {}, typesByAi([{ generated_by: g.generated_by, drafted: g.written_on }]))) : null;
 }
 async function serviceTypeView(id) {
   const body = await api("/service-types/" + enc(id));
@@ -166,6 +172,7 @@ async function serviceTypeView(id) {
     registeredBlock(t),
     chapterBlock(t),
     reasoningBlock(t),
+    groupingBlock(t),
     t.kostra_functions.length ? el("p", { class: "soft", "data-in-full": "" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : el("p", { class: "soft" }, "Vi har ikke funnet ut hvilken KOSTRA-funksjon tjenesten hører til."),
     caveats(body));
   foot(quotedOnly(body), build && build.body);

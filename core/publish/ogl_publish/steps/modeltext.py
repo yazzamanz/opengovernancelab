@@ -37,7 +37,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary, description or reasoning"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),

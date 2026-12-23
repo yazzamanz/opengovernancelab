@@ -6,9 +6,10 @@ says which model wrote it and on which day (``generated_by``, ``written_on``). T
 in a file of model drafts (issue #495). No file is read by default: ``read_drafts`` reads the one it is given, and both the
 command here and the build are given it with ``--model-drafts``.
 
-**Why each service rests on its sections** (issue #455) is a text of its own in the same file: a line of kind ``proposal`` with the id
+**Why each service rests on its sections** (issue #455) is a text of its own in the same file: a line of kind ``reasoning`` with the id
 ``reasoning-x`` for ``service_type:x``, made of short claims that each cite the sections they rest on. What is open is a claim put as a
-question. The build lets such a text in only through the citation gate (``ogl_publish.modeltext``); here it goes on the review sheet.
+question. Why several rules stand as one service is said of the project and not of the law, so it stands in ``grouping`` on the entry, with
+a model and a day of its own. The build lets such a text in only through the citation gate (``ogl_publish.modeltext``); here it goes on the review sheet.
 
 **Every entry is a proposal.** The owner said: the builder drafts and proposes with a rationale. The owner
 also said that the field is not theirs to judge and that the release will have a screen for the review. So an
@@ -71,7 +72,7 @@ def read_drafts(path: str | Path) -> dict[str, Any]:
     lines = [line for line in lines if isinstance(line, dict)]
     return {"service_types": [entry_of(line) for line in lines if line.get("kind") == RECORD_TYPE],
             "reasoning": {"service_type:" + line["id"].removeprefix(REASONING_ID): line for line in lines
-                          if line.get("kind") == "proposal" and str(line.get("id")).startswith(REASONING_ID)}}
+                          if line.get("kind") == "reasoning" and str(line.get("id")).startswith(REASONING_ID)}}
 
 
 def entry_of(line: Mapping[str, Any]) -> dict[str, Any]:
@@ -151,6 +152,15 @@ def basis_document(ref: str) -> tuple[str, str]:
     return law_graph_id(number, _KIND[kind]), section
 
 
+def _check_marks(name: str, text: Mapping[str, Any]) -> None:
+    """What a model wrote says which model, which version and which day, and that nobody has reviewed it."""
+    made = text.get("generated_by")
+    if not isinstance(made, Mapping) or not str(made.get("model") or "").strip() or not str(made.get("version") or "").strip() or text.get("review_status") != "unreviewed":
+        raise ValueError(f"{name}: what a model wrote says which model and version, and is unreviewed")
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(text.get("written_on"))):
+        raise ValueError(f"{name}: the day it was written is YYYY-MM-DD")
+
+
 def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Iterable[str] | None = None) -> None:
     """Raise ``ValueError`` when the drafts or the decisions break a rule. Nothing about the law is checked here."""
     known_areas = set(areas) if areas is not None else {area["id"] for area in load_service_areas()}
@@ -173,11 +183,11 @@ def check_draft(draft: Mapping[str, Any], reviews: Mapping[str, Any], areas: Ite
             raise ValueError(f"{name}: KOSTRA functions are three digits each, once")
         if entry["service_area"] is not None and entry["service_area"] not in known_areas:
             raise ValueError(f"{name}: unknown service area {entry['service_area']}")
-        made = entry.get("generated_by")
-        if not isinstance(made, Mapping) or not str(made.get("model") or "").strip() or not str(made.get("version") or "").strip() or entry.get("review_status") != "unreviewed":
-            raise ValueError(f"{name}: an entry says which model and version wrote it, and is unreviewed")
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(entry.get("written_on"))):
-            raise ValueError(f"{name}: the day an entry was written is YYYY-MM-DD")
+        _check_marks(name, entry)
+        if entry.get("grouping") is not None:
+            if set(entry["grouping"]) != {"text_nb", "generated_by", "written_on", "review_status"} or not str(entry["grouping"]["text_nb"]).strip():
+                raise ValueError(f"{name}: why rules are grouped is a text with its own model, day and review status")
+            _check_marks(name, entry["grouping"])
     for name, decision in reviews["decisions"].items():
         if (name not in seen or decision.get("decision") not in DECISIONS or not str(decision.get("by") or "").strip()
                 or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(decision.get("date")))):
@@ -263,6 +273,7 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
             "description": descriptions["descriptions"][entry["id"]] if descriptions is not None else None,
             "recipients_nb": entry["recipients_nb"], "legal_basis": basis_out,
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
+            "grouping": entry.get("grouping"),
             "link_class": "curated", "method": "editor_reading_of_the_law", "confidence": None,
             "proposed_by": "builder session (AI)", "generated_by": dict(entry["generated_by"]), "drafted": entry["written_on"],
             "review_status": decision["decision"] if decision else "unreviewed",

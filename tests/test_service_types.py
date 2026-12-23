@@ -89,6 +89,8 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0].update(generated_by={"model": "testmodell", "version": " "}),
     lambda d, r: d["service_types"][0].update(review_status="accepted"),                   # a person's decision stands in the reviews
     lambda d, r: d["service_types"][0].pop("review_status"),
+    lambda d, r: d["service_types"][0].update(grouping={"text_nb": "Uten merke."}),
+    lambda d, r: d["service_types"][0].update(grouping={**WRITTEN, "text_nb": " "}),
     lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "by": "x"}}),

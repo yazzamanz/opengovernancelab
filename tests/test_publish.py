@@ -186,7 +186,7 @@ def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], 
 def type_line(record: dict) -> dict:
     """The line of the drafts a record is made of (issue #495)."""
     return {"id": "service-type-" + record["id"].removeprefix("service_type:"), "kind": "service_type", "written_on": record["drafted"], "generated_by": record["generated_by"], "review_status": "unreviewed",
-            **{k: record[k] for k in ("label_nb", "level", "recipients_nb", "kostra_functions", "service_area")},
+            **{k: record[k] for k in ("label_nb", "level", "recipients_nb", "kostra_functions", "service_area")}, "grouping": record.get("grouping"),
             "legal_basis": [{"ref": b["ref"], "role": b["role"]} for b in record["legal_basis"]]}
 
 
@@ -1168,7 +1168,7 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
 
 def reasoning_draft(key: str, *claims: tuple[str, list[str]], **more) -> dict:
     """Why a service type rests on its sections, as a model wrote it (issue #455)."""
-    return {**AI_DRAFT, "id": "reasoning-" + key.removeprefix("service_type:"), "kind": "proposal",
+    return {**AI_DRAFT, "id": "reasoning-" + key.removeprefix("service_type:"), "kind": "reasoning",
             "claims": [{"text": text, "citations": [{"citation": c} for c in cited]} for text, cited in claims], **more}
 
 
@@ -1224,7 +1224,7 @@ def test_a_service_type_says_why_it_rests_on_its_sections_and_each_claim_names_t
     assert [(c["text"], c["question"], [s["section_id"] for s in c["sections"]]) for c in found["claims"]] == [
         ("Barn har rett til prøving.", False, [S2]), ("Bør dette være en egen tjeneste?", True, [S1, S2])]
     assert (found["generated_by"], found["written_on"], found["review_status"]) == ({"model": "testmodell", "version": "1"}, "2026-12-22", "unreviewed")
-    assert found["mark"] == "Forslag fra KI (testmodell 1, 2026-12-22). Ikke validert." and not {"rationale", "open_point"} & set(data)
+    assert found["mark"] == "Begrunnelse skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and not {"rationale", "open_point"} & set(data)
 
 
 def test_a_reasoning_with_a_claim_that_cites_no_section_is_not_shown(tmp_path: Path):
@@ -1256,6 +1256,7 @@ FROM_THE_DRAFTS = "services: every service type is a line of the drafts given wi
     lambda lines: lines[0].update(written_on="2026-12-20"),
     lambda lines: lines[0].update(review_status="accepted"),
     lambda lines: lines[0].pop("review_status"),
+    lambda lines: lines[0].update(grouping={"text_nb": "Uten merke."}),
 ])
 def test_a_service_type_that_is_not_a_marked_line_of_the_drafts_stops_the_build(tmp_path: Path, change):
     """Issue #495: models wrote the list, so it reaches a build only through --model-drafts."""
