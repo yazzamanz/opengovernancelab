@@ -482,6 +482,26 @@ def test_a_build_is_named_by_what_went_in_and_what_came_out(tmp_path: Path):
     assert make_build(tmp_path / "c", changed).write(tmp_path / "builds") != first
 
 
+def test_a_build_from_the_readers_store_is_the_same_build(tmp_path: Path, monkeypatch):
+    """What was read from each file of the packs is kept for the next build (issue #432): the same id and the same bytes."""
+    from law_graph_agent import kept
+
+    def files(folder: Path) -> dict[str, bytes]:
+        return {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()}
+
+    monkeypatch.delenv(kept.ENVIRONMENT, raising=False)
+    without = make_build(tmp_path / "a").write(tmp_path / "without")
+    monkeypatch.setenv(kept.ENVIRONMENT, str(tmp_path / "store"))
+    read = []
+    monkeypatch.setattr(euacts, "mentions_in", lambda name, html, real=euacts.mentions_in: read.append(name) or real(name, html))
+    first = make_build(tmp_path / "b").write(tmp_path / "first")
+    assert len(read) == 2
+    second = make_build(tmp_path / "c").write(tmp_path / "second")
+    assert len(read) == 2  # neither file was read again
+    assert without.name == first.name == second.name and files(without) == files(first) == files(second)
+    assert sorted(p.name for p in (tmp_path / "store").iterdir()) == ["eu-acts-laws-pack.sqlite", "eu-acts-regulations-pack.sqlite", "section-notes.sqlite"]
+
+
 def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path):
     root = tmp_path / "builds"
     good = make_build(tmp_path / "a").write(root)

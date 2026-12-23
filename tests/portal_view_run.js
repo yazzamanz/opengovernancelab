@@ -1,6 +1,6 @@
 // Runs one of the portal's view functions outside a browser, with a small stand-in for the page's DOM.
 //   node tests/portal_view_run.js <site/portal/src> <function name> <argument.json>
-// Loads the parts the views share (core.js, front.js, find.js, lists.js, explorer.js, services.js, storting.js), calls the function with the argument
+// Loads the parts the views share (core.js, front.js, find.js, lists.js, ki.js, explorer.js, services.js, storting.js), calls the function with the argument
 // (or, when the argument is {"__args": [...]}, with those arguments in order),
 // and prints the node it returns as JSON: {tag, attrs, children}, with text as plain strings. Nothing is fetched.
 "use strict";
