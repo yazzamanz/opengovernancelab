@@ -117,7 +117,7 @@ function lawQuote(r, again) {
 // open stands apart, as questions. The KI block draws nothing without its marks, and a text the gate refused is said not to be here.
 function reasoningBlock(t) {
   const r = t.reasoning, heading = "Hvorfor tjenesten bygger på disse paragrafene";
-  const claim = c => el("li", {}, c.text, el("span", { class: "ki-refs" }, " (", c.sections.flatMap((s, i) => [i ? ", " : "", describedBy(s)]), ")"));
+  const claim = c => el("li", {}, c.text, " ", el("span", { class: "ki-refs" }, c.sections.flatMap((s, i) => [i ? ", " : "", describedBy(s)])));
   const cited = r ? r.claims.filter(c => c.sections.length) : [], said = cited.filter(c => !c.question), open = cited.filter(c => c.question);
   const block = cited.length ? kiBlock("proposal", r, { about: "om paragrafene bak tjenesten" }, el("h2", { class: "small" }, heading),
     said.length ? [el("p", {}, kiTag("analyse"), " Slik har KI lest paragrafene:"), el("ul", { class: "list" }, said.map(claim))] : null,
