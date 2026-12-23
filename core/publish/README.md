@@ -123,7 +123,7 @@ What it is not: the consultation before the proposal (the government's consultat
 
 ## Open for input: hearings and consultations (issues #121 and #162)
 
-With `--storting-hearings` the build has `storting_hearing`, and with `--ministry-consultations` also `ministry_consultation`. The build script reads Stortinget's lists for the two newest sessions (`python -m stortinget hearings {session} --list-only`, one request each) and the RSS feed of regjeringen.no (`python -m regjeringen consultation-feed`, one request). On 22 December 2026 that was 497 hearings and 100 consultations.
+With `--storting-hearings` the build has `storting_hearing`, and with `--ministry-consultations` also `ministry_consultation`. The build script reads Stortinget's lists for the two newest sessions (`python -m stortinget hearings {session} --list-only`, one request each) and the RSS feed of regjeringen.no (`python -m regjeringen consultation-feed`, one request, and only when the site's robots.txt answers and allows it). On 22 December 2026 that was 497 hearings and 100 consultations.
 
 Route: `/v1/hearings`, both lists whole. The page `#horinger` shows open deadlines first, `#horinger/kommune` those that may concern kommuner, and a law decision's page shows the committee's hearings on its case.
 

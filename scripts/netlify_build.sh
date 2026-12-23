@@ -113,8 +113,8 @@ ask_stortinget() {
 beside stortinget ask_stortinget
 
 # The ministries' 100 newest consultations, from the RSS feed regjeringen.no offers, in one request (issue #121). The owner
-# said yes to the feed on 22 Dec 2026. The site refuses programs its other pages, so if the feed does not answer one night the
-# site is published without those consultations and the page says so: the file is then empty, and the job does not fail.
+# said yes to the feed on 22 Dec 2026. The command reads the site's robots.txt first and asks for the feed only when that answers
+# and does not close it. When the feed is not asked for, or does not answer, the site is published without those consultations and the page says so: the file is then empty, and the job does not fail.
 ask_ministries() {
   if [ -s "$HEARDIR/consultation_feed.jsonl" ]; then return 0; fi
   if ! "$PYTHON" -m regjeringen consultation-feed --out "$HEARDIR"; then : > "$HEARDIR/consultation_feed.jsonl"; fi
@@ -308,7 +308,7 @@ wait_for stortinget "Stortinget's hearings and law cases"
 wait_for ministries "The ministries' consultations"
 if [ ! -s "$HEARDIR/consultation_feed.jsonl" ]; then
   tail -n 5 "$WORK/ministries.log" >&2
-  echo "The feed of regjeringen.no did not answer: the page goes out without the ministries' consultations" >&2
+  echo "The feed of regjeringen.no was not read (the lines above say why): the page goes out without the ministries' consultations" >&2
 fi
 cat "$HEARDIR"/stortinget_hearing_list_*.jsonl > "$WORK/storting_hearings.jsonl"
 wc -l "$WORK/storting_hearings.jsonl" "$HEARDIR/consultation_feed.jsonl"

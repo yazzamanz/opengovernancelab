@@ -142,9 +142,10 @@ A statement is what the proposition says. It can name a consultation the proposa
 python -m regjeringen consultation-feed --out data/derived/regjeringen
 ```
 
-One request to the feed regjeringen.no offers for consultations. It writes `consultation_feed.jsonl`, one `ministry_consultation` per item: `id` (the same id as in the full list), `page_id`, `url`, `title`, `summary` and `published`.
+One request to `robots.txt`, and then at most one to the feed regjeringen.no offers for consultations. It writes `consultation_feed.jsonl`, one `ministry_consultation` per item: `id` (the same id as in the full list), `page_id`, `url`, `title`, `summary` and `published`.
 
 - **100 newest only, and no deadline.** The deadline is on the consultation's page, which refuses programs. It is not read, and no way around the refusal is tried.
-- **The address of the feed is close to what robots.txt asks programs to leave alone.** The feed's parameter is `documentType`; robots.txt names `documenttype`. The owner decided on 22 December 2026 that the feed is used, with an honest User-Agent and one request per build.
+- **The address of the feed is close to what robots.txt asks programs to leave alone.** The feed's parameter is `documentType`; robots.txt names `documenttype`. The owner said yes to the feed on 22 December 2026, and the project manager decided on 23 December that robots.txt is read first and that this difference in case counts as a disallow. So the feed is asked for only when robots.txt answers 200 and no rule matches the address, without regard to case. An `Allow` does not open what a `Disallow` closes. A 403, a challenge page, a redirect or no answer means no request.
+- **Today the feed is not read.** On 23 December 2026 `robots.txt` answered 403 with a challenge page from a cloud session. The portal then says that the ministries' consultations could not be fetched.
 - **Licence.** The feed states none, so `licence_verified` is false. The build names the ground on which the short texts are quoted (`reuse_basis`, issue #456).
 - **An answer that is not the feed stops the command** (`FeedError`). It is never read as "no consultations".

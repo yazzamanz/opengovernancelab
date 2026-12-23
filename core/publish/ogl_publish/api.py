@@ -542,7 +542,7 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
                  "count for a vote, none is shown; that is not read as nobody and not as everybody. The consultation before the proposal is "
                  "not here, and neither is the text of any document.")
 HEARINGS_ARE = ("Titles, deadlines and short texts are the sources' own: Stortinget's data service for the hearings of its committees, in the sessions named, and the RSS "
-                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed has no deadline: it is on the consultation's page. Consultations "
+                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; otherwise the ministries' consultations are not here. The feed has no deadline: it is on the consultation's page. Consultations "
                 "sent out by directorates and other bodies are not here. Who took part or answered is not read.")
 HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's own search for words in the title and the short text: words that name kommuner, words for a "
                     "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
@@ -2186,7 +2186,7 @@ NORWEGIAN: dict[str, str] = {
                     "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
                     "teksten i noe dokument."),
     HEARINGS_ARE: ("Titler, frister og omtaler er kildenes egne: Stortingets datatjeneste for komiteenes høringer i sesjonene som er nevnt, og RSS-strømmen fra regjeringen.no "
-                   "for de 100 nyeste høringene fra departementene. Strømmen har ingen frist: den står på høringens egen side. Høringer fra direktorater og andre organer er "
+                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; ellers er departementenes høringer ikke med. Strømmen har ingen frist: den står på høringens egen side. Høringer fra direktorater og andre organer er "
                    "ikke med. Hvem som har deltatt eller svart, er ikke lest."),
     HEARINGS_READING: ("Om en høring kan angå kommuner, er prosjektets egen leting etter ord i tittelen og omtalen: ord som nevner kommuner, ord for en tjeneste i prosjektets utkast "
                        "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
