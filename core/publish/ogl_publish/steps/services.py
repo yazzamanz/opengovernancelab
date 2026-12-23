@@ -163,11 +163,12 @@ def as_drafted(entry: Mapping[str, Any]) -> tuple[Any, ...]:
 
 
 def not_from_the_drafts(build: Build, types: list[dict[str, Any]]) -> list[str]:
-    """The service types that are not a line of the file of drafts, word for word, and the lines that are not marked or have no service type."""
+    """The service types that are not a line of the file of drafts, word for word, and the lines that are not marked, stand twice or have no service type."""
     lines = drafts_of(build, SERVICE_TYPE.name)
     drafted = {entry["id"]: as_drafted(entry) for entry in map(entry_of, lines)}
     given = {record["id"]: as_drafted(record) for record in types}
-    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line)})
+    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line)}
+                  | {str(k) for k, n in Counter(line.get("id") for line in lines).items() if n > 1})
 
 
 def _text(value: Any) -> str | None:

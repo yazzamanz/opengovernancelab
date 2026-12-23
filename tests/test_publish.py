@@ -1248,6 +1248,8 @@ FROM_THE_DRAFTS = "services: every service type is a line of the drafts given wi
     lambda lines: lines.pop(),                                              # a service type with no line: it was read some other way
     lambda lines: lines.append(dict(lines[0], id="service-type-ny")),       # a line the looked-up list does not have: it is from other drafts
     lambda lines: lines[0].update(label_nb="Noe annet"),
+    lambda lines: lines.insert(0, dict(lines[0], label_nb="Noe annet")),    # the same id twice: the last line is right, and the first is not to be lost
+    lambda lines: lines.append(dict(lines[0])),                             # the same line twice
     lambda lines: lines[0].update(recipients_nb="Noen andre"),
     lambda lines: lines[0]["legal_basis"][0].update(role="duty"),
     lambda lines: lines[0].update(generated_by={"model": "en annen modell", "version": "1"}),
