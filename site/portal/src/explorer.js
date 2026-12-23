@@ -42,7 +42,7 @@ function kostraIndicators(body, code) {
       return el("div", { class: "indicator" },
         el("h4", {}, r.contents_label + " · " + r.year),   // SSB's own words for what is counted: source data, so no mark here
         el("p", { class: "soft" }, "SSB, KOSTRA-tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". Overskriften er SSBs egne ord for det som er talt. ",
-          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB"), "."] : null),
+          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [outside(r.table_page, "Se tabellen hos SSB"), "."] : null),
         // The mark is on the tie and not on the figures (the owner, 22 Dec 2026): the figures are SSB's, the tie is the project's draft.
         el("p", { class: "soft tie" }, notReviewed(), " ", r.tie_basis === "label_names_the_section"
           ? "Koblingen mellom dette KOSTRA-tallet og paragrafen: SSBs egen tekst for tallet nevner paragrafen. Ingen person har kontrollert koblingen."
@@ -63,8 +63,8 @@ function atLovdata(d, s) {
   const own = s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
-    own ? [el("a", { href: own, rel: "noopener" }, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
-    whole ? el("a", { href: whole, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
+    own ? [outside(own, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
+    whole ? outside(whole, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til paragrafen er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
@@ -434,7 +434,7 @@ const checkedAgainstActs = year => year
   : "En lov som selv sier at den endrer paragrafen uten å stå i noten, er lagt til. Ikke alle lover merker endringene sine, så listen er ikke kontrollert fra noe bestemt år.";
 const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
 function originLine(o) {
-  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
+  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]),
     o.proposed_by ? " · fremmet av " + o.proposed_by : "",
     o.has_case ? [" · ", link("law-decision/" + enc(o.law_decision_id), "Følg saken i Stortinget")] : "");
 }

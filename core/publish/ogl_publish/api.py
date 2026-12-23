@@ -1317,6 +1317,63 @@ def kostra_functions(request: Request) -> Answer:
     return Answer(kostra_functions_of(request.db), kostra_tables(request.db), statements=KOSTRA_STATEMENTS, caveats=(KOSTRA_FUNCTIONS_ARE, KOSTRA_TIES_ARE))
 
 
+DECISION_SHEETS_ARE = ("A decision sheet is written by a language model before the build and is not reviewed by anyone. It says for each statement whether it is a fact from a "
+                       "source, the model's analysis or its proposal, and which facts it rests on. It sets as today and at least two other courses against the same points; "
+                       "a point that is null has not been assessed. No option is scored, ranked or called the best, and the sheet does not say that a course is lawful. "
+                       "The role of a section (must, may, how) is the model's reading. People decide.")
+DECISION_SHEETS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections, figures and sources it names; a draft for people to judge"}
+DECISION_SHEET_TABLES = ("decision_sheet",)
+_SHEET_TEXT = ("id", "region_code", "service_area_id", "written_on", "review_status", "mark", "question")
+_SHEET_JSON = ("generated_by", "headline", "who_decides", "decide_by", "why_now", "as_today", "options", "unknowns", "facts")
+
+
+def decision_sheets_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every decision sheet of the build, whole, by id."""
+    return [{**{f: r[f] for f in _SHEET_TEXT}, **{f: None if r[f] is None else json.loads(r[f]) for f in _SHEET_JSON}}
+            for r in db.execute('SELECT * FROM "decision_sheet" ORDER BY id')]
+
+
+def decision_sheets_left_out(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The sheets that no longer fit the law or the figures of this build: which decision, and why, by code. Never their words."""
+    refused = (manifest_of(db)["notes"].get("decision_sheet") or {}).get("refused") or []
+    return [{**{k: r[k] for k in ("id", "region_code", "service_area_id")}, "reasons": list(dict.fromkeys(why.split(":")[0] for why in r["reasons"]))} for r in refused]
+
+
+def decision_sheets(request: Request) -> Answer:
+    """The decision sheets of the build: one decision each, as today and other courses set against the same points (issue #464)."""
+    if not _has_table(request.db, "decision_sheet"):
+        raise ApiError(404, "this build has no decision sheets")
+    return Answer(decision_sheets_of(request.db), DECISION_SHEET_TABLES, statements=DECISION_SHEETS_SAY, caveats=(DECISION_SHEETS_ARE,),
+                  page={"left_out": decision_sheets_left_out(request.db)})
+
+
+LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
+             "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
+             "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
+LINKS_STATEMENTS = {"link_class": "derived", "review_status": None, "meaning": "seen by this project's link checker; the rule for each verdict is in the description of the table"}
+LINKS_NOTED = ("dead", "moved_home", "unclear", "error")  # the page says what was seen; only a dead one is no link
+LINK_VERDICTS = ("ok", *LINKS_NOTED, "refused", "skipped")
+
+
+def link_status_of(db: sqlite3.Connection, which: str | None = None, after: str | None = None, limit: int = -1) -> list[dict[str, Any]]:
+    """What the outside links answered, by address: all, those with one verdict, or with ``noted`` those the portal says something of."""
+    verdicts = LINKS_NOTED if which == "noted" else (which,) if which else LINK_VERDICTS
+    return [dict(r, names_the_form=None if r["names_the_form"] is None else bool(r["names_the_form"]), carried_by=json.loads(r["carried_by"]))
+            for r in db.execute(f'SELECT * FROM "link_status" WHERE verdict IN ({", ".join("?" * len(verdicts))}) AND url > ? ORDER BY url LIMIT ?',
+                                (*verdicts, after or "", limit))]
+
+
+def link_status(request: Request) -> Answer:
+    if not _has_table(request.db, "link_status"):
+        raise ApiError(404, "this build has no check of its links")
+    which = request.get("verdict")
+    if which is not None and which not in (*LINK_VERDICTS, "noted"):
+        raise ApiError(400, f"verdict must be one of {', '.join(LINK_VERDICTS)}, noted")
+    rows = link_status_of(request.db, which, request.get("after"), request.limit + 1)
+    more, rows = len(rows) > request.limit, rows[: request.limit]
+    return Answer(rows, ("link_status",), statements=LINKS_STATEMENTS, caveats=(LINKS_ARE,), page={"limit": request.limit, "next_after": rows[-1]["url"] if more else None})
+
+
 ACCURACY_IS = ("These are counts on a drawn sample, not a score and not an estimate for the whole graph. An AI session read the source and, by its own "
                "account, wrote down what it found before it opened the graph's answer. No person and no lawyer has counted, and every row is unreviewed.")
 ACCURACY_LIMITS = ("The sample is small, and references to one section are not independent of each other, so the true uncertainty is wider than the interval says. "
@@ -1926,6 +1983,10 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
+                          "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
+                          "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
+                          "eller hvordan, er KI-ens lesning. Det er mennesker som avgjør."),
     KOSTRA_FUNCTIONS_ARE: ("Tallene er SSBs sum for hele landet av hva kommunene brukte på hver KOSTRA-funksjon i ett år (tabell 12367, kommunen med "
                            "sine egne foretak): netto og brutto driftsutgifter i 1000 kroner, slik SSB oppgir dem. De er regnskap, ikke budsjett, og "
                            "ikke hva en tjeneste koster: en funksjon kan romme flere tjenester, og en tjeneste kan være fordelt på flere funksjoner. "
@@ -2114,6 +2175,9 @@ NORWEGIAN: dict[str, str] = {
                 "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
+    LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
+                "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
+                "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
     FORMS_LICENCE: ("Lisensen for registerets data er ikke bekreftet. Brønnøysundregistrene legger ut sine åpne data under NLOD, men vilkårene for dette "
                     "datasettet er ikke bekreftet av utgiveren. Dataene vises med dette forbeholdet."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
@@ -2147,6 +2211,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}", "One section with its text, its document and the headings above it", section, (), ("section", "in_force_decree")),
     Route("/v1/sections/{id}/referred-by", "What refers to a section (value case 1)", section_referred_by,
           (Param("type", "one of " + ", ".join(REFERENCE_TYPES)), *PAGING), ("reference",)),
+    Route("/v1/link-status", "What each outside link on the portal answered when it was last asked, and where it stands (issue #424)", link_status,
+          (Param("verdict", "one of " + ", ".join(LINK_VERDICTS) + ", or noted for those the portal says something of: dead, moved_home, unclear and error"), *PAGING), ("link_status",)),
     Route("/v1/forms", "Reporting forms in Brønnøysund's Oppgaveregisteret (value case 5, the narrow form)", forms, PAGING, ("form",)),
     Route("/v1/form-links", "Every legal basis a form states, whether or not its document is in Lovdata's packs", form_links, PAGING, ("form_link", "form")),
     Route("/v1/forms-not-in-packs", "Stated legal bases whose document is not in Lovdata's packs", forms_not_in_packs, PAGING, ("form_link", "form")),
@@ -2192,6 +2258,8 @@ ROUTES: tuple[Route, ...] = (
           service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/service-types/{id}", "One service type with the sections it is read from", service_type, (), SERVICE_TYPE_TABLES),
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
+    Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
+          "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "

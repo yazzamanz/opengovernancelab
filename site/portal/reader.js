@@ -449,6 +449,12 @@ async function staticApi(path, params) {
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(missing("Dette bygget har ingen skjemaer"));
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
+  if (parts[0] === "link-status") {  // what the outside links answered when they were last asked; the page itself asks for those it says something of
+    if (!(await file("build.json")).has_link_status) throw new Error("Dette bygget har ingen kontroll av lenkene");
+    const rows = params.verdict === "noted" ? await file("links_noted.json") : (await file("link_status.json")).filter(r => !params.verdict || r.verdict === params.verdict);
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "link_status", page);
+  }
   if (parts[0] === "form-links") { const [rows, page] = paged(await formLinks(), params); return envelope(rows, "form_links", page); }
   if (parts[0] === "forms-not-in-packs") { const [rows, page] = paged((await formLinks()).filter(l => l.target_status === "not_in_current_pack"), params); return envelope(rows, "forms_outside", page); }
   if (parts[0] === "forms" && parts[1]) {
@@ -535,6 +541,10 @@ async function staticApi(path, params) {
     return envelope(rows, "catalogue_services", { ...page, services: all.length, stating_a_legal_basis: all.filter(r => r.legal_bases_stated > 0).length,
                                                  bodies: new Set(all.map(r => r.authority_name).filter(Boolean)).size, registered_by_kommuner: all.filter(r => r.project_reading).length,
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
+  }
+  if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
+    const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
+    return envelope(sheets, "decision_sheets", { left_out });
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
