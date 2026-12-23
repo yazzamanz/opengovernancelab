@@ -4,7 +4,7 @@ const fromWhere = rows => new Set(rows.map(r => r.from_section_id || r.from_docu
 const documentsOf = rows => { const n = new Set(rows.map(r => r.from_document_id)).size; return number(n) + (n === 1 ? " dokument" : " dokumenter"); };
 const lineName = l => l.label.toLowerCase().startsWith(l.area.label.toLowerCase()) ? l.label : l.area.label + ": " + l.label;
 async function labHome() {
-  const areas = await api("/service-areas").catch(() => null);
+  const areas = await api("/service-areas").catch(notThere);
   visit("Lovlab");
   // Every section a service area with figures rests on (issue #225): the same list the area's page and the kommune page draw from.
   const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.sections.map(s => ({ ...s, area: a.label + " · " + areaRoles(s) }))) : [];
@@ -23,17 +23,35 @@ async function labHome() {
       el("p", { class: "soft" }, "Søk, åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben» på siden dens."), form));
   if (areas) foot(areas);
 }
+// The address on the screen is this section's, also when it was typed with a plain ":" where a link writes %3A.
+function isHere(address) {
+  const plainly = text => { try { return decodeURIComponent(text); } catch (error) { return text; } };
+  const now = plainly(location.hash.slice(1)), own = plainly(address);
+  return now === own || now.startsWith(own + "/");
+}
 // The reader's own assumption: a percent on the net expenditure of one line of cost, for all kommuner and for one of them.
-function labAssumption(lines) {
+// Nothing is filled in beforehand (issue #460): a number that already stands there pulls the answer towards it. What the
+// reader chooses stands in the address, so that a link, a reload and a copied note keep it: #lab/<section>/<line>/<percent>/<kommune>, with "-" for no percent yet.
+// What an address says and the data does not have is told, and no figure is shown for another line or kommune in its place.
+function labAssumption(lines, address, asked) {
+  const [askedLine, askedPercent, askedKommune] = asked || [], startLine = askedLine ? lines.findIndex(l => l.id === askedLine) : 0;
+  const readable = askedPercent && askedPercent !== "-" && Number.isFinite(Number(askedPercent));
+  const odd = { line: startLine < 0 ? "Vi fant ikke linjen i regnskapet som står i lenken (" + askedLine + "). Velg en linje." : null,
+    percent: askedPercent && askedPercent !== "-" && !readable ? "Vi kunne ikke lese prosenten i lenken (" + askedPercent + "). Skriv et tall." : null, kommune: null };
+  let wanted = askedKommune || "", chosenHere = false, lost = false;
   const out = el("div", { role: "status", "aria-live": "polite" });
-  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "1", value: "-5", inputmode: "decimal", style: "width:6.5rem" });
-  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i) }, l.label)));
+  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "any", value: readable ? askedPercent : "", inputmode: "decimal", style: "width:6.5rem" });
+  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, startLine < 0 ? el("option", { value: "", selected: "" }, "Velg en linje") : null, lines.map((l, i) => el("option", { value: String(i), selected: i === startLine ? "" : null }, l.label)));
   const kommune = el("select", { id: "lab-kommune" }, el("option", { value: "" }, "Hele landet"));
   let rows = [];
   const bar = (label, value, top) => el("div", { class: "labbar" }, el("span", {}, label), el("span", { class: "track" }, el("span", { class: "fill", style: "width:" + Math.max(0, Math.min(100, value / top * 100)).toFixed(1) + "%" })), el("span", { class: "amount" }, kroner(value)));
   const small = thousands => Math.abs(thousands) < 1000 ? number(Math.round(thousands * 1000)) + " kr" : kroner(thousands);   // under a million, kroner in full
   const draw = () => {
-    const l = lines[Number(line.value)], p = Number(percent.value);
+    const told = Object.values(odd).filter(Boolean);
+    if (told.length) { out.replaceChildren(...told.map(words => el("p", { class: "error" }, words))); return; }   // the address keeps what it said until the reader has chosen
+    const l = lines[Number(line.value)], p = Number(percent.value), bare = percent.value === "" && !wanted && line.value === "0";
+    if (isHere(address)) history.replaceState(null, "", "#" + address + (bare ? "" : "/" + [l.id, percent.value || "-", wanted].filter(Boolean).map(enc).join("/")));
+    if (percent.value === "" && !percent.validity.badInput) { out.replaceChildren(el("p", { class: "soft" }, "Skriv en prosent eller velg en av dem over, så regner laben den ut.")); return; }
     if (!Number.isFinite(p) || percent.value === "" || p < -100 || p > 100) { out.replaceChildren(el("p", { class: "error" }, "Skriv et tall mellom −100 og 100.")); return; }
     const k = rows.find(r => r.region_code === kommune.value);
     const block = (name, net, users) => { const then = net * (1 + p / 100), top = Math.max(net, then, 1);
@@ -42,35 +60,42 @@ function labAssumption(lines) {
         el("p", {}, el("strong", {}, signed(then - net, small) + " i året"), " med " + signed(p, x => x.toLocaleString("nb-NO") + " %") + " på netto driftsutgifter."),
         bar("Regnskap " + l.year, net, top), bar("Med din forutsetning", then, top),
         users ? el("p", { class: "soft" }, number(users) + " brukere: fra " + number(Math.round(net * 1000 / users)) + " til " + number(Math.round(then * 1000 / users)) + " kr netto per bruker.") : null); };
-    out.replaceChildren(block("Kommunene samlet", l.net, l.users), k ? block(k.region_name, k.net, k.users) : "");
+    out.replaceChildren(wanted && lost ? el("p", { class: "error" }, "Vi fikk ikke hentet kommunene akkurat nå, så tallene for kommunen mangler. Last siden på nytt om litt.") : "",
+      block("Kommunene samlet", l.net, l.users), k ? block(k.region_name, k.net, k.users) : "");
   };
   const load = async () => {
-    const l = lines[Number(line.value)];
-    rows = [];
+    const l = lines[Number(line.value)];   // with an unknown line, the first one gives the names of the kommuner and nothing more
+    lost = false; rows = [];
     kommune.replaceChildren(el("option", { value: "" }, "Henter kommunene …"));
     try {
       for (let after = null, first = true; first || after; first = false) {
         const part = await api("/service-areas/" + enc(l.area.id) + "/kommuner", { line: l.id, limit: 200, after });
         rows.push(...part.data); after = part.page.next_after;
       }
-    } catch (error) { rows = []; }
-    kommune.replaceChildren(el("option", { value: "" }, "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    } catch (error) { rows = []; lost = Boolean(error && error.failed); }   // only a request that did not get through is told as that (QA on PR 451)
+    kommune.replaceChildren(el("option", { value: "" }, lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    if (rows.some(r => r.region_code === wanted)) { kommune.value = wanted; odd.kommune = null; }   // the kommune stays chosen when the line of cost changes
+    else if (wanted && !lost) {
+      kommune.prepend(el("option", { value: "?" }, "Velg en kommune")); kommune.value = "?";
+      odd.kommune = chosenHere ? "Kommunen du valgte, har ingen tall for denne linjen. Velg en kommune eller hele landet." : "Vi fant ikke kommunen i lenken (" + wanted + "). Velg en kommune eller hele landet.";
+    }
     draw();
   };
-  percent.addEventListener("input", draw); kommune.addEventListener("change", draw); line.addEventListener("change", load);
-  const preset = n => { const b = el("button", { type: "button" }, signed(n, x => x + " %")); b.addEventListener("click", () => { percent.value = String(n); draw(); }); return b; };
+  percent.addEventListener("input", () => { odd.percent = null; draw(); }); line.addEventListener("change", () => { if (line.value !== "") { odd.line = null; load(); } });
+  kommune.addEventListener("change", () => { if (kommune.value === "?") return; wanted = kommune.value; chosenHere = true; odd.kommune = null; draw(); });
+  const preset = n => { const b = el("button", { type: "button" }, signed(n, x => x + " %")); b.addEventListener("click", () => { percent.value = String(n); odd.percent = null; draw(); }); return b; };
   load();
   return el("section", { class: "impact", "aria-labelledby": "lab-own" }, el("p", { class: "overline" }, "Din egen forutsetning"), el("h3", { id: "lab-own" }, "Prøv et tall"),
     el("p", {}, "Sett inn hvor mange prosent du tror netto driftsutgifter i tjenesteområdet endrer seg. Laben ganger prosenten med regnskapet."),
-    lines.length > 1 ? el("p", {}, el("label", { for: "lab-line" }, "Linje: "), line) : null,
+    lines.length > 1 || startLine < 0 ? el("p", {}, el("label", { for: "lab-line" }, "Linje: "), line) : null,
     el("p", {}, el("label", { for: "lab-pct" }, "Endring i prosent: "), percent, " ", [-10, -5, 5, 10].map(preset)),
     el("p", {}, el("label", { for: "lab-kommune" }, "Kommune: "), kommune), out,
     el("p", { class: "limits" }, "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye. Tallene gjelder hele tjenesteområdet i kommunenes regnskap (SSB KOSTRA), ikke paragrafen, og et lavere tall er ikke en innsparing noen har funnet."));
 }
-async function labView(id) {
+async function labView(id, asked) {
   const path = "/sections/" + enc(id);
   const [body, incoming, acts, history, forms, duty, types, areas] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
-    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(() => null), api(path + "/service-areas").catch(() => null)]);
+    formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere)]);
   const s = body.data, d = s.document, name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   visit("Lab: " + name + " " + short(law, 20));
   const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText), refs = incoming.data.filter(r => r.type === "HENVISER_TIL");
@@ -80,7 +105,7 @@ async function labView(id) {
   const roles = types ? [...new Set(types.data.flatMap(t => t.legal_basis.filter(b => b.section_id === s.id).map(b => ROLE[b.role] || b.role)))] : [];
   // One layer: the count, what it is, and what can be said of it when the section is changed or repealed. `draft` marks the project's own unreviewed content.
   const layers = [
-    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som i hodet sitt oppgir paragrafen som hjemmel." : "Ingen forskrift i dataene oppgir paragrafen som hjemmel i hodet sitt.",
+    { n: new Set(basis.map(r => r.from_document_id)).size, title: "Gitt med hjemmel her", is: basis.length ? "Forskrifter som er gitt med hjemmel i denne paragrafen." : "Ingen forskrift i dataene sier at den er gitt med hjemmel i denne paragrafen.",
       change: "De er gitt med hjemmel i ordlyden slik den er i dag.", repeal: "Hjemmelen de oppgir, peker da på en bestemmelse som ikke lenger gjelder." },
     inText.length ? { n: fromWhere(inText), title: "Nevner paragrafen som hjemmel i teksten", is: "Bestemmelser i " + documentsOf(inText) + " der ordene «hjemmel i» står ved paragrafen. Det kan være bestemmelsens egen hjemmel eller en omtale av paragrafen; programmet skiller ikke de to.",
       change: "Les hver av dem for å se om den hviler på ordlyden.", repeal: "Der det er bestemmelsens egen hjemmel, peker den da på en bestemmelse som ikke lenger gjelder." } : null,
@@ -109,10 +134,10 @@ async function labView(id) {
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
-    el("details", { class: "lawtext" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
-    lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
+    lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
   foot(body, forms, areas && areas.data.length ? areas : null);
@@ -131,9 +156,26 @@ async function changedAll() {   // every section with a service type resting on 
   for (let after = null, first = true; first || after; first = false) { body = await api("/changed-sections", { on: "service-types", limit: 200, after }); rows.push(...body.data); after = body.page.next_after; }
   return { data: rows, page: body.page };
 }
-async function kommuneView(code) {
-  const [types, areas, duties, changed] = await Promise.all([api("/service-types"), api("/service-areas").catch(() => null), api("/duties", { limit: 1 }).catch(() => null),
-    changedAll().catch(() => null)]);
+// Which services a reader's words find (issue #303): every word must stand in the service's own words (name, who it is for, its area) or in
+// one and the same section it is read from, so "barnevernsloven 1-6" finds that section and not § 1-6 of another law. A word that starts
+// with a digit is a section number, met whole or up to a hyphen: "1" finds § 1 and § 1-2, never § 16.
+function serviceFinds(t, words) {
+  const cut = text => String(text || "").toLowerCase().split(/[^a-zæøå0-9-]+/).filter(Boolean);
+  const met = (word, pool) => pool.some(p => /^\d/.test(word) ? p === word || p.startsWith(word + "-") : p.includes(word));
+  const asked = cut(words), own = cut([t.label, t.recipients, t.area_label].join(" "));
+  return (t.legal_basis.length ? t.legal_basis : [{}]).some(b => { const all = [...own, ...cut([b.document_title, b.document_short_title, b.in_build === 0 || b.in_build === false ? b.ref : "", b.section_number].join(" "))];
+    return asked.every(w => met(w, all)); });
+}
+// The kommune a reader has typed: the name as SSB writes it, or the one name that starts with what is typed. Nothing is guessed between two.
+function kommuneNamed(kommuner, typed) {
+  const name = typed.trim().toLowerCase(), exact = kommuner.filter(k => k.name.toLowerCase() === name), begins = name ? kommuner.filter(k => k.name.toLowerCase().startsWith(name)) : [];
+  return exact.length === 1 ? exact[0] : !exact.length && begins.length === 1 ? begins[0] : null;
+}
+// Without a code the page opens on the kommune chosen last, which is kept in the reader's own browser; "alle" is every kommune together.
+async function kommuneView(asked) {
+  const code = asked || keep.get("kommune") || "alle";
+  const [types, areas, duties, changed] = await Promise.all([api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
+    changedAll().catch(notThere)]);
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = [];
   if (withFigures.length) for (let after = null, first = true; first || after; first = false) {
@@ -142,28 +184,58 @@ async function kommuneView(code) {
   }
   const chosen = kommuner.find(k => k.code === code) || null;
   const own = {};   // the chosen kommune's own lines of cost, per service area
-  if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(() => {})));
+  if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(notThere)));
+  if (chosen && !asked) history.replaceState(null, "", "#kommune/" + enc(chosen.code));   // the address says which kommune is shown, also when it is copied
   visit(chosen ? "Oppgaver: " + short(chosen.name, 20) : "Kommunens oppgaver");
   keep.set("kommune", chosen ? chosen.code : "");
   const mine = types.data.filter(t => t.level !== "fylkeskommune").sort((x, y) => x.label.localeCompare(y.label, "nb"));
-  const pick = el("select", { id: "kommune-velg" }, el("option", { value: "" }, "Alle kommuner samlet"), kommuner.slice().sort((x, y) => x.name.localeCompare(y.name, "nb")).map(k => el("option", { value: k.code }, k.name)));
-  if (chosen) pick.value = chosen.code;
-  pick.addEventListener("change", () => { location.hash = pick.value ? "kommune/" + enc(pick.value) : "kommune"; });
+  const pick = el("input", { type: "text", id: "kommune-velg", list: "kommune-navn", autocomplete: "off", placeholder: "Skriv navnet" }), pickSays = el("p", { class: "soft", role: "status" });
+  const go = k => { pickSays.textContent = ""; location.hash = "kommune/" + enc(k.code); };
+  pick.addEventListener("change", () => { const k = kommuner.filter(x => x.name.toLowerCase() === pick.value.trim().toLowerCase()); if (k.length === 1 && k[0] !== chosen) go(k[0]); });
+  const picker = el("form", { class: "kommunevalg" }, el("label", { for: "kommune-velg" }, chosen ? "Bytt kommune" : "Velg kommune"), pick,
+    el("datalist", { id: "kommune-navn" }, kommuner.slice().sort((x, y) => x.name.localeCompare(y.name, "nb")).map(k => el("option", { value: k.name, "data-code": k.code }))),
+    el("button", { type: "submit" }, "Vis"), chosen ? link("kommune/alle", "Alle kommuner samlet") : null, pickSays);
+  picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
+    if (k) go(k); else pickSays.textContent = pick.value.trim() ? "Fant ikke én kommune med det navnet. Velg et navn fra listen." : "Skriv navnet på kommunen først."; });
   const share = (part, gross) => part === null || part === undefined || !gross ? null : number(Math.round(part / gross * 100)) + " %";
   const produced = l => { const parts = [["egen produksjon", share(l.own_production, l.gross)], ["kjøp fra andre", share(l.purchased_production, l.gross)], ["overføringer", share(l.transfers, l.gross)]].filter(p => p[1]);
-    return parts.length ? " Av brutto driftsutgifter: " + parts.map(p => p[0] + " " + p[1]).join(", ") + "." : ""; };
-  const money = a => !a ? null : !a.cost_lines.length ? el("p", { class: "soft" }, "Prosjektet har ingen regnskapstall for dette området.")
-    : el("div", {}, el("ul", { class: "list" }, (chosen ? own[a.id] || [] : a.cost_lines).map(l => el("li", {}, el("strong", {}, l.label), el("span", { class: "tag", style: "margin-left:8px" }, "regnskap " + l.year),
-        el("div", {}, (chosen ? chosen.name + " brukte netto " : "Kommunene brukte netto ") + kroner(l.net) + (l.users ? ", for " + number(l.users) + " brukere" : "") + "." + (chosen ? produced(l) : ""))))),
-      chosen && !(own[a.id] || []).length ? el("p", { class: "soft" }, "SSB har ikke tall for " + chosen.name + " i dette området.") : null,
-      el("p", {}, chosen ? link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), "Se kostnadselementer og framskriving for " + chosen.name) : link("service-area/" + enc(a.id), "Se brukere og kostnad, kommune for kommune")));
+    return parts.length ? parts.map(p => p[0] + " " + p[1]).join(", ") : ""; };
+  // The areas with accounts, a row for each line of cost. The figures are SSB's; the order is the build's, and nothing is ranked.
+  const accountRows = withFigures.flatMap(a => { const of = chosen ? own[a.id] || [] : a.cost_lines; return of.length ? of.map(l => ({ a, l })) : [{ a, l: null }]; });
+  const accountYears = [...new Set(accountRows.filter(r => r.l).map(r => r.l.year))].sort().join(" og ");
+  const cells = (heads, values) => values.map((v, i) => i ? el("td", { class: heads[i][1] ? "num" : null, "data-head": heads[i][0] }, v) : el("th", { scope: "row" }, v));
+  const heads = chosen ? [["Tjenesteområde"], ["Netto", true], ["Andel av netto driftsutgifter", true], ["Brukere", true], ["Av brutto driftsutgifter"], ["Se mer"]] : [["Tjenesteområde"], ["Netto", true], ["Brukere", true], ["Se mer"]];
+  const accounts = !withFigures.length ? null : el("section", { class: "group", id: "k-regnskap", tabindex: "-1" }, el("h2", { class: "small" }, chosen ? "Hva " + chosen.name + " brukte" : "Hva kommunene brukte"),
+    el("div", { class: "datatable" }, el("table", { class: "rows plain" },
+      el("caption", {}, "Netto driftsutgifter i områdene med regnskap" + (accountYears ? ", regnskap " + accountYears : "") + " (SSB KOSTRA)" + (chosen ? "." : ", alle kommuner med tall lagt sammen.")),
+      el("thead", {}, el("tr", {}, heads.map(h => el("th", { scope: "col", class: h[1] ? "num" : null }, h[0])))),
+      el("tbody", {}, accountRows.map(({ a, l }) => { const more = chosen ? link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), "Kostnad og framskriving") : link("service-area/" + enc(a.id), "Kommune for kommune");
+        more.setAttribute("aria-label", more.textContent + ": " + a.label);
+        const name = !l || a.cost_lines.length < 2 ? a.label : [a.label, el("div", { class: "soft" }, l.label)];
+        if (!l) return el("tr", {}, el("th", { scope: "row" }, a.label), el("td", { colspan: heads.length - 1 }, "SSB har ikke tall for " + chosen.name + " i dette området."));
+        const users = l.users ? number(l.users) : "–";
+        return el("tr", {}, cells(heads, chosen ? [name, kroner(l.net), l.net_share_of_kommune_net_pct === null || l.net_share_of_kommune_net_pct === undefined ? "–" : number(l.net_share_of_kommune_net_pct) + " %", users, produced(l) || "–", more] : [name, kroner(l.net), users, more])); })))),
+    el("p", { class: "soft" }, "En strek betyr at SSB ikke oppgir tallet, eller at prosjektet ikke har et brukertall for linjen. Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."));
   const item = t => { const why = t.legal_basis.filter(b => WHY.includes(b.role)), how = t.legal_basis.filter(b => HOW.includes(b.role));
     return el("li", {}, el("strong", {}, link("service-type/" + enc(t.id), t.label)), " ", notReviewed(), " ", link("service-type/" + enc(t.id), "Les lovteksten"),
       el("div", {}, el("strong", {}, "Hva: "), t.label + (t.recipients ? ", for " + t.recipients.charAt(0).toLowerCase() + t.recipients.slice(1) + "." : ". Hvem den gjelder, er ikke skrevet ned.")),
       el("div", {}, el("strong", {}, "Hvorfor: "), why.length ? basisLinks(why) : "prosjektet har ikke lest ut en paragraf som gir retten eller plikten."),
       how.length ? el("div", {}, el("strong", {}, "Hvordan: "), basisLinks(how)) : null); };
   const groups = [...(areas ? areas.data : []).map(a => ({ area: a, label: a.label, types: mine.filter(t => t.service_area_id === a.id) })),
-    { area: null, label: "Andre tjenester", types: mine.filter(t => !t.service_area_id || !(areas && areas.data.some(a => a.id === t.service_area_id))) }].filter(g => g.types.length);
+    { area: null, label: "Andre tjenester", types: mine.filter(t => !t.service_area_id || !(areas && areas.data.some(a => a.id === t.service_area_id))) }].filter(g => g.types.length)
+    .map(g => { const rows = g.types.map(t => ({ t: { ...t, area_label: g.area ? g.area.label : "" }, node: item(t) })), figure = el("span", {});
+      return { rows, figure, box: el("details", { class: "servicegroup" }, el("summary", {}, g.label + " (", figure, ")"),
+        g.area && !g.area.cost_lines.length ? el("p", { class: "soft" }, "Prosjektet har ingen regnskapstall for dette området.") : null, el("ul", { class: "list" }, rows.map(r => r.node))) }; });
+  // The field that finds a service, or the sections behind it: with words in it the groups with a hit open and the rest go away;
+  // emptied, the groups fold again. A group's own open and closed state is the reader's until something is typed.
+  const find = el("input", { type: "search", id: "tjeneste-finn", autocomplete: "off", placeholder: "f.eks. barnehage eller barnevernsloven § 1-6" }), findSays = el("p", { class: "soft", role: "status" }), findNone = el("p", {});
+  const drawFound = () => { const words = find.value.trim(); let hits = 0;
+    for (const g of groups) { let n = 0; for (const r of g.rows) { const hit = !words || serviceFinds(r.t, words); r.node.hidden = !hit; if (hit) n++; }
+      hits += n; g.figure.textContent = number(n); g.box.hidden = !n; g.box.open = !!words; }
+    findSays.textContent = words ? number(hits) + " av " + number(mine.length) + " tjenester" : number(mine.length) + " tjenester i " + number(groups.length) + (groups.length === 1 ? " gruppe" : " grupper") + ". Åpne en gruppe, eller søk.";
+    findNone.hidden = !!hits; findNone.replaceChildren(...(hits ? [] : ["Ingen tjeneste i utkastet passer. Utkastet er ikke fullstendig, så regelen kan likevel finnes. ", link("search/section/" + enc(words), "Søk i lover og forskrifter i stedet")])); };
+  find.addEventListener("input", drawFound);
+  drawFound();
   const lines = chosen ? withFigures.flatMap(a => own[a.id] || []) : withFigures.flatMap(a => a.cost_lines);
   const year = lines.length ? lines[0].year : "";
   const tile = (label, figure, under) => el("li", { class: "stat" }, el("div", { class: "label" }, label), el("div", { class: "figure" }, figure), el("div", { class: "sub" }, under));
@@ -175,7 +247,16 @@ async function kommuneView(code) {
   const touched = changed ? changed.data.length : null;
   const changedItem = r => el("li", {}, link("section/" + enc(r.section_id), docName(r.title, r.short_title) + " " + sectionName(r.number)),
     el("span", { class: "tag", style: "margin-left:8px" }, r.in_force ? "siste endring i loven, fra " + day(r.in_force) : "siste endring i loven, uten dato i dataene"),
-    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", link("lab/" + enc(r.section_id), "Se hva som er koblet til den")));
+    el("div", { class: "soft" }, number(r.service_types) + (r.service_types === 1 ? " tjeneste" : " tjenester") + " lest ut av paragrafen. ", link("lab/" + enc(r.section_id), "Se hva som er koblet til den")),
+    el("div", { class: "soft", "data-vedtak": r.section_id + " " + (r.act_id || "") }));
+  // Stortinget's decision behind each change (issue #409): the section's own history names the act and where it came from.
+  // It is asked for after the list is shown, for the rows in the window only, and a row whose history has no decision says nothing.
+  const decisions = new Map();
+  const decisionOf = r => { if (!decisions.has(r.section_id)) decisions.set(r.section_id, api("/sections/" + enc(r.section_id) + "/changes").then(b => b.data, () => []));
+    return decisions.get(r.section_id).then(rows => (rows.find(h => h.act_id === r.act_id && h.origin) || {}).origin || null); };
+  const showDecisions = rows => rows.slice(0, 30).forEach(async r => { const origin = await decisionOf(r);
+    const place = [...changedBody.querySelectorAll("[data-vedtak]")].find(n => n.getAttribute("data-vedtak") === r.section_id + " " + (r.act_id || ""));
+    if (origin && place && !place.childNodes.length) place.append("Endringen kom fra: ", originLine(origin)); });
   const drawChanged = () => {
     if (!changed) return;
     windowPick.value = back;
@@ -188,25 +269,31 @@ async function kommuneView(code) {
       inside.length ? el("ul", { class: "list" }, inside.map(changedItem))
         : el("p", { class: "soft" }, "Ingen paragraf en tjeneste er lest ut av, har en note som nevner lovens siste endring" + (from ? " når den endringen gjelder fra " + day(from) + " eller senere." : ".")),
       outside.length ? el("details", {}, el("summary", {}, "Ikke med i tallet: eldre eller uten dato (" + number(outside.length) + ")"), el("ul", { class: "list" }, outside.map(changedItem))) : null].filter(part => part));
+    showDecisions(inside);
   };
   windowPick.addEventListener("change", () => { back = windowPick.value; keep.set("endringer-vindu", back); drawChanged(); });
   drawChanged();
+  const title = el("h1", { class: "small" }, chosen ? chosen.name + ": hva må kommunen levere, hvordan og hvorfor?" : "Hva må en kommune levere, hvordan og hvorfor?");
+  const what = el("p", {}, "Et oppslag til budsjett, økonomiplan og saksframlegg. Det erstatter ikke kommunens egne systemer eller en juridisk vurdering.");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
-    el("section", { class: "workspace", "aria-label": "Arbeidsflate for kommuneleder" }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, "K"),
-      el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), el("h1", { class: "small" }, chosen ? chosen.name + ": hva må kommunen levere, hvordan og hvorfor?" : "Hva må en kommune levere, hvordan og hvorfor?"),
-        el("p", {}, "Et oppslag til budsjett, økonomiplan og saksframlegg. Det erstatter ikke kommunens egne systemer eller en juridisk vurdering."))),
+    lens() === "kommuneleder" ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for kommuneleder" }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, "K"),
+      el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), title, what)) : [title, what],
+    kommuner.length ? picker : null,
     el("ul", { class: "stats", "aria-label": "Nøkkeltall" },
-      tile("Tjenester lest ut av lovene", number(mine.length), "utkast, ikke validert"),
+      tile("Tjenester knyttet til lovene", number(mine.length), "utkast, ikke validert"),
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), (chosen ? chosen.name : "alle kommuner") + ", regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),
-    el("p", { class: "tabs" }, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
-    el("p", { class: "lead" }, number(mine.length) + " tjenester prosjektet har lest ut av lovene. For hver står hva den er, hvorfor kommunen yter den (paragrafene som gir retten eller plikten), og hvordan (paragrafene om saksbehandlingen, og for områdene med regnskap: hva det kostet og hvordan det er løst)."),
-    el("p", {}, el("strong", {}, "Hvordan er det tynneste: "), "prosjektet har lest ut en paragraf om saksbehandlingen eller om noe kommunen kan velge for " + number(mine.filter(t => t.legal_basis.some(b => HOW.includes(b.role))).length) + " av de " + number(mine.length) + " tjenestene. Det som ellers står om hvordan, er regnskapet: hva kommunen brukte, og om den produserer selv eller kjøper fra andre."),
-    el("p", {}, "Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
-    reviewIt(),
-    kommuner.length ? el("p", {}, el("label", { for: "kommune-velg" }, "Vis tall for: "), pick) : null,
-    el("div", { id: "k-tjenester", tabindex: "-1" }, groups.map(g => el("section", { class: "group" }, el("h2", { class: "small" }, g.label + " (" + number(g.types.length) + ")"), money(g.area), el("ul", { class: "list" }, g.types.map(item))))),
+    el("p", { class: "tabs" }, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
+    accounts,
+    el("section", { class: "group", id: "k-tjenester", tabindex: "-1" }, el("h2", { class: "small" }, "Tjenestene og paragrafene bak dem"),
+      el("p", {}, number(mine.length) + " tjenester prosjektet har lest ut av lovene. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
+      el("p", { class: "finn" }, el("label", { for: "tjeneste-finn" }, "Finn en tjeneste eller en paragraf"), find), findSays, findNone,
+      groups.map(g => g.box),
+      el("details", { class: "servicegroup" }, el("summary", {}, "Slik er listen laget"),
+        el("p", {}, "For hver tjeneste står hva den er, hvorfor kommunen yter den (paragrafene som gir retten eller plikten), og hvordan (paragrafene om saksbehandlingen). For områdene med regnskap står det over hva tjenesten kostet" + (chosen ? " og hvordan den er løst." : ".")),
+        el("p", {}, el("strong", {}, "Hvordan er det tynneste: "), "prosjektet har lest ut en paragraf om saksbehandlingen eller om noe kommunen kan velge for " + number(mine.filter(t => t.legal_basis.some(b => HOW.includes(b.role))).length) + " av de " + number(mine.length) + " tjenestene. Det som ellers står om hvordan, er regnskapet: hva kommunen brukte, og om den produserer selv eller kjøper fra andre.")),
+      reviewIt()),
     changed ? el("section", { class: "group", id: "k-endringer", tabindex: "-1" }, el("h2", { class: "small" }, "Endringer i paragrafer en tjeneste er lest ut av"),
       el("p", { class: "soft" }, "Paragrafer der Lovdatas note nevner lovens siste endring, og som prosjektet har lest en tjeneste ut av. Datoen er når den endringen gjelder fra."),
       el("p", {}, el("label", { for: "endringer-vindu" }, "Tell endringer som gjelder: "), windowPick), changedBody,
@@ -216,5 +303,5 @@ async function kommuneView(code) {
       el("p", {}, link("duties", "Se kandidatene, lov for lov"))) : null,
     el("p", { class: "soft" }, "Ikke med: forskrifter, rundskriv og veiledere, som ofte sier mer om hvordan enn loven gjør. Fylkeskommunens tjenester står i ", link("service-types", "hele listen"), "."),
     caveats(types));
-  foot(types, areas, duties);
+  foot(quotedOnly(types, []), areas, duties);
 }

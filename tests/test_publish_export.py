@@ -41,7 +41,10 @@ def test_the_folder_holds_the_page_the_headers_and_the_build(exported):
     assert any("has not been measured" in c for c in build["caveats"]["eu_acts"])
     assert {k: len(v) for k, v in build["caveats_nb"].items()} == {k: len(v) for k, v in build["caveats"].items()}
     assert all(nb != en for kind in build["caveats"] for nb, en in zip(build["caveats_nb"][kind], build["caveats"][kind]))
-    assert report["files"] == sum(1 for p in (folder / "data").rglob("*.json"))
+    assert {k: len(v) for k, v in build["caveats_nb_short"].items()} == {k: len(v) for k, v in build["caveats"].items()}
+    assert all(short != en and 0 < len(short.split()) <= 20 for kind in build["caveats"] for short, en in zip(build["caveats_nb_short"][kind], build["caveats"][kind]))
+    written = [p for p in (folder / "data").rglob("*") if p.suffix in (".json", ".md")]   # .md: the brief of a service, for an AI agent (issue #191)
+    assert report["files"] == len(written)
 
 
 def test_a_document_file_says_what_the_api_says(exported):
@@ -137,6 +140,19 @@ def test_the_export_stops_when_the_folder_would_not_fit_a_host(tmp_path: Path, m
         export(database, tmp_path / "b")
 
 
+def test_no_file_of_the_folder_is_larger_than_the_limit_and_the_sites_own_files_are_held_to_it_too(exported, tmp_path: Path, monkeypatch):
+    """A larger file stops the export, and then nothing can be deployed, as on 22 December 2026."""
+    folder, _, _ = exported
+    assert module.MAX_FILE_BYTES == 15 * 1024 * 1024 and max(p.stat().st_size for p in folder.rglob("*") if p.is_file()) <= module.MAX_FILE_BYTES
+    database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    (tmp_path / "own").mkdir()
+    (tmp_path / "own" / "index.html").write_text("<!doctype html>", "utf-8")
+    (tmp_path / "own" / "stor.txt").write_text("x" * 400_000, "utf-8")
+    monkeypatch.setattr(module, "MAX_FILE_BYTES", 300_000)
+    with pytest.raises(ExportError, match="stor.txt is 400000 bytes"):
+        export(database, tmp_path / "too-large", tmp_path / "own")
+
+
 def test_a_folder_that_is_not_empty_is_not_written_into(tmp_path: Path):
     database = load(make_build(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
     (tmp_path / "dist").mkdir()
@@ -147,7 +163,7 @@ def test_a_folder_that_is_not_empty_is_not_written_into(tmp_path: Path):
 
 def test_the_page_reads_plain_files_when_they_are_there():
     reader = (Path(__file__).resolve().parents[1] / "site" / "portal" / "reader.js").read_text("utf-8")
-    assert 'fetch("data/build.json"' in reader and "async function staticApi(" in reader and "async function serverApi(" in reader
+    assert 'request("data/build.json"' in reader and "async function staticApi(" in reader and "async function serverApi(" in reader
 
 
 def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_path: Path):
@@ -159,3 +175,13 @@ def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_pat
     database = load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")
     export(database, tmp_path / "dist")
     assert [s["number"] for s in read(tmp_path / "dist", "doc/law-2001-01-01-1.json")["sections"]] == ["1", "2", "0"]
+
+
+def test_the_folder_lists_the_outside_links_it_carries_and_nothing_was_asked(exported):
+    """What the link check asks for (issue #424): each address once, with where it stands."""
+    folder, _, summary = exported
+    links = {row["url"]: row for row in read(folder, "outside_links.json")}
+    assert summary["outside_links"] == len(links) and list(links) == sorted(links)
+    form = links["https://www.brreg.no/skjema"]
+    assert form["carried_by"][0]["file"] == "data/forms.json" and form["carried_by"][0]["page"].startswith("#form/") and form["forms"]
+    assert not any("lovdata.no" in url for url in links)   # never asked, and one for nearly every section

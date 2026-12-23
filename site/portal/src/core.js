@@ -182,6 +182,45 @@ const LICENCE_NOTES = {
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene",
 };
+// Where a reader can open each source (the owner's order, 22 Dec 2026: every source is in the view and can be opened). The key
+// is what the build names the input's source by; the most telling part comes first. An address here is a page for readers, and was
+// opened when it was written in. tests/test_portal_source_links.py holds the list to the sources the build knows.
+const SOURCE_PAGES = [
+  ["lovdata", "Lovdata", "https://api.lovdata.no/"],
+  ["brreg-oppgaveregisteret", "Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/oppslag/"],
+  ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
+  ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
+  ["stortinget", "Stortinget", "https://data.stortinget.no/"],
+  ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
+  ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
+  ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
+  ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
+  ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+];
+const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
+// "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
+const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
+// The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
+function openableSources(provenance) {
+  const pages = [...new Set(provenance.map(p => sourcePage(p.source)).filter(Boolean))];
+  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)])) : null;
+}
+// The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
+// ("LTI/forskrift/2026-12-11-2762"), and its page is /dokument/ and that id. Lovtidend is there from 2001. On 22 Dec 2026 all but
+// two of the acts since 2001 that Lovdata names as a last change (2,939 rows) were in its open Lovtidend files; those two get no link.
+const NOT_IN_LOVTIDEND_FILES = ["forskrift/2020-06-22-2122", "forskrift/2013-10-15-1214"];
+function announcedAt(href) {
+  const m = /^(?:lov|forskrift)\/(\d{4})-\d{2}-\d{2}-\d+$/.exec(href || "");
+  return m && Number(m[1]) >= 2001 && !NOT_IN_LOVTIDEND_FILES.includes(href) ? "https://lovdata.no/dokument/LTI/" + href : null;
+}
+const announced = (href, words) => { const at = announcedAt(href); return at ? outside(at, words) : words; };
+const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.";
+// The ground on which a text is reused when its publisher states no licence for it (issue #456). It is not the publisher's word.
+const REUSE_GROUNDS = {
+  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+  "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
+  "åndsverkloven § 14": "lover, forskrifter og vedtak er uten opphavsrett (åndsverkloven § 14)",
+};
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
@@ -192,12 +231,14 @@ function foot(body, ...others) {
   const asOf = body.build.law_data_as_of || {};
   if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
+  const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
+  if (heading && sources && !view.querySelector(".sources")) heading.after(sources);
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")."])))]
-      .map(line => JSON.parse(line)).map(([attribution, licence]) => el("p", {}, attribution, " Lisens: ", licence)));
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")." + (REUSE_GROUNDS[p.reuse_basis] ? " Vi kan bruke innholdet fordi " + REUSE_GROUNDS[p.reuse_basis] + ". " + OUR_READING : "")])))]
+      .map(line => JSON.parse(line)).map(([attribution, page, licence]) => el("p", {}, withTables(attribution), " Lisens: ", licence, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {
   if (!body.page || !body.page.next_after) return null;
@@ -234,6 +275,7 @@ function dataTable(caption, columns, rows, options) {
     const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
     count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
@@ -248,7 +290,18 @@ function dataTable(caption, columns, rows, options) {
 }
 function show(...nodes) { view.replaceChildren(...nodes.flat(4).filter(n => n !== null && n !== undefined && n !== false)); }
 // A view that could not be made is a view too: it has a heading, so the tab and a screen reader say that it failed.
-function fail(error) { show(el("h1", { class: "small" }, "Det gikk ikke"), el("p", { class: "error", role: "alert" }, error.message)); foot(null); }
+// A part of a view that a build may lack is asked for with .catch(notThere): null when it is not there. A request that did
+// not get through is passed on, so the view fails as a whole and says so (issue #449); it is never shown as "not in the data".
+function notThere(error) { if (error && error.failed) throw error; return null; }
+// The same for one part of a view: plain words and a button that asks for that part again.
+const notFetched = (what, again) => el("div", { class: "notfetched" }, el("p", { class: "error", role: "alert" }, "Vi fikk ikke hentet " + what + " akkurat nå. Det betyr ikke at noe mangler."),
+  el("p", {}, el("button", { type: "button", onclick: again }, "Prøv igjen")));
+function fail(error) {
+  const again = error && error.failed ? el("p", {}, el("button", { type: "button", onclick: () => route() }, "Prøv igjen")) : null;
+  show(el("h1", { class: "small" }, error && error.failed ? "Vi fikk ikke hentet siden" : "Det gikk ikke"),
+    el("p", { class: "error", role: "alert" }, error && error.failed ? "Vi fikk ikke hentet dataene akkurat nå. Det kan være en feil hos oss eller i nettforbindelsen din. Det betyr ikke at opplysningene mangler. Prøv igjen om litt." : error.message), again);
+  foot(null);
+}
 
 // Whether a law or regulation was in force on the day of Lovdata's pack (issue #255). The build reads Lovdata's own field
 // "I kraft fra" against that day (ogl_publish.inforce); the page says what the field says, with the day, and adds nothing.
@@ -258,13 +311,13 @@ const itOf = d => IT[d.kind] || ["dokumentet", "Dokumentet"];
 const kindOfId = id => String(id || "").startsWith("law:") ? "law" : "forskrift";
 // A decree in Norsk Lovtidend can have set the law in force while the field lags (issue #283): decree is {state, date, in_part}.
 // "set" replaces the words "ikke i kraft"; "ahead" gives the date the field lacks. Neither says that the whole law is meant.
-function inForceTag(state, next, kind, decree) {
-  if (state === "not_in_force" && decree && decree.state === "set") return el("span", { class: "tag warn" }, (decree.in_part ? "Delvis satt i kraft" : "Helt eller delvis satt i kraft") + " ved forskrift fra " + day(decree.date));
+function inForceWords(state, next, kind, decree) {
+  if (state === "not_in_force" && decree && decree.state === "set") return (decree.in_part ? "Delvis satt i kraft" : "Helt eller delvis satt i kraft") + " ved forskrift fra " + day(decree.date);
   const from = next || (decree && decree.state === "ahead" ? decree.date : null);
-  if (state === "not_in_force") return el("span", { class: "tag warn" }, (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : ""));
-  if (state === "in_force_in_part") return el("span", { class: "tag warn" }, "Bare delvis i kraft");
-  return null;
+  if (state === "not_in_force") return (kind === "law" ? "Vedtatt, ikke i kraft" : "Ikke i kraft") + (from ? " før " + day(from) : "");
+  return state === "in_force_in_part" ? "Bare delvis i kraft" : null;
 }
+function inForceTag(...about) { const words = inForceWords(...about); return words ? el("span", { class: "tag warn" }, words) : null; }
 // The decrees themselves, as Lovtidend has them: title, id, the day announced and the field "I kraft fra" as written.
 function decreeList(d) {
   const found = d.in_force_decrees;

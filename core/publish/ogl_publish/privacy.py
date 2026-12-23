@@ -64,6 +64,7 @@ _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
 _PROJECT = "the project itself, as the feed's author"
+_AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
@@ -79,10 +80,14 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/kor_duties.json", "web_address"): _REPORTS_AT,
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
+    ("table section_kostra_indicator_kommune", "region_name"): _KOMMUNE,
+    ("data/section_kostra_indicators.json", "region_name"): _KOMMUNE,
     ("table rundskriv_comment", "comment"): _COMMENT,
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
     ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("table regelide_service", "name"): _AUTHORITY,
+    ("data/regelide_services.json", "name"): _AUTHORITY,
     ("feed/changes.xml", "author"): _PROJECT,
     ("feed/changes.xml", "name"): _PROJECT,
     ("feed/changes-with-forms.xml", "author"): _PROJECT,
@@ -95,12 +100,17 @@ KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"
 _LAW = "the text of a law or a regulation, as Lovdata publishes it"
+_LAW_BEFORE = "the text of a law or a regulation, as Lovdata published it before it changed"
 ADDRESSES: dict[str, str] = {
     "table section": _LAW,
     "table reference": _LAW,
     "table section_change": _LAW,
     "data/doc/*.json": _LAW + ", and a directorate's comments to it",
     "data/explore.json": _LAW,
+    "data/build_basis/*.json": _LAW,
+    "data/build_basis/*.md": _LAW,
+    "data/section_history.json": _LAW_BEFORE,
+    "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
@@ -239,9 +249,11 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
+    if relative.startswith("data/build_basis/"):
+        return "data/build_basis/*" + Path(relative).suffix
     return relative
 
 

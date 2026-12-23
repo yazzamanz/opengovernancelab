@@ -1884,6 +1884,14 @@
    "recipients_nb": "Familier med lav inntekt og barn i barnehage",
    "legal_basis": [
     {
+     "ref": "FOR-2005-12-16-1478 § 3b",
+     "role": "duty"
+    },
+    {
+     "ref": "FOR-2005-12-16-1478 § 3c",
+     "role": "duty"
+    },
+    {
      "ref": "FOR-2005-12-16-1478 § 3d",
      "role": "right"
     },
@@ -1896,7 +1904,7 @@
     "201"
    ],
    "service_area": null,
-   "rationale": "Section 3 d of the regulation on parents' payment lets a household apply to the kommune for a lower payment and free core hours. Section 3 e says how the kommune handles the application.",
+   "rationale": "Sections 3 b and 3 c of the regulation on parents' payment say the kommune shall lower the payment to six per cent of the household's income and give 20 free hours a week. Section 3 d lets a household apply to the kommune for a lower payment and free core hours. Section 3 e says how the kommune handles the application.",
    "open_point": null,
    "drafted": "2026-12-22"
   },

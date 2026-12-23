@@ -3,6 +3,11 @@ const sessionWords = s => String(s || "").replace("-", "–");
 const DOCUMENT_KIND = { regjering: "Forslag fra regjeringen", dok8: "Forslag fra representanter", innstilling: "Komiteens innstilling", lovvedtak: "Lovvedtak", lovanmerkning: "Lovanmerkning" };
 const decisionWords = id => { const m = /^(vedtak|beso)-(\d{4})(\d{2})-(\d{3})$/.exec(id || ""); return m ? (m[1] === "vedtak" ? "Lovvedtak " : "Besl. O. nr. ") + Number(m[4]) + " (" + m[2] + "–" + (Number(m[2]) + 1) + ")" : String(id); };
 const sessionsRead = list => "Sesjonene som er lest fra Stortinget: " + list.map(sessionWords).join(" og ") + ". Lovvedtak fra andre sesjoner har ingen sak her.";
+// The day Stortinget was read (issue #432). It is never called current: Stortinget can have written more since.
+function stortingRead(body) {
+  const read = (body.provenance || []).find(p => p.input === "storting_law_cases" && p.retrieved_at);
+  return read ? el("p", { class: "soft" }, "Lest fra Stortinget " + day(read.retrieved_at) + ". Det som er kommet til hos Stortinget etter det, er ikke med.") : null;
+}
 async function lawDecisionsView() {
   const list = el("ol", { class: "list" }), wrap = el("div", {}, list);
   const load = async (after, button) => {
@@ -20,6 +25,7 @@ async function lawDecisionsView() {
   show(trailBar(), el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, "Lovvedtak og saken bak dem i Stortinget"),
     el("p", { class: "lead" }, number(body.page.law_decisions) + " lovvedtak, nyeste først. For hvert vedtak: forslaget, komiteens innstilling, behandlingen i Stortinget og voteringene, slik Stortinget selv oppgir dem."),
     el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Høringen før forslaget er ikke koblet på ennå."),
+    stortingRead(body),
     caveats(body), wrap);
   foot(body);
 }
@@ -29,7 +35,7 @@ async function lawDecisionView(id) {
   visit(words);
   const act = a => el("li", {}, a.in_build ? link("document/" + enc(a.act_id), a.title || actWords(a.act_id.replace(/^law:/, "lov/"))) : (a.title || actWords(a.act_id.replace(/^law:/, "lov/"))),
     el("span", { class: "tag", style: "margin-left:8px" }, actWords(a.act_id.replace(/^law:/, "lov/"))),
-    el("div", { class: "soft" }, a.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]), a.proposed_by ? " · fremmet av " + a.proposed_by : "",
+    el("div", { class: "soft" }, a.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]), a.proposed_by ? " · fremmet av " + a.proposed_by : "",
       a.in_build ? "" : " · loven er ikke blant gjeldende lover i dataene (en endringslov står ikke der)"));
   const vote = v => el("li", {}, v.topic || "Votering uten oppgitt tema",
     el("span", { class: "tag" + (v.adopted ? " ok" : ""), style: "margin-left:8px" }, v.adopted === null ? "utfall ikke oppgitt" : v.adopted ? "vedtatt" : "ikke vedtatt"),
@@ -41,10 +47,10 @@ async function lawDecisionView(id) {
     // Stortinget gives it, unchanged, in the tooltip of the case type, and is not set in the line as if it were text.
     el("p", { class: "soft" }, [c.case_type ? el("span", { title: c.procedure ? "Saksgangen slik Stortinget navngir den: " + c.procedure : null }, c.case_type) : null,
       c.finished === true ? "ferdig behandlet" : c.finished === false ? "ikke ferdig behandlet" : null].filter(Boolean).flatMap((x, i) => i ? [" · ", x] : [x]), " · ",
-      el("a", { href: c.url, rel: "noopener" }, "saken hos Stortinget")),
+      outside(c.url, "saken hos Stortinget")),
     c.summary ? el("details", {}, el("summary", {}, "Stortingets korte omtale av vedtaket"), el("p", { class: "soft", style: "white-space:pre-line" }, c.summary)) : null,
     el("h3", {}, "Dokumentene i saken (" + number(c.documents.length) + ")"),
-    el("ul", { class: "list" }, c.documents.map(p => el("li", {}, p.url ? el("a", { href: p.url, rel: "noopener" }, p.text) : p.text, el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
+    el("ul", { class: "list" }, c.documents.map(p => el("li", {}, outside(p.url, p.text), el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
     el("h3", {}, "Behandlingen, dato for dato (" + number(c.events.length) + ")"),
     el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem."),
     // Stortinget's code for each event (REFS, BEH1LOV, …) is not explained by Stortinget and is not shown as text (issue #224);
@@ -55,13 +61,14 @@ async function lawDecisionView(id) {
       : el("p", { class: "soft" }, "Stortinget oppgir ingen voteringer for saken."));
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Lovvedtak"), el("span", { class: "tag" }, "sesjon " + sessionWords(d.session))),
     el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, words),
-    el("p", {}, el("a", { href: d.law_decision_url, rel: "noopener" }, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
+    el("p", {}, outside(d.law_decision_url, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
     el("section", { class: "group" }, el("h2", { class: "small" }, d.acts.length > 1 ? "Lovene vedtaket ble til (" + number(d.acts.length) + ")" : "Loven vedtaket ble til"),
       d.acts.length ? [el("p", { class: "soft" }, "Slik Lovdata oppgir det i lovens hode i Norsk Lovtidend."), el("ul", { class: "list" }, d.acts.map(act))]
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),
     d.cases.length > 1 ? el("p", { class: "soft" }, "Stortinget nevner vedtaket i " + number(d.cases.length) + " saker. Alle står under.") : null,
     d.cases.map(oneCase),
     el("p", { class: "soft" }, "Høringen før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
+    stortingRead(body),
     caveats(body));
   foot(body);
 }
@@ -77,7 +84,7 @@ const ROLE_WORDS = { commencement: "som ikrafttredelse, ikke som endring av para
 const roleWords = roles => roles.includes("amending_act") ? "" : " " + roles.map(r => ROLE_WORDS[r] || r).join(", ");
 function changeItem(r) {
   return el("li", {}, el("span", { class: "tag" }, day(r.in_force)), el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.document_id), docName(r.title, r.short_title)),
-    el("div", { class: "soft" }, "Endret ved " + changeWords(r.kind, r.act_href) + ". ",
+    el("div", { class: "soft" }, "Endret ved ", announced(r.act_href, changeWords(r.kind, r.act_href)), ". ",
       r.sections_naming_the_act ? [link("changed-doc/" + enc(r.document_id), number(r.sections_naming_the_act) + (r.sections_naming_the_act === 1 ? " paragraf nevner" : " paragrafer nevner") + " endringen i sin note"), ". "] : "",
       r.referred_by_others ? number(r.referred_by_others) + " henvisninger og hjemler fra andre dokumenter lander på dokumentet eller paragrafer i det." : "Ingen andre dokumenter viser til det i datagrunnlaget.",
       r.forms ? [" ", el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema" : " skjemaer") + " i Oppgaveregisteret oppgir dokumentet eller en paragraf i det som lovhjemmel.")] : null));
@@ -97,7 +104,9 @@ async function changesView() {
   try { feeds = (await api("/build")).data.feeds || []; } catch (error) { feeds = []; }
   const feedWords = { "feed/changes.xml": "alle endrede lover og forskrifter", "feed/changes-with-forms.xml": "bare dem som skjemaer hviler på" };
   visit("Sist endret");
-  show(trailBar(), el("p", { class: "overline" }, "Første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
+  // The caveat on the register's licence is folded with the others; the mark for it stands outside the fold, as on the pages of forms.
+  const licence = (body.caveats_nb || []).some(c => /lisensen\b.*\bikke bekreftet/i.test(c));
+  show(trailBar(), licence ? el("p", {}, licenceNotConfirmed()) : null, el("p", { class: "overline" }, "Første steg mot varsling"), el("h1", { class: "small" }, "Sist endrede lover og forskrifter"),
     el("p", { class: "lead" }, "Dokumentene er ordnet etter dagen siste endring gjelder fra, nyeste først, med det som henger på hvert av dem. Listen bygger på det Lovdatas filer selv sier om endringer."),
     el("p", { class: "soft" }, "For lover står det hvor mange paragrafer som nevner endringen i sin note. For forskrifter står det ikke: notene under forskrifter er ikke lest. ",
       link("changed-sections", "Se paragrafene samlet, med skjemaene som hviler på dem"), "."),
@@ -111,8 +120,8 @@ async function changesView() {
 function restsOn(r) {
   const parts = [];
   if (r.forms) parts.push(el("strong", {}, number(r.forms) + (r.forms === 1 ? " skjema oppgir" : " skjemaer oppgir") + " paragrafen som lovhjemmel"));
-  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
-  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag draft merke-ikke-validert" }, "Ikke validert")]);
+  if (r.service_types) parts.push([number(r.service_types) + (r.service_types === 1 ? " tjenestetype er" : " tjenestetyper er") + " lest ut av den ", el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert")]);
+  if (r.duty_candidates) parts.push(["mulig kommuneplikt ", el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert")]);
   return parts.length ? parts.map((x, i) => [i ? " · " : "", x]) : null;
 }
 const sectionWords = r => /^art\.?\s/i.test(r.section_title || "") ? sectionName(r.number) : sectionLabel(r.number, r.section_title, "art. ");
@@ -145,11 +154,12 @@ async function changedSectionsView(on) {
   foot(body);
 }
 async function changedDocumentView(id) {
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id), { brief: 1 }), api("/documents/" + enc(id) + "/changed-sections")]);
+  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), api("/documents/" + enc(id) + "/changed-sections")]);
   const d = doc.data, first = body.data[0];
   visit(short(docName(d.title, d.short_title), 24) + " · endrede paragrafer");
   show(trailBar(), el("p", { class: "overline" }, "Paragrafer der noten nevner lovens siste endring"), el("h1", { class: "small" }, link("document/" + enc(id), docName(d.title, d.short_title))),
-    first ? el("p", { class: "lead" }, "Lovdatas noter nevner " + [...new Set(body.data.map(r => changeWords("law", r.act_href)))].join(", ") + " under " + number(body.data.length)
+    atLovdata(d),
+    first ? el("p", { class: "lead" }, "Lovdatas noter nevner ", [...new Set(body.data.map(r => r.act_href))].map((href, i) => [i ? ", " : "", announced(href, changeWords("law", href))]), " under " + number(body.data.length)
         + (body.data.length === 1 ? " paragraf" : " paragrafer") + (first.in_force ? ". Endringen gjelder fra " + day(first.in_force) + "." : "."))
       : el("p", { class: "lead" }, "Ingen note under en paragraf nevner lovens siste endring. Det sier ikke at ingenting ble endret: en paragraf som er opphevet helt, kan være borte fra filene, og notene under forskrifter er ikke lest."),
     el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionWords(r)), roleWords(r.roles) ? el("span", { class: "soft" }, " (nevnt" + roleWords(r.roles) + ")") : null, restsOn(r) ? el("div", { class: "soft" }, restsOn(r)) : null))),

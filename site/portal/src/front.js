@@ -3,6 +3,35 @@
 const number = n => Number(n).toLocaleString("nb-NO");
 const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 // "2026-11" is a source that gives the month and no day: "november 2026".
+// ---- links that lead out (issue #424) ------------------------------------------------------------------------
+// Every link to another site is made here. One that answered 404 or 410 when the project last asked is not offered as a link:
+// the words stand as text, with the answer, the day, and the address as the source gives it. One that gave no clear answer is
+// still a link, with a note of what was seen: a reader may well get through. Nothing more is said: a dead link does not say
+// that a page or a form is withdrawn. A build without the check, or an address it has not seen, gives a plain link.
+const linksNoted = new Map();
+async function readLinkStatus() {
+  try { for (const row of (await everyRow("/link-status", { verdict: "noted" })).data) linksNoted.set(row.url, row); } catch (error) { /* no check in this build */ }
+}
+const isWebAddress = address => /^https?:\/\/[^\s/]+\S*$/i.test(address || "");
+// A source may leave out https:// ("www.altinn.no"); a browser would then read the address as a page of this site.
+const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)?$/i.test(address || "") ? "https://" + address : address;
+// What is to be said of an address: the words, and whether it is still a link. Null when there is nothing to say.
+function linkNote(address) {
+  if (!isWebAddress(whole(address))) return { link: false, words: "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke." };
+  const row = linksNoted.get(address);
+  if (!row) return null;
+  const on = " da vi sjekket den " + day(row.checked_on) + ".", status = row.http_status;
+  if (row.verdict === "dead") return { link: false, words: "Lenken svarte " + status + on };
+  if (row.verdict === "moved_home") return { link: true, words: "Lenken førte til forsiden av et nettsted" + on };
+  if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
+  return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
+}
+function outside(address, words) {
+  if (!address) return words;
+  const note = linkNote(address);
+  const shown = note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+  return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
+}
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
@@ -102,6 +131,15 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
   pick.value = lens();
   pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
 }
+// The roles as buttons on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never
+// saw that there are roles (the owner, 22 Dec 2026). The buttons and "Vis som" are one choice; the keyboard stays on the button pressed.
+function roleChoice() {
+  const now = lens(), choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key; route(); const b = document.getElementById("rolle-" + (key || "alle")); if (b) b.focus({ preventScroll: true }); };
+  return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
+    el("p", { class: "soft" }, "Velg en rolle, så står oppgavene dine først. Ingenting blir skjult."),
+    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, [["", "Alle"], ...Object.entries(ROLES).map(([key, r]) => [key, r.name])].map(([key, name]) =>
+      el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name))));
+}
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
 const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft merke-utkast" }, "Første utkast") : el("span", { class: "tag ok merke-ok" }, "Kan brukes")),
@@ -145,6 +183,7 @@ function seenList() {
 }
 async function home() {
   const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+  const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
       el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
@@ -154,18 +193,20 @@ async function home() {
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
       el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
       el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
+    roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
-    seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
+    since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
-      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Med «Vis som» øverst kan du få oppgavene for din rolle først: kommuneleder, utreder, høringsinstans og flere."),
+      as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
+  sinceLast(since, body).catch(error => { if (!error || !error.failed) throw error; });   // a list that did not come is no list; nothing is claimed
   return body;
 }
 
@@ -190,7 +231,7 @@ async function aboutView() {
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
     el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
-      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord, tegn og farge. Kilden står nederst på hver side."),
+      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord og farge, og de fleste steder et tegn. Kilden står nederst på hver side."),
       el("ul", { class: "legend" },
         el("li", {}, el("span", { class: "tag ok merke-ok" }, "Kan brukes"), "Bygger på kilden og på tellinger av den. Kan brukes som oppslag."),
         el("li", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), "En første versjon. Innholdet kan mangle noe og kan endres."),
@@ -210,6 +251,7 @@ async function aboutView() {
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
     el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
+    body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
     el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
@@ -227,6 +269,9 @@ async function aboutView() {
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
       rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
   }
+  const links = body && (body.data.notes || {}).link_status;
+  if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + (links.oldest_checked_on === links.checked_on ? "" : "mellom " + day(links.oldest_checked_on) + " og ") + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
+    " adresser svarte 404 eller 410 (ikke funnet), og vises som tekst med dato. " + number(links.links_with_a_note) + " ga ikke noe klart svar, og er fortsatt lenker, med et notat om hva vi så. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
@@ -260,7 +305,7 @@ function notInBuild(cite) {
   const hits = el("p", { class: "soft" }, "Treffene under er fra ordsøket: steder i lovene og forskriftene der ordene står.");
   if (LAW_ID.test(name)) return el("div", { class: "cite" },
     el("p", {}, el("strong", {}, "«" + name.toUpperCase() + "» er ikke i datagrunnlaget."), samling),
-    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være opphevet eller avløst av en ny. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
+    el("p", {}, "Ingen lov eller forskrift med denne id-en er i samlingen. Den kan være skrevet feil, være en lokal forskrift, eller være opphevet eller avløst. Dataene sier ikke hvilket, så siden kan ikke si hvor bestemmelsen står nå."), hits);
   const it = /forskrift(?:en|a)?$|^forskrift\s/i.test(name) ? "Forskriften" : "Loven";
   const stem = name.replace(/(loven|lova|lov|forskriften|forskrifta|forskrift)$/i, "").replace(/^(lov|forskrift)\s+(om|av|for|til)\s+/i, "").trim();
   return el("div", { class: "cite" },
@@ -315,17 +360,31 @@ function citationBlock(cite) {
 
 async function search(where, q) {
   document.getElementById("q").value = q; document.getElementById("in").value = where;
-  // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
+  // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
+  // get through says so in its own place, with a button that asks again (issue #449), and the word hits still stand.
+  const lookUp = () => api("/cite", { q }).catch(error => error && error.failed ? { failed: true } : null);
+  const block = answer => { if (!answer || !answer.failed) return citationBlock((answer || {}).data);
+    const node = notFetched("paragrafen du søkte etter", async () => { const now = block(await lookUp()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const citing = CITES.test(q) ? lookUp() : null;
+  // Kommuner and services stand above the word hits (issue #462). A citation has said which section it wants, and gets none.
+  const lookThere = () => lookBeside().catch(error => error && error.failed ? { failed: true } : null);
+  const beside = found => { if (!found || !found.failed) return found ? besideBlock(found, q) : null;
+    const node = notFetched("tjenestene og kommunene", async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const looking = citing ? null : lookThere();
   const body = await api("/search", { q, in: where, limit: 50 });
-  const cited = citing ? citationBlock((await citing || {}).data) : null;
+  const cited = citing ? block(await citing) : null;
+  const found = looking ? await looking : null, near = beside(found);
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
-    body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
+  const count = body.data.length + (body.data.length === 50 ? " første treff" : " treff");
+  show(cited, el("h1", { class: "small" }, near ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
+    near ? el("h2", {}, count + (where === "section" ? " i lovteksten" : " blant navnene på lover og forskrifter")) : null,
+    !near && found && body.data.length && found.types.length ? nothingBeside() : null,
+    near ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
+    body.data.length ? el("ul", { class: "list" }, items) : noHits(where, q, (found && found.areas) || [], near), caveats(body));
   foot(body);
 }
 

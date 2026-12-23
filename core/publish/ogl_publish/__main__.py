@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from .build import Build, BuildFailed, Input, publish
+from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from .store import load
 
 KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
@@ -15,14 +15,16 @@ BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret. Lisensen for dette d
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12364, 14522, 11980, 12275, 12003) og befolkning."
+SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
-DRAFTS = "Utkast skrevet av en språkmodell, med sitater fra Lovdatas data."
+DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
+LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, lawcases, lawgraph, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -39,23 +41,23 @@ def _build(args: argparse.Namespace) -> int:
         # Brønnøysundregistrene publishes its open data under NLOD; the terms for this API are not confirmed by the publisher.
         for name, path in (("forms", args.forms), ("form_links", args.form_links)):
             inputs.append(Input(name=name, path=str(path), source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)",
-                                licence_verified=False, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
+                                licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=BRREG, content_sha256=forms.records_sha256(path), sha256_covers=forms.COVERS))
     if args.law_origin:
         # Lovdata's open packs of Norsk Lovtidend. Lovdata's list of the files names no licence for them, so the licence is not
         # marked as verified. The owner decided on 20 December 2026 that the source is used and named.
         inputs.append(Input(name=origin.INPUT, path=str(args.law_origin), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=origin.records_sha256(args.law_origin), sha256_covers=origin.COVERS))
         steps.append(origin.run)
     if args.law_changes:
         # The same open packs of Norsk Lovtidend: the sections each amending act marks as ones it changes (issue #206). The connector's
         # manifest beside the file says whether its run passed its checks and from which year every act marks its changes.
         inputs.append(Input(name=markings.INPUT, path=str(args.law_changes), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=markings.records_sha256(args.law_changes), sha256_covers=markings.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=markings.records_sha256(args.law_changes), sha256_covers=markings.COVERS))
         steps.append(markings.run)
     if args.in_force_decrees:
         # The same open packs of Norsk Lovtidend: the regulations that set a law in force (issue #283).
         inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
-                            licence_verified=False, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
         steps.append(inforcedecrees.run)
     if args.law_cases and not args.law_origin:
         print("--law-cases needs --law-origin: a case is set next to the act Lovtidend names for its law decision", file=sys.stderr)
@@ -63,7 +65,7 @@ def _build(args: argparse.Namespace) -> int:
     if args.law_cases:
         # Stortinget's data service: the law cases of the sessions that were read, with their events and vote counts.
         inputs.append(Input(name=lawcases.INPUT, path=str(args.law_cases), source="stortinget", licence="NLOD", licence_verified=True,
-                            attribution=STORTINGET, content_sha256=lawcases.records_sha256(args.law_cases), sha256_covers=lawcases.COVERS))
+                            attribution=STORTINGET, retrieved_at=lawcases.read_on(args.law_cases), content_sha256=lawcases.records_sha256(args.law_cases), sha256_covers=lawcases.COVERS))
         steps.append(lawcases.run)  # after origin: it sets each case next to the act Lovtidend names for its law decision
     if args.service_area_links or args.kommune_costs:
         if not (args.service_area_links and args.kommune_costs):
@@ -76,6 +78,9 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+    if args.service_guides and not args.service_types:
+        print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
+        return 2
     if args.service_types or args.catalogue_services:
         if not (args.service_types and args.catalogue_services):
             print("--service-types and --catalogue-services go together", file=sys.stderr)
@@ -86,12 +91,32 @@ def _build(args: argparse.Namespace) -> int:
                             attribution=LOVDATA))
         inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
                             licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
+        if args.service_guides:
+            # Helsedirektoratet's guide pages that say what a service is (issue #454). As for its comments below: no licence is stated for these pages.
+            inputs.append(Input(name=services.GUIDES, path=str(args.service_guides), source="helsedirektoratet",
+                                licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
+                                licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
+                                content_sha256=services.records_sha256(args.service_guides), sha256_covers=services.COVERS))
         steps.append(services.run)  # after forms and service areas: it points at both
     if args.kostra_functions:
         # SSB's sums for the whole country per KOSTRA function (issue #191). SSB states CC BY 4.0; the contract does not mark it verified.
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
+    if args.regelide:
+        # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
+        # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
+        inputs.append(Input(name=regelide.INPUT, path=str(args.regelide), source=regelide.SOURCE, licence="NLOD-2.0",
+                            licence_verified=True, attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(args.regelide), sha256_covers=regelide.COVERS))
+        steps.append(regelide.run)
+    if args.kostra_indicators:
+        # Figures of SSB's beside the section each bears on (issue #233). SSB states CC BY 4.0; the contract does not mark it verified. The ties
+        # are this project's own draft and travel with the code.
+        inputs.append(Input(name=kostraindicators.TIES, path=str(kostraindicators.TIES_FILE), source="this project's ties from KOSTRA cells to sections, unreviewed",
+                            licence="Apache-2.0", licence_verified=False, attribution="Koblingene er prosjektets utkast og er ikke validert."))
+        inputs.append(Input(name=kostraindicators.FIGURES, path=str(args.kostra_indicators), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
+                            licence_verified=False, attribution=SSB_INDICATORS, content_sha256=kostraindicators.records_sha256(args.kostra_indicators), sha256_covers=kostraindicators.COVERS))
+        steps.append(kostraindicators.run)
     if args.duties:
         # This project's own reading of the laws in the graph: the words are Lovdata's, the marking is ours and is not reviewed.
         inputs.append(Input(name=duties.INPUT, path=str(args.duties), source="lovdata, read by ogl_ontology.duties", licence="NLOD-2.0",
@@ -106,7 +131,7 @@ def _build(args: argparse.Namespace) -> int:
         # The licence flag is the connector's: true only when it read Brønnøysundregistrene's own statement of NLOD 2.0 for this register in the same run.
         licence, verified = kor.licence_of(args.kor_duties)
         for name, path in ((kor.DUTIES, args.kor_duties), (kor.LINKS, args.kor_links)):
-            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified,
+            inputs.append(Input(name=name, path=str(path), source="brreg-kor", licence=licence, licence_verified=verified, reuse_basis=None if verified else OPEN_DOCUMENTS,
                                 attribution=KOR if verified else KOR + ". Lisensen for dette datasettet er ikke bekreftet av utgiveren.", content_sha256=kor.records_sha256(path), sha256_covers=kor.COVERS))
         steps.append(kor.run)
     if args.rundskriv_comments:
@@ -115,23 +140,42 @@ def _build(args: argparse.Namespace) -> int:
         # owner gave the source his yes on 21 December 2026 (issue #191).
         inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
                             licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
-                            licence_verified=False, attribution="Kilde: Helsedirektoratet",
+                            licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
-                            (rundskrivcomments.NAV_STATEMENTS, args.nav_statements)):
+                            (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
+                            (rundskrivcomments.BUFDIR_STATEMENTS, args.bufdir_statements)):
         if path:
             # Rundskriv and veiledere that name sections (issue #152). The owner gave these sources his yes on 21 December 2026 (issue #191).
-            inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified,
+            inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified, reuse_basis=publisher.reuse_basis,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
-    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements:
+    if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
+    if args.link_status:
+        # What each outside link answered when scripts/link_status.py last asked (issue #424). It is this project's own work
+        # and comes under its own licence; the step takes no words from the pages. No publisher states that, so it is not marked as verified (rule 6).
+        inputs.append(Input(name=linkstatus.INPUT, path=str(args.link_status), source="this project's link check", licence="Apache-2.0", licence_verified=False,
+                            attribution=LINK_CHECK, retrieved_at=linkstatus.checked_on(args.link_status)))
+        steps.append(linkstatus.run)
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
         inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
+        steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
+    if args.service_types:
+        steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
+    if args.graph_accuracy:
+        from .steps import accuracy
+
+        # A count this project made once on a drawn sample. The words quoted in it are Lovdata's and the register's; the judgements are an AI
+        # session's and unreviewed. It repeats what forms in the register state, so it has the register's terms, as the input ``forms`` has.
+        inputs.append(Input(name=accuracy.INPUT, path=str(args.graph_accuracy), source="ogl_ontology.accuracy, on lovdata and brreg-oppgaveregisteret",
+                            licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                            attribution="Tellingen er prosjektets utkast og er ikke validert. " + LOVDATA + " " + BRREG))
+        steps.append(accuracy.run)
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
@@ -159,10 +203,25 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
+    return 0
+
+
+def _history(args: argparse.Namespace) -> int:
+    from .api import open_readonly
+    from .sectionhistory import Unreadable, advance, fetcher, pack_checksums, reader_checksum, summary
+
+    live = args.live.strip()
+    try:
+        history, began = advance(open_readonly(args.database), pack_checksums([args.laws, args.forskrifter]), reader_checksum(Path.cwd()), fetcher(live) if live else None, new_site=args.first)
+    except Unreadable as error:
+        print(f"[history] stopped, so that no earlier wording is lost: {error}", file=sys.stderr)
+        return 1
+    args.out.write_text(json.dumps(history, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
+    print(summary(history, began))
     return 0
 
 
@@ -227,14 +286,21 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
+    build.add_argument("--service-guides", type=Path, help="helsedirektoratet_guides.jsonl from python -m helsedirektoratet guides: what some of the services are, in the directorate's words")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
+    build.add_argument("--regelide", type=Path, help="regelide_services.manifest.json from python -m public_services regelide, with its two .jsonl files beside it")
+    build.add_argument("--kostra-indicators", type=Path, help="ssb_duty_indicators.jsonl from python -m ssb_pxweb duty-indicators: KOSTRA figures per kommune, set beside the sections they bear on")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
-    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext")
+    build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
+    build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
+    build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, and a decision sheet by ogl_publish.decisionsheet")
+    build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")
     build.add_argument("--publish", action="store_true", help="point current.json at the build when it passes")
@@ -248,7 +314,16 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
+    exporter.add_argument("--section-history", type=Path, help="the file python -m ogl_publish history wrote: the earlier wordings of sections")
     exporter.set_defaults(run=_export)
+    keeper = commands.add_parser("history", help="carry over what sections said before they changed, from the site that is live (issue #466); run from the repository")
+    keeper.add_argument("database", type=Path, help="the new build, loaded")
+    keeper.add_argument("--laws", type=Path, required=True)
+    keeper.add_argument("--forskrifter", type=Path, required=True)
+    keeper.add_argument("--live", default="", help="the address of the site that is live; without it the history begins empty")
+    keeper.add_argument("--first", action="store_true", help="this is the first build to a new site: go on when the address has no build yet")
+    keeper.add_argument("--out", type=Path, required=True, help="the file to write")
+    keeper.set_defaults(run=_history)
     joiner = commands.add_parser("page", help="write the portal page joined from its parts in site/portal/src (issue #179)")
     joiner.add_argument("--site", type=Path, default=Path("site/portal"), help="the portal's folder, with its parts in src/")
     joiner.add_argument("--out", type=Path, help="the file to write; without it the page goes to standard output")

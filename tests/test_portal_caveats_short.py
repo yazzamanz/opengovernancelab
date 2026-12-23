@@ -70,7 +70,7 @@ def test_no_caveats_gives_no_box():
 
 
 def test_a_note_copied_from_the_page_keeps_what_is_folded():
-    """ "Kopier som notat" walks the page's nodes, folds included; details is one of the blocks it holds."""
+    """ "Kopier alt på siden" walks the page's nodes, folds included; details is one of the blocks it holds."""
     share = (SRC / "share.js").read_text("utf-8")
     assert "details" in share[share.index("const HOLDS_BLOCKS"):share.index("\\n", share.index("const HOLDS_BLOCKS"))]
 
@@ -109,7 +109,9 @@ def test_one_caveat_with_a_short_form_shows_it_and_folds_the_whole_one():
     assert text(find(note, "summary")[0]) == "Les hele forbeholdet" and [text(li) for li in find(note, "li")] == [LONG_FIRST]
 
 
-def test_the_supervision_pages_own_caveats_pass_no_short_form_for_themselves():
-    lists = (SRC / "lists.js").read_text("utf-8")
-    own = lists[lists.index("function supervisionCaveats(body)"):lists.index("async function supervisionView()")]
-    assert "[null, null, null, ...body.caveats_nb_short.slice(-1)]" in own
+def test_the_supervision_page_has_a_short_form_for_each_of_its_caveats():
+    body = {"page": {}, "caveats": ["a", "b"], "caveats_nb": ["Først.", "Sist."], "caveats_nb_short": ["F.", "S."]}
+    note = render('(b => supervisionCaveats(b))', body)
+    assert text(find(note, "p")[0]) == "Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune. Ingen jurist har vurdert noen av paragrafene."
+    assert len(find(note, "li")) == 4 and text(find(note, "li")[-1]) == "Sist."
+    assert "forbehold om hvordan" in text(find(render('(b => supervisionCaveats(b))', {**body, "caveats_nb_short": None}), "p")[0])
