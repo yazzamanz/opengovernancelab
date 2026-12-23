@@ -44,6 +44,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from public_services.http import RedirectRefused
+
 from . import __version__, consultations, pages, propositions, report
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -253,10 +255,12 @@ def http_page(address: str, timeout: float = 60.0) -> tuple[int, str, str | None
     """(status, page, Retry-After) for one address. A status the site answers with is returned, not raised."""
     request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-regjeringen/{__version__}"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with report.OPEN(request, timeout) as response:
             return response.status, response.read().decode("utf-8", "replace"), None
     except urllib.error.HTTPError as error:
         return error.code, error.read().decode("utf-8", "replace"), error.headers.get("Retry-After")
+    except RedirectRefused as error:
+        raise report.SourceError(str(error)) from error
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         raise report.SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
 
