@@ -166,7 +166,7 @@ def test_the_overview_counts_regel_ides_services_and_jumps_to_them():
 
 
 def test_the_ties_are_let_past_the_guard_only_while_their_own_check_has_passed():
-    assert modeltext.ONLY_WHILE_CHECKED["section_service_tie"] == TIES_MARKED
+    assert modeltext.MARKS_HELD_BY["section_service_tie"] == TIES_MARKED
 
 
 @needs_node

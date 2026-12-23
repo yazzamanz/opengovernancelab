@@ -402,6 +402,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/duties.json", [api._duty(dict(r)) for r in db.execute(api.DUTY_ROW + " ORDER BY c.document_id, s.ordinal")])
 
     # --- sections that ask a kommune to report, document or keep a register: every row, those of laws first (only when the build has them) ---
+    has_more_duties = api._has_table(db, "more_duty")
+    if has_more_duties:
+        writer.write("data/more_duties.json", [api._more_duty(dict(r)) for r in db.execute(api.MORE_DUTY_ROW + " ORDER BY m.document_id, s.ordinal")])
     has_reporting = api._has_table(db, "reporting_duty")
     if has_reporting:
         writer.write("data/reporting_duties.json", [api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)])
@@ -485,6 +488,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
+        "more_duties": ([*api.more_duties_say(db), api.CURRENT_LAW_ONLY] if has_more_duties else []),
+        "document_more_duties": ([*api.more_duties_say(db)] if has_more_duties else []),
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
@@ -523,6 +528,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
+                       **({"more_duties": provenance("more_duty", "document"), "document_more_duties": provenance("more_duty", "section")} if has_more_duties else {}),
                        **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
                        **({"kor_duties": provenance("kor_duty", "kor_link")} if has_kor else {}),
                        **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
@@ -539,6 +545,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_duties": has_duties,
         "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,
         "duty_outside_counts": api.DUTY_OUTSIDE_COUNTS if has_duties else None,
+        "has_more_duties": has_more_duties,
         "has_reporting_duties": has_reporting,
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
@@ -569,7 +576,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
+                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],

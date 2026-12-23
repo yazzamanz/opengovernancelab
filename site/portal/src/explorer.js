@@ -162,6 +162,7 @@ async function section(id) {
                                                               api("/sections/" + enc(id) + "/eu-acts"), api("/sections/" + enc(id) + "/changes")]);
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
+  const further = await api("/sections/" + enc(id) + "/more-duties").catch(notThere);   // null when the build has no further candidates; an empty list for most sections
   const services = await api("/sections/" + enc(id) + "/services").catch(notThere);   // null when the build has no service types; an empty list for many sections
   const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
@@ -274,6 +275,10 @@ async function section(id) {
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, duty.data.map(dutyItem)), caveats(duty)) : null,
+    further && further.data.length ? el("section", { class: "group", id: "liste-plikt-flere", "aria-label": "Kandidat: plikt for kommunen, funnet på en annen måte" },
+      el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
+      el("p", { class: "soft" }, "Ordene er paragrafens egne. Ingen person har validert at de legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
+      el("ul", { class: "list" }, further.data.map(moreDutyItem)), caveats(further)) : null,
     tied.length ? sectionServicesBlock(services, d) : null,
     regelide && regelide.data.length ? el("section", { class: "group", id: "liste-regelide", tabindex: "-1", "aria-label": "Tjenester i Regel-IDEs katalog" },
       el("h3", {}, "Tjenester i Regel-IDEs katalog som oppgir paragrafen som hjemmel (" + number(regelide.data.length) + ")"),

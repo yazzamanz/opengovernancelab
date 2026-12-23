@@ -57,7 +57,7 @@ from ..build import Build, BuildFailed
 from ..modeltext import REVIEW_STATUS, Sources, marking_faults
 from ..quoting import may_be_quoted
 from ..tables import Column, Table
-from .modeltext import INPUT as DRAFTS, ONLY_WHILE_CHECKED, drafts_of
+from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
@@ -420,7 +420,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
     build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
-    build.check_none(ONLY_WHILE_CHECKED[SERVICE_TYPE.name], not_from_the_drafts(build, types))
+    build.check_none(MARKS_HELD_BY[SERVICE_TYPE.name], not_from_the_drafts(build, types))
     build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
     build.check_none("services: every service type has a legal basis", [r["id"] for r in type_rows if not r["legal_bases"]])
     build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])

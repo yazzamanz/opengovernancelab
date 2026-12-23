@@ -76,6 +76,11 @@ def amount(thousands: float) -> str:
     return f"{number(size / 1e6, 1)}{NBSP}milliarder kroner" if size >= 1e6 else f"{number(size / 1000)}{NBSP}millioner kroner"
 
 
+def money(thousands: float) -> str:
+    """An amount given in thousands of kroner, written as the portal's own pages write it: 57 mill. kr, 39,5 mill. kr."""
+    return f"{number(thousands / 1000, 1).removesuffix(',0')} mill. kr"
+
+
 class Figures:
     """The figures of a build that a brief may name, by kommune."""
 
@@ -86,6 +91,7 @@ class Figures:
         self.key: dict[tuple[str, str, str], Mapping[str, Any]] = {}
         for r in key_figures:
             self.key[(r["region_code"], r["figure"], r["year"])] = r
+        self.names = {r["region_code"]: r["region_name"] for r in costs}
         self.net = {(r["region_code"], r["cost_id"]): r["net"] for r in costs}
         self.change = {(r["region_code"], r["cost_id"], r["year"]): r["net_change"] for r in forecasts if r["alternative"] == "MMMM"}
 
@@ -117,7 +123,8 @@ class Figures:
         if kind == "sum":
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {len(codes)} kommuner lagt sammen: {number(value)}.", *people)
+            names = [self.names[k] for k in codes]   # which kommuner, so that a reader can add them up from the source
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people)
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
             value = row["value"] if kind == "key" else row["country"]
@@ -126,8 +133,8 @@ class Figures:
             label, lines = LINES[kind]
             net, change = sum(self.net[(code, line)] for line in lines), sum(self.change[(code, line, parts[2])] for line in lines)
             in_billions = f" ({number(change / 1e6, 1)} milliarder)" if abs(change) >= 1e6 else ""
-            return Figure(change, amount(change), f"{label}: {number(net / 1000, 1)} millioner kroner netto i dag. Med samme beløp per innbygger i aldersgruppen er endringen fram til {parts[2]} "
-                                  f"{number(change / 1000, 1)} millioner kroner{in_billions}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
+            return Figure(change, amount(change), f"{label}: {money(net)} netto i dag. Med samme beløp per innbygger i aldersgruppen er endringen "
+                                  f"{money(change)}{in_billions} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
         return None
 
 
