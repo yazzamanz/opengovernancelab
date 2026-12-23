@@ -1,7 +1,7 @@
 // ---- reporting forms (Brønnøysund's Oppgaveregisteret) ---------------------------------------------------------
 // A build may be without forms; then these give nothing and the views leave the forms out.
 const licenceNotConfirmed = () => el("span", { class: "tag warn" }, "Lisens ikke bekreftet");
-async function formsOn(path) { try { return await all(path); } catch (error) { return null; } }
+const formsOn = path => all(path).catch(notThere);
 const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
 const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
   return number(forms.size) + (forms.size === 1 ? " skjema fra " : " skjemaer fra ") + number(bodies.size) + (bodies.size === 1 ? " etat" : " etater"); };
@@ -22,7 +22,17 @@ function basisItem(l) {
     : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
-      !l.to_id && l.target_url ? [" · ", el("a", { href: l.target_url, rel: "noopener" }, "åpne adressen hos Lovdata")] : null));
+      !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
+}
+// The form's page at the body that owns it. Where the link gave no page we could be sure of, the register's own name for the form stands beside it,
+// so that a reader can search for it, and a link to the form's own record in the register (issue #424).
+function formPage(f) {
+  if (!f.web_address) return null;
+  // The register's page for a person has the address of its record with "oppslag" for "api".
+  const page = (f.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/");
+  return [el("p", {}, outside(f.web_address, "Skjemaets side hos etaten")),
+    linkNote(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
+      page ? [outside(page, "Se skjemaet i Oppgaveregisteret"), "."] : null) : null];
 }
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
@@ -35,7 +45,7 @@ async function formView(id) {
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    f.web_address ? el("p", {}, el("a", { href: f.web_address, rel: "noopener" }, "Skjemaets side hos etaten")) : null,
+    formPage(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
@@ -44,9 +54,9 @@ async function formView(id) {
   foot(body);
 }
 // Every row of a paged answer, however many pages: the table sorts and narrows over all of them.
-async function everyRow(path) {
-  const first = await api(path, { limit: 200 });
-  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
+async function everyRow(path, params) {
+  const first = await api(path, { ...params, limit: 200 });
+  for (let next = first.page && first.page.next_after; next; ) { const more = await api(path, { ...params, limit: 200, after: next }); first.data.push(...more.data); next = more.page && more.page.next_after; }
   return first;
 }
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
@@ -66,7 +76,7 @@ function formRows(forms, links) {
 // law's page counts), and any other text is put in the field.
 async function formsView(outside, narrowed) {
   const onDocument = /^(law|forskrift):/.test(narrowed || "") ? narrowed : null;
-  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(() => null) : null]);
+  const [body, links, named] = await Promise.all([everyRow("/forms"), everyRow("/form-links"), onDocument ? api("/documents/" + enc(onDocument)).catch(notThere) : null]);
   const all = formRows(body.data, links.data), rows = onDocument ? all.filter(r => r.documents.has(onDocument)) : all;
   const documentName = named ? docName(named.data.title, named.data.short_title) : onDocument;
   const owners = [...new Set(rows.map(r => r.owner_name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
@@ -95,7 +105,7 @@ async function formsView(outside, narrowed) {
 // ---- duty candidates (value case 9): sections whose words may put a duty on a kommune. A draft; no row is reviewed ----
 const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
-const reviewIt = () => el("p", {}, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
+const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
   ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 // What kind of duty a sentence states, and where in the result chain it steers: a rule's draft (issue #271). The words are those of duty_kinds.json.
@@ -318,8 +328,35 @@ async function screeningDocument(id, by) {
 // The comment is the directorate's own words. It is set as text, whole: never shortened or rewritten. A long one is
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
-const commentLicence = body => [...new Set(body.provenance.map(p => p.attribution + ". Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
-  : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").") + (p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "")))].join(" ");
+const fetchedOn = p => p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "";
+// The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
+function commentLicence(body, withDay = true) {
+  const grounds = body.data.some(r => r.comment || r.quote) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
+  const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
+  const sources = [...new Set(body.provenance.map(p => p.attribution + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+    : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + (withDay ? fetchedOn(p) : "")))];
+  return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
+}
+// The text over a block, and then its sources. Where the block shows the publisher's words, the sources are folded with the reason
+// they can be shown: the lines under the heading stay short, and the footer has the same in full. The day the text was fetched is
+// not folded: a copy can be weeks old, and the date by each quote is the publisher's own and not that day.
+function fetchedDays(body) {
+  const from = body.provenance.filter(p => p.retrieved_at), days = [...new Set(from.map(p => day(p.retrieved_at)))];
+  return days.length < 2 ? days.map(d => "Hentet fra utgiveren " + d + ".").join("")
+    : "Hentet fra utgiveren: " + [...new Set(from.map(p => p.attribution.replace(/^Kilde: /, "") + " " + day(p.retrieved_at)))].join(", ") + ".";
+}
+function introOf(body, ...words) {
+  const shown = body.data.some(r => r.comment || r.quote);
+  return [el("p", { class: "soft" }, words, shown ? fetchedDays(body) : commentLicence(body)),
+    shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body, false))) : null];
+}
+// The passage that names the section, in the body's own words, with the body's name, the date and the way to it (issue #456). It is
+// set as text and never changed. A part of a longer text has "…" at both ends and is called an extract, so it is not read as the whole.
+function quoteOf(r) {
+  const when = r.last_changed || r.published;
+  return el("blockquote", { class: "quote", cite: r.quote_url }, el("p", {}, r.quote_cut ? "… " : null, r.quote, r.quote_cut ? " …" : null),
+    el("p", { class: "soft" }, r.quote_cut ? "Utdrag. " : null, outside(r.quote_url, r.issuer + ", " + (when ? day(when) : "uten dato"))));
+}
 const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s").join(" og ");
 // The answer with some of its rows, and only the sources those rows were read from.
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
@@ -335,12 +372,12 @@ function commentsOnly(body) {
   const rows = body.data;
   return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": issuersOf(rows) + " kommentar" },
     el("h3", {}, issuersOf(rows) + (rows.length > 1 ? " kommentarer " : " kommentar "), el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
-    el("p", { class: "soft" }, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
-      "Den er ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
+    introOf(body, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
+      "Den er ikke lovens tekst og ikke dette prosjektets syn. "),
     rows.map(c => el("article", { class: "comment" },
-      el("p", {}, "Fra rundskrivet ", el("a", { href: c.page_url, rel: "noopener" }, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
+      el("p", {}, "Fra rundskrivet ", outside(c.page_url, c.rundskriv_title || c.rundskriv), c.chapter_heading ? ", " + c.chapter_heading : null, " · ",
         c.last_changed ? "Siste faglige endring " + day(c.last_changed) : "Siste faglige endring er ikke oppgitt", " · ",
-        el("a", { href: c.section_url, rel: "noopener" }, "Les kommentaren hos " + c.issuer)),
+        outside(c.section_url, "Les kommentaren hos " + c.issuer)),
       c.comment.length > LONG_COMMENT
         ? el("details", { class: "lawtext" }, el("summary", {}, "Vis hele kommentaren (" + number(c.comment.length) + " tegn)"), el("div", { class: "text" }, c.comment))
         : el("div", { class: "text" }, c.comment))));
@@ -366,16 +403,17 @@ function guidanceBlock(body) {
   const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text");
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Rundskriv og veiledere som nevner paragrafen" },
     el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
-    el("p", { class: "soft" }, "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
-      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    introOf(body, body.data.some(r => r.quote) ? "Sitatene er utgiverens egne ord, ikke lovens og ikke våre. " : "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
+      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. "),
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, el("a", { href: first.document_url, rel: "noopener" }, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
+        el("p", {}, outside(first.document_url, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
         first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
-        el("ul", { class: "list" }, pages.map(r => el("li", {}, el("a", { href: r.section_url, rel: "noopener" }, r.chapter_heading || r.heading),
+        el("ul", { class: "list" }, pages.map(r => el("li", {}, outside(r.section_url, r.chapter_heading || r.heading),
           " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",
-          r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null))),
+          r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Siden kan gjelde den gamle ordlyden.") : null,
+          r.quote ? quoteOf(r) : null))),
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
@@ -384,14 +422,15 @@ function guidanceBlock(body) {
 const STATEMENTS_SHOWN = 5;
 function statementsBlock(body) {
   const rows = [...body.data].sort((a, b) => (b.published || "").localeCompare(a.published || "")), found = rows.some(r => r.link_basis === "cited_in_text");
-  const line = r => el("li", {}, el("a", { href: r.document_url, rel: "noopener" }, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
+  const line = r => el("li", {}, outside(r.document_url, r.rundskriv_title), " · " + (r.published ? day(r.published) : "uten dato"),
     " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"),
-    r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null);
+    r.section_changed_since ? el("div", { class: "soft" }, "Paragrafen er endret etter det (" + day(r.section_changed_since) + "). Uttalelsen kan gjelde den gamle ordlyden.") : null,
+    r.quote ? el("details", { class: "more" }, el("summary", {}, "Vis sitatet" + (r.published ? " fra " + day(r.published) : "")), quoteOf(r)) : null);
   const older = rows.slice(STATEMENTS_SHOWN);
   return el("section", { class: "group", id: "liste-uttalelse", tabindex: "-1", "aria-label": "Tolkningsuttalelser som nevner paragrafen" },
     el("h3", {}, "Tolkningsuttalelser som nevner paragrafen (" + number(rows.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
-    el("p", { class: "soft" }, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen, og teksten står bare hos utgiveren. ",
-      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. ", commentLicence(body)),
+    introOf(body, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen" + (rows.some(r => r.quote) ? ". " : ", og teksten står bare hos utgiveren. "),
+      found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. "),
     el("ul", { class: "list" }, rows.slice(0, STATEMENTS_SHOWN).map(line)),
     older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre uttalelse" : " eldre uttalelser")), el("ul", { class: "list" }, older.map(line))) : null);
 }

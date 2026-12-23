@@ -214,7 +214,7 @@ def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answe
     assert any("is not searched for" in c for c in answers[0]["body"]["caveats"])          # the word index's own limit, for sections
     assert not any("is not searched for" in c for c in answers[1]["body"]["caveats"])      # titles are not read from the word index
     page = portal_page(ROOT / "site" / "portal")
-    assert "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
+    assert "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former." in page
     assert "Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten." in page
 
 
@@ -350,7 +350,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     """What can be read from the source: both views are routed, the lab's percent is the reader's own, and a lower
     figure is not called a saving. The drafts are marked, and a card says when a part of it is out."""
     page = portal_page(ROOT / "site" / "portal")
-    assert 'name === "lab" ? (args.length ? labView(args.join("/")) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
+    assert 'name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome())' in page and 'name === "kommune" ? kommuneView(args[0])' in page
     assert 'link("lab/" + enc(s.id), "Prøv en endring i lovlaben")' in page                       # the way in from a section's page
     assert "Laben regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring." in page
     assert "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye." in page
@@ -376,7 +376,7 @@ def test_a_view_can_be_taken_along_as_a_note_and_as_a_brief_for_the_readers_own_
 
     page = portal_page(ROOT / "site" / "portal")
     assert 'if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name);' in page and 'name === "assistant" ? assistantView()' in page
-    assert '"Kopier som notat"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
+    assert '"Kopier kort notat"' in page and '"Kopier alt på siden"' in page and '"Til KI-assistenten din"' in page and '"Kopier utdrag og oppgave"' in page
     assert 'node.matches(".tag") ? " [" + inner.trim() + "] "' in page                    # "Ikke validert" goes along, in brackets
     assert 'const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]"' in page
     assert "Behold merkingen [Ikke validert] når du gjengir noe som har den." in page and "Kall ikke et lavere tall en innsparing." in page
@@ -425,14 +425,23 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i paragrafene tjenesten er lest ut av"' in page and 'el("div", { class: "text" }, r.section.text)' in page
-    assert "Prosjektet har ikke skrevet om eller oppsummert noe." in page                      # the law's words, not the project's
+    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
-    assert "Krav til tjenesten kan også stå i andre paragrafer og i forskrifter som ikke vises her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
-    assert "under.filter(issuedUnder)" in page and "Forskrifter som oppgir paragrafen som hjemmel (" in page
+    assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
+    assert "under.filter(issuedUnder)" in page and "Forskrifter som er gitt med hjemmel i denne paragrafen (" in page
     assert "Det kan være en omtale av paragrafen og ikke bestemmelsens egen hjemmel:" in page
     assert "rundskriv og veiledere, som ofte sier mest om hvordan kravene skal forstås. " in page                              # and what of them is read in: test_rundskriv_comments_portal.py
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
+
+
+def test_a_service_types_page_opens_with_what_the_service_is_and_marks_a_text_ai_wrote():
+    """Issue #450: the description stands right under the name, before who gets the service; AI's mark stands beside AI's words."""
+    services = (ROOT / "site" / "portal" / "src" / "services.js").read_text("utf-8")
+    view = services[services.index("function serviceTypeView"):]
+    assert view.index('t.label),\n    typeDescription(t.description)') < view.index('"For: " + t.recipients')
+    block = services[services.index("const typeDescription"):services.index("// A service a kommune has registered")]
+    assert 'd.source_type === "model"' in block and "d.mark" in block and "describedBy(p.sections[0])" in block
 
 
 def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
@@ -443,7 +452,7 @@ def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a
     assert '"Resten av kapitlene paragrafene står i"' in block and "chapterBlock(t)," in page
     assert "De andre har ingen rolle fra prosjektet; les teksten selv." in block
     assert '"Ikke med her: paragrafene utenfor kapitlene som er listet nedenfor ("' in page   # the note above no longer says the whole rest of the law is left out
-    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "lest som "' in block   # a role only where the draft gives one
+    assert 's.basis_roles.length ? el("span", { class: "tag", style: "margin-left:8px" }, "handler om "' in block   # a role only where the draft gives one
     assert 'c.outside_chapters ? "paragrafene som ikke står i et kapittel"' in block and "Uten kapittel" not in block
 
 

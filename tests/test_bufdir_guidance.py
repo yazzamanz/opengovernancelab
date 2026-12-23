@@ -67,7 +67,7 @@ def test_a_document_is_tied_to_the_sections_it_names_with_its_own_facts(built):
     row = rows(built)["saksbehandlingsrundskrivet", "2021-06-18-97:paragraf-1-3"]
     assert (row["rundskriv_title"], row["document_kind"], row["published"], row["last_changed"]) == ("Barnevernsrundskrivet", "rundskriv", "2023-03-30", "2026-04-16")
     assert row["section_url"] == CIRCULAR + "#heading-contentlink-4252" and row["heading"] == "42.5 Valg av fosterhjem" and row["issuer"] == "Bufdir"
-    assert row["comment"] is None and step.BUFDIR.licence is None and step.BUFDIR.licence_verified is False   # no licence is stated: the text stays with Bufdir
+    assert row["comment"] is None and step.BUFDIR.licence is None and step.BUFDIR.licence_verified is False   # no licence is stated, and none is claimed
 
 
 def test_the_guide_on_the_act_of_1992_is_not_tied_to_the_act_of_2021(built):
@@ -95,7 +95,7 @@ def test_no_words_of_a_letter_are_published_but_its_title_and_citation(tmp_path)
 def test_the_notes_say_the_letters_are_here(built):
     notes = built.notes["guidance"]
     assert "letters of interpretation" not in notes["bufdir_documents"]["what_is_not_here"]
-    assert notes["bufdir_statements"]["documents"] == 1 and "the words of the letters" in notes["bufdir_statements"]["what_is_not_here"]
+    assert notes["bufdir_statements"]["documents"] == 1 and "what the letters say of a case" in notes["bufdir_statements"]["what_is_not_here"]
 
 
 def test_the_publishers_own_notice_is_kept_word_for_word_with_the_day_it_was_read(built):

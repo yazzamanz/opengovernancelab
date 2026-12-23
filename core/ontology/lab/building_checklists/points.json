@@ -1,0 +1,7729 @@
+{
+ "source": "Nasjonale sjekklister for byggesak",
+ "publisher": "Direktoratet for byggkvalitet (DiBK)",
+ "address": "https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/",
+ "about": "https://dibk.atlassian.net/wiki/spaces/FB/pages/52136666/Nasjonale+sjekklister+for+byggesak",
+ "read": "2026-12-21",
+ "files": {
+  "ES": {
+   "sha256": "89fa135c5ee0a5e6b9e2ecbad18980972c6eab6a83ec42db2a8b83ae0abf35e5",
+   "points": 259
+  },
+  "ET": {
+   "sha256": "e5d8179fe9c4865b1a39e1068c70d8532ebfc2e2f9e467d7921399b2483c1ae3",
+   "points": 350
+  },
+  "FA": {
+   "sha256": "63298b0b01d16cc07bd1862c149a4b13dfb8152b050836646b7247b190578bb4",
+   "points": 57
+  },
+  "IG": {
+   "sha256": "57268125919bd586d5c76c9ccb3a5d8816cc10144047c218913e9c40421e1eb2",
+   "points": 57
+  },
+  "MB": {
+   "sha256": "f8d3c294d91a7b6a58c135a166bd9681bc8e3319e24c3b5ed08b3ab170027be6",
+   "points": 39
+  },
+  "NV": {
+   "sha256": "d32206698b41500f70243c10a1ebd4159489d4043892db22fa88b752bd74f5a0",
+   "points": 43
+  },
+  "RS": {
+   "sha256": "35f57e9bffdfe6097ccb67920cd2bf74b5cdc71fcef6d0e58a366d3fafc76430",
+   "points": 333
+  },
+  "TA": {
+   "sha256": "1465eb22bfcab56f142501f9ae51bafecce73ce1daf4bda2641045698f3ff3f6",
+   "points": 298
+  }
+ },
+ "licence": {
+  "claimed": null,
+  "verified": false,
+  "note": "No licence was found on the publisher's pages. Only id, name, theme and legal basis are kept, with the source; the guidance texts are left out. The owner decided on 21 Dec 2026 that the lists can be reused and published."
+ },
+ "owners": {
+  "974760223": "DiBK",
+  "971526920": "KOSTRA (Statistisk sentralbyrå)",
+  "3205": "Lillestrøm kommune",
+  "3212": "Nesodden kommune"
+ },
+ "points": [
+  {
+   "owner": "974760223",
+   "id": "1.1",
+   "name": "Er søknaden og all relevant dokumentasjon skrevet/oversatt til norsk, svensk eller dansk?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-08",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2 syvende ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.2",
+   "name": "Kommunenummer?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.3",
+   "name": "Gnr?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.4",
+   "name": "Bnr?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.5",
+   "name": "Festenummer?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2025-09-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.6",
+   "name": "Er bygningsnummer registrert?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-11",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.7",
+   "name": "Seksjonsnummer?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.8",
+   "name": "Er tiltakets adresse registrert?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.9",
+   "name": "Er søknaden signert av tiltakshaver?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2 første ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2l"
+    },
+    {
+     "as_written": "SAK10 § 5-1 andre ledd",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-1/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.10",
+   "name": "Beskrivelse av tiltakets art",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd,bokstav a",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b og c",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.11",
+   "name": "Er det avholdt forhåndskonferanse?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav l",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.12",
+   "name": "Foreligger det søknad om dispensasjon?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-18",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    },
+    {
+     "as_written": "pbl. § 6-4 første ledd bokstav h",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.13",
+   "name": "Kommer det tydelig fram hvilke bestemmelser det søkes om dispensasjon fra?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.14",
+   "name": "Er dispensasjonssøknaden begrunnet?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.15",
+   "name": "Har tiltakshaver de privatrettslige rettighetene søknaden forutsetter?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-6",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-6"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.16",
+   "name": "Medfører tiltaket endring på vannforsyning, avløp, atkomst eller parkering på annen eiendom, som ikke er avklart?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2023-08-16",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-11",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-11"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.18",
+   "name": "Kan tiltaket behandles som mindre tiltak på bebygd eiendom?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-4",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-4"
+    },
+    {
+     "as_written": "SAK10 § 3-1",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.19",
+   "name": "Er eiendommen bebygd?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.20",
+   "name": "Gjelder søknaden et enkelt tilbygg hvor verken samlet bruksareal (BRA) eller bebygd areal (BYA) er over 50 m2",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-1, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel3b"
+    },
+    {
+     "as_written": "SAK10 § 3-1, A",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel2b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.21",
+   "name": "Gjelder søknadenen enkelt frittliggende bygning som ikke skal brukes til beboelse, og hvor verken samlet bruksareal (BRA) eller bebygd areal (BYA) er over 70 m2.",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-1, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel3b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.22",
+   "name": "Bruksendring fra tilleggsdel til hoveddel eller omvendt innenfor en bruksenhet.",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-1, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel3b"
+    },
+    {
+     "as_written": "SAK10 § 3-1, C",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel4b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.23",
+   "name": "Gjelder søknaden mindre skilt- og reklameinnretning?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 30-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§30-3"
+    },
+    {
+     "as_written": "SAK10 § 3-1, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel3b"
+    },
+    {
+     "as_written": "SAK10 § 3-1, D",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1#panel5b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.24",
+   "name": "Kan tiltaket behandles som andre mindre tiltak som etter kommunens skjønn kan forestås av tiltakshaver?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-4, B.e",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.25",
+   "name": "Kan tiltaket behandles som alminnelige driftsbygninger i landbruket?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 30-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§30-1"
+    },
+    {
+     "as_written": "pbl. § 20-4, B.b, § 30-1, SAK10 § 3-2 pbl. § 20-4",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-4"
+    },
+    {
+     "as_written": "SAK10 § 3-1",
+     "link": "https://dibk.no/byggeregler/sak/2/3/3-1/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.26",
+   "name": "Gjelder søknaden frittliggende driftsbygning inntil 1000 m2?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-2, A",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-2#article--main-0-tab-1#ledd2"
+    },
+    {
+     "as_written": "SAK10 § 3-2, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-2#article--main-0-tab-1#ledd3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.27",
+   "name": "Gjelder søknaden tilbygg til driftsbygning hvor samlet areal blir under 1000m2?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-2, B",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-2#article--main-0-tab-1#ledd3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.28",
+   "name": "Inneholder situasjonplanen tilstrekkelig opplysninger om tiltaket?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.29",
+   "name": "Er tiltakets plassering og avgrensning i horisontalplanet vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.30",
+   "name": "Er minsteavstand i forhold til nabogrenser vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.31",
+   "name": "Er minsteavstand i forhold til nærliggende bygninger vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.32",
+   "name": "Er minsteavstand i forhold til senterlinje veg vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.33",
+   "name": "Er minsteavstand i forhold til vann- og avløpsledninger vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.34",
+   "name": "Er minsteavstand i forhold til høyspentlinjer (luftstrekk/kabel vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.35",
+   "name": "Er atkomst/avkjørsel vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.36",
+   "name": "Er frisiktlinjer for utkjørsel på offentlig veg vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.37",
+   "name": "Er tilknytning til vann- og avløpsnettet vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.38",
+   "name": "Er uteoppholdsareal vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.39",
+   "name": "Er gangatkomst vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.40",
+   "name": "Er kjøreatkomst vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.41",
+   "name": "Er areal for parkering vist på situasjonsplanen?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.42",
+   "name": "Inneholder plantegningene tilstrekkelig opplysninger om tiltaket?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.43",
+   "name": "Er alle etasjeplaner påført etasjenummer?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.44",
+   "name": "Er separate bruksenheter/boenheter vist med bolignummer?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-06",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.45",
+   "name": "Er planløsning vist med angivelse av rombetegnelser?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.46",
+   "name": "Er bygningens yttermål påført plantegningene?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.47",
+   "name": "Er bruksareal for hver etasje påført plantegningene?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.48",
+   "name": "Er plassering og nummerering av snitt påført plantegningene?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.49",
+   "name": "Inneholder snittegningene tilstrekkelig opplysninger om tiltaket?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.50",
+   "name": "Etasjehøyde og fri høyde i etasjene med angitte mål",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.51",
+   "name": "Er takvinkel med angitt grad påført snittet?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.52",
+   "name": "Er høyder for gesims og møne inkl. taktekking påført snittet med kotehøyder?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.53",
+   "name": "Inneholder fasadetegningene tilstrekkelig opplysninger om tiltaket?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.54",
+   "name": "Viser fasadetegningene tiltaket i sin helhet?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.55",
+   "name": "Viser fasadetegningene bygningens eksteriørkarakter og fasadeuttrykk?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.56",
+   "name": "Viser fasadetegningene terrenglinjer av eksisterende og fremtidig planert terreng?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.57",
+   "name": "Viser fasadetegningene ferdig planert terrengs gjennomsnittsnivå rundt bygningen hvor dette er relevant?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "link": "https://www.regjeringen.no/globalassets/upload/KMD/BOBY/Grad_av_utnytting.pdf"
+    },
+    {
+     "as_written": "TEK17 § 6-2",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/6/6-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.58",
+   "name": "Viser fasadetegningene høyde fra gjennomsnittlig planert terreng til gesims og møne hvor dette er relevant?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 6-2",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/6/6-2"
+    },
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "link": "https://www.regjeringen.no/globalassets/upload/KMD/BOBY/Grad_av_utnytting.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.60",
+   "name": "Kan søknaden behandles som midlertidig tiltak?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 kap. 3",
+     "link": "https://dibk.no/byggeregler/sak/2/3/innledning/"
+    },
+    {
+     "as_written": "§ 30-5,",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§30-5"
+    },
+    {
+     "as_written": "pbl. § 20-4, B.c,",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.61",
+   "name": "Skal tiltaket plasseres for inntil 2 år?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-4 bokstav c",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.62",
+   "name": "Skal tiltaket plasseres for inntil 2 måneder?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.63",
+   "name": "Kan det midlertidige tiltaket godkjennes?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-1 første ledd bokstav j,",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.64",
+   "name": "Gjelder innsending melding om endring av ansvarsretter?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-09-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.65",
+   "name": "Gjelder innsendingen melding om endring av ansvarlig søker eller tiltakshaver?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-07-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.67",
+   "name": "Gjelder søknaden endring av areal?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "SAK 10 § 5-4 bokstav d",
+     "link": "https://www.dibk.no/regelverk/sak/2/5/5-4#panel7b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.68",
+   "name": "Gjelder søknaden endring av plassering?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-12-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.69",
+   "name": "Gjelder søknaden fasadeendring?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-07-20",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.70",
+   "name": "Gjelder søknaden endring av bruk?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-07-20",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.71",
+   "name": "Gjelder søknaden annen endring?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-07-20",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.72",
+   "name": "Er matrikkelnummer registrert?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "Sak 10 § 5-4",
+     "link": "https://www.dibk.no/regelverk/sak/2/5/5-4/#panel5b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.73",
+   "name": "Er situasjonsplan vedlagt søknaden?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.74",
+   "name": "Foreligger det en BIM",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.75",
+   "name": "Er kravet til situasjonsplan oppfylt i innsendt BIM?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-24",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.76",
+   "name": "Er kravet til etasjeplaner oppfylt i innsendt BIM?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.77",
+   "name": "Er kravet til snitt oppfylt i innsendt BIM?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-24",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.78",
+   "name": "Er kravet til fasader oppfylt i innsendt BIM?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.79",
+   "name": "Foreligger plantegninger?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.80",
+   "name": "Foreligger snittegninger?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 bokstav m",
+     "link": "https://dibk.no/regelverk/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.81",
+   "name": "Foreligger fasadetegninger?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.82",
+   "name": "Er søknad om dispensasjon komplett?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-24",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav h",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.83",
+   "name": "Gjelder søknaden innvendige endringer",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-09-17",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.84",
+   "name": "Gjelder søknaden endringer av bygningtekniske installasjoner?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-07-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.87",
+   "name": "Er eiendommen omfattet av midlertidig bygge- og deleforbud?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "pbl. § 13-1 første ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§13-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.89",
+   "name": "Kan kommunen til tross for midlertidig bygge- og deleforbud, vurdere å samtykke til tiltak?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 13-1 første ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§13-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.91",
+   "name": "Er det oppgitt hvem som er tiltakshaver?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 a)",
+     "link": "https://dibk.no/regelverk/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.92",
+   "name": "Er søknaden innsendt digitalt?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2023-08-16",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.93",
+   "name": "Er det sendt inn informasjon om bygningen for matrikkelen?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Matrikkellova § 27",
+     "link": "https://lovdata.no/lov/2005-06-17-101/§27"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.94",
+   "name": "Er boligspesifikasjone sendt inn?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-18",
+   "basis": [
+    {
+     "as_written": "Matrikkellova § 25",
+     "link": "https://lovdata.no/lov/2005-06-17-101/§25"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.95",
+   "name": "Er BRA for bygningen oppgitt?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.96",
+   "name": "Er BYA for bygningen oppgitt?",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.97",
+   "name": "Søkes det om unntak fra TEK for eksisterende bebyggelse?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 31-4",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§31-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.98",
+   "name": "Skal det stilles vilkår til unntak fra TEK 17?",
+   "theme": "Generelt",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-18",
+   "basis": [
+    {
+     "as_written": "pbl. § 31-4",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§31-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.108",
+   "name": "Skal søknaden returneres?",
+   "theme": "Generelt",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-10-23",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-1",
+     "link": "https://www.dibk.no/regelverk/sak/2/3/3-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.109",
+   "name": "Bekrefter søker at tiltaket ikke medfører utvendige endringer?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-1 (1) bokstav c",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-1"
+    },
+    {
+     "as_written": "pbl. § 20-5 (1) bokstav f",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.110",
+   "name": "Bekrefter søker at tiltaket ikke omfattes av et midlertidig forbud mot tiltak?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 13-1",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_2-4-5#KAPITTEL_2-4-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.111",
+   "name": "Bekrefter søker at bygningen ikke er fredet etter kulturminneloven?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Kulturminneloven",
+     "link": "https://lovdata.no/dokument/NL/lov/1978-06-09-50"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.112",
+   "name": "Ligger tiltaket i et område der bygging er tillatt?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 1-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§1-8"
+    },
+    {
+     "as_written": "Veglova § 29",
+     "link": "https://lovdata.no/lov/1963-06-21-23/§29"
+    },
+    {
+     "as_written": "Jernbaneloven § 10",
+     "link": "https://lovdata.no/lov/1993-06-11-100/§10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.113",
+   "name": "Kommer det tydelig frem av søknadsdokumentasjonen hvilken pipe/skorstein som omfattes av søknaden?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-12",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav m",
+     "link": "https://lovdata.no/forskrift/2010-03-26-488/%C2%A75-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.114",
+   "name": "Bekrefter søker at søknaden ikke omfattes av selvbyggeransvar?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "link": "https://lovdata.no/dokument/SF/forskrift/2010-03-26-488/KAPITTEL_2-5#%C2%A76-9"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.115",
+   "name": "Oppfyller foretakene kravene til utdanning eller praksis?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 11-3",
+     "link": "https://lovdata.no/forskrift/2010-03-26-488/%C2%A711-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.116",
+   "name": "Bekrefter søker at skorsteinen/pipen kun er tilknyttet én boenhet eller én branncelle?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.118",
+   "name": "Er tiltakshaver eier av den aktuelle bygningen?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.120",
+   "name": "Søker bekrefter å ha lest og forstått veiledningen om egenerklæring.",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "FA"
+   ],
+   "updated": "2026-09-08",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.122",
+   "name": "Er tiltaket i samsvar med bestemmelser i kommunens arealplaner?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-23",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.123",
+   "name": "Er alle oppgavene i tiltaket dekket med ansvar?",
+   "theme": "Generelt",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-23",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "1.124",
+   "name": "Søker bekrefter at opplysningene i søknaden er korrekte, og at vi forstår konsekvensene av å oppgi uriktig informasjon.",
+   "theme": "Generelt",
+   "categories": [
+    "ET",
+    "FA"
+   ],
+   "updated": "2026-12-09",
+   "basis": [
+    {
+     "as_written": "pbl. § 32-8 (1) bokstav f",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_5-1#%C2%A732-8"
+    },
+    {
+     "as_written": "Forvaltningsloven § 35",
+     "link": "https://lovdata.no/dokument/NL/lov/1967-02-10/KAPITTEL_6#%C2%A735"
+    },
+    {
+     "as_written": "Forvaltningsloven § 41",
+     "link": "https://lovdata.no/dokument/NL/lov/1967-02-10/KAPITTEL_8#%C2%A741"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.125",
+   "name": "Gjelder søknaden en endring av en søknad uten krav til ansvarsrett?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-10-06",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.1",
+   "name": "Er tiltaket korrekt nabovarslet eller korrekt unntatt nabovarsling?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav n",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav i",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§6-4"
+    },
+    {
+     "as_written": "pbl. § 21-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.2",
+   "name": "Foreligger kvittering for nabovarsel?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-2 første ledd",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-2/"
+    },
+    {
+     "as_written": "§ 21-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.3",
+   "name": "Foreligger opplysninger om hva som ble nabovarslet?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-3 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.4",
+   "name": "Er alle naboer og gjenboere varslet?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.5",
+   "name": "Skal varslingsplikten utvides?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.6",
+   "name": "Foreligger det merknader fra naboer eller gjenboere?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.7",
+   "name": "Er merknadene kommentert av søker?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.8",
+   "name": "Er frist for nabomerknader utløpt",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.9",
+   "name": "Er søknad om dispensasjon varslet?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.10",
+   "name": "Er det behov for nytt nabovarsel?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-04",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-2 tredje ledd",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.11",
+   "name": "Ved riving: Er det pengeheftelser i eiendommen?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-3 tredje ledd",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-2#KAPITTEL_4-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "2.12",
+   "name": "Er det oppgitt i søknaden at tiltaket er unntatt nabovarsel?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-17",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "2.13",
+   "name": "Foreligger det en bekreftelse fra søker/tiltakshaver om at kreditorer med pengeheftelser i eiendommen er varslet?",
+   "theme": "Nabovarsel",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-3 tredje ledd",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-2#KAPITTEL_4-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.1",
+   "name": "Omfattes eiendommen av en reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav c",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.2",
+   "name": "Er formål i tråd med reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.3",
+   "name": "Er grad av utnytting i samsvar med planen?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-24",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav d",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "link": "https://www.dibk.no/globalassets/byggeregler/h-2300_grad_av_utnytting.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.4",
+   "name": "Ligger tiltaket innenfor regulerte byggegrenser?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.5",
+   "name": "Er tiltaket i tråd med regulerte byggehøyder?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-09",
+   "basis": [
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "link": "https://www.dibk.no/globalassets/byggeregler/h-2300_grad_av_utnytting.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.6",
+   "name": "Hvis det ikke er regulert byggegrense mot vei, er veglovens byggegrenser ivaretatt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Vegloven § 29",
+     "link": "https://lovdata.no/dokument/NL/lov/1963-06-21-23#KAPITTEL_6"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.7",
+   "name": "Er det rekkefølgekrav i planen som må ivaretas?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7 tiende punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.8",
+   "name": "Er krav til parkering ivaretatt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.9",
+   "name": "Er minste krav til uteoppholdsareal ivaretatt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.10",
+   "name": "Er tilknytningsplikt for tiltaket til fjernvarme bestemt i plan?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 27-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.11",
+   "name": "Er andre forhold i plan ivaretatt?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.12",
+   "name": "Er tiltaket i tråd med reguleringsplan på alle punkter?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.13",
+   "name": "Foreligger søknad om dispensasjon fra reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-09",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.14",
+   "name": "Er søknad om dispensasjon fra reguleringsplanen varslet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.15",
+   "name": "Er søknaden om dispensasjon fra reguleringsplanen begrunnet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.16",
+   "name": "Skal søknad om dispensasjon fra reguleringsplanen vurderes av sektormyndighet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.17",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra reguleringsplanen oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.18",
+   "name": "Skal det settes vilkår for dispensasjonen fra reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.19",
+   "name": "Er tiltaket i tråd med kommuneplanens arealdel?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 11-6",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§11-6"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.20",
+   "name": "Foreligger søknad om dispensasjon fra kommuneplan?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-09",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.21",
+   "name": "Er søknad om dispensasjon fra kommuneplanen varslet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.22",
+   "name": "Er søknaden om dispensasjon fra kommuneplanen begrunnet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.23",
+   "name": "Skal søknad om dispensasjon fra kommuneplanen vurderes av sektormyndighet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.24",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra kommuneplanen oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.25",
+   "name": "Skal det settes vilkår for dispensasjonen fra kommuneplanens arealdel?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.26",
+   "name": "Omfattes søknaden av forbud mot tiltak langs sjø og vassdrag?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2023-08-16",
+   "basis": [
+    {
+     "as_written": "pbl. § 1-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§1-8"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.27",
+   "name": "Foreligger søknad om dispensasjon fra forbud mot tiltak langs sjø og vassdrag?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-09",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.28",
+   "name": "Er søknad om dispensasjon fra forbud mot tiltak langs sjø og vassdrag, varslet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.29",
+   "name": "Er søknaden om dispensasjon fra forbud mot tiltak langs sjø og vassdrag, begrunnet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.30",
+   "name": "Skal søknad om dispensasjon fra forbud mot tiltak langs sjø og vassdrag, vurderes av sektormyndighet?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.31",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra forbud mot tiltak langs sjø og vassdrag, oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.32",
+   "name": "Skal det settes vilkår for dispensasjonen fra forbud mot tiltak langs sjø og vassdrag?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.33",
+   "name": "Må det nedlegges midlertidig forbud mot tiltak?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 13-1 første ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§13-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.34",
+   "name": "Er vilkår om erverv av fellesareal oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "FA",
+    "IG",
+    "MB"
+   ],
+   "updated": "2026-11-24",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.38",
+   "name": "Kan det midlertidige tiltaket godkjennes?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "TA"
+   ],
+   "updated": "2026-11-04",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.39",
+   "name": "Er eiendomsgrenser i tråd med reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.40",
+   "name": "Er det krav om at fellesareal skal opparbeides?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.41",
+   "name": "Er fellesareal opparbeidet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.42",
+   "name": "Er vilkår for dispensasjonen fra reguleringsplan oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.43",
+   "name": "Er vilkår for dispensasjonen fra kommuneplanens arealdel oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.44",
+   "name": "Er vilkår for dispensasjonen fra forbud mot tiltak langs sjø og vassdrag oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    },
+    {
+     "as_written": "pbl. § 1-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§1-8"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.49",
+   "name": "Utløser søknaden krav om reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav c",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.49",
+   "name": "Utløser søknaden krav om reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav c",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.50",
+   "name": "Foreligger det søknad om dispensasjon fra plankravet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.51",
+   "name": "Er søknad om dispensasjon fra plankravet varslet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.52",
+   "name": "Er søknaden om dispensasjon fra plankravet begrunnet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.53",
+   "name": "Skal søknad om dispensasjon fra plankrav vurderes av sektormyndighet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.54",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra plankravet oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    },
+    {
+     "as_written": "og pbl. § 29-4 første ledd tredje punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.54",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra plankravet oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "og pbl. § 29-4 første ledd tredje punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    },
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.55",
+   "name": "Skal det settes vilkår for dispensasjonen fra plankravet?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.56",
+   "name": "Må det stilles krav om justering av eiendomsgrensene?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-10",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.57",
+   "name": "Er vilkår for dispensasjonen fra plankravet oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "3.58",
+   "name": "Er det rekkefølgekrav i gjeldende reguleringsplan, jf. pbl. § 12-7 nr. 10?",
+   "theme": "Plan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-24",
+   "basis": [
+    {
+     "as_written": "Rekkefølgebestemmelse",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.59",
+   "name": "Har søker dokumentert at alle rekkefølgekrav er oppfylt?",
+   "theme": "Plan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-7"
+    },
+    {
+     "as_written": "pbl. § 11-9 ",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§11-9"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.120",
+   "name": "Er tidligere tillatelser gitt uten vilkår for ferdigattest?",
+   "theme": "Plan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-12-07",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "4.1",
+   "name": "Gjelder søknaden oppføring, tilbygging, påbygging eller underbygging over 300 m2 BRA",
+   "theme": "Avfallsplan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-12-01",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-9",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-9/"
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.2",
+   "name": "Gjelder søknaden rehabilitering/riving over 100 m2 eller at det blir produsert mer enn 10 tonn avfall?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-9",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-9/"
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.3",
+   "name": "Er krav til avfallsplan bekreftet i søknad?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-9",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-9/"
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.4",
+   "name": "Skal det utarbeides miljøsaneringsbeskrivelse eller rapport fra miljøkartlegging?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-8"
+    },
+    {
+     "as_written": "TEK17 § 9-9",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-9/"
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-6/"
+    },
+    {
+     "as_written": "SAK10 § 8-1 fjerde ledd",
+     "link": "https://dibk.no/byggeregler/sak/2/8/8-1/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.6",
+   "name": "Foreligger sluttrapport for bygningsavfall?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-12-16",
+   "basis": [
+    {
+     "as_written": "TEK 17 §9-9",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-9#article--main-0-tab-1#ledd0"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.8",
+   "name": "Foreligger kvittering for levert avfall?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "4.9",
+   "name": "Skal det gjennomføres tilsyn i forbindelse med avfallsrapportering",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2022-06-28",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "4.10",
+   "name": "Omfatter tiltaket riving?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-12",
+   "basis": [
+    {
+     "as_written": "Sluttrapport for faktisk disponering av avfall",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-9/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.11",
+   "name": "Er alt rivningsmaterialet tatt med i sluttrapporten?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "4.12",
+   "name": "Er sorteringsgraden 70% eller mer?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-26",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-8",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-8#article--main-0-tab-1#ledd0"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.18",
+   "name": "Er det krav om sluttrapport for faktisk disponering av avfall?",
+   "theme": "Avfallsplan",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 fjerde ledd",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1#panel5b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.1",
+   "name": "Berører tiltaket arbeidsplasser",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "Arbeidsmiljøloven § 18-9",
+     "link": "https://lovdata.no/lov/2005-06-17-62/§18-9"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.2",
+   "name": "Foreligger godkjenning fra Arbeidstilsynet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.3",
+   "name": "Må saken forelegges for andre sektormyndigheter?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. SAK10 § 6-2",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-2/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav o",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.4",
+   "name": "Kan det gis rammetillatelse på vilkår i påvente av annen myndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 første ledd tredje punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.5",
+   "name": "Må videre behandling utsettes til uttalelse fra sektormyndighet foreligger?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 første ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.6",
+   "name": "Kan saken behandles innen for fastsatt frist?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 tredje ledd tredje punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.7",
+   "name": "Skal søker varsles om at andre myndigheter har fått forlenget frist?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 tredje ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.8",
+   "name": "Er det satt vilkår i forhold til andre myndigheter i tillatelsen?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.9",
+   "name": "Er vilkårene i forhold til andre myndigheter oppfylt?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.11",
+   "name": "Er vilkår gitt i rammetillatelse, i påvente av annen myndighet, oppfylt?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5, første ledd tredje punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.14",
+   "name": "Berører tiltaket helsemyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2025-04-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.15",
+   "name": "Berører tiltaket brannmyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2025-04-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.16",
+   "name": "Berører tiltaket vegmyndighet",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2025-04-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.17",
+   "name": "Berører tiltaket forurensningsmyndighet",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2025-04-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.18",
+   "name": "Foreligger dispensasjon fra krav til utbygging av tilfluktsrom?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2024-02-19",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.19",
+   "name": "Berører tiltaket jordlovmyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.20",
+   "name": "Berører tiltaket friluftsmyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.21",
+   "name": "Må saken oversendes kulturminnemyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.22",
+   "name": "Berører tiltaket reindriftsmyndighet",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.23",
+   "name": "Berører tiltaket kirkelig myndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.24",
+   "name": "Berører tiltaket luftfartsmyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.25",
+   "name": "Berører tiltaket bergverksmyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.26",
+   "name": "Berører tiltaket jernbanemyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2023-01-13",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.27",
+   "name": "(Sivilforsvaret) Omfatter tiltaket mer enn 1000m2?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "5.28",
+   "name": "Berører tiltaket havnemyndighet?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.3",
+   "name": "Er vei opparbeidet fram til eiendommen i henhold til planen?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-12-02",
+   "basis": [
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav g",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 18-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.4",
+   "name": "Kan det gis tillatelse på vilkår for utsettelse av opparbeidelsesplikten for vei?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-12-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.5",
+   "name": "Skal det settes vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vei?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.6",
+   "name": "Skal det kreves sikkerhet for kostnader til opparbeiding av vei?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.8",
+   "name": "Er hovedavløpsledning lagt fram til eiendommen?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav g",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 18-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.9",
+   "name": "Kan det gis tillatelse på vilkår for utsettelse av opparbeidelsesplikten for avløp?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd første punktum.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.10",
+   "name": "Skal det settes vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for avløp?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd andre punktum.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.11",
+   "name": "Skal det kreves sikkerhet for kostnader til opparbeiding av avløp?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-12-07",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.13",
+   "name": "Er vannledning lagt fram til eiendommen?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav g",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 18-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.14",
+   "name": "Kan det gis tillatelse på vilkår for utsettelse av opparbeidelsesplikten for vann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.15",
+   "name": "Skal det settes vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.16",
+   "name": "Skal det kreves sikkerhet for kostnader til opparbeiding av vann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.20",
+   "name": "Er vilkår, satt i tillatelsen, for utsettelse av opparbeidelsesplikten for vei, ivaretatt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1 tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.21",
+   "name": "Er vilkår, satt i tillatelsen, for utsettelse av opparbeidingsplikten for avløp, ivaretatt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1,tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.22",
+   "name": "Er vilkår, satt i tillatelsen, for utsettelse av opparbeidingsplikten for vann, ivaretatt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1 tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.23",
+   "name": "Er vilkår for utsettelse av opparbeidelsesplikten for vei oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-12-16",
+   "basis": [
+    {
+     "as_written": "pbl § 18-1 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.24",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vei oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1,tredje ledd, annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.24",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vei oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.25",
+   "name": "Er vilkår om sikkerhet for kostnader til opparbeiding av vei oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "IG",
+    "MB"
+   ],
+   "updated": "2026-12-16",
+   "basis": [
+    {
+     "as_written": "pbl § 18-1 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.26",
+   "name": "Er vilkår for utsettelse av opparbeidelsesplikten for avløp oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.27",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for avløp oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1 tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.27",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for avløp oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.28",
+   "name": "Er vilkår om sikkerhet for kostnader til opparbeiding av avløp oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1 tredje ledd fjerde punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.28",
+   "name": "Er vilkår om sikkerhet for kostnader til opparbeiding av avløp oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.29",
+   "name": "Er vilkår for utsettelse av opparbeidelsesplikten for vann oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.30",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vann oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1, tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.30",
+   "name": "Er vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for vann oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.31",
+   "name": "Er vilkår om sikkerhet for kostnader til opparbeiding av vann oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1, tredje ledd fjerde punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.31",
+   "name": "Er vilkår om sikkerhet for kostnader til opparbeiding av vann oppfylt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.32",
+   "name": "Er eventuelle vilkår satt i tillatelsene for intrastruktur, ivaretatt?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1 tredje ledd annet punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.33",
+   "name": "Er hovedanlegg for overvann lagt fram til eiendommen?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-4 første ledd bokstav g",
+     "link": "https://www.dibk.no/regelverk/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://www.dibk.no/regelverk/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 18-1 bokstav d",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    },
+    {
+     "as_written": "pbl. § 28.10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.34",
+   "name": "Kan det gis tillatelse på vilkår for utsettelse av opparbeidelsesplikten for overvann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28.10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.35",
+   "name": "Skal det settes vilkår om tinglyst erklæring for utsettelse av opparbeidelsesplikten for overvann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "6.36",
+   "name": "Skal det kreves sikkerhet for kostnader til opparbeiding av overvann?",
+   "theme": "Krav til opparbeidelse av infrastruktur for regulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.1",
+   "name": "Etableres det ny eller utvidet bruk av eksisterende atkomst?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.2",
+   "name": "Har tomta avkjøring til fylkesvei eller riksvei?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Veglova § 40",
+     "link": "https://lovdata.no/lov/1963-06-21-23/§40"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.3",
+   "name": "Har tomta avkjøring til kommunal vei?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "Veglova § 40",
+     "link": "https://lovdata.no/lov/1963-06-21-23/§40"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.4",
+   "name": "Har tomta avkjøring til privat vei?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-03",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.6",
+   "name": "Er det sikret lovlig atkomst til tomta?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-4 første ledd første punktum.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.7",
+   "name": "Skal det settes vilkår i rammetillatelsen i forbindelse med atkomst?",
+   "theme": "Atkomst",
+   "categories": [
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.8",
+   "name": "Er vilkår for utsettelse av opparbeidelsesplikten for vei oppfylt?",
+   "theme": "Atkomst",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2025-05-26",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.9",
+   "name": "Må annen ordning vurderes med hensyn til atkomst?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-04",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-4 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.10",
+   "name": "Er vilkår, satt i tillatelsen, for opparbeiding av vei, ivaretatt?",
+   "theme": "Atkomst",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-4 første ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "7.12",
+   "name": "Er det angitt på tegningsmaterialet hvilket høydesystem som er benyttet?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-04-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.13",
+   "name": "Foreligger avkjøringstillatelse fra fylkes- eller riksvei?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.14",
+   "name": "Foreligger veirett?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "7.15",
+   "name": "Foreligger avkjøringstillatelse fra kommunal vei?",
+   "theme": "Atkomst",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "Veglova § 40",
+     "link": "https://lovdata.no/lov/1963-06-21-23/§40"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.1",
+   "name": "Er eiendommen tilknyttet offentlig avløp?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 27-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.2",
+   "name": "Skal det kreves tilknytning til offentlig avløpsledning?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.3",
+   "name": "Foreligger tilstrekkelig utslippstillatelse?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-2 første ledd første punktum.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.4",
+   "name": "Skal avløp ledes over annen manns grunn?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-06-29",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "8.5",
+   "name": "Foreligger tinglyst erklæring for avløp over annen manns grunn?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "8.8",
+   "name": "Omfattes eiendommen av en reguleringsplan som har bestemmelser om overvann?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "8.9",
+   "name": "Er overvann håndtert i tråd med krav i reguleringsplan?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-10",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-9#%C2%A728-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.10",
+   "name": "Har kommuneplanen bestemmelser om overvann?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-01-04",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "8.11",
+   "name": "Er overvann håndtert i tråd med krav i kommuneplan?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-10",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-9#%C2%A728-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.12",
+   "name": "Mangler arealplanene bestemmelser om overvann?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "Teknisk forskrift (TEK17) § 15-8 første ledd",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/15/iii/15-8"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "8.13",
+   "name": "Er løsninger for infiltrasjon, fordrøyning og avledning av overvann til sammen dimensjonert for nedbør med klimajustert 100-årsgjentaksintervall?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 15-8 første ledd",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/15/iii/15-8"
+    },
+    {
+     "as_written": "pbl. § 28-10",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-9#%C2%A728-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.1",
+   "name": "Har eiendommen offentlig vannforsyning?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-1"
+    },
+    {
+     "as_written": "SAK10 § 5-4, tredje ledd, bokstav j",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.2",
+   "name": "Skal tilknytning til offentlig vannledning pålegges?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-07",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1 tredje ledd fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.3",
+   "name": "Kan tilknytningsplikten til offentlig vannledning fravikes?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1 andre ledd andre punktum fjerde ledd.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.4",
+   "name": "Er rettigheter til privat vannforsyning sikret?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1 første ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§27-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.5",
+   "name": "Skal vannforsyning ledes over annen manns grunn?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-08",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "9.6",
+   "name": "Foreligger tinglyst erklæring for vannforsyning over annen manns grunn?",
+   "theme": "Vannforsyning",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "10.1",
+   "name": "Foreligger tilstrekkelig sikkerhet mot fare eller vesentlig ulempe som følge av natur- eller miljøforhold?",
+   "theme": "Forurenset grunn",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1, første ledd første og andre punktum tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav g og fjerde ledd bokstav b",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 6-4 første ledd bokstav e",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "TEK17 § 7-1",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-1/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "10.2",
+   "name": "Er det forurenset grunn i området.",
+   "theme": "Forurenset grunn",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-8"
+    },
+    {
+     "as_written": "TEK17 § 9-3 første punktum",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "10.3",
+   "name": "Foreligger godkjenning av tiltaksplan fra forurensningsmyndigheten?",
+   "theme": "Forurenset grunn",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Forurensningsforskriften § 2-8 første ledd",
+     "link": "https://lovdata.no/forskrift/2004-06-01-931/§2-8"
+    },
+    {
+     "as_written": "TEK17 § 9-3 andre punktum",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-3/"
+    },
+    {
+     "as_written": "pbl. § 28-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-8"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "10.4",
+   "name": "Må det nedlegges forbud mot opprettelse eller endring av eiendom eller oppføring av byggverk?",
+   "theme": "Forurenset grunn",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-08-26",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.1",
+   "name": "Foreligger tilstrekkelig sikkerhet mot flom eller stormflo?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-09",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav g",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 29-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-5"
+    },
+    {
+     "as_written": "pbl. § 28-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "SAK10 § 6-4 ",
+     "link": "https://www.dibk.no/regelverk/sak/2/6/6-4/#panel4b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.2",
+   "name": "Foreligger utredning fra fagkyndig med hensyn til fare for flom eller stormflo?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.4",
+   "name": "Er det fastsatt korrekt sikkerhetsklasse for flom/stormflo?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "TEK17 § 7-2 andre ledd og tredje ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.5",
+   "name": "Viser flomkartlegging og dokumentasjon fra fagkyndig at sannsynligheten for en hendelse i området er større enn kravet til sikkerhetsnivå som er gitt i forskriften for tiltaket?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "TEK17 § 7-2",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.6",
+   "name": "Kan det innhentes ytterligere dokumentasjon på at sikkerheten med hensyns til flom og stormflo likevel er ivaretatt?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-2",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.7",
+   "name": "Er eventuell fare for skade som følge av erosjon tilstrekkelig ivaretatt i utredningen?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "TEK17 § 7-2, fjerde ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.8",
+   "name": "Foreligger tilstrekkelig sikkerhet mot skred?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "og fjerde ledd bokstav b jf. pbl § 6-4 første ledd bokstav e",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bostav b",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "og pbl. § 29-5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-5"
+    },
+    {
+     "as_written": "pbl. § 28-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.9",
+   "name": "Foreligger utredning fra fagkyndig med hensyn til fare for skred?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.11",
+   "name": "Er det fastsatt korrekt sikkerhetsklasse for skred for tiltaket?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "TEK17 § 7-3 andre ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.12",
+   "name": "Viser skredkartlegging og dokumentasjon fra fagkyndig at sannsynligheten for en hendelse er større enn kravet til sikkerhetsnivå som er gitt i forskriften for tiltaket?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-1"
+    },
+    {
+     "as_written": "TEK17 § 7-3 første og andre ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.13",
+   "name": "Kan det innhentes ytterligere dokumentasjon på at sikkerheten med hensyn til skred likevel er ivaretatt?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.23",
+   "name": "Gjelder tiltaket bygninger som er avgjørende for nasjonal eller regional beredskap og krisehåndtering og hvor konsekvensen av et skred, herunder sekundærvirkninger av et skred, vil føre til at beredskapen svekkes, jf. TEK17 § 7-3 1. ledd?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3, første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.24",
+   "name": "Er det dokumentert at sikringstiltak sikrer at et eventuelt skred ikke vil påvirke beredskapen?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3, første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/7/7-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.27",
+   "name": "Gjelder dette områder med fare for fjellskred eller flodbølge som følge av fjellskred?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-08-26",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3 første ledd",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-3"
+    },
+    {
+     "as_written": "TEK17 § 7-4 bokstav a og b",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.28",
+   "name": "Kan tiltaket tillates selv om det er fare for fjellskred eller flodbølge som følge av fjellskred?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3 første ledd",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-3"
+    },
+    {
+     "as_written": "TEK17 § 7-4 første ledd bokstav a og b",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.31",
+   "name": "Kan utbygging tillates gjennom en forenklet prosedyre etter § 7-4 annet ledd?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-4 annet ledd",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.32",
+   "name": "Er personsikkerheten ivaretatt ved et forsvarlig beredskapssystem?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-4 annet ledd",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.33",
+   "name": "Er faren for fjellskred eller flodbølge som følge av fjellskred synliggjort i reguleringsplan gjennom forenklet planendring?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": [
+    {
+     "as_written": "Plan og bygningsloven § 12-14",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-14"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.34",
+   "name": "Er mulige fysiske sikringstiltak utredet i planprosessen, og er det stilt som vilkår for tillatelse at hensiktsmessige sikringstiltak gjennomføres?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.35",
+   "name": "Er det utarbeidet risiko- og sårbarhetsanalyse som viser at det ikke finnes alternative sikre byggearealer og at utbyggingen har avgjørende samfunnsmessig betydning?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.36",
+   "name": "Er det utarbeidet beredskapsplaner som ivaretar personsikkerheten og kommunens funksjoner og tjenesteområder av betydning for liv og helse?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.39",
+   "name": "Kan bygninger, konstruksjoner eller anlegg som plasseres på eller i direkte tilknytning til bygge- eller anleggstomt hvor arbeid pågår, plasseres uten krav om søknad og dispensasjon?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ET",
+    "TA"
+   ],
+   "updated": "2024-08-26",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.40",
+   "name": "Gjelder tiltaket byggverk som er avgjørende for nasjonal eller regional beredskap og krisehåndtering og hvor konsekvensen av flom vil føre til at beredskapen svekkes, jf. TEK17 § 7-2 1. ledd?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-2-1",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.41",
+   "name": "Er det dokumentert at sikringstiltak sikrer at en eventuell flom ikke vil svekke beredskapen?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.42",
+   "name": "Har berørte regionale og statlige myndigheter få mulighet til å uttale seg?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.43",
+   "name": "Er utbygging i fareområdet avklart i arealplan?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.44",
+   "name": "Er personsikkerheten ivaretatt ved et forsvarlig beredskapssystem?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.49",
+   "name": "Gjelder tiltaket mindre tilbygging, påbygging eller underbygging av eksisterende byggverk i områder med fare for fjellskred og flodbølge som følge av fjellskred?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "11.50",
+   "name": "Kan utvidelsen føre til fare for skade på liv og helse?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "12.1",
+   "name": "Kommer det fram av kart, tegninger og eventuell beskrivelse og BIM at uteareal innenfor sin funksjon er universelt utformet?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav f",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "TEK17 § 8-2 første ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-2/"
+    },
+    {
+     "as_written": "pbl. § 28-7 første ledd første andre punktum og fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.4",
+   "name": "Har uteareal en egnet utforming og plassering?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 8-4 første og fjerde ledd",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-4/"
+    },
+    {
+     "as_written": "pbl. § 28-7 andre ledd første punktum og fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.5",
+   "name": "Kan uteareal på tomta brukes av alle innenfor tillatelsens formål?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-7 andre ledd andre punktum.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.11",
+   "name": "Kan kommunen, hvis aktuelt, godta at fellesareal avsettes for flere eiendommer?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "12.12",
+   "name": "Skal det settes vilkår om oppmålingsforretning?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§18-1"
+    },
+    {
+     "as_written": "pbl. § 21-4",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    },
+    {
+     "as_written": "pbl. § 21-4 femte ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.13",
+   "name": "Skal det settes vilkår om sammenføyning",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4femte ledd andre punktum bokstav b",
+     "link": "https://lovdata.no/lov/2008-06-27-71/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.14",
+   "name": "Har byggverket tilfredsstillende kjøreatkomst tilpasset byggverkets funksjon?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-18",
+   "basis": [
+    {
+     "as_written": "TEK17 § 8-4",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/8/8-4"
+    },
+    {
+     "as_written": "TEK17 § 8-6",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/8/8-6"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.15",
+   "name": "Er vilkår om oppmålingsforretning oppfylt?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-11-24",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "12.16",
+   "name": "Er vilkår om sammenføyning oppfylt?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "13.1",
+   "name": "Finnes det forekomster av en utvalgt naturtype som tiltaket kan påvirke?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-4",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/9/9-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav h",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.2",
+   "name": "Er forholdet til utvalgt naturtype avklart i plan?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "13.3",
+   "name": "Medfører tiltaket en forringelse av naturtypens utbredelse og forekomstens økologiske tilstand?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-1"
+    },
+    {
+     "as_written": "jf. pbl. § 28-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-8"
+    },
+    {
+     "as_written": "TEK17 § 9-4 bokstav a",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+    },
+    {
+     "as_written": "jf. Naturmangfoldloven-nml § 52",
+     "link": "https://lovdata.no/lov/2009-06-19-100/§52"
+    },
+    {
+     "as_written": "og Naturmangfoldloven-nml § 53",
+     "link": "https://lovdata.no/lov/2009-06-19-100/§53"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.4",
+   "name": "Skal tiltaket godkjennes med hensyn til utvalgt naturtype?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "§ 21-5 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-5"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.8",
+   "name": "Skal det stilles vilkår i tillatelsen om utvalgte naturtyper og ivaretakelse av miljø?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. TEK17 § 9-4",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+    },
+    {
+     "as_written": "pbl. § 29-10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.9",
+   "name": "Er vilkår om utvalgte naturtyper og ivaretakelse av miljø satt i rammetillatelsen oppfylt?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "FA",
+    "IG",
+    "MB"
+   ],
+   "updated": "2026-07-28",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "13.10",
+   "name": "Foreligger det en konsekvensutredning med hensyn til utvalgt naturtype?",
+   "theme": "Utvalgte naturtyper og ivaretakelse av miljø",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-4 bokstav b",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/9/9-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.6",
+   "name": "Har byggverket en avstand fra nabogrense som minst svarer til byggverkets halve høyde og ikke nærmere enn 4 meter?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 andre og fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    },
+    {
+     "as_written": "TEK17 § 6-3",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/6/6-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.7",
+   "name": "Foreligger det et skriftlig samtykke fra nabo om at tiltaket kan plasseres nærmere enn 4 meter fra nabogrense?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 tredje ledd bokstav a",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.8",
+   "name": "Kan dispensasjonen innvilges og avstandskravene fravikes?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.9",
+   "name": "Gjelder tiltaket enten frittliggende garasje eller uthus inntil 50 kvm, eller lignende mindre tiltak?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "TEK17 § 6-4, pbl. § 29-4 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.10",
+   "name": "Er plasseringen i samsvar med veglovens bestemmelser om byggegrenser og frisikt?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4, første ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+     "link": "https://dibk.no/regelverk/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "Veglova § 29",
+     "link": "https://lovdata.no/lov/1963-06-21-23/§43"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.17",
+   "name": "Er det strømførende linje/kabel eller nettstasjon/transformator i, over eller i nærheten av tiltaket?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+     "link": "https://dibk.no/regelverk/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.18",
+   "name": "Kan plassering være i konflikt med eksisterende vann- og avløpsledninger?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+     "link": "https://dibk.no/regelverk/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.19",
+   "name": "Kan byggverkets høyde godkjennes?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "og TEK17 § 6-4 første ledd bokstav a, b og d.",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "jf. SAK10 § 6-3",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-3/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "§ 29-4 første ledd første punktum og fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.20",
+   "name": "Kan byggverkets plassering godkjennes?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "§ 29-4 første ledd første punktum og fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-4"
+    },
+    {
+     "as_written": "jf. SAK10 § 6-3",
+     "link": "https://dibk.no/regelverk/byggteknisk-forskrift-tek17/6/6-3/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.21",
+   "name": "Foreligger det en søknad om dispensasjon fra avstand til eiendomsgrensene?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-22",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.1",
+   "name": "Er krav til parkering fastsatt i overordnede planer?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.2",
+   "name": "Har byggverket nødvendig parkerings- og oppstillingsplass tilpasset byggverkets funksjon?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav d",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "TEK17 § 8-9.",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-9/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav d og m",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "pbl. § 28-7 femte ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "15.3",
+   "name": "Er antall parkeringsplasser/parkeringsløsning i samsvar med gjeldende planbestemmelser?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "TEK17 § 5-7",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/5/5-7/"
+    },
+    {
+     "as_written": "pbl. § 28-7 tredje ledd andre punktum og femte ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "15.4",
+   "name": "Foreligger søknad om dispensasjon fra krav til parkering?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.5",
+   "name": "Er søknad om dispensasjon fra krav til parkering nabovarslet?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.6",
+   "name": "Er det sendt inn en begrunnet søknad om dispensasjon fra kravet til parkering?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.7",
+   "name": "Skal søknad om dispensasjon fra krav til parkering vurderes av sektormyndighet?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "15.8",
+   "name": "Er forutsetningene for å kunne innvilge dispensasjon fra krav til parkering oppfylt?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "15.9",
+   "name": "Skal det settes vilkår for dispensasjon fra krav til parkering?",
+   "theme": "Parkering",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "15.10",
+   "name": "Er vilkår for dispensasjon fra krav til parkering oppfylt?",
+   "theme": "Parkering",
+   "categories": [
+    "FA",
+    "MB"
+   ],
+   "updated": "2021-04-21",
+   "basis": [
+    {
+     "as_written": "§ 19-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "15.10",
+   "name": "Er vilkår for dispensasjon fra krav til parkering oppfylt?",
+   "theme": "Parkering",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "16.1",
+   "name": "Er det vist at krav til UU er ivaretatt?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav f fjerde ledd og bokstav a.",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "og TEK17 kapittel 12",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/12/i/innledning2/"
+    },
+    {
+     "as_written": "pbl. § 29-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-3"
+    },
+    {
+     "as_written": "pbl. § 29-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-2"
+    },
+    {
+     "as_written": "pbl. § 29-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "16.2",
+   "name": "Har tiltaket en god arkitektonisk utforming i samsvar med sin funksjon?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav d.",
+     "link": "https://dibk.no/byggeregler/sak/2/6/6-4/"
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav c og fjerde ledd bokstav a",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    },
+    {
+     "as_written": "og TEK17 § 8-3",
+     "link": "https://dibk.no/byggereglene/byggteknisk-forskrift-tek17/8/8-3/"
+    },
+    {
+     "as_written": "pbl. § 29-1",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "16.3",
+   "name": "Er tiltaket godt tilpasset terrenget?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "16.4",
+   "name": "Er tiltaket godt tilpasset de naturgitte forutsetninger?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2023-01-16",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "16.13",
+   "name": "Er krav til visuelle kvaliteter, ivaretatt?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Visuelle kvaliteter for småhus",
+     "link": "https://www.dibk.no/bygge-eller-endre/veileder-for-visuelle-kvaliteter"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "16.14",
+   "name": "Har tiltaket gode visuelle kvaliteter i seg selv?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "16.15",
+   "name": "Er tiltaket godt tilpasset omkringliggende bebyggelse?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.1",
+   "name": "Foreligger det tilstrekkelige erklæringer om ansvar?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 23-1 fjerde ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§23-1"
+    },
+    {
+     "as_written": "SAK10 § 14-2",
+     "link": "https://dibk.no/regelverk/sak/4/14/14-2/"
+    },
+    {
+     "as_written": "pbl. § 21-4 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.2",
+   "name": "Foreligger alle nødvendige erklæringer om ansvar for å kunne gi rammetillatelse?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.3",
+   "name": "Foreligger alle nødvendige erklæringer om ansvar for å kunne gi igangsettingstillatelse?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2021-04-21",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.4",
+   "name": "Foreligger alle nødvendige erklæringer om ansvar for å kunne gi tillatelse i ett trinn?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET"
+   ],
+   "updated": "2026-09-10",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.6",
+   "name": "Er det krav om obligatorisk uavhengig kontroll?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    },
+    {
+     "as_written": "SAK10 § 14-2",
+     "link": "https://dibk.no/regelverk/sak/4/14/14-2/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.7",
+   "name": "Foreligger erklæring om ansvarsrett fra kontrollerende?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ET",
+    "IG",
+    "TA"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.8",
+   "name": "Skal det kreves uavhenglig kontroll av flere områder?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 14-3",
+     "link": "https://dibk.no/regelverk/sak/4/14/14-3/"
+    },
+    {
+     "as_written": "pbl. § 21-4 andre ledd.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.9",
+   "name": "Er riktige tiltaksklasser foreslått?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    },
+    {
+     "as_written": "SAK10 § 9-4",
+     "link": "https://www.dibk.no/regelverk/sak/3/9/9-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.10",
+   "name": "Er det samsvar mellom erklæringer om ansvar og gjennomføringsplanen?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4 andre ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.11",
+   "name": "Er gjennomføringsplan tilstrekkelig utfylt?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS"
+   ],
+   "updated": "2026-09-16",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav q",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.12",
+   "name": "Er gjennomføringsplanen signert av ansvarlig søker?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS"
+   ],
+   "updated": "2026-09-16",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.13",
+   "name": "Er gjennomføringsplanen påført versjonsnummer?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.14",
+   "name": "Er alle ansvarsområder angitt i gjennomføringsplanen?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS"
+   ],
+   "updated": "2026-09-16",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.15",
+   "name": "Er relevante ansvarsområder oppgitt med ansvarlige foretak?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4",
+     "link": "https://www.dibk.no/regelverk/sak/2/5/5-4#article--main-0-tab-1#ledd19"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.16",
+   "name": "Er relevante samsvarserklæringer og kontrollerklæringer kvittert ut i form av dato for underskrift av erklæringene?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "MB"
+   ],
+   "updated": "2026-09-16",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.17",
+   "name": "Søkes det om ansvar for selvbygger?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "link": "https://dibk.no/regelverk/sak/2/6/6-8"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.18",
+   "name": "Er nødvendig kompetanse sannsynliggjort?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.19",
+   "name": "Gjelder søknaden tiltaksklasse 1?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.20",
+   "name": "Gjelder tiltaket bolig eller fritidsbolig til eget bruk?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.21",
+   "name": "Søkes det selvbyggeransvar for alt arbeid?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.22",
+   "name": "Foreligger søknad om ansvarsrett i tiltaksklasse 1?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 11-4 sjette ledd",
+     "link": "https://dibk.no/byggeregler/sak/3/11/11-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.23",
+   "name": "Er alle ansvarsområder utkvittert som \"avsluttet\"?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.25",
+   "name": "Har selvbygger avgitt en egenerklæring etter avsluttet arbeid?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.26",
+   "name": "Er det avgitt kontrollerklæring fra ansvarlig kontrollerende?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ET",
+    "FA",
+    "IG"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.27",
+   "name": "Kan søknad om ansvarsrett godkjennes?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.28",
+   "name": "Gjelder tiltaket søknadspliktig våtrom?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.29",
+   "name": "Gjelder tiltaket ny fritidsbolig med flere bruksenheter eller ny bolig?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.30",
+   "name": "Er bygningsfysikk i tiltaksklasse 2 eller 3?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.31",
+   "name": "Er konstruksjonssikkerhet i tiltaksklasse 2 eller 3?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.32",
+   "name": "Er geoteknikk i tiltaksklasse 2 eller 3?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.33",
+   "name": "Er brannsikkerhet i tiltaksklasse 2 eller 3?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2024-02-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.34",
+   "name": "Følger erklæring om ansvar søknaden?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4 andre ledd jf pbl. § 23-1 fjerde ledd og SAK10 § 5-4 bokstav q",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.35",
+   "name": "Følger gjennomføringsplan søknaden?",
+   "theme": "Generelt",
+   "categories": [
+    "ES"
+   ],
+   "updated": "2026-12-07",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav q",
+     "link": "https://dibk.no/byggeregler/sak/2/5/5-4/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.36",
+   "name": "Kan søknad om ansvarsrett for selvbygger godkjennes?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "RS"
+   ],
+   "updated": "2026-10-14",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.38",
+   "name": "Skal mikrohuset ha skorstein?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.39",
+   "name": "Foreligger erklæring om ansvarsrett og samsvarserklæring for oppføring av skorstein?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-08-05",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.40",
+   "name": "Foreligger det en egenerklæring fra selvbygger?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2026-09-10",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "17.42",
+   "name": "Er søknaden uten selvbyggeransvar?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-12",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.1",
+   "name": "Er lovens tidsfrister for saksbehandling ivaretatt?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ET",
+    "FA",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "jf. SAK10 kapittel. 7",
+     "link": "https://dibk.no/byggeregler/sak/2/7/innledning/"
+    },
+    {
+     "as_written": "pbl. § 21-7",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-7"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.2",
+   "name": "Har kommunen behov for ekstra tid?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ET",
+    "FA",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "SAK10 § 7-3",
+     "link": "https://dibk.no/byggeregler/sak/2/7/7-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.3",
+   "name": "Skal tillatelsen deles opp?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ET"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, 4.ledd, 1.punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.4",
+   "name": "Skal det settes vilkår til tillatelsen?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.5",
+   "name": "Skal det settes vilkår om betaling av byggesaksgebyr?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4 femte ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.6",
+   "name": "Vilkår om varsling av kommunen ved utløp av midlertidige tiltak",
+   "theme": "Andre forhold",
+   "categories": [
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, femte ledd, andre punktum, bokstav c)",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-4"
+    },
+    {
+     "as_written": "§ 20-2 bokstav c",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§20-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.7",
+   "name": "Skal det stilles særskilte krav for sikringstiltak ved byggearbeidet?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "IG",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-2"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.8",
+   "name": "Skal det gjøres tiltak på annen manns grunn?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2024-02-12",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-3",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.9",
+   "name": "Skal det utføres tiltak på nabogrunn for å forebygge vannsig, ras eller utglidning fra nabogrunnen?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-3 første ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.10",
+   "name": "Skal nabogrunn brukes for bygge- og vedlikeholdsarbeid - herunder atkomst?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-3, andre ledd første punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.11",
+   "name": "Skal det gjøres tiltak på nabogrunn i forbindelse med skorstein?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-3 andre ledd andre punktum",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.12",
+   "name": "Skal det settes vilkår om økonomisk sikkerhet?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-3 tredje ledd",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§28-3"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.13",
+   "name": "Skal det gjennomføres tilsyn i byggesaken?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "SAK10 § 15-3",
+     "link": "https://dibk.no/byggeregler/sak/4/15/15-3/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.14",
+   "name": "Er det gjenstående arbeider?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.15",
+   "name": "Er det bekreftet at byggverkets eier har mottatt FDV dokumentasjon dersom dette er relevant?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-26",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 L.2",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1#article--main-0-tab-1#ledd4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.16",
+   "name": "Foreligger det \"som bygget\" dokumentasjon?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1#article--main-0-tab-1#ledd4"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.17",
+   "name": "Foreligger det driftstillatelse for løfteinnretninger?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-18",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-9",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-9"
+    },
+    {
+     "as_written": "TEK17 § 16-1",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/16/16-1#panel2b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.18",
+   "name": "Er vilkår om betaling av gebyr oppfylt?",
+   "theme": "Andre forhold",
+   "categories": [
+    "IG"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.19",
+   "name": "Har tiltaket tilstrekkeling sikkerhetsnivå til å tas i bruk?",
+   "theme": "Andre forhold",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2024-06-05",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 bokstav c",
+     "link": "https://dibk.no/byggeregler/sak/2/8/8-1/"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.20",
+   "name": "Er arbeidene som står igjen for å oppnå tilstrekkelig sikkerhetsnivå klart definert og avgrenset?",
+   "theme": "Andre forhold",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2024-06-05",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.21",
+   "name": "Er det oppgitt en dato innenfor de nærmeste 14 dagene hvor sikkerhetsnivået skal bekreftes?",
+   "theme": "Andre forhold",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.22",
+   "name": "Skal det installeres løfteinnretninger i bygningen som omfattes av TEK17?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-9, 5. ledd",
+     "link": "https://lovdata.no/dokument/NL/lov/2008-06-27-71/KAPITTEL_4-10#%C2%A729-9"
+    },
+    {
+     "as_written": "TEK17 kap 16",
+     "link": "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/16/innledning"
+    },
+    {
+     "as_written": "pbl. § 21-10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.23",
+   "name": "Er dato for planlagt ferdigattest sendt inn?",
+   "theme": "Andre forhold",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "Veiledning til SAK10 § 8-1",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.24",
+   "name": "Er det oppgitt hvilke arbeider som gjenstår innenfor den delen av tiltaket det søkes midlertidig brukstillatelse for? Arbeidene skal være av mindre vesentlig betydning.",
+   "theme": "Andre forhold",
+   "categories": [
+    "MB"
+   ],
+   "updated": "2026-08-05",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.26",
+   "name": "Er gjenstående arbeider mindre vesentlige mangler?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-10",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§21-10"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.27",
+   "name": "Ønsker du å gi mer informasjon til søker?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ES",
+    "ET",
+    "FA",
+    "IG",
+    "MB",
+    "NV",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-10-01",
+   "basis": []
+  },
+  {
+   "owner": "974760223",
+   "id": "18.28",
+   "name": "Er tiltaket utført slik det er godkjent og uten endringer som må dokumenteres i \"som bygget\"-dokumentasjon?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 femte ledd",
+     "link": "https://www.dibk.no/regelverk/sak/2/8/8-1#panel6b"
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.29",
+   "name": "Er alle oppfølgingspunkter fra tidligere tillatelser oppfylt?",
+   "theme": "Andre forhold",
+   "categories": [
+    "FA"
+   ],
+   "updated": "2026-10-23",
+   "basis": []
+  },
+  {
+   "owner": "3205",
+   "id": "8.14",
+   "name": "Lillestrøm: Håndteres overvann på egen eiendom, og føres ikke til det kommunale nettet?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-08",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.7",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "11.51",
+   "name": "Lillestrøm: Har dere redegjort for geotekniske forhold?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-11",
+   "basis": [
+    {
+     "as_written": "KPA § 1-10",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "11.52",
+   "name": "Lillestrøm: Ligger tiltaket under marin grense?",
+   "theme": "Sikkerhet mot flom og skred",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-15",
+   "basis": [
+    {
+     "as_written": "KPA § 1-10",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "12.17",
+   "name": "Lillestrøm: Tilfredsstiller uteoppholdsarealene kvalitetskravene og arealene i kommuneplanens arealdel?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 2-1.3",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "12.18",
+   "name": "Lillestrøm: Er mer enn 40% av tomtens areal opparbeidet med harde flater?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.7",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.22",
+   "name": "Lillestrøm: Er tiltaket prosjekter i tråd med gjeldene krav om BYA og BRA?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-09",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.3",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.23",
+   "name": "Lillestrøm: Er garasje plassert i tråd med Lillestrøm kommune sin vei- og gatenorm, og/eller med tilstrekkelig avstand til vei som KPA § 1-6.1 åpner for?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.5",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.24",
+   "name": "Lillestrøm: Er garasje prosjektert i tråd med maksimal gesimshøyde på 3,5 meter og maksimal mønehøyde på 4,5 meter?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.5",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.25",
+   "name": "Lillestrøm: Er tiltaket prosjekter i tråd med gjeldene krav til høyde?",
+   "theme": "Byggverkets plassering og høyde for uregulert eiendom",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-10",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.3",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "16.17",
+   "name": "Lillestrøm: Er estetisk redegjørelse vedlagt?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 1-8.3.1",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "16.19",
+   "name": "Lillestrøm: Er det brukt tre eller lignende materialer med lavt klimafotavtrykk i bærende konstruksjon?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-02",
+   "basis": [
+    {
+     "as_written": "KPA § 2-1.8",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "16.20",
+   "name": "Lillestrøm: Er kravet om grønne tak på flate tak ivaretatt?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 2-1.7",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "16.21",
+   "name": "Lillestrøm: Gjelder søknaden frittliggende og konsentrert småhusbebyggelse eller mindre bygningstyper som er tilknyttet slik småhusbebyggelse?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ET",
+    "RS"
+   ],
+   "updated": "2026-09-10",
+   "basis": [
+    {
+     "as_written": "KPA § 2-1.7",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "17.41",
+   "name": "Lillestrøm: Er overvannshåndtering ansvarsbelagt?",
+   "theme": "Ansvar og gjennomføring",
+   "categories": [
+    "ET",
+    "IG"
+   ],
+   "updated": "2026-07-20",
+   "basis": [
+    {
+     "as_written": "KPA § 2-1.2.1",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "18.25",
+   "name": "Lillestrøm: Er det prosjektert rom for varig opphold under kote +106,2?",
+   "theme": "Andre forhold",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-08-03",
+   "basis": [
+    {
+     "as_written": "KPA § 1-20",
+     "link": "https://www.lillestrom.kommune.no/globalassets/pdf/kommuneplan/3.1-bestemmelser-med-retningslinjer-revidert-04.09.2024.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.61",
+   "name": "Nesodden: Er tiltaket plassert nærmere enn 15 meter fra elv, bekk eller flombekker?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 21, jf. pbl. § 11-9 nr. 5",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.62",
+   "name": "Nesodden: Er tiltaket plassert nærmere enn 30 meter fra, myr, tjern, dammer eller andre vassdrag som våtmark?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-11",
+   "basis": []
+  },
+  {
+   "owner": "3212",
+   "id": "3.63",
+   "name": "Nesodden: Er eiendommen omfattet av hensynssone H550?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-07",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 37, jf. pbl. § 11-8",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.64",
+   "name": "Nesodden: Er eiendommen omfattet av hensynssone H570?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-07",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 37",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.65",
+   "name": "Nesodden: Er eiendommen omfattet av hensynssone H560?",
+   "theme": "Plan",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 37, jf. pbl. § 11-8",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "8.15",
+   "name": "Nesodden: Er tiltaket plassert nærmere enn 4 meter fra offentlig vann- og avløpsledning?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-11",
+   "basis": [
+    {
+     "as_written": "Nesodden kommunes VA-norm pkt. 4.4",
+     "link": "https://va-norm.no/content/uploads/dokumenter/dok658d60770348a8.75817791.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "8.16",
+   "name": "Nesodden: Har du fått samtykke for plassering av tiltaket nærmere enn 4 meter fra offentlig VA-ledning?",
+   "theme": "Avløp/overvann",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": []
+  },
+  {
+   "owner": "3212",
+   "id": "12.19",
+   "name": "Nesodden: Har eiendommen tilstrekkelig med minste uteoppholdsareal, i tråd med kommuneplanens § 8?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-12-14",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 8",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "12.20",
+   "name": "Nesodden: Er tiltaket tilpasset eiendommens terreng?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 24 og 26, jf. pbl. § 11-9 nr. 6 og 8",
+     "link": "https://api.arealplaner.no/api/kunder/nesodden3212/dokumenter/11057/download/Bestemmelser%20og%20retningslinjer%20%E2%80%93%20kommuneplanens%20arealdel%202022%E2%80%932046.pdf"
+    },
+    {
+     "as_written": "pbl. § 29-2.",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§29-2"
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "12.21",
+   "name": "Nesodden: Dersom tiltaket ikke er tilpasset eiendommens terreng, har du begrunnet hvorfor?",
+   "theme": "Byggetomt og ubebygd areal",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-09-10",
+   "basis": []
+  },
+  {
+   "owner": "971526920",
+   "id": "3.45",
+   "name": "Omfatter søknaden byggeforbudssoner langs ferskvann?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "pbl. § 1-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§1-8"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "3.46",
+   "name": "Omfatter søknaden byggeforbudssoner langs saltvann?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "pbl. § 1-8",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§1-8"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "3.47",
+   "name": "Omfatter søknaden LNF-/LNFR-områder?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "pbl. § 11-7 nr. 5",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§11-7"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "3.48",
+   "name": "Omfatter søknaden områder med bevaringsstatus i reguleringsplan?",
+   "theme": "Plan",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-6",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-6"
+    },
+    {
+     "as_written": "pbl. § 12-7",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§12-7"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "5.12",
+   "name": "Omfatter søknaden fredet bygning?",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "Kulml § 25.Meldeplikt for offentlige organer.",
+     "link": "https://lovdata.no/lov/1978-06-09-50/§25"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "5.13",
+   "name": "Er bygningen oppført før 1850",
+   "theme": "Andre myndigheter",
+   "categories": [
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-23",
+   "basis": [
+    {
+     "as_written": "Kulml § 25.Meldeplikt for offentlige organer.",
+     "link": "https://lovdata.no/lov/1978-06-09-50/§25"
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "16.16",
+   "name": "Foreligger søknad om dispensasjon fra bestemmelser om universell utforming, jf. pbl §§ 19-1 og 31-2 ?",
+   "theme": "Universell og arkitektonisk utforming",
+   "categories": [
+    "ES",
+    "ET",
+    "RS",
+    "TA"
+   ],
+   "updated": "2026-11-17",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-1 ",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§19-1"
+    },
+    {
+     "as_written": "pbl. § 31-2",
+     "link": "https://lovdata.no/lov/2008-06-27-71/§31-2"
+    }
+   ]
+  }
+ ]
+}

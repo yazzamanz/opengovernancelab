@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Uses Lovlab's calculator the way a reader does (issue #460) and writes what it shows and what the address says.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null, hash = () => frame.contentWindow.location.hash;
+const open = async address => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + address; document.body.append(frame); }); await wait(() => at("#lab-kommune") && at("#lab-kommune").options.length > 1, "the kommuner"); };
+const tell = (field, value, event) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event(event, { bubbles: true })); };
+const now = () => ({ percent: at("#lab-pct").value, kommune: at("#lab-kommune").value, results: [...frame.contentDocument.querySelectorAll(".labresult")].map(words), says: words(at("[aria-labelledby=lab-own] [role=status]")), hash: hash() });
+async function run() {
+  await open("#LAB"); out.fresh = now();
+  tell(at("#lab-pct"), "2.5", "input"); tell(at("#lab-kommune"), at("#lab-kommune").options[1].value, "change"); out.chosen = now();
+  await open(hash()); out.again = now();
+  tell(at("#lab-pct"), "", "input"); out.emptied = now();
+  tell(at("#lab-pct"), "500", "input"); out.wild = now();
+  const linePart = out.chosen.hash.split("/")[2];
+  await open("#LAB/x/4/" + out.chosen.kommune); out.oddLine = now();
+  tell(at("#lab-line"), "0", "change"); await wait(() => now().results.length === 2, "the line chosen"); out.lineChosen = now();
+  await open("#LAB/" + linePart + "/4/9999"); out.oddKommune = now();
+  tell(at("#lab-kommune"), "", "change"); out.countryChosen = now();
+  await open("#LAB/" + linePart + "/abc"); out.oddPercent = now();
+  tell(at("#lab-pct"), "3", "input"); out.percentWritten = now();
+  await open(decodeURIComponent("#LAB")); tell(at("#lab-pct"), "3", "input"); out.plainAddress = now();
+  await open("#LAB"); tell(at("#lab-kommune"), out.chosen.kommune, "change"); out.noPercent = now(); await open(hash()); out.noPercentAgain = now();
+}
+run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>
