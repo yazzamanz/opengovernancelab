@@ -327,12 +327,17 @@ def test_a_second_run_in_the_same_work_folder_does_not_show_what_the_first_ones_
 @pytest.mark.parametrize("sent, code", [(signal.SIGTERM, 143), (signal.SIGHUP, 129)])
 def test_a_build_that_is_ended_from_outside_still_writes_its_last_line(tmp_path, monkeypatch, sent, code):
     def end_it(command, env, timeout, **_):
-        script = subprocess.Popen(command, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+        # Bash cannot trap a signal that was ignored when it started, and under nohup SIGHUP is: the script is started as Netlify would.
+        script = subprocess.Popen(command, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
+                                  preexec_fn=lambda: signal.signal(sent, signal.SIG_DFL))
         calls = Path(env["CALLS"])
         for _ in range(200):
             if calls.exists() and "start build_corpus_graph.py" in calls.read_text("utf-8"):
                 break
             time.sleep(0.05)
+        else:
+            os.killpg(script.pid, signal.SIGKILL)
+            pytest.fail("the script did not come to the law graph in 10 seconds")
         os.killpg(script.pid, sent)
         out, err = script.communicate(timeout=timeout)
         return subprocess.CompletedProcess(command, script.returncode, out, err)
