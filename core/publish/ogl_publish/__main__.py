@@ -25,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -60,6 +60,11 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=inforcedecrees.INPUT, path=str(args.in_force_decrees), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=inforcedecrees.records_sha256(args.in_force_decrees), sha256_covers=inforcedecrees.COVERS))
         steps.append(inforcedecrees.run)
+    if args.repeals:
+        # The same open packs of Norsk Lovtidend: the laws and regulations each act says it repeals whole (issue #554). The step reads the two packs of current law too.
+        inputs.append(Input(name=outdatedreferences.INPUT, path=str(args.repeals), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
+                            licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=outdatedreferences.records_sha256(args.repeals), sha256_covers=outdatedreferences.COVERS))
+        steps.append(outdatedreferences.run)
     if args.ministry_consultations and not args.storting_hearings:
         print("--ministry-consultations needs --storting-hearings: one step reads both", file=sys.stderr)
         return 2
@@ -319,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
+    build.add_argument("--repeals", type=Path, help="repeals.jsonl from python -m lovtidend repeals, run on the same packs; its manifest is read from beside it")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--storting-hearings", type=Path, help="the stortinget_hearing_list_{session}.jsonl files of python -m stortinget hearings --list-only, put together in one file")
     build.add_argument("--ministry-consultations", type=Path, help="consultation_feed.jsonl from python -m regjeringen consultation-feed; needs --storting-hearings. An empty file means the feed was not read")

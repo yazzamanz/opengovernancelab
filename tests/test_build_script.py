@@ -58,6 +58,10 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
     assert 'build stopped in step "install" with exit code 1' in run.stderr
 
 
+# Inputs the build can read and the nightly build does not pass yet, each with what it waits for. A line goes when the script passes it.
+NOT_PASSED_YET = {"--repeals": "issue #554: no count of references to repealed provisions goes on the portal before a second reader has measured how many are right"}
+
+
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
     --retrieved-at is not a file of data. The drafts a model wrote are files of this repository; the next test holds them."""
@@ -80,7 +84,7 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert '${guides[@]+"${guides[@]}"}' in call
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
     missing = sorted(option for option in options if option not in call)
-    assert not missing, f"the build script does not pass {missing}"
+    assert missing == sorted(NOT_PASSED_YET), f"the build script does not pass {missing}; waiting: {sorted(NOT_PASSED_YET)}"
 
 
 def _draft_files() -> list[Path]:
