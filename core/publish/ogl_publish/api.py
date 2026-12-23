@@ -2371,7 +2371,7 @@ NORWEGIAN: dict[str, str] = {
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
 # used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
 NORWEGIAN_SHORT: dict[str, str] = {
-    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene. Opplysninger om privatpersoner vises ikke.",
+    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og opplysninger om privatpersoner vises ikke.",
     DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
