@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urldefrag
 
@@ -15,16 +16,20 @@ from ogl_publish.export import export
 from ogl_publish.portal import page
 from ogl_publish.store import load
 
-from test_publish import make_build
+from test_publish import make_build, small_graph
+from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site" / "portal"
+BARE = "forskrift:2003-03-03-3"  # a regulation with no sections, as 1,299 documents of the pinned packs are
 
 
 @pytest.fixture(scope="module")
 def folder(tmp_path_factory) -> Path:
     tmp = tmp_path_factory.mktemp("plain")
-    export(load(make_build(tmp).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
+    graph = small_graph()
+    graph["nodes"].append({"id": BARE, "type": "forskrift", "title": "Delegering av myndighet", "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
+    export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
 
@@ -95,10 +100,33 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
     assert files
     for file in (folder / "data" / "doc").glob("*.json"):
         outside = json.loads(file.read_text("utf-8")).get("outside_texts") or []
+        if file.stem == BARE.replace(":", "-"):
+            continue
         text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
         assert ("Vedlegg og annen tekst utenfor paragrafene</h2>" in text) == bool(outside)
         assert (f"data/outside_text/{file.stem}.json" in text) == any(o["characters"] for o in outside)
         assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
+
+
+def test_documents_without_sections_stand_on_one_page_a_year(folder):
+    """Their own pages would take a tenth of the files a host lets the folder have."""
+    page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")
+    text = page_of_year.read_text("utf-8")
+    assert f'<h2 id="{anchor}">Delegering av myndighet</h2>' in text and "Vi har bare tittelen, ingen tekst." in text and f"data/doc/{anchor}.json" in text
+    assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
+    assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
+
+
+@needs_node
+def test_the_portals_own_address_for_a_document_is_a_page_that_is_there(folder):
+    share = (SITE / "src" / "share.js").read_text("utf-8")
+    script = """const document = { getElementById: () => ({}) }, location = { origin: "", pathname: "/" };
+const view = { querySelector: s => s.includes("2001-01-01-1") ? {} : null };\n""" + share[share.index("const PLAIN_LISTS"):share.index("// The document a section's page")] + """
+console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3"].map(h => plainAddress(h, null))));"""
+    whole, bare = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert (folder / whole.lstrip("/")).is_file()
+    file, anchor = bare.lstrip("/").split("#")
+    assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
 
 
 def test_every_page_with_data_names_an_openable_source_and_the_day(folder):

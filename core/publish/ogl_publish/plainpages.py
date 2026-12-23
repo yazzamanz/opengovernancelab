@@ -176,6 +176,7 @@ class _Pages:
         self.anchors: dict[str, set[str]] = {}
         self.links: list[tuple[str, str]] = []
         self.section_page: dict[str, str] = {}
+        self.document_page: dict[str, str] = {}
         self.noted = {row["url"]: row for row in self.data("links_noted.json", [])}  # what the link check saw, where the build has it
 
     def data(self, name: str, default: Any = None) -> Any:
@@ -244,6 +245,11 @@ def _document_page(document_id: str) -> str:
     return "dokument/" + document_id.replace(":", "-") + ".html"
 
 
+def _without_sections(year: str) -> str:
+    """One page a year for the documents that have no sections: 1,299 in the pinned packs, whose own pages would take a tenth of the folder's files."""
+    return f"dokument/uten-paragrafer-{year}.html"
+
+
 def _section_name(row: dict[str, Any]) -> str:
     own = section_own_title(row["number"], row["title"])
     return section_head(row["number"]) + (f". {own}" if own else "")
@@ -283,6 +289,9 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
         said = "; ".join(f"«{s['sentence']}»" for s in duty["statements"])
         on_section[duty["section_id"]].append(f"Kandidat til plikt for kommunen, funnet av et program {DRAFT}: {escape(said)}")
     with_duty = {d["section_id"] for d in duties}
+    bare: dict[str, list[str]] = defaultdict(list)  # year -> the documents without sections, as entries on one page
+    for d in documents:
+        pages.document_page[d[0]] = _document_page(d[0]) if d[5] else f"{_without_sections(d[2][:4])}#{d[0].replace(':', '-')}"
     counted: dict[str, dict[str, int]] = {}
     for key, kind, lov_id, title, short, *_ in documents:
         whole = pages.data(f"doc/{key.replace(':', '-')}.json")
@@ -319,6 +328,12 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
         if outside:
             intro.append(p(f"Dokumentet har også {number(len(outside))} vedlegg eller andre tekster utenfor paragrafene. De står ikke på disse sidene. Overskriftene står nederst på siste side"
                            + (", og teksten i datafilen som er lenket der." if outside_file else ".")))
+        if not whole["sections"]:
+            here = _without_sections(lov_id[:4])
+            words = f"Teksten har ingen paragrafer. {number(len(outside))} deler, uten teksten her: {_headings(outside)}." if outside else "Vi har bare tittelen, ingen tekst."
+            bare[lov_id[:4]].append("\n".join([f'<h2 id="{key.replace(":", "-")}">{escape(titles[key])}</h2>', *(h for h in head if h), intro[1] if whole["last_change"] else "",
+                                               p(words), p("Dataene: ", ", ".join(pages.file(here, f) for f in [f"doc/{key.replace(':', '-')}.json", *outside_file]), ".")]))
+            continue
         for n, (name, part) in enumerate(zip(names, parts), 1):
             body, chapter = [*head, *(intro if n == 1 else [p(pages.to(name, first, "Innhold og første side"))])], None
             for s in part:
@@ -335,7 +350,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 refers = len({r[2] or r[1] for r in rows if r[0] == "HENVISER_TIL"})
                 tied = list(on_section.get(s["id"], []))
                 if under:
-                    tied.insert(0, f"Forskrifter gitt med hjemmel her ({number(len(under))}): " + ", ".join(pages.to(name, _document_page(u), titles[u]) for u in under[:NAMED] if u in titles)
+                    tied.insert(0, f"Forskrifter gitt med hjemmel her ({number(len(under))}): " + ", ".join(pages.to(name, pages.document_page[u], titles[u]) for u in under[:NAMED] if u in titles)
                                 + (f" og {number(len(under) - NAMED)} til i datafilen" if len(under) > NAMED else ""))
                 if refers:
                     tied.append(f"Bestemmelser som viser hit: {number(refers)}")
@@ -351,13 +366,20 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body.append(p(pages.to(name, names[n], "Neste side")))
             elif outside:
                 body.append("<h2>Vedlegg og annen tekst utenfor paragrafene</h2>")
-                body.append(ul([escape(" / ".join([*o["headings_above"], o["title"] or "Uten overskrift"]))
-                                + (" (teksten vises ikke, fordi den kan navngi privatpersoner)" if o["withheld"] else "") for o in outside[:NAMED]]
-                               + ([f"og {number(len(outside) - NAMED)} til i datafilen"] if len(outside) > NAMED else [])))
+                body.append(p(_headings(outside), "."))
             pages.write(name, titles[key] + (f", side {n} av {len(parts)}" if len(parts) > 1 else ""), body,
                         ["section"] + (["document_duties" if kind == "law" else "document_duties_in_regulations"] if any(s["id"] in with_duty for s in part) else []),
                         f"document/{quote(key, safe='')}", [f"doc/{key.replace(':', '-')}.json", *(outside_file if n == len(parts) else [])])
+    for year, entries in bare.items():
+        pages.write(_without_sections(year), f"Dokumenter fra {year} uten paragrafer", [p(f"{number(len(entries))} dokumenter fra {year} som ikke er delt i paragrafer."), *entries], ["section"])
     return counted
+
+
+def _headings(outside: list[dict[str, Any]]) -> str:
+    """The headings of what stands outside the sections, as the source gives them; the words are in the data file."""
+    said = [escape(" / ".join([*o["headings_above"], o["title"] or "uten overskrift"])) + (" (teksten vises ikke, fordi den kan navngi privatpersoner)" if o["withheld"] else "")
+            for o in outside[:NAMED]]
+    return "; ".join(said) + (f"; og {number(len(outside) - NAMED)} til i datafilen" if len(outside) > NAMED else "")
 
 
 def _lists_of_documents(pages: _Pages, documents: list[list[Any]]) -> None:
@@ -373,7 +395,7 @@ def _lists_of_documents(pages: _Pages, documents: list[list[Any]]) -> None:
 
     def item(here: str, name: str, d: list[Any]) -> str:
         state = in_force_words(d[9], d[10], d[1], d[11])
-        return pages.to(here, _document_page(d[0]), name) + f" ({escape(d[2])})" + (f" [{escape(state)}]" if state else "")
+        return pages.to(here, pages.document_page[d[0]], name) + f" ({escape(d[2])})" + (f" [{escape(state)}]" if state else "")
 
     for plural, one, groups, words in (("Lover", "lover", letters, "etter første bokstav"), ("Forskrifter", "forskrifter", years, "etter året de er fra")):
         shown = sorted(groups, key=lambda k: (k == "andre", "abcdefghijklmnopqrstuvwxyzæøå".find(k[0]), k))
@@ -381,7 +403,7 @@ def _lists_of_documents(pages: _Pages, documents: list[list[Any]]) -> None:
         for k in shown:
             here = f"{one}-{ascii_name[k]}.html"
             pages.write(here, f"{plural}: {k.upper() if len(k) == 1 else k}", [ul(item(here, name, d) for name, d in sorted(groups[k], key=lambda e: (e[0].lower(), e[1][0])))], ["section"])
-        pages.write(f"{one}.html", f"{plural} {words}", [p(f"{number(sum(map(len, groups.values())))} {one} i Lovdatas åpne filer. Hver har en egen side med teksten."),
+        pages.write(f"{one}.html", f"{plural} {words}", [p(f"{number(sum(map(len, groups.values())))} {one} i Lovdatas åpne filer. Hver har en egen side med teksten; de uten paragrafer står samlet for hvert år."),
                     ul(pages.to(f"{one}.html", f"{one}-{ascii_name[k]}.html", k.upper() if len(k) == 1 else k) + f" ({number(len(groups[k]))})" for k in shown)], ["section"], "lover", ["documents.json"])
 
 
@@ -544,7 +566,7 @@ def _storting(pages: _Pages) -> None:
         body = [p(pages.web(d["law_decision_url"], "Lovvedtaket hos Stortinget"), ".")]
         for act in d["acts"]:
             words = act["short_title"] or act["title"] or act["act_id"]
-            body.append(p("Loven: ", pages.to(here, _document_page(act["act_id"]), words) if _document_page(act["act_id"]) in pages.anchors else escape(words) + " (finnes ikke i dataene våre)",
+            body.append(p("Loven: ", pages.to(here, pages.document_page[act["act_id"]], words) if act["act_id"] in pages.document_page else escape(words) + " (finnes ikke i dataene våre)",
                           *(f". {label}: {escape(act[key])}" for label, key in (("Forslag", "proposal"), ("Fra", "proposed_by"), ("Innstilling", "recommendation")) if act.get(key)), "."))
         for case in d["cases"]:
             body += [f"<h2>{escape(case['title'] or 'Saken')}</h2>", p(escape(case["summary"])) if case["summary"] else "", p(pages.web(case["url"], "Saken hos Stortinget"), "."),
@@ -596,7 +618,7 @@ def _duties_and_reporting(pages: _Pages) -> None:
     body = [p(f"Et program har funnet ord som «kommunen skal» i {number(sum(map(len, by.values())))} paragrafer. Hver er en kandidat til plikt {DRAFT}, og programmet finner ikke alle. Setningene står under paragrafen på lovens side.")]
     for prefix, title in (("law:", "Lover"), ("forskrift:", "Forskrifter")):
         found = sorted((x for x in by.values() if x[0]["document_id"].startswith(prefix)), key=lambda x: doc_name(x[0]["document_title"], x[0]["document_short_title"]).lower())
-        body += [f"<h2>{title}</h2>", ul(pages.to(here, _document_page(x[0]["document_id"]), doc_name(x[0]["document_title"], x[0]["document_short_title"])) + ": "
+        body += [f"<h2>{title}</h2>", ul(pages.to(here, pages.document_page[x[0]["document_id"]], doc_name(x[0]["document_title"], x[0]["document_short_title"])) + ": "
                                          + ", ".join(pages.section(here, d["section_id"], section_head(d["section_number"])) for d in x) for x in found)]
     pages.write(here, "Kandidater til plikter for kommunen", body, ["duties", "duties_in_regulations"], "duties", ["duties.json"])
 
@@ -606,7 +628,7 @@ def _changes(pages: _Pages) -> None:
     pages.write(here, "Sist endrede lover og forskrifter", [
         p(f"De {number(min(CHANGES, len(rows)))} nyeste av {number(len(rows))}. Datoen er dagen endringen gjelder fra, og den kan ligge fram i tid. Hva endringen gikk ut på, står ikke i dataene."),
         table("Nyeste først", ["Gjelder fra", "Lov eller forskrift", "Endret ved"],
-              [[day(r["in_force"]), pages.to(here, _document_page(r["document_id"]), doc_name(r["title"], r["short_title"])), escape(r["act_href"])] for r in rows[:CHANGES]])],
+              [[day(r["in_force"]), pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])), escape(r["act_href"])] for r in rows[:CHANGES]])],
         ["changes"], "changes", ["changes.json"])
 
 

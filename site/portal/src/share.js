@@ -48,11 +48,13 @@ function plainAddress(hash, documentId) {
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
     : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
-  return location.origin + location.pathname.replace(/[^/]*$/, "") + "les/" + (page || "index") + ".html";
+  // A document that shows no section of its own has none, and stands on one page with the others of its year.
+  const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
+  return location.origin + location.pathname.replace(/[^/]*$/, "") + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
 }
 // The document a section's page belongs to: the section's id holds its date and number, and the page links to the document itself.
 function documentHere() {
-  const at = /^#(?:section|lab)\/(?:section|outside_text(?::|%3A)(?:law|forskrift))(?::|%3A)(\d{4}-\d{2}-\d{2}-[^:%]+)/i.exec(location.hash);
+  const at = /^#(?:section|lab)\/section(?::|%3A)(\d{4}-\d{2}-\d{2}-[^:%]+)/i.exec(location.hash);
   const ids = at ? [...view.querySelectorAll("a[href^='#document/']")].map(a => decodeURIComponent(a.getAttribute("href").slice(10))) : [];
   return ids.find(id => id.endsWith(":" + at[1])) || null;
 }
