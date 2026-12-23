@@ -28,6 +28,9 @@ datakatalog: the service types it belongs to, or the reason it has none. It is a
 regulation, or, where the law no more than names the service, from a page of a public body (issue #454), or the id of a text a language model wrote. Those texts
 stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
 its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
+
+Which service types the rules in a chapter, or in a whole regulation, are about is a model's draft and is not read here: it comes
+to the build with ``--model-drafts`` (``core/publish/drafts/section_service_ties.jsonl``, read by ``ogl_publish.steps.services``).
 """
 
 from __future__ import annotations

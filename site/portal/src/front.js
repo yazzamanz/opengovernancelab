@@ -41,7 +41,7 @@ const NOW = [
   { thing: "lover", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
-    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
+    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er bare delvis med, og står på siden til hver paragraf." },
   { thing: "lover", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
     text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
     go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],

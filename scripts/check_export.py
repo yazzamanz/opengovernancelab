@@ -83,6 +83,10 @@ def main(argv: list[str]) -> int:
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
     whole += [("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
+    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works")):
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
+            most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+            whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'in_force_decree'").fetchone():
         for lov_id, number, on in db.execute('SELECT d.lov_id, s.number, s.id FROM "in_force_decree" AS i JOIN "document" AS d ON d.id = i.document_id '
                                                     'JOIN "section" AS s ON s.document_id = d.id ORDER BY i.state IS NULL, s.id LIMIT 1'):
@@ -113,7 +117,10 @@ def main(argv: list[str]) -> int:
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
             whole += [("/service-types", {}), (f"/service-types/{a_type}", {}), (f"/sections/{on}/service-types", {}), (f"/sections/{section}/service-types", {}),
+                      (f"/sections/{on}/services", {}), (f"/sections/{section}/services", {}),
                       ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 200, "after": "1600"}), ("/catalogue-services", {"authority": body, "limit": 200})]
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'section_service_tie'").fetchone():
+                whole += [(f"/sections/{r[0]}/services", {}) for r in db.execute('SELECT MIN(section_id) FROM "section_service_tie" GROUP BY via ORDER BY via')]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_build_basis'").fetchone():
             written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
             without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()

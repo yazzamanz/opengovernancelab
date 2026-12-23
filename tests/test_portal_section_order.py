@@ -1,5 +1,5 @@
-"""A section's page puts what the reader came for first (the owner, 22 Dec 2026): the section's own text, then what it
-means for a kommune, then what hangs on it, then the lists, and the figure of the same links folded and last. A long list
+"""A section's page puts what the reader came for first (the owner, 22 Dec 2026): the section's own text, then what
+hangs on it with the way to each part, then what it means for a kommune, then the lists, and the figure of the same links folded and last. A long list
 shows its first rows and folds the rest; nothing is taken off the page."""
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ SHOWN = SECTION[SECTION.index("  show(trailBar(),"):SECTION.index("  foot(body, 
 
 
 def test_the_parts_of_a_sections_page_stand_in_the_readers_order():
-    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "commentsBlock(commented)", 'id: "liste-plikt"', 'id: "liste-tjenestetype"',
-             'id: "liste-tjeneste"', "kostraIndicators(indicators,", "    impact,", 'list("hjemmel", hjemmel,', 'list("henviser", henviser,', 'id: "liste-endrer"', 'el("summary", {}, "Se sammenhengene som figur")']
+    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "    impact,", "commentsBlock(commented)", "rulingsBlock(rulings)", "remarksBlock(remarks)", 'id: "liste-plikt"', "sectionServicesBlock(services, d)",
+             'id: "liste-tjeneste"', "sectionCostBlock(figures)", "kostraIndicators(indicators,", 'list("hjemmel", hjemmel,', 'list("henviser", henviser,', 'id: "liste-endrer"', 'el("summary", {}, "Se sammenhengene som figur")']
     places = [SHOWN.index(part) for part in order]
     assert places == sorted(places), [order[i] for i in range(1, len(order)) if places[i] < places[i - 1]]
 

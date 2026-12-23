@@ -449,11 +449,13 @@ async function screeningDocument(id, by) {
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
 const fetchedOn = p => p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "";
+// Whether a row has the publisher's own words: a comment, a quote or a court's summary.
+const showsWords = r => r.comment || r.quote || r.summary;
 // The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
 function commentLicence(body, withDay = true) {
-  const grounds = body.data.some(r => r.comment || r.quote) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
+  const grounds = body.data.some(showsWords) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
   const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
-  const sources = [...new Set(body.provenance.map(p => p.attribution + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+  const sources = [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
     : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + (withDay ? fetchedOn(p) : "")))];
   return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
@@ -466,7 +468,7 @@ function fetchedDays(body) {
     : "Hentet fra utgiveren: " + [...new Set(from.map(p => p.attribution.replace(/^Kilde: /, "") + " " + day(p.retrieved_at)))].join(", ") + ".";
 }
 function introOf(body, ...words) {
-  const shown = body.data.some(r => r.comment || r.quote);
+  const shown = body.data.some(showsWords);
   return [el("p", { class: "soft" }, words, shown ? fetchedDays(body) : commentLicence(body)),
     shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body, false))) : null];
 }
@@ -537,6 +539,38 @@ function guidanceBlock(body) {
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
+}
+// Høyesterett's decisions that name the section, newest first, with the court's own title and summary (issue #153).
+const RULINGS_SHOWN = 5;
+function rulingsBlock(body) {
+  const rows = body.data, older = rows.slice(RULINGS_SHOWN);
+  const one = r => el("article", { class: "comment" },
+    el("p", {}, outside(r.url, r.title), " · " + (r.kind || "Avgjørelse") + " " + r.number + " · " + day(r.decided)),
+    el("p", { class: "soft" }, (r.link_basis === "court_lists_it" ? "Høyesterett fører opp " : "Tittelen eller sammendraget nevner ") + "«" + r.cited_as + "»" + (r.key_paragraphs ? ". Nøkkelavsnitt, sier domstolen: " + r.key_paragraphs : "") + ".",
+      r.section_changed_since ? " Paragrafen er endret etter avgjørelsen (" + day(r.section_changed_since) + "), så den kan gjelde den gamle ordlyden." : ""),
+    r.summary ? el("details", { class: "lawtext" }, el("summary", {}, "Høyesteretts sammendrag" + (r.paragraphs_left_out ? " (ikke helt)" : "")), el("div", { class: "text" }, r.summary)) : null,
+    r.paragraphs_left_out ? el("p", { class: "soft" }, (r.paragraphs_left_out === 1 ? "Ett avsnitt er utelatt" : number(r.paragraphs_left_out) + " avsnitt er utelatt") + ", fordi det kan nevne en person eller ikke lot seg lese. ", outside(r.url, "Les hele sammendraget hos Høyesterett")) : null);
+  return el("section", { class: "group", id: "liste-dommer", tabindex: "-1", "aria-label": "Avgjørelser fra Høyesterett som nevner paragrafen" },
+    el("h3", {}, "Avgjørelser fra Høyesterett som nevner paragrafen (" + number(rows.length) + ") ", notReviewed()),
+    introOf(body, "Tittel og sammendrag er Høyesteretts egne ord. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Bare avgjørelser fra 1. november 2021 er med, og ingen fra lavere domstoler. "),
+    rows.slice(0, RULINGS_SHOWN).map(one),
+    older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre avgjørelse" : " eldre avgjørelser")), older.map(one)) : null, caveats(body));
+}
+// What the committees at Stortinget wrote of the section when it was made or changed: by act, the newest first, each paragraph
+// word for word under its own heading (issue #151).
+const REMARKS_OPEN = 3;
+function remarksBlock(body) {
+  const byAct = new Map();
+  for (const r of body.data) { const key = r.act_id + " " + r.recommendation; if (!byAct.has(key)) byAct.set(key, []); byAct.get(key).push(r); }
+  return el("section", { class: "group", id: "liste-forarbeider", tabindex: "-1", "aria-label": "Forarbeider som nevner paragrafen" },
+    el("h3", {}, "Forarbeider: hva komiteen på Stortinget skrev om paragrafen (" + number(body.data.length) + ") ", notReviewed()),
+    el("p", { class: "soft" }, "Avsnittene er tatt ordrett fra innstillingene. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Regjeringens egne merknader i proposisjonen er ikke med, fordi regjeringen.no ikke lar programmer lese dem. ", commentLicence({ ...body, provenance: body.provenance.filter(p => p.input === "storting_recommendations") })),
+    [...byAct.values()].map((rows, i) => { const r = rows[0], n = rows.length; return el("article", { class: "comment" },
+      el("p", {}, el("strong", {}, r.act_title || actWords("lov/" + r.act_id.slice(4))), " · " + (r.made_the_law ? "loven paragrafen står i" : "endret paragrafen") + " · " + day(r.act_date)),
+      el("p", {}, outside(r.url, "Åpne " + r.recommendation), r.proposal ? " · bygger på " + r.proposal : null),
+      el("details", { class: "lawtext", open: i === 0 && n <= REMARKS_OPEN ? "" : null }, el("summary", {}, n === 1 ? "Ett avsnitt nevner paragrafen" : number(n) + " avsnitt nevner paragrafen"),
+        rows.map(p => el("div", {}, p.heading ? el("p", { class: "soft" }, p.heading) : null, el("div", { class: "text" }, p.passage))))); }),
+    caveats(body));
 }
 // The letters of interpretation that name the section, newest first: title, day and citation. A section may have thirty, so the older are folded.
 const STATEMENTS_SHOWN = 5;
