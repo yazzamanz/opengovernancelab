@@ -26,10 +26,12 @@ function linkNote(address) {
   if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
   return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
 }
+// The link alone, or the words where the address was dead. Who calls this says the note in its own place: the workbench's copied text does.
+const linkUnlessDead = (address, words, note = linkNote(address)) => note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
 function outside(address, words) {
   if (!address) return words;
   const note = linkNote(address);
-  const shown = note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+  const shown = linkUnlessDead(address, words, note);
   return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
 }
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };

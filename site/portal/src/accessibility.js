@@ -2,8 +2,8 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 47, widths: [1920, 2560, 375], axe: "4.14.1", build: "bca2adc0c58eeb3fd", faults: 0,
-  open: 2626, openInUtforsk: 1196, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 50, widths: [1920, 2560, 375], axe: "4.14.1", build: "b2c363e9010ce89f5", faults: 0,
+  open: 2813, openInUtforsk: 1196, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
