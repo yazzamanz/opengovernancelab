@@ -4,13 +4,25 @@ const PROVIDER = { kommune: "kommunen", fylkeskommune: "fylkeskommunen", "kommun
 const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : b.ref,
   el("span", { class: "tag", style: "margin-left:8px" }, "handler om " + (ROLE[b.role] || b.role)),
   b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
-// What the service is (issue #450): the law's own sentences, each with a link to its section, or a text AI wrote, with the mark beside it.
+// What the service is (issue #450): the law's own sentences, each with a link to its section; a public body's own words, with its name, the
+// document, the date of the page and the way to it (issue #454); or a text AI wrote, with the mark beside it. AI's text can also stand under a body's words.
 const describedBy = s => link("section/" + enc(s.section_id), docName(s.document_title, s.document_short_title) + " " + sectionName(s.section_number));
+const markOfAI = d => el("p", {}, el("span", { class: "tag warn", style: "white-space:normal" }, d.mark));
+const wordsOfAI = (d, under) => [under ? markOfAI(d) : null, el("p", {}, d.passages.map(p => p.text).join(" ")), under ? null : markOfAI(d),   // under a quote the mark comes first, so AI's words are not read as more of it
+  el("p", { class: "soft" }, "Bygger på ", [...new Map(d.passages.flatMap(p => p.sections).map(s => [s.section_id, s])).values()].flatMap((s, i) => [i ? ", " : "", describedBy(s)]), ".")];
+const wordsOfLaw = p => el("div", { class: "lawquote" }, el("p", { style: "white-space:pre-line;margin:0 0 4px" }, p.text), el("p", { class: "soft", style: "margin:0" }, "Fra ", describedBy(p.sections[0])));
+const wordsOfBody = (p, i, all) => el("blockquote", { class: "quote", cite: p.source.url }, all.length > 1 ? el("p", {}, el("strong", {}, p.source.page_title)) : null, el("p", { style: "white-space:pre-line" }, p.text),
+  el("p", { class: "soft" }, "Utdrag. ", outside(p.source.url, p.source.issuer + ": " + p.source.document_title), ", «" + p.source.page_title + "», " + (p.source.last_changed ? "sist endret " + day(p.source.last_changed) : "uten dato") + ".",
+    p.sections.length ? [" Kommentar til ", describedBy(p.sections[0]), "."] : null));
 const typeDescription = d => !d || !d.passages.length ? null : el("section", { class: "group", "aria-label": "Hva tjenesten er" },
-  d.source_type === "model" ? [el("p", {}, d.passages.map(p => p.text).join(" ")), el("p", {}, el("span", { class: "tag warn", style: "white-space:normal" }, d.mark)),
-      el("p", { class: "soft" }, "Bygger på ", [...new Map(d.passages.flatMap(p => p.sections).map(s => [s.section_id, s])).values()].flatMap((s, i) => [i ? ", " : "", describedBy(s)]), ".")]
-    : [d.passages.map(p => el("div", { class: "lawquote" }, el("p", { style: "white-space:pre-line;margin:0 0 4px" }, p.text), el("p", { class: "soft", style: "margin:0" }, "Fra ", describedBy(p.sections[0])))),
-      el("p", { class: "soft" }, "Teksten er sitert ord for ord. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")]);
+  d.source_type === "model" ? wordsOfAI(d) : [d.passages.map(d.source_type === "public_body" ? wordsOfBody : wordsOfLaw),
+    el("p", { class: "soft" }, "Teksten er sitert ord for ord. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")],
+  d.below && d.below.passages.length ? wordsOfAI(d.below, true) : null);
+// The answer without the public body's pages that no description on this page quotes: a page names the sources it rests on. A list shows no descriptions.
+function quotedOnly(body, shown = [body.data]) {
+  const quotes = shown.flatMap(t => t.description ? t.description.passages : []).filter(p => p.source).map(p => p.source.input);
+  return { ...body, provenance: body.provenance.filter(p => p.source !== "helsedirektoratet" || quotes.includes(p.input)) };
+}
 // A service a kommune has registered in Felles datakatalog, and the project's draft service types it is read as (issue #191).
 const NO_TYPE_BECAUSE = { internal: "den er for kommunens egne ansatte, folkevalgte eller samarbeidspartnere", technical: "den er en test, en mal, en meldingsboks eller et signeringssteg",
   no_section_found: "prosjektet har ikke funnet en paragraf som legger tjenesten til kommunen" };
@@ -47,7 +59,7 @@ async function serviceTypesView() {
     levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
       el("h2", { class: "small" }, "Ytes av " + PROVIDER[l] + " (" + number(body.data.filter(t => t.level === l).length) + ")"),
       el("ul", { class: "list" }, body.data.filter(t => t.level === l).sort((x, y) => x.label.localeCompare(y.label, "nb")).map(t => serviceTypeItem(t))))));
-  foot(body);
+  foot(quotedOnly(body, []));
 }
 // The rest of each chapter the service's sections stand in (issue #157): what the law says around them, often on application,
 // decision, time limits and appeal. The chapters and their sections are Lovdata's own. Only a section the service is read
@@ -143,7 +155,7 @@ async function serviceTypeView(id) {
       t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,
     t.kostra_functions.length ? el("p", { class: "soft", "data-in-full": "" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
     caveats(body));
-  foot(body);
+  foot(quotedOnly(body));
 }
 async function catalogueView() {
   const rows = [];

@@ -119,6 +119,9 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert answer["ok"], (route, answer)
         mine, theirs = answer["body"], from_api(api, route, params)
         assert mine["build"] == theirs["build"] and mine["caveats_nb"], route
+        assert len(mine["caveats_nb_short"]) == len(mine["caveats_nb"]) and all(s and len(s.split()) <= 20 for s in mine["caveats_nb_short"]), route
+        if mine["caveats"] == theirs["caveats"]:
+            assert mine["caveats_nb_short"] == theirs["caveats_nb_short"], route
         if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
@@ -186,6 +189,17 @@ def test_word_search_finds_the_same_sections_as_the_api_with_and_without_a_star(
         assert answer["body"]["total"] == len(theirs), q
     by_query = dict(zip(SEARCHES, answers))
     assert len(by_query["kommun*"]["body"]["data"]) == 5 and len(by_query["finnesikke"]["body"]["data"]) == 0
+
+
+def test_each_caveat_the_reader_makes_for_a_search_has_its_short_form(both):
+    """Issue #415: the sentences the reader writes itself (the sign §, a list that was cut) carry a short form too."""
+    folder, _ = both
+    answers, _ = run_reader(folder, [("/search", {"q": "kommun* §", "limit": 1}), ("/search", {"q": "lov", "in": "document", "limit": 1})])
+    assert any("are shown" in c for c in answers[0]["body"]["caveats"] + answers[1]["body"]["caveats"])
+    for answer in answers:
+        body = answer["body"]
+        assert len(body["caveats_nb_short"]) == len(body["caveats"])
+        assert all(s and s != en and len(s.split()) <= 20 for s, en in zip(body["caveats_nb_short"], body["caveats"])), body["caveats_nb_short"]
 
 
 def test_the_static_search_says_what_the_api_says_of_language_and_names_no_answer(both):
@@ -427,8 +441,8 @@ def test_a_service_types_page_opens_with_what_the_service_is_and_marks_a_text_ai
     services = (ROOT / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     view = services[services.index("function serviceTypeView"):]
     assert view.index('t.label),\n    typeDescription(t.description)') < view.index('"For: " + t.recipients')
-    block = services[services.index("const typeDescription"):services.index("// A service a kommune has registered")]
-    assert 'd.source_type === "model"' in block and "d.mark" in block and "describedBy(p.sections[0])" in block
+    block = services[services.index("const wordsOfAI"):services.index("// A service a kommune has registered")]
+    assert 'd.source_type === "model" ? wordsOfAI(d)' in block and "describedBy(p.sections[0])" in block   # rendered in tests/test_service_guides.py
 
 
 def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
