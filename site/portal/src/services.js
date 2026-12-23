@@ -4,6 +4,13 @@ const PROVIDER = { kommune: "kommunen", fylkeskommune: "fylkeskommunen", "kommun
 const typeBasisItem = b => el("li", {}, b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : b.ref,
   el("span", { class: "tag", style: "margin-left:8px" }, "handler om " + (ROLE[b.role] || b.role)),
   b.in_build ? null : el("div", { class: "soft" }, "Paragrafen er ikke funnet under dette nummeret i dataene. Det betyr ikke at den er opphevet."));
+// What the service is (issue #450): the law's own sentences, each with a link to its section, or a text AI wrote, with the mark beside it.
+const describedBy = s => link("section/" + enc(s.section_id), docName(s.document_title, s.document_short_title) + " " + sectionName(s.section_number));
+const typeDescription = d => !d || !d.passages.length ? null : el("section", { class: "group", "aria-label": "Hva tjenesten er" },
+  d.source_type === "model" ? [el("p", {}, d.passages.map(p => p.text).join(" ")), el("p", {}, el("span", { class: "tag warn", style: "white-space:normal" }, d.mark)),
+      el("p", { class: "soft" }, "Bygger på ", [...new Map(d.passages.flatMap(p => p.sections).map(s => [s.section_id, s])).values()].flatMap((s, i) => [i ? ", " : "", describedBy(s)]), ".")]
+    : [d.passages.map(p => el("div", { class: "lawquote" }, el("p", { style: "white-space:pre-line;margin:0 0 4px" }, p.text), el("p", { class: "soft", style: "margin:0" }, "Fra ", describedBy(p.sections[0])))),
+      el("p", { class: "soft" }, "Teksten er sitert ord for ord. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")]);
 // A service a kommune has registered in Felles datakatalog, and the project's draft service types it is read as (issue #191).
 const NO_TYPE_BECAUSE = { internal: "den er for kommunens egne ansatte, folkevalgte eller samarbeidspartnere", technical: "den er en test, en mal, en meldingsboks eller et signeringssteg",
   no_section_found: "prosjektet har ikke funnet en paragraf som legger tjenesten til kommunen" };
@@ -17,7 +24,7 @@ function registeredBlock(t) {
   if (!rows.length) return null;
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Registrert av kommuner i Felles datakatalog (" + number(rows.length) + ")"),
     el("p", { class: "soft" }, "Tjenester kommuner selv har registrert, og som prosjektet leser som denne tjenestetypen. Kommunene oppgir ingen lovhjemmel; koblingen er skrevet av en KI-økt i prosjektet og er ikke validert. Andre kommuner kan tilby det samme uten å ha registrert det. ", notReviewed()),
-    el("ul", { class: "list" }, rows.map(r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title, el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt")))));
+    el("ul", { class: "list" }, rows.map(r => el("li", {}, outside(r.catalogue_page, r.title), el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt")))));
 }
 function serviceTypeItem(t, section) {  // one service type in a list; on a section's page, the role the project gives that section
   const here = section ? t.legal_basis.filter(b => b.section_id === section) : [];
@@ -33,7 +40,8 @@ async function serviceTypesView() {
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester kommunene yter, og paragrafene de er lest ut av"),
     el("p", { class: "lead" }, number(body.data.length) + " tjenestetyper, hver med paragrafene den er lest ut av og rollen prosjektet har lest hver paragraf som. Listen er skrevet av en KI-økt ut fra teksten i lover og noen sentrale forskrifter. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig."),
-    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog")),
+    el("p", {}, link("catalogue", "Se også tjenestene offentlige organer selv har registrert i Felles datakatalog"),
+      " · ", link("regelide", "Regel-IDEs katalog over tjenester for familier med alvorlig sykt barn (forslag fra KI)")),
     el("p", {}, link("kostra-functions", "Se hva kommunene bruker på hver KOSTRA-funksjon, og hvilke funksjoner ingen tjenestetype nevner ennå")),
     caveats(body),
     levels.filter(l => body.data.some(t => t.level === l)).map(l => el("section", { class: "group" },
@@ -116,6 +124,7 @@ async function serviceTypeView(id) {
   visit(short(t.label, 30));
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
+    typeDescription(t.description),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
     reviewIt(),
     el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null),
@@ -132,7 +141,7 @@ async function serviceTypeView(id) {
     t.rationale ? el("section", { class: "group" }, el("h2", { class: "small" }, "Prosjektets begrunnelse"),
       el("p", { class: "soft" }, "Skrevet på engelsk av KI-økten som laget utkastet" + (t.drafted ? ", " + day(t.drafted) : "") + "."), el("p", { lang: "en" }, t.rationale),
       t.open_point ? [el("h3", {}, "Det prosjektet selv er usikker på"), el("p", { lang: "en" }, t.open_point)] : null) : null,
-    t.kostra_functions.length ? el("p", { class: "soft" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
+    t.kostra_functions.length ? el("p", { class: "soft", "data-in-full": "" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : null,
     caveats(body));
   foot(body);
 }
@@ -153,7 +162,7 @@ async function catalogueView() {
     const text = search.value.trim().toLowerCase(), organ = choose.value;
     const found = rows.filter(r => (!own.checked || r.project_reading) && (!organ || r.authority_name === organ) && (!text || r.title.toLowerCase().includes(text)));
     count.replaceChildren(number(found.length) + " av " + number(rows.length) + " tjenester" + (found.length > 300 ? ". De første 300 vises; søk eller velg et organ for å snevre inn." : "."));
-    list.replaceChildren(...found.slice(0, 300).map(r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title,
+    list.replaceChildren(...found.slice(0, 300).map(r => el("li", {}, outside(r.catalogue_page, r.title),
       el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt",
         r.form_id ? [" · oppgir " + number(r.legal_bases_stated) + (r.legal_bases_stated === 1 ? " lovhjemmel" : " lovhjemler") + ": ", link("form/" + enc(r.form_id), "se skjemaet og hjemlene")] : " · oppgir ingen lovhjemmel"), kommuneReading(r))));
   };
@@ -373,5 +382,34 @@ async function serviceAreaKommuneView(id, code) {
     k.lines.map(l => forecastOfLine(l, k.region_name, area.data.links, told)), serviceDescription(area.data),
     // How the figures are made stands after them (issue #463): a reader comes for the figures.
     el("p", {}, "Regnskapstallene og kostnadselementene er SSBs, og det er også tallene for folk. Kronene i framskrivingen er prosjektets egen utregning: priser, lønn, hvor mange som bruker tjenesten, og kommunens egne valg er holdt uendret. Et lavere tall der betyr færre innbyggere ganget med samme beløp, ikke en innsparing noen har funnet."), caveats(body));
+  foot(body);
+}
+// ---- Regel-IDE's open service catalogue (issue #209): another's machine proposal, checked by an AI and not by a person ----
+function regelideMark(body) {  // who made the text, said next to the text itself (AGENTS.md rule 4)
+  const p = (body.provenance || []).find(x => x.input === "regelide") || {};
+  const first = Array.isArray(body.data) && body.data[0];
+  const home = first && first.uri ? first.uri.replace(/[^/]*$/, "") : null;   // the catalogue's own page: the folder its services are published in
+  return el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), notReviewed(), " ",
+    el("span", { class: "soft" }, "Maskinelt forslag fra Regel-IDE, kontrollert av en KI og ikke av et menneske" + (p.as_of ? ", datert " + day(p.as_of) : "") +
+      ". Katalogen oppgir ikke hvilken modell. Det er ikke et offentlig organs register. " + (p.attribution || ""),
+      home ? [" · ", outside(home, "Katalogens egen side")] : null));
+}
+function regelideItem(t, section) {  // one service; on a section's page the other sections it names are left out
+  return el("li", {}, el("strong", {}, t.title), " ", el("span", { class: "tag draft" }, "Forslag fra KI"),
+    t.authorities.length ? el("div", { class: "soft" }, "Gis av: " + t.authorities.map(a => a.name).join(", ")) : null,
+    t.description ? el("div", { class: "soft" }, t.description) : null,
+    section ? null : el("ul", { class: "list" }, t.legal_basis.map(b => el("li", {},
+      b.in_build ? link("section/" + enc(b.section_id), docName(b.document_title, b.document_short_title) + " " + sectionName(b.section_number)) : (b.ref || b.eli),
+      b.in_build ? null : el("div", { class: "soft" }, "Adressen peker ikke på nøyaktig én paragraf i dataene. Det betyr ikke at paragrafen er opphevet.")))));
+}
+async function regelideView() {
+  const body = await api("/regelide-services");
+  visit("Regel-IDEs tjenestekatalog");
+  show(trailBar(), regelideMark(body),
+    el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester for familier med alvorlig sykt barn, fra Regel-IDE"),
+    el("p", { class: "lead" }, number(body.data.length) + " tjenester fra Regel-IDEs åpne tjenestekatalog, hver med paragrafene katalogen oppgir som hjemmel. Katalogen er Regel-IDEs, ikke dette prosjektets og ikke en offentlig myndighets."),
+    el("p", {}, link("service-types", "Se også prosjektets eget utkast: tjenester kommunene yter, med lovhjemler")),
+    caveats(body),
+    el("ul", { class: "list" }, body.data.map(t => regelideItem(t))));
   foot(body);
 }

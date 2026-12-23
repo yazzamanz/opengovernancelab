@@ -16,8 +16,8 @@ function decisionSheet(sheet, today) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), fact = id => sheet.facts[at[id] - 1];
   const named = f => f.publisher + ", " + f.title;
   // A section opens on its own page here, where the whole text stands; anything else opens at the publisher.
-  const toFact = (f, words, more) => f.sections.length ? el("a", { href: "#section/" + enc(f.sections[0].section_id), ...more }, words) : f.url ? el("a", { href: f.url, rel: "noopener", ...more }, words) : el("span", more, words);
-  const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", toFact(fact(id), "[" + at[id] + "]", { title: fact(id).statement, "aria-label": "Kilde " + at[id] + ": " + named(fact(id)) })]));
+  const here = f => f.sections.length ? "#section/" + enc(f.sections[0].section_id) : null;
+  const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", here(fact(id)) ? el("a", { href: here(fact(id)), title: fact(id).statement, "aria-label": "Kilde " + at[id] + ": " + named(fact(id)) }, "[" + at[id] + "]") : kiSource(fact(id), at[id])]));
   const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts));
   const courses = coursesOf(sheet), blank = () => el("span", { class: "notassessed" }, NOT_ASSESSED);
   // Where every cell of a row is of one kind, the kind stands once, by the row's name; else in each cell.
@@ -45,7 +45,7 @@ function decisionSheet(sheet, today) {
       el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
         el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + (/^\p{Lu}/u.test(s.quote) ? "" : "… ") + s.quote + (/[.!?]$/.test(s.quote) ? "" : " …") + "»") : null))))))] : null,
     el("h2", {}, "Det vi ikke vet"), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
-    el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", toFact(f, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))),
+    el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", here(f) ? el("a", { href: here(f) }, named(f)) : outside(f.url, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "")))),
     el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Dere vurderer og bestemmer."), reviewIt());
 }
 // The note, in the order KS advises for a case paper: background, courses, consequences, what is not known, sources, and the

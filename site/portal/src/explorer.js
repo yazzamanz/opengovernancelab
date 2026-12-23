@@ -42,7 +42,7 @@ function kostraIndicators(body, code) {
       return el("div", { class: "indicator" },
         el("h4", {}, r.contents_label + " · " + r.year),   // SSB's own words for what is counted: source data, so no mark here
         el("p", { class: "soft" }, "SSB, KOSTRA-tabell " + r.table_number + (r.table_title ? ": " + r.table_title : "") + ", tall for " + r.year + ". Overskriften er SSBs egne ord for det som er talt. ",
-          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [el("a", { href: r.table_page, rel: "noopener" }, "Se tabellen hos SSB"), "."] : null),
+          /^https:\/\/www\.ssb\.no\//.test(r.table_page || "") ? [outside(r.table_page, "Se tabellen hos SSB"), "."] : null),
         // The mark is on the tie and not on the figures (the owner, 22 Dec 2026): the figures are SSB's, the tie is the project's draft.
         el("p", { class: "soft tie" }, notReviewed(), " ", r.tie_basis === "label_names_the_section"
           ? "Koblingen mellom dette KOSTRA-tallet og paragrafen: SSBs egen tekst for tallet nevner paragrafen. Ingen person har kontrollert koblingen."
@@ -63,8 +63,8 @@ function atLovdata(d, s) {
   const own = s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
-    own ? [el("a", { href: own, rel: "noopener" }, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
-    whole ? el("a", { href: whole, rel: "noopener" }, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
+    own ? [outside(own, "Les paragrafen hos Lovdata"), whole ? " · " : ""] : null,
+    whole ? outside(whole, "Les hele " + itOf(d)[0] + " hos Lovdata") : null,
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til paragrafen er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
@@ -172,8 +172,10 @@ async function section(id) {
   const types = await api("/sections/" + enc(id) + "/service-types").catch(notThere);   // null when the build has no service types; an empty list for most sections
   const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
+  const kept = await api("/sections/" + enc(id) + "/versions").catch(notThere);   // null when the build keeps no earlier wordings
   const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
+  const regelide = await api("/sections/" + enc(id) + "/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
   const s = body.data, d = s.document;
   const name = sectionNameWithTitle(s.number, s.title), law = docName(d.title, d.short_title);
   const title = sectionLabel(s.number, s.title, "Artikkel ");
@@ -246,6 +248,7 @@ async function section(id) {
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
@@ -255,6 +258,10 @@ async function section(id) {
       el("h3", {}, "Tjenester prosjektet har lest ut av paragrafen (" + number(types.data.length) + ") ", notReviewed()),
       el("p", { class: "soft" }, "Et utkast skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert det. ", link("service-types", "Se hele listen")),
       el("ul", { class: "list" }, types.data.map(t => serviceTypeItem(t, s.id))), caveats(types)) : null,
+    regelide && regelide.data.length ? el("section", { class: "group", id: "liste-regelide", "aria-label": "Tjenester i Regel-IDEs katalog" },
+      el("h3", {}, "Tjenester i Regel-IDEs katalog som oppgir paragrafen som hjemmel (" + number(regelide.data.length) + ")"),
+      regelideMark(regelide), el("ul", { class: "list" }, regelide.data.map(t => regelideItem(t, s.id))),
+      el("p", { class: "soft" }, link("regelide", "Se hele katalogen med hjemlene")), caveats(regelide)) : null,
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
@@ -434,7 +441,7 @@ const checkedAgainstActs = year => year
   : "En lov som selv sier at den endrer paragrafen uten å stå i noten, er lagt til. Ikke alle lover merker endringene sine, så listen er ikke kontrollert fra noe bestemt år.";
 const beforeOrigin = act => /^law:\d{4}-/.test(act || "") && Number(act.slice(4, 8)) < ORIGIN_FROM;
 function originLine(o) {
-  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", n.url ? el("a", { href: n.url, rel: "noopener" }, n.text) : n.text]),
+  return el("div", { class: "soft" }, o.named.flatMap((n, i) => [i ? " · " : "", outside(n.url, n.text)]),
     o.proposed_by ? " · fremmet av " + o.proposed_by : "",
     o.has_case ? [" · ", link("law-decision/" + enc(o.law_decision_id), "Følg saken i Stortinget")] : "");
 }

@@ -57,7 +57,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data."""
+    --retrieved-at is not a file of data. The drafts a model wrote are files of this repository (issues #450 and #160), and they must be there."""
     import argparse
     import re
 
@@ -69,13 +69,15 @@ def test_the_build_script_passes_every_input_the_build_takes():
     script = SCRIPT.read_text("utf-8")
     call = script[script.index("-m ogl_publish build"):]
     call = call[:call.index("--publish")]
+    assert '${links[@]+"${links[@]}"}' in call
     # The publishers' documents are passed by a list the script fills with the files that are in the stored copy.
     assert '"${publishers[@]}"' in call
     call += " ".join(re.findall(r"publishers\+=\((--[a-z-]+) ", script))
+    call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     missing = sorted(option for option in options if option not in call)
     assert not missing, f"the build script does not pass {missing}"
-    drafts = re.search(r"--model-drafts (\S+)", call).group(1)
-    assert (SCRIPT.parents[1] / drafts).is_file()
+    drafts = re.findall(r"--model-drafts (\S+)", call)
+    assert len(drafts) == 2 and all((SCRIPT.parents[1] / path).is_file() for path in drafts)
 
 
 def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build():
@@ -83,6 +85,18 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     connector = script.index("-m helsedirektoratet commentaries")
     assert connector < script.index("-m ogl_publish build")
     assert 'OGL_HELSEDIR_DIR' in script
+
+
+def test_the_build_script_reads_regelide_at_a_pinned_commit_before_the_build():
+    """Issue #209: one file at a full commit id, so a newer catalogue comes in only by a reviewed change; rdflib reads it."""
+    import re
+
+    script = SCRIPT.read_text("utf-8")
+    connector = script.index("-m public_services regelide")
+    assert connector < script.index("-m ogl_publish build")
+    assert re.search(r"^REGELIDE_COMMIT=[0-9a-f]{40}$", script, re.M)
+    assert '--commit "$REGELIDE_COMMIT"' in script and "OGL_REGELIDE_DIR" in script
+    assert '-e ".[conformance]"' in script   # rdflib and pyshacl, which the connector needs for JSON-LD and the SHACL gate
 
 
 def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
@@ -97,7 +111,8 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
 # --- the sources are asked beside the rest (issue #432) -------------------------------------------------------------------
 
 ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
-         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries")
+         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries",
+         "public_services regelide")
 
 # Stands in for Python and curl: writes down when each command starts and ends. A connector takes a fifth of a second. The one
 # named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
@@ -118,6 +133,7 @@ case "$what" in
   "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
   "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
   "public_services fdk") echo "{}" > "$out/fdk_services.jsonl" ;;
+  "public_services regelide") echo "{}" | tee "$out/regelide_services.manifest.json" "$out/regelide_services.jsonl" > "$out/regelide_legal_links.jsonl" ;;
   "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;

@@ -373,9 +373,14 @@
   details.more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 500; }
   details.more > summary::before { content: "▸"; margin-right: 8px; } details.more[open] > summary::before { content: "▾"; }
   details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
+  .earlier-in { padding: 0 18px 14px; } .earlier-in h3 { margin: 18px 0 8px; } details.lawtext .difftext { border: 1px solid var(--line); border-radius: 8px; }
+  .earlier-in .soft, .since .list + .soft { margin-top: 14px; } del + ins { margin-left: 4px; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  del { text-decoration: line-through; text-decoration-thickness: 2px; background: var(--warnbg); color: var(--ink); } ins { text-decoration: underline; text-decoration-thickness: 2px; background: var(--okbg); color: var(--ink); }
   details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
   section.group:focus { outline: none; }
   article.comment { margin: 0 0 18px; }
+  blockquote.quote { margin: 8px 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--line); overflow-wrap: anywhere; } blockquote.quote p { margin: 4px 0; }
   article.comment > p { margin: 0 0 8px; overflow-wrap: anywhere; }
   /* the outlook on a kommune's page: the way ahead, what to be aware of, the sack, the people and the accounts (outlook.js). The plain
      elements are reset at no weight, so that a class always wins. */
@@ -465,6 +470,21 @@
   @media (forced-colors:active){.o-years label:has(:checked),.o-seg label:has(:checked){outline:3px solid Highlight}}
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
+  /* tellingen av hvor godt grafen treffer */
+  .counted { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  .counted caption { text-align: left; font-weight: 500; padding-bottom: 8px; }
+  .counted th, .counted td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .counted thead th { font-size: .9rem; font-weight: 500; color: var(--soft); vertical-align: bottom; }
+  .counted th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
+  @media (max-width: 40rem) {
+    .counted thead { position: absolute; left: -5000px; }
+    .counted tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .counted tbody th { display: block; padding: 0 0 4px; border: 0; }
+    .counted td { display: flex; justify-content: space-between; padding: 2px 0; border: 0; }
+    .counted td::before { content: attr(data-label); color: var(--soft); }
+  }
+  .fold summary { cursor: pointer; padding: 10px 0; }
+
   /* Office screens (issue #281). The page follows the screen's width; running text does not: a line stays under about 100
      characters, and lists, notes and quoted sections stand side by side instead. Below 80rem nothing here applies. */
   @media (min-width: 80rem) {
@@ -479,7 +499,7 @@
     .lawquote > .text { float: left; width: 48%; }
     .lawquote > .text ~ * { margin-left: 50%; }
     .layers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
-    .graphbox, .charts, .figures { max-width: 68rem; }   /* a picture's text grows with it, and a table's figures drift from their names */
+    .graphbox, .charts, .figures, .counted { max-width: 68rem; }   /* a picture's text grows with it, and a table's figures drift from their names */
     .takeaway { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; }
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }

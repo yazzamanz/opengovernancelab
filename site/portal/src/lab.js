@@ -23,17 +23,35 @@ async function labHome() {
       el("p", { class: "soft" }, "Søk, åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben» på siden dens."), form));
   if (areas) foot(areas);
 }
+// The address on the screen is this section's, also when it was typed with a plain ":" where a link writes %3A.
+function isHere(address) {
+  const plainly = text => { try { return decodeURIComponent(text); } catch (error) { return text; } };
+  const now = plainly(location.hash.slice(1)), own = plainly(address);
+  return now === own || now.startsWith(own + "/");
+}
 // The reader's own assumption: a percent on the net expenditure of one line of cost, for all kommuner and for one of them.
-function labAssumption(lines) {
+// Nothing is filled in beforehand (issue #460): a number that already stands there pulls the answer towards it. What the
+// reader chooses stands in the address, so that a link, a reload and a copied note keep it: #lab/<section>/<line>/<percent>/<kommune>, with "-" for no percent yet.
+// What an address says and the data does not have is told, and no figure is shown for another line or kommune in its place.
+function labAssumption(lines, address, asked) {
+  const [askedLine, askedPercent, askedKommune] = asked || [], startLine = askedLine ? lines.findIndex(l => l.id === askedLine) : 0;
+  const readable = askedPercent && askedPercent !== "-" && Number.isFinite(Number(askedPercent));
+  const odd = { line: startLine < 0 ? "Vi fant ikke linjen i regnskapet som står i lenken (" + askedLine + "). Velg en linje." : null,
+    percent: askedPercent && askedPercent !== "-" && !readable ? "Vi kunne ikke lese prosenten i lenken (" + askedPercent + "). Skriv et tall." : null, kommune: null };
+  let wanted = askedKommune || "", chosenHere = false, lost = false;
   const out = el("div", { role: "status", "aria-live": "polite" });
-  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "1", value: "-5", inputmode: "decimal", style: "width:6.5rem" });
-  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, lines.map((l, i) => el("option", { value: String(i) }, l.label)));
+  const percent = el("input", { type: "number", id: "lab-pct", min: "-100", max: "100", step: "any", value: readable ? askedPercent : "", inputmode: "decimal", style: "width:6.5rem" });
+  const line = el("select", { id: "lab-line", "aria-label": "Linje i regnskapet" }, startLine < 0 ? el("option", { value: "", selected: "" }, "Velg en linje") : null, lines.map((l, i) => el("option", { value: String(i), selected: i === startLine ? "" : null }, l.label)));
   const kommune = el("select", { id: "lab-kommune" }, el("option", { value: "" }, "Hele landet"));
   let rows = [];
   const bar = (label, value, top) => el("div", { class: "labbar" }, el("span", {}, label), el("span", { class: "track" }, el("span", { class: "fill", style: "width:" + Math.max(0, Math.min(100, value / top * 100)).toFixed(1) + "%" })), el("span", { class: "amount" }, kroner(value)));
   const small = thousands => Math.abs(thousands) < 1000 ? number(Math.round(thousands * 1000)) + " kr" : kroner(thousands);   // under a million, kroner in full
   const draw = () => {
-    const l = lines[Number(line.value)], p = Number(percent.value);
+    const told = Object.values(odd).filter(Boolean);
+    if (told.length) { out.replaceChildren(...told.map(words => el("p", { class: "error" }, words))); return; }   // the address keeps what it said until the reader has chosen
+    const l = lines[Number(line.value)], p = Number(percent.value), bare = percent.value === "" && !wanted && line.value === "0";
+    if (isHere(address)) history.replaceState(null, "", "#" + address + (bare ? "" : "/" + [l.id, percent.value || "-", wanted].filter(Boolean).map(enc).join("/")));
+    if (percent.value === "" && !percent.validity.badInput) { out.replaceChildren(el("p", { class: "soft" }, "Skriv en prosent eller velg en av dem over, så regner laben den ut.")); return; }
     if (!Number.isFinite(p) || percent.value === "" || p < -100 || p > 100) { out.replaceChildren(el("p", { class: "error" }, "Skriv et tall mellom −100 og 100.")); return; }
     const k = rows.find(r => r.region_code === kommune.value);
     const block = (name, net, users) => { const then = net * (1 + p / 100), top = Math.max(net, then, 1);
@@ -42,12 +60,12 @@ function labAssumption(lines) {
         el("p", {}, el("strong", {}, signed(then - net, small) + " i året"), " med " + signed(p, x => x.toLocaleString("nb-NO") + " %") + " på netto driftsutgifter."),
         bar("Regnskap " + l.year, net, top), bar("Med din forutsetning", then, top),
         users ? el("p", { class: "soft" }, number(users) + " brukere: fra " + number(Math.round(net * 1000 / users)) + " til " + number(Math.round(then * 1000 / users)) + " kr netto per bruker.") : null); };
-    out.replaceChildren(block("Kommunene samlet", l.net, l.users), k ? block(k.region_name, k.net, k.users) : "");
+    out.replaceChildren(wanted && lost ? el("p", { class: "error" }, "Vi fikk ikke hentet kommunene akkurat nå, så tallene for kommunen mangler. Last siden på nytt om litt.") : "",
+      block("Kommunene samlet", l.net, l.users), k ? block(k.region_name, k.net, k.users) : "");
   };
   const load = async () => {
-    const l = lines[Number(line.value)];
-    let lost = false;
-    rows = [];
+    const l = lines[Number(line.value)];   // with an unknown line, the first one gives the names of the kommuner and nothing more
+    lost = false; rows = [];
     kommune.replaceChildren(el("option", { value: "" }, "Henter kommunene …"));
     try {
       for (let after = null, first = true; first || after; first = false) {
@@ -56,19 +74,25 @@ function labAssumption(lines) {
       }
     } catch (error) { rows = []; lost = Boolean(error && error.failed); }   // only a request that did not get through is told as that (QA on PR 451)
     kommune.replaceChildren(el("option", { value: "" }, lost ? "Hele landet (vi fikk ikke hentet kommunene)" : "Hele landet"), ...rows.slice().sort((x, y) => x.region_name.localeCompare(y.region_name, "nb")).map(r => el("option", { value: r.region_code }, r.region_name)));
+    if (rows.some(r => r.region_code === wanted)) { kommune.value = wanted; odd.kommune = null; }   // the kommune stays chosen when the line of cost changes
+    else if (wanted && !lost) {
+      kommune.prepend(el("option", { value: "?" }, "Velg en kommune")); kommune.value = "?";
+      odd.kommune = chosenHere ? "Kommunen du valgte, har ingen tall for denne linjen. Velg en kommune eller hele landet." : "Vi fant ikke kommunen i lenken (" + wanted + "). Velg en kommune eller hele landet.";
+    }
     draw();
   };
-  percent.addEventListener("input", draw); kommune.addEventListener("change", draw); line.addEventListener("change", load);
-  const preset = n => { const b = el("button", { type: "button" }, signed(n, x => x + " %")); b.addEventListener("click", () => { percent.value = String(n); draw(); }); return b; };
+  percent.addEventListener("input", () => { odd.percent = null; draw(); }); line.addEventListener("change", () => { if (line.value !== "") { odd.line = null; load(); } });
+  kommune.addEventListener("change", () => { if (kommune.value === "?") return; wanted = kommune.value; chosenHere = true; odd.kommune = null; draw(); });
+  const preset = n => { const b = el("button", { type: "button" }, signed(n, x => x + " %")); b.addEventListener("click", () => { percent.value = String(n); odd.percent = null; draw(); }); return b; };
   load();
   return el("section", { class: "impact", "aria-labelledby": "lab-own" }, el("p", { class: "overline" }, "Din egen forutsetning"), el("h3", { id: "lab-own" }, "Prøv et tall"),
     el("p", {}, "Sett inn hvor mange prosent du tror netto driftsutgifter i tjenesteområdet endrer seg. Laben ganger prosenten med regnskapet."),
-    lines.length > 1 ? el("p", {}, el("label", { for: "lab-line" }, "Linje: "), line) : null,
+    lines.length > 1 || startLine < 0 ? el("p", {}, el("label", { for: "lab-line" }, "Linje: "), line) : null,
     el("p", {}, el("label", { for: "lab-pct" }, "Endring i prosent: "), percent, " ", [-10, -5, 5, 10].map(preset)),
     el("p", {}, el("label", { for: "lab-kommune" }, "Kommune: "), kommune), out,
     el("p", { class: "limits" }, "Prosenten er din egen. Dataene sier ikke om en endring i paragrafen endrer kostnaden, eller med hvor mye. Tallene gjelder hele tjenesteområdet i kommunenes regnskap (SSB KOSTRA), ikke paragrafen, og et lavere tall er ikke en innsparing noen har funnet."));
 }
-async function labView(id) {
+async function labView(id, asked) {
   const path = "/sections/" + enc(id);
   const [body, incoming, acts, history, forms, duty, types, areas] = await Promise.all([api(path), all(path + "/referred-by"), api(path + "/eu-acts"), api(path + "/changes"),
     formsOn(path + "/forms"), formsOn(path + "/duties"), api(path + "/service-types").catch(notThere), api(path + "/service-areas").catch(notThere)]);
@@ -113,7 +137,7 @@ async function labView(id) {
     el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
-    lines.length ? labAssumption(lines) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
+    lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
   foot(body, forms, areas && areas.data.length ? areas : null);
@@ -299,7 +323,7 @@ async function kommuneView(asked) {
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name) : null;
-    const jumps = el("p", { class: "tabs row" }, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier som notat"));
+    const jumps = el("p", { class: "tabs row" }, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
@@ -317,7 +341,7 @@ async function kommuneView(asked) {
       el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), title, what)) : [title, what],
     kommuner.length ? picker : null,
     el("ul", { class: "stats", "aria-label": "Nøkkeltall" },
-      tile("Tjenester lest ut av lovene", number(mine.length), "utkast, ikke validert"),
+      tile("Tjenester knyttet til lovene", number(mine.length), "utkast, ikke validert"),
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), "alle kommuner, regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),

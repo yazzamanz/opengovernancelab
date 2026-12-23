@@ -59,6 +59,15 @@ def test_the_choice_of_kommune_stands_first_and_the_groups_are_folded(used: dict
 
 
 @needs_chrome
+def test_the_tile_for_the_services_is_in_plain_words_and_still_says_it_is_a_draft(used: dict):
+    """The owner's rule: no project jargon. "Lest ut av" says how the list was made, and "pålegger" claims more than an
+    unvalidated list can carry (AGENTS.md rule 5)."""
+    (tile,) = [t for t in used["start"]["tiles"] if t.startswith("Tjenester")]
+    assert tile.startswith("Tjenester knyttet til lovene") and "utkast, ikke validert" in tile
+    assert "lest ut av" not in tile.lower() and "pålegger" not in tile.lower()
+
+
+@needs_chrome
 def test_a_kommune_is_found_by_the_start_of_its_name_and_an_unknown_name_is_said(used: dict):
     assert used["unknown"] == "Fant ikke én kommune med det navnet. Velg et navn fra listen."
     assert used["oslo"]["hash"] == "#kommune/0301"
@@ -228,6 +237,22 @@ def test_a_lower_figure_is_never_called_a_saving_and_nothing_is_ranked():
     view = view[view.index("async function kommuneView"):].lower() + (LAB.parent / "kommune.js").read_text("utf-8").lower().replace("ikke en innsparing noen har funnet", "")
     for word in ("innspar", "besparelse", "billigst", "dyrest", "rangert"):
         assert word not in view
+
+
+@needs_chrome
+def test_a_dead_source_is_no_link_and_is_said_to_be_dead(used: dict):
+    dead = used["deadSource"]
+    assert dead["links"] == 0 and "Lenken svarte 404 da vi sjekket den 22.12.2026." in dead["said"]
+    assert dead["marks"] and all("Lenken svarte 404" in title for title in dead["marks"])
+
+
+@needs_chrome
+def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: dict):
+    lines = [line for line in used["shortNote"].split("\n") if line.startswith("- ")]
+    assert lines[0].startswith("- Oppsummert av KI, Prøvemodell 1, 22.12.2026. [Ikke validert]")
+    said, decisions = [line for line in lines if "(Kilde: " in line], [line for line in lines if "Dette må dere ta stilling til" in line]
+    assert len(said) == 3 and all(re.match(r"- \[(Fakta|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
+    assert decisions == ["- [Forslag fra KI] Dette må dere ta stilling til: Skal bygget bygges nå? (2027)"] and not re.search(r"\[\d+\]", used["shortNote"])
 
 
 @needs_chrome
