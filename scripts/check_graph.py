@@ -16,6 +16,8 @@ the packs of that night, which no suite has run on. This runs the checks that mu
   forvaltningsloven has a § 28 with text (named by QA; a law that is repealed must be taken off the list by hand,
   and until then the build stops, which is the point: someone should look);
 - no paragraph holds the text of the list points that follow it, run together (issue #471: the law's words shown twice);
+- every word that stands under a section in the file is in the section's text, in the same order (issue #488). The parser
+  compares each section with the file as it reads it, and names in the graph those where a word is left out;
 - at least nine in ten sections have text, and at least six in ten references land on a node.
 
 Exits 1 with what failed. It prints, and does not judge, what may change from night to night (how many documents,
@@ -133,12 +135,18 @@ def check(graph: dict) -> tuple[list[str], dict]:
     repeated = sections_with_repeated_text(nodes)
     if repeated:
         failed.append(f"{len(repeated)} sections have a paragraph that repeats the list points after it; first: {repeated[:3]}")
+    words_left_out = meta.get("sections_with_words_left_out")
+    if words_left_out is None:
+        failed.append("the graph does not say whether a section's text was compared with the file")
+    elif words_left_out:
+        failed.append(f"{len(words_left_out)} sections have words in the file that are not in their text, or not in their order; first: {words_left_out[:3]}")
     references = [e for e in edges if e["type"] != "CONTAINS"]
     share_landing = (sum(1 for e in references if kinds.get(str(e["to"])) not in (None, "reference")) / len(references)) if references else 0.0
     if share_landing < LEAST_SHARE_LANDING:
         failed.append(f"{share_landing:.1%} of references land on a node; fewer than {LEAST_SHARE_LANDING:.0%}")
     seen = {"share_of_sections_with_text": round(share_text, 4), "share_of_references_landing": round(share_landing, 4),
-            "sections_with_repeated_text": len(repeated), "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
+            "sections_with_repeated_text": len(repeated),
+            "sections_with_words_left_out": None if words_left_out is None else len(words_left_out), "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
             "pack_dates": meta.get("pack_dates"), "files": meta.get("files"), "same_document_id": len(meta.get("same_document_id") or []),
             "sections_sharing_a_number_within_a_document": meta.get("sections_sharing_a_number_within_a_document"),
             "reference_edges_to_a_shared_section_number": meta.get("reference_edges_to_a_shared_section_number")}
