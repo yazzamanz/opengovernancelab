@@ -25,7 +25,8 @@ HERE = Path(__file__).with_name("model_reading_test")
 WORD_RULES = "word rules, version 2"
 LAB = Path(__file__).parent
 # Sections labelled in these earlier tests were left out of the draw.
-LABELLED_BEFORE = (*(LAB / d for d in ("duty_pattern_test", "duty_regulation_test", "duty_kind_test", "passive_duty_test")), HERE)
+LABELLED_BEFORE = (*(LAB / d for d in ("duty_pattern_test", "duty_regulation_test", "duty_kind_test", "passive_duty_test")),
+                   LAB.parents[1] / "agents/legal_check_agent/runs/2026-12-21")
 SALT, SALT_UNNAMED = "duty-shared-3|", "duty-context-1|"
 SIZES = {"marked": 50, "unmarked": 150, "unnamed": 50}
 _KOMMUNIKASJON = re.compile(r"kommuni[ks]", re.IGNORECASE)
@@ -78,7 +79,7 @@ def load() -> tuple[dict, dict]:
 
 
 def labelled_before() -> set[str]:
-    files = [f for folder in LABELLED_BEFORE for pattern in ("labels*.json", "left_out_of_draw.json") for f in folder.glob(pattern)]
+    files = [f for folder in LABELLED_BEFORE for pattern in ("labels*.json", "key.json") for f in folder.glob(pattern)]
     return {s for f in files for s in re.findall(r'section:[^"#]+', f.read_text("utf-8"))}
 
 

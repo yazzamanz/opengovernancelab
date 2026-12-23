@@ -6,7 +6,7 @@ status: proposed
 source: "Lovdata's open packs gjeldende-lover and gjeldende-sentrale-forskrifter, fetched 22 December 2026; DiBK's national checklists for building permits, read 21 December 2026"
 related:
   issues: [122, 215, 327, 331]
-  prs: [330, 353]
+  prs: [330, 353, 476]
 ---
 
 # How well four AI models read law
