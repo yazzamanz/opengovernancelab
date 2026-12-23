@@ -521,7 +521,7 @@ function requirementItem(r) {
     r.raised_by_ks ? el("p", {}, el("span", { class: "tag strong" }, "KS-rapport foreslår endring"), " ", outside(r.raised_by_ks.url, KS_ASKS[r.raised_by_ks.proposes] + " (punkt " + r.raised_by_ks.code + ")")) : null);
 }
 // One line for each document that was read: which edition, and that a newer one may be in force.
-const EDITION = { older: "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret.", publishers_own: "Lest hos utgiveren.", only_one_known: "Vi fant ingen senere utgave.", saved_by_a_person: "Et menneske lagret siden 23.12.2026, og KI leste den lagrede filen." };
+const EDITION = { older: "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret.", publishers_own: "Lest hos utgiveren.", only_one_known: "Vi fant ingen senere utgave.", saved_by_a_person: "Et menneske lagret nettsiden 23.12.2026, og KI leste den lagrede filen." };
 const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r => [r.circular_id, r])).values()].map(r => el("li", {}, outside(r.publisher_url, r.circular_number + " " + r.circular_title), " · " + r.issuer + " · utgaven fra " + day(r.edition) + ". " + EDITION[r.edition_is],
   r.edition_is === "publishers_own" || r.edition_is === "saved_by_a_person" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + r.read_from.split("/")[2].replace(/^www\./, "")), "."],
   el("div", { class: "soft" }, "Sammenlignet med " + r.held_against + "."))));

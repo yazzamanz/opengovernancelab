@@ -241,7 +241,7 @@ def test_a_page_a_person_saved_is_said_to_be_that_and_each_quote_opens_its_place
     place = step.DOCUMENTS["r35-2026"]["read_from"] + "#KAPITTEL_5-1-2-4"
     build = built_with(tmp_path, monkeypatch, [reading(1, "circular", document="r35-2026", pdf_page=None, page_url=place)])
     said = render("requirementsBlock", get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements"))
-    assert "R35-00 sier: " in text(said) and "utgaven fra 8.12.2026. Et menneske lagret siden 23.12.2026, og KI leste den lagrede filen." in text(said) and "en kopi på" not in text(said)
+    assert "R35-00 sier: " in text(said) and "utgaven fra 8.12.2026. Et menneske lagret nettsiden 23.12.2026, og KI leste den lagrede filen." in text(said) and "en kopi på" not in text(said)
     assert place in [a["attrs"]["href"] for a in find(said, "a")] and failed(build) == []
 
 
