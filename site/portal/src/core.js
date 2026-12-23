@@ -270,6 +270,7 @@ function dataTable(caption, columns, rows, options) {
     const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
     count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),

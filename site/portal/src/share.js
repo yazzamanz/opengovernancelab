@@ -47,7 +47,7 @@ function noteHtml() {
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
   for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", location.origin + location.pathname + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
-  for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end"]) n.removeAttribute(name);
+  for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end", "data-in-full", "data-rows"]) n.removeAttribute(name);
   const source = document.createElement("p");
   source.textContent = sourceLine();
   copy.append(source);
