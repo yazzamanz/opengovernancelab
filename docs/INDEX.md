@@ -9,7 +9,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
-| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131; PR #130 |
+| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536; PR #130 |
 | [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
@@ -40,6 +40,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md](lab/2026-12-22-more-kommune-duties-rules-and-ai.md) | lab | proposed | 2026-12-22 | issues #122, #327, #375; PRs #353, #476 |
 | [docs/lab/2026-12-22-kommune-duties-in-regulations.md](lab/2026-12-22-kommune-duties-in-regulations.md) | lab | proposed | 2026-12-22 | issues #122, #214, #254, #255, #114, #267; PRs #140, #288, #353 |
 | [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
+| [docs/lab/2026-12-22-circular-requirements.md](lab/2026-12-22-circular-requirements.md) | lab | proposed | 2026-12-22 | issues #152, #232 |
 | [docs/lab/2026-12-22-legal-sources.md](lab/2026-12-22-legal-sources.md) | lab | proposed | 2026-12-22 | issues #151, #152, #153 |
 | [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |

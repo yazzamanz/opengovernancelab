@@ -166,7 +166,7 @@ def _build(args: argparse.Namespace) -> int:
             return 2
         # The court's own summaries (issue #153): no licence is stated; official texts of a court, åndsverkloven § 14. Stortinget states NLOD (issue #151).
         for name, path, source, licence, verified, credit in (
-                (legalsources.RULINGS, args.court_decisions, "domstol", None, False, "Kilde: Høyesterett, domstol.no"),
+                (legalsources.RULINGS, args.court_decisions, "domstol", None, False, "Kilde: Høyesterett, domstol.no."),
                 (legalsources.RECOMMENDATIONS, args.recommendations, "stortinget", "NLOD", True, STORTINGET)):
             if path:
                 inputs.append(Input(name=name, path=str(path), source=source, licence=licence, licence_verified=verified, reuse_basis=legalsources.REUSE_BASIS[name], attribution=credit,
@@ -198,6 +198,15 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
+        from .steps import circularrequirements
+
+        if read := [path for path in args.model_drafts if circularrequirements.holds(path)]:
+            if len(read) > 1:
+                raise SystemExit(f"--model-drafts: what was read out of circulars has to stand in one file, not in {len(read)}")
+            # What a few circulars ask of a kommune, as two models read them (issue #152): a file of drafts, but the words quoted are the publishers'.
+            inputs.append(Input(name=circularrequirements.INPUT, path=str(read[0]), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
+                                attribution=circularrequirements.ATTRIBUTION, retrieved_at=circularrequirements.READ_ON, sha256_covers=circularrequirements.COVERS))
+            steps.append(circularrequirements.run)
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
     if args.service_types:
@@ -339,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
-                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
+                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

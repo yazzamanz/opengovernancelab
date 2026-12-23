@@ -198,8 +198,11 @@ const SOURCE_PAGES = [
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
+  // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
+  ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
+const pageOf = p => p.page || sourcePage(p.source);   // a view can name the page of a source itself, when one source has several
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
 // The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
@@ -209,7 +212,7 @@ const figuresRead = provenance => {
 };
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
-  const pages = [...new Set(provenance.map(p => sourcePage(p.source)).filter(Boolean))];
+  const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];
   return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)]), figuresRead(provenance) ? ". " + figuresRead(provenance) : null) : null;
 }
 // The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
@@ -244,7 +247,7 @@ function foot(body, ...others) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")." + (REUSE_GROUNDS[p.reuse_basis] ? " Vi kan bruke innholdet fordi " + REUSE_GROUNDS[p.reuse_basis] + ". " + OUR_READING : "")])))]
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, pageOf(p), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")." + (REUSE_GROUNDS[p.reuse_basis] ? " Vi kan bruke innholdet fordi " + REUSE_GROUNDS[p.reuse_basis] + ". " + OUR_READING : "")])))]
       .map(line => JSON.parse(line)).map(([attribution, page, licence]) => el("p", {}, withTables(attribution), " Lisens: ", licence, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {

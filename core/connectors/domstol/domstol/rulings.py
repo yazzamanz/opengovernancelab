@@ -23,7 +23,7 @@ SITE = "https://www.domstol.no"
 SITEMAP = f"{SITE}/sitemap.xml"
 FIRST_DAY = "2021-11-01"
 ISSUER = "Høyesterett"
-ATTRIBUTION = "Kilde: Høyesterett, domstol.no"
+ATTRIBUTION = "Kilde: Høyesterett, domstol.no."
 
 _PAGE = re.compile(rf"^{re.escape(SITE)}/no/hoyesterett/avgjorelser/(?:avgjorelser-)?(20\d\d)/([^/?#]+)/[^/?#]+/$")
 _ENTRY = re.compile(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?")

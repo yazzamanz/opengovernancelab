@@ -31,6 +31,7 @@ def block(anchor: str, url: str | None, heading: str, comment: str | None, chang
     </div>"""
 
 
+COVER = commentaries.NOT_IN_THE_SITEMAP[0]
 SITE_PATH = "https://www.helsedirektoratet.no/rundskriv"
 # The breadcrumb as helsedirektoratet.no wrote it on 21 Dec 2026: a list for the desktop, and a link back for a phone.
 BREADCRUMB = f"""<nav aria-label="Brødsmulesti" class="breadcrumbs"><nav aria-label="brødsmuler"><ol>
@@ -77,19 +78,32 @@ def test_the_sitemap_gives_the_commentary_pages_once_each():
 def test_a_run_writes_records_and_a_manifest_and_counts_a_page_that_is_gone(tmp_path, monkeypatch):
     monkeypatch.setattr("helsedirektoratet.__main__.FEWEST_PAGES", 1)
     gone = PAGE.replace("rett-til-proving", "borte")
-    site = {commentaries.SITEMAP: (200, f"<loc>{PAGE}</loc><loc>{gone}</loc>"), PAGE: (200, MARKUP), gone: (404, "")}
+    site = {commentaries.SITEMAP: (200, f"<loc>{PAGE}</loc><loc>{gone}</loc>"), PAGE: (200, MARKUP), gone: (404, ""), COVER: (404, "")}
     waits = []
     fetcher = Fetcher(tmp_path / "cache", http=lambda a: site[a], sleep=waits.append)
     manifest = run_commentaries(tmp_path / "out", tmp_path / "cache", fetcher=fetcher, retrieved_at="2026-12-21T12:00:00Z")
     assert manifest["ok"] and manifest["records"] == 3 and manifest["with_a_comment"] == 2 and manifest["pages_gone"] == [gone]
-    assert waits == [3.0, 3.0]                                     # a pause before every request but the first
+    assert waits == [3.0, 3.0, 3.0]                                     # a pause before every request but the first
     assert manifest["licence"].startswith("NLOD") and manifest["attribution"] == "Kilde: Helsedirektoratet"
     lines = [json.loads(line) for line in (tmp_path / "out" / RECORDS_FILE).read_text("utf-8").splitlines()]
     assert lines[0]["provenance"]["page_url"] == PAGE and json.loads((tmp_path / "out" / MANIFEST_FILE).read_text("utf-8"))["records"] == 3
     # a second run takes the pages from the cache and asks only for the sitemap again
     again = Fetcher(tmp_path / "cache", http=lambda a: site[a], sleep=waits.append)
     run_commentaries(tmp_path / "out", tmp_path / "cache", fetcher=again, retrieved_at="2026-12-21T12:00:00Z")
-    assert again.requested == [commentaries.SITEMAP, gone]
+    assert again.requested == [commentaries.SITEMAP, COVER, gone] and manifest["first_pages_without_chapters"] == [COVER]
+
+
+def test_the_rundskriv_the_sitemap_leaves_out_is_read_from_its_own_first_page(tmp_path, monkeypatch):
+    monkeypatch.setattr("helsedirektoratet.__main__.FEWEST_PAGES", 1)
+    chapter = COVER + "/kommunenes-ansvar"
+    first = f'<a href="{chapter}">3.</a><a href="{chapter}#paragraf-1">§</a><a href="/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer/formal">1.</a><a href="{PAGE}">En annen</a><a href="{COVER}">Her</a>'
+    assert commentaries.chapters_of(COVER, first) == [chapter, COVER + "/formal"]
+    markup = MARKUP.replace("2001-01-01-1", "2011-06-24-30")
+    site = {commentaries.SITEMAP: (200, f"<loc>{PAGE}</loc>"), COVER: (200, first), PAGE: (200, MARKUP), chapter: (200, markup), COVER + "/formal": (404, "")}
+    fetcher = Fetcher(tmp_path / "cache", http=lambda a: site[a], sleep=lambda s: None)
+    manifest = run_commentaries(tmp_path / "out", tmp_path / "cache", fetcher=fetcher, retrieved_at="2026-12-22T12:00:00Z")
+    assert manifest["ok"] and manifest["by_rundskriv"] == {"proveloven-med-kommentarer": 3, "helse-og-omsorgstjenesteloven-med-kommentarer": 3}
+    assert (manifest["pages_listed"], manifest["pages_in_the_sitemap"], manifest["first_pages_without_chapters"]) == (3, 1, [])
 
 
 def test_a_refusal_from_the_site_stops_the_run(tmp_path):

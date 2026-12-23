@@ -177,7 +177,7 @@ def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_con
                 for n in range(120)]
         out.mkdir(parents=True, exist_ok=True)
         (out / "court_decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
-        return {"ok": True, "failures": [], "retrieved_at": "2026-12-22T00:00:00Z", "connector": "domstol", "connector_version": "0", "attribution": "Kilde: Høyesterett, domstol.no"}
+        return {"ok": True, "failures": [], "retrieved_at": "2026-12-22T00:00:00Z", "connector": "domstol", "connector_version": "0", "attribution": "Kilde: Høyesterett, domstol.no."}
 
     whole = pd.Source("court_decisions", "https://www.domstol.no", read, whole=True)
     first = run(tmp_path / "a", None, whole)[0]

@@ -157,13 +157,14 @@ learnings:
   status: prose
   measure: Invented rows found in a build or on the portal (0).
 
-- id: no-new-source-without-the-owner
-  rule: A source not used before is read only after the owner's yes.
+- id: every-open-source-read-and-named
+  rule: Every open source may be read, the page names where the text comes from, and a site that blocks programs is respected.
   origin: AGENTS.md
-  quote: "**No new source without the owner's yes.**"
+  quote: "**Read every open source, and always name where the text comes from.**"
   mechanism: prose
   status: prose
-  measure: Sources added with no recorded yes (0).
+  measure: Texts on the portal with no named source (0), and requests to a site that refuses programs (0).
+  note: Until 23 December 2026 the rule asked for the owner's yes to each new source. The owner corrected it.
 
 - id: no-field-about-a-person
   rule: No table has a field about a person, but those the contract names.
