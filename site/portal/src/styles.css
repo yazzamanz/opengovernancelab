@@ -229,7 +229,7 @@
   .about li { margin: 4px 0; }
 
   ul.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ul.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
   mark { background: var(--mark); color: var(--ink); padding: 0 2px; }   /* the ink also inside soft text: soft on the mark is too weak by night */
   .text { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-wrap: anywhere; }
   .note { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warnline); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: .95rem; }
@@ -419,26 +419,6 @@
   .o-seg label:first-child{border-radius:22px 0 0 22px}.o-seg label:last-child{border-radius:0 22px 22px 0}
   .o-seg label:has(:checked){background:var(--accent);color:var(--on-accent)}
   .o-honest{flex:1 1 26em;font-size:.92rem;color:var(--soft);line-height:1.5}
-  /* What AI has written (AGENTS.md, rule 4): the one box with a dashed border and a tinted head row, so that it is known by its shape and
-     its words, not by colour alone. Nothing else may look like it. */
-  .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
-  .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
-  .ki-body{padding:18px 20px 14px} .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
-  .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
-  .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
-  .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
-  .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
-  .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
-  .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
-  .ki-options{list-style:none;padding:0;margin:0} .ki-options li{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px} .ki-facts li{margin-bottom:8px;overflow-wrap:anywhere} .ki-foot{margin:18px 0 0}
-  @media (min-width:60rem){.ki-head{padding:10px 28px}.ki-body{padding:24px 28px 16px}.ki-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.ki-top h3{margin-top:10px}.ki-parts{grid-template-columns:repeat(3,1fr);gap:8px 36px;align-items:start}}
-  .ki-lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 6px;color:var(--ink)} #beslutning h2{font-size:1.35rem;margin:26px 0 8px;letter-spacing:0} .ki-body>h2:first-child{margin-top:0}
-  .decide-who{display:grid;gap:8px 48px;margin:12px 0 0} .decide-who dt{font-weight:600} .decide-who dd{margin:2px 0 8px} .decide-missing{border-left:4px solid var(--ink);padding:4px 0 4px 14px}
-  .notassessed{display:inline-block;border:1px dashed var(--soft);border-radius:4px;padding:2px 8px;font-weight:600} .decide-wrap{overflow-x:auto} .decide{border-collapse:collapse;width:100%} .decide th,.decide td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
-  .decide thead th{border-top:0;font-size:1.05rem;font-weight:600} .decide tbody th{font-weight:600;width:11rem} .decide tbody th .tag{margin-top:6px} .decide .course{display:none} .legalroom{display:grid;gap:8px 36px} .legalroom .list{columns:auto;display:block} .legalroom blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--line)}
-  @media (min-width:60rem){.decide-who{grid-template-columns:1fr 1fr}.legalroom{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
-  @media (max-width:47.99rem){.decide,.decide tbody,.decide tr,.decide th,.decide td{display:block;width:auto} .decide thead{display:none} .decide tbody th{padding:18px 0 4px;font-size:1.1rem;width:auto;border-top:2px solid var(--ink)} .decide td{padding:8px 0;border-top:1px solid var(--line)} .decide .course{display:block;font-weight:600}}
-  @media (min-width:100rem){.ki-points li,.ki-top summary strong{font-size:1.2rem;line-height:1.5}}
   .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 
@@ -511,3 +491,25 @@
     .takeaway details { flex: 0 1 auto; }
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
+  /* the KI block (issue #307): the one box for text a language model wrote */
+  .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
+  .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
+  .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
+  .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
+  .ki-body{padding:18px 20px 14px} .ki-foot{margin:18px 0 0} .ki .ki-body>h2{margin-top:0}
+  /* what the brief of a kommune adds to it (issue #160) */
+  .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
+  .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
+  .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
+  .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
+  .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
+  .ki-options{list-style:none;padding:0;margin:0} .ki-options li{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px} .ki-facts li{margin-bottom:8px;overflow-wrap:anywhere}
+  @media (min-width:60rem){.ki-head{padding:10px 28px}.ki-body{padding:24px 28px 16px}.ki-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.ki-top h3{margin-top:10px}.ki-parts{grid-template-columns:repeat(3,1fr);gap:8px 36px;align-items:start}}
+  @media (min-width:100rem){.ki-points li,.ki-top summary strong{font-size:1.2rem;line-height:1.5}}
+  /* the decision sheet (issue #464): the courses side by side, and stacked on a phone */
+  .ki-lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 6px;color:var(--ink)} #beslutning h2{font-size:1.35rem;margin:26px 0 8px;letter-spacing:0} .ki-body>h2:first-child{margin-top:0}
+  .decide-who{display:grid;gap:8px 48px;margin:12px 0 0} .decide-who dt{font-weight:600} .decide-who dd{margin:2px 0 8px} .decide-missing{border-left:4px solid var(--ink);padding:4px 0 4px 14px}
+  .notassessed{display:inline-block;border:1px dashed var(--soft);border-radius:4px;padding:2px 8px;font-weight:600} .decide-wrap{overflow-x:auto} .decide{border-collapse:collapse;width:100%} .decide th,.decide td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+  .decide thead th{border-top:0;font-size:1.05rem;font-weight:600} .decide tbody th{font-weight:600;width:11rem} .decide tbody th .tag{margin-top:6px} .decide .course{display:none} .legalroom{display:grid;gap:8px 36px} .legalroom .list{columns:auto;display:block} .legalroom blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--line)}
+  @media (min-width:60rem){.decide-who{grid-template-columns:1fr 1fr}.legalroom{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
+  @media (max-width:47.99rem){.decide,.decide tbody,.decide tr,.decide th,.decide td{display:block;width:auto} .decide thead{display:none} .decide tbody th{padding:18px 0 4px;font-size:1.1rem;width:auto;border-top:2px solid var(--ink)} .decide td{padding:8px 0;border-top:1px solid var(--line)} .decide .course{display:block;font-weight:600}}

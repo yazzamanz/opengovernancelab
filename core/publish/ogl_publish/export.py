@@ -8,6 +8,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
+    data/outside_text/<id>.json  the words that stand outside the sections of one document, such as its annexes; only for documents that have some (issue #515)
     data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
     data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
@@ -271,12 +272,19 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
                 comments[row["section_id"]].append(api.comment_row(dict(row)))
+        # Text outside the sections: what there is stands in the document's file, the words in a file of their own. Annexes can be a
+        # hundred times as long as the sections, and most pages that read the document's file do not show them.
+        outside = [api._outside_text_row(dict(r)) for r in _rows(db, f'SELECT {api.OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ? ORDER BY ordinal', (key,))]
+        if outside:
+            writer.write(f"data/outside_text/{file_name(key)}.json", {"build": manifest["build_id"], "texts": {
+                r["id"]: r["text"] for r in _rows(db, 'SELECT id, text FROM "outside_text" WHERE document_id = ? AND text IS NOT NULL', (key,))}})
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
+            **({"outside_texts": outside} if outside else {}),  # annexes and other text outside the sections, without the words, in the order of the source
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
                            r["href"], r["evidence"], *_marks(r)] for r in outgoing],
@@ -436,6 +444,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
+        "outside_texts": [api.OUTSIDE_TEXT_IS, api.CURRENT_LAW_ONLY],
+        "outside_text": [api.OUTSIDE_TEXT_IS, api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],

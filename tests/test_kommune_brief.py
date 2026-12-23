@@ -18,7 +18,7 @@ from ogl_publish.steps import kommunebrief as step
 from ogl_publish.steps import modeltext
 from ogl_publish.store import load
 
-from test_publish import AI_DRAFT, get, make_build
+from test_publish import AI_DRAFT, REASONS, get, make_build
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -55,7 +55,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
     """The small build with the briefs let in the way the command does it: as lines of the file of drafts."""
     build = make_build(folder)
     path = folder / "drafts.jsonl"
-    path.write_text("".join(json.dumps(b) + "\n" for b in (AI_DRAFT, *briefs)), "utf-8")   # the draft a service type of the small build names
+    path.write_text("".join(json.dumps(b) + "\n" for b in (AI_DRAFT, *REASONS, *briefs)), "utf-8")   # the drafts the service types of the small build name
     build.inputs.append(Input(name=modeltext.INPUT, path=str(path), source="prøve", licence="Apache-2.0", licence_verified=False, attribution="Prøve"))
     build.input_sha256[modeltext.INPUT] = sha256_of(path)
     modeltext.run(build, {})
@@ -147,7 +147,7 @@ def test_a_brief_whose_figures_changed_goes_out_and_the_build_is_still_published
 
 def test_a_brief_is_not_judged_as_a_text_on_law_and_the_other_way_round(tmp_path: Path):
     build = with_briefs(tmp_path, held())
-    assert build.notes["model_text"]["drafts"] == 1 and build.notes["kommune_brief"]["briefs"] == 1
+    assert build.notes["model_text"]["drafts"] == 1 + len(REASONS) and build.notes["kommune_brief"]["briefs"] == 1
 
 
 def test_a_build_without_the_kommunes_figures_shows_no_brief_and_says_so(tmp_path: Path):

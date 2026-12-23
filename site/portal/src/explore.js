@@ -247,7 +247,7 @@ const exploreView = (() => {
   function blocks(n) {
     const B = [];
     if (n.t === "service") {
-      B.push({ h: "Om tjenesten", body: [el("p", {}, n.recipients || ""), el("p", { class: "kind" }, "Nivå: " + n.level + (n.kostra && n.kostra.length ? " · KOSTRA-funksjon " + n.kostra.join(", ") : ""))],
+      B.push({ h: "Om tjenesten", body: [el("p", {}, n.recipients || ""), el("p", { class: "kind" }, "Nivå: " + n.level + (n.kostra && n.kostra.length ? " · KOSTRA-funksjon " + n.kostra.join(", ") : "")), n.generated_by ? el("p", { class: "xnote" }, "Skrevet av KI (" + aiWrote([n]) + "). Ikke validert.") : null],
         full: () => [el("p", { class: "txt" }, n.recipients || ""), el("p", {}, "Nivå: " + n.level), el("p", {}, "KOSTRA-funksjoner: " + ((n.kostra || []).join(", ") || "ingen oppgitt"))] });
       const bs = link(n, "GRUNNLAG", "out");
       B.push({ h: `Bygger på ${bs.length} paragrafer`, body: list(bs, x => [" ", kind((ROLE[x.e.role] || x.e.role || "") + " · " + ((N[x.n.doc] || {}).name || ""))]),

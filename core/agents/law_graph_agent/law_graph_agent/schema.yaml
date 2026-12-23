@@ -62,6 +62,15 @@ node_types:
     required: [id, type, section_id, ordinal, text]
     optional: [kind, valid_from, valid_to]
     parent_fields: [section_id]
+  # Text of a document that stands outside its sections: an annex, an EU act, remarks, words between the sections (issue #515).
+  # One node per run of text under one heading. It is not a section: no count of sections and no reference uses it.
+  outside_text:
+    required: [id, type, law_id, ordinal, after_sections]
+    # headings_above: the headings it stands under, outermost first. part: 2 and up when a section or a heading divides the text of
+    # one heading. text is null for a heading with nothing under it. tables: how many tables the text has, one line per row.
+    # withheld: why the text is not carried; private_persons is the only reason so far.
+    optional: [title, headings_above, part, text, tables, withheld, source_anchor, lovdata_url, lovdata_url_built_by]
+    parent_fields: [law_id]
   condition:
     required: [id, type, parent_id, text]
     optional: [trigger, valid_from, valid_to]
@@ -133,6 +142,8 @@ id_conventions:
   chapter: "chapter:{law_id}:{number}"
   section: "section:{law_id}:{number}"
   paragraph: "paragraph:{section_id}:{ordinal}"
+  # {document id} is law:{lov_id} or forskrift:{lov_id}; a second run of text under the same heading ends in "--2".
+  outside_text: "outside_text:{document id}:{source_anchor}"
   condition: "condition:{parent_id}:{ordinal}"
   # In a graph of several documents: "{document id}|reference:{slug}", so that the
   # same slug in two documents is two nodes (benchmarks/build_corpus_graph.py).
