@@ -100,6 +100,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/documents/{LAW}/changes", {}),
     (f"/documents/{LAW}/origin", {}), (f"/documents/{REG}/origin", {}),
     ("/service-types", {}), ("/service-types/service_type:proving", {}), ("/service-types/service_type:gammel-proving", {}),
+    (f"/sections/{S2}/services", {}), (f"/sections/{S1}/services", {}), (f"/sections/{R1}/services", {}),
     ("/build-basis", {}), ("/service-types/service_type:proving/build-basis", {}), ("/service-types/service_type:gammel-proving/build-basis", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
     ("/explore", {}),
@@ -109,6 +110,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/service-areas/service_area:proving/kommuner", {"line": "cost:proving-annet", "limit": 1, "after": "1"}),
     (f"/sections/{S2}/service-areas", {}), (f"/sections/{S1}/service-areas", {}),
     ("/law-decisions", {"limit": 200}), ("/law-decisions/vedtak-201920-132", {}), ("/law-decisions/vedtak-201920-140", {}),
+    ("/hearings", {}),
     ("/changes", {"limit": 200}),
     (f"/sections/{S1}/eu-acts", {}),
     (f"/sections/{R1}/eu-acts", {}),
@@ -150,13 +152,13 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
             continue
-        if "service-types" in route or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
+        if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
-        if route.endswith("/origin") or route.startswith("/law-decisions"):   # the whole answer, also when it is "nothing here"
+        if route.endswith("/origin") or route == "/hearings" or route.startswith("/law-decisions"):   # the whole answer, also when it is "nothing here"
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements")), route
             if route == "/law-decisions":
                 assert all(mine["page"][k] == theirs["page"][k] for k in ("sessions_read", "law_decisions", "next_after")), route
@@ -325,8 +327,8 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
     assert 'id: "liste-" + key' in page and "function trailBar()" in page and "function seen()" in page   # the history is "Sist sett" on the start page (#299)
-    assert "Den sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
-    assert "Ikke med i tellingen: rundskriv, rettsavgjørelser, forarbeider, og tjenester og skjemaer for innbyggere og i kommunene." in page
+    assert "Oversikten sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety." in page
+    assert '"Rettsavgjørelser og forarbeider";   // what this build has not read at all' in page   # said only where the build has none of them (issues #151, #153)
     for invented in ("Alvorlighetsgrad", "Konfidens", "AI-anbefaling", "AI-forslag"):
         assert invented not in page                                                # nothing is scored or proposed by a model
 
@@ -485,7 +487,7 @@ def test_a_basis_read_from_running_text_is_never_shown_or_counted_as_issued_unde
     for use in ("incoming.data.filter(issuedUnder).map(fromNode)", "incoming.data.filter(basisInText).map(fromNode)", "byDocument(issuedUnder)", "byDocument(basisInText)",
                 "const basis = incoming.data.filter(issuedUnder), inText = incoming.data.filter(basisInText)"):
         assert use in page, use
-    assert "så de er ikke talt med over." in page and "Programmet skiller ikke de to." in page
+    assert "nevner paragrafen som hjemmel i teksten sin" in page and "Programmet skiller ikke de to." in page
 
 
 def test_the_kommune_page_counts_only_changes_inside_the_window_and_dates_each_one():
