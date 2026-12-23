@@ -24,7 +24,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import changedsections, changes, decisionsheet, duties, euacts, forms, inforcedecrees, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -94,6 +94,12 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
+    if args.regelide:
+        # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
+        # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
+        inputs.append(Input(name=regelide.INPUT, path=str(args.regelide), source=regelide.SOURCE, licence="NLOD-2.0",
+                            licence_verified=True, attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(args.regelide), sha256_covers=regelide.COVERS))
+        steps.append(regelide.run)
     if args.kostra_indicators:
         # Figures of SSB's beside the section each bears on (issue #233). SSB states CC BY 4.0; the contract does not mark it verified. The ties
         # are this project's own draft and travel with the code.
@@ -271,6 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
+    build.add_argument("--regelide", type=Path, help="regelide_services.manifest.json from python -m public_services regelide, with its two .jsonl files beside it")
     build.add_argument("--kostra-indicators", type=Path, help="ssb_duty_indicators.jsonl from python -m ssb_pxweb duty-indicators: KOSTRA figures per kommune, set beside the sections they bear on")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
