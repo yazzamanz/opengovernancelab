@@ -253,7 +253,7 @@ def test_a_dead_source_stops_the_build_at_the_next_step_and_the_last_line_names_
     run, calls = _recorded(tmp_path, fails=what, GRAPH_TAKES="2")
     assert run.returncode == 1
     last = run.stderr.splitlines()[-1]
-    assert last.startswith("build stopped because of a source, in or after step ")
+    assert re.match(r'build stopped: step "[^"]+", exit code 1, most memory used .+; because of a source: ', last)
     assert last.endswith(f": {NAMED.get(what) or NAMED[what.split()[0]]} could not be read, or its answer did not pass the checks")
     assert f"a stand-in failure of {what}" in run.stderr  # what the connector said itself
     assert "start check_graph.py" not in calls  # nothing more is made for a build that cannot be
@@ -274,7 +274,7 @@ def test_a_pack_that_cannot_be_fetched_is_named_in_the_last_line(tmp_path):
 def test_a_build_that_stops_for_another_reason_blames_no_source(tmp_path):
     run, calls = _recorded(tmp_path, fails="build_corpus_graph.py", SOURCE_TAKES="20")  # the sources are still being asked, and are ended with the build
     assert run.returncode == 2 and "start stortinget law-cases" in calls and "end stortinget law-cases" not in calls
-    assert 'build stopped in step "law graph" with exit code 2' in run.stderr and "because of a source" not in run.stderr
+    assert run.stderr.splitlines()[-1].startswith('build stopped: step "law graph", exit code 2, most memory used ') and "because of a source" not in run.stderr
 
 
 @needs_bash
@@ -289,3 +289,32 @@ def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_sa
     given = (tmp_path / "failed" / "calls.build").read_text("utf-8")
     assert "--service-guides" not in given and "--rundskriv-comments" in given and "[guides] not every page" in run.stdout
     assert "because of a source" not in run.stderr and "start check_graph.py" in calls   # no source is blamed, and no step stops for it
+
+
+@needs_bash
+@pytest.mark.parametrize("files, said", [
+    ({"memory.peak": "3221225472", "memory.max": "8589934592", "memory.events": "low 0\noom 2\noom_kill 1\n"}, "most memory used 3072 MB (limit 8192 MB), processes ended for lack of memory: 1"),
+    ({"memory.peak": "1048576", "memory.max": "max", "memory.events": "oom_kill 0\n"}, "most memory used 1 MB (no limit known), processes ended for lack of memory: 0"),
+    ({"memory/memory.max_usage_in_bytes": "2097152", "memory/memory.limit_in_bytes": "4194304", "memory/memory.oom_control": "under_oom 0\noom_kill 3\n"},
+     "most memory used 2 MB (limit 4 MB), processes ended for lack of memory: 3"),
+    ({}, "most memory used not known (no limit known), processes ended for lack of memory: not known"),
+])
+def test_the_last_line_says_what_the_container_says_of_its_memory(tmp_path, files, said):
+    group = tmp_path / "group"
+    for name, text in files.items():
+        (group / name).parent.mkdir(parents=True, exist_ok=True)
+        (group / name).write_text(text + "\n", "utf-8")
+    run, _ = _recorded(tmp_path, fails="build_corpus_graph.py", OGL_CGROUP_DIR=str(group))
+    assert run.stderr.splitlines()[-1] == f'build stopped: step "law graph", exit code 2, {said}'
+
+
+@needs_bash
+@pytest.mark.parametrize("store", [True, False])
+def test_helsedirektoratets_comments_of_an_earlier_build_are_kept_only_with_a_store(tmp_path, store):
+    script = SCRIPT.read_text("utf-8")
+    start = script.index("ask_helsedirektoratet() {")
+    lines = 'from_source() { shift; echo "$@"; }\n' + script[start:script.index("\n}\n", start) + 3] + "ask_helsedirektoratet"
+    run = subprocess.run(["bash", "-euo", "pipefail", "-c", lines], capture_output=True, text=True, check=True, cwd=tmp_path,
+                         env={**os.environ, "PYTHON": "echo", "HDDIR": str(tmp_path), "WORK": str(tmp_path), "STORE": "/kept" if store else ""})
+    asked = run.stdout.splitlines()[0]
+    assert "helsedirektoratet commentaries" in asked and ("--last-good /kept/helsedirektoratet" in asked) is store

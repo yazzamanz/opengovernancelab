@@ -10,6 +10,8 @@ from collections.abc import Callable
 from html.parser import HTMLParser
 from typing import Any
 
+from public_services.http import RedirectRefused, same_site_opener
+
 from . import __version__
 
 # The address of a report cannot be worked out from its year: the site gives every document its own number.
@@ -20,6 +22,7 @@ REPORTS = {
 }
 MAX_CHAPTERS = 60
 PAUSE_SECONDS = 0.5
+OPEN = same_site_opener("regjeringen.no")  # a redirect to another site is not read as the ministry's page (issue #519)
 
 _SESSION_RE = re.compile(r"(\d{4})\s*[–−-]+\s*(\d{4})")  # the report writes the dash three ways, once doubled
 _NUMBER_RE = re.compile(r"^(\d+)(?:[-.](\d+))?$")  # "35-31" and "35.20" are point 31 and 20 of request 35
@@ -60,12 +63,14 @@ def http_get(address: str, attempts: int = 3, timeout: float = 120.0) -> bytes |
     last = "no attempt made"
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with OPEN(request, timeout) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 return None
             last = f"HTTP {error.code}"
+        except RedirectRefused as error:
+            raise SourceError(str(error)) from error
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             last = f"{type(error).__name__}: {error}"
         if attempt + 1 < attempts:
