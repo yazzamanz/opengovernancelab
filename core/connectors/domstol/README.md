@@ -27,4 +27,4 @@ It reads the site's sitemap and then the page of each decision from 1 November 2
 - **It does not read other courts.** The courts of appeal and the district courts publish on lovdata.no, which this project never asks for pages.
 - **It does not decide which section is cited.** The build does (`ogl_publish.steps.legalsources`, with `ogl_publish.citedin`).
 
-No licence is stated for the pages (`licence_verified` false). Attribution: "Kilde: Høyesterett, domstol.no".
+No licence is stated for the pages (`licence_verified` false). Attribution: "Kilde: Høyesterett, domstol.no.".

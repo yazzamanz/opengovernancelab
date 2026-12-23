@@ -14,8 +14,9 @@ public data (NLOD) and that Helsedirektoratet is to be named as the source (hels
 om-api-tjenesten, read 21 Dec 2026). That page is about its open data APIs; these are ordinary web pages, so the build does
 not mark the licence as verified (rule 6). The law text the page quotes is not kept: it is Lovdata's, and the build has it.
 
-**What is asked for.** Only the addresses the sitemap lists under ``/rundskriv/<name>-med-kommentarer/``; robots.txt
-allows ``/rundskriv/``. One page at a time, with a pause.
+**What is asked for.** The addresses the sitemap lists under ``/rundskriv/<name>-med-kommentarer/``. The sitemap leaves out
+the rundskriv to helse- og omsorgstjenesteloven, the one with most on a kommune's duties (seen 22 Dec 2026), so its own
+first page is asked for too, and the chapters it links to. robots.txt allows ``/rundskriv/``. One page at a time, with a pause.
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ SITEMAP = f"{SITE}/sitemap.xml"
 LICENCE = "NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)"
 ATTRIBUTION = "Kilde: Helsedirektoratet"
 PAGE = re.compile(r"^https://www\.helsedirektoratet\.no/rundskriv/([a-z0-9-]+-med-kommentarer)/([A-Za-z0-9-]+)$")
+COVER = re.compile(r"^https://www\.helsedirektoratet\.no/rundskriv/([a-z0-9-]+-med-kommentarer)$")
+NOT_IN_THE_SITEMAP = (f"{SITE}/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer",)
 LOVDATA_URL = re.compile(r"^(NL|SF)/(lov|forskrift)/(\d{4}-\d{2}-\d{2}-\d+)/")
 FOOTER = re.compile(r"\n*(?:Lukk\s*)?Siste faglige endring:\s*(\d{1,2}\.\s*\w+\s+\d{4}).*$", re.S)
 MONTHS = {m: n for n, m in enumerate(("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september",
@@ -51,7 +54,7 @@ class NotAllowed(ValueError):
 
 
 def allowed(address: str) -> str:
-    if address != SITEMAP and not PAGE.match(address):
+    if address != SITEMAP and not PAGE.match(address) and not COVER.match(address):
         raise NotAllowed(f"{address} is not a page of a lovkommentar under /rundskriv/")
     return address
 
@@ -60,6 +63,12 @@ def pages_in_sitemap(xml: str) -> list[str]:
     """The chapter pages of every "…-med-kommentarer" rundskriv the sitemap lists, sorted, each once."""
     found = {html.unescape(u).strip().rstrip("/") for u in re.findall(r"<loc>([^<]+)</loc>", xml)}
     return sorted(u for u in found if PAGE.match(u))
+
+
+def chapters_of(cover: str, markup: str) -> list[str]:
+    """The chapter pages a rundskriv's own first page links to, each once, in the page's order."""
+    found = (urljoin(cover, html.unescape(u)).split("#")[0].rstrip("/") for u in re.findall(r'href="([^"]+)"', markup))
+    return list(dict.fromkeys(u for u in found if PAGE.match(u) and u.startswith(cover + "/")))
 
 
 class _Blocks(HTMLParser):

@@ -3,8 +3,8 @@
     python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache CACHE_DIR [--only NAME]
     python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache CACHE_DIR
 
-Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, one page
-at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
+Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, and of the
+one it leaves out (``commentaries.NOT_IN_THE_SITEMAP``), one page at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
 block: the section it is about and the directorate's comment) and ``helsedirektoratet_commentaries.manifest.json``.
 Pages are kept in ``CACHE_DIR``, so a rerun asks for nothing twice.
 
@@ -97,6 +97,13 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
     if not sitemap:
         raise SourceError("the sitemap could not be read")
     listed = commentaries.pages_in_sitemap(sitemap)
+    from_sitemap, covers_gone = len(listed), []
+    for cover in commentaries.NOT_IN_THE_SITEMAP:
+        first = fetcher.get(cover, keep=False)
+        chapters = commentaries.chapters_of(cover, first) if first else []
+        if not chapters:
+            covers_gone.append(cover)
+        listed += [page for page in chapters if page not in listed]
     chosen = [p for p in listed if not only or commentaries.PAGE.match(p).group(1) in only]
     records, gone, unread, titles = [], [], {}, {}
     for address in chosen:
@@ -112,7 +119,7 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
             record["provenance"] = {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}
             records.append(record)
     failures = []
-    if not only and len(listed) < FEWEST_PAGES:
+    if not only and from_sitemap < FEWEST_PAGES:
         failures.append("too_few_pages_in_the_sitemap")
     if [k for k, n in Counter(r["id"] for r in records).items() if n > 1]:
         failures.append("duplicate_ids")
@@ -122,7 +129,7 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
     manifest = {
         "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
         "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION,
-        "pages_listed": len(listed), "pages_read": len(chosen) - len(gone), "pages_gone": gone, "requests": len(fetcher.requested),
+        "pages_listed": len(listed), "pages_in_the_sitemap": from_sitemap, "first_pages_without_chapters": covers_gone, "pages_read": len(chosen) - len(gone), "pages_gone": gone, "requests": len(fetcher.requested),
         "from_cache": fetcher.from_cache, "records": len(records), "with_a_comment": sum(1 for r in records if r["comment"]),
         "by_rundskriv": dict(Counter(r["rundskriv"] for r in records)), "titles": titles, "blocks_not_read": unread,
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
