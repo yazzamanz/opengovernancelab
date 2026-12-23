@@ -13,7 +13,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -303,6 +303,57 @@ ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"],
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
+REGELIDE_COMMIT = "1837e82729f4bf8b62116a049c8453366ac08971"
+NLOD = {"@id": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"}
+KATALOG = "https://finnuro.github.io/regel-ide/katalog/tjenester/"
+
+
+def regelide_resource(eli: str, title: str) -> dict:
+    return {"@id": eli, "@type": "eli:LegalResource", "dct:title": {"@language": "nb", "@value": title}}
+
+
+def regelide_service(identifier: str, title: str, authority: dict, resources: list[dict], **more) -> dict:
+    return {"@id": KATALOG + identifier + ".jsonld", "@type": "cpsv:PublicService", "dct:identifier": identifier, "dct:title": {"@language": "nb", "@value": title},
+            "dct:description": {"@language": "nb", "@value": "Beskrivelse av " + title.lower() + "."}, "dct:license": NLOD,
+            "cv:hasCompetentAuthority": [authority], "cv:hasLegalResource": resources,
+            "cv:isGroupedBy": [{"@id": KATALOG + "livshendelser/alvorlig-sykt-barn", "@type": "cv:LifeEvent", "dct:title": {"@language": "nb", "@value": "Alvorlig sykt barn"}}], **more}
+
+
+# Shaped like Regel-IDE's catalog-full.jsonld at the commit above (issue #209), cut down to what the tests need.
+REGELIDE_CATALOGUE = {
+    "@context": {"cpsv": "http://purl.org/vocab/cpsv#", "cv": "http://data.europa.eu/m8g/", "dct": "http://purl.org/dc/terms/", "dcat": "http://www.w3.org/ns/dcat#",
+                 "dcatno": "https://data.norge.no/vocabulary/dcatno#", "eli": "http://data.europa.eu/eli/ontology#", "owl": "http://www.w3.org/2002/07/owl#",
+                 "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#", "xsd": "http://www.w3.org/2001/XMLSchema#"},
+    "@id": KATALOG + "catalog.jsonld", "@type": "dcat:Catalog", "owl:versionInfo": "1.2.0", "dct:modified": {"@type": "xsd:date", "@value": "2026-12-16"},
+    "dct:description": {"@language": "nb", "@value": "Maskinelt forslag fra Regel-IDE, kontrollert av en KI-jurist i to runder, ikke av et menneske."},
+    "dct:license": NLOD,
+    "dcatno:containsService": [
+        regelide_service("avlastning", "Avlastning",
+                         {"@id": KATALOG + "aktorer/klasse/kommune", "@type": "cv:PublicOrganisation", "skos:prefLabel": {"@language": "nb", "@value": "Kommune (hver for sitt område)"}},
+                         [regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A71", "prøveloven § 1"),
+                          regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A79", "prøveloven § 9"),   # no § 9 in the law: not mapped
+                          dict(regelide_resource("https://lovdata.no/eli/forskrift/2002/02/02/2/nor/%C2%A71", "prøveforskriften § 1"),
+                               **{"rdfs:seeAlso": {"@id": "https://lovdata.no/forskrift/2002-02-02-2/%C2%A71"}})]),
+        regelide_service("pleiepenger", "Pleiepenger ved sykt barn",
+                         {"@id": "https://organization-catalog.fellesdatakatalog.digdir.no/organizations/889640782", "@type": "cv:PublicOrganisation",
+                          "skos:prefLabel": {"@language": "nb", "@value": "Arbeids- og velferdsetaten"}},
+                         [regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A71", "prøveloven § 1"),
+                          regelide_resource("https://lovdata.no/eli/lov/1997/02/28/19/nor/%C2%A79-10", "folketrygdloven § 9-10")]),   # not in the build
+    ],
+}
+
+
+def write_regelide(folder: Path, catalogue: dict | None = None) -> Path:
+    """Run the connector on the cut-down catalogue, as `python -m public_services regelide --file` does, and return its manifest."""
+    from public_services.__main__ import run_regelide
+
+    folder.mkdir(parents=True, exist_ok=True)
+    source = folder / "catalog-full.jsonld"
+    source.write_text(json.dumps(catalogue or REGELIDE_CATALOGUE, ensure_ascii=False), "utf-8")
+    run_regelide(REGELIDE_COMMIT, folder, source, "2026-12-21T12:00:00Z", check_shapes=False)
+    return folder / "regelide_services.manifest.json"
+
+
 def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
@@ -318,6 +369,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
+    regelide_manifest = write_regelide(tmp_path / "regelide")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Brønnøysundregistrene")
@@ -339,7 +391,9 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
                          sha256_covers=services.COVERS),
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
-                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS)])
+                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS),
+                   Input(name=regelide.INPUT, path=str(regelide_manifest), source=regelide.SOURCE, licence=regelide.LICENCE, licence_verified=True,
+                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS)])
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -348,6 +402,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     lawcases.run(build, {})
     servicecosts.run(build, {})
     services.run(build, {})
+    regelide.run(build, {})
     duties.run(build, {})
     reporting.run(build, {})
     supervision.run(build, {})
@@ -418,6 +473,15 @@ def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path)
         load(failed[0], tmp_path / "served")
 
 
+def test_a_list_point_is_a_line_with_its_number_first(tmp_path: Path):
+    """Issue #471: "1. … a. …" is what a reader cites by."""
+    graph = small_graph()
+    for ordinal, kind, text in ((3, "punkt:1.", "Tjenester, herunder:"), (4, "punkt:a.", "legevakt, og"), (5, "punkt", "Uten nummer")):
+        graph["nodes"].append({"id": f"paragraph:{S1}:{ordinal}", "type": "paragraph", "section_id": S1, "ordinal": ordinal, "kind": kind, "text": text})
+    sections = {r["id"]: r for r in make_build(tmp_path, graph).rows("section")}
+    assert sections[S1]["text"].split("\n")[2:] == ["1. Tjenester, herunder:", "a. legevakt, og", "Uten nummer"]
+
+
 def test_the_law_graph_step_keeps_every_reference(tmp_path: Path):
     build = make_build(tmp_path)
     references = {r["evidence"]: r for r in build.rows("reference")}
@@ -468,6 +532,9 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
                 elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
+                elif entry["input"] == "regelide":   # Regel-IDE states NLOD 2.0 in the catalogue's own data
+                    assert entry["source"] == regelide.SOURCE and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
+                    assert entry["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
                 elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
                     assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
@@ -643,7 +710,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor"))   # the tests state Stortinget's and KOR's licences apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor", regelide.SOURCE))   # the tests state Stortinget's and KOR's licences apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 

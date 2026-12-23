@@ -341,7 +341,7 @@ async function kommuneView(asked) {
       el("div", {}, el("p", { class: "overline" }, "Kommuneleder · arbeidsflate"), title, what)) : [title, what],
     kommuner.length ? picker : null,
     el("ul", { class: "stats", "aria-label": "Nøkkeltall" },
-      tile("Tjenester lest ut av lovene", number(mine.length), "utkast, ikke validert"),
+      tile("Tjenester knyttet til lovene", number(mine.length), "utkast, ikke validert"),
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), "alle kommuner, regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),

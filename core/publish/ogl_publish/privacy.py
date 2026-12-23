@@ -64,6 +64,7 @@ _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
 _PROJECT = "the project itself, as the feed's author"
+_AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
@@ -88,6 +89,8 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
     ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("table regelide_service", "name"): _AUTHORITY,
+    ("data/regelide_services.json", "name"): _AUTHORITY,
     ("feed/changes.xml", "author"): _PROJECT,
     ("feed/changes.xml", "name"): _PROJECT,
     ("feed/changes-with-forms.xml", "author"): _PROJECT,
