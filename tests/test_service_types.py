@@ -1,6 +1,7 @@
 """Proposed service types and their check against the law graph (issue #94). Invented law text in the small graph."""
 
 import copy
+from collections import Counter
 
 import pytest
 
@@ -194,7 +195,7 @@ def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkey
 def test_every_service_type_has_a_description_with_its_source():
     entries = load_descriptions()["descriptions"]
     check_descriptions(load_descriptions(), load_draft())
-    assert len(entries) == 95 and sum(e["source_type"] == "law" for e in entries.values()) == 84
+    assert len(entries) == 95 and Counter(e["source_type"] for e in entries.values()) == {"law": 84, "public_body": 5, "model": 6}
     records = service_types(GRAPH)["records"]          # the committed draft takes its descriptions along to the build
     assert all(r["description"] == entries[r["id"]] for r in records)
 
@@ -206,9 +207,19 @@ def test_every_service_type_has_a_description_with_its_source():
     lambda e: e["service_type:vigsel"].update(passages=[]),
     lambda e: e["service_type:vigsel"]["passages"][0].pop("ref"),
     lambda e: e["service_type:vigsel"]["passages"][0].update(quotes=[]),
-    lambda e: e["service_type:stoettekontakt"].pop("draft"),
-    lambda e: e["service_type:stoettekontakt"].update(draft="description-vigsel"),
-    lambda e: e["service_type:stoettekontakt"].update(claims=[{"text": "Ord utenom porten.", "citations": [{"citation": "LOV-2011-06-24-30 § 3-2"}]}]),
+    lambda e: e["service_type:landbruksforvaltning"].pop("draft"),
+    lambda e: e["service_type:landbruksforvaltning"].update(draft="description-vigsel"),
+    lambda e: e["service_type:landbruksforvaltning"].update(claims=[{"text": "Ord utenom porten.", "citations": [{"citation": "LOV-2011-06-24-30 § 3-2"}]}]),
+    # a public body's words (issue #454): a page and quotes, what is shown otherwise, and a model's text below them only from the drafts
+    lambda e: e["service_type:stoettekontakt"].update(passages=[]),
+    lambda e: e["service_type:stoettekontakt"].pop("otherwise"),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].pop("page"),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].update(quotes=[" "]),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].update(page="http://www.helsedirektoratet.no/x"),
+    lambda e: e["service_type:stoettekontakt"]["otherwise"].update(draft="description-vigsel"),
+    lambda e: e["service_type:stoettekontakt"].update(otherwise=copy.deepcopy(e["service_type:brukerstyrt-personlig-assistanse"])),
+    lambda e: e["service_type:stoettekontakt"].update(otherwise=e["service_type:vigsel"], below=True),
+    lambda e: e["service_type:stoettekontakt"].update(text="Ord utenom kilden."),
 ])
 def test_a_description_without_a_source_or_with_a_models_words_outside_the_gate_is_refused(change):
     descriptions = copy.deepcopy(load_descriptions())
