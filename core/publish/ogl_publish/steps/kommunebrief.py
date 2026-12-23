@@ -13,7 +13,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from ..build import Build
-from ..kommunebrief import Figures, check, marking_faults
+from ..kommunebrief import KIND, Figures, check, marking_faults
 from ..modeltext import REVIEW_STATUS, mark
 from ..tables import Column, Table
 from .modeltext import INPUT, drafts_of
@@ -42,7 +42,7 @@ TABLES = (KOMMUNE_BRIEF,)
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    briefs = drafts_of(build, brief=True)
+    briefs = drafts_of(build, KIND)
     with_figures = all(t in build.tables for t in FIGURES)   # a build without --kommune-costs has no figure to put in a brief
     figures = Figures(*(build.rows(t) for t in FIGURES)) if with_figures else None
     build.check_none("kommune brief: every brief names its model and version, its day and review_status unreviewed",
