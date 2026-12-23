@@ -8,8 +8,8 @@ The drafts can come in several files, read as one. A line of kind ``service_tie`
 service, and is for ``steps.services``.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
-model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``CHECKED_ELSEWHERE``
-names the exceptions, each with the hard check that holds its marking; without that check, passed, it is stopped too.
+model made, and only ``model_text`` may, so a later step cannot take model text past the gate. ``NOT_THROUGH_THE_GATE``
+is the one list of exceptions, each with why and the hard check that holds its marking; without that check, passed, it is stopped too.
 The tables of the accuracy count (issue #198) are such: they hold answers from fixed lists and no sentence.
 """
 
@@ -27,7 +27,12 @@ from . import accuracy, services
 INPUT = DRAFTS
 # Rows a model wrote that hold no text of its own, so the gate, which reads claims and their citations, has nothing to read:
 # a tie from a section to a service is two ids, and the chapter title in it is the law's own.
-CHECKED_ELSEWHERE = {"section_service_tie": services.TIES_MARKED, **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)}}
+# The reason ends with the hard check that holds the marks of the table's rows, and the guard asks that this check has passed.
+NOT_THROUGH_THE_GATE = {
+    "section_service_tie": f"ids and the law's own chapter titles, no sentence a model wrote; its marks are held by the check: {services.TIES_MARKED}",
+    **{t.name: f"answers from fixed lists on a drawn sample, no sentence; its marks are held by the check: {accuracy.MARKING}"
+       for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -95,4 +100,4 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
     passed = {c["check"] for c in build.checks if c["passed"]}
     build.check_none("model text: no table but model_text carries generated_by without a check of its own, so none goes past the gate",
                      sorted(name for name, table in build.tables.items() if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
-                            and CHECKED_ELSEWHERE.get(name) not in passed))
+                            and not any(NOT_THROUGH_THE_GATE.get(name, "").endswith(": " + check) for check in passed)))

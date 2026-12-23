@@ -18,8 +18,8 @@ of a law (``LOV-…``) or, where the kommune's task stands there, of a central r
 ``data/catalogue_links.json`` (issue #191) says what the project makes of each service a kommune has registered in Felles
 datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
 
-``data/service_type_chapters.json`` says which service types the rules in a chapter, or in a whole regulation, are about. A
-section inherits it from the nearest place that is named, so that a regulation's sections reach a service too. A draft as well.
+Which service types the rules in a chapter, or in a whole regulation, are about is a model's draft and is not read here: it comes
+to the build with ``--model-drafts`` (``core/publish/drafts/section_service_ties.jsonl``, read by ``ogl_publish.steps.services``).
 """
 
 from __future__ import annotations

@@ -389,7 +389,7 @@ const foldedFrom = (items, shown, words) => items.length <= shown + 1 ? el("ul",
   : [el("ul", { class: "list" }, items.slice(0, shown)), el("details", { class: "more" }, el("summary", {}, words(items.length - shown)), el("ul", { class: "list" }, items.slice(shown)))];
 // Who proposed the ties, and when, as each row says it (rule 4).
 const proposedBy = rows => [...new Set(rows.filter(r => r.generated_by).map(r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.drafted)))].join("; ");
-const registeredItem = r => el("li", {}, r.catalogue_page ? el("a", { href: r.catalogue_page, rel: "noopener" }, r.title) : r.title, el("span", { class: "soft" }, " " + (r.authority_name || "organet er ikke oppgitt")));
+const registeredItem = r => el("li", {}, outside(r.catalogue_page, r.title), el("span", { class: "soft" }, " " + (r.authority_name || "organet er ikke oppgitt")));
 // Each registered service once, also where two of the section's services share it.
 const registeredOf = ties => [...new Map(ties.flatMap(t => t.service.registered_services).map(r => [r.id, r])).values()];
 function sectionServicesBlock(found, d) {

@@ -15,7 +15,7 @@ import pytest
 from ogl_publish.__main__ import main
 from ogl_publish.build import Build, BuildFailed, Input
 from ogl_publish.modeltext import _LIST_GOES_ON_AFTER_PARTS, Sources, check_draft, premise_findings
-from ogl_publish.steps import lawgraph, modeltext
+from ogl_publish.steps import lawgraph, modeltext, services
 from ogl_publish.tables import Column, Table
 
 ROOT = Path(__file__).parents[1]
@@ -444,7 +444,7 @@ def test_the_runner_asks_from_the_graph_and_scores_drafts(tmp_path: Path):
 
 
 def test_a_table_with_its_own_check_is_let_through_only_when_that_check_has_passed(tmp_path: Path):
-    (name, check), *_ = modeltext.CHECKED_ELSEWHERE.items()
+    name, check = "section_service_tie", services.TIES_MARKED
     for passed in (None, False, True):
         (tmp_path / str(passed)).mkdir()
         build = law_build(tmp_path / str(passed))
@@ -453,3 +453,17 @@ def test_a_table_with_its_own_check_is_let_through_only_when_that_check_has_pass
             build.check(check, passed, "")
         modeltext.guard(build, {})
         assert build.checks[-1]["passed"] is bool(passed)
+
+
+def test_every_table_with_generated_by_is_the_gates_own_or_in_the_one_list_with_a_reason():
+    """The project manager's decision of 22 December 2026: one list of exceptions, NOT_THROUGH_THE_GATE, from a table's name to why."""
+    import importlib
+    import pkgutil
+
+    from ogl_publish import steps
+
+    modules = [importlib.import_module(f"ogl_publish.steps.{m.name}") for m in pkgutil.iter_modules(steps.__path__)]
+    tables = {t.name: t for module in modules for t in vars(module).values() if isinstance(t, Table)}
+    marked = {name for name, t in tables.items() if any(c.name == "generated_by" for c in t.columns)}
+    assert marked - {modeltext.MODEL_TEXT.name} == set(modeltext.NOT_THROUGH_THE_GATE)
+    assert all("its marks are held by the check: " in reason and "\n" not in reason for reason in modeltext.NOT_THROUGH_THE_GATE.values())
