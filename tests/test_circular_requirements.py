@@ -103,9 +103,12 @@ def test_no_reading_says_that_a_requirement_is_unlawful():
     assert said == []
 
 
-def test_what_ks_has_raised_points_at_a_page_and_says_what_it_proposes():
-    raised = [r["raised_by_ks"] for r in READINGS if r["raised_by_ks"]]
-    assert len(raised) == 11 and {r["proposes"] for r in raised} == {"remove", "should_not_must", "name_the_basis"} and all(re.fullmatch(r"[ABC]\d", r["code"]) and r["pdf_page"] for r in raised)
+def test_every_document_was_read_at_a_public_bodys_own_site_and_none_is_a_copy_of_lovdatas_pages():
+    """QA on PR 557: R-35 was read in a print of a page at lovdata.no, and only Lovdata's open packs are read (rule 2)."""
+    from urllib.parse import urlsplit
+
+    assert {urlsplit(d["read_from"]).hostname for d in step.DOCUMENTS.values()} == {"rodoy.kommune.no", "www.helsetilsynet.no", "www.helsedirektoratet.no"}
+    assert not [k for k, d in step.DOCUMENTS.items() if "lovdata" in (d["read_from"] + d["publisher_url"]).lower()] and {r["document"] for r in READINGS} == set(step.DOCUMENTS)
 
 
 # --- the step ----------------------------------------------------------------------------------------------------

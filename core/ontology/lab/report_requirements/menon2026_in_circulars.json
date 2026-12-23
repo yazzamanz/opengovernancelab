@@ -9,36 +9,6 @@
  "rule": "in_full: every requirement the basis names is a reading in circular_requirements.jsonl. in_part: a document the basis names is read, or an edition or a part of it.",
  "requirements": [
   {
-   "number": 23,
-   "held": "in_part",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [
-    "r35-2020:837:1",
-    "r35-2020:918:1",
-    "r35-2020:1168:1",
-    "r35-2020:1169:1",
-    "r35-2020:1170:1",
-    "r35-2020:555:1",
-    "r35-2020:814:1",
-    "r35-2020:1098:1",
-    "r35-2020:261:1",
-    "r35-2020:2022:1",
-    "r35-2020:578:1"
-   ],
-   "note": "KS-rapportens strykningsliste: A2, A3, A4, B1, B2, B3 og C2 er funnet i utgaven fra juli 2020. A1 (inntil-vedtak) kom i en senere uttalelse, A5 gjelder hele rundskrivet, og C1, C3 og C4 er ikke koblet til ett krav."
-  },
-  {
-   "number": 25,
-   "held": "in_part",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [],
-   "note": "R-35 er lest i utgaven fra juli 2020, ikke i den som gjelder. Direktoratets tolkningsuttalelser er i bygget som en liste over hvilke paragrafer de nevner."
-  },
-  {
    "number": 26,
    "held": "in_part",
    "documents": [
@@ -57,56 +27,11 @@
    "note": "Internserien 2/2024 er lest. De andre tilsynsveilederne til Helsetilsynet er ikke lest."
   },
   {
-   "number": 28,
-   "held": "in_full",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [
-    "r35-2020:555:1"
-   ],
-   "note": "Kravet står i punkt 4.17.2.4."
-  },
-  {
    "number": 29,
    "held": "in_part",
    "documents": [],
    "readings": [],
    "note": "Nav har en tolkningsuttalelse «Om inntil-vedtak» i bygget, datert 23. februar 2021 på Navs side. Menon oppgir desember 2021, så det kan være en annen."
-  },
-  {
-   "number": 30,
-   "held": "in_part",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [],
-   "note": "Prosedyre- og dokumentasjonskravene i utgaven fra juli 2020 er lest krav for krav. Grunnlaget nevner ingen bestemte punkter."
-  },
-  {
-   "number": 31,
-   "held": "in_full",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [
-    "r35-2020:1168:1",
-    "r35-2020:1169:1",
-    "r35-2020:1170:1"
-   ],
-   "note": "Tremånedersgrensen og begrensningene for barnefamilier, ungdom og løslatte står i punkt 4.27.2.3."
-  },
-  {
-   "number": 32,
-   "held": "in_full",
-   "documents": [
-    "r35-2020"
-   ],
-   "readings": [
-    "r35-2020:837:1",
-    "r35-2020:918:1"
-   ],
-   "note": "Forbudet står i punkt 4.20.1 og 4.20a.1."
   }
  ]
 }

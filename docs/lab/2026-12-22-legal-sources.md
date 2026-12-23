@@ -29,7 +29,7 @@ Not looked into further, though robots.txt let their pages be read on the same d
 | the proposition's own remarks to each section | the same site | the same |
 | the courts of appeal and district courts | published on lovdata.no, which the project never asks for pages | an agreement with Lovdata or Domstoladministrasjonen |
 | Høyesterett before November 2021 | the decisions can name private persons | a way to take the names out that a person has checked |
-| Nav's circulars, among them R-35 to sosialtjenesteloven as it stands today | on lovdata.no only. An edition of July 2020 was found elsewhere and is read, see [what circulars ask of a kommune](2026-12-22-circular-requirements.md) | Nav publishing them on nav.no, or a file from Nav |
+| Nav's circulars, among them R-35 to sosialtjenesteloven as it stands today | on lovdata.no only. A print of that page from 2020 was read and then taken out again, see [what circulars ask of a kommune](2026-12-22-circular-requirements.md) | Nav publishing them on nav.no, or a file from Nav |
 
 ## What could be tied
 
