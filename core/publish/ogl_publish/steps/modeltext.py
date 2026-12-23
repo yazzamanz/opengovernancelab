@@ -3,11 +3,12 @@
 The input is a file of drafts, one JSON object per line. No model is called: the drafts were written earlier. A draft
 that passes is one row of ``model_text``. A draft that fails one check is left out whole, and the build's notes give
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
+The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for them.
 
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
-one by one in ``NOT_THROUGH_THE_GATE``, each with the other check that holds its marks, and the contract lists the same
-tables: those of the accuracy count (issue #198) and Regel-IDE's catalogue (issue #209).
+one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
+count (issue #198), the decision sheets, which have a gate of their own (issue #464), and Regel-IDE's catalogue (issue #209).
 """
 
 from __future__ import annotations
@@ -18,12 +19,14 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from .. import decisionsheet
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
 from . import accuracy
 
 INPUT = "model_drafts"
+OTHER_KINDS = (decisionsheet.KIND,)  # kinds of draft another step takes, each to a table of the same name through a gate of its own
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -43,20 +46,28 @@ MODEL_TEXT = Table(
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
     ))
 TABLES = (MODEL_TEXT,)
-# The one list of tables that carry generated_by (AGENTS.md rule 4) and do not go through the gate: table name -> a one-line
-# reason that names the other hard check holding the table's generated_by and review_status marks. The contract lists the
-# same tables, and a test fails if a table of any step carries generated_by and is neither model_text nor named here.
+
+# Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
+# same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
 NOT_THROUGH_THE_GATE: dict[str, str] = {
-    **{t.name: "a count of the graph read by an AI session (issue #198), not text: held by \"accuracy: every row is unreviewed and says "
-               "who counted\" and \"accuracy: every answer is one of the fixed lists\""
-       for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    **{t.name: "the accuracy count (issue #198): answers from fixed lists and no sentence, which its own step checks; it is a count an AI "
+               "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
+                        "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
 }
 
 
+def drafts_of(build: Build, own: str | None = None) -> list[Any]:
+    """The lines of the file of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    drafts = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    drafts = drafts_of(build)
     sources = Sources.of(build.rows("document"), build.rows("section"))
     rows, refused, badly_marked = [], [], []
     for number, draft in enumerate(drafts, start=1):
