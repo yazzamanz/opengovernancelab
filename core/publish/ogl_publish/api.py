@@ -944,8 +944,8 @@ SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskom
                      "through, and not every service of those laws has an entry. Some entries rest on a central regulation. The registered services "
                      "beside an entry are those a kommune has put in Felles datakatalog; that they belong to the entry is this project's reading, "
                      "not reviewed and not stated by the kommune. A basis whose section is not in the data is not thereby repealed. The description of "
-                     "a service type is quoted word for word from the law or a central regulation; where the law no more than names the service, a "
-                     "language model wrote it, and it says so. Nobody has reviewed which sentences were picked, or what the model wrote.")
+                     "a service type is quoted word for word from the law or a central regulation; where the law no more than names the service, from a "
+                     "page of a public body, or a language model wrote it, and it says so. Nobody has reviewed which sentences were picked, or what the model wrote.")
 CATALOGUE_IS = ("A catalogue service is what a public body itself has registered in Felles datakatalog (data.norge.no): the name of the service and "
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
@@ -1003,17 +1003,24 @@ def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     # What a model wrote stands in model_text alone, where it has passed the gate; with no such row there is nothing to show.
     written = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE kind = \'description\''))} if _has_table(db, "model_text") else {}
     for r in rows:
+        r["below"] = None
         if text := written.get(r["model_text_id"]):
-            r |= {"passages": [{"text": c["text"], "section_ids": list(dict.fromkeys(x["section_id"] for x in c["citations"]))} for c in json.loads(text["claims"])],
-                  "generated_by": json.loads(text["generated_by"]), "written_on": text["written_on"], "mark": text["mark"]}
-    ids = sorted({s for r in rows for p in r["passages"] for s in p["section_ids"]})
+            of_model = {"passages": [{"text": c["text"], "section_ids": list(dict.fromkeys(x["section_id"] for x in c["citations"]))} for c in json.loads(text["claims"])],
+                        "generated_by": json.loads(text["generated_by"]), "written_on": text["written_on"], "mark": text["mark"]}
+            # Under a public body's words a model's text is a description of its own, with its own mark: the two are never one text (issue #454).
+            r |= {"below": {"source_type": "model", **of_model}} if r["source_type"] == "public_body" else of_model
+    ids = sorted({s for r in rows for d in (r, r["below"] or {"passages": []}) for p in d["passages"] for s in p["section_ids"]})
     named: dict[str, dict[str, Any]] = {}
     for start in range(0, len(ids), 500):
         part = ids[start:start + 500]
         named.update((r["section_id"], r) for r in map(dict, db.execute(
             'SELECT s.id AS section_id, s.number AS section_number, s.title AS section_title, s.document_id, d.title AS document_title, d.short_title AS document_short_title '
             f'FROM "section" AS s LEFT JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN ({", ".join("?" * len(part))})', part)))
-    return {r.pop("service_type_id"): dict(r, passages=[{"text": p["text"], "sections": [named[s] for s in p["section_ids"]]} for p in r["passages"]]) for r in rows}
+
+    def with_sections(passages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [{"text": p["text"], "sections": [named[s] for s in p["section_ids"]], "source": p.get("source")} for p in passages]
+
+    return {r.pop("service_type_id"): dict(r, passages=with_sections(r["passages"]), below=r["below"] and dict(r["below"], passages=with_sections(r["below"]["passages"]))) for r in rows}
 
 
 def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
@@ -2214,7 +2221,7 @@ NORWEGIAN: dict[str, str] = {
                         "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
                         "oppføringen, er prosjektets lesning, ikke validert og ikke oppgitt av kommunen. En hjemmel der paragrafen ikke er i dataene, er ikke "
                         "dermed opphevet. Beskrivelsen av en tjenestetype er sitert ord for ord fra loven eller en sentral forskrift. Der loven "
-                        "bare nevner tjenesten, har en språkmodell skrevet den, og det står ved teksten. Ingen har kontrollert hvilke setninger "
+                        "bare nevner tjenesten, er den sitert fra en side hos et offentlig organ, eller en språkmodell har skrevet den, og det står ved teksten. Ingen har kontrollert hvilke setninger "
                         "som er valgt ut, eller det modellen har skrevet."),
     CATALOGUE_IS: ("En tjeneste i katalogen er det et offentlig organ selv har registrert i Felles datakatalog (data.norge.no): navnet på tjenesten og "
                    "organet som har ansvaret. Nesten ingen av dem oppgir lovhjemmel, og ingen er lagt til her. De få som gjør det, er "
