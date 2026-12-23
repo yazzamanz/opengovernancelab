@@ -112,6 +112,6 @@ def test_one_caveat_with_a_short_form_shows_it_and_folds_the_whole_one():
 def test_the_supervision_page_has_a_short_form_for_each_of_its_caveats():
     body = {"page": {}, "caveats": ["a", "b"], "caveats_nb": ["Først.", "Sist."], "caveats_nb_short": ["F.", "S."]}
     note = render('(b => supervisionCaveats(b))', body)
-    assert text(find(note, "p")[0]) == "Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune. Ingen jurist har vurdert noen av paragrafene."
+    assert text(find(note, "p")[0]) == "Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune. Ingen rad er validert, og ingen jurist har vurdert paragrafene."
     assert len(find(note, "li")) == 4 and text(find(note, "li")[-1]) == "Sist."
     assert "forbehold om hvordan" in text(find(render('(b => supervisionCaveats(b))', {**body, "caveats_nb_short": None}), "p")[0])

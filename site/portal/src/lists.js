@@ -261,7 +261,7 @@ function supervisionCaveats(body) {
     "Målt 22. desember 2026, for versjon 1 av programmet: To KI-økter leste de 26 paragrafene som da nevnte en kommune, hver for seg, og fant at myndigheten stemte i alle 26. Den ene økten hadde skrevet programmet og sett de fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. At radene stemmer, viser ikke at listen er fullstendig.",
     ...body.caveats_nb.slice(-1)],
     // The short forms of the page's own three (issue #415), and the API's own for the last. The box shows the first two.
-    caveats_nb_short: Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === body.caveats_nb.length ? ["Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune.", "Ingen jurist har vurdert noen av paragrafene.",
+    caveats_nb_short: Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === body.caveats_nb.length ? ["Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune.", "Ingen rad er validert, og ingen jurist har vurdert paragrafene.",
       "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(-1)] : undefined });
 }
 async function supervisionView() {
