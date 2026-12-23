@@ -421,6 +421,15 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     assert '"Les lovteksten")' in page and "Les lovteksten og kravene" not in page                                               # the way in from the kommune page
 
 
+def test_a_service_types_page_opens_with_what_the_service_is_and_marks_a_text_ai_wrote():
+    """Issue #450: the description stands right under the name, before who gets the service; AI's mark stands beside AI's words."""
+    services = (ROOT / "site" / "portal" / "src" / "services.js").read_text("utf-8")
+    view = services[services.index("function serviceTypeView"):]
+    assert view.index('t.label),\n    typeDescription(t.description)') < view.index('"For: " + t.recipients')
+    block = services[services.index("const typeDescription"):services.index("// A service a kommune has registered")]
+    assert 'd.source_type === "model"' in block and "d.mark" in block and "describedBy(p.sections[0])" in block
+
+
 def test_a_service_types_page_lists_the_rest_of_each_chapter_without_giving_it_a_role():
     """Issue #157: the other sections of the chapters a service is read from, by Lovdata's own chapters. Only a section the
     service is read from carries a role; the law graph's "Uten kapittel" is never shown as a chapter of the law."""

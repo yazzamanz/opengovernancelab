@@ -943,17 +943,23 @@ SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskom
                      "for a person to go through, not an overview of what kommuner must provide. It is not complete: only some laws were gone "
                      "through, and not every service of those laws has an entry. Some entries rest on a central regulation. The registered services "
                      "beside an entry are those a kommune has put in Felles datakatalog; that they belong to the entry is this project's reading, "
-                     "not reviewed and not stated by the kommune. A basis whose section is not in the data is not thereby repealed.")
+                     "not reviewed and not stated by the kommune. A basis whose section is not in the data is not thereby repealed. The description of "
+                     "a service type is quoted word for word from the law or a central regulation; where the law no more than names the service, a "
+                     "language model wrote it, and it says so. Nobody has reviewed which sentences were picked, or what the model wrote.")
 CATALOGUE_IS = ("A catalogue service is what a public body itself has registered in Felles datakatalog (data.norge.no): the name of the service and "
                 "the body responsible. Nearly none of them state a legal basis, and none is made up here. The few that do are reporting forms; "
                 "their bases are shown with the forms from Oppgaveregisteret. The catalogue is not a full list of public services: a body that "
                 "has registered nothing is not in it, and most entries are digital services registered through Altinn. For the services kommuner "
                 "have registered, this project has written down which of its draft service types each belongs to, or why it has none: that is the "
                 "project's reading, not reviewed and not in the catalogue. Few kommuner have registered any.")
-SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "service_type_catalogue_service", "catalogue_service", "section", "chapter", "document")
+SERVICE_TYPE_TABLES = ("service_type", "service_type_basis", "service_type_description", "service_type_catalogue_service", "catalogue_service", "section", "chapter", "document")
 BASIS_ROW = ('SELECT b.service_type_id, b.ordinal, b.role, b.ref, b.section_id, b.document_id, b.in_build, s.number AS section_number, s.title AS section_title, s.chapter_id, '
              'd.title AS document_title, d.short_title AS document_short_title FROM "service_type_basis" AS b '
              'LEFT JOIN "section" AS s ON s.id = b.section_id LEFT JOIN "document" AS d ON d.id = b.document_id')
+
+
+def service_type_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return SERVICE_TYPE_TABLES + (("model_text",) if _has_table(db, "model_text") else ())
 
 
 def _has_services(db: sqlite3.Connection) -> None:
@@ -988,8 +994,30 @@ def _chapters_of(bases: list[dict[str, Any]], sections: Mapping[str, list[dict[s
     return list(out.values())
 
 
+def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """What each service type is, each passage with the sections it is quoted from or rests on (issue #450)."""
+    if not _has_table(db, "service_type_description"):
+        return {}
+    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), generated_by=None, written_on=None, mark=None)
+            for r in map(dict, db.execute('SELECT * FROM "service_type_description"'))]
+    # What a model wrote stands in model_text alone, where it has passed the gate; with no such row there is nothing to show.
+    written = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE kind = \'description\''))} if _has_table(db, "model_text") else {}
+    for r in rows:
+        if text := written.get(r["model_text_id"]):
+            r |= {"passages": [{"text": c["text"], "section_ids": list(dict.fromkeys(x["section_id"] for x in c["citations"]))} for c in json.loads(text["claims"])],
+                  "generated_by": json.loads(text["generated_by"]), "written_on": text["written_on"], "mark": text["mark"]}
+    ids = sorted({s for r in rows for p in r["passages"] for s in p["section_ids"]})
+    named: dict[str, dict[str, Any]] = {}
+    for start in range(0, len(ids), 500):
+        part = ids[start:start + 500]
+        named.update((r["section_id"], r) for r in map(dict, db.execute(
+            'SELECT s.id AS section_id, s.number AS section_number, s.title AS section_title, s.document_id, d.title AS document_title, d.short_title AS document_short_title '
+            f'FROM "section" AS s LEFT JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN ({", ".join("?" * len(part))})', part)))
+    return {r.pop("service_type_id"): dict(r, passages=[{"text": p["text"], "sections": [named[s] for s in p["section_ids"]]} for p in r["passages"]]) for r in rows}
+
+
 def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
-    """Service types whole, each with the sections it is read from, in the order the project wrote them, and the chapters those
+    """Service types whole, each with what it is, the sections it is read from, in the order the project wrote them, and the chapters those
     sections stand in with all their sections (issue #157)."""
     bases: dict[str, list[dict[str, Any]]] = {}
     for row in map(dict, db.execute(BASIS_ROW + " ORDER BY b.service_type_id, b.ordinal")):
@@ -1007,7 +1035,8 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
     for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
                                     'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
         registered.setdefault(row.pop("service_type_id"), []).append(row)
-    return [dict(r, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
+    descriptions = _descriptions_of(db)
+    return [dict(r, description=descriptions.get(r["id"]), kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 
@@ -1015,7 +1044,7 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
 def service_types(request: Request) -> Answer:
     """The project's draft list of the services of kommuner and fylkeskommuner, each with its legal basis (value case 5, a draft)."""
     _has_services(request.db)
-    return Answer(service_types_of(request.db), SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(service_types_of(request.db), service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 def service_type(request: Request) -> Answer:
@@ -1023,7 +1052,7 @@ def service_type(request: Request) -> Answer:
     found = service_types_of(request.db, "WHERE id = ?", (request.path_args["id"],))
     if not found:
         raise ApiError(404, f"no service type has the id {request.path_args['id']!r} in this build")
-    return Answer(found[0], SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+    return Answer(found[0], service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
 def section_service_types(request: Request) -> Answer:
@@ -1031,7 +1060,7 @@ def section_service_types(request: Request) -> Answer:
     _has_services(request.db)
     request.one("section", request.path_args["id"])
     found = service_types_of(request.db, 'WHERE id IN (SELECT service_type_id FROM "service_type_basis" WHERE section_id = ?)', (request.path_args["id"],))
-    return Answer(found, SERVICE_TYPE_TABLES, statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
+    return Answer(found, service_type_tables(request.db), statements=CURATED_TYPES, caveats=(SERVICE_TYPES_ARE,))
 
 
 EXPLORE_IS = ("The explore graph is a slice of the build drawn as one picture: the project's draft service types, the sections each is read from, "
@@ -2143,7 +2172,9 @@ NORWEGIAN: dict[str, str] = {
                         "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
                         "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
                         "oppføringen, er prosjektets lesning, ikke validert og ikke oppgitt av kommunen. En hjemmel der paragrafen ikke er i dataene, er ikke "
-                        "dermed opphevet."),
+                        "dermed opphevet. Beskrivelsen av en tjenestetype er sitert ord for ord fra loven eller en sentral forskrift. Der loven "
+                        "bare nevner tjenesten, har en språkmodell skrevet den, og det står ved teksten. Ingen har kontrollert hvilke setninger "
+                        "som er valgt ut, eller det modellen har skrevet."),
     CATALOGUE_IS: ("En tjeneste i katalogen er det et offentlig organ selv har registrert i Felles datakatalog (data.norge.no): navnet på tjenesten og "
                    "organet som har ansvaret. Nesten ingen av dem oppgir lovhjemmel, og ingen er lagt til her. De få som gjør det, er "
                    "rapporteringsskjemaer; hjemlene deres vises sammen med skjemaene fra Oppgaveregisteret. Katalogen er ikke en full liste over "
