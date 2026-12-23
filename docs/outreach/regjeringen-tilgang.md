@@ -1,8 +1,8 @@
-# Utkast: forespørsel om tilgang til regjeringen.no
+# Forespørsel om tilgang til regjeringen.no
 
-Utkast skrevet av en KI-økt 22. desember 2026. Ikke sendt. Eieren av prosjektet leser, fyller ut feltene i [hakeparentes] og sender selv.
+Sendt av eieren av prosjektet 22. desember 2026 til Departementenes digitaliseringsorganisasjon (DIO), som drifter regjeringen.no: redaksjonen@dio.dep.no. Svar er ikke ført inn her ennå.
 
-Mottakeren står åpen fordi siden «om nettstedet» på regjeringen.no svarte HTTP 403 da den ble forsøkt hentet 22. desember 2026. Åpne siden i en vanlig nettleser og sett inn det organet som oppgis å drifte nettstedet.
+Teksten under er utkastet, skrevet av en KI-økt samme dag. Brevet som ble sendt, ber også om høringsfrister og åpne høringer. Det sier at vi planlegger å lese RSS-strømmen i det nattlige bygget, og at vi slutter hvis de har innvendinger.
 
 ---
 
