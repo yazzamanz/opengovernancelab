@@ -14,7 +14,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -133,6 +133,7 @@ KOR_DUTIES = [{
 KOR_LINKS = [{"id": f"link:kor-{n}", "from": "kor:1", "to": to, "to_document": document, "target_status": status, "section_number": number, "reference_as_written": number and f"§ {number}",
               "title_as_written": "Lov om prøving", "title_as_written_names_another_document": None, "target_url": None}
              for n, to, document, status, number in ((1, S2, LAW, "current", "2"), (2, LAW, LAW, "current", None), (3, "law:1992-12-04-126", "law:1992-12-04-126", "not_in_current_pack", "8"))]
+moreduties.FEWEST_BY_WORDS = 0          # likewise; tests/test_more_duties.py has sections the further rules mark
 supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 reporting.FEWEST_ROWS = 0   # likewise; tests/test_reporting.py has sections that ask for a report
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
@@ -473,6 +474,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     services.run(build, {})
     regelide.run(build, {})
     duties.run(build, {})
+    moreduties.run(build, {})
     reporting.run(build, {})
     supervision.run(build, {})
     kor.run(build, {})

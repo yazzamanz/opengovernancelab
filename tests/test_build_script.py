@@ -89,16 +89,17 @@ def _draft_files() -> list[Path]:
     return sorted({*core.rglob("*model_drafts.jsonl"), *(core / "publish" / "drafts").glob("*.jsonl")})
 
 
-def test_every_file_of_drafts_in_the_repository_reaches_the_build_in_one_file(tmp_path):
-    """The option takes one file, and given twice the last would win without a word: the other texts would be gone from the site."""
+def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
+    """The texts in one joined file, and the sections AI found (live by the owner's yes of 23 December 2026, PR #481) in a file of their own."""
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"']
+    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', "core/publish/drafts/duty_finds.jsonl"]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
-    files = _draft_files()
+    files = [f for f in _draft_files() if f != root / "core/publish/drafts/duty_finds.jsonl"]
+    assert len(files) == len(_draft_files()) - 1
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
     assert {"description", "decision_sheet", "kommune_brief", "service_type"} <= {d["kind"] for d in joined}
 

@@ -97,7 +97,7 @@ const NOW = [
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Mange plikter mangler: I forskrifter fant programmet under halvparten av paragrafene med en plikt." },
+    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Den første listen mangler mange: I forskrifter har den under halvparten av paragrafene med en plikt. Flere, også funnet av KI, står på en egen liste." },
   { thing: "kommune", title: "Hvilke departementer kommer kommunens plikter fra?", roles: ["kommuneleder", "jurist", "storting"], draft: true,
     text: "Se hvilket departement hver lov og forskrift hører til, og hvor mange av dem som har paragrafer som kan legge en plikt på kommunen.",
     go: ["departementer", "Se departementene"],
