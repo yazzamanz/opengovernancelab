@@ -253,3 +253,9 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** SSB's PxWeb API answered HTTP 400 to the table-12364 request that the build always makes. The same URL answered 200 a few minutes later. The build stopped in the law-graph step, with "because of a source: SSB could not be read". Netlify's production build of 42d108e and several previews failed in the same window, each about a minute in. 400 is a client error, so it is not retried, and no last good copy was used.
 
 **Check.** When a whole build stops on a source, run that source's request again by hand before blaming the PR. A 400 that comes and goes is the source's fault. The fix belongs in the connector: treat it as passing, or fall back to the last good copy (#521).
+
+## 2026-12-23: two PASSes on #475 never opened the workbench's case page
+
+**What happened.** At 3ca9513 a tester opened `#arbeidsbenk/<kode>/<sak>` in a browser for the first time. The case title and its "Når:" line are the model's own proposal, and they stood outside the KI box. The copied saksframlegg also said "Frist: …" with no mark. The fault was already there at 885634f, which QA had passed.
+
+**Check.** On any PR that adds a route, open every new route and every sub-route that it links to at 1920 px before passing it. Use the copy and print buttons as well: text copied out of the page must carry the same marks as the page itself.
