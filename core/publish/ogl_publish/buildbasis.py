@@ -44,10 +44,11 @@ def _solutions(db: sqlite3.Connection) -> list[dict[str, Any]]:
 
 def overview(db: sqlite3.Connection) -> dict[str, Any]:
     """Every service with the parts we have and miss, and every known system and catalogue."""
-    labels = {r["id"]: r for r in map(dict, db.execute('SELECT id, label, level FROM "service_type"'))}
+    labels = {r["id"]: r for r in map(dict, db.execute('SELECT id, label, level, generated_by, drafted FROM "service_type"'))}
     services = [{"id": r["service_type_id"], "label": labels[r["service_type_id"]]["label"], "level": labels[r["service_type_id"]]["level"], "parts": json.loads(r["parts"]),
                  "has_basis": r["basis"] is not None, "quotes": r["quotes"], "quotes_not_found": len(json.loads(r["quotes_not_found"])),
-                 "generated_by": json.loads(r["basis"])["generated_by"] if r["basis"] else None, "review_status": r["review_status"]}
+                 "generated_by": json.loads(r["basis"])["generated_by"] if r["basis"] else None, "review_status": r["review_status"],
+                 "service_type_generated_by": json.loads(labels[r["service_type_id"]]["generated_by"]), "service_type_drafted": labels[r["service_type_id"]]["drafted"]}
                 for r in map(dict, db.execute('SELECT * FROM "service_build_basis" ORDER BY service_type_id'))]
     everything = _solutions(db)
     return {"services": services, **{name: [s for s in everything if s["place"] == place] for name, place in (("solutions", "solution"), ("shared_parts", "shared_part"), ("catalogues", "catalogue"))}}
@@ -60,7 +61,7 @@ def _in_order(db: sqlite3.Connection, sql: str, ids: list[str]) -> list[dict[str
 
 def whole(db: sqlite3.Connection, id_: str) -> dict[str, Any] | None:
     """Everything the build has for building one service, with the brief; None when there is no such service."""
-    row = db.execute('SELECT b.*, t.label, t.level, t.recipients FROM "service_build_basis" AS b JOIN "service_type" AS t ON t.id = b.service_type_id WHERE b.service_type_id = ?', (id_,)).fetchone()
+    row = db.execute('SELECT b.*, t.label, t.level, t.recipients, t.generated_by AS type_by, t.drafted FROM "service_build_basis" AS b JOIN "service_type" AS t ON t.id = b.service_type_id WHERE b.service_type_id = ?', (id_,)).fetchone()
     if row is None:
         return None
     row = dict(row)
@@ -79,7 +80,7 @@ def whole(db: sqlite3.Connection, id_: str) -> dict[str, Any] | None:
                                                 f'WHERE section_id IN ({marks}) ORDER BY issuer, rundskriv_title, id', section_ids)]
     everything = _solutions(db)
     basis = json.loads(row["basis"]) if row["basis"] else None
-    data = {"id": id_, "label": row["label"], "level": row["level"], "recipients": row["recipients"], "review_status": row["review_status"], "parts": json.loads(row["parts"]),
+    data = {"id": id_, "label": row["label"], "level": row["level"], "recipients": row["recipients"], "service_type_generated_by": json.loads(row["type_by"]), "service_type_drafted": row["drafted"], "review_status": row["review_status"], "parts": json.loads(row["parts"]),
             "sections": sections, "regulations": regulations, "guidance": guidance, "functions": json.loads(row["functions"]), "basis": basis,
             "quotes": row["quotes"], "quotes_not_found": json.loads(row["quotes_not_found"]),
             "solutions": [s for s in everything if s["place"] == "solution" and id_ in s["service_types"]],
@@ -185,7 +186,8 @@ def brief(data: Mapping[str, Any]) -> str:
     if b:
         out += _basis_text(data)
     else:
-        out += ["## Hva tjenesten er", "", f"{data['label']}. For: {data['recipients'] or 'ikke skrevet ned'}. Ytes av: {data['level']}.", ""]
+        out += ["## Hva tjenesten er", "", f"{data['label']}. For: {data['recipients'] or 'ikke skrevet ned'}. Ytes av: {data['level']}.", "",
+                f"Navnet, mottakerne og paragrafene er skrevet av KI ({data['service_type_generated_by']['model']} {data['service_type_generated_by']['version']}, {data['service_type_drafted']}). Ikke validert.", ""]
     out += ["## Kostnad", ""]
     if b:
         lost = {(q["source"], q["quote"]) for q in data["quotes_not_found"]}
