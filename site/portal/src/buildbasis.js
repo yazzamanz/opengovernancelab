@@ -133,6 +133,7 @@ async function buildBasisView() {
     el("ul", { class: "list" }, whole.map(s => el("li", {}, link("service-type/" + enc(s.id), s.label), el("span", { class: "tag ok" }, number(partOf(s, "rules").count) + " regler, " + number(partOf(s, "tests").count) + " testtilfeller")))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva vi har for hver tjeneste"),
       el("p", {}, number(count("guidance")) + (count("guidance") === 1 ? " tjeneste har" : " tjenester har") + " rundskriv eller veiledning som nevner paragrafene. " + number(count("costs")) + " har et kostnadstall for området i KOSTRA. " + number(count("solutions")) + " har minst én løsning vi kjenner."),
+      el("p", { class: "soft" }, "Listen over tjenester og paragrafene bak dem er skrevet av KI (" + aiWrote(d.services.map(s => ({ generated_by: s.service_type_generated_by, drafted: s.service_type_drafted }))) + "). ", notReviewed()),
       dataTable("Tallene er antall. En strek betyr at vi ikke har noe. Rekkefølgen velger du selv.", [{ head: "Tjeneste", value: s => s.label, cell: s => link("service-type/" + enc(s.id), s.label) }, column("Paragrafer", "sections"), column("Forskrifter", "regulations"),
         column("Veiledning", "guidance"), column("Regler", "rules"), column("Tester", "tests"), column("Løsninger", "solutions")], d.services, { id: "grunnlag", label: "Finn en tjeneste", sort: 0 })),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Løsninger som finnes (" + number(d.solutions.length) + ")"),

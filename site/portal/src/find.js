@@ -106,7 +106,7 @@ function besideBlock(found, q) {
     kommuner.length ? el("section", { "aria-labelledby": "funn-kommune" }, el("h2", { id: "funn-kommune" }, kommuner.length > 1 ? "Kommuner" : "Kommune"),
       el("ul", { class: "list" }, kommuner.map(k => el("li", {}, link("kommune/" + enc(k.code), k.name), el("div", { class: "soft" }, "Oppgaver, kostnader og endringer i kommunen"))))) : null,
     services.length ? el("section", { "aria-labelledby": "funn-tjenester" }, el("h2", { id: "funn-tjenester" }, "Tjenester"),
-      el("p", { class: "soft" }, "Fra vår liste over tjenester og paragrafene bak dem. ", notReviewed(), services.length > 1 ? " De med flest av ordene dine i navnet står først, så de korteste navnene." : null), readAs(services, q),
+      el("p", { class: "soft" }, "Fra vår liste over tjenester og paragrafene bak dem. ", typesByAi(services), services.length > 1 ? " De med flest av ordene dine i navnet står først, så de korteste navnene." : null), readAs(services, q),
       el("ul", { class: "list" }, services.slice(0, FEW).map(item)),
       rest.length ? el("details", {}, el("summary", {}, "Vis " + number(rest.length) + " til"), el("ul", { class: "list" }, rest.map(item))) : null) : null);
 }
