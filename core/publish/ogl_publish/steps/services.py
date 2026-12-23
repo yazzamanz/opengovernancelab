@@ -19,6 +19,11 @@ Two different things, kept apart:
 ``unreviewed`` like the list itself: the kommune states no legal basis, and the sections come from the service type. One
 registered after the project read the catalogue is ``not_read``, and nothing is guessed for it.
 
+**What each service type is** (``service_type_description``, issue #450). Sentences of the law or a central regulation, word for
+word, each with its section; or, where the law no more than names the service, the id of a text a language model wrote. That text
+comes only through ``--model-drafts`` and its gate and stands in ``model_text`` with its marks; no word of it is here. SSB publishes no description of a
+KOSTRA function. A quote that is not in tonight's law is left out and counted, never shown as if it still stood.
+
 **A section that is not found is never called repealed.** The list was written against the laws of one day. When a
 later pack does not have a section under the same number, the row says ``in_build: false`` and nothing more.
 
@@ -35,21 +40,24 @@ import hashlib
 import json
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.services import LEFT_OUT_REASONS, load_catalogue_links
+from ogl_ontology.services import LEFT_OUT_REASONS, basis_document, load_catalogue_links
 
 from ..build import Build
-from ..modeltext import marking_faults
+from ..modeltext import REVIEW_STATUS, Sources, marking_faults
 from ..tables import Column, Table
-from .modeltext import INPUT as DRAFTS, drafts_of
+from .modeltext import INPUT as DRAFTS, drafts_of, files_with
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
 # The catalogue has held about 1,600 services. Far fewer means it was not read whole.
 FEWEST_SERVICES = 500
 FEWEST_TYPES = 20
+# Of the 84 descriptions quoted from the law. A law that is changed takes its quote off the page; this many gone is not changed laws but a pack read wrongly.
+FEWEST_DESCRIPTIONS = 50
 COVERS = "the records, in the file's order, without the time and the query of each fetch"
 KOMMUNE_FORM = "KOMM"   # the organisation form of a kommune, as the catalogue writes it
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
@@ -80,6 +88,20 @@ SERVICE_TYPE_BASIS = Table(
         Column("ref", nullable=False, description="the provision as the project wrote it"),
         Column("section_id", description="the section in this build; empty when the build has no section under that number"),
         Column("document_id", description="the law named"), Column("in_build", "boolean", nullable=False),
+    ))
+
+SERVICE_TYPE_DESCRIPTION = Table(
+    name="service_type_description", sources=(TYPES,),
+    description="What a service type is, in a few sentences: quoted from the law or a central regulation, or the id of a text a language model wrote.",
+    key=("service_type_id",),
+    columns=(
+        Column("service_type_id", nullable=False),
+        Column("source_type", nullable=False, description="law (quoted word for word) or model (a language model wrote it, because the law no more than names the service)"),
+        Column("passages", "json", nullable=False, description="the law's text: each passage with text and section_ids, the section it is quoted from. \" […] \" stands where words of the "
+                                                                "section are left out. Empty when nothing of it stands in this build, and when a model wrote the description"),
+        Column("model_text_id", description="the row of model_text with the description, when a model wrote it; that table is there only with --model-drafts, and only with what passed the gate"),
+        Column("review_status", nullable=False, description="unreviewed on every row: nobody has reviewed which sentences were picked, or a model's text"),
+        Column("left_out", "json", nullable=False, description="what is not shown and why: ref and reason, for a quote this build does not have"),
     ))
 
 CATALOGUE_SERVICE = Table(
@@ -118,7 +140,7 @@ SECTION_SERVICE_TIE = Table(
         Column("generated_by", "json", nullable=False, description="the model and version that proposed the tie"), Column("drafted", nullable=False, description="the day it did (YYYY-MM-DD)"),
     ))
 
-TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
+TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, SERVICE_TYPE_DESCRIPTION, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
 VIA = ("named", "chapter", "document")
 TIE_LINE = "section_service_tie"   # a line of this kind in the file of drafts (--model-drafts) is one place a model tied to services
 TIE_FIELDS = {"id", "kind", "document_id", "document_title", "chapter_id", "chapter_title", "service_types", "written_on", "generated_by", "review_status"}
@@ -224,6 +246,55 @@ def section_ties(lines: list[Mapping[str, Any]], sections: list[Mapping[str, Any
     return rows, gone
 
 
+def _words(text: str) -> str:
+    return " ".join(text.split())
+
+
+def quoted(text: str | None, quotes: list[str]) -> str | None:
+    """The quotes as one text, when each stands in ``text`` as whole sentences or lines, in this order; otherwise None.
+
+    Only the white space may differ. " […] " stands where words of the section are left out between two quotes, and "[…]" before the first or
+    after the last one when that breaks into a list or a sentence, so that a part of a rule is never read as the whole.
+    """
+    lines = [_words(line) for line in (text or "").splitlines()]
+    whole, out, at = "\n".join(lines), "", 0
+    for quote in map(_words, quotes):
+        start = whole.find(quote, at)
+        while start > 0 and not (whole[start - 1] == "\n" or whole[start - 2:start] in (". ", ": ")):
+            start = whole.find(quote, start + 1)
+        end = start + len(quote)
+        if start < 0 or not (end == len(whole) or whole[end] == "\n" or quote[-1] in ".:"):
+            return None
+        between = whole[at:start]
+        if out:
+            out += between if not between.strip() else " […] "
+        else:
+            out = "[…] " if quote[:1].islower() else ""   # an item of a list, without the words that open it
+        out, at = out + quote, end
+    follows = whole[at:].lstrip()
+    return out + (" […]" if follows and (out[-1:] != "." or follows[0].islower()) else "")
+
+
+def describe(record: Mapping[str, Any], sources: Sources) -> dict[str, Any] | None:
+    """The row that says what a service type is, or None when the record brings no description."""
+    entry = record.get("description")
+    if not entry:
+        return None
+    row = {"service_type_id": record["id"], "source_type": entry.get("source_type"), "passages": [], "model_text_id": entry.get("draft"),
+           "review_status": REVIEW_STATUS, "left_out": []}
+    for passage in entry.get("passages") or ():
+        keys = sources.at(*basis_document(passage["ref"]))
+        section, reason = (sources.sections[keys[0]], "quote_not_in_section") if len(keys) == 1 else (None, "section_not_in_build")
+        if section and (section["status"] == "repealed" or sources.documents[section["document_id"]].get("in_force_state") == "not_in_force"):
+            section, reason = None, "not_in_force"
+        text = quoted(section["text"], passage["quotes"]) if section else None
+        if text:
+            row["passages"].append({"text": text, "section_ids": keys})
+        else:
+            row["left_out"].append({"ref": passage["ref"], "reason": reason})
+    return row
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     types, catalogue = _lines(build.input(TYPES).path), _lines(build.input(CATALOGUE).path)
     sections = {r["id"]: r["document_id"] for r in build.rows("section")}
@@ -248,6 +319,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         })
     build.add(SERVICE_TYPE, type_rows)
     build.add(SERVICE_TYPE_BASIS, basis_rows)
+    sources = Sources.of(build.rows("document"), build.rows("section"))
+    descriptions = [row for row in (describe(record, sources) for record in types) if row]
+    build.add(SERVICE_TYPE_DESCRIPTION, descriptions)
 
     read, known = load_catalogue_links()["services"], {r["id"] for r in type_rows}
     service_rows, tie_rows = [], []
@@ -272,7 +346,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     section_tie_rows, ties_gone = section_ties([] if broken else tie_lines, build.rows("section"), build.rows("chapter"), known,
                                               {(b["section_id"], b["service_type_id"]) for b in basis_rows if b["section_id"]})
     if tie_lines:
-        build.add(SECTION_SERVICE_TIE, section_tie_rows)
+        build.add(replace(SECTION_SERVICE_TIE, sources=(TYPES, *files_with(build, TIE_LINE))), section_tie_rows)
         build.check_none(TIES_MARKED, [f"{r['section_id']} {r['service_type_id']}" for r in section_tie_rows
                                        if (r["link_class"], r["review_status"]) != ("curated", "unreviewed") or r["via"] not in VIA or not r["drafted"]
                                        or not all(r["generated_by"].get(k) for k in ("model", "version"))])
@@ -295,6 +369,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.check_none("services: a service area's linked section is one its service types are read from, or the link says why not",
                          sorted(f"{r['service_area_id']} {r['section_id']}" for r in build.rows("service_area_link") if r["service_area_id"] in read_from
                                 and (r["section_id"] in read_from[r["service_area_id"]]) == bool(r["outside_service_types"])))
+    build.check_none("services: every service type has a description row", sorted({r["id"] for r in type_rows} - {r["service_type_id"] for r in descriptions}))
+    build.check_none("services: every description names its source: a section of this build for each passage",
+                     [r["service_type_id"] for r in descriptions if r["source_type"] not in ("law", "model")
+                      or any(not p["text"] or not p["section_ids"] or not set(p["section_ids"]) <= set(sections) for p in r["passages"])])
+    build.check_none("services: every description is unreviewed, and names a model's text only when a model wrote it, with no words of it here",
+                     [r["service_type_id"] for r in descriptions if r["review_status"] != REVIEW_STATUS or (r["source_type"] == "model") != bool(r["model_text_id"])
+                      or (r["model_text_id"] and r["passages"])])
+    shown = [r for r in descriptions if r["passages"]]
+    from_law = sum(r["source_type"] == "law" for r in descriptions)
+    build.check("services: the descriptions stand in this build's law", len(shown) >= FEWEST_DESCRIPTIONS, f"{len(shown)} of {from_law} from the law have text; at least {FEWEST_DESCRIPTIONS}")
     build.check_none("services: no service type is there twice", [k for k, n in Counter(r["id"] for r in type_rows).items() if n > 1])
     build.check("services: the catalogue was read whole", len(service_rows) >= FEWEST_SERVICES, f"{len(service_rows)} services; at least {FEWEST_SERVICES}")
     build.check_none("services: no catalogue service is there twice", [k for k, n in Counter(r["id"] for r in service_rows).items() if n > 1])
@@ -318,6 +402,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "that_reach_a_section": len({r["catalogue_service_id"] for r in tie_rows if r["service_type_id"] in has_section}),
             "service_types_with_one": len({r["service_type_id"] for r in tie_rows}),
         },
+        "descriptions": {"from_the_law": len(shown), "left_to_a_model": sum(r["source_type"] == "model" for r in descriptions),
+                         "without_text": sorted(r["service_type_id"] for r in descriptions if r["source_type"] == "law" and not r["passages"]),
+                         "left_out": sorted(([r["service_type_id"], x["ref"], x["reason"]] for r in descriptions for x in r["left_out"]), key=str), "reviewed": 0},
         "service_types": len(type_rows), "by_level": dict(Counter(r["level"] for r in type_rows)), "reviewed": 0,
         "legal_bases": len(basis_rows), "legal_bases_not_in_build": sum(1 for b in basis_rows if not b["in_build"]),
         "sections_with_a_service_type": len({b["section_id"] for b in basis_rows if b["section_id"]}),

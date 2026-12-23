@@ -33,7 +33,7 @@ MODEL_TEXT = Table(
     description="A text a language model wrote, that passed the citation and premise gate. Not reviewed by anyone.",
     key=("id",),
     columns=(
-        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal or summary"),
+        Column("id", nullable=False), Column("kind", nullable=False, description="answer, proposal, summary or description"),
         Column("question", description="the question the text answers, as it was put; set on every answer"),
         Column("written_on", nullable=False, description="the day the model wrote the text (YYYY-MM-DD)"),
         Column("generated_by", "json", nullable=False, description="model and version"),
@@ -66,10 +66,22 @@ def input_names(files: int) -> list[str]:
 
 def drafts_of(build: Build, own: str | None = None) -> list[Any]:
     """The lines of the files of drafts, read as one: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
-    lines = [json.loads(line) for i in build.inputs if i.name == INPUT or i.name.startswith(INPUT + "_")
-             for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
-    kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
-    return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+    return [line for lines in _by_file(build, own).values() for line in lines]
+
+
+def files_with(build: Build, own: str) -> tuple[str, ...]:
+    """The inputs that hold lines of the kind ``own``: the source of the table made from them, when there is more than one file."""
+    return tuple(name for name, lines in _by_file(build, own).items() if lines)
+
+
+def _by_file(build: Build, own: str | None) -> dict[str, list[Any]]:
+    found: dict[str, list[Any]] = {}
+    for i in build.inputs:
+        if i.name == INPUT or i.name.startswith(INPUT + "_"):
+            lines = [json.loads(line) for line in Path(i.path).read_text("utf-8").splitlines() if line.strip()]
+            kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
+            found[i.name] = [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+    return found
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -113,3 +125,8 @@ def guard(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
                             if name != MODEL_TEXT.name and name not in NOT_THROUGH_THE_GATE and any(c.name == "generated_by" for c in table.columns)))
+    # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
+    if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
+        known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}
+        build.check_none("model text: the draft a service type's description names is among the drafts",
+                         [r["model_text_id"] for r in build.rows("service_type_description") if r["model_text_id"] and r["model_text_id"] not in known])

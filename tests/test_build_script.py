@@ -57,7 +57,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
-    --retrieved-at is not a file of data. A file of drafts named in the script is one that is committed."""
+    --retrieved-at is not a file of data. The drafts a model wrote are files of this repository (issue #450), and each must be there."""
     import argparse
     import re
 

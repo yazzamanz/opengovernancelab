@@ -12,7 +12,7 @@ import pytest
 from ogl_ontology.services import load_draft
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
-from ogl_publish.steps.modeltext import drafts_of
+from ogl_publish.steps.modeltext import drafts_of, files_with
 from ogl_publish.steps import modeltext
 from ogl_publish.steps.services import section_ties, tie_faults
 from ogl_publish.store import load
@@ -88,6 +88,7 @@ def test_ties_come_with_the_drafts_in_any_of_several_files_and_are_no_text_for_t
     build = Build([Input(name=n, path=str(tmp_path / f), source="d", licence="Apache-2.0", licence_verified=False, attribution="x") for n, f in zip(names, ("one.jsonl", "two.jsonl"))])
     assert names == ["model_drafts", "model_drafts_2"]
     assert drafts_of(build, "section_service_tie") == TIES and [d["id"] for d in drafts_of(build)] == ["a"]
+    assert files_with(build, "section_service_tie") == ("model_drafts_2",)   # the table names the file its rows are from
 
 
 def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_there(built):  # noqa: F811
