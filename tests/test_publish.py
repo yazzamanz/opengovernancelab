@@ -881,6 +881,7 @@ def test_both_forms_point_at_each_other(tmp_path: Path):
     api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
     plain = get(api, "/v1/eu-acts/32011l0083")
     assert plain["page"]["other_form"] == {"act": "32011l0083*", "documents": 1} and "not merged" in plain["caveats"][0]
+    assert plain["caveats_nb_short"][0] == "Lenker som skriver nummeret «32011l0083*», er ikke med i dette svaret."
     assert get(api, "/v1/eu-acts/32011l0083%2A")["page"]["other_form"] == {"act": "32011l0083", "documents": 1}
 
 
@@ -2066,7 +2067,7 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
 def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
-    missing = {}
+    missing, too_long = {}, {}
     for route in ROUTES:
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the caveats
             continue
@@ -2075,4 +2076,8 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
         untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
         if untranslated:
             missing[route.path] = untranslated
-    assert missing == {}
+        assert len(body["caveats_nb_short"]) == len(body["caveats"]), route.path
+        long = [s for c, s in zip(body["caveats"], body["caveats_nb_short"]) if s == c or len(s.split()) > 20]
+        if long:
+            too_long[route.path] = long
+    assert missing == {} and too_long == {}
