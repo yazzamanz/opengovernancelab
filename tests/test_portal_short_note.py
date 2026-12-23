@@ -23,6 +23,7 @@ from ogl_publish.store import load
 from test_portal_kommune import needs_chrome
 from test_portal_layout import CHROME, Quiet
 from test_publish import make_build
+from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {"care": "service-area-kommune/service_area:proving/0301", "kommune": "kommune/0301", "area": "service-area/service_area:proving",
@@ -123,10 +124,31 @@ def test_a_table_keeps_its_column_names_and_a_cut_is_told(notes):
     assert "Skjema | Etat" in notes["forms"]["all"]   # the heads that sort are buttons, and still names
     for page in PAGES:
         if "\nOg " in notes[page]["short"]:
-            assert re.search(r"\nOg \d+ til\.\n", notes[page]["short"]) and "Resten står på siden." in notes[page]["short"]
+            assert re.search(r"\nOg (?:\d+ til|flere)\.\n", notes[page]["short"]) and "Resten står på siden." in notes[page]["short"]
 
 
 @needs_chrome
 def test_the_whole_page_is_still_there_as_the_second_choice(notes):
     assert all(len(notes[page]["all"]) > len(notes[page]["short"]) for page in PAGES)
     assert "Om dataene:" in notes["care"]["all"] and "data-short" not in notes["care"]["allHtml"]
+
+
+@needs_node
+def test_what_is_cut_is_counted_table_by_table_and_from_the_whole_table():
+    note = (ROOT / "site" / "portal" / "src" / "note.js").read_text("utf-8")
+    script = """
+const row = (of, i) => ({ kind: "row", item: true, of, head: false, cells: [], text: of.name + " " + i + " " + "x".repeat(80) });
+const slag = { name: "Slag", rows: 900 }, nivaa = { name: "Nivå", rows: 0 };
+shortGroups = () => ({ always: [], groups: [{ lines: [...Array(50).keys()].map(i => row(slag, i)).concat([0, 1, 2].map(i => row(nivaa, i)), [{ kind: "p", text: "Grensen." }]) }] });
+shortSource = () => "Kilde."; headingText = () => "Tittel"; headOf = () => h1;
+const lines = shortLines().map(l => l.text), kept = lines.filter(t => t.startsWith("Slag ")).length;
+console.log(JSON.stringify([kept, lines.slice(-5)]));"""
+    stand_ins = """let BLOCK = "p", HOLDS_BLOCKS = "p", LEFT_OUT = "x", hereIs, plain, headingText, headOf; const number = n => String(n), h1 = { contains: () => false, compareDocumentPosition: () => 0 };
+const view = { querySelector: s => s === "h1" ? h1 : null, querySelectorAll: () => [] };\n"""
+    done = subprocess.run(["node", "-e", stand_ins + note.replace("const headOf", "headOf") + script], capture_output=True, text=True, check=True)
+    kept, last = json.loads(done.stdout)
+    # A table alone with two lines after it is counted once.
+    once = script.replace(".concat([0, 1, 2].map(i => row(nivaa, i)), [", ".concat([{ kind: \"p\", text: \"En.\" }, ").replace("lines.slice(-5)", "lines.filter(t => t.startsWith(\"Og \"))")
+    done = subprocess.run(["node", "-e", stand_ins + note.replace("const headOf", "headOf") + once], capture_output=True, text=True, check=True)
+    assert len(json.loads(done.stdout)[1]) == 1
+    assert last == [f"Og {900 - kept} til.", "Tabellen «Nivå» (3 rader) står på siden.", "Grensen.", "Resten står på siden.", "Kilde."]

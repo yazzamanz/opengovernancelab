@@ -97,6 +97,7 @@ KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form, as Oppgaveregisteret writes it"
 _LAW = "the text of a law or a regulation, as Lovdata publishes it"
+_LAW_BEFORE = "the text of a law or a regulation, as Lovdata published it before it changed"
 ADDRESSES: dict[str, str] = {
     "table section": _LAW,
     "table reference": _LAW,
@@ -105,6 +106,8 @@ ADDRESSES: dict[str, str] = {
     "data/explore.json": _LAW,
     "data/build_basis/*.json": _LAW,
     "data/build_basis/*.md": _LAW,
+    "data/section_history.json": _LAW_BEFORE,
+    "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
@@ -243,7 +246,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     if relative.startswith("data/build_basis/"):
