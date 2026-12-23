@@ -2,6 +2,9 @@
 
 ``ogl_publish export`` writes the list as ``data/outside_links.json``, so the weekly check can fetch one file from the site
 that is live and needs no build. Nothing is asked for here.
+
+**Lovdata's addresses are not in it.** They are never asked (AGENTS.md rule 2), and nearly every section has one: with them the
+list was 31.5 MB, more than a host takes of one file, and no build could be put on the site.
 """
 
 from __future__ import annotations
@@ -63,23 +66,15 @@ class Link:
     carried_by: list[dict[str, Any]] = field(default_factory=list)  # the first PLACES_KEPT
     places: int = 0  # how many times it is carried
     forms: list[tuple[str | None, str | None]] = field(default_factory=list)  # number and title of the forms whose page it is
-    in_data: bool | None = None  # for an address at Lovdata that names a law or regulation: whether the export has that document
-
-
-_LAW_IN_ADDRESS = re.compile(r"/(lov|forskrift)/(\d{4})[/-](\d\d)[/-](\d\d)(?:[/-](\d+))?")
-
-
-def law_named(url: str) -> tuple[str, str, int] | None:
-    """The document an address at Lovdata names: kind, date and number. Lovdata writes the number with and without a zero before it."""
-    found = _LAW_IN_ADDRESS.search(url)
-    return ("law" if found[1] == "lov" else "forskrift", f"{found[2]}-{found[3]}-{found[4]}", int(found[5] or 0)) if found else None
 
 
 def collect(dist: Path) -> dict[str, Link]:
-    """Every outside address in the export's files, with where it stands. Addresses inside the law's own text are text, not links."""
+    """Every outside address in the export's files but Lovdata's, with where it stands. Addresses inside the law's own text are text, not links."""
     links: dict[str, Link] = {}
 
-    def add(url: str, file: str, name: str | None, row: str | None, page: str | None) -> Link:
+    def add(url: str, file: str, name: str | None, row: str | None, page: str | None) -> Link | None:
+        if is_lovdata(url):
+            return None
         link = links.setdefault(url, Link(url))
         link.places += 1
         place = {"file": file, "field": name, "id": row, "page": page}
@@ -98,18 +93,12 @@ def collect(dist: Path) -> dict[str, Link]:
             row = (owner or {}).get("id") or document
             page = "#document/" + document if document else _PAGES[file] + row if file in _PAGES and row else None
             link = add(url, file, name or None, row, page)
-            if file == "data/forms.json" and name == "web_address" and owner:
+            if link and file == "data/forms.json" and name == "web_address" and owner:
                 link.forms.append((owner.get("number"), owner.get("title")))
     for path in sorted(p for p in dist.iterdir() if p.suffix in (".html", ".js", ".txt")):
         for url in _IN_PAGE.findall(path.read_text("utf-8")):
             if "${" not in url and not url.startswith(_NAMES_ONLY):
                 add(html.unescape(url), path.name, None, None, None)
-    listed = dist / "data" / "documents.json"
-    if listed.is_file():
-        documents = {law_named("/" + row[0].replace("law:", "lov:").replace(":", "/")) for row in json.loads(listed.read_text("utf-8"))}
-        for link in links.values():
-            if is_lovdata(link.url) and (named := law_named(link.url)):
-                link.in_data = named in documents
     return links
 
 
