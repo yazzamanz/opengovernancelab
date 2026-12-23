@@ -303,6 +303,9 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
 # read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
+# The texts a language model wrote before the build (issue #464) are a file in the repository. No model is called: each text is let
+# in by its gate or left out, and what is wrong in a text itself stops the build. A sheet that no longer fits tonight's law or
+# figures is left out, and the build goes on.
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
@@ -319,6 +322,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
+  --model-drafts core/publish/drafts/model_drafts.jsonl \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
 
