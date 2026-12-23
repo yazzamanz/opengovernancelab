@@ -6,7 +6,8 @@
 Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, one page
 at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
 block: the section it is about and the directorate's comment) and ``helsedirektoratet_commentaries.manifest.json``.
-Pages are kept in ``CACHE_DIR``, so a rerun asks for nothing twice.
+Pages are kept in ``CACHE_DIR`` with the time each was read, so a rerun asks for nothing twice. A page from there keeps that time in
+its records, and is asked for again when it is a week old.
 
 ``guides`` reads the few pages of the directorate's guides that say what a service is (``guides.PAGES``, issue #454) at the same
 pace, and writes ``helsedirektoratet_guides.jsonl`` (one record per page) and its manifest. A page that is gone, cannot be read or
@@ -31,7 +32,7 @@ import json
 import sys
 import time
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
@@ -47,6 +48,7 @@ GUIDES_MANIFEST_FILE = "helsedirektoratet_guides.manifest.json"
 PAUSE_SECONDS = 3.0
 # Six lovkommentarer over about 48 pages were listed on 21 Dec 2026; far fewer means the sitemap was not read whole.
 FEWEST_PAGES = 20
+CACHE_DAYS = 7  # a page in the cache is asked for again when it is this old
 OLDEST_DAYS = 14  # comments read longer ago than this do not stand in for a source that cannot be read
 
 
@@ -66,17 +68,29 @@ class Fetcher:
     """One request at a time, with a pause and a cache; only the addresses ``allow`` lets through."""
 
     def __init__(self, cache: Path, pause: float = PAUSE_SECONDS, http: Callable[[str], tuple[int, str]] = http_page, sleep=time.sleep,
-                 allow: Callable[[str], str] = commentaries.allowed):
-        self.cache, self.pause, self.http, self.sleep, self.allow = cache, pause, http, sleep, allow
+                 allow: Callable[[str], str] = commentaries.allowed, clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc)):
+        self.cache, self.pause, self.http, self.sleep, self.allow, self.clock = cache, pause, http, sleep, allow, clock
         self.requested: list[str] = []
+        self.read_before: dict[str, str] = {}  # when each page that now comes from the cache was read
         self.from_cache = 0
         cache.mkdir(parents=True, exist_ok=True)
+
+    def _kept(self, stored: Path, stamp: Path) -> str | None:
+        """When the page in the cache was read, or None when there is none, or it is a week old, or nothing says when."""
+        try:
+            read = stamp.read_text("utf-8").strip()
+            age = self.clock() - datetime.strptime(read, STAMP_FORMAT).replace(tzinfo=timezone.utc)
+        except (OSError, ValueError):
+            return None
+        return read if stored.exists() and timedelta(0) <= age < timedelta(days=CACHE_DAYS) else None
 
     def get(self, address: str, keep: bool = True) -> str | None:
         self.allow(address)
         stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
-        if keep and stored.exists():
+        stamp = stored.with_suffix(".read")
+        if keep and (read := self._kept(stored, stamp)):
             self.from_cache += 1
+            self.read_before[address] = read
             return stored.read_text("utf-8")
         if self.requested:
             self.sleep(self.pause)
@@ -88,6 +102,7 @@ class Fetcher:
             raise SourceError(f"{address} answered {status}")
         if keep:
             stored.write_text(markup, "utf-8")
+            stamp.write_text(self.clock().strftime(STAMP_FORMAT) + "\n", "utf-8")
         return markup
 
 
@@ -110,7 +125,7 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
         if page["unread"]:
             unread[address] = page["unread"]
         for record in page["records"]:
-            record["provenance"] = {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}
+            record["provenance"] = {"page_url": address, "retrieved_at": fetcher.read_before.get(address, retrieved_at), "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}
             records.append(record)
     failures = []
     if not only and len(listed) < FEWEST_PAGES:
@@ -121,7 +136,7 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
         failures.append("no_records")
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
-        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": min([retrieved_at, *fetcher.read_before.values()]),
         "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION,
         "pages_listed": len(listed), "pages_read": len(chosen) - len(gone), "pages_gone": gone, "requests": len(fetcher.requested),
         "from_cache": fetcher.from_cache, "records": len(records), "with_a_comment": sum(1 for r in records if r["comment"]),
@@ -188,12 +203,12 @@ def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved
         if record is None:
             not_read[address] = "the page is gone" if markup is None else "the page has no running text, heading or guide where they were"
             continue
-        records.append({**record, "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}})
+        records.append({**record, "provenance": {"page_url": address, "retrieved_at": fetcher.read_before.get(address, retrieved_at), "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}})
     if not records:
         raise SourceError("no guide page could be read: " + "; ".join(not_read.values()))
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
-        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": min([retrieved_at, *fetcher.read_before.values()]),
         "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION, "pages_listed": len(guides.PAGES), "records": len(records), "not_read": not_read,
         "requests": len(fetcher.requested), "from_cache": fetcher.from_cache, "without_a_date": [r["page_url"] for r in records if not r["last_changed"]],
         "outputs": {GUIDES_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},

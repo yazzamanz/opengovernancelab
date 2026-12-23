@@ -158,3 +158,28 @@ def test_without_a_folder_for_them_a_dead_source_stops_the_run(tmp_path, monkeyp
 def test_a_run_that_fails_its_checks_is_not_kept(tmp_path, monkeypatch):
     code, _ = _run(tmp_path, monkeypatch, lambda a: (200, f"<loc>{PAGE}</loc>") if a == commentaries.SITEMAP else (404, ""), "first", "--last-good", str(tmp_path / "kept"))
     assert code == 1 and not (tmp_path / "kept").exists()
+
+
+# --- pages from the cache (issue #524) ---------------------------------------------------------------------------------------
+
+def _read(tmp_path, day, monkeypatch):
+    monkeypatch.setattr("helsedirektoratet.__main__.FEWEST_PAGES", 1)
+    now = datetime(2026, 12, day, 12, tzinfo=timezone.utc)
+    fetcher = Fetcher(tmp_path / "cache", http=_site, sleep=lambda s: None, clock=lambda: now)
+    manifest = run_commentaries(tmp_path / f"out-{day}", tmp_path / "cache", fetcher=fetcher, retrieved_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    records = [json.loads(line) for line in (tmp_path / f"out-{day}" / RECORDS_FILE).read_text("utf-8").splitlines()]
+    return {r["provenance"]["retrieved_at"][:10] for r in records}, manifest["retrieved_at"][:10], fetcher.requested
+
+
+def test_a_page_from_the_cache_keeps_the_day_it_was_read_and_is_read_again_after_a_week(tmp_path, monkeypatch):
+    assert _read(tmp_path, 1, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP, PAGE])
+    assert _read(tmp_path, 7, monkeypatch) == ({"2026-12-01"}, "2026-12-01", [commentaries.SITEMAP])     # not said to be read on the 7th
+    assert _read(tmp_path, 8, monkeypatch) == ({"2026-12-08"}, "2026-12-08", [commentaries.SITEMAP, PAGE])
+
+
+@pytest.mark.parametrize("stamp", [None, "", "yesterday", "2027-01-01T00:00:00Z"])
+def test_a_page_in_the_cache_with_no_day_that_can_be_believed_is_read_again(tmp_path, monkeypatch, stamp):
+    _read(tmp_path, 1, monkeypatch)
+    (path,) = (tmp_path / "cache").glob("*.read")
+    path.unlink() if stamp is None else path.write_text(stamp, "utf-8")
+    assert _read(tmp_path, 2, monkeypatch) == ({"2026-12-02"}, "2026-12-02", [commentaries.SITEMAP, PAGE])

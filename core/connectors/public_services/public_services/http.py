@@ -6,7 +6,8 @@ answer must not pass as data. So every call:
 * retries on 429, 5xx, connection errors, timeouts and unreadable JSON,
   waiting longer each time (and honouring ``Retry-After``);
 * gives up with a clear error after the last attempt;
-* never retries other 4xx answers, which mean the request itself is wrong.
+* never retries other 4xx answers, which mean the request itself is wrong;
+* follows a redirect only on the same host (issue #524).
 
 ``read`` is the same for any page or file, and is what the connectors that are asked in every build use: at most two more tries,
 with longer waits, and a redirect is followed only on the same site (issues #432 and #519).
@@ -30,6 +31,7 @@ from . import __version__
 
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 WAITS = (15.0, 60.0)  # seconds before a page is asked for again, the first time and the second
+NOT_BETTER_LATER = frozenset({501, 505})  # the server says that it cannot do what is asked for: asking again does not help
 LONGEST_WAIT = 120.0  # a source that asks us to wait longer than this is not asked again in the same run
 
 
@@ -76,7 +78,7 @@ Opener = Callable[[urllib.request.Request, float], Any]
 
 
 def _default_opener(request: urllib.request.Request, timeout: float) -> Any:
-    return urllib.request.urlopen(request, timeout=timeout)
+    return same_site_opener()(request, timeout)
 
 
 def get_json(
@@ -149,7 +151,7 @@ def read(
 ) -> tuple[int, bytes]:
     """Status and body of ``url``. An answer other than 200 has an empty body, and it is for the caller to say what it means.
 
-    Asks again, after each of ``waits``, only when there was no answer or the source answered 429 or 5xx; then ``NoAnswer``. A
+    Asks again, after each of ``waits``, only when there was no answer or the source answered 429 or 5xx (but not 501 or 505); then ``NoAnswer``. A
     refusal (401, 403) and every other answer is given back at once and never asked for again.
     """
     request = urllib.request.Request(url, headers={"User-Agent": agent, **({"Accept": accept} if accept else {})})
@@ -162,7 +164,7 @@ def read(
                 return getattr(response, "status", 200), response.read()
         except urllib.error.HTTPError as error:
             error.close()
-            if error.code != 429 and error.code < 500:
+            if error.code != 429 and error.code < 500 or error.code in NOT_BETTER_LATER:
                 return error.code, b""
             last, asked = f"HTTP {error.code}", _asked_to_wait(error.headers)
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as error:
