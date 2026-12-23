@@ -661,6 +661,12 @@ async function staticApi(path, params) {
     for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
     return withDecrees(await envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section"), documentHasDecrees(doc.document));
   }
+  if (parts[0] === "outside-texts") {  // a text outside the sections (issue #515): its id holds the document's, and its words are in a file of their own
+    const doc = await documentFile(parts[1].split(":").slice(1, 3).join(":")), row = (doc.outside_texts || []).find(t => t.id === parts[1]);
+    if (!row) throw new Error("Ingen tekst har id " + parts[1] + " i dette bygget");
+    const name = "outside_text/" + fileName(doc.document.id) + ".json", words = await sameBuild(await file(name), name);
+    return withDecrees(await envelope({ ...row, text: words.texts[row.id] ?? null, document: doc.document }, "outside_text"), documentHasDecrees(doc.document));
+  }
   if (parts[0] === "documents") {
     if (!parts[2] && params.brief) {  // title and counts alone, from the list of documents, without fetching the document's own file
       const row = docs.rows[docs.byId.get(parts[1])];
@@ -699,6 +705,7 @@ async function staticApi(path, params) {
       const [rows, page] = paged(all, params);
       return envelope(rows, "document_screening", { ...page, by });
     }
+    if (parts[2] === "outside-texts") { const [rows, page] = paged(doc.outside_texts || [], params); return envelope(rows, "outside_texts", page); }
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
     if (parts[2] === "eu-acts") {

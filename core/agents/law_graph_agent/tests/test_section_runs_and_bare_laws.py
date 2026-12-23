@@ -42,7 +42,7 @@ def test_a_section_number_with_a_hyphen_is_not_a_run():
 def test_a_lovdata_law_with_no_sections_is_a_bare_document():
     graph = parse_law_html(HEAD + '<h1>Lov om prøving</h1><article class="legalP" id="ledd-1">Løpende tekst.</article>' + TAIL,
                            source="nl/nl-18120225-000.xml", validate=True)
-    assert [n["type"] for n in graph["nodes"]] == ["law"]
+    assert [(n["type"], n.get("text")) for n in graph["nodes"]] == [("law", None), ("outside_text", "Løpende tekst.")]   # its words are there (issue #515)
 
 
 def test_a_law_with_no_sections_and_no_lovdata_header_is_refused():
