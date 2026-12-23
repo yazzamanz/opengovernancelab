@@ -89,6 +89,18 @@ def test_the_build_script_runs_the_helsedirektoratet_connector_before_the_build(
     assert 'OGL_HELSEDIR_DIR' in script
 
 
+def test_the_build_script_reads_regelide_at_a_pinned_commit_before_the_build():
+    """Issue #209: one file at a full commit id, so a newer catalogue comes in only by a reviewed change; rdflib reads it."""
+    import re
+
+    script = SCRIPT.read_text("utf-8")
+    connector = script.index("-m public_services regelide")
+    assert connector < script.index("-m ogl_publish build")
+    assert re.search(r"^REGELIDE_COMMIT=[0-9a-f]{40}$", script, re.M)
+    assert '--commit "$REGELIDE_COMMIT"' in script and "OGL_REGELIDE_DIR" in script
+    assert '-e ".[conformance]"' in script   # rdflib and pyshacl, which the connector needs for JSON-LD and the SHACL gate
+
+
 def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
     """Issue #283: the same packs as for where each act came from, read before the build, and the file handed to it."""
     script = SCRIPT.read_text("utf-8")
@@ -101,7 +113,8 @@ def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_ha
 # --- the sources are asked beside the rest (issue #432) -------------------------------------------------------------------
 
 ASKED = ("stortinget law-cases", "oppgaveregisteret forms", "kor duties", "public_services fdk", "ssb_pxweb population",
-         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries")
+         "ssb_pxweb service-users", "ssb_pxweb accounts", "ssb_pxweb function-totals", "ssb_pxweb duty-indicators", "helsedirektoratet commentaries",
+         "public_services regelide")
 
 # Stands in for Python and curl: writes down when each command starts and ends. A connector takes a fifth of a second. The one
 # named by FAILS ends with exit code 2 at once. The build itself ends the script, so nothing after it is run.
@@ -123,6 +136,7 @@ case "$what" in
   "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
   "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
   "public_services fdk") echo "{}" > "$out/fdk_services.jsonl" ;;
+  "public_services regelide") echo "{}" | tee "$out/regelide_services.manifest.json" "$out/regelide_services.jsonl" > "$out/regelide_legal_links.jsonl" ;;
   "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
   "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;

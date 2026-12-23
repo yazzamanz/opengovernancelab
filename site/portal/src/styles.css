@@ -348,6 +348,10 @@
   details.more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 500; }
   details.more > summary::before { content: "▸"; margin-right: 8px; } details.more[open] > summary::before { content: "▾"; }
   details.lawtext summary { padding: 14px 18px; font-weight: 500; cursor: pointer; min-height: 48px; }
+  .earlier-in { padding: 0 18px 14px; } .earlier-in h3 { margin: 18px 0 8px; } details.lawtext .difftext { border: 1px solid var(--line); border-radius: 8px; }
+  .earlier-in .soft, .since .list + .soft { margin-top: 14px; } del + ins { margin-left: 4px; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  del { text-decoration: line-through; text-decoration-thickness: 2px; background: var(--warnbg); color: var(--ink); } ins { text-decoration: underline; text-decoration-thickness: 2px; background: var(--okbg); color: var(--ink); }
   details.lawtext .text { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
   section.group:focus { outline: none; }
   article.comment { margin: 0 0 18px; }
