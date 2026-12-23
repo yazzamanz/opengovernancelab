@@ -62,7 +62,7 @@ function earlierWordings(kept, now) {
         v.our_reader_changed ? el("p", {}, el("strong", {}, "Les med forbehold. "), "Programmet vårt begynte å lese lovteksten på en ny måte samme natt. Noe av forskjellen kan komme fra oss og ikke fra loven.") : null,
         v.title !== after(i).title ? el("p", {}, "Tittelen: ", (wordDiff(v.title || "", after(i).title || "") || []).map(([kind, words]) => changedPart(kind, words))) : null,
         diffText(v.text, after(i).text))),
-      el("p", { class: "soft" }, "Datoen er dagen Lovdatas fil var ny hos oss. Det er ikke nødvendigvis dagen endringen ble vedtatt eller begynte å gjelde. Vi har tatt vare på teksten siden " + day(kept.since) + ". Hva som ble endret før det, vises ikke her. Hvilke lover som har endret paragrafen, står under «Paragrafens historikk».")));
+      el("p", { class: "soft" }, "Datoen er dagen Lovdatas fil var ny hos oss. Det er ikke nødvendigvis dagen endringen ble vedtatt eller begynte å gjelde. Vi har tatt vare på teksten siden " + day(kept.since) + ". Hva som ble endret før det, vises ikke her." + (now.kind === "law" ? " Hvilke lover som har endret paragrafen, står under «Paragrafens historikk»." : ""))));
 }
 // ---- "Siden sist": on the start page, what has changed in the pages the reader has looked at ----------------------------
 // The browser remembers which day's law the reader saw last. Nothing leaves it. Within one visit the list stays as it was.
@@ -87,33 +87,46 @@ function lookedAt(pages, types) {
 // The changes after `base` in what the reader has looked at. One section is one change, also when both it and its law were
 // looked at, and the last thing that happened to it is what is told. A document that has left the data is one change, whole.
 // { rows: what to show, count: how many changes }.
-const ofDocument = (section, doc) => section.split(":")[1] === doc.split(":").slice(1).join(":");
+// A section's id has a date and a number, and a law and a regulation can share both. So a looked-at section carries the
+// document it stands in (`doc`, from the section's own answer; null when it stands nowhere now), and what happened to the
+// same id in another document is not told as its own.
+const sameNumber = (section, doc) => section.split(":")[1] === doc.split(":").slice(1).join(":");
+const mayBeIn = (own, doc) => own.doc === null || own.doc === doc;
 function changedSince(days, base, looked) {
-  const sections = new Map(), gone = new Map(), back = new Set(), rows = [];
+  const sections = new Map(), gone = new Map(), back = new Map(), returned = new Map(), rows = [];
   for (const d of days.filter(x => x.day > base)) {   // newest first
-    for (const doc of d.new_documents) if (!gone.has(doc)) back.add(doc);
-    for (const doc of d.gone_documents) if (!back.has(doc) && !gone.has(doc)) gone.set(doc, d.day);
-    for (const kind of ["changed", "new", "gone"]) for (const [doc, ids] of Object.entries(d[kind])) for (const id of ids)
-      if ((looked.sections.has(id) || looked.documents.has(doc)) && !sections.has(id)) sections.set(id, { kind, doc, day: d.day });
+    for (const doc of d.new_documents) if (!gone.has(doc) && !back.has(doc)) back.set(doc, d.day);
+    for (const doc of d.gone_documents) if (back.has(doc)) returned.set(doc, back.get(doc)); else if (!gone.has(doc)) gone.set(doc, d.day);
+    for (const kind of ["changed", "new", "gone"]) for (const [doc, ids] of Object.entries(d[kind])) for (const id of ids) {
+      const own = looked.sections.get(id), key = doc + " " + id;
+      if (((own && mayBeIn(own, doc)) || looked.documents.has(doc)) && !sections.has(key)) sections.set(key, { id, kind, doc, day: d.day, own: own && mayBeIn(own, doc) ? own : null });
+    }
   }
   let count = 0;
-  for (const [doc, when] of gone) {
-    const own = looked.documents.get(doc), inside = [...looked.sections].filter(([id]) => ofDocument(id, doc));
+  // A whole document that left, or that left and came back: told for the document, and for a section looked at in it.
+  const whole = (docs, field, inIt) => { for (const [doc, when] of docs) {
+    const own = looked.documents.get(doc), inside = [...looked.sections].filter(([id, x]) => sameNumber(id, doc) && inIt(x, doc));
     if (!own && !inside.length) continue;
-    count += 1; rows.push({ left: doc, day: when, label: own ? own.label : inside.map(([, s]) => s.label).join(", ") });
-    for (const [id, s] of [...sections]) if (s.doc === doc) sections.delete(id);
-  }
-  for (const [id, s] of sections) if (looked.sections.has(id)) { count += 1; rows.push({ section: id, ...s, ...looked.sections.get(id) }); sections.delete(id); }
+    count += 1; rows.push({ [field]: doc, day: when, label: own ? own.label : inside.map(([, x]) => x.label).join(", ") });
+    for (const [key, x] of [...sections]) if (x.doc === doc) sections.delete(key);
+  } };
+  whole(gone, "left", x => x.doc === null);
+  whole(returned, "returned", (x, doc) => x.doc === doc);
+  for (const [key, x] of [...sections]) if (x.own) { count += 1; rows.push({ section: x.id, kind: x.kind, doc: x.doc, day: x.day, label: x.own.label, why: x.own.why }); sections.delete(key); }
   for (const [doc, own] of looked.documents) {
-    const mine = [...sections.values()].filter(s => s.doc === doc); if (!mine.length) continue;
-    const of = kind => mine.filter(s => s.kind === kind).length, others = rows.some(r => r.section && r.doc === doc);
-    count += mine.length; rows.push({ document: doc, day: mine.map(s => s.day).sort().pop(), changed: of("changed"), added: of("new"), gone: of("gone"), others, label: own.label });
+    const mine = [...sections.values()].filter(x => x.doc === doc); if (!mine.length) continue;
+    const of = kind => mine.filter(x => x.kind === kind).length, others = rows.some(x => x.section && x.doc === doc);
+    count += mine.length; rows.push({ document: doc, day: mine.map(x => x.day).sort().pop(), changed: of("changed"), added: of("new"), gone: of("gone"), others, label: own.label });
   }
   return { rows: rows.sort((x, y) => (x.day < y.day ? 1 : x.day > y.day ? -1 : 0)), count };
 }
+// Which of the looked-at sections the days say anything about; only these are asked for.
+const spokenOf = (days, base, looked) => [...looked.sections.keys()].filter(id => days.some(d => d.day > base && (["changed", "new", "gone"].some(kind => Object.values(d[kind]).some(ids => ids.includes(id)))
+  || [...d.gone_documents, ...d.new_documents].some(doc => sameNumber(id, doc)))));
 const howMany = (n, one, many) => n ? (n === 1 ? one : number(n) + " " + many) : null;
 function sinceRow(r) {
   if (r.left) return [r.label, el("div", {}, "Loven eller forskriften er ikke lenger i Lovdatas samling hos oss. Vi vet ikke hvorfor.")];
+  if (r.returned) return [r.label, el("div", {}, "Var borte fra samlingen hos oss en tid og er tilbake. Vi vet ikke om teksten er endret.")];
   if (r.document) return [link("document/" + enc(r.document), r.label), el("div", {}, [howMany(r.changed, "Én paragraf er endret", "paragrafer er endret"), howMany(r.added, "Én paragraf er ny", "paragrafer er nye"),
     howMany(r.gone, "Ett paragrafnummer er borte, og paragrafen kan ha fått et nytt", "paragrafnumre er borte, og paragrafene kan ha fått nye")].filter(Boolean).join(". ") + "." + (r.others ? " I tillegg til paragrafene du ser i listen her." : ""))];
   if (r.kind === "gone") return [r.label, el("div", {}, "Står ikke lenger under dette nummeret. Den kan ha fått et nytt. ", link("document/" + enc(r.doc), "Se i loven"))];
@@ -140,6 +153,8 @@ async function sinceLast(place, body) {
   const kept = await api("/section-versions").catch(notThere);
   if (!kept) return;
   const types = pages.some(p => p.hash.startsWith("#service-type/")) ? await api("/service-types").catch(notThere) : null;
-  const drawn = sinceBlock(kept.data, base, lookedAt(pages, types ? types.data : []));
+  const looked = lookedAt(pages, types ? types.data : []);
+  await Promise.all(spokenOf(kept.data.days, base, looked).map(async id => { const now = await api("/sections/" + enc(id)).catch(notThere); looked.sections.get(id).doc = now ? now.data.document.id : null; }));
+  const drawn = sinceBlock(kept.data, base, looked);
   if (drawn) place.replaceChildren(drawn);
 }

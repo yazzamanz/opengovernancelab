@@ -22,7 +22,7 @@ from test_guidance_documents import S1
 from test_portal_kommune import needs_chrome
 from test_portal_layout import CHROME, Quiet
 from test_publish import make_build
-from test_rundskriv_comments_portal import needs_node, render, text
+from test_rundskriv_comments_portal import NODE, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 LAW = "law:2001-01-01-1"
@@ -91,6 +91,12 @@ def test_a_line_break_that_goes_is_shown():
 
 
 @needs_node
+def test_only_a_laws_section_points_to_the_history_of_its_acts():
+    block = lambda kind: text(render("earlierWordings", {"__args": [{"since": "2026-12-23", "versions": [version()]}, {"title": "Formål", "text": "Kommunen skal gi hjelp.", "kind": kind}]}))
+    assert "«Paragrafens historikk»" in block("law") and "«Paragrafens historikk»" not in block("forskrift")
+
+
+@needs_node
 def test_two_very_long_wordings_are_both_shown_whole():
     long = lambda word: " ".join(f"{word}{i}" for i in range(2500))
     assert diff(long("a"), long("b")) is None
@@ -114,8 +120,10 @@ def test_each_wording_is_held_against_the_next_one():
     assert "Kommunen tatt ut: børsatt inn: skal gi hjelp." in said and "Kommunen tatt ut: kansatt inn: bør gi hjelp." in said and "(2)" in said
 
 
-SINCE = '((days, base, pages, types) => el("p", {}, JSON.stringify(changedSince(days, base, lookedAt(pages, types)))))'
-BLOCK = '((days, pages) => sinceBlock({ since: "2026-12-01", days }, "2026-12-30", lookedAt(pages, [])))'
+# `now` says which document each looked-at section stands in today, as the section's own answer does; null for nowhere.
+LOOKED = "const looked = lookedAt(pages, types); for (const [id, s] of looked.sections) s.doc = id in now ? now[id] : null;"
+SINCE = '((days, base, pages, types, now) => {' + LOOKED + ' return el("p", {}, JSON.stringify(changedSince(days, base, looked))); })'
+BLOCK = '((days, pages, now) => { const types = []; ' + LOOKED + ' return sinceBlock({ since: "2026-12-01", days }, "2026-12-30", looked); })'
 PAGE = {"section": {"hash": "#section/" + S1, "label": "§ 1 Prøveloven"}, "law": {"hash": "#document/" + LAW.replace(":", "%3A"), "label": "Prøveloven"}}
 
 
@@ -128,14 +136,14 @@ def test_since_last_time_counts_what_the_reader_has_looked_at_and_nothing_older(
     days = [day("2027-01-05", changed={LAW: [S1, "s2"]}), day("2027-01-03", changed={LAW: [S1, "s3"]}), day("2026-12-24", changed={"law:x": ["gammel"]})]
     pages = [PAGE["law"], {"hash": "#service-type/t1", "label": "Hjelp"}, {"hash": "#section/gammel", "label": "Gammel"}]
     types = [{"id": "t1", "label": "Hjelp", "legal_basis": [{"section_id": S1, "section_number": "1", "document_title": "Prøveloven", "document_short_title": "Prøveloven"}]}]
-    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", pages, types]})))
+    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", pages, types, {S1: LAW}]})))
     by = {r.get("section") or r["document"]: r for r in found["rows"]}
     assert found["count"] == 3 and set(by) == {S1, LAW} and by[S1]["day"] == "2027-01-05" and by[S1]["why"] == "Hjelp" and by[LAW]["changed"] == 2
 
 
 @needs_node
 def test_one_section_is_one_change_also_when_its_law_was_looked_at():
-    said = text(render(BLOCK, {"__args": [[day("2027-01-05", changed={LAW: [S1]})], [PAGE["section"], PAGE["law"]]]}))
+    said = text(render(BLOCK, {"__args": [[day("2027-01-05", changed={LAW: [S1]})], [PAGE["section"], PAGE["law"]], {S1: LAW}]}))
     assert "Én endring i det du sist har sett på:" in said and "paragraf er endret" not in said
 
 
@@ -148,15 +156,36 @@ def test_one_section_is_one_change_also_when_its_law_was_looked_at():
     ({"gone_documents": [LAW]}, "section", "ikke lenger i Lovdatas samling hos oss. Vi vet ikke hvorfor."),
 ])
 def test_what_is_new_or_gone_is_never_called_no_change_and_never_repealed(what, page, words):
-    said = text(render(BLOCK, {"__args": [[day("2027-01-05", **what)], [PAGE[page]]]}))
+    said = text(render(BLOCK, {"__args": [[day("2027-01-05", **what)], [PAGE[page]], {}]}))
     assert words in said and "Vi har ikke sett noen endring" not in said and "opphevet" not in said
 
 
 @needs_node
 def test_the_last_thing_that_happened_is_what_is_told():
-    days = [day("2027-01-07", new_documents=[LAW]), day("2027-01-06", gone_documents=[LAW]), day("2027-01-05", gone={LAW: [S1]}), day("2027-01-04", changed={LAW: [S1]})]
-    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", [PAGE["section"]], []]})))
-    assert found["count"] == 1 and found["rows"][0]["kind"] == "gone"   # the law came back, so it is not said to be gone
+    days = [day("2027-01-05", gone={LAW: [S1]}), day("2027-01-04", changed={LAW: [S1]})]
+    found = json.loads(text(render(SINCE, {"__args": [days, "2026-12-30", [PAGE["section"]], [], {}]})))
+    assert found["count"] == 1 and found["rows"][0]["kind"] == "gone"
+
+
+@needs_node
+@pytest.mark.parametrize("page", ["law", "section"])
+def test_a_law_that_left_and_came_back_is_told_as_that(page):
+    days = [day("2027-01-07", new_documents=[LAW]), day("2027-01-06", gone_documents=[LAW])]
+    said = text(render(BLOCK, {"__args": [days, [PAGE[page]], {S1: LAW}]}))
+    assert "Var borte fra samlingen hos oss en tid og er tilbake. Vi vet ikke om teksten er endret." in said and "ikke lenger" not in said and "Vi har ikke sett" not in said
+
+
+@needs_node
+def test_a_law_and_a_regulation_of_one_date_and_number_are_not_taken_for_each_other():
+    """LOV-1947-04-26-1 and FOR-1947-04-26-1 are both in the build, and their sections can have the same id (QA on PR 507)."""
+    law, regulation, section = "law:1947-04-26-1", "forskrift:1947-04-26-1", "section:1947-04-26-1:paragraf-1"
+    pages = [{"hash": "#section/" + section, "label": "§ 1 Lov om 1 og 17 mai"}]
+    for what in ({"gone_documents": [regulation]}, {"changed": {regulation: [section]}}, {"gone": {regulation: [section]}}, {"new": {regulation: [section]}}):
+        assert "Vi har ikke sett noen endring" in text(render(BLOCK, {"__args": [[day("2027-01-05", **what)], pages, {section: law}]})), what
+    assert "Teksten er endret." in text(render(BLOCK, {"__args": [[day("2027-01-05", changed={law: [section]})], pages, {section: law}]}))
+    both = [{"hash": "#document/" + regulation, "label": "Forskriften"}, *pages]
+    found = json.loads(text(render(SINCE, {"__args": [[day("2027-01-05", changed={law: [section], regulation: [section]})], "2026-12-30", both, [], {section: law}]})))
+    assert found["count"] == 2 and {r.get("doc") or r["document"] for r in found["rows"]} == {law, regulation}
 
 
 @pytest.fixture(scope="module")
@@ -165,7 +194,7 @@ def used(tmp_path_factory) -> dict:
     database = load(make_build(tmp).write(tmp / "builds"), tmp / "served")
     import sqlite3
     now = sqlite3.connect(database).execute("SELECT title, text FROM section WHERE id = ?", (S1,)).fetchone()
-    old = version(title=now[0], text="Gammelt ord først. " + now[1], seen_first="2020-01-01", seen_last="2020-01-02", seen_replaced_on="2020-01-03")
+    old = version(title=now[0], text="Gammelt ord først.\n" + now[1], seen_first="2020-01-01", seen_last="2020-01-02", seen_replaced_on="2020-01-03")
     history = {"format": 1, "since": "2020-01-01", "reader": "x", "documents": {}, "versions": {LAW: {S1: [old]}},
                "days": [{"day": "2020-01-03", "changed": {LAW: [S1]}, "new": {}, "gone": {}, "new_documents": [], "gone_documents": []}]}
     (tmp / "h.json").write_text(json.dumps(history), "utf-8")
@@ -192,7 +221,7 @@ def test_a_first_visit_is_told_nothing_and_the_day_is_remembered(used):
 @needs_chrome
 def test_the_sections_page_shows_what_was_taken_out_and_a_note_says_it_in_words(used):
     section = used["section"]
-    assert section["summary"] == "Hva som er endret i teksten (1)" and section["del"] == ["tatt ut: Gammelt ord først."] and section["ins"] == []
+    assert section["summary"] == "Hva som er endret i teksten (1)" and section["del"] == ["tatt ut: Gammelt ord først.¶"] and section["ins"] == []
     assert "[tatt ut: Gammelt ord først.]" in section["note"]
 
 
@@ -201,3 +230,12 @@ def test_a_reader_who_comes_back_is_told_what_changed_and_from_which_day(used):
     assert used["back"].startswith("Siden 1.1.2020") and "Én endring i det du sist har sett på:" in used["back"]   # not before the keeping began
     assert any(h.startswith("#section/") for h in used["links"]) and used["sameVisit"] == used["back"]
     assert "Vi har ikke sett noen endring i lovteksten i det du sist har sett på." in used["nothing"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
+def test_a_line_break_is_said_in_words_in_a_note():
+    share = (ROOT / "site" / "portal" / "src" / "share.js").read_text("utf-8")
+    line = next(row for row in share.splitlines() if 'node.matches("del, ins")' in row)
+    script = "const say = inner => { const node = { matches: () => true, closest: () => null };" + line + "\n }; console.log(JSON.stringify([say('satt inn:  ¶\\n'), say('tatt ut:  Første ledd.¶\\n')]));"
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True)
+    assert json.loads(done.stdout) == [" [satt inn: linjeskift] ", " [tatt ut: Første ledd.] "]
