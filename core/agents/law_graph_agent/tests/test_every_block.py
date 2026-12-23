@@ -43,7 +43,7 @@ def test_blocks_of_every_kind_stand_in_the_order_of_the_source():
 def test_a_number_in_the_margin_is_the_label_of_its_first_line():
     body = (margin("1.", '<span class="miscHeadline"><i>Luftrør</i></span>') + margin("1.1.", p("Høyde over dekk.") + p("Nytt ledd:<ol>" + li("a.", p("dekk")) + "</ol>"))
             + margin("1.2.", "<ol>" + li("a.", p("bare liste")) + "</ol>") + margin("1.3.", ""))
-    want = [("punkt:1.", "Luftrør"), ("punkt:1.1.", "Høyde over dekk."), ("punkt", "Nytt ledd:"), ("punkt:a.", "dekk"), ("punkt:1.2. a.", "bare liste"), ("avsnitt", "1.3.")]
+    want = [("nummer:1.", "Luftrør"), ("nummer:1.1.", "Høyde over dekk."), ("nummer", "Nytt ledd:"), ("punkt:a.", "dekk"), ("nummer:1.2. a.", "bare liste"), ("nummer", "1.3.")]
     assert paragraphs(article(body), SECTION) == want and left_out(article(body)) == []
     assert paragraphs(document(body), CHAPTER) == want and left_out(document(body)) == []
 
@@ -64,12 +64,29 @@ def test_a_changed_text_has_its_lead_in_and_the_number_of_the_new_section():
 
 def test_an_act_without_sections_keeps_its_numbered_ledd():
     body = f'<article class="numberedLegalP">(1) Første. {p("Mer.")}</article>' + default("– – –") + margin("2.", p("– – –"))
-    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("punkt:2.", "– – –")]
+    assert paragraphs(document(body), CHAPTER) == [("ledd", "(1) Første. Mer."), ("nummer:2.", "– – –")]
 
 
 def test_notes_and_footnotes_are_not_lines_of_the_text():
     body = p("Tekst.") + '<article class="changesToParent">Endret ved lov.</article><footer class="footnotes"><article class="footnote">1 Note.</article></footer>'
     assert paragraphs(article(body), SECTION) == [("ledd", "Tekst.")] and left_out(article(body)) == []
+
+
+def test_a_number_in_the_blocks_is_not_taken_for_a_section_of_the_document_but_a_link_is_read():
+    """As in forskrift 1987-09-04-743, 2021-04-09-1194 and 2010-06-22-4998 (QA on #517)."""
+    first = ('<article class="legalArticle" id="paragraf-1" data-name="§1"><h3 class="legalArticleHeader"><span class="legalArticleValue">§ 1</span></h3>'
+             + p("Første.") + "</article>")
+    second = ('<article class="legalArticle" id="paragraf-2" data-name="§2"><h3 class="legalArticleHeader"><span class="legalArticleValue">§ 2</span></h3>'
+              + p("Andre.") + "{}</article>")
+
+    def goes_to(body: str) -> set[str]:
+        graph = parse_law_html(document(first + second.format(body)), source="nl/nl-20010101-001.xml")
+        return {e["to"] for e in graph["edges"] if e["type"] != "CONTAINS"}
+
+    assert goes_to(margin("1.1.", p("Anlegg i samsvar med § 1 i forskrift av 22. juni 1990 nr. 536."))) == set()
+    assert goes_to(default("§ 1 i forskriften skal lyde:")) == set()
+    assert goes_to(default("§ 2.1. Veiledningens innhold")) == set()
+    assert goes_to(default('Se <a href="lov/2001-01-01-1/§1">§ 1</a>.')) == {SECTION} == goes_to(p("Se § 1."))
 
 
 def test_a_block_that_a_reader_drops_or_moves_is_named(monkeypatch):

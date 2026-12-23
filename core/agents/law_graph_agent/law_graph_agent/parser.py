@@ -1391,6 +1391,7 @@ def _points_of(items: Tag, ledd_key: str | None) -> list[tuple[str, str, str | N
     return blocks
 
 
+MARGIN_NUMBER = "nummer"  # the kind of a block in an article with its number in the margin
 OTHER_BLOCK = "avsnitt"  # the kind of a text block that the pack does not mark as a ledd or a point
 # Articles that only hold other blocks: text marked as changed, and a section of another act as it is to read.
 _HOLDS_BLOCKS = frozenset({"document-change", "change", "futureLegalArticle"})
@@ -1437,7 +1438,10 @@ def _with_whole_ledd(blocks: Iterable[tuple[str, str, str | None, str | None]]) 
 
 
 def _margin_point_blocks(tag: Tag) -> list[tuple[str, str, str | None, str | None]]:
-    """An article with its number in the margin ("1.1."): a point with that number, each block in it a line of its own (issue #488)."""
+    """An article with its number in the margin ("1.1."): a ``nummer`` with that number, each block in it a line of its own (issue #488).
+
+    The ledd in it stand inside the number, as in "nr. 1.1 andre ledd". They are not ledd of the section, so the kind is one of its own.
+    """
     number = tag.find("span", class_="data-marginOriginalId", recursive=False)
     label = _text_of(number) or None if number else None
     blocks: list[tuple[str, str, str | None, str | None]] = []
@@ -1445,13 +1449,13 @@ def _margin_point_blocks(tag: Tag) -> list[tuple[str, str, str | None, str | Non
         if part is number or (isinstance(part, Tag) and _is_skipped(part)):
             continue
         for piece in [part] if isinstance(part, str) or part.name in {"ol", "ul"} else _words_and_lists(part):
-            under = _points_of(piece, None) if isinstance(piece, Tag) else [(piece, "punkt", None, None)]
+            under = _points_of(piece, None) if isinstance(piece, Tag) else [(piece, MARGIN_NUMBER, None, None)]
             if under and label is not None:
-                text, kind, first, _ = under[0]
-                under[0] = (text, kind, f"{label} {first}" if first else label, None)
+                text, _, first, _ = under[0]
+                under[0] = (text, MARGIN_NUMBER, f"{label} {first}" if first else label, None)
                 label = None
             blocks.extend(under)
-    return blocks or ([(label, OTHER_BLOCK, None, None)] if label else [])
+    return blocks or ([(label, MARGIN_NUMBER, None, None)] if label else [])
 
 
 def _runs(tag: Tag) -> list[str | Tag]:
@@ -1519,6 +1523,24 @@ def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, 
 
     read(section)
     return blocks
+
+
+def _text_for_references(article: Tag) -> list[str]:
+    """The text of a section that references are read from: its ledd, its lists, and those in a changed text.
+
+    The other blocks are left out. Many quote or name the sections of another act, or have a heading such as "§ 7.1.", and
+    the reader of citations would take those numbers for sections of this document (issue #494). A link in them is read all the same.
+    """
+    def outermost(parent: Tag) -> Iterable[Tag]:
+        for child in parent.children:
+            if isinstance(child, Tag) and not _is_skipped(child):
+                if child.name in {"ol", "ul"} or _is_ledd(child):
+                    yield child
+                elif parent is not article or _has_class(child, "document-change"):
+                    yield from outermost(child)
+
+    return [text for part in outermost(article)
+            for text, _ in _with_whole_ledd(_ledd_blocks(part, "ledd") if part.name == "article" else _points_of(part, None))]
 
 
 def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None) -> list[tuple[str, str, str | None, str | None]]:
@@ -2757,8 +2779,7 @@ def _parse_nlod(
             else:
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
 
-        whole = _with_whole_ledd(blocks)
-        _extract_conditions(builder, section_id, [text for text, kind in whole if kind == "ledd"])
+        _extract_conditions(builder, section_id, [text for text, kind in _with_whole_ledd(blocks) if kind == "ledd"])
 
         anchors = [
             a
@@ -2769,7 +2790,7 @@ def _parse_nlod(
             )
         ]
         # Join only when "oppheves" is split from its lov/forskrift target across blocks.
-        relation_texts = [text for text, _ in whole]
+        relation_texts = _text_for_references(article)
         needs_oppheves_join = any(
             re.search(r"\boppheves\b", t, re.I)
             and not re.search(

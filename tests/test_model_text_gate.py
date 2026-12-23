@@ -336,6 +336,16 @@ def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_pa
     assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
 
 
+def test_the_ledd_of_a_section_numbered_in_the_margin_are_not_counted(tmp_path: Path):
+    """As in forskrift 2003-03-07-287 part II, which was said to have 1 ledd (QA on #517)."""
+    for part in ("1.", "a."):
+        margin = (f'<article class="marginIdArticle"><span class="data-marginOriginalId">{part}</span><article class="legalP">Første.</article>'
+                  '<article class="legalP">Andre.</article></article>')
+        start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+        html = WAR_PENSIONS[:start] + '<article class="legalP">Innledning.</article>' + margin + WAR_PENSIONS[start:].replace("numberedLegalP", "defaultP")
+        assert [s["ledd"] for s in real_law(tmp_path, html).sections.values()] == [0]
+
+
 def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
     bracketed = WAR_PENSIONS
     for n in "1234":
