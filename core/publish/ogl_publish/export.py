@@ -16,6 +16,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
+    data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
+    data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
@@ -320,10 +322,20 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
+    # --- Regel-IDE's open service catalogue: a machine proposal, each service with the sections it names (only when the build has it) ---
+    has_regelide = api._has_table(db, "regelide_service")
+    if has_regelide:
+        writer.write("data/regelide_services.json", api.regelide_services_of(db))
+
     # --- SSB's spending per KOSTRA function, with the service types that name each (only when the build has it) ------------
     has_kostra = api._has_table(db, "kostra_function")
     if has_kostra:
         writer.write("data/kostra_functions.json", api.kostra_functions_of(db))
+
+    # --- decision sheets a language model wrote, whole (only when the build was given drafts) --------------------------------
+    has_sheets = api._has_table(db, "decision_sheet")
+    if has_sheets:
+        writer.write("data/decision_sheets.json", {"sheets": api.decision_sheets_of(db), "left_out": api.decision_sheets_left_out(db)})
 
     # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
     has_links = api._has_table(db, "link_status")
@@ -391,11 +403,13 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    local_short = {too_common_en: f"Ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
     comments_not_read = api.comments_not_read(db)  # pages on a publisher's lists that this build could not read (issue #152)
     local.update(comments_not_read)
+    local_short.update(api.comments_not_read_short(db))
     history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
     if has_markings:
-        local[history_is] = api.marking_caveat(marked_from)[1]
+        local[history_is], local_short[history_is] = api.marking_caveat(marked_from)[1:]
     duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
@@ -412,6 +426,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
+        "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
@@ -441,8 +457,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
-                       "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
+                       "service_types": provenance(*api.service_type_tables(db)), "service_type": provenance(*api.service_type_tables(db)),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
+                       **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
+                       **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
                        **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
@@ -476,6 +494,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_law_cases": has_cases,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_regelide": has_regelide,
+        "has_decision_sheets": has_sheets,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
         "has_accuracy": has_accuracy,
@@ -487,10 +507,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
+        "caveats_nb_short": {kind: [api.NORWEGIAN_SHORT.get(c) or local_short.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,

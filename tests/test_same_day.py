@@ -106,8 +106,8 @@ echo "asked $4" >> "$CALLS"
 ])
 def test_when_the_script_asks_stortinget(tmp_path, store, hook, has, calls):
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
-    function = script[script.index("ask_stortinget() {"):]
-    function = function[:function.index("\n}\n") + 3]
+    starts = (script.index(name) for name in ("from_source() {", "ask_stortinget() {"))
+    function = "".join(script[start:script.index("\n}\n", start) + 3] for start in starts)
     python = tmp_path / "python"
     python.write_text(FAKE, "utf-8")
     python.chmod(0o755)
