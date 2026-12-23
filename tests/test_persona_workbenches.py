@@ -197,6 +197,7 @@ def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict
 
 def form_source() -> str:
     cited = re.search(r"function actWords\(.+?\n}\n", (ROOT / "site/portal/src/storting.js").read_text("utf-8"), re.S).group(0)
+    cited += re.search(r"function statedAct\(.+?\n}\n", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.S).group(0)
     shared = re.search(r"const workbench = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
     return cited + shared + re.search(r"const formMessage = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_form.js").read_text("utf-8"), re.S).group(0)
 
@@ -239,6 +240,20 @@ def test_an_act_of_today_with_the_same_name_is_never_said_to_be_missing():
     # Two names for one act are one basis, and one name for two acts is two.
     assert len(form_matter([OLD, {**OLD, "title_as_written": "Gammelloven"}])["found"]) == 1
     assert [f["text"][:42] for f in form_matter([OLD, {**OLD, "to_document_id": "forskrift:1995-02-09-114"}])["found"]] == ["Registeret viser til lov 3.6.1994 nr. 15 f", "Registeret viser til forskrift 9.2.1995 nr"]
+
+
+@needs_node
+def test_a_link_with_a_date_and_no_number_is_never_given_a_number_or_said_to_be_missing():
+    """Such a link is stored as law:1993-06-11-0. The act may well be in the data, and the register's own words may give the number (QA on PR #555)."""
+    bare = {"title_as_written": "Luftfartsloven", "reference_as_written": "LOV-1993-06-11-101", "to_document_id": "law:1993-06-11-0"}
+    placed = {**PLACED, "form_id": "f2", "form_title": "Nabo", "to_document_id": "law:1993-06-11-101", "title_as_written": "luftfartsloven"}
+    m = form_matter([bare, placed])
+    assert m["short"]["text"] == "Skjemaet oppgir 1 hjemmel. Vi vet ikke om den finnes i dataene, fordi lenken i registeret mangler nummer: «Luftfartsloven»."
+    assert [f["text"] for f in m["found"]] == ["Lenken i registeret viser til lov 11.6.1993 uten nummer for «Luftfartsloven». Vi vet derfor ikke om hjemmelen finnes i dataene."]
+    assert m["shared"][0]["text"] == "1 annet skjema oppgir «Luftfartsloven». Det har samme eier."
+    assert form_matter([bare, OLD])["short"]["text"] == "Skjemaet oppgir 2 ulike hjemler. 1 av dem finnes ikke i dataene: lov 3.6.1994 nr. 15 («Lov om noe gammelt»). Vi vet ikke om 1 av dem finnes i dataene, fordi lenken i registeret mangler nummer: «Luftfartsloven»."
+    text = " ".join(b["text"] for b in form_matter([bare], then="formMessage.textOf(m, formMessage.empty(), '2026-12-23')"))
+    assert "nr. 0" not in text and "finnes ikke i dataene" not in text and "lov 11.6.1993 uten nummer" in text
 
 
 @needs_node

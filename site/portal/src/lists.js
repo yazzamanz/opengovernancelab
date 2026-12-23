@@ -14,12 +14,19 @@ function formsList(id, heading, links, body) {
     el("ul", { class: "list" }, [...byForm.values()].map(l => el("li", {}, l.form_number ? el("span", { class: "tag" }, l.form_number) : null, link("form/" + enc(l.form_id), l.form_title),
       el("div", { class: "soft" }, l.owner_name || "", l.units_stated ? " · gjelder " + number(l.units_stated) + " enheter ifølge registeret" : "", l.reference_as_written ? " · oppgir: " + l.reference_as_written : "")))), body ? caveats(body) : null);
 }
+// The act a form's stated basis leads to, as it is cited. `sure` is false where the register's link has a date and no number: several acts may
+// have that date, so nobody can say from the link whether the act is in the data.
+function statedAct(l) {
+  if (!l.to_document_id) return { words: "", sure: false };
+  const words = actWords(l.to_document_id.replace(/^law:/, "lov/").replace(":", "/")), sure = / nr\. /.test(words);
+  return { words: sure ? words : words + " uten nummer", sure };
+}
 function basisItem(l) {
   const target = l.to_id
     ? link(l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id), (l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " " : "") + docName(l.to_document_title, l.to_document_short_title))
     : el("span", {}, l.title_as_written || l.to_document_id || "ukjent");
   const status = l.target_status === "current" ? null
-    : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
+    : l.target_status === "not_in_current_pack" && !statedAct(l).sure ? el("span", { class: "tag warn" }, "lenken mangler nummer") : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
       !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
@@ -36,7 +43,7 @@ function formPage(f) {
 }
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
-  const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id);
+  const f = body.data, inside = f.legal_basis.filter(l => l.to_id), outside = f.legal_basis.filter(l => !l.to_id && statedAct(l).sure), unsure = f.legal_basis.length - inside.length - outside.length;
   visit(short(f.number || f.title, 26));
   const picture = focusGraph({ label: f.number || f.title, sub: "Skjema" }, [
     { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : docName(l.to_document_title, l.to_document_short_title),
@@ -51,6 +58,7 @@ async function formView(id) {
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
     outside.length ? el("p", { class: "soft" }, number(outside.length) + " av hjemlene er ikke i datagrunnlaget. Det betyr ikke at loven eller forskriften er opphevet.") : null,
+    unsure ? el("p", { class: "soft" }, "Vi vet ikke om " + number(unsure) + " av hjemlene er i datagrunnlaget. Lenken i registeret mangler nummer eller kunne ikke leses.") : null,
     caveats(body));
   foot(body);
 }
@@ -61,18 +69,18 @@ async function everyRow(path, params) {
   return first;
 }
 // What a form states as legal basis, by name as the register writes it: the names found in the data, and those not found.
-// A basis that could not be read against a document at all ("unresolved") counts with those not found; nothing is called repealed.
+// `unsure` is those nobody can look up: the link has no number, or could not be read against a document at all. Nothing is called repealed.
 function formRows(forms, links) {
   const stated = new Map();
   for (const l of links) {
-    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), documents: new Set() }).get(l.form_id);
+    const row = stated.get(l.form_id) || stated.set(l.form_id, { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() }).get(l.form_id);
     // One not in the data stands with the act the register leads to: an act of today may have the same name.
-    const name = l.title_as_written || l.reference_as_written, act = l.in_build ? "" : l.to_document_id ? ", " + actWords(l.to_document_id.replace(/^law:/, "lov/").replace(":", "/")) : l.target_status === "unresolved" ? " (vi klarte ikke å lese henvisningen)" : "";
-    if (name) (l.in_build ? row.found : row.missing).add(name + act);
+    const name = l.title_as_written || l.reference_as_written, act = statedAct(l);
+    if (name) (l.in_build ? row.found : act.sure ? row.missing : row.unsure).add(name + (l.in_build ? "" : act.words ? ", " + act.words : " (vi klarte ikke å lese henvisningen)"));
     if (l.to_document_id) row.documents.add(l.to_document_id);
   }
-  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), documents: new Set() };
-    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), documents: s.documents }; });
+  return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), unsure: new Set(), documents: new Set() };
+    return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), unsure: [...s.unsure].sort().join("; "), documents: s.documents }; });
 }
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
 // it: a document's id gives the forms whose stated basis was placed on that document or a section of it (the same forms a
@@ -89,15 +97,15 @@ async function formsView(outside, narrowed) {
     { head: "Skjema", value: r => r.title + " " + (r.number || ""), cell: r => [link("form/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null] },
     { head: "Etat", value: r => r.owner_name },
     { head: "Oppgitt hjemmel som er i dataene", value: r => r.found },
-    { head: "Oppgitt hjemmel som ikke finnes i dataene", value: r => r.missing },
+    { head: "Oppgitt hjemmel vi ikke fant i dataene", value: r => [r.missing, r.unsure ? "Vi vet ikke om denne er i dataene: " + r.unsure : ""].filter(Boolean).join(". ") },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
   ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
-    of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!only.checked || r.missing !== ""),
-    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som ikke finnes i dataene")],
+    of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!only.checked || r.missing !== "" || r.unsure !== ""),
+    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel vi ikke fant i dataene")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
   visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
-  show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel som ikke er i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
+  show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel vi ikke fant i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som ikke finnes i dataene, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
     outside ? el("p", {}, link("arbeidsbenk/skjema", "Eier du et av skjemaene? Velg etat, og lag en melding som retter hjemmelen")) : null,
