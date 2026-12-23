@@ -27,7 +27,7 @@ from test_publish import make_build
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 needs_chrome = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to use the page")
-MISSING = ("ikke i data", "ikke teksten til denne", "Ingen forskrift", "Ingen paragraf")
+MISSING = ("har ingen høringer", "ikke i data", "ikke teksten til denne", "Ingen forskrift", "Ingen paragraf")
 
 
 class Failing(Quiet):
@@ -84,7 +84,7 @@ def test_a_service_page_says_that_the_law_text_was_not_fetched_and_a_new_try_sho
 
 
 @needs_chrome
-@pytest.mark.parametrize("page", ["section", "build", "kommune"])
+@pytest.mark.parametrize("page", ["section", "build", "kommune", "hearings"])
 def test_a_page_that_could_not_be_fetched_says_so_and_a_new_try_shows_it(used, page):
     assert used[page].startswith("Vi fikk ikke hentet siden") and "Det betyr ikke at opplysningene mangler." in used[page]
     assert not [words for words in MISSING if words in used[page]]

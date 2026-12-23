@@ -68,6 +68,8 @@ export const ROUTES = [
   { name: "supervision", at: "supervision" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
+  { name: "horinger", at: "horinger" },
+  { name: "horinger-kommune", at: "horinger/kommune" },
   { name: "forms", at: "forms" },
   { name: "forms-outside", at: "forms-outside" },
   { name: "form", from: "forms" },
