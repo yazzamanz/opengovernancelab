@@ -84,7 +84,13 @@ def test_a_service_page_says_that_the_law_text_was_not_fetched_and_a_new_try_sho
 
 
 @needs_chrome
-@pytest.mark.parametrize("page", ["section", "build", "kommune", "hearings"])
+def test_a_build_basis_that_was_not_fetched_is_never_told_as_a_service_without_one(used):
+    assert "Vi fikk ikke hentet grunnlaget for å bygge tjenesten akkurat nå." in used["basis"] and "Lovteksten i disse paragrafene" in used["basis"]
+    assert "Grunnlag for å bygge tjenesten" not in used["basis"] and "Grunnlag for å bygge tjenesten" in used["basisAgain"]
+
+
+@needs_chrome
+@pytest.mark.parametrize("page", ["section", "build", "hearings", "kommune"])
 def test_a_page_that_could_not_be_fetched_says_so_and_a_new_try_shows_it(used, page):
     assert used[page].startswith("Vi fikk ikke hentet siden") and "Det betyr ikke at opplysningene mangler." in used[page]
     assert not [words for words in MISSING if words in used[page]]

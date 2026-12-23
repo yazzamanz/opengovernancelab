@@ -8,6 +8,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
+    data/outside_text/<id>.json  the words that stand outside the sections of one document, such as its annexes; only for documents that have some (issue #515)
     data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
     data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
@@ -15,9 +16,12 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
     data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, and its residents today and projected
+    data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
+    data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
     data/catalogue_services.json  the services registered in Felles datakatalog
+    data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
@@ -51,7 +55,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, outsidelinks, privacy, sectionhistory
+from . import api, buildbasis, outsidelinks, privacy, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -99,7 +103,10 @@ class _Writer:
         self.root, self.files, self.bytes = root, 0, 0
 
     def write(self, relative: str, value: Any) -> int:
-        data = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return self.write_text(relative, json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+    def write_text(self, relative: str, text: str) -> int:
+        data = text.encode("utf-8")
         if len(data) > MAX_FILE_BYTES:
             raise ExportError(f"{relative} would be {len(data)} bytes; the limit is {MAX_FILE_BYTES}")
         path = self.root / relative
@@ -266,12 +273,19 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
                 comments[row["section_id"]].append(api.comment_row(dict(row)))
+        # Text outside the sections: what there is stands in the document's file, the words in a file of their own. Annexes can be a
+        # hundred times as long as the sections, and most pages that read the document's file do not show them.
+        outside = [api._outside_text_row(dict(r)) for r in _rows(db, f'SELECT {api.OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ? ORDER BY ordinal', (key,))]
+        if outside:
+            writer.write(f"data/outside_text/{file_name(key)}.json", {"build": manifest["build_id"], "texts": {
+                r["id"]: r["text"] for r in _rows(db, 'SELECT id, text FROM "outside_text" WHERE document_id = ? AND text IS NOT NULL', (key,))}})
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
             "sections": [dict(s) for s in sections],
+            **({"outside_texts": outside} if outside else {}),  # annexes and other text outside the sections, without the words, in the order of the source
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
                            r["href"], r["evidence"], *_marks(r)] for r in outgoing],
@@ -335,6 +349,20 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
+
+    # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
+    has_build_basis = api._has_table(db, "service_build_basis")
+    if has_build_basis:
+        found = buildbasis.overview(db)
+        writer.write("data/build_basis.json", found)
+        for service in found["services"]:
+            whole = buildbasis.whole(db, service["id"])
+            writer.write(f"data/build_basis/{buildbasis.slug(service['id'])}.json", whole)
+            writer.write_text(f"data/build_basis/{buildbasis.slug(service['id'])}.md", whole["brief"])
+    # --- Regel-IDE's open service catalogue: a machine proposal, each service with the sections it names (only when the build has it) ---
+    has_regelide = api._has_table(db, "regelide_service")
+    if has_regelide:
+        writer.write("data/regelide_services.json", api.regelide_services_of(db))
 
     # --- SSB's spending per KOSTRA function, with the service types that name each (only when the build has it) ------------
     has_kostra = api._has_table(db, "kostra_function")
@@ -412,14 +440,18 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    local_short = {too_common_en: f"Ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
     comments_not_read = api.comments_not_read(db)  # pages on a publisher's lists that this build could not read (issue #152)
     local.update(comments_not_read)
+    local_short.update(api.comments_not_read_short(db))
     history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
     if has_markings:
-        local[history_is] = api.marking_caveat(marked_from)[1]
+        local[history_is], local_short[history_is] = api.marking_caveat(marked_from)[1:]
     duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
+        "outside_texts": [api.OUTSIDE_TEXT_IS, api.CURRENT_LAW_ONLY],
+        "outside_text": [api.OUTSIDE_TEXT_IS, api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
@@ -433,7 +465,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
-        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE],
+        "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
+        "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
         "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
@@ -467,6 +501,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
                        "service_types": provenance(*api.service_type_tables(db)), "service_type": provenance(*api.service_type_tables(db)),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
+                       **({name: provenance(*buildbasis.tables(db)) for name in ("build_basis", "service_build_basis")} if has_build_basis else {}),
+                       **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
                        **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
@@ -504,6 +540,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_hearings": has_hearings,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_build_basis": has_build_basis,
+        "has_regelide": has_regelide,
         "has_decision_sheets": has_sheets,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
@@ -516,9 +554,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
+        "caveats_nb_short": {kind: [api.NORWEGIAN_SHORT.get(c) or local_short.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,

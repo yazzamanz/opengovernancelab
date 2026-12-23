@@ -98,7 +98,7 @@ Numbers in braces, such as {S1}, point to the source list in section 7. "Judgeme
 
 1. Link `Tilbake til {kommune}` to `#kommune/<code>`; `p.overline` `Arbeidsbenk · {kommune}`; `h1.small` `Hva vil du lage en sak om?`; `p.lead`: `Velg én sak. Du får fakta, alternativer og en tekst du kan lime inn i saksbehandlingssystemet.`
 2. If the browser holds drafts for this kommune: `h2.small` `Utkast i denne nettleseren`, `ul.list` with the title as a link and `Sist endret {dato}`.
-3. With a brief: `h2.small` `Dette må dere ta stilling til`, inside a KI block (`section.ki`, head as in `brief.js`). `ul.list` of links, each the decision's title, with its `when` under. The order is the brief's.
+3. With a brief: `h2.small` `Dette må dere ta stilling til`, inside the shared KI block (`kiBlock("proposal", …)` in `ki.js`). `ul.list` of links, each the decision's title, with its `when` under. The order is the brief's.
    Without a brief: `p.note` `KI har ikke skrevet noe om {kommune}. Du kan lage en sak med tallene for et tjenesteområde.`
 4. `h2.small` `Lag en sak om et tjenesteområde`: `ul.list` of links, one per area of a kommune, in the build's order.
 
@@ -130,7 +130,7 @@ The page does not get the "Ta med videre" box: two copy buttons with different c
 
 **1. Saken**
 
-- From a decision: `section.ki.wb-ki`, `aria-label="Hvorfor saken er viktig, skrevet av KI, ikke validert"`. Head as today: `Skrevet av KI`, model and date, `notReviewed()`. Body: tag, the `why` text, sources.
+- From a decision: the shared KI block, `kiBlock("description", …)`: head `Skrevet av KI`, model and date, `notReviewed()`, and the same again in the foot. Body: tag, the `why` text, sources.
 - Older than 90 days: the same `p.note` as in `brief.js`, also in the text.
 - Field `Hvilket tjenesteområde gjelder saken?`, a `select`: `Velg område`, the areas, `Ingen av disse`. Needed because a decision in the brief does not name its area. When the brief gets such a field, the choice is filled in and can be changed.
 - From an area (no AI text): `h1` is `Hva skal {kommune} gjøre med {område}?`. `Når:` reads `ikke fylt ut`. Two fields: `Hva skal avgjøres?` (text) and `Når må det avgjøres?` (text). They fill the text's title and date; the `h1` stays.
@@ -138,7 +138,7 @@ The page does not get the "Ta med videre" box: two copy buttons with different c
 **2. Analysen**
 
 - `h3` `Tall saken bygger på`: `ul.wb-facts`, the build's own figures and sums named by the `why` and by the proposals, each once. Tag, statement, source link. Over five: the rest in `details.more`.
-- What AI has retold from other pages, in the KI block with the head `Gjengitt av KI fra kilden`, the model, the date and `Ikke validert`. It never stands under a heading or a label that begins with `Fakta` (QA's review of PR #475).
+- What AI has retold from other pages, in the shared KI block (`kiBlock("summary", …)`) with the head `Oppsummert av KI`, the model, the date and `Ikke validert`. Each statement in it has the label `Gjengitt av KI fra kilden`. It never stands under a heading or a label that begins with `Fakta` (QA's review of PR #475).
 - `h3` `Kostnad og innbyggere`: for the chosen area. One `Fakta` row for net cost with year; one per age group with today and 2040; one `Regnestykke fra Lovgraf Norge` for the change with the same amount per resident, followed by `Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.`
   No area: `Velg et tjenesteområde under «Saken» for å se kostnad, innbyggere og mulige plikter.`
   No figure: `SSB har ikke et samlet tall for {område} i {kommune}.` Never `0` and never a dash alone.
@@ -158,7 +158,7 @@ Each alternative is an `article.wb-alt` with an `h3` and, last, a checkbox `Ta m
 
 1. `Fortsette som i dag`. Shows the arithmetic row for the area again, or `Vi har ikke tall for dette.` Two fields under `Vår tekst`: `Hva taler for?` and `Hva taler mot?`
 2. `Vårt eget alternativ`. Three fields under `Vår tekst`: `Hva vil dere gjøre?`, `Hva taler for?`, `Hva taler mot?` No checkbox: it is in the text when the first field has words.
-3. `section.ki.wb-ki`, head `Forslag fra KI`, model, date, `notReviewed()`, `aria-label="Forslag fra KI, ikke validert"`. One `article` per option: field in words (`Bolig`), `h3` title, `For:`, `Mot:`, sources.
+3. The shared KI block, `kiBlock("proposal", …)`: head `Forslag fra KI`, model, date, `notReviewed()`. One `article` per option: field in words (`Bolig`), `h3` title, `For:`, `Mot:`, sources.
    Without a brief the block is not drawn. In its place, `p.note`: `KI har ikke skrevet alternativer for denne saken. Beskriv gjerne minst ett eget.`
 
 Fewer than two alternatives in the text: `p.note` `Teksten har bare ett alternativ. De som skal avgjøre saken, bør ha noe å velge mellom.`
@@ -201,7 +201,7 @@ No new colour token. New rules carry the prefix `wb-`; everything else is reused
 | `.wb-text` | From `80rem` and `min-height:40rem`: `position:sticky; top:8rem; max-height:calc(100vh - 9rem); display:flex; flex-direction:column` |
 | `.wb-preview` | `background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 20px; overflow-wrap:anywhere; font-size:.95rem`. `overflow:auto; min-height:12rem` only where `.wb-text` is sticky |
 | `.wb-work > section` | `margin:0 0 44px`; `h2` 1.6rem, `h3` 1.15rem |
-| `.wb-ki` | `.ki` with `margin:12px 0`; no `h2` inside, since `.ki h2` is set at headline size |
+| `.wb .ki` | the shared block with `margin:12px 0`; an `h2` inside has the class `small`, since `.ki h2` is set at headline size |
 | `.wb-alt` | `padding:16px 0; border-top:1px solid var(--line)`. The same outside and inside the KI block |
 | Tags | `ki-fakta` solid, `ki-analyse` dashed, `ki-forslag` dotted, as today. `wb-regnestykke`: `border:3px double var(--soft)`. `wb-egen` ("Vår tekst"): `border:2px solid var(--ink)`. All `white-space:normal` so long labels wrap at 375 px |
 | Fields | `width:100%; max-width:40rem`; label above, always visible, no placeholder in place of a label |

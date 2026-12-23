@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's hearings and law cases, the ministries' newest consultations, SSB's figures for service areas and the services in Felles datakatalog, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's hearings and law cases, the ministries' newest consultations, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -27,17 +27,50 @@ elif [ "${NETLIFY:-}" = "true" ]; then
 else
   STORE=""
 fi
+# What the readers found in each file of Lovdata's packs is kept beside it, for the nights when a few of the files changed
+# (law_graph_agent.kept). The build's own step reads the packs too, so it is said here for all of them.
+unset OGL_KEPT_DIR
+[ -z "$STORE" ] || export OGL_KEPT_DIR="$STORE/files"
 # Whether a store from an earlier build was there when this one began (data/store.json says so at the end).
 store_found=false
 if [ -n "$STORE" ] && [ -d "$STORE" ]; then store_found=true; fi
 # stored NAME --out PATH -- the step as it would stand after "python"
-stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" --name "$@"; }
+stored() { "$PYTHON" scripts/step_store.py --store "$STORE" --tally "$WORK/store-tally" ${OGL_KEPT_DIR:+--ignore "$OGL_KEPT_DIR"} --name "$@"; }
 rm -f "$WORK/store-tally"
 
 # When the build stops, the last lines of the log say in which step and with which exit code, and show the end of each
 # log the step wrote, so that a failed night's build can be read without running it again (issue #189).
+# The very last line has all of it at once: the step, the exit code, the memory, and the source when one could not be read.
+memory() {  # what the container itself says of its memory (cgroup version 2, else version 1); nothing here can stop the script
+  local at="${OGL_CGROUP_DIR:-/sys/fs/cgroup}" peak limit ended
+  peak=$(cat "$at/memory.peak" 2> /dev/null || cat "$at/memory/memory.max_usage_in_bytes" 2> /dev/null || true)
+  limit=$(cat "$at/memory.max" 2> /dev/null || cat "$at/memory/memory.limit_in_bytes" 2> /dev/null || true)
+  ended=$(cat "$at/memory.events" "$at/memory/memory.oom_control" 2> /dev/null | sed -n 's/^oom_kill //p' | head -n 1 || true)
+  case "$peak" in ''|*[!0-9]*) peak="not known" ;; *) peak="$((peak / 1048576)) MB" ;; esac
+  case "$limit" in ''|*[!0-9]*|9223372036854??????) limit="no limit known" ;;  # the last is how version 1 says that there is none
+    *) limit="limit $((limit / 1048576)) MB" ;; esac
+  echo "most memory used $peak ($limit), processes ended for lack of memory: ${ended:-not known}"
+}
+rm -f "$WORK/failed-source"
+# What the jobs of an earlier run in this work folder said is not about this one: a job whose files are there is not started.
+rm -f "$WORK/stortinget.log" "$WORK/registers.log" "$WORK/ssb.log" "$WORK/helsedirektoratet.log"
+from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
+  local name="$1" code=0
+  shift
+  "$@" || code=$?
+  [ "$code" -eq 0 ] || printf '%s\t%s\n' "${JOB:-}" "$name" >> "$WORK/failed-source"
+  return "$code"
+}
+source_failed() {  # stop when a source has failed in a job beside the rest, and show the job's own words
+  local job
+  [ -s "$WORK/failed-source" ] || return 0
+  job=$(head -n 1 "$WORK/failed-source" | cut -f 1)
+  tail -n 20 "$WORK/$job.log" >&2 || true
+  exit 1
+}
 STEP="start"
 step() {
+  source_failed  # a source asked beside the rest: stop now, and not in the step that would have needed it
   STEP="$1"
   echo "== $1"
   touch "$WORK/.step-started"
@@ -45,11 +78,13 @@ step() {
 stopped() {
   local code=$?
   [ "$code" -eq 0 ] && return 0
-  local job
+  local job source=""
+  if [ -s "$WORK/failed-source" ]; then source=$(head -n 1 "$WORK/failed-source" | cut -f 2); fi  # before the jobs are ended below: they did not fail
   for job in $(jobs -p); do  # nobody needs what is still being fetched
     pkill -P "$job" 2> /dev/null || true
     kill "$job" 2> /dev/null || true
   done
+  { wait || true; } 2> /dev/null  # so that the shell's own words about them do not come after the last line
   echo "build stopped in step \"$STEP\" with exit code $code" >&2
   for log in "$WORK"/*.log; do
     if [ -f "$log" ] && [ -f "$WORK/.step-started" ] && ! [ "$WORK/.step-started" -nt "$log" ]; then
@@ -57,26 +92,31 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
+  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks}" >&2
   return "$code"
 }
 trap stopped EXIT
+trap 'exit 143' TERM  # ended from outside: the last line is written then too
+trap 'exit 129' HUP
 
 step "install"
-"$PYTHON" -m pip install --quiet --disable-pip-version-check -e .
+# The conformance extra (rdflib, pyshacl) reads Regel-IDE's JSON-LD catalogue and checks it against CPSV-AP-NO (issue #209).
+"$PYTHON" -m pip install --quiet --disable-pip-version-check -e ".[conformance]"
 
 # The sources that are asked over the network, apart from Lovdata's packs, are asked beside the rest: at the pace each one
 # allows they take minutes of waiting, and the law graph can be made meanwhile (issue #432). Each publisher has one job
 # that asks for one thing at a time, so no site is asked more often than before. Each job is waited for in the step that
-# needs it. If a source cannot be read the script stops there, and the live site stays as it is.
+# needs it. If a source cannot be read the script stops at the next step it comes to, and the live site stays as it is.
 beside() {  # beside NAME COMMAND...: start it, with its words in $WORK/NAME.log
   local name="$1"
   shift
-  "$@" > "$WORK/$name.log" 2>&1 &
+  { JOB="$name"; "$@"; } > "$WORK/$name.log" 2>&1 &
   printf -v "job_$name" %s "$!"
 }
 wait_for() {  # wait_for NAME WHAT: stop here when it failed; nothing to wait for when it was never started
   local job="job_$1"
   if [ -n "${!job:-}" ] && ! wait "${!job}"; then
+    source_failed
     tail -n 20 "$WORK/$1.log" >&2
     echo "$2 could not be read" >&2
     exit 1
@@ -91,7 +131,8 @@ FDKDIR="${OGL_FDK_DIR:-$WORK/fdk}"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 HDDIR="${OGL_HELSEDIR_DIR:-$WORK/helsedirektoratet}"
 HEARDIR="${OGL_HEARINGS_DIR:-$WORK/hearings}"
-mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$HEARDIR"
+RIDIR="${OGL_REGELIDE_DIR:-$WORK/regelide}"
+mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$HEARDIR" "$RIDIR"
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
@@ -109,7 +150,7 @@ ask_stortinget() {
     # shellcheck disable=SC2086  # the sessions are two words
     if "$PYTHON" scripts/same_day.py take --store "$STORE/today" --out "$CASES" $sessions; then return 0; fi
   fi
-  for session in $sessions; do "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || return 1; done
+  for session in $sessions; do from_source "Stortinget" "$PYTHON" -m stortinget law-cases "$session" --out "$CASES" || return 1; done
   # shellcheck disable=SC2086
   if [ -n "$STORE" ]; then "$PYTHON" scripts/same_day.py keep --store "$STORE/today" --out "$CASES" $sessions; fi
 }
@@ -117,7 +158,7 @@ ask_stortinget_all() {
   local sessions session
   if ! ls "$HEARDIR"/stortinget_hearing_list_*.jsonl > /dev/null 2>&1; then
     sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
-    for session in $sessions; do "$PYTHON" -m stortinget hearings "$session" --list-only --out "$HEARDIR" || return 1; done
+    for session in $sessions; do from_source "Stortinget" "$PYTHON" -m stortinget hearings "$session" --list-only --out "$HEARDIR" || return 1; done
   fi
   if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then ask_stortinget; fi
 }
@@ -143,10 +184,17 @@ beside ministries ask_ministries
 # Set OGL_FORMS_DIR (oppgaveregisteret_forms.jsonl and oppgaveregisteret_legal_links.jsonl), OGL_KOR_DIR (kor_duties.jsonl
 # and kor_legal_links.jsonl) or OGL_FDK_DIR (fdk_services.jsonl) to a folder that already holds the files to build without
 # asking.
+# Regel-IDE's open service catalogue (issue #209) is read in the same job, after the catalogue: one JSON-LD file from its
+# repository, one request at a pinned commit, so a newer catalogue comes in only by a reviewed change to REGELIDE_COMMIT. The
+# catalogue states NLOD 2.0 in its own data; the connector stops if it does not, and runs the CPSV-AP-NO SHACL gate. It is a
+# machine proposal checked by an AI, and the build marks every row unreviewed. Set OGL_REGELIDE_DIR to a folder that already
+# holds the connector's regelide_services.manifest.json to build without asking.
+REGELIDE_COMMIT=1837e82729f4bf8b62116a049c8453366ac08971
 ask_registers() {
-  if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" || return 1; fi
-  if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then "$PYTHON" -m kor duties --out "$KORDIR" || return 1; fi
-  if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then "$PYTHON" -m public_services fdk --out "$FDKDIR" || return 1; fi
+  if [ ! -s "$FORMS/oppgaveregisteret_forms.jsonl" ]; then from_source "Oppgaveregisteret" "$PYTHON" -m oppgaveregisteret forms --out "$FORMS" || return 1; fi
+  if [ ! -s "$KORDIR/kor_duties.jsonl" ]; then from_source "Kommunalt rapporteringsregister (KOR)" "$PYTHON" -m kor duties --out "$KORDIR" || return 1; fi
+  if [ ! -s "$FDKDIR/fdk_services.jsonl" ]; then from_source "Felles datakatalog" "$PYTHON" -m public_services fdk --out "$FDKDIR" || return 1; fi
+  if [ ! -s "$RIDIR/regelide_services.manifest.json" ]; then from_source "Regel-IDE's service catalogue" "$PYTHON" -m public_services regelide --commit "$REGELIDE_COMMIT" --out "$RIDIR" || return 1; fi
 }
 beside registers ask_registers
 
@@ -156,30 +204,42 @@ beside registers ask_registers
 # already holds the ssb_*.jsonl files to build without asking SSB.
 ask_ssb() {
   if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
-    "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
-    "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
-    "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
   fi
-  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
   # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
   # each bears on; the ties are unreviewed and the build holds them there.
-  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
 }
 beside ssb ask_ssb
 
 # Helsedirektoratet's comments to each section (issue #191, #238): the rundskriv it publishes as a law "med kommentarer".
 # The connector reads the sitemap and each chapter page, one at a time with a pause of three seconds (about two and a half
 # minutes). The directorate states NLOD for its open data; the contract does not mark these pages verified (rule 6). The
-# build id leaves out the time of the fetch, so the same comments give the same build. Set OGL_HELSEDIR_DIR to a folder
+# build id has the day they were read, which the portal shows, and not the time. Set OGL_HELSEDIR_DIR to a folder
 # that already holds helsedirektoratet_commentaries.jsonl to build without asking.
-if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
-  beside helsedirektoratet "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache"
-fi
+# When a page cannot be read, also after two more tries, the comments an earlier build read are used, if they are at most two weeks
+# old: the log says so, and the portal shows the day they were read. With no such comments the build stops.
+# After them, the five pages of its guides that say what a service is (issue #454), at the same pace. They only put the
+# directorate's words where the build has a text of its own, so a page that cannot be read does not stop the build: that
+# service then keeps the other text, and the log says so.
+ask_helsedirektoratet() {
+  if [ ! -s "$HDDIR/helsedirektoratet_commentaries.jsonl" ]; then
+    from_source "Helsedirektoratet" "$PYTHON" -m helsedirektoratet commentaries --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" \
+      ${STORE:+--last-good "$STORE/helsedirektoratet"} || return 1
+  fi
+  if [ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ]; then
+    "$PYTHON" -m helsedirektoratet guides --out "$HDDIR" --cache "$WORK/helsedirektoratet-cache" || echo "[guides] not every page of Helsedirektoratet's guides could be read: those services keep the text the build has"
+  fi
+}
+beside helsedirektoratet ask_helsedirektoratet
 
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
-    curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
+    from_source "Lovdata's pack $pack" curl -fsSL --retry 3 -o "$PACKS/$pack.tar.bz2" "https://api.lovdata.no/v1/publicData/get/$pack.tar.bz2"
   fi
   sha256sum "$PACKS/$pack.tar.bz2"
 done
@@ -187,7 +247,7 @@ done
 step "law graph"
 stored law-graph --out "$WORK/corpus_graph.json" -- core/agents/law_graph_agent/benchmarks/build_corpus_graph.py \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
-  --out "$WORK/corpus_graph.json" --workers "$(nproc 2>/dev/null || echo 2)" > "$WORK/graph.log"
+  --out "$WORK/corpus_graph.json" > "$WORK/graph.log"  # in as many processes as there are cores; not said here, as the store compares the command
 tail -n 12 "$WORK/graph.log"
 
 # The suites run on two pinned packs. These are the packs of tonight, so the checks that must hold for any packs are
@@ -198,7 +258,7 @@ step "is the graph sound"
 # Reporting forms and the legal basis each one states (Oppgaveregisteret, asked above), and each basis looked up in the two packs.
 step "reporting forms (Oppgaveregisteret)"
 mkdir -p "$WORK/form-links" "$WORK/kor-links"
-wait_for registers "Oppgaveregisteret, KOR or Felles datakatalog"
+wait_for registers "Oppgaveregisteret, KOR, Felles datakatalog or Regel-IDE"
 stored form-links --out "$WORK/form-links/service_law_links_asserted.jsonl" -- core/ontology/lab/run_asserted.py "$FORMS/oppgaveregisteret_legal_links.jsonl" \
   "$PACKS/gjeldende-lover.tar.bz2" "$WORK/form-links" "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" > "$WORK/form-links.log"
 wc -l "$FORMS/oppgaveregisteret_forms.jsonl" "$WORK/form-links/service_law_links_asserted.jsonl"
@@ -225,9 +285,9 @@ step "Norsk Lovtidend: where each act came from"
 LTI="${OGL_LOVTIDEND_DIR:-$WORK/lovtidend}"
 mkdir -p "$LTI" "$WORK/origin"
 if ! ls "$LTI"/lovtidend-avd1-*.tar.bz2 > /dev/null 2>&1; then
-  curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
+  from_source "Lovdata's list of packs" curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
   for pack in $("$PYTHON" -c "import json, re, sys; print(' '.join(f['filename'] for f in json.load(open(sys.argv[1])) if re.fullmatch(r'lovtidend-avd1-[0-9-]+\.tar\.bz2', f['filename'])))" "$WORK/lovdata-list.json"); do
-    curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
+    from_source "Lovdata's pack $pack" curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
   done
 fi
 lovtidend_packs=()
@@ -258,13 +318,13 @@ stored service-area-costs --out "$WORK/service-areas/kommune_service_costs.jsonl
   --users "$SSBDIR/ssb_service_users.jsonl" --out "$WORK/service-areas" > "$WORK/service-area-costs.log"
 wc -l "$WORK/service-areas/group_links.jsonl" "$WORK/service-areas/kommune_service_costs.jsonl"
 
-# Services (issue #23). The project's own draft list of the services of kommuner is checked against tonight's graph: a
+# Services (issue #23). The list of the services of kommuner is a model's draft (issue #495), checked against tonight's graph: a
 # section it names that is no longer there under that number gives exit code 1 and is kept in the build as "not in the
 # build", never as repealed, so the script goes on. The services of Felles datakatalog were asked for above.
 step "services: the project's draft for kommuner, and Felles datakatalog"
 mkdir -p "$WORK/service-types"
-stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
-wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl"
+stored service-types --out "$WORK/service-types" -- -m ogl_ontology.services "$WORK/corpus_graph.json" --model-drafts core/publish/drafts/service_types.jsonl --out "$WORK/service-types" > "$WORK/service-types.log" || [ $? -eq 1 ]
+wc -l "$WORK/service-types/service_types.jsonl" "$FDKDIR/fdk_services.jsonl" "$RIDIR/regelide_services.jsonl" "$RIDIR/regelide_legal_links.jsonl"
 
 # The last step that can come from the store is done: how many did, in one line of the log.
 reused=$(grep -c '^reused ' "$WORK/store-tally" || true)
@@ -274,6 +334,9 @@ echo "[store] reused $reused of $steps steps"
 step "Helsedirektoratet's comments to sections (waiting for them)"
 wait_for helsedirektoratet "Helsedirektoratet's comments"
 wc -l "$HDDIR/helsedirektoratet_commentaries.jsonl"
+if [ -f "$WORK/helsedirektoratet.log" ]; then grep '^\[\(comments\|guides\)\]' "$WORK/helsedirektoratet.log" || true; fi
+guides=()
+[ ! -s "$HDDIR/helsedirektoratet_guides.jsonl" ] || guides+=(--service-guides "$HDDIR/helsedirektoratet_guides.jsonl")
 
 # The documents of Udir, Nav and Bufdir that name sections (issue #152). The build asks none of these sites for anything: a
 # weekly workflow (.github/workflows/publisher-documents.yml) reads them and keeps the result on a release of this
@@ -331,6 +394,13 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # same files, byte for byte, so a night when Lovdata changed nothing publishes nothing new. The day the stored copy was
 # read from the publishers does go in, since the portal shows it; it changes once a week. So does the day Stortinget was read,
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
+
+# The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450),
+# the decision sheets (issue #464), the briefs for a kommune (issue #160) and the list of services (issue #495). They are
+# sources in the repository, and no model is called. Each text is let in by its gate or left out; what is wrong in a decision
+# sheet or a service itself stops the build. A new file of drafts is added to this line.
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl > "$WORK/model_drafts.jsonl"
+
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
@@ -343,11 +413,12 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
+  ${guides[@]+"${guides[@]}"} \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
-  --model-drafts core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl \
+  --regelide "$RIDIR/regelide_services.manifest.json" \
+  --model-drafts "$WORK/model_drafts.jsonl" \
   ${publishers[@]+"${publishers[@]}"} \
-  --model-drafts core/publish/drafts/model_drafts.jsonl \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
@@ -383,8 +454,17 @@ rm -rf "$WORK/live" && mkdir -p "$WORK/live"
 if [ -n "$LIVE" ]; then
   curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
   curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+  curl -fsSL --retry 2 -o "$WORK/live/decision_sheets.json" "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
 "$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
+
+# A decision sheet whose cited sections read otherwise is left out of the build (issue #520). A deploy preview stops when it loses
+# one that is live, so the pull request that changed how the law is read shows it. The build of the live site only warns: there it
+# may be Lovdata that changed the law, and new law must not wait for a sheet. Netlify says in CONTEXT which of the two this is.
+step "the decision sheets (a deploy preview stops here if it loses one that is live)"
+stop=()
+if [ "${CONTEXT:-}" = "deploy-preview" ]; then stop=(--stop); fi
+"$PYTHON" scripts/decision_sheets.py check "$WORK/served/$build.sqlite" "$WORK/live" ${stop[@]+"${stop[@]}"}
 
 # What a section said before it changed (issue #466). Lovdata's packs hold only the law as it stands, so the wording that is
 # about to go is read from the site that is live and carried over into the new folder. The first time it begins empty, and

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import tempfile
 from pathlib import Path
 
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
@@ -26,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -83,9 +82,15 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+    if args.service_guides and not args.service_types:
+        print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
+        return 2
     if args.service_types or args.catalogue_services:
         if not (args.service_types and args.catalogue_services):
             print("--service-types and --catalogue-services go together", file=sys.stderr)
+            return 2
+        if not args.model_drafts:
+            print("--service-types needs --model-drafts: models wrote the service types, and the build takes them only as drafts", file=sys.stderr)
             return 2
         # The service types are this project's own draft, on Lovdata's text. The catalogue is Felles datakatalog: its dataset page states
         # CC0; the contract does not mark it verified. The owner decided on 20 December 2026 that the source is used and named.
@@ -93,12 +98,24 @@ def _build(args: argparse.Namespace) -> int:
                             attribution=LOVDATA))
         inputs.append(Input(name=services.CATALOGUE, path=str(args.catalogue_services), source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)",
                             licence_verified=False, attribution=FDK, content_sha256=services.records_sha256(args.catalogue_services), sha256_covers=services.COVERS))
+        if args.service_guides:
+            # Helsedirektoratet's guide pages that say what a service is (issue #454). As for its comments below: no licence is stated for these pages.
+            inputs.append(Input(name=services.GUIDES, path=str(args.service_guides), source="helsedirektoratet",
+                                licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
+                                licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
+                                content_sha256=services.records_sha256(args.service_guides), sha256_covers=services.COVERS))
         steps.append(services.run)  # after forms and service areas: it points at both
     if args.kostra_functions:
         # SSB's sums for the whole country per KOSTRA function (issue #191). SSB states CC BY 4.0; the contract does not mark it verified.
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
+    if args.regelide:
+        # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
+        # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
+        inputs.append(Input(name=regelide.INPUT, path=str(args.regelide), source=regelide.SOURCE, licence="NLOD-2.0",
+                            licence_verified=True, attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(args.regelide), sha256_covers=regelide.COVERS))
+        steps.append(regelide.run)
     if args.kostra_indicators:
         # Figures of SSB's beside the section each bears on (issue #233). SSB states CC BY 4.0; the contract does not mark it verified. The ties
         # are this project's own draft and travel with the code.
@@ -131,6 +148,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=rundskrivcomments.INPUT, path=str(args.rundskriv_comments), source="helsedirektoratet",
                             licence="NLOD (as Helsedirektoratet states it for its open data; not marked verified for these pages)",
                             licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
+                            retrieved_at=rundskrivcomments.fetched_on(args.rundskriv_comments),  # a build can use an earlier copy (issue #432)
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
                             (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
@@ -160,17 +178,13 @@ def _build(args: argparse.Namespace) -> int:
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
-        # Several files are read as one, so that the build has one input for them and one checksum.
-        drafts = args.model_drafts[0]
-        if len(args.model_drafts) > 1:
-            joined = tempfile.TemporaryDirectory()  # kept until the build is written
-            drafts = Path(joined.name) / "joined.jsonl"
-            drafts.write_text("".join(line + "\n" for path in args.model_drafts for line in path.read_text("utf-8").splitlines() if line.strip()), "utf-8")
-        inputs.append(Input(name=modeltext.INPUT, path=str(drafts), source="this project's drafts by a language model", licence="Apache-2.0",
+        inputs.append(Input(name=modeltext.INPUT, path=str(args.model_drafts), source="this project's drafts by a language model", licence="Apache-2.0",
                             licence_verified=False, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
+    if args.service_types:
+        steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     if args.graph_accuracy:
         from .steps import accuracy
 
@@ -291,9 +305,11 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--ministry-consultations", type=Path, help="consultation_feed.jsonl from python -m regjeringen consultation-feed; needs --storting-hearings. An empty file means the feed was not read")
     build.add_argument("--service-area-links", type=Path, help="group_links.jsonl from core/ontology/lab/run_kommune_groups.py: sections set next to service areas, unreviewed")
     build.add_argument("--kommune-costs", type=Path, help="kommune_service_costs.jsonl from core/ontology/lab/run_kommune_costs.py: KOSTRA accounts and users per service area")
-    build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the project's draft list of the services of kommuner")
+    build.add_argument("--service-types", type=Path, help="service_types.jsonl from python -m ogl_ontology.services: the service types among the drafts, each with its sections looked up; needs --model-drafts")
+    build.add_argument("--service-guides", type=Path, help="helsedirektoratet_guides.jsonl from python -m helsedirektoratet guides: what some of the services are, in the directorate's words")
     build.add_argument("--catalogue-services", type=Path, help="fdk_services.jsonl from python -m public_services fdk: the services in Felles datakatalog")
     build.add_argument("--kostra-functions", type=Path, help="ssb_kostra_function_totals.jsonl from python -m ssb_pxweb function-totals: the whole country's spending per KOSTRA function")
+    build.add_argument("--regelide", type=Path, help="regelide_services.manifest.json from python -m public_services regelide, with its two .jsonl files beside it")
     build.add_argument("--kostra-indicators", type=Path, help="ssb_duty_indicators.jsonl from python -m ssb_pxweb duty-indicators: KOSTRA figures per kommune, set beside the sections they bear on")
     build.add_argument("--duties", type=Path, help="kommune_duty_sections.jsonl from python -m ogl_ontology.duties, run on the same graph")
     build.add_argument("--rundskriv-comments", type=Path, help="helsedirektoratet_commentaries.jsonl from python -m helsedirektoratet commentaries")
@@ -303,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
-    build.add_argument("--model-drafts", type=Path, action="append", help="give it once for each file; a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, and a kommune's brief by ogl_publish.kommunebrief")
+    build.add_argument("--model-drafts", type=Path, help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, and a service type by ogl_publish.steps.services")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

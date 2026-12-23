@@ -91,6 +91,13 @@ def test_a_limit_goes_with_what_it_limits(notes, page):
 
 
 @needs_chrome
+def test_a_build_basis_gives_the_short_note_its_summary_and_who_wrote_it(notes):
+    short, whole = notes["type"]["short"], notes["type"]["all"]
+    assert "Skrevet av KI (" in short and "Ingen fagperson eller jurist har lest det." in short
+    assert "Det KI ser på tvers av kildene" in whole and "Det KI ser på tvers av kildene" not in short
+
+
+@needs_chrome
 def test_a_nought_keeps_the_sentence_that_says_what_it_means(notes):
     noughts = [line for line in notes["lab"]["short"].split("\n") if line.startswith("- 0 ")]
     assert noughts and all(line.replace(" [Ikke validert]", "").count(".") >= 2 for line in noughts)

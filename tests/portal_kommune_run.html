@@ -12,7 +12,7 @@ async function run() {
   await new Promise(r => { frame.onload = r; frame.src = "index.html#kommune"; document.body.append(frame); });
   await wait(() => at("#kommune-velg") && at("#tjeneste-finn"), "the kommune page");
   const before = (a, b) => !!(a.compareDocumentPosition(b) & 4);
-  out.start = { h1: words(at("h1")), names: all("#kommune-navn option").map(o => o.value), first: before(at("#kommune-velg"), at(".stats")), banner: !!at(".workspace"), groups: groups(), hash: frame.contentWindow.location.hash };
+  out.start = { tiles: all(".stats .stat").map(t => words(t)), h1: words(at("h1")), names: all("#kommune-navn option").map(o => o.value), first: before(at("#kommune-velg"), at(".stats")), banner: !!at(".workspace"), groups: groups(), hash: frame.contentWindow.location.hash };
   out.together = { heads: all("#k-regnskap thead th").map(words), rows: all("#k-regnskap tbody tr").map(words) };
   type(at("#kommune-velg"), "finnes ikke"); submit(); out.unknown = words(at(".kommunevalg > [role=status]"));
   type(at("#kommune-velg"), "osl"); submit(); await wait(() => words(at("h1")) === "Oslo", "Oslo");

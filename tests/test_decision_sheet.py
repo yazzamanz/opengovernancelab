@@ -209,11 +209,52 @@ def test_two_sheets_with_one_id_stop_the_build(tmp_path: Path):
     assert failed(build_with(tmp_path, sheet(), sheet())) == ["decision sheet: no sheet is there twice"]
 
 
-def test_a_figure_in_words_is_a_figure_and_a_small_count_of_other_things_is_not():
-    for text in ("ti prosent", "tre av fire", "en av tretti", "halvparten", "en tredjedel", "to femdeler", "tjueto", "flere hundre", "ti brukere", "tre ganger så mye", "fordoblet", "to millioner"):
-        assert typed_figures(text), text
-    for text in ("to dyre tjenester samtidig", "en av kommunene", "en fordel for bydelen", "andelen", "en del av jobben", "de neste fire årene", "ventelisten", "betenkelig", "{net} mer"):
+@pytest.mark.parametrize("text", [
+    "ti prosent", "tre av fire", "en av tretti", "halvparten", "en tredjedel", "to femdeler", "tjueto", "flere hundre", "ti brukere", "tre ganger så mye", "fordoblet", "to millioner",
+    "hver tredje", "fire sykepleiere", "fire måneder",   # QA's own, from issue #506
+    # and what the same rule stops, whatever is counted
+    "hver tredje innbygger", "Hvert fjerde barn", "annenhver helg", "hver tjuende", "fire nye sykepleiere", "de neste fire årene", "to dyre tjenester samtidig", "sju lærere", "to av kommunene",
+    "to til", "Behovet er tolv.", "en fireårig avtale", "tremånedersfrist", "én sykepleier", "ett år", "en måned", "et par stillinger", "noen titalls ansatte", "minst to", "to trefjerdedeler", "trefjerdedelen",
+])
+def test_a_figure_in_words_is_a_figure_whatever_it_counts(text: str):
+    assert typed_figures(text) and ("figure_typed_in", "options[0].against") in form_faults(changed(lambda s: s["options"][0]["against"].update(text=f"Det gjelder {text}.")))
+
+
+def test_the_courses_of_the_sheet_may_be_counted_and_an_article_is_no_figure():
+    for text in ("de to valgene", "tre ulike alternativer", "en av kommunene", "én av kommunene", "en fordel for bydelen", "andelen", "en del av jobben", "sett under ett", "ett og samme sted", "ventelisten",
+                 "betenkelig", "{net} mer", "hverandre", "hver eneste dag", "en tredje vei", "andre ledd", "tiltak", "fremtid", "for første gang"):
         assert not typed_figures(text), text
+
+
+@pytest.mark.parametrize("text", [
+    "Kommunen bør velge dette", "Det lønner seg å dele", "Det er klokest å vente", "Dette er mest gunstig for kommunen", "Å dele er overlegen de andre",   # QA's own, from issue #506
+    # QA's own, from the review of #509
+    "Valg B koster minst", "Valg B gir minst risiko", "Valg B er minst krevende", "Valg A har lavest kostnad", "Valg B er klart bedre", "Valg B er bedre", "Valg B er mye verre", "Valg B er langt dårligere",
+    "Valg B gir mindre risiko enn A", "Valg B gir mer trygg hverdag enn A", "Valg C gir lavere kostnad enn B", "Valg B gir færre klager enn A", "Valg B gir flere plasser enn A", "Valg B gir større faglig miljø enn A", "Valg B gir bedre hjelp enn A",
+    "Det foretrukne valget er å dele", "Det er fornuftig å dele", "Det er hensiktsmessig å dele", "Det er ønskelig å dele",
+    # superlatives and comparisons between courses, by their form
+    "Valg B har størst risiko", "Valg B er verre enn A", "Valg B har den minste risikoen", "Valg B koster mest",
+    "Dette er tryggest", "Den billigste veien er å vente", "Det rimeligste er å dele", "Dette er mest effektivt", "Det mest bærekraftige er å vente", "Det er tryggere enn å dele",
+    "Det er mer robust enn å dele", "Det er mindre risikabelt enn å dele", "Det er bedre enn å dele", "Dette er det verste valget", "Det gir størst nytte",
+    # and the words that recommend without comparing
+    "Kommunen burde dele", "Velg å dele", "Det har lønt seg", "Det lønte seg", "Det er lønnsomt", "Deling er å foretrekke", "Vi foretrekker deling", "Vi tilrår deling", "Det er fordelaktig", "Det er klokt å dele",
+    "Det er lurt å dele", "Dette peker seg ut", "Det er optimalt", "Det er en god løsning", "Det er den ideelle løsningen", "Det er ideelt", "Det er riktig valg", "Dette er førstevalget",
+])
+def test_words_that_recommend_or_rank_stop_the_sheet_wherever_they_stand(text: str):
+    fault = "sets one option above the others"
+    for change in (lambda s: s["options"][0]["against"].update(text=f"{text}."), lambda s: s["options"][0].update(title=text), lambda s: s["unknowns"][0].update(unknown=f"{text}."),
+                   lambda s: s["why_now"][0].update(text=f"{text}."), lambda s: s["facts"]["duty"].update(statement=f"{text}.")):
+        assert any(rule == "form" and fault in where for rule, where in form_faults(changed(change))), text
+    assert form_faults(changed(lambda s: s["why_now"][1].update(text=f"Planen sier dette: {text}."))) == []   # told as a fact, from the source that says so
+
+
+def test_words_that_only_look_like_a_ranking_may_stand():
+    for text in ("Det blir flere eldre enn i dag", "Det gir lavere kostnad enn i dag", "Det kommer færre klager enn før", "Færre enn ventet trenger plass", "Det finnes andre veier enn dette", "Tjenesten koster mer enn i dag", "Det blir dyrere enn i dag", "Det blir tryggere enn før", "Andelen er høyere enn hos naboen", "De fleste bor hjemme", "Mest mulig hjelp hjemme",
+                 "De nærmeste årene", "Senest 1. januar 2027", "Hjemmetjeneste og helsetjeneste", "Kommunen velger selv", "De eldste trenger mest hjelp", "En klokke i døra",
+                 "Den eneste skolen i vest", "Det kan bli en løsning", "Kravet er lovfestet", "Avtaler med ideelle og private", "Neste år",
+                 "Det blir bedre enn i dag", "Det blir klart bedre enn i dag", "Det gir mindre risiko enn i dag", "Det krever mer tid enn før", "Kravet er minst {net}", "Minst mulig ventetid", "De minste barna", "Huset i nordvest",
+                 "Det er ett av valgene", "Etter § 3-2 i loven", "Slik var det i 2012", "Tilbudet gjelder barn 6 til 16 år", "De to valgene"):
+        assert form_faults(changed(lambda s, text=text: s["options"][0]["against"].update(text=f"{text}.", facts=["duty", "net"]))) == [], text
 
 
 def test_a_fact_may_tell_what_an_outside_source_recommends():
@@ -273,3 +314,34 @@ def test_a_build_with_no_drafts_has_no_sheets_and_says_so(tmp_path: Path):
     assert status == 404 and "no decision sheets" in body["error"]["message"]
     export(database, tmp_path / "dist")
     assert not (tmp_path / "dist" / "data" / "decision_sheets.json").exists()
+
+
+# --- the sheets in the repository --------------------------------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parents[1]
+DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
+
+
+def stored() -> list[dict]:
+    return [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == decisionsheet.KIND]
+
+
+def test_there_is_a_sheet_for_each_of_the_six_kommuner_and_none_has_a_fault_of_its_own():
+    """A fault in the sheet itself would stop the night's build, so it is found here first. Whether it fits the night's data is found there."""
+    sheets = stored()
+    assert sorted(s["region_code"] for s in sheets) == ["0301", "1508", "3212", "3336", "4032", "5610"] and len({s["id"] for s in sheets}) == 6
+    assert {s["id"]: form_faults(s) for s in sheets if form_faults(s)} == {}
+    assert any(s["service_area_id"] != "service_area:omsorgstjenester" for s in sheets)
+
+
+def test_every_stored_sheet_says_ai_wrote_it_and_which_points_nobody_has_assessed():
+    for s in stored():
+        assert s["generated_by"]["model"] and s["generated_by"]["version"] and s["review_status"] == "unreviewed"
+        assert any(o["points"][p] is None for o in s["options"] for p in POINTS), s["id"]
+        assert set(s["facts"]) == set(decisionsheet._used(s)), s["id"]   # no fact that no claim rests on
+
+
+def test_the_stored_sheets_reach_a_build_only_through_the_option():
+    """Decided on PR #427: a build that is not given --model-drafts has no text of a model's."""
+    named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "drafts/model_drafts.jsonl" in p.read_text("utf-8")]
+    assert named == [] and "drafts/" not in (ROOT / "pyproject.toml").read_text("utf-8")

@@ -155,8 +155,8 @@ const workbench = (() => {
   const tag = label => el("span", { class: "tag ki-kind " + LOOK[Object.keys(LABEL).find(k => LABEL[k] === label)] }, label);
   const sourcesOf = refs => refs.length ? el("span", { class: "wb-source" }, refs.length > 1 ? " Kilder: " : " Kilde: ", refs.map((r, i) => [i ? " · " : "", outside(r.url, r.publisher + ", " + lower(r.title))])) : null;
   const statement = (st, as = "li") => el(as, {}, tag(st.label), " ", st.text, sourcesOf(st.refs));
-  const aiHead = (what, made) => el("p", { class: "ki-head" }, el("strong", {}, what), " ", el("span", {}, made), " ", notReviewed());
-  const own = whole => whole.data.brief || null;
+  const own = whole => kiMarked(whole.data.brief) ? whole.data.brief : null;   // a text that does not say how AI made it is not used at all, as in kiBlock
+  const inBox = (kind, b, about, ...body) => kiBlock(kind, { ...b, mark: null }, { about }, ...body);   // the brief's own mark names the summary, and this box may hold a part of it that is a proposal
   const madeBy = b => b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on);
 
   async function listView(code) {
@@ -166,8 +166,8 @@ const workbench = (() => {
     show(el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name)), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, "Hva vil du lage en sak om?"),
       el("p", { class: "lead" }, "Velg én sak. Du får fakta, alternativer og en tekst du kan lime inn i saksbehandlingssystemet."),
       saved.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Utkast i denne nettleseren"), el("ul", { class: "list" }, saved.map(d => el("li", {}, link(address(code, d.matter), d.name || d.title || d.matter), el("div", { class: "soft" }, "Sist endret " + day(d.saved)))))) : null,
-      b ? el("section", { class: "ki wb-ki", "aria-label": "Saker foreslått av KI, ikke validert" }, aiHead("Foreslått av KI", madeBy(b)), el("div", { class: "ki-body" }, el("h2", { class: "small" }, "Dette må dere ta stilling til"),
-        el("ul", { class: "wb-list" }, b.decisions.map(d => el("li", {}, link(address(code, slug(d.title)), d.title), el("div", { class: "soft" }, d.when)))))) : el("p", { class: "note" }, "KI har ikke skrevet noe om " + name + ". Du kan lage en sak med tallene for et tjenesteområde."),
+      b ? inBox("proposal", b, "til saker", el("h2", { class: "small" }, "Dette må dere ta stilling til"),
+        el("ul", { class: "wb-list" }, b.decisions.map(d => el("li", {}, link(address(code, slug(d.title)), d.title), el("div", { class: "soft" }, d.when))))) : el("p", { class: "note" }, "KI har ikke skrevet noe om " + name + ". Du kan lage en sak med tallene for et tjenesteområde."),
       el("section", { class: "group" }, el("h2", { class: "small" }, "Lag en sak om et tjenesteområde"), el("ul", { class: "list" }, named.map(a => el("li", {}, link(address(code, areaKey(a)), a.label))))));
     foot(whole, areas);
   }
@@ -329,22 +329,22 @@ const workbench = (() => {
       const take = (id, title) => tick("Ta med i teksten", () => !ui.s.out.includes(id), on => { ui.s.out = on ? ui.s.out.filter(x => x !== id) : [...ui.s.out, id]; }, "alternativer", "Ta med i teksten: " + title);
       const whyFacts = factsNamed(m, rests).map(factOf), retold = whyFacts.filter(f => f.label === LABEL.retold), figures = whyFacts.filter(f => f.label !== LABEL.retold);
       const saken = [
-        m.why ? el("section", { class: "ki wb-ki", "aria-label": "Hvorfor saken er viktig, skrevet av KI, ikke validert" }, aiHead("Skrevet av KI", m.made), el("div", { class: "ki-body" }, statement({ label: LABEL.analysis, text: m.why.text, refs: factsNamed(m, m.why.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i) }, "p"),
-          m.old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null, tick("Ta med analysen fra KI i teksten", () => ui.s.ai, on => { ui.s.ai = on; }, "saken")))
+        m.why ? inBox("description", b, "om hvorfor saken er viktig", statement({ label: LABEL.analysis, text: m.why.text, refs: factsNamed(m, m.why.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i) }, "p"),
+          m.old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null, tick("Ta med analysen fra KI i teksten", () => ui.s.ai, on => { ui.s.ai = on; }, "saken"))
           : ownPart("hva saken gjelder", field("Hva skal avgjøres?", () => ui.s.title, v => { ui.s.title = v; }, "saken"), field("Når må det avgjøres?", () => ui.s.when, v => { ui.s.when = v; }, "saken")),
         m.decision ? el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick) : null];
       const several = (rows, what) => [el("ul", { class: "wb-facts" }, rows.slice(0, 5).map(f => statement(f))), rows.length > 5 ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(rows.length - 5) + " " + what + " til"), el("ul", { class: "wb-facts" }, rows.slice(5).map(f => statement(f)))) : null];
       // What AI has retold from other pages stands in AI's own frame, with the model, the date and "Ikke validert". "Fakta" is the sources' own figures.
       const analysen = [figures.length ? [el("h3", {}, "Tall saken bygger på"), several(figures, "tall")] : null,
-        retold.length ? el("section", { class: "ki wb-ki", "aria-label": "Gjengitt av KI fra andres sider, ikke validert" }, aiHead("Gjengitt av KI fra kilden", m.made), el("div", { class: "ki-body" },
-          el("p", { class: "soft" }, "KI har lest sidene og fortalt med egne ord hva som står der. Ingen har kontrollert det. Åpne kilden før du bruker det."), several(retold, "gjengivelser"))) : null,
+        retold.length ? inBox("summary", b, "fra andres sider",
+          el("p", { class: "soft" }, "KI har lest sidene og fortalt med egne ord hva som står der. Ingen har kontrollert det. Åpne kilden før du bruker det."), several(retold, "gjengivelser")) : null,
         el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox];
       const alt = (title, ...nodes) => el("article", { class: "wb-alt" }, el("h3", {}, title), nodes);
       const alternativene = [el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."),
         alt("Fortsette som i dag", sameBox, ownPart("fortsette som i dag", field("Hva taler for?", () => ui.s.same.gives, v => { ui.s.same.gives = v; }, "alt-same", 2), field("Hva taler mot?", () => ui.s.same.costs, v => { ui.s.same.costs = v; }, "alt-same", 2)), take("same", "Fortsette som i dag")),
         alt("Vårt eget alternativ", ownPart("eget alternativ", field("Hva vil dere gjøre?", () => ui.s.own.title, v => { ui.s.own.title = v; }, "alt-own"), field("Hva taler for?", () => ui.s.own.gives, v => { ui.s.own.gives = v; }, "alt-own", 2), field("Hva taler mot?", () => ui.s.own.costs, v => { ui.s.own.costs = v; }, "alt-own", 2)), el("p", { class: "soft" }, "Kommer med i teksten når du har skrevet hva dere vil gjøre.")),
-        m.options.length ? el("section", { class: "ki wb-ki", "aria-label": "Forslag fra KI, ikke validert" }, aiHead("Forslag fra KI", m.made), el("div", { class: "ki-body" }, m.options.map(o => alt(o.title, el("p", {}, tag(LABEL.proposal), " Fag: " + lower(o.field)), el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs),
-          el("p", { class: "soft" }, sourcesOf(factsNamed(m, o.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i))), take(slug(o.title), o.title))))) : el("p", { class: "note" }, "KI har ikke skrevet alternativer for denne saken. Beskriv gjerne minst ett eget."),
+        m.options.length ? inBox("proposal", b, "til alternativer", m.options.map(o => alt(o.title, el("p", {}, tag(LABEL.proposal), " Fag: " + lower(o.field)), el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs),
+          el("p", { class: "soft" }, sourcesOf(factsNamed(m, o.facts).flatMap(f => factOf(f).refs).filter((r, i, l) => l.findIndex(x => x.url + x.title === r.url + r.title) === i))), take(slug(o.title), o.title)))) : el("p", { class: "note" }, "KI har ikke skrevet alternativer for denne saken. Beskriv gjerne minst ett eget."),
         few, el("fieldset", { class: "wb-choice" }, el("legend", {}, "Hva anbefaler dere?"), choiceBox, none, choiceSays, field("Hvorfor?", () => ui.s.why, v => { ui.s.why = v; }, "valg", 3))];
       return [saken, analysen, alternativene];
     }

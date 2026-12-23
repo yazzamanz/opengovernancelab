@@ -13,6 +13,8 @@ async function run() {
   await failing("/doc/"); await open(type); await wait(() => at(TEXT), "the service type");
   out.type = { h1: words(at("h1")), quote: words(at(TEXT)), alert: !!at(TEXT + " [role=alert]") };
   await failing("none"); again().click(); await wait(() => at(TEXT) && !at(".notfetched"), "the text after a new try"); out.typeAgain = [...frame.contentDocument.querySelectorAll(TEXT)].map(words).join(" ");
+  await failing("build_basis/"); await open(type); await wait(() => at(".notfetched"), "the build basis' failure"); out.basis = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => !at(".notfetched"), "the build basis after a new try"); out.basisAgain = words(at("#view"));
   await failing("/doc/"); await open(section); await wait(() => again(), "the section's failure"); out.section = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at("#impact-title"), "the section after a new try"); out.sectionAgain = words(at("h1"));
   await failing("build.json"); await open(section); await wait(() => again(), "the build's failure"); out.build = words(at("#view"));
@@ -23,10 +25,10 @@ async function run() {
   out.cited = !!at(".beside");
   await failing("service_types"); await open("search/section/" + encodeURIComponent("prøving")); await wait(() => again(), "the services' failure"); out.beside = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at(".beside"), "the services after a new try"); out.besideAgain = words(at(".beside"));
-  await failing("/kommune/"); await open("kommune/0301"); await wait(() => again(), "the kommune's failure"); out.kommune = words(at("#view"));
-  await failing("none"); again().click(); await wait(() => at(".kommunehode"), "the kommune after a new try"); out.kommuneAgain = words(at("h1"));
   await failing("hearings.json"); await open("horinger"); await wait(() => again(), "the hearings' failure"); out.hearings = words(at("#view"));
   await failing("none"); again().click(); await wait(() => at("#view h1") && !again(), "the hearings after a new try"); out.hearingsAgain = words(at("#view"));
+  await failing("/kommune/"); await open("kommune/0301"); await wait(() => again(), "the kommune's failure"); out.kommune = words(at("#view"));
+  await failing("none"); again().click(); await wait(() => at(".kommunehode"), "the kommune after a new try"); out.kommuneAgain = words(at("h1"));
   await open("section/section:finnes-ikke:p1"); await wait(() => at("#view [role=alert]"), "no such section"); out.gone = words(at("#view"));
 }
 run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });

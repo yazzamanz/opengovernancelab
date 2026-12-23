@@ -3,9 +3,11 @@
 Two different things, kept apart:
 
 - **Service types of kommuner and fylkeskommuner** (``service_type``). A list written by this project
-  (``ogl_ontology.services``, ``services/data/service_types.json``): a service a kommune provides, who receives it, and the
-  sections of law the editor read it from, each with its role (the right, the duty, who is responsible). It was drafted
-  by an AI session and **no person who knows the field has gone through it**. Every row is ``curated`` and
+  (``ogl_ontology.services``): a service a kommune provides, who receives it, and the sections of law it is read from, each
+  with its role (the right, the duty, who is responsible). Language models wrote it and **no person who knows the field has gone
+  through it**. The entries are lines of kind ``service_type`` in the file of drafts (``--model-drafts``, issue #495).
+  ``--service-types`` brings the same entries with each section looked up in the law graph, and an entry that is not a line of
+  the drafts, word for word, stops the build. Each row says which model wrote it and when. Every row is ``curated`` and
   ``unreviewed``, a hard check holds it there, and the page marks it "Ikke validert". The list is not complete: the
   input says which laws were gone through and which were not.
 - **Services in Felles datakatalog** (``catalogue_service``). What public bodies themselves have registered at
@@ -24,6 +26,11 @@ word, each with its section; or, where the law no more than names the service, t
 comes only through ``--model-drafts`` and its gate and stands in ``model_text`` with its marks; no word of it is here. SSB publishes no description of a
 KOSTRA function. A quote that is not in tonight's law is left out and counted, never shown as if it still stood.
 
+**A public body's own words** (issue #454). Where the law only names the service and Helsedirektoratet says on a page of its own what
+it is, those sentences stand first: from the guides (``--service-guides``) or the comments to a section (``--rundskriv-comments``). They
+are looked up in the page as it was last read. When one is not there, or the page was not read, the whole passage set is left out and
+counted, and the service type has the text it would have had without it.
+
 **A section that is not found is never called repealed.** The list was written against the laws of one day. When a
 later pack does not have a section under the same number, the row says ``in_build: false`` and nothing more.
 
@@ -40,17 +47,23 @@ import hashlib
 import json
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.services import LEFT_OUT_REASONS, basis_document, load_catalogue_links
+from ogl_ontology.services import LEFT_OUT_REASONS, REASONING_ID, basis_document, entry_of, load_catalogue_links
 
-from ..build import Build
-from ..modeltext import REVIEW_STATUS, Sources
+from ..build import Build, BuildFailed
+from ..modeltext import REVIEW_STATUS, Sources, marking_faults
+from ..quoting import may_be_quoted
 from ..tables import Column, Table
+from .modeltext import INPUT as DRAFTS, ONLY_WHILE_CHECKED, drafts_of
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
+GUIDES, COMMENTS = "helsedirektoratet_guides", "helsedirektoratet_commentaries"   # a public body's own words on what a service is (issue #454)
+BODY_ADDRESS = {GUIDES: "https://www.helsedirektoratet.no/veiledere/", COMMENTS: "https://www.helsedirektoratet.no/rundskriv/"}
+ISSUER = "Helsedirektoratet"
 # The catalogue has held about 1,600 services. Far fewer means it was not read whole.
 FEWEST_SERVICES = 500
 FEWEST_TYPES = 20
@@ -61,23 +74,24 @@ KOMMUNE_FORM = "KOMM"   # the organisation form of a kommune, as the catalogue w
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
 
 SERVICE_TYPE = Table(
-    name="service_type", sources=(TYPES,),
-    description="A kind of service a kommune or fylkeskommune provides, as this project has written it down from the law. A draft; not reviewed by anyone.",
+    name="service_type", sources=(TYPES, DRAFTS),
+    description="A kind of service a kommune or fylkeskommune provides, as a language model has written it down from the law. A draft; not reviewed by anyone.",
     key=("id",), indexes=(("level", "id"),),
     columns=(
         Column("id", nullable=False), Column("label", nullable=False), Column("level", nullable=False, description="kommune, fylkeskommune, or both"),
         Column("recipients", description="who receives the service, in the project's words"),
         Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
         Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
-        Column("rationale", description="the project's own reasoning for the legal basis, as written (in English)"),
-        Column("open_point", description="what the project itself is unsure of"),
-        Column("drafted", description="the day the entry was drafted"), Column("proposed_by", description="who drafted it: an AI session"),
+        Column("reasoning_text_id", nullable=False, description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text"),
+        Column("grouping", "json", description="why several rules stand as one service, where it was said: text_nb, with generated_by, written_on and review_status of its own; about this project and not about the law"),
+        Column("drafted", nullable=False, description="the day the model wrote the entry (YYYY-MM-DD)"), Column("proposed_by", description="who drafted it: an AI session"),
+        Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
         Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 
 SERVICE_TYPE_BASIS = Table(
-    name="service_type_basis", sources=(TYPES,),
+    name="service_type_basis", sources=(TYPES, DRAFTS),
     description="One section of law a service type is read from, with the role the project gives it. A draft; not reviewed by anyone.",
     key=("service_type_id", "ordinal"), indexes=(("section_id", "service_type_id"), ("document_id", "service_type_id")),
     columns=(
@@ -90,16 +104,17 @@ SERVICE_TYPE_BASIS = Table(
 
 SERVICE_TYPE_DESCRIPTION = Table(
     name="service_type_description", sources=(TYPES,),
-    description="What a service type is, in a few sentences: quoted from the law or a central regulation, or the id of a text a language model wrote.",
+    description="What a service type is, in a few sentences: quoted from the law, a central regulation or a public body's page, or the id of a text a language model wrote.",
     key=("service_type_id",),
     columns=(
         Column("service_type_id", nullable=False),
-        Column("source_type", nullable=False, description="law (quoted word for word) or model (a language model wrote it, because the law no more than names the service)"),
-        Column("passages", "json", nullable=False, description="the law's text: each passage with text and section_ids, the section it is quoted from. \" […] \" stands where words of the "
+        Column("source_type", nullable=False, description="law or public_body (quoted word for word) or model (a language model wrote it, because the law no more than names the service)"),
+        Column("passages", "json", nullable=False, description="the text of the law or the public body: each passage with text and section_ids, the section it is quoted from; one from a public body has "
+                                                                "source as well (input, issuer, document_title, page_title, url, last_changed), and its section_ids are the section the page comments on, if any. \" […] \" stands where words of the "
                                                                 "section are left out. Empty when nothing of it stands in this build, and when a model wrote the description"),
-        Column("model_text_id", description="the row of model_text with the description, when a model wrote it; that table is there only with --model-drafts, and only with what passed the gate"),
+        Column("model_text_id", description="the row of model_text with the description, when a model wrote it, or wrote what stands under a public body's words; that table is there only with --model-drafts, and only with what passed the gate"),
         Column("review_status", nullable=False, description="unreviewed on every row: nobody has reviewed which sentences were picked, or a model's text"),
-        Column("left_out", "json", nullable=False, description="what is not shown and why: ref and reason, for a quote this build does not have"),
+        Column("left_out", "json", nullable=False, description="what is not shown and why: ref and reason, for a quote this build does not have (ref is the provision, or the address of a public body's page)"),
     ))
 
 CATALOGUE_SERVICE = Table(
@@ -141,6 +156,22 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def as_drafted(entry: Mapping[str, Any]) -> tuple[Any, ...]:
+    """What a model wrote of a service type, from a line of the drafts or from the record made of it: the two must say the same."""
+    return (entry["id"], entry.get("label_nb"), entry.get("level"), entry.get("recipients_nb"), [(b.get("ref"), b.get("role")) for b in entry.get("legal_basis") or ()],
+            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("grouping"), entry.get("generated_by"),
+            entry.get("written_on") or entry.get("drafted"))
+
+
+def not_from_the_drafts(build: Build, types: list[dict[str, Any]]) -> list[str]:
+    """The service types that are not a line of the file of drafts, word for word, and the lines that are not marked, stand twice or have no service type."""
+    lines = drafts_of(build, SERVICE_TYPE.name)
+    drafted = {entry["id"]: as_drafted(entry) for entry in map(entry_of, lines)}
+    given = {record["id"]: as_drafted(record) for record in types}
+    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line) or (line.get("grouping") is not None and marking_faults({"id": "x", **line["grouping"]}))}
+                  | {str(k) for k, n in Counter(line.get("id") for line in lines).items() if n > 1})
+
+
 def _text(value: Any) -> str | None:
     """A name the catalogue gives in several languages: bokmål first, then nynorsk, then whatever is there."""
     if isinstance(value, Mapping):
@@ -177,11 +208,45 @@ def quoted(text: str | None, quotes: list[str]) -> str | None:
     return out + (" […]" if follows and (out[-1:] != "." or follows[0].islower()) else "")
 
 
-def describe(record: Mapping[str, Any], sources: Sources) -> dict[str, Any] | None:
+def pages_of(build: Build) -> dict[str, dict[str, Any]]:
+    """The pages of a public body this build was given, by address: what each one says and what it is called."""
+    pages, given = {}, {i.name for i in build.inputs}
+    for record in _lines(build.input(GUIDES).path) if GUIDES in given else ():
+        pages[record["page_url"]] = {"text": record["text"], "section_id": None, "source": {
+            "input": GUIDES, "issuer": ISSUER, "document_title": record["guide_title"], "page_title": record["page_title"], "url": record["page_url"], "last_changed": record["last_changed"]}}
+    for record in _lines(build.input(COMMENTS).path) if COMMENTS in given else ():
+        if record["comment"]:
+            pages[record["section_url"]] = {"text": record["comment"], "section_id": record["section_id"], "source": {
+                "input": COMMENTS, "issuer": ISSUER, "document_title": record["rundskriv_title"] or record["rundskriv"], "page_title": record["heading"], "url": record["section_url"],
+                "last_changed": record["last_changed"]}}
+    return pages
+
+
+def from_public_body(entry: Mapping[str, Any], sources: Sources, pages: Mapping[str, Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """The passages, all of them or none, and what was not found. Half of what was picked could say something else than the whole."""
+    passages, missing = [], []
+    for passage in entry["passages"]:
+        page = pages.get(passage["page"])
+        text = quoted(page["text"], passage["quotes"]) if page else None
+        if not text or not all(map(may_be_quoted, passage["quotes"])):
+            missing.append({"ref": passage["page"], "reason": "page_not_read" if not page else "quote_not_on_page" if not text else "not_to_be_quoted"})
+        else:
+            passages.append({"text": text, "section_ids": [page["section_id"]] if page["section_id"] in sources.sections else [], "source": page["source"]})
+    return ([] if missing else passages), missing
+
+
+def describe(record: Mapping[str, Any], sources: Sources, pages: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any] | None:
     """The row that says what a service type is, or None when the record brings no description."""
     entry = record.get("description")
     if not entry:
         return None
+    if entry.get("source_type") == "public_body":
+        passages, missing = from_public_body(entry, sources, pages or {})
+        if not passages:
+            row = describe({**record, "description": entry["otherwise"]}, sources)
+            return row and {**row, "left_out": missing + row["left_out"]}
+        return {"service_type_id": record["id"], "source_type": "public_body", "passages": passages, "model_text_id": entry["otherwise"]["draft"] if entry.get("below") else None,
+                "review_status": REVIEW_STATUS, "left_out": []}
     row = {"service_type_id": record["id"], "source_type": entry.get("source_type"), "passages": [], "model_text_id": entry.get("draft"),
            "review_status": REVIEW_STATUS, "left_out": []}
     for passage in entry.get("passages") or ():
@@ -198,6 +263,8 @@ def describe(record: Mapping[str, Any], sources: Sources) -> dict[str, Any] | No
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
+    if DRAFTS not in {i.name for i in build.inputs}:
+        raise BuildFailed("services: models wrote the service types, and the build takes them only from a file given with --model-drafts")
     types, catalogue = _lines(build.input(TYPES).path), _lines(build.input(CATALOGUE).path)
     sections = {r["id"]: r["document_id"] for r in build.rows("section")}
     forms = {r["id"] for r in build.rows("form")} if "form" in build.tables else set()
@@ -215,15 +282,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
             "kostra_functions": list(record.get("kostra_functions") or []),
             "service_area_id": record.get("service_area") if record.get("service_area") in areas else None,
-            "rationale": record.get("rationale"), "open_point": record.get("open_point"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"),
+            "reasoning_text_id": REASONING_ID + record["id"].removeprefix("service_type:"), "grouping": record.get("grouping"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
             "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
             "link_class": record["link_class"], "review_status": record["review_status"],
         })
     build.add(SERVICE_TYPE, type_rows)
     build.add(SERVICE_TYPE_BASIS, basis_rows)
     sources = Sources.of(build.rows("document"), build.rows("section"))
-    descriptions = [row for row in (describe(record, sources) for record in types) if row]
-    build.add(SERVICE_TYPE_DESCRIPTION, descriptions)
+    descriptions = [row for row in (describe(record, sources, pages_of(build)) for record in types) if row]
+    used = sorted({p["source"]["input"] for r in descriptions for p in r["passages"] if "source" in p})
+    build.add(replace(SERVICE_TYPE_DESCRIPTION, sources=(TYPES, *used)), descriptions)   # the answers name a public body only where its words are used
 
     read, known = load_catalogue_links()["services"], {r["id"] for r in type_rows}
     service_rows, tie_rows = [], []
@@ -245,6 +313,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
     build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
+    build.check_none(ONLY_WHILE_CHECKED[SERVICE_TYPE.name], not_from_the_drafts(build, types))
     build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
     build.check_none("services: every service type has a legal basis", [r["id"] for r in type_rows if not r["legal_bases"]])
     build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])
@@ -261,13 +330,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                          sorted(f"{r['service_area_id']} {r['section_id']}" for r in build.rows("service_area_link") if r["service_area_id"] in read_from
                                 and (r["section_id"] in read_from[r["service_area_id"]]) == bool(r["outside_service_types"])))
     build.check_none("services: every service type has a description row", sorted({r["id"] for r in type_rows} - {r["service_type_id"] for r in descriptions}))
-    build.check_none("services: every description names its source: a section of this build for each passage",
-                     [r["service_type_id"] for r in descriptions if r["source_type"] not in ("law", "model")
-                      or any(not p["text"] or not p["section_ids"] or not set(p["section_ids"]) <= set(sections) for p in r["passages"])])
+    build.check_none("services: every description names its source: a section of this build for each passage, or a page of a public body",
+                     [r["service_type_id"] for r in descriptions if r["source_type"] not in ("law", "public_body", "model")
+                      or any(not p["text"] or not (p["section_ids"] or "source" in p) or not set(p["section_ids"]) <= set(sections) for p in r["passages"])])
+    build.check_none("services: a public body's words stand with its name, the document and an address of its own, and nothing else does",
+                     [r["service_type_id"] for r in descriptions for p in r["passages"] if ("source" in p) != (r["source_type"] == "public_body")
+                      or ("source" in p and not (p["source"]["issuer"] and p["source"]["document_title"] and p["source"]["url"].startswith(BODY_ADDRESS[p["source"]["input"]])))])
     build.check_none("services: every description is unreviewed, and names a model's text only when a model wrote it, with no words of it here",
-                     [r["service_type_id"] for r in descriptions if r["review_status"] != REVIEW_STATUS or (r["source_type"] == "model") != bool(r["model_text_id"])
-                      or (r["model_text_id"] and r["passages"])])
-    shown = [r for r in descriptions if r["passages"]]
+                     [r["service_type_id"] for r in descriptions if r["review_status"] != REVIEW_STATUS
+                      or (r["source_type"] != "public_body" and ((r["source_type"] == "model") != bool(r["model_text_id"]) or (r["model_text_id"] and r["passages"])))])
+    shown = [r for r in descriptions if r["source_type"] == "law" and r["passages"]]
     from_law = sum(r["source_type"] == "law" for r in descriptions)
     build.check("services: the descriptions stand in this build's law", len(shown) >= FEWEST_DESCRIPTIONS, f"{len(shown)} of {from_law} from the law have text; at least {FEWEST_DESCRIPTIONS}")
     build.check_none("services: no service type is there twice", [k for k, n in Counter(r["id"] for r in type_rows).items() if n > 1])
@@ -293,10 +365,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "that_reach_a_section": len({r["catalogue_service_id"] for r in tie_rows if r["service_type_id"] in has_section}),
             "service_types_with_one": len({r["service_type_id"] for r in tie_rows}),
         },
-        "descriptions": {"from_the_law": len(shown), "left_to_a_model": sum(r["source_type"] == "model" for r in descriptions),
+        "descriptions": {"from_the_law": len(shown), "from_a_public_body": sorted(r["service_type_id"] for r in descriptions if r["source_type"] == "public_body"),
+                         "left_to_a_model": sum(r["source_type"] == "model" for r in descriptions),
                          "without_text": sorted(r["service_type_id"] for r in descriptions if r["source_type"] == "law" and not r["passages"]),
                          "left_out": sorted(([r["service_type_id"], x["ref"], x["reason"]] for r in descriptions for x in r["left_out"]), key=str), "reviewed": 0},
         "service_types": len(type_rows), "by_level": dict(Counter(r["level"] for r in type_rows)), "reviewed": 0,
+        "written_by": dict(sorted(Counter(f"{r['generated_by']['model']} {r['generated_by']['version']}, {r['drafted']}" for r in type_rows).items())),
         "legal_bases": len(basis_rows), "legal_bases_not_in_build": sum(1 for b in basis_rows if not b["in_build"]),
         "sections_with_a_service_type": len({b["section_id"] for b in basis_rows if b["section_id"]}),
         "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("law:")}),

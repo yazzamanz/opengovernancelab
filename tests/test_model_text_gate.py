@@ -336,6 +336,16 @@ def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_pa
     assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
 
 
+def test_the_ledd_of_a_section_numbered_in_the_margin_are_not_counted(tmp_path: Path):
+    """As in forskrift 2003-03-07-287 part II, which was said to have 1 ledd (QA on #517)."""
+    for part in ("1.", "a."):
+        margin = (f'<article class="marginIdArticle"><span class="data-marginOriginalId">{part}</span><article class="legalP">Første.</article>'
+                  '<article class="legalP">Andre.</article></article>')
+        start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+        html = WAR_PENSIONS[:start] + '<article class="legalP">Innledning.</article>' + margin + WAR_PENSIONS[start:].replace("numberedLegalP", "defaultP")
+        assert [s["ledd"] for s in real_law(tmp_path, html).sections.values()] == [0]
+
+
 def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
     bracketed = WAR_PENSIONS
     for n in "1234":
@@ -422,6 +432,16 @@ def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate
     assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
 
 
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.ONLY_WHILE_CHECKED["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
+
+
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
     from ogl_publish.steps import changedsections, changes, euacts, screening
@@ -431,14 +451,11 @@ def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, ca
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),
             "--out", str(tmp_path / "builds")]
-    (tmp_path / "more.jsonl").write_text(json.dumps(draft(id="d-3")), "utf-8")   # a second file is read as part of the first
-    one = ["--model-drafts", str(tmp_path / "drafts.jsonl")]
-    for more, rows in (([], None), (one, 1), ([*one, "--model-drafts", str(tmp_path / "more.jsonl")], 2)):
+    for more, rows in (([], None), (["--model-drafts", str(tmp_path / "drafts.jsonl")], 1)):
         assert main([*base, *more]) == 0
         made = json.loads(capsys.readouterr().out)
         manifest = json.loads((Path(made["folder"]) / "build.json").read_text("utf-8"))
         assert made["tables"].get("model_text") == rows
-        assert [i["name"] for i in manifest["inputs"]].count("model_drafts") == (1 if rows else 0)
         assert any(c["check"].startswith("model text: no table but model_text") for c in manifest["checks"])
 
 

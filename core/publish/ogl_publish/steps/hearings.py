@@ -73,7 +73,7 @@ SIGNS = ("kommune_words", "service_words", "laws")
 
 _READING = (
     Column("kommune_words", "json", nullable=False, description="the words in the title and the short text that name kommuner or fylkeskommuner, as written"),
-    Column("service_words", "json", nullable=False, description="words for a service of kommuner: word, service_type_id, label"),
+    Column("service_words", "json", nullable=False, description="words for a service of kommuner: word, service_type_id, label, and the model that wrote the service type (generated_by) and the day (drafted)"),
     Column("laws", "json", nullable=False, description="the laws of the build the words name: document_id, as_written, duty_sections (sections the duty readers marked; null without them)"),
     Column("may_concern_kommuner", "boolean", nullable=False, description=f"whether there is a sign: a word of either kind, or a law with at least {DUTY_SECTIONS} marked sections"),
     Column("review_status", nullable=False, description="unreviewed on every row: the four columns before this are the project's own reading"),
@@ -112,7 +112,7 @@ class Reader:
     """The three signs, read from words against the laws and the service types of one build."""
 
     def __init__(self, documents: Iterable[Mapping[str, Any]], service_types: Iterable[Mapping[str, Any]], duty_sections: Mapping[str, int] | None) -> None:
-        self.services = {s["id"]: s["label"] for s in service_types}
+        self.services = {s["id"]: {"label": s["label"], "generated_by": s["generated_by"], "drafted": s["drafted"]} for s in service_types}
         self.duty_sections = duty_sections
         named: tuple[dict[str, set[str]], dict[str, set[str]]] = (defaultdict(set), defaultdict(set))
         for d in documents:
@@ -144,7 +144,7 @@ class Reader:
         laws = [{"document_id": law, "as_written": name, "duty_sections": None if self.duty_sections is None else self.duty_sections.get(law, 0)} for law, name in named.items()]
         return {
             "kommune_words": kommune_words,
-            "service_words": [{"word": word, "service_type_id": service, "label": self.services[service]} for service, word in services.items()],
+            "service_words": [{"word": word, "service_type_id": service, **self.services[service]} for service, word in services.items()],
             "laws": laws,
             "may_concern_kommuner": bool(kommune_words or services or any((law["duty_sections"] or 0) >= DUTY_SECTIONS for law in laws)),
             "review_status": "unreviewed",

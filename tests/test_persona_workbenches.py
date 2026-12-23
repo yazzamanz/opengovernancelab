@@ -110,7 +110,7 @@ FAULTS = {
     "a draft that is not kept": ('keep.set(STORE + key, value);', '', "WB-K5", "W-10"),
     "a lost request told as nothing there": (".then(r => r.flat()).catch(notThere)", ".then(r => r.flat()).catch(() => null)", "WB-K5", "W-10 a law that could not be fetched"),
     "a consultation called over when the list was not fetched": ('if (!h && !body.data.ministry_consultations &&', 'if (false &&', "WB-H1", "where the ministries' list could not be fetched"),
-    "what AI has retold outside AI's frame": ('aiHead("Gjengitt av KI fra kilden", m.made)', 'el("h3", {}, "Fakta")', "WB-K1", "W-02 everything from AI on the page"),
+    "what AI has retold outside AI's frame": ('inBox("summary", b, "fra andres sider",', 'el("section", {}, el("h3", {}, "Fakta"),', "WB-K1", "W-02 everything from AI on the page"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
     "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
