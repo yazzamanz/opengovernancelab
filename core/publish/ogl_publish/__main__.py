@@ -158,6 +158,20 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified, reuse_basis=publisher.reuse_basis,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
+    if args.court_decisions or args.recommendations:
+        from .steps import legalsources
+
+        if args.recommendations and not args.law_origin:
+            print("--recommendations needs --law-origin: Lovtidend says which act a recommendation led to", file=sys.stderr)
+            return 2
+        # The court's own summaries (issue #153): no licence is stated; official texts of a court, åndsverkloven § 14. Stortinget states NLOD (issue #151).
+        for name, path, source, licence, verified, credit in (
+                (legalsources.RULINGS, args.court_decisions, "domstol", None, False, "Kilde: Høyesterett, domstol.no"),
+                (legalsources.RECOMMENDATIONS, args.recommendations, "stortinget", "NLOD", True, STORTINGET)):
+            if path:
+                inputs.append(Input(name=name, path=str(path), source=source, licence=licence, licence_verified=verified, reuse_basis=legalsources.REUSE_BASIS[name], attribution=credit,
+                                    retrieved_at=legalsources.fetched_on(path), content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
+        steps.append(legalsources.run)  # after changes and origin: which act changed a section, and which recommendation it came from
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.storting_hearings:
@@ -301,6 +315,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
     build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
+    build.add_argument("--court-decisions", type=Path, help="court_decisions.jsonl from python -m domstol decisions")
+    build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")

@@ -448,6 +448,15 @@ function commentsOf(doc) {
   if (!doc.section_comments) throw new Error("Dette bygget har ingen kommentarer fra rundskriv");
   return doc.section_comments;
 }
+// Høyesterett's decisions and the committees' recommendations (issues #153 and #151): in a file of their own beside the document's.
+async function legalSourcesOf(doc, section, name, none) {
+  if (!((await file("build.json")).legal_sources || []).includes(name)) throw new Error(none);
+  if (!(doc.legal_sources || []).includes(name)) return envelope([], "section_" + name);
+  const path = "legal_sources/" + fileName(doc.document.id) + ".json", kept = (await sameBuild(await file(path), path))[name];
+  if (name === "court_decisions") return envelope(kept[section.id] || [], "section_" + name);
+  // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
+  return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
+}
 async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -679,6 +688,8 @@ async function staticApi(path, params) {
       return envelope({ since: all.since, versions: has ? (await file("section_versions/" + fileName(id) + ".json")).sections[section.id] || [] : [] }, "law_graph");
     }
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
+    if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
+    if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);

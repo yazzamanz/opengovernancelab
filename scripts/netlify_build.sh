@@ -355,7 +355,9 @@ publishers=()
 [ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
 [ ! -s "$PUBLISHERS/bufdir_documents.jsonl" ] || publishers+=(--bufdir-documents "$PUBLISHERS/bufdir_documents.jsonl")
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
-echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
+[ ! -s "$PUBLISHERS/storting_recommendations.jsonl" ] || publishers+=(--recommendations "$PUBLISHERS/storting_recommendations.jsonl")
+[ ! -s "$PUBLISHERS/court_decisions.jsonl" ] || publishers+=(--court-decisions "$PUBLISHERS/court_decisions.jsonl")
+echo "$((${#publishers[@]} / 2)) of 7 sources go into the build"
 
 # What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
 # (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.

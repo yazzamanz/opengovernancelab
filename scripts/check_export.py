@@ -81,6 +81,10 @@ def main(argv: list[str]) -> int:
             requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
         requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
+    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works")):
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
+            most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+            whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'in_force_decree'").fetchone():
         for lov_id, number, on in db.execute('SELECT d.lov_id, s.number, s.id FROM "in_force_decree" AS i JOIN "document" AS d ON d.id = i.document_id '
                                                     'JOIN "section" AS s ON s.document_id = d.id ORDER BY i.state IS NULL, s.id LIMIT 1'):

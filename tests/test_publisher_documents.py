@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish.steps import legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -164,7 +164,25 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} == set(pd.FEWEST)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS)
+    assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
+
+
+def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_connector_wrote_it(tmp_path):
+    seen = []
+
+    def read(out, cache, asked, before):
+        seen.append(before)
+        rows = [{"id": str(n), "page_url": f"https://x/{n}", "document_url": f"https://x/{n}", "summary": ["Domstolens egne ord."], "passages": [], "published": "2026-01-01", "provenance": {"retrieved_at": "2026-12-22T00:00:00Z"}}
+                for n in range(120)]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "court_decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+        return {"ok": True, "failures": [], "retrieved_at": "2026-12-22T00:00:00Z", "connector": "domstol", "connector_version": "0", "attribution": "Kilde: Høyesterett, domstol.no"}
+
+    whole = pd.Source("court_decisions", "https://www.domstol.no", read, whole=True)
+    first = run(tmp_path / "a", None, whole)[0]
+    run(tmp_path / "b", first, whole)
+    assert seen[0] == [] and len(seen[1]) == 120 and seen[1][0]["summary"] == ["Domstolens egne ord."]
 
 
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):
@@ -400,7 +418,7 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
     assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 5 sources go into the build" if stored else "0 of 5 sources go into the build") in done.stdout
+    assert ("2 of 7 sources go into the build" if stored else "0 of 7 sources go into the build") in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

@@ -40,6 +40,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md](lab/2026-12-22-more-kommune-duties-rules-and-ai.md) | lab | proposed | 2026-12-22 | issues #122, #327, #375; PRs #353, #476 |
 | [docs/lab/2026-12-22-kommune-duties-in-regulations.md](lab/2026-12-22-kommune-duties-in-regulations.md) | lab | proposed | 2026-12-22 | issues #122, #214, #254, #255, #114, #267; PRs #140, #288, #353 |
 | [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
+| [docs/lab/2026-12-22-legal-sources.md](lab/2026-12-22-legal-sources.md) | lab | proposed | 2026-12-22 | issues #151, #152, #153 |
 | [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
