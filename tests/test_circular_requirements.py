@@ -103,12 +103,9 @@ def test_no_reading_says_that_a_requirement_is_unlawful():
     assert said == []
 
 
-def test_every_document_was_read_at_a_public_bodys_own_site_and_none_is_a_copy_of_lovdatas_pages():
-    """QA on PR 557: R-35 was read in a print of a page at lovdata.no, and only Lovdata's open packs are read (rule 2)."""
-    from urllib.parse import urlsplit
-
-    assert {urlsplit(d["read_from"]).hostname for d in step.DOCUMENTS.values()} == {"rodoy.kommune.no", "www.helsetilsynet.no", "www.helsedirektoratet.no"}
-    assert not [k for k, d in step.DOCUMENTS.items() if "lovdata" in (d["read_from"] + d["publisher_url"]).lower()] and {r["document"] for r in READINGS} == set(step.DOCUMENTS)
+def test_what_ks_has_raised_points_at_a_page_and_says_what_it_proposes():
+    raised = [r["raised_by_ks"] for r in READINGS if r["raised_by_ks"]]
+    assert len(raised) == 11 and {r["proposes"] for r in raised} == {"remove", "should_not_must", "name_the_basis"} and all(re.fullmatch(r"[ABC]\d", r["code"]) and r["pdf_page"] for r in raised)
 
 
 # --- the step ----------------------------------------------------------------------------------------------------
@@ -213,6 +210,17 @@ def test_the_page_keeps_the_three_voices_apart(site):
     assert "H-2/14 sier: Kommunen skal gjøre ting nummer 3." in words and "Loven sier: " in words and "KI om forskjellen: Rundskrivet setter en frist." in words and "Skrevet av KI" in words
     assert "Første modell: går lenger enn loven. Andre modell: ikke funnet i loven." in words and "Forslag fra KI" in words
     assert any(a["attrs"]["href"].startswith(step.KS_REPORT) for a in find(said, "a")) and "KS-rapport foreslår at kravet fjernes (punkt A3)" in words
+
+
+@needs_node
+def test_an_older_edition_and_the_copy_it_was_read_in_are_named_where_the_quote_stands(tmp_path, monkeypatch, records):
+    """The owner, 23 Dec 2026: read all external sources. A copy published by somebody else is then named, with its edition."""
+    build = built_with(tmp_path, monkeypatch, [reading(1, "circular", document="r35-2020"), reading(2, "circular")])
+    said = render("requirementsBlock", get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements"))
+    words, links = text(said), [a["attrs"]["href"] for a in find(said, "a")]
+    assert "R35-00 (utgaven fra 2020) sier: " in words and "H-2/14 sier: " in words
+    assert "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret. Vi leste en kopi på pvi.no." in words and "Vi leste en kopi på rodoy.kommune.no." in words
+    assert {step.DOCUMENTS["r35-2020"]["read_from"], step.DOCUMENTS["r35-2020"]["read_from"] + "#page=3", step.DOCUMENTS["r35-2020"]["publisher_url"]} <= set(links)
 
 
 @needs_node

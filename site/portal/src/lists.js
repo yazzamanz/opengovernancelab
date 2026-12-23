@@ -513,7 +513,7 @@ function circularsOf(asked) {
 function requirementItem(r) {
   return el("article", { class: "comment" },
     el("p", {}, el("strong", {}, r.asks), " ", el("span", { class: "tag draft" }, "Skrevet av KI"), r.strength === "bør" ? el("span", { class: "tag" }, "anbefaling") : r.strength === "måles" ? el("span", { class: "tag" }, "måles i tilsyn") : null),
-    el("p", {}, outside(r.read_from, r.circular_number), " sier: ", el("q", {}, r.quote)),
+    el("p", {}, outside(r.read_from, r.circular_number + (r.edition_is === "older" ? " (utgaven fra " + r.edition.slice(0, 4) + ")" : "")), " sier: ", el("q", {}, r.quote)),
     r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
     r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
     r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
@@ -523,6 +523,7 @@ function requirementItem(r) {
 // One line for each document that was read: which edition, and that a newer one may be in force.
 const EDITION = { older: "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret.", publishers_own: "Lest hos utgiveren.", only_one_known: "Vi fant ingen senere utgave." };
 const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r => [r.circular_id, r])).values()].map(r => el("li", {}, outside(r.publisher_url, r.circular_number + " " + r.circular_title), " · " + r.issuer + " · utgaven fra " + day(r.edition) + ". " + EDITION[r.edition_is],
+  r.edition_is === "publishers_own" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + r.read_from.split("/")[2].replace(/^www\./, "")), "."],
   el("div", { class: "soft" }, "Sammenlignet med " + r.held_against + "."))));
 function requirementsBlock(body) {
   const rows = body.data, of = key => rows.filter(r => r.stands_in === key), more = of("sharper").length, none = of("circular").length, disputed = rows.filter(r => r.raised_by_ks).length;

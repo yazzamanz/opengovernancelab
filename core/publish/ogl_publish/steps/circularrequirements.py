@@ -14,7 +14,8 @@ called here. Two models of Claude read every one:
   sentence what it asks (``asks``) and said where it stands (``stands_in``), with the law's own words (``law_quote``);
 - the second got the quote and the law, not the first one's answer, and said where it stands (``second_reading``).
 
-Where the two do not say the same, the row says so and the portal shows it as open. Four rows were put right after the second reader said that the quote
+Where the two do not say the same, the row says so and the portal shows it as open. Three rows were settled afterwards
+by looking in the laws the two had not been given, and four were put right after the second reader said that the quote
 or the sentence was not faithful; ``settled_by`` names the model.
 
 What a program can check, this step checks: that the law's words still stand in the section, that every section is in the
@@ -42,7 +43,7 @@ COVERS = "the file, as it is"
 READ_ON = "2026-12-22"
 STANDS_IN = ("law", "sharper", "circular", "elsewhere")
 STRENGTHS = ("skal", "må", "bør", "kan ikke", "kan bare", "måles")
-ATTRIBUTION = "Kilde: Kommunal- og moderniseringsdepartementet, Statens helsetilsyn og Helsedirektoratet; lest av KI"
+ATTRIBUTION = "Kilde: Arbeids- og velferdsdirektoratet, Kommunal- og moderniseringsdepartementet, Statens helsetilsyn og Helsedirektoratet; lest av KI"
 SOCIAL_LAWS = "sosialtjenesteloven, forskrift om kvalifiseringsprogram og kvalifiseringsstønad, forskrift om sosiale tjenester for personer uten fast bopel og forvaltningsloven av 1967"
 HEALTH_LAWS = ("helse- og omsorgstjenesteloven, pasient- og brukerrettighetsloven, forvaltningsloven av 1967, deler av kommuneloven og helsepersonelloven, kvalitetsforskriften, verdighetsgarantien, "
                "forskrift om ledelse og kvalitetsforbedring, akuttmedisinforskriften, fastlegeforskriften, forskrift om habilitering og rehabilitering og LAR-forskriften")
@@ -51,6 +52,11 @@ KS_REPORT = "https://www.ks.no/contentassets/23d0f3a54a6a43cb86249c8640f71143/fr
 # ``publisher_url`` is where the publisher has the document, ``read_from`` the copy that was read. A page number is the copy's;
 # a document that is web pages has the address of the section's place on them in each line instead (``page_url``).
 DOCUMENTS: Mapping[str, Mapping[str, Any]] = {
+    "r35-2020": {
+        "title": "Rundskriv til lov om sosiale tjenester i NAV", "number": "R35-00", "kind": "Rundskriv", "issuer": "Arbeids- og velferdsdirektoratet",
+        "edition": "2020-07-01", "edition_is": "older", "publisher_url": "https://lovdata.no/nav/rundskriv/r35-00",
+        "read_from": "https://pvi.no/onewebmedia/LOVER%20OG%20FORSKRIFTER/Rundskriv%20til%20Lov%20om%20sosiale%20tjenester%20i%20NAV%20-%20Lovdata.pdf",
+        "held_against": SOCIAL_LAWS},
     "h-2-14": {
         "title": "Retningslinjer for innsigelse i plansaker etter plan- og bygningsloven", "number": "H-2/14", "kind": "Rundskriv", "issuer": "Kommunal- og moderniseringsdepartementet",
         "edition": "2014-02-17", "edition_is": "only_one_known", "publisher_url": "https://www.regjeringen.no/id751295/",
@@ -68,7 +74,7 @@ DOCUMENTS: Mapping[str, Mapping[str, Any]] = {
         "read_from": "https://www.helsedirektoratet.no/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer",
         "held_against": HEALTH_LAWS},
 }
-FEWEST = 330  # the file has 358 requirements
+FEWEST = 900  # the file has 966 requirements
 
 CIRCULAR_REQUIREMENT = Table(
     name="circular_requirement", sources=(INPUT, "law_graph"),
@@ -181,5 +187,5 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "by_document": {d: dict(sorted(Counter(r["stands_in"] for r in rows if r["circular_id"] == d).items())) for d in sorted({r["circular_id"] for r in rows})},
         "the_two_models_agree": sum(r["stands_in"] == r["second_reading"] for r in records), "raised_by_ks": sum(bool(r["raised_by_ks"]) for r in rows),
         "left_out_since_the_section_is_gone": no_section, "left_out_since_the_law_has_other_words": changed, "reviewed": 0,
-        "what_is_not_here": "all other circulars, among them R-35 to sosialtjenesteloven, which Nav publishes only on lovdata.no; whether a requirement is lawful",
+        "what_is_not_here": "all other circulars; R-35 as it stands today, since it is only on lovdata.no; whether a requirement is lawful",
     }

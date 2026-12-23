@@ -274,6 +274,5 @@ def test_the_count_with_circulars_lifts_and_never_lowers():
     place = lambda reason: {"what": "place", "reason": reason}
     rows = [{"number": 28, "outcome": "found_in_part", "cites": [place(None), {"what": "outside", "reason": "x"}]}, {"number": 31, "outcome": "found_in_part", "cites": [place("section_not_found")]},
             {"number": 26, "outcome": "not_found", "cites": []}, {"number": 40, "outcome": "not_found", "cites": []}, {"number": 1, "outcome": "found", "cites": [place(None)]}]
-    held = {**HELD, "requirements": [*HELD["requirements"], {"number": 28, "held": "in_full"}]}
-    got = runner.with_circulars(rows, held)
+    got = runner.with_circulars(rows, HELD)
     assert got["changed"] == {28: ["found_in_part", "found"], 26: ["not_found", "found_in_part"]} and got["by_outcome"] == {"found": 2, "found_in_part": 2, "document_only": 0, "not_found": 1}
