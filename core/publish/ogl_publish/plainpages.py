@@ -80,6 +80,11 @@ def day(value: str | None) -> str:
     return f"{int(match[3])}.{int(match[2])}.{match[1]}" if match else "ukjent dato"
 
 
+def ai_wrote(rows: Iterable[dict[str, Any]]) -> str:
+    """Which model wrote these service types, and on which day, each pair once: lists.js aiWrote (AGENTS.md rule 4)."""
+    return "; ".join(dict.fromkeys(f"{escape(r['generated_by']['model'])} {escape(r['generated_by']['version'])}, {day(r['drafted'])}" for r in rows))
+
+
 def slug(identifier: str) -> str:
     """The last part of an id as a file name: ``service_area:helsestasjon-skolehelse`` -> ``helsestasjon-skolehelse``."""
     return re.sub(r"[^A-Za-z0-9_-]+", "-", identifier.split(":", 1)[-1])
@@ -273,7 +278,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
     here = "dokument/x.html"  # every page of a document lies in the same folder, so a link reads the same from each
     for t in types:
         for basis in {b["section_id"]: b for b in t["legal_basis"] if b["section_id"]}.values():
-            on_section[basis["section_id"]].append("Tjeneste KI har koblet til paragrafen ut fra teksten i den: " + pages.to(here, f"tjeneste/{slug(t['id'])}.html", t["label"]) + f" {DRAFT}")
+            on_section[basis["section_id"]].append("Tjeneste KI har koblet til paragrafen ut fra teksten i den: " + pages.to(here, f"tjeneste/{slug(t['id'])}.html", t["label"]) + f" (skrevet av KI: {ai_wrote([t])}) {DRAFT}")
     for duty in duties:
         said = "; ".join(f"«{s['sentence']}»" for s in duty["statements"])
         on_section[duty["section_id"]].append(f"Kandidat til plikt for kommunen, funnet av et program {DRAFT}: {escape(said)}")
@@ -448,6 +453,7 @@ def _service_areas(pages: _Pages, areas: list[dict[str, Any]]) -> None:
     for area in areas:
         here = f"tjenesteomrade/{slug(area['id'])}.html"
         body = [p(f"Ytes av {LEVEL.get(area['level'], escape(area['level']))}."), f"<h2>Hva tjenesten er {DRAFT}</h2>",
+                p(f"Skrevet av KI ({ai_wrote(area['service_types'])}) ut fra lovteksten.") if area["service_types"] else "",
                 ul(pages.to(here, f"tjeneste/{slug(t['id'])}.html", t["label"]) + (f": {escape(t['recipients'])}" if t["recipients"] else "") for t in area["service_types"]) if area["service_types"] else p("Prosjektet har ikke skrevet ned noen tjeneste i området."),
                 f"<h2>Paragrafene området er koblet til {DRAFT}</h2>",
                 ul(pages.section(here, s["section_id"], _basis_name(s)) + ": " + escape(", ".join([ROLE.get(r, r) for r in s["roles"]] + (["aldersgruppen er satt mot den"] if s["area_link"] else []))) for s in area["sections"]),
@@ -473,13 +479,13 @@ def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for t in types:
         groups[area_label.get(t["service_area_id"], "Andre tjenester")].append(t)
-    body = [p(f"{number(len(types))} tjenester som kommuner og fylkeskommuner yter. KI har skrevet listen ut fra lovteksten. Den er et utkast {DRAFT} og er ikke fullstendig.")]
+    body = [p(f"{number(len(types))} tjenester som kommuner og fylkeskommuner yter. KI ({ai_wrote(types)}) har skrevet listen ut fra lovteksten. Den er et utkast {DRAFT} og er ikke fullstendig.")]
     for label in sorted(groups, key=lambda g: (g == "Andre tjenester", g)):
         body += [f"<h2>{escape(label)}</h2>", ul(pages.to(listing, f"tjeneste/{slug(t['id'])}.html", t["label"]) + f" (ytes av {LEVEL.get(t['level'], escape(t['level']))})" for t in groups[label])]
     pages.write(listing, "Tjenester med lovhjemler", body, ["service_types"], "service-types", ["service_types.json"])
     for t in types:
         here = f"tjeneste/{slug(t['id'])}.html"
-        body = [p(f"Utkast skrevet av KI {day(t['drafted'])}. {DRAFT}"),
+        body = [p(f"Utkast skrevet av KI ({ai_wrote([t])}). {DRAFT}"),
                 p(f"Ytes av {LEVEL.get(t['level'], escape(t['level']))}. ", f"For: {escape(t['recipients'])}." if t["recipients"] else "Hvem den gjelder, er ikke skrevet ned.")]
         if t["service_area_id"] in area_label:
             body.append(p("Kostnad og brukere: ", pages.to(here, f"tjenesteomrade/{slug(t['service_area_id'])}.html", area_label[t["service_area_id"]]), "."))

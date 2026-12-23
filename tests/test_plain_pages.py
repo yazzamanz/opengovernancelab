@@ -76,7 +76,9 @@ def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
 def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):
     for t in data(folder, "service_types.json"):
         text = (folder / "les" / "tjeneste" / f"{plainpages.slug(t['id'])}.html").read_text("utf-8")
-        assert "Utkast skrevet av KI" in text and "[Ikke validert]" in text
+        by = f"{t['generated_by']['model']} {t['generated_by']['version']}, {plainpages.day(t['drafted'])}"
+        assert f"Utkast skrevet av KI ({by}). [Ikke validert]" in text
+        assert by in (folder / "les" / "tjenester.html").read_text("utf-8")
     for file in (folder / "data" / "doc").glob("*.json"):
         whole = json.loads(file.read_text("utf-8"))
         text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
