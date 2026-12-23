@@ -1013,18 +1013,34 @@ def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
                         "generated_by": json.loads(text["generated_by"]), "written_on": text["written_on"], "mark": text["mark"]}
             # Under a public body's words a model's text is a description of its own, with its own mark: the two are never one text (issue #454).
             r |= {"below": {"source_type": "model", **of_model}} if r["source_type"] == "public_body" else of_model
-    ids = sorted({s for r in rows for d in (r, r["below"] or {"passages": []}) for p in d["passages"] for s in p["section_ids"]})
-    named: dict[str, dict[str, Any]] = {}
-    for start in range(0, len(ids), 500):
-        part = ids[start:start + 500]
-        named.update((r["section_id"], r) for r in map(dict, db.execute(
-            'SELECT s.id AS section_id, s.number AS section_number, s.title AS section_title, s.document_id, d.title AS document_title, d.short_title AS document_short_title '
-            f'FROM "section" AS s LEFT JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN ({", ".join("?" * len(part))})', part)))
+    named = _named_sections(db, {s for r in rows for d in (r, r["below"] or {"passages": []}) for p in d["passages"] for s in p["section_ids"]})
 
     def with_sections(passages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [{"text": p["text"], "sections": [named[s] for s in p["section_ids"]], "source": p.get("source")} for p in passages]
 
     return {r.pop("service_type_id"): dict(r, passages=with_sections(r["passages"]), below=r["below"] and dict(r["below"], passages=with_sections(r["below"]["passages"]))) for r in rows}
+
+
+def _named_sections(db: sqlite3.Connection, wanted: set[str]) -> dict[str, dict[str, Any]]:
+    """The sections a text names, each with the number, title and document a reader needs to find it."""
+    ids, named = sorted(wanted), {}
+    for start in range(0, len(ids), 500):
+        part = ids[start:start + 500]
+        named.update((r["section_id"], r) for r in map(dict, db.execute(
+            'SELECT s.id AS section_id, s.number AS section_number, s.title AS section_title, s.document_id, d.title AS document_title, d.short_title AS document_short_title '
+            f'FROM "section" AS s LEFT JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN ({", ".join("?" * len(part))})', part)))
+    return named
+
+
+def _reasoning_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Why each service type rests on its sections, by the id of the text (issue #455): the claims that passed the gate, each with its sections."""
+    if not _has_table(db, "model_text"):
+        return {}
+    texts = {r["id"]: r for r in map(dict, db.execute('SELECT m.* FROM "model_text" AS m JOIN "service_type" AS t ON t.reasoning_text_id = m.id'))}
+    claims = {k: [(c["text"], list(dict.fromkeys(x["section_id"] for x in c["citations"]))) for c in json.loads(r["claims"])] for k, r in texts.items()}
+    named = _named_sections(db, {s for rows in claims.values() for _, ids in rows for s in ids})
+    return {k: {"claims": [{"text": text, "question": text.endswith("?"), "sections": [named[s] for s in ids]} for text, ids in claims[k]],
+                "generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "review_status": r["review_status"], "mark": r["mark"]} for k, r in texts.items()}
 
 
 def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
@@ -1046,8 +1062,8 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
     for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
                                     'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
         registered.setdefault(row.pop("service_type_id"), []).append(row)
-    descriptions = _descriptions_of(db)
-    return [dict(r, description=descriptions.get(r["id"]), generated_by=json.loads(r["generated_by"]), kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
+    descriptions, reasoning = _descriptions_of(db), _reasoning_of(db)
+    return [dict(r, description=descriptions.get(r["id"]), reasoning=reasoning.get(r["reasoning_text_id"]), generated_by=json.loads(r["generated_by"]), grouping=json.loads(r["grouping"]) if r["grouping"] else None, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
             for r in map(dict, db.execute(f'SELECT * FROM "service_type" {where} ORDER BY id', args))]
 

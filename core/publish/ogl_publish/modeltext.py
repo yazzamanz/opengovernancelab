@@ -39,7 +39,8 @@ from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at,
 
 from .inforce import read as read_in_force
 
-MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI", "description": "Skrevet av KI"}
+MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI", "description": "Skrevet av KI",
+         "reasoning": "Begrunnelse skrevet av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
 DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
