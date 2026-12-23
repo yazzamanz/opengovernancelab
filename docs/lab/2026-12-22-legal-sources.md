@@ -27,9 +27,9 @@ Not looked into further, though robots.txt let their pages be read on the same d
 |---|---|---|
 | the ministries' circulars, 1,769 on their own list | regjeringen.no answers a program with 403 and a robot check. The project does not get around it | access from the ministries (a letter and a request for access to all circulars were sent on 22 December 2026), or files a person has downloaded |
 | the proposition's own remarks to each section | the same site | the same |
-| the courts of appeal and district courts | published on lovdata.no, which the project never asks for pages | an agreement with Lovdata or Domstoladministrasjonen |
+| the courts of appeal and district courts | published on lovdata.no, whose robots.txt lets search engines in and no other program (read 23 December 2026) | an agreement with Lovdata or Domstoladministrasjonen |
 | Høyesterett before November 2021 | the decisions can name private persons | a way to take the names out that a person has checked |
-| Nav's circulars, among them R-35 to sosialtjenesteloven | on lovdata.no only | Nav publishing them on nav.no, or a file from Nav |
+| Nav's circulars, among them R-35 to sosialtjenesteloven as it stands today | on lovdata.no only. An edition of July 2020 was found elsewhere and is read, see [what circulars ask of a kommune](2026-12-22-circular-requirements.md) | Nav publishing them on nav.no, a file from Nav, or a file a person has downloaded |
 
 ## What could be tied
 

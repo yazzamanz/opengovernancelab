@@ -60,7 +60,7 @@ On 22 Dec 2026 there were 134 items. 6 only point to another one or to a file. O
 - **Licence.** No licence for these documents was found on nav.no, so none is claimed and `licence_verified` is false. The ground for quoting them is `reuse_basis` åndsverkloven § 14 first paragraph, with offentleglova § 7 beside it.
 - **Limits.** nav.no has no robots.txt (404). The reader refuses any address but the one page and PDFs under `/_/attachment/inline/`, and does not follow a redirect.
 - **A citation over two pages** is not joined; none was on 22 Dec 2026.
-- **Not here.** Nav's rundskriv, hovednr. 35 to this law among them, are published at lovdata.no only, and are not read. So a section with no row here may still be explained in Nav's rundskriv.
+- **Not here.** Nav's rundskriv, hovednr. 35 to this law among them, are published at lovdata.no only, and this connector does not read them. An edition of hovednr. 35 from July 2020 was found elsewhere, and what it asks of a kommune is in `circular_requirement`.
 - **Approval.** The owner approved Arbeids- og velferdsdirektoratet as a source under the grant recorded on issue #191.
 
 ## Where it runs
