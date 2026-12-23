@@ -119,7 +119,7 @@ function reasoningBlock(t) {
   const r = t.reasoning, heading = "Hvorfor tjenesten bygger på disse paragrafene";
   const claim = c => el("li", {}, c.text, " ", el("span", { class: "ki-refs" }, c.sections.flatMap((s, i) => [i ? ", " : "", describedBy(s)])));
   const cited = r ? r.claims.filter(c => c.sections.length) : [], said = cited.filter(c => !c.question), open = cited.filter(c => c.question);
-  const block = cited.length ? kiBlock("proposal", r, { about: "om paragrafene bak tjenesten" }, el("h2", { class: "small" }, heading),
+  const block = cited.length ? kiBlock("proposal", { ...r, mark: null }, { about: "om paragrafene bak tjenesten" }, el("h2", { class: "small" }, heading),
     said.length ? [el("p", {}, kiTag("analyse"), " Slik har KI lest paragrafene:"), el("ul", { class: "list" }, said.map(claim))] : null,
     open.length ? [el("h3", {}, "Dette er ikke avklart"), el("ul", { class: "list" }, open.map(claim))] : null, reviewIt()) : null;
   return block || el("section", { class: "group" }, el("h2", { class: "small" }, heading), el("p", { class: "soft" }, "Vi har ingen begrunnelse å vise nå. En av paragrafene kan være endret siden den ble skrevet."));

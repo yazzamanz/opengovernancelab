@@ -26,6 +26,7 @@ def test_the_block_has_the_marks_the_claims_with_their_sections_and_the_open_poi
     assert text(claims) == "Barn har rett til prøving. Prøveloven § 1" and text(questions) == "Bør dette være en egen tjeneste? Prøveloven § 1"
     assert [a["attrs"]["href"] for a in find(claims, "a")] == ["#section/section%3Ax%3A1"]
     words = text(block)
+    assert words.count("Prøvemodell 1, 23.12.2026") == 2 and "2026-12-23" not in words   # the day is written one way, in the head and in the foot
     assert "Prøvemodell 1, 23.12.2026" in words and words.index("Analyse fra KI") < words.index("Dette er ikke avklart") and "Hvorfor tjenesten bygger på disse paragrafene" in words
 
 

@@ -139,6 +139,7 @@ def test_every_service_type_has_a_norwegian_reasoning_and_every_claim_in_it_cite
         by_id = {x["section_id"] for c in text["claims"] for x in c["citations"] if "section_id" in x}
         assert by_id or {b["ref"] for b in entry["legal_basis"]} <= cited, entry["id"]
         assert all("?" not in c["text"][:-1] for c in text["claims"]), entry["id"]          # a question ends its claim, so the page sets it among what is open
+        assert not any("loven sier ikke" in c["text"].lower() or ("vi har " in c["text"].lower() and not c["text"].endswith("?")) for c in text["claims"]), entry["id"]   # one section cannot show what a whole law leaves out, and a claim is on the law and not on this project
         assert any(not c["text"].endswith("?") for c in text["claims"]), entry["id"]   # never only questions
         assert not {"rationale", "open_point"} & set(entry)
 
