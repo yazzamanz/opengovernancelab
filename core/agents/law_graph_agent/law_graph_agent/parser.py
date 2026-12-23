@@ -8,7 +8,7 @@ import tarfile
 from collections import Counter
 from html import unescape
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -1308,6 +1308,10 @@ def _section_addresses(soup: BeautifulSoup, articles: Iterable[Tag]) -> dict[int
     return {key: f"{base['href']}{refid}/{place}" for key, place in places.items() if shared[place] == 1}
 
 
+def _is_list(tag: Tag) -> bool:
+    return tag.name in {"ol", "ul"} or _has_class(tag, "listArticle") or _has_class(tag, "defaultList")
+
+
 def _ledd_own_text(legal_p: Tag) -> str:
     """Text of a ledd excluding nested list items (space-join avoids glued continuations)."""
     parts: list[str] = []
@@ -1319,16 +1323,132 @@ def _ledd_own_text(legal_p: Tag) -> str:
             continue
         if not isinstance(child, Tag):
             continue
-        if child.name in {"ol", "ul"}:
-            continue
-        if _has_class(child, "listArticle") or _has_class(child, "defaultList"):
-            continue
-        if _is_skipped(child):
+        if _is_list(child) or _is_skipped(child):
             continue
         piece = child.get_text(" ", strip=True)
         if piece:
             parts.append(piece)
     return _norm_space(" ".join(parts))
+
+
+def _words_and_lists(node: Tag, *, spaced: bool = False) -> list[str | Tag]:
+    """The words of ``node`` and the lists in it, in the order they stand, with a space where a block begins or ends.
+
+    A heading inside a point is a piece of its own. With ``spaced`` the words are joined as ``_ledd_own_text`` joins them.
+    """
+    pieces: list[str | Tag] = []
+    words: list[str] = []
+
+    def flush() -> None:
+        text = _norm_space("".join(words))
+        words.clear()
+        if text:
+            pieces.append(text)
+
+    def walk(tag: Tag) -> None:
+        for child in tag.children:
+            if isinstance(child, NavigableString):
+                words.append(f" {str(child).strip()} " if spaced else str(child))
+            elif isinstance(child, Tag) and not _is_skipped(child):
+                if child.name in {"ol", "ul"}:
+                    flush()
+                    pieces.append(child)
+                    continue
+                edge = " " if child.name in _BLOCK_TAGS or child.name in {"br", "th", "blockquote"} else ""
+                words.append(edge)
+                walk(child)
+                words.append(edge)
+                if _has_class(child, "miscHeadline") and not spaced:
+                    flush()
+
+    walk(node)
+    flush()
+    return pieces
+
+
+def _points_of(items: Tag, ledd_key: str | None) -> list[tuple[str, str, str | None, str | None]]:
+    """The points of a list in reading order, each with its own words only (issue #471).
+
+    A point's own points follow it as blocks of their own. Words that stand after those are a block without a label.
+    A point that opens with a list has no words to carry its label, so the first point under it carries both ("1. a.").
+    """
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    for li in items.find_all("li", recursive=False):
+        value = li.get("data-name") or li.get("value")
+        label = str(value) if value is not None else None
+        for piece in _words_and_lists(li):
+            if isinstance(piece, Tag):
+                under = _points_of(piece, ledd_key)
+                if under and label is not None:
+                    text, kind, first, _ = under[0]
+                    under[0] = (text, kind, f"{label} {first}" if first else label, ledd_key)
+                    label = None
+                blocks.extend(under)
+            else:
+                blocks.append((piece, "punkt", label, ledd_key))
+                label = None
+    return blocks
+
+
+def _is_ledd(tag: Tag) -> bool:
+    return tag.name == "article" and (_has_class(tag, "legalP") or _has_class(tag, "numberedLegalP"))
+
+
+def _outermost(root: Tag, wanted: Callable[[Tag], bool]) -> list[Tag]:
+    """The ledd and lists under ``root`` that stand in no other: one inside another is read with the one it stands in."""
+    found: list[Tag] = []
+    for child in root.children:
+        if not isinstance(child, Tag) or _is_skipped(child):
+            continue
+        if child.name in {"ol", "ul"} or wanted(child):
+            found.append(child)
+        else:
+            found.extend(_outermost(child, wanted))
+    return found
+
+
+def _ledd_blocks(tag: Tag, ledd_key: str) -> list[tuple[str, str, str | None, str | None]]:
+    """A ledd in reading order: its words, the points of each list where the list stands, and the words after a list.
+
+    Words after a list are of kind ``fortsettelse``: they belong to the ledd and are not a new one (issue #487).
+    """
+    if not tag.find(["ol", "ul"]):
+        text = _ledd_own_text(tag) or _text_of(tag)
+        return [(text, "ledd", None, None)] if text else []
+    blocks: list[tuple[str, str, str | None, str | None]] = []
+    kind, parent = "ledd", None
+    for piece in _words_and_lists(tag, spaced=True):
+        if isinstance(piece, Tag):
+            blocks.extend(_points_of(piece, ledd_key))
+        else:
+            blocks.append((piece, kind, None, parent))
+            kind, parent = "fortsettelse", ledd_key
+    return blocks
+
+
+def _with_whole_ledd(blocks: Iterable[tuple[str, str, str | None, str | None]]) -> list[tuple[str, str]]:
+    """The blocks as (text, kind), each ledd as one text with its words after a list: what the readers of conditions and references read."""
+    whole: list[tuple[str, str]] = []
+    ledd = -1
+    for text, kind, *_ in blocks:
+        if kind == "fortsettelse" and ledd >= 0:
+            whole[ledd] = (f"{whole[ledd][0]} {text}", "ledd")
+            continue
+        if kind == "ledd":
+            ledd = len(whole)
+        whole.append((text, "ledd" if kind == "fortsettelse" else kind))
+    return whole
+
+
+def _act_blocks(section: Tag) -> list[tuple[str, str, str | None, str | None]]:
+    """The ledd and points of a part of an act that has no section markup."""
+    outermost = _outermost(section, lambda t: t.name == "article" and (_has_class(t, "legalP") or _has_class(t, "defaultP")))
+    return [
+        block
+        for index, part in enumerate(outermost, start=1)
+        for block in (_ledd_blocks(part, f"ledd-{index}") if part.name == "article" else _points_of(part, None))
+        if block[0] not in {"– – –", "- - -"}
+    ]
 
 
 def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, str | None]]:
@@ -1338,48 +1458,28 @@ def _direct_legal_paragraphs(article: Tag) -> list[tuple[str, str, str | None, s
     """
     blocks: list[tuple[str, str, str | None, str | None]] = []
     ledd_index = 0
+
+    def add_ledd(tag: Tag) -> None:
+        nonlocal ledd_index
+        ledd_index += 1
+        blocks.extend(_ledd_blocks(tag, f"ledd-{ledd_index}"))
+
     for child in article.children:
         if not isinstance(child, Tag):
             continue
         if _is_skipped(child):
             continue
-        is_ledd = child.name == "article" and (
-            _has_class(child, "legalP") or _has_class(child, "numberedLegalP")
-        )
-        if is_ledd:
-            ledd_index += 1
-            ledd_key = f"ledd-{ledd_index}"
-            text = _ledd_own_text(child) or _text_of(child)
-            if text:
-                blocks.append((text, "ledd", None, None))
-            for li in child.find_all("li", recursive=True):
-                label = li.get("data-name") or li.get("value")
-                list_article = li.find("article", class_="listArticle")
-                target = list_article or li
-                legal_p = target.find("article", class_="legalP") if isinstance(target, Tag) else None
-                punkt_text = _text_of(legal_p or target)
-                if punkt_text:
-                    blocks.append((punkt_text, "punkt", str(label) if label is not None else None, ledd_key))
+        if _is_ledd(child):
+            add_ledd(child)
         elif child.name == "article" and _has_class(child, "document-change"):
             # Consolidated NLOD often wraps in-force text in document-change/change/legalP.
-            for legal_p in child.find_all("article", class_=True):
-                if not _has_class(legal_p, "legalP") and not _has_class(legal_p, "numberedLegalP"):
-                    continue
-                if any(
-                    isinstance(p, Tag) and _has_class(p, "changesToParent")
-                    for p in legal_p.parents
-                ):
-                    continue
-                ledd_index += 1
-                text = _ledd_own_text(legal_p) or _text_of(legal_p)
-                if text:
-                    blocks.append((text, "ledd", None, None))
+            for part in _outermost(child, _is_ledd):
+                if part.name == "article":
+                    add_ledd(part)
+                else:
+                    blocks.extend(_points_of(part, None))
         elif child.name in {"ol", "ul"}:
-            for li in child.find_all("li", recursive=False):
-                label = li.get("data-name") or li.get("value")
-                text = _text_of(li)
-                if text:
-                    blocks.append((text, "punkt", str(label) if label is not None else None, None))
+            blocks.extend(_points_of(child, None))
     return blocks
 
 
@@ -2546,7 +2646,6 @@ def _parse_nlod(
         blocks = _direct_legal_paragraphs(article)
         ledd_ids: dict[str, str] = {}
         paragraph_ids: list[str] = []
-        block_texts: list[str] = []
         ordinal = 0
         for text, kind, label, parent_ledd in blocks:
             ordinal += 1
@@ -2561,7 +2660,6 @@ def _parse_nlod(
             }
             builder.add_node(node)
             paragraph_ids.append(paragraph_id)
-            block_texts.append(text)
             if kind == "ledd":
                 ledd_ids[f"ledd-{len(ledd_ids) + 1}"] = paragraph_id
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
@@ -2570,7 +2668,8 @@ def _parse_nlod(
             else:
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
 
-        _extract_conditions(builder, section_id, [t for t, k, *_ in blocks if k == "ledd"])
+        whole = _with_whole_ledd(blocks)
+        _extract_conditions(builder, section_id, [text for text, kind in whole if kind == "ledd"])
 
         anchors = [
             a
@@ -2581,7 +2680,7 @@ def _parse_nlod(
             )
         ]
         # Join only when "oppheves" is split from its lov/forskrift target across blocks.
-        relation_texts = list(block_texts)
+        relation_texts = [text for text, _ in whole]
         needs_oppheves_join = any(
             re.search(r"\boppheves\b", t, re.I)
             and not re.search(
@@ -2589,10 +2688,10 @@ def _parse_nlod(
                 t,
                 re.I,
             )
-            for t in block_texts
+            for t in relation_texts
         )
-        if needs_oppheves_join and len(block_texts) > 1:
-            relation_texts.append(" ".join(block_texts))
+        if needs_oppheves_join and len(relation_texts) > 1:
+            relation_texts.append(" ".join(relation_texts))
         _extract_structure_refs(
             builder,
             section_id,
@@ -2611,20 +2710,16 @@ def _parse_nlod(
                 continue
             heading = section.find(re.compile(r"^h[1-6]$"))
             heading_text = _text_of(heading) if heading else (section.get("data-name") or "")
-            legal_ps = [
-                p
-                for p in section.find_all("article", recursive=True)
-                if isinstance(p, Tag)
-                and (_has_class(p, "legalP") or _has_class(p, "defaultP"))
-                and not _is_skipped(p)
-            ]
-            blocks = []
-            for p in legal_ps:
-                text = _text_of(p)
-                if text and text not in {"– – –", "- - -"}:
-                    blocks.append(text)
-            if not blocks:
+            parts = _act_blocks(section)
+            if not parts:
                 continue
+            # References are read from the running words, lists and all: "Følgende forskrifter oppheves:" needs what follows it.
+            running = [
+                _text_of(p)
+                for p in section.find_all("article")
+                if (_has_class(p, "legalP") or _has_class(p, "defaultP")) and not _is_skipped(p)
+            ]
+            blocks = [text for text in running if text and text not in {"– – –", "- - -"}]
             chap_match = CHAPTER_RE.match(heading_text) if heading_text else None
             if chap_match:
                 chap_num, chap_title = chap_match.groups()
@@ -2659,7 +2754,7 @@ def _parse_nlod(
                 }
             )
             builder.add_edge("CONTAINS", chapter_id, section_id)
-            for ordinal, text in enumerate(blocks, start=1):
+            for ordinal, (text, kind, label, _) in enumerate(parts, start=1):
                 paragraph_id = f"paragraph:{section_id}:{ordinal}"
                 builder.add_node(
                     {
@@ -2668,7 +2763,7 @@ def _parse_nlod(
                         "section_id": section_id,
                         "ordinal": ordinal,
                         "text": text,
-                        "kind": "ledd",
+                        "kind": kind if not label else f"{kind}:{label}",
                     }
                 )
                 builder.add_edge("CONTAINS", section_id, paragraph_id)
