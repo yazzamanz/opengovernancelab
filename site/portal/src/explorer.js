@@ -80,11 +80,11 @@ function marksTakenOut(d, s, what = "paragrafen") {
       : "Det står ingen ord her i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret teksten.") + " Merket er tatt bort her. ",
     own ? outside(own, "Se " + what + " hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
-// "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: they mark what is to be followed only from a date the regulation's own list gives (issue #544 will say which).
+// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: they mark what is to be followed only from a date the regulation's own list gives (issue #544 will say which).
 const laterTextNote = s => s && /[►◄]\s*M[XZ](?![\p{L}\p{N}])/u.test(s.text || "") ? el("p", { class: "soft" },
   "►MX og ►MZ viser tekst fra en EØS-rettsakt som skal følges fra en bestemt dato. Datoen står i forskriftens egen liste over rettsakter.") : null;
 // A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
-const sectionText = (d, s, missing) => [s && s.text ? el("div", { class: "text" }, s.text) : s && s.eu_markers_removed ? null : el("p", { class: "soft" }, missing), laterTextNote(s), marksTakenOut(d, s)];
+const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) : s && s.eu_markers_removed ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -369,7 +369,7 @@ async function outsideText(id) {
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
-        el("div", { class: "text" }, t.text), laterTextNote(t), marksTakenOut(d, t, "teksten")]
+        laterTextNote(t), el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]
       : t.eu_markers_removed ? marksTakenOut(d, t, "teksten") : el("p", { class: "soft" }, "Det står ingen tekst rett under denne overskriften i datagrunnlaget."));
   foot(body);
 }
