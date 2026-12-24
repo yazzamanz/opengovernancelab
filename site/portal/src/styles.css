@@ -542,6 +542,12 @@
   .l-key{display:inline-block;box-sizing:border-box;width:16px;height:12px;border-radius:2px;flex:none} .landet .l-legend{display:flex;gap:6px 18px;border-top:0;padding:0;margin:6px 0;max-width:none} .l-legend li{max-width:none}
   .l-choices{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0} .l-choices>label{display:grid;gap:4px} .l-choices input[type=number]{min-height:44px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px} .l-choice{border:0;padding:0;margin:0} .l-choice legend{padding:0;font-weight:500} .l-choice label{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-right:16px}
   @media (max-width:46rem){.l-bars li{grid-template-columns:minmax(0,1fr);padding:9px 0} .landet>section{margin:32px 0}}
+  /* a ministry's page (issue #634) */
+  .d-glance{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px 28px;max-width:none} .d-glance li{display:flex;flex-direction:column;max-width:none;border-top:2px solid var(--accent);padding-top:8px} .d-glance strong{font-size:1.6rem;font-weight:650;line-height:1.25} .d-glance a{padding:4px 0}
+  .d-cards{list-style:none;padding:0;margin:0;display:grid;gap:0 48px;max-width:none} .d-cards li{max-width:none;border-top:1px solid var(--line);padding:12px 0} .landet .d-cards h3{margin:0 0 4px} .d-cards p{margin:0 0 6px} .d-facts{font-variant-numeric:tabular-nums}
+  @media (min-width:60rem){.d-cards{grid-template-columns:1fr 1fr}}
+  .d-line{margin:0 0 30px} .d-first{display:block;margin-top:4px;max-width:70ch} .d-audits>details,.d-audits>details details{border-top:1px solid var(--line)} .d-audits summary{min-height:44px;padding:10px 0;cursor:pointer} .d-audits summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .d-in{padding:0 0 12px 18px} .d-in h4{margin:12px 0 4px}
+  @media (min-width:60rem){.ki-ideas .ki-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:8px 36px}}
   @media (forced-colors:active){.l-bar,.l-key{forced-color-adjust:none}}
   .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
   .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}

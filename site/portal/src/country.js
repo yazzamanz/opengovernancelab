@@ -189,5 +189,5 @@ async function open(place) {
   const target = PLACES.includes(place) && document.getElementById("l-" + place);
   if (target) setTimeout(() => { const box = place === "kommunene" && target.parentNode.querySelector("details"); if (box) box.open = true; target.scrollIntoView(); target.focus({ preventScroll: true }); }, 0);   // after the route has put the reader at the top
 }
-return { open, servicesPart, kommunerPart };
+return { open, servicesPart, kommunerPart, bars };
 })();

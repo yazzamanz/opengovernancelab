@@ -94,3 +94,18 @@ Not read yet: votes per party and representative, questions. For law cases, vote
 It links nothing. The laws a request names, and the check of budget amounts against DFØ, are in [`ogl_ontology.storting`](../../ontology/README.md).
 
 Licence: Stortinget's terms say NLOD, without a version number. Attribution: "Kilde: Stortinget, data.stortinget.no".
+
+## Riksrevisjonen's audits (issue #634)
+
+```bash
+python -m stortinget audits --out data/derived/stortinget
+```
+
+It lists every audit Riksrevisjonen has sent Stortinget as `Dokument 3:N` since the session 2023-2024, and reads the control committee's recommendation on each as XML (`publikasjon?publikasjonid=inns-…s`). The recommendation opens with Riksrevisjonen's own conclusions, assessment and advice. It writes `storting_audits.jsonl` and `storting_audits.manifest.json`.
+
+- **Kept, word for word:** the conclusions, the sentences of the assessment that hold one of Riksrevisjonen's grades, and the advice. The committee's remarks, the minister's answer and the background are left out.
+- **Ministries** are the ones the assessment or the advice names, else the conclusions, else the ones the audit says it is of; `ministries_from` says which. Two that have changed their name get today's.
+- **Listed only:** an audit the committee has not finished, and the yearly collections (Dokument 3:1 and 3:2). `read` is false, and nothing is said of what they found.
+- riksrevisjonen.no refuses programs, and is not asked.
+
+The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's.

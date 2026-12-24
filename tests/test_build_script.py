@@ -59,7 +59,8 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 
 # Inputs the build can read and the nightly build does not pass yet, each with what it waits for. A line goes when the script passes it.
-NOT_PASSED_YET: dict[str, str] = {}
+NOT_PASSED_YET: dict[str, str] = dict.fromkeys(("--state-budget", "--storting-budget", "--state-services", "--storting-audits"),
+                                               "the lines asked for on issue #634: what the ministries' pages show")
 
 
 def test_the_build_script_passes_every_input_the_build_takes():

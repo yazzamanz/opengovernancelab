@@ -23,6 +23,11 @@ hearing, and who sent input. One or two calls per hearing. It writes ``stortinge
 ``recommendations`` reads the committees' recommendations on laws since 2000-2001 and keeps the paragraphs that name a section
 (``storting_recommendations.jsonl``). One call per session and one per recommendation that was not read before.
 
+    python -m stortinget audits --out data/derived/stortinget
+
+``audits`` lists Riksrevisjonen's audits since 2023-2024 and keeps its conclusions, graded assessment and advice from the control
+committee's recommendation on each (``storting_audits.jsonl``). One call per session and one per audit the committee has dealt with.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -41,7 +46,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import __version__, api, hearings, lawcases, recommendations, records
+from . import __version__, api, audits, hearings, lawcases, recommendations, records
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -397,6 +402,62 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     return manifest
 
 
+FIRST_AUDITS = 2023
+AUDITS_FILE = "storting_audits.jsonl"
+FEWEST_AUDITS = 40  # listed since 2023-2024; there were 58 on 24 Dec 2026
+
+
+def run_audits(out: Path, newest: int | None = None, get: api.Get = api.http_get, retrieved_at: str | None = None, pause: float = PAUSE_SECONDS,
+               fewest: int = FEWEST_AUDITS) -> dict[str, Any]:
+    """Riksrevisjonen's audits of every session since 2023-2024, with its own findings where the committee has dealt with them (issue #634)."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    fetch = Paced(get, pause)
+    now = datetime.now(timezone.utc)
+    newest = newest or (now.year if now.month >= 10 else now.year - 1)  # a session opens in October
+    listed: dict[str, dict[str, Any]] = {}
+    for year in range(newest, FIRST_AUDITS - 1, -1):
+        session = f"{year}-{year + 1}"
+        for case in api.read(fetch(api.url("saker", sesjonid=session)), "saker_liste"):
+            if found := audits.listed(case):  # a case that runs over two sessions is in both lists; the newest list knows most
+                listed.setdefault(f"dok3-{found['session']}-{found['number']}", found)
+    records, not_read = [], []
+    for key, found in sorted(listed.items()):
+        record: dict[str, Any] = {**found, "id": f"storting:audit:{key}", "yearly": found["number"] in audits.YEARLY, "document_url": audits.document_address(found["session"], found["number"]),
+                                  "case_url": f"https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p={found['case_id']}", "recommendation_url": None,
+                                  "conclusions": [], "grades": [], "graded_sentences": [], "advice": [], "ministries": [], "ministries_from": None, "read": False,
+                                  "provenance": {"page_url": api.url("saker", sesjonid=found["session"]), "retrieved_at": retrieved_at, "page_sha256": None}}
+        if found["recommendation"]:
+            record["recommendation_url"] = recommendations.address(found["recommendation"], "innst", found["recommendation_session"])
+        if found["recommendation"] and not record["yearly"]:
+            address = f"{api.BASE}/publikasjon?{urllib.parse.urlencode({'publikasjonid': found['recommendation']})}"
+            try:
+                body = fetch(address)
+                record.update(audits.read(body, found["number"], found["session"]), read=True)
+                record["provenance"] = {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(body).hexdigest()}
+            except (api.SourceError, recommendations.NotRead) as error:
+                not_read.append({"id": record["id"], "reason": " ".join(str(error).split())[:200]})
+        records.append(record)
+    dealt_with = [r for r in records if r["recommendation"] and not r["yearly"]]
+    failures = []
+    if len(records) < fewest:
+        failures.append(f"too_few_audits_listed: {len(records)}")
+    if len(not_read) > max(2, len(dealt_with) // 10):
+        failures.append(f"too_many_not_read: {len(not_read)}")
+    if any(set(r["ministries"]) - set(audits.MINISTRIES) for r in records):
+        failures.append("unknown_ministry")
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    manifest = {
+        "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "attribution": LICENCE["attribution"], "licence": LICENCE, "calls": fetch.calls,
+        "listed": len(records), "read": sum(r["read"] for r in records), "yearly_collections": sum(r["yearly"] for r in records), "waiting_for_the_committee": sum(not r["recommendation"] for r in records),
+        "read_without_conclusions": [r["id"] for r in records if r["read"] and not r["conclusions"]], "read_without_a_ministry": [r["id"] for r in records if r["read"] and not r["ministries"]],
+        "not_read": not_read, "outputs": {AUDITS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / AUDITS_FILE).write_bytes(body)
+    (out / "storting_audits.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="stortinget", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -418,8 +479,15 @@ def main(argv: list[str] | None = None) -> int:
     reasons.add_argument("--before", type=Path, help="storting_recommendations.jsonl from an earlier run")
     reasons.add_argument("--most", type=int, default=MOST_RECOMMENDATIONS, help="how many to ask for in this run")
     reasons.add_argument("--retrieved-at")
+    audit = commands.add_parser("audits", help="Riksrevisjonen's audits since 2023-2024: its conclusions, grades and advice")
+    audit.add_argument("--out", type=Path, required=True)
+    audit.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
     try:
+        if args.command == "audits":
+            manifest = run_audits(args.out, retrieved_at=args.retrieved_at)
+            print(json.dumps(manifest, ensure_ascii=False, indent=2))
+            return 0 if manifest["ok"] else 1
         if args.command == "recommendations":
             before = [json.loads(line) for line in args.before.read_text("utf-8").splitlines()] if args.before else []
             manifest = run_recommendations(args.out, retrieved_at=args.retrieved_at, before=before, most=args.most)

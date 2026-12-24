@@ -41,7 +41,7 @@ KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until"}   # ids, dates and marks
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -215,6 +215,8 @@ def _statements(brief: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str],
         yield "decisions", "forslag", shared, f"{d['title']} {d['when']}"
         for o in d["options"]:
             yield "decisions", "forslag", o["facts"], " ".join((o["field"], o["title"], o["gives"], o["costs"]))
+    for i in brief.get("ideas", ()):   # only a ministry's brief has them (ogl_publish.ministrybrief)
+        yield "ideas", "forslag", i["facts"], " ".join((i["title"], i["what"], i["gives"], i["needs"]))
 
 
 def fact_ids(brief: Mapping[str, Any]) -> list[str]:
@@ -236,18 +238,20 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Any) -> tuple[dict[str, Any] | None, list[str]]:
-    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
+def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
+    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
+
+    ``key`` is the field that says whom the brief is of, and ``more`` the parts this kind has beside the common ones."""
+    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures)
+        return _check(brief, figures, key, more)
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Any) -> tuple[dict[str, Any] | None, list[str]]:
-    outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
+def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ...]) -> tuple[dict[str, Any] | None, list[str]]:
+    outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
     facts: list[dict[str, Any]] = []
@@ -303,6 +307,6 @@ def _check(brief: Mapping[str, Any], figures: Any) -> tuple[dict[str, Any] | Non
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {"region_code": code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
-            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
+            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
             "facts": facts}, []
