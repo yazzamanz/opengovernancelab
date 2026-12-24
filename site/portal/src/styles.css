@@ -538,6 +538,12 @@
   /* what the brief of a kommune adds to it (issue #160) */
   .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
   .proof{list-style:none;padding:0 0 0 12px;margin:6px 0 4px;border-left:2px solid var(--line);font-size:.92rem;max-width:none} .proof li,.ki-points .proof li{padding:3px 0;border:0;margin:0;overflow-wrap:anywhere;max-width:70ch} .proof-mark{font-weight:600}
+  .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
+  /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
+  @media print{.only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+    body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
+    body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
+    body:has(.meet-ask) #view .meet-sources{columns:2;column-gap:14pt} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}
   .ki-say{margin:0 0 12px;max-width:70ch} .proof-fold summary{font-size:.92rem;cursor:pointer;padding:4px 0} @media print{.proof-fold{display:none}}
   .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
   .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}

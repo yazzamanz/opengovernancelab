@@ -433,7 +433,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
     assert "Lovkravene er et utkast, ikke validert." in page and "tjenestene loven krever" not in page   # QA on PR 168
     used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
-    assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
+    assert used == {"kommuneleder", "folkevalgt", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
     for claim in ("Digitaliseringsdirektoratet", "KI-innovatør", "agent-presisjon", "AI-spor"):
         assert claim not in page

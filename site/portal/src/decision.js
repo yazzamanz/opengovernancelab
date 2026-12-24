@@ -11,8 +11,8 @@ const LEGAL_ROOM = [["must", "Må", "Dette krever loven"], ["may", "Kan", "Her k
 const DECISION_OLD_DAYS = 90;
 const coursesOf = sheet => [sheet.as_today, ...sheet.options];
 const nobodyAssessed = sheet => POINTS.filter(([key]) => coursesOf(sheet).every(o => !o.points[key])).map(([, , words]) => words);
-function decisionSheet(sheet, today) {
-  if (!kiMarked(sheet)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+// How a claim of a sheet is said, with its numbers and its ground: the same on this page and on the one before the meeting (meeting.js).
+function sheetWords(sheet) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), fact = id => sheet.facts[at[id] - 1];
   const named = f => f.publisher + ", " + f.title;
   // A section opens on its own page here, where the whole text stands; anything else opens at the publisher.
@@ -21,6 +21,11 @@ function decisionSheet(sheet, today) {
   const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts, true));
   // The ground under a claim. Open under what the decision hangs on (who, when, why now); one press away in the table and under the headline.
   const proofs = (ids, open) => kiProofs(ids.map(id => [fact(id), here(fact(id))]), open);
+  return { at, fact, named, here, refs, say, proofs };
+}
+function decisionSheet(sheet, today) {
+  if (!kiMarked(sheet)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+  const { named, here, refs, say, proofs } = sheetWords(sheet);
   const courses = coursesOf(sheet), blank = () => el("span", { class: "notassessed" }, NOT_ASSESSED);
   // Where every cell of a row is of one kind, the kind stands once, by the row's name; else in each cell.
   const row = (name, cells) => { const kinds = [...new Set(cells.filter(Boolean).map(s => s.kind))], one = kinds.length === 1;
@@ -89,6 +94,7 @@ async function decisionView(id) {
   show(trailBar(), el("p", {}, el("span", { class: "tag" }, KI_KINDS.proposal), notReviewed()), el("p", { class: "overline" }, "En beslutning å ta"), el("h1", { class: "small" }, sheet.question),
     sheet.region_code ? el("p", {}, link("kommune/" + enc(sheet.region_code), "Tilbake til kommunen"), sheet.service_area_id ? [" · ", link("service-area-kommune/" + enc(sheet.service_area_id) + "/" + enc(sheet.region_code), "Tallene bak, år for år")] : null) : null,
     sheet.region_code ? el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken"), " ", el("span", { class: "soft" }, "Du får en tekst med de samme valgene, som du kan skrive videre på.")) : null,
+    sheet.region_code ? el("p", { class: "not-in-note" }, link(meetingAddress(sheet), "Før møtet"), " ", el("span", { class: "soft" }, "For deg som skal stemme: spørsmål å ta med, og hva du kan gjøre.")) : null,
     el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), caveats(body));
   foot(body);
 }
@@ -97,7 +103,7 @@ const sheetsOf = (body, code) => body && body.data ? body.data.filter(s => s.reg
 const mattersOf = (decisions, sheets) => [...sheets.map(sheet => ({ sheet, title: sheet.question })), ...decisions.filter(d => !sheets.some(s => s.instead_of === d.title)).map(d => ({ decision: d, title: d.title }))];
 // One matter with a comparison, as it stands in the list: what is going on, whose words it is, and the two ways on.
 const sheetMatterIn = s => [el("div", { class: "ki-say" }, kiTag(s.headline.kind), " ", s.headline.text), el("p", { class: "soft" }, s.mark),
-  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"))];
+  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet"))];
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
 function decisionsFor(body, code, listed) {   // listed: the summary above has them in its list already
   if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];

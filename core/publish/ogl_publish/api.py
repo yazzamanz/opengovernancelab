@@ -1853,6 +1853,36 @@ def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
     return rows
 
 
+# What a member of a kommunestyre can do with a matter before, in and after the meeting (issue #585). Drafts of kind answer in model_text; the id says when.
+MEETING_STEP_ID = "meeting-step-"
+MEETING_STEPS = ("before", "during", "after")
+MEETING_STEPS_ARE = ("What a member of a kommunestyre can do before, in and after a meeting is written by a language model before the build, from the sections of the Local Government Act "
+                     "it quotes, and is not reviewed by anyone. It is not everything the act says, and a kommune can have rules of its own in addition.")
+MEETING_STEPS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections it quotes; a draft for people to judge"}
+MEETING_STEP_TABLES = ("model_text", "section", "document")
+
+
+def has_meeting_steps(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (MEETING_STEP_ID + "%",)).fetchone() is not None
+
+
+def meeting_steps_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """What can be done at each time, in the order of the meeting; every step with the sentences of the law it rests on."""
+    texts = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (MEETING_STEP_ID + "%",)))}
+    rows = [(when, texts[MEETING_STEP_ID + when]) for when in MEETING_STEPS if MEETING_STEP_ID + when in texts]
+    claims = {when: json.loads(r["claims"]) for when, r in rows}
+    named = _named_sections(db, {x["section_id"] for steps in claims.values() for c in steps for x in c["citations"]})
+    return [{"id": when, "steps": [{"text": c["text"], "sections": [{**named[x["section_id"]], "quote": x["quote"]} for x in c["citations"]]} for c in claims[when]],
+             "generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "review_status": r["review_status"], "mark": r["mark"]} for when, r in rows]
+
+
+def meeting_steps(request: Request) -> Answer:
+    """What a member of a kommunestyre can do before, in and after the meeting (issue #585)."""
+    if not has_meeting_steps(request.db):
+        raise ApiError(404, "this build has no text on what can be done around a meeting")
+    return Answer(meeting_steps_of(request.db), MEETING_STEP_TABLES, statements=MEETING_STEPS_SAY, caveats=(MEETING_STEPS_ARE,))
+
+
 def change_alternatives(request: Request) -> Answer:
     """What a language model says for and against each kind of alternative to a change in the law (issues #161, #202)."""
     if not has_change_alternatives(request.db):
@@ -2692,6 +2722,8 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    MEETING_STEPS_ARE: ("Hva et medlem av kommunestyret kan gjøre før, i og etter møtet, er skrevet av KI før siden ble bygd, ut fra paragrafene i kommuneloven som er sitert. Ingen har validert det. "
+                        "Det er ikke alt loven sier, og kommunen kan ha egne regler i tillegg."),
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                               "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
@@ -3056,6 +3088,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    MEETING_STEPS_ARE: "Hva du kan gjøre rundt møtet, er skrevet av KI og ikke validert, og kommunen kan ha egne regler.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
@@ -3153,6 +3186,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
+    Route("/v1/meeting-steps", "What a member of a kommunestyre can do before, in and after the meeting, by a language model, unreviewed, each step with the sentences of the "
+          "Local Government Act it rests on (issue #585)", meeting_steps, (), MEETING_STEP_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "

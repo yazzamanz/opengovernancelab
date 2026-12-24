@@ -288,8 +288,8 @@ def test_the_way_goes_from_the_kommunes_list_by_its_own_links_to_a_finished_text
     listed = render(f"((d, all) => {{ {BENCH}\n globalThis.workbench = workbench; return el('div', {{}}, mattersOf(d, sheetsOf(all, '0301')).map(m => m.sheet ? sheetMatterIn(m.sheet) : workbench.way('0301', m.decision))); }})",
                     {"__args": [[{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}], {"data": [s]}]})
     ways = [(text(a), a["attrs"]["href"]) for a in find(listed, "a")]
-    assert [words for words, _ in ways] == ["Sammenlign 3 valg", "Lag saken", "Lag en sak av dette"]
-    assert ways[0][1] == "#decision/" + s["id"] and ways[1][1] == "#arbeidsbenk/0301/" + s["id"]
+    assert [words for words, _ in ways] == ["Sammenlign 3 valg", "Lag saken", "Før møtet", "Lag en sak av dette"]
+    assert ways[0][1] == "#decision/" + s["id"] and ways[1][1] == "#arbeidsbenk/0301/" + s["id"] and ways[2][1] == "#formotet/" + s["id"]
     matter = ways[1][1].rsplit("/", 1)[1]   # the workbench finds the sheet by the id in the address
     note = draft_of(next(x for x in [s] if x["id"] == matter), choice="del", why="Det er best for oss.")
     assert s["question"] in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note
