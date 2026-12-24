@@ -3,9 +3,9 @@ title: "Issue drafts from the study of the decision space"
 type: research
 date: 2026-12-24
 status: proposed
-source: "docs/research/2026-12-24-decision-space-kommune-and-storting.md, by the UI session (AI). Drafts for the operator to pick from and order; none is created yet."
+source: "docs/research/2026-12-24-decision-space-kommune-and-storting.md, by the UI session (AI). Drafts for the operator to pick from and order. Filed on 24 Dec 2026: 1 as #582, 2 as #583, 3 as #584, 4 with 5 as #585."
 related:
-  issues: [465, 466, 468, 470, 163, 166]
+  issues: [582, 583, 584, 585, 465, 466, 468, 470, 163, 166]
   prs: [475, 552, 566, 567]
 ---
 
@@ -13,14 +13,14 @@ related:
 
 For all of them: rules 1 to 5 in AGENTS.md hold. Members of Stortinget are never given a field or a count per person, and local politicians are not named. AI text goes through the gate and stands in the KI block. Nothing is sent anywhere by the portal. Words on the page are everyday Norwegian.
 
-## 1. Link to the exact figure, page and passage (S)
+## 1. Link to the exact figure, page and passage (S) · #582
 
 **Why.** Of 219 source links in the AI text on three pages, at least 152 lead to the front of a table, a page or a PDF.
 **What.** A figure from SSB links to exactly its rows. SSB's open API answers in HTML and Excel, for example table 12367 with the kommune, the functions and the year. A PDF opens at its page (`#page=`). Keep a link to the whole table beside it.
 **Done when.** Every fact with a `figure` key has an exact address made in the build, and a test compares the answer with our figure for a sample (at build time only, never while someone reads). Sums we have made ourselves link to each part.
 **Limits.** The reader clicks the link; the page never fetches it.
 
-## 2. "Kilden sier": the proof beside the claim (M)
+## 2. "Kilden sier": the proof beside the claim (M) · #583
 
 **Why.** 189 of 308 people never opened a source, and links raise trust even when they are wrong. The source's own words beside the claim was the best tested pattern.
 **What.**
@@ -31,14 +31,14 @@ For all of them: rules 1 to 5 in AGENTS.md hold. Members of Stortinget are never
 **Learned from.** The corrections to the kommune summaries this week: each fault was a claim nobody could see the ground for. In the six decision sheets 130 of 151 facts can have this now; 21 need a passage.
 **Not.** Green ticks, "85 % sikker", or AI that explains why its claim is right.
 
-## 3. One way in per kommune: join the workbench and the decision page (M)
+## 3. One way in per kommune: join the workbench and the decision page (M) · #584
 
 **Why.** A kommune has two places to decide that do not know of each other. In Ålesund they treat the same money with different alternatives.
 **What.** The kommune's page has one list, "Saker dere må avgjøre". A matter opens on the decision page: compare, then "Lag saken", which opens the workbench with the same question, facts and alternatives filled in. The workbench links back. Both read one matter with one id.
 **Done when.** The same alternative has the same words in both. A kommune without a decision sheet still has the workbench, as today. A test follows the way from the kommune's page to a finished text.
 **Decide with** the workbench's builder: which alternatives win where the two differ. Proposal: the decision sheet's, since they are assessed on the same points.
 
-## 4. "Før møtet": a page for the elected member (M, replaces #468)
+## 4. "Før møtet": a page for the elected member (M, replaces #468) · #585
 
 **Why.** 60 % of members say that cases are decided before they reach the council. They have no page of their own.
 **What**, for one matter:
@@ -51,7 +51,7 @@ For all of them: rules 1 to 5 in AGENTS.md hold. Members of Stortinget are never
 **Done when.** On a phone of 375 px, a person who has not seen the matter can say after two minutes what is decided and name one open question. The same facts, words and order as the kommunedirektør sees.
 **Not.** A demand that the member writes reasons before voting: in one experiment that made politicians rely more on what they already thought.
 
-## 5. A closed test with planted errors (S, and people)
+## 5. A closed test with planted errors (S, and people) · in #585
 
 **Why.** Every pattern above is an idea until someone finds errors with it.
 **What.** Twelve claims, four of them wrong: a wrong figure, a wrong section, a right quote with a wrong conclusion, an old version. Eight to twelve people per role, ten minutes each. Half get links, half get the proof beside the claim. Measure errors found, minutes and false alarms. Ask what they liked last.
@@ -69,7 +69,7 @@ For all of them: rules 1 to 5 in AGENTS.md hold. Members of Stortinget are never
 
 **Why.** We found no country where one kommune can follow its own report to an answer.
 **Step 1 (S).** From 6: a one-page note with the rule in its own words, what it does here (the kommune's own words and figures, marked as that), whom it protects, and what could be done instead. To copy. We send nothing.
-**Step 2 (L, needs the owner's yes).** A public list of proposals already in the open, with what became of them: followed, changed, no because, "vi har ikke funnet noe svar". Never "staten har ikke svart".
+**Step 2 (L): venter på eierens ja.** A public list of proposals already in the open, with what became of them: followed, changed, no because, "vi har ikke funnet noe svar". Never "staten har ikke svart".
 **Limits.** Show also those who want to keep the rule. When a duty goes away, the grant can go too: say so, and never call it a saving.
 
 ## 8. "Før dere foreslår det": a page for Stortinget (M)

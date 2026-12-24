@@ -5,7 +5,7 @@ date: 2026-12-24
 status: proposed
 source: "the owner's request in chat on 24 Dec 2026 (look at the pages for the kommune and for politicians at Stortinget and locally; research decision space, outcomes, collaboration and democratic value; full provenance). Six research threads over published sources, a count of our own source links, and a sketch, by the UI session (AI, Claude; the commits name the model). No interviews."
 related:
-  issues: [465, 467, 468, 469, 470, 473, 163, 166]
+  issues: [582, 583, 584, 585, 465, 467, 468, 469, 470, 473, 163, 166]
   prs: [413, 475, 552, 566, 567]
 ---
 
