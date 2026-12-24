@@ -311,3 +311,7 @@ Batch Y22r (#649) passed (4742 passed, connectors and docs-lint clean), but merg
 ## 2026-12-24: a chain failed because the QA venv lacked a new dependency (#621, batch Y22w)
 #621 adds `pypdf[crypto]>=7.4,<8`, which the owner approved. GitHub's CI installs it, but QA's own venv did not have it. So 14 Kudos tests failed with `ModuleNotFoundError: No module named 'pypdf'`, and the clean PR was not merged.
 **Check now:** batch.sh installs the stack's `[project] dependencies` into the QA venv whenever pyproject.toml differs from main, before it chains.
+
+## 2026-12-24: QA's own clean-up broke a running chain (#630, batch Y22x)
+The hourly clean-up spared the running chain's worktree (wtY22x) but deleted its pytest folder (pt-Y22x-full). The run then gave 1,833 errors and 6 failures, and a PR that had passed was not merged.
+**Check now:** scripts/qa/clean.sh keeps every wt<L> and pt-<L>* folder whose chain.sh is running, and does all the clean-up.
