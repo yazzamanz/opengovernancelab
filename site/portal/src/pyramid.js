@@ -164,7 +164,7 @@ const pyramidView = (() => {
   const waits = n => n.in_force_state ? inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree) : null;
   const ministriesOf = n => n.m.map(m => sides[m].name).join(", ");
   const about = n => [n.t === "guidance" ? (n.kind ? n.kind[0].toUpperCase() + n.kind.slice(1) : KIND.guidance) + " · " + n.issuer : KIND[n.t] + (n.t === "form" && n.owner_name ? " · " + n.owner_name : ""),
-    n.layer < 2 && n.m.length ? " · " + ministriesOf(n) : "", n.tied_by_ai ? " · koblet av KI" : ""].join("");
+    n.layer < 2 && n.m.length ? " · " + ministriesOf(n) : "", n.tied_by_ai ? " · koblet av KI" : n.tied_by_program ? " · koblet av et program" : "", n.t === "service" && n.unreviewed ? " · skrevet av KI" : ""].join("");
   const marks = n => [n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null, waits(n) ? [" ", el("span", { class: "badge" }, waits(n))] : null];
   function item(j, from) {
     const n = nodes[j], cross = from !== undefined && !shares(n, nodes[from]);
@@ -191,6 +191,7 @@ const pyramidView = (() => {
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, n.name), el("p", { class: "kind" }, about(n), marks(n)), sourceOf(n),
       n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
       n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
+      n.tied_by_program ? el("p", { class: "xnote" }, "Et program har funnet henvisningene til lover og forskrifter i teksten. Ingen har kontrollert dem.") : null,
       n.layer > 1 ? el("p", { class: "xnote" }, "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.") : null,
       n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
       up[i].length ? [el("h2", {}, n.layer === 1 ? `Gitt med hjemmel i (${up[i].length})` : `Viser til (${up[i].length})`), list(up[i], i, 12)] : n.layer === 1 ? el("p", { class: "xnote" }, "Lovdata oppgir ingen hjemmel for forskriften som finnes i dataene.") : null,

@@ -34,12 +34,16 @@ def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     found: dict[str, dict[str, Any]] = {}
 
     def tie(key: str, document_id: str, times: int, **node: Any) -> None:
-        found.setdefault(key, {"node": node, "names": Counter()})["names"][document_id] += times
+        held = found.setdefault(key, {"node": node, "names": Counter()})
+        held["names"][document_id] += times
+        held["node"].update({mark: True for mark in ("tied_by_program", "unreviewed") if node.get(mark)})  # one unread tie marks the document
 
     if _has(db, "rundskriv_comment"):
-        for r in db.execute('SELECT issuer, rundskriv, document_id, COUNT(*) AS times, MIN(rundskriv_title) AS title, MIN(document_url) AS front, MIN(page_url) AS page, MIN(document_kind) AS kind '
+        for r in db.execute('SELECT issuer, rundskriv, document_id, COUNT(*) AS times, MIN(rundskriv_title) AS title, MIN(document_url) AS front, MIN(page_url) AS page, MIN(document_kind) AS kind, '
+                            'MAX(link_basis = \'cited_in_text\') AS by_program, MAX(review_status = \'unreviewed\') AS unreviewed '
                             'FROM "rundskriv_comment" GROUP BY issuer, rundskriv, document_id ORDER BY issuer, rundskriv, document_id'):
-            tie(f"guidance:{r['issuer']}:{r['rundskriv']}", r["document_id"], r["times"], t="guidance", name=r["title"] or r["rundskriv"], url=r["front"] or r["page"], kind=r["kind"], issuer=r["issuer"])
+            tie(f"guidance:{r['issuer']}:{r['rundskriv']}", r["document_id"], r["times"], t="guidance", name=r["title"] or r["rundskriv"], url=r["front"] or r["page"], kind=r["kind"], issuer=r["issuer"],
+                tied_by_program=bool(r["by_program"]) or None, unreviewed=bool(r["unreviewed"]) or None)
     if _has(db, "circular_requirement"):
         for r in db.execute('SELECT issuer, circular_id, circular_title, circular_kind, publisher_url, section_document_id, COUNT(*) AS times, MIN(generated_by) AS generated_by, MIN(checked_by) AS checked_by, '
                             'MAX(read_on) AS read_on, MAX(review_status = \'unreviewed\') AS unreviewed FROM "circular_requirement" '
