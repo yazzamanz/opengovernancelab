@@ -376,7 +376,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     assert '"aria-pressed"' in page and 'role: "status"' in page
     assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
     assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
-    assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
+    assert "part: true" not in page and '"Delvis lagt ut"' in page   # read from the issues now (issue #645)
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
