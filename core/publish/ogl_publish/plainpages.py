@@ -34,6 +34,7 @@ from typing import Any, Iterable
 from urllib.parse import quote, urldefrag
 
 from .api import section_head, section_own_title
+from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, licence_stated
 
 FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
@@ -55,6 +56,14 @@ OUTDATED_NOT_FOUND = {
 OUTDATED_ANSWER = {"outdated": "utdatert", "right": "riktig som den står", "unsure": "usikker"}  # outdated.js CHECKED
 MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
 LEVEL = {"kommune": "kommunen", "fylkeskommune": "fylkeskommunen"}
+# Why the content may be used where the publisher states no licence: the same words as REUSE_GROUNDS and OUR_READING in the
+# portal's core.js, and a test holds them together.
+REUSE_GROUNDS = {
+    PUBLIC_STATEMENTS: "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+    OPEN_DOCUMENTS: "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
+    NOT_PROTECTED: "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
+}
+OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering."
 # Where a reader opens each source, as core.js SOURCE_PAGES has it (issue #435); a test holds the two lists alike.
 SOURCE_PAGES = [
     ("lovdata", "Lovdata", "https://api.lovdata.no/"),
@@ -172,13 +181,15 @@ def table(caption: str, heads: list[str], rows: Iterable[list[str]]) -> str:
 
 
 def source_line(pages: _Pages, source: dict[str, Any]) -> str:
-    """One source: its own attribution with each SSB table opened by its number, the licence as the publisher states it, and the way to it."""
-    said = escape(source.get("attribution") or source["source"])
+    """One source: its own attribution with each SSB table opened by its number, the licence where the publisher states one
+    and else the ground for using it (AGENTS.md rule 6), and the way to it."""
+    said = escape(re.sub(r"\.?$", ".", source.get("attribution") or source["source"], count=1))   # what follows is a sentence of its own
     if said.startswith("Kilde: Statistisk sentralbyrå"):
         said = re.sub(r"\b(\d{5})\b", lambda m: pages.web(f"https://www.ssb.no/statbank/table/{m[1]}", m[1]), said)
-    licence = re.sub(r"\s*\([^)]*\)\s*$", "", source.get("licence") or "")
+    licence = re.sub(r"\s*\([^)]*\)\s*$", "", source["licence"]) if licence_stated(source.get("licence")) else ""
+    ground = REUSE_GROUNDS.get(source.get("reuse_basis") or "")
     place = next(((name, href) for key, name, href in SOURCE_PAGES if key in str(source["source"])), None)
-    return said + (f" Lisens: {escape(licence)}." if licence else "") + (" " + pages.web(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
+    return said + (f" Lisens: {escape(licence)}." if licence else "") + (f" Vi kan bruke innholdet fordi {ground}. {OUR_READING}" if ground else "") + (" " + pages.web(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
 
 
 class _Pages:
@@ -805,7 +816,7 @@ WAYS_IN = [
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
-    ("om-dataene.html", "Om dataene", "kilder, lisenser og forbehold"),
+    ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
 ]
 
 
@@ -823,7 +834,7 @@ def _index(pages: _Pages) -> None:
         "<h2>Ikke med på disse sidene</h2>",
         p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
-    pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen for hver, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
+    pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 
 
 def front(page: str) -> str:

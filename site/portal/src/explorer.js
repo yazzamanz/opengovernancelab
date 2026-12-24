@@ -392,7 +392,7 @@ function formsOnDocument(d, forms) {
   if (n === null || n === undefined) return null;
   const name = docName(d.title, d.short_title);
   return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
-    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ");
 }
 // Text that stands outside the sections of a document (issue #515): an annex, an EU act, remarks. It is listed among the sections where it
 // stands in the source, and has a page of its own.

@@ -158,6 +158,8 @@ def _lacks_a_point(s):
     ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
     ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen mangler 40 prosent.")),
     ("figure_typed_in", lambda s: s.update(question="Skal vi kutte 5 prosent?")),
+    ("moves_money", lambda s: s["options"][0]["what"].update(text="Flytt pengene fra skolen til omsorgen.")),
+    ("moves_money", lambda s: s["options"][0].update(title="Flytt penger til eldreomsorgen")),
     ("marking", lambda s: s.pop("generated_by")),
     ("marking", lambda s: s.update(review_status="reviewed")),
 ])

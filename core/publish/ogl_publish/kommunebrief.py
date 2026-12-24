@@ -18,6 +18,8 @@ bodies have published, so what is checked is another thing.
 4. The figures of the build are the ones the model read: the brief carries a fingerprint of them. When SSB's figures change,
    an analysis may no longer follow, so the brief goes out until it is read and written again.
 5. A pattern rests on at least two sources, and a decision has at least two alternatives, from different fields.
+6. No pattern, decision or alternative is about taking money from one group and giving it to another (``MOVES_MONEY``). That is a
+   political question (the owner, 24 December 2026). The brief says what will happen, and proposes how the work can be done in another way.
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
 facts, whether a word ("dobles") fits the figures, and whether a proposal is wise. Text that passes is still unreviewed,
@@ -54,6 +56,13 @@ _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ans
 # The only digits a text may hold: a date, the number of an NOU, an age and a year.
 _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
+
+_GROUP = r"(?:eldre\w*|omsorg\w*|sykehjem\w*|skole\w*|elev\w*|barn\w*|ungdom\w*)"
+# Taking from one group for another, in the words such a proposal is written with. It finds the plain cases and not every one.
+MOVES_MONEY = re.compile(rf"\b(?:flytt\w*|omfordel\w*|overfør\w*|ta|tar|hent\w*)\b[^.?!]{{0,40}}\b(?:peng\w*|midl\w*|ressurs\w*|budsjett\w*|kroner)\b[^.?!]{{0,60}}\b{_GROUP}\b"
+                         rf"|\b(?:peng\w*|midl\w*|ressurs\w*)\b[^.?!]{{0,40}}\bfra\b[^.?!]{{0,30}}\b{_GROUP}\b[^.?!]{{0,30}}\btil\b"
+                         rf"|\bpeng\w*\s+til\s+{_GROUP}\b[^.?!]{{0,40}}\bfra\b"
+                         rf"|\b(?:færre|mindre)\s+(?:elev\w*|barn|skole\w*)\b[^.?!]{{0,40}}\bbetal\w*\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -282,6 +291,9 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
+    said = [brief["headline"]["text"], *(t for p in brief["patterns"] for t in (p["title"], p["text"])),
+            *(t for d in brief["decisions"] for t in (d["title"], d["why"]["text"], *(o[k] for o in d["options"] for k in ("title", "gives", "costs"))))]
+    reasons += [f"moves_money_between_groups: {t[:60]}" for t in said if MOVES_MONEY.search(t)]
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
