@@ -31,7 +31,7 @@ const brief = (() => {
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
         part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
           fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", outside(f.url, f.publisher + ": " + f.title),
-            f.from === "build" ? " (tall siden henter fra SSB)." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
+            (f.sections || []).length ? [" · ", link("section/" + enc(f.sections[0].section_id), "se paragrafen her")] : null, f.from === "build" ? " (tall siden henter fra SSB)." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
   }
   return { draw };
 })();

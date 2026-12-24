@@ -777,6 +777,108 @@
      "issue": null
     }
    ]
+  },
+  {
+   "id": "departementsleder",
+   "name": "Departementsleder",
+   "issue_number": 647,
+   "state": "not built",
+   "key_issue": "Answers for agencies, for the laws the ministry owns and for what it asks of kommuner, without systematic information on what the money gives.",
+   "evidence": [
+    {
+     "says": "The ministries lack systematic information on whether the resources in their areas are used well",
+     "source": "Innst. 53 S (2026-2027) on Riksrevisjonen's Dokument 3:15 (2025-2026)",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "Agencies leave out measures that make the work more efficient, because they see no room for the cost in the short run",
+     "source": "Innst. 53 S (2026-2027) on Riksrevisjonen's Dokument 3:15 (2025-2026)",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The ministry sets the aims in the yearly letter to each agency, with measures that are to be stable over time",
+     "source": "Bestemmelser om økonomistyring i staten, 1.5",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What the agencies are to give priority to and show, which rules can be made simpler, and which demands on kommuner can be fewer.",
+   "outcome": "A letter to the agency, or a task to those who write rules, that rests on what Riksrevisjonen and the figures show, with alternatives weighed.",
+   "paste_into": "The ministry's case and archive system, as a draft of the letter to the agency (tildelingsbrev) or a note to the political leadership",
+   "text_kind": "Utkast til tildelingsbrev eller notat",
+   "steps": {
+    "issue": "One finding from Riksrevisjonen, one figure that will grow, or one law the ministry owns, as something to decide before the letter is sent.",
+    "analysis": "What was found, in Riksrevisjonen's words; whom the service is for and what the ages alone will bring; the budget; the laws and what they ask of kommuner.",
+    "alternatives": "Going on as today, steering, simpler rules, digital help or AI, and shared solutions between agencies, each with for and against, and the reader's own.",
+    "text": "Bakgrunn, funn, mål, styringsparametere, oppdrag, rapportering, usikkerhet and kilder."
+   },
+   "cases": [
+    {
+     "id": "WB-D1",
+     "task": "Skriv et oppdrag til en etat om et funn fra Riksrevisjonen.",
+     "given": "One ministry and one audit with findings",
+     "proves": [
+      "W-01",
+      "W-03",
+      "W-05",
+      "W-06"
+     ],
+     "passes": "The finding stands in Riksrevisjonen's own words with its source, at least two ways to follow it up stand beside going on as today, and nothing says what the ministry has done unless a source says it."
+    },
+    {
+     "id": "WB-D2",
+     "task": "Hvilke av lovene våre stiller krav til kommunene, og hva kan bli enklere?",
+     "given": "One ministry",
+     "proves": [
+      "W-02",
+      "W-09",
+      "W-12"
+     ],
+     "passes": "Possible duties are called possible and not validated, the text says that the list is not complete, and no law is called unnecessary by the page."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "for/departement",
+     "needs": "Hva skal dere be etatene vise",
+     "says": "the decisions stand on the role's page",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "departementer/Helse- og omsorgsdepartementet",
+     "needs": "[Ll]over",
+     "says": "the ministry's laws and what they may ask of kommuner",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": null,
+     "needs": null,
+     "says": "the reader cannot weigh alternatives for a finding yet",
+     "state": "missing",
+     "issue": 647
+    }
+   ],
+   "missing": [
+    {
+     "what": "Riksrevisjonen's findings, the budget and the users per ministry",
+     "today": "in pull request 646",
+     "issue": 634
+    },
+    {
+     "what": "The workbench itself",
+     "today": "not built",
+     "issue": 647
+    },
+    {
+     "what": "What the ministry has done after a finding",
+     "today": "not in the data",
+     "issue": null
+    }
+   ]
   }
  ]
 }

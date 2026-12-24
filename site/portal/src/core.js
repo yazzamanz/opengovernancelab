@@ -32,6 +32,8 @@ const KIND = { law: "Lov", forskrift: "Forskrift" };
     const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
     button.addEventListener("click", () => set(!top.classList.contains("open")));
     window.addEventListener("hashchange", () => set(false));
+    // A role chosen in "Vis som" on the start page changes the page and not the address, and the page would lie under the open menu.
+    document.getElementById("vis-som").addEventListener("change", () => { if (top.classList.contains("open")) { set(false); button.focus(); } });
     // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
     document.addEventListener("keydown", event => { const at = document.activeElement;
       if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
@@ -252,7 +254,8 @@ function foot(body, ...others) {
   if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
   const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
-  if (heading && sources && !view.querySelector(".sources")) heading.after(sources);
+  const place = view.querySelector("[data-sources-here]");   // where the text under the heading is this project's own, the line stands at what does come from there
+  if (heading && sources && !view.querySelector(".sources, [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
