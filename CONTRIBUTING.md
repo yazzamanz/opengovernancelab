@@ -38,4 +38,4 @@ Reports, suggestions and expert views of the drafts need no account: use the for
 
 ## Licence
 
-The code is Apache-2.0. By opening a pull request you offer your contribution under that licence. The data keeps the licence of each source; `data/build.json` on the portal names them.
+The code is Apache-2.0. By opening a pull request you offer your contribution under that licence. The data keeps the licence of each source; `data/build.json` on the portal names them. What a Norwegian public body has written and published itself is open content and needs no licence (AGENTS.md, rule 6).

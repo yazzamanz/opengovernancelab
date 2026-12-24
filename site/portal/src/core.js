@@ -175,14 +175,11 @@ function caveats(body) {
 }
 // The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
 // What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
-// one publisher has confirmed nothing, another names no licence for the files, a third states the licence itself and
-// only this project's own check is missing.
+// the publisher states the licence itself, and only this project's own check is missing. Where the publisher states none for what
+// is shown, no licence is named at all (statesNone).
 const LICENCE_NOTES = {
-  "not confirmed by the publisher": "ikke bekreftet av utgiveren",
-  "not stated for these files by the publisher": "utgiveren oppgir ingen lisens for akkurat disse filene",
   "as SSB states it; not marked verified in the contract": "slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
-  "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data; ikke bekreftet for akkurat disse sidene",
 };
 // Where a reader can open each source (the owner's order, 22 Dec 2026: every source is in the view and can be opened). The key
 // is what the build names the input's source by; the most telling part comes first. An address here is a page for readers, and was
@@ -234,6 +231,17 @@ const REUSE_GROUNDS = {
   "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
+// The terms of one source. A licence is named only where the publisher states one; without it the line gives the ground for
+// reuse and no warning, since what a public body has published itself needs no licence (the owner's rule, AGENTS.md rule 6).
+// NOT_FOR_THESE is the build's own test (licence_stated in ogl_publish/build.py): a licence the publisher states for something
+// else than what is shown here is none. tests/test_plain_pages.py holds the two together.
+const NOT_FOR_THESE = /\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)/;
+const statesNone = p => !!REUSE_GROUNDS[p.reuse_basis] && (!p.licence || NOT_FOR_THESE.test(p.licence));
+function termsOf(p) {
+  const ground = REUSE_GROUNDS[p.reuse_basis], bare = (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "");
+  return [statesNone(p) ? null : "Lisens: " + (p.licence_verified ? bare + " (bekreftet)." : bare + " (" + licenceNote(p.licence) + ")."),
+    ground ? "Vi kan bruke innholdet fordi " + ground + ". " + OUR_READING : null].filter(Boolean).join(" ");
+}
 function foot(body, ...others) {
   const footer = document.getElementById("foot");
   footer.replaceChildren();
@@ -249,8 +257,8 @@ function foot(body, ...others) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, pageOf(p), p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)." : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ")." + (REUSE_GROUNDS[p.reuse_basis] ? " Vi kan bruke innholdet fordi " + REUSE_GROUNDS[p.reuse_basis] + ". " + OUR_READING : "")])))]
-      .map(line => JSON.parse(line)).map(([attribution, page, licence]) => el("p", {}, withTables(attribution), " Lisens: ", licence, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, pageOf(p), termsOf(p)])))]
+      .map(line => JSON.parse(line)).map(([attribution, page, terms]) => el("p", {}, withTables(attribution.replace(/\.?$/, ".")), " ", terms, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {
   if (!body.page || !body.page.next_after) return null;
