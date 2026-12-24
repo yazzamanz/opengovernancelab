@@ -56,7 +56,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "horingsinstans", "skjemaeier"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "skjemaeier"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -120,16 +120,27 @@ FAULTS = {
     "a basis not in the data called repealed": ('". Den finnes ikke i dataene, som har', '". Hjemmelen er opphevet. Den finnes ikke i dataene, som har', "WB-F2", "W-12 no basis is called repealed"),
     "a basis told by its name and not by the act the register leads to": ('"Registeret viser til " + actOf(l) + " for " + titled(l)', '"Vi fant ikke " + titled(l)', "WB-F2", "the message has the basis as stated"),
     "a way to solve it chosen beforehand": ('r.checked = a.id === ui.s.choice', 'r.checked = true', "WB-F2", "W-04"),
+    "an alternative chosen beforehand": ('r.checked = a.id === picked', 'r.checked = true', "WB-U2", "W-04"),
+    "what AI has read out of the section outside AI's frame": ('kiBlock("summary", x.by, { about: lowerFirst(l.title) },', 'el("section", {},', "WB-U1", "W-02 everything AI has read out"),
+    "a cost told as the section's own": ('if (l.note) p(l.note, at);', '', "WB-U1", "the text has what the kommuner spent"),
+    "a list that is cut without a word": ('const rows = documents(all.filter(issuedUnder)), words', 'const rows = documents(all.filter(issuedUnder)).slice(1), words', "WB-U1", "the "),
+    "a missing AI text that is not told of": ('"KI har ikke skrevet hva som taler for og mot. Det må dere skrive."', '"Skriv for og mot."', "WB-U2", "W-13"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
     "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
 }
 
 
+def alternatives() -> list[dict]:
+    """The repository's own drafts on the alternatives, resting on a section of the small build."""
+    rows = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines() if '"change-alternative-' in line]
+    return [{**r, "claims": [{**c, "citations": [{"citation": "Prøveloven § 1"}]} for c in r["claims"]]} for r in rows]
+
+
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory) -> dict:
     tmp = tmp_path_factory.mktemp("workbench")
-    export(load(with_briefs(tmp, held()).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    export(load(with_briefs(tmp, held(), *alternatives()).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
     page = (tmp / "dist" / "index.html").read_text("utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -141,7 +152,7 @@ def runs(tmp_path_factory) -> dict:
         old, new, only, _ = FAULTS.get(name, ("", "", None, None))
         assert not old or page.count(old) == 1, name
         (folder / "index.html").write_text(page.replace(old, new) if old else page, "utf-8")
-        done = subprocess.run([NODE, str(SCRIPT), f"http://127.0.0.1:{server.server_port}", "--page", str(folder), "--kommune", "0301", "--without", "1820", "--json", str(folder / "out.json"),
+        done = subprocess.run([NODE, str(SCRIPT), f"http://127.0.0.1:{server.server_port}", "--page", str(folder), "--kommune", "0301", "--without", "1820", "--section", "Prøveloven § 2", "--json", str(folder / "out.json"),
                                *(["--only", only] if only else [])], capture_output=True, text=True, timeout=240, env=os.environ)
         assert (folder / "out.json").exists(), done.stdout[-1500:] + done.stderr[-1500:]
         return done.returncode, done.stdout, json.loads((folder / "out.json").read_text("utf-8"))
@@ -158,14 +169,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KHF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-H1", "WB-H2", "WB-F1", "WB-F2")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-F1", "WB-F2")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
-    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KHF"} == {"not built"}
-    assert "9 of 17 cases pass, 0 fail, 0 not judged, 8 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHF"} == {"not built"}
+    assert "11 of 17 cases pass, 0 fail, 0 not judged, 6 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
@@ -327,3 +338,57 @@ def test_a_dead_source_is_no_link_in_the_copied_text_and_the_text_says_what_it_a
     plain = "[1] Prøve: Plan. https://example.no/plan . Lest 22.12.2026." + says
     assert node["attrs"]["plain"] == plain and text(node) == plain
     assert len(find(node, "a")) == links
+
+
+# --- the utreder's workbench, on the plain functions ---------------------------------------------------------------------
+
+def section_report(then: str, **more):
+    """What the utreder's workbench makes of one section, from rows made here. A layer that is not given is one the build does not have."""
+    helpers = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; }, number = String, enc = encodeURIComponent, sectionHead = n => "§ " + n, sectionLabel = (n, t) => "§ " + n + " " + t, docName = (t, s) => s || t,
+      lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1), issuedUnder = r => r.type === "HJEMLER", basisInText = r => r.type === "HJEMMEL_IN_TEXT", lineName = l => l.label, kroner = n => n + " tusen kr", groupWords = g => g;"""
+    source = "".join(re.search(rf"const {name} = .+?\n}}\)\(\);\n", (ROOT / "site/portal/src" / file).read_text("utf-8"), re.S).group(0) for name, file in (("workbench", "workbench.js"), ("sectionReport", "workbench_section.js")))
+    d = {"section": {"id": "s1", "number": "2", "title": "Prøving", "text": "Kommunen skal prøve.", "lovdata_url": "https://lovdata.no/lov/x/§2", "document": {"id": "law:x", "title": "Prøveloven", "short_title": None}}, "asOf": {"laws": "2026-12-22T00:00:00Z", "regulations": "2026-12-21T00:00:00Z"}, "incoming": [], **more}
+    done = subprocess.run([NODE, "-e", f"{helpers}\n{source}\nconst m = sectionReport.matterOf({json.dumps(d)}), s = sectionReport.empty(), said = () => sectionReport.textOf(m, s, '2026-12-24').map(b => (b.label ? b.label + ': ' : '') + b.text), layer = id => m.layers.find(l => l.id === id);\nconsole.log(JSON.stringify({then}))"], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+def under(n: int) -> dict:
+    return {"type": "HJEMLER", "from_document_id": f"forskrift:{n}", "from_document_title": f"Forskrift {n}", "from_document_short_title": None, "from_section_id": None, "from_section_number": None}
+
+
+@needs_node
+def test_a_layer_the_build_lacks_is_not_told_as_nothing_found():
+    lacking, empty = section_report("[layer('dommer').n, layer('dommer').none]"), section_report("[layer('dommer').n, layer('dommer').none]", rulings=[])
+    assert lacking == [None, "Vi har ikke data om dette nå: dommer som omtaler paragrafen."] and empty == [0, "Vi fant ingen dommer som omtaler paragrafen. Bare noen dommer fra Høyesterett er med."]
+
+
+@needs_node
+def test_a_long_list_of_regulations_says_how_many_are_not_named():
+    said = section_report("layer('forskrifter').says.map(x => x.text)", incoming=[under(n) for n in range(33)] + [under(1)])
+    assert said[0].startswith("33 forskrifter oppgir paragrafen som hjemmel: Forskrift 0; Forskrift 1;") and said[0].endswith("Forskrift 29; 3 til.")
+    assert section_report("m.ground.change.map(x => x.text)", incoming=[under(1)]) == ["1 forskrift oppgir paragrafen som hjemmel."]
+
+
+@needs_node
+def test_the_spread_between_kommuner_is_half_of_them_and_is_not_worked_out_from_a_few():
+    rows = [{"net_kroner_per_resident": 1000 * n} for n in range(1, 42)] + [{"net_kroner_per_resident": None}]
+    assert section_report(f"sectionReport.middleHalf({json.dumps(rows)})") == {"of": 41, "low": 11000, "high": 31000}
+    assert section_report(f"sectionReport.middleHalf({json.dumps(rows[:19])})") is None
+
+
+@needs_node
+def test_every_model_and_day_behind_the_text_is_named_once_and_only_when_its_words_are_in_the_text():
+    service = lambda n, model: {"id": f"t{n}", "label": f"Tjeneste {n}", "recipients": None, "generated_by": {"model": model, "version": "1"}, "drafted": "2026-12-19"}  # noqa: E731
+    services = [service(1, "A"), service(2, "A"), service(3, "B")]
+    told = section_report("said()", services=services)
+    assert "Tekst merket «fra KI» er skrevet av A 1, 19.12.2026; B 1, 19.12.2026. Ingen fagperson har validert den." in told
+    assert "Analyse fra KI: KI har koblet 2 tjenester til paragrafen ut fra teksten i den: Tjeneste 1; Tjeneste 2." in told and "Analyse fra KI: KI har også koblet 1 tjeneste til paragrafen ut fra teksten i den: Tjeneste 3." in told
+    assert not any("fra KI" in line for line in section_report("(s.skip = ['tjenester'], said())", services=services))
+
+
+@needs_node
+def test_without_ais_text_each_alternative_asks_the_reader_for_the_reasons_until_they_are_written():
+    told = section_report("said()")
+    assert told.count("Må fylles ut av dere: hva som taler for og mot.") == 6 and not any("det samme for alle paragrafer" in line for line in told)
+    assert section_report("(s.ways.money.gives = 'Prøve', said())").count("Må fylles ut av dere: hva som taler for og mot.") == 5

@@ -298,7 +298,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 | Persona | Opens with | Analysis | Alternatives control | The text | Where the pattern bends |
 |---|---|---|---|---|---|
-| **Utreder** (#161) | The section to change, and `Hva skal endringen føre til?` in the reader's words | Counts first: regulations under it, references, services, cost with spread, forms, EEA law. Each count opens its list; `Ta med` per list | Cards by type: ingen endring, veiledning, penger, avtale, smalere regel | `Konsekvenskapittel` with the six questions of utredningsinstruksen as headings {S12} | Many parts are open on purpose: `Må fylles ut av dere: {hva}`. The no-change card is the baseline the rest is measured against |
+| **Utreder** (#161) | The section to change, and `Hva skal endringen føre til?` in the reader's words | Counts first: regulations under it, references, services, cost with spread, forms, EEA law. Each count opens its list; `Ta med` per list | Cards by type: ingen endring, veiledning, penger, avtale, smalere regel | `Konsekvenskapittel` with the six questions of utredningsinstruksen as headings {S12} | Many parts are open on purpose: `Må fylles ut av dere: {hva}`. The no-change card is the baseline the rest is measured against. Built, see 5.2 |
 | **Høringsinstans** (#162) | One consultation: who asks, and the deadline or `Kilden oppgir ikke fristen` | The sections the reader says it concerns, picked with the duty search, and their own kommune's figures | Two questions, not one: `Vil dere svare?` (alone, with others, no) and `Hva mener dere?` (support, support with changes, oppose) | `Høringssvar (utkast)`: own view first, then facts, then changes asked for | Choosing not to answer ends in a short note for the file, not an answer. AI never writes the view |
 | **Stortingsrådgiver** (#163) | One section or law decision and where in Stortinget it stands | A dated timeline, newest first, with the decision behind each change; votes as Stortinget gives them | Ask, ask for an assessment, propose a change, support | `Bakgrunnsnotat` on about one page, with questions | Length is the main limit, so facts are ticked in, not out. No party is named as the one who should act |
 | **Næringsrådgiver** (#163) | One changed section that a form rests on, with the date | Forms, who must report as the register says, how often, what changed | Warn now, wait for the date, ask the agency | `Kundevarsel (utkast)`: hva er endret, hvem gjelder det, hva bør du gjøre, kilder | The reader at the other end is a client: short sentences, AI label written out in full. No client list is asked for |
@@ -309,7 +309,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 **The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
 
-Build order: høringsinstans second and skjemaeier third (both built), then utreder, stortingsrådgiver and næringsrådgiver, and the kommunejurist as a build of its own.
+Build order: høringsinstans second, skjemaeier third and utreder fourth (all built), then stortingsrådgiver and næringsrådgiver, and the kommunejurist as a build of its own.
 
 ### 5.1 The skjemaeier's workbench, as built (23 Dec 2026)
 
@@ -322,6 +322,19 @@ Build order: høringsinstans second and skjemaeier third (both built), then utre
 - **An eighth label, `Funnet av et program`,** is for what the program found when it held the register against the law data. It is neither the source's word nor AI's. It has the look of `Regnestykke fra Lovgraf Norge`, the project's other label. It was first called `Kontroll fra Lovgraf Norge`, which could be read as "verified" (QA on PR #555).
 - **A basis is looked up by the act the register leads to, never by its name.** The text cites that act ("Registeret viser til lov 3.6.1994 nr. 15"), since an act of today often has the same name as the one it took the place of. Where the register's link has a date and no number, or could not be read, the page says that we do not know whether the basis is in the data.
 - **4. Teksten** is an `ENDRINGSMELDING FOR ET SKJEMA (UTKAST)`. It ends with what only the form's owner can confirm.
+
+### 5.2 The utreder's workbench, as built (24 Dec 2026)
+
+- **Addresses.** `#arbeidsbenk/paragraf` finds a section by its citation, lists the drafts in the browser, and offers the sections that also have the kommuner's accounts. `#arbeidsbenk/paragraf/<section>` is one section. The role's start on the front page, the section's own page and the lab lead here. The code is `site/portal/src/workbench_section.js`.
+- **1. Saken** opens with the section, how many regulations and places rest on it, and what the kommuner spend. The reader writes the problem and the goal. The text of a new rule is never asked for.
+- **2. Analysen** is eleven lists, each folded behind its count: regulations, references, forms, services, cost, requirements in circulars, guidance, possible duties, EU acts, recommendations from Stortinget, and court decisions. `Ta med` takes a list out of the text, and the text then says which ones are out. A list the build lacks says "Ukjent", never 0.
+- **What AI has read** (services tied to the section, requirements in circulars) stands in AI's frame, one frame for each model and day.
+- **Cost** is the sum for the kommuner with accounts, and the span that half of them lie in, per resident of the age group. The page and the text say that the figure is for the service area and not for the section, and that nobody has validated the tie.
+- **3. Alternativene** are no change, changing the rule, guidance, money, an agreement, a narrower rule, and the reader's own. What speaks for and against is written by AI (`/v1/change-alternatives`), with its sources, model and day. It is the same for every section and written for rules that bind kommuner; the page and the text say so. Beside it, under `Om denne paragrafen`, stands what the data holds of this one.
+- **4. Teksten** is a `KONSEKVENSKAPITTEL (UTKAST)` with the six questions of utredningsinstruksen punkt 2-1 as headings. What only the reader knows says `Må fylles ut av dere: …`. It ends with what is not in the data.
+- **Without AI's text** the workbench works, and asks the reader for the reasons.
+
+**Open:** text for the alternatives that is written for the section at hand, or reviewed (#202); what a new rule adds to the sum of requirements (#216).
 
 ## 6. Testing the design
 

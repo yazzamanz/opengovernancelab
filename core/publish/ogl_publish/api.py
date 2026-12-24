@@ -1777,7 +1777,7 @@ def decision_sheets(request: Request) -> Answer:
 CHANGE_ALTERNATIVE_ID = "change-alternative-"
 CHANGE_ALTERNATIVES = ("same", "change", "guidance", "money", "agreement", "narrower")
 CHANGE_ALTERNATIVES_ARE = ("What speaks for and against each kind of alternative to a change in a law or regulation is written by a language model before the build, on the sections "
-                           "it cites, and is not reviewed by anyone. It is the same for every section of the law: it says nothing about the section that is to be changed, and no alternative is "
+                           "it cites, and is not reviewed by anyone. It is written for rules that bind kommuner and is the same for every section of the law: it says nothing about the section that is to be changed, and no alternative is "
                            "ranked or called the best. An alternative that lacks one of the two sides is left out. People decide.")
 CHANGE_ALTERNATIVES_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections it cites; a draft for people to judge"}
 CHANGE_ALTERNATIVE_TABLES = ("model_text", "section", "document")
@@ -2647,7 +2647,7 @@ NORWEGIAN: dict[str, str] = {
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
-                              "Teksten er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
+                              "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "

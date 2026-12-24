@@ -357,5 +357,5 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, drafts, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
 })();

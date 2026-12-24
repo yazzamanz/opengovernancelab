@@ -7,12 +7,15 @@ const sectionReport = (() => {
   const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Lovgraf Norge", DUTY = "Mulig plikt, ikke validert", READ = "Analyse fra KI", PROPOSAL = "Forslag fra KI", OWN = "Vår tekst";
   const WAYS = [["same", "Ingen endring"], ["change", "Endre regelen"], ["guidance", "Veiledning"], ["money", "Penger"], ["agreement", "Avtale med kommunene"], ["narrower", "En smalere regel"]];
   const NAMED = 30, MANY = 20;   // so many names in one sentence of the text, and so many kommuner before a spread is worked out
+  const SAME_FOR_ALL = "Det KI har skrevet om for og mot, er det samme for alle paragrafer, og er skrevet for regler som gjelder kommuner.";
+  const ONE = { forskrifter: "forskrift med hjemmel i paragrafen", henvisninger: "sted i regelverket som viser til paragrafen", skjemaer: "skjema med paragrafen som hjemmel", eos: "EU-rettsakt paragrafen lenker til", tjenester: "tjeneste KI har koblet til paragrafen", plikter: "mulig plikt for kommunen i paragrafen",
+    forarbeider: "innstilling fra Stortinget som omtaler paragrafen", veiledning: "side med rundskriv og veiledning om paragrafen", dommer: "dom som omtaler paragrafen" };
   const LAW_DATA = "Gjeldende lover og sentrale forskrifter, åpne data";
   const filled = text => text.trim() !== "";
   const once = (rows, key) => rows.filter((r, i) => rows.findIndex(x => key(x) === key(r)) === i);
   const count = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
+  const listed = words => (words.length > NAMED ? [...words.slice(0, NAMED), number(words.length - NAMED) + " til"] : words).join("; ");   // a name often has a comma in it
   const joined = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " og " + words[words.length - 1];
-  const names = words => words.length > NAMED ? words.slice(0, NAMED).join(", ") + " og " + number(words.length - NAMED) + " til" : joined(words);
   const table = (id, title, year) => ({ publisher: "SSB", title: "Tabell " + id + ": " + title, url: "https://www.ssb.no/statbank/table/" + id, date: "Tall for " + year + ". Vi vet ikke hvilken dag tallet ble hentet" });
   const makerOf = r => ({ generated_by: r.generated_by, written_on: r.written_on || r.read_on || r.drafted, review_status: r.review_status || "unreviewed" });
   const madeBy = by => by.generated_by.model + " " + by.generated_by.version + ", " + day(by.written_on);
@@ -31,51 +34,54 @@ const sectionReport = (() => {
     const here = { publisher: "Lovdata", title: name, url: s.lovdata_url || doc.eli || "https://api.lovdata.no/", date: dated(doc.id) };
     const data = { publisher: "Lovdata", title: LAW_DATA, url: "https://api.lovdata.no/", date: laws ? "Lovene slik de sto " + day(laws) + (regulations ? ", forskriftene slik de sto " + day(regulations) : "") : "Vi vet ikke hvilken dag filene ble hentet" };
     const register = { publisher: "Brønnøysundregistrene", title: "Oppgaveregisteret, alle skjemaene", url: "https://data.brreg.no/oppgaveregisteret/oppslag/", date: d.registerAsOf ? "Slik registeret sto " + day(cut(d.registerAsOf)) : "Vi vet ikke hvilken dag registeret ble lest" };
-    const layers = [], add = (id, title, held, build) => layers.push({ id, title, n: null, rows: [], says: [], short: [], none: "Vi har ikke data om dette nå.", ...(held === null || held === undefined ? {} : build(held)) });
+    const layers = [], add = (id, title, held, build) => layers.push({ id, title, one: ONE[id] || title, n: null, rows: [], says: [], short: [], named: id === "kostnad" ? "brukere og kostnad" : "", none: "Vi har ikke data om dette nå: " + title + ".", ...(held === null || held === undefined ? {} : build(held)) });
     const st = (label, text, refs, by) => ({ label, text, refs, ...(by ? { by } : {}) });
     const from = r => docName(r.from_document_title, r.from_document_short_title) + (r.from_section_number ? " " + sectionHead(r.from_section_number) : ""), documents = rows => once(rows, r => r.from_document_id), title = r => docName(r.from_document_title, r.from_document_short_title);
-    add("forskrifter", "Forskrifter med hjemmel i paragrafen", d.incoming, all => { const rows = documents(all.filter(issuedUnder)), words = all.filter(basisInText), short = rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel.", [data])] : [];
+    add("forskrifter", "forskrifter med hjemmel i paragrafen", d.incoming, all => { const rows = documents(all.filter(issuedUnder)), words = all.filter(basisInText), short = rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel.", [data])] : [];
       return { n: rows.length, short, rows: [...rows.map(r => ({ text: title(r), hash: "document/" + enc(r.from_document_id) })), ...once(words, from).map(r => ({ text: from(r), sub: "har ordene «hjemmel i» ved paragrafen", hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id) }))],
-        says: [...(rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel: " + names(rows.map(title)) + ".", [data])] : []), ...(words.length ? [st(FOUND, "Ordene «hjemmel i» står også ved paragrafen i " + names(once(words, from).map(from)) + ". Les stedene for å se om de hviler på paragrafen.", [data])] : [])],
+        names: true, says: [...(rows.length ? [st(FACT, count(rows.length, "forskrift oppgir", "forskrifter oppgir") + " paragrafen som hjemmel: " + listed(rows.map(title)) + ".", [data])] : []), ...(words.length ? [st(FOUND, "Ordene «hjemmel i» står også ved paragrafen i " + listed(once(words, from).map(from)) + ". Les stedene for å se om de hviler på paragrafen.", [data])] : [])],
         none: "Ingen forskrift i dataene oppgir paragrafen som hjemmel. Lokale forskrifter er ikke med." }; });
-    add("henvisninger", "Steder i andre regler som viser til paragrafen", d.incoming, all => { const rows = all.filter(r => r.type === "HENVISER_TIL"), places = once(rows, r => r.from_section_id || r.from_document_id), docs = documents(rows), start = count(places.length, "sted", "steder") + " i " + count(docs.length, "lov eller forskrift", "lover og forskrifter") + " viser til paragrafen";
-      return { n: places.length, short: places.length ? [st(FACT, start + ".", [data])] : [], rows: places.map(r => ({ text: from(r), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id) })),
-        says: places.length ? [st(FACT, start + ": " + names(docs.map(title)) + ".", [data])] : [], none: "Ingen steder i dataene viser til paragrafen." }; });
-    add("skjemaer", "Skjemaer med paragrafen som hjemmel", d.forms, all => { const rows = once(all, r => r.form_id), start = count(rows.length, "skjema oppgir", "skjemaer oppgir") + " paragrafen som hjemmel";
-      return { n: rows.length, short: rows.length ? [st(FACT, start + ".", [register])] : [], rows: rows.map(r => ({ text: r.form_title, sub: r.owner_name, hash: "form/" + enc(r.form_id) })), says: rows.length ? [st(FACT, start + ": " + names(rows.map(r => "«" + r.form_title + "» (" + r.owner_name + ")")) + ".", [register])] : [],
+    add("henvisninger", "steder i regelverket som viser til paragrafen", d.incoming, all => { const rows = all.filter(r => r.type === "HENVISER_TIL"), places = once(rows, r => r.from_section_id || r.from_document_id), docs = documents(rows), start = count(places.length, "sted", "steder") + " i " + count(docs.length, "lov eller forskrift", "lover og forskrifter") + " viser til paragrafen";
+      return { n: places.length, names: true, short: places.length ? [st(FACT, start + ".", [data])] : [], rows: places.map(r => ({ text: from(r), hash: r.from_section_id ? "section/" + enc(r.from_section_id) : "document/" + enc(r.from_document_id) })),
+        says: places.length ? [st(FACT, start + ": " + listed(docs.map(title)) + ".", [data])] : [], none: "Ingen steder i dataene viser til paragrafen." }; });
+    add("skjemaer", "skjemaer med paragrafen som hjemmel", d.forms, all => { const rows = once(all, r => r.form_id), start = count(rows.length, "skjema oppgir", "skjemaer oppgir") + " paragrafen som hjemmel";
+      return { n: rows.length, names: true, short: rows.length ? [st(FACT, start + ".", [register])] : [], rows: rows.map(r => ({ text: r.form_title, sub: r.owner_name, hash: "form/" + enc(r.form_id) })), says: rows.length ? [st(FACT, start + ": " + listed(rows.map(r => "«" + r.form_title + "» (" + r.owner_name + ")")) + ".", [register])] : [],
         none: "Ingen skjemaer i Oppgaveregisteret oppgir paragrafen som hjemmel." }; });
-    add("eos", "EU-rettsakter paragrafen lenker til", d.acts, rows => { const act = a => a.act.toUpperCase(), carried = rows.filter(a => a.carries_out);
-      return { n: rows.length, rows: rows.map(a => ({ text: act(a), sub: a.carries_out ? "paragrafen sier selv at den gjennomfører den" : "", hash: "eu-act/" + enc(a.act) })), short: [], says: rows.length ? [st(FACT, "Paragrafen lenker til " + names(rows.map(act)) + "." + (carried.length ? " Den sier selv at den gjennomfører " + names(carried.map(act)) + "." : ""), [here])] : [],
+    add("eos", "EU-rettsakter paragrafen lenker til", d.acts, rows => { const act = a => a.act.toUpperCase().replace(/\*$/, ""), carried = rows.filter(a => a.carries_out);
+      return { n: rows.length, rows: rows.map(a => ({ text: act(a), sub: a.carries_out ? "paragrafen sier selv at den gjennomfører den" : "", hash: "eu-act/" + enc(a.act) })), short: [], says: rows.length ? [st(FACT, "Paragrafen lenker til " + listed(rows.map(act)) + "." + (carried.length ? " Den sier selv at den gjennomfører " + listed(carried.map(act)) + "." : ""), [here])] : [],
         none: "Paragrafen lenker ikke til noen EU-rettsakt. Det betyr ikke at endringen er uten betydning for EØS-reglene." }; });
-    add("tjenester", "Tjenester KI har koblet til paragrafen", d.services, rows => ({ n: rows.length, short: [], rows: rows.map(t => ({ text: t.label, sub: t.recipients || "", hash: "service-type/" + enc(t.id) })),
-      says: byMaker(rows).map(g => st(READ, "KI har koblet " + count(g.rows.length, "tjeneste", "tjenester") + " til paragrafen ut fra teksten i den: " + names(g.rows.map(t => lowerFirst(t.label))) + ".", [here], g.by)), none: "KI har ikke koblet noen tjeneste til paragrafen. Listen over tjenester er ikke komplett." }));
-    add("kostnad", "Brukere og kostnad i kommunene", d.areas, areas => { const lines = areas.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))), kostra = l => table("12367", "KOSTRA-regnskapet", l.year), says = [], short = [];
+    add("tjenester", "tjenester KI har koblet til paragrafen", d.services, rows => ({ n: rows.length, short: [], rows: rows.map(t => ({ text: t.label, sub: t.recipients || "", hash: "service-type/" + enc(t.id) })),
+      says: byMaker(rows).map((g, i) => st(READ, (i ? "KI har også koblet " : "KI har koblet ") + count(g.rows.length, "tjeneste", "tjenester") + " til paragrafen ut fra teksten i den: " + listed(g.rows.map(t => t.label)) + ".", [here], g.by)), none: "KI har ikke koblet noen tjeneste til paragrafen. Listen over tjenester er ikke komplett." }));
+    add("kostnad", "brukte kommunene netto på tjenestene", d.areas, areas => { const lines = areas.flatMap(a => a.cost_lines.map(l => ({ ...l, area: a }))), kostra = l => table("12367", "KOSTRA-regnskapet", l.year), says = [], short = [];
       for (const l of lines) {
-        const half = middleHalf((d.spread || {})[l.id] || []), what = lowerFirst(lineName(l)), sum = st(SUM, "Kommunene brukte til sammen " + kroner(l.net) + " netto på " + what + " i " + l.year + ". Summen er for " + number(l.kommuner) + " kommuner.", [kostra(l)]);
-        says.push({ ...sum, about: "sum" });
+        const half = middleHalf((d.spread || {})[l.id] || []), what = "«" + lineName(l) + "»", sum = st(SUM, "Kommunene brukte til sammen " + kroner(l.net) + " netto på " + what + " i " + l.year + ". Summen er for " + count(l.kommuner, "kommune", "kommuner") + ".", [kostra(l)]);
+        says.push(sum);
         if (l.users && l.users_table) says.push(st(SUM, "SSB teller " + number(l.users) + " brukere i de samme kommunene i " + l.users_year + ". SSB kaller tallet «" + l.users_label + "».", [table(l.users_table.split(":").pop(), l.users_label, l.users_year)]));
-        if (half && l.group_id) says.push({ ...st(SUM, "Halvparten av kommunene brukte mellom " + number(half.low) + " og " + number(half.high) + " kroner per innbygger " + groupWords(l.group_id) + " på " + what + " i " + l.year + ". Resten brukte mindre eller mer.", [kostra(l)]), about: "spread" });
+        if (half && l.group_id) says.push({ ...st(SUM, "Regnet per innbygger " + groupWords(l.group_id) + " brukte halvparten av kommunene mellom " + number(half.low) + " og " + number(half.high) + " kroner på " + what + " i " + l.year + ". Resten brukte mindre eller mer.", [kostra(l)]), about: "spread", net: l.net });
       }
-      return { n: lines.length, says, short, open: true, rows: areas.map(a => ({ text: a.label, sub: a.cost_lines.length ? "kommune for kommune" : "vi har ikke regnskapstall for området", hash: "service-area/" + enc(a.id) })),
-        note: "Tallene gjelder hele tjenesteområdet i kommunenes regnskap, ikke paragrafen. Lovgraf Norge har koblet området til paragrafen, og ingen fagperson har validert koblingen. Tallene sier ikke hvorfor kommunene er ulike.",
+      const years = [...new Set(lines.map(l => l.year))], net = lines.reduce((n, l) => n + l.net, 0);
+      if (years.length === 1 && lines.every(l => l.net !== null)) short.push(st(SUM, "Kommunene brukte til sammen " + kroner(net) + " netto på " + (areas.length === 1 ? "tjenesteområdet" : "tjenesteområdene") + " paragrafen er koblet til, i " + years[0] + ".", [kostra(lines[0])]));
+      return { n: lines.length, lead: short.length ? kroner(net) : "", says, short, rows: areas.map(a => ({ text: a.label, sub: a.cost_lines.length ? "kommune for kommune" : "vi har ikke regnskapstall for området", hash: "service-area/" + enc(a.id) })),
+        note: "Et beløp per innbygger er hele utgiften delt på innbyggerne i aldersgruppen, også når andre bruker tjenesten. Tallene gjelder hele tjenesteområdet i kommunenes regnskap, ikke paragrafen. Lovgraf Norge har koblet området til paragrafen, og ingen fagperson har validert koblingen. Tallene sier ikke hvorfor kommunene er ulike.",
         none: areas.length ? "Paragrafen er koblet til " + joined(areas.map(a => "«" + a.label + "»")) + ", men vi har ikke regnskapstall for det." : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall. Vi kan derfor ikke si hva kommunene bruker." }; });
-    add("krav", "Krav i rundskriv, lest av KI", d.circulars, rows => { const of = (key, words) => { const n = rows.filter(r => r.stands_in === key).length; return n ? words(number(n)) : null; };
-      return { n: rows.length, short: [], rows: rows.map(r => ({ text: r.asks, sub: "«" + r.quote + "»", url: r.read_from })), says: byMaker(rows).map((g, i) => st(READ, "KI har funnet " + number(g.rows.length) + " krav til kommunene i rundskriv som handler om paragrafen." + (i ? "" : " " + [of("law", n => n + " står også i loven"), of("sharper", n => n + " går lenger enn lovens ord"), of("circular", n => n + " fant KI ikke i loven"), of("elsewhere", n => n + " bygger på en annen lov"), of("models_differ", n => "om " + n + " er to KI-modeller uenige")].filter(Boolean).join(", ") + "."),
+    add("krav", "krav i rundskriv, funnet av KI", d.circulars, rows => { const of = (key, words) => { const n = rows.filter(r => r.stands_in === key).length; return n ? words(number(n)) : null; };
+      return { n: rows.length, short: [], rows: rows.map(r => ({ text: r.asks, sub: "«" + r.quote + "»", url: r.read_from })), says: byMaker(rows).map((g, i) => st(READ, "KI har funnet " + number(g.rows.length) + " krav til kommunene i rundskriv som handler om paragrafen." + (i ? "" : " " + [of("law", n => n + " står også i loven"), of("sharper", n => n + " går lenger enn lovens ord"), of("circular", n => n + " fant KI ikke i loven"), of("elsewhere", n => n + " bygger på en annen lov"), of("models_differ", n => n + " er to KI-modeller uenige om")].filter(Boolean).join(", ") + "."),
         once(g.rows, r => r.circular_id).map(r => ({ publisher: r.issuer, title: r.circular_title, url: r.publisher_url, date: "Lest av KI " + day(r.read_on) })), g.by)), none: "KI har ikke funnet krav i rundskriv om paragrafen. Bare noen få rundskriv er lest." }; });
-    add("plikter", "Mulige plikter for kommunen i paragrafen", d.duties, rows => { const said = [...new Set(rows.flatMap(r => r.statements.map(x => x.sentence)).filter(Boolean))];
+    add("plikter", "mulige plikter for kommunen i paragrafen", d.duties, rows => { const said = [...new Set(rows.flatMap(r => r.statements.map(x => x.sentence)).filter(Boolean))];
       return { n: said.length, rows: [], short: said.length ? [st(DUTY, count(said.length, "setning", "setninger") + " i paragrafen har ord som «kommunen skal».", [here])] : [], says: said.map(x => st(DUTY, "«" + x + "»", [here])),
         none: "Et program har ikke funnet ord som «kommunen skal» i paragrafen. Det betyr ikke at paragrafen er uten plikter." }; });
-    add("forarbeider", "Forarbeider som omtaler paragrafen", d.prep, all => { const rows = once(all, r => r.url + r.act_id);
-      return { n: rows.length, short: [], rows: rows.map(r => ({ text: r.recommendation, sub: r.act_title || "", url: r.url })), says: rows.map(r => st(FOUND, r.recommendation + " omtaler paragrafen. " + (r.act_title ? "Den gjelder «" + r.act_title + "» av " + day(r.act_date) : "Den gjelder loven av " + day(r.act_date)) + (r.proposal ? ", som ble foreslått i " + r.proposal : "") + ".", [{ publisher: "Stortinget", title: r.recommendation, url: r.url, date: "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag" }])),
+    add("forarbeider", "innstillinger fra Stortinget som omtaler paragrafen", d.prep, all => { const rows = once(all, r => r.url + r.act_id);
+      return { n: rows.length, listed: false, short: [], rows: rows.map(r => ({ text: r.recommendation, sub: r.act_title || "", url: r.url })), says: rows.map(r => st(FOUND, r.recommendation + " omtaler paragrafen. " + (r.act_title ? "Den gjelder «" + r.act_title + "» av " + day(r.act_date) : "Den gjelder loven av " + day(r.act_date)) + (r.proposal ? ", som ble foreslått i " + r.proposal : "") + ".", [{ publisher: "Stortinget", title: r.recommendation, url: r.url, date: "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag" }])),
         none: "Vi fant ingen innstillinger fra Stortinget som omtaler paragrafen. Eldre forarbeider er ikke med." }; });
-    add("veiledning", "Rundskriv og veiledning som omtaler paragrafen", d.comments, all => { const rows = once(all, r => r.page_url), item = r => ({ publisher: r.issuer, title: r.rundskriv_title || r.heading, url: r.page_url, date: r.last_changed ? "Sist endret " + day(r.last_changed) : r.published ? "Datert " + day(r.published) : "Siden har ingen dato" });
-      return { n: rows.length, rows: rows.map(r => ({ text: r.heading, sub: r.issuer, url: r.page_url })), short: rows.length ? [st(FOUND, count(rows.length, "side", "sider") + " med rundskriv eller veiledning omtaler paragrafen alt i dag, fra " + joined([...new Set(rows.map(r => r.issuer))]) + ".", rows.map(item))] : [],
+    add("veiledning", "sider med rundskriv og veiledning om paragrafen", d.comments, all => { const rows = once(all, r => r.page_url), item = r => ({ publisher: r.issuer, title: r.rundskriv_title || r.heading, url: r.page_url, date: r.last_changed ? "Sist endret " + day(r.last_changed) : r.published ? "Datert " + day(r.published) : "Siden har ingen dato" });
+      return { n: rows.length, listed: false, rows: rows.map(r => ({ text: r.heading, sub: r.issuer, url: r.page_url })), short: rows.length ? [st(FOUND, count(rows.length, "side", "sider") + " med rundskriv eller veiledning omtaler paragrafen alt i dag, fra " + joined([...new Set(rows.map(r => r.issuer))]) + ".", rows.map(item))] : [],
         says: rows.map(r => st(FOUND, r.issuer + " omtaler paragrafen i «" + r.heading + "».", [item(r)])), none: "Vi fant ingen rundskriv eller veiledning som omtaler paragrafen. Vi har ikke alle." }; });
-    add("dommer", "Dommer som omtaler paragrafen", d.rulings, rows => ({ n: rows.length, short: [], rows: rows.map(r => ({ text: r.number + ": " + r.title, sub: r.court, url: r.url })), says: rows.map(r => st(FOUND, r.court + " omtaler paragrafen i " + r.number + ", «" + r.title + "».", [{ publisher: r.court, title: r.number, url: r.url, date: "Avsagt " + day(r.decided) }])), none: "Vi fant ingen dommer som omtaler paragrafen. Bare noen dommer fra Høyesterett er med." }));
+    add("dommer", "dommer som omtaler paragrafen", d.rulings, rows => ({ n: rows.length, listed: false, short: [], rows: rows.map(r => ({ text: r.number + ": " + r.title, sub: r.court, url: r.url })), says: rows.map(r => st(FOUND, r.court + " omtaler paragrafen i " + r.number + ", «" + r.title + "».", [{ publisher: r.court, title: r.number, url: r.url, date: "Avsagt " + day(r.decided) }])), none: "Vi fant ingen dommer som omtaler paragrafen. Bare noen dommer fra Høyesterett er med." }));
     const layer = id => layers.find(l => l.id === id), cost = layer("kostnad").says, most = Math.max(0, ...(d.areas || []).flatMap(a => a.cost_lines.map(l => l.kommuner)));
     // What the data holds of this section that bears on each kind of alternative. Counts and sums only; it is for the reader to say which side they speak for.
-    const ground = { same: cost.filter(x => x.about === "sum"), change: ["forskrifter", "henvisninger", "skjemaer"].flatMap(id => layer(id).short), guidance: layer("veiledning").short, money: cost.filter(x => x.about === "spread"),
-      agreement: most ? [st(SUM, number(most) + " kommuner har regnskapstall for tjenesteområdet paragrafen er koblet til.", [table("12367", "KOSTRA-regnskapet", d.areas.flatMap(a => a.cost_lines)[0].year)])] : [], narrower: layer("plikter").short };
+    const widest = cost.filter(x => x.about === "spread").sort((a, b) => b.net - a.net).slice(0, 1);   // the largest expense stands for the rest, which are in the analysis
+    const ground = { same: layer("kostnad").short, change: ["forskrifter", "henvisninger", "skjemaer"].flatMap(id => layer(id).short), guidance: layer("veiledning").short, money: widest,
+      agreement: most ? [st(SUM, number(most) + " kommuner har regnskapstall for tjenestene. Så mange må være med hvis avtalen skal gjelde alle.", [table("12367", "KOSTRA-regnskapet", d.areas.flatMap(a => a.cost_lines)[0].year)])] : [], narrower: layer("plikter").short };
     const rule = d.instruction ? { publisher: "Lovdata", title: "Utredningsinstruksen punkt 2-1", url: d.instruction, date: dated("forskrift:") } : null;
     return { id: s.id, name, dated, title: "Endring i " + lowerFirst(name), heading: sectionLabel(s.number, s.title), text: s.text || "", here, rule, facts: [st(FACT, name + (s.title ? " har overskriften «" + s.title + "»." : " står i dataene."), [here])], layers, ground, texts: d.texts || [] };
   }
@@ -92,7 +98,7 @@ const sectionReport = (() => {
     const w = workbench.writer(m), { blocks, head, sub, p, say, mine, made, list } = w, makers = new Map();
     const open = (key, more, at) => filled(s[key]) ? mine(more, s[key], at) : p("Må fylles ut av dere: " + OPEN.find(o => o[0] === key)[1] + ".", at);
     const tell = (st, at) => { if (st.by) makers.set(madeBy(st.by), 1); say(st, at); };
-    const layer = id => { const l = m.layers.find(x => x.id === id), at = "l-" + id; if (s.skip.includes(id)) return; if (l.n) { for (const x of l.says) tell(x, at); if (l.note) p(l.note, at); } else p(l.title + ": " + l.none, at); };
+    const layer = id => { const l = m.layers.find(x => x.id === id), at = "l-" + id; if (s.skip.includes(id)) return; if (l.n) { for (const x of l.says) tell(x, at); if (l.note) p(l.note, at); } else p(l.none, at); };
     blocks.push({ kind: "kind", text: "KONSEKVENSKAPITTEL (UTKAST)" }, { kind: "title", text: m.title, at: "saken" });
     made(today);
     const ai = blocks.length;
@@ -102,7 +108,7 @@ const sectionReport = (() => {
     open("problem", ", problemet", "problem"); open("goal", ", målet", "problem");
     for (const id of ["forarbeider", "dommer"]) layer(id);
     head("2. HVILKE TILTAK ER RELEVANTE?", "alternativer");
-    p("Rekkefølgen er ikke en rangering.", "alternativer");
+    p("Rekkefølgen er ikke en rangering." + (m.texts.length ? " " + SAME_FOR_ALL : ""), "alternativer");
     const alts = alternativesOf(s);
     for (const a of alts.filter(x => x.on)) {
       const at = "alt-" + a.id, t = textFor(m, a.id); sub(a.id === "own" ? "Vårt eget alternativ: " + a.title : a.title, at);
@@ -128,17 +134,18 @@ const sectionReport = (() => {
     head("DETTE ER IKKE I DATAENE");
     p("Hva en ny regel vil koste."); p("Virkninger for enkeltpersoner, næringsliv, staten og fylkeskommunene, ut over skjemaene som er nevnt."); p("Hva endringen legger til de kravene kommunene har fra før, sett under ett."); p("Lokale forskrifter, og de fleste rundskriv.");
     const left = m.layers.filter(l => s.skip.includes(l.id));
-    if (left.length) p("Dere har tatt ut disse listene: " + left.map(l => lowerFirst(l.title)).join("; ") + ".");
+    if (left.length) p("Dere har tatt ut disse listene: " + left.map(l => l.named || l.title).join("; ") + ".");
     head("USIKKERHET");
     if (makers.size) { p("Det som er merket «fra KI», er ikke validert av en fagperson."); blocks.splice(ai, 0, { kind: "p", text: "Tekst merket «fra KI» er skrevet av " + [...makers.keys()].join("; ") + ". Ingen fagperson har validert den." }); }
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før teksten sendes videre.");
     return list();
   }
-  return { WAYS, NO_GROUND, OPEN, matterOf, empty, alternativesOf, missingOf, textFor, claimRefs, makerOf, byMaker, middleHalf, textOf };
+  return { WAYS, SAME_FOR_ALL, NO_GROUND, OPEN, matterOf, empty, alternativesOf, missingOf, textFor, claimRefs, makerOf, byMaker, middleHalf, textOf };
 })();
 
 // Finding the section: by its citation, or among the drafts the browser has.
-function sectionBenchHome(says) {
+async function sectionBenchHome(says) {
+  const areas = await api("/service-areas").catch(notThere), starts = sectionsWithAccounts(areas ? areas.data : []);
   const field = el("input", { type: "search", id: "wb-paragraf", class: "wb-field", autocomplete: "off" }), out = el("div", { role: "status" }), saved = workbench.drafts("paragraf");
   const form = el("form", { role: "search", "aria-label": "Finn paragrafen" }, el("p", { class: "wb-p" }, el("label", { for: "wb-paragraf" }, "Hvilken paragraf vil dere endre?"), field, el("span", { class: "soft" }, "Skriv lov og paragraf, for eksempel «helse- og omsorgstjenesteloven § 3-2».")), el("button", { type: "submit", class: "primary" }, "Finn paragrafen"));
   form.addEventListener("submit", async event => { event.preventDefault(); const q = field.value.trim(); if (!q) { out.textContent = "Skriv lov og paragraf først."; return; }
@@ -150,8 +157,10 @@ function sectionBenchHome(says) {
   show(el("p", { class: "overline" }, "Arbeidsbenk · utredning"), el("h1", { class: "small" }, "Hvilken regel skal dere utrede?"), says ? el("p", { class: "note" }, says) : null,
     el("p", { class: "lead" }, "Velg en paragraf. Du får hva som er koblet til den, alternativer til en ny regel, og et utkast til konsekvenskapittel du kan lime inn i høringsnotatet."), form, out,
     saved.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Utkast i denne nettleseren"), el("ul", { class: "list" }, saved.map(d => el("li", {}, link("arbeidsbenk/paragraf/" + enc(d.matter), d.name || d.matter), el("div", { class: "soft" }, "Sist endret " + day(d.saved)))))) : null,
+    starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafer vi også har kommunenes regnskap for"), el("p", { class: "soft" }, "Koblingen mellom paragraf og tjenesteområde er ikke validert."),
+      el("ul", { class: "list" }, starts.map(l => el("li", {}, link("arbeidsbenk/paragraf/" + enc(l.section_id), docName(l.document_title, l.document_short_title) + " " + sectionLabel(l.section_number, l.section_title)))))) : null,
     el("p", {}, link("lab", "Vil du bare se hva som er koblet til en paragraf? Bruk lovlaben")));
-  foot(null);
+  foot(areas);
 }
 
 const INSTRUCTION = "section:2016-02-19-184:kapittel-2-kapittel-1";   // the six questions of utredningsinstruksen
@@ -168,20 +177,21 @@ async function sectionBench(id) {
     const alts = sectionReport.alternativesOf(ui.s).filter(a => a.on);
     if (ui.s.choice && !alts.some(a => a.id === ui.s.choice)) { ui.s.choice = ""; says.textContent = "Anbefalingen er fjernet fordi alternativet ikke er med lenger."; ui.draw("valg"); ui.later(); }
     few.hidden = alts.filter(a => a.id !== "same").length > 1; none.hidden = !ui.s.choice;
-    choiceBox.replaceChildren(...alts.map(a => { const r = el("input", { type: "radio", name: "wb-choice", value: a.id }); r.checked = a.id === ui.s.choice; r.addEventListener("change", () => { ui.s.choice = a.id; none.hidden = false; says.textContent = ""; ui.changed("valg"); }); return el("label", { class: "wb-tick" }, r, el("span", {}, a.title)); }));
+    const picked = ui.s.choice;
+    choiceBox.replaceChildren(...alts.map(a => { const r = el("input", { type: "radio", name: "wb-choice", value: a.id }); r.checked = a.id === picked; r.addEventListener("change", () => { ui.s.choice = a.id; none.hidden = false; says.textContent = ""; ui.changed("valg"); }); return el("label", { class: "wb-tick" }, r, el("span", {}, a.title)); }));
   }
   const parts = ui => {
     const { field, tick, ownPart, statement } = ui, facts = list => el("ul", { class: "wb-facts" }, list.map(f => statement(f))), own = (label, key, where, size = 2) => field(label, () => ui.s[key], v => { ui.s[key] = v; }, where, size);
     const item = r => el("li", {}, r.url ? outside(r.url, r.text) : link(r.hash, r.text), r.sub ? el("div", { class: "soft" }, r.sub) : null);
     const list = l => l.rows.length ? el("ul", { class: "list" }, l.rows.map(item)) : null;
-    // One layer: how many first, then its list, and whether it goes into the text. What AI has read stands in AI's frame, one for each model and day.
+    // One layer: how many, and then everything it holds when it is opened. What AI has read stands in AI's frame, one for each model and day.
     const layer = l => {
-      const take = tick("Ta med i teksten", () => !ui.s.skip.includes(l.id), on => { ui.s.skip = on ? ui.s.skip.filter(x => x !== l.id) : [...ui.s.skip, l.id]; }, "l-" + l.id, "Ta med i teksten: " + l.title);
-      const byAi = l.says.filter(x => x.by), plain = l.says.filter(x => !x.by), fold = (...inside) => l.rows.length ? el("details", {}, el("summary", {}, l.open ? "Se tjenesteområdene" : "Se listen (" + number(l.rows.length) + ")"), inside) : null;
-      const shown = plain.length > 1 || !l.short.length ? plain : l.short;   // where the list under it has the names, the sentence need not
-      return el("article", { class: "wb-layer" }, el("h3", {}, l.n ? [el("span", { class: "wb-n" }, number(l.n)), " "] : null, l.title), l.n ? [shown.length ? facts(shown) : null, byAi.map((x, i) => kiBlock("summary", x.by, { about: lowerFirst(l.title) }, statement(x, "p"), i ? null : fold(list(l)))), byAi.length ? null : fold(list(l)), l.note ? el("p", { class: "soft" }, l.note) : null] : el("p", {}, l.none), take);
+      const take = tick("Ta med", () => !ui.s.skip.includes(l.id), on => { ui.s.skip = on ? ui.s.skip.filter(x => x !== l.id) : [...ui.s.skip, l.id]; }, "l-" + l.id, "Ta med i teksten: " + l.title);
+      const byAi = l.says.filter(x => x.by), plain = l.says.filter(x => !x.by), shown = l.names && l.short.length ? [...l.short, ...plain.slice(1)] : plain;   // where the list under it has the names, the sentence need not
+      return el("div", { class: "wb-layer" }, el("details", {}, el("summary", {}, el("strong", {}, l.lead || (l.n === null ? "Ukjent" : number(l.n))), " ", l.n === null ? "antall " + l.title : l.n === 1 && !l.lead ? l.one : l.title, byAi.length ? [" ", notReviewed()] : null),
+        l.n ? [shown.length ? facts(shown) : null, byAi.map((x, i) => kiBlock("summary", x.by, { about: lowerFirst(l.title) }, statement(x, "p"), i ? null : list(l))), byAi.length ? null : l.listed === false ? null : list(l), l.note ? el("p", { class: "soft" }, l.note) : null] : el("p", {}, l.none)), take);
     };
-    const way = ([key, title]) => { const t = sectionReport.textFor(m, key), ground = m.ground[key], get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; }, side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-facts" }, claims.map(c => statement({ label: workbench.LABEL.proposal, text: c.text, refs: sectionReport.claimRefs(c, m) })))];
+    const way = ([key, title]) => { const t = sectionReport.textFor(m, key), ground = m.ground[key], get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; }, side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
       return el("article", { class: "wb-alt" }, el("h3", {}, title), key === "change" ? ownPart("hva endringen går ut på", own("Hva går endringen ut på?", "change", "alt-change"), el("p", { class: "soft" }, "Skriv med egne ord. Du trenger ikke skrive lovtekst.")) : null,
         t ? kiBlock("proposal", t, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", t.for), side("Taler mot", t.against)) : null,
         el("h4", {}, "Om denne paragrafen"), ground.length ? facts(ground) : el("p", {}, sectionReport.NO_GROUND[key]),
@@ -190,10 +200,10 @@ async function sectionBench(id) {
     none.addEventListener("click", () => { ui.s.choice = ""; ui.changed("valg"); drawChoice(ui); says.textContent = "Valget er fjernet."; const r = choiceBox.querySelector("input"); if (r) r.focus(); });
     const pick = ids => ids.map(x => layer(m.layers.find(l => l.id === x)));
     return [
-      [facts(m.facts), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, ownPart("problem og mål", own("Hva er problemet?", "problem", "problem"), own("Hva skal endringen føre til?", "goal", "problem"))],
+      [facts([...m.facts, ...m.ground.change, ...m.ground.same]), m.text ? el("details", {}, el("summary", {}, "Les paragrafen"), el("p", { style: "white-space:pre-line" }, m.text)) : null, ownPart("problem og mål", own("Hva er problemet?", "problem", "problem"), own("Hva skal endringen føre til?", "goal", "problem"))],
       [el("p", {}, "Dette er koblet til paragrafen i dag. Det viser hvem og hva dere må se på, ikke hva en endring vil føre til."), pick(["forskrifter", "henvisninger", "skjemaer", "tjenester", "kostnad", "krav", "veiledning", "plikter", "eos", "forarbeider", "dommer"]),
         ownPart("det dataene ikke har", own("Hvor varige er virkningene, og hvem andre blir berørt?", "effects", "virkninger"), own("Hvilke prinsipielle spørsmål reiser tiltakene?", "principle", "prinsipp"))],
-      [el("p", { class: "note" }, m.texts.length ? "Det KI skriver om for og mot, er det samme for alle paragrafer. Under «Om denne paragrafen» står det vi har om nettopp denne." : "KI har ikke skrevet hva som taler for og mot. Det må dere skrive."), el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."), sectionReport.WAYS.map(way),
+      [el("p", { class: "note" }, m.texts.length ? sectionReport.SAME_FOR_ALL + " Under «Om denne paragrafen» står det vi har om nettopp denne." : "KI har ikke skrevet hva som taler for og mot. Det må dere skrive."), el("p", {}, "Alle er med i teksten til du tar dem ut. Rekkefølgen er ikke en rangering."), sectionReport.WAYS.map(way),
         el("article", { class: "wb-alt" }, el("h3", {}, "Vårt eget alternativ"), ownPart("eget alternativ", field("Hva vil dere gjøre?", () => ui.s.own.title, v => { ui.s.own.title = v; }, "alt-own"), field("Hva taler for?", () => ui.s.own.gives, v => { ui.s.own.gives = v; }, "alt-own", 2), field("Hva taler mot?", () => ui.s.own.costs, v => { ui.s.own.costs = v; }, "alt-own", 2)), el("p", { class: "soft" }, "Kommer med i teksten når du har skrevet hva dere vil gjøre.")),
         few, el("fieldset", { class: "wb-choice" }, el("legend", {}, "Hva anbefaler dere?"), choiceBox, none, says, own("Hvorfor?", "why", "valg", 3)), ownPart("forutsetninger", own("Hva må være på plass for at tiltaket skal virke?", "conditions", "forutsetninger"))]];
   };
