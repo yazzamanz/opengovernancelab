@@ -64,6 +64,39 @@ function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
     el("p", { class: "soft" }, "Et program har valgt høringene ut fra ordene i tittelen og omtalen. Det kan ta feil, og en høring som ikke står her, kan også angå kommuner. ", link("horinger", "Se alle høringene"), "."));
   return { count: open.length, section };
 }
+// On the front page and the page of the Storting's decisions: what can be answered now, the nearest deadlines first. For a role in a kommune only those that may concern kommuner.
+async function hearingsNow(place, kommune) {
+  const body = await api("/hearings").catch(notThere);
+  if (body) place.replaceChildren(openHearings(body, kommune));
+}
+function openHearings(body, kommune, now = Date.now()) {
+  const SHOWN = 3, open = body.data.storting_hearings.filter(h => hearingOpen(h, now) && (!kommune || h.may_concern_kommuner));
+  return el("section", { class: "block", id: "horinger-na", "aria-labelledby": "horinger-na-tittel" }, el("h2", { id: "horinger-na-tittel" }, "Høringer du kan svare på nå"),
+    el("p", {}, open.length ? "Stortinget har " + hearingCount(open.length) + " med åpen frist" + (kommune ? " som kan angå kommuner" : "") + "." + (open.length > SHOWN ? " Her er de " + number(SHOWN) + " med kortest frist." : "")
+      : "Vi fant ingen høringer i Stortinget med åpen frist" + (kommune ? " som kan angå kommuner" : "") + ".", kommune ? [" Et program har valgt dem ut fra ordene i teksten. ", notReviewed()] : null),
+    open.length ? el("ul", { class: "list" }, open.slice(0, SHOWN).map(h => el("li", {}, el("span", { class: "tag strong" }, hearingDate(h, true)), el("span", { class: "tag" }, daysLeft(hearingEnd(h), now)), " ",
+      outside(h.url, h.cases[0].title), el("div", { class: "soft" }, h.committee, " · ", h.written ? "skriftlig innspill" : "muntlig høring")))) : null,
+    body.data.ministry_consultations ? null : ministriesMissing(),
+    el("p", { class: "go" }, link("horinger", "Se alle høringene"), " · ", link("horinger/kommune", "Se dem som kan angå kommuner")));
+}
+// On the page of a law and of a service: the open hearings whose title or short text leads there. Nothing is shown when none does.
+function hearingsAbout(body, kind, id, now = Date.now()) {
+  const law = kind === "law", about = h => law ? h.laws.some(l => l.document_id === id) : h.service_words.some(s => s.service_type_id === id);
+  const open = body.data.storting_hearings.filter(h => hearingOpen(h, now) && about(h)), sent = (body.data.ministry_consultations || []).filter(about);
+  if (!open.length && !sent.length) return null;
+  return el("section", { class: "group", id: "horinger-her" }, el("h2", { class: "small" }, law ? "Høringer som nevner loven" : "Høringer som kan gjelde tjenesten"),
+    el("p", { class: "soft" }, law ? "Et program har funnet lovens navn i tittelen eller omtalen. " : "Et program har funnet ord for tjenesten i tittelen eller omtalen. Det kan ta feil. ", notReviewed(), " ", link("horinger", "Se alle høringene"), "."),
+    open.length ? el("ul", { class: "list" }, open.map(h => stortingItem(h, now))) : null,
+    sent.length ? el("details", {}, el("summary", {}, "Fra departementene, nyeste først (" + number(sent.length) + ")"),
+      el("p", { class: "soft" }, "Kilden oppgir ikke fristen. Den står på høringens egen side hos regjeringen.no. Noen av fristene kan ha gått ut."), el("ul", { class: "list" }, sent.map(c => ministryItem(c)))) : null);
+}
+// Set in after the page is drawn, so that the page does not wait for the list or fall with it.
+async function putHearingsAbout(place, kind, id) {
+  try {
+    const body = await api("/hearings").catch(notThere), drawn = body && hearingsAbout(body, kind, id);
+    place.replaceChildren(...(drawn ? [drawn] : []));
+  } catch (error) { if (!error || !error.failed) throw error; place.replaceChildren(notFetched("høringene", () => putHearingsAbout(place, kind, id))); }
+}
 async function hearingsView(only) {
   const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";
   const chosen = rows => kommune ? rows.filter(r => r.may_concern_kommuner) : rows;

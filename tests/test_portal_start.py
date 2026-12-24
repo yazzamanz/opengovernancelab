@@ -22,16 +22,16 @@ HOME = FRONT[FRONT.index("const taskItem"):FRONT.index("// ---- about the data")
 
 def test_every_task_names_the_thing_it_is_about_and_none_carries_the_projects_own_milestone_name():
     things = re.findall(r'\{ thing: "([a-z]+)", title: "', NOW)
-    assert len(things) == NOW.count("title:") == 17 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "skjemaer", "verktoy"}
+    assert len(things) == NOW.count("title:") == 17 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "horinger", "skjemaer", "verktoy"}
     assert "Verdieksempel" not in NOW and "Verdieksempel" not in HOME and "over:" not in NOW
 
 
-def test_the_groups_are_the_menus_five_things_then_the_tools_and_each_leads_to_its_start():
+def test_the_groups_are_the_menus_six_things_then_the_tools_and_each_leads_to_its_start():
     groups = re.findall(r'\["([a-z]+)", "([^"]+)", ("[a-z-]+"|null)\]', HOME)
     assert groups == [("lover", "Lover", '"lover"'), ("tjenester", "Tjenester", '"service-types"'), ("kommune", "Kommune", '"kommune"'),
-                      ("stortinget", "Stortinget", '"law-decisions"'), ("skjemaer", "Skjemaer", '"forms"'), ("verktoy", "Verktøy", "null")]
+                      ("stortinget", "Stortinget", '"law-decisions"'), ("horinger", "Høringer", '"horinger"'), ("skjemaer", "Skjemaer", '"forms"'), ("verktoy", "Verktøy", "null")]
     page = (SRC / "page.html").read_text("utf-8")
-    for key, _, start in groups[:5]:   # the same address as the menu's item
+    for key, _, start in groups[:6]:   # the same address as the menu's item
         assert f'<a href="#{start.strip(chr(34))}" data-menu="{key}">' in page, key
 
 
@@ -76,7 +76,7 @@ def pages(tmp_path_factory) -> dict:
     if NODE is None:
         pytest.skip("node is not installed")
     tmp = tmp_path_factory.mktemp("start")
-    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js", "history.js"))
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js", "history.js", "hearings.js"))
     (tmp / "run.js").write_text(STAND_IN + script + RUN, "utf-8")
     done = subprocess.run([NODE, str(tmp / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
@@ -86,10 +86,10 @@ def pages(tmp_path_factory) -> dict:
 TITLES = re.findall(r'thing: "[a-z]+", title: "([^"]+)"', NOW)
 
 
-def test_with_no_role_the_page_is_the_heading_the_search_and_six_groups_holding_every_task_once(pages: dict):
+def test_with_no_role_the_page_is_the_heading_the_search_and_seven_groups_holding_every_task_once(pages: dict):
     page = pages["alle"]
     assert page["h1"] == ["Se hva en lovbestemmelse henger sammen med."] and page["forms"] == ["search"]
-    assert page["groups"] == ["Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Verktøy"]
+    assert page["groups"] == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Verktøy"]
     assert sorted(page["tasks"]) == sorted(TITLES + ["Si fra om feil, og kom med ideer"])
 
 
@@ -107,7 +107,7 @@ def test_a_role_puts_its_tasks_first_and_hides_nothing(pages: dict, role: str):
     page, mine = pages[role], [title for title in TITLES if role in ROLE_OF[title]]
     assert mine and page["tasks"][:len(mine)] == mine   # the role's own tasks, in the order of the list, before the groups
     assert sorted(page["tasks"]) == sorted(TITLES + ["Si fra om feil, og kom med ideer"])   # with the groups they are every task, once
-    assert set(page["groups"]) <= {"Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Verktøy"} and "Verktøy" in page["groups"]
+    assert set(page["groups"]) <= {"Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Verktøy"} and "Verktøy" in page["groups"]
     assert len(page["h1"]) == 1 and page["forms"] == ["search"]
 
 

@@ -118,6 +118,7 @@
      then the tools. */
   @media (max-width: 71.99rem) {
     .brand { margin-right: auto; } #search { flex: 1 0 100%; }
+    .top nav.fold ul { gap: 4px 12px; }   /* the brand and the menu's eight items share a row on a tablet on its side */
   }
   /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
      the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the
@@ -218,7 +219,7 @@
   .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   .examples { margin: 0 0 8px; }
   .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
-  @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(3, 1fr); } }   /* six groups: three and three, not five and one; wider than this the lines would grow too long */
+  @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
   /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
   .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
   .groups .group.first { border-color: var(--accent); background: var(--tint); }

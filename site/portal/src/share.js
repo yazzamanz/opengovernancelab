@@ -269,7 +269,7 @@ const MENU_OF = {
   form: "skjemaer",
   forms: "skjemaer",
   "forms-outside": "skjemaer",
-  horinger: "stortinget",
+  horinger: "horinger",
   kommune: "kommune",
   "kor-duty": "kommune",
   "kostra-functions": "tjenester",
