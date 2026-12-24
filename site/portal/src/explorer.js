@@ -50,9 +50,11 @@ function kostraIndicators(body, code) {
 // the project's connector from Lovdata's pattern, and the words say so; many sections have none, and then only the whole
 // document is linked. Nothing is made up here, and the page itself never asks lovdata.no for anything.
 const LOVDATA_SECTION = /^https:\/\/lovdata\.no\/(?:lov|forskrift)\/\d{4}-\d\d-\d\d(?:-\d+)?\/[^\s"'<>?#\\]+$/u;
+const lovdataAddresses = (d, s) => ({
+  whole: d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null,
+  own: s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null });
 function atLovdata(d, s, what = "paragrafen") {
-  const whole = d && /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/[\d/]+$/.test(d.eli || "") ? d.eli : null;
-  const own = s && typeof s.lovdata_url === "string" && LOVDATA_SECTION.test(s.lovdata_url) ? s.lovdata_url : null;
+  const { whole, own } = lovdataAddresses(d, s);
   if (!whole && !own) return null;
   return el("p", { class: "soft source" },
     own ? [outside(own, "Les " + what + " hos Lovdata"), whole ? " · " : ""] : null,
@@ -60,6 +62,24 @@ function atLovdata(d, s, what = "paragrafen") {
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til " + what + " er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
+// Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
+function marksTakenOut(d, s, what = "paragrafen") {
+  if (!s || !s.eu_markers_removed) return null;
+  const { whole, own } = lovdataAddresses(d, s);
+  const said = s.text ? "Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her. "
+    : !s.only_eu_markers ? "Overskriften hadde et merke for en EØS-rettsakt. Merket er tatt bort her. "   // no text in the source, marked or not
+    // Nothing but a mark in the source: no words are missing here that Lovdata's data has, and it is not called repealed.
+    : (what === "paragrafen" ? "Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den."
+      : "Det står ingen ord her i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret teksten.") + " Merket er tatt bort her. ";
+  return el("p", { class: "soft" }, said,
+    own ? outside(own, "Se " + (s.text || s.only_eu_markers ? what : "overskriften") + " hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
+}
+// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: the text can be one to be followed only from a later date. No date is promised:
+// one list gives none, and the same code can stand for another act in another list (QA on #540). Issue #544 is for saying more.
+const laterTextNote = s => s && /[►◄]\s*M[XZ](?![\p{L}\p{N}])/u.test(s.text || "") ? el("p", { class: "soft" },
+  "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null;
+// A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
+const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) : s && s.only_eu_markers ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
 const sectionName = number => sectionHead(number, "art. ");
 // The name of a section on a page that holds its title: a part is named by its label, cut short, so no chapter its
 // title does not carry is made up (QA on PR 237).
@@ -279,7 +299,7 @@ async function section(id) {
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
-      s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+      sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     // Then everything around it, how much and where on the page, so that nobody has to scroll to learn what is there.
     impact,
@@ -390,8 +410,8 @@ async function outsideText(id) {
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
-        el("div", { class: "text" }, t.text)]
-      : el("p", { class: "soft" }, "Det står ingen tekst rett under denne overskriften i datagrunnlaget."));
+        laterTextNote(t), el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]
+      : [t.only_eu_markers ? null : el("p", { class: "soft" }, "Det står ingen tekst rett under denne overskriften i datagrunnlaget."), marksTakenOut(d, t, "teksten")]);
   foot(body);
 }
 
