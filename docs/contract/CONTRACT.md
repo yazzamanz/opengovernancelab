@@ -370,6 +370,7 @@ An e-mail address stands only in these places, where it is part of an official t
 | `data/kor_duties.json` | the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it |
 | `table reporting_duty` | the text of a law or a regulation, as Lovdata publishes it |
 | `data/reporting_duties.json` | the text of a law or a regulation, as Lovdata publishes it |
+| `table rule_power` | the text of a law or a regulation, as Lovdata publishes it |
 | `table outdated_reference` | the text of a law or a regulation, as Lovdata publishes it |
 | `data/outdated_references.json` | the text of a law or a regulation, as Lovdata publishes it |
 | `table supervision_power` | the text of a law or a regulation, as Lovdata publishes it |
