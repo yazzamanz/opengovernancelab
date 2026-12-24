@@ -307,3 +307,7 @@ Batch Y22j (#626) was queued as a background shell that waited for an earlier ba
 Batch Y22r (#649) passed (4742 passed, connectors and docs-lint clean), but merge_batch.sh said "no suite result". chain.sh writes the tested commit as `git rev-parse --short` gives it, and the repository has grown so that git now gives 9 characters (c8990a84c); batch.sh passed the first 8. Nothing merged wrongly; the batch was lost.
 
 **Check now:** batch.sh takes the tested commit from the chain's own line and checks that it names the stack it built.
+
+## 2026-12-24: a chain failed because the QA venv lacked a new dependency (#621, batch Y22w)
+#621 adds `pypdf[crypto]>=7.4,<8`, which the owner approved. GitHub's CI installs it, but QA's own venv did not have it. So 14 Kudos tests failed with `ModuleNotFoundError: No module named 'pypdf'`, and the clean PR was not merged.
+**Check now:** batch.sh installs the stack's `[project] dependencies` into the QA venv whenever pyproject.toml differs from main, before it chains.

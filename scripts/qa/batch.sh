@@ -7,6 +7,9 @@ for p in "$@"; do N=${p%%:*}; H=${p#*:}; git fetch -q -f origin pull/$N/head:ref
   t=$(git merge-tree --write-tree $c refs/qa/pr$N 2>/dev/null) && c=$(git commit-tree $t -p $c -p refs/qa/pr$N -m "qa $L $N") && ok+=("$p") || echo "$N conflicts in stack, left out"; done
 [ ${#ok[@]} -gt 0 ] || { echo "nothing to test"; exit 0; }
 git branch -f qa-pr$L $c; echo "stack on $m: ${ok[*]}"
+# a PR that adds a dependency (owner-approved) needs it in the QA venv, at the stack's own pins (lesson Y22w)
+git diff --quiet origin/main $c -- pyproject.toml || { echo "pyproject.toml changes; installing the stack's dependencies"
+  git show $c:pyproject.toml | $S/venv/bin/python -c "import sys,tomllib;print('\n'.join(tomllib.load(sys.stdin.buffer)['project']['dependencies']))" > $S/deps$L.txt && $S/venv/bin/pip install -q -r $S/deps$L.txt 2>&1 | grep -v notice; }
 QPACKS=$S/packs22 QA_HOME=$S WT=$S/wt$L bash scripts/qa/chain.sh qa-pr$L > $S/logs/$L.out 2>&1
 X=$(grep "DONE $L" $S/logs/chain.log | tail -1); echo "$X" | cut -c1-200; grep -E "^FAILED" $S/logs/q$L-full.log | head -8
 echo "$X" | grep -qE "full: [0-9]+ passed" && echo "$X" | grep -qE "conn: [0-9]+ passed" && echo "$X" | grep -q "docs-lint: ok" && ! echo "$X" | grep -qiE "failed|error" || { echo "chain not clean, no merge"; exit 0; }
