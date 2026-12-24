@@ -17,4 +17,6 @@ args=(); for p in "${ok[@]}"; do N=${p%%:*}; H=${p#*:}; s=$(gh api repos/yazzama
   [ "$(gh api repos/yazzamanz/opengovernancelab/pulls/$N --jq .head.sha | cut -c1-7)" = $H ] || { echo "head $N moved, no merge"; exit 0; }
   args+=("$N:$H:$S/qa/merge$N.md"); done
 git fetch -q origin; [ "$(git rev-parse --short=7 origin/main)" = $m ] || { echo "main moved, no merge"; exit 0; }
-QA_HOME=$S timeout 2400 bash scripts/qa/merge_batch.sh $L ${c:0:8} "${args[@]}" 2>&1 | tail -12
+# The chain writes the tested commit as git abbreviates it, which may be longer than 8 (LESSONS 24 Dec); take it from the line.
+t=$(echo "$X" | awk '{print $3}'); case "$c" in $t*) ;; *) echo "chain line names $t, not the stack $c; no merge"; exit 0;; esac
+QA_HOME=$S timeout 2400 bash scripts/qa/merge_batch.sh $L $t "${args[@]}" 2>&1 | tail -12

@@ -301,3 +301,9 @@ Batch Y22h stacked #615, #618 and #622 and the chain passed. merge_batch.sh post
 Batch Y22j (#626) was queued as a background shell that waited for an earlier batch's outcome. Background shells have a two-hour limit, and the wait alone used it up, so #626 never started; the two batches waiting on it would have waited for ever.
 
 **Check now:** queue no more than three batches in one shell (about 75 minutes), run them in order in that shell, and start the next shell when the last one ends, not as a waiter started hours ahead.
+
+## 24 Dec 2026: a clean chain was not merged because the commit's short name grew
+
+Batch Y22r (#649) passed (4742 passed, connectors and docs-lint clean), but merge_batch.sh said "no suite result". chain.sh writes the tested commit as `git rev-parse --short` gives it, and the repository has grown so that git now gives 9 characters (c8990a84c); batch.sh passed the first 8. Nothing merged wrongly; the batch was lost.
+
+**Check now:** batch.sh takes the tested commit from the chain's own line and checks that it names the stack it built.
