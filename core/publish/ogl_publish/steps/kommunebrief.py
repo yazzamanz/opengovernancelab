@@ -36,7 +36,7 @@ KOMMUNE_BRIEF = Table(
         Column("patterns", "json", nullable=False, description="title and a statement that rests on at least two sources"),
         Column("decisions", "json", nullable=False, description="title, when, why, and at least two alternatives from different fields, each with gives, costs and facts"),
         Column("unsure", "json", nullable=False, description="what the model says it does not know"),
-        Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on"),
+        Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on and exact (label, url and value of each part of the figure, where SSB has an address for exactly that)"),
     ))
 TABLES = (KOMMUNE_BRIEF,)
 
@@ -44,7 +44,7 @@ TABLES = (KOMMUNE_BRIEF,)
 def run(build: Build, options: Mapping[str, Any]) -> None:
     briefs = drafts_of(build, KIND)
     with_figures = all(t in build.tables for t in FIGURES)   # a build without --kommune-costs has no figure to put in a brief
-    figures = Figures(*(build.rows(t) for t in FIGURES)) if with_figures else None
+    figures = Figures(*(build.rows(t) for t in FIGURES), build.rows("service_area_cost") if "service_area_cost" in build.tables else ()) if with_figures else None
     build.check_none("kommune brief: every brief names its model and version, its day and review_status unreviewed",
                      [(b.get("region_code"), faults) for b in briefs if (faults := marking_faults(b))])
     build.check_none("kommune brief: no kommune has two", [code for code, n in Counter(b.get("region_code") for b in briefs).items() if n > 1])
