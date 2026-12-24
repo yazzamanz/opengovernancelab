@@ -13,6 +13,7 @@ class Element {
   constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.nodeType = 1; this.className = ""; }
   setAttribute(key, value) { this.attrs[key] = String(value); }
   append(...nodes) { this.children.push(...nodes); }
+  get childNodes() { return this.children; }
   replaceChildren(...nodes) { this.children = nodes; }
   addEventListener() {}
   set textContent(words) { this.children = [document.createTextNode(words)]; }

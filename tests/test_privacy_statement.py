@@ -53,7 +53,7 @@ def test_the_form_in_the_page_sends_only_what_is_told():
     """The page's own list of what it sends, and not only what the function takes: a new field fails in either place."""
     share = PAGES["share.js"]
     report = re.search(r"const report = \{(.*?)\};\n", share, re.S).group(1)
-    sent = set(re.findall(r"(?:^|[{,])\s*(\w+):", report)) - {"website"}   # a trap no person sees
+    sent = set(re.findall(r"(?:^|[{,])\s*(\w+)\s*(?=[:,}]|$)", report)) - {"website"}   # a trap no person sees
     assert {"kind", "message", "page", "view", "build", "row", "source"} <= sent
     told = {a or b for a, b in re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M)}
     assert sent - {"email", "questions"} == told
@@ -63,6 +63,8 @@ def test_the_form_in_the_page_sends_only_what_is_told():
 
 def test_what_a_reader_may_not_expect_is_told():
     assert "søkeordene dine" in STATEMENT and "GitHub-brukernavnet ditt" in STATEMENT and "uten at du trykker på knappen" in STATEMENT
+    opened = STATEMENT[STATEMENT.index("Noe lagres bare ved at du åpner en side"):].split("Resten lagres", 1)[0]
+    assert all(words in opened for words in ("de siste sidene", "hvor nye lovdataene var", "oppsettet i Utforsk", "Kommunen din"))
 
 
 def test_the_pages_set_no_cookie_and_ask_no_one_else():

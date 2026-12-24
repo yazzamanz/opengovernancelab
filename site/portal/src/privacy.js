@@ -60,7 +60,7 @@ async function privacyView() {
       "Det du sender med skjemaet «Si fra», blir offentlig."]),
     el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
     part("I nettleseren din",
-      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Resten lagres når du velger eller skriver noe. Lagringen sender ingenting til oss."),
+      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, hvor nye lovdataene var, og oppsettet i Utforsk. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Lagringen sender ingenting til oss."),
       items(KEPT.map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
     part("Når du åpner en side",
