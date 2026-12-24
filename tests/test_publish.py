@@ -7,10 +7,11 @@ import json
 import sys
 import tarfile
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
-from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
+from ogl_publish.api import FORMS_LICENCE, MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
@@ -26,8 +27,10 @@ OUT = f"outside_text:{LAW}:vedlegg-1"   # text outside the sections (issue #515)
 
 def small_graph() -> dict:
     nodes = [
-        {"id": LAW, "type": "law", "title": "Lov om prøving", "short_title": "Prøveloven", "eli": "https://lovdata.no/eli/lov/2001/01/01/1", "lov_id": "2001-01-01-1"},
-        {"id": REG, "type": "forskrift", "title": "Forskrift om prøving av barnehager", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2", "lov_id": "2002-02-02-2"},
+        {"id": LAW, "type": "law", "title": "Lov om prøving", "short_title": "Prøveloven", "eli": "https://lovdata.no/eli/lov/2001/01/01/1", "lov_id": "2001-01-01-1",
+         "ministries": ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"]},
+        {"id": REG, "type": "forskrift", "title": "Forskrift om prøving av barnehager", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2", "lov_id": "2002-02-02-2",
+         "ministries": ["Kunnskapsdepartementet"]},
         {"id": "chapter:2001-01-01-1:kapittel-1", "type": "chapter", "law_id": LAW, "number": "1", "title": "Innledning"},
         {"id": "chapter:2002-02-02-2:0", "type": "chapter", "law_id": REG, "number": "0", "title": "Uten kapittel"},
         {"id": S1, "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": "1", "title": "Formål", "status": "in_force"},
@@ -53,7 +56,8 @@ def small_graph() -> dict:
 def document_file(dokid: str, title: str, header: str, body: str) -> str:
     legacy = ("LOV-" if "/lov/" in dokid else "FOR-") + dokid.rsplit("/", 1)[1]   # as the packs write it; the parser reads the id from it
     return (f'<html lang="nb"><head><title>{title}</title></head><body><header class="documentHeader"><dl class="data-document-key-info">'
-            f'<dt class="legacyID">Datokode</dt><dd class="legacyID">{legacy}</dd><dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>{header}</dl></header>'
+            f'<dt class="legacyID">Datokode</dt><dd class="legacyID">{legacy}</dd><dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>'
+            f'<dt class="ministry">Departement</dt><dd class="ministry"><ul><li>Kunnskapsdepartementet</li></ul></dd>{header}</dl></header>'
             f'<main class="documentBody" id="dokument">{body}</main></body></html>')
 
 
@@ -613,7 +617,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
             continue
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the envelope
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -2009,6 +2013,44 @@ def test_the_registers_date_is_the_newest_approval_it_states():
     assert forms._newest_approval([{"approved_as_written": "not a date"}]) is None
 
 
+def test_a_document_names_its_ministries_and_can_be_asked_for_by_one(api: Api):
+    assert get(api, f"/v1/documents/{LAW}")["data"]["ministries"] == ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"]
+    assert get(api, f"/v1/sections/{R1}")["data"]["document"]["ministries"] == ["Kunnskapsdepartementet"]
+    asked = lambda name: [d["id"] for d in get(api, "/v1/documents", f"ministry={quote(name)}")["data"]]
+    assert asked("Kommunal- og distriktsdepartementet") == [LAW] and set(asked("Kunnskapsdepartementet")) == {LAW, REG}
+    assert asked("Kunnskaps") == []   # the whole name, never a part of it
+    assert next(r for r in get(api, "/v1/duties")["data"] if r["document_id"] == LAW)["ministries"][0] == "Kommunal- og distriktsdepartementet"
+
+
+def test_a_ministry_is_counted_with_its_laws_and_the_duty_candidates_in_them(api: Api):
+    body = get(api, "/v1/ministries")
+    rows = {r["ministry"]: r for r in body["data"]}
+    per_law, per_regulation = (get(api, "/v1/duties", f"kind={k}")["page"] for k in ("law", "forskrift"))
+    assert set(rows) == {"Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"} and body["page"]["ministries"] == 2
+    # a law with two ministries is under both, and once in the totals
+    assert [rows[m]["laws"] for m in sorted(rows)] == [1, 1] and body["page"]["laws"] == 1 and body["page"]["laws_without_a_ministry"] == 0
+    assert body["page"]["law_duty_candidates"] == per_law["candidates"] and body["page"]["laws_with_duty_candidates"] == per_law["laws"]
+    assert body["page"]["regulation_duty_candidates"] == per_regulation["candidates"]
+    assert rows["Kommunal- og distriktsdepartementet"]["regulation_duty_candidates"] == 0
+    assert MINISTRIES_ARE in body["caveats"] and MINISTRY_DUTIES_ARE in body["caveats"]
+    one = get(api, "/v1/ministries/" + quote("Kunnskapsdepartementet"))["data"]
+    assert [d["id"] for d in one["documents"]] == [LAW, REG] and sum(d["duty_candidates"] for d in one["documents"] if d["kind"] == "law") == one["law_duty_candidates"]
+    assert api.answer("GET", "/v1/ministries/Finnes-ikke", "")[0] == 404
+
+
+def test_without_duty_candidates_the_ministries_have_no_count_of_them_and_not_zero(tmp_path: Path):
+    graph = small_graph()
+    del graph["nodes"][1]["ministries"]   # and a document whose header names none is said to have none
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph), "utf-8")
+    build = Build([Input(name="law_graph", path=str(path), source="x", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata")])
+    lawgraph.run(build, {})
+    assert build.notes["law_graph"]["documents_without_a_ministry"] == 1
+    body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), "/v1/ministries")
+    assert all(r["law_duty_candidates"] is None for r in body["data"]) and body["page"]["laws_with_duty_candidates"] is None
+    assert body["page"]["regulations_without_a_ministry"] == 1 and MINISTRY_DUTIES_ARE not in body["caveats"]
+
+
 def test_the_counts_for_screening_are_what_the_tables_hold(api: Api):
     """Value case 11: each count is made again here from the rows of the other tables."""
     db = api.db
@@ -2140,7 +2182,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
-                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "in_force_decree": None}]
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "ministries": ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"], "in_force_decree": None}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
@@ -2307,7 +2349,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
             continue
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the caveats
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
         if untranslated:

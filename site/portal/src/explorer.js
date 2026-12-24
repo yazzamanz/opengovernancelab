@@ -233,7 +233,9 @@ async function section(id) {
     { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", target: "liste-tjeneste" },
     { n: figures.spending.length, figure: one ? kroner(one.net) : null, label: "KOSTRA-funksjoner med kostnad for hele landet", one: one ? "brukte " + ACCOUNTS_OF[one.level] + " netto på hele funksjonen " + one.label + " i " + one.year + ", for hele landet og ikke for paragrafen" : "",
       none: services && services.page.through_chapters && !areaLines.length ? "kostnad" : null, target: "liste-kostnad" },
-    { n: figures.users.length, figure: figures.users.length === 1 ? number(figures.users[0].users) : null, label: "tall for brukere i hele landet", one: figures.users.length === 1 ? "brukere i hele landet: " + figures.users[0].users_label + ", " + figures.users[0].users_year : "", target: "liste-kostnad" },
+    { n: figures.counts.length, figure: figures.counts.length === 1 ? number(figures.counts[0].count) : null, label: "tall for hvor mange tjenestene når i hele landet, ikke for paragrafen",
+      one: figures.counts.length === 1 ? figures.counts[0].words + " i hele landet i " + figures.counts[0].year + ", for hele tjenesten og ikke for paragrafen" : "", target: "liste-kostnad", mark: notReviewed },
+    { n: figures.users.length, figure: figures.users.length === 1 ? number(figures.users[0].users) : null, label: "tall for brukere i hele landet, ikke for paragrafen", one: figures.users.length === 1 ? "brukere i hele landet i " + figures.users[0].users_year + " (" + figures.users[0].users_label + "), for hele tjenesteområdet og ikke for paragrafen" : "", target: "liste-kostnad" },
     { n: indicators && indicators.data ? indicators.data.length : 0, label: "KOSTRA-tall per kommune", one: "KOSTRA-tall per kommune", target: "liste-kostra", mark: notReviewed },
     { n: skjema.length, label: "rapporteringsskjemaer oppgir paragrafen som hjemmel", one: "rapporteringsskjema oppgir paragrafen som hjemmel", none: onSection && onDocument && !wholeForms ? "rapporteringsskjemaer" : null, target: "liste-skjema" },
     { n: wholeForms, label: "rapporteringsskjemaer oppgir hele " + WHOLE(d) + " som hjemmel, uten å nevne paragraf", one: "rapporteringsskjema oppgir hele " + WHOLE(d) + " som hjemmel, uten å nevne paragraf", hash: "forms/" + enc(d.id) },
@@ -247,13 +249,13 @@ async function section(id) {
   const jumpTo = (target, words) => { const b = el("button", { type: "button", class: "jump" }, words); b.addEventListener("click", () => { const to = document.getElementById(target) || document.getElementById("liste-kommentar") || document.getElementById("liste-uttalelse"); if (to) { to.scrollIntoView(); to.focus({ preventScroll: true }); } }); return b; };
   const notFound = around.filter(a => !a.n && a.none).map(a => a.none);
   const listed = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " eller " + words[words.length - 1];
-  const noUsers = tied.length && !areaLines.length && !figures.users.length;
+  const noUsers = tied.length && !areaLines.length && !figures.users.length && !figures.counts.length;
   const notRead = rulings && remarks ? "" : rulings ? "Forarbeider" : remarks ? "Rettsavgjørelser" : "Rettsavgjørelser og forarbeider";   // what this build has not read at all
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
     el("h3", { id: "impact-title" }, "Hva henger sammen med ", el("span", { style: "white-space: nowrap" }, name)),
     el("p", { class: "soft" }, "Oversikten sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
     around.some(a => a.n) ? el("ul", { class: "layers around" }, around.filter(a => a.n).map(a => { const words = a.n === 1 ? a.one : a.label;
-      return el("li", { class: a.figure && a.figure.length > 6 ? "wide" : null }, el("span", { class: "figure" }, a.figure || number(a.n)), el("span", {}, a.hash ? link(a.hash, words) : jumpTo(a.target, words), a.mark ? [" ", a.mark()] : null)); })) : null,
+      return el("li", { class: a.figure && a.figure.length > 4 ? "wide" : null }, el("span", { class: "figure" }, a.figure || number(a.n)), el("span", {}, a.hash ? link(a.hash, words) : jumpTo(a.target, words), a.mark ? [" ", a.mark()] : null)); })) : null,
     notFound.length ? el("p", { class: "soft" }, "Vi fant ikke " + listed(notFound) + " knyttet til paragrafen i dataene. Det kan likevel finnes.") : null,
     noUsers || notRead ? el("p", { class: "soft" }, noUsers ? "Vi har ikke tall for antall brukere ennå. " : "", notRead ? notRead + (noUsers ? " er heller ikke med ennå." : " er ikke med ennå.") : "") : null,
     layer3 ? [el("h4", {}, "Neste steg: det som viser til disse forskriftene"), layer3] : null,
@@ -270,7 +272,7 @@ async function section(id) {
   show(trailBar(),
     el("p", { class: "crumbs" }, link("document/" + enc(d.id), d.title), s.chapters.slice().reverse().map(c => [" › ", c.title || c.number])),
     atLovdata(d, s),
-    el("h1", { class: "small" }, title),
+    el("h1", { class: "small" }, title), ministryLine(d),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     ["not_in_force", "in_force_in_part"].includes(d.in_force_state) ? inForceNote(d) : null, d.will_be_repealed_by ? repealNotes(d) : null,
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
@@ -447,7 +449,7 @@ async function documentView(id) {
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
-    el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null,
+    el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null, ministryLine(d),
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
