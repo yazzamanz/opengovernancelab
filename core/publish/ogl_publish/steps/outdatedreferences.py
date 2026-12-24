@@ -27,6 +27,15 @@ such rows in laws, and 88 of 110 drawn at random in regulations, to be likely fa
 
 **Evidence.** A row is called repealed only when it carries the words that say so: the note Lovdata writes under the section,
 or its heading, or the sentence in Norsk Lovtidend. A hard check holds it.
+
+**Anyone can check a row, with proof** (issue #559). A report from the portal is a claim. When its source has been opened and
+says what the report says, a line is written by hand in ``core/publish/checks/outdated_references.jsonl`` (``--reference-checks``)
+and the row shows the answer and the source. Two checks that disagree are both kept. A checked row is still ``unreviewed``:
+who sent the report is not known, and no lawyer has read it.
+
+**The random sample.** People report the rows that look wrong, so the reports cannot say how often the check is right. The
+rows with ``in_sample`` can: they are the ``SAMPLE`` rows with the lowest id among those not set aside, and an id is a checksum of
+what the row is about, so the draw has nothing to do with what the row says. A share is given only when all of them are read.
 """
 
 from __future__ import annotations
@@ -54,6 +63,9 @@ PACKS = ("laws_pack", "regulations_pack")
 # The two packs of 23 December 2026 have 127,743 such links in the text in force, and Lovtidend 5,789 repeals of whole acts.
 FEWEST_LINKS = 100_000
 FEWEST_REPEALS = 5_000
+CHECKS = "reference_checks"  # the input with the rows somebody has checked against a source
+ANSWERS = ("outdated", "right", "unsure")
+SAMPLE = 100
 
 REPEALED = ("section_repealed", "chapter_repealed", "document_repealed")
 KINDS = (*REPEALED, "document_not_in_packs", "section_not_found", "ledd_not_found")
@@ -78,11 +90,26 @@ OUTDATED_REFERENCE = Table(
         Column("lovdata_footnotes", "json", nullable=False, description="footnotes in the same section where Lovdata's editors say that something is a slip (\"Inkurie\"), repealed or to be read as another provision; "
                                                                         "they can be about another citation in the section"),
         Column("set_aside", description="why the row is kept apart: " + ", ".join(SET_ASIDE) + "; null when nothing in the words says so, which does not make it a fault"),
+        Column("mentions_kommune", "boolean", nullable=False, description="the section that cites, or the title of its document, has the word kommune or fylkeskommune in some form (kommunal, vertskommune); kommunikasjon and a ministry's name do not count"),
+        Column("in_sample", "boolean", nullable=False, description=f"one of the {SAMPLE} rows drawn at random among those not set aside; only from these can a share be given, when all are read"),
         Column("method", nullable=False), Column("method_version", "integer", nullable=False),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 
-TABLES = (OUTDATED_REFERENCE,)
+OUTDATED_REFERENCE_CHECK = Table(
+    name="outdated_reference_check", sources=(CHECKS,),
+    description="What a check of one row of outdated_reference against a source came to. Two that disagree are both kept. It is not a lawyer's review.",
+    key=("id",), indexes=(("reference_id",),),
+    columns=(
+        Column("id", nullable=False), Column("reference_id", nullable=False, description="the row of outdated_reference"),
+        Column("answer", nullable=False, description="outdated: the reference should be changed; right: it is right as it stands; unsure: the source does not settle it"),
+        Column("source", nullable=False, description="the address of the source that was opened"), Column("source_says", nullable=False, description="what the source says, and where in it"),
+        Column("report", nullable=False, description="the issue with the report"), Column("checked_on", nullable=False, description="the day the source was opened and compared with the report"),
+    ))
+
+TABLES = (OUTDATED_REFERENCE, OUTDATED_REFERENCE_CHECK)
+_REPORT = re.compile(r"https://github\.com/yazzamanz/opengovernancelab/issues/\d+")
+_CHECK_FIELDS = {"reference_id", "section_id", "cited_document_id", "answer", "source", "source_says", "report", "checked_on"}
 
 # What stands in these is not the text in force: notes, footnotes, the text of an amendment, text for later, a consolidation's own words.
 _NOT_THE_TEXT = {"changesToParent", "footnotes", "footnote", "document-change", "change", "futureLegalArticle", "consolidationElement"}
@@ -268,12 +295,44 @@ def find(files: list[Mapping[str, Any]], repeals: Iterable[Mapping[str, Any]]) -
     return list(rows.values()), count
 
 
+# "Kommunal- og moderniseringsdepartementet" is a ministry and no kommune; "kommunikasjon" and "kommunisere" are other words.
+_MINISTRY = re.compile(r"kommunal(?:- og [\w -]{0,40}?)?departement", re.I)
+_KOMMUNE = re.compile(r"kommun(?!ika|is)", re.I)
+
+
+def mentions_kommune(text: str) -> bool:
+    return bool(_KOMMUNE.search(_MINISTRY.sub(" ", text)))
+
+
+def _faults(check: Mapping[str, Any], row: Mapping[str, Any] | None) -> list[str]:
+    """What is wrong with a line somebody wrote. A line about a row that is gone is right: the law may have been put in order."""
+    if set(check) != _CHECK_FIELDS or not all(isinstance(v, str) and v.strip() for v in check.values()):
+        return ["the fields are not " + ", ".join(sorted(_CHECK_FIELDS)) + ", each with text"]
+    return [words for words, wrong in (
+        ("answer is not one of " + ", ".join(ANSWERS), check["answer"] not in ANSWERS), ("source is not an https address", not re.match(r"https://[^\s/]+\.[^\s/]+/\S", check["source"])),
+        ("report is not an issue of this repository", not _REPORT.fullmatch(check["report"])), ("checked_on is not a day", not re.fullmatch(r"\d{4}-\d{2}-\d{2}", check["checked_on"])),
+        ("the row is about another reference", row is not None and (row["section_id"], row["cited_document_id"]) != (check["section_id"], check["cited_document_id"]))) if wrong]
+
+
+def _add_checks(build: Build, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The table of checks, when the build is given any file of them, and what the build says of it."""
+    if CHECKS not in {i.name for i in build.inputs}:
+        return {"checked": 0}
+    checks, by_id = _lines(Path(build.input(CHECKS).path)), {r["id"]: r for r in rows}
+    build.check_none("outdated references: every check names its row, its answer, its source and its report",
+                     [f"line {n}: {fault}" for n, check in enumerate(checks, 1) for fault in _faults(check, by_id.get(check.get("reference_id")))])
+    kept = [c for c in checks if c.get("reference_id") in by_id]
+    build.add(OUTDATED_REFERENCE_CHECK, [
+        {"id": "check:" + hashlib.sha256(json.dumps(c, sort_keys=True).encode()).hexdigest()[:20], **{k: c.get(k) for k in ("reference_id", "answer", "source", "source_says", "report", "checked_on")}} for c in kept])
+    return {"checked": len({c["reference_id"] for c in kept}), "checks_of_rows_that_are_gone": len(checks) - len(kept)}
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     path = Path(build.input(INPUT).path)
     manifest_path = path.parent / "repeals.manifest.json"
     manifest = json.loads(manifest_path.read_text("utf-8")) if manifest_path.exists() else {}
     repeals = _lines(path)
-    documents, sections = {r["id"]: r for r in build.rows("document")}, {r["id"] for r in build.rows("section")}
+    documents, sections = {r["id"]: r for r in build.rows("document")}, {r["id"]: r for r in build.rows("section")}
     files, unread = [], 0
     for name in PACKS:
         for found in Kept.from_environment(f"outdated-references-{name.replace('_', '-')}", [Path(__file__)]).each(_members(Path(build.input(name).path)), read_file):
@@ -287,6 +346,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     for row in kept:
         if row["cited_section_id"] not in sections:
             row["cited_section_id"] = None
+        said = f"{documents[row['document_id']].get('title')} {sections[row['section_id']].get('title')} {sections[row['section_id']].get('text')} {row['words']}"
+        row["mentions_kommune"] = mentions_kommune(said)
+    drawn = {r["id"] for r in sorted((r for r in kept if not r["set_aside"]), key=lambda r: r["id"])[:SAMPLE]}
+    for row in kept:
+        row["in_sample"] = row["id"] in drawn
     build.add(OUTDATED_REFERENCE, kept)
     newest = max((r["act"].split(":")[1][:10] for r in repeals), default=None)
     if newest:
@@ -301,11 +365,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("outdated references: every row is unreviewed", [r["id"] for r in kept if r["review_status"] != "unreviewed"])
     left = [r for r in kept if not r["set_aside"]]
     build.notes["outdated_references"] = {
-        "is": "candidates found by a program; nobody has reviewed them, and how many are faults has not been measured by a second reader. The counts are not for the portal",
+        "is": "candidates found by a program; nobody has reviewed them, and how many are faults is not measured. The count of rows is never a count of faults",
         "links_read": count["links"], "rows": len(kept), "set_aside": dict(sorted(Counter(r["set_aside"] for r in kept if r["set_aside"]).items())),
         "not_set_aside": {kind: dict(sorted(Counter(r["kind"] for r in left if r["document_id"].startswith(prefix)).items())) for kind, prefix in (("laws", "law:"), ("regulations", "forskrift:"))},
         "links_to_something_gone_outside_a_section_in_force": count["gone_but_cited_outside_a_section_in_force"], "rows_whose_section_is_not_in_the_build": len(rows) - len(kept),
-        "files_not_read": unread, "method": METHOD, "method_version": METHOD_VERSION, "reviewed": 0,
+        "files_not_read": unread, "method": METHOD, "method_version": METHOD_VERSION, "reviewed": 0, "in_sample": len(drawn), **_add_checks(build, kept),
     }
 
 

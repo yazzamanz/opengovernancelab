@@ -312,6 +312,13 @@ mkdir -p "$WORK/law-changes"
 stored law-changes --out "$WORK/law-changes" -- -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
 wc -l "$WORK/law-changes/law_changes.jsonl"
 
+# The laws and regulations each act says it repeals whole (issues #554 and #559): the same packs again, nothing fetched. With them the
+# build lists references in current law to provisions that are gone, as possible faults for anyone to check with proof.
+step "Norsk Lovtidend: what each act repeals"
+mkdir -p "$WORK/repeals"
+stored repeals --out "$WORK/repeals" -- -m lovtidend repeals "${lovtidend_packs[@]}" --out "$WORK/repeals" > "$WORK/repeals.log"
+wc -l "$WORK/repeals/repeals.jsonl"
+
 # Users and cost of service areas (issue #18), with SSB's figures asked for above. This project's own links from a section to a
 # service area are looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
 # unreviewed and the build holds them there.
@@ -422,6 +429,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
+  --repeals "$WORK/repeals/repeals.jsonl" --reference-checks core/publish/checks/outdated_references.jsonl \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   ${guides[@]+"${guides[@]}"} \
