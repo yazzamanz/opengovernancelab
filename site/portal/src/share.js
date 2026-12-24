@@ -11,7 +11,7 @@ function plain(node) {   // the text of a node; a mark such as "Ikke validert" i
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
-  return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
+  return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br, li") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
 }
 function asText(root) {
   const out = [];
