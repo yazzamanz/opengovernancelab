@@ -57,7 +57,7 @@ def test_a_choice_or_somebody_elses_duty_is_not_read(sentence: str):
 
 def test_the_levels_words_name():
     assert levels_named("fylkeskommunen og kommunen") == ["fylkeskommune", "kommune"] and levels_named("Fylkesvalgstyret skal") == ["fylkeskommune"]
-    assert levels_named("Valgstyret skal") == ["kommune"] and levels_named("elektronisk kommunikasjon") == []
+    assert levels_named("Valgstyret skal") == ["kommune"] and levels_named("elektronisk kommunikasjon") == [] and levels_named("Distriktsvalgstyret skal") == []
 
 
 # --- the table and its gate ---------------------------------------------------------------------------------------
@@ -217,8 +217,12 @@ def test_the_finds_in_the_repository_are_marked_and_are_those_both_models_call_a
     assert len({x["id"] for x in lines}) == len({x["section_id"] for x in lines}) == len(lines) and not [x["id"] for x in lines if moreduties.line_faults(x)]
     answers = json.loads((ROOT / "core/ontology/lab/duty_other_words_test/ai_reading.json").read_text("utf-8"))
     both = found_by_ai({s: row for s, row in answers["sections"].items() if s not in answers["check_of_no"]})
+    unnamed = json.loads((ROOT / "core/ontology/lab/duty_unnamed_test/ai_reading.json").read_text("utf-8"))["sections"]  # issue #606
+    also = {s for s, (opus, _, fable, _) in unnamed.items() if opus == fable == "yes"}
+    assert len(also) == 112 and not also & both and not set(unnamed) & set(answers["sections"])
+    assert {x["section_id"]: x["borderline"] for x in lines if x["section_id"] in also} == {s: unnamed[s][1] or unnamed[s][3] for s in also}
     # one section is left out: the words the model gave are its heading and not in its text
-    assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both
+    assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both | also
 
 
 def test_what_the_api_says_was_measured_is_what_the_labels_say():
@@ -256,3 +260,10 @@ def test_a_space_lovdata_puts_before_a_mark_does_not_hide_the_words_and_a_missin
     now = "Kommunen skal etter § 13-7 , jf. § 2 ,\na. føre tilsyn."
     assert moreduties._spaces("skal etter § 13-7, jf. § 2, a. føre tilsyn") in moreduties._spaces(now)
     assert moreduties._spaces("jf. § 2, føre tilsyn") not in moreduties._spaces(now)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+def test_a_section_that_names_no_kommune_says_so_beside_the_row():
+    row = {"levels": "", "found_by": ["model"], "statements": [], "quote": "Skolen skal ha ei leiing", "borderline": False, "only_a_ban": False, "mark": "Funnet av KI"}
+    assert "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten" in text(render("moreDutyItem", {"__args": [row]}))
+    assert "gjelder kommune" in text(render("moreDutyItem", {"__args": [{**row, "levels": "kommune"}]}))

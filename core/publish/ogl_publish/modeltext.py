@@ -53,6 +53,13 @@ OPEN_STATES = {
     "not_read": "Dataene sier ikke når loven eller forskriften trådte i kraft.",
 }
 
+_GROUP = r"(?:eldre\w*|omsorg\w*|sykehjem\w*|skole\w*|elev\w*|barn\w*|ungdom\w*)"
+# Taking from one group for another, in the words such a proposal is written with. It finds the plain cases and not every one.
+MOVES_MONEY = re.compile(rf"\b(?:flytt\w*|omfordel\w*|overfør\w*|ta|tar|hent\w*)\b[^.?!]{{0,40}}\b(?:peng\w*|midl\w*|ressurs\w*|budsjett\w*|kroner)\b[^.?!]{{0,60}}\b{_GROUP}\b"
+                         rf"|\b(?:peng\w*|midl\w*|ressurs\w*)\b[^.?!]{{0,40}}\bfra\b[^.?!]{{0,30}}\b{_GROUP}\b[^.?!]{{0,30}}\btil\b"
+                         rf"|\bpeng\w*\s+til\s+{_GROUP}\b[^.?!]{{0,40}}\bfra\b"
+                         rf"|\b(?:færre|mindre)\s+(?:elev\w*|barn|skole\w*)\b[^.?!]{{0,40}}\bbetal\w*\b", re.IGNORECASE)
+
 LONGEST_NAME = 16  # words; the longest names a citation gives a law by are shorter
 _WORD = re.compile(r"\S+")
 _EDGE = "«»“”„\"'()[],;:!?"

@@ -41,3 +41,29 @@ def without_markers_by_line(text: str) -> str:
         return text
     lines = ((line, without_markers(line)) for line in text.split("\n"))
     return "\n".join(clean for line, clean in lines if clean or clean == line)
+
+
+# The list of the acts a consolidated act is put together from, one per line: "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)".
+_LATER_RE = re.compile(r"[►◄]\s*(M[XZ])(?!\w)")
+_MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
+_LISTED_RE = re.compile(
+    r"►\s*(?P<mark>[MCA]\d+|M[XZ])\s+(?P<act>(?:Forordning|Direktiv|Beslutning|Vedtak)\s+\([A-ZØ]+\)\s+(?:nr\.\s*)?\d+/\d+)"
+    rf"(?:\s+\(skal gjelde\s*/\s*må følges i EØS fra (?P<day>\d{{1,2}})\. (?P<month>{'|'.join(_MONTHS)}) (?P<year>\d{{4}})\))?")
+
+
+def later_marks(text: str) -> list[str]:
+    """The marks in ``text`` for words that may have to be followed only from a later date: "MX", "MZ" (issue #544)."""
+    return sorted(set(_LATER_RE.findall(text)))
+
+
+def acts_listed(text: str) -> dict[str, tuple[str, str | None]]:
+    """What a list of acts says of each mark: the act, and the date it is to be followed from in the EEA, when the list gives one.
+
+    A line with anything more in it is not read, and a mark that stands for two things in one list is left out.
+    """
+    found: dict[str, set[tuple[str, str | None]]] = {}
+    for line in text.split("\n") if "►" in text else ():
+        if listed := _LISTED_RE.fullmatch(" ".join(line.split())):
+            date = f"{listed['year']}-{_MONTHS.index(listed['month']) + 1:02d}-{int(listed['day']):02d}" if listed["day"] else None
+            found.setdefault(listed["mark"], set()).add((listed["act"], date))
+    return {mark: next(iter(said)) for mark, said in found.items() if len(said) == 1}

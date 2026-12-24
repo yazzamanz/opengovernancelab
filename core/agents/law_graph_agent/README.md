@@ -81,7 +81,9 @@ exact SHA-256 digests (no cache `restore-keys`):
 - Regulations: `NLOD_FORSKRIFT_PACK` / `NLOD_FORSKRIFT_PACK_SHA256`
   (currently `621e94d7…`) for `gjeldende-sentrale-forskrifter.tar.bz2`.
 
-When Lovdata publishes a new pack and CI fails the checksum check:
+Lovdata serves only its newest packs. The pinned ones are read from GitHub's cache, or else from the release
+`test-packs` of this repository, where the workflow keeps each pinned edition (`scripts/test_packs.sh`), so a new
+pack from Lovdata does not stop the tests. To move the tests to a newer pack:
 
 1. Download the new pack and compute `sha256sum` of the archive.
 2. Set the matching `*_SHA256` value in `.github/workflows/tests.yml`.
