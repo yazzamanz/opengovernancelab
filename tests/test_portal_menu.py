@@ -65,6 +65,10 @@ frame.addEventListener("load", async () => {
   for (const hash of %s) { w.location.hash = hash; await wait(250); out[hash] = current(); }
   w.location.hash = "forms"; await wait(250); w.location.hash = "feedback"; await wait(250); out.underForm = current();
   w.location.hash = ""; await wait(250); out.back = current();
+  const top = d.querySelector(".top"), pick = d.getElementById("vis-som");
+  d.getElementById("meny-knapp").click(); out.opened = top.classList.contains("open");
+  pick.value = "departement"; pick.dispatchEvent(new w.Event("change")); await wait(250);
+  out.chosen = [top.classList.contains("open"), d.querySelector("h1").textContent];
   document.getElementById("out").textContent = JSON.stringify(out);
 });
 </script>
@@ -85,3 +89,4 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Stortinget=page"], ["Skjemaer=page"],
                                       ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
+    assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen
