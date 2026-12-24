@@ -16,7 +16,7 @@
 The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. The main content is also written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
 
 - [les/index.html](les/index.html): where to begin, and where an address with `#` is found.
-- [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users and SSB's projection.
+- [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users, key figures, residents and SSB's projection. Some open with a summary a language model wrote, marked "Ikke validert", where each statement says whether it is a fact, an analysis or a proposal and links to its sources.
 - [les/tjenester.html](les/tjenester.html): the draft service types, each with the law's own text. Unreviewed.
 - [les/tjenesteomrader.html](les/tjenesteomrader.html): cost and users per service area, for the country and kommune by kommune.
 - [les/lovlab.html](les/lovlab.html): what Lovlab shows for a section, and the sum it does.
