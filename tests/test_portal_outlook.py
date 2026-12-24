@@ -119,3 +119,9 @@ def test_a_reader_can_choose_a_year_and_repack_the_sack(used: dict):  # noqa: F8
     assert way["packed"].startswith("Valget gir hver mindre å bære.") and "med endringene du har valgt" in way["lead"] and "eldreomsorg −5 % per innbygger" in way["table"]
     assert way["reset"].startswith("Trykk pluss eller minus") and way["wide"] <= 0
     assert "Mot 2040 får hver i arbeidsfør alder mer å bære" in way["note"] and "Pakk om sekken" not in way["note"] and "Dette er ikke en budsjettprognose" in way["note"]
+
+
+def test_the_words_on_the_hill_have_an_edge_so_that_no_line_runs_through_them():   # issue #602
+    source, styles = (ROOT / "site" / "portal" / "src" / "outlook.js").read_text("utf-8"), (ROOT / "site" / "portal" / "src" / "styles.css").read_text("utf-8")
+    assert 'class: "halo on-hill" }, "Brattest her")' in source
+    assert ".o-land .halo{paint-order:stroke;" in styles and ".o-land .on-hill{stroke:var(--hill-2)}" in styles
