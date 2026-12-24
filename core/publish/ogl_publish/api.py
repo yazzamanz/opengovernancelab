@@ -1231,8 +1231,9 @@ SECTION_SERVICES_ARE = ("The services beside a section are this project's readin
                         "others are there because an AI model read the chapter the section stands in, or the whole law or regulation, as being about the "
                         "service; via says which, and that the section itself mentions the service is not claimed. The model read titles, not the text of "
                         "every section. A section without a service here may still matter to one.")
-SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function or service area. They are never the cost "
-                           "or the users of one section or one service: a function can hold several services. Where there is no figure, SSB counts none "
+SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function, service area or service. They are never the cost "
+                           "or the users of one section, and spending is not that of one service: a function can hold several. A count may be of the service itself; "
+                           "that it belongs to the service is a draft no person has reviewed. Where there is no figure, SSB counts none "
                            "or this project has not read it; it is never zero.")
 SECTION_SERVICES_READ = ("The services beside a section are this project's reading, and no person has reviewed it. Only services read from the section itself are "
                          "here: this build has no reading of what each chapter is about. A section without a service here may still matter to one.")
@@ -1286,13 +1287,20 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
         lines = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute(
             'SELECT c.id, c.service_area_id, c.label, c.functions, c.users, c.users_label, c.users_year, c.kommuner_with_users, c.users_table '
             'FROM "service_area_cost" AS c WHERE c.users IS NOT NULL ORDER BY c.id'))]
+    counted: dict[str, list[dict[str, Any]]] = {}
+    if wanted and _has_table(db, "service_count"):
+        for r in map(dict, db.execute('SELECT id, count, words, contents_label, part_label, ssb_table, year, generated_by, drafted, service_types FROM "service_count" ORDER BY id')):
+            for kind in json.loads(r.pop("service_types")):
+                counted.setdefault(kind, []).append(dict(r, generated_by=json.loads(r["generated_by"])))
     services = {}
     for r in map(dict, db.execute('SELECT id, label, level, recipients, kostra_functions, review_status FROM "service_type" ORDER BY id')) if wanted else ():
         if r["id"] in wanted:
             functions = json.loads(r.pop("kostra_functions"))
             services[r["id"]] = dict(r, kostra_functions=functions, registered_services=registered.get(r["id"], []),
                                      spending=[spending[c] for c in functions if c in spending],
-                                     users=[line for line in lines if set(line["functions"]) & set(functions)])
+                                     counts=counted.get(r["id"], []),
+                                     # a count of the service itself says more than the users of the whole line of cost it is part of
+                                     users=[] if r["id"] in counted else [line for line in lines if set(line["functions"]) & set(functions)])
     return {"services": services, "sections": ties, "through_chapters": _has_table(db, "section_service_tie")}
 
 
@@ -1302,7 +1310,7 @@ def section_services_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
 
 def section_services_tables(db: sqlite3.Connection) -> tuple[str, ...]:
     return ("service_type", "service_type_basis", *(t for t in ("section_service_tie", "service_type_catalogue_service", "catalogue_service", "kostra_function",
-                                                                "kostra_function_fylkeskommune", "service_area_cost") if _has_table(db, t)))
+                                                                "kostra_function_fylkeskommune", "service_area_cost", "service_count") if _has_table(db, t)))
 
 
 def section_services(request: Request) -> Answer:
@@ -2707,8 +2715,9 @@ NORWEGIAN: dict[str, str] = {
                            "likevel ha noe å si for en."),
     SECTION_SERVICES_READ: ("KI har koblet tjenester til paragrafen ut fra teksten i den, og ingen person har validert det. Hva resten av kapitlet handler om, er ikke vurdert her. "
                             "En paragraf uten tjeneste her kan likevel ha noe å si for en."),
-    SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon eller et helt tjenesteområde. De er aldri kostnaden eller brukerne "
-                              "til én paragraf eller én tjeneste: en funksjon kan romme flere tjenester. Der tallet mangler, teller SSB det ikke, eller vi har "
+    SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon, et tjenesteområde eller en tjeneste. De er aldri kostnaden eller brukerne "
+                              "til én paragraf, og kostnaden er ikke for én tjeneste: en funksjon kan romme flere. Et brukertall kan gjelde tjenesten selv; at det hører "
+                              "til tjenesten, er et utkast ingen person har validert. Der tallet mangler, teller SSB det ikke, eller vi har "
                               "ikke hentet det ennå; det er aldri null."),
     BUILD_BASIS_IS: ("Grunnlaget viser hva portalen har for å bygge en tjeneste, og hva som mangler: paragrafer, forskrifter, rundskriv og tall, og for noen få "
                      "tjenester også regler, data, saksgang og testtilfeller. Den delen er skrevet av en KI-økt, som er navngitt, og ingen fagperson har lest den. "
@@ -2858,7 +2867,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
-    SECTION_SERVICE_FIGURES: "Kostnad og brukere gjelder hele landet og en hel funksjon eller et helt tjenesteområde, aldri én paragraf eller tjeneste.",
+    SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }

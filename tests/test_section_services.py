@@ -13,7 +13,7 @@ from ogl_ontology.services import read_drafts
 from ogl_publish.api import NORWEGIAN, SECTION_SERVICE_FIGURES, SECTION_SERVICES_ARE, SECTION_SERVICES_READ, Api
 from ogl_publish.build import Build, Input
 from ogl_publish.steps.modeltext import drafts_of
-from ogl_publish.steps import modeltext
+from ogl_publish.steps import kostrafunctions, modeltext
 from ogl_publish.steps.services import TIES_MARKED, section_ties, tie_faults
 from ogl_publish.store import load
 from test_publish import R1, S1, S2, TIES, TYPE, get, make_build
@@ -125,6 +125,18 @@ def test_the_cost_is_said_to_be_for_the_whole_function_with_its_source_and_missi
 
 
 @needs_node
+def test_a_count_of_the_service_stands_with_ssbs_own_name_and_the_mark_is_on_the_tie():
+    count = {"id": "ssb:count:laerlinger", "count": 49337, "words": "lærlinger", "contents_label": "Lærlinger (antall)", "ssb_table": "12609", "year": "2025", "generated_by": {"model": "Claude Opus", "version": "5.6"}, "drafted": "2026-12-22"}
+    block = render("(a => sectionCostBlock(sectionFigures(a, null)))", {"data": [{**TIE, "service": {**SERVICE, "counts": [count]}}]})
+    said = text(block).replace("\u00a0", " ")
+    part = {**count, "contents_label": "Brukarar av omsorgstenester", "part_label": "Støttekontakt"}
+    assert "SSB kaller tallet «Brukarar av omsorgstenester», for «Støttekontakt»." in text(render("(a => sectionCostBlock(sectionFigures(a, null)))", {"data": [{**TIE, "service": {**SERVICE, "counts": [part]}}]}))
+    assert "49 337 lærlinger (2025)." in said and "SSB kaller tallet «Lærlinger (antall)»." in said
+    assert "At de hører til tjenestene over, er foreslått av KI (Claude Opus 5.6, 22.12.2026). " in said and "Ikke validert" in said and "ikke lest inn" not in said
+    assert "https://www.ssb.no/statbank/table/12609" in [a["attrs"]["href"] for a in find(block, "a")]
+
+
+@needs_node
 def test_a_figure_the_sections_own_service_area_shows_is_not_shown_twice():
     areas = {"data": [{"cost_lines": [{"id": "cost:1", "functions": ["570"]}]}]}
     assert render("(a => sectionCostBlock(sectionFigures(a.found, a.areas)) || document.createElement('nothing'))", {"found": FOUND, "areas": areas})["tag"] == "nothing"
@@ -138,6 +150,9 @@ def test_users_the_service_area_above_shows_are_never_said_to_be_missing_below()
     shown = "(a => sectionCostBlock(sectionFigures(a.found, a.areas)))"
     said = text(render(shown, {"found": found, "areas": {"data": [{"cost_lines": [dict(users, functions=["254"])]}]}}))
     assert "Fagopplæring i arbeidslivet" in said and "Vi har ikke tall" not in said and "Brukertallene står under tjenesteområdet over." in said
+    counted = {"id": "ssb:count:x", "count": 37226, "words": "brukere med støttekontakt", "contents_label": "Brukarar", "part_label": None, "ssb_table": "11642", "year": "2025", "generated_by": {"model": "a", "version": "1"}, "drafted": "2026-12-22"}
+    both = text(render(shown, {"found": {"data": [dict(TIE, service=dict(SERVICE, counts=[counted]))], "caveats": []}, "areas": {"data": [{"cost_lines": [dict(users, functions=["254"])]}]}}))
+    assert "Flere brukertall står under tjenesteområdet over." in both and "Vi har ikke tall" not in both
     without = text(render(shown, {"found": FOUND, "areas": {"data": [{"cost_lines": [{"id": "cost:2", "functions": ["254"], "users": None}]}]}}))
     assert "Vi har ikke tall for antall brukere av disse tjenestene ennå." in without
     own = render(shown, {"found": found, "areas": None})
@@ -157,6 +172,8 @@ def test_the_page_names_what_it_did_not_find_in_one_line_and_shows_no_row_of_zer
 
 def test_the_overview_says_beside_the_amount_that_it_is_not_the_sections_and_names_no_kind_whose_answer_failed():
     assert '", for hele landet og ikke for paragrafen"' in SECTION
+    assert '", for hele tjenesten og ikke for paragrafen"' in SECTION and '"), for hele tjenesteområdet og ikke for paragrafen"' in SECTION   # QA on PR 560: a lone count read as the section's own
+    assert SECTION.count('i hele landet, ikke for paragrafen"') == 2      # the same where there are several
     assert "none: onSection && onDocument && !wholeForms ?" in SECTION      # both answers on forms are needed before none is said to be found
     assert "gitt med hjemmel i paragrafen" in SECTION
 
@@ -194,3 +211,7 @@ def test_a_tie_read_from_the_section_says_which_model_wrote_the_service_types_en
     said = text(render('(a => sectionServicesBlock(a, { kind: "law" }))', {"data": [direct, TIE], "caveats": []}))
     assert "KI har også koblet tjenester til paragrafen ut fra lovteksten (Claude Fable 5.2, 19.12.2026)." in said
     assert "er foreslått av KI (Claude Opus 5.6, 22.12.2026) ut fra overskriftene." in said and "står ikke i dataene" not in said
+
+
+def test_the_counts_are_let_past_the_guard_only_while_their_own_check_has_passed():
+    assert modeltext.MARKS_HELD_BY["service_count"] == kostrafunctions.COUNTS_MARKED

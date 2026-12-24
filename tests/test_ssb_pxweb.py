@@ -283,7 +283,7 @@ def test_every_run_asks_ssb_through_the_connectors_own_way_of_asking():
     assert len(runs) >= 7 and all(inspect.signature(run).parameters["get"].default is pxweb.ask for run in runs)
 
 
-@pytest.mark.parametrize("command, table", [("accounts", "12143"), ("accounts", "12364"), ("function-totals", "12367"), ("function-totals", "12368")])
+@pytest.mark.parametrize("command, table", [("accounts", "12143"), ("accounts", "12364"), ("function-totals", "12367"), ("function-totals", "12368"), ("function-totals", "12005")])
 def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_used(tmp_path, monkeypatch, capsys, ssb, command, table):
     """Through the command itself. What is made of SSB's answers is not the point here, so that part is a stand-in."""
     from ssb_pxweb import __main__ as entry
@@ -291,6 +291,11 @@ def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_us
     monkeypatch.setattr(entry.klass, "kommuner_at", lambda on, get: {"0301": "Oslo"})
     monkeypatch.setattr(pxweb, "check", lambda dataset, number: None)
     monkeypatch.setattr(entry.accounts, "function_totals", lambda dataset, url, at, number, country: [{"id": f"{number}:{n}", "year": "2025"} for n in range(entry.FEWEST_FUNCTIONS)])
+
+    def read(retrieved_at, get):
+        get(pxweb.data_url("12005", {}))   # one of the counts of people in a service, which go in the same file
+        return [{"id": "ssb:count:a", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}]
+    monkeypatch.setattr(entry.counts, "read", read)
 
     def build(kommuner, tables, get, retrieved_at):
         for number in tables:
