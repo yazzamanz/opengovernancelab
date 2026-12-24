@@ -25,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rundskrivcomments, screening, servicecosts, serviceideas, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, dutyservices, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rundskrivcomments, screening, servicecosts, serviceideas, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -219,6 +219,8 @@ def _build(args: argparse.Namespace) -> int:
             steps.append(circularrequirements.run)
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
+    if args.duties and args.service_types:
+        steps.append(dutyservices.run)  # after both lists of candidates and the services: a line names a section on one and services on the other
     if args.service_types:
         steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     if args.graph_accuracy:
@@ -360,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
-                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
+                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, a section a model found a duty in by ogl_publish.steps.moreduties, and the services that meet a duty by ogl_publish.steps.dutyservices. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

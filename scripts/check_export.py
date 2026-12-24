@@ -152,6 +152,10 @@ def main(argv: list[str]) -> int:
         first = db.execute('SELECT section_id, document_id FROM "more_duty" ORDER BY generated_by IS NULL, id LIMIT 1').fetchone()
         more = [("/more-duties", {"limit": 200}), ("/more-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/more-duties", {})]
         whole += more + ([(f"/documents/{first[1]}/more-duties", {"limit": 5})] if first else [])
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_service'").fetchone():
+        first = db.execute('SELECT section_id, document_id FROM "duty_service" ORDER BY id LIMIT 1').fetchone() or (section, "")
+        whole += [("/duty-services", {"limit": 200}), ("/duty-services", {"sort": "service", "found": "no", "limit": 50, "after": "50"}), ("/duty-services", {"document": first[1], "limit": 50}),
+                  (f"/sections/{first[0]}/duty-service", {})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'reporting_duty'").fetchone():
         first = db.execute('SELECT section_id FROM "reporting_duty" ORDER BY id LIMIT 1').fetchone()
         reporting = [("/reporting-duties", {"limit": 200}), ("/reporting-duties", {"asks_for": "report", "recipient": "state", "limit": 200}),
@@ -204,7 +208,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/outdated-references", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
+            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/outdated-references", "/reporting-duties", "/kor-duties", "/more-duties", "/duty-services", "/ministries") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")

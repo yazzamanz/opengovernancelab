@@ -197,6 +197,7 @@ async function section(id) {
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
   const further = await api("/sections/" + enc(id) + "/more-duties").catch(notThere);   // null when the build has no further candidates; an empty list for most sections
+  const meets = await api("/sections/" + enc(id) + "/duty-service").catch(notThere);   // null when the build has no such reading; an empty list for most sections
   const services = await api("/sections/" + enc(id) + "/services").catch(notThere);   // null when the build has no service types; an empty list for many sections
   const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
@@ -329,6 +330,7 @@ async function section(id) {
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Ordene er paragrafens egne. Ingen person har validert at de legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, further.data.map(moreDutyItem)), caveats(further)) : null,
+    meets && meets.data.length ? dutyServiceBlock(meets) : null,
     korHere && korHere.data.length ? korList("Rapporteringsplikter som oppgir paragrafen som hjemmel", korHere) : null,
     reportingHere && reportingHere.data.length ? reportingOnSection(reportingHere) : null,
     tied.length ? sectionServicesBlock(services, d) : null,
@@ -365,7 +367,7 @@ async function section(id) {
       el("div", { class: "text" }, el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Det samme står som lister på siden."), focusGraph({ label: name, sub: law }, groups))),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
+  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, meets && meets.data.length ? meets : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (layer3) {
     const BOUND = 40;
@@ -448,6 +450,7 @@ async function documentView(id) {
   const asked = await api("/documents/" + enc(id) + "/circular-requirements").catch(notThere);   // null when the build has no requirements from circulars; an empty list for nearly every document
   const commented = comments && comments.data.length ? comments : null;
   const korHere = await api("/documents/" + enc(id) + "/kor-duties", { limit: 200 }).catch(notThere);   // null when the build does not have the register
+  const meets = d.kind === "law" ? await dutyServicesOf(id) : null;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const texts = (await all("/documents/" + enc(id) + "/outside-texts", {}, 10000).catch(error => notThere(error) || { data: [] })).data, waiting = [...texts];
@@ -489,7 +492,7 @@ async function documentView(id) {
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
-    formsOnDocument(d, forms),
+    formsOnDocument(d, forms), dutyServiceLine(meets, id),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", announced(c.act_href, changeWords(d.kind, c.act_href))]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,

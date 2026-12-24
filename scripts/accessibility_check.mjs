@@ -76,6 +76,7 @@ export const ROUTES = [
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
   { name: "more-duties", at: "more-duties" },
+  { name: "duty-services", at: "duty-services" },
   { name: "supervision", at: "supervision" },
   { name: "outdated-references", at: "outdated-references" },
   { name: "reporting", at: "reporting" },

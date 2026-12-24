@@ -354,7 +354,8 @@ async function dutiesView(asked) {
     others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress(kind), "Se " + number(others.page.found) + " paragrafer til som ikke er med her"),
       others.page.found_by_a_model ? ", de fleste funnet av KI. Ingen er validert." : ", funnet av " + PROGRAM + ". Ingen er validert.") : null,
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
-    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere"), " · ", link("departementer", "Se hvilke departementer pliktene kommer fra")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere"), " · ", link("departementer", "Se hvilke departementer pliktene kommer fra"),
+      kind === "law" && await dutyServicesOf("") ? [" · ", link("duty-services", "Se hvilke plikter vi ikke fant en tjeneste til")] : null), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 // The words about them on a law's or a regulation's own page: in the lead, and over their table.
@@ -363,13 +364,13 @@ const moreSection = (further, name) => el("section", { class: "group", id: "fler
       el("p", {}, "Disse står for seg fordi de er funnet på en annen måte. Ordene er paragrafens egne." + (further.data.some(byModel) ? " Der KI har funnet paragrafen, står modellen og datoen i raden." : "")), caveats(further), moreDutyTable(further.data, name));
 async function dutiesDocument(id) {
   const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(notThere)]);
-  const d = doc.data, further = others && others.data.length ? others : null;
+  const d = doc.data, further = others && others.data.length ? others : null, meets = await dutyServicesOf(id);
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. " + (further ? moreFound(further.data) : "") + "Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
-    dutyNote(id),
+    dutyNote(id), dutyServiceLine(meets, id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
     body.data.length ? dutyTable(body.data, docName(d.title, d.short_title)) : el("p", {}, "Det første programmet har ikke funnet noen kandidater her."),
