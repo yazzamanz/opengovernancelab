@@ -76,7 +76,7 @@ const coming = (() => {
     const node = kiBlock("summary", lead, { id: "ke-ki", about: "om endringene samlet" }, el("h2", {}, "Dette bør kommunen ta stilling til"),
       el("div", { class: "ki-top" },
         chosen.length ? el("section", {}, el("h3", {}, "Valg kommunen står foran"), chosen.map(e => el("details", { id: "ke-valg-" + idOf(e) },
-          el("summary", {}, el("span", {}, el("strong", {}, e.text.choice.question), el("span", { class: "ki-when" }, e.text.title + ". " + (e.date ? "Dato: " + inWords(e.date) : "Ingen dato ennå") + "."))),
+          el("summary", {}, el("span", {}, el("strong", {}, e.text.choice.question), " ", el("span", { class: "ki-when" }, e.text.title + ". " + (e.date ? "Dato: " + inWords(e.date) : "Ingen dato ennå") + "."))),
           el("div", { class: "ki-in" }, el("p", {}, kiTag("analyse"), " ", e.text.what), el("p", { class: "ki-refs" }, "Bygger på: ", toCard(e)),
             el("ul", { class: "ki-options" }, e.text.choice.ways.map(w => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("strong", {}, w.way)), el("p", {}, el("strong", {}, "For: "), w.for), el("p", {}, el("strong", {}, "Mot: "), w.against)))))))) : null,
         seen.length ? el("section", {}, el("h3", {}, "Se disse i sammenheng"), el("ul", { class: "ki-points" }, seen.map(p => el("li", {}, el("p", {}, kiTag("analyse"), " ", el("strong", {}, p.title + ". "), p.what),
@@ -124,10 +124,12 @@ const coming = (() => {
     if (!ahead.length) return null;
     const names = date => [...new Map(dated.filter(e => e.date === date).map(e => [e.document_id, e])).values()];
     const line = e => link(ADDRESS + "/kommune/" + enc(e.document_id) + "/" + enc(e.date), nameOf(e));
+    // a header with several days does not say which part each day is for, so the name alone would say too much
+    const unsaid = e => e.parts.every(p => p.change === "starts_in_part") ? " (Lovdata sier ikke hvilke deler det gjelder)" : "";
     return el("section", { class: "group", id: "k-kommende", tabindex: "-1" }, el("h2", { class: "small" }, "Regelendringer på vei"),
       el("p", {}, number(ahead.length) + " vedtatte endringer berører paragrafer som kan gi kommunen en plikt. De er like for alle kommuner. ", notReviewed()),
       el("ul", { class: "list" }, dates.slice(0, 2).map(date => { const at = names(date), shown = at.slice(0, 6);
-        return el("li", {}, el("strong", {}, inWords(date) + ": "), shown.map((e, i) => [i ? ", " : "", line(e)]), at.length > shown.length ? " og " + number(at.length - shown.length) + " til." : "."); }),
+        return el("li", {}, el("strong", {}, inWords(date) + ": "), shown.map((e, i) => [i ? ", " : "", line(e), unsaid(e)]), at.length > shown.length ? " og " + number(at.length - shown.length) + " til." : "."); }),
         dates.length > 2 ? el("li", {}, number(dated.filter(e => !dates.slice(0, 2).includes(e.date)).length) + " endringer på " + number(dates.length - 2) + " senere " + (dates.length === 3 ? "dato" : "datoer") + ".") : null,
         undated ? el("li", {}, number(undated) + " er vedtatt uten dato.") : null),
       el("p", {}, link(ADDRESS, "Se hva som endres, og hva kommunen bør avklare")));

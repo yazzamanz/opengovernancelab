@@ -67,3 +67,15 @@ def test_a_kommunes_page_lists_the_next_days_and_leaves_out_one_that_has_passed(
     said = text(render("coming.onKommune", {"data": [entry(date="2020-01-01", title="Gammel lov", short_title=None), entry(), entry(date=None)]}))
     assert "2 vedtatte endringer" in said and "1. januar 2999: Prøveloven" in said and "1 er vedtatt uten dato" in said and "Gammel lov" not in said and "Ikke validert" in said
     assert render("coming.onKommune", {"data": []}) is None
+
+
+def test_a_day_the_header_does_not_explain_is_said_so_on_a_kommunes_page():
+    unsaid = "(Lovdata sier ikke hvilke deler det gjelder)"
+    several = entry(act_id=None, parts=[part(section_id=None, number=None, stands_under="header", change="starts_in_part", duty="within")])
+    assert "Prøveloven " + unsaid in text(render("coming.onKommune", {"data": [several]}))
+    assert unsaid not in text(render("coming.onKommune", {"data": [entry()]}))
+
+
+def test_the_question_and_the_title_of_a_choice_stand_apart_in_copied_text():
+    said = text(render("(a => coming.overview(a.rows, a.patterns).node)", {"rows": [entry()], "patterns": []}))
+    assert "Hvordan prøver kommunen? Prøving hvert år." in said
