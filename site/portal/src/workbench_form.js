@@ -25,7 +25,7 @@ const formMessage = (() => {
     const each = form.minutes_electronic || form.minutes_paper, timed = form.hours_per_year !== null && form.hours_per_year !== undefined && each;
     const time = !timed ? [] : [{ label: FACT, text: "Etaten anslår i registeret at én innsending tar " + minutesWords(each) + (form.minutes_electronic && form.minutes_paper ? " elektronisk og " + minutesWords(form.minutes_paper) + " på papir" : form.minutes_electronic ? "" : " på papir")
         + ", og at det er " + number(form.submissions_per_year) + (form.submissions_per_year === 1 ? " innsending" : " innsendinger") + " i året.", refs: [of] },
-      { label: SUM, text: "Det blir " + (form.hours_per_year >= 1 ? "omtrent " : "") + hoursWords(form.hours_per_year) + " i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.", refs: [of] }];
+      { label: SUM, text: "Det blir " + (form.hours_per_year >= 1 ? "omtrent " : "") + (form.hours_per_year ? hoursWords(form.hours_per_year) : "under 1 time") + " i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.", refs: [of] }];
     const facts = [{ label: FACT, text: "Skjemaet «" + form.title + "»" + (form.number ? ", nummer " + form.number + "," : "") + " står i Oppgaveregisteret med " + form.owner_name + " som eier.", refs: [of] },
       form.purpose ? { label: FACT, text: "Formålet, med registerets egne ord: «" + form.purpose.trim() + "»", refs: [of] } : null,
       units, ...time].filter(Boolean);
