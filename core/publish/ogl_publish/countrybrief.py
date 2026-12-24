@@ -8,14 +8,16 @@ for the country. A count made by this project says so and points to the page of 
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any
 
+from . import ssbexact
 from .country import CODE
 from .kommunebrief import CARE, KEY, SCHOOL, Figure, amount, money, number
 
 KIND = "country_brief"
 OWN = "Lovgraf Norge"
+COUNTRY = "0"   # SSB's code for the whole country in its tables of residents
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
 _BOTH = "kommunen eller fylkeskommunen"
 # id -> (the words of the count, the name of the page that has the rows, its address in the portal). The words are the statement's own sentence.
@@ -49,6 +51,12 @@ class CountryFigures:
         self.services = country.get("services")
         self.lines = {r["cost_id"]: r for r in economy.get("lines", ())}
 
+    def _sum_at_ssb(self, rows: list[Mapping[str, Any]], net: float, year: str, at_ssb: Callable[..., tuple[Mapping[str, Any], ...]]) -> tuple[Mapping[str, Any], ...]:
+        """What was spent on the lines in the whole country, on how many residents, and how many there will be: the parts of a sum of ours."""
+        spent = ssbexact.spending(ssbexact.COUNTRY_OF_KOMMUNER, [f for r in rows for f in r["functions"] or ()], "net", rows[0]["year"], net)
+        parts = [p for r in rows if r["group_id"] for p in at_ssb(r["group_id"].removeprefix("group:age:"), r["residents_year"], year)]
+        return tuple({p["url"]: p for p in ([spent] if spent else []) + parts}.values())
+
     def of(self, name: str, code: str = CODE) -> Figure | None:
         """The figure ``name``, or None when the build does not hold it. There is one country, so any other code has none."""
         try:
@@ -66,23 +74,29 @@ class CountryFigures:
         def added(group: str, year: str) -> str:
             return f"{number(self.people[(group, year)]['kommuner'])} kommuner lagt sammen"
 
+        def at_ssb(group: str, *years: str) -> tuple[Mapping[str, Any], ...]:
+            rows = [self.people[(group, year)] for year in years if (group, year) in self.people]   # an age group the page does not add up gets no address
+            return tuple(p for r in rows if (p := ssbexact.residents(COUNTRY, group, r["year"], r["residents"], None if r["series"] == "registered" else "MMMM")))
+
         people = ("14746", "SSBs framskriving, hovedalternativet, og registrerte innbyggere")
         kind = parts[0]
         if kind == "pop":
             value = residents(parts[1], parts[2])
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)} ({added(parts[1], parts[2])}).", *people)
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)} ({added(parts[1], parts[2])}).", *people, at_ssb(parts[1], parts[2]))
         if kind == "diff":
             first, then = residents(parts[1], parts[2]), residents(parts[1], parts[3])
             return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på "
-                                                                  f"{number(then - first)} ({added(parts[1], parts[3])}).", *people)
+                                                                  f"{number(then - first)} ({added(parts[1], parts[3])}).", *people, at_ssb(parts[1], parts[2], parts[3]))
         if kind == "per80":
             working, old = residents("19-66", parts[1]), residents("80+", parts[1])
             return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} "
-                                                                             f"({number(working)} delt på {number(old)}).", *people)
+                                                                             f"({number(working)} delt på {number(old)}).", *people,
+                          at_ssb("19-66", parts[1]) + at_ssb("80+", parts[1]))
         if kind in ("land", "below", "with"):
             row, economy = self.key[(parts[1], parts[2])], ("12143", "Nøkkeltall for kommunens økonomi")
             if kind == "land":
-                return Figure(row["country"], number(row["country"], 1), f"{KEY[parts[1]]} i {parts[2]}, landet: {number(row['country'], 1)} prosent av brutto driftsinntekter.", *economy)
+                return Figure(row["country"], number(row["country"], 1), f"{KEY[parts[1]]} i {parts[2]}, landet: {number(row['country'], 1)} prosent av brutto driftsinntekter.", *economy,
+                              tuple(p for p in [ssbexact.key_figure(ssbexact.COUNTRY_OF_KOMMUNER, parts[1], parts[2], row["country"])] if p))
             value = row["below_zero"] if kind == "below" else row["kommuner"]
             return Figure(value, number(value), f"{KEY[parts[1]]} i {parts[2]}: {number(row['below_zero'])} av {number(row['kommuner'])} kommuner med tall var under null.", *economy)
         if kind == "fewer":   # fewer:19-66:2040, the kommuner that will have fewer of working age than today
@@ -102,7 +116,8 @@ class CountryFigures:
             net = sum(r["net"] for r in rows)
             change = sum(next(a["net_change"] for a in r["ahead"] if a["alternative"] == "MMMM" and a["year"] == parts[2]) for r in rows)
             return Figure(change, amount(change), f"{label}: {money(net)} netto i dag i kommunene med tall, lagt sammen. Med samme beløp per innbygger i aldersgruppen er endringen "
-                                                  f"{money(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
+                                                  f"{money(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)",
+                          self._sum_at_ssb(rows, net, parts[2], at_ssb))
         if kind == "services" and self.services:   # what the kommuner spend on services a law or regulation says they must have
             must, whole = self.services["required"]["gross"], self.services["all"]["gross"]
             value = {"gross": must, "all": whole, "share": round(100 * must / whole)}[parts[1]]

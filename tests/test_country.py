@@ -12,7 +12,7 @@ from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.country import country_of, size_of
 from ogl_publish.countrybrief import CountryFigures
-from ogl_publish.kommunebrief import KEY, Figure, check, fact_ids, marking_faults
+from ogl_publish.kommunebrief import CARE, KEY, Figure, check, fact_ids, marking_faults
 from ogl_publish.steps import countrybrief as step
 from ogl_publish.steps import modeltext
 from ogl_publish.store import load
@@ -118,6 +118,20 @@ def test_a_service_is_counted_once_however_many_sections_require_it():
     assert [(l["document_id"], [p["number"] for p in l["sections"]]) for l in at["202"]["laws"]] == [("forskrift:c", ["c1"]), ("law:a", ["a1", "a9"])]
     assert (s["services"], s["sections"], s["sections_listed"]) == (2, 3, 2)
     assert {m["ministry"]: (m["functions"], m["gross"]) for m in s["ministries"]} == {"Ett": (2, 150), "To": (2, 150)}
+
+
+def test_a_figure_for_the_country_opens_on_ssbs_own_figure_and_a_count_of_ours_has_no_such_address():
+    figures = CountryFigures({"rules": {"total": {"duty_sections_law": 1, "duty_sections_regulation": 1}, "laws_with_duties": 1, "regulations_with_duties": 1, "ministries": []}, "services": None, "economy": {
+        "now": "2026", "year": "2025", "key_figures": [{"figure": "free_reserve", "year": "2025", "country": 11.3, "below_zero": 0, "kommuner": 2}],
+        "residents": [{"group_id": "group:age:80+", "year": y, "series": s, "residents": n, "kommuner": 2} for y, s, n in (("2026", "registered", 284939), ("2040", "MMMM", 462112))],
+        "lines": [{"cost_id": i, "group_id": "group:age:80+", "functions": [f], "residents_year": "2026", "year": "2025", "net": n, "ahead": [{"alternative": "MMMM", "year": "2040", "net_change": 5}]}
+                  for i, f, n in zip(CARE, ("253", "254", "255", "256"), (1, 2, 3, 4))]}})
+    parts = {name: [(p["url"].split("/")[7], p["value"]) for p in figures.of(name).exact] for name in ("diff:80+:2026:2040", "land:free_reserve:2025", "omsorg:add:2040", "below:free_reserve:2025", "rules:ministries")}
+    assert parts == {"diff:80+:2026:2040": [("07459", 284939), ("14746", 462112)], "land:free_reserve:2025": [("12143", 11.3)],
+                     "omsorg:add:2040": [("12367", sum(range(1, len(CARE) + 1))), ("07459", 284939), ("14746", 462112)], "below:free_reserve:2025": [], "rules:ministries": []}
+    figures.lines[CARE[0]]["group_id"] = "group:age:6-9"
+    assert [p["url"].split("/")[7] for p in figures.of("omsorg:add:2040").exact] == ["12367", "07459", "14746"]   # a group that is not added up takes nothing else away
+    assert "valueCodes%5BRegion%5D=0&" in figures.of("pop:80+:2026").exact[0]["url"] and "=EAK&" in figures.of("omsorg:add:2040").exact[0]["url"]
 
 
 def test_sections_stand_in_the_order_of_the_law():

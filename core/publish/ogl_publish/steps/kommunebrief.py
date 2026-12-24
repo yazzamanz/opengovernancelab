@@ -32,7 +32,7 @@ BRIEF_COLUMNS = (
     Column("patterns", "json", nullable=False, description="title and a statement that rests on at least two sources"),
     Column("decisions", "json", nullable=False, description="title, when, why, and at least two alternatives from different fields, each with gives, costs and facts"),
     Column("unsure", "json", nullable=False, description="what the model says it does not know"),
-    Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on"),
+    Column("facts", "json", nullable=False, description="id, statement, from (build or source), publisher, title, url, read_on and exact (label, url and value of each part of the figure, where SSB has an address for exactly that)"),
 )
 KOMMUNE_BRIEF = Table(
     name="kommune_brief", sources=(INPUT, "kommune_service_costs"),
@@ -44,7 +44,7 @@ TABLES = (KOMMUNE_BRIEF,)
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     with_figures = all(t in build.tables for t in FIGURES)   # a build without --kommune-costs has no figure to put in a brief
-    let_in(build, KOMMUNE_BRIEF, "kommune brief", Figures(*(build.rows(t) for t in FIGURES)) if with_figures else None)
+    let_in(build, KOMMUNE_BRIEF, "kommune brief", Figures(*(build.rows(t) for t in FIGURES), build.rows("service_area_cost") if "service_area_cost" in build.tables else ()) if with_figures else None)
 
 
 def let_in(build: Build, table: Table, words: str, figures: Any) -> None:

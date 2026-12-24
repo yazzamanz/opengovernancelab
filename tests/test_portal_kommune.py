@@ -262,7 +262,9 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     ki = used["ki"]
     assert ki["head"] == "Oppsummert av KI Prøvemodell 1, 22.12.2026 Ikke validert" and ki["foot"].endswith("Ikke validert.") and ki["first"]
     assert ki["kinds"] == ["Fakta", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
-    assert ki["links"][:2] == ["https://www.ssb.no/statbank/table/14746", "https://example.no/budsjett"] and not ki["unlinked"] and ki["buttons"] == 0
+    figure = ki["links"][0]   # opens on the one figure at SSB, not on the front of its table (issue #582)
+    assert figure.startswith("https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?") and "=0301&" in figure and figure.endswith("=2040")
+    assert ki["links"][1] == "https://example.no/budsjett" and not ki["unlinked"] and ki["buttons"] == 0
     assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
     assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead

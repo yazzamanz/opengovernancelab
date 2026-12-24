@@ -22,7 +22,7 @@ from test_model_text_gate import S1, draft, law_build
 from test_portal_reader import NODE, run_reader
 from test_publish import get, make_build
 
-LINE = {"id": "cost:care", "users_table": "11642", "users_year": "2025", "year": "2025", "residents_year": "2026"}
+LINE = {"id": "cost:care", "group_id": "group:age:80+", "functions": ["253", "261"], "users_table": "11642", "users_year": "2025", "year": "2025", "residents_year": "2026"}
 NET = {"table": "service_area_cost_kommune", "key": {"cost_id": "cost:care", "region_code": "4032"}, "column": "net"}
 
 
@@ -91,6 +91,7 @@ def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
     assert row["mark"] == "Forslag fra KI (testmodell 1, 2026-12-22). Ikke validert." and row["review_status"] == "unreviewed"
     facts = {f["id"]: f for f in row["facts"]}
     assert facts["net"]["figure"] == {**NET, "value": 12345, "unit": "1000 kr", "period": "2025"} and facts["net"]["url"].endswith("/12367")
+    assert [p["value"] for p in facts["net"]["exact"]] == [12345] and facts["plan"]["exact"] == facts["duty"]["exact"] == [], "issue #582"
     assert [(s["number"], s["role"]) for s in facts["duty"]["sections"]] == [("1", "must")] and facts["duty"]["publisher"] == "Lovdata"
     assert facts["plan"]["read_on"] == "2026-12-22"
     assert [tuple(o["points"]) for o in (row["as_today"], *row["options"])] == [POINTS] * 3 and row["as_today"]["points"]["staff"] is None

@@ -189,6 +189,11 @@ def economy_of(rows: Rows) -> dict[str, Any] | None:
     return {"year": latest, "now": now, "years": years, "key_figures": key_figures, "kommuner": kommuner, "sizes": sizes, "residents": residents, "lines": lines_of(rows)}
 
 
+def _listed(value: str | list[str]) -> list[str]:
+    """A list from the build, or from the served file, where it is written as JSON."""
+    return json.loads(value) if isinstance(value, str) else list(value)
+
+
 def lines_of(rows: Rows) -> list[dict[str, Any]]:
     """Each line of cost for the whole country, and what it comes to if every kommune spends as much per resident in the age group as today."""
     costs = {r["id"]: r for r in rows("service_area_cost") or []}
@@ -202,7 +207,7 @@ def lines_of(rows: Rows) -> list[dict[str, Any]]:
     for r in rows("service_area_cost_kommune") or []:
         if r["region_code"] in carried[r["cost_id"]]:
             net[r["cost_id"]] += r["net"]
-    return [{"cost_id": c, "service_area_id": costs[c]["service_area_id"], "label": costs[c]["label"], "group_id": costs[c]["group_id"], "year": costs[c]["year"], "net": net[c], "kommuner": len(carried[c]),
+    return [{"cost_id": c, "service_area_id": costs[c]["service_area_id"], "label": costs[c]["label"], "group_id": costs[c]["group_id"], "functions": _listed(costs[c]["functions"]), "residents_year": costs[c]["residents_year"], "year": costs[c]["year"], "net": net[c], "kommuner": len(carried[c]),
              "ahead": [{"alternative": a, "year": y, "net_change": n} for (line, a, y), n in sorted(change.items()) if line == c]}
             for c in sorted(costs) if carried[c]]
 
