@@ -167,7 +167,7 @@ def check(graph: dict) -> tuple[list[str], dict]:
         failed.append(f"{share_landing:.1%} of references land on a node; fewer than {LEAST_SHARE_LANDING:.0%}")
     seen = {"share_of_sections_with_text": round(share_text, 4), "share_of_references_landing": round(share_landing, 4),
             "sections_with_repeated_text": len(repeated),
-            "sections_with_words_left_out": None if words_left_out is None else len(words_left_out), "texts_outside_sections": len(outside), "pictures_not_shown": sum(n.get("pictures") or 0 for n in nodes), "texts_held_back": sorted(n["id"] for n in outside if n.get("withheld")),
+            "sections_with_words_left_out": None if words_left_out is None else len(words_left_out), "texts_outside_sections": len(outside), "pictures_not_shown": meta.get("pictures"), "texts_held_back": sorted(n["id"] for n in outside if n.get("withheld")),
             "documents_with_outside_text_left_out": None if outside_left_out is None else len(outside_left_out), "nodes": len(nodes), "edges": len(edges), "documents": documents, "laws": by_type["law"], "sections": by_type["section"],
             "pack_dates": meta.get("pack_dates"), "files": meta.get("files"), "same_document_id": len(meta.get("same_document_id") or []),
             "sections_sharing_a_number_within_a_document": meta.get("sections_sharing_a_number_within_a_document"),

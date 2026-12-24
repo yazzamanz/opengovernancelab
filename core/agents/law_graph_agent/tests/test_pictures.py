@@ -42,6 +42,13 @@ def test_an_act_without_section_markup_has_them_on_its_parts():
     assert read(part("del-1", "I", p("Tekst.") + PICTURE)) == ({"del-1": (1, None)}, 0)   # the words are on the paragraphs under it
 
 
+def test_a_picture_in_a_part_of_a_part_is_one_picture():
+    body = part("del-1", "I", p("Tekst.") + part("del-1-1", "A", p("Mer.") + PICTURE, 3))
+    found, missing = read(body)
+    assert {k: n for k, (n, _) in found.items()} == {"del-1": 1, "del-1-1": 1} and missing == 0   # the text of both holds the place
+    assert parse_law_html(file(body), source="nl/nl-20010101-001.xml")["meta"]["pictures"] == 1
+
+
 def test_a_picture_that_no_node_tells_of_is_found(monkeypatch):
     monkeypatch.setattr(parser.GraphBuilder, "count_pictures", lambda self, element: None)
     assert read(with_picture(1, PICTURE))[1] == 1

@@ -3278,6 +3278,7 @@ def parse_law_html(
             # Whether a word outside the sections is in no outside_text, or not in its place (issue #515). False unless a reader is at fault.
             "outside_text_left_out": outside_left_out,
             # Pictures in the file that neither a section nor a text outside the sections tells of (issue #516). 0 unless a reader is at fault.
+            "pictures": len(in_file),  # each once; a chapter and a part of it that are both sections of the graph each tell of the picture in the part
             "pictures_not_told_of": sum(1 for p in in_file if id(p) not in builder.pictures) - sum(n.get("pictures", 0) for n in outside_texts),
         },
         "nodes": builder.nodes,
