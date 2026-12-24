@@ -82,6 +82,13 @@ SOURCE_PAGES = [
 ]
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
 # The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
+# The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
+# assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
+# the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
+VIEWS = ("catalogue", "changed-sections", "changes", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
+         "lover", "om-dataene", "outdated-references", "service-areas", "service-types")
+TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
+                 f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
 STYLE = ("body{font:1rem/1.6 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color-scheme:light dark}table{border-collapse:collapse}"
          "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li{overflow-wrap:anywhere}")
@@ -253,7 +260,7 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
             "<nav>" + a(top, "Lovgraf Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
@@ -820,12 +827,18 @@ WAYS_IN = [
 ]
 
 
+# How an older address, with nothing before the #, is made into one of a page here. On the front page too, which is all such an address gives a tool.
+LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <code>les/dokument/law-1982-12-17-84.html</code>, "
+            "og <code>#kommune/1103</code> er <code>les/kommune/1103.html</code>.")
+
+
 def _index(pages: _Pages) -> None:
     here = "index.html"
     pages.write(here, "Lovgraf Norge som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
+        p(LEADS_TO),
         p("Det som står etter #, lages i nettleseren og kan ikke hentes. Innholdet finnes igjen her:"),
         ul(["<code>#kommune/1103</code> og <code>#service-area-kommune/…/1103</code>: kommunen med nummer 1103 i " + pages.to(here, "kommuner.html", "listen over kommuner"),
             "<code>#service-type/…</code>: " + pages.to(here, "tjenester.html", "tjenester"), "<code>#service-area/…</code>: " + pages.to(here, "tjenesteomrader.html", "brukere og kostnad"),
@@ -846,7 +859,8 @@ def front(page: str) -> str:
                       p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
                       p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),
-                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), ". For KI-assistenter og verktøy: ", a("llms.txt", "llms.txt"), "."), "</div>"])
+                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), ". For KI-assistenter og verktøy: ", a("llms.txt", "llms.txt"), "."),
+                      p("Fikk du en adresse med # og kom hit? Da står innholdet på en av de vanlige sidene. " + LEADS_TO), "</div>"])
     return page.replace(HEAD_MARK, head).replace(MAIN_MARK, MAIN_MARK.replace("></main>", f">{main}</main>"))
 
 
@@ -869,6 +883,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _outdated(pages)
     _index(pages)
     pages.check()
+    (pages.root / "portal.js").write_text(TO_THE_PORTAL, "utf-8")
     robots = "User-agent: *\nAllow: /\n"
     if site_url:
         base = site_url.rstrip("/")
@@ -877,4 +892,4 @@ def write(out: Path, site_url: str | None = None) -> int:
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"<url><loc>{escape(x)}</loc></url>\n" for x in places) + "</urlset>\n", "utf-8")
     (out / "robots.txt").write_text(robots, "utf-8")
-    return len(pages.anchors) + 1 + bool(site_url)
+    return len(pages.anchors) + 2 + bool(site_url)

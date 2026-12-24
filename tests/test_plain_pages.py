@@ -202,6 +202,24 @@ console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift
     assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
 
 
+@needs_node
+def test_an_address_copied_from_the_portal_opens_the_view_in_a_browser(folder):
+    """The page before the # is for an assistant; les/portal.js sends a browser on, and leaves the pages' own anchors alone."""
+    share = (SITE / "src" / "share.js").read_text("utf-8")
+    lists = share[share.index("const PLAIN_LISTS = {"):share.index("};", share.index("const PLAIN_LISTS = {"))]
+    assert sorted(plainpages.VIEWS) == sorted(n for n in re.findall(r'^  "?([a-z-]*)"?: "', lists, re.M) if n)
+    anchors = {i for path in (folder / "les").rglob("*.html") for i in re.findall(r' id="([^"]+)"', path.read_text("utf-8"))}
+    assert anchors and not anchors & set(plainpages.VIEWS) and not any("/" in i for i in anchors)
+    for path in (folder / "les").rglob("*.html"):
+        script = re.search(r'<script src="([^"]+)"></script>', path.read_text("utf-8"))
+        assert (path.parent / script[1]).resolve() == (folder / "les" / "portal.js").resolve()
+    hashes = ["", "#document/law%3A2001-01-01-1", "#lover", *(f"#{i}" for i in sorted(anchors)[:20])]
+    run = """const at = []; for (const hash of %s) { let to = null; const location = { hash, replace: x => { to = x; } }, document = { currentScript: { src: "https://x.no/les/portal.js" } };
+new Function("location", "document", %s)(location, document); at.push(to); } console.log(JSON.stringify(at));""" % (json.dumps(hashes), json.dumps((folder / "les" / "portal.js").read_text("utf-8")))
+    sent = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert sent[:3] == [None, "https://x.no/#document/law%3A2001-01-01-1", "https://x.no/#lover"] and set(sent[3:]) == {None}
+
+
 def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
