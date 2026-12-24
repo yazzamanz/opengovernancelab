@@ -74,6 +74,8 @@ export const ROUTES = [
   { name: "supervision", at: "supervision" },
   { name: "reporting", at: "reporting" },
   { name: "kor-duty", from: "reporting" },
+  { name: "departementer", at: "departementer" },
+  { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
   { name: "horinger", at: "horinger" },
