@@ -303,3 +303,8 @@ def test_no_sentence_of_ais_is_called_a_fact_on_the_page_or_in_its_note():
     """QA settled it on 24 Dec 2026: the comparison and the page before the meeting use the same labels."""
     for words in (text(drawn(sheet())), text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet()]}))):
         assert "Fakta er" not in words and "[Fakta]" not in words and "FaktaKommunestyret" not in words and "Fakta Kommunestyret" not in words and "Gjengitt av KI" in words
+
+
+def test_the_workbench_names_the_sources_of_all_it_shows():
+    """The ideas and the comparison are answers of their own, so their sources stand in the foot too (QA's note on #630)."""
+    assert "bodies: [whole, all, others, sheet ? sheets : null].filter(Boolean)" in BENCH
