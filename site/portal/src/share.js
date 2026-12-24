@@ -43,7 +43,7 @@ const hereIs = () => location.origin + location.pathname + location.hash;
 // The ordinary page that holds what the view shows (ogl_publish.plainpages), or the list nearest to it. What stands after # never reaches a server, so an assistant
 // that is given the portal's own address gets the front page; this one it can open. Null where the export wrote no such pages.
 const PLAIN_LISTS = { "": "index", kommune: "kommuner", "service-types": "tjenester", catalogue: "tjenester", "service-areas": "tjenesteomrader", "kostra-functions": "tjenesteomrader", lover: "lover", lab: "lovlab",
-  landet: "stortinget", "law-decisions": "stortinget", forms: "skjemaer", form: "skjemaer", "forms-outside": "skjemaer", duties: "plikter", changes: "endringer", "changed-sections": "endringer", "om-dataene": "om-dataene" };
+  "law-decisions": "stortinget", forms: "skjemaer", form: "skjemaer", "forms-outside": "skjemaer", duties: "plikter", changes: "endringer", "changed-sections": "endringer", "om-dataene": "om-dataene" };
 function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
   const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
@@ -236,7 +236,7 @@ const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
   kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune", departementer: "kommune",
-  "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
+  landet: "stortinget", "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
   utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", accuracy: "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }

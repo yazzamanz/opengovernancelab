@@ -10,7 +10,7 @@ const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEME
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).
 const onPortal = address => /^#[a-z]/.test(address || "");   // a count of our own: the rows behind it stand on a page of the portal
 function kiSource(f, at) {
-  if (onPortal(f.url)) return el("a", { href: f.url, title: f.statement, "aria-label": "Kilde " + at + ": " + f.publisher + ", " + f.title }, "[" + at + "]");
+  if (onPortal(f.url)) { const to = link(f.url.slice(1), "[" + at + "]"); to.setAttribute("title", f.statement); to.setAttribute("aria-label", "Kilde " + at + ": " + f.publisher + ", " + f.title); return to; }
   const note = linkNote(f.url), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
   return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(f.url), rel: "noopener", title: f.statement, "aria-label": names }, mark);
 }
