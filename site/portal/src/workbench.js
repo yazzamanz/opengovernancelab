@@ -189,14 +189,14 @@ const workbench = (() => {
   const madeBy = b => b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on);
 
   async function listView(code) {
-    const [whole, areas] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas")]);
-    const name = whole.data.region_name, b = own(whole), saved = drafts(code), named = areas.data.filter(a => a.cost_lines.length);
+    const [whole, areas, all] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere)]);
+    const name = whole.data.region_name, b = own(whole), sheets = sheetsOf(all, code), saved = drafts(code), named = areas.data.filter(a => a.cost_lines.length);
     visit("Arbeidsbenk: " + short(name, 20));
     show(el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name)), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, "Hva vil du lage en sak om?"),
       el("p", { class: "lead" }, "Velg én sak. Du får fakta, alternativer og en tekst du kan lime inn i saksbehandlingssystemet."),
       saved.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Utkast i denne nettleseren"), el("ul", { class: "list" }, saved.map(d => el("li", {}, link(address(code, d.matter), d.name || d.title || d.matter), el("div", { class: "soft" }, "Sist endret " + day(d.saved)))))) : null,
       b ? inBox("proposal", b, "til saker", el("h2", { class: "small" }, "Dette må dere ta stilling til"),
-        el("ul", { class: "wb-list" }, b.decisions.map(d => el("li", {}, link(address(code, slug(d.title)), d.title), el("div", { class: "soft" }, d.when))))) : el("p", { class: "note" }, "Det finnes ingen KI-tekst vi kan vise om " + name + ". Du kan lage en sak med tallene for et tjenesteområde."),
+        el("ul", { class: "wb-list" }, mattersOf(b.decisions, sheets).map(m => m.sheet ? el("li", {}, link(address(code, m.sheet.id), m.title), el("div", { class: "soft" }, link("decision/" + enc(m.sheet.id), "Sammenlign valgene først"))) : el("li", {}, link(address(code, slug(m.title)), m.title), el("div", { class: "soft" }, m.decision.when))))) : sheets.length ? sheets.map(x => inBox("proposal", x, "til saker", el("ul", { class: "wb-list" }, el("li", {}, link(address(code, x.id), x.question))))) : el("p", { class: "note" }, "Det finnes ingen KI-tekst vi kan vise om " + name + ". Du kan lage en sak med tallene for et tjenesteområde."),
       el("section", { class: "group" }, el("h2", { class: "small" }, "Lag en sak om et tjenesteområde"), el("ul", { class: "list" }, named.map(a => el("li", {}, link(address(code, areaKey(a)), a.label))))));
     foot(whole, areas);
   }

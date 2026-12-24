@@ -255,3 +255,41 @@ def test_the_decision_page_and_the_workbench_lead_to_each_other():
     page = (SRC / "decision.js").read_text("utf-8")
     assert '"#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken")' in page
     assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
+
+
+# --- one list of matters (issue #584) -------------------------------------------------------------------------------------
+
+DRAFTS = [json.loads(line) for line in (Path(__file__).resolve().parents[1] / "core" / "publish" / "drafts" / "model_drafts.jsonl").read_text("utf-8").splitlines()]
+
+
+@needs_node
+def test_a_matter_the_two_have_in_common_stands_once_with_the_comparison_first():
+    decisions = [{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}]
+    listed = lambda same: text(render('((d, s) => el("p", {}, mattersOf(d, s).map(m => (m.sheet ? "side om side: " : "") + m.title).join(" | ")))', {"__args": [decisions, [sheet(instead_of=same)]]}))  # noqa: E731
+    assert listed("Skal vi flytte?") == "side om side: Hvordan skal Prøveby prøve? | Skal vi låne?"
+    assert listed(None) == "side om side: Hvordan skal Prøveby prøve? | Skal vi flytte? | Skal vi låne?"
+
+
+@needs_node
+def test_the_decisions_are_not_shown_a_second_time_under_the_summary():
+    under = lambda listed: text(render('((b, c, l) => el("div", {}, decisionsFor(b, c, l)))', {"__args": [{"data": [sheet()], "page": {"left_out": []}}, "0301", listed]}))  # noqa: E731
+    assert SHEET["question"] in under(False) and under(True) == ""
+
+
+def test_what_a_sheet_stands_instead_of_is_a_matter_in_its_own_kommunes_summary():
+    briefs = {d["region_code"]: [x["title"] for x in d["decisions"]] for d in DRAFTS if d["kind"] == "kommune_brief"}
+    named = {d["region_code"]: d["instead_of"] for d in DRAFTS if d["kind"] == "decision_sheet"}
+    assert all(title is None or title in briefs[code] for code, title in named.items()) and any(named.values())
+
+
+@needs_node
+def test_the_way_goes_from_the_kommunes_list_by_its_own_links_to_a_finished_text():
+    s = sheet(instead_of="Skal vi flytte?")
+    listed = render(f"((d, all) => {{ {BENCH}\n globalThis.workbench = workbench; return el('div', {{}}, mattersOf(d, sheetsOf(all, '0301')).map(m => m.sheet ? sheetMatterIn(m.sheet) : workbench.way('0301', m.decision))); }})",
+                    {"__args": [[{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}], {"data": [s]}]})
+    ways = [(text(a), a["attrs"]["href"]) for a in find(listed, "a")]
+    assert [words for words, _ in ways] == ["Sammenlign 3 valg", "Lag saken", "Lag en sak av dette"]
+    assert ways[0][1] == "#decision/" + s["id"] and ways[1][1] == "#arbeidsbenk/0301/" + s["id"]
+    matter = ways[1][1].rsplit("/", 1)[1]   # the workbench finds the sheet by the id in the address
+    note = draft_of(next(x for x in [s] if x["id"] == matter), choice="del", why="Det er best for oss.")
+    assert s["question"] in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note

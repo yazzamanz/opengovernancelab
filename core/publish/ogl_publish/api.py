@@ -1794,7 +1794,7 @@ DECISION_SHEETS_ARE = ("A decision sheet is written by a language model before t
                        "The role of a section (must, may, how) is the model's reading. People decide.")
 DECISION_SHEETS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections, figures and sources it names; a draft for people to judge"}
 DECISION_SHEET_TABLES = ("decision_sheet",)
-_SHEET_TEXT = ("id", "region_code", "service_area_id", "written_on", "review_status", "mark", "question")
+_SHEET_TEXT = ("id", "region_code", "service_area_id", "written_on", "review_status", "mark", "question", "instead_of")
 _SHEET_JSON = ("generated_by", "headline", "who_decides", "decide_by", "why_now", "as_today", "options", "unknowns", "facts")
 
 

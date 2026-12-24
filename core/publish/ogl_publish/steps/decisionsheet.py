@@ -33,6 +33,7 @@ DECISION_SHEET = Table(
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
         Column("question", nullable=False, description="the decision as a question"),
+        Column("instead_of", description="the title of the matter in the kommune's summary that is about the same, so that a page shows it once; null when there is none"),
         Column("headline", "json", nullable=False, description="what is going on, in one statement: kind (fakta, analyse or forslag), text, and the ids of the facts it rests on"),
         Column("who_decides", "json", description="a statement; null when no fact says who"),
         Column("decide_by", "json", description="date (or null) and a statement; null when no fact gives one"),

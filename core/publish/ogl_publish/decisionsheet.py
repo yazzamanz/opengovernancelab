@@ -36,7 +36,7 @@ KINDS = ("fakta", "analyse", "forslag")
 POINTS = ("law", "cost", "staff", "who_gains_who_loses", "risk", "can_be_undone")
 FEWEST_OPTIONS = 2  # besides "as today"
 FIELDS = {"id", "kind", "region_code", "service_area_id", "written_on", "generated_by", "review_status", "question", "headline", "who_decides", "decide_by", "why_now",
-          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256"}
+          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256", "instead_of"}
 STATEMENT, OPTION = {"kind", "text", "facts"}, {"title", "field", "what", "points", "weakest_point", "against"}
 FACTS = {
     "section": {"from", "statement", "citations"},
@@ -279,6 +279,8 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
     if not (sheet["region_code"] is None or isinstance(sheet["region_code"], str) and re.fullmatch(r"\d{4}", sheet["region_code"])) \
             or not (sheet["service_area_id"] is None or _text(sheet["service_area_id"])):
         out.append(("form", "region_code is a kommune's four digits, and service_area_id the id of a service area, or null"))
+    if sheet["instead_of"] is not None and not _text(sheet["instead_of"]):
+        out.append(("form", "instead_of is the title of the matter in the kommune's summary that this sheet is about too, or null"))
     for name, fact in facts.items():
         out += _fact_faults(name, fact)
     out += _statement_faults("headline", sheet["headline"], facts)
@@ -443,7 +445,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     made_by = {k: sheet["generated_by"][k] for k in ("model", "version")}
     by = sheet["decide_by"]
     return {"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "written_on": sheet["written_on"],
-            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"],
+            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"], "instead_of": sheet["instead_of"],
             "headline": said(sheet["headline"]),
             "who_decides": said(sheet["who_decides"]), "decide_by": None if by is None else {"date": by["date"], "statement": said(by["statement"])},
             "why_now": [said(s) for s in sheet["why_now"]], "as_today": option(sheet["as_today"]), "options": [option(o) for o in sheet["options"]],

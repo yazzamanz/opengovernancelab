@@ -4,7 +4,7 @@
 // leads straight to the source. Nothing in the box changes data: people read, check and decide.
 const brief = (() => {
   const OLD_DAYS = 90;
-  function draw(b, name, today, wayOn) {   // wayOn(decision) gives the way from a decision to its workbench
+  function draw(b, name, today, wayOn, sheets = []) {   // wayOn(decision) gives the way from a decision to its workbench; sheets are the comparisons there are for this kommune
     if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
@@ -19,13 +19,13 @@ const brief = (() => {
     // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
     const from = ids => " (Kilde: " + [...new Set(ids.map(id => b.facts[at[id] - 1].publisher))].join(", ") + ")", line = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + from(s.facts);
     const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] Fakta er det kilden sier. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
-      ...b.decisions.map(d => "[" + KI_STATEMENTS.forslag + "] Dette må dere ta stilling til: " + d.title + " (" + d.when + ")"), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
+      ...mattersOf(b.decisions, sheets).map(m => "[" + KI_STATEMENTS.forslag + "] Dette må dere ta stilling til: " + m.title + (m.decision ? " (" + m.decision.when + ")" : "")), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
     return kiBlock("summary", b, { id: "k-ki", about: "for " + name, short: inShort },
       el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)), proofs(b.headline.facts, false),
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
         el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
-        part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null)))),
+        part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
