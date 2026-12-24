@@ -14,10 +14,11 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/lovlab.html                what Lovlab shows, and the sum it does
     les/stortinget.html            law decisions                         les/lovvedtak/<id>.html
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
-    les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html
+    les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
-does. Nothing is summarised by a model, and the only sums are the counts a page names. Drafts keep the words "Ikke
+does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
+their own mark before them. The only sums are the counts a page names. Drafts keep the words "Ikke
 validert" beside them. Every link between the pages is followed before the folder is given out; one that leads nowhere
 stops the export.
 """
@@ -644,6 +645,43 @@ def _changes(pages: _Pages) -> None:
         ["changes"], "changes", ["changes.json"])
 
 
+COMING = {"change": "endres", "add": "er ny", "repeal": "oppheves", "heading": "får ny overskrift", "starts": "begynner å gjelde", "starts_in_part": "får flere deler som begynner å gjelde (hodet sier ikke hvilke)",
+          "ends": "slutter å gjelde", "amending_act": "endrer andre lover eller forskrifter"}  # coming.js CHANGE
+
+
+def _coming(pages: _Pages) -> None:
+    """What is about to change for a kommune, by date (issue #568). One page: a page for each document would be hundreds of files."""
+    here, found = "kommende-endringer.html", pages.data("coming_changes.json", {})
+    title = "Regelendringer kommunen bør forberede seg på"
+    if not found:  # a build made before the list
+        pages.write(here, title, [p("Dette bygget har ingen liste over kommende endringer.")])
+        return
+    rows, totals = [r for r in found["rows"] if "kommune" in r["levels"]], found["totals"]
+
+    def part(r: dict[str, Any], x: dict[str, Any]) -> str:
+        name = " ".join(filter(None, [section_head(x["number"]), x["section_title"]])) if x["section_id"] else x["part"] or "Hele dokumentet"
+        return (pages.section(here, x["section_id"], name) if x["section_id"] else escape(name)) + f" {COMING[x['change']]}. Lovdata skriver: «{escape(x['note'])}»"
+
+    def text(t: dict[str, Any]) -> list[str]:
+        ways = [f"{escape(w['way'])}. For: {escape(w['for'])} Mot: {escape(w['against'])}" for w in (t["choice"] or {"ways": []})["ways"]]
+        return [p(f"<strong>{escape(t['mark'])}</strong> {escape(t['title'])}. {escape(t['what'])}"), *([p("Forslag fra KI, dette bør avklares:"), ul(escape(c) for c in t["clarify"])] if t["clarify"] else []),
+                *([p(f"Forslag fra KI, ulike veier. {escape(t['choice']['question'])}"), ul(ways)] if ways else [])]
+
+    body = [p(f"{number(totals['on_kommune'])} av {number(totals['changes'])} endringer berører paragrafer som kan gi kommunen en plikt {DRAFT}. {number(totals['dated_on_kommune'])} av dem har en dato. "
+              "Resten av endringene står i datafilen. Ikke med: vedtatte endringer Lovdata ikke har skrevet note om, forslag, lokale forskrifter og rundskriv.")]
+    before: Any = ()
+    for r in rows:
+        if r["date"] != before:
+            before = r["date"]
+            body.append(f"<h2>{day(r['date']) if r['date'] else 'Vedtatt, men uten dato'}</h2>")
+        body.append("<h3>" + pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + "</h3>")
+        body.append(ul(part(r, x) for x in r["parts"] if x["duty"] and "kommune" in x["duty_levels"]))
+        body += text(r["text"]) if r["text"] else []
+    if found["patterns"]:
+        body += ["<h2>På tvers av endringene</h2>", *(line for t in found["patterns"] for line in text(t))]
+    pages.write(here, title, body, ["coming_changes"], "kommende-endringer", ["coming_changes.json", "coming_words.json"])
+
+
 # The way in: the page under les/, what it is called, and what it holds. The front page and les/index.html give the same list.
 WAYS_IN = [
     ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, brukere og SSBs framskriving"),
@@ -657,6 +695,7 @@ WAYS_IN = [
     ("rapportering.html", "Rapportering", "hva kommuner skal rapportere til staten"),
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
+    ("kommende-endringer.html", "Kommende endringer", "vedtatte regelendringer som berører mulige kommuneplikter, etter dato"),
     ("om-dataene.html", "Om dataene", "kilder, lisenser og forbehold"),
 ]
 
@@ -707,6 +746,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _forms(pages)
     _duties_and_reporting(pages)
     _changes(pages)
+    _coming(pages)
     _index(pages)
     pages.check()
     robots = "User-agent: *\nAllow: /\n"

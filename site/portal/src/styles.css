@@ -527,6 +527,9 @@
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
   /* the KI block (issue #307): the one box for text a language model wrote */
+  .coming{border:1px solid var(--line);border-radius:8px;padding:14px 20px 6px;margin:0 0 14px;overflow-wrap:anywhere} .coming h3{font-size:1.15rem;margin:0 0 2px} .coming h4{font-size:1.02rem;margin:14px 0 4px}
+  .coming-parts{padding-left:20px;margin:6px 0 10px} .coming-parts li{padding:3px 0} .coming>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+  .coming blockquote{margin:6px 0 12px;padding:2px 0 2px 14px;border-left:3px solid var(--line)} .coming blockquote p{margin:0 0 6px} .coming .ki{margin:12px 0 14px} .coming .ki-body{padding:4px 20px 10px}
   .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
   .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
   .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
@@ -535,6 +538,7 @@
   /* what the brief of a kommune adds to it (issue #160) */
   .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
   .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
+  .ki-points li li{border:0;padding:3px 0}
   .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
   .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
   .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}

@@ -252,6 +252,20 @@ Hard checks: every section stands in the law of its row; each last change has as
 
 Routes: `/v1/changed-sections` (newest change first; `on=forms`, `on=service-types` or `on=duties` keeps the sections with at least one of that kind; `page` has the totals) and `/v1/documents/{id}/changed-sections`. The export writes `data/changed_sections.json`. The page has the view "Paragrafer der noten nevner lovens siste endring" and one per law, linked from "Sist endrede lover og forskrifter" and from a law's own page. On the kommune workspace the count of changed sections with a service type keeps to a window the reader picks (from 1 January last year unless widened; a row with no day is outside every window but "all"), each item carries the day its law's latest change applies from, and the tile says that only each law's latest change is counted (issue #222). Where a note names the act as something other than a change (its commencement, a reference), the page says so on the row. Where a law's last change is filed by Lovdata as a regulation (four laws on 20 December 2026, Grunnloven among them), the page and the feed write "vedtak ført hos Lovdata som forskrift …" and do not call it a regulation. In the feeds an entry for a law names the sections (the first twelve, the rest counted) and those a form states as legal basis.
 
+## What is about to change, by date (issue #568)
+
+The step `comingchanges` reads Lovdata's notes ("Endres ved lov … (i kraft 1 jan 2027)") under sections, chapters, annexes and whole documents, and the header field "I kraft fra", and keeps what lies after the day of the pack. `coming_change` has one row per part, act, change, timing and day. On the packs of 24 December 2026: 2,248 rows in 6,150 files, 508 pairs of document and day; 435 rows have no day because someone is still to decide it. 54 of 737 changes (one act, one document, one day) touch a section or words that may put a duty on a kommune or fylkeskommune.
+
+What it is not:
+
+- **Not everything Stortinget has passed.** A change is seen when Lovdata has written a note for it. The page says so.
+- **Not a statement that a duty changes.** It says that a change is to a section where a duty may stand, and that is an unreviewed candidate.
+- **Not the whole new wording.** For regulations the act's words are found by the line that opens each change, and some are missed. When a section is changed on two days by one act, both rows have all the words.
+
+`changetexts` lets in what a language model has written about some of the changes (`change_brief`, `change_pattern` in the file of drafts). A brief rests on a checksum of the words it was written from and falls out when they change; the notes `change_texts` name each one that fell out and why.
+
+Routes: `/v1/coming-changes?on=kommune` and `/v1/documents/{id}/coming-changes`. The page has the view `#kommende-endringer`, a short list on each kommune's page, and `les/kommende-endringer.html`.
+
 ## Counts for screening (issue #123)
 
 `steps/screening.py` runs last and reads nothing new. It counts what the tables before it hold, per section (`section_indicator`, one row per section with a count above zero) and per document (`document_indicator`): references and legal bases that land on it from other documents and how many documents they come from, regulations that state it as legal basis, acts its note names as having changed it, and, when the build has forms, the forms that state it. On the pinned packs: 20,975 sections with a count, 5,938 with a regulation under them, 14,161 with an act in the note, 603 with a form.

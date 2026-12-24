@@ -127,6 +127,9 @@ def main(argv: list[str]) -> int:
             written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
             without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()
             whole += [("/build-basis", {})] + [(f"/service-types/{t}/build-basis", {}) for t in dict.fromkeys([written, *(without or ())])]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'coming_change'").fetchone():
+            whole += [("/coming-changes", {"limit": 200}), ("/coming-changes", {"limit": 200, "after": "200"}), ("/coming-changes", {"on": "kommune", "limit": 200}), ("/coming-changes", {"on": "fylkeskommune", "limit": 200})]
+            whole += [(f"/documents/{r[0]}/coming-changes", {}) for r in db.execute('SELECT document_id FROM "coming_change" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 2')]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
             most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
             whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),
@@ -197,7 +200,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
+            if route in ("/decision-sheets", "/catalogue-services", "/coming-changes", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
