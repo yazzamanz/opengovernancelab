@@ -196,3 +196,62 @@ def test_the_note_carries_the_sources_own_words():
 
 def test_a_closed_fold_is_not_printed_as_an_empty_line():
     assert "@media print{.proof-fold{display:none}}" in (SRC / "styles.css").read_text("utf-8")
+
+
+# --- the way on to the workbench (issue #584) -----------------------------------------------------------------------------
+
+BENCH = (SRC / "workbench.js").read_text("utf-8")
+
+
+def draft_of(s: dict, **chosen) -> str:
+    """The text the workbench makes of a sheet, before and after the reader's own choices."""
+    empty = {"title": "", "when": "", "area": "", "ai": True, "out": [], "duties": [], "same": {"gives": "", "costs": ""}, "own": {"title": "", "gives": "", "costs": ""}, "choice": "", "why": "", **chosen}
+    return text(render(f"((sheet, s) => {{ {BENCH}\n const m = {{ code: '0301', name: 'Prøveby', kommune: 'Prøveby', decision: true, areas: [], figures: null, duties: null, lawSource: {{}}, made: 'Prøvemodell 1, 22.12.2026',"
+                       " ...workbench.sheetMatter(sheet) }; return el('p', {}, workbench.plainOf(workbench.textOf(m, s, '2026-12-24'))); })", {"__args": [s, empty]}))
+
+
+def every_word(s: dict) -> list[str]:
+    courses = [s["as_today"], *s["options"]]
+    return [x["text"] for x in (s["headline"], s["who_decides"], *(c[k] for c in courses for k in ("what", "against")), *(p for c in courses for p in c["points"].values() if p))]
+
+
+@needs_node
+def test_the_text_has_the_same_question_and_the_same_words_for_every_course_as_the_decision_page():
+    note, page = draft_of(sheet()), text(drawn(sheet()))
+    assert SHEET["question"] + " (forslag fra KI)" in note
+    for words in every_word(sheet()):
+        assert words in note and words in page, words
+    assert note.index("\nSom i dag\n") < note.index("\nFlytt (forslag fra KI)\n") < note.index("\nDel (forslag fra KI)\n")
+    assert "Fortsette som i dag" not in note and "Vi har ikke tall for hva dette vil koste framover." not in note
+
+
+@needs_node
+def test_the_text_says_what_nobody_has_assessed_who_decides_and_what_is_not_known():
+    note = draft_of(sheet())
+    assert note.count("Ikke vurdert: ") == 3 and "Ikke vurdert: hva det koster og hva det betyr for ansatte." in note
+    assert "Gjengitt av KI fra kilden, hvem som avgjør: Kommunestyret. [" in note and "Analyse fra KI, det vi ikke vet: Hvor mange som slutter. Kan endre: Om det går." in note
+    assert "Tekst merket «fra KI» eller «av KI» er skrevet av Prøvemodell 1, 22.12.2026. Ingen fagperson har validert den." in note
+
+
+@needs_node
+def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
+    facts = [{**SHEET["facts"][0], "statement": "Regnestykke: 5 millioner kroner mer.", "figure": {"value": 5, "column": "net_change"}, "exact": EXACT}, SHEET["facts"][1], {**TOLD, "passages": ["Vi mangler folk."]}]
+    s = sheet(facts=copy.deepcopy(facts))
+    s["headline"]["facts"] = ["tall", "lov", "plan"]
+    note = draft_of(s)
+    assert "Regnestykke fra Lovgraf Norge: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
+    assert "\nFakta: " not in note
+
+
+@needs_node
+def test_what_the_reader_takes_out_and_chooses_is_followed():
+    note = draft_of(sheet(), out=["flytt"], choice="del", why="Det er best for oss.")
+    assert "Gjør Flytt" not in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note
+    assert "Innstillingen er ikke fylt ut." in draft_of(sheet())
+
+
+def test_the_decision_page_and_the_workbench_lead_to_each_other():
+    page = (SRC / "decision.js").read_text("utf-8")
+    assert '"#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken")' in page
+    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH

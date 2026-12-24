@@ -88,6 +88,7 @@ async function decisionView(id) {
   visit(short(sheet.question, 30));
   show(trailBar(), el("p", {}, el("span", { class: "tag" }, KI_KINDS.proposal), notReviewed()), el("p", { class: "overline" }, "En beslutning å ta"), el("h1", { class: "small" }, sheet.question),
     sheet.region_code ? el("p", {}, link("kommune/" + enc(sheet.region_code), "Tilbake til kommunen"), sheet.service_area_id ? [" · ", link("service-area-kommune/" + enc(sheet.service_area_id) + "/" + enc(sheet.region_code), "Tallene bak, år for år")] : null) : null,
+    sheet.region_code ? el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken"), " ", el("span", { class: "soft" }, "Du får en tekst med de samme valgene, som du kan skrive videre på.")) : null,
     el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), caveats(body));
   foot(body);
 }
