@@ -5,81 +5,84 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  # The two packs of Lovdata's open data the tests are pinned to. Lovdata serves only its newest packs, so an older pinned
+  # one is read from the cache, or else from the release test-packs of this repository (issue #610). To move to newer packs,
+  # change both checksums here: the first run fetches them from Lovdata, and the job keep-packs puts them on the release.
+  NLOD_PACK: /tmp/nlod/gjeldende-lover.tar.bz2
+  NLOD_PACK_SHA256: 2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c
+  NLOD_FORSKRIFT_PACK: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
+  NLOD_FORSKRIFT_PACK_SHA256: 621e94d79b1639212be345a2017e0df49a30473f731754dfc1325d8c277c20af
+
 jobs:
-  pytest:
+  # The whole suite, twice, side by side: on the source tree, and on the package as it is installed.
+  suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        install: [editable, packaged]
     runs-on: ubuntu-latest
-    env:
-      NLOD_PACK: /tmp/nlod/gjeldende-lover.tar.bz2
-      # Pin the exact pack blob so restore-keys cannot serve a stale archive.
-      NLOD_PACK_SHA256: 2668bc57052d0b3a3799a8fa4e3a928b565f2772de777224056882670d5e147c
-      NLOD_FORSKRIFT_PACK: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
-      NLOD_FORSKRIFT_PACK_SHA256: 621e94d79b1639212be345a2017e0df49a30473f731754dfc1325d8c277c20af
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Exact keys only, no restore-keys: a stale pack is never served.
       - name: Cache NLOD pack
         uses: actions/cache@v4
         with:
           path: /tmp/nlod/gjeldende-lover.tar.bz2
-          # Exact key only — no restore-keys (avoids stale packs).
           key: nlod-gjeldende-lover-${{ env.NLOD_PACK_SHA256 }}
-      - name: Download and verify NLOD pack
-        run: |
-          mkdir -p /tmp/nlod
-          if [ -s /tmp/nlod/gjeldende-lover.tar.bz2 ]; then
-            actual=$(sha256sum /tmp/nlod/gjeldende-lover.tar.bz2 | awk '{print $1}')
-            if [ "$actual" != "$NLOD_PACK_SHA256" ]; then
-              echo "Cached pack checksum mismatch ($actual); re-downloading"
-              rm -f /tmp/nlod/gjeldende-lover.tar.bz2
-            fi
-          fi
-          if [ ! -s /tmp/nlod/gjeldende-lover.tar.bz2 ]; then
-            curl -fsSL -o /tmp/nlod/gjeldende-lover.tar.bz2 \
-              https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2
-          fi
-          actual=$(sha256sum /tmp/nlod/gjeldende-lover.tar.bz2 | awk '{print $1}')
-          echo "NLOD pack sha256=$actual"
-          if [ "$actual" != "$NLOD_PACK_SHA256" ]; then
-            echo "::error::NLOD pack checksum mismatch: expected $NLOD_PACK_SHA256 got $actual"
-            echo "Update NLOD_PACK_SHA256 in .github/workflows/tests.yml after reviewing the new pack."
-            exit 1
-          fi
       - name: Cache NLOD forskrifter pack
         uses: actions/cache@v4
         with:
           path: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
-          # Exact key only — no restore-keys (avoids stale packs).
           key: nlod-gjeldende-sentrale-forskrifter-${{ env.NLOD_FORSKRIFT_PACK_SHA256 }}
-      - name: Download and verify NLOD forskrifter pack
-        run: |
-          mkdir -p /tmp/nlod
-          if [ -s /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2 ]; then
-            actual=$(sha256sum /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2 | awk '{print $1}')
-            if [ "$actual" != "$NLOD_FORSKRIFT_PACK_SHA256" ]; then
-              echo "Cached forskrifter pack checksum mismatch ($actual); re-downloading"
-              rm -f /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
-            fi
-          fi
-          if [ ! -s /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2 ]; then
-            curl -fsSL -o /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2 \
-              https://api.lovdata.no/v1/publicData/get/gjeldende-sentrale-forskrifter.tar.bz2
-          fi
-          actual=$(sha256sum /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2 | awk '{print $1}')
-          echo "NLOD forskrifter pack sha256=$actual"
-          if [ "$actual" != "$NLOD_FORSKRIFT_PACK_SHA256" ]; then
-            echo "::error::NLOD forskrifter pack checksum mismatch: expected $NLOD_FORSKRIFT_PACK_SHA256 got $actual"
-            echo "Update NLOD_FORSKRIFT_PACK_SHA256 in .github/workflows/tests.yml after reviewing the new pack."
-            exit 1
-          fi
+      - name: Fetch the packs that are not in the cache, and check both
+        run: bash scripts/test_packs.sh fetch
       - name: Install (editable)
+        if: matrix.install == 'editable'
         run: pip install -e ".[dev]"
-      - name: Test (editable)
-        run: python -m pytest -q
       - name: Install (non-editable / packaged schema)
-        run: |
-          pip uninstall -y opengovernancelab || true
-          pip install ".[dev]"
-      - name: Test (non-editable)
-        run: python -m pytest -q
+        if: matrix.install == 'packaged'
+        run: pip install ".[dev]"
+      # One process per core. The tests of one file stay together, since they share what is slow to make.
+      - name: Test
+        run: python -m pytest -q -n auto --dist loadfile --durations=25
+
+  # One result under the name the checks have always had. It passes only when both rounds did.
+  pytest:
+    needs: suite
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "${{ needs.suite.result }}" = "success" ]'
+
+  # Keeps the pinned packs on a release, so that the tests do not hang on a cache. Runs on reviewed code only.
+  keep-packs:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/nlod/gjeldende-lover.tar.bz2
+          key: nlod-gjeldende-lover-${{ env.NLOD_PACK_SHA256 }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2
+          key: nlod-gjeldende-sentrale-forskrifter-${{ env.NLOD_FORSKRIFT_PACK_SHA256 }}
+      - run: bash scripts/test_packs.sh fetch
+      - run: bash scripts/test_packs.sh keep
