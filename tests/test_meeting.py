@@ -101,7 +101,7 @@ def test_each_step_stands_under_its_time_with_the_laws_own_sentence():
 @needs_node
 def test_the_note_has_the_questions_the_steps_and_every_source():
     note = text(render("(s => el('p', {}, meetingNote(s, 'Prøveby', " + json.dumps(STEPS) + ")))", {"__args": [sheet()]}))
-    for words in (SHEET["question"], "[Analyse fra KI] Hvor mange som slutter. Kan endre: Om det går.", "Hva det koster: ikke vurdert for «Del».", "[Svar fra KI] Gjør during. (kommuneloven § 11-3)", "[1] SSB, Tabell 1. https://www.ssb.no/statbank/table/1", "[2] Lovdata, Prøveloven § 1. https://lovdata.no/x"):
+    for words in (SHEET["question"], "[Analyse fra KI] Hvor mange som slutter. Kan endre: Om det går.", "Hva det koster: ikke vurdert for «Del».", "[Gjengitt av KI] Kommunen skal prøve. [2]", "[Forslag fra KI] Valgene: Som i dag; Flytt; Del.", "[Svar fra KI] Gjør during. (kommuneloven § 11-3)", "[1] SSB, Tabell 1. https://www.ssb.no/statbank/table/1", "[2] Lovdata, Prøveloven § 1. https://lovdata.no/x"):
         assert words in note, words
 
 

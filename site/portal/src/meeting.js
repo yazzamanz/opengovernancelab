@@ -46,9 +46,9 @@ function meetingSteps(rows) {
 // The note to copy, in the order of the page. Every line says whether it is a fact or AI's.
 function meetingNote(sheet, name, steps) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), { asked, gaps } = questionsOf(sheet), marks = f => " [" + at[f.id] + "]";
-  const say = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => f.statement + marks(f));
+  const say = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), can = (steps || []).filter(kiMarked);
-  return ["## Dette skal avgjøres", sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
+  return ["## Dette skal avgjøres", sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "[" + KI_STATEMENTS.forslag + "] Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
     "## Spørsmål å ta med", ...asked.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change), ...gaps,
     "## Her kan kommunen velge", ...rows(open), "## Dette har kommunen sagt eller vedtatt", ...rows(saidInKommune(sheet, name)), "## Dette krever loven", ...rows(bound),
     ...can.flatMap(r => ["## " + (r.id === "before" ? "Dette kan du gjøre før møtet" : r.id === "during" ? "Dette kan du gjøre i møtet" : "Dette kan du gjøre etter møtet"), ...r.steps.map(s => "[Svar fra KI] " + s.text + " (" + [...new Set(s.sections.map(x => "kommuneloven § " + x.section_number))].join(", ") + ")")]),
