@@ -19,13 +19,45 @@ REGJERINGEN = "Kilde: regjeringen.no"
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
+# Ours is the drafting. The words of public bodies that some drafts quote are not ours to license, and no publisher states a licence for them.
+DRAFTS_LICENCE = "Apache-2.0 (not stated for the words of public bodies quoted in it)"
 LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rundskrivcomments, screening, servicecosts, serviceideas, services, supervision
+    from .steps import (  # one to a line, in alphabetical order (issue #620)
+        buildbasis,
+        changedsections,
+        changes,
+        decisionsheet,
+        duties,
+        euacts,
+        forms,
+        hearings,
+        inforcedecrees,
+        kommunebrief,
+        kor,
+        kostrafunctions,
+        kostraindicators,
+        lawcases,
+        lawgraph,
+        linkstatus,
+        markings,
+        modeltext,
+        moreduties,
+        origin,
+        outdatedreferences,
+        regelide,
+        reporting,
+        rundskrivcomments,
+        screening,
+        servicecosts,
+        serviceideas,
+        services,
+        supervision,
+    )
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -201,9 +233,10 @@ def _build(args: argparse.Namespace) -> int:
     if args.model_drafts:
         # Texts a language model wrote earlier, each let in only through the gate (issue #256). They are marked as AI and
         # unreviewed; no model is called here. No publisher states a licence for the file, so it is not marked as verified (rule 6).
+        # The build bases among them (issue #191) quote public bodies' circulars and guides, so the file names the ground those words are reused on.
         for name, path in zip(modeltext.input_names(len(args.model_drafts)), args.model_drafts):
-            inputs.append(Input(name=name, path=str(path), source="this project's drafts by a language model", licence="Apache-2.0",
-                                licence_verified=False, attribution=DRAFTS))
+            inputs.append(Input(name=name, path=str(path), source="this project's drafts by a language model", licence=DRAFTS_LICENCE,
+                                licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(serviceideas.run)  # after the service areas, which an idea names

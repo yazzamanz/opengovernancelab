@@ -508,6 +508,12 @@ step "the page's own reader, run over the folder, against the database (stops he
 # its own, since it is about the build and not the law: every other file is the same with a store and without (issue #432).
 printf '{"found":%s,"reused":%s,"steps":%s}\n' "$store_found" "$reused" "$steps" > dist/data/store.json
 
+# What "Dette arbeider vi med" says (issue #645): the issues with the label portal, and how far each has come, from GitHub's open
+# API. A file of its own like store.json, since it is about the work and not the law. When GitHub does not answer, the list on
+# the live site is kept with its date, and with none the page links to the issues. It never stops the build.
+step "what is on its way (GitHub's issues)"
+"$PYTHON" scripts/on_the_way.py --out dist/data/on_the_way.json --live "$LIVE" || echo "the list of what is on its way was not made" >&2
+
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
 # and counted, not offered for download, until the publisher has confirmed. The owner decided on 20 Dec 2026 that such

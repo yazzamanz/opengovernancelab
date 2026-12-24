@@ -301,6 +301,12 @@
   .figures.explained thead th:not(:first-child) { white-space: normal; }
   .figures.explained th .soft { display: block; font-weight: 400; font-size: .9em; }
   .figures-wrap { overflow-x: auto; }
+  .opening thead th:first-child { width: 99%; }   /* the words get the room, and the figures only what they need */
+  .opening .opens { cursor: pointer; } .opening .opens:hover { background: var(--panel); }
+  .openline { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+  .openline::before { content: "▸"; flex: none; width: 1.3em; color: var(--accent); } .openline[aria-expanded=true]::before { content: "▾"; }
+  .figures.opening .opens > td { line-height: 44px; } .figures.opening .opens th .soft { margin-left: 1.45em; }
+  .figures.opening .opened > td { text-align: left; white-space: normal; padding: 4px 4px 18px 1.4em; overflow-wrap: anywhere; } .opened .list div { margin-top: 4px; }
   .datatable { margin: 16px 0; } .datatable td p { margin: 8px 0 0; }
   .tablebar { display:flex; flex-wrap:wrap; gap: 8px 16px; align-items:end; margin: 0 0 10px; }
   .tablebar label { display:grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: .92rem; color: var(--soft); min-width: 0; max-width: 100%; }
@@ -355,7 +361,7 @@
   .coverage { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 28px; }
   .coverage li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .coverage .tag { margin-right: 0; flex: none; }
   details.lawtext > .inside { padding: 4px 18px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .inside dt { font-weight: 500; margin-top: 10px; } .inside dd { margin: 0; max-width: 70ch; }
-  .list li > strong + .tag { margin-left: 8px; }
+  .list li > strong + .tag { margin-left: 8px; } .list li > .tag { white-space: normal; }
   details.sources { margin: 4px 0 0; } details.sources summary { cursor: pointer; font-size: .92rem; padding: 6px 0; min-height: 24px; }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:

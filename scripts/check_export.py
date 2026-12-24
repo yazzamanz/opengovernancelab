@@ -27,6 +27,19 @@ sys.path.insert(0, str(ROOT / "core" / "publish"))
 
 from ogl_publish.api import Api  # noqa: E402
 
+# The lists that come in one piece in the export and in pages from the API. One to a line, in alphabetical order (issue #620).
+PAGED = (
+    "/catalogue-services",
+    "/changed-sections",
+    "/decision-sheets",
+    "/kor-duties",
+    "/ministries",
+    "/more-duties",
+    "/outdated-references",
+    "/reporting-duties",
+    "/supervision-powers",
+)
+
 
 def dead_links_offered(dist: Path, db: sqlite3.Connection) -> list[str]:
     """The links that were dead when last asked and that the page would still offer as links (issue #424).
@@ -80,6 +93,7 @@ def main(argv: list[str]) -> int:
                               'GROUP BY c.document_id ORDER BY COUNT(*) DESC, c.document_id LIMIT 1', (kind,)).fetchone()
             requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
         requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
+        requests += [("/duty-candidates", {"kind_of_duty": "plan", "limit": 200}), ("/duty-candidates", {"kind": "forskrift", "chain_level": "input", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
     whole += [("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
@@ -204,7 +218,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/outdated-references", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
+            if route in PAGED and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
@@ -225,7 +239,7 @@ def main(argv: list[str]) -> int:
                     wrong.append(f"{route}: totals per type differ")
             elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts", "kinds", "chain_levels")):
                 wrong.append(f"{route} {params}: the totals differ")
-            elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties"):
+            elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties") or route == "/duty-candidates":
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("caveats_nb_short") != theirs.get("caveats_nb_short") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")

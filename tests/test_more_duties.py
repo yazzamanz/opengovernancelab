@@ -151,7 +151,7 @@ def test_the_table_may_carry_a_models_finds_only_while_its_own_check_passes(tmp_
     assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 
 
-ELECTIONS = {  # the words of valgloven § 11-4, of the regulation on elections to Sametinget §§ 66, 67 and 85, and of valgforskriften § 11-1
+ELECTIONS = {  # valgloven § 11-4; the other texts are shortened from the regulation on elections to Sametinget §§ 66, 67 and 85, and valgforskriften § 11-1
     "11-4": ("Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater", "Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater mellom listene."),
     "66": ("Opptellingsvalgstyret avgjør", "Dersom opptellingsvalgstyret finner feil i samevalgstyrets opptelling, skal feilene rettes. Opptellingsvalgstyret avgjør om stemmesedler skal godkjennes."),
     "67": ("Samevalgstyret skal føre protokoll", "Samevalgstyret skal føre protokoll. Opptellingsvalgstyret skal føre protokoll."),
