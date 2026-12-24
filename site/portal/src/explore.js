@@ -325,7 +325,7 @@ const exploreView = (() => {
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ", ikke fra når filene ble lest.")], x.doc);
   }
   function about() {
-    const sources = [...new Set((body.provenance || []).map(p => p.attribution + " Lisens: " + (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + (p.licence_verified ? "" : " (ikke bekreftet av prosjektet)")))];
+    const sources = [...new Set((body.provenance || []).map(p => p.attribution.replace(/\.?$/, ".") + " " + termsOf(p)))];
     modal("Om utsnittet", [(body.caveats_nb || []).map(c => el("p", {}, c)), el("h2", {}, "Kilder"), el("ul", {}, sources.map(s => el("li", {}, s))), el("p", { class: "xnote" }, "Bygg " + body.build.id + ".")]);
   }
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import sys
 from datetime import datetime, timezone
@@ -59,7 +60,7 @@ def answers(issues, pulls, live=None):
                 raise OSError("404")
             return live
         if issues is None:
-            raise OSError("403")
+            raise http.client.IncompleteRead(b"[")
         return issues if "/issues?" in url else pulls
     return get
 

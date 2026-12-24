@@ -33,6 +33,7 @@ It asks GitHub's open API without a login, about ten requests. The portal asks n
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import re
 import sys
@@ -145,11 +146,11 @@ def read(out: Path, live: str, get: Ask = ask, now: datetime | None = None) -> s
         pulls = pages(get, "pulls?state=all")
         rows, left_out = cards(issues, pulls, now)
         answer, line = {"read_on": now.date().isoformat(), "cards": rows}, f"{len(rows)} issues read from GitHub" + "".join(f"\nleft out {why}" for why in left_out)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as wrong:
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, AttributeError) as wrong:
         line = f"GitHub could not be read ({wrong})"
         try:
             answer = get(live.rstrip("/") + "/data/on_the_way.json") if live else None
-        except (OSError, ValueError):
+        except (OSError, http.client.HTTPException, ValueError):
             answer = None
         if not sound(answer):
             return line + ": the page goes out without the list, and links to the issues"
