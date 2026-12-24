@@ -13,6 +13,7 @@ from typing import Any, Iterable
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from .errors import InputError
+from .eu_markers import without_markers
 from .own_numbers import names_no_other_document
 from .private_persons import PRIVATE_PERSONS, is_about_private_persons
 from .validate import assert_valid, load_schema
@@ -1567,7 +1568,7 @@ def _text_for_references(article: Tag) -> list[str]:
                 elif parent is not article or _has_class(child, "document-change"):
                     yield from outermost(child)
 
-    return [text for part in outermost(article)
+    return [without_markers(text) for part in outermost(article)
             for text, _ in _with_whole_ledd(_ledd_blocks(part, "ledd") if part.name == "article" else _points_of(part, None))]
 
 
@@ -2992,7 +2993,7 @@ def _parse_nlod(
                 for p in section.find_all("article")
                 if (_has_class(p, "legalP") or _has_class(p, "defaultP")) and not _is_skipped(p)
             ]
-            blocks = [text for text in running if text and text not in {"– – –", "- - -"}]
+            blocks = [without_markers(text) for text in running if text and text not in {"– – –", "- - -"}]
             chap_match = CHAPTER_RE.match(heading_text) if heading_text else None
             if chap_match:
                 chap_num, chap_title = chap_match.groups()

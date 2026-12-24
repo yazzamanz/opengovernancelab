@@ -78,6 +78,8 @@ def test_an_unknown_number_says_so_and_shows_no_figures(used: dict):
     found = used["notFound"]
     assert found["h1"] == "Vi fant ingen kommune med nummer 9999" and found["choose"] and found["tables"] == 0
     assert "tjenester prosjektet har" not in found["text"]
+    # the field and its button work on this page too, and do not only load it again
+    assert found["says"] == "Fant ikke én kommune med det navnet. Velg et navn fra listen." and found["then"] == "#kommune/1820"
 
 
 @needs_chrome
