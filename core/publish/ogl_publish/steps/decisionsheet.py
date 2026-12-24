@@ -16,7 +16,7 @@ from ..build import Build
 from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, statements
 from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..tables import Column, Table
-from .modeltext import INPUT, drafts_of
+from .modeltext import INPUT, drafts_of, sources_of
 from .servicecosts import COSTS
 
 DECISION_SHEET = Table(
@@ -40,7 +40,7 @@ DECISION_SHEET = Table(
         Column("as_today", "json", nullable=False, description="to go on as today, an option as the others with field null; shown first"),
         Column("options", "json", nullable=False, description="at least two other courses, from at least two fields: title, field, what, points, weakest_point (point and why) and against"),
         Column("unknowns", "json", nullable=False, description="what is not known, and what it would change"),
-        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) and figure (table, key, column, value, unit, period)"),
+        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) figure (table, key, column, value, unit, period) and exact (label, url and value of each part of the figure, where SSB has an address for exactly that)"),
     ))
 TABLES = (DECISION_SHEET,)
 
@@ -79,7 +79,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     twice = sorted(k for k, n in Counter([r["id"] for r in rows] + [r["id"] for r in refused]).items() if n > 1)
     build.check_none("decision sheet: no sheet is there twice", twice)
     of_figures = (COSTS,) if any(i.name == COSTS for i in build.inputs) else ()  # the figures' source is named with the answer
-    build.add(replace(DECISION_SHEET, sources=(*DECISION_SHEET.sources, *of_figures)), [r for r in rows if r["id"] not in twice])
+    build.add(replace(DECISION_SHEET, sources=(*sources_of(build, DECISION_SHEET, KIND), *of_figures)), [r for r in rows if r["id"] not in twice])
 
     # What was written is read again, apart from the code that let it in.
     build.check_none("decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",

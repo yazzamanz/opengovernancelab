@@ -47,7 +47,22 @@ What the connector does to the answers:
 
 The run fails (`ok: false`, exit code 1) when there are no cases, when an id occurs twice, or when a code is not in the code lists (decision kinds seen so far: `ANMOD`, `BUDSJETT`, `ANNET`, `GRUNNLOV`, `RO`). Exit code 2 means an answer could not be read and nothing was written.
 
+## Recommendations on laws (issue #151)
+
+```bash
+python -m stortinget recommendations --out data/derived/stortinget [--before storting_recommendations.jsonl] [--most 900]
+```
+
+It lists the committees' recommendations of every session from 2000-2001 on (`publikasjoner?publikasjontype=innstilling`), keeps those on laws ("Innst. 302 L", before 2009 "Innst. O. nr. 20"), and reads each as XML (`publikasjon?publikasjonid=`), the newest first. It writes `storting_recommendations.jsonl` and `storting_recommendations.manifest.json`. One read before (`--before`) is not asked for again.
+
+- **Kept are the paragraphs that name a section**, word for word, with the headings over them. A paragraph sums up the ministry's proposal, or gives the view of the committee or a part of it; the heading often says which.
+- **The text of the law, and the proposals to vote over, are left out.** They are the law's words and not a reason for them.
+- **No field names a person.** Members are named only where a paragraph itself names them.
+- **The proposition's own remarks to each section are not here.** Stortinget's data does not hold the proposition, and regjeringen.no does not let programs read it.
+
 ## Committee hearings (issue #74)
+
+For the list alone, with cases and deadlines but no programme and no inputs, add `--list-only`: one request, written to `stortinget_hearing_list_{session}.jsonl`. The published build uses this.
 
 ```bash
 python -m stortinget hearings 2025-2026 --out data/derived/stortinget

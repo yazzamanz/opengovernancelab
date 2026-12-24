@@ -63,6 +63,10 @@
     {
      "method_version": 2,
      "rules": "b24d179562ab31aca766a8e814d2e393206ba60ec167f0ea2d22a9c7c9e16732"
+    },
+    {
+     "method_version": 3,
+     "rules": "e9cdbe4958fef56d501e71152a7f490f6e15e54e1620886d448a6d4f2c3c063f"
     }
    ]
   },
@@ -154,6 +158,23 @@
       {
        "rules": "0cb43bd012757c789cfa22cf9d5d1cd6aaafaf7428f555f7f6f466f9261ed6a0",
        "checked": "Issue #456 lets tie() remember every place a page names a section; what it answers is untouched. The answers and the counts of places not tied were compared with those of the version on main, for all 595 documents of Udir, Nav and Bufdir read on 22 Dec 2026, on Lovdata's packs of that day: 2,334 of 2,334 rows equal."
+      }
+     ]
+    }
+   ]
+  },
+  "kommune_duty_in_other_words": {
+   "rules_start_at": [
+    "in_other_words"
+   ],
+   "versions": [
+    {
+     "method_version": 1,
+     "rules": "cf9f18e0bac66f2af65c47f7961c7777f439a8e5e051a913c1ae3aeda3625ee0",
+     "same_answers": [
+      {
+       "rules": "2156adca105016b49c59f271ab1edfada1dc4a6b90a055b7d55334bdc1488052",
+       "checked": "On the packs of 22 December 2026 the 304 records before and after are equal, field for field; the change passes over text without any word the patterns ask for"
       }
      ]
     }

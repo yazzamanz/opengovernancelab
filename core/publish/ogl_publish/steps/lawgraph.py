@@ -15,6 +15,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from law_graph_agent.eu_markers import acts_listed, later_marks, without_markers, without_markers_by_line
 from law_graph_agent.private_persons import is_about_private_persons
 
 from .. import inforce
@@ -38,6 +39,8 @@ DOCUMENT = Table(
         Column("lov_id", description="date and number as Lovdata writes them, YYYY-MM-DD-N"),
         Column("title", nullable=False), Column("short_title"), Column("eli"), Column("dokid"),
         Column("source_path", description="the file in the pack"),
+        Column("ministries", "json", description="the names under \"Departement\" in Lovdata's header, as written and in its order, on the day of the pack; "
+                                                "mostly one. Null when the header names none"),
         Column("valid_from"), Column("valid_to"),
         Column("date_in_force_raw", description="Lovdata's field \"I kraft fra\" as the pack writes it, for example \"Kongen bestemmer\""),
         Column("in_force_as_of", description="the day the pack was made (YYYY-MM-DD): the day in_force_state is read against"),
@@ -54,6 +57,10 @@ DOCUMENT = Table(
         Column("referred_by_others", "integer", nullable=False,
                description="of referred_by_all, those that come from another document; a document's references to itself are left out"),
     ))
+
+LATER_ACTS = ("for a text with \"►MX\" or \"►MZ\" in it (issue #544): one {mark, act, followed_from, list_id} for each such mark that the regulation's own list explains. "
+              "followed_from is the date the list says the act is to be followed from in the EEA, null when the list gives none; list_id is the outside_text that has the list, "
+              "the nearest one the text stands under. Null when there is no such mark, or the list does not explain it")
 
 CHAPTER = Table(
     name="chapter", description="A heading in a document. A heading under another names it in parent_chapter_id.", sources=(INPUT,),
@@ -75,9 +82,16 @@ SECTION = Table(
                                           "checked against lovdata.no. Empty when sections of the document share it, or the file does not give it"),
         Column("lovdata_url_built_by", description="connector when lovdata_url is set: the pack states its parts, not the whole address"),
         Column("text", description="every text block of the section in order, one per line; a list point is a line of its own, with its number or letter first as the pack gives it"),
+        Column("eu_markers_removed", "boolean", nullable=False,
+               description="true when the pack's text or title has the editor's marks of a consolidated EU act (\"►M2 … ◄M2\", which act brought a "
+                           "passage in) and they are taken out of text and title here (issue #502)"),
+        Column("only_eu_markers", "boolean", nullable=False,
+               description="true when the pack has nothing but such marks for the section's text, so that no words are missing here; false when a mark stood in the title alone"),
+        Column("later_acts", "json", description=LATER_ACTS),
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: the paragraphs the pack marks as ledd, and the parts of a section divided "
-                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\" (in the text or the margin), "
+                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"5.1\" or \"A.\" (in the text or the margin), or \"(1)\" is followed by a heading only, "
                                                        "where the ledd stand inside the parts"),
+        Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
     ))
 
@@ -122,7 +136,11 @@ OUTSIDE_TEXT = Table(
         Column("text", description="every text block in order, one per line; a table has one line per row, with \" | \" between the cells. Empty for a heading "
                                    "with no text under it, and when it is withheld"),
         Column("characters", "integer", nullable=False, description="how long text is"),
+        Column("eu_markers_removed", "boolean", nullable=False, description="as for a section: the editor's marks of a consolidated EU act are taken out of text or title"),
+        Column("only_eu_markers", "boolean", nullable=False, description="as for a section: the pack has nothing but such marks for the text; false when a mark stood in the heading alone"),
+        Column("later_acts", "json", description=LATER_ACTS),
         Column("tables", "integer", nullable=False, description="how many tables the text has"),
+        Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("withheld", description="why the text is not carried: private_persons when it reads as a list of private persons, has a birth date, a passport number or a national id in it, names an applicant not shown to be an organisation, or has what looks like a name that nobody has read; else null"),
         Column("source_anchor"),
         Column("lovdata_url", description="its address at Lovdata, for a reader to open; built and left empty as for a section"),
@@ -141,6 +159,20 @@ def reference_id(kind: str, source: str, target: str) -> str:
     return hashlib.sha256(f"{kind}\n{source}\n{target}".encode("utf-8")).hexdigest()[:20]
 
 
+def _later_acts(text: str, anchor: str | None, lists: list[tuple[str, str, dict[str, tuple[str, str | None]]]]) -> list[dict[str, Any]] | None:
+    """What the nearest list the text stands under says of the marks "MX" and "MZ" in it. ``lists`` has (anchor, id, acts) for the document.
+
+    An anchor names the headings a text is under, outermost first: "kapittel-2-kapittel-1-paragraf-3" is under "kapittel-2-kapittel-1".
+    """
+    marks = later_marks(text)
+    above = [one for one in lists if anchor and (anchor == one[0] or anchor.startswith(one[0] + "-"))] if marks else []
+    nearest = [one for one in above if len(one[0]) == max(len(a) for a, _, _ in above)]
+    if len(nearest) != 1:
+        return None
+    _, list_id, acts = nearest[0]
+    return [{"mark": m, "act": acts[m][0], "followed_from": acts[m][1], "list_id": list_id} for m in marks if m in acts] or None
+
+
 def _address_start(document_id: str) -> str:
     """How the address of a section of this document begins. A statute without a number has none there: ``law:1814-05-17-0`` is ``lov/1814-05-17``."""
     kind, _, lov_id = document_id.partition(":")
@@ -151,7 +183,7 @@ def _address_start(document_id: str) -> str:
 def _line(paragraph: Mapping[str, Any]) -> str:
     """A paragraph as a line of the section's text: a list point has its number or letter first, as the pack gives it (issue #471)."""
     label = str(paragraph.get("kind") or "").partition(":")[2]
-    return f"{label} {paragraph['text']}" if label else paragraph["text"]
+    return " ".join(filter(None, (label, without_markers(paragraph["text"]))))
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -178,14 +210,25 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 section_of[node_id] = section_of[node["parent_id"]]
 
     texts: dict[str, list[tuple[int, str]]] = defaultdict(list)
-    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd")
+    with_words: set[str] = set()  # sections the source has some text for, a mark or more
+    marked: set[str] = set()  # sections the marks of an EU act are taken out of (issue #502)
+    ledd: Counter[str] = Counter(n["section_id"] for n in nodes.values() if n["type"] == "paragraph" and n.get("kind") == "ledd" and without_markers(n["text"]))
     for node in nodes.values():
         if node["type"] == "paragraph" and (str(node.get("kind")).partition(":")[0] == "nummer"  # numbered in the margin (issue #488)
-                                            or node.get("kind") == "ledd" and NUMBERED_PART.match(node.get("text") or "")):
+                                            or node.get("kind") == "ledd" and NUMBERED_PART.match(without_markers(node.get("text") or ""))):
             ledd[node["section_id"]] = 0
+        elif node["type"] == "section" and node.get("ledd_inside_parts"):  # "5.1", or "(1)" with only a heading after it (issue #522)
+            ledd[node["id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
-            texts[node["section_id"]].append((int(node.get("ordinal") or 0), _line(node)))
+            with_words.add(node["section_id"])
+            if without_markers(node["text"]) != node["text"]:
+                marked.add(node["section_id"])
+            if line := _line(node):  # a paragraph can be a mark and nothing else
+                texts[node["section_id"]].append((int(node.get("ordinal") or 0), line))
+        elif node["type"] in ("chapter", "section") and node.get("title") and without_markers(node["title"]) != node["title"]:
+            node["title"] = without_markers(node["title"])
+            marked.add(node["id"])
 
     references: list[dict[str, Any]] = []
     lands_on: Counter[str] = Counter()
@@ -238,7 +281,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.add(DOCUMENT, ({
         "id": n["id"], "kind": n["type"], "lov_id": n.get("lov_id"), "title": n["title"], "short_title": n.get("short_title"),
-        "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "valid_from": n.get("valid_from"),
+        "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "ministries": n.get("ministries") or None, "valid_from": n.get("valid_from"),
         "valid_to": n.get("valid_to"), "date_in_force_raw": n.get("date_in_force_raw"), "in_force_as_of": state[n["id"]]["as_of"],
         "in_force_state": state[n["id"]]["state"], "in_force_next": state[n["id"]]["next"],
         "will_repeal": [named(k) for k in sorted(will_repeal[n["id"]])] or None,
@@ -248,6 +291,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     } for n in nodes.values() if n["type"] in DOCUMENT_KINDS))
     build.add(CHAPTER, ({"id": n["id"], "document_id": n["law_id"], "parent_chapter_id": n.get("parent_chapter_id"),
                          "number": n.get("number"), "title": n.get("title")} for n in nodes.values() if n["type"] == "chapter"))
+    lists: dict[str, list[tuple[str, str, dict[str, tuple[str, str | None]]]]] = defaultdict(list)  # the lists of acts of each document (issue #544)
+    for n in nodes.values():
+        if n["type"] == "outside_text" and n.get("source_anchor") and (acts := acts_listed(n.get("text") or "")):
+            lists[n["law_id"]].append((n["source_anchor"], n["id"], acts))
     place: Counter[str] = Counter()
 
     def next_place(document: str) -> int:
@@ -259,12 +306,17 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "number_first": n.get("number_first"), "number_last": n.get("number_last"), "title": n.get("title"), "status": n.get("status"),
         "source_anchor": n.get("source_anchor"), "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
         "text": "\n".join(text for _, text in sorted(texts.get(n["id"], []))) or None,
-        "ledd": ledd[n["id"]], "referred_by": lands_on[n["id"]],
+        "eu_markers_removed": n["id"] in marked, "only_eu_markers": n["id"] in with_words and not texts.get(n["id"]),
+        "later_acts": _later_acts("\n".join(text for _, text in texts.get(n["id"], [])), n.get("source_anchor"), lists[n["law_id"]]), "ledd": ledd[n["id"]], "pictures": n.get("pictures") or 0, "referred_by": lands_on[n["id"]],
     } for n in nodes.values() if n["type"] == "section"))
+    # The marks of an EU act go here too (issue #502). A text that is held back has none to take out.
+    outside_words = {n["id"]: without_markers_by_line(n.get("text") or "") for n in nodes.values() if n["type"] == "outside_text"}
     build.add(OUTSIDE_TEXT, ({
-        "id": n["id"], "document_id": n["law_id"], "ordinal": n["ordinal"], "after_sections": n["after_sections"], "title": n.get("title"),
-        "headings_above": n.get("headings_above") or [], "part": n.get("part") or 1, "text": n.get("text"), "characters": len(n.get("text") or ""),
-        "tables": n.get("tables") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
+        "id": n["id"], "document_id": n["law_id"], "ordinal": n["ordinal"], "after_sections": n["after_sections"], "title": without_markers(n.get("title") or "") or None,
+        "headings_above": [without_markers(h) for h in n.get("headings_above") or []], "part": n.get("part") or 1, "text": outside_words[n["id"]] or None,
+        "characters": len(outside_words[n["id"]]), "only_eu_markers": bool(n.get("text")) and not outside_words[n["id"]], "eu_markers_removed": outside_words[n["id"]] != (n.get("text") or "") or without_markers(n.get("title") or "") != (n.get("title") or ""),
+        "later_acts": _later_acts(outside_words[n["id"]], n.get("source_anchor"), lists[n["law_id"]]),
+        "tables": n.get("tables") or 0, "pictures": n.get("pictures") or 0, "withheld": n.get("withheld"), "source_anchor": n.get("source_anchor"),
         "lovdata_url": n.get("lovdata_url"), "lovdata_url_built_by": n.get("lovdata_url_built_by"),
     } for n in nodes.values() if n["type"] == "outside_text"))
     build.add(REFERENCE, references)
@@ -312,6 +364,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
+    build.check_none("lawgraph: a ministry is a name, and a document names each once",
+                     (r["id"] for r in build.rows("document") if r["ministries"] is not None and (
+                         not all(isinstance(m, str) and m.strip() for m in r["ministries"]) or len(set(r["ministries"])) != len(r["ministries"]))))
     meta = graph.get("meta", {})
     dates = meta.get("pack_dates") or {}
     if dates:
@@ -323,6 +378,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["law_graph"]["texts_outside_sections"] = {"texts": len(outside), "documents": len({r["document_id"] for r in outside}),
                                                          "characters": sum(r["characters"] for r in outside), "withheld": sorted(r["id"] for r in outside if r["withheld"])}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
+    build.notes["law_graph"]["documents_without_a_ministry"] = sum(1 for r in build.rows("document") if r["ministries"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}
                                                    for kind in DOCUMENT_KINDS}

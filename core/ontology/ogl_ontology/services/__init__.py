@@ -21,13 +21,16 @@ What this module adds to the drafts is a check against the law graph, worked out
 does each section exist and is it in force, and does the duty reader or the rights reader mark it. A basis is a section
 of a law (``LOV-…``) or, where the kommune's task stands there, of a central regulation (``FOR-…``).
 
-``data/catalogue_links.json`` (issue #191) says what the project makes of each service a kommune has registered in Felles
-datakatalog: the service types it belongs to, or the reason it has none. It is a draft in the same way.
+**What the project makes of each service a kommune has registered in Felles datakatalog** (issue #191) is a line of kind
+``service_type_catalogue_service``: the service types it belongs to, or the reason it has none. **What each service type is** (issue
+#450) is a line of kind ``service_type_description``: which sentences of the law, of a central regulation or, where the law no more than
+names the service, of a public body's page (issue #454) say it, or the id of a text a model wrote. The sentences are the source's own; a
+model picked them. Both are choices a model made, so they come the same way as the entries (issue #527). The texts a model wrote stand in
+``data/service_type_model_drafts.jsonl``, which nothing here reads. The build looks every quote up in its own law text
+(``ogl_publish.steps.services``); here only the rules of the lines are held.
 
-``data/service_type_descriptions.json`` (issue #450) says what each service type is: sentences quoted from the law or a central
-regulation, or, where the law no more than names the service, from a page of a public body (issue #454), or the id of a text a language model wrote. Those texts
-stand in ``data/service_type_model_drafts.jsonl``, which nothing here reads: they reach the build only through ``--model-drafts`` and
-its gate. The build looks every quote up in its own law text (``ogl_publish.steps.services``); here only the file's own rules are held.
+Which service types the rules in a chapter, or in a whole regulation, are about is a model's draft and is not read here: it comes
+to the build with ``--model-drafts`` (``core/publish/drafts/section_service_ties.jsonl``, read by ``ogl_publish.steps.services``).
 """
 
 from __future__ import annotations
@@ -49,6 +52,8 @@ from ..ids.legal import law_graph_id
 RECORD_TYPE = "service_type"   # also the kind of a line in the file of drafts
 LINE_ID = "service-type-"
 REASONING_ID = "reasoning-"
+DESCRIPTION_KIND, QUOTES_ID = "service_type_description", "quotes-"
+LINK_KIND = "service_type_catalogue_service"
 LEVELS = ("kommune", "fylkeskommune", "kommune og fylkeskommune")
 # What a cited section does for the service.
 ROLES = ("right", "duty", "responsibility", "procedure", "may", "purpose")
@@ -67,12 +72,34 @@ def _data(name: str) -> Any:
 
 
 def read_drafts(path: str | Path) -> dict[str, Any]:
-    """The service types among the drafts in ``path``, a file of texts models wrote, one JSON object per line. Other kinds are left alone."""
+    """The service types among the drafts in ``path``, a file of texts models wrote, one JSON object per line, with what stands beside them. Other kinds are left alone."""
     lines = [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
     lines = [line for line in lines if isinstance(line, dict)]
     return {"service_types": [entry_of(line) for line in lines if line.get("kind") == RECORD_TYPE],
             "reasoning": {"service_type:" + line["id"].removeprefix(REASONING_ID): line for line in lines
-                          if line.get("kind") == "reasoning" and str(line.get("id")).startswith(REASONING_ID)}}
+                          if line.get("kind") == "reasoning" and str(line.get("id")).startswith(REASONING_ID)},
+            "descriptions": _once_and_marked(described(line) for line in lines if line.get("kind") == DESCRIPTION_KIND),
+            "services": _once_and_marked(linked(line) for line in lines if line.get("kind") == LINK_KIND)}
+
+
+def described(line: Mapping[str, Any]) -> tuple[str, dict[str, Any], Mapping[str, Any]]:
+    """The service type a line describes, the description, and the line with its marks."""
+    return "service_type:" + str(line.get("id")).removeprefix(QUOTES_ID), line.get("description") or {}, line
+
+
+def linked(line: Mapping[str, Any]) -> tuple[str, dict[str, Any], Mapping[str, Any]]:
+    """The registered service a line is about, what it is read as, and the line with its marks."""
+    return str(line.get("catalogue_service")), {k: line[k] for k in ("title_as_read", "service_types", "left_out") if k in line}, line
+
+
+def _once_and_marked(rows: Iterable[tuple[str, dict[str, Any], Mapping[str, Any]]]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for name, entry, line in rows:
+        _check_marks(name, line)
+        if name in out:
+            raise ValueError(f"{name}: there twice among the drafts")
+        out[name] = entry
+    return out
 
 
 def entry_of(line: Mapping[str, Any]) -> dict[str, Any]:
@@ -84,15 +111,10 @@ def load_reviews() -> dict[str, Any]:
     return _data("service_type_reviews.json")
 
 
-def load_catalogue_links() -> dict[str, Any]:
-    """What the project makes of each service a kommune has registered in Felles datakatalog (issue #191). A draft."""
-    return _data("catalogue_links.json")
-
-
-def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
+def check_catalogue_links(draft: Mapping[str, Any]) -> None:
     """Raise ``ValueError`` unless every service is tied to known service types, once each, or left out for a known reason, never both."""
     known = {entry["id"] for entry in draft["service_types"]}
-    for name, entry in links["services"].items():
+    for name, entry in draft["services"].items():
         types, reason = entry.get("service_types"), entry.get("left_out")
         if (types is None) == (reason is None):
             raise ValueError(f"{name}: a service has either service types or a reason it is left out")
@@ -102,14 +124,9 @@ def check_catalogue_links(links: Mapping[str, Any], draft: Mapping[str, Any]) ->
             raise ValueError(f"{name}: unknown reason {reason}")
 
 
-def load_descriptions() -> dict[str, Any]:
-    """What each service type is, quoted from the law, or the name of the draft a model wrote (issue #450)."""
-    return _data("service_type_descriptions.json")
-
-
-def check_descriptions(descriptions: Mapping[str, Any], draft: Mapping[str, Any]) -> None:
+def check_descriptions(draft: Mapping[str, Any]) -> None:
     """Raise ``ValueError`` unless every service type has one description with its source: sections quoted, or the draft a model wrote."""
-    entries, known = descriptions["descriptions"], {entry["id"] for entry in draft["service_types"]}
+    entries, known = draft["descriptions"], {entry["id"] for entry in draft["service_types"]}
     if set(entries) != known:
         raise ValueError(f"service types and descriptions differ: {sorted(set(entries) ^ known)}")
     for name, entry in entries.items():
@@ -228,13 +245,11 @@ def _marked_by(section: str, found: Mapping[str, Any], by_section: Mapping[str, 
 
 
 def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
-                  reviews: Mapping[str, Any] | None = None, descriptions: Mapping[str, Any] | None = None) -> dict[str, Any]:
+                  reviews: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """One record per proposed service type, each section checked against the law graph, and a report."""
     reviews = reviews if reviews is not None else load_reviews()
     check_draft(draft, reviews)
     check_area_sections(draft)
-    if descriptions is not None:
-        check_descriptions(descriptions, draft)
     nodes = list(nodes)
     found = rights(nodes)
     by_section = {record["section"]: record for record in found["records"]}
@@ -270,7 +285,6 @@ def service_types(nodes: Iterable[Mapping[str, Any]], draft: Mapping[str, Any],
         decision = reviews["decisions"].get(entry["id"])
         records.append({
             "id": entry["id"], "type": RECORD_TYPE, "label_nb": entry["label_nb"], "level": entry["level"],
-            "description": descriptions["descriptions"][entry["id"]] if descriptions is not None else None,
             "recipients_nb": entry["recipients_nb"], "legal_basis": basis_out,
             "kostra_functions": entry["kostra_functions"], "service_area": entry["service_area"],
             "grouping": entry.get("grouping"),

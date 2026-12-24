@@ -83,8 +83,8 @@ def test_a_number_in_the_blocks_is_not_taken_for_a_section_of_the_document_but_a
         graph = parse_law_html(document(first + second.format(body)), source="nl/nl-20010101-001.xml")
         return {e["to"] for e in graph["edges"] if e["type"] != "CONTAINS"}
 
-    assert goes_to(margin("1.1.", p("Anlegg i samsvar med § 1 i forskrift av 22. juni 1990 nr. 536."))) == set()
-    assert goes_to(default("§ 1 i forskriften skal lyde:")) == set()
+    assert goes_to(margin("1.1.", p("Anlegg i samsvar med § 1 i forskrift av 22. juni 1990 nr. 536."))) == {"reference:s-1-i-forskrift-av-22-juni-1990-nr-536"}
+    assert goes_to(default("§ 1 i forskriften skal lyde:")) == {"reference:s-1"}
     assert goes_to(default("§ 2.1. Veiledningens innhold")) == set()
     assert goes_to(default('Se <a href="lov/2001-01-01-1/§1">§ 1</a>.')) == {SECTION} == goes_to(p("Se § 1."))
 

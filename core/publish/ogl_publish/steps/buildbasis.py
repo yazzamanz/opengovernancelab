@@ -20,13 +20,14 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from typing import Any
 
 from ogl_ontology.services.build_basis import BASIS, PLACES, SOLUTION, bases_of, check_basis, check_solutions, duty_sentences, quotes, solutions_of
 
 from ..build import Build
 from ..tables import Column, Table
-from .modeltext import INPUT as DRAFTS, ONLY_WHILE_CHECKED, drafts_of
+from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of, sources_of
 
 # The parts a team needs, in the order the page shows them.
 PARTS = ("definition", "sections", "regulations", "guidance", "rules", "data_needed", "process", "costs", "solutions", "tests")
@@ -136,14 +137,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                  "solutions": _part(sum(id_ in s["service_types"] for s in found["solutions"]), "none_found" if listed else "missing")}
         rows.append({"service_type_id": id_, "parts": [{"part": p, **parts[p]} for p in PARTS], "section_ids": sections, "regulation_ids": regulations, "functions": functions,
                      "basis": basis, "generated_by": basis and basis["generated_by"], "quotes": len(cited), "quotes_not_found": lost, "requirements_not_placed": not_placed, "review_status": "unreviewed"})
-    build.add(SERVICE_BUILD_BASIS, rows)
+    build.add(replace(SERVICE_BUILD_BASIS, sources=sources_of(build, SERVICE_BUILD_BASIS, BASIS)), rows)
     solutions = _solution_rows(found)
-    build.add(SERVICE_SOLUTION, solutions)
+    build.add(replace(SERVICE_SOLUTION, sources=sources_of(build, SERVICE_SOLUTION, SOLUTION)), solutions)
 
-    build.check_none(ONLY_WHILE_CHECKED[BASIS],
+    build.check_none(MARKS_HELD_BY[BASIS],
                      [r["service_type_id"] for r in rows if r["review_status"] != "unreviewed" or bool(r["basis"]) != bool(r["generated_by"]) or r["basis"] and (
                          r["basis"]["review_status"] != "unreviewed" or r["generated_by"] != r["basis"]["generated_by"] or not r["generated_by"].get("model") or not r["generated_by"].get("version"))])
-    build.check_none(ONLY_WHILE_CHECKED[SOLUTION],
+    build.check_none(MARKS_HELD_BY[SOLUTION],
                      [r["id"] for r in solutions if r["review_status"] != "unreviewed" or not r["generated_by"].get("model") or not r["generated_by"].get("version")])
     build.check_none("build basis: every part is one the page knows", [r["service_type_id"] for r in rows if [p["part"] for p in r["parts"]] != list(PARTS) or any(p["state"] not in STATES for p in r["parts"])])
     build.notes["build_basis"] = {

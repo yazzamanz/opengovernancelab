@@ -32,6 +32,16 @@ The register gives each legal basis as a law title, Lovdata's date code (`LOV-20
 
 A form record (`type: reporting_form`) has the id `service:brreg:{guid}`, the id Felles datakatalog's eight forms already have. It holds the form's name and number, the body that owns it, its purpose, the target group the register states (industry codes, number of units) and its web addresses. The register names bodies and forms. No field that could name a person is read.
 
+## What the form asks for, and how long it takes
+
+A record also has `content`: the kinds of information the form asks for, attachments, registers it reuses, when it is sent in and by which deadline, industries, languages, and the register's time per submission and submissions per year. `hours_per_year` is worked out from the last two. The register's own page writes the time in minutes. On 22 December 2026 all 908 forms had both numbers, and they give 9.2 million hours a year.
+
+Is `antallPrAar` for the whole country, and not what one business sends? 428 forms' uses state a number of periods a year. In 355 of them the submissions are within a factor of two of the number of units times the periods, so the number is read as a national total. (KOR, the register for kommuner, is not so clear, and is not multiplied.) Some bodies write round guesses such as 10.
+
+## Web addresses
+
+`web_addresses` holds the addresses as the register gives them, with `https://` in front where it leaves the scheme out. Many are old and lead nowhere. This connector does not try them: checking links is one job for the whole portal (issue #424). `register_page` is the form's page in the register, for a person to read.
+
 ## What the register gave on 19 December 2026
 
 | | Count |

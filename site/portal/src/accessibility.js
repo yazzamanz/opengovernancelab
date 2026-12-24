@@ -2,8 +2,10 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-23", routes: 42, widths: [1920, 2560, 375], axe: "4.14.1", build: "b56da413b24d08db2", faults: 0,
-  open: 2235, openInUtforsk: 1190, openLow: 6, openLeft: 13, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+// #outdated-references (#559) was measured apart, on 24 December: no fault, 11 places left open by axe, 4 of them still undecided (the form under the page).
+// The page says so, with the build. The other 58 are one run.
+const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 59, widths: [1920, 2560, 375], axe: "4.14.1", build: "bb7fe0a4df4ca5a68", faults: 0,
+  open: 3560, openInUtforsk: 1204, openLow: 6, openLeft: 101, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
@@ -23,7 +25,7 @@ async function accessibilityView() {
     part("Dette fant målingen",
       el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
       el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
-      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og feltet for område i tilbakemeldingsskjemaet på fem sider." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
@@ -34,6 +36,6 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", " Listen over mulige utdaterte henvisninger ble målt for seg 24.12.2026, på bygget ", el("code", {}, "bea9e2776e810904f"), ", og er regnet med i tallene. Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }

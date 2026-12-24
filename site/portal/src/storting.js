@@ -24,7 +24,7 @@ async function lawDecisionsView() {
   visit("Fra forslag til vedtak");
   show(trailBar(), el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, "Lovvedtak og saken bak dem i Stortinget"),
     el("p", { class: "lead" }, number(body.page.law_decisions) + " lovvedtak, nyeste først. For hvert vedtak: forslaget, komiteens innstilling, behandlingen i Stortinget og voteringene, slik Stortinget selv oppgir dem."),
-    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Høringen før forslaget er ikke koblet på ennå."),
+    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Departementets høring før forslaget er ikke koblet på ennå. ", link("horinger", "Se høringene som er åpne nå"), "."),
     stortingRead(body),
     caveats(body), wrap);
   foot(body);
@@ -51,6 +51,7 @@ async function lawDecisionView(id) {
     c.summary ? el("details", {}, el("summary", {}, "Stortingets korte omtale av vedtaket"), el("p", { class: "soft", style: "white-space:pre-line" }, c.summary)) : null,
     el("h3", {}, "Dokumentene i saken (" + number(c.documents.length) + ")"),
     el("ul", { class: "list" }, c.documents.map(p => el("li", {}, outside(p.url, p.text), el("span", { class: "tag", style: "margin-left:8px" }, DOCUMENT_KIND[p.kind] || p.kind)))),
+    caseHearings(c.hearings),
     el("h3", {}, "Behandlingen, dato for dato (" + number(c.events.length) + ")"),
     el("p", { class: "soft" }, "Trinnene heter det Stortinget kaller dem."),
     // Stortinget's code for each event (REFS, BEH1LOV, …) is not explained by Stortinget and is not shown as text (issue #224);
@@ -67,15 +68,15 @@ async function lawDecisionView(id) {
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),
     d.cases.length > 1 ? el("p", { class: "soft" }, "Stortinget nevner vedtaket i " + number(d.cases.length) + " saker. Alle står under.") : null,
     d.cases.map(oneCase),
-    el("p", { class: "soft" }, "Høringen før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
+    el("p", { class: "soft" }, "Departementets høring før forslaget er ikke koblet på ennå. ", sessionsRead(d.sessions_read)),
     stortingRead(body),
     caveats(body));
   foot(body);
 }
-// "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91".
+// "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91". A link with only a date is stored with the number 0, which is no number and is not written.
 function actWords(href) {
   const m = /^(lov|forskrift)\/(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?/.exec(href || "");
-  return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (m[5] ? " nr. " + Number(m[5]) : "") : String(href || "");
+  return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (Number(m[5]) ? " nr. " + Number(m[5]) : "") : String(href || "");
 }
 // A law is changed by a law. When Lovdata's link for a law's change goes to something filed as a regulation (a constitutional
 // amendment announced by resolution, a treaty change), it is not called a regulation: it is a decision Lovdata files as one.

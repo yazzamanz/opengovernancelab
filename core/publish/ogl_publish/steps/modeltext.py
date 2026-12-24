@@ -5,32 +5,41 @@ that passes is one row of ``model_text``. A draft that fails one check is left o
 its id and the reasons, never its words. A draft that is not marked as rule 4 in AGENTS.md asks stops the build.
 The lines of a kind in ``OTHER_KINDS`` are left to the step that has a gate for them.
 
+The drafts can come in several files, which are read as one.
+
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets, which have a gate of their own (issue #464), Regel-IDE's catalogue (issue #209) and
-the build bases and their list of solutions (issue #191) and the list of services (issue #495). A table in ``ONLY_WHILE_CHECKED`` is let through only when the named hard
-check of its own has passed.
+count (issue #198), the decision sheets (issue #464) and the kommuner's briefs (issue #160), which have gates of their own,
+Regel-IDE's catalogue (issue #209), the build bases and their list of solutions (issue #191), the list of services (issue #495),
+the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
+circulars (issue #152). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+without that check, passed, the table is stopped too.
 """
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Mapping
-from pathlib import Path
+from dataclasses import replace
 from typing import Any
 
 from ogl_ontology.services import REASONING_ID
 
-from .. import decisionsheet
+from .. import decisionsheet, kommunebrief
+from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
-from . import accuracy
+from . import accuracy, circularrequirements, moreduties
 
 INPUT = "model_drafts"
-OTHER_KINDS = (decisionsheet.KIND, "service_type", "service_build_basis", "service_solution")  # kinds of draft another step takes, each to a table of the same name through a gate or checks of its own
+# Kinds of line another step takes, each with the table it goes to.
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
+               "service_build_basis": "service_build_basis", "service_solution": "service_solution",
+               "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
+               "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
+               circularrequirements.KIND: "circular_requirement"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -51,6 +60,11 @@ MODEL_TEXT = Table(
     ))
 TABLES = (MODEL_TEXT,)
 
+def input_names(files: int) -> list[str]:
+    """The names of the inputs when the drafts come in that many files."""
+    return [INPUT if n == 1 else f"{INPUT}_{n}" for n in range(1, files + 1)]
+
+
 # Tables that carry generated_by (AGENTS.md rule 4) and cannot go through the gate, each with the reason. A test holds the
 # same list in the contract. Each keeps its own hard check that every row is unreviewed and says what made it.
 NOT_THROUGH_THE_GATE: dict[str, str] = {
@@ -58,25 +72,58 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                "session made by reading, not text a model wrote" for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "a decision sheet (issue #464): its shape is not a list of claims, so it has a gate of its own, ogl_publish.decisionsheet. "
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
+    "more_duty": "sections a model found a duty in (issues #327, #375): the section's own words and no sentence by the model. steps/moreduties.py holds every row "
+                 "unreviewed, and a find by a model with both models, the day and the AI mark.",
+    kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
+                       "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
+    "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
+                                "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
+    "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
+                                      "unreviewed, with model, version and day.",
+    "section_service_tie": "a chapter or a document tied to a service (issue #191): ids and the law's own chapter titles, no sentence a model wrote. "
+                           "steps/services.py holds every line and every row unreviewed, with model, version and day.",
+    "service_count": "one of SSB's counts tied to a service (issue #191): ids and a few words for who is counted, beside SSB's own name for the figure, "
+                     "and no claim about the law. steps/kostrafunctions.py holds every line and every row unreviewed, with model, version and day.",
     "regelide_service": "another's published machine proposal that names no model (issue #209): held by \"regelide: every service is "
                         "suggested, unreviewed and says what made it\"",
+    "circular_requirement": "what two models read out of circulars (issue #152): lines of a kind of their own, with the publishers' own words. steps/circularrequirements.py "
+                            "holds every row to the document's own words, its place there, both models' names and being unreviewed.",
     "service_build_basis": "what is needed to build a service (issue #191): rules, steps and test cases, not a list of claims. ogl_ontology.services.build_basis "
                            "wants a source behind every rule, and the build looks each quote from the law up. steps/buildbasis.py holds every row unreviewed, with model and day.",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
-ONLY_WHILE_CHECKED = {"service_build_basis": "build basis: every basis says which model wrote it and is unreviewed",
-                      "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
-                      "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"}
+MARKS_HELD_BY: dict[str, str] = {
+    **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
+    decisionsheet.KIND: "decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
+    kommunebrief.KIND: "kommune brief: every row carries generated_by, review_status unreviewed and the AI mark",
+    "more_duty": moreduties.MARKING,
+    "circular_requirement": circularrequirements.MARKING,
+    "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
+    "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
+    "service_count": "service counts: every tie from a count to a service is a draft, and says which model wrote it",
+    "service_build_basis": "build basis: every basis says which model wrote it and is unreviewed",
+    "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+    "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
+    "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
+    "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",
+}
 
 
 def drafts_of(build: Build, own: str | None = None) -> list[Any]:
-    """The lines of the file of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
-    lines = [json.loads(line) for line in Path(build.input(INPUT).path).read_text("utf-8").splitlines() if line.strip()]
+    """The lines of the files of drafts: those of the kind ``own``, or without it every line no other step takes. No line is in neither."""
+    lines = moreduties.lines_of(build)
     kinds = [d.get("kind") if isinstance(d, dict) and isinstance(d.get("kind"), str) else None for d in lines]
     return [d for d, kind in zip(lines, kinds, strict=True) if (kind == own if own else kind not in OTHER_KINDS)]
+
+
+def sources_of(build: Build, table: Table, own: str | None = None) -> tuple[str, ...]:
+    """The table's sources, with the files its lines are in for the first file: the drafts can come in several."""
+    kind = lambda line: line.get("kind") if isinstance(line, dict) and isinstance(line.get("kind"), str) else None  # noqa: E731
+    files = moreduties.files_with(build, lambda line: kind(line) == own if own else kind(line) not in OTHER_KINDS)
+    return (*(files or (INPUT,)), *(s for s in table.sources if s != INPUT))
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -94,10 +141,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             rows.append(row)
     ids = Counter([r["id"] for r in rows] + [r["id"] for r in refused])
     twice = sorted(k for k, n in ids.items() if n > 1)
-    build.add(MODEL_TEXT, [r for r in rows if r["id"] not in twice])
+    build.add(replace(MODEL_TEXT, sources=sources_of(build, MODEL_TEXT)), [r for r in rows if r["id"] not in twice])
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
+    # The workbench finds these by their id (api.change_alternatives_of): one with another name would be shown nowhere, and nobody would know.
+    named = {f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for kind in CHANGE_ALTERNATIVES for side in ("for", "against")}
+    build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
+    build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
+                     sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
@@ -118,10 +171,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
 def guard(build: Build, options: Mapping[str, Any]) -> None:
     passed = {c["check"] for c in build.checks if c["passed"]}
-    let_through = {name for name in NOT_THROUGH_THE_GATE if name not in ONLY_WHILE_CHECKED or ONLY_WHILE_CHECKED[name] in passed}
     build.check_none("model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate",
                      sorted(name for name, table in build.tables.items()
-                            if name != MODEL_TEXT.name and name not in let_through and any(c.name == "generated_by" for c in table.columns)))
+                            if name != MODEL_TEXT.name and any(c.name == "generated_by" for c in table.columns)
+                            and (name not in NOT_THROUGH_THE_GATE or MARKS_HELD_BY[name] not in passed)))
     # A service type whose description a model wrote names the draft (issue #450). A draft the gate refused is told of in the notes.
     if "service_type_description" in build.tables and MODEL_TEXT.name in build.tables:
         known = {r["id"] for r in build.rows(MODEL_TEXT.name)} | {r["id"] for r in build.notes["model_text"]["refused"]}

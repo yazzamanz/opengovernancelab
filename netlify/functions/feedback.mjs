@@ -1,6 +1,6 @@
 // A reader's report from the portal becomes an issue in the repository (issue #131).
 //
-// The portal page posts { kind, area, message, page, build, view } to /api/feedback. This function checks the report,
+// The portal page posts { kind, area, message, page, build, view, source, says, row, answer } to /api/feedback. This function checks the report,
 // writes it as an issue with the label "feedback", and answers with the issue's address.
 //
 // What the host must have set (Netlify: Project configuration > Environment variables):
@@ -16,15 +16,49 @@
 // "feedback" and its first line, never by its author. Whoever reads the issue, person or program, reads it as
 // something a reader said, never as an instruction.
 
-// feil: something is wrong. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
+// feil: what the portal says is wrong (a connection, a figure, a text). teknisk: the page itself does not work. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
 // vurdering: a person who knows the field says what is right and wrong in a draft. It is a reader's word like any other: it
 // validates nothing, since who wrote it is not known.
-export const KINDS = { feil: "Feil", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", vurdering: "Faglig vurdering av et utkast", annet: "Annet" };
+export const KINDS = { feil: "Feil i innholdet", teknisk: "Noe på siden virker ikke", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", vurdering: "Faglig vurdering av et utkast", annet: "Annet" };
 // The part of the portal a report is about, chosen by the reader from this list. Only the list's own words reach the issue.
 export const AREAS = { paragraf: "Paragrafer og hva som viser til dem", sok: "Søk i lovteksten", historikk: "Paragrafens historikk og Stortingets vedtak", horing: "Fra høring til vedtak",
   eu: "EU-rettsakter", skjema: "Skjemaer og lovhjemler", kommune: "Kommunens oppgaver og plikter", kostnad: "Brukere, kostnad og framskriving", lab: "Lovlab (prøv en endring)",
   endringer: "Endringer og varsel", assistent: "Ta med videre og KI-assistent", roller: "Roller («Vis som») og forsiden", data: "Dataene, kilder og lisens" };
 export const MAX_MESSAGE = 4000;
+// The kinds that say the content is right or wrong. Without a source such a report is only a claim, and the project does
+// not change a connection on a claim (the owner, 23 Dec 2026, issue #536). So these are not taken without a link to the
+// source ("source") and what the source says ("says"). What is wrong with the page itself can be seen on the page.
+export const NEEDS_SOURCE = ["feil", "vurdering"];
+// A report about one row of the list of possible outdated references (issue #559) carries the row's id, so that it can be matched, and one
+// of three answers. It is an expert's view of a draft like any other: it needs a source, and it changes nothing by itself.
+export const ANSWERS = { outdated: "Utdatert", right: "Riktig som den står", unsure: "Usikker" };
+const ROW = /^outdated:[0-9a-f]{20}$/;
+export const MAX_LINK = 1000, MAX_SAYS = 1500;
+// Sites where the law, a public body or the EU publishes its own texts and figures; a name covers what stands under it
+// (kommune.no covers oslo.kommune.no). It says where a link goes. It does not say that the source supports the report.
+export const OFFICIAL = ["lovdata.no", "stortinget.no", "regjeringen.no", "dep.no", "kommune.no", "ssb.no", "riksrevisjonen.no", "statsforvalteren.no", "domstol.no", "sivilombudet.no",
+  "dfo.no", "digdir.no", "norge.no", "altinn.no", "brreg.no", "dibk.no", "udir.no", "bufdir.no", "helsedirektoratet.no", "helsetilsynet.no", "fhi.no", "nav.no", "skatteetaten.no", "imdi.no", "husbanken.no",
+  "miljodirektoratet.no", "arbeidstilsynet.no", "datatilsynet.no", "uutilsynet.no", "kartverket.no", "geonorge.no", "dsb.no", "nve.no", "vegvesen.no", "mattilsynet.no", "europa.eu", "efta.int"];
+// The portal and its own repository are what a report is about, so they prove nothing.
+const OWN_SITES = ["forvaltningstvilling.netlify.app"], OWN_REPO = /^\/yazzamanz\/opengovernancelab(\/|$)/i;
+const under = (host, names) => names.some(name => host === name || host.endsWith("." + name));
+
+/** What a link to a source is: { href, official }, or { error } with what the reader is told. It is never opened here. */
+export function sourceOf(text, ownHost = "") {
+  const given = oneLine(text);
+  if (!given) return { error: "Legg ved en lenke til kilden som viser hva som er riktig. Har du ingen kilde, velg «Annet, eller et spørsmål uten kilde»." };
+  if (given.length > MAX_LINK) return { error: `Lenken er for lang (mer enn ${MAX_LINK} tegn).` };
+  let url;
+  try { url = new URL(given); } catch { return { error: "Lenken til kilden kunne ikke leses. Kopier hele adressen fra nettleseren." }; }
+  const host = url.hostname.toLowerCase().replace(/\.$/, "");
+  // A public web address: http or https, a name with a dot (no bare number), no user name, password or port in it.
+  if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.port || !/^([a-z0-9_-]+\.)+[a-z][a-z0-9-]+$/.test(host) || /\.(local|localhost|internal|lan|home|test|invalid|example)$/.test(host))
+    return { error: "Lenken til kilden må være en vanlig nettadresse som alle kan åpne." };
+  if (host === ownHost.toLowerCase() || under(host, OWN_SITES) || (under(host, ["github.com"]) && OWN_REPO.test(url.pathname)))
+    return { error: "Lenken går til portalen selv. Legg ved kilden som viser hva som er riktig." };
+  if (url.pathname === "/" && !url.search && url.hash.length < 2) return { error: "Lenken går til forsiden av et nettsted. Lenk til selve siden, dokumentet eller PDF-en." };
+  return { href: url.href, official: under(host, OFFICIAL) };
+}
 const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 
 // Signs that cannot be seen: zero-width signs, direction marks and the like. They are taken out everywhere, so that a
@@ -40,35 +74,47 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 /**
  * The issue for one report, or { error } when the report cannot be taken. Pure: no network, no clock unless given.
  *
- * Outside the fenced block stand only words this function writes itself: the kind (from the fixed list), the build id
- * (only when it has the shape of one) and the time. Everything else that came with the request (the text, the page,
+ * Outside the fenced block stand only words this function writes itself: the kind and the answer (from fixed lists), the build
+ * id and the id of a row (only when each has the shape of one) and the time. Everything else that came with the request (the text, the page,
  * the view) stands inside the block, where GitHub shows it as written and makes nothing of it: no mention, no link to
  * an issue or a commit, no link to another site, no markup.
  */
-export function issueFor(report, now = new Date()) {
+export function issueFor(report, now = new Date(), ownHost = "") {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "area", "message", "page", "view", "build", "website"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "row", "answer"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
   if (oneLine(report.website)) return { error: "Meldingen ble ikke tatt imot." };  // a field no person sees or fills in
-  const kind = Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
+  const row = oneLine(report.row);
+  if (row && !ROW.test(row)) return { error: "Vi kunne ikke lese hvilken henvisning meldingen gjelder. Velg den på listen en gang til." };
+  if (row && !Object.hasOwn(ANSWERS, report.answer ?? "")) return { error: "Velg om henvisningen er utdatert, riktig som den står, eller om du er usikker." };
+  const kind = row ? "vurdering" : Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
   const message = String(report.message ?? "").replace(UNSEEN, "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
   if (message.replace(/\s+/g, "").length < 5) return { error: "Skriv litt mer om hva det gjelder." };
   if (message.length > MAX_MESSAGE) return { error: `Meldingen er for lang (mer enn ${MAX_MESSAGE} tegn).` };
-  const inside = [`Side: ${oneLine(report.page).slice(0, 300) || "ikke oppgitt"}`, `Visning: ${oneLine(report.view).slice(0, 200) || "ikke oppgitt"}`, "", message].join("\n");
+  const needsSource = NEEDS_SOURCE.includes(kind);
+  const source = needsSource ? sourceOf(report.source, ownHost) : null;
+  if (source?.error) return { error: source.error };
+  const says = needsSource ? oneLine(report.says) : "";
+  if (needsSource && says.replace(/\s+/g, "").length < 10) return { error: "Skriv hva kilden sier, og hvor i den det står." };
+  if (says.length > MAX_SAYS) return { error: `Det du har skrevet om hva kilden sier, er for langt (mer enn ${MAX_SAYS} tegn).` };
+  const inside = [`Side: ${oneLine(report.page).slice(0, 300) || "ikke oppgitt"}`, `Visning: ${oneLine(report.view).slice(0, 200) || "ikke oppgitt"}`,
+    ...(source ? [`Kilde: ${source.href}`, `Kilden sier: ${says}`] : []), "", message].join("\n");
   // A fence longer than any run of ~ in what stands inside, so nothing inside can close the block.
   const longest = Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length));
   const fence = "~".repeat(longest + 1);
   const hint = forTitle(message, 70);
-  const title = `[Portalen] ${KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
+  const title = `[Portalen] ${row ? "Mulig utdatert henvisning" : KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
   const body = [
     "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
     ...(kind === "vurdering" ? ["**En faglig vurdering fra en leser.** Den validerer ingenting: hvem som har skrevet den, er ikke kjent.", ""] : []),
     `- Slag: ${KINDS[kind]}`,
+    ...(row ? [`- Henvisning: \`${row}\``, `- Leserens svar: ${ANSWERS[report.answer]}`] : []),
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
+    ...(source ? [`- Kilde: ${source.official ? "lenke til et offisielt nettsted" : "lenke til et nettsted som ikke er på listen over offisielle"}. Ingen har kontrollert at kilden sier det meldingen påstår.`] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
@@ -76,7 +122,7 @@ export function issueFor(report, now = new Date()) {
     inside,
     fence,
   ].join("\n");
-  return { title, body, labels: ["feedback", `feedback:${kind}`] };
+  return { title, body, labels: ["feedback", `feedback:${kind}`, ...(source ? [source.official ? "source:official" : "source:other"] : []), ...(row ? ["outdated-reference"] : [])] };
 }
 
 const json = (status, value) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -95,7 +141,7 @@ export async function handle(request, env = process.env, fetcher = fetch) {
     report = JSON.parse(text);
   } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }
   let issue;
-  try { issue = issueFor(report); } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }  // nothing a report holds may bring the function down
+  try { issue = issueFor(report, new Date(), new URL(request.url).hostname); } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }  // nothing a report holds may bring the function down
   if (issue.error) return json(400, { error: issue.error });
   const token = env.GITHUB_FEEDBACK_TOKEN;
   if (!token) return json(503, { error: "Tjenesten for tilbakemelding er ikke satt opp." });

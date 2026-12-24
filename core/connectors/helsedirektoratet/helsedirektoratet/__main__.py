@@ -3,10 +3,11 @@
     python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache CACHE_DIR [--only NAME]
     python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache CACHE_DIR
 
-Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, one page
-at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
+Reads Helsedirektoratet's sitemap, then each chapter page of every rundskriv "…-med-kommentarer" it lists, and of the
+one it leaves out (``commentaries.NOT_IN_THE_SITEMAP``), one page at a time with a pause of three seconds, and writes ``helsedirektoratet_commentaries.jsonl`` (one record per section
 block: the section it is about and the directorate's comment) and ``helsedirektoratet_commentaries.manifest.json``.
-Pages are kept in ``CACHE_DIR``, so a rerun asks for nothing twice.
+Pages are kept in ``CACHE_DIR`` with the time each was read, so a rerun asks for nothing twice. A page from there keeps that time in
+its records, and is asked for again when it is a week old.
 
 ``guides`` reads the few pages of the directorate's guides that say what a service is (``guides.PAGES``, issue #454) at the same
 pace, and writes ``helsedirektoratet_guides.jsonl`` (one record per page) and its manifest. A page that is gone, cannot be read or
@@ -16,7 +17,7 @@ A page that does not answer, or answers 429 or 5xx, is asked for at most two mor
 for again, and a redirect is followed only within helsedirektoratet.no (issue #519).
 
 With ``--last-good DIR`` the comments of each good run are kept in DIR. When the source then cannot be read, the comments kept
-there are used, if they are at most ``OLDEST_DAYS`` days old, and the run says so. They keep the time they were read, and the
+there are used, if they are at most 14 days old, and the run says so. They keep the time they were read, and the
 portal shows that day.
 
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still written, with ``ok: false``); 2 the
@@ -31,11 +32,11 @@ import json
 import sys
 import time
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
-from public_services import http
+from public_services import http, last_good
 
 from . import __version__, commentaries, guides
 
@@ -47,7 +48,7 @@ GUIDES_MANIFEST_FILE = "helsedirektoratet_guides.manifest.json"
 PAUSE_SECONDS = 3.0
 # Six lovkommentarer over about 48 pages were listed on 21 Dec 2026; far fewer means the sitemap was not read whole.
 FEWEST_PAGES = 20
-OLDEST_DAYS = 14  # comments read longer ago than this do not stand in for a source that cannot be read
+CACHE_DAYS = 7  # a page in the cache is asked for again when it is this old
 
 
 class SourceError(RuntimeError):
@@ -66,17 +67,29 @@ class Fetcher:
     """One request at a time, with a pause and a cache; only the addresses ``allow`` lets through."""
 
     def __init__(self, cache: Path, pause: float = PAUSE_SECONDS, http: Callable[[str], tuple[int, str]] = http_page, sleep=time.sleep,
-                 allow: Callable[[str], str] = commentaries.allowed):
-        self.cache, self.pause, self.http, self.sleep, self.allow = cache, pause, http, sleep, allow
+                 allow: Callable[[str], str] = commentaries.allowed, clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc)):
+        self.cache, self.pause, self.http, self.sleep, self.allow, self.clock = cache, pause, http, sleep, allow, clock
         self.requested: list[str] = []
+        self.read_before: dict[str, str] = {}  # when each page that now comes from the cache was read
         self.from_cache = 0
         cache.mkdir(parents=True, exist_ok=True)
+
+    def _kept(self, stored: Path, stamp: Path) -> str | None:
+        """When the page in the cache was read, or None when there is none, or it is a week old, or nothing says when."""
+        try:
+            read = stamp.read_text("utf-8").strip()
+            age = self.clock() - datetime.strptime(read, STAMP_FORMAT).replace(tzinfo=timezone.utc)
+        except (OSError, ValueError):
+            return None
+        return read if stored.exists() and timedelta(0) <= age < timedelta(days=CACHE_DAYS) else None
 
     def get(self, address: str, keep: bool = True) -> str | None:
         self.allow(address)
         stored = self.cache / (hashlib.sha256(address.encode()).hexdigest() + ".html")
-        if keep and stored.exists():
+        stamp = stored.with_suffix(".read")
+        if keep and (read := self._kept(stored, stamp)):
             self.from_cache += 1
+            self.read_before[address] = read
             return stored.read_text("utf-8")
         if self.requested:
             self.sleep(self.pause)
@@ -88,6 +101,7 @@ class Fetcher:
             raise SourceError(f"{address} answered {status}")
         if keep:
             stored.write_text(markup, "utf-8")
+            stamp.write_text(self.clock().strftime(STAMP_FORMAT) + "\n", "utf-8")
         return markup
 
 
@@ -98,6 +112,13 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
     if not sitemap:
         raise SourceError("the sitemap could not be read")
     listed = commentaries.pages_in_sitemap(sitemap)
+    from_sitemap, covers_gone = len(listed), []
+    for cover in commentaries.NOT_IN_THE_SITEMAP:
+        first = fetcher.get(cover, keep=False)
+        chapters = commentaries.chapters_of(cover, first) if first else []
+        if not chapters:
+            covers_gone.append(cover)
+        listed += [page for page in chapters if page not in listed]
     chosen = [p for p in listed if not only or commentaries.PAGE.match(p).group(1) in only]
     records, gone, unread, titles = [], [], {}, {}
     for address in chosen:
@@ -110,10 +131,10 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
         if page["unread"]:
             unread[address] = page["unread"]
         for record in page["records"]:
-            record["provenance"] = {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}
+            record["provenance"] = {"page_url": address, "retrieved_at": fetcher.read_before.get(address, retrieved_at), "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}
             records.append(record)
     failures = []
-    if not only and len(listed) < FEWEST_PAGES:
+    if not only and from_sitemap < FEWEST_PAGES:
         failures.append("too_few_pages_in_the_sitemap")
     if [k for k, n in Counter(r["id"] for r in records).items() if n > 1]:
         failures.append("duplicate_ids")
@@ -121,9 +142,9 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
         failures.append("no_records")
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
-        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": min([retrieved_at, *fetcher.read_before.values()]),
         "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION,
-        "pages_listed": len(listed), "pages_read": len(chosen) - len(gone), "pages_gone": gone, "requests": len(fetcher.requested),
+        "pages_listed": len(listed), "pages_in_the_sitemap": from_sitemap, "first_pages_without_chapters": covers_gone, "pages_read": len(chosen) - len(gone), "pages_gone": gone, "requests": len(fetcher.requested),
         "from_cache": fetcher.from_cache, "records": len(records), "with_a_comment": sum(1 for r in records if r["comment"]),
         "by_rundskriv": dict(Counter(r["rundskriv"] for r in records)), "titles": titles, "blocks_not_read": unread,
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
@@ -135,42 +156,20 @@ def run_commentaries(out: Path, cache: Path, only: list[str] | None = None, fetc
     return manifest
 
 
-def _good(folder: Path) -> tuple[bytes, bytes, str]:
-    """The comments in a folder, their manifest and the day they were read. Raises ValueError when they are not whole or not good."""
-    body, manifest = (folder / RECORDS_FILE).read_bytes(), (folder / MANIFEST_FILE).read_bytes()
-    said = json.loads(manifest)
-    if said["ok"] is not True or said["outputs"][RECORDS_FILE]["sha256"] != hashlib.sha256(body).hexdigest():
-        raise ValueError("they are not the whole result of a good run")
-    return body, manifest, said["retrieved_at"][:10]
-
-
-def _put(folder: Path, body: bytes, manifest: bytes) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / RECORDS_FILE).write_bytes(body)
-    (folder / MANIFEST_FILE).write_bytes(manifest)
-
-
 def keep_last_good(out: Path, kept: Path) -> None:
     """Keep the comments of this run for a later one. It never stops a run."""
-    try:
-        body, manifest, _ = _good(out)
-        _put(kept, body, manifest)
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        print(f"[comments] Helsedirektoratet's comments were not kept for a later build: {error}")
+    if why := last_good.keep(out, kept, RECORDS_FILE, MANIFEST_FILE):
+        print(f"[comments] Helsedirektoratet's comments were not kept for a later build: {why}")
 
 
 def use_last_good(kept: Path, out: Path, why: str, today: date) -> dict:
     """The comments of the last good run, when the source cannot be read. Raises SourceError when there are none that can be used."""
     try:
-        body, manifest, day = _good(kept)
-        age = (today - date.fromisoformat(day)).days
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        raise SourceError(f"{why}; and no earlier comments can be used: {type(error).__name__}: {error}") from error
-    if not 0 <= age <= OLDEST_DAYS:
-        raise SourceError(f"{why}; and the earlier comments were read on {day}, more than {OLDEST_DAYS} days ago")
-    _put(out, body, manifest)
-    print(f"[comments] Helsedirektoratet could not be read, so its comments as they were read on {day} are used: {why}")
-    return json.loads(manifest)
+        manifest = last_good.use(kept, out, RECORDS_FILE, MANIFEST_FILE, today)
+    except last_good.NoLastGood as error:
+        raise SourceError(f"{why}; and no earlier comments can be used: {error}") from error
+    print(f"[comments] Helsedirektoratet could not be read, so its comments as they were read on {manifest['retrieved_at'][:10]} are used: {why}")
+    return manifest
 
 
 def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved_at: str | None = None) -> dict:
@@ -188,12 +187,12 @@ def run_guides(out: Path, cache: Path, fetcher: Fetcher | None = None, retrieved
         if record is None:
             not_read[address] = "the page is gone" if markup is None else "the page has no running text, heading or guide where they were"
             continue
-        records.append({**record, "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}})
+        records.append({**record, "provenance": {"page_url": address, "retrieved_at": fetcher.read_before.get(address, retrieved_at), "page_sha256": hashlib.sha256(markup.encode()).hexdigest()}})
     if not records:
         raise SourceError("no guide page could be read: " + "; ".join(not_read.values()))
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
-        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": retrieved_at,
+        "connector": "helsedirektoratet", "connector_version": __version__, "retrieved_at": min([retrieved_at, *fetcher.read_before.values()]),
         "licence": commentaries.LICENCE, "attribution": commentaries.ATTRIBUTION, "pages_listed": len(guides.PAGES), "records": len(records), "not_read": not_read,
         "requests": len(fetcher.requested), "from_cache": fetcher.from_cache, "without_a_date": [r["page_url"] for r in records if not r["last_changed"]],
         "outputs": {GUIDES_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},

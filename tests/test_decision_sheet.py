@@ -22,7 +22,7 @@ from test_model_text_gate import S1, draft, law_build
 from test_portal_reader import NODE, run_reader
 from test_publish import get, make_build
 
-LINE = {"id": "cost:care", "users_table": "11642", "users_year": "2025", "year": "2025", "residents_year": "2026"}
+LINE = {"id": "cost:care", "group_id": "group:age:80+", "functions": ["253", "261"], "users_table": "11642", "users_year": "2025", "year": "2025", "residents_year": "2026"}
 NET = {"table": "service_area_cost_kommune", "key": {"cost_id": "cost:care", "region_code": "4032"}, "column": "net"}
 
 
@@ -49,7 +49,8 @@ def sheet(**more) -> dict:
             "duty": {"from": "section", "statement": "Kommunen skal sikre prøving.",
                      "citations": [{"citation": "prøveloven § 1", "quote": "Kommunen skal sikre prøving av leker.", "role": "must"}]},
             "net": {"from": "build", "statement": "Netto driftsutgifter: {value}.", **NET},
-            "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22"},
+            "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22",
+                     "passages": ["Vi går tom for folk før vi går tom for penger i 2030."]},
         },
         "sections_sha256": sections_fingerprint({S1: {"text": "Kommunen skal sikre prøving av leker. Prøving er gratis."}}), "figures_sha256": fingerprint({"net": 12345}), **more}
 
@@ -91,10 +92,22 @@ def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
     assert row["mark"] == "Forslag fra KI (testmodell 1, 2026-12-22). Ikke validert." and row["review_status"] == "unreviewed"
     facts = {f["id"]: f for f in row["facts"]}
     assert facts["net"]["figure"] == {**NET, "value": 12345, "unit": "1000 kr", "period": "2025"} and facts["net"]["url"].endswith("/12367")
+    assert [p["value"] for p in facts["net"]["exact"]] == [12345] and facts["plan"]["exact"] == facts["duty"]["exact"] == [], "issue #582"
     assert [(s["number"], s["role"]) for s in facts["duty"]["sections"]] == [("1", "must")] and facts["duty"]["publisher"] == "Lovdata"
     assert facts["plan"]["read_on"] == "2026-12-22"
     assert [tuple(o["points"]) for o in (row["as_today"], *row["options"])] == [POINTS] * 3 and row["as_today"]["points"]["staff"] is None
     assert build.notes["decision_sheet"]["shown"] == 1
+
+
+def test_the_sources_own_words_go_through_as_they_are(tmp_path: Path):   # issue #583
+    (row,) = build_with(tmp_path, sheet()).rows("decision_sheet")
+    assert {f["id"]: f["passages"] for f in row["facts"]} == {**{f["id"]: [] for f in row["facts"]}, "plan": ["Vi går tom for folk før vi går tom for penger i 2030."]}
+
+
+@pytest.mark.parametrize("passages", [None, "Vi går tom for folk.", ["Kort."], ["x" * 701], ["Vi går tom for folk … før pengene."], ["Vi går tom  for folk i kommunen."], ["Vi går tom for folk i kommunen."] * 4, [7]])
+def test_a_passage_that_is_cut_or_not_a_passage_stops_the_build(tmp_path: Path, passages):
+    build = build_with(tmp_path, changed(lambda s: s["facts"]["plan"].update(passages=passages)))
+    assert failed(build) and build.rows("decision_sheet") == []
 
 
 def test_who_decides_and_by_when_may_be_unknown(tmp_path: Path):
