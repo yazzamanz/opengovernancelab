@@ -1,0 +1,19 @@
+# batch.sh LABEL PR:HEAD7 ... : chain newest main + all PRs stacked, merge all on green
+L=$1; shift; S=/tmp/claude-0/s/216107000524/scratchpad; cd /home/user/opengovernancelab
+while pgrep -f "chain.sh qa-pr" >/dev/null || pgrep -f "merge_batch.sh" >/dev/null; do sleep 60; done
+git fetch -q origin; m=$(git rev-parse --short=7 origin/main); c=$(git rev-parse origin/main); ok=()
+for p in "$@"; do N=${p%%:*}; H=${p#*:}; git fetch -q -f origin pull/$N/head:refs/qa/pr$N
+  [ "$(git rev-parse --short=7 refs/qa/pr$N)" = $H ] || { echo "$N moved, left out"; continue; }
+  t=$(git merge-tree --write-tree $c refs/qa/pr$N 2>/dev/null) && c=$(git commit-tree $t -p $c -p refs/qa/pr$N -m "qa $L $N") && ok+=("$p") || echo "$N conflicts in stack, left out"; done
+[ ${#ok[@]} -gt 0 ] || { echo "nothing to test"; exit 0; }
+git branch -f qa-pr$L $c; echo "stack on $m: ${ok[*]}"
+QPACKS=$S/packs22 QA_HOME=$S WT=$S/wt$L bash scripts/qa/chain.sh qa-pr$L > $S/logs/$L.out 2>&1
+X=$(grep "DONE $L" $S/logs/chain.log | tail -1); echo "$X" | cut -c1-200; grep -E "^FAILED" $S/logs/q$L-full.log | head -8
+case "$X" in *failed*|*error*|"") echo "chain not clean, no merge"; exit 0;; esac
+args=(); for p in "${ok[@]}"; do N=${p%%:*}; H=${p#*:}; s=$(git rev-parse refs/qa/pr$N)
+  until r=$(gh api repos/yazzamanz/opengovernancelab/commits/$s/check-runs --jq '[.check_runs[]|select(.name=="pytest")|(.conclusion//.status)]|join(",")'); case "$r" in *progress*|*queued*) false;; *) true;; esac; do sleep 60; done
+  echo "pytest $N $r"; case "$r" in *failure*|*cancel*|"") echo "pytest $N not green, no merge"; exit 0;; esac
+  [ "$(gh api repos/yazzamanz/opengovernancelab/pulls/$N --jq .head.sha | cut -c1-7)" = $H ] || { echo "head $N moved, no merge"; exit 0; }
+  args+=("$N:$H:$S/qa/merge$N.md"); done
+git fetch -q origin; [ "$(git rev-parse --short=7 origin/main)" = $m ] || { echo "main moved, no merge"; exit 0; }
+QA_HOME=$S timeout 2400 bash scripts/qa/merge_batch.sh $L ${c:0:8} "${args[@]}" 2>&1 | tail -12

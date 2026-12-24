@@ -259,3 +259,15 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** At 3ca9513 a tester opened `#arbeidsbenk/<kode>/<sak>` in a browser for the first time. The case title and its "Når:" line are the model's own proposal, and they stood outside the KI box. The copied saksframlegg also said "Frist: …" with no mark. The fault was already there at 885634f, which QA had passed.
 
 **Check.** On any PR that adds a route, open every new route and every sub-route that it links to at 1920 px before passing it. Use the copy and print buttons as well: text copied out of the page must carry the same marks as the page itself.
+
+## 2026-12-24: a chained merge watcher gave up while the batch before it was still merging
+
+**What happened.** One watcher was to test #567 and #565 once the batch of #566 and #548 had merged. It waited for that batch's chain, then a fixed ten minutes, and then looked for #548 on main. The batch was still waiting for GitHub's pytest, so the watcher stopped with "not merged". Every watcher after it waited for that watcher's last line, so the whole merge line would have stood still. Nothing was merged wrongly.
+
+**Check.** A step in the merge line waits for the step before it to report an outcome line ("main is the tested tree", "no merge" and so on), never for a fixed time. Keep one sequential runner (`scripts/qa/batch.sh`, one call per batch) rather than a chain of watchers that each wait for the one before.
+
+## 2026-12-24: two previews failed 13 s apart, about 75 s in, with the builds sound
+
+**What happened.** The Netlify previews of #541 and #551 failed at 09:36, each about 75 s into the build. Both builders re-ran `netlify_build.sh` on the same head, and it read every source and built to the end (#551: exit 0 after 789 s, all hard checks). Previews started after 09:36:30 built. Nobody in the sessions can read Netlify's log, so the cause is not known.
+
+**Check.** A failed preview is not a FAIL. Merge on QA's chain and GitHub's pytest, then check that production took the merge: the build id at `/data/build.json` must change. If production fails as well, tell the owner, who can read the log.
