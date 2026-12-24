@@ -839,12 +839,12 @@ def changes(request: Request) -> Answer:
     with_forms = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form_link'"))
     if with_forms:
         # How many forms state the changed document, or a section of it, as legal basis: who may need to look at the change.
-        # The count is from the register, so the answer names that source and says its licence is not confirmed.
+        # The count is from the register, so the answer names that source.
         for row in rows:
             row["forms"] = request.rows('SELECT COUNT(DISTINCT form_id) AS n FROM "form_link" WHERE to_document_id = ?', (row["document_id"],))[0]["n"]
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("document_change", "document") + (("form_link",) if with_forms else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()),
+                  caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
@@ -888,7 +888,7 @@ def changed_totals(db: sqlite3.Connection) -> dict[str, Any]:
 
 
 def _changed_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    return (CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST) + ((FORMS_LICENCE,) if _has_table(db, "form_link") else ())
+    return (CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST)
 
 
 def changed_sections(request: Request) -> Answer:
@@ -1993,8 +1993,6 @@ FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a
              "Forms and services for citizens, and those of kommuner, are not in the register and are not here.")
 FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: the packs hold current laws and central regulations, a local regulation "
                      "was never in them, and the register may be out of date. It says only that the document named is not in the data.")
-FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
-                 "this API have not been confirmed by the publisher. The data is shown so marked.")
 FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
                "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
                "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
@@ -2021,14 +2019,14 @@ def _has_forms(request: Request) -> None:
 def forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page('SELECT * FROM "form" WHERE 1 = 1', [])
-    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def form(request: Request) -> Answer:
     _has_forms(request)
     row = form_of(request.one("form", request.path_args["id"]))
     row["legal_basis"] = request.rows(f"{FORM_LINK_ROW} WHERE l.form_id = ? ORDER BY l.id", (request.path_args["id"],))
-    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE))
+    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS))
 
 
 def section_forms(request: Request) -> Answer:
@@ -2036,7 +2034,7 @@ def section_forms(request: Request) -> Answer:
     request.one("section", request.path_args["id"])
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_id = ?", [request.path_args["id"]], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def hours_on(db: Any) -> Any:
@@ -2054,21 +2052,21 @@ def document_forms(request: Request) -> Answer:
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_document_id = ?", [request.path_args["id"]], alias="l")
     total = request.rows('SELECT COUNT(*) AS links, COUNT(DISTINCT form_id) AS forms FROM "form_link" WHERE to_document_id = ?', (request.path_args["id"],))[0]
     page.update(links=total["links"], forms=total["forms"], hours_per_year=hours_on(request.db)(request.path_args["id"]))
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def form_links(request: Request) -> Answer:
     """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS), page=page)
 
 
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.target_status = 'not_in_current_pack'", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS), page=page)
 
 
 SCREENING_IS = ("These are counts of links that are already in the data: what refers to a provision from other documents, the regulations "
@@ -2693,7 +2691,7 @@ def _offset(request: Request) -> int:
 
 def screening(request: Request) -> Answer:
     """Documents by one count, largest first (value case 11). The order is the count asked for and nothing else."""
-    by, with_forms, with_duties = _screening(request)
+    by, _, with_duties = _screening(request)
     sql, args = ('SELECT i.*, d.title, d.short_title FROM "document_indicator" AS i JOIN "document" AS d ON d.id = i.document_id WHERE i."' + by + '" > 0', [])
     if kind := request.get("kind"):
         if kind not in ("law", "forskrift"):
@@ -2703,20 +2701,20 @@ def screening(request: Request) -> Answer:
     rows = request.rows(f'{sql} ORDER BY i."{by}" DESC, i.document_id LIMIT ? OFFSET ?', [*args, request.limit + 1, start])
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("document_indicator", "document"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
+                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
 def document_screening(request: Request) -> Answer:
     """The sections of one document that have a count, by one count, largest first."""
-    by, with_forms, with_duties = _screening(request)
+    by, _, with_duties = _screening(request)
     request.one("document", request.path_args["id"])
     start = _offset(request)
     rows = request.rows('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                         f'WHERE i.document_id = ? ORDER BY i."{by}" DESC, s.ordinal LIMIT ? OFFSET ?', (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("section_indicator", "section"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
+                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
@@ -3064,8 +3062,6 @@ NORWEGIAN: dict[str, str] = {
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
-    FORMS_LICENCE: ("Lisensen for registerets data er ikke bekreftet. Brønnøysundregistrene legger ut sine åpne data under NLOD, men vilkårene for dette "
-                    "datasettet er ikke bekreftet av utgiveren. Dataene vises med dette forbeholdet."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_LANGUAGE: ("Bokmål og nynorsk: alle lover og forskrifter i bygget søkes likt, enten Lovdata merker filen bokmål, nynorsk eller bare "
@@ -3148,7 +3144,6 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
     FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
-    FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
     SEARCH_SIGN: "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer.",
