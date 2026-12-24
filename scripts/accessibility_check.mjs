@@ -79,6 +79,7 @@ export const ROUTES = [
   { name: "duties-doc", from: "duties" },
   { name: "more-duties", at: "more-duties" },
   { name: "supervision", at: "supervision" },
+  { name: "outdated-references", at: "outdated-references" },
   { name: "reporting", at: "reporting" },
   { name: "kor-duty", from: "reporting" },
   { name: "departementer", at: "departementer" },
