@@ -21,9 +21,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CATALOGUE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../core/ontology/lab/persona_workbenches/workbenches.json"), "utf-8"));
-export const LABELS = ["Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
+export const LABELS = ["Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Funnet av et program", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
 const HEADS = { "SAKSFRAMLEGG (UTKAST)": ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"],
-  "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"] };
+  "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"],
+  "ENDRINGSMELDING FOR ET SKJEMA (UTKAST)": ["SKJEMAET", "OPPGITT HJEMMEL", "DETTE FANT VI", "ANDRE SKJEMAER MED SAMME HJEMMEL", "ALTERNATIVER", "FORSLAG", "DETTE KAN BARE EIEREN AV SKJEMAET BEKREFTE", "USIKKERHET"] };
 const cut = (text, n = 150) => String(text || "").replace(/\s+/g, " ").trim().slice(0, n);
 const given = (name, yes, saw) => ({ name, verdict: yes ? "ok" : "FAIL", saw });
 const flat = text => text.replace(/\s+/g, " ").trim();
@@ -52,6 +53,7 @@ let held = Promise.resolve();
 const alone = work => { const mine = held.then(work); held = mine.catch(() => {}); return mine; };
 async function copied(page) {
   const shown = flat(await page.locator(BENCH).evaluate(e => [...e.children].map(c => c.textContent).join("\n"))), got = await alone(async () => {
+    await page.evaluate(() => { document.querySelector(".wb-says").textContent = ""; });   // so that an earlier copying is not taken for this one
     await page.getByRole("button", { name: "Kopier teksten", exact: true }).click();
     await page.waitForFunction(() => /^Kopiert/.test(document.querySelector(".wb-says").textContent), null, { timeout: 5000 });
     return clip(page);
@@ -103,7 +105,9 @@ export const WALKS = {
     await page.getByLabel("Hva vil dere gjøre?").fill("Prøvetiltak <b>A</b>"); await page.locator("#wb-alternativene .wb-alt").nth(1).getByLabel("Hva taler for?").fill("Prøvegrunn for"); await page.locator("#wb-alternativene .wb-alt").nth(1).getByLabel("Hva taler mot?").fill("Prøvegrunn mot");
     await page.locator(".wb-choice").getByLabel("Prøvetiltak <b>A</b>").check(); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse");
     await page.locator("#wb-alternativene .ki .wb-alt").first().getByRole("checkbox").uncheck(); const title = await page.locator("#wb-alternativene .ki h3").first().innerText(), text = await copied(page), j = judge(text.plain), own = l => j.said.some(x => x.label === "Vår tekst" && x.l.includes(l));
-    return [given("W-04 nothing is recommended beforehand, and the text says so", none === 0 && /Innstillingen er ikke fylt ut/.test(open), none + " chosen at first"), given("W-08 the reader's words stand under the reader's own label", ["Prøvegrunn for", "Prøvegrunn mot", "Prøvebegrunnelse", "Vi anbefaler «Prøvetiltak <b>A</b>»."].every(own), "all four"),
+    // One of AI's proposals recommended instead: the line is the reader's own, and still says who proposed what it names.
+    await page.locator(".wb-choice label", { hasText: "(forslag fra KI)" }).first().click(); const advice = judge((await copied(page)).plain).body.find(l => l.includes("Vi anbefaler «")) || "";
+    return [given("W-02 a proposal of AI's that the reader recommends still says that AI proposed it", /» \(forslag fra KI\)\.$/.test(advice), cut(advice)), given("W-04 nothing is recommended beforehand, and the text says so", none === 0 && /Innstillingen er ikke fylt ut/.test(open), none + " chosen at first"), given("W-08 the reader's words stand under the reader's own label", ["Prøvegrunn for", "Prøvegrunn mot", "Prøvebegrunnelse", "Vi anbefaler «Prøvetiltak <b>A</b>»."].every(own), "all four"),
       given("a proposal taken out is gone from the text", !text.plain.includes(title), cut(title)), ...text.checks, ...j.checks];
   },
   async "WB-K4"({ go, page, without }) {
@@ -149,6 +153,39 @@ export const WALKS = {
       given("W-11 no sideways scroll at 375 px, every control has a name, and the result is a status", phone.over <= 0 && !phone.bare && phone.says === "status", `${phone.over} px, ${phone.bare} without a name`), given("W-01 when and why begin on the first screen of a phone", phone.why, "375 by 812 px"), given("where the browser will not copy, the text is marked in a box", hand, hand ? "marked" : "not marked"), given("W-11 the keyboard reaches every part", keys, "tabbed from the first part to the text")];
   },
 };
+// The forms of one agency (Registerenheten i Brønnøysund, which is in the register and in the tests' own build).
+const AGENCY = "974760673", VERDICT = /\b(opphevet|ugyldig|ulovlig|uten hjemmel|mangler hjemmel)\b/i;
+const verdicts = rows => rows.filter(l => VERDICT.test(l) && !/betyr ikke at/.test(l));
+async function toForm(go, page) {   // from the agency's list to the first form with a basis that is not in the data
+  await go("arbeidsbenk/skjema"); await page.locator("#wb-etat").selectOption(AGENCY); await page.locator("#view .list li").first().waitFor();
+  const at = await page.evaluate(() => location.hash), rows = await page.locator("#view section.group .list li").allInnerTexts(), says = await page.locator("#view section.group > p").first().innerText();
+  await page.locator("#view section.group .list a").first().click(); await ready(page);
+  return { at, rows, says };
+}
+Object.assign(WALKS, {
+  async "WB-F1"({ go, page }) {
+    const { at, rows, says } = await toForm(go, page), told = Number((/^(\d+) av \d+ skjema/.exec(says) || [])[1]);
+    const head = await page.evaluate(() => ({ h1: document.querySelector("#view h1").textContent, when: document.querySelector(".wb-when").textContent, seen: document.querySelector("#wb-saken .wb-facts li").getBoundingClientRect().top < innerHeight })), facts = await page.locator("#wb-saken .wb-facts li").allInnerTexts();
+    await go(at.slice(1)); const again = await page.locator("#view section.group .list li").count(); await go("arbeidsbenk/skjema"); const kept = await page.locator("#wb-etat").inputValue();
+    return [given("every form on the agency's list says which act the register leads to that is not in the data, or that we do not know", rows.length > 0 && rows.length === told && rows.every(r => /Oppgitt hjemmel finnes ikke i dataene: .*(lov|forskrift) \d+\.\d+\.\d{4} nr\. [1-9]|Vi vet ikke om oppgitt hjemmel finnes i dataene: \S/.test(r) && !/nr\. 0\b/.test(r)), rows.length + " forms, " + told + " told"),
+      given("W-12 no form is said to be without a basis, and no basis to be repealed", !verdicts([...rows, ...facts, head.h1]).length, cut(verdicts([...rows, ...facts, head.h1])[0] || "none")), given("W-09 the list says what a missing basis does not mean", /betyr ikke at hjemmelen er opphevet, eller at skjemaet er uten hjemmel/.test(says), cut(says, 200)),
+      given("the agency has an address of its own, and is remembered", again === rows.length && kept === AGENCY, at), given("W-01 the decision, when and what was found stand on the first screen of the form", /hjemmelen/.test(head.h1) && /^Når: /.test(head.when) && head.seen && /finnes ikke i dataene/.test(facts[0]), cut(head.h1 + " · " + head.when))];
+  },
+  async "WB-F2"({ go, page, outside }) {
+    await toForm(go, page); const none = await nothingChosen(page), open = await page.locator(BENCH).innerText(), note = await page.locator("#wb-alternativene .note").first().innerText(), ways = await page.locator("#wb-alternativene .wb-alt").count();
+    await page.locator("#wb-lov").fill("lov"); const law = page.locator("#wb-alternativene .wb-duty").first(); await law.waitFor(); const named = flat(await law.locator("label").innerText()); await law.locator("input").check();
+    const correct = page.locator("#wb-alternativene .wb-alt").nth(1); await correct.locator("summary").click(); await correct.getByLabel("Hva taler for?").fill("Prøvegrunn for"); await correct.getByLabel("Hva taler mot?").fill("Prøvegrunn <b>mot</b>");
+    await page.locator("#wb-alternativene .wb-alt").nth(4).getByRole("checkbox").uncheck(); await page.getByLabel("Når må det avgjøres?").fill("Prøvedato"); await page.locator(".wb-choice").getByLabel("Rette hjemmelen i registeret").check(); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse");
+    const text = await copied(page), j = judge(text.plain), own = w => j.said.some(x => x.label === "Vår tekst" && x.l.includes(w)), titles = ["Fortsette som i dag", "Rette hjemmelen i registeret", "Spørre én gang, sammen med en annen etat", "Forenkle skjemaet"];
+    await page.waitForTimeout(500); await page.reload(); await ready(page); const back = await page.locator("#wb-alternativene .wb-duty input:checked").count() === 1 && await page.getByLabel("Hvorfor?").inputValue() === "Prøvebegrunnelse";
+    await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(200); const phone = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length }));
+    return [given("W-04 nothing is proposed beforehand, and the text says so", none === 0 && /Forslaget er ikke fylt ut/.test(open), none + " chosen at first"), given("W-13 the page says that AI has written no proposal, and the text has no AI label", /KI har ikke skrevet forslag/.test(note) && !j.said.some(x => /KI/.test(x.label)), cut(note)),
+      given("the message has the basis as stated, and what was found", j.said.some(x => x.label === "Fakta" && /Registeret oppgir denne hjemmelen: «/.test(x.l)) && j.said.some(x => x.label === "Funnet av et program" && /: Registeret viser til (lov|forskrift) \d+\.\d+\.\d{4}.* Den finnes ikke i dataene/.test(x.l)), cut((j.said.find(x => /finnes ikke i dataene/.test(x.l)) || {}).l)),
+      given("the message says which day the register and the laws are from, or that it is not known", j.rows.length > 1 && j.rows.every(r => r && /\d{4}|Vi vet ikke/.test(r[5])), j.rows.length + " sources"), given("W-12 no basis is called repealed, and the form is not said to be without one", !verdicts(j.body).length, cut(verdicts(j.body)[0] || "none")),
+      given("W-03 at least two ways to solve it stand in the message, going on as today among them, and one taken out is gone", ways === 6 && titles.every(t => j.body.includes(t)) && !text.plain.includes("Avvikle skjemaet"), titles.length + " ways"), given("W-08 the reader's words stand under the reader's own label", [named + ", https://lovdata.no/", "Prøvegrunn for", "Prøvegrunn <b>mot</b>", "Prøvedato", "Vi foreslår «Rette hjemmelen i registeret».", "Prøvebegrunnelse"].every(own), "all six"),
+      ...text.checks, ...j.checks, given("W-10 the law that was picked and the reader's words are there after a reload, and no other address was asked", back && !outside.length, outside.length ? cut(outside[0]) : back ? "kept" : "gone"), given("W-11 no sideways scroll at 375 px, and every control has a name", phone.over <= 0 && !phone.bare, `${phone.over} px, ${phone.bare} without a name`)];
+  },
+});
 async function toAnswer(go, page) {   // from the list of consultations, those that may concern kommuner first, to the workbench of the first one that can be answered
   for (const list of ["horinger/kommune", "horinger"]) { await go(list); if (await page.locator("a[href^='#arbeidsbenk/horing/']").count()) break; }
   const row = page.locator("#view li", { has: page.locator("a[href^='#arbeidsbenk/horing/']") }).first(), title = flat(await row.locator("a[href^='https:']").first().innerText()), says = await page.locator("#view").innerText();

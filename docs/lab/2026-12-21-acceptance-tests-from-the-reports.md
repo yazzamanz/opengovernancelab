@@ -128,4 +128,6 @@ Unlike the battery above, it clicks, types and reads the clipboard. It sends not
 
 **Fourth run, 23 Dec 2026**, on a new full build with #413 and #444 in main (`bba9e229a13abef0f`): all seven cases passed. The workbenches' AI text now stands in the portal's shared KI block.
 
+**The skjemaeier's two cases**, 23 Dec 2026, on the same build (`bba9e229a13abef0f`) with the page of the pull request that built them: both passed on the forms of Registerenheten i Brønnøysund (10 of its 20 forms state a basis that is not in the data). Eight cases of the other four personas are not built.
+
 **The text pasted into a word processor**, 22 Dec 2026. The kommuneleder's text (Fyresdal, one duty ticked) was copied with the page's own button in Chromium and pasted into LibreOffice Writer through the system clipboard, once with formatting and once without. Each was saved as a Word file (.docx) and read back. Both held every word of the text: labels, source numbers, addresses and dates. With formatting, the headings became Word headings and the addresses links. It has not been tried in Microsoft Word itself or in a kommune's case system.

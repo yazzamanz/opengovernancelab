@@ -470,6 +470,9 @@ async function staticApi(path, params) {
   }
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(missing("Dette bygget har ingen skjemaer"));
+  // The hours a year of the forms in a list of stated bases, each form once; null when none of them has hours.
+  const hoursOf = links => { const known = [...new Map(links.map(l => [l.form_id, l.hours_per_year])).values()].filter(h => h !== null && h !== undefined);
+    return known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 10) / 10 : null; };
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
   if (parts[0] === "link-status") {  // what the outside links answered when they were last asked; the page itself asks for those it says something of
     if (!(await file("build.json")).has_link_status) throw new Error("Dette bygget har ingen kontroll av lenkene");
@@ -540,7 +543,8 @@ async function staticApi(path, params) {
     for (const r of rows) {
       const law = laws.get(r.document_id) || { document_id: r.document_id, title: r.document_title, short_title: r.document_short_title,
         sections: (docs.rows[docs.byId.get(r.document_id)] || [])[5], in_force_state: (docs.rows[docs.byId.get(r.document_id)] || [])[9] ?? null,
-        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, in_force_decree: (docs.rows[docs.byId.get(r.document_id)] || [])[11] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
+        in_force_next: (docs.rows[docs.byId.get(r.document_id)] || [])[10] ?? null, in_force_decree: (docs.rows[docs.byId.get(r.document_id)] || [])[11] ?? null,
+        ministries: (docs.rows[docs.byId.get(r.document_id)] || [])[12] ?? null, candidates: 0, naming_a_kommune: 0, naming_a_fylkeskommune: 0 };
       law.candidates += 1; if (r.levels !== "fylkeskommune") law.naming_a_kommune += 1; if (r.levels !== "kommune") law.naming_a_fylkeskommune += 1;
       laws.set(r.document_id, law);
     }
@@ -552,6 +556,17 @@ async function staticApi(path, params) {
     const [page, cursor] = paged([...laws.values()].sort((x, y) => y.candidates - x.candidates || (x.document_id < y.document_id ? -1 : 1)), params);
     return withDecrees(await envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
       candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] }), page.some(r => r.in_force_decree));   // a build from before the field has none
+  }
+  if (parts[0] === "ministries") {  // the ministries Lovdata's headers name, with counts; a ministry's own documents are found in documents.json
+    const all = await file("ministries.json").catch(missing("Dette bygget har ikke departementene"));
+    if (parts.length === 1) return envelope(all.rows, "ministries", all.page);
+    const row = all.rows.find(r => r.ministry === parts[1]);
+    if (!row) throw new Error("Ingen lov eller forskrift i dette bygget har departementet " + parts[1]);
+    const on = all.duty_candidates;
+    const documents = docs.rows.filter(r => (r[12] || []).includes(row.ministry)).map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null,
+      in_force_next: r[10] ?? null, in_force_decree: r[11] ?? null, ministries: r[12], duty_candidates: on ? on[r[0]] || 0 : null }));
+    documents.sort((x, y) => (x.kind !== "law") - (y.kind !== "law") || (y.duty_candidates || 0) - (x.duty_candidates || 0) || (x.id < y.id ? -1 : 1));
+    return withDecrees(await envelope({ ...row, documents }, "ministries"), documents.some(d => d.in_force_decree));
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
@@ -713,7 +728,7 @@ async function staticApi(path, params) {
       const row = docs.rows[docs.byId.get(parts[1])];
       if (!row) throw new Error("Ingen lov eller forskrift har id " + parts[1] + " i dette bygget");
       return envelope({ id: row[0], kind: row[1], lov_id: row[2], title: row[3], short_title: row[4], sections: row[5], referred_by: row[6], referred_by_all: row[7], referred_by_others: row[8],
-                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null, in_force_decree: row[11] ?? null }, "section");
+                        in_force_state: row[9] ?? null, in_force_next: row[10] ?? null, in_force_decree: row[11] ?? null, ministries: row[12] ?? null }, "section");
     }
     const doc = await documentFile(parts[1]);
     if (!parts[2]) return withDecrees(await envelope(doc.document, "section"), documentHasDecrees(doc.document));
@@ -722,7 +737,7 @@ async function staticApi(path, params) {
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
       const [rows, page] = paged(on, params);
-      return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
+      return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size, hours_per_year: hoursOf(on) });
     }
     if (parts[2] === "circular-requirements") return legalSourcesOf(doc, null, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section

@@ -94,6 +94,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
+    ("/ministries", {}), ("/ministries/Kunnskapsdepartementet", {}), ("/ministries/Kommunal- og distriktsdepartementet", {}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
     (f"/documents/{LAW}/screening", {"by": "forms", "limit": 200}), (f"/documents/{LAW}/screening", {"limit": 200}),
     (f"/sections/{S1}/changes", {}),
@@ -146,11 +147,14 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"], mine["page"]["by"]) == \
                    (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"], theirs["page"]["by"]), (route, params)
             continue
+        if route.startswith("/ministries"):   # the whole answer, with the totals
+            assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), route
+            continue
         if "forms" in route:   # forms: the rows, the caveats in both languages, the sources with their licence mark, the class of statement
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route.endswith(f"{LAW}/forms"):
-                assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
+                assert all(mine["page"][k] == theirs["page"][k] for k in ("links", "forms", "hours_per_year"))
             continue
         if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
@@ -438,7 +442,8 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert '"Lovteksten i disse paragrafene"' in page and "sectionText(r.section && r.section.document, r.section, " in page
+    assert 'const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) :' in page
     assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
     assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page

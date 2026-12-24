@@ -13,6 +13,7 @@ from typing import Any, Iterable
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from .errors import InputError
+from .eu_markers import without_markers
 from .own_numbers import names_no_other_document
 from .private_persons import PRIVATE_PERSONS, is_about_private_persons
 from .validate import assert_valid, load_schema
@@ -1072,6 +1073,19 @@ def _detect_short_title(soup: BeautifulSoup) -> str | None:
     return _text_of(dd) or None
 
 
+def _detect_ministries(soup: BeautifulSoup) -> list[str]:
+    """The ministries Lovdata's header names (``dd.ministry``, "Departement"), as written and in its order.
+
+    A few documents name more than one. The names are those Lovdata uses on the day of the pack, so an old act has
+    today's ministry, and a regulation may have Stortinget or Statsministerens kontor. An empty list: the header names none.
+    """
+    dd = soup.select_one("dd.ministry")
+    if dd is None:
+        return []
+    names = [_text_of(li) for li in dd.find_all("li")] or [_text_of(dd)]
+    return list(dict.fromkeys(name for name in names if name))
+
+
 def _detect_dokid(soup: BeautifulSoup) -> str | None:
     """Lovdata DokumentID (``dd.dokid``), e.g. ``SF/forskrift/2011-12-16-1256``."""
     dd = soup.select_one("dd.dokid")
@@ -1554,7 +1568,7 @@ def _text_for_references(article: Tag) -> list[str]:
                 elif parent is not article or _has_class(child, "document-change"):
                     yield from outermost(child)
 
-    return [text for part in outermost(article)
+    return [without_markers(text) for part in outermost(article)
             for text, _ in _with_whole_ledd(_ledd_blocks(part, "ledd") if part.name == "article" else _points_of(part, None))]
 
 
@@ -2979,7 +2993,7 @@ def _parse_nlod(
                 for p in section.find_all("article")
                 if (_has_class(p, "legalP") or _has_class(p, "defaultP")) and not _is_skipped(p)
             ]
-            blocks = [text for text in running if text and text not in {"– – –", "- - -"}]
+            blocks = [without_markers(text) for text in running if text and text not in {"– – –", "- - -"}]
             chap_match = CHAPTER_RE.match(heading_text) if heading_text else None
             if chap_match:
                 chap_num, chap_title = chap_match.groups()
@@ -3212,6 +3226,9 @@ def parse_law_html(
     dokid = _detect_dokid(soup)
     if dokid:
         law_node["dokid"] = dokid
+    ministries = _detect_ministries(soup)
+    if ministries:
+        law_node["ministries"] = ministries
     builder.add_node(law_node)
 
     nesting: dict[str, list[tuple[str, str, str]]] = {}

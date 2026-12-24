@@ -37,6 +37,8 @@ async function run() {
   await open("krav/service_area:proving", () => /hva ber loven/.test(words(at("h1")) || "")); out.demands = { h2: all("#view h2").map(words), h3: all("#view h3").map(words), duties: at("#view a[href^='#duties-doc/']") && words(at("#view a[href^='#duties-doc/']")) };
   await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.stillMine = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
   await open("kommune/9999", () => /9999/.test(words(at("h1")) || "")); out.notFound = { h1: words(at("h1")), choose: !!at("#kommune-velg"), tables: all("#view table, #view .stats, #view .ki").length, text: words(at("#view")) };
+  type(at("#kommune-velg"), "Ingensteds"); submit(); out.notFound.says = words(at("#kommune-velg").closest("form").querySelector(":scope > p[role=status]"));
+  type(at("#kommune-velg"), "alsta"); submit(); await wait(() => words(at("h1")) === "Alstahaug", "Alstahaug from the page that found nothing"); out.notFound.then = frame.contentWindow.location.hash;
   await open("", () => at("#rolle-kommuneleder"));
   const roles = () => ({ pressed: all(".roles button").filter(b => b.getAttribute("aria-pressed") === "true").map(words), header: at("#vis-som").value, focus: doc().activeElement.id, banner: words(at(".workspace .overline")) });
   out.roles = { names: all(".roles button").map(words), before: before(at(".roles"), at(".startsearch")), start: roles() };

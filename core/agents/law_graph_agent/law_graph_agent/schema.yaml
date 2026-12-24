@@ -31,6 +31,7 @@ node_types:
         valid_from,
         valid_to,
         date_in_force_raw,
+        ministries,  # the names in the header's "Departement", as written, in its order; absent when it names none
       ]
     parent_fields: []
   forskrift:
@@ -45,6 +46,7 @@ node_types:
         valid_from,
         valid_to,
         date_in_force_raw,
+        ministries,  # the names in the header's "Departement", as written, in its order; absent when it names none
       ]
     parent_fields: []
   chapter:
