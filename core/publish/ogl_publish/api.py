@@ -315,12 +315,12 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, tables, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, withheld, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
 def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, "headings_above": json.loads(row["headings_above"])}
+    return {**row, "headings_above": json.loads(row["headings_above"]), **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}}
 
 
 def document_outside_texts(request: Request) -> Answer:
@@ -346,6 +346,7 @@ def outside_text(request: Request) -> Answer:
 
 def section(request: Request) -> Answer:
     row = request.one("section", request.path_args["id"])
+    row |= {k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}
     row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
