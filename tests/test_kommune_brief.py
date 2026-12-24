@@ -110,6 +110,15 @@ def test_a_chapter_is_a_better_address_and_not_another_source(figures: Figures):
         b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
     assert "pattern_from_one_source" in judged(figures, two_chapters)
     assert "source_not_named: bygg" in judged(figures, lambda b: b["facts"]["bygg"].update(url="http://example.no/x"))
+    # QA on #622: nor do two names for one document, or a chapter that leads to another site or has no day
+    def two_names(b):
+        plan = next(k for k, v in b["sources"].items() if v["url"] == b["sources"][b["facts"]["bygg"]["source"]]["url"])
+        b["sources"]["plan2"] = {**b["sources"][plan], "url": b["sources"][plan]["url"] + "#/kapittel-7"}
+        b["facts"]["bygg2"] = {"statement": "Bygget er dyrt.", "source": "plan2"}
+        b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
+    assert "pattern_from_one_source" in judged(figures, two_names)
+    for wrong in ({"url": "https://annet.example/side"}, {"read_on": "ikke en dag"}):
+        assert "source_not_named: bygg" in judged(figures, lambda b, w=wrong: b["facts"]["bygg"].update(w))
 
 
 @pytest.mark.parametrize("change, reason", [

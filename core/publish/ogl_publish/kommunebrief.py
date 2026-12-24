@@ -34,7 +34,7 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
-from .decisionsheet import are_passages
+from .decisionsheet import _is_day, are_passages
 from .modeltext import REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
@@ -56,6 +56,11 @@ _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ans
 # The only digits a text may hold: a date, the number of an NOU, an age and a year.
 _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
+
+
+def document_of(url: str) -> str:
+    """The document an address leads to, without the place in it. Two chapters of one budget are one source, whatever they are called."""
+    return url.split("#")[0].rstrip("/")
 
 
 @dataclass(frozen=True)
@@ -257,21 +262,22 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
                 reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
             if _PLACE.search(fact["statement"]):
                 reasons.append(f"figure_not_among_its_facts: {name}")
-            if not str(fact.get("url", "https://")).startswith("https://"):  # a chapter of the source; it stays one source, whatever it links to
+            # A fact may lead to its own chapter, but only of the document its source names, and says itself which day it was read.
+            if document_of(str(fact.get("url", source["url"]))) != document_of(source["url"]) or not _is_day(fact.get("read_on", source["read_on"])):
                 reasons.append(f"source_not_named: {name}")
             if not are_passages(fact.get("passages", [])):
                 reasons.append(f"passage_not_whole: {name}")
-            comes_from[name] = fact["source"]
+            comes_from[name] = document_of(source["url"])
             facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, "ssb-" + figure.table
+        read[name], comes_from[name] = figure, STATBANK + figure.table
         facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
                       "url": STATBANK + figure.table, "read_on": None, "exact": list(figure.exact), "passages": [],
-                      "worked_out": name.split(":")[0] not in GIVEN_BY_SSB})
+                      "worked_out": name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact)})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
