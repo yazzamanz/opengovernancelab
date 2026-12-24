@@ -5,6 +5,7 @@
 const brief = (() => {
   const OLD_DAYS = 90;
   function draw(b, name, today, wayOn) {   // wayOn(decision) gives the way from a decision to its workbench
+    if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
     const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts));

@@ -123,7 +123,7 @@ const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), nam
 const ROLES = {
   kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
     text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
-  utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["lab", "Åpne lovlaben"],
+  utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
   horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hvilke høringer er åpne, og hva hviler forslaget på?", start: () => ["horinger", "Se høringene du kan svare på"],
     text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },

@@ -27,6 +27,7 @@ from typing import Any
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief
+from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -35,6 +36,7 @@ from . import accuracy, circularrequirements, moreduties
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
+               "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                circularrequirements.KIND: "circular_requirement"}
 
@@ -75,6 +77,10 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                        "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
+    "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
+                                "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
+    "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
+                                      "unreviewed, with model, version and day.",
     "section_service_tie": "a chapter or a document tied to a service (issue #191): ids and the law's own chapter titles, no sentence a model wrote. "
                            "steps/services.py holds every line and every row unreviewed, with model, version and day.",
     "service_count": "one of SSB's counts tied to a service (issue #191): ids and a few words for who is counted, beside SSB's own name for the figure, "
@@ -97,6 +103,8 @@ MARKS_HELD_BY: dict[str, str] = {
     "service_count": "service counts: every tie from a count to a service is a draft, and says which model wrote it",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
+    "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
+    "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",
 }
 
 
@@ -133,6 +141,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
+    # The workbench finds these by their id (api.change_alternatives_of): one with another name would be shown nowhere, and nobody would know.
+    named = {f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for kind in CHANGE_ALTERNATIVES for side in ("for", "against")}
+    build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
+    build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
+                     sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS

@@ -277,3 +277,17 @@ def test_grunnloven_is_found_by_name_in_both_languages_whichever_file_the_graph_
         assert {(m["name_in_text"].lower(), m["match"], m["law"]) for m in mentions} == {
             ("grunnloven", "unique", "law:1814-05-17-0"), ("grunnlovens", "unique", "law:1814-05-17-0")}
         assert names.find("Stortinget ber regjeringa følgje Grunnlova.")[0]["law"] == "law:1814-05-17-0"
+
+
+def test_a_redirect_to_another_host_is_not_read_as_stortingets_answer(monkeypatch):
+    from public_services.http import RedirectRefused
+    asked = []
+
+    def refused(request, timeout):
+        asked.append(request.full_url)
+        raise RedirectRefused("not fetched (redirect to https://elsewhere.org)")
+
+    monkeypatch.setattr(api, "OPEN", refused)
+    with pytest.raises(api.SourceError, match="elsewhere.org"):
+        api.http_get(api.url("sesjoner"))
+    assert len(asked) == 1   # and it is not asked again

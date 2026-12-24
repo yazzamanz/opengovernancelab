@@ -187,6 +187,8 @@ async function formsView(outside, narrowed) {
 const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
 // Which model wrote these service types, and on which day, each pair once (AGENTS.md rule 4, issue #495). It stands beside "Ikke validert".
 const aiWrote = rows => [...new Set(rows.filter(r => r && r.generated_by).map(r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.drafted)))].join("; ");
+// The same for a choice AI made about what others wrote: which sentences to quote, or which service a kommune's entry belongs to (issue #527).
+const readBy = rows => aiWrote(rows.map(r => ({ generated_by: r.read_by, drafted: r.read_on })));
 const typesByAi = (rows, what = "Skrevet") => { const by = aiWrote(rows); return [notReviewed(), by ? el("span", { class: "soft" }, " " + what + " av KI (" + by + ").") : null]; };
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
 const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } } }, "Si hva som stemmer og hva som ikke stemmer"),
@@ -714,7 +716,7 @@ const modelName = of => of.model + " " + of.version;
 const newestRead = rows => rows.map(r => r.read_on).sort().pop();
 // Who read the requirements and when, beside them wherever they are shown (rule 4 in AGENTS.md).
 const readByModels = rows => modelName(rows[0].generated_by) + " leste " + (new Set(rows.flatMap(r => r.circulars ? r.circulars.map(c => c.circular_id) : [r.circular_id])).size === 1 ? "dokumentet" : "dokumentene") + ", og " +
-  modelName(rows[0].checked_by) + " vurderte hvert krav på nytt, " + day(newestRead(rows)) + ". ";
+  modelName(rows[0].checked_by) + " vurderte hvert krav på nytt, sist " + day(newestRead(rows)) + ". ";
 // The same answer with the circulars themselves as its sources, each with its own page, for the lines that name the sources.
 function circularsOf(asked) {
   if (!asked || !asked.data.length) return null;
@@ -724,7 +726,7 @@ function circularsOf(asked) {
 function requirementItem(r) {
   return el("article", { class: "comment" },
     el("p", {}, el("strong", {}, r.asks), " ", el("span", { class: "tag draft" }, "Skrevet av KI"), r.strength === "bør" ? el("span", { class: "tag" }, "anbefaling") : r.strength === "måles" ? el("span", { class: "tag" }, "måles i tilsyn") : null),
-    el("p", {}, outside(r.read_from, r.circular_number + (r.edition_is === "older" ? " (utgaven fra " + r.edition.slice(0, 4) + ")" : "")), " sier: ", el("q", {}, r.quote)),
+    el("p", {}, outside(r.read_from, r.circular_number + (r.edition_is === "older" ? " (utgaven fra " + r.edition.slice(0, 4) + ")" : "")), " sier: ", el("q", {}, r.quote), r.models_read_edition ? el("span", { class: "soft" }, " KI leste kravet i utgaven fra " + r.models_read_edition.slice(0, 4) + ".") : null),
     r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
     r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
     r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
@@ -733,15 +735,22 @@ function requirementItem(r) {
 }
 // One line for each document that was read: which edition, and that a newer one may be in force.
 const EDITION = { older: "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret.", publishers_own: "Lest hos utgiveren.", only_one_known: "Vi fant ingen senere utgave." };
-const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r => [r.circular_id, r])).values()].map(r => el("li", {}, outside(r.publisher_url, r.circular_number + " " + r.circular_title), " · " + r.issuer + " · utgaven fra " + day(r.edition) + ". " + EDITION[r.edition_is],
-  r.edition_is === "publishers_own" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + r.read_from.split("/")[2].replace(/^www\./, "")), "."],
+// A page a person saved: what AI read in the saved file, and what it had read before that in an older edition, where a program then found the same words in the saved page.
+function savedPage(rows) {
+  const before = rows.filter(r => r.models_read_edition), after = rows.length - before.length;
+  return ["Et menneske lagret nettsiden " + day(rows[0].saved_on) + ". ", after ? "KI leste " + requirementsWords(after) + " i den lagrede filen. " : null,
+    before.length ? ["KI leste " + requirementsWords(before.length) + " i utgaven fra " + day(before[0].models_read_edition) + ", i ", outside(before[0].models_read_url, "en kopi på " + hostOf(before[0].models_read_url)), ". Et program fant de samme ordene i den lagrede filen."] : null];
+}
+const hostOf = url => url.split("/")[2].replace(/^www\./, "");
+const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r => [r.circular_id, r])).values()].map(r => el("li", {}, outside(r.publisher_url, r.circular_number + " " + r.circular_title), " · " + r.issuer + " · utgaven fra " + day(r.edition) + ". ", r.edition_is === "saved_by_a_person" ? savedPage(rows.filter(o => o.circular_id === r.circular_id)) : EDITION[r.edition_is],
+  r.edition_is === "publishers_own" || r.edition_is === "saved_by_a_person" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + hostOf(r.read_from)), "."],
   el("div", { class: "soft" }, "Sammenlignet med " + r.held_against + "."))));
 function requirementsBlock(body) {
   const rows = body.data, of = key => rows.filter(r => r.stands_in === key), more = of("sharper").length, none = of("circular").length, disputed = rows.filter(r => r.raised_by_ks).length;
   return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
     el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(rows.length) + ") ", notReviewed()),
     el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " " + (more ? requirementsWords(more) + " går lenger enn lovens ord, ifølge KI. " : "") + (none ? requirementsWords(none) + " fant KI ikke i loven. " : "") +
-      (of("law").length ? requirementsWords(of("law").length) + " står også i loven. " : "") + (of("elsewhere").length ? requirementsWords(of("elsewhere").length) + " bygger på en annen lov eller forskrift. " : "") + (of("models_differ").length ? "Om " + requirementsWords(of("models_differ").length) + " er KI-modellene uenige. " : "") + (disputed ? "En KS-rapport ber om endring av " + requirementsWords(disputed) + "." : "")),
+      (of("law").length ? requirementsWords(of("law").length) + " står også i loven, ifølge KI. " : "") + (of("elsewhere").length ? requirementsWords(of("elsewhere").length) + " bygger ifølge KI på en annen lov eller forskrift. " : "") + (of("models_differ").length ? "Om " + requirementsWords(of("models_differ").length) + " er KI-modellene uenige. " : "") + (disputed ? "En KS-rapport ber om endring av " + requirementsWords(disputed) + "." : "")),
     el("p", { class: "soft" }, "Et krav i et rundskriv er ikke en plikt i lov eller forskrift, og vi teller det ikke som en. " + readByModels(rows) + "Ingen jurist har kontrollert det. ",
       "Vi sier hvor ordene står, ikke om et krav er lovlig. "),
     el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), " La en jurist se på kravene som går lenger enn loven, før dere endrer en rutine."),
@@ -760,7 +769,7 @@ function askedSections(body) {
   return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
     el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(sum("requirements")) + ") ", notReviewed()),
     el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " Rundskrivene som er lest, stiller " + requirementsWords(sum("requirements")) + " under " + number(rows.length) + (rows.length === 1 ? " paragraf" : " paragrafer") + " her. " +
-      number(sum("sharper")) + " går lenger enn lovens ord ifølge KI, " + number(sum("circular")) + " fant KI ikke i loven, og " + number(sum("law")) + " står også i loven. " + number(sum("elsewhere")) + " bygger på en annen lov eller forskrift. Om " + number(sum("models_differ")) + " er KI-modellene uenige."),
+      number(sum("sharper")) + " går lenger enn lovens ord ifølge KI, " + number(sum("circular")) + " fant KI ikke i loven, og " + number(sum("law")) + " står ifølge KI også i loven. " + number(sum("elsewhere")) + " bygger ifølge KI på en annen lov eller forskrift. Om " + number(sum("models_differ")) + " er KI-modellene uenige."),
     el("p", { class: "soft" }, "Dette er ikke plikter i lov eller forskrift. " + readByModels(rows) + "Ingen jurist har kontrollert det. Paragrafene med flest krav ut over lovens ord, slik KI leser dem, står først."),
     el("ul", { class: "list" }, rows.slice(0, 10).map(item)),
     rows.length > 10 ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rows.length - 10) + " andre"), el("ul", { class: "list" }, rows.slice(10).map(item))) : null, caveats(body));

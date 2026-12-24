@@ -427,16 +427,82 @@ def _planning_note(area: dict[str, Any], line: dict[str, Any]) -> str:
             "tjenestene, og kostnaden gjelder brukere i alle aldre. Beløpet per innbygger i gruppen er derfor ikke det en eldre innbygger koster.")
 
 
+# kommune.js ECONOMY, and ki.js KI_STATEMENTS; a test holds both alike.
+ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av inntektene når driften, renter og avdrag er betalt."),
+           "free_reserve": ("Disposisjonsfond", "Penger kommunen har satt av og kan bruke fritt."),
+           "net_loan_debt": ("Netto lånegjeld", "Langsiktige lån uten pensjonsforpliktelser, fratrukket utlån og lån som ikke er brukt ennå.")}
+KI_STATEMENTS = {"fakta": "Fakta", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
+
+
+WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
+
+
+def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
+    """What a language model has written about one kommune, as brief.js shows it. Every line of it has its mark in front, since a tool
+    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source."""
+    facts = {f["id"]: f for f in brief["facts"]}
+    by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
+
+    def said(kind: str, words: str, ids: Iterable[str]) -> str:
+        sources = dict.fromkeys(pages.web(facts[i]["url"], f"{facts[i]['publisher']}: {facts[i]['title']}") for i in ids)
+        return f"[{KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
+
+    def statement(s: dict[str, Any], title: str = "") -> str:
+        return said(s["kind"], (f"{escape(title)}. " if title else "") + escape(s["text"]), s["facts"])
+
+    body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
+            p(f"Skrevet av KI ({by}). Ingen har validert teksten. Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
+            p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), "<h3>Dette må kommunen ta stilling til</h3>"]
+    for d in brief["decisions"]:
+        body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
+                 ul(said("forslag", f"{escape(o['field'])}: {escape(o['title'])}. For: {escape(o['gives'])} Mot: {escape(o['costs'])}", o["facts"]) for o in d["options"])]
+    body.append("<h3>Dette endrer seg</h3>")
+    for c in brief["changes"]:
+        body += [f"<h4>{WRITTEN_BY_KI} {escape(c['title'])} ({escape(c['when'])}, {escape(c['status'])})</h4>", ul([statement(c["fact"]), statement(c["here"])])]
+    body += ["<h3>Dette henger sammen</h3>", ul(statement(x, x["title"]) for x in brief["patterns"]),
+             "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
+             "<h3>Fakta og kilder</h3>", ul(said("fakta", escape(f["statement"]), [f["id"]]) + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+                                            for f in brief["facts"]),
+             p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
+    return body
+
+
+def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
+    """SSB's key figures of the kommune's economy, and all its residents today and projected."""
+    body, figures = [], {(f["figure"], f["year"]): f for f in whole["key_figures"]}
+    years = sorted({y for (_, y), f in figures.items() if f["value"] is not None})
+    if years:
+        rows = [[escape(f"{words}, {who}"), *(number(figures[key, y][field]) if (key, y) in figures else "ikke oppgitt" for y in years)]
+                for key, (words, _) in ECONOMY.items() for field, who in (("value", name), ("country", "landet"))]
+        body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter (SSB, tabell 12143)", ["Nøkkeltall", *years], rows),
+                 ul(f"{words}: {means}" for words, means in ECONOMY.values()),
+                 p("Dette er regnskap, ikke en prognose. Vi har ikke kommunens budsjetter for årene framover. Tallene sier ikke om økonomien er god eller dårlig.")]
+    residents = {(r["group_id"], r["series"], r["year"]): r["residents"] for r in whole["population"]}
+    groups = sorted({g for g, _, _ in residents}, key=lambda g: (g != "group:age:all", int((re.search(r"\d+", g) or [0])[0])))
+    today, ahead = sorted({y for _, s, y in residents if s == "registered"}), sorted({y for _, s, y in residents if s == "MMMM"})
+    if groups:
+        def cell(group: str, year: str) -> str:
+            low, high = (residents.get((group, s, year)) for s in ("LLML", "HHMH"))
+            return number(residents.get((group, "MMMM", year))) + (f" ({number(low)} til {number(high)})" if low is not None and high is not None else "")
+        body += ['<h2 id="innbyggere">Innbyggerne</h2>',
+                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes (SSB, tabell 14746)", ["Alder", *(f"{y}, registrert" for y in today), *ahead],
+                       [["Alle" if g == "group:age:all" else group_words(g), *(number(residents.get((g, "registered", y))) for y in today), *(cell(g, y) for y in ahead)] for g in groups])]
+    return body
+
+
 def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, list[dict[str, Any]]]) -> None:
     lines = [(area, line) for area in areas for line in area["cost_lines"]]
     forecasts = pages.data("service_area_forecasts.json", {})
     names = {row["region_code"]: row["region_name"] for rows in figures.values() for row in rows}
     of = {(cost, row["region_code"]): row for cost, rows in figures.items() for row in rows}
     in_order = sorted(names, key=lambda code: (names[code].lower(), code))
+    wholes = {code: pages.data(f"kommune/{code}.json", {}) for code in in_order}  # empty in a build without the kommuner's own figures
+    briefed = [code for code in in_order if wholes[code].get("brief")]
     pages.write("kommuner.html", "Kommuner", [
         p(f"{number(len(names))} kommuner med regnskapstall fra SSB. Hver side viser hva kommunen brukte på {number(len(lines))} tjenester, brukerne, og SSBs framskriving av innbyggerne."),
         p("Tjenestene er de samme for alle kommuner, og står i ", pages.to("kommuner.html", "tjenester.html", "listen over tjenester"), "."),
-        ul(pages.to("kommuner.html", f"kommune/{code}.html", names[code]) + f" ({code})" for code in in_order)], ["service_area_kommuner"], "kommune/alle", ["service_areas.json"])
+        p(f"KI har skrevet en oppsummering {DRAFT} for {number(len(briefed))} av kommunene: hva som skjer, hva de må ta stilling til, og alternativer. De er merket i listen.") if briefed else "",
+        ul(pages.to("kommuner.html", f"kommune/{code}.html", names[code]) + f" ({code})" + (", med oppsummering fra KI" if code in briefed else "") for code in in_order)], ["service_area_kommuner"], "kommune/alle", ["service_areas.json"])
     for code in in_order:
         here, short, blocks = f"kommune/{code}.html", [], []
         for area, line in lines:
@@ -474,11 +540,14 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             else:
                 blocks.append(p("Ingen framskriving for denne linjen."))
             short.append(escape(said + "."))
+        whole = wholes[code]
         pages.write(here, f"{names[code]}: tjenester, kostnad og framskriving", [
-            "<h2>Kort</h2>", ul(short),
+            *(_brief(pages, whole["brief"], names[code]) if whole.get("brief") else [p("KI har ikke skrevet noen oppsummering for denne kommunen.")] if briefed else []),
+            "<h2>Tjenestene kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
-            *blocks], ["service_area_kommune"], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json"])
+            *(_economy_and_residents(whole, names[code]) if whole else []),
+            *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
         note = _planning_note(area, line)
@@ -646,7 +715,7 @@ def _changes(pages: _Pages) -> None:
 
 # The way in: the page under les/, what it is called, and what it holds. The front page and les/index.html give the same list.
 WAYS_IN = [
-    ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, brukere og SSBs framskriving"),
+    ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, økonomi, innbyggere og SSBs framskriving, og for noen en oppsummering fra KI"),
     ("tjenester.html", "Tjenester", "tjenester kommunene yter, med lovteksten de bygger på"),
     ("tjenesteomrader.html", "Brukere og kostnad", "tjenesteområdene for hele landet og kommune for kommune"),
     ("lovlab.html", "Lovlab", "hva som er koblet til en paragraf, og regnestykket laben gjør"),
@@ -673,7 +742,7 @@ def _index(pages: _Pages) -> None:
             "<code>#document/law:2005-06-17-64</code>, <code>#section/…</code> og <code>#lab/…</code>: loven med den datoen og det nummeret i " + pages.to(here, "lover.html", "lover") + " eller " + pages.to(here, "forskrifter.html", "forskrifter"),
             "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer")]),
         "<h2>Ikke med på disse sidene</h2>",
-        p("KI-oppsummeringen og nøkkeltallene for hver kommune, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
+        p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen for hver, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 

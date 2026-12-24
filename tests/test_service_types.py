@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from ogl_ontology.groups import load_service_areas
-from ogl_ontology.services import (check_area_sections, check_catalogue_links, check_descriptions, check_draft, load_catalogue_links, load_descriptions, load_reviews, read_drafts,
+from ogl_ontology.services import (LEFT_OUT_REASONS, check_area_sections, check_catalogue_links, check_descriptions, check_draft, load_reviews, read_drafts,
                                    review_sheet, service_types)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -224,11 +224,11 @@ def test_a_basis_can_stand_in_a_central_regulation_and_in_a_law_without_a_number
 
 
 def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_registered_service():
-    draft, links = load_draft(), load_catalogue_links()
-    check_catalogue_links(links, draft)
-    entries = links["services"].values()
+    draft = load_draft()
+    check_catalogue_links(draft)
+    entries = draft["services"].values()
     assert len(entries) == 134 and sum("service_types" in e for e in entries) == 85
-    assert set(links["reasons"]) == {e["left_out"] for e in entries if "left_out" in e}
+    assert set(LEFT_OUT_REASONS) == {e["left_out"] for e in entries if "left_out" in e}
     # An entry of 22 December is there, or was written anew, because a kommune registered the service, not because the session thought of it.
     tied = {t for e in entries for t in e.get("service_types", [])}
     added = {e["id"] for e in draft["service_types"] if e["written_on"] == "2026-12-22"}
@@ -241,26 +241,42 @@ def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_regist
 ])
 def test_a_link_that_says_nothing_or_two_things_is_refused(entry: dict):
     with pytest.raises(ValueError, match="service:altinn:x"):
-        check_catalogue_links({"services": {"service:altinn:x": entry}}, load_draft())
+        check_catalogue_links({**load_draft(), "services": {"service:altinn:x": entry}})
 
 
-def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkeypatch):
+def test_the_command_the_build_runs_stops_on_a_broken_link(tmp_path):
     from ogl_ontology.services import __main__ as command
-    monkeypatch.setattr(command, "load_catalogue_links", lambda: {"services": {"service:altinn:x": {"service_types": ["service_type:finnes-ikke"]}}})
+    line = {"id": "link-x", "kind": "service_type_catalogue_service", **WRITTEN, "catalogue_service": "service:altinn:x", "service_types": ["service_type:finnes-ikke"]}
+    (tmp_path / "drafts.jsonl").write_text(DRAFTS.read_text("utf-8") + json.dumps(line) + "\n", "utf-8")
     (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
     with pytest.raises(ValueError, match="service:altinn:x"):
-        command.main([str(tmp_path / "graph.json"), "--model-drafts", str(DRAFTS), "--out", str(tmp_path / "out")])
+        command.main([str(tmp_path / "graph.json"), "--model-drafts", str(tmp_path / "drafts.jsonl"), "--out", str(tmp_path / "out")])
     assert not (tmp_path / "out").exists()
 
 
 # --- what each service type is (issue #450) ----------------------------------------------------------------------
 
 def test_every_service_type_has_a_description_with_its_source():
-    entries = load_descriptions()["descriptions"]
-    check_descriptions(load_descriptions(), load_draft())
+    entries = load_draft()["descriptions"]
+    check_descriptions(load_draft())
     assert len(entries) == 95 and Counter(e["source_type"] for e in entries.values()) == {"law": 84, "public_body": 5, "model": 6}
-    records = service_types(GRAPH, load_draft(), descriptions=load_descriptions())["records"]
-    assert all(r["description"] == entries[r["id"]] for r in records)
+
+
+@pytest.mark.parametrize("kind", ["service_type_description", "service_type_catalogue_service"])
+@pytest.mark.parametrize("change", [lambda d: d.pop("generated_by"), lambda d: d.pop("written_on"), lambda d: d.update(review_status="accepted"), None])
+def test_a_choice_a_model_made_is_read_only_once_and_with_its_marks(tmp_path, kind, change):
+    """Issue #527: both were package data that named no model."""
+    lines = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
+    line = next(d for d in lines if d["kind"] == kind)
+    change(line) if change else lines.append(line)
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(d) + "\n" for d in lines), "utf-8")
+    with pytest.raises(ValueError):
+        read_drafts(tmp_path / "drafts.jsonl")
+
+
+def test_no_file_of_choices_a_model_made_is_left_in_the_package():
+    folder = ROOT / "core" / "ontology" / "ogl_ontology" / "services" / "data"
+    assert sorted(p.name for p in folder.glob("*.json")) == ["service_type_reviews.json", "solutions.json"]   # the first is for people's decisions; the second names its model
 
 
 @pytest.mark.parametrize("change", [
@@ -285,7 +301,7 @@ def test_every_service_type_has_a_description_with_its_source():
     lambda e: e["service_type:stoettekontakt"].update(text="Ord utenom kilden."),
 ])
 def test_a_description_without_a_source_or_with_a_models_words_outside_the_gate_is_refused(change):
-    descriptions = copy.deepcopy(load_descriptions())
-    change(descriptions["descriptions"])
+    draft = copy.deepcopy(load_draft())
+    change(draft["descriptions"])
     with pytest.raises(ValueError):
-        check_descriptions(descriptions, load_draft())
+        check_descriptions(draft)
