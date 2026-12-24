@@ -27,7 +27,7 @@ from typing import Any
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief, serviceideas
-from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
+from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -154,6 +154,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
     build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
                      sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
+    # The page before the meeting finds these by their id too (api.meeting_steps_of), and shows the law's sentence beside each step.
+    build.check_none("model text: every draft on a meeting is for before, during or after it, is an answer, and quotes the law in every claim",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(MEETING_STEP_ID)
+                      and (d["id"] not in {MEETING_STEP_ID + when for when in MEETING_STEPS} or d.get("kind") != "answer"
+                           or not all(c.get("citations") and all(x.get("quote") for x in c["citations"]) for c in d.get("claims") or [] if isinstance(c, dict)))])
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
