@@ -295,3 +295,9 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 Batch Y22h stacked #615, #618 and #622 and the chain passed. merge_batch.sh posted each "merged" review before the merge call. #615 and #618 merged; GitHub then refused #622 with "merge conflicts", though git merged the same stack cleanly: the branch and main had two merge bases (criss-cross history from earlier merges of main). The review on #622 claimed a merge that never happened, and main held only part of the tested tree. The builder caught it.
 
 **Check now:** merge_batch.sh asks GitHub for `mergeable_state` of every PR in the batch before merging any, and stops on `dirty`. It merges first and posts the "merged" review only after GitHub answers with the merge.
+
+## 24 Dec 2026: a queued batch was killed while it waited
+
+Batch Y22j (#626) was queued as a background shell that waited for an earlier batch's outcome. Background shells have a two-hour limit, and the wait alone used it up, so #626 never started; the two batches waiting on it would have waited for ever.
+
+**Check now:** queue no more than three batches in one shell (about 75 minutes), run them in order in that shell, and start the next shell when the last one ends, not as a waiter started hours ahead.
