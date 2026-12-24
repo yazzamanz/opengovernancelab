@@ -118,7 +118,7 @@ def test_each_sentence_says_its_kind_and_a_row_without_one_says_nothing():
     said = {"sentence": "Kommunen skal lage en plan.", "followed_by_not": False}
     # the candidates stand in the shared table (issue #302): the kind is a column of its own, and is left out when no row has one
     with_kind = text(render("dutyTable", {"__args": [[{**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}], "en lov"]}))
-    assert "Type" in with_kind and "plan eller budsjett (styrer: arbeidsmåte)" in with_kind
+    assert "Type" in with_kind and "plan eller budsjett (styrer: gjennomføring)" in with_kind
     assert "Type" not in text(render("dutyTable", {"__args": [[{**row, "statements": [said]}], "en lov"]}))
 
 

@@ -62,7 +62,7 @@ def test_the_sentences_stand_whole_in_their_column_each_on_its_own_line():
 
 def test_the_other_columns_say_the_level_the_kind_and_what_to_note_in_words():
     first, second = cells(table())
-    assert first[1] == "Kapittel 2. Planer" and first[2] == "kommune" and first[4] == "plan eller budsjett (styrer: arbeidsmåte)" and first[5] == "–"
+    assert first[1] == "Kapittel 2. Planer" and first[2] == "kommune" and first[4] == "plan eller budsjett (styrer: gjennomføring)" and first[5] == "–"
     assert second[1] == "–" and second[2] == "kommune og fylkeskommune" and second[4] == "ikke plassert"
     assert second[5] == "har også ord om en rettighet; «ikke» rett etter verbet i hver setning"
 
@@ -72,9 +72,9 @@ def test_a_sentence_marked_in_two_places_stands_once_and_ukjent_is_said_only_whe
     twice = {**ROWS[0], "statements": [{"sentence": "Kommunen skal lage en plan, og skal kommunen føre tilsyn.", "followed_by_not": False, "kind": "plan", "chain_level": "activity"},
                                         {"sentence": "Kommunen skal lage en plan, og skal kommunen føre tilsyn.", "followed_by_not": False, "kind": "unknown", "chain_level": "unknown"}]}
     row = cells(table([twice]))[0]
-    assert row[3] == "«Kommunen skal lage en plan, og skal kommunen føre tilsyn.»" and row[4] == "plan eller budsjett (styrer: arbeidsmåte)"
+    assert row[3] == "«Kommunen skal lage en plan, og skal kommunen føre tilsyn.»" and row[4] == "plan eller budsjett (styrer: gjennomføring)"
     mixed = {**ROWS[0], "statements": [ROWS[0]["statements"][0], {"sentence": "Kommunen skal noe annet.", "followed_by_not": False, "kind": "unknown", "chain_level": "unknown"}]}
-    assert cells(table([mixed]))[0][4] == "plan eller budsjett (styrer: arbeidsmåte)", "ukjent beside a known kind"
+    assert cells(table([mixed]))[0][4] == "plan eller budsjett (styrer: gjennomføring)", "ukjent beside a known kind"
     assert cells(table([ROWS[1]]))[0][4] == "ikke plassert"
 
 

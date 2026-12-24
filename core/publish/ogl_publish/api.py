@@ -2099,7 +2099,7 @@ DUTY_OUTSIDE_COUNTS = {kind: [
      "url": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/449/2022/05/Menon-rapport-46-2022-Staa-i-norske-kommuner.pdf#page=19"},   # printed page 18
     {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)", "counter": "committee",
      "found_in": "NOU 2026: 1, side 27",
-     "url": "https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf"},
+     "url": "https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf#page=29"},   # printed page 27
 ] for kind, first, students, second, committee in (("law", "C-01", 420, "C-03", 450), ("forskrift", "C-02", 564, "C-04", 550))}
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}

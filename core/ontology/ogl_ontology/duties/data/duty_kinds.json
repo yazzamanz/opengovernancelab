@@ -251,7 +251,7 @@
    "@type": "skos:Concept",
    "skos:notation": "activity",
    "skos:prefLabel": {
-    "nb": "arbeidsmåte",
+    "nb": "gjennomføring",
     "en": "activity"
    },
    "skos:definition": {
