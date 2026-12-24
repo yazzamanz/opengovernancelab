@@ -29,8 +29,8 @@ _PAGE = re.compile(rf"^{re.escape(SITE)}/no/hoyesterett/avgjorelser/(?:avgjorels
 _ENTRY = re.compile(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?")
 _MONTHS = {m: n for n, m in enumerate("januar februar mars april mai juni juli august september oktober november desember".split(), start=1)}
 _NUMBER = re.compile(r"\bHR-(\d{4})-(\d+)-([A-Z]+)\b")
-_DATE = re.compile(rf"\b(\d{{1,2}})\.?\s+({'|'.join(_MONTHS)})\s+(\d{{4}})", re.IGNORECASE)
-_KIND = re.compile(r"\b(dom|kjennelse|orskurd|beslutning|avgjerd)\b", re.IGNORECASE)
+_DATE = re.compile(rf"(?<!\d)(\d{{1,2}})(?:\.\s*|\s+)({'|'.join(_MONTHS)})\s+(\d{{4}})", re.IGNORECASE)
+_KIND = re.compile(r"\b(dom|kjennelse|orskurd|beslutning|avgjerd)(?![^\W\d])", re.IGNORECASE)
 _BLOCK = re.compile(r"</?(?:p|h[1-6]|div|li|br|ul|ol|table|tr|td)\b[^>]*>", re.IGNORECASE)
 _AREA = re.compile(r"^(?:rettsområde|rettsområder|nøkkelord)\s*:\s*", re.IGNORECASE)
 _KEY = re.compile(r"^(?:nøkkelavsnitt+|kjerneavsnitt)\s*(?::\s*|(?=\d))", re.IGNORECASE)
@@ -95,16 +95,18 @@ def is_prose(line: str) -> bool:
 def read_page(address: str, page: str) -> dict[str, Any] | None:
     """The record of one decision; None when it is older than ``FIRST_DAY``. The lines about people are not in it."""
     lines = _lines(page)
-    at = next((n for n, line in enumerate(lines) if _NUMBER.search(line) and _DATE.search(line)), None)
-    if at is None or at == 0:
+    # The number and the date stand under the title, in one line or in two; the title itself can name another decision with its date.
+    at, after = next(((n, n + size) for n in range(1, len(lines)) for size in (1, 2)
+                      if _NUMBER.search(" ".join(lines[n:n + size])) and _DATE.search(lines[n])), (0, 0))
+    if not at:
         raise LayoutChanged(f"{address}: no line with the decision's number and date under a title")
-    head, title = lines[at], lines[at - 1]
+    head, title = " ".join(lines[at:after]), lines[at - 1]
     number, date, kind = _NUMBER.search(head), _DATE.search(head), _KIND.search(head)
     day = f"{date[3]}-{_MONTHS[date[2].lower()]:02d}-{int(date[1]):02d}"  # type: ignore[index]
     if day < FIRST_DAY:
         return None
     summary, area, key, dropped = [], None, None, 0
-    for line in lines[at + 1:]:
+    for line in lines[after:]:
         if _AREA.match(line):
             area = area or _AREA.sub("", line)
         elif _KEY.match(line):
