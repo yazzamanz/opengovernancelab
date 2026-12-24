@@ -272,7 +272,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, eu_markers_removed, only_eu_markers, pictures, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, eu_markers_removed, only_eu_markers, later_acts, pictures, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
@@ -340,7 +340,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
-            "sections": [{**dict(s), **{k: bool(s[k]) for k in ("eu_markers_removed", "only_eu_markers")}} for s in sections],
+            "sections": [api.marks_row(dict(s)) for s in sections],
             **({"outside_texts": outside} if outside else {}),  # annexes and other text outside the sections, without the words, in the order of the source
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
@@ -546,7 +546,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
-        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
+        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY],
         "section_changes": [api.CHANGES_ARE, history_is] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
@@ -567,8 +567,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
         "kommune": [api.KOMMUNE_IS] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
-        "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
-        "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
+        "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.DUTIES_ARE] if has_duties else []),
+        "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
         "ministries": list(api.ministry_caveats(db)),
@@ -579,11 +579,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
-        "forms": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
-        "forms_list": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
-        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
-        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
-        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "forms": [api.FORMS_ARE, api.FORMS_HOURS],
+        "forms_list": [api.FORMS_ARE, api.FORMS_HOURS],
+        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
+        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),

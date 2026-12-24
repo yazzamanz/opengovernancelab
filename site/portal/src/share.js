@@ -219,7 +219,7 @@ async function contributeView() {
 // What a view is called (issue #296): its one h1. The browser's tab says it, so a reader with many tabs, a bookmark or a
 // screen reader's list of windows can tell the pages apart, and the content area is named by it, so that when focus moves
 // there after a change of view a screen reader says the heading and not the whole page. The main area is not a live region:
-// what changes in place has its own small status. Marks beside the heading ("Lisens ikke bekreftet") are not part of the name.
+// what changes in place has its own small status. Marks beside the heading ("Ikke validert") are not part of the name.
 const SITE_TITLE = document.title;
 function headingText(h) {
   const words = node => node.nodeType === 3 ? node.nodeValue : node.classList && node.classList.contains("tag") ? "" : [...node.childNodes].map(words).join("");

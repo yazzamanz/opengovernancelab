@@ -113,8 +113,8 @@ def test_the_section_lists_each_document_once_apart_from_the_comments(built):
     comments, guidance = [s for s in find(shown, "section")]
     words = text(guidance)
     assert "Helsedirektoratets kommentar" in text(comments) and "Utdanningsdirektoratet" not in text(comments)
-    assert "Rundskriv og veiledere som nevner paragrafen (1)" in words and "Ikke validert" in words and "Lisens ikke bekreftet" in words
-    assert "Helsedirektoratet" not in words and "Kilde: Utdanningsdirektoratet. Lisens: ikke oppgitt (prosjektet har ikke funnet noen lisens fra utgiveren)" in words
+    assert "Rundskriv og veiledere som nevner paragrafen (1)" in words and "Ikke validert" in words and "ikke bekreftet" not in words
+    assert "Helsedirektoratet" not in words and "Kilde: Utdanningsdirektoratet." in words
     assert "Hentet fra utgiveren 22.12.2026." in words and "Hentet fra utgiveren" not in text(comments)   # the day the stored copy was read
     assert "utgiveren kaller det «Rundskriv»" in words and "nevner «prøveloven § 1»" in words and "sist endret 17.4.2026" in words
     assert "Om det er bindende, sier dokumentet selv: Rundskrivet er ikke rettslig bindende." in words
