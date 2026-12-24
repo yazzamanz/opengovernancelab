@@ -1,0 +1,55 @@
+{
+ "type": "labelled_counts",
+ "method": "kommune_duty_in_other_words",
+ "counts": [
+  {
+   "method_version": 1,
+   "rests_on": {
+    "subject_beside_duty_verb": 2,
+    "subject_beside_duty_verb_in_regulations": 1
+   },
+   "labelled_on": "2026-12-22",
+   "sample": "061783a7ddd7e7a534065018f1516c46e0d1adcf1b0d69f651259ce121750150",
+   "labels": {
+    "builder": "f567adfdc6f2701e2567422f1483ce38d00881ccd6df76eb07654eb896497171",
+    "second_reader": "56f2965ac256998762cf374b048bd06039741706a466b4efd9bda357989bc4c3"
+   },
+   "pool": {
+    "law": {
+     "marked": 138,
+     "unmarked": 1486
+    },
+    "regulations": {
+     "marked": 166,
+     "unmarked": 2599
+    }
+   },
+   "figures": {
+    "builder": {
+     "marked": {
+      "yes": 297,
+      "labelled": 304,
+      "drawn": 304
+     },
+     "unmarked": {
+      "yes": 63,
+      "labelled": 277,
+      "drawn": 277
+     }
+    },
+    "second_reader": {
+     "marked": {
+      "yes": 292,
+      "labelled": 304,
+      "drawn": 304
+     },
+     "unmarked": {
+      "yes": 65,
+      "labelled": 277,
+      "drawn": 277
+     }
+    }
+   }
+  }
+ ]
+}

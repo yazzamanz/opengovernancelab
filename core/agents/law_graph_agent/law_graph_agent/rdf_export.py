@@ -23,6 +23,7 @@ TYPE_CLASS: dict[str, URIRef] = {
     "chapter": LG.Chapter,
     "section": LG.Section,
     "paragraph": LG.Paragraph,
+    "outside_text": LG.OutsideText,
     "condition": LG.Condition,
     "reference": LG.Reference,
 }

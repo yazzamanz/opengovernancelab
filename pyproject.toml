@@ -41,21 +41,22 @@ ogl-regjeringen = "regjeringen.__main__:main"
 ogl-oppgaveregisteret = "oppgaveregisteret.__main__:main"
 ogl-kor = "kor.__main__:main"
 ogl-altinn-resources = "altinn_resources.__main__:main"
+ogl-kartverket = "kartverket.__main__:main"
 ogl-lovtidend = "lovtidend.__main__:main"
 ogl-publish = "ogl_publish.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/altinn_resources", "core/connectors/kor", "core/ontology", "core/publish"]
-include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "udir*", "bufdir*", "altinn_resources*", "kor*", "ogl_ontology*", "ogl_publish*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
+include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "udir*", "bufdir*", "domstol*", "altinn_resources*", "kor*", "kartverket*", "ogl_ontology*", "ogl_publish*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 public_services = ["reference/*.json", "reference/*.ttl"]
-ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "duties/data/*.json"]
+ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "services/data/build_basis/*.json", "duties/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]
-pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/altinn_resources", "core/connectors/kor", "core/ontology", "core/publish"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]

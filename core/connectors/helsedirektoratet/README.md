@@ -6,7 +6,15 @@ Package `helsedirektoratet` (issues #152 and #191). It reads Helsedirektoratet's
 python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
 ```
 
-It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
+It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. One rundskriv, helse- og omsorgstjenesteloven med kommentarer, is on the site but not in the sitemap: its first page is asked for by name (`NOT_IN_THE_SITEMAP`), and the chapters are the ones that page links to. The manifest says how many pages came from the sitemap (`pages_in_the_sitemap`) and lists a first page that gave no chapters (`first_pages_without_chapters`). It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
+
+A second command reads five pages of the directorate's guides (veiledere) that say in plain words what a service is (issue #454):
+
+```bash
+python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
+```
+
+The pages are named one by one in `guides.PAGES`: four from the guide to IPLOS registration (støttekontakt, helsetjenester i hjemmet, praktisk bistand, dagaktivitetstilbud) and "Begrepsbruk" in the guide on psychosocial measures after crises. It writes `helsedirektoratet_guides.jsonl`, one record per page: the guide's title, the page's heading, its text with one line per paragraph, its "Siste faglige endring" as a date, and where it was read. What a page sets out as a quotation is not kept. A page that cannot be read is named in the manifest and the others are still written. To quote another page, add it to `PAGES` and to `service_type_descriptions.json`; a test holds the two together.
 
 ## How a comment is tied to a section
 
@@ -43,8 +51,12 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
   - alkoholforskriften: 82.
 - **Not read:** three blocks of alkoholforskriften have no section link and are listed in the manifest.
 
+## What was added on 22 Dec 2026
+
+Helse- og omsorgstjenesteloven med kommentarer: 13 pages, 90 section blocks, 89 with a comment. Chapters 1 to 4 are written; the directorate says that the rest is being written.
+
 ## Licence and limits
 
 - **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
-- **Limits.** robots.txt allows `/rundskriv/`. The reader refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`.
+- **Limits.** robots.txt allows `/rundskriv/`. `commentaries` refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`. robots.txt allows `/veiledere/` too (read 23 Dec 2026), and `guides` refuses any address that is not in its list.
 - **Approval.** The owner approved Helsedirektoratet as a source under the grant recorded on issue #191.

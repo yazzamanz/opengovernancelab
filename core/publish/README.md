@@ -63,7 +63,7 @@ The login is the account owner's to do. The two tools are the hosts' own and are
 
 **Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions SSB for the figures of the service areas and Felles datakatalog for its services, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
-On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 20 MB or the folder 18,000 files.
+On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 15 MB or the folder 18,000 files.
 
 ## The front page and its look
 
@@ -121,6 +121,20 @@ Routes: `/v1/law-decisions` (the decisions, newest first, with `page.sessions_re
 
 What it is not: the consultation before the proposal (the government's consultation pages take about 900 slow requests a year to read and are not read in a build; the link from a consultation to its proposition is the next step of issue #121); sessions before the two newest; who voted what; the text of any document.
 
+## Open for input: hearings and consultations (issues #121 and #162)
+
+With `--storting-hearings` the build has `storting_hearing`, and with `--ministry-consultations` also `ministry_consultation`. The build script reads Stortinget's lists for the two newest sessions (`python -m stortinget hearings {session} --list-only`, one request each) and the RSS feed of regjeringen.no (`python -m regjeringen consultation-feed`, one request, and only when the site's robots.txt answers and allows it). On 22 December 2026 that was 497 hearings and 100 consultations.
+
+Route: `/v1/hearings`, both lists whole. The page `#horinger` shows open deadlines first, `#horinger/kommune` those that may concern kommuner, and a law decision's page shows the committee's hearings on its case.
+
+- **The feed has no deadline.** The page says so and links to the consultation. Deadlines need the ministries' own list, which refuses programs; the owner asked for access on 22 December 2026 (`docs/outreach/regjeringen-tilgang.md`). The letter says that the feed is read in the nightly build and that this stops if they object.
+- **A night without the feed is published without it.** The file is then empty, the table is not made, and the page says the ministries' consultations could not be read. If Stortinget does not answer, the build stops.
+- **Open or closed is not in the build.** The page compares the deadline with the reader's clock. Stortinget's own word for the state is not always kept up to date: hearings with a deadline in September still said "Aktiv" in December.
+- **`may_concern_kommuner` is a search for words** (`steps/hearings.py` has the three signs and the list of words), unreviewed, and how often it is right is not measured. Every row is shown with the words it rests on.
+- **Who took part or answered is not read.**
+
+What it is not: consultations from directorates; the text of a consultation paper; what came of a consultation.
+
 ## Reporting forms (issue #117)
 
 `steps/forms.py` adds two tables when the build is given `--forms` and `--form-links`: `form`, one row per reporting form in Brønnøysund's Oppgaveregisteret (the forms state bodies use to collect information from businesses), and `form_link`, one row per legal basis a form states, looked up in the two packs by the resolver the project already has (`core/ontology/lab/run_asserted.py`). On the register as read on 19 December 2026 and the pinned packs: 908 forms from 53 bodies, 2,202 stated bases, 603 sections and 359 documents with at least one form, and 219 forms with a basis that is not in the packs.
@@ -143,14 +157,16 @@ Routes: `/v1/duties` (laws by number of candidates, or central regulations with 
 
 What it is not: an overview of the duties of the kommuner; a list of all duties in regulations (`DUTIES_MEASURED_IN_REGULATIONS`: fewer than half are found); a reading of what a duty is about; a list of services. Review through the screen of issue #96 is not built.
 
+**Sections the first reader misses** (issues #327, #375) are in `more_duty`, made by `steps/moreduties.py`: further word rules run on the graph, and the stored finds of a language model in `core/publish/drafts/duty_finds.jsonl` (`--model-drafts`). `scripts/netlify_build.sh` passes that file, so the finds are on the live site; the owner said yes to that on 23 December 2026. The page and its caveats name AI only in a build that has a find by it. The two are told apart on every row and are never added to the first list. What was measured, and what was not, is in `docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md`.
+
 ## Services of kommuner and their legal basis; the catalogue's services (issue #23, a draft)
 
-With `--service-types` and `--catalogue-services` the build has `service_type`, `service_type_basis` and `catalogue_service`.
+With `--service-types` (which needs `--model-drafts`) and `--catalogue-services` the build has `service_type`, `service_type_basis`, `service_type_description` and `catalogue_service`.
 
-- **Service types** are this project's own list (`ogl_ontology.services`, 49 entries drafted by an AI session on 19 December 2026): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
+- **Service types** are this project's own list (`ogl_ontology.services`, 95 entries models wrote on 19, 21 and 22 December 2026, each with the model and the day; they come only through `--model-drafts`, issue #495): a service a kommune or fylkeskommune provides, who receives it, and the sections of law it is read from, each with a role (right, duty, responsibility, procedure, may, purpose). On 20 December 2026: 98 legal bases on 86 sections in 17 laws, all found in the build.
 - **Catalogue services** are what public bodies have registered in Felles datakatalog: 1,610 services from 76 bodies, 1,602 of them through Altinn. Eight state a legal basis; all eight are reporting forms that the build already has from Oppgaveregisteret, so the catalogue's row points at the form and no basis is listed twice. A hard check stops a build where a catalogue service states a basis and is no form of the build.
 
-Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/service-types`, `/v1/catalogue-services?authority=`. The page has the list of service types by who provides them, a page per type with its sections, the project's reasoning (in English, as drafted) and what the project itself is unsure of, a block on each of the 86 sections, and the catalogue with a search box and a choice of body.
+Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/service-types`, `/v1/sections/{id}/services` (also the services the section's chapter or whole document is about, from `section_service_tie`, when the build was given `--model-drafts core/publish/drafts/section_service_ties.jsonl`, with SSB's spending and users), `/v1/catalogue-services?authority=`. The page has the list of service types by who provides them, a page per type with its sections, why it rests on them and what is open, in the KI block with the sections behind each claim (issue #455), a block on each of the 86 sections, and the catalogue with a search box and a choice of body.
 
 - **Every service type is `curated` and `unreviewed`**, held there by a hard check, and shown as "Ikke validert". The owner has said the field is not theirs to judge; review is to come from a person who knows it (issue #96). No reviewer is named in any output.
 - **The role at a section is the project's reading**, and the page says so beside the list.
@@ -162,6 +178,18 @@ Routes: `/v1/service-types`, `/v1/service-types/{id}`, `/v1/sections/{id}/servic
 **Services kommuner have registered (issue #191).** Felles datakatalog states the organisation form of each body. On 22 December 2026 it held 134 services registered by 4 kommuner; two of them (Nordre Follo, and Brønnøy for Digitale Helgeland) have 131. The project has read each one and tied 85 to one or more of its service types, and by them to sections. The other 49 have a reason: 14 are for the kommune's own people or partners, 11 are tests, mailboxes or signing steps, and for 24 no section was found. 36 service types were added for registered services the list did not have, which makes 95, of them 89 for kommuner. The ties and the new types are drafts, `unreviewed`. It says nothing about how many kommuner offer a service.
 
 What it is not: a full list of what kommuner must provide (only some laws were gone through, and not each in full); reviewed; a legal basis for the state's services; services in Finland or elsewhere, which the connector can also read.
+
+## Regel-IDE's open service catalogue (issue #209, a machine proposal)
+
+With `--regelide` (the manifest `python -m public_services regelide --commit SHA --out DIR` writes, with its two `.jsonl` files beside it) the build has `regelide_service` and `regelide_service_basis`: the services of Regel-IDE's open catalogue for families with a seriously ill child, each with the section addresses (Lovdata ELI) it states as legal basis. On 21 December 2026, at commit `1837e82`: 12 services, 89 legal bases on 51 distinct addresses, all 51 set on a section of the build.
+
+- **It is someone else's machine proposal.** The catalogue says a program made it and an AI checked it, not a person, and does not name the model. Every row is `suggested` and `unreviewed` and carries `generated_by`, held by a hard check; the page says "Forslag fra KI" and "Ikke validert" beside every service, with the catalogue's date and that the model is not named.
+- **An address is set on a section only on an exact match**: the ELI of a document in the build, and one section of it with the number after §. Otherwise `section_id` is empty and `not_mapped` says why; `notes.regelide` counts and lists them.
+- **Licence.** The catalogue states NLOD 2.0 for itself and every service, so `licence_verified` is true; the connector and the build fail without the statement. Attribution: "Kilde: Regel-IDE, åpen tjenestekatalog", with a link to the catalogue's own page; no person is named (rule 3).
+
+Routes: `/v1/regelide-services` and `/v1/sections/{id}/regelide-services`. The page has the list (`#regelide`, linked from the service types) and a block on each section a service names.
+
+What it is not: a public body's register; the catalogue's requirements, appeal bodies, channels and references at the level of the ledd (not read); the repository's actor catalogue (no licence stated). `scripts/netlify_build.sh` runs the connector at the pinned commit (`REGELIDE_COMMIT`; `OGL_REGELIDE_DIR` to build from a folder already fetched) and passes `--regelide`; it installs the `conformance` extra for it.
 
 ## Users and cost of a service area (issue #18, a draft)
 
@@ -194,6 +222,12 @@ For a line of cost with an age group, the build also has `service_area_forecast_
 Hard checks: SSB's projection has no alternative the step does not know; a projection stands on a line the kommune has residents for; a projected cost is there exactly when the group has a resident today and the line has a net amount; cost over residents is the same in the projection as today, to the rounding.
 
 Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the area, each with today's figures and `forecast`. Its statements say `link_class: derived`. The export writes `data/service_area_forecasts.json`. The page has a view per kommune, reached from the list of kommuner: per line a sentence on the last year, two line charts (residents, and net expenditure at an unchanged amount per resident; the main alternative as a line, low to high as a band, each scale from zero) and the same figures as a table. On 20 December 2026: 16,065 rows, five lines, 357 kommuner.
+
+### One kommune's own page (issue #160)
+
+`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: three key figures of its economy (SSB's KOSTRA table 12143) and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
+
+The kommune the reader chooses, and the areas they follow, are kept in the reader's browser only. A link to another kommune never replaces the choice. The button that finds the kommune from the reader's place is shown only when `data/kommunegrenser.json` is beside the page; the place is compared in the browser and is not sent or kept.
 
 ## A feed of last changes (issue #120)
 

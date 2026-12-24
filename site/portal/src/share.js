@@ -10,6 +10,7 @@ function plain(node) {   // the text of a node; a mark such as "Ikke validert" i
   if (node.nodeType === 1 && node.matches("th button")) return node.textContent;   // a heading that sorts is still the column's name
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
+  if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
   return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
 }
 function asText(root) {
@@ -52,7 +53,7 @@ function noteHtml() {
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
   for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", location.origin + location.pathname + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
-  for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end"]) n.removeAttribute(name);
+  for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end", "data-in-full", "data-rows"]) n.removeAttribute(name);
   const source = document.createElement("p");
   source.textContent = sourceLine();
   copy.append(source);
@@ -72,6 +73,7 @@ const ASSISTANT_TASKS = {
   lab: ["Skriv et utkast til avsnittet om konsekvenser, lag for lag, og si tydelig hva utdraget ikke sier noe om.", "Lag en liste over hvem som bør få vite om endringen, og hvorfor, ut fra utdraget.", "Still meg spørsmålene jeg må ha svar på før konsekvensene kan vurderes, ordnet etter utredningsinstruksens seks spørsmål."],
   kommune: ["Skriv et utkast til et notat til kommunestyret om tjenestene kommunen yter etter loven og hva de kostet, med forbeholdene.", "Lag en tabell over tjenestene med paragraf, hvem tjenesten gjelder, og kostnad der den står.", "Hvilke spørsmål bør jeg stille fagleder for hvert tjenesteområde?"],
   "service-area-kommune": ["Forklar regnskapstallene og framskrivingen i klart språk til et saksframlegg, med forutsetningene.", "Lag tre spørsmål økonomiplanen bør svare på ut fra tallene."],
+  "service-type": ["Hvilke deler av tjenesten kan automatiseres, og hvilke må en saksbehandler ta?", "Skriv et notat til ledelsen: hva tjenesten er, hva vi må avklare, og hvilke løsninger som finnes."],
   "service-area": ["Forklar hva tjenesteområdet er, og hva tallene viser og ikke viser, i klart språk.", "Lag en tabell jeg kan lime inn i et notat."],
   section: ["Lag en liste over forskrifter og bestemmelser som må gås gjennom hvis paragrafen endres, slik de står i utdraget.", "Forklar i klart språk hva paragrafen henger sammen med, uten å tolke innholdet i loven."],
   document: ["Lag en oversikt over hva som viser til loven og hva som er gitt med hjemmel i den, slik det står i utdraget."],
@@ -89,7 +91,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -113,7 +115,7 @@ function takeAway(name) {
     el("p", {}, "Du får utdraget fra denne siden med regler for assistenten først, og oppgaven din. Lim det inn i Copilot, Gemini, ChatGPT eller den assistenten virksomheten din har godkjent."),
     el("p", {}, el("label", { for: "assistent-oppgave" }, "Hva vil du ha hjelp til?"), task), el("p", {}, el("label", { for: "assistent-egen" }, "Egne ord"), own), el("p", {}, brief),
     el("p", { class: "soft" }, "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
-  const box = el("section", { class: "takeaway", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note, " ", all), panel, said, byHand);
+  const box = el("section", { class: "takeaway", id: "ta-med", tabindex: "-1", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note, " ", all), panel, said, byHand);
   // Last on the page (the owner, 22 Dec 2026: what the reader needs to decide comes first). It stood right under the
   // heading on every page, before the page's own content.
   view.append(box);
@@ -164,7 +166,8 @@ async function contributeView() {
     el("p", { class: "lead" }, "Lovgraf Norge er åpen kildekode. Du kan si fra om det som er feil, gå gjennom utkastene hvis du kjenner fagfeltet, eller levere en oppgave fra sakslisten, selv eller med kodeagenten din."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Si fra, med eller uten bilder"),
       el("ul", { class: "list" },
-        el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder."),
+        el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder. Mener du at noe i innholdet er feil, må du legge ved en lenke til kilden som viser det."),
+        el("li", {}, out("/issues/new?template=feil.yml", "Meld en feil på GitHub"), " når beviset er en PDF-fil eller et skjermbilde. Krever en GitHub-konto."),
         el("li", {}, out("/issues/new?template=forslag.yml", "Forslag med bilder på GitHub"), ": ett bilde av hvordan det er i dag, og ett av hvordan du ønsker det. Krever en GitHub-konto. Alt er offentlig, så sjekk at bildene ikke viser personopplysninger."))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Kjenner du fagfeltet?"),
       el("p", {}, "Listene over kommunenes tjenester og plikter er utkast, merket «Ikke validert». Kan du gå gjennom en lov eller et tjenesteområde, så ", out("/issues/new", "si fra i en sak"), ".")),
@@ -206,9 +209,9 @@ const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // one item, and that item is marked as the current one, so a reader sees where they stand. The front page belongs to none.
 const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
-  "service-types": "tjenester", "service-type": "tjenester", catalogue: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune",
-  "law-decisions": "stortinget", "law-decision": "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
+  "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
+  kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune",
+  "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
   utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", accuracy: "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
@@ -235,8 +238,8 @@ function route() {
   show(el("p", { class: "soft", role: "status" }, "Henter …"));
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args.join("/")) : labHome()) : name === "kommune" ? kommuneView(args[0]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "supervision" ? supervisionView() : name === "reporting" ? reportingView() : name === "kor-duty" ? korDutyView(args.join("/")) : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+    : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "arbeidsbenk" ? workbench.open(args[0], args[1]) : name === "kommune" ? kommuneView(args[0]) : name === "krav" ? demandsView(args[0], args[1], args[2]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "horinger" ? hearingsView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "more-duties" ? moreDutiesView(args[0]) : name === "supervision" ? supervisionView() : name === "reporting" ? reportingView() : name === "kor-duty" ? korDutyView(args.join("/")) : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
   go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
@@ -246,8 +249,8 @@ document.getElementById("search").addEventListener("submit", event => {
   location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
 });
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
-const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
-  kommune: "kommune", duties: "kommune", "duties-doc": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune", "service-types": "kommune", "service-type": "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
+const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", horinger: "horing", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
+  arbeidsbenk: "kommune", kommune: "kommune", krav: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
   lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
 {
   const area = document.getElementById("feedback-area");
@@ -256,9 +259,18 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   const follow = () => { if (!chosen) area.value = AREA_OF[location.hash.replace(/^#/, "").split("/")[0]] || ""; };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
+  document.getElementById("feedback-file").append(el("a", { href: REPO + "/issues/new?template=feil.yml", rel: "noopener" }, "Legg den ved i skjemaet på GitHub (krever konto)"), ".");
+  // A report that the content is right or wrong needs a source; the other kinds do not (issue #536). The function that
+  // takes the report holds the same rule. A field that is not shown is turned off, so that it cannot stop the form.
+  const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
+  const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
+  form.addEventListener("change", ask); ask();
+  address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
-window.addEventListener("hashchange", route);
-route();
+// A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
+if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replaceState(null, "", "#kommune/" + enc(mineKommune().code));
+// What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).
+readLinkStatus().then(() => { window.addEventListener("hashchange", route); route(); });
 
 // ---- a reader's report (issue #131) ---------------------------------------------------------------------
 // Sent to the function at /api/feedback on the page's own address, which writes it as an issue. Where there is no such
@@ -269,21 +281,22 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button");
   const heading = view.querySelector("h1") || view.querySelector("h2");
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
-                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "" };
+                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
+                   ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
   button.disabled = true;
   result.replaceChildren("Sender …");
   try {
     const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
     const body = await response.json();
     if (response.status === 201) {
-      form.elements.message.value = "";
+      form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
       result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");

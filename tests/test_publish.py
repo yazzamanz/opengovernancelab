@@ -16,12 +16,15 @@ import pytest
 from ogl_publish.api import ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import changedsections, changes, duties, euacts, forms, kor, lawcases, lawgraph, origin, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
 LAW, REG = "law:2001-01-01-1", "forskrift:2002-02-02-2"
 S1, S2, R1 = "section:2001-01-01-1:paragraf-1", "section:2001-01-01-1:paragraf-2", "section:2002-02-02-2:paragraf-1"
+
+
+OUT = f"outside_text:{LAW}:vedlegg-1"   # text outside the sections (issue #515)
 
 
 def small_graph() -> dict:
@@ -36,6 +39,7 @@ def small_graph() -> dict:
         {"id": f"paragraph:{S1}:2", "type": "paragraph", "section_id": S1, "ordinal": 2, "text": "Andre ledd."},
         {"id": f"paragraph:{S1}:1", "type": "paragraph", "section_id": S1, "ordinal": 1, "text": "Loven skal sikre prøving."},
         {"id": f"paragraph:{R1}:1", "type": "paragraph", "section_id": R1, "ordinal": 1, "text": "Kommunen samordner opptak til barnehager, jf. loven § 1."},
+        {"id": OUT, "type": "outside_text", "law_id": LAW, "ordinal": 1, "after_sections": 2, "title": "Vedlegg", "headings_above": [], "part": 1, "text": "Satser."},
         {"id": f"{REG}|reference:lov-1999", "type": "reference", "citation": "lov 1. januar 1999 nr. 1", "href": "lov/1999-01-01-1", "target_law": "1999-01-01-1"},
     ]
     edges = [
@@ -131,6 +135,7 @@ KOR_DUTIES = [{
 KOR_LINKS = [{"id": f"link:kor-{n}", "from": "kor:1", "to": to, "to_document": document, "target_status": status, "section_number": number, "reference_as_written": number and f"§ {number}",
               "title_as_written": "Lov om prøving", "title_as_written_names_another_document": None, "target_url": None}
              for n, to, document, status, number in ((1, S2, LAW, "current", "2"), (2, LAW, LAW, "current", None), (3, "law:1992-12-04-126", "law:1992-12-04-126", "not_in_current_pack", "8"))]
+moreduties.FEWEST_BY_WORDS = 0          # likewise; tests/test_more_duties.py has sections the further rules mark
 supervision.FEWEST_OVER_A_KOMMUNE = 0   # likewise; tests/test_supervision.py has a law with such sections
 reporting.FEWEST_ROWS = 0   # likewise; tests/test_reporting.py has sections that ask for a report
 duties.FEWEST_CANDIDATES = 1   # the bound is for the laws whole; the tests' law has two sections
@@ -168,23 +173,67 @@ ORIGINS = [
                    ("besl_o", 15, None, "2000-2001", "Besl.O.nr.15 (2000–2001)")], [("besl_o", 15, "2000-2001", "beso-200001-015")],
                   title="Lov om prøving", handling_text="Odels- og lagtingsvedtak hhv. 24. og 30. november 2000. Fremmet av en som ikke er et departement", proposed_by="en som ikke er et departement"),
 ]
+services.FEWEST_DESCRIPTIONS = 0
 services.FEWEST_TYPES = services.FEWEST_SERVICES = 1   # the bounds are for the list and the catalogue whole
 TYPE, TYPE_GONE = "service_type:proving", "service_type:gammel-proving"
+
+
+# What the service type is (issue #450), in the words of the small law.
+LAW_SAYS = {"source_type": "law", "passages": [{"ref": "LOV-2001-01-01-1 § 1", "quotes": ["Loven skal sikre prøving."]}]}
+AI_SAYS = {"source_type": "model", "draft": "description-gammel-proving"}   # the text itself comes only through --model-drafts
+AI_DRAFT = {"id": "description-gammel-proving", "kind": "description", "question": None, "written_on": "2026-12-22", "generated_by": {"model": "testmodell", "version": "1"},
+            "review_status": "unreviewed", "outcome": "answered", "claims": [{"text": "Barnet får prøve seg.", "citations": [{"citation": "LOV-2001-01-01-1 § 1"}]}]}
 
 
 def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], **more) -> dict:
     """A record as ``python -m ogl_ontology.services`` writes it: a service type and the sections the editor read it from."""
     return {"id": key, "type": "service_type", "label_nb": label, "level": "kommune", "recipients_nb": "Barn fra ett år", "kostra_functions": ["201"],
-            "service_area": "service_area:proving", "rationale": "Section 2 gives the right.", "open_point": None, "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
+            "service_area": "service_area:proving", "drafted": "2026-12-19", "proposed_by": "builder session (AI)",
+            "generated_by": {"model": "testmodell", "version": "1"},
             "legal_basis": [{"role": role, "ref": ref, "law": LAW, "section": section, "section_number": ref.rsplit(" ", 1)[-1], "status": "in_force"} for role, ref, section in bases],
-            "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, **more}
+            "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, "description": LAW_SAYS, **more}
+
+
+def type_line(record: dict) -> dict:
+    """The line of the drafts a record is made of (issue #495)."""
+    return {"id": "service-type-" + record["id"].removeprefix("service_type:"), "kind": "service_type", "written_on": record["drafted"], "generated_by": record["generated_by"], "review_status": "unreviewed",
+            **{k: record[k] for k in ("label_nb", "level", "recipients_nb", "kostra_functions", "service_area")}, "grouping": record.get("grouping"),
+            "legal_basis": [{"ref": b["ref"], "role": b["role"]} for b in record["legal_basis"]]}
+
+
+def write_types(folder: Path, types: list[dict], drafts: tuple[dict, ...] = ()) -> None:
+    """The service types with their sections looked up, and the file of drafts they come from, with other drafts after them."""
+    (folder / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
+    (folder / "drafts.jsonl").write_text("".join(json.dumps(d) + "\n" for d in (*map(type_line, types), *drafts)), "utf-8")
 
 
 SERVICE_TYPES = [
     type_record(TYPE, "Prøving for barn", [("right", "LOV-2001-01-01-1 § 2", S2), ("duty", "LOV-2001-01-01-1 § 1", S1)]),
     # written against an older law: the section it names is not in this build under that number
-    type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None),
+    type_record(TYPE_GONE, "Eldre prøving", [("duty", "LOV-2001-01-01-1 § 9", "section:2001-01-01-1:paragraf-9")], service_area=None, description=AI_SAYS),
 ]
+# A whole build basis for the first of them, as an AI session would write one: one rule, one step, one test, and a quote from section 1.
+BUILD_BASIS = {"service_type": TYPE, "generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed", "summary": "Barn får prøving.",
+               "definition": {"purpose": "Prøve.", "recipients": "Barn.", "starts_when": "Noen søker.", "ends_with": "Et vedtak.", "not_included": "Voksne."},
+               "sources": [{"id": "lov", "title": "Prøveloven", "publisher": "Lovdata", "kind": "law", "document": "LOV-2001-01-01-1", "state": "current", "read_on": "2026-12-22"},
+                           {"id": "svar", "title": "Svar om prøving", "publisher": "Prøvingsetaten", "kind": "guidance", "url": "https://example.no/svar", "state": "older_wording",
+                            "state_note": "Eldre enn loven.", "read_on": "2026-12-22"}],
+               "terms": [{"term": "Prøving", "meaning": "Å prøve.", "basis": [{"source": "svar"}]}],
+               "parameters": [{"id": "price", "label": "Pris", "unit": "kroner", "values": [{"value": 100}], "basis": [{"source": "svar"}]}],
+               "data_needed": [{"label": "Alder", "from_where": "Folkeregisteret", "access": "API.", "used_by": ["R01"], "basis": [{"source": "svar"}]}],
+               "rules": [{"id": "R01", "title": "Rett til prøving", "kind": "condition", "decided_by": "system", "text": "Barn får prøving.",
+                          "basis": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving."}]}],
+               "process": [{"step": 1, "title": "Vedtak", "who": "system", "does": "Fatter vedtak.", "rules": ["R01"]}], "human_decisions": ["Klager."],
+               "data_protection": [{"text": "Hent bare alder.", "basis": [{"source": "svar"}]}], "costs": [{"text": "Ingen tall.", "basis": []}], "in_use": None,
+               "conflicts": [{"id": "C1", "title": "Uklar alder", "text": "To kilder er uenige.", "suggestion": "Spør.", "who_decides": "Kommunen.", "basis": [{"source": "svar"}]}],
+               "insights": [{"title": "Lik en annen", "text": "Kan deles.", "basis": [{"source": "svar"}]}], "missing": ["Pris for voksne."],
+               "tests": [{"id": "T01", "title": "Ett barn", "kind": "period", "origin": "worked_out", "given": {"applied": "2026-06-15", "year_starts": "2026-08-01"},
+                          "expect": {"from": "2026-08-01", "to": "2027-07-31"}, "source": None}]}
+_ENTRY = {"owner": "Prøveby kommune", "url": "https://example.no/system", "checked_on": "2026-12-22"}
+BUILD_SOLUTIONS = {"generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed",
+                   "solutions": [{**_ENTRY, "id": "proving", "title": "Prøvingssystemet", "kind": "open_source", "licence": "MIT", "does": "Tar imot søknader.", "service_types": [TYPE]}],
+                   "shared_parts": [{**_ENTRY, "id": "skjema", "title": "Skjemabyggeren", "kind": "source_available", "licence": None, "does": "Lager skjemaer."}],
+                   "catalogues": [{**_ENTRY, "id": "katalog", "title": "Katalogen", "state": "open", "holds": "Flere systemer."}]}
 CATALOGUE = [
     {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "description": {"en": "Say that you test.", "nb": "Meld fra om at du prøver."}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
      "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
@@ -205,6 +254,8 @@ CATALOGUE += REGISTERED
 services.load_catalogue_links = lambda: {"services": {   # the project's reading, for the records of this small build
     "service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
     "service:altinn:borte": {"service_types": [TYPE]}}}   # no longer in the catalogue
+TIES = [{"id": "tie-1", "kind": "section_service_tie", "document_id": REG, "document_title": "Forskrift om prøving", "chapter_id": None, "chapter_title": None, "service_types": [TYPE],   # the regulation as a whole is about the service
+         "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}]
 FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
 servicecosts.FEWEST_KOMMUNER = 1   # the bound is for the country whole
 AREA, AREA_FYLKE = "service_area:proving", "service_area:vidare"
@@ -217,12 +268,23 @@ def area_link(n: int, area: str, label: str, level: str, group: str, section: st
             "evidence": "Rett til prøving fra fylte ett år.", "link_class": "curated", "method": "curated_age_rule", "confidence": None, "review_status": "unreviewed", **more}
 
 
+def whole_kommune(residents: int, known_before: bool) -> dict:
+    """The kommune as a whole, as ``run_kommune_costs.py`` writes it. Without ``known_before`` SSB has no figure for the year before: the kommune got a new number."""
+    def years(now: float, before: float) -> dict:
+        return {"2024": {"value": before if known_before else None, "country": 1.0}, "2025": {"value": now, "country": 2.3}}
+
+    def people(count: int) -> dict:
+        return {"registered": count, "projected": {"MMMM": {"2030": count + 1, "2040": count + 2}, "LLML": {"2030": count - 1, "2040": count - 2}, "HHMH": {"2030": count + 3, "2040": count + 4}}}
+    return {"key_figures": [{"figure": "net_operating_result", "years": years(-0.4, 3.2)}, {"figure": "free_reserve", "years": years(6.1, 7.9)}, {"figure": "net_loan_debt", "years": years(16.3, 17.5)}],
+            "population": {"year": "2026", "groups": [{"group_id": "group:age:all", **people(residents * 20)}, {"group_id": "group:age:1-5", **people(residents)}, {"group_id": "group:age:80+", **people(residents * 2)}]}}
+
+
 def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None, residents: int) -> dict:
     """A record as ``run_kommune_costs.py`` writes it, with two lines: one with users from SSB and one without."""
     line = {"service_area": AREA, "functions": ["kostra:funksjon:201", "kostra:funksjon:211"], "gross": gross, "net": net, "user_fees": 10, "own_production": gross - 25,
             "purchased_production": 20, "transfers": 3, "not_in_the_split": 2, "operating_income": 60, "net_share_of_kommune_net_pct": 14.7}
     return {"id": f"costs:{code}", "type": "kommune_service_costs", "region_code": code, "region_name": name, "year": "2025", "unit": "1000 NOK",
-            "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}],
+            "source_details": [{"table": "ssb:table:12367", "retrieved_at": "2026-12-20T19:00:00Z"}], **whole_kommune(residents, known_before=users is not None),
             "lines": [dict(line, id="cost:proving", label="Prøving, med lokaler",
                            per_user={"label": "Barn i prøving", "table": "ssb:table:14522", "users": users, "users_year": "2025", "net_kroner": round(net * 1000 / users) if users else None},
                            per_resident={"group_id": "group:age:1-5", "residents": residents, "residents_year": "2026", "net_kroner": round(net * 1000 / residents),
@@ -238,6 +300,22 @@ AREA_LINKS = [area_link(1, AREA, "Prøving", "kommune", "group:age:1-5", S2), ar
 KOMMUNE_COSTS = [kommune_costs("0301", "Oslo", 1000, 900, 30, 45), kommune_costs("1820", "Alstahaug", 200, 150, None, 5)]
 SSB = dict(source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Statistisk sentralbyrå")
 lawcases.FEWEST_CASES = 1   # the bound is for a session whole
+hearings.FEWEST_HEARINGS = 1   # likewise
+
+
+def hearing_record(number: int, title: str, deadline: str | None, case: int = 900, **more) -> dict:
+    """A record as ``python -m stortinget hearings --list-only`` writes it."""
+    return {"type": "storting_hearing", "id": f"storting:hearing:{number}", "source_id": number, "session": "2020-2021", "written": True, "committee": {"id": "UFO", "name": "Prøvingskomiteen"},
+            "status": "publisert", "state_as_written": "Aktiv", "start": deadline, "input_deadline": deadline, "request_deadline": None,
+            "cases": [{"case_id": f"storting:case:{case}", "title": title, "reference": "Prop. 96 L (2019-2020)", "publication_url": "https://www.stortinget.no/prop"}],
+            "provenance": {"retrieved_at": "2026-12-22T12:00:00Z"}, **more}
+
+
+STORTING_HEARINGS = [hearing_record(2, "Endringer i lov om prøving", "2020-05-01T23:59:00+02:00"), hearing_record(1, "Representantforslag om kommunenes ansvar", "2020-04-20T12:00:00+02:00", 902)]
+MINISTRY = [{"id": f"regjeringen:consultation:{n}", "title": title, "summary": summary, "published": published, "url": f"https://www.regjeringen.no/no/dokumenter/horing/id{n}/",
+             "provenance": {"retrieved_at": "2026-12-22T12:00:00Z"}} for n, title, summary, published in (
+    (11, "Høring om noe annet", "Kommunal- og distriktsdepartementet sender på høring.", "2026-12-01"), (12, "Høring om prøveloven", None, "2026-12-02"))]
+REGJERINGEN = dict(source="regjeringen.no", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: regjeringen.no")
 DECISION = "vedtak-201920-132"
 
 
@@ -290,7 +368,59 @@ ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"],
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
-def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
+GUIDE_PAGES: list[dict] = []   # Helsedirektoratet's guide pages on what a service is; tests/test_service_guides.py has some
+REGELIDE_COMMIT = "1837e82729f4bf8b62116a049c8453366ac08971"
+NLOD = {"@id": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"}
+KATALOG = "https://finnuro.github.io/regel-ide/katalog/tjenester/"
+
+
+def regelide_resource(eli: str, title: str) -> dict:
+    return {"@id": eli, "@type": "eli:LegalResource", "dct:title": {"@language": "nb", "@value": title}}
+
+
+def regelide_service(identifier: str, title: str, authority: dict, resources: list[dict], **more) -> dict:
+    return {"@id": KATALOG + identifier + ".jsonld", "@type": "cpsv:PublicService", "dct:identifier": identifier, "dct:title": {"@language": "nb", "@value": title},
+            "dct:description": {"@language": "nb", "@value": "Beskrivelse av " + title.lower() + "."}, "dct:license": NLOD,
+            "cv:hasCompetentAuthority": [authority], "cv:hasLegalResource": resources,
+            "cv:isGroupedBy": [{"@id": KATALOG + "livshendelser/alvorlig-sykt-barn", "@type": "cv:LifeEvent", "dct:title": {"@language": "nb", "@value": "Alvorlig sykt barn"}}], **more}
+
+
+# Shaped like Regel-IDE's catalog-full.jsonld at the commit above (issue #209), cut down to what the tests need.
+REGELIDE_CATALOGUE = {
+    "@context": {"cpsv": "http://purl.org/vocab/cpsv#", "cv": "http://data.europa.eu/m8g/", "dct": "http://purl.org/dc/terms/", "dcat": "http://www.w3.org/ns/dcat#",
+                 "dcatno": "https://data.norge.no/vocabulary/dcatno#", "eli": "http://data.europa.eu/eli/ontology#", "owl": "http://www.w3.org/2002/07/owl#",
+                 "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#", "xsd": "http://www.w3.org/2001/XMLSchema#"},
+    "@id": KATALOG + "catalog.jsonld", "@type": "dcat:Catalog", "owl:versionInfo": "1.2.0", "dct:modified": {"@type": "xsd:date", "@value": "2026-12-16"},
+    "dct:description": {"@language": "nb", "@value": "Maskinelt forslag fra Regel-IDE, kontrollert av en KI-jurist i to runder, ikke av et menneske."},
+    "dct:license": NLOD,
+    "dcatno:containsService": [
+        regelide_service("avlastning", "Avlastning",
+                         {"@id": KATALOG + "aktorer/klasse/kommune", "@type": "cv:PublicOrganisation", "skos:prefLabel": {"@language": "nb", "@value": "Kommune (hver for sitt område)"}},
+                         [regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A71", "prøveloven § 1"),
+                          regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A79", "prøveloven § 9"),   # no § 9 in the law: not mapped
+                          dict(regelide_resource("https://lovdata.no/eli/forskrift/2002/02/02/2/nor/%C2%A71", "prøveforskriften § 1"),
+                               **{"rdfs:seeAlso": {"@id": "https://lovdata.no/forskrift/2002-02-02-2/%C2%A71"}})]),
+        regelide_service("pleiepenger", "Pleiepenger ved sykt barn",
+                         {"@id": "https://organization-catalog.fellesdatakatalog.digdir.no/organizations/889640782", "@type": "cv:PublicOrganisation",
+                          "skos:prefLabel": {"@language": "nb", "@value": "Arbeids- og velferdsetaten"}},
+                         [regelide_resource("https://lovdata.no/eli/lov/2001/01/01/1/nor/%C2%A71", "prøveloven § 1"),
+                          regelide_resource("https://lovdata.no/eli/lov/1997/02/28/19/nor/%C2%A79-10", "folketrygdloven § 9-10")]),   # not in the build
+    ],
+}
+
+
+def write_regelide(folder: Path, catalogue: dict | None = None) -> Path:
+    """Run the connector on the cut-down catalogue, as `python -m public_services regelide --file` does, and return its manifest."""
+    from public_services.__main__ import run_regelide
+
+    folder.mkdir(parents=True, exist_ok=True)
+    source = folder / "catalog-full.jsonld"
+    source.write_text(json.dumps(catalogue or REGELIDE_CATALOGUE, ensure_ascii=False), "utf-8")
+    run_regelide(REGELIDE_COMMIT, folder, source, "2026-12-21T12:00:00Z", check_shapes=False)
+    return folder / "regelide_services.manifest.json"
+
+
+def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | None = None, **stated) -> Build:
     tmp_path.mkdir(parents=True, exist_ok=True)
     path = tmp_path / "graph.json"
     path.write_text(json.dumps(graph or small_graph()), "utf-8")
@@ -300,13 +430,18 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     (tmp_path / "law_origin.jsonl").write_text("".join(json.dumps(o) + "\n" for o in ORIGINS), "utf-8")
     (tmp_path / "form_links.jsonl").write_text("".join(json.dumps(link) + "\n" for link in FORM_LINKS), "utf-8")
     (tmp_path / "law_cases.jsonl").write_text("".join(json.dumps(c) + "\n" for c in LAW_CASES), "utf-8")
+    for name, rows in ((hearings.HEARINGS, STORTING_HEARINGS), (hearings.CONSULTATIONS, MINISTRY)):
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
-    (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in SERVICE_TYPES), "utf-8")
+    write_types(tmp_path, SERVICE_TYPES, tuple(TIES if drafts is None else drafts))
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
+    regelide_manifest = write_regelide(tmp_path / "regelide")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    guides = tmp_path / "guides.jsonl"
+    guides.write_text("".join(json.dumps(r) + "\n" for r in GUIDE_PAGES), "utf-8")
     brreg = dict(source="brreg-oppgaveregisteret", licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution="Brønnøysundregistrene")
     build = Build([Input(name="law_graph", path=str(path), **lovdata),
                    Input(name="laws_pack", path=str(pack(tmp_path / "laws.tar.bz2", {"nl/nl-20010101-001.xml": LAW_FILE})), **lovdata),
@@ -319,14 +454,20 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
                          sha256_covers=origin.COVERS),
                    Input(name="storting_law_cases", path=str(tmp_path / "law_cases.jsonl"), **STORTINGET, content_sha256=lawcases.records_sha256(tmp_path / "law_cases.jsonl"),
                          sha256_covers=lawcases.COVERS),
+                   *(Input(name=name, path=str(tmp_path / f"{name}.jsonl"), **terms, content_sha256=hearings.records_sha256(tmp_path / f"{name}.jsonl"), sha256_covers=hearings.COVERS)
+                     for name, terms in ((hearings.HEARINGS, STORTINGET), (hearings.CONSULTATIONS, REGJERINGEN))),
                    Input(name="service_area_links", path=str(tmp_path / "area_links.jsonl"), **lovdata),
                    Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
                          sha256_covers=servicecosts.COVERS),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
+                   Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="this project's drafts by a language model", licence="Apache-2.0", licence_verified=False, attribution=""),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
                          sha256_covers=services.COVERS),
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
-                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS)])
+                         content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS),
+                   Input(name=regelide.INPUT, path=str(regelide_manifest), source=regelide.SOURCE, licence=regelide.LICENCE, licence_verified=True,
+                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS)]
+                  + ([Input(name=services.GUIDES, path=str(guides), **HELSEDIR, content_sha256=services.records_sha256(guides), sha256_covers=services.COVERS)] if GUIDE_PAGES else []))
     lawgraph.run(build, {})
     euacts.run(build, {})
     changes.run(build, {})
@@ -335,11 +476,15 @@ def make_build(tmp_path: Path, graph: dict | None = None, **stated) -> Build:
     lawcases.run(build, {})
     servicecosts.run(build, {})
     services.run(build, {})
+    regelide.run(build, {})
     duties.run(build, {})
+    moreduties.run(build, {})
     reporting.run(build, {})
     supervision.run(build, {})
     kor.run(build, {})
+    hearings.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
+    buildbasis.run(build, {"build_bases": {TYPE: BUILD_BASIS}, "build_solutions": BUILD_SOLUTIONS})
     changedsections.run(build, {})
     screening.run(build, {})
     return build
@@ -387,6 +532,26 @@ def test_a_build_is_named_by_what_went_in_and_what_came_out(tmp_path: Path):
     assert make_build(tmp_path / "c", changed).write(tmp_path / "builds") != first
 
 
+def test_a_build_from_the_readers_store_is_the_same_build(tmp_path: Path, monkeypatch):
+    """What was read from each file of the packs is kept for the next build (issue #432): the same id and the same bytes."""
+    from law_graph_agent import kept
+
+    def files(folder: Path) -> dict[str, bytes]:
+        return {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()}
+
+    monkeypatch.delenv(kept.ENVIRONMENT, raising=False)
+    without = make_build(tmp_path / "a").write(tmp_path / "without")
+    monkeypatch.setenv(kept.ENVIRONMENT, str(tmp_path / "store"))
+    read = []
+    monkeypatch.setattr(euacts, "mentions_in", lambda name, html, real=euacts.mentions_in: read.append(name) or real(name, html))
+    first = make_build(tmp_path / "b").write(tmp_path / "first")
+    assert len(read) == 2
+    second = make_build(tmp_path / "c").write(tmp_path / "second")
+    assert len(read) == 2  # neither file was read again
+    assert without.name == first.name == second.name and files(without) == files(first) == files(second)
+    assert sorted(p.name for p in (tmp_path / "store").iterdir()) == ["eu-acts-laws-pack.sqlite", "eu-acts-regulations-pack.sqlite", "section-notes.sqlite"]
+
+
 def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path):
     root = tmp_path / "builds"
     good = make_build(tmp_path / "a").write(root)
@@ -403,6 +568,15 @@ def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path)
     assert json.loads((root / "current.json").read_text())["build_id"] == good.name  # the last good build stays up
     with pytest.raises(ValueError, match="did not pass"):
         load(failed[0], tmp_path / "served")
+
+
+def test_a_list_point_is_a_line_with_its_number_first(tmp_path: Path):
+    """Issue #471: "1. … a. …" is what a reader cites by."""
+    graph = small_graph()
+    for ordinal, kind, text in ((3, "punkt:1.", "Tjenester, herunder:"), (4, "punkt:a.", "legevakt, og"), (5, "punkt", "Uten nummer")):
+        graph["nodes"].append({"id": f"paragraph:{S1}:{ordinal}", "type": "paragraph", "section_id": S1, "ordinal": ordinal, "kind": kind, "text": text})
+    sections = {r["id"]: r for r in make_build(tmp_path, graph).rows("section")}
+    assert sections[S1]["text"].split("\n")[2:] == ["1. Tjenester, herunder:", "a. legevakt, og", "Uten nummer"]
 
 
 def test_the_law_graph_step_keeps_every_reference(tmp_path: Path):
@@ -432,12 +606,17 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 
 # --- API ----------------------------------------------------------------------------------------------------
 
+LEGAL_SOURCES = ("/v1/sections/{id}/court-decisions", "/v1/sections/{id}/preparatory-works", "/v1/sections/{id}/circular-requirements", "/v1/documents/{id}/circular-requirements")   # this build has no such tables
+
+
 def test_every_route_answers_with_the_envelope(api: Api):
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
     for route in ROUTES:
-        if route.path in ("/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py, test_graph_accuracy.py and test_kostra_indicators.py check the envelope
+        if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the envelope
+            continue
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -453,12 +632,19 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
-                elif entry["input"] == "storting_law_cases":   # Stortinget's data service states NLOD in its terms
+                elif entry["input"] == "ministry_consultations":   # regjeringen.no states no licence for text
+                    assert entry["source"] == "regjeringen.no" and entry["licence"] is None and entry["licence_verified"] is False
+                elif entry["input"] in ("storting_law_cases", "storting_hearings"):   # Stortinget's data service states NLOD in its terms
                     assert entry["source"] == "stortinget" and entry["licence"] == "NLOD" and entry["licence_verified"] is True
+                elif entry["input"] == "regelide":   # Regel-IDE states NLOD 2.0 in the catalogue's own data
+                    assert entry["source"] == regelide.SOURCE and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
+                    assert entry["attribution"] == "Kilde: Regel-IDE, åpen tjenestekatalog"
                 elif entry["input"] == "helsedirektoratet_commentaries":   # the directorate states NLOD for its open data APIs, not for these pages
                     assert entry["source"] == "helsedirektoratet" and entry["licence_verified"] is False and "not marked verified" in entry["licence"]
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
+                elif entry["input"] == "model_drafts":   # what a model wrote is named as that, and no publisher states a licence for it
+                    assert "language model" in entry["source"] and entry["licence_verified"] is False
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                     assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links", "service_types")   # the last three: our own reading of, and links on, Lovdata's words
@@ -630,7 +816,7 @@ def test_the_build_id_covers_what_the_build_says_about_its_inputs(tmp_path: Path
     not_verified = make_build(tmp_path / "b", licence_verified=False).write(root)
     other_date = make_build(tmp_path / "c", retrieved_at="2026-12-19").write(root)
     assert len({verified, not_verified, other_date}) == 3
-    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor"))   # the tests state Stortinget's and KOR's licences apart
+    assert all(i["licence_verified"] is False for i in json.loads((not_verified / "build.json").read_text())["inputs"] if i["source"] not in ("stortinget", "ssb-kostra", "fdk", "brreg-kor", regelide.SOURCE))   # the tests state Stortinget's and KOR's licences apart
     assert json.loads((other_date / "build.json").read_text())["inputs"][0]["retrieved_at"] == "2026-12-19"
 
 
@@ -808,6 +994,7 @@ def test_both_forms_point_at_each_other(tmp_path: Path):
     api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
     plain = get(api, "/v1/eu-acts/32011l0083")
     assert plain["page"]["other_form"] == {"act": "32011l0083*", "documents": 1} and "not merged" in plain["caveats"][0]
+    assert plain["caveats_nb_short"][0] == "Lenker som skriver nummeret «32011l0083*», er ikke med i dette svaret."
     assert get(api, "/v1/eu-acts/32011l0083%2A")["page"]["other_form"] == {"act": "32011l0083", "documents": 1}
 
 
@@ -1032,6 +1219,183 @@ def test_a_service_type_comes_with_the_sections_it_is_read_from_and_says_it_is_a
     assert [t["id"] for t in get(api, "/v1/service-types")["data"]] == [TYPE_GONE, TYPE]
 
 
+def reasoning_draft(key: str, *claims: tuple[str, list[str]], **more) -> dict:
+    """Why a service type rests on its sections, as a model wrote it (issue #455)."""
+    return {**AI_DRAFT, "id": "reasoning-" + key.removeprefix("service_type:"), "kind": "reasoning",
+            "claims": [{"text": text, "citations": [{"citation": c} for c in cited]} for text, cited in claims], **more}
+
+
+REASONS = [reasoning_draft(TYPE, ("Barn har rett til prøving.", ["LOV-2001-01-01-1 § 2"]), ("Bør dette være en egen tjeneste?", ["LOV-2001-01-01-1 § 1", "LOV-2001-01-01-1 § 2"])),
+           reasoning_draft(TYPE_GONE, ("Loven skal sikre prøving.", ["LOV-2001-01-01-1 § 1"]))]
+
+
+def with_drafts(tmp_path: Path, *drafts: dict, reasons: list[dict] | None = None):
+    """The small build with a file of model drafts, as --model-drafts gives it."""
+    from ogl_publish.steps import modeltext
+    build = make_build(tmp_path)
+    write_types(tmp_path, SERVICE_TYPES, (*drafts, *(REASONS if reasons is None else reasons)))
+    modeltext.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+def test_a_service_type_says_what_it_is_in_the_laws_words_or_marked_as_written_by_ai(api: Api, tmp_path: Path):
+    """Issue #450. The model's text comes only with --model-drafts; without it the page has nothing to show."""
+    law, without = (get(api, f"/v1/service-types/{t}")["data"]["description"] for t in (TYPE, TYPE_GONE))
+    assert law["source_type"] == "law" and law["generated_by"] is None and law["mark"] is None and law["review_status"] == "unreviewed"
+    assert law["passages"] == [{"text": "Loven skal sikre prøving.", "source": None, "sections": [{"section_id": S1, "section_number": "1", "section_title": "Formål", "document_id": LAW,
+                                                                                    "document_title": "Lov om prøving", "document_short_title": "Prøveloven"}]}]
+    assert without["source_type"] == "model" and without["passages"] == [] and without["generated_by"] is None
+    body = get(Api(load(with_drafts(tmp_path, AI_DRAFT).write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE_GONE}")
+    model = body["data"]["description"]
+    assert (model["source_type"], model["generated_by"], model["review_status"]) == ("model", {"model": "testmodell", "version": "1"}, "unreviewed")
+    assert model["mark"] == "Skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and [s["section_id"] for p in model["passages"] for s in p["sections"]] == [S1]
+    assert "model_drafts" in {p["input"] for p in body["provenance"]}
+
+
+def test_a_draft_a_service_type_names_that_is_not_among_the_drafts_stops_the_build(tmp_path: Path):
+    failed = [c["check"] for c in with_drafts(tmp_path, dict(AI_DRAFT, id="description-noe-annet")).checks if not c["passed"]]
+    assert failed == ["model text: the draft a service type's description names is among the drafts"]
+
+
+def test_the_committed_drafts_are_the_ones_the_service_types_name_and_each_is_marked():
+    from ogl_ontology.services import load_descriptions
+    from ogl_publish.modeltext import marking_faults
+    folder = Path(__file__).resolve().parents[1] / "core" / "ontology" / "ogl_ontology" / "services" / "data"
+    drafts = [json.loads(line) for line in (folder / "service_type_model_drafts.jsonl").read_text("utf-8").splitlines()]
+    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for entry in load_descriptions()["descriptions"].values() if (e := entry.get("otherwise", entry))["source_type"] == "model")
+    assert not [d["id"] for d in drafts if marking_faults(d) or d["kind"] != "description" or not all(c["citations"] for c in d["claims"])]
+
+
+def test_a_service_type_says_why_it_rests_on_its_sections_and_each_claim_names_them(api: Api, tmp_path: Path):
+    """Issue #455: cited claims through the gate, what is open as a question, and no English reasoning left."""
+    assert get(api, f"/v1/service-types/{TYPE}")["data"]["reasoning"] is None   # nothing of it without the gate
+    build = with_drafts(tmp_path, AI_DRAFT)
+    assert not [c for c in build.checks if not c["passed"]]
+    data = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE}")["data"]
+    found = data["reasoning"]
+    assert [(c["text"], c["question"], [s["section_id"] for s in c["sections"]]) for c in found["claims"]] == [
+        ("Barn har rett til prøving.", False, [S2]), ("Bør dette være en egen tjeneste?", True, [S1, S2])]
+    assert (found["generated_by"], found["written_on"], found["review_status"]) == ({"model": "testmodell", "version": "1"}, "2026-12-22", "unreviewed")
+    assert found["mark"] == "Begrunnelse skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and not {"rationale", "open_point"} & set(data)
+
+
+def test_a_reasoning_with_a_claim_that_cites_no_section_is_not_shown(tmp_path: Path):
+    bare = reasoning_draft(TYPE, ("Barn har rett til prøving.", ["LOV-2001-01-01-1 § 2"]), ("Dette er viktig.", []))
+    build = with_drafts(tmp_path, AI_DRAFT, reasons=[bare, REASONS[1]])
+    assert not [c for c in build.checks if not c["passed"]]   # left out whole and told of; the night's build goes on
+    assert [r["id"] for r in build.notes["model_text"]["refused"]] == [bare["id"]]
+    assert get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE}")["data"]["reasoning"] is None
+
+
+@pytest.mark.parametrize("reasons", [REASONS[:1], [*REASONS, reasoning_draft("service_type:finnes-ikke", ("Noe.", ["LOV-2001-01-01-1 § 1"]))]])
+def test_a_service_type_nobody_wrote_a_reasoning_for_or_one_for_no_service_type_stops_the_build(tmp_path: Path, reasons):
+    failed = [c["check"] for c in with_drafts(tmp_path, AI_DRAFT, reasons=reasons).checks if not c["passed"]]
+    assert failed == ["model text: every service type has its reasoning among the drafts, and no reasoning is for another"]
+
+
+FROM_THE_DRAFTS = "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when"
+
+
+@pytest.mark.parametrize("change", [
+    lambda lines: lines.pop(),                                              # a service type with no line: it was read some other way
+    lambda lines: lines.append(dict(lines[0], id="service-type-ny")),       # a line the looked-up list does not have: it is from other drafts
+    lambda lines: lines[0].update(label_nb="Noe annet"),
+    lambda lines: lines.insert(0, dict(lines[0], label_nb="Noe annet")),    # the same id twice: the last line is right, and the first is not to be lost
+    lambda lines: lines.append(dict(lines[0])),                             # the same line twice
+    lambda lines: lines[0].update(recipients_nb="Noen andre"),
+    lambda lines: lines[0]["legal_basis"][0].update(role="duty"),
+    lambda lines: lines[0].update(generated_by={"model": "en annen modell", "version": "1"}),
+    lambda lines: lines[0].update(written_on="2026-12-20"),
+    lambda lines: lines[0].update(review_status="accepted"),
+    lambda lines: lines[0].pop("review_status"),
+    lambda lines: lines[0].update(grouping={"text_nb": "Uten merke."}),
+])
+def test_a_service_type_that_is_not_a_marked_line_of_the_drafts_stops_the_build(tmp_path: Path, change):
+    """Issue #495: models wrote the list, so it reaches a build only through --model-drafts."""
+    from ogl_publish.steps import modeltext
+    build = make_build(tmp_path)
+    assert not [c for c in build.checks if not c["passed"]]
+    build.checks.clear()
+    for table in services.TABLES:
+        build.tables.pop(table.name)
+    lines = [type_line(r) for r in SERVICE_TYPES]
+    change(lines)
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines), "utf-8")
+    services.run(build, {})
+    modeltext.guard(build, {})
+    failed = [c["check"] for c in build.checks if not c["passed"]]
+    assert failed[0] == FROM_THE_DRAFTS and "model text: no table but model_text" in failed[1]   # and the table is then not let past the guard
+
+
+def test_service_types_without_the_drafts_stop_the_build(tmp_path: Path):
+    from ogl_publish.__main__ import main
+    build = make_build(tmp_path)
+    for table in services.TABLES:
+        build.tables.pop(table.name)
+    build.inputs = [i for i in build.inputs if i.name != "model_drafts"]
+    with pytest.raises(BuildFailed, match="--model-drafts"):
+        services.run(build, {})
+    given = [f"--{name}={tmp_path / 'graph.json'}" for name in ("corpus-graph", "laws", "forskrifter", "service-types", "catalogue-services")]
+    assert main(["build", *given, "--out", str(tmp_path / "none")]) == 2 and not (tmp_path / "none").exists()   # and the command says so before it reads anything
+
+
+def test_every_answer_with_a_service_type_says_which_model_wrote_it_and_when(api: Api):
+    by = {"model": "testmodell", "version": "1"}
+    rows = [get(api, f"/v1/service-types/{TYPE}")["data"], *get(api, "/v1/service-types")["data"], *get(api, f"/v1/sections/{S2}/service-types")["data"],
+            *(t for a in get(api, "/v1/service-areas")["data"] for t in a["service_types"]), *(t for s in get(api, "/v1/catalogue-services")["data"] for t in s["service_types"]),
+            *(n for n in get(api, "/v1/explore")["data"]["nodes"] if n["t"] == "service")]
+    assert len(rows) >= 7 and all((r["generated_by"], r["drafted"]) == (by, "2026-12-19") for r in rows)
+    built = get(api, "/v1/build-basis")["data"]["services"] + [get(api, f"/v1/service-types/{TYPE_GONE}/build-basis")["data"]]
+    assert all((r["service_type_generated_by"], r["service_type_drafted"]) == (by, "2026-12-19") for r in built)
+    assert "er skrevet av KI (testmodell 1, 2026-12-19). Ikke validert." in built[-1]["brief"]
+    assert "model_drafts" in {p["input"] for p in get(api, f"/v1/service-types/{TYPE}")["provenance"]}
+
+
+@pytest.mark.parametrize(("quotes", "shown"), [
+    (["Loven skal sikre prøving.", "Andre ledd."], "Loven skal sikre prøving.\nAndre ledd."), (["Andre ledd."], "Andre ledd."),
+    (["Loven skal sikre noe annet."], None), (["skal sikre prøving."], None), (["Loven skal sikre"], None), (["Andre ledd.", "Loven skal sikre prøving."], None),
+])
+def test_a_quote_is_whole_sentences_that_stand_in_the_section_in_that_order(quotes, shown):
+    assert services.quoted("Loven  skal sikre prøving.\nAndre ledd.", quotes) == shown
+
+
+def test_words_left_out_between_two_quotes_are_marked():
+    assert services.quoted("Én. To. Tre.", ["Én.", "Tre."]) == "Én. […] Tre." and services.quoted("Én. To. Tre.", ["Én.", "To."]) == "Én. To."
+
+
+@pytest.mark.parametrize(("quotes", "shown"), [
+    (["Tilbudet skal ha:", "råd,"], "Tilbudet skal ha:\nråd, […]"), (["Tilbudet skal ha:"], "Tilbudet skal ha: […]"),
+    (["råd,", "hjelp og"], "[…] råd,\nhjelp og […]"), (["Tilbudet skal ha:", "råd,", "hjelp og", "mat."], "Tilbudet skal ha:\nråd,\nhjelp og\nmat."), (["Neste ledd."], "Neste ledd."),
+])
+def test_a_quote_that_breaks_into_a_list_says_that_there_is_more(quotes, shown):
+    """QA on PR 453: a list cut after its first item read as the whole list."""
+    assert services.quoted("Tilbudet skal ha:\nråd,\nhjelp og\nmat.\nNeste ledd.", quotes) == shown
+
+
+@pytest.mark.parametrize(("description", "failing"), [
+    (None, "every service type has a description row"),
+    ({"source_type": "ssb"}, "every description names its source"),
+    ({"source_type": "model"}, "names a model's text only when a model wrote it"),
+    ({**LAW_SAYS, "draft": "description-proving"}, "names a model's text only when a model wrote it"),
+    ({**AI_SAYS, "passages": LAW_SAYS["passages"]}, "names a model's text only when a model wrote it"),
+])
+def test_a_description_without_its_source_stops_the_build(tmp_path: Path, monkeypatch, description, failing):
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", [dict(SERVICE_TYPES[0], description=description), SERVICE_TYPES[1]])
+    failed = [c["check"] for c in make_build(tmp_path).checks if not c["passed"]]
+    assert any(failing in check for check in failed), failed
+
+
+def test_a_quote_the_law_no_longer_has_is_left_out_and_counted_and_the_build_goes_on(tmp_path: Path, monkeypatch):
+    gone = {"source_type": "law", "passages": [{"ref": "LOV-2001-01-01-1 § 1", "quotes": ["Loven skulle sikre prøving."]}, {"ref": "LOV-2001-01-01-1 § 77", "quotes": ["Noe."]}]}
+    monkeypatch.setattr(sys.modules[__name__], "SERVICE_TYPES", [dict(SERVICE_TYPES[0], description=gone), SERVICE_TYPES[1]])
+    build = make_build(tmp_path)
+    assert not [c for c in build.checks if not c["passed"]]
+    row = next(r for r in build.rows("service_type_description") if r["service_type_id"] == TYPE)
+    assert row["passages"] == [] and [x["reason"] for x in row["left_out"]] == ["quote_not_in_section", "section_not_in_build"]
+    assert build.notes["services"]["descriptions"]["without_text"] == [TYPE]
+
+
 def test_a_service_type_lists_every_section_of_the_chapters_its_sections_stand_in(tmp_path: Path):
     """Issue #157: what the rest of the chapter says (application, decision, time limits, appeal) belongs with the service. The
     chapter and its sections are Lovdata's own; only the sections the type is read from carry a role, and no role is guessed."""
@@ -1123,7 +1487,7 @@ def test_the_catalogues_services_come_as_registered_with_no_legal_basis_made_up_
     assert body["page"]["services"] == 5 and body["page"]["stating_a_legal_basis"] == 1 and body["page"]["bodies"] == 3
     assert "en.person" not in json.dumps(body) and "contact" not in json.dumps(body["data"])   # contact points are not read
     assert [r["id"] for r in get(api, "/v1/catalogue-services", "authority=Pr%C3%B8vingsetaten")["data"]] == ["service:altinn:prove"]
-    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("catalogue_services", False), ("service_types", True)]   # the ties are the project's
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("catalogue_services", False), ("model_drafts", False), ("service_types", True)]   # the ties are the project's
 
 
 def test_a_service_a_kommune_has_registered_reaches_the_sections_through_its_service_type(tmp_path: Path):
@@ -1134,7 +1498,7 @@ def test_a_service_a_kommune_has_registered_reaches_the_sections_through_its_ser
     rows = {r["id"]: r for r in body["data"]}
     tied, left_out, newer = (rows[r["id"]] for r in REGISTERED)
     assert (tied["authority_form"], tied["project_reading"], tied["legal_bases_stated"]) == ("KOMM", "service_type", 0)
-    assert tied["service_types"] == [{"id": TYPE, "label": "Prøving for barn", "link_class": "curated", "review_status": "unreviewed"}]
+    assert tied["service_types"] == [{"id": TYPE, "label": "Prøving for barn", "generated_by": {"model": "testmodell", "version": "1"}, "drafted": "2026-12-19", "link_class": "curated", "review_status": "unreviewed"}]
     assert (left_out["project_reading"], left_out["left_out_reason"], left_out["service_types"]) == ("left_out", "no_section_found", [])
     assert (newer["project_reading"], newer["left_out_reason"]) == ("not_read", None)
     assert rows["service:altinn:prove"]["project_reading"] is None   # not a kommune's
@@ -1152,10 +1516,18 @@ def test_a_service_that_is_not_a_kommunes_is_not_tied_whatever_its_name_says(tmp
     assert build.rows("service_type_catalogue_service") == [] and {r["project_reading"] for r in build.rows("catalogue_service")} == {None}
 
 
+def test_a_description_with_an_e_mail_address_is_left_out_and_does_not_stop_the_build(tmp_path: Path, monkeypatch):
+    """The bodies write these texts themselves and change them any day; the build's own check for private data would stop at one."""
+    monkeypatch.setattr(sys.modules[__name__], "CATALOGUE", [CATALOGUE[0], dict(CATALOGUE[1], description={"nb": "Søk her, eller skriv til post@example.org."})])
+    build = make_build(tmp_path)
+    build.write(tmp_path / "builds")
+    assert {r["id"]: r["description"] for r in build.rows("catalogue_service")} == {CATALOGUE[0]["id"]: "Meld fra om at du prøver.", CATALOGUE[1]["id"]: None}
+
+
 def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validated():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     reading = page[page.index("function kommuneReading(r) {"):page.index("function serviceTypeItem(")]
-    assert reading.count("notReviewed()") == 2 and "Kommunene oppgir ingen lovhjemmel" in reading
+    assert reading.count("notReviewed()") == 1 and "typesByAi(r.service_types" in reading and "Kommunene oppgir ingen lovhjemmel" in reading
     assert all(reason in page for reason in ("internal:", "technical:", "no_section_found:"))
 
 
@@ -1171,9 +1543,9 @@ def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validat
 def test_a_service_type_or_a_catalogue_service_that_does_not_fit_stops_the_build(tmp_path: Path, types: list, catalogue: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
         build.tables.pop(name)
-    (tmp_path / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
+    write_types(tmp_path, types)
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in catalogue), "utf-8")
     services.run(build, {})
     assert [c["check"] for c in build.checks if not c["passed"] and check in c["check"]], [c for c in build.checks if not c["passed"]]
@@ -1196,7 +1568,7 @@ def test_a_section_comes_with_the_service_area_the_project_linked_it_to_and_the_
     assert (with_users["residents"], with_users["net_kroner_per_resident"]) == (50, 21000)
     assert (without["users"], without["users_label"], without["net_kroner_per_user"], without["residents"]) == (None, None, None, None)
     assert "not for the section" in body["caveats"][1] and "not reviewed" not in body["caveats"][1] and "No person who" in body["caveats"][0]
-    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("kommune_service_costs", False), ("service_area_links", True), ("service_types", True)]  # the area's description is from the service types
+    assert [(e["input"], e["licence_verified"]) for e in body["provenance"]] == [("kommune_service_costs", False), ("model_drafts", False), ("service_area_links", True), ("service_types", True)]  # the area's description is from the service types
     assert get(api, f"/v1/sections/{R1}/service-areas")["data"] == []   # nearly every section has none
 
 
@@ -1270,7 +1642,7 @@ def test_a_service_area_says_what_the_service_is_in_the_projects_unreviewed_word
 def test_parts_of_a_gross_figure_that_do_not_add_up_stop_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     wrong = json.loads(json.dumps(KOMMUNE_COSTS[1]))
     wrong["lines"][0]["transfers"] = 99
@@ -1286,7 +1658,7 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
     assert len(rows) == 12 and {r["cost_id"] for r in rows} == {"cost:proving"} and {r["region_code"] for r in rows} == {"0301", "1820"}
     notes = build.notes["service_areas"]
     assert (notes["forecast_rows"], notes["forecast_years"], notes["forecast_alternatives"], notes["kommuner_with_a_forecast"]) == (12, ["2030", "2040"], ["HHMH", "LLML", "MMMM"], 2)
-    assert sum(1 for c in build.checks if "projecti" in c["check"] or "projected" in c["check"]) == 4 and all(c["passed"] for c in build.checks)
+    assert sum(1 for c in build.checks if "projecti" in c["check"] or "projected" in c["check"]) == 5 and all(c["passed"] for c in build.checks)
 
 
 @pytest.mark.parametrize(("links", "costs", "check"), [
@@ -1305,7 +1677,7 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
 def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in links), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
@@ -1323,10 +1695,10 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "service_type", "service_type_basis", "catalogue_service", "service_type_catalogue_service"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
-    (tmp_path / "service_types.jsonl").write_text(json.dumps(type_record(TYPE, "Prøving for barn", bases)) + "\n", "utf-8")
+    write_types(tmp_path, [type_record(TYPE, "Prøving for barn", bases)])
     servicecosts.run(build, {})
     services.run(build, {})
     (check,) = [c for c in build.checks if "linked section is one its service types are read from" in c["check"]]
@@ -1420,7 +1792,7 @@ def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
 def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
         build.tables.pop(name)
     zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
     zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)
@@ -1949,13 +2321,61 @@ def test_too_few_comments_fail_the_build(tmp_path: Path):
 def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     """A caveat without a Norwegian entry falls back to English on a Norwegian page; this catches it for every route."""
     queries = {"/v1/lookup": f"document={LAW}&number=1", "/v1/search": "q=prøving", "/v1/cite": "q=Prøveloven § 1"}
-    missing = {}
+    missing, too_long = {}, {}
     for route in ROUTES:
-        if route.path in ("/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators"):   # this build has no such table; tests/test_kostra_portal.py, test_graph_accuracy.py and test_kostra_indicators.py check the caveats
+        if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the caveats
+            continue
+        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
         if untranslated:
             missing[route.path] = untranslated
-    assert missing == {}
+        assert len(body["caveats_nb_short"]) == len(body["caveats"]), route.path
+        long = [s for c, s in zip(body["caveats"], body["caveats_nb_short"]) if s == c or len(s.split()) > 20]
+        if long:
+            too_long[route.path] = long
+    assert missing == {} and too_long == {}
+
+
+def test_hearings_come_by_deadline_and_a_feed_that_was_not_read_is_not_an_empty_one(api: Api, tmp_path: Path):
+    data = get(api, "/v1/hearings")["data"]
+    assert [h["id"] for h in data["storting_hearings"]] == ["storting:hearing:1", "storting:hearing:2"] and data["sessions_read"] == ["2020-2021"]
+    assert [h["may_concern_kommuner"] for h in data["storting_hearings"]] == [True, False]
+    assert [c["id"] for c in data["ministry_consultations"]] == ["regjeringen:consultation:12", "regjeringen:consultation:11"]
+    assert not any(c["may_concern_kommuner"] for c in data["ministry_consultations"])   # the ministry's own name is no sign
+    case = next(c for c in get(api, f"/v1/law-decisions/{DECISION}")["data"]["cases"] if c["id"] == "storting:case:900")
+    assert [h["id"] for h in case["hearings"]] == ["storting:hearing:2"]
+    build = make_build(tmp_path / "two")
+    for name in ("storting_hearing", "ministry_consultation"):
+        del build.tables[name], build._rows[name]
+    build.inputs = [i for i in build.inputs if i.name != hearings.CONSULTATIONS]
+    build.input_sha256.pop(hearings.CONSULTATIONS)
+    hearings.run(build, {})
+    without = Api(load(build.write(tmp_path / "two" / "builds"), tmp_path / "two" / "served"))
+    assert get(without, "/v1/hearings")["data"]["ministry_consultations"] is None
+
+
+@pytest.mark.parametrize("change, check", [
+    ({"text": "N.N. | Date of birth: 1 January 1900"}, "a text about private persons is withheld"),
+    ({"withheld": "private_persons"}, "a text about private persons is withheld"),
+    ({"after_sections": 3}, "after no more sections than it has"),
+    ({"lovdata_url": "https://lovdata.no/lov/1999-01-01-1/KAPITTEL_1", "lovdata_url_built_by": "connector"}, "the address of a text outside the sections at Lovdata"),
+])
+def test_a_fault_in_a_text_outside_the_sections_stops_the_build(tmp_path, change, check):
+    graph = small_graph()
+    next(n for n in graph["nodes"] if n["id"] == OUT).update(change)
+    failed = [c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]]
+    assert len(failed) == 1 and check in failed[0]
+
+
+def test_two_parts_of_the_text_under_one_heading_share_its_address_and_two_headings_do_not(tmp_path):
+    graph = small_graph()
+    first = next(n for n in graph["nodes"] if n["id"] == OUT)
+    first.update(lovdata_url="https://lovdata.no/lov/2001-01-01-1/KAPITTEL_9", lovdata_url_built_by="connector", source_anchor="vedlegg-1")
+    second = {**first, "id": OUT + "--2", "ordinal": 2, "part": 2}
+    graph["nodes"].append(second)
+    assert make_build(tmp_path, graph).checks and all(c["passed"] for c in make_build(tmp_path, graph).checks)
+    second["source_anchor"] = "vedlegg-2"
+    assert ["the address of a text" in c["check"] for c in make_build(tmp_path, graph).checks if not c["passed"]] == [True]

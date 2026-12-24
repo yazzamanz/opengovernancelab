@@ -1,0 +1,220 @@
+"""The personas' workbenches: the list of requirements and the battery that walks them (`scripts/workbench_tasks.mjs`).
+
+The list is held together, the judging of a copied text is run in node on texts made here, and the whole battery is run on a
+small exported build with made-up figures: once on the page as it is, and on copies of it broken in one way each, so that it is
+known that the battery finds the fault. Without node and Playwright the browser tests are skipped.
+"""
+
+from __future__ import annotations
+
+import functools
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.export import export
+from ogl_publish.store import load
+
+from test_accessibility_check import NODE, Quiet, needs_browser
+from test_kommune_brief import held, with_briefs
+from test_rundskriv_comments_portal import find, needs_node, render, text
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "workbench_tasks.mjs"
+CODE = SCRIPT.read_text("utf-8")
+PAGE = (ROOT / "site" / "portal" / "src" / "workbench.js").read_text("utf-8")
+LIST = json.loads((ROOT / "core" / "ontology" / "lab" / "persona_workbenches" / "workbenches.json").read_text("utf-8"))
+PERSONAS = LIST["personas"]
+STEPS = {"issue", "analysis", "alternatives", "text"}
+
+
+def test_every_persona_has_an_issue_a_decision_an_outcome_the_four_steps_and_its_cases():
+    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163]
+    needs = [r["id"] for r in LIST["requirements"]]
+    assert needs == [f"W-{n:02}" for n in range(1, len(needs) + 1)] and {r["step"] for r in LIST["requirements"]} >= STEPS
+    for p in PERSONAS:
+        assert p["key_issue"] and p["decision"] and p["outcome"] and p["paste_into"] and p["evidence"], p["id"]
+        assert set(p["steps"]) == STEPS and len(p["cases"]) >= 2, p["id"]
+        assert all(set(c["proves"]) <= set(needs) and c["passes"] for c in p["cases"]), p["id"]
+    ids = [c["id"] for p in PERSONAS for c in p["cases"]]
+    assert len(ids) == len(set(ids))
+
+
+def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_are_assumed():
+    assert LIST["review_status"] == "unreviewed" and LIST["reviewed_by"] is None and LIST["generated_by"]["model"]
+    assert "No persona has been interviewed" in LIST["assumed"]
+
+
+def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
+    walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
+    built = [p for p in PERSONAS if p["state"] == "built"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "horingsinstans"]
+    assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
+    for p in PERSONAS:
+        assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
+
+
+def test_the_battery_knows_the_labels_the_page_writes():
+    on_page = re.search(r"const LABEL = \{(.+?)\};", PAGE).group(1)
+    assert set(re.findall(r'"([^"]+)"', on_page)) == set(re.findall(r'"([^"]+)"', re.search(r"LABELS = \[(.+?)\]", CODE).group(1)))
+
+
+GOOD = """SAKSFRAMLEGG (UTKAST)
+SAKEN GJELDER
+Analyse fra KI: Prøveanalyse. [1]
+LOVKRAV
+ALTERNATIVER
+Forslag fra KI (prøve), for: Prøvegrunn. [2]
+Vår tekst, mot: ikke fylt ut.
+ØKONOMI
+Fakta: Prøvetall. [1] [2]
+INNSTILLING
+USIKKERHET
+KILDER
+[1] Prøve: Tabell. https://example.no/a . Lest 22.12.2026.
+[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026."""
+
+
+@needs_node
+@pytest.mark.parametrize(("old", "new", "fault"), [
+    ("", "", None),
+    ("Prøveanalyse. [1]", "Prøveanalyse.", "W-06 every statement"),
+    ("[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026.", "", "W-06 every number"),
+    ("[2] Prøve: Plan. https://example.no/b . Lest 22.12.2026.", "[2] Prøve: Plan. Lest 22.12.2026.", "W-06 every number"),
+    ("ØKONOMI\n", "", "W-05"),
+    ("Prøvegrunn.", "Det gir en besparelse.", "W-12"),
+    ("Prøvetall.", "Kommunen bryter loven.", "W-12"),
+])
+def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: str, fault: str | None):
+    text = GOOD.replace(old, new) if old else GOOD
+    done = subprocess.run([NODE, "--input-type=module", "-e", f"import {{ judge }} from {json.dumps(SCRIPT.as_uri())}; console.log(JSON.stringify(judge({json.dumps(text)}).checks))"], capture_output=True, text=True, timeout=30)
+    assert done.returncode == 0, done.stderr
+    failed = [c["name"] for c in json.loads(done.stdout) if c["verdict"] == "FAIL"]
+    assert (not failed) if fault is None else failed and all(f.startswith(fault) for f in failed)
+
+
+# One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
+FAULTS = {
+    "a label lost on the way to the clipboard": ('(b.label ? b.label + ": " : "")', '""', "WB-K1", "W-05"),
+    "a proposal chosen beforehand": ('r.checked = ui.s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
+    "the reader's words under AI's label": ('own: "Vår tekst" }', 'own: "Forslag fra KI" }', "WB-K3", "W-08"),
+    "a kommune without AI text that says nothing of it": ('"Det er ikke skrevet alternativer fra KI for denne saken."', '"Ingen flere."', "WB-K4", "the text has no AI label"),
+    "a draft that is not kept": ('keep.set(STORE + key, value);', '', "WB-K5", "W-10"),
+    "a lost request told as nothing there": (".then(r => r.flat()).catch(notThere)", ".then(r => r.flat()).catch(() => null)", "WB-K5", "W-10 a law that could not be fetched"),
+    "a consultation called over when the list was not fetched": ('if (!h && !body.data.ministry_consultations &&', 'if (false &&', "WB-H1", "where the ministries' list could not be fetched"),
+    "what AI has retold outside AI's frame": ('inBox("summary", b, "fra andres sider",', 'el("section", {}, el("h3", {}, "Fakta"),', "WB-K1", "W-02 everything from AI on the page"),
+    "a title AI proposed as the case's own": ('m.title + (m.decision ? PROPOSED : "")', 'm.title', "WB-K1", "W-02 a title and a time"),
+    "a title AI proposed as the page's heading": ('decision ? "Sak foreslått av KI" : m.title)', 'm.title)', "WB-K1", "W-02 a title and a time"),
+    "a time AI proposed told as a deadline": ('say({ label: LABEL.proposal, more: ", når saken bør avgjøres", text: m.when + ".", refs: of(m.why.facts) }, "saken");', 'p("Frist: " + m.when + ".", "saken");', "WB-K1", "W-02 a title and a time"),
+    "a choice AI proposed without its mark": ('el("span", {}, a.title + (a.option ? PROPOSED : ""))', 'el("span", {}, a.title)', "WB-K1", "W-02 a title and a time"),
+    "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
+    "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
+    "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
+}
+
+
+@pytest.fixture(scope="module")
+def runs(tmp_path_factory) -> dict:
+    tmp = tmp_path_factory.mktemp("workbench")
+    export(load(with_briefs(tmp, held()).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    page = (tmp / "dist" / "index.html").read_text("utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def run(name: str) -> tuple[int, str, dict]:
+        folder = tmp / re.sub(r"\W+", "-", name)
+        folder.mkdir()
+        shutil.copy(tmp / "dist" / "reader.js", folder)
+        old, new, only, _ = FAULTS.get(name, ("", "", None, None))
+        assert not old or page.count(old) == 1, name
+        (folder / "index.html").write_text(page.replace(old, new) if old else page, "utf-8")
+        done = subprocess.run([NODE, str(SCRIPT), f"http://127.0.0.1:{server.server_port}", "--page", str(folder), "--kommune", "0301", "--without", "1820", "--json", str(folder / "out.json"),
+                               *(["--only", only] if only else [])], capture_output=True, text=True, timeout=240, env=os.environ)
+        assert (folder / "out.json").exists(), done.stdout[-1500:] + done.stderr[-1500:]
+        return done.returncode, done.stdout, json.loads((folder / "out.json").read_text("utf-8"))
+
+    try:
+        with ThreadPoolExecutor(2) as pool:
+            return dict(zip(["as it is", *FAULTS], pool.map(run, ["as it is", *FAULTS])))
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@needs_browser
+def test_the_cases_of_the_two_that_are_built_pass_on_the_page_as_it_is(runs: dict):
+    code, said, out = runs["as it is"]
+    assert code == 0, said
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KH"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-H1", "WB-H2")}
+
+
+@needs_browser
+def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
+    _, said, out = runs["as it is"]
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KH"} == {"not built"}
+    assert "7 of 17 cases pass, 0 fail, 0 not judged, 10 not built. A pass means that the task can be done, not that it helps a real reader." in said
+
+
+@needs_browser
+@pytest.mark.parametrize("name", list(FAULTS))
+def test_a_page_with_a_fault_fails_the_case_that_is_there_to_find_it(runs: dict, name: str):
+    code, said, out = runs[name]
+    failed = [c["name"] for r in out["results"] for c in r["checks"] if c["verdict"] == "FAIL"]
+    assert code == 1 and any(f.startswith(FAULTS[name][3]) for f in failed), said
+
+
+@needs_node
+@pytest.mark.parametrize(("change", "heading", "says"), [
+    ({"written": True, "start": None, "request_deadline": None}, "Frist", "Fristen for innspill er 8.1.2027 kl. 10.00."),
+    ({}, "Frist for skriftlig innspill", "Fristen for skriftlig innspill er 8.1.2027 kl. 10.00."),
+    ({"input_deadline": None}, "Høringen holdes", "Dagen for høringen er 12.1.2027."),
+    ({"input_deadline": None, "start": "2026-12-12T00:00:00+01:00"}, "Høringen ble holdt", "Dagen for høringen var 12.12.2026."),
+])
+def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict, heading: str, says: str):
+    row = {"written": False, "cancelled": False, "input_deadline": "2027-01-08T10:00:00+01:00", "request_deadline": "2026-12-20T10:00:00+01:00", "start": "2027-01-12T00:00:00+01:00",
+           "committee": "Prøvekomiteen", "url": "https://example.no", "cases": [{"title": "Prøvesak"}], "laws": [], **change}
+    lines = (ROOT / "site/portal/src/workbench_hearing.js").read_text("utf-8"), (ROOT / "site/portal/src/hearings.js").read_text("utf-8")
+    script = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; };
+      const workbench = {};""" + lines[1] + lines[0] + f"\nconst m = hearingAnswer.matterOf({json.dumps(row)}, Date.parse('2026-12-22T12:00:00+01:00')); console.log(JSON.stringify([m.whenIs, m.end.text, m.facts.map(f => f.text)]));"
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-800:]
+    assert json.loads(done.stdout)[:2] == [heading, says]
+    assert "Fristen for å be om å delta er" not in done.stdout   # it has passed
+
+
+@needs_node
+@pytest.mark.parametrize(("picked", "found", "says"), [
+    (0, 0, "Et program har ikke funnet mulige plikter i Prøveloven. Det betyr ikke at det ikke finnes noen."),
+    (0, 1, "Den ene mulige plikten et program har funnet i Prøveloven, er ikke valgt. Det betyr ikke at den ikke gjelder."),
+    (1, 1, "Den ene paragrafen et program har funnet i Prøveloven, er valgt."),
+    (0, 3, "Ingen av de 3 mulige pliktene et program har funnet i Prøveloven, er valgt. Det betyr ikke at ingen av dem gjelder."),
+    (1, 3, "Valgt er 1 av 3 paragrafer et program har funnet i Prøveloven."),
+])
+def test_the_text_counts_the_possible_duties_in_plain_words_also_when_there_is_one_or_none(picked: int, found: int, says: str):
+    """QA's second review of PR #475: "Ingen av de 1 mulige pliktene"."""
+    source = re.search(r"  function pickedOf\(.+?\n  }\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
+    done = subprocess.run([NODE, "-e", f"const number = String; {source} process.stdout.write(pickedOf({picked}, {found}, 'Prøveloven'))"], capture_output=True, text=True, check=True)
+    assert done.stdout == says
+
+
+@needs_node
+@pytest.mark.parametrize(("verdict", "status", "links", "says"), [
+    (None, None, 1, ""),
+    ("dead", 404, 0, " Lenken svarte 404 da vi sjekket den 22.12.2026."),
+    ("moved_home", 200, 1, " Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."),
+])
+def test_a_dead_source_is_no_link_in_the_copied_text_and_the_text_says_what_it_answered(verdict: str | None, status: int | None, links: int, says: str):
+    source = {"kind": "source", "n": 1, "text": "Prøve: Plan.", "url": "https://example.no/plan", "date": "Lest 22.12.2026."}
+    noted = f"linksNoted.set({json.dumps(source['url'])}, {json.dumps({'verdict': verdict, 'http_status': status, 'checked_on': '2026-12-22'})});" if verdict else ""
+    node = render(f"((b) => {{ {noted} {PAGE}\n return el('div', {{ plain: workbench.plainOf([b]) }}, workbench.drawn([b], false)); }})", source)
+    plain = "[1] Prøve: Plan. https://example.no/plan . Lest 22.12.2026." + says
+    assert node["attrs"]["plain"] == plain and text(node) == plain
+    assert len(find(node, "a")) == links

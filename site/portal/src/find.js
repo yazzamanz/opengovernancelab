@@ -28,7 +28,7 @@ const SAME_SERVICE = [
   [["søppel", "avfall", "renovasjon"], ["innsamling av husholdningsavfall"]],
   [["skjenkebevilling"], ["bevilling til skjenking"]],
   [["rus", "rusomsorg"], ["tjenester til personer med rusmiddelproblemer"]],
-  [["nav", "sosialkontor"], ["økonomisk stønad", "kvalifiseringsprogram", "midlertidig botilbud"]],
+  [["nav", "sosialkontor"], ["økonomisk stønad", "kvalifiseringsprogram", "midlertidig botilbud", "opplysning, råd og veiledning"]],
   [["flyktning", "flyktninger", "integrering"], ["introduksjonsprogram", "opplæring i norsk"]],
   [["biblioteket"], ["folkebibliotek"]],
 ];
@@ -106,7 +106,7 @@ function besideBlock(found, q) {
     kommuner.length ? el("section", { "aria-labelledby": "funn-kommune" }, el("h2", { id: "funn-kommune" }, kommuner.length > 1 ? "Kommuner" : "Kommune"),
       el("ul", { class: "list" }, kommuner.map(k => el("li", {}, link("kommune/" + enc(k.code), k.name), el("div", { class: "soft" }, "Oppgaver, kostnader og endringer i kommunen"))))) : null,
     services.length ? el("section", { "aria-labelledby": "funn-tjenester" }, el("h2", { id: "funn-tjenester" }, "Tjenester"),
-      el("p", { class: "soft" }, "Fra vår liste over tjenester og paragrafene bak dem. ", notReviewed(), services.length > 1 ? " De med flest av ordene dine i navnet står først, så de korteste navnene." : null), readAs(services, q),
+      el("p", { class: "soft" }, "Fra vår liste over tjenester og paragrafene bak dem. ", typesByAi(services), services.length > 1 ? " De med flest av ordene dine i navnet står først, så de korteste navnene." : null), readAs(services, q),
       el("ul", { class: "list" }, services.slice(0, FEW).map(item)),
       rest.length ? el("details", {}, el("summary", {}, "Vis " + number(rest.length) + " til"), el("ul", { class: "list" }, rest.map(item))) : null) : null);
 }
@@ -116,7 +116,7 @@ const nothingBeside = () => el("p", { class: "soft" }, "Vi fant ingen tjeneste e
 function noHits(where, q, areas, near) {
   const words = tellingWords(q), again = [...words.filter(w => ALSO_WRITTEN[w]).map(w => ALSO_WRITTEN[w]), ...(wordsIn(q).length > 1 ? words.filter(w => !ALSO_WRITTEN[w]) : [])];
   return el("div", { class: "nohits" },
-    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."),
+    el("p", {}, "Ingen treff. Søket i lovteksten finner ord slik de er skrevet der, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik. Vedlegg og annen tekst utenfor paragrafene er ikke med i søket."),
     again.length ? el("p", {}, again.length > 1 ? "Prøv ett ord om gangen: " : "Prøv også ", again.map((w, i) => [i ? ", " : "", link("search/" + where + "/" + enc(w), "«" + w + "»")]), ".") : null,
     near ? null : el("p", {}, "Eller velg herfra:"),
     near ? null : el("ul", { class: "list" }, areas.map(a => el("li", {}, link("service-area/" + enc(a.id), a.label))),

@@ -21,9 +21,9 @@ function shortGroups(root) {
   const walk = node => {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
     if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
-    if (node.matches("table")) {
+    if (node.matches("table")) { const of = { name: oneLine(node.querySelector("thead tr:last-child th") || node.querySelector("th") || node).slice(0, 60), rows: Number((node.querySelector("tbody[data-rows]") || node).getAttribute("data-rows")) || 0 };
       for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]")) continue;
-        const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, cells, text: cells.join(" | ") }); }
+        const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, of, cells, text: cells.join(" | ") }); }
       return; }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
       add({ kind: "li", item: true, text: part("label") + ": " + part("figure") + (part("sub") ? " (" + part("sub") + ")" : "") }); return; }
@@ -51,7 +51,7 @@ function shortSource() {
 }
 // The note's lines: the heading, the page's own marks, what fits, what is said of the whole page, and the source.
 function shortLines() {
-  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
+  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || t.closest(".kommunehode") || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
   const { always, groups } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
   const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
   const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));
@@ -63,17 +63,22 @@ function shortLines() {
     if (i && size(words) + (first ? Math.min(first.text.length + 4, first.law ? 200 : Infinity) : 0) > left) { cut = true; break; }
     left -= size(words);
     if (g.head) kept.push(words[0]);
-    let full = false, dropped = 0, got = 0;
-    const drop = () => { if (dropped) kept.push({ kind: "p", text: "Og " + number(dropped) + " til." }); dropped = 0; };
+    let full = false, dropped = 0, got = 0, of = null, begun = false, shown = 0, counted = false;
+    // What was cut is counted table by table: a table that is left out whole is named, so its rows are not taken for the last one's.
+    // A long table says how many rows it has in all; a list that is fetched bit by bit does not know, and then no number is given.
+    const goesOn = [...view.querySelectorAll("button")].some(b => b.textContent === "Vis flere" && !b.closest("[hidden]"));
+    const drop = () => { const n = of && of.rows && !counted ? of.rows - shown : dropped;
+      if (n > 0) kept.push({ kind: "p", text: of && !begun ? "Tabellen «" + of.name + "» (" + number(n) + (n === 1 ? " rad" : " rader") + ") står på siden." : !of && goesOn ? "Og flere." : "Og " + number(n) + " til." }); dropped = 0; counted = true; };
     for (const l of g.lines) {
       if (!l.item) { drop(); kept.push(l); continue; }
+      if ((l.of || null) !== of) { drop(); of = l.of || null; begun = false; shown = 0; counted = false; }
       const need = l.text.length + 4;
-      if (!full && (need <= left || (!got && !l.law))) { kept.push(l); left -= need; if (!l.head) got++; continue; }
+      if (!full && (need <= left || (!got && !l.law))) { kept.push(l); left -= need; if (!l.head) { got++; shown++; begun = true; } continue; }
       if (!full && l.law && left > 100) {   // a long passage of a law: whole sentences and a sign for the cut
         const at = l.text.slice(0, left - 4).lastIndexOf(". ");
         if (at > 60) kept.push({ ...l, text: l.text.slice(0, at + 1) + " … (utdrag)" }); full = cut = true; continue;
       }
-      full = cut = true; if (!l.law && !items.some(x => x.law)) dropped++;
+      full = cut = true; if (!l.law && !l.head && !items.some(x => x.law)) dropped++;
     }
     drop();
     if (full) { cut = cut || i < groups.length - 1; break; }

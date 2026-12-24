@@ -22,7 +22,7 @@ HOME = FRONT[FRONT.index("const taskItem"):FRONT.index("// ---- about the data")
 
 def test_every_task_names_the_thing_it_is_about_and_none_carries_the_projects_own_milestone_name():
     things = re.findall(r'\{ thing: "([a-z]+)", title: "', NOW)
-    assert len(things) == NOW.count("title:") == 15 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "skjemaer", "verktoy"}
+    assert len(things) == NOW.count("title:") == 16 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "skjemaer", "verktoy"}
     assert "Verdieksempel" not in NOW and "Verdieksempel" not in HOME and "over:" not in NOW
 
 
@@ -76,7 +76,7 @@ def pages(tmp_path_factory) -> dict:
     if NODE is None:
         pytest.skip("node is not installed")
     tmp = tmp_path_factory.mktemp("start")
-    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js"))
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js", "history.js"))
     (tmp / "run.js").write_text(STAND_IN + script + RUN, "utf-8")
     done = subprocess.run([NODE, str(tmp / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
@@ -95,7 +95,7 @@ def test_with_no_role_the_page_is_the_heading_the_search_and_six_groups_holding_
 
 def test_every_task_keeps_its_mark_and_its_limits_on_the_start_page(pages: dict):
     page = pages["alle"]
-    assert len(page["tags"]) == page["limits"] == 16 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
+    assert len(page["tags"]) == page["limits"] == 17 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
     assert page["tags"].count("Første utkast") == NOW.count("draft: true") + 1
 
 

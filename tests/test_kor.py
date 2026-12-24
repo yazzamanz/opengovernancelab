@@ -143,7 +143,9 @@ def test_finding_no_body_at_all_and_a_duty_with_no_owner_are_failures(tmp_path: 
 def test_only_not_found_is_read_as_not_there(monkeypatch: pytest.MonkeyPatch, code: int, error: type):
     def answer(request, timeout):
         raise urllib.error.HTTPError(request.full_url, code, "no", {}, None)
-    monkeypatch.setattr(urllib.request, "urlopen", answer)
+    monkeypatch.setattr("public_services.http.same_site_opener", lambda site: answer)
+    monkeypatch.setattr("public_services.http.WAITS", ())
+    monkeypatch.setattr("public_services.http.time.sleep", lambda seconds: None)
     with pytest.raises(SourceError) as raised:
         http_json("https://example.org/1")
     assert type(raised.value) is error

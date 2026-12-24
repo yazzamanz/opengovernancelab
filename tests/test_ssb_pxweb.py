@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import hashlib
+import inspect
+import io
 import json
+import re
+import time
+import urllib.error
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from itertools import product
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 
+from public_services import http, last_good
 from public_services.http import SourceError
 from ssb_pxweb import klass, population, pxweb
 from ssb_pxweb.__main__ import MANIFEST_FILE, RECORDS_FILE, main, run_population
@@ -161,3 +171,152 @@ def test_cli_rejects_a_bad_date(capsys):
     with pytest.raises(SystemExit) as stop:
         main(["population", "--out", "x", "--date", "2026-13-01"])
     assert stop.value.code == 2
+
+
+# --- when SSB cannot be read (issue #547) ------------------------------------------------------------------------------------
+
+def _http(code):
+    return urllib.error.HTTPError("https://data.ssb.no/x", code, "x", {}, None)
+
+
+@pytest.fixture
+def ssb(monkeypatch):
+    """SSB as the connector asks it: ``ssb(answers)`` gives the addresses asked for and the waits. An answer is a status or a body."""
+    defaults = http.get_json.__defaults__
+
+    def start(answers):
+        asked, waits = [], []
+
+        def opener(request, timeout):
+            asked.append(request.full_url)
+            answer = answers(request.full_url, len(asked))
+            if isinstance(answer, int):
+                raise _http(answer)
+            return io.BytesIO(json.dumps(answer).encode())
+
+        monkeypatch.setattr(http.get_json, "__defaults__", tuple(opener if d is http._default_opener else waits.append if d is time.sleep else d for d in defaults))
+        return asked, waits
+    return start
+
+
+TABLE = pxweb.data_url("12364", {"KOKkommuneregion0000": "*"})
+
+
+def test_a_400_is_asked_once_more_and_the_answer_is_used(ssb):
+    asked, waits = ssb(lambda url, n: 400 if n == 1 else {"a": 1})
+    assert pxweb.ask(TABLE) == {"a": 1} and len(asked) == 2 and waits == [15.0]
+
+
+def test_a_second_400_is_an_error_that_names_the_table_and_the_status(ssb):
+    asked, waits = ssb(lambda url, n: 400)
+    with pytest.raises(SourceError, match="SSB table 12364: HTTP 400"):
+        pxweb.ask(TABLE)
+    assert len(asked) == 2 and waits == [15.0]
+
+
+@pytest.mark.parametrize("code", [401, 403])
+def test_a_refusal_is_never_asked_again(ssb, code):
+    asked, waits = ssb(lambda url, n: code)
+    with pytest.raises(http.Refused, match=f"HTTP {code}"):
+        pxweb.ask(TABLE)
+    assert len(asked) == 1 and waits == []
+
+
+def _days_ago(days):
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _totals(tmp_path, monkeypatch, answer, name, *more):
+    """One run of ``function-totals``. ``answer`` stands in for what the run gives: an error, or None for a good run."""
+    from ssb_pxweb import __main__ as entry
+
+    def run(out, retrieved_at=None, get=None):
+        if answer:
+            raise answer
+        body = json.dumps({"id": "a", "provenance": {"retrieved_at": retrieved_at}}).encode() + b"\n"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / entry.TOTALS_FILE).write_bytes(body)
+        manifest = {"ok": True, "retrieved_at": retrieved_at, "outputs": {entry.TOTALS_FILE: {"sha256": hashlib.sha256(body).hexdigest()}}}
+        (out / entry.TOTALS_MANIFEST).write_text(json.dumps(manifest))
+        return manifest
+    monkeypatch.setattr(entry, "run_function_totals", run)
+    return entry.main(["function-totals", "--out", str(tmp_path / name), "--last-good", str(tmp_path / "kept"), *more]), tmp_path / name
+
+
+def test_the_figures_of_the_last_good_run_are_used_when_ssb_cannot_be_read(tmp_path, monkeypatch, capsys):
+    assert _totals(tmp_path, monkeypatch, None, "first", "--retrieved-at", _days_ago(3))[0] == 0
+    assert "[figures]" not in capsys.readouterr().out
+    code, second = _totals(tmp_path, monkeypatch, SourceError("SSB table 12367: HTTP 400 from https://data.ssb.no/x"), "second")
+    said = capsys.readouterr().out
+    assert code == 0 and f"as it was read on {_days_ago(3)[:10]} is used: SSB table 12367: HTTP 400" in said
+    assert {f.name: f.read_bytes() for f in second.iterdir()} == {f.name: f.read_bytes() for f in (tmp_path / "first").iterdir()}
+
+
+@pytest.mark.parametrize("days, error", [(15, SourceError("HTTP 400")), (None, SourceError("HTTP 400")), (1, http.Refused("HTTP 403"))])
+def test_old_figures_none_at_all_or_a_refusal_stop_the_run(tmp_path, monkeypatch, capsys, days, error):
+    if days is not None:
+        _totals(tmp_path, monkeypatch, None, "first", "--retrieved-at", _days_ago(days))
+    code, second = _totals(tmp_path, monkeypatch, error, "second")
+    assert code == 2 and not second.exists() and capsys.readouterr().err.startswith("error: HTTP 40")
+
+
+def test_figures_for_another_set_of_kommuner_do_not_stand_in(tmp_path):
+    kept, body = tmp_path / "kept", b"{}\n"
+    kept.mkdir()
+    (kept / "r").write_bytes(body)
+    (kept / "m").write_text(json.dumps({"ok": True, "retrieved_at": "2026-12-30T00:00:00Z", "klass_date": "2026-01-01", "outputs": {"r": {"sha256": hashlib.sha256(body).hexdigest()}}}))
+    with pytest.raises(last_good.NoLastGood, match="klass_date"):
+        last_good.use(kept, tmp_path / "out", "r", "m", date(2027, 1, 2), {"klass_date": "2027-01-01"})
+    assert last_good.use(kept, tmp_path / "out", "r", "m", date(2026, 12, 31), {"klass_date": "2026-01-01"})["ok"]
+
+
+def test_every_command_the_build_asks_ssb_with_can_use_the_last_good_run():
+    from ssb_pxweb import __main__ as entry
+    script = (Path(__file__).resolve().parents[1] / "scripts" / "netlify_build.sh").read_text("utf-8")
+    asked = re.findall(r'-m ssb_pxweb ([a-z-]+) --out "\$SSBDIR" \$\{STORE:\+--last-good "\$STORE/ssb"\}', script)
+    assert sorted(asked) == sorted(entry.KEPT) and script.count("-m ssb_pxweb ") == len(asked)
+
+
+def test_every_run_asks_ssb_through_the_connectors_own_way_of_asking():
+    from ssb_pxweb import __main__ as entry
+    runs = [getattr(entry, name) for name in dir(entry) if name.startswith("run_")]
+    assert len(runs) >= 7 and all(inspect.signature(run).parameters["get"].default is pxweb.ask for run in runs)
+
+
+@pytest.mark.parametrize("command, table", [("accounts", "12143"), ("accounts", "12364"), ("function-totals", "12367"), ("function-totals", "12368")])
+def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_used(tmp_path, monkeypatch, capsys, ssb, command, table):
+    """Through the command itself. What is made of SSB's answers is not the point here, so that part is a stand-in."""
+    from ssb_pxweb import __main__ as entry
+    records, manifest = entry.KEPT[command]
+    monkeypatch.setattr(entry.klass, "kommuner_at", lambda on, get: {"0301": "Oslo"})
+    monkeypatch.setattr(pxweb, "check", lambda dataset, number: None)
+    monkeypatch.setattr(entry.accounts, "function_totals", lambda dataset, url, at, number, country: [{"id": f"{number}:{n}", "year": "2025"} for n in range(entry.FEWEST_FUNCTIONS)])
+
+    def build(kommuner, tables, get, retrieved_at):
+        for number in tables:
+            get(pxweb.data_url(number, {}))
+        return [{"id": "a"}], {"tables": {}}
+    monkeypatch.setattr(entry.users, "build", build)
+
+    def run(name, *more):
+        return entry.main([command, "--out", str(tmp_path / name), "--last-good", str(tmp_path / "kept"), *more])
+
+    ssb(lambda url, n: {"updated": "2026-12-01"})
+    assert run("first", "--retrieved-at", _days_ago(2)) == 0
+    capsys.readouterr()
+    times = Counter()
+
+    def once(url, n):
+        times[f"/{table}/" in url] += 1
+        return 400 if f"/{table}/" in url and times[True] == 1 else {"updated": "2026-12-01"}
+    ssb(once)
+    assert run("second") == 0 and times[True] == 2 and "[figures]" not in capsys.readouterr().out   # the answer to the second try is used
+
+    asked, waits = ssb(lambda url, n: 400 if f"/{table}/" in url else {"updated": "2026-12-01"})
+    (tmp_path / "kept" / manifest).write_bytes((tmp_path / "first" / manifest).read_bytes())
+    (tmp_path / "kept" / records).write_bytes((tmp_path / "first" / records).read_bytes())
+    assert run("third") == 0
+    said = capsys.readouterr().out
+    assert f"as it was read on {_days_ago(2)[:10]} is used: SSB table {table}: HTTP 400" in said
+    assert sum(f"/{table}/" in url for url in asked) == 2 and waits == [15.0]
+    assert (tmp_path / "third" / manifest).read_bytes() == (tmp_path / "first" / manifest).read_bytes()

@@ -145,7 +145,9 @@ function marked(snippet) {  // "[word]" from the API becomes <mark>word</mark>; 
 // shows the first sentence of each of the first two caveats when those are short. Many caveats open with a sentence of
 // sixty words, and cutting one in the middle could change what it says; then the box says in two short sentences that
 // there are caveats and what they are about. Every caveat stands whole in the fold right under, and a note copied from
-// the page has them all. Short forms written with each caveat are a task for the data (see the pull request).
+// the page has them all. Where the data has a short form written for each caveat (caveats_nb_short, issue #415: the same
+// order and length as caveats_nb), the box shows those of the first two instead, and nothing is cut or guessed here.
+// A short form that is missing for one of the two sends the box back to the first rule.
 const CAVEATS_SHOWN = 2, CAVEAT_SHORT = 160;
 function firstSentence(words) {
   // A full stop, question mark or exclamation mark that a new sentence follows: a space and a capital letter or an opening quote.
@@ -157,7 +159,10 @@ function caveats(body) {
   const norwegian = body.caveats_nb && body.caveats_nb.length, lines = norwegian ? body.caveats_nb : body.caveats;
   if (!lines || !lines.length) return null;
   const lang = norwegian ? {} : { lang: "en" };
-  const firsts = lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = firsts.every(words => words.length <= CAVEAT_SHORT);
+  const written = norwegian && Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === lines.length
+    ? body.caveats_nb_short.slice(0, CAVEATS_SHOWN).map(words => typeof words === "string" ? words.trim() : "") : [];
+  const given = written.length > 0 && written.every(words => words);
+  const firsts = given ? written : lines.slice(0, CAVEATS_SHOWN).map(firstSentence), short = given || firsts.every(words => words.length <= CAVEAT_SHORT);
   const all = short && firsts.length === lines.length && firsts.every((words, i) => words === lines[i]);   // nothing was cut: no fold
   const point = short ? el("p", lang, firsts.join(" "))
     : el("p", {}, lines.length === 1 ? "Det er et forbehold om hvordan dette er laget og hva som ikke er med. Les det før du bruker opplysningene."
@@ -185,20 +190,29 @@ const SOURCE_PAGES = [
   ["brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"],
   ["ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"],
   ["stortinget", "Stortinget", "https://data.stortinget.no/"],
+  ["regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"],
   ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+  ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
+  // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
+  ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
-const outside = (href, words) => el("a", { href, rel: "noopener" }, words);
+const pageOf = p => p.page || sourcePage(p.source);   // a view can name the page of a source itself, when one source has several
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
+// The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
+const figuresRead = provenance => {
+  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
+  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
+};
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
-  const pages = [...new Set(provenance.map(p => sourcePage(p.source)).filter(Boolean))];
-  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)])) : null;
+  const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];
+  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)]), figuresRead(provenance) ? ". " + figuresRead(provenance) : null) : null;
 }
 // The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
 // ("LTI/forskrift/2026-12-11-2762"), and its page is /dokument/ and that id. Lovtidend is there from 2001. On 22 Dec 2026 all but
@@ -214,7 +228,7 @@ const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.
 const REUSE_GROUNDS = {
   "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
-  "åndsverkloven § 14": "lover, forskrifter og vedtak er uten opphavsrett (åndsverkloven § 14)",
+  "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 // The terms of one source. A licence is named only where the publisher states one; without it the line gives the ground for
@@ -240,7 +254,7 @@ function foot(body, ...others) {
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
-    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, sourcePage(p.source), termsOf(p)])))]
+    ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, pageOf(p), termsOf(p)])))]
       .map(line => JSON.parse(line)).map(([attribution, page, terms]) => el("p", {}, withTables(attribution.replace(/\.?$/, ".")), " ", terms, page ? [" ", outside(page[2], "Åpne kilden: " + page[1]), "."] : null)));
 }
 function more(body, load) {
@@ -278,6 +292,7 @@ function dataTable(caption, columns, rows, options) {
     const pages = Math.max(1, Math.ceil(seen.length / TABLE_ROWS)); if (page >= pages) page = 0;
     body.replaceChildren(...seen.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS).map(r => el("tr", {}, columns.map((c, i) =>
       el(i ? "td" : "th", { scope: i ? null : "row", class: c.number ? "num" : null, "data-head": i ? c.head : null }, c.cell ? c.cell(r) : c.number ? said(c.value(r) === null || c.value(r) === undefined ? null : number(c.value(r))) : said(c.value(r)))))));
+    body.setAttribute("data-rows", seen.length);   // all of them, also those on other pages of the table: the short note counts from it
     if (!seen.length) body.append(el("tr", {}, el("td", { colspan: columns.length }, o.empty || "Ingen rader passer.")));
     count.replaceChildren(number(seen.length) + " av " + number(o.of === undefined ? rows.length : o.of) + " rader");   // "of" is the whole list when the rows given are already a part of it
     pager.replaceChildren(...(pages > 1 ? [el("button", { type: "button", disabled: page === 0 ? "" : null, onclick: () => { page--; draw(); } }, "Forrige"),
