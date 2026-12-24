@@ -37,7 +37,7 @@ const brief = (() => {
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
         part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
-          fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", onPortal(f.url) ? link(f.url.slice(1), f.publisher + ": " + f.title) : outside(f.url, f.publisher + ": " + f.title),
+          fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.calculated ? el("strong", {}, "Regnestykke, ikke et tall fra en kilde: ") : null, f.statement, " ", onPortal(f.url) ? link(f.url.slice(1), f.publisher + ": " + f.title) : outside(f.url, f.publisher + ": " + f.title),
             f.from === "build" ? " (" + w.build + ")." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
   }
   return { draw };

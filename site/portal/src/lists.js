@@ -398,7 +398,7 @@ async function ministriesView() {
   visit("Departementer");
   const pages = ministry.cards(body.data);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "Departementene"), el("h1", { class: "small" }, pages ? "Hva står på spill i hvert departement?" : "Hvilke departementer kommer kommunens plikter fra?"),
-    pages ? el("p", { class: "lead" }, "Hvert departement har en side med budsjettet, hvem tjenestene er for, hva Riksrevisjonen fant og ideer til bedre tjenester.") : null, pages, ministry.waiting(page.audits_waiting),
+    pages ? el("p", { class: "lead" }, "Hvert departement har en side med budsjettet, hvem tjenestene er for, hva Riksrevisjonen fant og ideer til bedre tjenester.") : el("p", { class: "note" }, ministry.NOTHING), pages, ministry.waiting(page.audits_waiting),
     pages ? el("h2", { class: "small" }, "Hvilke departementer kommer kommunens plikter fra?") : null,
     ministryFinding(body.data, page), caveats(body), duties ? el("p", {}, link("duties", "Se paragrafene, lov for lov")) : null,
     others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress("law"), "Se " + number(others.page.found) + " paragrafer i lov til"), " som er funnet senere" + (others.page.found_by_a_model ? ", de fleste av KI" : "") + ". De er ikke validert, og de er ikke med i tallene her.") : null,

@@ -28,6 +28,7 @@ def test_only_the_audits_own_words_are_kept_and_not_the_committees():
     found = audits.read(text(), 7, "2025-2026")
     assert found["conclusions"] == ["Prøvene tar for lang tid.", "Ingen har oversikt."]
     assert found["graded_sentences"] == [f"Det er kritikkverdig at {HOD} ikke har fulgt opp."] and found["grades"] == ["kritikkverdig"]
+    assert found["grades_of"] == [{"ministry": HOD, "grades": ["kritikkverdig"]}]
     assert found["advice"] == [{"kind": "paragraph", "text": "Riksrevisjonen anbefaler departementet å:"}, {"kind": "item", "text": "følge med på ventetiden"}]
     assert (found["ministries"], found["ministries_from"]) == ([HOD], "findings")
 
@@ -74,3 +75,17 @@ def test_an_audit_the_committee_has_not_finished_and_a_yearly_one_are_listed_wit
 def test_too_few_audits_is_a_failed_run(tmp_path: Path):
     manifest = run_audits(tmp_path, newest=2025, get=source, retrieved_at="2026-12-24T12:00:00Z", pause=0)
     assert not manifest["ok"] and manifest["failures"][0].startswith("too_few_audits_listed")
+
+
+def test_a_grade_is_given_only_to_the_ministries_the_graded_sentence_names():
+    """An audit of three can be sharp on two of them (Dokument 3:5 (2024-2025)); the third is not given their grade."""
+    three = [HOD, "Arbeids- og inkluderingsdepartementet", "Kommunal- og distriktsdepartementet"]
+    said = [f"Det er sterkt kritikkverdig at {three[0]} og Arbeids- og sosialdepartementet ikke har gjort nok.", f"Det er ikke tilfredsstillende at {HOD} mangler tall.", "Dette er kritikkverdig."]
+    given = {g["ministry"]: g["grades"] for g in audits.grades_of(three, ["sterkt kritikkverdig", "kritikkverdig", "ikke tilfredsstillende"], said)}
+    assert given == {three[0]: ["sterkt kritikkverdig", "ikke tilfredsstillende"], three[1]: ["sterkt kritikkverdig"], three[2]: []}, "a former name counts, and a sentence that names nobody gives nobody a grade"
+    assert audits.grades_of([HOD], ["kritikkverdig"], ["Dette er kritikkverdig."]) == [{"ministry": HOD, "grades": ["kritikkverdig"]}], "an audit of one ministry is about that one"
+
+
+def test_stortingets_line_on_where_the_papers_are_is_not_riksrevisjonens_advice():
+    body = text().replace("<Liste><Pkt><A>følge med".encode(), "<A>Sakens dokumenter er tilgjengelige på sakssiden på stortinget.no.</A><Liste><Pkt><A>følge med".encode())
+    assert b"sakssiden" in body and [a["text"] for a in audits.read(body, 7, "2025-2026")["advice"]] == ["Riksrevisjonen anbefaler departementet å:", "følge med på ventetiden"]

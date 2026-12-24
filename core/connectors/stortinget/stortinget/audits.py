@@ -11,6 +11,9 @@ recommends. The committee's remarks, the minister's answer and the background ar
 introduction as the ones the audit is of. ``ministries_from`` says which. A ministry that has changed its name is given today's, by the
 table ``SUCCESSORS``; one that was split has no row there and is kept as it is written.
 
+**A grade is one ministry's only when the graded sentence names it** (``grades_of``), or when the audit is of that ministry alone. In an audit of
+several, a sentence that names none of them gives none of them the grade; the sentence itself is kept.
+
 An audit the committee has not finished has no such text. It is listed with its title and its address, and nothing is said of what it found.
 The yearly collections (Dokument 1, 3:1 and 3:2) hold many cases for many ministries in one text, and are listed only.
 """
@@ -41,6 +44,7 @@ _HEADING = {"conclusions": re.compile(r"^(?:Riksrevisjonens? |Hoved)?konklusjon(
 _COMMITTEE = re.compile(r"komit[eé]|merknad", re.I)
 _PART = re.compile(r"Dokument 3:(\d+) \((\d{4})")   # one recommendation can treat two audits, each under its own heading
 _SUBJECT = re.compile(r"revisjonsobjekt|ansvarlig departement|forelagt|lagt fram for|presentert for|forelagd", re.I)
+_OF_THE_CASE = re.compile(r"^(?:Dokumenta?(?:ene)? i saka|Sakens dokumenter)\b.*stortinget\.no", re.I)   # Stortinget's own line on where the papers are
 _SENTENCE = re.compile(r"(?<=[.!?»])\s+(?=[A-ZÆØÅ«])")
 
 
@@ -102,6 +106,14 @@ def _ministries(texts: list[str]) -> list[str]:
     return list(dict.fromkeys(SUCCESSORS.get(n, n) for text in texts for n in _NAMES.findall(text)))
 
 
+def grades_of(ministries: list[str], grades: list[str], graded: list[str]) -> list[dict[str, Any]]:
+    """For each ministry the audit is of, the grades that are given to it: all of them when it stands alone, else those of the sentences that name it."""
+    if len(ministries) == 1:
+        return [{"ministry": ministries[0], "grades": list(grades)}]
+    own = {m: [s for s in graded if m in _ministries([s])] for m in ministries}
+    return [{"ministry": m, "grades": [name for name, pattern in GRADES if any(pattern.search(s) for s in own[m])]} for m in ministries]
+
+
 def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     """Riksrevisjonen's conclusions, graded sentences and advice on one audit, word for word."""
     try:
@@ -119,7 +131,7 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
         if len(parts) > 1 and of != (number, session[:4]):
             continue   # the other audit in the same recommendation, or what the committee says of both
         place = _place(headings)
-        if place:
+        if place and not _OF_THE_CASE.search(text):
             kept[place].append((kind, text))
             if place == "assessment":
                 grade_headings += [h for h in headings if any(p.search(h) for _, p in GRADES) and h not in grade_headings]
@@ -132,4 +144,5 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     source = "findings" if named else None
     if not named and (named := _ministries([t for _, t in kept["scope"] if _SUBJECT.search(t)])):
         source = "scope"
-    return {"conclusions": points, "grades": grades, "graded_sentences": list(dict.fromkeys(graded)), "advice": advice, "ministries": named, "ministries_from": source}
+    graded = list(dict.fromkeys(graded))
+    return {"conclusions": points, "grades": grades, "grades_of": grades_of(named, grades, graded), "graded_sentences": graded, "advice": advice, "ministries": named, "ministries_from": source}

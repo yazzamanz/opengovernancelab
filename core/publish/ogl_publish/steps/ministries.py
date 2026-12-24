@@ -56,7 +56,8 @@ MINISTRY_AUDIT = Table(
         Column("id", nullable=False), Column("number", "integer", nullable=False, description="N in Dokument 3:N"), Column("session", nullable=False), Column("title", nullable=False),
         Column("yearly", "boolean", nullable=False, description="Dokument 3:1 and 3:2, which gather many cases; they are listed only"), Column("read", "boolean", nullable=False, description="whether the findings were read; false while the committee is at work"),
         Column("ministries", "json", nullable=False, description="those the assessment, the advice or the conclusions name"), Column("ministries_from"),
-        Column("grades", "json", nullable=False, description="Riksrevisjonen's own grades of criticism, the strongest first"), Column("graded_sentences", "json", nullable=False), Column("conclusions", "json", nullable=False),
+        Column("grades", "json", nullable=False, description="Riksrevisjonen's own grades of criticism, the strongest first"), Column("graded_sentences", "json", nullable=False),
+        Column("grades_of", "json", nullable=False, description="ministry and grades: those of the sentences that name it, or all when the audit is of it alone. An empty list: no graded sentence names it"), Column("conclusions", "json", nullable=False),
         Column("advice", "json", nullable=False, description="kind (paragraph or item) and text"), Column("document_url", nullable=False), Column("recommendation_url"), Column("case_url", nullable=False),
     ))
 TABLES = (MINISTRY_BUDGET, MINISTRY_STAFF, MINISTRY_LINE, MINISTRY_AUDIT)

@@ -10,7 +10,11 @@ const percent = (now, before) => before ? Math.round((now - before) / before * 1
 const more = (now, before) => signed(now - before, kr) + (percent(now, before) === null ? "" : " (" + signed(percent(now, before), n => pct(n)) + ")");
 const at = (name, place) => "departementer/" + enc(name) + (place ? "/" + place : "");
 const amountOf = (line, n) => n.toLocaleString("nb-NO", { maximumFractionDigits: Math.abs(n) < 1000 && !Number.isInteger(n) ? 1 : 0 }) + (line.unit === "personer" ? "" : line.unit === "prosent" ? " %" : " " + line.unit);
-const sharpest = audits => GRADES.find(g => audits.some(a => a.grades.includes(g)));
+const sharpest = audits => GRADES.find(g => audits.some(a => a.own_grades.includes(g)));   // own_grades: those Riksrevisjonen gives this ministry, not another one in the same audit
+// A part the build could not fetch: said in words, with the way to the source, and never shown as zero or none (issue #634).
+const MISSING = "Ikke hentet denne gangen", DFO = "https://statsregnskapet.dfo.no/", AUDITS = "https://www.riksrevisjonen.no/rapporter/";
+const missing = (id, title, what, href, words) => el("section", {}, heading(id, title), el("p", { class: "note" }, "Vi fikk ikke hentet " + what + " da siden ble bygget. Det betyr ikke at det ikke finnes. ", outside(href, words), "."));
+const gradeWords = a => a.own_grades.length ? a.own_grades[0] : a.grades.length ? "karakteren navngir ikke dette departementet" : "ingen karakter";
 const folded = (words, ...inside) => el("details", {}, el("summary", {}, words), inside);
 const auditName = a => "Dokument 3:" + a.number + " (" + a.session.replace("-", "–") + ")";
 
@@ -18,23 +22,24 @@ const auditName = a => "Dokument 3:" + a.number + " (" + a.session.replace("-", 
 function glance(name, m) {
   const { budget, staff, lines, audits } = m, first = (lines || [])[0], then = first && (first.ahead || []).find(a => a.alternative === MAIN && a.year === "2035"), grade = audits && sharpest(audits), year = staff && Object.keys(staff.fte).sort().at(-1);
   const card = (place, head, big, under) => el("li", {}, link(at(name, place), head), el("strong", {}, big), el("span", { class: "soft" }, under));
-  return el("ul", { class: "d-glance", "aria-label": "Nøkkeltall" }, budget ? card("budsjett", "Statsbudsjettet " + budget.year, kr(budget.now), more(budget.now, budget.before) + " fra " + budget.year_before) : null,
-    first ? card("brukere", first.title, amountOf(first, first.value), then ? "I " + first.year + ". " + signed(percent(then.value, first.value), n => pct(n)) + " til 2035" : "I " + first.year) : null,
-    staff ? card("ansatte", "Årsverk", number(staff.fte[year]), "I " + year + ", med underliggende virksomheter") : null,
-    audits ? card("riksrevisjonen", "Riksrevisjonen", number(audits.length) + (audits.length === 1 ? " rapport" : " rapporter"), grade ? "Strengeste kritikk: " + grade : audits.length ? "Ingen kritikk med karakter" : "Ingen funnet siden høsten 2023") : null);
+  return el("ul", { class: "d-glance", "aria-label": "Nøkkeltall" }, budget ? card("budsjett", "Statsbudsjettet " + budget.year, kr(budget.now), more(budget.now, budget.before) + " fra " + budget.year_before) : card("budsjett", "Statsbudsjettet", MISSING, "Se hvor tallene finnes"),
+    first ? card("brukere", first.title, amountOf(first, first.value), then ? "I " + first.year + ". " + signed(percent(then.value, first.value), n => pct(n)) + " til 2035" : "I " + first.year) : lines ? null : card("brukere", "Brukere", MISSING, "Se hvor tallene finnes"),
+    staff ? card("ansatte", "Årsverk", number(staff.fte[year]), "I " + year + ", med underliggende virksomheter") : card("ansatte", "Årsverk", MISSING, "Se hvor tallene finnes"),
+    audits ? card("riksrevisjonen", "Riksrevisjonen", number(audits.length) + (audits.length === 1 ? " rapport" : " rapporter"), grade ? "Strengeste kritikk: " + grade : audits.length ? "Ingen karakter til dette departementet" : "Ingen funnet siden høsten 2023") : card("riksrevisjonen", "Riksrevisjonen", MISSING, "Se hvor rapportene finnes"));
 }
 
 function auditsPart(name, audits) {
-  if (!audits) return null;
-  const strength = a => { const i = GRADES.findIndex(g => a.grades.includes(g)); return i < 0 ? GRADES.length : i; };
-  const one = a => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, a.title), el("span", { class: "ki-when" }, auditName(a) + (a.grades.length ? " · " + a.grades[0] : " · ingen karakter")), a.conclusions.length ? el("span", { class: "d-first" }, "«" + a.conclusions[0] + "»") : null)),
+  if (!audits) return missing("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre", "rapportene fra Riksrevisjonen", AUDITS, "Se rapportene hos Riksrevisjonen");
+  const strength = a => { const i = GRADES.findIndex(g => a.own_grades.includes(g)); return i < 0 ? GRADES.length : i; };
+  const one = a => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, a.title), el("span", { class: "ki-when" }, auditName(a) + " · " + gradeWords(a)), a.conclusions.length ? el("span", { class: "d-first" }, "«" + a.conclusions[0] + "»") : null)),
     el("div", { class: "d-in" }, a.conclusions.length ? [el("h4", {}, "Dette fant Riksrevisjonen"), el("ul", {}, a.conclusions.map(c => el("li", {}, c)))] : null,
       a.advice.length ? [el("h4", {}, "Dette anbefaler Riksrevisjonen"), a.advice.some(x => x.kind === "item") ? advice(a.advice) : a.advice.map(x => el("p", {}, x.text))] : null,
+      a.graded_sentences.length ? [el("h4", {}, "Slik ordlegger Riksrevisjonen kritikken"), el("ul", {}, a.graded_sentences.map(s => el("li", {}, "«" + s + "»")))] : null,
       a.ministries.length > 1 ? el("p", { class: "soft" }, "Rapporten gjelder også ", a.ministries.filter(x => x !== name).map((x, i) => [i ? ", " : "", link(at(x), x)]), ".") : null,
       el("p", {}, a.recommendation_url ? [outside(a.recommendation_url, "Les Stortingets behandling"), " · "] : null, outside(a.document_url, "Les hele rapporten"), " · ", outside(a.case_url, "Se saken"))));
   const rows = [...audits].sort((a, b) => strength(a) - strength(b)), shown = rows.slice(0, 4), rest = rows.slice(4);
   return el("section", { class: "d-audits" }, heading("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre"),
-    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de med strengest kritikk først. Ordene er Riksrevisjonens egne. Hva departementet har gjort etterpå, står ikke her."),
+    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de med strengest kritikk av departementet først. Ordene er Riksrevisjonens egne. Hva departementet har gjort etterpå, står ikke her."),
       shown.map(one), rest.length ? folded("Vis " + number(rest.length) + (rest.length === 1 ? " rapport til" : " rapporter til"), rest.map(one)) : null]
       : el("p", {}, "Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet. Vi har sett på rapporter Stortinget har behandlet siden høsten 2023."),
     source("Riksrevisjonen, gjengitt i innstillingene fra Stortingets kontroll- og konstitusjonskomité."));
@@ -47,7 +52,8 @@ function advice(rows) {
 }
 
 function linesPart(lines) {
-  if (!lines || !lines.length) return null;
+  if (!lines) return missing("brukere", "Hvem tjenestene er for, og hva som kommer", "tallene på brukere og innbyggere", "https://www.ssb.no/", "Se tallene hos SSB");
+  if (!lines.length) return null;
   const said = l => { const years = Object.keys(l.years).sort(), old = years[0]; return el("p", {}, el("strong", {}, amountOf(l, l.value)), " " + l.means + (/^\d/.test(l.year) ? ", " + l.year : "") + ". I " + old + " var tallet " + amountOf(l, l.years[old]) + "."); };
   const pictures = l => { const rows = (l.ahead || []).filter(a => a.alternative === MAIN), of = (y, alt) => l.ahead.find(a => a.year === y && a.alternative === alt).value, most = Math.max(l.value, ...rows.map(a => a.value));
     return rows.length ? [country.bars([{ name: l.year, said: amountOf(l, l.value), parts: [{ n: l.value, look: "solid", words: l.title }] }, ...rows.map(a => ({ name: a.year + (l.kind === "right" ? " (SSBs framskriving)" : " (regnestykke)"), said: amountOf(l, a.value) + " (" + signed(percent(a.value, l.value), n => pct(n)) + ")", parts: [{ n: a.value, look: "pale", words: l.title }] }))], most, l.title + " framover"),
@@ -61,7 +67,7 @@ function linesPart(lines) {
 }
 
 function budgetPart(b) {
-  if (!b) return null;
+  if (!b) return missing("budsjett", "Statsbudsjettet", "statsbudsjettet", DFO, "Se bevilgningene hos DFØ");
   const top = b.chapters.slice(0, 8), most = Math.max(...top.flatMap(c => [c.now, c.before]), 1), label = c => Number(c.chapter) + " " + c.chapter_title, words = b.year + "", apart = b.apart;
   const pair = c => [{ n: c.now, look: "solid", words }];
   const aside = [apart.loans_and_capital.now || apart.loans_and_capital.before ? "Lån og kapital er " + kr(apart.loans_and_capital.now) + "." : null, apart.oil_fund.now || apart.oil_fund.before ? "Overføringen til oljefondet er " + kr(apart.oil_fund.now) + "." : null].filter(Boolean);
@@ -72,12 +78,13 @@ function budgetPart(b) {
     el("h3", {}, "Hva slags utgifter det er"), country.bars(b.groups.map(g => ({ name: GROUP[g.group], said: kr(g.now) + ", " + more(g.now, g.before), parts: pair(g) })), Math.max(...b.groups.map(g => g.now), 1), "Utgifter etter type"),
     folded("Se alle kapitlene (" + number(b.chapters.length) + ")", dataTable("Vedtatt budsjett i millioner kroner, uten lån og kapital.", [{ head: "Kapittel", value: label, cell: c => outside(c.url, label(c)) }, { head: String(b.year_before), number: true, value: c => c.before, cell: c => number(Math.round(c.before / 1e6)) },
       { head: String(b.year), number: true, value: c => c.now, cell: c => number(Math.round(c.now / 1e6)) }, { head: "Endring", number: true, value: c => c.now - c.before, cell: c => signed(Math.round((c.now - c.before) / 1e6), number) }], b.chapters, { id: "d-kapitler", label: "Finn et kapittel" })),
+    b.adopted_by === "stortinget" ? null : el("p", {}, "Dette er det nyeste vedtatte budsjettet vi har. Har Stortinget vedtatt et nyere, fikk vi ikke hentet det. ", outside("https://www.stortinget.no/no/Saker-og-publikasjoner/Statsbudsjettet/", "Se statsbudsjettet hos Stortinget"), "."),
     el("p", { class: "soft" }, "Tallene er ikke justert for prisvekst, og oppgaver kan ha flyttet mellom departementer. En endring betyr derfor ikke alltid mer eller mindre til tjenesten."),
     source(b.adopted_by === "stortinget" ? ["Stortingets budsjettvedtak for " + b.year + " og ", outside("https://statsregnskapet.dfo.no/", "DFØ"), " for " + b.year_before + ". Vi har lagt sammen tallene."] : [outside("https://statsregnskapet.dfo.no/", "DFØ, bevilgninger"), ". Vi har lagt sammen tallene."]));
 }
 
 function staffPart(s) {
-  if (!s) return null;
+  if (!s) return missing("ansatte", "Hvor mange som arbeider der", "tallet på årsverk", "https://www.ssb.no/statbank/table/12623", "Se tallene hos SSB");
   const years = Object.keys(s.fte).sort().slice(-10), last = years.at(-1);
   return el("section", {}, heading("ansatte", "Hvor mange som arbeider der"),
     el("p", {}, number(s.fte[last]) + " årsverk i departementet og virksomhetene under det i " + last + ". Sykehus, statlige selskaper og kommuner er ikke med. Virksomheter har flyttet mellom departementer, og det kan forklare store hopp."),
@@ -87,16 +94,19 @@ function staffPart(s) {
 const unknown = m => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul", {}, [
   "Hvor gode tjenestene er for dem som bruker dem. Tallene viser penger, folk og antall.", "Hva departementet har gjort etter kritikken fra Riksrevisjonen.",
   m.lines && m.lines.length ? "Hvor mange som har rett til hver tjeneste. Vi viser hvem som bruker den, eller hvem som har alderen for det." : null,
-  "Hva departementet selv har på høring. Regjeringen.no lar ikke programmer lese de sidene."].filter(Boolean).map(t => el("li", {}, t))));
+  ["Fristene for det departementet selv har på høring. ", link("horinger", "Se de nyeste høringene fra departementene"), "."]].filter(Boolean).map(t => el("li", {}, t))));
 
+const NO_BRIEF = "KI-oppsummeringen er ikke med denne gangen. Vi viser den bare når alle tallene den bygger på, er hentet og er de samme som da den ble skrevet.";
+const NOTHING = "Vi fikk ikke hentet budsjettet, brukertallene, årsverkene eller rapportene fra Riksrevisjonen da siden ble bygget. Under står lovene og forskriftene.";
 async function open(...args) {
   const place = args.length > 1 && PLACES.includes(args.at(-1)) ? args.pop() : null, name = args.join("/");
-  const body = await api("/ministries/" + enc(name)), m = body.data, held = m.budget || m.staff || (m.lines || []).length;
+  const body = await api("/ministries/" + enc(name)), m = body.data, held = [m.budget, m.staff, m.lines, m.audits].some(Boolean);
   visit(short(name, 30));
-  const parts = !held ? [] : [m.audits ? ["riksrevisjonen", "Riksrevisjonen"] : null, (m.lines || []).length ? ["brukere", "Brukere og framtid"] : null, m.budget ? ["budsjett", "Budsjett"] : null, m.staff ? ["ansatte", "Ansatte"] : null, ["lover", "Lover og forskrifter"]].filter(Boolean);
+  const parts = !held ? [] : [["riksrevisjonen", "Riksrevisjonen"], !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "Departement"), el("h1", { class: "small" }, name),
     held ? glance(name, m) : null,
-    m.brief ? brief.draw(m.brief, name, null, null, { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null,
+    m.brief ? brief.draw(m.brief, name, null, null, { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : el("p", { class: "note" }, NO_BRIEF),
+    held ? null : el("p", { class: "note" }, NOTHING),
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
     held ? [auditsPart(name, m.audits), linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
     el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
@@ -107,16 +117,18 @@ async function open(...args) {
 
 // The list: what each ministry has to decide on, in one line that AI wrote and is marked as such, and three figures. By name, so nobody is ranked.
 function cards(rows) {
-  const some = rows.filter(r => r.short && r.short.budget).sort((a, b) => a.ministry.localeCompare(b.ministry, "nb"));
+  const some = rows.filter(r => r.short).sort((a, b) => a.ministry.localeCompare(b.ministry, "nb"));
   if (!some.length) return null;
+  if (!some.some(r => r.short.budget || r.short.fte || r.short.audits)) return null;   // nothing was fetched: the list says so (lists.js)
   const one = r => { const s = r.short, b = s.budget; return el("li", {}, el("h3", {}, link(at(r.ministry), r.ministry)),
     s.headline ? el("p", {}, kiTag(s.headline.kind), " ", s.headline.text, " ", el("span", { class: "soft" }, s.headline.mark)) : null,
-    el("p", { class: "d-facts" }, "Budsjett " + b.year + ": " + kr(b.now) + " (" + signed(percent(b.now, b.before), n => pct(n)) + " fra " + b.year_before + ")" + (s.fte ? " · " + number(s.fte) + " årsverk" : "") + (s.audits ? " · " + number(s.audits.read) + (s.audits.read === 1 ? " rapport" : " rapporter") + " fra Riksrevisjonen" + (s.audits.sharpest ? ", " + number(s.audits.sharpest) + " med strengeste kritikk" : "") : ""))); };
+    el("p", { class: "d-facts" }, b ? "Budsjett " + b.year + ": " + kr(b.now) + " (" + signed(percent(b.now, b.before), n => pct(n)) + " fra " + b.year_before + ")" : "Budsjettet er ikke hentet denne gangen", " · " + (s.fte ? number(s.fte) + " årsverk" : "årsverkene er ikke hentet"),
+      " · " + (s.audits ? number(s.audits.read) + (s.audits.read === 1 ? " rapport" : " rapporter") + " fra Riksrevisjonen" + (s.audits.sharpest ? ", " + number(s.audits.sharpest) + " med strengeste kritikk" : "") : "rapportene fra Riksrevisjonen er ikke hentet"))); };
   return el("section", {}, el("h2", {}, "Velg et departement"), el("ul", { class: "d-cards" }, some.map(one)));
 }
 function waiting(rows) {
   return !rows || !rows.length ? null : el("section", {}, el("h2", {}, "Rapporter Stortinget ikke er ferdig med"), el("p", {}, "Riksrevisjonen har levert disse. Vi viser funnene på siden til departementet når komiteen har behandlet dem."),
     el("ul", {}, rows.map(a => el("li", {}, outside(a.document_url, a.title), " ", el("span", { class: "soft" }, auditName(a) + ". "), outside(a.case_url, "Se saken")))));
 }
-return { open, cards, waiting, glance, auditsPart, linesPart, budgetPart };
+return { open, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, NOTHING };
 })();

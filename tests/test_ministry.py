@@ -68,13 +68,15 @@ def ssb_rows() -> list[dict]:
     return rows + ages() + staff + [{**staff[0], "unit_name": "Staten i alt"}]
 
 
-def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False) -> dict:
+def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None) -> dict:
+    """``own`` gives a ministry other grades than the audit as a whole has."""
     return {"id": f"storting:audit:{number}", "number": number, "session": "2025-2026", "title": f"Prøve {number}", "yearly": yearly, "read": read, "ministries": list(of), "ministries_from": "findings" if of else None,
-            "grades": list(grades) if read else [], "graded_sentences": [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
+            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades))} for m in of] if read else [],
+            "graded_sentences": ["Det er slik det er sagt."] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
             "document_url": f"https://www.stortinget.no/dok3-{number}.pdf", "case_url": f"https://www.stortinget.no/sak/{number}", "recommendation_url": f"https://data.stortinget.no/{number}" if read or yearly else None}
 
 
-AUDITS = [audit(7, HOD), audit(8, HOD, AID, grades=("sterkt kritikkverdig",)), audit(9, read=False), audit(2, read=False, yearly=True)]
+AUDITS = [audit(7, HOD), audit(8, HOD, AID, grades=("sterkt kritikkverdig",), own={AID: []}), audit(9, read=False), audit(2, read=False, yearly=True)]
 
 
 # --- the arithmetic ----------------------------------------------------------------------------------------------
@@ -119,7 +121,7 @@ def test_the_staff_of_a_ministry_leaves_out_the_years_before_it_was_there():
 def brief(ministry_figures: MinistryFigures | None = None) -> dict:
     option = {"gives": "Mer tid.", "costs": "Mer arbeid.", "facts": ["rapport"]}
     row = {"id": f"ministry_brief-{HOD}", "kind": "ministry_brief", "ministry": HOD, "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
-           "headline": a("Flere eldre på sykehus", "line:liggedoegn:percent:2035"), "summary": [a("Det blir {line:liggedoegn:percent:2035} prosent flere døgn.", "line:liggedoegn:percent:2035", kind="fakta")], "changes": [],
+           "headline": a("Flere eldre på sykehus", "line:liggedoegn:percent:2035"), "summary": [a("Det blir {line:liggedoegn:percent:2035} prosent flere døgn.", "line:liggedoegn:percent:2035")], "changes": [],
            "patterns": [{"title": "Alder og ventetid", **a("Flere eldre og lang ventetid.", "line:liggedoegn:percent:2035", "rapport")}],
            "decisions": [{"title": "Hva skal gjøres hjemme?", "when": "2027", "why": a("Ventetiden er lang.", "rapport"),
                           "options": [{"field": "Teknologi", "title": "Følg opp hjemme", **option}, {"field": "Regler", "title": "Enklere henvisning", **option}]}],
@@ -218,12 +220,22 @@ def test_a_summary_is_left_out_when_a_figure_has_changed_and_stops_the_build_wit
     (lambda b: b["ideas"][0].update(facts=["finnes-ikke"]), "fact_not_held: finnes-ikke"),
     (lambda b: b["ideas"][0].update(facts=[]), "rests_on_nothing: ideas"),
     (lambda b: b.pop("ideas"), "brief_not_read"),
+    (lambda b: b["summary"][0].update(kind="fakta"), "arithmetic_called_a_fact: summary: line:liggedoegn:percent:2035"),
 ])
 def test_an_idea_is_held_to_the_same_rules_as_the_rest(served, change, reason: str):
     figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows()), AUDITS))}.get)
     row = brief()
     change(row)
     assert reason in check(row, figures, "ministry", MORE)[1]
+
+
+def test_our_own_arithmetic_has_our_name_and_a_projection_has_the_table_it_is_from():
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows(), budget_rows(DFO, DECISIONS)[0]), AUDITS))}.get)
+    ours = [figures.of("line:liggedoegn:ahead:2035", HOD), figures.of("cost:alderspensjon:2035", AID), figures.of("cost:alderspensjon:each", AID)]
+    assert all(f.calculated and f.source["publisher"] == "Lovgraf Norge" and f.source["url"].endswith("/brukere") for f in ours)
+    then, now = figures.of("line:alderspensjon:change:2035", AID), figures.of("line:alderspensjon:now", AID)
+    assert not then.calculated and then.source["url"].endswith("/14740") and now.table == "07459"
+    assert "50 prosent" in figures.of("line:oppklart:since:2024", "Justis- og beredskapsdepartementet").statement
 
 
 def test_a_finding_without_the_address_it_was_read_at_stops_the_build(tmp_path: Path):
@@ -255,8 +267,31 @@ def test_the_strongest_criticism_stands_first_and_an_audit_says_which_others_it_
     data = get(served[1], "/v1/ministries/" + quote(HOD))["data"]
     node = render("ministry.auditsPart", {"__args": [HOD, data["audits"][::-1]]})
     assert [text(s).split("Dokument")[0] for s in find(node, "summary")] == ["Prøve 8", "Prøve 7"] and "Rapporten gjelder også " + AID in text(node)
+    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt.»" in text(node)
+    others = render("ministry.auditsPart", {"__args": [AID, landing_of({"ministry_audit": AUDITS}.get, AID)["audits"]]})
+    assert "karakteren navngir ikke dette departementet" in text(others) and "sterkt kritikkverdig" not in text(others)
     assert "https://data.stortinget.no/8" in [x["attrs"]["href"] for x in find(node, "a")]
-    assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]})) and render("ministry.auditsPart", {"__args": [HOD, None]}) is None
+    assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]}))
+
+
+@needs_node
+@pytest.mark.parametrize("part, args, source", [("auditsPart", [HOD, None], "riksrevisjonen.no"), ("linesPart", [None], "ssb.no"), ("budgetPart", [None], "dfo.no"), ("staffPart", [None], "ssb.no")])
+def test_a_part_that_was_not_fetched_is_said_in_words_with_the_way_to_the_source(part: str, args: list, source: str):
+    """A night when one source does not answer (issue #634): never zero, and never "none"."""
+    node = render(f"ministry.{part}", {"__args": args})
+    assert "Vi fikk ikke hentet" in text(node) and "Det betyr ikke at det ikke finnes." in text(node) and source in find(node, "a")[0]["attrs"]["href"]
+    glance = text(render("ministry.glance", {"__args": [HOD, {"budget": None, "staff": None, "lines": None, "audits": None}]}))
+    assert glance.count("Ikke hentet denne gangen") == 4 and "0" not in glance
+    row = {"ministry": HOD, "short": {"budget": None, "fte": 100, "audits": None, "headline": None}}
+    card = text(render("ministry.cards", {"__args": [[row]]}))
+    assert "Budsjettet er ikke hentet denne gangen" in card and "rapportene fra Riksrevisjonen er ikke hentet" in card
+
+
+def test_the_plain_page_says_what_was_not_fetched(served):
+    pages = plainpages._Pages.__new__(plainpages._Pages)
+    pages.noted = {}
+    words = "".join(plainpages._ministry(pages, "departement/x.html", HOD, {"budget": None, "staff": None, "lines": None, "audits": None, "brief": None}))
+    assert words.count("Vi fikk ikke hentet") == 4 and "KI-oppsummeringen er ikke med denne gangen." in words
 
 
 @needs_node

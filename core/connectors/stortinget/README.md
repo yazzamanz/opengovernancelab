@@ -108,4 +108,6 @@ It lists every audit Riksrevisjonen has sent Stortinget as `Dokument 3:N` since 
 - **Listed only:** an audit the committee has not finished, and the yearly collections (Dokument 3:1 and 3:2). `read` is false, and nothing is said of what they found.
 - riksrevisjonen.no refuses programs, and is not asked.
 
+`grades_of` gives each ministry its own grades: those of the graded sentences that name it, or all when the audit is of it alone.
+
 The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's.

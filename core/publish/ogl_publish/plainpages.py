@@ -488,7 +488,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
              *(["<h3>Ideer: slik kan KI, digitalisering og enklere regler hjelpe</h3>",
                 ul(said("forslag", f"{escape(i['title'])}. {escape(i['what'])} Gir: {escape(i['gives'])} Krever: {escape(i['needs'])}", i["facts"]) for i in brief["ideas"])] if brief.get("ideas") else []),
              "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
-             "<h3>Fakta og kilder</h3>", ul(said("fakta", escape(f["statement"]), [f["id"]]) + (f" ({figures})" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+             "<h3>Fakta og kilder</h3>", ul((f"[Regnestykke] {escape(f['statement'])} (Regnet ut av {pages.web(f['url'], f['publisher'])})" if f.get("calculated") else said("fakta", escape(f["statement"]), [f["id"]])) + (f" ({figures})" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
                                             for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
@@ -596,18 +596,27 @@ def _money(value: int) -> str:
 
 def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[str]:
     """One ministry as ministry.js shows it: the AI summary, Riksrevisjonen's findings, whom the services are for, the budget and the staff."""
-    body = _brief(pages, m["brief"], name, "departementet", "tall fra denne siden") if m["brief"] else []
-    if m["audits"] is not None:
+    body = _brief(pages, m["brief"], name, "departementet", "tall fra denne siden") if m["brief"] else [p("KI-oppsummeringen er ikke med denne gangen. Den vises bare når alle tallene den bygger på, er hentet og uendret.")]
+
+    def missing(id_: str, title: str, what: str, href: str, words: str) -> list[str]:
+        """A part the build could not fetch, as ministry.js says it: never as zero or none."""
+        return [f'<h2 id="{id_}">{title}</h2>', p(f"Vi fikk ikke hentet {what} da siden ble bygget. Det betyr ikke at det ikke finnes. ", pages.web(href, words), ".")]
+    if m["audits"] is None:
+        body += missing("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre", "rapportene fra Riksrevisjonen", "https://www.riksrevisjonen.no/rapporter/", "Se rapportene hos Riksrevisjonen")
+    else:
         body += ['<h2 id="riksrevisjonen">Hva Riksrevisjonen mener bør bli bedre</h2>',
                  p("Ordene er Riksrevisjonens egne, gjengitt i innstillingene fra Stortingets kontroll- og konstitusjonskomité. Hva departementet har gjort etterpå, står ikke her.") if m["audits"]
                  else p("Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet, blant dem Stortinget har behandlet siden høsten 2023.")]
         for r in m["audits"]:
             body += [f"<h3>{escape(r['title'])}</h3>",
-                     p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", f"Kritikk: {escape(', '.join(r['grades']))}. " if r["grades"] else "Ingen karakter. ",
+                     p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", f"Kritikk: {escape(', '.join(r['own_grades']))}. " if r["own_grades"] else "Karakteren i rapporten navngir ikke dette departementet. " if r["grades"] else "Ingen karakter. ",
                        pages.web(r["recommendation_url"], "Stortingets behandling"), ", ", pages.web(r["document_url"], "hele rapporten"), "."),
                      (p("Dette fant Riksrevisjonen:") + ul(map(escape, r["conclusions"]))) if r["conclusions"] else "",
+                     (p("Slik ordlegger Riksrevisjonen kritikken:") + ul(map(escape, r["graded_sentences"]))) if r["graded_sentences"] else "",
                      (p("Dette anbefaler Riksrevisjonen:") + ul(escape(x["text"]) for x in r["advice"])) if r["advice"] else ""]
-    if m["lines"]:
+    if m["lines"] is None:
+        body += missing("brukere", "Hvem tjenestene er for, og hva som kommer", "tallene på brukere og innbyggere", "https://www.ssb.no/", "Se tallene hos SSB")
+    elif m["lines"]:
         body += ['<h2 id="brukere">Hvem tjenestene er for, og hva som kommer</h2>',
                  p("Tallene er eksempler vi har valgt. Tallene framover er et regnestykke der like stor del av hver aldersgruppe bruker tjenesten som i dag. De er ikke en prognose.")]
         for r in m["lines"]:
@@ -623,7 +632,11 @@ def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[st
                  p(f"{_money(b['now'])} millioner kroner er vedtatt for {b['year']}, mot {_money(b['before'])} millioner i budsjettet for {b['year_before']}. Lån, kapital og overføringen til oljefondet er ikke med."),
                  table("Kapitlene i millioner kroner, ikke justert for prisvekst", ["Kapittel", str(b["year_before"]), str(b["year"])],
                        [[pages.web(c["url"], f"{int(c['chapter'])} {c['chapter_title']}"), _money(c["before"]), _money(c["now"])] for c in b["chapters"]])]
-    if m["staff"]:
+    else:
+        body += missing("budsjett", "Statsbudsjettet", "statsbudsjettet", "https://statsregnskapet.dfo.no/", "Se bevilgningene hos DFØ")
+    if not m["staff"]:
+        body += missing("ansatte", "Hvor mange som arbeider der", "tallet på årsverk", "https://www.ssb.no/statbank/table/12623", "Se tallene hos SSB")
+    else:
         s = m["staff"]
         body += ['<h2 id="ansatte">Hvor mange som arbeider der</h2>', table(f"Avtalte årsverk i departementet og virksomhetene under det (SSB, tabell {s['table']})", ["År", "Årsverk"], [[y, number(v)] for y, v in sorted(s["fte"].items())])]
     return body
@@ -641,7 +654,7 @@ def _ministries(pages: _Pages) -> None:
         words = pages.to(listing, ministry_file(name), name) if name in files else escape(name)
         return words + f": {number(r['laws'])} lover og {number(r['regulations'])} forskrifter" + (f". [{KI_STATEMENTS[head['kind']]}] {escape(head['text'])} ({escape(head['mark'])})" if head else "")
     pages.write(listing, "Departementer", [
-        p("Hvert departement med statsbudsjettet, hvem tjenestene er for, hva Riksrevisjonen har funnet, og ideer til forbedring.") if files else "", ul(map(said, rows))], ["ministries"], "departementer", ["ministries.json"])
+        p("Hvert departement med statsbudsjettet, hvem tjenestene er for, hva Riksrevisjonen har funnet, og ideer til forbedring.") if files else p("Vi fikk ikke hentet budsjettet, brukertallene, årsverkene eller rapportene fra Riksrevisjonen da siden ble bygget."), ul(map(said, rows))], ["ministries"], "departementer", ["ministries.json"])
     for name, file in files.items():
         here = ministry_file(name)
         pages.write(here, name, _ministry(pages, here, name, pages.data(file)), ["ministries"], f"departementer/{quote(name, safe='')}", [file])

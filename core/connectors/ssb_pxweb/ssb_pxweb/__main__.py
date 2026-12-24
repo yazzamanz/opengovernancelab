@@ -21,7 +21,7 @@ the state's staff per ministry, and the residents of every age, registered and p
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
-With ``--last-good DIR`` the first five keep the files of each good run in DIR. When SSB then cannot be read, the files kept there are
+With ``--last-good DIR`` the first six keep the files of each good run in DIR. When SSB then cannot be read, the files kept there are
 used, if they are at most 14 days old and for the same set of kommuner, and the run says so in a line that starts with ``[figures]``
 (issue #547). They keep the time they were read, and the portal shows that day. A 401 or 403 is a refusal and no fault that passes:
 then nothing kept is used.
@@ -312,7 +312,7 @@ def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = 
 
 
 KEPT = {"population": (RECORDS_FILE, MANIFEST_FILE), "service-users": (USERS_FILE, USERS_MANIFEST), "accounts": (ACCOUNTS_FILE, ACCOUNTS_MANIFEST),
-        "duty-indicators": (INDICATORS_FILE, INDICATORS_MANIFEST), "function-totals": (TOTALS_FILE, TOTALS_MANIFEST)}
+        "duty-indicators": (INDICATORS_FILE, INDICATORS_MANIFEST), "function-totals": (TOTALS_FILE, TOTALS_MANIFEST), "state-services": (STATE_FILE, STATE_MANIFEST)}
 
 
 def _with_last_good(command: str, out: Path, kept: Path, on: str | None, ask) -> dict:
@@ -370,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     cat.add_argument("--out", type=Path, required=True)
     cat.add_argument("--variables", default=",".join(catalogue.DEFAULT_TABLES), help="tables whose variables and value codes are read (default: %(default)s)")
     cat.add_argument("--retrieved-at", type=_stamp)
-    for keeps in (pop, use, acc, ind, tot):
+    for keeps in (pop, use, acc, ind, tot, sta):
         keeps.add_argument("--last-good", type=Path, help="a folder that keeps the files of the last good run, for a run in which SSB cannot be read")
     args = parser.parse_args(argv)
     if args.command == "population" and args.last_good and args.alternatives != pop.get_default("alternatives"):

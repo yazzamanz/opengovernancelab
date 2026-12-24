@@ -68,6 +68,7 @@ class Figure:
     exact: tuple[Mapping[str, Any], ...] = ()  # the addresses of exactly these figures at SSB (ssbexact)
     publisher: str = "SSB"
     url: str | None = None   # the address of what is not a table of SSB's (ogl_publish.countrybrief)
+    calculated: bool = False   # this project's own arithmetic on the years ahead: no source says it, so no statement may call it a fact (ogl_publish.ministrybrief)
 
     @property
     def source(self) -> dict[str, str]:
@@ -274,13 +275,15 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, f"{figure.publisher}-{figure.table}".lower()
-        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact)})
+        read[name], comes_from[name] = figure, f"{'ssb' if figure.calculated else figure.publisher}-{figure.table}".lower()   # arithmetic on a table is no second source
+        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), **({"calculated": True} if figure.calculated else {})})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
         if not names:
             reasons.append(f"rests_on_nothing: {where}")
+        if kind == "fakta" and (ours := [n for n in names if n in read and read[n].calculated]):
+            reasons.append(f"arithmetic_called_a_fact: {where}: {', '.join(ours)}")
         if strange := [n for n in _PLACE.findall(text) if n not in names or n in outside]:
             reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
     reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]

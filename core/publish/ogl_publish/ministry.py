@@ -236,7 +236,7 @@ def rows_of(db: sqlite3.Connection) -> Callable[[str], list[dict[str, Any]] | No
     return rows
 
 
-_JSON = {"years", "bands", "ahead", "cost", "fte", "employees", "conclusions", "grades", "graded_sentences", "advice", "ministries"}
+_JSON = {"years", "bands", "ahead", "cost", "fte", "employees", "conclusions", "grades", "grades_of", "graded_sentences", "advice", "ministries"}
 
 
 def budget_of(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any] | None:
@@ -269,5 +269,5 @@ def landing_of(rows: Callable[[str], Iterable[Mapping[str, Any]] | None], minist
         "budget": None if budget is None else budget_of(r for r in budget if r["ministry"] == ministry),
         "staff": None if staff is None else next((dict(r) for r in staff if r["ministry"] == ministry), None),
         "lines": None if lines is None else [dict(r) for r in sorted(lines, key=lambda r: r["position"]) if r["ministry"] == ministry],
-        "audits": None if audits is None else sorted((dict(r) for r in audits if ministry in r["ministries"]), key=lambda r: (r["session"], r["number"]), reverse=True),
+        "audits": None if audits is None else sorted(({**{k: v for k, v in r.items() if k != "grades_of"}, "own_grades": next((g["grades"] for g in r["grades_of"] if g["ministry"] == ministry), [])} for r in audits if ministry in r["ministries"]), key=lambda r: (r["session"], r["number"]), reverse=True),
     }

@@ -11,13 +11,13 @@ from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
 from .kommunebrief import NBSP, Figure, amount, number
-from .ministry import MAIN, landing_of
+from .ministry import MAIN, RIGHT, landing_of
 
 KIND = "ministry_brief"
 MORE = ("ideas",)
 FEWEST_IDEAS = 2
 OWN = "Lovgraf Norge"
-DFO = "https://statsregnskapet.dfo.no/"
+AHEAD = "14740"   # SSB's projection of the residents by age
 
 
 def kroner(value: float) -> str:
@@ -32,6 +32,11 @@ def signed(value: float) -> str:
 def in_words(value: float, unit: str) -> str:
     decimals = 1 if isinstance(value, float) and value != round(value) and abs(value) < 1000 else 0
     return number(value, decimals) + ("" if unit in ("personer", "prosent") else f"{NBSP}{unit}")
+
+
+def whole(value: float, unit: str) -> str:
+    """As ``in_words``, for a sentence that stands alone: the text of a brief writes the word "prosent" itself."""
+    return in_words(value, unit) + (" prosent" if unit == "prosent" else "")
 
 
 class MinistryFigures:
@@ -78,25 +83,31 @@ class MinistryFigures:
             line = next(r for r in page["lines"] if r["id"] == parts[1])
             now, unit, year = line["value"], line["unit"], line["year"]
             if parts[2] == "now":
-                return self._line(line, now, in_words(now, unit), f"{line['title']}: {in_words(now, unit)}{' prosent' if unit == 'prosent' else ''} i {year}.")
+                return self._line(line, now, in_words(now, unit), f"{line['title']}: {whole(now, unit)} i {year}.")
             if parts[2] == "since":
                 old = line["years"][parts[3]]
-                return self._line(line, now - old, in_words(abs(now - old), unit), f"{line['title']}: {in_words(old, unit)} i {parts[3]} og {in_words(now, unit)} i {year}.")
+                return self._line(line, now - old, in_words(abs(now - old), unit), f"{line['title']}: {whole(old, unit)} i {parts[3]} og {whole(now, unit)} i {year}.")
             then = next(a["value"] for a in line["ahead"] if a["alternative"] == MAIN and a["year"] == parts[3])
             value, text = {"ahead": (then, in_words(then, unit)), "change": (then - now, in_words(abs(then - now), unit)), "percent": (round(100 * (then - now) / now), number(abs(100 * (then - now) / now)))}[parts[2]]
-            how = "etter SSBs hovedalternativ" if line["kind"] == "right" else "hvis like stor del av hver aldersgruppe bruker tjenesten som i dag. Regnet ut av prosjektet, ikke en prognose"
-            return self._line(line, value, text, f"{line['title']}: {in_words(now, unit)} i {year} og {in_words(then, unit)} i {parts[3]}, {how}.")
+            said = f"{line['title']}: {whole(now, unit)} i {year} og {whole(then, unit)} i {parts[3]}"
+            if line["kind"] == RIGHT:   # everyone of the age, so the figure ahead is SSB's own
+                return Figure(value, text, f"{said}, etter SSBs hovedalternativ.", AHEAD, "Framskrevet folkemengde etter alder")
+            return self._ours(line, ministry, value, text, f"{said}, hvis like stor del av hver aldersgruppe bruker tjenesten som i dag. Regnet ut av prosjektet, ikke en prognose.")
         if kind == "cost":
             line = next(r for r in page["lines"] if r["id"] == parts[1])
             cost = line["cost"]
             if parts[2] == "each":
-                return self._line(line, cost["each"], f"{number(cost['each'])}{NBSP}kroner", f"{line['title']}: kapittel {int(cost['chapter'])} for {cost['year']} delt på antallet i {line['year']} gir {number(cost['each'])} kroner for hver.")
+                return self._ours(line, ministry, cost["each"], f"{number(cost['each'])}{NBSP}kroner", f"{line['title']}: kapittel {int(cost['chapter'])} for {cost['year']} delt på antallet i {line['year']} gir {number(cost['each'])} kroner for hver.")
             change = next(a["change"] for a in cost["ahead"] if a["alternative"] == MAIN and a["year"] == parts[2])
-            return self._line(line, change, kroner(change), f"{line['title']}: med samme beløp for hver som i budsjettet for {cost['year']}, gir alder alene en endring på {signed(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.")
+            return self._ours(line, ministry, change, kroner(change), f"{line['title']}: med samme beløp for hver som i budsjettet for {cost['year']}, gir alder alene en endring på {signed(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.")
         return None
 
     def _line(self, line: Mapping[str, Any], value: float, text: str, statement: str) -> Figure:
         return Figure(value, text, statement, line["table"], line["title"])
+
+    def _ours(self, line: Mapping[str, Any], ministry: str, value: float, text: str, statement: str) -> Figure:
+        """A figure no source gives: our arithmetic, named as ours and shown on the ministry's own page with what it is made of."""
+        return Figure(value, text, statement, line["table"], f"Regnestykke: {line['title']}", publisher=OWN, url=f"#departementer/{ministry}/brukere", calculated=True)
 
 
 GROUP_WORDS = {"operations": "drift", "investment": "investeringer", "transfers_within_state": "overføringer til andre statlige regnskaper", "transfers_to_kommuner": "overføringer til kommuner og fylkeskommuner",

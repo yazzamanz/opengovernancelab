@@ -424,7 +424,7 @@ def run_audits(out: Path, newest: int | None = None, get: api.Get = api.http_get
     for key, found in sorted(listed.items()):
         record: dict[str, Any] = {**found, "id": f"storting:audit:{key}", "yearly": found["number"] in audits.YEARLY, "document_url": audits.document_address(found["session"], found["number"]),
                                   "case_url": f"https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p={found['case_id']}", "recommendation_url": None,
-                                  "conclusions": [], "grades": [], "graded_sentences": [], "advice": [], "ministries": [], "ministries_from": None, "read": False,
+                                  "conclusions": [], "grades": [], "grades_of": [], "graded_sentences": [], "advice": [], "ministries": [], "ministries_from": None, "read": False,
                                   "provenance": {"page_url": api.url("saker", sesjonid=found["session"]), "retrieved_at": retrieved_at, "page_sha256": None}}
         if found["recommendation"]:
             record["recommendation_url"] = recommendations.address(found["recommendation"], "innst", found["recommendation_session"])
