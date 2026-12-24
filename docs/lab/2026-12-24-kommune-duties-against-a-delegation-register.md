@@ -11,7 +11,7 @@ related:
 
 # Our list of kommune duties against a delegation register
 
-**About 8 in 10 of the duties in laws are on our two lists, not 97 per cent. Of the 304 sections of laws that the register's notes call a duty and we lack, 134 are real misses, 169 are not duties on a kommune by our definition, and 1 is not in our data.** Nearly all the clear misses never name a kommune, so we never read them. The sorting is by AI models. No lawyer has read a section.
+**About 8 in 10 of the duties in laws were on our two lists, not 97 per cent. Of the 304 sections of laws that the register's notes call a duty and we lack, 134 are real misses, 169 are not duties on a kommune by our definition, and 1 is not in our data.** Nearly all the clear misses never name a kommune, so we never read them. The sorting is by AI models. No lawyer has read a section.
 
 ## What was done
 
@@ -69,10 +69,15 @@ The owner or a lawyer can choose a wider definition. It would lower the share fo
 
 We found no terms of use, no robots.txt and no ban on reading on the register's site or the publisher's. It is still a commercial product. The page was opened once. Its notes and its list are not in this repository or on the portal, only counts, and **no section was added to our lists because the register has it**.
 
-## What follows
+## The first batch of sections that name no kommune
 
-Issue #606: read the sections that never name a kommune ourselves, from the text of the law and not from the register's list: every such section in a law that has other kommune duties. In laws with at least three sections on our lists that is some 3,600 sections, and it covers schools, elections, child welfare and health.
+*Added 24 December 2026 (issue #606).* Opus 5.6 and Fable 5.2 each read, apart, all 273 unread sections in valgloven, barnevernsloven, opplæringslova and barnehageloven. The laws were chosen because the clear misses are mostly there; within them nothing was chosen, and nobody was told what the register says. Both call 112 a duty, 74 of them clear, and they agree on 266 of the 273. The 112 are now on the further list, marked as found by AI. Where a section names no kommune, the page says that it is AI that takes the duty to be the kommune's.
+
+- They hold 65 of the 134 real misses in laws, so the share found goes from 79 to about 89 per cent (561 of 630). That is probably too good: Fable judged both the misses and the finds.
+- 11 of the 112 do name an election board, such as distriktsvalgstyret, that the first round did not know as a body of a kommune.
+
+What is left: the same sections in the 56 other laws with at least three duties on our lists, some 3,350, and in regulations.
 
 ## Files
 
-`core/ontology/lab/run_delegation_register_check.py` makes the matching counts from a saved copy of the page, and stores nothing. `core/ontology/lab/delegation_register_test/result.json` has the counts of the readings. The answers for each section are not kept here, since they would show the register's list.
+`core/ontology/lab/run_delegation_register_check.py` makes the matching counts from a saved copy of the page, and stores nothing. `core/ontology/lab/delegation_register_test/result.json` has the counts of the readings. The answers for each section are not kept here, since they would show the register's list. `core/ontology/lab/duty_unnamed_test/` has the reading of the first batch, which is of whole laws and not of the register.
