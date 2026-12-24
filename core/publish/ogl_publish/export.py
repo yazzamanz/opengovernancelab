@@ -22,7 +22,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
     data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
-    data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
+    data/explore.json          the slice Utforsk reads its latest changes and services' sections from: service types, their sections and laws, regulations, references, latest changes
     data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
@@ -412,7 +412,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         places = {section: [ties.setdefault(json.dumps(t, sort_keys=True, ensure_ascii=False), len(ties)) for t in rows] for section, rows in sorted(around["sections"].items())}
         writer.write("data/section_services.json", {"through_chapters": around["through_chapters"], "services": around["services"], "ties": [json.loads(t) for t in ties], "sections": places})
         writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
-        # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
+        # The slice Utforsk reads its latest changes from (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
     # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.

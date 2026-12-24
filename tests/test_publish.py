@@ -1530,6 +1530,10 @@ def test_the_pyramid_holds_every_law_and_regulation_with_its_ministry_and_what_r
     for d in documents:  # all the ministries the header names, in its order; a document with none has none
         written = json.loads(d["ministries"]) if isinstance(d["ministries"], str) else d["ministries"]
         assert [data["ministries"][m] for m in nodes[d["id"]]["m"]] == (written or []) and nodes[d["id"]]["eli"] == d["eli"]
+    changes = {}
+    for x in get(api, "/v1/changes", "limit=200")["data"]:  # the latest day a change applies from, and none where the build has no change
+        changes[x["document_id"]] = max(x["in_force"], changes.get(x["document_id"], ""))
+    assert changes and {i: n["changed"] for i, n in nodes.items() if "changed" in n} == changes
     links = {(ids[a], ids[b]) for a, b in data["links"]}
     assert (REG, LAW) in links and (TYPE, LAW) in links and (FORM, LAW) in links and not [1 for a, b in links if a == b]
     # a service or a form stands with one ministry at most, that of what it names; one that names nothing here is counted, not drawn

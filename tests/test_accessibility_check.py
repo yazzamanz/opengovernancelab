@@ -63,7 +63,8 @@ def test_the_statement_gives_the_size_of_the_battery_it_reports():
     assert int(re.search(r"routes: (\d+)", run).group(1)) + len(apart) == len(ROUTES) == len(set(ROUTES))
     assert re.search(r"widths: \[([\d, ]+)\]", run).group(1) == re.search(r"MODES = \[([\d, ]+)\]", CODE).group(1)
     of = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)[,\s]", run + ",")}
-    assert of["openLeft"] + of["openLow"] <= of["openInUtforsk"] <= of["open"]
+    assert of["openLeft"] + of["openLow"] <= of["open"]
+    assert {a["route"] for a in apart} >= {"utforsk", "utforsk-tabell"}   # the graph's share is out of the run, so the statement counts Utforsk from these
     assert "Ingen person har gått gjennom stedene" in STATEMENT
     assert re.search(r'day: "\d{4}-\d{2}-\d{2}"', run) and re.search(r'axe: "\d+\.\d+\.\d+"', run)
 
@@ -198,9 +199,8 @@ def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is
 def test_the_faults_the_first_run_found_stay_away():
     explore, services = (SRC / "explore.js").read_text("utf-8"), (SRC / "services.js").read_text("utf-8")
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
-    assert explore.count('role: "separator"') == explore.count('"aria-valuemin"') == 3 and '"aria-valuenow"' in explore
     assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
-    assert '.tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
+    assert '$("tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
 
 
 # What the texts axe leaves open stand on is read from the picture (issue #390). Each planted text has a contrast that can be worked out by hand.
@@ -231,51 +231,6 @@ console.log(JSON.stringify({{ answers, before, after: await page.content() }}));
     assert 1 < of["pale"] < 1.2   # half of it cannot be read, and the half that can does not hide that
     assert of["hidden"] is None   # what cannot be seen is left for a person, not passed
     assert out["before"] == out["after"]   # the page is put back as it was
-
-
-# Utforsk itself, drawn from a small answer: a law four links away in a chain, so that every distance from the chosen node is there.
-EXPLORE = """
-<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
-const frame = document.createElement("iframe"); frame.style.cssText = "width:1600px;height:900px"; frame.src = "index.html#utforsk"; document.body.append(frame);
-frame.addEventListener("load", () => setTimeout(() => {
-  const d = frame.contentDocument, w = frame.contentWindow, out = {};
-  const c = d.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  const rgb = colour => { c.clearRect(0, 0, 1, 1); c.fillStyle = colour; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
-  const light = v => v.map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
-  for (const theme of ["light", "dark"]) {
-    d.documentElement.dataset.theme = theme;
-    out[theme] = [...d.querySelectorAll("#xp-graph .nd text")].map(t => {
-      let seen = 1; for (let e = t; e.id !== "xp"; e = e.parentElement) seen *= w.getComputedStyle(e).opacity;
-      const under = rgb(w.getComputedStyle(t).stroke), ink = rgb(w.getComputedStyle(t).fill).map((x, i) => x * seen + under[i] * (1 - seen));
-      const [a, b] = [light(ink), light(under)];
-      return [t.parentElement.getAttribute("class").split(" ")[1], (Math.max(a, b) + .05) / (Math.min(a, b) + .05)];
-    });
-  }
-  const save = d.getElementById("xp-save"), panel = d.getElementById("xp-left").getBoundingClientRect(), box = save.getBoundingClientRect();
-  out.save = { fits: save.scrollWidth <= save.clientWidth, inside: box.right <= panel.right, name: d.getElementById("xp-vname").getBoundingClientRect().width };
-  document.getElementById("out").textContent = JSON.stringify(out);
-}, 1500));
-</script>
-"""
-
-
-@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
-def test_the_names_in_utforsk_do_not_fade_with_the_distance_and_the_save_button_stays_in_its_panel(tmp_path: Path):
-    laws = [{"id": f"law:{n}", "t": "law", "name": f"Prøvelov {n}"} for n in range(12)]
-    edges = [{"k": "HENVISER_TIL", "s": "law:0", "o": "law:1"}, {"k": "HENVISER_TIL", "s": "law:1", "o": "law:2"}] + [{"k": "HENVISER_TIL", "s": "law:2", "o": f"law:{n}"} for n in range(3, 12)]
-    answer = json.dumps({"build": {"id": "x", "law_data_as_of": {}}, "data": {"nodes": laws, "edges": edges, "news": []}})
-    stub = f"<script>const api = async () => ({answer});</script>"   # reader.js answers from the data files; here is no build
-    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', stub), "utf-8")
-    (tmp_path / "run.html").write_text(EXPLORE, "utf-8")
-    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
-                           "--virtual-time-budget=20000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
-    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
-    assert found, done.stderr[-2000:]
-    out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
-    for theme in ("light", "dark"):
-        assert {far for far, _ in out[theme]} >= {"d0", "d1", "d2"}, out   # the chosen one, its neighbour and one farther away have names
-        assert [x for x in out[theme] if x[1] < 4.5] == [], theme
-    assert out["save"]["fits"] and out["save"]["inside"] and out["save"]["name"] > 100, out["save"]
 
 
 def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():

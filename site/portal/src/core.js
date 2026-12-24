@@ -275,7 +275,7 @@ function more(body, load) {
 const TABLE_ROWS = 50;
 function dataTable(caption, columns, rows, options) {
   const o = options || {}, id = o.id || "tabell";
-  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "", seen = [];
   const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
   const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
   const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
@@ -283,7 +283,7 @@ function dataTable(caption, columns, rows, options) {
   const said = v => v === null || v === undefined || v === "" ? "–" : v;
   function draw() {
     const needle = text.trim().toLowerCase();
-    let seen = o.keep ? rows.filter(o.keep) : rows;
+    seen = o.keep ? rows.filter(o.keep) : rows;
     if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
     if (sort !== null) {
       const c = columns[sort];
@@ -305,6 +305,7 @@ function dataTable(caption, columns, rows, options) {
   const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
     el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
   node.redraw = () => { page = 0; draw(); };
+  node.rows = () => seen;   // every row the reader has narrowed to, in the order shown, also those on other pages
   draw();
   return node;
 }
