@@ -40,7 +40,7 @@ DECISION_SHEET = Table(
         Column("as_today", "json", nullable=False, description="to go on as today, an option as the others with field null; shown first"),
         Column("options", "json", nullable=False, description="at least two other courses, from at least two fields: title, field, what, points, weakest_point (point and why) and against"),
         Column("unknowns", "json", nullable=False, description="what is not known, and what it would change"),
-        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) and figure (table, key, column, value, unit, period)"),
+        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) figure (table, key, column, value, unit, period) and exact (label, url and value of each part of the figure, where SSB has an address for exactly that)"),
     ))
 TABLES = (DECISION_SHEET,)
 

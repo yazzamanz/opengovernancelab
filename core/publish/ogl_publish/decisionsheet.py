@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from . import ssbexact
 from .kommunebrief import MOVES_MONEY
 from .modeltext import REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
 
@@ -369,8 +370,11 @@ def _figure(fact: Mapping[str, Any], tables: Mapping[str, Any]) -> tuple[dict[st
     if not period or not ssb:
         return None, "figure_without_a_year_or_a_source"
     number = str(ssb).rsplit(":", 1)[-1]
+    today = row if fact["table"] == "service_area_cost_kommune" else next(
+        (r for r in tables.get("service_area_cost_kommune", (None, ()))[1] if r["region_code"] == row["region_code"] and r["cost_id"] == row["cost_id"]), {})
     return {"publisher": "SSB", "title": f"Tabell {number}: {kind.title}", "url": STATBANK + number,
-            "figure": {"table": fact["table"], "key": dict(fact["key"]), "column": fact["column"], "value": row[fact["column"]], "unit": kind.unit, "period": str(period)}}, None
+            "figure": {"table": fact["table"], "key": dict(fact["key"]), "column": fact["column"], "value": row[fact["column"]], "unit": kind.unit, "period": str(period)},
+            "exact": ssbexact.parts_of(fact["table"], fact["column"], row, line, today)}, None
 
 
 def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any], service_areas: set[str]) -> tuple[dict[str, Any] | None, list[str]]:
@@ -384,7 +388,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     values: dict[str, float] = {}
     places: dict[str, str] = {}
     for name in _used(sheet):
-        fact, made = sheet["facts"][name], {"id": name, "from": sheet["facts"][name]["from"], "sections": [], "figure": None, "read_on": None}
+        fact, made = sheet["facts"][name], {"id": name, "from": sheet["facts"][name]["from"], "sections": [], "figure": None, "read_on": None, "exact": []}
         if fact["from"] == "section":
             citations = [{k: v for k, v in c.items() if k != "role"} for c in fact["citations"]]
             row, why = check_claim({"text": fact["statement"], "citations": citations}, sources, sheet["written_on"])

@@ -168,6 +168,14 @@ def test_a_site_that_says_no_is_not_asked_again_for_the_address(status):
     assert record["verdict"] == "refused" and [m for m, u in web.asked if u == A] == ["HEAD"]
 
 
+def test_ssbs_open_api_gets_the_pause_its_limit_asks_for():
+    slept, one = [], "https://data.ssb.no/api/x"
+    asker = link_status.Asker(Web({one: page("Tall"), A: page("Tittel")}), pause=1, sleep=slept.append, clock=lambda: 0.0)
+    for url in (one, one, A, A):
+        asker.ask("GET", url, None)
+    assert slept == [2.1, 1]
+
+
 def test_a_site_that_says_too_many_gets_the_longest_pause():
     slept = []
     asker = link_status.Asker(Web({A: page("", 429), A + "/2": page("To")}), pause=1, sleep=slept.append, clock=lambda: 0.0)

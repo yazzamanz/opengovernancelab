@@ -68,7 +68,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
 @pytest.fixture(scope="module")
 def figures(tmp_path_factory) -> Figures:
     build = make_build(tmp_path_factory.mktemp("figures"))
-    return Figures(*(build.rows(t) for t in step.FIGURES))
+    return Figures(*(build.rows(t) for t in step.FIGURES), build.rows("service_area_cost"))
 
 
 def judged(figures: Figures, change: Callable[[dict], None]) -> list[str]:
@@ -83,7 +83,10 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert [s["text"] for s in row["summary"]] == ["Det er 90 innbyggere over 80 år i dag og 92 i 2040.", "Reserven på 6,1 prosent rekker ikke til bygget."]
     assert row["patterns"][0]["text"] == "Bygget er dyrt, og veksten er på 2."
     assert [f["id"] for f in row["facts"]] == ["pop:80+:2040", "bygg", "pop:80+:2026", "key:free_reserve:2025", "valg", "diff:80+:2026:2040"]
-    assert row["facts"][0] == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    exact = {f["id"]: [(p["label"], p["value"]) for p in f["exact"]] for f in row["facts"]}
+    assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
+    assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
+    assert {k: v for k, v in row["facts"][0].items() if k != "exact"} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
 
