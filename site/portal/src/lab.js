@@ -137,6 +137,7 @@ async function labView(id, asked) {
     el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
+    el("p", {}, link("arbeidsbenk/paragraf/" + enc(id), "Lag et utkast til konsekvenskapittel om paragrafen")),
     lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);

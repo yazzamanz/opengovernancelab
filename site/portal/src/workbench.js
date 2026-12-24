@@ -303,6 +303,7 @@ const workbench = (() => {
   async function open(code, matter) {
     if (code === "horing") return hearingBench(matter);
     if (code === "skjema") return formBench(matter);
+    if (code === "paragraf") return sectionBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas")]);
@@ -356,5 +357,5 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, drafts, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
 })();
