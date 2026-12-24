@@ -186,7 +186,7 @@ def test_a_licence_is_named_only_where_the_publisher_states_one(folder):
                                           "licence": "NLOD-2.0 (not confirmed by the publisher)", "licence_verified": False, "reuse_basis": OPEN_DOCUMENTS})
     assert "Lisens" not in line and "NLOD" not in line
     assert "Vi kan bruke innholdet fordi dokumenter fra offentlige organer er åpne (offentleglova § 7). Dette er vår lesning" in line
-    stated = plainpages.source_line(pages, {"source": "x", "attribution": "Kilde: X.", "licence": "NLOD-2.0", "reuse_basis": None})
+    stated = plainpages.source_line(pages, {"source": "x", "attribution": "Kilde: X", "licence": "NLOD-2.0", "reuse_basis": None})
     assert stated.startswith("Kilde: X. Lisens: NLOD-2.0.") and "Vi kan bruke" not in stated
 
 

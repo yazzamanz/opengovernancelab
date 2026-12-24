@@ -172,7 +172,7 @@ def table(caption: str, heads: list[str], rows: Iterable[list[str]]) -> str:
 def source_line(pages: _Pages, source: dict[str, Any]) -> str:
     """One source: its own attribution with each SSB table opened by its number, the licence where the publisher states one
     and else the ground for using it (AGENTS.md rule 6), and the way to it."""
-    said = escape(source.get("attribution") or source["source"])
+    said = escape(re.sub(r"\.?$", ".", source.get("attribution") or source["source"], count=1))   # what follows is a sentence of its own
     if said.startswith("Kilde: Statistisk sentralbyrå"):
         said = re.sub(r"\b(\d{5})\b", lambda m: pages.web(f"https://www.ssb.no/statbank/table/{m[1]}", m[1]), said)
     licence = re.sub(r"\s*\([^)]*\)\s*$", "", source["licence"]) if licence_stated(source.get("licence")) else ""
