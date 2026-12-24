@@ -2552,6 +2552,58 @@ def section_reporting_duties(request: Request) -> Answer:
                   caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
 
 
+OUTDATED_IS = ("A row is a section of a current law or central regulation with a link, made by Lovdata, to a provision that a program could not find in current law. It is a possible outdated "
+               "reference and not a fault: many cite old law on purpose, some links are wrong where the law is right, and some names fit the law in force today. No row is reviewed, and the number of rows "
+               "is not a number of faults. A provision is called repealed only when Lovdata's note or an act in Norsk Lovtidend says so, and the row has the words. Rows whose own words show that "
+               "old law is meant (transitional rules, repeals), or that name a law without a number, are left out here and are in the open data.")
+OUTDATED_CHECKS = ("A row is checked when somebody has sent a report with a source, and the project has opened the source and found that it says what the report says. The row then shows the answer, the source "
+                   "and the report. Two checks that disagree are both shown. It is no lawyer's review. People report the rows that look wrong, so the checks cannot say how often the list is right; "
+                   "only the rows of the random sample can, when all of them are read.")
+OUTDATED_MISSES = ("The list lacks references Lovdata has not linked, references to a section that exists and now says something else, and section numbers not found where a regulation cites. "
+                   "Norsk Lovtidend is read from 2001, so a law or regulation repealed before that is shown as not found and not as repealed.")
+OUTDATED_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "link_to_a_provision_that_is_gone, version 1",
+                      "meaning": "found by this project's program from Lovdata's own links; a possible outdated reference for a person to check, never a statement that the law is wrong"}
+OUTDATED_TABLES = ("outdated_reference", "section")
+OUTDATED_ROW = ('SELECT r.id, r.document_id, r.section_id, r.kind, r.cited_document_id, r.cited_section_id, r.cited_paths, r.citation, r.words, r.links, r.evidence, r.lovdata_footnotes, '
+                'r.mentions_kommune, r.in_sample, r.review_status, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title, '
+                'd.kind AS document_kind, c.title AS cited_document_title, c.short_title AS cited_document_short_title '
+                'FROM "outdated_reference" AS r JOIN "section" AS s ON s.id = r.section_id JOIN "document" AS d ON d.id = r.document_id LEFT JOIN "document" AS c ON c.id = r.cited_document_id '
+                'WHERE r.set_aside IS NULL')
+OUTDATED_ORDER = " ORDER BY d.kind DESC, r.document_id, s.ordinal, r.id"  # those in laws first
+
+
+def outdated_checks(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+    """The checks of each row, oldest first; empty for a build that was given none."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    if _has_table(db, "outdated_reference_check"):
+        for check in db.execute('SELECT reference_id, answer, source, source_says, report, checked_on FROM "outdated_reference_check" ORDER BY checked_on, id'):
+            found.setdefault(check["reference_id"], []).append({k: check[k] for k in ("answer", "source", "source_says", "report", "checked_on")})
+    return found
+
+
+def outdated_reference(row: dict[str, Any], checks: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    return dict(row, cited_paths=json.loads(row["cited_paths"]), lovdata_footnotes=json.loads(row["lovdata_footnotes"]), evidence=json.loads(row["evidence"]) if row["evidence"] else None,
+                mentions_kommune=bool(row["mentions_kommune"]), in_sample=bool(row["in_sample"]), checks=checks.get(row["id"], []))
+
+
+def outdated_references(request: Request) -> Answer:
+    """Every possible outdated reference the words do not explain, those in laws first, each with what a check of it came to (issue #559)."""
+    if not _has_table(request.db, "outdated_reference"):
+        raise ApiError(404, "this build has no list of possible outdated references")
+    start, where, values = _offset(request), "", []
+    if kind := request.get("kind"):
+        if kind not in ("law", "forskrift"):
+            raise ApiError(400, "kind must be law or forskrift")
+        where, values = " AND d.kind = ?", [kind]
+    checks = outdated_checks(request.db)
+    rows = request.rows(OUTDATED_ROW + where + OUTDATED_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    ids = [r["id"] for r in request.rows('SELECT r.id FROM "outdated_reference" AS r JOIN "document" AS d ON d.id = r.document_id WHERE r.set_aside IS NULL' + where, tuple(values))]
+    tables = OUTDATED_TABLES + (("outdated_reference_check",) if _has_table(request.db, "outdated_reference_check") else ())
+    return Answer([outdated_reference(r, checks) for r in rows[: request.limit]], tables, statements=OUTDATED_SUGGESTED,
+                  caveats=(OUTDATED_IS, OUTDATED_CHECKS, OUTDATED_MISSES, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, "rows": len(ids), "checked": sum(i in checks for i in ids)})
+
+
 KOR_IS = ("A row is a reporting duty the state has put on kommuner or fylkeskommuner, as Kommunalt rapporteringsregister (KOR) states it. Brønnøysundregistrene keeps the register, "
           "and the state bodies report to it. A row is a form or a data delivery, not a section of law. Its legal basis is what the register states, looked up in Lovdata's packs; "
           "nothing is inferred from a name or a purpose. Many rows state only a general duty to give data to Statistisk sentralbyrå, or a law with no section. Whether the register "
@@ -2820,6 +2872,15 @@ NORWEGIAN: dict[str, str] = {
                          "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
                          "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
                          "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    OUTDATED_IS: ("En rad er en paragraf i en gjeldende lov eller sentral forskrift med en lenke, laget av Lovdata, til en bestemmelse et program ikke fant i gjeldende regler. Det er en mulig utdatert "
+                  "henvisning og ikke en påvist feil: mange viser til gammel lov med vilje, noen lenker er feil der loven er riktig, og noen navn passer på loven som gjelder i dag. Ingen rad er validert, og "
+                  "antallet rader er ikke et antall feil. En bestemmelse kalles bare opphevet når Lovdatas note eller en lov eller forskrift i Norsk Lovtidend sier det, og da står ordene i raden. Rader der ordene selv viser at "
+                  "gammel lov er ment (overgangsregler, opphevelser), eller som nevner en lov uten nummer, er utelatt her og ligger i dataene."),
+    OUTDATED_CHECKS: ("En rad er kontrollert når noen har sendt en melding med kilde, og prosjektet har åpnet kilden og sett at den sier det meldingen sier. Raden viser da svaret, kilden og meldingen. To "
+                      "kontroller som er uenige, vises begge. Det er ikke en jurists vurdering. Folk melder om radene som ser feil ut, så kontrollene kan ikke si hvor ofte listen har rett. Det kan bare "
+                      "radene i det tilfeldige utvalget, når alle er lest."),
+    OUTDATED_MISSES: ("Listen mangler henvisninger Lovdata ikke har lenket, henvisninger til en paragraf som finnes, men i dag handler om noe annet, og paragrafnumre som ikke ble funnet når det er en forskrift "
+                      "som viser til dem. Norsk Lovtidend er lest fra 2001, så en lov eller forskrift som ble opphevet før det, står som ikke funnet og ikke som opphevet."),
     MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
                      "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
                      "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
@@ -3022,6 +3083,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
     REPORTING_IS: "Et program har funnet ord som kan pålegge rapportering eller dokumentasjon; ingen rad er validert.",
     REPORTING_MEASURED: "KI-måling: listen mangler mye, omtrent like mange paragrafer som den har, eller flere.",
+    OUTDATED_IS: "Dette er mulige utdaterte henvisninger funnet av et program, ikke påviste feil.",
+    OUTDATED_CHECKS: "En kontrollert rad viser svaret og kilden, men er ikke vurdert av en jurist.",
+    OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_DUTIES_ARE: "Pliktene er kandidater fra et program, ikke validert, og listen er ikke fullstendig.",
     SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
@@ -3126,6 +3190,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/outdated-references", "References in current law to a provision that is gone: possible faults for a person to check, unreviewed, each with the checks made of it (issue #559)",
+          outdated_references, (Param("kind", "law or forskrift: the kind of document that cites; both when not given"), *PAGING), ("outdated_reference", "outdated_reference_check")),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
