@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -197,6 +198,17 @@ def test_the_plain_pages_have_the_figures(built):
     # what belongs to a service is the project's own unreviewed list: the mark stands at the figures, not only in the footer
     heading, table = kommune.split('id="drift">', 1)[1].split("</h2>", 1)
     assert "[Ikke validert]" in heading and all("[Ikke validert]" in t.split("<caption>", 1)[1].split("</caption>", 1)[0] for t in (country, table))
+
+
+@needs_node
+def test_the_page_points_an_assistant_to_the_plain_page_with_the_same_figures(built):
+    _, folder, _ = built
+    share = (PAGE.parent / "share.js").read_text("utf-8")
+    script = """const document = { getElementById: () => ({}) }, location = { origin: "", pathname: "/" }, view = { querySelector: () => null };\n""" + share[
+        share.index("const PLAIN_LISTS"):share.index("// The document a section's page")] + """
+console.log(JSON.stringify(["#produksjon/alle", "#produksjon/1820"].map(h => plainAddress(h, null))));"""
+    country, kommune = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert (country, kommune) == ("/les/drift.html", "/les/kommune/1820.html") and all((folder / a.lstrip("/")).is_file() for a in (country, kommune))
 
 
 def test_the_source_line_names_every_table_behind_the_figures():
