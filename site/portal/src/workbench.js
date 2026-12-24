@@ -4,9 +4,9 @@
 // one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
 // through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
 const workbench = (() => {
-  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
-  const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", duty: "wb-maybe", found: "wb-sum", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
-  const BY_AI = [LABEL.retold, LABEL.analysis, LABEL.proposal];
+  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", figureTold: "Tall fra SSB, gjengitt av KI", sumTold: "Regnestykke fra Lovgraf Norge, gjengitt av KI", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", figureTold: "wb-retold", sumTold: "wb-retold", duty: "wb-maybe", found: "wb-sum", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
+  const BY_AI = [LABEL.retold, LABEL.figureTold, LABEL.sumTold, LABEL.analysis, LABEL.proposal];
   const PROPOSED = " (forslag fra KI)";   // after a title AI has proposed, wherever it stands outside the KI block: in the text, among the choices, in the list of drafts
   const STEPS = ["Saken", "Analysen", "Alternativene", "Teksten"];
   const OLD_DAYS = 90, ROWS = 5, SAID = 3, STORE = "arbeidsbenk.";
@@ -23,10 +23,10 @@ const workbench = (() => {
     refs: [{ publisher: f.publisher, title: f.title, url: f.url, date: f.from === "build" ? "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag tallet ble hentet" : "Lest " + day(f.read_on) }] });
   // ---- a decision sheet as a matter (issue #584): the same question, facts and alternatives as on the decision page, and not a word more -----
   const SAID_AS = { fakta: LABEL.retold, analyse: LABEL.analysis, forslag: LABEL.proposal };   // every word of a sheet is AI's, also where it retells a source
-  // A fact of the sheet: a figure of SSB's, a sum of ours, or a section or a page as AI retold it, with the source's own words where we have them.
+  // A fact of the sheet: a figure of SSB's, a sum of ours, a section or a page. The sentence is AI's in all of them, also round a figure the build wrote in, so none is called "Fakta"; with the source's own words where we have them.
   function sheetFact(f) {
     const quotes = f.sections.map(s => s.quote).filter(Boolean), kind = proofKind(f), words = quotes.length ? " Loven sier: " : " Kilden sier: ";
-    return { label: f.from !== "build" ? LABEL.retold : kind === "source" ? LABEL.fact : LABEL.sum, text: f.statement.replace(/^Regnestykke: (.)/, (all, first) => first.toUpperCase()) + ((quotes.length ? quotes : f.passages || []).length ? words + (quotes.length ? quotes.map(q => (/^\p{Lu}/u.test(q) ? "" : "… ") + q + (/[.!?]$/.test(q) ? "" : " …")) : f.passages).map(q => "«" + q + "»").join(" ") : ""),
+    return { label: f.from !== "build" ? LABEL.retold : kind === "source" ? LABEL.figureTold : LABEL.sumTold, text: f.statement.replace(/^Regnestykke: (.)/, (all, first) => first.toUpperCase()) + ((quotes.length ? quotes : f.passages || []).length ? words + (quotes.length ? quotes.map(q => (/^\p{Lu}/u.test(q) ? "" : "… ") + q + (/[.!?]$/.test(q) ? "" : " …")) : f.passages).map(q => "«" + q + "»").join(" ") : ""),
       refs: [{ publisher: f.publisher, title: f.title, url: f.url || location.href.split("#")[0] + "#section/" + enc((f.sections[0] || {}).section_id || ""), date: f.from === "build" ? "Hentet da nettsiden ble bygget. Vi vet ikke hvilken dag tallet ble hentet" : f.read_on ? "Lest " + day(f.read_on) : "Slik loven sto da nettsiden ble bygget" }] };
   }
   // What the sheet says of one course: what it is, each point it is assessed on, and what speaks against it. A point nobody has assessed is named.
@@ -336,7 +336,7 @@ const workbench = (() => {
     if (!decision && !about) { lostView(code, matter); return; }
     // The matter, as the text needs it. A decision of the brief does not say which area it is about; where the figures it rests on are of one area, that one is filled in and can be changed.
     const now = new Date().toLocaleDateString("sv-SE"), rests = decision ? [...decision.why.facts, ...decision.options.flatMap(o => o.facts), ...(decision.same ? decision.same.facts : [])] : [];
-    const m = { code, name, kommune: name, decision: !!decision, title: decision ? decision.title : "Hva skal " + name + " gjøre med " + lower(about.label) + "?", when: decision ? decision.when : "", why: decision ? decision.why : null, options: decision ? decision.options : [], facts: decision ? b.facts : [], same: decision && decision.same ? decision.same : null, whenSaid: decision && decision.whenSaid ? decision.whenSaid : null, who: decision && decision.who ? decision.who : null, unknowns: decision && decision.unknowns ? decision.unknowns : [],
+    const m = { code, name, kommune: name, sheet: !!sheet, decision: !!decision, title: decision ? decision.title : "Hva skal " + name + " gjøre med " + lower(about.label) + "?", when: decision ? decision.when : "", why: decision ? decision.why : null, options: decision ? decision.options : [], facts: decision ? b.facts : [], same: decision && decision.same ? decision.same : null, whenSaid: decision && decision.whenSaid ? decision.whenSaid : null, who: decision && decision.who ? decision.who : null, unknowns: decision && decision.unknowns ? decision.unknowns : [],
       made: b ? madeBy(b) : "", old: !!b && (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS, areas, figures: null, duties: null, lawSource: {} };
     const guess = sheet ? [sheet.service_area_id].filter(id => areas.some(a => a.id === id)) : [["omsorg:", "service_area:omsorgstjenester"], ["skole:", "service_area:grunnskole"]].filter(([start]) => rests.some(f => f.startsWith(start))).map(g => g[1]).filter(id => areas.some(a => a.id === id));
     const rewritten = stored => stored && decision && stored.written_on && stored.written_on !== b.written_on;
@@ -368,7 +368,7 @@ const workbench = (() => {
         m.decision ? el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick) : null];
       const several = (rows, what) => [el("ul", { class: "wb-facts" }, rows.slice(0, 5).map(f => statement(f))), rows.length > 5 ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(rows.length - 5) + " " + what + " til"), el("ul", { class: "wb-facts" }, rows.slice(5).map(f => statement(f)))) : null];
       // What AI has retold from other pages stands in AI's own frame, with the model, the date and "Ikke validert". "Fakta" is the sources' own figures.
-      const analysen = [figures.length ? [el("h3", {}, "Tall saken bygger på"), several(figures, "tall")] : null,
+      const analysen = [!figures.length ? null : m.sheet ? inBox("summary", b, "om tallene saken bygger på", el("h3", {}, "Tall saken bygger på"), el("p", { class: "soft" }, "Tallene er hentet fra SSB eller regnet ut av oss da siden ble bygd. Setningene rundt dem er skrevet av KI."), several(figures, "tall")) : [el("h3", {}, "Tall saken bygger på"), several(figures, "tall")],
         retold.length ? inBox("summary", b, "fra andres sider",
           el("p", { class: "soft" }, "KI har lest sidene og fortalt med egne ord hva som står der. Ingen har kontrollert det. Åpne kilden før du bruker det."), several(retold, "gjengivelser")) : null,
         el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox];

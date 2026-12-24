@@ -236,12 +236,15 @@ def test_the_text_says_what_nobody_has_assessed_who_decides_and_what_is_not_know
 @needs_node
 def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
     facts = [{**SHEET["facts"][0], "statement": "Regnestykke: 5 millioner kroner mer.", "figure": {"value": 5, "column": "net_change"}, "exact": EXACT}, SHEET["facts"][1], {**TOLD, "passages": ["Vi mangler folk."]}]
-    s = sheet(facts=copy.deepcopy(facts))
-    s["headline"]["facts"] = ["tall", "lov", "plan"]
+    own = {**SHEET["facts"][0], "id": "eget", "statement": "Prøver i dag: 7.", "figure": {"value": 7, "column": "net"}}   # SSB's own figure, in a sentence AI wrote (QA's review of PR #624)
+    s = sheet(facts=copy.deepcopy([*facts, own]))
+    s["headline"]["facts"] = ["tall", "lov", "plan", "eget"]
     note = draft_of(s)
-    assert "Regnestykke fra Lovgraf Norge: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Tall fra SSB, gjengitt av KI: Prøver i dag: 7. [" in note
+    assert "Regnestykke fra Lovgraf Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
     assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
-    assert "\nFakta: " not in note
+    assert "Fakta" not in note
+    assert 'm.sheet ? inBox("summary", b, "om tallene saken bygger på"' in BENCH   # on the page they stand in AI's own frame
 
 
 @needs_node
