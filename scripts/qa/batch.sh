@@ -10,9 +10,9 @@ git branch -f qa-pr$L $c; echo "stack on $m: ${ok[*]}"
 QPACKS=$S/packs22 QA_HOME=$S WT=$S/wt$L bash scripts/qa/chain.sh qa-pr$L > $S/logs/$L.out 2>&1
 X=$(grep "DONE $L" $S/logs/chain.log | tail -1); echo "$X" | cut -c1-200; grep -E "^FAILED" $S/logs/q$L-full.log | head -8
 case "$X" in *failed*|*error*|"") echo "chain not clean, no merge"; exit 0;; esac
-args=(); for p in "${ok[@]}"; do N=${p%%:*}; H=${p#*:}; s=$(git rev-parse refs/qa/pr$N)
+args=(); for p in "${ok[@]}"; do N=${p%%:*}; H=${p#*:}; s=$(gh api repos/yazzamanz/opengovernancelab/pulls/$N --jq .head.sha); case "$s" in $H*) ;; *) echo "head $N moved, no merge"; exit 0;; esac
   until r=$(gh api repos/yazzamanz/opengovernancelab/commits/$s/check-runs --jq '[.check_runs[]|select(.name=="pytest")|(.conclusion//.status)]|join(",")'); case "$r" in *progress*|*queued*) false;; *) true;; esac; do sleep 60; done
-  echo "pytest $N $r"; case "$r" in *failure*|*cancel*|"") echo "pytest $N not green, no merge"; exit 0;; esac
+  echo "pytest $N $r"; [ -n "$r" ] && [ -z "$(echo "$r" | tr , "\n" | grep -vx success)" ] || { echo "pytest $N not green ($r), no merge"; exit 0; }
   [ "$(gh api repos/yazzamanz/opengovernancelab/pulls/$N --jq .head.sha | cut -c1-7)" = $H ] || { echo "head $N moved, no merge"; exit 0; }
   args+=("$N:$H:$S/qa/merge$N.md"); done
 git fetch -q origin; [ "$(git rev-parse --short=7 origin/main)" = $m ] || { echo "main moved, no merge"; exit 0; }

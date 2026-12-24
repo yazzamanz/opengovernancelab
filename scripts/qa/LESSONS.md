@@ -271,3 +271,9 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** The Netlify previews of #541 and #551 failed at 09:36, each about 75 s into the build. Both builders re-ran `netlify_build.sh` on the same head, and it read every source and built to the end (#551: exit 0 after 789 s, all hard checks). Previews started after 09:36:30 built. Nobody in the sessions can read Netlify's log, so the cause is not known.
 
 **Check.** A failed preview is not a FAIL. Merge on QA's chain and GitHub's pytest, then check that production took the merge: the build id at `/data/build.json` must change. If production fails as well, tell the owner, who can read the log.
+
+## 2026-12-24: a tester deleted a ref that the merge line was reading, and the pytest gate let the error through
+
+**What happened.** The tester brief told testers to fetch a PR into `refs/qa/prN` and clean up afterwards. A tester on #615 also deleted `refs/qa/pr589`, while batch Y22c was waiting to merge #589. `batch.sh` then asked GitHub for the check runs of the text "refs/qa/pr589". GitHub answered 422, and the gate only refused results that contained "failure" or "cancel". So #589 was merged without its pytest being read. Afterwards, QA checked: #589's pytest was green, so nothing wrong reached main.
+
+**Check.** The merge gate takes the head SHA from GitHub's API, not from a local ref, and passes only when every pytest result is exactly `success`. Testers fetch into `refs/tester/`, and the brief forbids them to touch `refs/qa/`.
