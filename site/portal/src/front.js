@@ -38,6 +38,10 @@ const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [
+  { thing: "stortinget", title: "Hva krever staten av kommunene, og har de økonomi til det?", roles: ["storting", "utreder"], draft: true,
+    text: "Se kravene i lover, forskrifter og noen rundskriv sammen med økonomien i alle kommunene, og hva som skjer fram til 2050. Øverst står en kort oppsummering fra KI med valg Stortinget står foran.",
+    go: ["landet", "Se bildet for hele landet"],
+    limits: "Pliktene er funnet av et program og KI og er ikke validert. Et antall sier ikke hvor tungt et krav er. Hva kravene koster, har ingen regnet ut." },
   { thing: "lover", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],

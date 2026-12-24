@@ -8,7 +8,9 @@ const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "
 const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).
+const onPortal = address => /^#[a-z]/.test(address || "");   // a count of our own: the rows behind it stand on a page of the portal
 function kiSource(f, at) {
+  if (onPortal(f.url)) return el("a", { href: f.url, title: f.statement, "aria-label": "Kilde " + at + ": " + f.publisher + ", " + f.title }, "[" + at + "]");
   const note = linkNote(f.url), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
   return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(f.url), rel: "noopener", title: f.statement, "aria-label": names }, mark);
 }

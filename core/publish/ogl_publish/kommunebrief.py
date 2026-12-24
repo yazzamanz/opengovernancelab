@@ -51,7 +51,7 @@ _PLACE = re.compile(r"\{([^{}]*)\}")
 _MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
 _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ansatte|barn|plasser"
 # The only digits a text may hold: a date, the number of an NOU, an age and a year.
-_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
+_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b|\b\d{{1,2}} år og eldre\b"
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
 
 
@@ -64,6 +64,14 @@ class Figure:
     statement: str
     table: str
     title: str
+    publisher: str = "SSB"
+    url: str | None = None   # the address of what is not a table of SSB's (ogl_publish.countrybrief)
+
+    @property
+    def source(self) -> dict[str, str]:
+        if self.url:
+            return {"publisher": self.publisher, "title": self.title, "url": self.url}
+        return {"publisher": self.publisher, "title": f"Tabell {self.table}: {self.title}", "url": STATBANK + self.table}
 
 
 def number(value: float, decimals: int = 0) -> str:
@@ -203,7 +211,7 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
+def check(brief: Mapping[str, Any], figures: Any) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
     if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
@@ -213,7 +221,7 @@ def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | 
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
+def _check(brief: Mapping[str, Any], figures: Any) -> tuple[dict[str, Any] | None, list[str]]:
     outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
     statements = list(_statements(brief))
     reasons: list[str] = []
@@ -237,9 +245,8 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, "ssb-" + figure.table
-        facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
-                      "url": STATBANK + figure.table, "read_on": None})
+        read[name], comes_from[name] = figure, f"{figure.publisher}-{figure.table}".lower()
+        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
