@@ -8,10 +8,12 @@ const brief = (() => {
     if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
-    const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts));
+    // What each claim rests on (issue #583): open inside the parts the reader has unfolded, one press away in the short summary.
+    const proofs = (ids, open) => kiProofs(ids.map(id => [b.facts[at[id] - 1], null]), open);
+    const say = (s, tag = "p", open = true) => el(tag === "p" ? "div" : tag, { class: tag === "p" ? "ki-say" : null }, kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts, open));
     const fold = (title, under, ...body) => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, title), under ? el("span", { class: "ki-when" }, under) : null)), el("div", { class: "ki-in" }, body));
     const part = (title, ...rows) => el("section", {}, el("h3", {}, title), rows);
-    const option = o => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("span", { class: "ki-field" }, o.field + ": "), el("strong", {}, o.title), refs(o.facts)),
+    const option = o => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("span", { class: "ki-field" }, o.field + ": "), el("strong", {}, o.title), refs(o.facts)), proofs(o.facts, false),
       el("p", {}, el("strong", {}, "For: "), o.gives), el("p", {}, el("strong", {}, "Mot: "), o.costs));
     const made = b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
     // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
@@ -19,10 +21,10 @@ const brief = (() => {
     const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] Fakta er det kilden sier. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
       ...b.decisions.map(d => "[" + KI_STATEMENTS.forslag + "] Dette må dere ta stilling til: " + d.title + " (" + d.when + ")"), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
     return kiBlock("summary", b, { id: "k-ki", about: "for " + name, short: inShort },
-      el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)),
+      el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)), proofs(b.headline.facts, false),
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
-      el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li"))),
-        el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Dere vurderer og bestemmer.")),
+      el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
+        el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
         part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),

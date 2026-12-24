@@ -226,7 +226,7 @@ def _option_faults(where: str, option: Any, facts: Mapping[str, Any], today: boo
         yield "weakest_point", f"{where}: {weakest['point']} is assessed, and why it is the weakest is not said"
 
 
-def _are_passages(value: Any) -> bool:
+def are_passages(value: Any) -> bool:
     """Whether the words fit the form. Whether the source has them is not seen here: ``scripts/source_passages.mjs`` opens the source and looks."""
     return isinstance(value, list) and len(value) <= PASSAGES and all(
         _text(p) and SHORTEST_PASSAGE <= len(p) <= LONGEST_PASSAGE and p == " ".join(p.split()) and "…" not in p and "..." not in p for p in value)
@@ -247,7 +247,7 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "cites_nothing", f"{where}: a source has a publisher, a title and an address"
     if kind == "source" and not _is_day(fact["read_on"]):
         yield "form", f"{where}: read_on is not a day"
-    if kind == "source" and not _are_passages(fact["passages"]):
+    if kind == "source" and not are_passages(fact["passages"]):
         yield "form", f"{where}: passages is a list of at most {PASSAGES} texts, each the source's own words, {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and unshortened; empty when we have none"
     if kind == "build" and (not _text(fact["table"]) or not _text(fact["column"]) or not isinstance(fact["key"], Mapping) or not fact["key"]):
         yield "form", f"{where}: a figure of the build is named by table, key and column"

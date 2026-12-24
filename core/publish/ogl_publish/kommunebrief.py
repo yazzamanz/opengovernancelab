@@ -34,9 +34,11 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
+from .decisionsheet import are_passages
 from .modeltext import REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
+GIVEN_BY_SSB = ("pop", "key", "land")  # the first word of the ids of figures SSB prints; every other figure of a brief is worked out from them
 KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
@@ -255,8 +257,12 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
                 reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
             if _PLACE.search(fact["statement"]):
                 reasons.append(f"figure_not_among_its_facts: {name}")
+            if not str(fact.get("url", "https://")).startswith("https://"):  # a chapter of the source; it stays one source, whatever it links to
+                reasons.append(f"source_not_named: {name}")
+            if not are_passages(fact.get("passages", [])):
+                reasons.append(f"passage_not_whole: {name}")
             comes_from[name] = fact["source"]
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, "exact": []})
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:
@@ -264,7 +270,8 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
             continue
         read[name], comes_from[name] = figure, "ssb-" + figure.table
         facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
-                      "url": STATBANK + figure.table, "read_on": None, "exact": list(figure.exact)})
+                      "url": STATBANK + figure.table, "read_on": None, "exact": list(figure.exact), "passages": [],
+                      "worked_out": name.split(":")[0] not in GIVEN_BY_SSB})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")

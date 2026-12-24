@@ -20,8 +20,7 @@ function decisionSheet(sheet, today) {
   const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", here(fact(id)) ? el("a", { href: here(fact(id)), title: fact(id).statement, "aria-label": "Kilde " + at[id] + ": " + named(fact(id)) }, "[" + at[id] + "]") : kiSource(fact(id), at[id])]));
   const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts, true));
   // The ground under a claim. Open under what the decision hangs on (who, when, why now); one press away in the table and under the headline.
-  const proofs = (ids, open) => { const list = el("ul", { class: "proof" }, ids.map(id => kiProof(fact(id), here(fact(id)))));
-    return open ? list : el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se grunnlaget (" + number(ids.length) + ")"), list); };
+  const proofs = (ids, open) => kiProofs(ids.map(id => [fact(id), here(fact(id))]), open);
   const courses = coursesOf(sheet), blank = () => el("span", { class: "notassessed" }, NOT_ASSESSED);
   // Where every cell of a row is of one kind, the kind stands once, by the row's name; else in each cell.
   const row = (name, cells) => { const kinds = [...new Set(cells.filter(Boolean).map(s => s.kind))], one = kinds.length === 1;

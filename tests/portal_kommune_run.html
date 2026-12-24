@@ -23,7 +23,7 @@ async function run() {
     return { links: [...box.querySelectorAll("a")].filter(a => a.href === url).length, said: box.querySelector(".ki-facts").textContent, marks: [...box.querySelectorAll(".ki-refs > span")].map(n => n.title) }; })()`);
   out.shortNote = frame.contentWindow.eval("shortText()");
   out.ki = { head: words(at(".ki-head")), foot: words(at(".ki-foot")), first: before(at(".ki"), at("table.areas")), kinds: all(".ki-points .ki-kind").map(words), options: all(".ki-options li > p:first-child").map(words),
-    links: all(".ki-refs a").map(a => a.href), unlinked: all(".ki-body .ki-kind").filter(k => !k.parentElement.querySelector(".ki-refs a")).length, buttons: all(".ki button").length, folds: all(".ki summary").map(words) };
+    links: all(".ki-refs a").map(a => a.href), unlinked: all(".ki-body .ki-kind").filter(k => !k.parentElement.querySelector(".ki-refs a")).length, buttons: all(".ki button").length, folds: all(".ki details:not(.proof-fold) > summary").map(words), grounds: all(".ki-points > li").map(li => words(li.querySelector("details.proof-fold"))), inside: words(at(".ki-in .proof")), firstOpen: !!at(".ki-points > li > ul.proof") };
   out.saved = words(at("#view > [role=status]")); out.note = frame.contentWindow.eval("noteText()");
   await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
   await open("kommune", () => words(at("h1")) === "Oslo"); out.remembered = frame.contentWindow.location.hash;
