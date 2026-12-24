@@ -55,7 +55,7 @@ const NOW = [
     go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
     limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, er ikke med. Stortingets vedtak er med for lover kunngjort fra 2001, slik Lovdata oppgir det; saken og voteringene er med for de to nyeste sesjonene." },
   { thing: "tjenester", title: "Hvilke tjenester yter kommunen, og hvor står det i loven?", roles: ["kommuneleder", "jurist"], draft: true,
-    text: "Et utkast: tjenester kommuner og fylkeskommuner yter, hver med paragrafene den er lest ut av. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
+    text: "Et utkast: tjenester kommuner og fylkeskommuner yter, hver med paragrafene den bygger på. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
     go: ["service-types", "Se tjenestene og paragrafene"],
     limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. I Felles datakatalog oppgir nesten ingen tjenester en lovhjemmel." },
   { thing: "tjenester", title: "Hvor mange bruker tjenesten, og hva koster den?", roles: ["kommuneleder", "utreder"], draft: true,
@@ -75,7 +75,7 @@ const NOW = [
     go: ["lab", "Åpne lovlaben"],
     limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
   { thing: "kommune", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
-    text: "Tjenestene prosjektet har lest ut av lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
+    text: "Tjenestene vi har funnet i lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
     go: ["kommune", "Se kommunens oppgaver"],
     limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. Forskrifter, rundskriv og veiledere er ikke lest." },
   { thing: "verktoy", title: "Kopier en side som notat, eller til KI-assistenten din",
@@ -226,7 +226,7 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
-    el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
+    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
