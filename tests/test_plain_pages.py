@@ -16,6 +16,7 @@ from ogl_publish.export import export
 from ogl_publish.portal import page
 from ogl_publish.store import load
 
+from test_kommune_brief import held, with_briefs
 from test_publish import R1, S1, make_build, small_graph
 from test_rundskriv_comments_portal import needs_node
 
@@ -83,6 +84,48 @@ def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
                 if alternative == "MMMM" and row["residents"]:
                     assert re.search(rf"<td>{year}</td><td>{plainpages.number(residents)}</td>.*?<td>{plainpages.number(net)}</td>", part)
     assert "ikke en budsjettprognose" in text and "Tallene sier ikke hva loven krever." in text and "Et lavere tall er ikke en innsparing" in text
+
+
+def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement(tmp_path):
+    """AGENTS.md rule 4: the model, the day, "Ikke validert", the kind of each statement, and a link to what it rests on."""
+    export(load(with_briefs(tmp_path, held()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", SITE)
+    brief = data(tmp_path / "dist", "kommune/0301.json")["brief"]
+    text = (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
+    own = text[text.index('<h2 id="ki">'):text.index("<h2>Tjenestene kort</h2>")]
+    assert text.index("<h2") == text.index('<h2 id="ki">') and own.count("Prøvemodell 1, 22.12.2026") == 2 and own.count("[Ikke validert]") == 2
+    links = {f["id"]: f'<a href="{html.escape(f["url"])}">' for f in brief["facts"]}
+    statements = [brief["headline"], *brief["summary"], *(c[k] for c in brief["changes"] for k in ("fact", "here")), *(d["why"] for d in brief["decisions"])]
+    for s in statements:
+        after = own[own.index(f"[{plainpages.KI_STATEMENTS[s['kind']]}] {html.escape(s['text'])} (Kilde: "):].split("\n")[0].split("</li>")[0]
+        assert all(links[i] in after for i in s["facts"])
+    for option in (o for d in brief["decisions"] for o in d["options"]):
+        assert f"[Forslag fra KI] {option['field']}: {option['title']}. For: {option['gives']} Mot: {option['costs']} (Kilde: " in own
+    for x in brief["patterns"]:
+        assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
+    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
+    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
+    lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
+    assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
+
+
+def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
+    whole = data(folder, "kommune/0301.json")
+    text = (folder / "les" / "kommune" / "0301.html").read_text("utf-8")
+    assert whole["brief"] is None and 'id="ki"' not in text
+    economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
+    assert whole["key_figures"] and whole["population"]
+    assert "(SSB, tabell 12143)" in economy and "(SSB, tabell 14746)" in residents
+    for figure in whole["key_figures"]:
+        if figure["value"] is not None:
+            assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
+    for row in whole["population"]:
+        assert re.search(rf"[>( ]{plainpages.number(row['residents'])}[<) ]", residents), row
+    own, marks = (SITE / "src" / "kommune.js").read_text("utf-8"), (SITE / "src" / "ki.js").read_text("utf-8")
+    assert all(f'{key}: ["{name}", "{means}"]' in own for key, (name, means) in plainpages.ECONOMY.items())
+    assert "const KI_STATEMENTS = { " + ", ".join(f'{k}: "{v}"' for k, v in plainpages.KI_STATEMENTS.items()) + " };" in marks
 
 
 def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):

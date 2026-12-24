@@ -94,13 +94,15 @@ def test_the_route_gives_the_sections_own_services_first_and_says_why_each_is_th
     assert (row["via"], row["roles"], row["generated_by"], row["drafted"]) == ("document", [], {"model": "a model", "version": "1"}, "2026-12-22")
     assert regulation["page"] == {"through_chapters": True}
     assert row["service"]["review_status"] == "unreviewed" and row["service"]["registered_services"]
+    assert all(r["read_by"] == {"model": "testmodell", "version": "1"} and r["read_on"] == "2026-12-22" for r in row["service"]["registered_services"])   # issue #527
     own = get(api, f"/v1/sections/{S1}/services")["data"] + get(api, f"/v1/sections/{S2}/services")["data"]
     assert own and all(r["via"] == "section" and r["roles"] and r["generated_by"]["model"] and r["drafted"] for r in own)   # the model that wrote the service type's entry (issue #495)
     assert any("never the cost" in c for c in regulation["caveats"]) and len(regulation["caveats"]) == len(regulation["caveats_nb"])
     assert api.answer("GET", "/v1/sections/section:finnes-ikke/services", "")[0] == 404
 
 
-SERVICE = {"label": "Læreplass", "level": "fylkeskommune", "recipients": "Ungdom", "registered_services": [{"id": "service:altinn:x", "title": "Søk læreplass", "authority_name": "Prøve kommune", "catalogue_page": "https://data.norge.no/nb/services/x"}],
+SERVICE = {"label": "Læreplass", "level": "fylkeskommune", "recipients": "Ungdom", "registered_services": [{"id": "service:altinn:x", "title": "Søk læreplass", "authority_name": "Prøve kommune", "catalogue_page": "https://data.norge.no/nb/services/x",
+                                                                                                                                     "read_by": {"model": "Prøvemodell", "version": "2"}, "read_on": "2026-12-23"}],
            "spending": [{"code": "570", "label": "Fagopplæring i arbeidslivet", "year": "2025", "net": 5067321, "gross": 6217023, "level": "fylkeskommune", "ssb_table": "12368"}], "users": []}
 TIE = {"service_type_id": "service_type:laereplass", "via": "chapter", "roles": [], "chapter_title": "Fag- og yrkesopplæring", "generated_by": {"model": "Claude Opus", "version": "5.6"}, "drafted": "2026-12-22", "service": SERVICE}
 FOUND = {"data": [TIE], "caveats": []}
@@ -111,6 +113,7 @@ def test_the_page_marks_the_tie_and_gives_the_chapter_as_the_reason():
     block = render('(a => sectionServicesBlock(a, { kind: "regulation" }))', FOUND)
     said = text(block)
     assert "Ikke validert" in said and "er foreslått av KI (Claude Opus 5.6, 22.12.2026) ut fra overskriftene." in said and "KI-økt" not in said
+    assert "KI (Prøvemodell 2, 23.12.2026) har koblet dem til tjenestene over." in said   # another choice than the tie above it, perhaps another model's (issue #527)
     assert "KI mener at kapitlet «Fag- og yrkesopplæring» handler om tjenesten." in said and "ut fra teksten i den" not in said
     assert {"#service-type/service_type%3Alaereplass", "https://data.norge.no/nb/services/x"} <= {a["attrs"]["href"].replace(":laere", "%3Alaere") for a in find(block, "a")}
 

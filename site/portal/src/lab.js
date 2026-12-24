@@ -3,12 +3,15 @@
 const fromWhere = rows => new Set(rows.map(r => r.from_section_id || r.from_document_id)).size;
 const documentsOf = rows => { const n = new Set(rows.map(r => r.from_document_id)).size; return number(n) + (n === 1 ? " dokument" : " dokumenter"); };
 const lineName = l => l.label.toLowerCase().startsWith(l.area.label.toLowerCase()) ? l.label : l.area.label + ": " + l.label;
+// Every section a service area with figures rests on (issue #225): the same list the area's page and the kommune page draw from.
+function sectionsWithAccounts(areas) {
+  const linked = areas.filter(a => a.cost_lines.length).flatMap(a => a.sections.map(s => ({ ...s, area: a.label + " · " + areaRoles(s) })));
+  return linked.filter((l, i) => linked.findIndex(x => x.section_id === l.section_id) === i).map(l => ({ ...l, areas: [...new Set(linked.filter(x => x.section_id === l.section_id).map(x => x.area))] }));
+}
 async function labHome() {
   const areas = await api("/service-areas").catch(notThere);
   visit("Lovlab");
-  // Every section a service area with figures rests on (issue #225): the same list the area's page and the kommune page draw from.
-  const linked = areas ? areas.data.filter(a => a.cost_lines.length).flatMap(a => a.sections.map(s => ({ ...s, area: a.label + " · " + areaRoles(s) }))) : [];
-  const starts = linked.filter((l, i) => linked.findIndex(x => x.section_id === l.section_id) === i).map(l => ({ ...l, areas: [...new Set(linked.filter(x => x.section_id === l.section_id).map(x => x.area))] }));
+  const starts = sectionsWithAccounts(areas ? areas.data : []);
   const field = el("input", { type: "search", id: "lab-q", placeholder: "for eksempel rett til plass i barnehage" });
   const form = el("form", { role: "search", "aria-label": "Finn en paragraf til laben" }, el("label", { for: "lab-q" }, "Finn en paragraf i lovteksten"), el("p", {}, field, " ", el("button", { type: "submit" }, "Søk")));
   form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
@@ -138,6 +141,7 @@ async function labView(id, asked) {
     el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
+    el("p", {}, link("arbeidsbenk/paragraf/" + enc(id), "Lag et utkast til konsekvenskapittel om paragrafen")),
     lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
     el("p", { class: "soft" }, "Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);

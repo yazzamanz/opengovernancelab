@@ -14,7 +14,7 @@ A second command reads five pages of the directorate's guides (veiledere) that s
 python -m helsedirektoratet guides --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
 ```
 
-The pages are named one by one in `guides.PAGES`: four from the guide to IPLOS registration (støttekontakt, helsetjenester i hjemmet, praktisk bistand, dagaktivitetstilbud) and "Begrepsbruk" in the guide on psychosocial measures after crises. It writes `helsedirektoratet_guides.jsonl`, one record per page: the guide's title, the page's heading, its text with one line per paragraph, its "Siste faglige endring" as a date, and where it was read. What a page sets out as a quotation is not kept. A page that cannot be read is named in the manifest and the others are still written. To quote another page, add it to `PAGES` and to `service_type_descriptions.json`; a test holds the two together.
+The pages are named one by one in `guides.PAGES`: four from the guide to IPLOS registration (støttekontakt, helsetjenester i hjemmet, praktisk bistand, dagaktivitetstilbud) and "Begrepsbruk" in the guide on psychosocial measures after crises. It writes `helsedirektoratet_guides.jsonl`, one record per page: the guide's title, the page's heading, its text with one line per paragraph, its "Siste faglige endring" as a date, and where it was read. What a page sets out as a quotation is not kept. A page that cannot be read is named in the manifest and the others are still written. To quote another page, add it to `PAGES` and to the service's line of kind `service_type_description` in `core/publish/drafts/service_types.jsonl`; a test holds the two together.
 
 ## How a comment is tied to a section
 
