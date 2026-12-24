@@ -18,7 +18,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
     data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
     data/kommuner.json         every kommune beside the others: residents today and in 2040, and what each line of cost came to
-    data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, and its residents today and projected
+    data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, its residents today and projected, and what other publishers say it should see coming
     data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
     data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)

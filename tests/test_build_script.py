@@ -83,6 +83,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     assert '${guides[@]+"${guides[@]}"}' in call
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
+    assert '${outlook[@]+"${outlook[@]}"}' in call
+    call += " ".join(re.findall(r"outlook\+=\((--[a-z-]+) ", script))   # one for each source that could be read (issue #636)
     missing = sorted(option for option in options if option not in call)
     assert missing == sorted(NOT_PASSED_YET), f"the build script does not pass {missing}; waiting: {sorted(NOT_PASSED_YET)}"
 
@@ -160,7 +162,7 @@ echo "start $what" >> "$CALLS"
 if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
-  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
+  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|kommune_outlook)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
     sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
@@ -177,6 +179,7 @@ case "$what" in
   "ogl_ontology.duties "*) mkdir -p "$out"; echo "{}" > "$out/kommune_duty_sections.jsonl" ;;
   "helsedirektoratet commentaries") echo "{}" > "$out/helsedirektoratet_commentaries.jsonl" ;;
   "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;
+  "kommune_outlook all") mkdir -p "$out"; echo "{}" > "$out/outlook_dsb.json"; echo "[outlook] dsb: read" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
   "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
@@ -309,6 +312,17 @@ def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_sa
     given = (tmp_path / "failed" / "calls.build").read_text("utf-8")
     assert "--service-guides" not in given and "--rundskriv-comments" in given and "[guides] not every page" in run.stdout
     assert "because of a source" not in run.stderr and "start check_graph.py" in calls   # no source is blamed, and no step stops for it
+
+
+@needs_bash
+def test_a_night_without_the_kommunes_outlook_goes_on_and_the_log_says_so(tmp_path):
+    """Issue #636: what other publishers say of a kommune is a part of its page, and the page stands without it."""
+    run, _ = _recorded(tmp_path / "read")
+    assert run.returncode == 7 and "--kommune-outlook " in (tmp_path / "read" / "calls.build").read_text("utf-8") and "[outlook] dsb: read" in run.stdout
+    run, _ = _recorded(tmp_path / "failed", fails="kommune_outlook all")
+    assert run.returncode == 7, run.stderr
+    assert "--kommune-outlook" not in (tmp_path / "failed" / "calls.build").read_text("utf-8") and "[outlook] not every source could be read" in run.stdout
+    assert "because of a source" not in run.stderr
 
 
 @needs_bash

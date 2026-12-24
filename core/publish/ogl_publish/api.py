@@ -1115,8 +1115,10 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
-              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief")
+              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. The outlook is what named "
+              "publishers say of the kommune: basis tells how each figure is known, and self_reported is the kommune's own answer, not a finding from "
+              "supervision. A sentence of law beside an answer is this project's tie, not reviewed, and does not say that the law is broken.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1129,12 +1131,25 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "key_figures": [], "population": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "key_figures": [], "population": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
                 found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+    if _has_table(db, "kommune_outlook_figure"):
+        ties: dict[str, list[dict[str, Any]]] = {}
+        for row in db.execute('SELECT t.*, d.title AS document_title, d.short_title AS document_short_title FROM "kommune_outlook_tie" AS t LEFT JOIN "document" AS d ON d.id = t.document_id ORDER BY t.ordinal'):
+            ties.setdefault(row["measure_id"], []).append({**{f: row[f] for f in ("kind", "quote", "document_id", "document_title", "document_short_title", "section_id", "section_number", "url", "review_status")}, "answers": json.loads(row["answers"])})
+        measures = {row["id"]: {f: json.loads(row[f]) if f == "answers" else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "answers")}
+                    for row in db.execute('SELECT * FROM "kommune_outlook_measure" ORDER BY ordinal')}
+        for row in db.execute(f'SELECT f.* FROM "kommune_outlook_figure" AS f JOIN "kommune_outlook_measure" AS m ON m.id = f.measure_id {where.replace("region_code", "f.region_code")} ORDER BY f.region_code, m.ordinal, f.period', args):
+            if row["region_code"] not in found:
+                continue
+            outlook, measure = found[row["region_code"]]["outlook"], measures[row["measure_id"]]
+            if not outlook or outlook[-1]["id"] != measure["id"]:
+                outlook.append({**measure, "figures": [], "ties": ties.get(measure["id"], [])})
+            outlook[-1]["figures"].append({f: row[f] for f in ("period", "value", "text", "mark", "url")})
     return found
 
 
