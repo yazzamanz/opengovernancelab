@@ -28,12 +28,15 @@ from typing import Any
 CODE = "EAK"   # SSB's own code for all kommuner together
 Rows = Callable[[str], list[Mapping[str, Any]] | None]
 TABLES = ("document", "duty_candidate", "more_duty", "reporting_duty", "circular_requirement", "kor_duty", "section_change",
-          "kommune_key_figure", "kommune_population", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune")
+          "kommune_key_figure", "kommune_population", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune",
+          "service_type", "service_type_basis", "kostra_function", "kommune_function_spending")
 RULE_COUNTS = ("laws", "regulations", "duty_sections_law", "duty_sections_regulation", "reporting_sections", "circular_requirements", "circular_beyond_law")
 NEEDS = {"duty_sections_law": "duty_candidate", "duty_sections_regulation": "duty_candidate",
          "reporting_sections": "reporting_duty", "circular_requirements": "circular_requirement", "circular_beyond_law": "circular_requirement"}
 BEYOND_LAW = ("sharper", "circular")   # the law says less than the circular, or the two models did not find it in the laws they looked in
 SIZES = ((0, "under 3 000"), (3_000, "3 000 til 9 999"), (10_000, "10 000 til 19 999"), (20_000, "20 000 til 49 999"), (50_000, "50 000 og flere"))
+REQUIRES = ("duty", "right", "responsibility")   # the roles of a section that say the kommune has to have the service; not "may", "procedure" or "purpose"
+PENSION = ("170", "171", "172", "173")   # KOSTRA functions that only settle pension costs between years; they are no service and are partly below zero
 ALTERNATIVES = ("LLML", "MMMM", "HHMH")
 WHOLE, WORKING, OLDEST = "group:age:all", "group:age:19-66", "group:age:80+"
 
@@ -203,6 +206,75 @@ def lines_of(rows: Rows) -> list[dict[str, Any]]:
             for c in sorted(costs) if carried[c]]
 
 
+def _list(value: Any) -> list[Any]:
+    return json.loads(value) if isinstance(value, str) else value or []
+
+
+def services_of(rows: Rows) -> dict[str, Any] | None:
+    """What the kommuner spend on the services the law says they must have: section -> service -> KOSTRA function -> each kommune -> the country.
+
+    - **A function is counted once**, however many services and sections lead to it, so the amounts add up.
+    - **It is the whole function's cost**, never a section's, and not what the rules cause: the law requires the service
+      and does not set what it is to cost.
+    - **The ties are drafts.** A model wrote which sections a service rests on, with what role, and which functions pay for it.
+    - **What is not tied is shown**, function by function. It can be required by law too; the project has not tied it.
+    None in a build without the services, SSB's functions or the spending per kommune.
+    """
+    services, basis, functions, spending = (rows(t) for t in ("service_type", "service_type_basis", "kostra_function", "kommune_function_spending"))
+    if not services or not basis or not functions or not spending:
+        return None
+    documents = {d["id"]: d for d in rows("document") or []}
+    listed = {r["section_id"] for name in ("duty_candidate", "more_duty") for r in rows(name) or []}
+    required = defaultdict(list)
+    for r in basis:
+        if r["section_id"] and r["document_id"] in documents and r["role"] in REQUIRES:
+            required[r["service_type_id"]].append(r)
+    amounts = {f: Counter() for f in ("net", "gross")}
+    for r in spending:
+        for f, sums in amounts.items():
+            sums[r["function"]] += r[f] or 0
+    tied: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for s in services:
+        if s["level"] != "fylkeskommune" and s["id"] in required:
+            for code in _list(s["kostra_functions"]):
+                tied[code].append(s)
+    out, by_ministry, sections = [], defaultdict(set), set()
+    for f in functions:
+        code = f["code"]
+        if f["kind"] != "function" or code not in amounts["gross"] or code in PENSION:
+            continue
+        laws: dict[str, dict[str, Any]] = {}
+        for s in tied[code]:
+            for r in required[s["id"]]:
+                d = documents[r["document_id"]]
+                law = laws.setdefault(d["id"], {"document_id": d["id"], "title": d["title"], "short_title": d["short_title"], "sections": {}})
+                law["sections"][r["section_id"]] = r["ref"].split("§")[-1].strip()
+                sections.add(r["section_id"])
+                for m in _list(d["ministries"]):
+                    by_ministry[m].add(code)
+        out.append({"code": code, "label": f["label"], "net": amounts["net"][code], "gross": amounts["gross"][code], "required": bool(laws),
+                    "services": [{"id": s["id"], "label": s["label"]} for s in sorted(tied[code], key=lambda s: s["label"])],
+                    "laws": [{**law, "sections": [{"section_id": i, "number": n} for i, n in sorted(law["sections"].items())]} for _, law in sorted(laws.items())]})
+    out.sort(key=lambda r: (-r["gross"], r["code"]))
+    held = {r["code"] for r in out if r["required"]}
+
+    def add(kept: Callable[[str], bool]) -> dict[str, int]:
+        return {f: sum(n for code, n in sums.items() if kept(code)) for f, sums in amounts.items()}
+
+    kommuner: dict[str, Counter[str]] = defaultdict(Counter)
+    for r in spending:
+        if r["function"] not in PENSION:
+            for f in amounts:
+                kommuner[r["region_code"]][f"all_{f}"] += r[f] or 0
+                kommuner[r["region_code"]][f] += (r[f] or 0) if r["function"] in held else 0
+    ministries = [{"ministry": m, "functions": len(codes), **{f: sum(amounts[f][c] for c in codes) for f in amounts}} for m, codes in by_ministry.items()]
+    return {"year": max(r["year"] for r in spending), "kommuner_with_figures": len(kommuner), "required": add(lambda c: c in held), "all": add(lambda c: c not in PENSION), "pension": add(lambda c: c in PENSION),
+            "ssb_all": {f: sum(r[f"{f}_operating_expenditure"] or 0 for r in functions if r["kind"] == "function" and r["code"] not in PENSION) for f in amounts},   # SSB's own sums for the country, to hold the kommuner's against
+            "services": len({s["id"] for code in held for s in tied[code]}), "sections": len(sections), "sections_listed": len(sections & listed),
+            "functions": out, "ministries": sorted(ministries, key=lambda r: (-r["gross"], r["ministry"])),
+            "kommuner": [{"region_code": code, **{f: k[f] for f in ("net", "gross", "all_net", "all_gross")}} for code, k in sorted(kommuner.items())]}
+
+
 def country_of(rows: Rows) -> dict[str, Any]:
     kept: dict[str, Any] = {}
 
@@ -210,4 +282,4 @@ def country_of(rows: Rows) -> dict[str, Any]:
         if name not in kept:
             kept[name] = rows(name)
         return kept[name]
-    return {"rules": rules_of(once), "economy": economy_of(once)}
+    return {"rules": rules_of(once), "economy": economy_of(once), "services": services_of(once)}

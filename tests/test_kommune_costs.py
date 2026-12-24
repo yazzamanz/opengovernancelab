@@ -156,7 +156,7 @@ def test_a_function_cannot_be_counted_twice(monkeypatch):
 def test_connector_writes_accounts(tmp_path):
     manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
     per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING) + len(accounts.KEY_FIGURES)
-    assert manifest["ok"] and manifest["records"] == 2 * per_kommune
+    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 1)   # and one record with every function
     assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
     lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
     first = json.loads(lines[0])
@@ -164,6 +164,26 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def spending(*cells):
+    """An answer from SSB on table 12367 with the cells given, as (region, function, art, value)."""
+    axes = [sorted({c[i] for c in cells}) for i in range(3)]
+    at = {c[:3]: c[3] for c in cells}
+    return {"id": ["KOKkommuneregion0000", "KOKfunksjon0000", "KOKart0000", "Tid"], "size": [*map(len, axes), 1], "updated": "2026-06-15T06:00:00Z",
+            "value": [at.get((r, f, a)) for r in axes[0] for f in axes[1] for a in axes[2]],
+            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}}} for n, codes in zip(("KOKkommuneregion0000", "KOKfunksjon0000", "KOKart0000", "Tid"), [*axes, ["2025"]])}}
+
+
+def test_every_function_is_one_record_per_kommune_and_no_figure_is_not_zero():
+    answer = spending(("3101", "202", "AGD2", 90), ("3101", "202", "AGD10", 100), ("3101", "254", "AGD2", None), ("3101", "FGK9", "AGD2", 500), ("0101", "202", "AGD2", 7), ("EAK", "202", "AGD2", 90))
+    (record,) = accounts.function_spending(answer, [{"code": "3101", "name": "Testvik", "valid_from": "2024-01-01"}], "2026-12-24T08:00:00Z")
+    assert record["functions"] == {"202": {"net": 90, "gross": 100}} and (record["region_code"], record["year"], record["type"]) == ("3101", "2025", costs.FUNCTION_SPENDING)
+    (kommune,) = costs.kommune_costs([*barnehage("3101"), record])
+    assert kommune["functions"] == record["functions"] and kommune["lines"][0]["gross"] == 1150
+    assert costs.kommune_costs(barnehage("3101"))[0]["functions"] == {}   # accounts kept from before have none
+    with pytest.raises(ValueError):
+        costs.kommune_costs([*barnehage("3101"), {**record, "year": "2024"}])
 
 
 def test_key_figures_keep_every_year_beside_the_country_and_a_missing_year_is_not_zero(tmp_path):

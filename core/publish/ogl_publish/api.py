@@ -1149,6 +1149,9 @@ COUNTRY_RULES_ARE = ("The counts are of sections, each counted once however many
 COUNTRY_ECONOMY_IS = ("The key figures and the figure for the whole country are SSB's own (KOSTRA table 12143). How many kommuner are below zero, the medians, the groups of size and the sums over kommuner are this "
                       "project's arithmetic on SSB's figures, over the kommuner that have a figure; how many they are is beside each. A single year says little about a kommune. Nothing here is a ranking, and no "
                       "limit is set for what is good or bad.")
+COUNTRY_SERVICES_ARE = ("What the kommuner spent on the services that a law or regulation says they must have, added from each kommune's accounts (SSB table 12367). It is the cost of the whole service and not what the rules cause: "
+                        "the law requires the service and does not set what it is to cost. Each KOSTRA function is counted once, and whole. A model wrote which sections a service rests on and which functions pay for it, and nobody has "
+                        "reviewed it. A function that is not tied to a section can be required by law too. Fylkeskommuner, interest and the settlement of pension costs between years are not in it.")
 COUNTRY_BRIEF_IS = ("The summary is written by a language model from these figures and from named public sources, and nobody has reviewed it: each statement says whether it is a fact, an analysis or a "
                     "proposal, and names what it rests on.")
 COUNTRY_STATEMENTS = {"link_class": "derived", "review_status": None,
@@ -1160,7 +1163,7 @@ def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
 
 
 def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (FORECAST_IS, "service_area_forecast_kommune"),
+    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
             (COUNTRY_BRIEF_IS, countrybrief.KIND))
     return tuple(words for words, table in said if _has_table(db, table))
 
@@ -2816,6 +2819,9 @@ NORWEGIAN: dict[str, str] = {
                         "Paragrafene gjelder kommuner, fylkeskommuner eller begge. Et program eller KI har funnet dem, ingen har validert dem, og det mangler plikter. Krav i rundskriv er telt for seg, og bare for "
                         "de få rundskrivene vi har med. Et antall sier hvor mange det er, ikke hvor tunge de er eller hva de koster. Endringene per år er hentet fra notene under paragrafene som gjelder i dag. "
                         "Paragrafer som er borte, er ikke med, så det mangler mest for de eldste årene."),
+    COUNTRY_SERVICES_ARE: ("Det kommunene brukte på tjenester som lov eller forskrift sier at de må ha, lagt sammen fra regnskapet til hver kommune (SSB, tabell 12367). Det er kostnaden for hele tjenesten, ikke det reglene koster: "
+                           "loven krever tjenesten, men fastsetter ikke hva den skal koste. Hvert område i regnskapet er telt én gang, og helt. KI har koblet paragrafene til tjenestene og tjenestene til regnskapet, og ingen har kontrollert det. "
+                           "Et område uten kobling kan også være krevd i lov. Fylkeskommunene, renter og pensjon som bare flytter utgifter mellom år, er ikke med."),
     COUNTRY_ECONOMY_IS: ("Nøkkeltallene og tallet for hele landet er SSBs egne (KOSTRA, tabell 12143). Hvor mange kommuner som er under null, medianene, gruppene etter størrelse og summene over kommunene har vi regnet "
                          "ut av SSBs tall, for de kommunene som har tall. Hvor mange det er, står ved siden av. Ett enkelt år sier lite om en kommune. Ingenting her er en rangering, og vi setter ingen grense for hva som er godt eller dårlig."),
     COUNTRY_BRIEF_IS: ("Oppsummeringen er skrevet av KI ut fra disse tallene og navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er et faktum, en analyse eller et forslag, og viser hva den bygger på."),
@@ -3009,6 +3015,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
     COUNTRY_RULES_ARE: "Paragrafene er funnet av program eller KI, ikke validert, og antallet sier ikke hvor tunge kravene er.",
+    COUNTRY_SERVICES_ARE: "Tallet viser hva tjenestene loven krever koster, ikke hva reglene koster; KI har laget koblingene, og de er ikke kontrollert.",
     COUNTRY_ECONOMY_IS: "Nøkkeltallene er SSBs; antall, medianer og summer har vi regnet ut, og ingenting her er en rangering.",
     COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",

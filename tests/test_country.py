@@ -88,6 +88,57 @@ def test_the_economy_counts_only_the_kommuner_with_a_figure_and_ranks_none():
     assert next(r for r in economy["residents"] if (r["group_id"], r["series"], r["year"]) == ("group:age:80+", "MMMM", "2040"))["residents"] == 20
 
 
+def service(name: str, functions: list[str], level: str = "kommune") -> dict:
+    return {"id": name, "label": name.capitalize(), "level": level, "kostra_functions": functions}
+
+
+def rests_on(name: str, document: str, section: str | None, role: str) -> dict:
+    return {"service_type_id": name, "document_id": document, "section_id": section, "role": role, "ref": f"LOV § {section}"}
+
+
+def spent(code: str, function: str, net: int, gross: int) -> dict:
+    return {"region_code": code, "function": function, "year": "2025", "net": net, "gross": gross}
+
+
+SERVICES = {
+    "service_type": [service("skole", ["202", "222"]), service("leksehjelp", ["202"]), service("kino", ["373"]), service("vei", ["332"], "fylkeskommune"), service("uten", ["381"])],
+    "service_type_basis": [rests_on("skole", "law:a", "a1", "duty"), rests_on("leksehjelp", "law:a", "a9", "right"), rests_on("leksehjelp", "forskrift:c", "c1", "responsibility"),
+                           rests_on("kino", "law:b", "b1", "may"), rests_on("vei", "law:d", "d1", "duty"), rests_on("uten", "law:x", None, "duty")],
+    "kostra_function": [{"code": c, "label": f"Område {c}", "kind": "group" if c.startswith("F") else "function", "net_operating_expenditure": n, "gross_operating_expenditure": g}
+                        for c, n, g in [("202", 90, 100), ("222", 40, 50), ("373", 5, 9), ("332", 7, 7), ("381", 6, 8), ("173", -30, -30), ("254", None, None), ("FGK8b", 130, 150)]],
+    "kommune_function_spending": [spent("0301", "202", 60, 70), spent("1820", "202", 30, 30), spent("0301", "222", 40, 50), spent("0301", "373", 5, 9), spent("1820", "332", 7, 7), spent("1820", "381", 6, 8), spent("0301", "173", -30, -30)],
+}
+
+
+def test_a_service_is_counted_once_however_many_sections_require_it():
+    s = country(**SERVICES)["services"]
+    assert s["required"] == {"net": 130, "gross": 150} and s["all"] == s["ssb_all"] == {"net": 148, "gross": 174} and s["pension"] == {"net": -30, "gross": -30}
+    at = {f["code"]: f for f in s["functions"]}
+    assert set(at) == {"202", "222", "373", "332", "381"} and [c for c, f in at.items() if f["required"]] == ["202", "222"]   # "may", the fylkeskommune's own and a section not in the build require nothing
+    assert [(l["document_id"], [p["number"] for p in l["sections"]]) for l in at["202"]["laws"]] == [("forskrift:c", ["c1"]), ("law:a", ["a1", "a9"])]
+    assert (s["services"], s["sections"], s["sections_listed"]) == (2, 3, 2)
+    assert {m["ministry"]: (m["functions"], m["gross"]) for m in s["ministries"]} == {"Ett": (2, 150), "To": (2, 150)}
+
+
+def test_the_kommuner_add_up_to_the_country():
+    s = country(**SERVICES)["services"]
+    assert [(k["region_code"], k["gross"], k["all_gross"]) for k in s["kommuner"]] == [("0301", 120, 129), ("1820", 30, 45)]
+    for f in ("net", "gross"):
+        assert sum(k[f] for k in s["kommuner"]) == s["required"][f] and sum(k["all_" + f] for k in s["kommuner"]) == s["all"][f]
+
+
+@pytest.mark.parametrize("table", sorted(SERVICES))
+def test_without_one_of_its_tables_there_is_no_sum(table: str):
+    assert country(**{**SERVICES, table: None})["services"] is None
+
+
+def test_the_figure_of_the_services_says_it_is_not_what_the_rules_cost():
+    figures = CountryFigures(country(**SERVICES))
+    share = figures.of("services:share")
+    assert share.value == 86 and share.text == "86" and "ikke det reglene koster" in share.statement and "ikke validert" in share.statement and share.url == "#landet/tjenestene"
+    assert figures.of("services:gross").value == 150 and figures.of("services:weight") is None and CountryFigures(country()).of("services:share") is None
+
+
 @pytest.mark.parametrize("residents, group", [(0, 0), (2_999, 0), (3_000, 1), (9_999, 1), (10_000, 2), (20_000, 3), (50_000, 4), (700_000, 4)])
 def test_the_limits_of_the_groups_of_size(residents: int, group: int):
     assert size_of(residents) == group
@@ -170,7 +221,7 @@ def test_a_summary_whose_figures_changed_goes_out_and_one_without_its_mark_stops
 def test_the_summary_in_the_repository_keeps_to_the_rules_that_need_no_figures():
     class Any:
         def of(self, name: str, code: str) -> Figure:
-            return Figure(0, "0", "", "rules" if name.startswith("rules:") else "14746", "")
+            return Figure(0, "0", "", "rules" if name.startswith("rules:") else "services" if name.startswith("services:") else "14746", "")
 
     briefs = [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == "country_brief"]
     assert len(briefs) == 1 and marking_faults(briefs[0]) == [] and len(briefs[0]["decisions"]) >= 2

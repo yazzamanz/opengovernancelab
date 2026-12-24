@@ -46,6 +46,7 @@ class CountryFigures:
         self.key = {(r["figure"], r["year"]): r for r in economy.get("key_figures", ())}
         self.kommuner, self.sizes = economy.get("kommuner", ()), economy.get("sizes", ())
         self.year = economy.get("year")
+        self.services = country.get("services")
         self.lines = {r["cost_id"]: r for r in economy.get("lines", ())}
 
     def of(self, name: str, code: str = CODE) -> Figure | None:
@@ -102,6 +103,12 @@ class CountryFigures:
             change = sum(next(a["net_change"] for a in r["ahead"] if a["alternative"] == "MMMM" and a["year"] == parts[2]) for r in rows)
             return Figure(change, amount(change), f"{label}: {money(net)} netto i dag i kommunene med tall, lagt sammen. Med samme beløp per innbygger i aldersgruppen er endringen "
                                                   f"{money(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
+        if kind == "services" and self.services:   # what the kommuner spend on services a law or regulation says they must have
+            must, whole = self.services["required"]["gross"], self.services["all"]["gross"]
+            value = {"gross": must, "all": whole, "share": round(100 * must / whole)}[parts[1]]
+            return Figure(value, number(value) if parts[1] == "share" else amount(value),
+                          f"Kommunene brukte {money(must)} i {self.services['year']} på tjenester som KI har koblet til en paragraf som krever dem, av {money(whole)} til drift i alt. "
+                          "Det er hele tjenestens kostnad, ikke det reglene koster. Koblingen er ikke validert.", "services", "Hva tjenestene kommunene må ha, koster", publisher=OWN, url="#landet/tjenestene")
         if kind == "rules" and (value := self.rules[parts[1]]) is not None:
             words, title, url = RULES[parts[1]]
             checked = "" if parts[1] in ("ministries",) else " Funnet av et program eller KI, og ikke validert."
