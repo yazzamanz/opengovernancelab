@@ -151,6 +151,7 @@ async function changedSectionsView(on) {
       Object.keys(CHANGED_ON).filter(k => counts[k] !== null && counts[k] !== undefined).map(k => [" · ", choice(k, CHANGED_ON[k], counts[k])])),
     el("p", { class: "soft" }, "Filene fra én dag er lest; to dager er ikke sammenlignet. En paragraf som endringsloven opphevet helt, kan være borte og står da ikke her. Forskrifter er ikke med. ",
       link("changes", "Se alle sist endrede lover og forskrifter, og feedene"), "."),
+    counts.forms ? el("p", {}, link("arbeidsbenk/naering", "Lag et kundevarsel om en endring et skjema bygger på")) : null,
     caveats(body), wrap);
   foot(body);
 }

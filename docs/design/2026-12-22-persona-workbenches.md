@@ -348,6 +348,16 @@ Build order: høringsinstans second, skjemaeier third, utreder fourth and storti
 
 **Open:** questions and reasons written for the section at hand, or reviewed; what each change did (#151).
 
+### 5.4 The næringsrådgiver's workbench, as built (24 Dec 2026)
+
+- **Addresses.** `#arbeidsbenk/naering` lists the changed sections a reporting form rests on, and finds any other section by its citation. `#arbeidsbenk/naering/<section>` is one of them. The role's start on the front page and the list of changed sections lead here. The code is `site/portal/src/workbench_notice.js`.
+- **The day is the section's own.** The head of a law gives one day for its last change, but parts of an act often take effect on other days. On 24 Dec 2026 the head of finansforetaksloven gave 1 August 2026, while the note under § 3-1 gave 1 January 2027. The page therefore reads the day from the note under the section, quotes the note's words beside it, and keeps apart a day to come, no day set, and a change that applies already. Where the note has no day, the page says so and gives the law's as the law's.
+- **2. Analysen** has the act, and the forms with whom the register says they are for, how often they are sent and what the agency says they take. A long description in the register is not cut; the text says that it stands at the source. The page asks for no client's name.
+- **3. Alternativene** are to warn now, wait, ask the agency first, propose that a form is simplified, and the reader's own. The choice decides the text and which fields are shown. Why the reader chose stays on the page and is not copied, since the text goes to a client.
+- **4. Teksten** is a `KUNDEVARSEL (UTKAST)` of about 200 words for a section with one form. Nothing in it is written by AI. It has the source's facts and the reader's own words on what is changed and what to do, and says that it does not tell what the client's duty is. A reader who chooses to ask or to propose gets a letter to the agency instead, where a question from AI is marked as that.
+
+**Open:** what each change was (#151); regulations, which are often what a form rests on in practice, and proposals that are not decided (#120).
+
 ## 6. Testing the design
 
 **A battery can check** (at 1440×900 and 375×812, day and night):

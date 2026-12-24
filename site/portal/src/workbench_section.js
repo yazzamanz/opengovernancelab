@@ -210,10 +210,15 @@ function sectionChoice(altsOf, legend, few) {
   }
   return { draw, box, clear: () => { says.textContent = ""; } };
 }
+// What AI says for and against one way, in AI's frame. Nothing where AI has not written it.
+function sectionSides(m, title, text) {
+  const side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
+  return text ? kiBlock("proposal", text, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", text.for), side("Taler mot", text.against)) : null;
+}
 // One kind of alternative: what AI says for and against, then what the data holds of this section, then the reader's own reasons.
 function sectionWay(ui, { m, key, title, text, ground, noGround, own }) {
-  const { field, tick, ownPart, statement } = ui, get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; }, side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
-  return el("article", { class: "wb-alt" }, el("h3", {}, title), own, text ? kiBlock("proposal", text, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", text.for), side("Taler mot", text.against)) : null,
+  const { field, tick, ownPart, statement } = ui, get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; };
+  return el("article", { class: "wb-alt" }, el("h3", {}, title), own, sectionSides(m, title, text),
     el("h4", {}, "Om denne paragrafen"), ground.length ? el("ul", { class: "wb-facts" }, ground.map(f => statement(f))) : el("p", {}, noGround),
     el("details", {}, el("summary", {}, "Skriv hva dere mener taler for og mot"), ownPart(title, field("Hva taler for?", get("gives"), set("gives"), "alt-" + key, 2), field("Hva taler mot?", get("costs"), set("costs"), "alt-" + key, 2))),
     tick("Ta med i teksten", () => !ui.s.out.includes(key), on => { ui.s.out = on ? ui.s.out.filter(x => x !== key) : [...ui.s.out, key]; }, "alternativer", "Ta med i teksten: " + title));

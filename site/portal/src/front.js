@@ -129,7 +129,7 @@ const ROLES = {
     text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },
   storting: { letter: "S", name: "Stortingsrådgiver", title: "Hva er bakgrunnen for bestemmelsen?", start: () => ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat"],
     text: "For rådgivere og representanter: hva som har endret en paragraf, proposisjonen, innstillingen og vedtaket, saken og voteringene med tall for de to nyeste sesjonene, og hvor mye som henger på en lov." },
-  naering: { letter: "N", name: "Næringsrådgiver", title: "Hvilke skjemaer hviler på loven, og hva er endret?", start: () => ["forms", "Se skjemaene og lovhjemlene"],
+  naering: { letter: "N", name: "Næringsrådgiver", title: "Hvilke skjemaer hviler på loven, og hva er endret?", start: () => ["arbeidsbenk/naering", "Lag et kundevarsel om en endring"],
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
   jurist: { letter: "J", name: "Kommunejurist", title: "Hvilke plikter legger loven på kommunen?", start: () => ["duties", "Se kandidatene, lov for lov"],
     text: "For jurister og dem som har internkontrollen: paragrafene der et program har funnet «kommunen skal», og tjenestene prosjektet har lest ut av lovene. Alt er utkast, merket «Ikke validert»." },
