@@ -187,6 +187,8 @@ async function formsView(outside, narrowed) {
 const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert");
 // Which model wrote these service types, and on which day, each pair once (AGENTS.md rule 4, issue #495). It stands beside "Ikke validert".
 const aiWrote = rows => [...new Set(rows.filter(r => r && r.generated_by).map(r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.drafted)))].join("; ");
+// The same for a choice AI made about what others wrote: which sentences to quote, or which service a kommune's entry belongs to (issue #527).
+const readBy = rows => aiWrote(rows.map(r => ({ generated_by: r.read_by, drafted: r.read_on })));
 const typesByAi = (rows, what = "Skrevet") => { const by = aiWrote(rows); return [notReviewed(), by ? el("span", { class: "soft" }, " " + what + " av KI (" + by + ").") : null]; };
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
 const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } } }, "Si hva som stemmer og hva som ikke stemmer"),

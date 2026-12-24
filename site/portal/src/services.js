@@ -16,7 +16,7 @@ const wordsOfBody = (p, i, all) => el("blockquote", { class: "quote", cite: p.so
     p.sections.length ? [" Kommentar til ", describedBy(p.sections[0]), "."] : null));
 const typeDescription = d => !d || !d.passages.length ? null : el("section", { class: "group", "aria-label": "Hva tjenesten er" },
   d.source_type === "model" ? wordsOfAI(d) : [d.passages.map(d.source_type === "public_body" ? wordsOfBody : wordsOfLaw),
-    el("p", { class: "soft" }, "Teksten er sitert ord for ord. Vi har valgt ut setningene, og ingen fagperson har kontrollert valget.")],
+    el("p", { class: "soft" }, "Teksten er sitert ord for ord. Setningene er valgt ut av KI (" + readBy([{ read_by: d.chosen_by, read_on: d.chosen_on }]) + "), og ingen fagperson har kontrollert valget. ", notReviewed())],
   d.below && d.below.passages.length ? wordsOfAI(d.below, true) : null);
 // The answer without the public body's pages that no description on this page quotes: a page names the sources it rests on. A list shows no descriptions.
 function quotedOnly(body, shown = [body.data]) {
@@ -28,14 +28,14 @@ const NO_TYPE_BECAUSE = { internal: "den er for kommunens egne ansatte, folkeval
   no_section_found: "prosjektet har ikke funnet en paragraf som legger tjenesten til kommunen" };
 function kommuneReading(r) {
   if (!r.project_reading) return null;
-  if (r.service_types.length) return el("div", {}, "Prosjektet leser den som: ", r.service_types.flatMap((t, i) => [i ? ", " : "", link("service-type/" + enc(t.id), t.label)]), " ", typesByAi(r.service_types, "Tjenestetypene er skrevet"));
-  return el("div", { class: "soft" }, r.project_reading === "left_out" ? "Ikke knyttet til en tjenestetype: " + (NO_TYPE_BECAUSE[r.left_out_reason] || r.left_out_reason) + "." : "Registrert etter at prosjektet leste katalogen, og ikke lest ennå.");
+  if (r.service_types.length) return el("div", {}, "KI (" + readBy([r]) + ") har koblet den til: ", r.service_types.flatMap((t, i) => [i ? ", " : "", link("service-type/" + enc(t.id), t.label)]), " ", typesByAi(r.service_types, "Tjenestetypene er skrevet"));
+  return el("div", { class: "soft" }, r.project_reading === "left_out" ? ["Ikke knyttet til en tjenestetype: " + (NO_TYPE_BECAUSE[r.left_out_reason] || r.left_out_reason) + ". Lest av KI (" + readBy([r]) + "). ", notReviewed()] : "Registrert etter at prosjektet leste katalogen, og ikke lest ennå.");
 }
 function registeredBlock(t) {
   const rows = t.registered_services || [];
   if (!rows.length) return null;
   return el("section", { class: "group" }, el("h2", { class: "small" }, "Registrert av kommuner i Felles datakatalog (" + number(rows.length) + ")"),
-    el("p", { class: "soft" }, "Tjenester kommuner selv har registrert, og som prosjektet leser som denne tjenestetypen. Kommunene oppgir ingen lovhjemmel; koblingen er skrevet av en KI-økt i prosjektet og er ikke validert. Andre kommuner kan tilby det samme uten å ha registrert det. ", notReviewed()),
+    el("p", { class: "soft" }, "Tjenester kommuner selv har registrert, og som prosjektet leser som denne tjenestetypen. Kommunene oppgir ingen lovhjemmel; koblingen er laget av KI (" + readBy(rows) + ") og er ikke validert. Andre kommuner kan tilby det samme uten å ha registrert det. ", notReviewed()),
     el("ul", { class: "list" }, rows.map(r => el("li", {}, outside(r.catalogue_page, r.title), el("div", { class: "soft" }, r.authority_name || "Organet er ikke oppgitt")))));
 }
 function serviceTypeItem(t, section) {  // one service type in a list; on a section's page, the role the project gives that section
@@ -204,7 +204,7 @@ async function catalogueView() {
   show(trailBar(), el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, "Tjenester i Felles datakatalog"),
     el("p", { class: "lead" }, number(body.page.services) + " tjenester fra " + number(body.page.bodies) + " offentlige organer, slik organene selv har registrert dem. " + number(body.page.stating_a_legal_basis) + " av dem oppgir en lovhjemmel."),
     el("p", {}, "Navnet lenker til tjenestens side på data.norge.no. ", link("service-types", "Se også prosjektets utkast: tjenester kommunene yter, med lovhjemler")),
-    body.page.registered_by_kommuner ? el("p", {}, "Kommuner har registrert " + number(body.page.registered_by_kommuner) + " av dem. En KI-økt i prosjektet har lest dem: " + number(body.page.of_them_with_a_service_type) + " er knyttet til en eller flere av prosjektets tjenestetyper, og dermed til paragrafer. De andre står med grunnen. ", notReviewed()) : null,
+    body.page.registered_by_kommuner ? el("p", {}, "Kommuner har registrert " + number(body.page.registered_by_kommuner) + " av dem. KI (" + readBy(rows) + ") har lest dem: " + number(body.page.of_them_with_a_service_type) + " er knyttet til en eller flere av prosjektets tjenestetyper, og dermed til paragrafer. De andre står med grunnen. ", notReviewed()) : null,
     caveats(body), el("p", {}, search, " ", choose), body.page.registered_by_kommuner ? el("p", {}, el("label", { for: "katalog-kommuner" }, own, " Bare tjenester kommuner har registrert")) : null, count, list);
   foot(body);
 }
@@ -444,7 +444,7 @@ function sectionServicesBlock(found, d) {
       t.service.recipients ? el("div", {}, "For: " + t.service.recipients) : null,
       el("div", { class: "soft" }, SERVICE_BECAUSE[t.via](t, d) + (t.roles.length ? ". Paragrafen handler om " + t.roles.map(r => ROLE[r] || r).join(" og ") : "") + "."))), SERVICES_SHOWN, n => "Vis de " + number(n) + " andre tjenestene"),
     registered.length ? el("div", { id: "liste-digitale", tabindex: "-1" }, el("h4", {}, "Digitale tjenester og skjemaer kommuner har registrert (" + number(registered.length) + ")"),
-      el("p", { class: "soft" }, "Fra Felles datakatalog. Andre kommuner kan tilby det samme uten å ha registrert det."),
+      el("p", { class: "soft" }, "Fra Felles datakatalog. KI (" + readBy(registered) + ") har koblet dem til tjenestene over. Andre kommuner kan tilby det samme uten å ha registrert det. ", notReviewed()),
       foldedFrom(registered.map(registeredItem), REGISTERED_SHOWN, n => "Vis de " + number(n) + " andre")) : null,
     caveats(found));
 }

@@ -106,7 +106,7 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
     files = [f for f in _draft_files() if f not in [root / name for name in own]]
     assert len(files) == len(_draft_files()) - 2
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
-    assert {"description", "decision_sheet", "kommune_brief", "service_type", "section_service_tie", "service_count_tie"} <= {d["kind"] for d in joined}
+    assert {"description", "decision_sheet", "kommune_brief", "service_type", "service_type_description", "service_type_catalogue_service", "section_service_tie", "service_count_tie"} <= {d["kind"] for d in joined}
 
 
 def test_the_build_script_looks_up_the_service_types_from_the_file_of_drafts():
