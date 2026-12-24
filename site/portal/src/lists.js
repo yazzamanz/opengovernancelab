@@ -278,7 +278,7 @@ function moreDutyTable(rows, name) {
   ], rows, { id: "plikt-flere", label: ai ? "Avgrens på ord i paragrafen, eller på KI eller program" : "Avgrens på ord i paragrafen", hint: ai ? "f.eks. KI" : "f.eks. et ord i setningen", empty: "Ingen paragrafer passer med det du har skrevet." });
 }
 function moreDutyItem(r) {
-  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), " ", moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
     el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
 }
 // The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.

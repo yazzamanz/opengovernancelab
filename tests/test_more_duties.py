@@ -219,7 +219,7 @@ def test_the_finds_in_the_repository_are_marked_and_are_those_both_models_call_a
     both = found_by_ai({s: row for s, row in answers["sections"].items() if s not in answers["check_of_no"]})
     unnamed = json.loads((ROOT / "core/ontology/lab/duty_unnamed_test/ai_reading.json").read_text("utf-8"))["sections"]  # issue #606
     also = {s for s, (opus, _, fable, _) in unnamed.items() if opus == fable == "yes"}
-    assert len(also) == 112 and not also & both and not set(unnamed) & set(answers["sections"])
+    assert len(also) == 687 and len(unnamed) == 6842 and not also & both and not set(unnamed) & set(answers["sections"])
     assert {x["section_id"]: x["borderline"] for x in lines if x["section_id"] in also} == {s: unnamed[s][1] or unnamed[s][3] for s in also}
     # one section is left out: the words the model gave are its heading and not in its text
     assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both | also
@@ -267,3 +267,4 @@ def test_a_section_that_names_no_kommune_says_so_beside_the_row():
     row = {"levels": "", "found_by": ["model"], "statements": [], "quote": "Skolen skal ha ei leiing", "borderline": False, "only_a_ban": False, "mark": "Funnet av KI"}
     assert "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten" in text(render("moreDutyItem", {"__args": [row]}))
     assert "gjelder kommune" in text(render("moreDutyItem", {"__args": [{**row, "levels": "kommune"}]}))
+    assert "har plikten grensetilfelle" in text(render("moreDutyItem", {"__args": [{**row, "borderline": True}]}))
