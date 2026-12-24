@@ -81,3 +81,20 @@ def test_only_an_address_at_ssb_is_linked():
     for page in ("javascript:alert(1)", "https://evil.example/ssb.no", "http://www.ssb.no/statbank/table/13124", None):
         block = show(None, {**BODY, "data": [{**ROW, "table_page": page}]})
         assert [a["attrs"]["href"] for a in find(block, "a") if not a["attrs"]["href"].startswith("#")] == [], page
+
+
+# --- the day the figures were read (issue #547) ------------------------------------------------------------------------------
+
+def _from(*days, source="ssb-kostra"):
+    return [{"input": f"i{n}", "source": source, "attribution": "Kilde: Statistisk sentralbyrå", "licence": "x", "licence_verified": False, "retrieved_at": d} for n, d in enumerate(days)]
+
+
+def test_the_block_says_which_day_the_figures_were_read_and_nothing_when_that_is_not_known():
+    assert "Tall hentet fra SSB 11.12.2026." in text(show(body={**BODY, "provenance": _from("2026-12-11")}))
+    assert "Tall hentet" not in text(show()) and "Tall hentet" not in text(show(body={**BODY, "provenance": _from(None)}))
+
+
+def test_the_line_of_sources_has_the_day_of_ssbs_figures_and_of_no_other_source():
+    said = text(render("openableSources", _from("2026-12-23", "2026-12-11", "2026-12-23")))
+    assert said.endswith(". Tall hentet fra SSB 11.12.2026 og 23.12.2026.")
+    assert "Tall hentet" not in text(render("openableSources", _from("2026-12-23", source="stortinget")))

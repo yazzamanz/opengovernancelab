@@ -2,6 +2,9 @@
 
     python core/ontology/lab/run_menon_requirements.py GRAPH.json --out DIR [--comments helsedirektoratet_commentaries.jsonl]
 
+``report_requirements/menon2026_in_circulars.json`` says which of them rest on a circular that has since been read, and the
+script gives the count with those taken in beside the count in laws and regulations, never in its place.
+
 ``report_requirements/menon2026_requirements.json`` holds the 40 measures with the legal basis as the report writes it.
 Every part of a basis is one of four kinds, set when the words were read and not by this script: a **place** (a section
 or chapter of a named law), a **document** (a law is named, the rule is only described), something **outside** laws and
@@ -32,6 +35,7 @@ from ogl_ontology.lawgraph import LawGraph
 from ogl_ontology.services import read_drafts
 
 FIXTURE = Path(__file__).with_name("report_requirements") / "menon2026_requirements.json"
+IN_CIRCULARS = FIXTURE.with_name("menon2026_in_circulars.json")
 OUTCOMES = ("found", "found_in_part", "document_only", "not_found")
 KINDS = ("place", "document", "outside", "unnamed")
 LIMITS = (
@@ -278,6 +282,21 @@ def summarise(rows: list[dict[str, Any]], duty: set[str], places: Places) -> dic
     }
 
 
+def with_circulars(rows: Iterable[Mapping[str, Any]], held: Mapping[str, Any]) -> dict[str, Any]:
+    """The same count when the circulars that are read are taken in (issue #152): the outcome in laws and regulations is kept as it is.
+
+    A requirement becomes ``found`` when the circular's part is held in full and every place it cites is in the graph, and
+    ``found_in_part`` when a part of what it rests on is read. None gets a lower outcome than before."""
+    by_number = {h["number"]: h["held"] for h in held["requirements"]}
+    after = {}
+    for r in rows:
+        places = [c for c in r["cites"] if c["what"] == "place"]
+        whole = by_number.get(r["number"]) == "in_full" and all(c["reason"] is None for c in places)
+        after[r["number"]] = r["outcome"] if r["outcome"] == "found" or r["number"] not in by_number else "found" if whole else "found_in_part"
+    return {"by_outcome": count(after.values(), OUTCOMES), "ids_by_outcome": {o: [n for n, x in after.items() if x == o] for o in OUTCOMES},
+            "changed": {r["number"]: [r["outcome"], after[r["number"]]] for r in rows if r["outcome"] != after[r["number"]]}}
+
+
 def table(record: Mapping[str, Any]) -> str:
     """The rows as a Markdown table, for the note in docs/lab."""
     lines = ["| Nr | Basis as the report writes it | Page | Outcome | Why not fully | Refer (laws / regulations) | Issued under |",
@@ -301,10 +320,11 @@ def main(argv: list[str] | None = None) -> int:
     comments = None if args.comments is None else [json.loads(line) for line in args.comments.read_text("utf-8").splitlines() if line]
     record = check(data["nodes"], data["edges"], json.loads(FIXTURE.read_text("utf-8")), comments,
                    None if args.model_drafts is None else read_drafts(args.model_drafts))
+    record["with_circulars"] = with_circulars(record["rows"], json.loads(IN_CIRCULARS.read_text("utf-8")))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "menon2026_requirements.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8")
     (args.out / "menon2026_requirements.md").write_text(table(record), "utf-8")
-    print(json.dumps(record["summary"], ensure_ascii=False, indent=2))
+    print(json.dumps({**record["summary"], "with_circulars": record["with_circulars"]}, ensure_ascii=False, indent=2))
     return 0
 
 

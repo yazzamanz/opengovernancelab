@@ -20,7 +20,11 @@ that has none (404) has no rule; one that will not say (any other answer) is not
 **Only passages that can be quoted under a section are in the copy, never a whole page** (issue #456). The release is public.
 Each passage is cut to its citations (``excerpt``): the name of the law and the section numbers. Beside them, ``quotes`` has the
 whole sentences that cite, as ``quoting.quotable`` lets them in: a public body's own words, never a third party's, and of a
-letter only sentences on the law in general, so that what it says of a person's case stays out (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
+letter only sentences on the law in general, so that what it says of a person's case stays out (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
+Two sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153), and
+the paragraphs of a committee's recommendation that name a section (issue #151). Their connectors have already left out what is not to be shown.
+For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
 **Only what changed is asked for, where the publisher says what did** (issue #432). Udir's site has no ETag and no
@@ -60,7 +64,7 @@ from pathlib import Path
 from typing import Any
 
 from ogl_publish import citedin, modeltext, quoting
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish.steps import legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
@@ -202,7 +206,8 @@ class Source:
 
     input: str
     site: str
-    read: Callable[..., Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest
+    read: Callable[..., Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest; with ``whole``, also the records from before
+    whole: bool = False  # kept as the connector wrote it, and a document read before is not asked for again
     # The modules that decide what the connector finds, when it can be told what is known already (``known=`` in read).
     delta: tuple[str, ...] = ()
 
@@ -300,10 +305,25 @@ def _bufdir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
         out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-bufdir", BUFDIR, cache, connector.http_page)))
 
 
+def _court_decisions(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from domstol import __main__ as connector
+    return connector.run_decisions(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-domstol", DOMSTOL, cache, connector.http_get), before=before)
+
+
+def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from stortinget import __main__ as connector
+    from stortinget import api
+    if not asked.rules_of(STORTINGET, "opengovernancelab-stortinget").can_fetch("opengovernancelab-stortinget", f"{api.BASE}/publikasjon"):
+        raise Refused(f"robots.txt disallows {api.BASE}")
+    return connector.run_recommendations(out, before=before)
+
+
+DOMSTOL, STORTINGET = "https://www.domstol.no", "https://data.stortinget.no"
 SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
-           Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir))
+           Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
+           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True))
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {name: p.fewest_pages for name, p in PUBLISHERS.items()}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------
@@ -425,14 +445,15 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
     for source in sources:
         name, file, had = source.input, f"{source.input}.jsonl", old["sources"].get(source.input)
         try:
+            earlier = ([json.loads(line) for line in old_files[file].decode("utf-8").splitlines()] if had else [],) if source.whole else ()
             rules = rules_sha256(source.delta) if source.delta else None
             known = known_pages(had, old_files.get(file), rules, today) if rules else {}
-            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, **({"known": known} if rules else {}))
+            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, *earlier, **({"known": known} if rules else {}))
             if not manifest["ok"]:
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
             full = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
             unchanged = set(manifest.get("pages_unchanged", ()))  # these are records of the copy, cut already
-            records = [r if _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf, PUBLISHERS[name].paragraphs) for r in full]
+            records = [r if source.whole or _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf, PUBLISHERS[name].paragraphs) for r in full]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
@@ -447,7 +468,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
                                   "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"],
-                                  "reuse_basis": PUBLISHERS[name].reuse_basis}
+                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else legalsources.REUSE_BASIS[name]}
         if rules:
             index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
         index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}
