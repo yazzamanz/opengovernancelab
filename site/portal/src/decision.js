@@ -81,12 +81,13 @@ async function decisionView(id) {
   const gone = sheet ? null : leftOutOf(body).find(x => x.id === id);
   if (gone) { visit("Forslag tatt bort");
     show(trailBar(), el("h1", { class: "small" }, "Dette forslaget er tatt bort"), el("p", {}, "KI skrev et forslag her. Vi har tatt det bort fordi " + takenOut(gone) + ". Det må skrives på nytt før det kan brukes."),
+      gone.question ? el("p", {}, "Spørsmålet var: " + gone.question, " ", el("span", { class: "soft" }, gone.mark)) : null, keptOf(id) ? keptBlock(id, null, gone.now) : null,
       gone.region_code ? el("p", {}, link("kommune/" + enc(gone.region_code), "Gå til kommunen")) : null);
     foot(body); return; }
   if (!sheet) {   // none has been written, or not this one: said as that, and nothing stands in its place
     show(trailBar(), el("h1", { class: "small" }, body && body.data.length ? "Vi fant ikke dette forslaget" : "Ingen forslag er skrevet ennå"),
       el("p", {}, body && body.data.length ? "Adressen kan være feil, eller forslaget kan være tatt bort." : "Her kommer valg satt opp mot hverandre for beslutninger en kommune må ta. Vi viser ingenting før et forslag er skrevet og har gått gjennom kontrollen vår."),
-      el("p", {}, link("kommune", "Finn kommunen din")));
+      keptOf(id) ? keptBlock(id, null, null) : null, el("p", {}, link("kommune", "Finn kommunen din")));
     foot(body); return; }
   const drawn = decisionSheet(sheet);
   if (!drawn) throw new Error("Beslutningen mangler merkingen den skal ha, og vises derfor ikke");
@@ -95,7 +96,7 @@ async function decisionView(id) {
     sheet.region_code ? el("p", {}, link("kommune/" + enc(sheet.region_code), "Tilbake til kommunen"), sheet.service_area_id ? [" · ", link("service-area-kommune/" + enc(sheet.service_area_id) + "/" + enc(sheet.region_code), "Tallene bak, år for år")] : null) : null,
     sheet.region_code ? el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken"), " ", el("span", { class: "soft" }, "Du får en tekst med de samme valgene, som du kan skrive videre på.")) : null,
     sheet.region_code ? el("p", { class: "not-in-note" }, link(meetingAddress(sheet), "Før møtet"), " ", el("span", { class: "soft" }, "For deg som skal stemme: spørsmål å ta med, og hva du kan gjøre.")) : null,
-    el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), caveats(body));
+    el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), keptBlock(id, sheet, groundsOf(sheet)), caveats(body));
   foot(body);
 }
 // The matters of a kommune, each once (issue #584): those with a comparison first, then those of the summary that no comparison is about.
@@ -103,12 +104,12 @@ const sheetsOf = (body, code) => body && body.data ? body.data.filter(s => s.reg
 const mattersOf = (decisions, sheets) => [...sheets.map(sheet => ({ sheet, title: sheet.question })), ...decisions.filter(d => !sheets.some(s => s.instead_of === d.title)).map(d => ({ decision: d, title: d.title }))];
 // One matter with a comparison, as it stands in the list: what is going on, whose words it is, and the two ways on.
 const sheetMatterIn = s => [el("div", { class: "ki-say" }, kiTag(s.headline.kind), " ", s.headline.text), el("p", { class: "soft" }, s.mark),
-  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet"))];
+  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet")), keptLine(s.id)];
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
 function decisionsFor(body, code, listed) {   // listed: the summary above has them in its list already
   if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];
   const mine = listed ? [] : sheetsOf(body, code);
-  const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + "."));
+  const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + ".", keptOf(x.id) ? [" ", link("decision/" + enc(x.id), "Se valget dere lagret")] : null));
   return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
     el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")))), ...gone];
 }
