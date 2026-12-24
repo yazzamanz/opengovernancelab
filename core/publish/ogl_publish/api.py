@@ -3176,7 +3176,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SCREENING_OVERLAP: "Forskrifter med hjemmel inngår også i dokumentene som viser hit; tallene kan ikke legges sammen.",
     SCREENING_LIMITS: "Tellingene ser blant annet ikke rundskriv, rettsavgjørelser, lokale forskrifter eller hva pliktene koster.",
     ORIGIN_IS: "Opphavet er Lovdatas opplysning; at den mangler før 2001, betyr ikke at loven manglet vedtak.",
-    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister er med bare når listen deres er lagret for hånd.",
+    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister krever en liste lagret for hånd.",
     HEARINGS_READING: "Merket «kan angå kommuner» er prosjektets egen leting etter ord, ikke validert, og en høring uten merket kan også gjelde.",
     LAW_CASES_ARE: "Bare sesjonene som er lest, er med; voteringer er bare tall, uten hvem som stemte hva.",
     SERVICE_AREAS_ARE: "Koblingen fra paragraf til tjenesteområde er prosjektets utkast, som ingen fagkyndig har gått gjennom.",
