@@ -1205,7 +1205,7 @@ def _descriptions_of(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """What each service type is, each passage with the sections it is quoted from or rests on (issue #450)."""
     if not _has_table(db, "service_type_description"):
         return {}
-    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), generated_by=None, written_on=None, mark=None)
+    rows = [dict(r, passages=json.loads(r["passages"]), left_out=json.loads(r["left_out"]), chosen_by=json.loads(r["generated_by"]), chosen_on=r["written_on"], generated_by=None, written_on=None, mark=None)
             for r in map(dict, db.execute('SELECT * FROM "service_type_description"'))]
     # What a model wrote stands in model_text alone, where it has passed the gate; with no such row there is nothing to show.
     written = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE kind = \'description\''))} if _has_table(db, "model_text") else {}
@@ -1262,9 +1262,9 @@ def service_types_of(db: sqlite3.Connection, where: str = "", args: tuple[Any, .
         for r in map(dict, db.execute(f'SELECT id, chapter_id, number, title FROM "section" WHERE chapter_id IN ({marks}) ORDER BY document_id, ordinal', part)):
             sections.setdefault(r.pop("chapter_id"), []).append(r)
     registered: dict[str, list[dict[str, Any]]] = {}
-    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+    for row in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page, t.generated_by AS read_by, t.written_on AS read_on FROM "service_type_catalogue_service" AS t '
                                     'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
-        registered.setdefault(row.pop("service_type_id"), []).append(row)
+        registered.setdefault(row.pop("service_type_id"), []).append(dict(row, read_by=json.loads(row["read_by"])))
     descriptions, reasoning = _descriptions_of(db), _reasoning_of(db)
     return [dict(r, description=descriptions.get(r["id"]), reasoning=reasoning.get(r["reasoning_text_id"]), generated_by=json.loads(r["generated_by"]), grouping=json.loads(r["grouping"]) if r["grouping"] else None, kostra_functions=json.loads(r["kostra_functions"]), legal_basis=bases.get(r["id"], []), registered_services=registered.get(r["id"], []),
                  chapters=_chapters_of(bases.get(r["id"], []), sections, chapters))
@@ -1344,9 +1344,9 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
     wanted = {t["service_type_id"] for rows in ties.values() for t in rows}
     registered: dict[str, list[dict[str, Any]]] = {}
     if wanted and _has_table(db, "service_type_catalogue_service"):
-        for r in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page FROM "service_type_catalogue_service" AS t '
+        for r in map(dict, db.execute('SELECT t.service_type_id, c.id, c.title, c.authority_name, c.catalogue_page, t.generated_by AS read_by, t.written_on AS read_on FROM "service_type_catalogue_service" AS t '
                                       'JOIN "catalogue_service" AS c ON c.id = t.catalogue_service_id ORDER BY t.service_type_id, c.authority_name, c.title, c.id')):
-            registered.setdefault(r.pop("service_type_id"), []).append(r)
+            registered.setdefault(r.pop("service_type_id"), []).append(dict(r, read_by=json.loads(r["read_by"])))
     spending = _spending(db) if wanted else {}
     lines = []
     if wanted and _has_table(db, "service_area_cost"):
@@ -1639,7 +1639,7 @@ def catalogue_services_of(db: sqlite3.Connection, where: str = "", args: tuple[A
     for row in map(dict, db.execute('SELECT c.catalogue_service_id, t.id, t.label, t.generated_by, t.drafted, c.link_class, c.review_status FROM "service_type_catalogue_service" AS c '
                                     'JOIN "service_type" AS t ON t.id = c.service_type_id ORDER BY c.catalogue_service_id, t.id')):
         ties.setdefault(row.pop("catalogue_service_id"), []).append(dict(row, generated_by=json.loads(row["generated_by"])))
-    return [dict(r, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
+    return [dict(r, read_by=json.loads(r["read_by"]) if r["read_by"] else None, service_types=ties.get(r["id"], [])) for r in map(dict, db.execute(f'SELECT * FROM "catalogue_service" {where} ORDER BY id {tail}', args))]
 
 
 def catalogue_services(request: Request) -> Answer:
@@ -2152,8 +2152,8 @@ FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "metho
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
                     "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
-                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is read in the edition of 1 July 2020, which is older than the one in "
-                    "force: what it asks may have been changed since.")
+                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is given as it was last changed on 8 December 2026. "
+                    "Where models_read_edition is set, the models read the requirement in that older edition, and a program found the same words in today's.")
 FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
                        "meaning": "the quotes are the document's and the law's own words; two AI models found them and said how they compare, and no person has reviewed it"}
 # What two models did not agree on and what is not in the law comes first, since that is what a person must look at.
@@ -2675,7 +2675,7 @@ NORWEGIAN: dict[str, str] = {
     REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
                        "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
-                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 er lest i utgaven fra 1. juli 2020, som er eldre enn den som gjelder: kravet kan være endret siden."),
+                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
     REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
                   "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
                   "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
@@ -2945,7 +2945,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
     REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader er ikke med.",
-    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og R-35 er en eldre utgave.",
+    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare fire dokumenter er lest.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",

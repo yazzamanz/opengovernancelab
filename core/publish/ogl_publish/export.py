@@ -101,7 +101,7 @@ _PASSAGE = ("place", "heading", "passage")
 _OF_THE_ROW = ("id", "section_id", "document_id")
 
 
-_OF_THE_CIRCULAR = ("circular_title", "circular_number", "circular_kind", "issuer", "edition", "edition_is", "publisher_url", "held_against", "generated_by", "checked_by", "read_on", "review_status")
+_OF_THE_CIRCULAR = ("circular_title", "circular_number", "circular_kind", "issuer", "edition", "edition_is", "saved_on", "publisher_url", "held_against", "generated_by", "checked_by", "review_status")
 
 
 def _circulars_once(rows: list[dict[str, Any]]) -> dict[str, Any]:

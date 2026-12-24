@@ -11,7 +11,7 @@ import test_publish
 from helsedirektoratet import guides
 from helsedirektoratet.__main__ import GUIDES_FILE, GUIDES_MANIFEST_FILE, Fetcher, SourceError, run_guides
 from helsedirektoratet.commentaries import NotAllowed
-from ogl_ontology.services import load_descriptions
+from ogl_ontology.services import read_drafts
 from ogl_publish.api import Api
 from ogl_publish.export import export
 from ogl_publish.modeltext import Sources, check_draft
@@ -54,7 +54,7 @@ def test_only_the_pages_the_reader_is_written_for_may_be_asked_for():
 
 
 def test_every_guide_page_a_description_quotes_is_one_the_connector_reads_and_the_other_way_round():
-    quoted = [p for e in load_descriptions()["descriptions"].values() if e["source_type"] == "public_body" for p in e["passages"]]
+    quoted = [p for e in read_drafts(Path(__file__).resolve().parents[1] / "core/publish/drafts/service_types.jsonl")["descriptions"].values() if e["source_type"] == "public_body" for p in e["passages"]]
     assert {p["page"] for p in quoted if "/veiledere/" in p["page"]} == set(guides.PAGES)
     assert all(may_be_quoted(q) for p in quoted for q in p["quotes"])
 
