@@ -1,10 +1,13 @@
-"""The government's bills at Kudos: which are read, and what is kept of one (issue #574). No network; the bills are made up,
-and set in two columns as the real ones are."""
+"""The government's bills at Kudos: which are read, and what is kept of one (issue #574). No network. The bills are made
+up and set in two columns as the real ones are; one page is a real one."""
 
 from __future__ import annotations
 
 import gzip
+import io
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -66,6 +69,19 @@ def test_the_two_columns_are_read_one_after_the_other_and_each_text_stands_under
     assert found["Til § 5 første ledd ny bokstav d"]["text"].startswith("Bokstaven er ny") and found["Til § 6"]["text"] == "", "a heading with no text does not get the next one's"
 
 
+def test_a_page_of_a_real_bill_gives_each_section_its_own_text():
+    """Page 26 of Prop. 126 L (2018–2019), where Kudos' plain text sets "Til § 4" right before the text of § 5 in the other column."""
+    record = bills.read({"id": "x"}, (Path(__file__).parent / "fixtures" / "prop_126_l_2018_2019_page_26.pdf").read_bytes())
+    assert [(p["under"][-1], p["heading"], p["text"][:60]) for p in record["passages"]] == [
+        ("6.1 Til passloven", "Til § 4", "Endringene i første ledd første punktum er kun språklige end"),
+        ("6.1 Til passloven", "Til § 5 første ledd ny bokstav d", "Endringen innebærer at pass skal nektes utstedt til personer"),
+        ("6.1 Til passloven", "Til § 5 tredje ledd ny bokstav g", "Etter bestemmelsen kan pass til en mindreårig nektes utstedt"),
+        ("6.1 Til passloven", "Til ny § 7 a", "Bestemmelsen innebærer at passmyndigheten av eget tiltak ska"),
+        ("6.2 Til ID-kortloven", "Til § 4", "Det vises til merknadene til passloven § 4 første ledd tredj"),
+        ("6.2 Til ID-kortloven", "Til § 5 første ledd ny bokstav d", "Det vises til merknadene til passloven § 5 første ledd ny bo"),
+        ("6.2 Til ID-kortloven", "Til § 5 tredje ledd", "Ved lov 21. april 2017 nr. 16 om endringer i passloven og ID")]
+
+
 def test_what_a_body_heard_said_of_a_section_is_no_remark_and_the_proposed_law_gives_only_numbers_and_titles():
     record = bills.read({"id": "x"}, BILL)
     assert record["headings_elsewhere"] == 1 and "Mange av dem" not in json.dumps(record, ensure_ascii=False)
@@ -88,6 +104,41 @@ def test_a_file_that_is_no_pdf_or_holds_no_text_is_not_read():
     for body in (b"<html>", pdf([])):
         with pytest.raises(NotRead):
             lines(body)
+
+
+def locked(password: str, copying: bool) -> bytes:
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import UserAccessPermissions as May
+
+    out, writer = io.BytesIO(), PdfWriter(clone_from=PdfReader(io.BytesIO(BILL)))
+    writer.encrypt(user_password=password, owner_password="eier", permissions_flag=May.all() if copying else May.all() & ~May.EXTRACT, algorithm="AES-256")
+    writer.write(out)
+    return out.getvalue()
+
+
+def test_an_encrypted_file_is_read_only_when_it_opens_without_a_password_and_allows_copying(tmp_path):
+    assert lines(locked("", copying=True)) == lines(BILL)
+    with pytest.raises(NotRead, match="does not allow copying"):
+        lines(locked("", copying=False))
+    with pytest.raises(NotRead, match="has a password"):
+        lines(locked("hemmelig", copying=True))
+    manifest, records = run(tmp_path, server(ROWS[:1], locked("", copying=False))[0])
+    assert manifest["files_not_read"] == ["Prop. 7 L (2024–2025)"] and "does not allow copying" in records[0]["left_out"] and records[0]["passages"] == []
+
+
+def test_only_the_reading_of_a_file_imports_the_pdf_package():
+    """Not the build, the export or the portal, and not the connector or the script of the stored copy before a file is read."""
+    root = Path(__file__).resolve().parents[1]
+    code = ("import sys, pkgutil, importlib; sys.path.insert(0, 'scripts'); import ogl_publish, ogl_publish.steps, publisher_documents, kudos.__main__\n"
+            "for package in (ogl_publish, ogl_publish.steps):\n"
+            "    for m in pkgutil.iter_modules(package.__path__, package.__name__ + '.'):\n"
+            "        if not m.name.endswith('__main__'): importlib.import_module(m.name)\n"
+            "importlib.import_module('ogl_publish.__main__')\n"
+            "assert 'pypdf' not in sys.modules; print(sum(n.startswith('ogl_publish.') for n in sys.modules))")
+    done = subprocess.run([sys.executable, "-c", code], cwd=root, env={"PYTHONPATH": ":".join(p for p in sys.path if p)}, capture_output=True, text=True, timeout=120)
+    assert done.returncode == 0 and int(done.stdout) > 30, done.stderr
+    users = [p for top in ("core", "scripts", "site") for p in (root / top).rglob("*.py") if "import pypdf" in (t := p.read_text("utf-8")) or "from pypdf" in t]
+    assert users == [root / "core" / "connectors" / "kudos" / "kudos" / "pdf.py"]
 
 
 def test_a_word_cut_at_the_end_of_a_line_is_made_whole_and_a_compound_is_not():
@@ -164,7 +215,7 @@ def test_a_new_file_and_a_new_reader_are_read_again_after_the_bills_never_read(t
 
 def test_a_file_without_text_is_listed_as_not_read_and_a_file_not_given_is_asked_for_next_time(tmp_path):
     manifest, records = run(tmp_path / "a", server(ROWS[:1], pdf([]))[0])
-    assert manifest["ok"] and manifest["files_without_text"] == ["Prop. 7 L (2024–2025)"] and "gives no text" in records[0]["left_out"] and manifest["read"] == 0
+    assert manifest["ok"] and manifest["files_not_read"] == ["Prop. 7 L (2024–2025)"] and "has no text" in records[0]["left_out"] and manifest["read"] == 0
     http, asked = server(ROWS, fail={ROWS[0]["file_urls"]})
     manifest, records = run(tmp_path / "b", http)
     assert len(records) == 2 and [f["address"] for f in manifest["files_not_fetched"]] == [ROWS[0]["file_urls"]] and asked.count(ROWS[0]["file_urls"]) == 5

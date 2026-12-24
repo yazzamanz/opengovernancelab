@@ -59,8 +59,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 
 # Inputs the build can read and the nightly build does not pass yet, each with what it waits for. A line goes when the script passes it.
-NOT_PASSED_YET = {"--bill-remarks": "issue #574: the builder has been asked whether the issue may add its line to the script",
-                  "--repeals": "issue #554: no count of references to repealed provisions goes on the portal before a second reader has measured how many are right"}
+NOT_PASSED_YET = {"--repeals": "issue #554: no count of references to repealed provisions goes on the portal before a second reader has measured how many are right"}
 
 
 def test_the_build_script_passes_every_input_the_build_takes():

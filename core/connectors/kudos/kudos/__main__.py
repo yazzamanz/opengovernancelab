@@ -140,8 +140,8 @@ def run_bills(out: Path, fetcher: Fetcher | None = None, retrieved_at: str | Non
             continue
         try:
             record = bills.read(bill, body)
-        except NotRead as error:  # most often pictures of pages; the bill is listed as not read, and is not asked for again
-            record = {**bill, "read_by": bills.READER, "left_out": f"the file gives no text: {error}", "passages": []}
+        except NotRead as error:  # pictures of pages, or a file that does not allow copying; the bill is listed as not read, and is not asked for again
+            record = {**bill, "read_by": bills.READER, "left_out": f"the file was not read: {error}", "passages": []}
         done[bill["id"]] = {**record, "provenance": {"page_url": bill["page_url"], "retrieved_at": retrieved_at}}
     records = [done[bill["id"]] for bill in listed if bill["id"] in done]
     failures = []
@@ -154,7 +154,7 @@ def run_bills(out: Path, fetcher: Fetcher | None = None, retrieved_at: str | Non
         "connector": "kudos", "connector_version": __version__, "retrieved_at": retrieved_at, "attribution": bills.ATTRIBUTION,
         "licence": "not stated at kudos.dfo.no/apne-data", "licence_verified": False, "requests": len(fetcher.requested), "listed": len(listed), "records": len(records),
         "kept_from_before": sum(r["provenance"]["retrieved_at"] != retrieved_at for r in records), "left_for_the_next_run": len(waiting) - asked, "files_not_fetched": not_fetched,
-        "files_without_text": sorted(r["document_title"] for r in records if r.get("left_out")), **bills.counted(records),
+        "files_not_read": sorted(r["document_title"] for r in records if r.get("left_out")), **bills.counted(records),
         "not_stored": "the file; the chapters that are not remarks to a section; Kudos' own summaries (abstract), which do not say who or what wrote them",
         "outputs": {RECORDS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }

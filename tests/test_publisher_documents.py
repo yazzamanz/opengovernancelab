@@ -6,6 +6,7 @@ No network but a server on this machine.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import http.server
 import importlib.util
 import io
@@ -414,11 +415,16 @@ def test_the_same_content_gives_the_same_file(before):
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-@pytest.mark.parametrize(("stored", "optional"), [(True, ""), (False, ""), (False, "1")])
+@pytest.mark.parametrize(("stored", "optional"), [(True, ""), ("bills", ""), (False, ""), (False, "1")])
 def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_else(server, before, tmp_path, stored, optional):
     """The step itself, cut out of the script and run with a real Python against a server on this machine."""
     folder, address = server
     if stored:
+        index, files = pd.unpack(before)
+        if stored == "bills":   # the copy as it is once the bills are read
+            body = b'{"id": "kudos:1"}\n'
+            index["sources"]["bill_remarks"] = {**index["sources"]["nav_statements"], "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "records": 1}
+            before = pd.pack(index, {**files, "bill_remarks.jsonl": body})
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
     step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# What the outside links answered")]
@@ -435,8 +441,8 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
         return
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
-    assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 7 sources go into the build" if stored else "0 of 7 sources go into the build") in done.stdout
+    assert given == (["--udir-guidance", "--nav-statements"] if stored else []) + (["--bill-remarks"] if stored == "bills" else [])
+    assert f"{len(given)} of 8 sources go into the build" in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

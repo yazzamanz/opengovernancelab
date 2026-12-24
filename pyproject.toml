@@ -12,6 +12,8 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "Open Governance Lab" }]
 dependencies = [
   "beautifulsoup4>=4.12",
+  # Only for core/connectors/kudos (issue #574): it reads the PDFs of the government's bills in the order the text was set, which Kudos'
+  # plain text does not keep. The extra crypto is for the files that are encrypted with an empty password and allow copying.
   "pypdf[crypto]>=7.4",
   "lxml>=5.0",
   "PyYAML>=6.0",

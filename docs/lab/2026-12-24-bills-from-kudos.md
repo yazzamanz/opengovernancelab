@@ -16,14 +16,15 @@ regjeringen.no does not let programs read the bills. DFØ's open service Kudos h
 
 | | |
 |---|---|
-| Bills with law text, sessions 1999-2000 to 2026-2027 | 2,080 files read |
-| of them with remarks under a heading for each section | 1,604 |
-| Remarks | 30,693 |
-| Bills behind an act that made or changed a section of today's laws | 2,016, of them 1,898 read |
-| Remarks tied to a section | 20,101, under 14,995 sections |
-| of them followed to a new number | 150 |
+| Bills with law text, sessions 1999-2000 to 2026-2027 | 2,067 |
+| of them read (the others are pictures of pages, or files that do not allow copying) | 1,944 |
+| of them with remarks under a heading for each section | 1,601 |
+| Remarks | 30,616 |
+| Bills behind an act that made or changed a section of today's laws | 2,016, of them 1,893 read |
+| Remarks tied to a section | 20,067, under 14,981 sections |
+| of them followed to a new number | 149 |
 
-Not tied, and why: the headings name a law the act did not change (5,085); no heading names the law (3,864); the act did not make or change the section that has the number today (3,413); the section's title is another (749); the heading speaks of a number that is gone (175). 40 paragraphs seemed to name a private person and were left out.
+Not tied, and why: the headings name a law the act did not change (5,084); no heading names the law (3,859); the act did not make or change the section that has the number today (3,386); the section's title is another (739); the heading speaks of a number that is gone (174). 40 paragraphs seemed to name a private person and were left out.
 
 ## Three traps
 
@@ -39,5 +40,5 @@ Two samples of 50 tied remarks were drawn (seeds 574 and 575). An AI (Claude Opu
 
 - Bills behind acts from before 2001, since Norsk Lovtidend's open packs start there.
 - Bills where the remarks have no heading for each section, and the general chapters of every bill.
-- Files with no text in them.
+- 123 files with no text in them or whose own flags do not allow copying (5 of the latter).
 - Laws proposed by members of Stortinget.

@@ -42,14 +42,29 @@ def _joined(pieces: list[str]) -> str:
     return out.replace("\u00a0", " ").strip(" \t\r\n")
 
 
+def _opened(body: bytes) -> Any:
+    """The file, when anyone may open it and take text out of it. The only password tried is the empty one, which is no password:
+    a file that wants another, or whose own flags do not allow copying, is not read."""
+    from pypdf import PasswordType, PdfReader
+    from pypdf.constants import UserAccessPermissions
+
+    reader = PdfReader(io.BytesIO(body))
+    if reader.is_encrypted:
+        if reader.decrypt("") == PasswordType.NOT_DECRYPTED:
+            raise NotRead("the file has a password")
+        allowed = reader.user_access_permissions
+        if allowed is None or not allowed & UserAccessPermissions.EXTRACT:
+            raise NotRead("the file does not allow copying of its text")
+    return reader
+
+
 def lines(body: bytes) -> list[Line]:
-    from pypdf import PdfReader
     from pypdf.errors import DependencyError, PyPdfError
 
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # it says of every old font that another package could read it better
     out: list[Line] = []
     try:
-        for number, page in enumerate(PdfReader(io.BytesIO(body)).pages, start=1):
+        for number, page in enumerate(_opened(body).pages, start=1):
             pieces: list[tuple[float, float, float, str, str]] = []
 
             def keep(text: str, _cm: Any, tm: list[float], font: Any, size: float, pieces: list[Any] = pieces) -> None:
@@ -69,6 +84,8 @@ def lines(body: bytes) -> list[Line]:
                     line = []
                 if piece is not None:
                     line.append(piece)
+    except NotRead:
+        raise
     except (PyPdfError, DependencyError, ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError) as error:
         raise NotRead(f"{type(error).__name__}: {error}") from error
     if not out:
