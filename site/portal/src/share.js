@@ -40,9 +40,32 @@ function asText(root) {
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 const hereIs = () => location.origin + location.pathname + location.hash;
+// The ordinary page that holds what the view shows (ogl_publish.plainpages), or the list nearest to it. What stands after # never reaches a server, so an assistant
+// that is given the portal's own address gets the front page; this one it can open. Null where the export wrote no such pages.
+const PLAIN_LISTS = { "": "index", kommune: "kommuner", "service-types": "tjenester", catalogue: "tjenester", "service-areas": "tjenesteomrader", "kostra-functions": "tjenesteomrader", lover: "lover", lab: "lovlab",
+  "law-decisions": "stortinget", forms: "skjemaer", form: "skjemaer", "forms-outside": "skjemaer", duties: "plikter", changes: "endringer", "changed-sections": "endringer", "outdated-references": "utdaterte-henvisninger", "om-dataene": "om-dataene" };
+function plainAddress(hash, documentId) {
+  if (!document.getElementById("plain-pages")) return null;
+  const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
+  const file = id => id.replace(/^[^:]*:/, "").replace(/[^A-Za-z0-9_-]+/g, "-"), whole = id => "dokument/" + id.replace(/:/g, "-");
+  const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
+  const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
+    : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
+    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
+    : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
+  // A document that shows no section of its own has none, and stands on one page with the others of its year.
+  const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
+  return location.origin + location.pathname.replace(/[^/]*$/, "") + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
+}
+// The document a section's page belongs to: the section's id holds its date and number, and the page links to the document itself.
+function documentHere() {
+  const at = /^#(?:section|lab)\/section(?::|%3A)(\d{4}-\d{2}-\d{2}-[^:%]+)/i.exec(location.hash);
+  const ids = at ? [...view.querySelectorAll("a[href^='#document/']")].map(a => decodeURIComponent(a.getAttribute("href").slice(10))) : [];
+  return ids.find(id => id.endsWith(":" + at[1])) || null;
+}
 function sourceLine() {
-  const pill = document.getElementById("status");
-  return "Kilde: Lovgraf Norge, " + hereIs() + " · kopiert " + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? " · " + pill.textContent : "") +
+  const pill = document.getElementById("status"), plain = plainAddress(location.hash, documentHere());
+  return "Kilde: Lovgraf Norge, " + hereIs() + (plain ? " · vanlig side som en KI-assistent kan åpne: " + plain : "") + " · kopiert " + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? " · " + pill.textContent : "") +
     ". Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste. Utdraget viser det som står i åpne kilder og i prosjektets egne utkast. Det som er merket «Ikke validert», har ingen fagperson gått gjennom. Utdraget er ikke en juridisk vurdering.";
 }
 function noteText() { return asText(view) + "\n\n" + sourceLine() + "\n\nOm dataene:\n" + asText(document.getElementById("foot")); }
@@ -136,9 +159,10 @@ async function assistantView() {
     el("section", { class: "group" }, el("h2", { class: "small" }, "Det du bør vite"),
       el("ul", { class: "list" },
         el("li", {}, "Lovgraf Norge sender ingenting til noen assistent. Det er du som limer inn, i den assistenten du eller virksomheten din har valgt."),
-        el("li", {}, "En assistent kan ta feil, også når den har fått utdraget. En assistent som bare henter adresser, får ikke opp sidene her, fordi innholdet etter # lages i nettleseren. En som styrer en nettleser, kan."),
+        el("li", {}, "En assistent kan ta feil, også når den har fått utdraget. En assistent som bare henter adresser, får ikke opp en adresse med #, fordi innholdet lages i nettleseren. Gi den adressen til den vanlige siden i stedet: den står i kildelinjen når du kopierer."),
         el("li", {}, "Det du selv skriver til assistenten, følger assistentens egne vilkår. Skriv ikke taushetsbelagte opplysninger i en assistent som ikke er godkjent for det."))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "For assistenter og verktøy som kan hente filer"),
+      document.getElementById("plain-pages") ? el("p", {}, "Innholdet står også som ", el("a", { href: "les/index.html" }, "vanlige sider"), " som kan leses uten JavaScript: kommuner, tjenester, lover, Lovlab og resten. Adresse: ", el("code", {}, here + "les/index.html")) : null,
       el("p", {}, "Dataene bak sidene ligger åpent som filer. ", el("a", { href: "llms.txt" }, "llms.txt"), " sier hva nettstedet er, hvilke filer som finnes, og reglene over. Adresse: ", el("code", {}, here + "llms.txt"))));
   foot(body);
 }
@@ -226,7 +250,8 @@ function atForm() {
 function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
-  if (name !== "feedback") markMenu(name);   // the form lies under the view that is shown, which keeps its mark
+  // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
+  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger" }[args[0]] || name : name);
   if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {

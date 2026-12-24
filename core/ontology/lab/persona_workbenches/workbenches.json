@@ -698,7 +698,7 @@
    "id": "skjemaeier",
    "name": "Skjemaeier",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Forms can name a legal basis that is out of date, and several agencies can ask for the same thing.",
    "evidence": [
     {
@@ -718,8 +718,8 @@
    "text_kind": "Endringsmelding for one form",
    "steps": {
     "issue": "One form whose stated basis is not in the data or has changed, for one agency.",
-    "analysis": "The basis as stated, what the data holds of it, other forms on the same section, and the hours as the source gives them.",
-    "alternatives": "Correct the basis, ask the same once with another agency, simplify, or end the form, each with for and against.",
+    "analysis": "The basis as stated, what the data holds of it, whether its section is named in the last change of the law, and other forms with the same basis.",
+    "alternatives": "Go on as today, correct the basis, ask once with another agency, simplify, end the form, or the owner's own, each with a place for what speaks for and against it.",
     "text": "A message with form, stated basis, what was found and when, what is proposed, and what only the owner can confirm."
    },
    "cases": [
@@ -746,42 +746,12 @@
      "passes": "A message with the basis as stated, what was found, the date, and at least two ways to solve it."
     }
    ],
-   "ground": [
-    {
-     "step": "issue",
-     "route": "forms-outside",
-     "needs": "ikke i data",
-     "says": "the forms whose stated basis is not in the data",
-     "state": "in the build",
-     "issue": null
-    },
-    {
-     "step": "analysis",
-     "route": "forms",
-     "needs": "[Hh]jemmel",
-     "says": "the forms with the basis each states",
-     "state": "in the build",
-     "issue": null
-    },
-    {
-     "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
-     "issue": null
-    }
-   ],
+   "ground": [],
    "missing": [
     {
-     "what": "Forms from different agencies on the same section, as a list",
-     "today": "not built",
-     "issue": 409
-    },
-    {
-     "what": "A link per agency",
-     "today": "not built",
-     "issue": 409
+     "what": "Which law has taken the place of the one that is stated",
+     "today": "not in the data; the reader finds it by name and picks it",
+     "issue": null
     },
     {
      "what": "AI text for the alternatives",

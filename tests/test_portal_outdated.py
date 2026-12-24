@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 
 import pytest
 
-from ogl_publish import api
+from ogl_publish import api, plainpages
 from ogl_publish.api import Api
 from ogl_publish.build import Input
 from ogl_publish.export import export
@@ -117,3 +118,25 @@ def test_a_cut_in_the_words_falls_between_words():
     words = "ord " * 60 + "loven § 8" + " etter" * 40
     said = text(render('(r => el("p", {}, citingWords(r)))', {"words": words, "citation": "loven § 8"}))
     assert said.startswith("«… ord ord") and said.endswith("etter …»") and "loven § 8" in said
+
+
+def test_the_ordinary_pages_give_the_same_rows_with_their_mark_and_the_way_to_report(built):
+    """A reader that runs no script, such as an AI assistant, gets the list too, and is never told that a row is a fault."""
+    folder = built[1] / "les"
+    laws, regulations = ((folder / f"utdaterte-henvisninger{end}.html").read_text("utf-8") for end in ("", "-forskrifter-1"))
+    rows = json.loads((built[1] / "data" / "outdated_references.json").read_text("utf-8"))
+    for r in rows:
+        page = laws if r["document_kind"] == "law" else regulations
+        assert page.count("../#outdated-references/outdated%3A" + r["id"].split(":")[1]) == 1
+    assert laws.count("[Ikke validert]") + regulations.count("[Ikke validert]") == len(rows) == 3
+    assert "viser til lov 4. mars 1983 nr. 3 § 8, § 10 ledd 2. [Ikke validert]" in laws and "Lov om statens ansatte (2017-06-16-67) i Norsk Lovtidend: «Følgende lov oppheves" in laws
+    assert "Det betyr ikke at den er opphevet." in laws and "Antallet er ikke et antall feil." in laws and "ikke en påvist feil" in regulations
+    assert "1 av 3 er kontrollert mot en kilde." in laws and "Kontrollene er uenige." in laws and CHECK["source"] in laws and CHECK["report"] in laws
+    assert 'href="les/utdaterte-henvisninger.html"' in (built[1] / "index.html").read_text("utf-8")
+
+
+def test_the_ordinary_pages_and_the_portal_use_the_same_words():
+    script = (ROOT / "site" / "portal" / "src" / "outdated.js").read_text("utf-8")
+    for name, words in (("REASON", plainpages.OUTDATED_REASON), ("NOT_FOUND", plainpages.OUTDATED_NOT_FOUND), ("CHECKED", plainpages.OUTDATED_ANSWER)):
+        found = re.search(rf"const {name} = \{{(.*?)\}};", script, re.S)[1]
+        assert dict(re.findall(r'(\w+): "([^"]*)"', found)) == words

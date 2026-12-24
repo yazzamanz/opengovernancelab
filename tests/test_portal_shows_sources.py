@@ -30,8 +30,7 @@ _VERSION = "which version of this project's reader made the row; the build is st
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 _SHEET = "a part of a decision sheet; the page for the sheets comes with the workbenches (issue #464)"
 NOT_NAMED = {
-    ("form", "owner_organisation_number"): _ID, ("form", "source_uri"): _ID, ("kor_duty", "owner_organisation_number"): _ID,
-    ("kor_duty", "source_uri"): _ID, ("kor_link", "duty_id"): _ID,
+    ("kor_link", "duty_id"): _ID,
     ("service_type_description", "model_text_id"): _ID,
     **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
     ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
