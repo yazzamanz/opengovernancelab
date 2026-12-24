@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="demo" content="invented cases, rules not checked by a professional">
+<title>Demo: redusert foreldrebetaling i SFO</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --ink: #1d2a30; --muted: #4d5d65; --line: #ccd6d8; --page: #f5f7f6; --accent: #0b5a5e; --soft: #e3efee;
+  --warn: #fff1cc; --warn-line: #8a6100; --choice: #efeafa; --choice-ink: #4b3488; --error: #9b1c1c;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+.demo-band { position: sticky; top: 0; z-index: 5; background: #ffe08a; color: #1d1a10; border-bottom: 2px solid var(--warn-line); padding: .45rem 1rem; font-size: .92rem; line-height: 1.35; }
+.demo-band p { max-width: 1040px; margin: 0 auto; }
+.demo-band a { color: #1d1a10; }
+header, main, footer { max-width: 1072px; margin: 0 auto; padding: 1rem; }
+header { padding-bottom: 0; }
+h1 { font-size: 1.65rem; line-height: 1.2; margin: .3rem 0; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .6rem; }
+h3 { font-size: 1.06rem; margin: 1.3rem 0 .4rem; }
+p { margin: .4rem 0 .8rem; max-width: 68ch; }
+li { max-width: 68ch; margin: .25rem 0; }
+a { color: #0a5377; }
+:focus-visible { outline: 3px solid #b3470b; outline-offset: 2px; }
+h2:focus { outline: none; }
+[hidden] { display: none; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; margin: 0 0 1rem; }
+
+nav { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin-top: .8rem; }
+nav button { border: 0; border-bottom: 4px solid transparent; background: none; color: var(--accent); padding: .6rem .75rem; min-height: 44px; font: inherit; cursor: pointer; }
+nav button[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 650; }
+.button { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 6px; padding: .5rem 1rem; min-height: 44px; cursor: pointer; }
+.button.second { background: #fff; color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 1rem; }
+
+label, legend { font-weight: 600; }
+.field { margin: 0 0 1.1rem; }
+.hint { display: block; font-weight: 400; color: var(--muted); font-size: .92rem; }
+input[type=number], input[type=date], select { display: block; font: inherit; width: 100%; max-width: 32rem; min-height: 44px; margin-top: .25rem; padding: .5rem .6rem; border: 1px solid #66767d; border-radius: 5px; background: #fff; color: var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+legend { padding: 0; }
+.option { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; padding: .5rem 0; }
+.option input { width: 24px; height: 24px; margin: .1rem 0 0; flex: none; accent-color: var(--accent); }
+.nested { border-left: 4px solid var(--line); padding-left: 1rem; margin-bottom: 1.1rem; }
+.error { color: var(--error); font-weight: 600; }
+
+dl { margin: .3rem 0 1rem; display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr; gap: .3rem 1rem; }
+dt { color: var(--muted); }
+dd { margin: 0; min-width: 0; }
+.tag { display: inline-block; background: var(--soft); border-radius: 4px; padding: 0 .4rem; font-size: .85rem; }
+.status { display: inline-block; background: var(--soft); border: 1px solid var(--accent); border-radius: 4px; padding: .05rem .55rem; font-weight: 600; }
+.note { background: var(--warn); border-left: 4px solid var(--warn-line); padding: .6rem .8rem; margin: .6rem 0; border-radius: 0 5px 5px 0; }
+.note p { margin: .2rem 0; }
+.lines { list-style: none; margin: .4rem 0; padding: 0; border-top: 1px solid var(--line); }
+.lines > li { max-width: none; margin: 0; display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.lines .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lines .why { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); }
+.lines > .sum { font-weight: 700; background: var(--soft); padding-left: .5rem; padding-right: .5rem; }
+.lines > .sum .why { font-weight: 400; }
+.choice { background: var(--choice); color: var(--choice-ink); border-radius: 5px; padding: .25rem .6rem; margin: .3rem 0; font-size: .92rem; font-weight: 400; }
+.choice summary { cursor: pointer; font-weight: 600; padding: .15rem 0; }
+.choice p { color: var(--ink); margin: .3rem 0; }
+
+.letter { border: 1px solid #9aa8ad; padding: 1.4rem; max-width: 46rem; }
+.letter .demo-mark { font-weight: 700; border: 2px solid var(--ink); padding: .3rem .6rem; display: inline-block; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.queue { display: grid; gap: 1rem; }
+.queue > * { min-width: 0; }
+.queue-item { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 6px; padding: .7rem .9rem; margin: 0 0 .6rem; cursor: pointer; }
+.queue-item[aria-pressed=true] { background: var(--soft); outline: 2px solid var(--accent); }
+.off-screen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 960px) { .queue { grid-template-columns: 340px 1fr; } }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: .5rem; }
+  .letter { padding: 1rem; }
+  .demo-band { font-size: .88rem; padding: .4rem .8rem; }
+  nav button { padding: .6rem .5rem; }
+}
+@media print { .demo-band { position: static; } nav, form, .button { display: none; } }
+</style>
+</head>
+<body>
+<div class="demo-band" role="note" aria-label="Dette er en demo"><p><strong>Demo med oppdiktede saker.</strong> Ingen fagperson har kontrollert reglene. Ikke bruk den i en ekte sak. <a href="../../#service-type/service_type:redusert-foreldrebetaling-i-sfo">Tilbake til tjenesten</a></p></div>
+<header>
+  <p class="muted small">Eksempel kommune (oppdiktet)</p>
+  <h1>Redusert foreldrebetaling i SFO</h1>
+  <p>Slik kunne en kommune behandlet en søknad om lavere pris for SFO. Velg en oppdiktet sak, send søknaden, og se prisen, regnestykket og reglene bak. Ingenting du gjør her, blir lagret eller sendt.</p>
+  <nav aria-label="Deler av demoen" id="nav"></nav>
+  <noscript><p class="note">Sakene trenger JavaScript. Uten det kan du lese om demoen under.</p></noscript>
+</header>
+<main>
+  <div id="view"></div>
+  <div id="about">
+    <section class="card">
+      <h2 tabindex="-1">Om demoen</h2>
+      <p>Demoen er bygget av KI (Claude Opus 5.6), første gang 22. desember 2026, fra grunnlaget for tjenesten i portalen. Den er oppdatert 24. desember 2026.</p>
+      <p><strong>Ikke validert.</strong> Reglene er et utkast fra KI. Ingen jurist, saksbehandler eller annen fagperson har kontrollert dem. Demoen er ikke en tjeneste fra kommunen eller noen annen offentlig virksomhet.</p>
+      <p>Alle personer, inntekter og priser er oppdiktet. Skatteetaten, Folkeregisteret og SFO-systemet er etterlignet, og siden henter ikke noe fra dem. Alt er borte når du lukker siden.</p>
+      <p>Regnemotoren ga riktig svar på 68 av 68 testtilfeller da vi kjørte dem 24. desember 2026. Tre av dem er Utdanningsdirektoratets egne eksempler. Resten er regnet ut av KI etter samme utkast, så de viser at koden følger utkastet, ikke at utkastet er riktig. <a href="tests.json">Se testtilfellene</a>.</p>
+      <h3>Dette må en fagperson avgjøre</h3>
+      <ol>
+        <li><strong>Rekkefølgen.</strong> Skal de seks prosentene regnes av prisen før de tolv gratis timene er trukket fra? Utdanningsdirektoratet skriver det, men inntektsgrensene Bergen oppgir, ser ut til å være regnet etterpå. Se <a href="https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-skolefritidsordninga/finansiering-av-skolefritidsordninga/">rundskrivet</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/barnehage-og-skole/barnehage/betale-for-barnehageplass/soke-om-redusert-foreldrebetaling-i-barnehage-og-sfo">Bergens side</a>.</li>
+        <li><strong>Hva tolv timer er verdt i kroner.</strong> Demoen trekker fra samme andel som kommunen trekker fra full pris. Trekkes hele kronebeløpet fra, blir plassen gratis for mange flere.</li>
+        <li><strong>Inntekten etter en varig nedgang.</strong> Er det årets sum som teller, eller det nye nivået over tolv måneder?</li>
+        <li><strong>Vedtak midt i skoleåret.</strong> Skal månedsprisen regnes med elleve måneder også når vedtaket bare gjelder noen av dem?</li>
+        <li><strong>Når samboere regnes med.</strong> Hvilken dag teller vi de 18 månedene fra, og hvordan teller vi deler av måneder?</li>
+        <li><strong>Når den andre forelderen søker.</strong> Hva skal skje med en søknad fra en forelder barnet ikke er folkeregistrert hos?</li>
+      </ol>
+      <h3>Dette er ikke med</h3>
+      <p>Innlogging, ekte oppslag, opplasting av filer, utsending, faktura, arkiv og endringer i løpet av skoleåret.</p>
+    </section>
+    <section class="card">
+      <h2>Våre valg</h2>
+      <p>Her sier ikke kildene hva som er riktig. Valgene er forslag fra KI, ikke regler. Kommunen må ta stilling til dem.</p>
+      <div id="choices"></div>
+    </section>
+  </div>
+</main>
+<div id="announce" class="off-screen" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
