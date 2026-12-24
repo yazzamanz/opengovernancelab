@@ -56,9 +56,9 @@ SERVICE_PRODUCTION = Table(
 SERVICE_PRODUCTION_KOMMUNE = Table(
     name="service_production_kommune", sources=(COSTS,),
     description="The same for one kommune.",
-    key=("service_id", "region_code"), indexes=(("region_code", "service_id"),),
+    key=("production_id", "region_code"), indexes=(("region_code", "production_id"),),
     columns=(
-        Column("service_id", nullable=False), Column("region_code", nullable=False, description="the kommune's number"), Column("region_name", nullable=False),
+        Column("production_id", nullable=False), Column("region_code", nullable=False, description="the kommune's number"), Column("region_name", nullable=False),
         Column("size", description="small (under 5 000 residents), medium (5 000 to 19 999) or large (20 000 and up)"),
         Column("operations", "integer", description="the cost of running the service, 1000 NOK; empty when it cannot be told from what was paid out"),
         Column("wages", "integer", description="the part of it that is wages less sick pay refunds; empty when payouts are booked as wages"),
@@ -72,9 +72,9 @@ SERVICE_PRODUCTION_KOMMUNE = Table(
 SERVICE_PRODUCTION_SPREAD = Table(
     name="service_production_spread", sources=(COSTS,),
     description=f"Running cost per unit among kommuner of about the same size: the middle value and the bounds of the middle half. Only kommuner with at least {FEWEST_UNITS} units are in it.",
-    key=("service_id", "size"),
+    key=("production_id", "size"),
     columns=(
-        Column("service_id", nullable=False), Column("size", nullable=False), Column("kommuner", "integer", nullable=False),
+        Column("production_id", nullable=False), Column("size", nullable=False), Column("kommuner", "integer", nullable=False),
         Column("lower", "integer", nullable=False, description="a quarter of the kommuner are at or below this"), Column("median", "integer", nullable=False),
         Column("upper", "integer", nullable=False, description="a quarter of the kommuner are at or above this"),
     ))
@@ -110,10 +110,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("service production: every line is of a service on the project's list, and every service has lines", sorted(set(lines) ^ set(services)))
 
     per_kommune, spread, whole = [], [], []
-    for ordinal, (service_id, service) in enumerate(services.items()):
-        pairs = lines.get(service_id, [])
+    for ordinal, (production_id, service) in enumerate(services.items()):
+        pairs = lines.get(production_id, [])
         rows = [{
-            "service_id": service_id, "region_code": k["region_code"], "region_name": k["region_name"], "size": size_of(_residents(k)),
+            "production_id": production_id, "region_code": k["region_code"], "region_name": k["region_name"], "size": size_of(_residents(k)),
             **{name: line[name] for name in ("operations", "wages", "payouts", "count", "kroner_per_unit", "problem")},
             "few_units": int(line["count"] is not None and line["count"] < FEWEST_UNITS),
         } for k, line in pairs]
@@ -122,12 +122,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             values = [r["kroner_per_unit"] for r in rows if r["size"] == size and r["kroner_per_unit"] is not None and not r["few_units"]]
             if len(values) >= FEWEST_KOMMUNER:
                 lower, median, upper = (round(q) for q in quantiles(values, n=4, method="inclusive"))
-                spread.append({"service_id": service_id, "size": size, "kommuner": len(values), "lower": lower, "median": median, "upper": upper})
+                spread.append({"production_id": production_id, "size": size, "kommuner": len(values), "lower": lower, "median": median, "upper": upper})
         known = [line for _, line in pairs if line["problem"] not in (NO_ACCOUNTS, NO_PAYOUT)]
         counted = [line for line in known if line["count"] is not None]
         count = _sum(counted, "count")
         whole.append({
-            "id": service_id, "ordinal": ordinal, "kind": service["kind"], "label": service["label_nb"], "functions": service["functions"], "tables": tables_of(service),
+            "id": production_id, "ordinal": ordinal, "kind": service["kind"], "label": service["label_nb"], "functions": service["functions"], "tables": tables_of(service),
             "year": max(k["year"] for k in kommuner), "unit": kommuner[0]["unit"], "payout_label": service["payout_label_nb"] or None,
             "count_label": service["count_label_nb"] or None, "count_unit": service["unit_nb"] or None, "no_count_reason": service["no_count_nb"] or None, "note": service["note_nb"] or None,
             "kommuner": len(known), "operations": _running(service, known),
@@ -142,20 +142,20 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("service production: every service is marked curated and unreviewed", [r["id"] for r in whole if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
     build.check("service production: the figures are of one year and in one unit", len({(k["year"], k["unit"]) for k in kommuner}) == 1)
-    build.check_none("service production: no kommune has a service twice", [k for k, n in Counter((r["service_id"], r["region_code"]) for r in per_kommune).items() if n > 1])
+    build.check_none("service production: no kommune has a service twice", [k for k, n in Counter((r["production_id"], r["region_code"]) for r in per_kommune).items() if n > 1])
     build.check_none("service production: a figure per unit is there exactly when nothing is missing, and a missing one says why",
-                     [f"{r['service_id']} {r['region_code']}" for r in per_kommune if services[r["service_id"]]["count_cells"] and (r["kroner_per_unit"] is None) != (r["problem"] is not None)])
-    build.check_none("service production: a service without a fitting count has no figure per unit", [f"{r['service_id']} {r['region_code']}" for r in per_kommune if r["kroner_per_unit"] is not None and not services[r["service_id"]]["count_cells"]])
+                     [f"{r['production_id']} {r['region_code']}" for r in per_kommune if services[r["production_id"]]["count_cells"] and (r["kroner_per_unit"] is None) != (r["problem"] is not None)])
+    build.check_none("service production: a service without a fitting count has no figure per unit", [f"{r['production_id']} {r['region_code']}" for r in per_kommune if r["kroner_per_unit"] is not None and not services[r["production_id"]]["count_cells"]])
     build.check_none("service production: every problem is one the page has words for", sorted({r["problem"] for r in per_kommune if r["problem"]} - set(PROBLEMS)))
     # Held a second way, without the division.
     build.check_none("service production: kroner per unit times the units is the running cost, to the rounding",
-                     [f"{r['service_id']} {r['region_code']}" for r in per_kommune if r["kroner_per_unit"] is not None and abs(r["kroner_per_unit"] * r["count"] - r["operations"] * 1000) > r["count"]])
-    build.check_none("service production: the bounds of a comparison are in order", [f"{r['service_id']} {r['size']}" for r in spread if not r["lower"] <= r["median"] <= r["upper"]])
+                     [f"{r['production_id']} {r['region_code']}" for r in per_kommune if r["kroner_per_unit"] is not None and abs(r["kroner_per_unit"] * r["count"] - r["operations"] * 1000) > r["count"]])
+    build.check_none("service production: the bounds of a comparison are in order", [f"{r['production_id']} {r['size']}" for r in spread if not r["lower"] <= r["median"] <= r["upper"]])
     # The sums again, from the rows per kommune. A kommune whose payout is larger than what it booked has no running cost of its own,
     # and pulls the sum down: the country's sum is never above the sum of the rows.
-    again, unfit = Counter(), {r["service_id"] for r in per_kommune if r["operations"] is None}
+    again, unfit = Counter(), {r["production_id"] for r in per_kommune if r["operations"] is None}
     for r in per_kommune:
-        again[r["service_id"]] += r["operations"] or 0
+        again[r["production_id"]] += r["operations"] or 0
     build.check_none("service production: the country's running cost is the sum of its kommuner, less what does not fit together",
                      [r["id"] for r in whole if (r["operations"] > again[r["id"]] if r["id"] in unfit else r["operations"] != again[r["id"]])])
     build.notes["service_production"] = {

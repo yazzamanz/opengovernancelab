@@ -3,9 +3,9 @@
 // the kommuner of about its size. Nothing is ranked or coloured, and no figure is called good, bad or a saving.
 const PRODUCTION_SIZES = { small: "under 5 000 innbyggere", medium: "5 000 til 19 999 innbyggere", large: "20 000 innbyggere eller flere" };
 const PRODUCTION_KINDS = [
-  ["case", "Saker, søknader og utbetalinger", "Her går mye av arbeidet med til å ta imot, vurdere og svare."],
+  ["case", "Tjenester med saker, søknader og utbetalinger", "Driften gjelder hele tjenesten. Den omfatter også arbeid som ikke er saksbehandling, for eksempel hjemmebesøk, rådgivning og planlegging."],
   ["shared", "Administrasjon", "Dette er felles for alle tjenestene. Vi har ikke fordelt det på dem."],
-  ["direct", "Tjenester der folk møter folk", "Her er det meste tid sammen med barn, elever, pasienter og brukere. Bare papirarbeidet rundt kan automatiseres, og hvor mye det er, finnes ikke i dataene våre."]];
+  ["direct", "Tjenester der folk møter folk", "Driften gjelder hele tjenesten, også papirarbeidet. Hvor mye av tiden som er papirarbeid, finnes ikke i dataene våre."]];
 const PRODUCTION_PROBLEMS = {
   no_accounts: "Kommunen har ingen tall for dette hos SSB.", no_count: "SSB oppgir ikke antallet for kommunen.", no_payout_figure: "SSB oppgir ikke hva som er utbetalt, så vi kan ikke skille ut driften.",
   payout_larger_than_spending: "SSB oppgir mer utbetalt enn kommunen har ført på tjenesten. Da kan vi ikke skille ut driften.", nothing_spent: "Kommunen har ikke ført noen drift her. En annen kommune kan gjøre arbeidet.",
@@ -77,7 +77,7 @@ async function productionView(asked) {
   const kommuner = await kommuneNames(areas ? areas.data.filter(a => a.cost_lines.length) : []);
   const one = code && /^\d{4}$/.test(code) ? await api("/service-production/" + enc(code)).catch(notThere) : null;
   if (one && !asked) history.replaceState(null, "", "#produksjon/" + enc(code));
-  const services = body.data, own = one ? new Map(one.data.lines.map(l => [l.service_id, l])) : null, name = one ? one.data.region_name : null, size = one ? one.data.size : null, year = services[0].year;
+  const services = body.data, own = one ? new Map(one.data.lines.map(l => [l.production_id, l])) : null, name = one ? one.data.region_name : null, size = one ? one.data.size : null, year = services[0].year;
   visit(one ? "Drift: " + short(name, 20) : "Hva det koster å drive tjenestene");
   const pick = el("input", { type: "text", id: "produksjon-velg", list: "produksjon-navn", autocomplete: "off", placeholder: "Skriv navnet" }), says = el("p", { class: "soft", role: "status" });
   const picker = !kommuner.length ? null : el("form", { class: "kommunevalg" }, el("label", { for: "produksjon-velg" }, one ? "Bytt kommune" : "Velg kommune"), pick,
@@ -97,12 +97,12 @@ async function productionView(asked) {
   const without = own ? services.filter(s => own.get(s.id).operations === null).map(s => s.label.split(":")[0].toLowerCase()) : [];   // no figure is not nought: the sums say what they lack
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, "Drift og utbetaling hver for seg"), el("h1", { class: "small" }, one ? "Hva koster det å drive tjenestene i " + name + "?" : "Hva koster det kommunene å drive tjenestene?"),
-    el("p", { class: "lead" }, (one ? name : "Kommunene") + " brukte " + productionKroner(sum("case")) + " på å behandle saker og søknader i " + year + ", og " + productionKroner(sum("shared")) + " på administrasjon. "
+    el("p", { class: "lead" }, (one ? name : "Kommunene") + " brukte " + productionKroner(sum("case")) + " på tjenester med saker og søknader i " + year + ", og " + productionKroner(sum("shared")) + " på administrasjon. "
       + "I tillegg ble " + productionKroner(paid) + " betalt ut til innbyggerne."),
     without.length ? el("p", {}, "Summene er uten drift for " + without.join("; ") + ", fordi tallene mangler eller ikke går opp.") : null,
-    largest.length ? el("p", {}, "Mest drift i sakene: " + largest.map(r => r.s.label.split(":")[0].toLowerCase() + " (" + productionKroner(r.n) + ")").join("; ") + ".") : null,
-    el("p", {}, el("strong", {}, "Vår vurdering, ikke SSBs: "), "Saksbehandling og administrasjon er stedet å lete først etter arbeid som kan automatiseres. Tallene viser hvor mye arbeidet koster, ikke hvor mye av det som kan bli borte."),
-    el("ul", { class: "stats", "aria-label": "Nøkkeltall" }, tile("Saker og søknader", productionKroner(sum("case")), "drift, uten utbetalinger"), tile("Administrasjon", productionKroner(sum("shared")), "ikke fordelt på tjenestene"),
+    largest.length ? el("p", {}, "Størst drift blant dem: " + largest.map(r => r.s.label.split(":")[0].toLowerCase() + " (" + productionKroner(r.n) + ")").join("; ") + ".") : null,
+    el("p", {}, "Tallene viser hva tjenestene koster å drive, ikke hvor mye av arbeidet som er saksbehandling eller kan automatiseres."),
+    el("ul", { class: "stats", "aria-label": "Nøkkeltall" }, tile("Tjenester med saker og søknader", productionKroner(sum("case")), "drift, uten utbetalinger"), tile("Administrasjon", productionKroner(sum("shared")), "ikke fordelt på tjenestene"),
       tile("Folk møter folk", productionKroner(sum("direct")), "omsorg, skole, barnehage og mer"), tile("Betalt ut", productionKroner(paid), "stønad og tilskudd, ikke drift")),
     picker, one ? el("p", { class: "not-in-note" }, link("kommune/" + enc(code), "Hele siden for " + name), " · ", link("arbeidsbenk/" + enc(code), "Lag en sak")) : null,
     one ? productionApart(services, own, size, name) : null,

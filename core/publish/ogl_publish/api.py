@@ -1159,8 +1159,8 @@ PRODUCTION_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed",
 def service_production_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
     """Every service in the list's order, with the comparison for each size of kommune beside it."""
     spread: dict[str, dict[str, Any]] = {}
-    for row in map(dict, db.execute('SELECT * FROM "service_production_spread" ORDER BY service_id, size')):
-        spread.setdefault(row.pop("service_id"), {})[row.pop("size")] = row
+    for row in map(dict, db.execute('SELECT * FROM "service_production_spread" ORDER BY production_id, size')):
+        spread.setdefault(row.pop("production_id"), {})[row.pop("size")] = row
     return [dict(r, functions=json.loads(r["functions"]), tables=json.loads(r["tables"]), spread=spread.get(r["id"], {}))
             for r in map(dict, db.execute('SELECT * FROM "service_production" ORDER BY ordinal'))]
 
@@ -1168,7 +1168,7 @@ def service_production_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
 def service_production_kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
     where, args = ("WHERE k.region_code = ?", (code,)) if code is not None else ("", ())
     found: dict[str, dict[str, Any]] = {}
-    for row in map(dict, db.execute('SELECT k.* FROM "service_production_kommune" AS k JOIN "service_production" AS s ON s.id = k.service_id '
+    for row in map(dict, db.execute('SELECT k.* FROM "service_production_kommune" AS k JOIN "service_production" AS s ON s.id = k.production_id '
                                     f"{where} ORDER BY k.region_code, s.ordinal", args)):
         code, name, size = row.pop("region_code"), row.pop("region_name"), row.pop("size")
         found.setdefault(code, {"region_code": code, "region_name": name, "size": size, "lines": []})["lines"].append(row)

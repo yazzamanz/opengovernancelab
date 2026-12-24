@@ -35,7 +35,7 @@ NOT_NAMED = {
     ("service_type_description", "model_text_id"): _ID,
     **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
     ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
-    ("regelide_service", "legal_bases_in_build"): "a count of the sections the page lists",
+    ("regelide_service_basis", "service_id"): _ID, ("regelide_service", "legal_bases_in_build"): "a count of the sections the page lists",
     ("regelide_service_basis", "not_mapped"): "the page says of each address that it does not point to exactly one section; which of the four reasons is for the one who mends it",
     ("regelide_service", "life_events"): "the same life event for every service so far, and the page's heading names it",
     ("service_type_catalogue_service", "catalogue_service_id"): _ID,

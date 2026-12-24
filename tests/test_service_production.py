@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from ogl_ontology.groups import production as rules
+from ogl_publish.__main__ import SSB
 from ogl_publish.api import NORWEGIAN, NORWEGIAN_SHORT, Api
 from ogl_publish.export import export
 from ogl_publish.steps import servicecosts, serviceproduction
@@ -137,9 +138,9 @@ def test_the_country_is_the_sum_of_the_kommuner_and_takes_in_those_that_do_not_f
 
 def test_a_kommune_with_few_cases_is_marked_and_kept_out_of_the_comparison(built):
     build, _, _ = built
-    few = [r for r in build.rows("service_production_kommune") if r["service_id"] == SOS and r["few_units"]]
+    few = [r for r in build.rows("service_production_kommune") if r["production_id"] == SOS and r["few_units"]]
     assert [r["region_code"] for r in few] == ["9002"]
-    spread = {(r["service_id"], r["size"]): r for r in build.rows("service_production_spread")}
+    spread = {(r["production_id"], r["size"]): r for r in build.rows("service_production_spread")}
     assert spread[(SOS, "small")]["kommuner"] == 11
     assert [spread[(BYGG, "small")][k] for k in ("kommuner", "lower", "median", "upper")] == [12, 25500, 31000, 36500]
 
@@ -172,7 +173,7 @@ def test_the_routes_give_the_country_and_one_kommune_with_what_must_be_said(buil
         assert body["statements"]["review_status"] == "unreviewed" and {e["input"] for e in body["provenance"]} == {servicecosts.COSTS}
         assert all(c in NORWEGIAN and len(NORWEGIAN_SHORT[c].split()) <= 20 for c in body["caveats"]) and len(body["caveats"]) == 2
     one = get(api, "/v1/service-production/1820")["data"]
-    assert (one["region_name"], one["size"], [line["service_id"] for line in one["lines"]]) == ("Alstahaug", "small", [s["id"] for s in rules.load_services()])
+    assert (one["region_name"], one["size"], [line["production_id"] for line in one["lines"]]) == ("Alstahaug", "small", [s["id"] for s in rules.load_services()])
     assert api.answer("GET", "/v1/service-production/0000", "")[0] == 404
 
 
@@ -193,6 +194,19 @@ def test_the_plain_pages_have_the_figures(built):
     country, kommune = ((folder / "les" / p).read_text("utf-8") for p in ("drift.html", "kommune/1820.html"))
     assert "Hva det koster å drive tjenestene" in country and "Byggesak, deling og seksjonering" in country and "ikke en innsparing" in country
     assert 'id="drift"' in kommune and "../drift.html" in kommune
+    # what belongs to a service is the project's own unreviewed list: the mark stands at the figures, not only in the footer
+    heading, table = kommune.split('id="drift">', 1)[1].split("</h2>", 1)
+    assert "[Ikke validert]" in heading and all("[Ikke validert]" in t.split("<caption>", 1)[1].split("</caption>", 1)[0] for t in (country, table))
+
+
+def test_the_source_line_names_every_table_behind_the_figures():
+    assert not [t for s in rules.load_services() for t in rules.tables_of(s) if t.rsplit(":", 1)[-1] not in SSB]
+
+
+def test_the_page_has_no_proposal_of_a_model_without_the_mark():
+    """What could be automated is an assessment. It comes with the KI block and its sources (issue #572), never as the page's own words."""
+    page = PAGE.read_text("utf-8")
+    assert "Vår vurdering" not in page and "stedet å lete" not in page
 
 
 # --- the page ------------------------------------------------------------------------------------------------------

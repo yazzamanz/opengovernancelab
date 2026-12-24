@@ -444,8 +444,9 @@ def _production(pages: _Pages) -> None:
     notes = [p(f"<strong>{escape(s['label'])}.</strong> ", escape(" ".join(x for x in (s["note"], s["no_count_reason"]) if x))) for s in services if s["note"] or s["no_count_reason"]]
     pages.write("drift.html", "Hva det koster å drive tjenestene", [
         p("Drift er det kommunene bruker på å lage tjenesten. Det som betales ut til folk, står for seg. Drift per stykk er driften delt på det SSB teller."),
+        p(f"Hvilke regnskapsposter og tellinger som hører til hver tjeneste, er prosjektets egen liste {DRAFT}."),
         p("Et lavt tall betyr ikke at tjenesten er god, og det er ikke en innsparing."),
-        table(f"Alle kommuner med tall lagt sammen, regnskap {services[0]['year']} (SSB KOSTRA)", PRODUCTION_HEADS, [_production_row(s, s) for s in services]),
+        table(f"Alle kommuner med tall lagt sammen, regnskap {services[0]['year']} (SSB KOSTRA) {DRAFT}", PRODUCTION_HEADS, [_production_row(s, s) for s in services]),
         "<h2>Hva tallene omfatter</h2>", *notes, p(pages.to("drift.html", "kommuner.html", "Velg en kommune"), " for å se dens egne tall.")], ["service_production"], "produksjon/alle", ["service_production.json"])
 
 
@@ -500,8 +501,8 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             short.append(escape(said + "."))
         own = pages.data(f"service_production/{code}.json", {}) if production else None
         if own:
-            blocks += ['<h2 id="drift">Hva det koster å drive tjenestene</h2>', p("Drift og det som er betalt ut, hver for seg. Et lavt tall betyr ikke at tjenesten er god. ", pages.to(here, "drift.html", "Hva tallene omfatter"), "."),
-                       table(f"{names[code]}, regnskap (SSB KOSTRA)", PRODUCTION_HEADS, [_production_row(production[x["service_id"]], x) for x in own["lines"]])]
+            blocks += ['<h2 id="drift">Hva det koster å drive tjenestene ' + DRAFT + "</h2>", p("Drift og det som er betalt ut, hver for seg. Et lavt tall betyr ikke at tjenesten er god. ", pages.to(here, "drift.html", "Hva tallene omfatter"), "."),
+                       table(f"{names[code]}, regnskap (SSB KOSTRA) {DRAFT}", PRODUCTION_HEADS, [_production_row(production[x["production_id"]], x) for x in own["lines"]])]
         pages.write(here, f"{names[code]}: tjenester, kostnad og framskriving", [
             "<h2>Kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
