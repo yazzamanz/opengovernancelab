@@ -547,6 +547,8 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             "<h2>Tjenestene kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
+            *(p(f'<a href="{escape(own["url"])}">Politiske møter og sakspapirer i {escape(names[code])}</a>, på kommunens egne nettsider eller i systemet den bruker. Lenken er funnet av et program {own["read_on"]} {DRAFT}.')
+              for own in whole.get("own_sources", []) if own["kind"] == "meetings"),
             *(_economy_and_residents(whole, names[code]) if whole else []),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:

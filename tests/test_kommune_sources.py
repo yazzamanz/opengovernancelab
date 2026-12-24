@@ -50,3 +50,12 @@ def test_the_page_shows_the_link_or_says_that_none_was_found_and_asks_for_a_tip(
     part = page.split("function ownSources")[1].split("const notKnown")[0]
     for words in ("Politiske møter og sakspapirer i ", "Et program fant lenken", "notReviewed()", "Det betyr ikke at de mangler", 'input[value="kilde"]'):
         assert words in part, words
+
+
+def test_the_ordinary_page_for_visiting_ais_has_the_link(tmp_path: Path):
+    from ogl_publish.export import export
+
+    root = Path(__file__).resolve().parents[1]
+    export(load(make_build(tmp_path / "build").write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", root / "site" / "portal")
+    line = next(line for line in LINES if line["region_code"] == "0301")
+    assert f'<a href="{line["url"]}">Politiske møter og sakspapirer i Oslo</a>' in (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
