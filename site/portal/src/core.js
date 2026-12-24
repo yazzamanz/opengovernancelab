@@ -13,10 +13,10 @@ const KIND = { law: "Lov", forskrift: "Forskrift" };
 
 // ---- the search field's own words (issue #298) --------------------------------------------------------------
 // The search covers laws and regulations, and the field says so in the words that fit: the whole phrase where the field is
-// long (the widest layout, where it stands in the first row), and the two nouns where it is short. The label a screen reader
+// long (from 2016 pixels, in the first row), and the two nouns where it is short. The label a screen reader
 // is given is the same everywhere and is not these words.
 {
-  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 110rem)") : null;
+  const field = document.getElementById("q"), wide = field && typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 126rem)") : null;
   if (field && wide) { const say = () => { field.setAttribute("placeholder", wide.matches ? "Søk i lover og forskrifter" : "Lov, forskrift"); }; say(); wide.addEventListener("change", say);
     // Asked once more when the page has its size: a frame or a window that is still being laid out can answer for the wrong width.
     window.addEventListener("resize", say); window.addEventListener("load", say); if (window.requestAnimationFrame) window.requestAnimationFrame(say); }
