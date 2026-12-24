@@ -40,6 +40,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/s-*.json       the sections by number: id, document, number, title
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
+    _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
@@ -60,7 +61,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, plainpages, privacy, sectionhistory
+from . import address, api, buildbasis, outsidelinks, plainpages, privacy, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -668,6 +669,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if writer.files + plain > MAX_FILES:
         raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
+    if forward := address.redirects(site_url):
+        (out / "_redirects").write_text(forward, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):

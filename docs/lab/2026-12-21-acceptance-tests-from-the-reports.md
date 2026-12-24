@@ -83,8 +83,8 @@ Open any summary or proposal text. Pass: it says it was made by AI and has not b
 `scripts/persona_tasks.mjs` walks P-1 to P-5 in a browser and judges each against its pass mark (issue #405):
 
 ```
-node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app            # the live site
-node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app --page site/portal   # this checkout's page over the live data
+node scripts/persona_tasks.mjs https://forvaltningstvilling.no            # the live site
+node scripts/persona_tasks.mjs https://forvaltningstvilling.no --page site/portal   # this checkout's page over the live data
 ```
 
 Each task is a few checks. A check is `ok`, `FAIL` or `not judged` (the program could not get far enough to look), and says what it saw. A task passes only when every check is ok; "not judged" is never a pass. The script only reads: it sends no form, and a request to any other host is stopped, so the link to Lovdata is read and never followed. It needs Playwright where it is run.

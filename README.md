@@ -2,13 +2,13 @@
 
 Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stack. It connects official data (stats & laws), runs transparent simulations, checks legal/equity constraints, and provides an open UI for proposals, evidence, and critique — closing the loop via Outcome Accounts and Decision Records. Deployable anywhere: inject laws and regulations, hook up your stats, and go governance.
 
-**See it running:** [forvaltningstvilling.netlify.app](https://forvaltningstvilling.netlify.app), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service.
+**See it running:** [forvaltningstvilling.no](https://forvaltningstvilling.no), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service.
 
 **Want to help?** You are welcome, by hand or with your own coding agent.
 
 | You want to | Go to |
 | --- | --- |
-| Say what is wrong or missing | The form ["Si fra"](https://forvaltningstvilling.netlify.app/#feedback) on the portal (no account needed), or a [new issue](https://github.com/yazzamanz/opengovernancelab/issues/new/choose) |
+| Say what is wrong or missing | The form ["Si fra"](https://forvaltningstvilling.no/#feedback) on the portal (no account needed), or a [new issue](https://github.com/yazzamanz/opengovernancelab/issues/new/choose) |
 | Check drafts in a field you know, such as law or kommune services | [CONTRIBUTING.md, section 2](CONTRIBUTING.md#2-review-the-drafts-if-you-know-the-field) |
 | Take a task | Issues marked [`agent-ready`](https://github.com/yazzamanz/opengovernancelab/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready), and how to do one: [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Point your coding agent at a task | [AGENTS.md](AGENTS.md) |
