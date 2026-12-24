@@ -1,0 +1,181 @@
+"""The government's bills at Kudos: which are read, and what is kept of one (issue #574). No network; the bills are made up,
+and set in two columns as the real ones are."""
+
+from __future__ import annotations
+
+import gzip
+import json
+from pathlib import Path
+
+import pytest
+
+from kudos import bills, people, remarks
+from kudos.__main__ import Fetcher, SourceError, run_bills
+from kudos.pdf import NotRead, lines
+
+UUID = "00000000-0000-4000-8000-{:012d}"
+HEADS = ("uuid", "type", "title", "abstract", "language", "external_public_url", "publish_date", "file_urls", "publishers", "owners")
+
+
+def pdf(*pages: list[tuple[int, int, str, int, str]]) -> bytes:
+    """A PDF with lines set in the order given: (x, y, font, size, text). Font B is the text's, H the headings', I italic."""
+    fonts = {"B": "CenturyOldStyle-Regular", "H": "MyriadPro-Bold", "I": "CenturyOldStyle-Italic"}
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b""]
+    names = {}
+    for key, name in fonts.items():
+        objects.append(f"<< /Type /Font /Subtype /Type1 /BaseFont /{name} /Encoding /WinAnsiEncoding >>".encode())
+        names[key] = len(objects)
+    resources = " ".join(f"/{k} {n} 0 R" for k, n in names.items())
+    kids = []
+    for page in pages:
+        body = b"\n".join(f"BT /{font} {size} Tf {x} {y} Td (".encode() + text.replace("(", r"\(").replace(")", r"\)").encode("cp1252") + b") Tj ET" for x, y, font, size, text in page)
+        objects.append(b"<< /Length %d >>\nstream\n" % len(body) + body + b"\nendstream")
+        objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << {resources} >> >> /Contents {len(objects)} 0 R >>".encode())
+        kids.append(f"{len(objects)} 0 R")
+    objects[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>".encode()
+    out, places = b"%PDF-1.4\n", []
+    for n, body in enumerate(objects, start=1):
+        places.append(len(out))
+        out += b"%d 0 obj\n" % n + body + b"\nendobj\n"
+    table = b"".join(b"%010d 00000 n \n" % at for at in places)
+    return out + b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1) + table + b"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, len(out))
+
+
+def column(x: int, top: int, *said: tuple[str, str]) -> list[tuple[int, int, str, int, str]]:
+    return [(x, top - 13 * n, font, (16 if text[1:2] == " " else 14) if font == "H" else 11, text) for n, (font, text) in enumerate(said)]
+
+
+REMARKS = [
+    (60, 800, "H", 9, "26 Prop. 7 L 2024–2025"),
+    *column(60, 760, ("H", "9 Merknader til de enkelte bestemmelsene"), ("H", "9.1 Endringer i prøveloven"), ("I", "Til § 4"), ("B", "Paragrafen gir kommunen en plikt til å prøve saken på"),
+            ("B", "nytt. Det følger av § 5 at fristen er fire uker etter vedta-"), ("B", "ket.")),
+    *column(310, 760, ("I", "Til § 5 første ledd ny bokstav d"), ("B", "Bokstaven er ny og gjelder dem som har klaget før de"), ("B", "fikk svar fra kommunen om saken sin."), ("I", "Til § 6"), ("I", "Til § 7"),
+            ("B", "Se Kari Testesen sin artikkel om emnet i tidsskriftet."), ("B", "Justis- og prøvedepartementet"), ("B", "t i l r å r :")),
+]
+LAW = column(60, 760, ("H", "Forslag til lov om endringer i prøveloven"), ("I", "§ 4 Plikt til ny prøving"), ("B", "Kommunen skal prøve saken på nytt innen fire uker."), ("B", "§ 5 første ledd ny bokstav d skal lyde:"), ("B", "d) den som har klaget"))
+CONSULTED = column(60, 760, ("H", "5 Høringsinstansenes syn"), ("I", "§ 4 Plikt til ny prøving"), ("B", "Mange av dem som svarte, var enige i forslaget om dette."), ("B", "Noen mente at fristen burde være lengre enn fire uker."))
+BILL = pdf(CONSULTED, REMARKS, LAW)
+
+
+def test_the_two_columns_are_read_one_after_the_other_and_each_text_stands_under_its_own_heading():
+    record = bills.read({"id": "x"}, BILL)
+    found = {p["heading"]: p for p in record["passages"]}
+    assert list(found) == ["Til § 4", "Til § 5 første ledd ny bokstav d", "Til § 6", "Til § 7"]
+    assert found["Til § 4"]["text"] == "Paragrafen gir kommunen en plikt til å prøve saken på nytt. Det følger av § 5 at fristen er fire uker etter vedtaket."
+    assert found["Til § 4"]["under"] == ["9 Merknader til de enkelte bestemmelsene", "9.1 Endringer i prøveloven"] and found["Til § 4"]["page"] == 2
+    assert found["Til § 5 første ledd ny bokstav d"]["text"].startswith("Bokstaven er ny") and found["Til § 6"]["text"] == "", "a heading with no text does not get the next one's"
+
+
+def test_what_a_body_heard_said_of_a_section_is_no_remark_and_the_proposed_law_gives_only_numbers_and_titles():
+    record = bills.read({"id": "x"}, BILL)
+    assert record["headings_elsewhere"] == 1 and "Mange av dem" not in json.dumps(record, ensure_ascii=False)
+    assert record["proposed"] == [["4", "Plikt til ny prøving"]] and "innen fire uker" not in json.dumps(record, ensure_ascii=False)
+
+
+def test_a_paragraph_that_names_a_person_is_left_out_and_counted_and_the_ministry_does_not_sign_a_remark():
+    last = bills.read({"id": "x"}, BILL)["passages"][-1]
+    assert last["paragraphs_left_out"] == 1 and last["text"] == ""
+
+
+@pytest.mark.parametrize("text, person", [
+    ("Se Kari Testesen sin artikkel.", True), ("Etter en dom mot Ola N. Testesen ble regelen endret.", True), ("Statens vegvesen og Oslo kommune støtter forslaget.", False),
+    ("Loven gjelder på Jan Mayen og Svalbard.", False), ("Hans Majestet Kongen gir forskrift.", False), ("Bergen Tingrett har sagt det samme.", False)])
+def test_who_is_a_person(text, person):
+    assert people.names_a_person(text) is person
+
+
+def test_a_file_that_is_no_pdf_or_holds_no_text_is_not_read():
+    for body in (b"<html>", pdf([])):
+        with pytest.raises(NotRead):
+            lines(body)
+
+
+def test_a_word_cut_at_the_end_of_a_line_is_made_whole_and_a_compound_is_not():
+    assert remarks.add("etter vedta-", "ket.") == "etter vedtaket."
+    assert remarks.add("helse-", "og omsorgstjenester") == "helse- og omsorgstjenester"
+    assert remarks.add("etter EØS-", "avtalen") == "etter EØS-avtalen"
+
+
+# --- the list ------------------------------------------------------------------------------------------------------------
+
+
+def row(n: int, title: str, **more) -> dict[str, str]:
+    uuid = UUID.format(n)
+    return {**dict.fromkeys(HEADS, ""), "uuid": uuid, "type": bills.KIND, "title": title, "abstract": "Skrevet av noen; vi vet ikke hvem.", "language": "nb", "publish_date": "2025-01-01",
+            "external_public_url": f"https://www.regjeringen.no/no/dokumenter/{n}/", "file_urls": f"{bills.SITE}/dokument/{uuid}/filer/{uuid}.pdf", "owners": "Prøvedepartementet", **more}
+
+
+def csv_of(*rows: dict[str, str]) -> str:
+    return "\n".join(";".join(f'"{value}"' for value in line) for line in [HEADS, *[[r[h] for h in HEADS] for r in rows]])
+
+
+def test_only_bills_with_law_text_are_picked_each_once_in_norwegian_with_an_address():
+    english, bare = row(2, "Prop. 7 L (2024–2025)", language="en"), row(3, "Prop. 7 L (2024–2025)", external_public_url="")
+    found = bills.listed(csv_of(bare, row(1, "Prop. 7 L (2024–2025)"), english, row(4, "Prop. 8 S (2024–2025)"), row(5, "Ot.prp. nr. 41 (2008-2009)"), row(6, "Prop. 1 LS (2024–2025)"),
+                                row(7, "Ot.prp. nr. 3 (1997-98)"), row(8, "Prop. 9 L (2024–2025)", type="Årsrapport"), row(9, "Prop. 10 L (2024–2025)", file_urls="https://annet.no/a.pdf")))
+    assert [(b["series"], b["number"], b["letters"], b["session"]) for b in found] == [("prop", 7, "L", "2024-2025"), ("prop", 1, "LS", "2024-2025"), ("ot_prp", 41, "", "2008-2009")]
+    assert found[0]["id"] == "kudos:" + UUID.format(1) and "abstract" not in found[0] and "vi vet ikke hvem" not in json.dumps(found)
+
+
+# --- a run ---------------------------------------------------------------------------------------------------------------
+
+
+def server(rows, body=BILL, fail=()):
+    asked = []
+
+    def http(address):
+        asked.append(address)
+        if address in fail:
+            raise SourceError("reset")
+        return 200, gzip.compress(csv_of(*rows).encode()) if address == bills.LIST else body
+    return http, asked
+
+
+@pytest.fixture(autouse=True)
+def few(monkeypatch):
+    monkeypatch.setattr("kudos.__main__.FEWEST_LISTED", 1)
+
+
+def run(out: Path, http, **more):
+    manifest = run_bills(out, Fetcher(http=http, sleep=lambda _: None), "2026-12-27T01:00:00Z", **more)
+    return manifest, [json.loads(line) for line in (out / "bill_remarks.jsonl").read_text("utf-8").splitlines()]
+
+
+ROWS = [row(1, "Prop. 7 L (2024–2025)"), row(2, "Prop. 6 L (2024–2025)"), row(3, "Prop. 5 L (2024–2025)")]
+
+
+def test_a_run_is_bounded_and_the_next_asks_only_for_the_rest(tmp_path):
+    http, asked = server(ROWS)
+    manifest, first = run(tmp_path / "a", http, most=2)
+    assert manifest["ok"] and manifest["left_for_the_next_run"] == 1 and [r["number"] for r in first] == [7, 6] and len(asked) == 3
+    http, asked = server(ROWS)
+    manifest, second = run(tmp_path / "b", http, before=first)
+    assert [r["number"] for r in second] == [7, 6, 5] and asked == [bills.LIST, ROWS[2]["file_urls"]] and manifest["kept_from_before"] == 0 + 2 * (first[0]["provenance"]["retrieved_at"] != manifest["retrieved_at"])
+    assert manifest["licence_verified"] is False and manifest["remarks"] == 12
+
+
+def test_a_new_file_and_a_new_reader_are_read_again_after_the_bills_never_read(tmp_path, monkeypatch):
+    _, first = run(tmp_path / "a", server(ROWS[:2])[0])
+    monkeypatch.setattr(bills, "READER", bills.READER + 1)
+    http, asked = server(ROWS)
+    _, second = run(tmp_path / "b", http, before=first, most=1)
+    assert asked[1:] == [ROWS[2]["file_urls"]] and len(second) == 3, "what an older reader found is kept until its turn"
+
+
+def test_a_file_without_text_is_listed_as_not_read_and_a_file_not_given_is_asked_for_next_time(tmp_path):
+    manifest, records = run(tmp_path / "a", server(ROWS[:1], pdf([]))[0])
+    assert manifest["ok"] and manifest["files_without_text"] == ["Prop. 7 L (2024–2025)"] and "gives no text" in records[0]["left_out"] and manifest["read"] == 0
+    http, asked = server(ROWS, fail={ROWS[0]["file_urls"]})
+    manifest, records = run(tmp_path / "b", http)
+    assert len(records) == 2 and [f["address"] for f in manifest["files_not_fetched"]] == [ROWS[0]["file_urls"]] and asked.count(ROWS[0]["file_urls"]) == 5
+
+
+def test_a_refusal_is_not_asked_again_and_only_the_list_and_the_files_are_asked_for():
+    asked = []
+    fetcher = Fetcher(http=lambda a: asked.append(a) or (403, b""), sleep=lambda _: None)
+    with pytest.raises(SourceError):
+        fetcher.get(bills.LIST)
+    for address in (f"{bills.SITE}/dokumenter?q=x", "https://www.regjeringen.no/x.pdf"):
+        with pytest.raises(SourceError):
+            fetcher.get(address)
+    assert asked == [bills.LIST]

@@ -8,19 +8,21 @@ from __future__ import annotations
 import dataclasses
 import http.server
 import importlib.util
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import threading
 from pathlib import Path
 
 import pytest
 
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import legalsources, rundskrivcomments
+from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -164,7 +166,7 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS) | {billremarks.BILLS}
     assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
 
 
@@ -183,6 +185,22 @@ def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_con
     first = run(tmp_path / "a", None, whole)[0]
     run(tmp_path / "b", first, whole)
     assert seen[0] == [] and len(seen[1]) == 120 and seen[1][0]["summary"] == ["Domstolens egne ord."]
+
+
+def test_the_bills_are_packed_on_their_own_so_that_the_copy_stays_small_when_it_is_unpacked(tmp_path, monkeypatch):
+    remark = "Bestemmelsen viderefører gjeldende rett. " * 2000
+    bills = [{"id": f"kudos:{n}", "page_url": f"https://kudos.dfo.no/dokument/{n}", "document_url": f"https://kudos.dfo.no/dokument/{n}", "passages": [{"heading": "Til § 1", "text": remark}],
+              "provenance": {"retrieved_at": "2026-12-24T00:00:00Z"}} for n in range(120)]
+    packed = pd.Source(pd.billremarks.BILLS, "https://kudos.dfo.no", lambda out, cache, asked, before: source(pd.billremarks.BILLS, bills).read(out, cache, asked), whole=True, packed=True)
+    copy = run(tmp_path, None, packed, source("nav_statements", records(233)))[0]
+    with tarfile.open(fileobj=io.BytesIO(copy), mode="r:gz") as tar:
+        sizes = {member.name: member.size for member in tar}
+    assert "bill_remarks.jsonl" not in sizes and sizes["bill_remarks.jsonl.gz"] < 200_000
+    read = pd.unpack(copy)[1]
+    assert [json.loads(line)["id"] for line in read["bill_remarks.jsonl"].splitlines()] == [b["id"] for b in bills] and "nav_statements.jsonl" in read
+    monkeypatch.setattr(pd, "MOST_SOURCE_BYTES", 1000)
+    with pytest.raises(pd.NotWhole, match="more than 1000 bytes"):
+        pd.unpack(copy)
 
 
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):

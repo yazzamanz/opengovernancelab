@@ -453,10 +453,12 @@ async function legalSourcesOf(doc, section, name, none) {
   if (!((await file("build.json")).legal_sources || []).includes(name)) throw new Error(none);
   const kind = name === "circular_requirements" ? name : "section_" + name;
   if (!(doc.legal_sources || []).includes(name)) return envelope([], kind);
-  const path = "legal_sources/" + fileName(doc.document.id) + ".json", whole = await sameBuild(await file(path), path), kept = whole[name];
+  const path = (name === "bill_remarks" ? "bill_remarks/" : "legal_sources/") + fileName(doc.document.id) + ".json", whole = await sameBuild(await file(path), path), kept = whole[name];
   if (!section) return envelope(whole[name + "_by_section"], kind);   // a law's own page: how many each of its sections has
   if (name === "court_decisions") return envelope(kept[section.id] || [], kind);
   if (name === "circular_requirements") return envelope((kept.sections[section.id] || []).map(r => ({ ...r, ...kept.circulars[r.circular_id] })), kind);
+  if (name === "bill_remarks") return envelope((kept.sections[section.id] || []).map(([id, bill, remark, law_named, number_in_the_bill, section_changed_since]) =>
+    ({ id, section_id: section.id, document_id: doc.document.id, ...kept.bills[bill], ...kept.remarks[remark], law_named, number_in_the_bill, section_changed_since })), kind);
   // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
   return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
 }
@@ -709,6 +711,7 @@ async function staticApi(path, params) {
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "circular-requirements") return legalSourcesOf(doc, section, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
+    if (parts[2] === "bill-remarks") return legalSourcesOf(doc, section, "bill_remarks", "Dette bygget har ingen lovforslag");
     if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);

@@ -1,0 +1,43 @@
+---
+title: "The ministries' remarks to each section, read from the government's bills in Kudos"
+type: lab
+date: 2026-12-24
+status: proposed
+source: "kudos.dfo.no, DFØ's open collection of public documents, read 24 December 2026; Lovdata's open packs (NLOD 2.0)"
+related:
+  issues: [151, 574]
+---
+
+# The ministries' remarks to each section, from Kudos
+
+regjeringen.no does not let programs read the bills. DFØ's open service Kudos has them, with an open list and the files. This note says how many remarks were read, how they were tied to sections, and what is missing.
+
+## Measured on 24 December 2026
+
+| | |
+|---|---|
+| Bills with law text, sessions 1999-2000 to 2026-2027 | 2,080 files read |
+| of them with remarks under a heading for each section | 1,604 |
+| Remarks | 30,693 |
+| Bills behind an act that made or changed a section of today's laws | 2,016, of them 1,898 read |
+| Remarks tied to a section | 20,101, under 14,995 sections |
+| of them followed to a new number | 150 |
+
+Not tied, and why: the headings name a law the act did not change (5,085); no heading names the law (3,864); the act did not make or change the section that has the number today (3,413); the section's title is another (749); the heading speaks of a number that is gone (175). 40 paragraphs seemed to name a private person and were left out.
+
+## Three traps
+
+1. **Two columns.** Kudos' plain text mixes the columns where a heading breaks one. A remark can then stand under the wrong section. The connector reads the PDF line by line instead, with the place and the size of each line.
+2. **Stortinget renumbers.** In about one of four new laws, sections have other numbers in the act than in the bill. The titles of the sections decide: a remark whose title does not fit is not tied, and it is followed to another number only when one title fits and the law was new. Laws whose sections have no titles cannot be checked this way.
+3. **Many laws in one bill.** "Til § 4" says nothing by itself. The law is taken from the heading, from the headings above it, or from the act when it made or changed one law only.
+
+## Checked against the text
+
+Two samples of 50 tied remarks were drawn (seeds 574 and 575). An AI (Claude Opus 5.6) read each remark beside the section, and a second program (`pdftotext`) took the text out of the same page. 99 of the 100 stood under the right section. The wrong one, in the first sample, shared only the word "krav" with the title of its section; the rule for titles was made stricter, and the second sample was drawn after that. No lawyer has read them.
+
+## What is missing
+
+- Bills behind acts from before 2001, since Norsk Lovtidend's open packs start there.
+- Bills where the remarks have no heading for each section, and the general chapters of every bill.
+- Files with no text in them.
+- Laws proposed by members of Stortinget.

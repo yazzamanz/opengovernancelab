@@ -1,0 +1,35 @@
+# Kudos connector
+
+Package `kudos` (issue #574). It reads what the ministry wrote of each section in the government's bills (Prop. L, Prop. LS and Ot.prp.), from Kudos, DFØ's open collection of public documents.
+
+```bash
+python -m kudos bills --out data/derived/kudos [--before bill_remarks.jsonl] [--most 600] [--minutes 25]
+```
+
+It reads Kudos' open list of documents and then the PDF of each bill, one at a time with a pause. A bill read before is not asked for again unless the list says it has changed or `READER` in `bills.py` is raised. It writes `bill_remarks.jsonl` and its manifest. Nothing is committed. The first copy is whole after four or five runs.
+
+## What a record holds
+
+| Field | What it is |
+| --- | --- |
+| `series`, `number`, `letters`, `session`, `document_title` | which bill it is |
+| `ministry` | the author, as Kudos gives it |
+| `page_url`, `document_url`, `publisher_url` | the bill at Kudos, the PDF that was read, and the address at the publisher |
+| `proposed` | number and title of each section in the proposed law, for following a section that Stortinget gave another number |
+| `passages` | one per heading with a section number: `heading`, the headings above it (`under`), `page`, `text`, and `paragraphs_left_out` |
+| `left_out` | why nothing was read, when the file gives no text |
+
+## Choices
+
+- **The PDF, not Kudos' plain text.** The plain text mixes the two columns where a heading breaks a column, and can put a remark under the wrong section. `pdf.py` reads each line with its place and size, and is the only module that uses `pypdf`. Many files from 2010 to 2016 are encrypted with an empty password and allow copying; the extra `crypto` is for those.
+- **One file per bill.** A bill can stand in the list more than once, and in English. The Norwegian one with an address at the publisher is chosen, and its first file; the others are corrections and annexes.
+- **`abstract` is not read.** Kudos does not say who wrote it.
+- **Only the ministry's remarks.** Chapters on present law and on the consultation can have the same kind of heading and are left out.
+
+## What it does not do
+
+- **It names no private person.** A paragraph with a given name followed by another name is left out and counted. The test is a list of given names, so it cannot promise to catch every name.
+- **It does not decide which law or section a remark belongs to.** The build does (`ogl_publish.steps.billremarks`).
+- **It does not read NOUs** (issue #575). `pdf.py` and the reading of the list can be used for them.
+
+No licence is stated for the documents (`licence_verified` false). Attribution: "Kilde: regjeringens lovproposisjoner, lest i Kudos (DFØ).".
