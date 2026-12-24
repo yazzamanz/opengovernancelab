@@ -93,6 +93,8 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
     ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type or a form",
+    ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
     ("feed/changes.xml", "author"): _PROJECT,
