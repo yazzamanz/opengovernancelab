@@ -62,7 +62,7 @@ function decisionNote(sheet) {
     "## Alternativer", ...courses.map((o, i) => (i ? i + ". " : "") + o.title + ": " + say(o.what)),
     ...[...POINTS.map(([key, name]) => [name, o => o.points[key]]), ["Hva taler mot dette?", o => o.against]].flatMap(([name, of]) => ["## Konsekvenser: " + name, ...courses.map(o => o.title + ": " + say(of(o)))]),
     "## Det vi ikke vet", ...sheet.unknowns.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change),
-    "## Kilder", ...sheet.facts.map((f, i) => "[" + (i + 1) + "] " + f.statement + " " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : "") + ((f.passages || []).length ? " Kilden sier: " + f.passages.map(p => "«" + p + "»").join(" ") : "")),
+    "## Kilder", ...(sheet.facts.some(f => (f.passages || []).length) ? ["Et sitat viser hva kilden sier, ikke at KI har forstått den riktig."] : []), ...sheet.facts.map((f, i) => "[" + (i + 1) + "] " + f.statement + " " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : "") + ((f.passages || []).length ? " Kilden sier: " + f.passages.map(p => "«" + p + "»").join(" ") : "")),
     "## Forslag til vedtak", "(Skrives av den som har saken.)"].join("\n");
 }
 // A sheet the gate took out (reasons are its codes): the reader is told why it is gone, and is not left with an old answer.

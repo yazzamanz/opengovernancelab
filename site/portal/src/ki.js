@@ -18,8 +18,8 @@ const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, 
 // What a claim rests on, in the source's own words, beside the claim (issue #583). Each fact says in words which of four things it is.
 // The quote shows what the source says, not that KI read it right, and the page says that too. No tick and no per cent.
 const PROOF = { law: "Står i loven", source: "Står i kilden", ours: "Regnet ut av oss", told: "Gjengitt av KI" };
-const FROM_SSB = ["net", "gross", "own_production", "purchased_production", "transfers", "user_fees", "operating_income", "residents", "users", "value"];   // columns that hold SSB's own figure; the others are worked out from it
-const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || !FROM_SSB.includes(f.figure && f.figure.column) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
+const FROM_SSB = ["net", "gross", "own_production", "purchased_production", "transfers", "user_fees", "operating_income", "residents", "users", "value"];   // columns that hold SSB's own figure; the others are worked out from it, and so is a sum of several of SSB's rows
+const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || (f.exact || []).some(p => p.rows > 1) || !FROM_SSB.includes(f.figure && f.figure.column) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
 const partValue = p => /\/12367\//.test(p.url) ? kroner(p.value) : /\/12143\//.test(p.url) ? p.value.toLocaleString("nb-NO") + " %" : number(p.value);
 const quoted = words => el("span", { class: "proof-words" }, "«" + words + "»");
 function kiProof(f, href) {
@@ -28,7 +28,7 @@ function kiProof(f, href) {
   return el("li", {}, mark, ": ",
     kind === "law" ? f.sections.filter(s => s.quote).map((s, i) => [i ? " " : "", quoted(whole(s.quote))])
     : kind === "ours" ? [f.statement, parts.length ? [" Bygger på: ", parts.map((p, i) => [i ? " · " : "", outside(p.url, p.label), ": " + partValue(p)]), "."] : ""]
-    : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, /rader/.test(parts[0].label) ? "Se radene hos SSB" : "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
+    : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
     : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : [f.statement, " Vi mangler avsnittet fra kilden her. Åpne kilden og se selv."],
     f.from === "build" && kind === "source" ? "." : [" ", open, f.read_on ? " (lest " + day(f.read_on) + ")" : "", "."]);
 }

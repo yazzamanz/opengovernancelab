@@ -7,6 +7,7 @@ import copy
 import json
 from pathlib import Path
 
+from ogl_publish import ssbexact
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
@@ -142,7 +143,7 @@ def test_the_view_has_an_address_a_place_in_the_menu_and_a_task_for_the_assistan
 
 # --- the ground beside the claim (issue #583) ---------------------------------------------------------------------------
 
-EXACT = [{"label": "Innbyggere i alt, 2026", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/07459/data?x=1", "value": 2925}, {"label": "Netto utgift, 2025", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/12367/data?x=1", "value": 998473}]
+EXACT = [{"label": "Innbyggere i alt, 2026", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/07459/data?x=1", "value": 2925, "rows": 1}, {"label": "Netto utgift, 2025", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/12367/data?x=1", "value": 998473, "rows": 2}]
 TOLD = {"id": "plan", "from": "source", "statement": "Kommunen mangler folk.", "publisher": "Prøveby", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-24", "sections": [], "figure": None, "exact": [], "passages": []}
 
 
@@ -167,6 +168,15 @@ def test_a_sum_of_ours_is_never_said_to_stand_in_the_source_and_shows_its_parts(
 
 
 @needs_node
+def test_a_sum_of_several_rows_at_ssb_is_ours_although_it_has_one_address():   # QA on #615: SSB prints 484 581 and 513 892, not their sum
+    parts = [ssbexact.spending("1508", ["257", "258"], "net", "2025", 998473)]
+    fact = {**SHEET["facts"][0], "statement": "Hjemmetjenester, netto driftsutgifter: 998,5 millioner kroner.", "figure": {"value": 998473, "column": "net"}, "exact": parts}
+    assert proof(fact) == ("Regnet ut av oss: Hjemmetjenester, netto driftsutgifter: 998,5 millioner kroner. Bygger på: Netto utgift, 2025, 2 rader som legges sammen: 998,5 mill. kr. SSB, Tabell 1.")
+    assert proof({**fact, "exact": [ssbexact.spending("1508", ["232"], "net", "2025", 5)]}).startswith("Står i kilden")
+    assert proof({**fact, "figure": {"value": 1, "column": "residents"}, "exact": [ssbexact.residents("1508", "19-66", "2026", 1)]}).startswith("Regnet ut av oss")
+
+
+@needs_node
 def test_the_ground_is_open_under_why_now_and_one_press_away_in_the_table():
     block = drawn(sheet())
     closed = [d for d in find(block, "details") if text(d).startswith("Se grunnlaget")]
@@ -181,3 +191,8 @@ def test_the_ground_is_open_under_why_now_and_one_press_away_in_the_table():
 def test_the_note_carries_the_sources_own_words():
     note = text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet(facts=[*copy.deepcopy(SHEET["facts"]), {**TOLD, "passages": ["Vi mangler folk."]}])]}))
     assert "[3] Kommunen mangler folk. Prøveby, Plan. https://example.org/plan Kilden sier: «Vi mangler folk.»" in note
+    assert "Et sitat viser hva kilden sier, ikke at KI har forstått den riktig." in note
+
+
+def test_a_closed_fold_is_not_printed_as_an_empty_line():
+    assert "@media print{.proof-fold{display:none}}" in (SRC / "styles.css").read_text("utf-8")

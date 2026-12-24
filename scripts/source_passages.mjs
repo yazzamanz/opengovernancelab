@@ -45,7 +45,7 @@ async function main(argv) {
   const at = argv.indexOf("--only"), only = at < 0 ? null : argv.splice(at, 2)[1];
   const file = argv[0] || fileURLToPath(new URL("../core/publish/drafts/model_drafts.jsonl", import.meta.url));
   const sources = quotedIn(readFileSync(file, "utf8").split("\n"), only), hosts = Map.groupBy(sources.keys(), u => new URL(u).host);
-  const browser = await createRequire(import.meta.url)("playwright").chromium.launch(), context = await browser.newContext();
+  const browser = await createRequire(import.meta.url)("playwright").chromium.launch(), context = await browser.newContext({ userAgent: AGENT + "/1.0 (+https://github.com/yazzamanz/opengovernancelab)" });
   const lost = [], unread = []; let found = 0;
   await Promise.all([...hosts].map(async ([host, addresses]) => {
     const asked = await context.request.get(`https://${host}/robots.txt`).catch(() => null), robots = asked && asked.ok() && !/<html/i.test((await asked.text()).slice(0, 500)) ? await asked.text() : "";
