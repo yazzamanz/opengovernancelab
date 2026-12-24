@@ -189,11 +189,11 @@ const pyramidView = (() => {
     chosen = i; if (side >= 0 && side !== n.side) side = -1;
     if (turnTo) move({ turn: sides[n.side].mid, zoom: 1 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, n.name), el("p", { class: "kind" }, about(n), marks(n)), sourceOf(n),
-      n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
-      n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om. Ingen har kontrollert det.") : null,
+      n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
+      n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
       n.layer > 1 ? el("p", { class: "xnote" }, "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.") : null,
       n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
-      up[i].length ? [el("h2", {}, n.layer === 1 ? `Gitt med hjemmel i (${up[i].length})` : `Viser til (${up[i].length})`), list(up[i], i, 12)] : n.layer === 1 ? el("p", { class: "xnote" }, "Forskriftens hode oppgir ingen hjemmel som finnes i dataene.") : null,
+      up[i].length ? [el("h2", {}, n.layer === 1 ? `Gitt med hjemmel i (${up[i].length})` : `Viser til (${up[i].length})`), list(up[i], i, 12)] : n.layer === 1 ? el("p", { class: "xnote" }, "Lovdata oppgir ingen hjemmel for forskriften som finnes i dataene.") : null,
       LAYERS.map((l, layer) => { const some = under.filter(j => nodes[j].layer === layer); return some.length ? [el("h2", {}, `${l.many} under (${count(some.length)})`), list(some, i)] : null; }));
     ask();
   }

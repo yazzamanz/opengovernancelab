@@ -25,6 +25,10 @@ def tables(db: sqlite3.Connection) -> tuple[str, ...]:
     return ("document", "reference", *(t for t in ("rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
 
 
+def _json(value: Any) -> Any:
+    return json.loads(value) if isinstance(value, str) else value
+
+
 def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """Each published document once, with how many times it is tied to each law or regulation."""
     found: dict[str, dict[str, Any]] = {}
@@ -37,13 +41,14 @@ def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
                             'FROM "rundskriv_comment" GROUP BY issuer, rundskriv, document_id ORDER BY issuer, rundskriv, document_id'):
             tie(f"guidance:{r['issuer']}:{r['rundskriv']}", r["document_id"], r["times"], t="guidance", name=r["title"] or r["rundskriv"], url=r["front"] or r["page"], kind=r["kind"], issuer=r["issuer"])
     if _has(db, "circular_requirement"):
-        for r in db.execute('SELECT issuer, circular_id, circular_title, circular_kind, publisher_url, section_document_id, COUNT(*) AS times FROM "circular_requirement" '
+        for r in db.execute('SELECT issuer, circular_id, circular_title, circular_kind, publisher_url, section_document_id, COUNT(*) AS times, MIN(generated_by) AS generated_by, MIN(checked_by) AS checked_by, '
+                            'MAX(read_on) AS read_on, MAX(review_status = \'unreviewed\') AS unreviewed FROM "circular_requirement" '
                             "GROUP BY circular_id, section_document_id ORDER BY circular_id, section_document_id"):
             key = f"guidance:{r['issuer']}:{r['publisher_url'].rstrip('/').rsplit('/', 1)[-1]}"
             if key in found:  # the directorate's own comments to the same law are there already
                 continue
             tie(f"guidance:{r['issuer']}:{r['circular_id']}", r["section_document_id"], r["times"], t="guidance", name=r["circular_title"], url=r["publisher_url"], kind=r["circular_kind"],
-                issuer=r["issuer"], tied_by_ai=True)
+                issuer=r["issuer"], tied_by_ai=True, unreviewed=bool(r["unreviewed"]), generated_by=_json(r["generated_by"]), checked_by=_json(r["checked_by"]), read_on=r["read_on"])
     return found
 
 

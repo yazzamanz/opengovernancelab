@@ -32,6 +32,7 @@ def test_the_pyramid_reads_only_the_builds_own_answer_when_it_is_opened_and_call
 def test_what_ai_wrote_and_what_the_project_worked_out_say_so_where_they_stand():
     assert '"Ikke validert"' in JS and "ikke validert" in JS and "skrevet av KI (" in JS and "aiWrote([n])" in JS
     assert "koblet av KI" in JS and "Det har vi regnet ut." in JS and "Regnet ut av oss:" in JS and "Fakta:" in JS
+    assert 'n.tied_by_ai ? el("p"' in JS and "readByModels([n])" in JS   # guidance tied by AI names both models
     assert "Det betyr ikke at den ikke finnes." in JS   # an empty layer is a gap in what is read, not in the law
     assert "inForceWords(" in JS and "atLovdata(" in JS and "outside(n.url" in JS   # not in force, and the way to the source
 
