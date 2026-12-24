@@ -64,6 +64,10 @@ def _build(args: argparse.Namespace) -> int:
         # The same open packs of Norsk Lovtidend: the laws and regulations each act says it repeals whole (issue #554). The step reads the two packs of current law too.
         inputs.append(Input(name=outdatedreferences.INPUT, path=str(args.repeals), source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)",
                             licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND, content_sha256=outdatedreferences.records_sha256(args.repeals), sha256_covers=outdatedreferences.COVERS))
+        if args.reference_checks:
+            # Rows somebody has checked against a source (issue #559): written by hand in this repository, from readers' reports whose source was opened.
+            inputs.append(Input(name=outdatedreferences.CHECKS, path=str(args.reference_checks), source="this project's checks of possible outdated references", licence="Apache-2.0", licence_verified=False,
+                                attribution="Kontrollene av mulige utdaterte henvisninger er skrevet i prosjektet, fra leseres meldinger med lenke til kilden."))
         steps.append(outdatedreferences.run)
     if args.ministry_consultations and not args.storting_hearings:
         print("--ministry-consultations needs --storting-hearings: one step reads both", file=sys.stderr)
@@ -335,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
     build.add_argument("--repeals", type=Path, help="repeals.jsonl from python -m lovtidend repeals, run on the same packs; its manifest is read from beside it")
+    build.add_argument("--reference-checks", type=Path, help="core/publish/checks/outdated_references.jsonl: rows of the repeals step that somebody has checked against a source (with --repeals)")
     build.add_argument("--law-cases", type=Path, help="the stortinget_law_cases_{session}.jsonl files of python -m stortinget law-cases, put together in one file")
     build.add_argument("--storting-hearings", type=Path, help="the stortinget_hearing_list_{session}.jsonl files of python -m stortinget hearings --list-only, put together in one file")
     build.add_argument("--ministry-consultations", type=Path, help="consultation_feed.jsonl from python -m regjeringen consultation-feed; needs --storting-hearings. An empty file means the feed was not read")

@@ -527,6 +527,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
   }
+  // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
+  if (parts[0] === "outdated-references") {
+    if (params.kind && !["law", "forskrift"].includes(params.kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await file("outdated_references.json").catch(missing("Dette bygget har ingen liste over mulige utdaterte henvisninger"))).filter(r => !params.kind || r.document_kind === params.kind);
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "outdated_references", { ...page, rows: rows.length, checked: rows.filter(r => r.checks.length).length });
+  }
   // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
   const powers = () => file("supervision_powers.json").catch(missing("Dette bygget har ingen tilsynshjemler"));
   if (parts[0] === "supervision-powers") {
@@ -608,6 +615,10 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
+  }
+  if (parts[0] === "kommuner" && !parts[1]) {  // every kommune beside the others: residents today and in 2040, and what each line of cost came to
+    const { kommuner, ...page } = await file("kommuner.json").catch(missing("Dette bygget har ikke kommunene side om side"));
+    return envelope(kommuner, "kommuner", page);
   }
   if (parts[0] === "kommuner" && /^\d{4}$/.test(parts[1] || "")) {  // one kommune as a whole: key figures of its economy, and its residents
     return envelope(await file("kommune/" + parts[1] + ".json").catch(missing("Dette bygget har ingen tall for kommunen " + parts[1] + " som helhet")), "kommune");

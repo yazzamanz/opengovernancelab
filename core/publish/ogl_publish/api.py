@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, unquote
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
-from . import VERSION, citedin
+from . import VERSION, citedin, ssbexact
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -152,7 +152,7 @@ PAGING = (Param("limit", f"rows per page, 1 to {MAX_LIMIT}; {DEFAULT_LIMIT} when
           Param("after", "the page.next_after of the answer before, to get the next page"))
 ASSERTED = {"link_class": "asserted", "review_status": None,
             "meaning": "stated by the source itself; evidence on each row says what in the source it was read from"}
-SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, referred_by'
+SECTION_FIELDS = 'id, document_id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, pictures, referred_by'
 
 
 def _reference_type(request: Request) -> str | None:
@@ -315,7 +315,7 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, pictures, withheld, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
@@ -1141,6 +1141,51 @@ def kommune(request: Request) -> Answer:
     if code not in found:
         raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
     return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
+
+
+SIDE_BY_SIDE_IS = ("One row per kommune in the order of its number, never by its figures. The residents are SSB's: registered in the first year, and SSB's main "
+                   "alternative in the last. The spending is SSB's net figure (table 12367) for each line of cost, and the amount per resident is that figure divided "
+                   "by the residents of the line's age group, by this project. Which kommuner a page calls alike follows from limits the page states and the reader "
+                   "can move; it is no classification of SSB's. A difference in spending is not waste and not quality: need, distances, wages and how accounts are "
+                   "kept count too. The projection of a small kommune is uncertain.")
+SIDE_BY_SIDE_TABLES = ("kommune_population", "service_area_cost", "service_area_cost_kommune", "service_area_link")
+SIDE_BY_SIDE_GROUPS, SIDE_BY_SIDE_TO = ("all", "19-66", "80+"), "2040"
+_ANY = "0000"  # stands for the kommune in an address until the reader's page puts in the number
+
+
+def side_by_side_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """Every kommune beside the others: residents today and in 2040, and what each line of cost came to (issue #592)."""
+    rows: dict[str, dict[str, Any]] = {}
+    first = None
+    for r in db.execute("SELECT * FROM kommune_population WHERE series = 'registered' OR (series = 'MMMM' AND year = ?) ORDER BY region_code", (SIDE_BY_SIDE_TO,)):
+        group = r["group_id"].removeprefix("group:age:")
+        if group not in SIDE_BY_SIDE_GROUPS:
+            continue
+        row = rows.setdefault(r["region_code"], {"region_code": r["region_code"], "region_name": r["region_name"], "residents": {g: [None, None] for g in SIDE_BY_SIDE_GROUPS}, "spending": {}})
+        row["residents"][group][r["series"] == "MMMM"] = r["residents"]
+        first = r["year"] if r["series"] == "registered" else first
+    chosen_by_us = {tuple(r) for r in db.execute("SELECT DISTINCT service_area_id, group_id FROM service_area_link WHERE basis = 'not_age_limited'")}
+    lines = []
+    for line in db.execute("SELECT * FROM service_area_cost ORDER BY id"):
+        functions, group = json.loads(line["functions"]), (line["group_id"] or "").removeprefix("group:age:")
+        lines.append({**{f: line[f] for f in ("id", "label", "group_id", "year", "residents_year")}, "planning_group": (line["service_area_id"], line["group_id"]) in chosen_by_us,
+                      "exact": {"net": _for_any(ssbexact.spending(_ANY, functions, "net", line["year"], 0)), "residents": _for_any(ssbexact.residents(_ANY, group, line["residents_year"], 0)) if group and line["residents_year"] else None}})
+    for r in db.execute("SELECT region_code, cost_id, net, net_kroner_per_resident FROM service_area_cost_kommune ORDER BY region_code, cost_id"):
+        if r["region_code"] in rows:
+            rows[r["region_code"]]["spending"][r["cost_id"]] = [r["net"], r["net_kroner_per_resident"]]
+    exact = {g: [_for_any(ssbexact.residents(_ANY, g, first, 0)), _for_any(ssbexact.residents(_ANY, g, SIDE_BY_SIDE_TO, 0, "MMMM"))] for g in SIDE_BY_SIDE_GROUPS} if first else {}
+    return {"kommuner": list(rows.values()), "from": first, "to": SIDE_BY_SIDE_TO, "lines": lines, "exact": exact}
+
+
+def _for_any(part: Mapping[str, Any] | None) -> str | None:
+    """The address of one figure with ``{code}`` where the kommune's number stands."""
+    return part["url"].replace("=" + _ANY + "&", "={code}&", 1) if part else None
+
+
+def kommuner(request: Request) -> Answer:
+    """Every kommune beside the others, in the order of its number."""
+    whole = side_by_side_of(request.db)
+    return Answer(whole.pop("kommuner"), SIDE_BY_SIDE_TABLES, page=whole, statements=COUNTED_FROM_SSB, caveats=(SIDE_BY_SIDE_IS,))
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
@@ -2342,7 +2387,9 @@ MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
     "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
     "45 per cent in regulations; with the second set of rules 65 and 59. The project's QA, another AI session, read 10 finds by the second set of rules drawn at random, and all 10 were duties. A duty in a section "
-    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide.")
+    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide. "
+    "Checked on 24 December 2026 against the editors' notes in a register kommuner use for delegation, for one kommune: of the sections of laws with a duty, by the notes and by our program or AI, both lists together "
+    "have about 79 per cent, and in the six regulations the register covers about 65. Most of what is missing never names a kommune, such as duties on schools, on the child welfare service and at elections.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
 MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -2527,6 +2574,58 @@ def section_reporting_duties(request: Request) -> Answer:
     rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
     return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
                   caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+
+
+OUTDATED_IS = ("A row is a section of a current law or central regulation with a link, made by Lovdata, to a provision that a program could not find in current law. It is a possible outdated "
+               "reference and not a fault: many cite old law on purpose, some links are wrong where the law is right, and some names fit the law in force today. No row is reviewed, and the number of rows "
+               "is not a number of faults. A provision is called repealed only when Lovdata's note or an act in Norsk Lovtidend says so, and the row has the words. Rows whose own words show that "
+               "old law is meant (transitional rules, repeals), or that name a law without a number, are left out here and are in the open data.")
+OUTDATED_CHECKS = ("A row is checked when somebody has sent a report with a source, and the project has opened the source and found that it says what the report says. The row then shows the answer, the source "
+                   "and the report. Two checks that disagree are both shown. It is no lawyer's review. People report the rows that look wrong, so the checks cannot say how often the list is right; "
+                   "only the rows of the random sample can, when all of them are read.")
+OUTDATED_MISSES = ("The list lacks references Lovdata has not linked, references to a section that exists and now says something else, and section numbers not found where a regulation cites. "
+                   "Norsk Lovtidend is read from 2001, so a law or regulation repealed before that is shown as not found and not as repealed.")
+OUTDATED_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "link_to_a_provision_that_is_gone, version 1",
+                      "meaning": "found by this project's program from Lovdata's own links; a possible outdated reference for a person to check, never a statement that the law is wrong"}
+OUTDATED_TABLES = ("outdated_reference", "section")
+OUTDATED_ROW = ('SELECT r.id, r.document_id, r.section_id, r.kind, r.cited_document_id, r.cited_section_id, r.cited_paths, r.citation, r.words, r.links, r.evidence, r.lovdata_footnotes, '
+                'r.mentions_kommune, r.in_sample, r.review_status, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title, '
+                'd.kind AS document_kind, c.title AS cited_document_title, c.short_title AS cited_document_short_title '
+                'FROM "outdated_reference" AS r JOIN "section" AS s ON s.id = r.section_id JOIN "document" AS d ON d.id = r.document_id LEFT JOIN "document" AS c ON c.id = r.cited_document_id '
+                'WHERE r.set_aside IS NULL')
+OUTDATED_ORDER = " ORDER BY d.kind DESC, r.document_id, s.ordinal, r.id"  # those in laws first
+
+
+def outdated_checks(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+    """The checks of each row, oldest first; empty for a build that was given none."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    if _has_table(db, "outdated_reference_check"):
+        for check in db.execute('SELECT reference_id, answer, source, source_says, report, checked_on FROM "outdated_reference_check" ORDER BY checked_on, id'):
+            found.setdefault(check["reference_id"], []).append({k: check[k] for k in ("answer", "source", "source_says", "report", "checked_on")})
+    return found
+
+
+def outdated_reference(row: dict[str, Any], checks: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    return dict(row, cited_paths=json.loads(row["cited_paths"]), lovdata_footnotes=json.loads(row["lovdata_footnotes"]), evidence=json.loads(row["evidence"]) if row["evidence"] else None,
+                mentions_kommune=bool(row["mentions_kommune"]), in_sample=bool(row["in_sample"]), checks=checks.get(row["id"], []))
+
+
+def outdated_references(request: Request) -> Answer:
+    """Every possible outdated reference the words do not explain, those in laws first, each with what a check of it came to (issue #559)."""
+    if not _has_table(request.db, "outdated_reference"):
+        raise ApiError(404, "this build has no list of possible outdated references")
+    start, where, values = _offset(request), "", []
+    if kind := request.get("kind"):
+        if kind not in ("law", "forskrift"):
+            raise ApiError(400, "kind must be law or forskrift")
+        where, values = " AND d.kind = ?", [kind]
+    checks = outdated_checks(request.db)
+    rows = request.rows(OUTDATED_ROW + where + OUTDATED_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    ids = [r["id"] for r in request.rows('SELECT r.id FROM "outdated_reference" AS r JOIN "document" AS d ON d.id = r.document_id WHERE r.set_aside IS NULL' + where, tuple(values))]
+    tables = OUTDATED_TABLES + (("outdated_reference_check",) if _has_table(request.db, "outdated_reference_check") else ())
+    return Answer([outdated_reference(r, checks) for r in rows[: request.limit]], tables, statements=OUTDATED_SUGGESTED,
+                  caveats=(OUTDATED_IS, OUTDATED_CHECKS, OUTDATED_MISSES, CURRENT_LAW_ONLY),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, "rows": len(ids), "checked": sum(i in checks for i in ids)})
 
 
 KOR_IS = ("A row is a reporting duty the state has put on kommuner or fylkeskommuner, as Kommunalt rapporteringsregister (KOR) states it. Brønnøysundregistrene keeps the register, "
@@ -2770,7 +2869,9 @@ NORWEGIAN: dict[str, str] = {
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
         "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
         "i forskrift. Med det nye programmet er det 65 og 59. Prosjektets QA, som også er KI, leste 10 trukne funn av det nye programmet, og alle 10 var plikter. En plikt i en paragraf som aldri nevner en "
-        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor."),
+        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor. "
+        "Kontrollert 24. desember 2026 mot merknadene i et register kommuner bruker til delegering, for én kommune: Av lovparagrafene som har en plikt både etter merknadene og etter programmet vårt eller KI, har de to listene "
+        "til sammen omtrent 79 prosent, og i de seks forskriftene registeret dekker, omtrent 65. Det meste som mangler, nevner aldri en kommune, for eksempel plikter for skoler, for barnevernet og ved valg."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
@@ -2798,6 +2899,15 @@ NORWEGIAN: dict[str, str] = {
                          "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
                          "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
                          "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    OUTDATED_IS: ("En rad er en paragraf i en gjeldende lov eller sentral forskrift med en lenke, laget av Lovdata, til en bestemmelse et program ikke fant i gjeldende regler. Det er en mulig utdatert "
+                  "henvisning og ikke en påvist feil: mange viser til gammel lov med vilje, noen lenker er feil der loven er riktig, og noen navn passer på loven som gjelder i dag. Ingen rad er validert, og "
+                  "antallet rader er ikke et antall feil. En bestemmelse kalles bare opphevet når Lovdatas note eller en lov eller forskrift i Norsk Lovtidend sier det, og da står ordene i raden. Rader der ordene selv viser at "
+                  "gammel lov er ment (overgangsregler, opphevelser), eller som nevner en lov uten nummer, er utelatt her og ligger i dataene."),
+    OUTDATED_CHECKS: ("En rad er kontrollert når noen har sendt en melding med kilde, og prosjektet har åpnet kilden og sett at den sier det meldingen sier. Raden viser da svaret, kilden og meldingen. To "
+                      "kontroller som er uenige, vises begge. Det er ikke en jurists vurdering. Folk melder om radene som ser feil ut, så kontrollene kan ikke si hvor ofte listen har rett. Det kan bare "
+                      "radene i det tilfeldige utvalget, når alle er lest."),
+    OUTDATED_MISSES: ("Listen mangler henvisninger Lovdata ikke har lenket, henvisninger til en paragraf som finnes, men i dag handler om noe annet, og paragrafnumre som ikke ble funnet når det er en forskrift "
+                      "som viser til dem. Norsk Lovtidend er lest fra 2001, så en lov eller forskrift som ble opphevet før det, står som ikke funnet og ikke som opphevet."),
     MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
                      "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
                      "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
@@ -2850,6 +2960,10 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    SIDE_BY_SIDE_IS: ("Én rad per kommune etter kommunenummer, aldri etter tallene. Innbyggerne er SSBs: registrert det første året, og SSBs hovedalternativ det siste. "
+                      "Utgiften er SSBs netto tall (tabell 12367) for hver linje, og beløpet per innbygger er det tallet delt på innbyggerne i aldersgruppen, regnet ut av "
+                      "prosjektet. Hvilke kommuner en side sier ligner, følger av grenser som står på siden og som leseren kan flytte. Det er ikke en inndeling fra SSB. "
+                      "Ulik utgift er verken sløsing eller kvalitet: behov, avstander, lønn og føring av regnskapet spiller også inn. Framskrivingen for en liten kommune er usikker."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -2990,12 +3104,15 @@ NORWEGIAN_SHORT: dict[str, str] = {
     DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
     MORE_DUTIES_ARE: "Uvalidert utkast: paragrafene kan legge en plikt på en kommune, men ingen jurist har vurdert dem.",
     MORE_DUTIES_BY_AI: "Hvor ofte KI-funnene er riktige, er ikke målt; i en KI-prøve var 10 av 15 klare plikter.",
-    MORE_DUTIES_MEASURED: "Målt mot en fasit laget av KI: listene mangler fortsatt mange plikter, og tallene er trolig for gode.",
+    MORE_DUTIES_MEASURED: "KI-måling: listene mangler omtrent hver femte plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
     DUTIES_COMPARED: "Andre har talt oppgaver, denne listen teller paragrafer; like tall viser ikke at den er fullstendig.",
     KOR_IS: "Radene er rapporteringsplikter slik registeret KOR oppgir dem; om alle er med, er ukjent.",
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
     REPORTING_IS: "Et program har funnet ord som kan pålegge rapportering eller dokumentasjon; ingen rad er validert.",
     REPORTING_MEASURED: "KI-måling: listen mangler mye, omtrent like mange paragrafer som den har, eller flere.",
+    OUTDATED_IS: "Dette er mulige utdaterte henvisninger funnet av et program, ikke påviste feil.",
+    OUTDATED_CHECKS: "En kontrollert rad viser svaret og kilden, men er ikke vurdert av en jurist.",
+    OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_DUTIES_ARE: "Pliktene er kandidater fra et program, ikke validert, og listen er ikke fullstendig.",
     SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
@@ -3041,6 +3158,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
+    SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
@@ -3100,6 +3218,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
+    Route("/v1/outdated-references", "References in current law to a provision that is gone: possible faults for a person to check, unreviewed, each with the checks made of it (issue #559)",
+          outdated_references, (Param("kind", "law or forskrift: the kind of document that cites; both when not given"), *PAGING), ("outdated_reference", "outdated_reference_check")),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
@@ -3155,6 +3275,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
     Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
+    Route("/v1/kommuner", "Every kommune beside the others: residents today and in 2040 in SSB's main alternative, and what each line of cost came to (issue #592)",
+          kommuner, (), SIDE_BY_SIDE_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
           kommune, (), KOMMUNE_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),

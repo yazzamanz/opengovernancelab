@@ -59,7 +59,7 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
 
 
 # Inputs the build can read and the nightly build does not pass yet, each with what it waits for. A line goes when the script passes it.
-NOT_PASSED_YET = {"--repeals": "issue #554: no count of references to repealed provisions goes on the portal before a second reader has measured how many are right"}
+NOT_PASSED_YET: dict[str, str] = {}
 
 
 def test_the_build_script_passes_every_input_the_build_takes():
@@ -179,6 +179,7 @@ case "$what" in
   "helsedirektoratet guides") echo "{}" > "$out/helsedirektoratet_guides.jsonl" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
+  "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
   "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
   "run_asserted.py") echo "{}" | tee "$WORK/form-links/service_law_links_asserted.jsonl" > "$WORK/kor-links/service_law_links_asserted.jsonl" ;;
   "run_kommune_costs.py") echo "{}" | tee "$out/group_links.jsonl" > "$out/kommune_service_costs.jsonl" ;;

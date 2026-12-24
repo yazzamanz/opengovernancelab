@@ -17,7 +17,7 @@ from ogl_publish.portal import page
 from ogl_publish.store import load
 
 from test_kommune_brief import held, with_briefs
-from test_publish import make_build, small_graph
+from test_publish import R1, S1, make_build, small_graph
 from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +33,10 @@ def folder(tmp_path_factory) -> Path:
     graph["nodes"].append({"id": BARE, "type": "forskrift", "title": "Delegering av myndighet", "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
     letter = {"type": "outside_text", "law_id": LETTER, "after_sections": 0, "headings_above": [], "part": 1, "tables": 0}
     graph["nodes"] += [{"id": LETTER, "type": "forskrift", "title": "Vedtak om unntak", "eli": "https://lovdata.no/eli/forskrift/2003/04/04/4", "lov_id": "2003-04-04-4"},
-                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument"},
-                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1"}]
+                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument", "pictures": 1},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1", "pictures": 1}]
+    next(n for n in graph["nodes"] if n["id"] == S1).update(pictures=2)
+    next(n for n in graph["nodes"] if n["id"] == R1).update(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1", lovdata_url_built_by="connector")
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -156,6 +158,14 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
         assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
 
 
+def test_a_picture_that_is_left_out_is_told_of_with_the_way_to_it(folder):   # issue #516
+    pages = {f.stem: f.read_text("utf-8") for f in (folder / "les" / "dokument").iterdir()}
+    many = re.search(r'<p>Her har loven 2 bilder eller figurer som ikke vises her\. <a href="([^"]+)"[^>]*>Se dem hos Lovdata</a>', pages["law-2001-01-01-1"])
+    one = re.search(r'<p>Her har forskriften et bilde eller en figur som ikke vises her\. <a href="([^"]+)"[^>]*>Se det hos Lovdata</a>', pages["forskrift-2002-02-02-2"])
+    assert many[1] == "https://lovdata.no/eli/lov/2001/01/01/1" and unquote(one[1]) == "https://lovdata.no/forskrift/2002-02-02-2/§1"
+    assert sum(text.count("som ikke vises her") for text in pages.values()) == 3   # those two, and the letter's
+
+
 def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
     """The years' pages have the short texts that are not divided into sections; only annexes and long texts are left out (issue #562)."""
     text = (folder / "les" / "index.html").read_text("utf-8")
@@ -170,6 +180,7 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     assert f'<h2 id="{anchor}">Delegering av myndighet</h2>' in text and "Vi har bare tittelen, ingen tekst." in text and f"data/doc/{anchor}.json" in text
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
     own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
+    assert own.count("som ikke vises her") == 1   # not on the text that is held back
     assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 
