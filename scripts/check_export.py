@@ -115,6 +115,7 @@ def main(argv: list[str]) -> int:
                       (f"/service-areas/{of_line}/kommuner", {"line": line, "limit": 200}), (f"/service-areas/{of_line}/kommuner", {"limit": 200, "after": "200"})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kommune_population'").fetchone():
             whole += [(f"/kommuner/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "kommune_population" ORDER BY region_code LIMIT 3')]
+            whole += [("/kommuner", {})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
@@ -161,6 +162,8 @@ def main(argv: list[str]) -> int:
         whole += registered
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'decision_sheet'").fetchone():
         whole.append(("/decision-sheets", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'change-alternative-%'").fetchone():
+        whole.append(("/change-alternatives", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]

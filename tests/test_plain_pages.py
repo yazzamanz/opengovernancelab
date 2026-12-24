@@ -17,7 +17,8 @@ from ogl_publish.export import export
 from ogl_publish.portal import page
 from ogl_publish.store import load
 
-from test_publish import make_build, small_graph
+from test_kommune_brief import held, with_briefs
+from test_publish import R1, S1, make_build, small_graph
 from test_rundskriv_comments_portal import needs_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +34,10 @@ def folder(tmp_path_factory) -> Path:
     graph["nodes"].append({"id": BARE, "type": "forskrift", "title": "Delegering av myndighet", "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
     letter = {"type": "outside_text", "law_id": LETTER, "after_sections": 0, "headings_above": [], "part": 1, "tables": 0}
     graph["nodes"] += [{"id": LETTER, "type": "forskrift", "title": "Vedtak om unntak", "eli": "https://lovdata.no/eli/forskrift/2003/04/04/4", "lov_id": "2003-04-04-4"},
-                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument"},
-                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1"}]
+                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument", "pictures": 1},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1", "pictures": 1}]
+    next(n for n in graph["nodes"] if n["id"] == S1).update(pictures=2)
+    next(n for n in graph["nodes"] if n["id"] == R1).update(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1", lovdata_url_built_by="connector")
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -84,6 +87,48 @@ def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
     assert "ikke en budsjettprognose" in text and "Tallene sier ikke hva loven krever." in text and "Et lavere tall er ikke en innsparing" in text
 
 
+def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement(tmp_path):
+    """AGENTS.md rule 4: the model, the day, "Ikke validert", the kind of each statement, and a link to what it rests on."""
+    export(load(with_briefs(tmp_path, held()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", SITE)
+    brief = data(tmp_path / "dist", "kommune/0301.json")["brief"]
+    text = (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
+    own = text[text.index('<h2 id="ki">'):text.index("<h2>Tjenestene kort</h2>")]
+    assert text.index("<h2") == text.index('<h2 id="ki">') and own.count("Prøvemodell 1, 22.12.2026") == 2 and own.count("[Ikke validert]") == 2
+    links = {f["id"]: f'<a href="{html.escape(f["url"])}">' for f in brief["facts"]}
+    statements = [brief["headline"], *brief["summary"], *(c[k] for c in brief["changes"] for k in ("fact", "here")), *(d["why"] for d in brief["decisions"])]
+    for s in statements:
+        after = own[own.index(f"[{plainpages.KI_STATEMENTS[s['kind']]}] {html.escape(s['text'])} (Kilde: "):].split("\n")[0].split("</li>")[0]
+        assert all(links[i] in after for i in s["facts"])
+    for option in (o for d in brief["decisions"] for o in d["options"]):
+        assert f"[Forslag fra KI] {option['field']}: {option['title']}. For: {option['gives']} Mot: {option['costs']} (Kilde: " in own
+    for x in brief["patterns"]:
+        assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
+    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
+    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
+    lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
+    assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
+
+
+def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
+    whole = data(folder, "kommune/0301.json")
+    text = (folder / "les" / "kommune" / "0301.html").read_text("utf-8")
+    assert whole["brief"] is None and 'id="ki"' not in text
+    economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
+    assert whole["key_figures"] and whole["population"]
+    assert "(SSB, tabell 12143)" in economy and "(SSB, tabell 14746)" in residents
+    for figure in whole["key_figures"]:
+        if figure["value"] is not None:
+            assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
+    for row in whole["population"]:
+        assert re.search(rf"[>( ]{plainpages.number(row['residents'])}[<) ]", residents), row
+    own, marks = (SITE / "src" / "kommune.js").read_text("utf-8"), (SITE / "src" / "ki.js").read_text("utf-8")
+    assert all(f'{key}: ["{name}", "{means}"]' in own for key, (name, means) in plainpages.ECONOMY.items())
+    assert "const KI_STATEMENTS = { " + ", ".join(f'{k}: "{v}"' for k, v in plainpages.KI_STATEMENTS.items()) + " };" in marks
+
+
 def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):
     for t in data(folder, "service_types.json"):
         text = (folder / "les" / "tjeneste" / f"{plainpages.slug(t['id'])}.html").read_text("utf-8")
@@ -114,6 +159,14 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
         assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
 
 
+def test_a_picture_that_is_left_out_is_told_of_with_the_way_to_it(folder):   # issue #516
+    pages = {f.stem: f.read_text("utf-8") for f in (folder / "les" / "dokument").iterdir()}
+    many = re.search(r'<p>Her har loven 2 bilder eller figurer som ikke vises her\. <a href="([^"]+)"[^>]*>Se dem hos Lovdata</a>', pages["law-2001-01-01-1"])
+    one = re.search(r'<p>Her har forskriften et bilde eller en figur som ikke vises her\. <a href="([^"]+)"[^>]*>Se det hos Lovdata</a>', pages["forskrift-2002-02-02-2"])
+    assert many[1] == "https://lovdata.no/eli/lov/2001/01/01/1" and unquote(one[1]) == "https://lovdata.no/forskrift/2002-02-02-2/§1"
+    assert sum(text.count("som ikke vises her") for text in pages.values()) == 3   # those two, and the letter's
+
+
 def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
     """The years' pages have the short texts that are not divided into sections; only annexes and long texts are left out (issue #562)."""
     text = (folder / "les" / "index.html").read_text("utf-8")
@@ -128,6 +181,7 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     assert f'<h2 id="{anchor}">Delegering av myndighet</h2>' in text and "Vi har bare tittelen, ingen tekst." in text and f"data/doc/{anchor}.json" in text
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
     own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
+    assert own.count("som ikke vises her") == 1   # not on the text that is held back
     assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 

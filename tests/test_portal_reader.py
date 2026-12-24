@@ -26,7 +26,7 @@ from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 ROOT = Path(__file__).resolve().parents[1]
 # Text outside the sections (issue #515): before the first section of the law, after its first, a heading with nothing under it, and a list held back.
 OUTSIDE = [{"id": f"outside_text:{document}:{anchor}", "type": "outside_text", "law_id": document, "ordinal": n, "after_sections": after, "title": title, "headings_above": above,
-            "part": 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
+            "part": 1, "pictures": n - 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
            for document, n, anchor, after, title, above, words, more in (
                (LAW, 1, "dokument", 0, None, [], "Kunngjort i dag.", {}), (LAW, 2, "vedlegg-1", 1, "Vedlegg 1", [], "Satser:\nVare | Kroner",
                 {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/KAPITTEL_9", "lovdata_url_built_by": "connector"}),
@@ -72,6 +72,7 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     graph["nodes"] = [n for n in graph["nodes"] if n["type"] != "outside_text"] + OUTSIDE
+    next(n for n in graph["nodes"] if n["id"] == S1)["pictures"] = 2   # issue #516
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -442,7 +443,8 @@ def test_a_service_types_page_gives_the_laws_own_text_and_the_regulations_under_
     """What can be read from the source (the owner, 21 Dec 2026: the text describing the service and its rules was not to
     be found): the page of a service type quotes each section it is read from and lists what is issued under it."""
     page = portal_page(ROOT / "site" / "portal")
-    assert '"Lovteksten i disse paragrafene"' in page and 'el("div", { class: "text" }, r.section.text)' in page
+    assert '"Lovteksten i disse paragrafene"' in page and "sectionText(r.section && r.section.document, r.section, " in page
+    assert 'const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) :' in page
     assert "Vi har ikke skrevet om eller kortet ned noe." in page                      # the law's words, not the project's
     # QA on PR 173: the heading claims no more than the page holds, and only a basis stated in a regulation's header is listed as one
     assert "Det kan stå krav til tjenesten i andre paragrafer og forskrifter også. De vises ikke her." in page and "Hva loven sier om tjenesten" not in page and "kravene til tjenesten står" not in page
@@ -578,3 +580,31 @@ def test_the_laws_page_lists_the_texts_between_the_sections_where_the_source_has
     assert [n for n, _ in shown([], True)] == ["Tekst uten overskrift", "Vedlegg 1", "Del A"]   # a document with no sections
     assert shown([], True)[1][1] == "#section/outside_text%3Alaw%3A2001-01-01-1%3Avedlegg-1"
     assert "Under: Vedlegg 1" in text(render(IN_ORDER, {"__args": [[], OUTSIDE[:3], True]}))
+
+
+def test_the_pictures_are_counted_in_both_ways_of_reading(both):
+    folder, api = both
+    for route in (f"/sections/{S1}", f"/sections/{S2}", *(f"/outside-texts/{t['id']}" for t in OUTSIDE)):
+        answers, _ = run_reader(folder, [(route, {})])
+        assert answers[0]["body"]["data"]["pictures"] == from_api(api, route, {})["data"]["pictures"], route
+    assert from_api(api, f"/sections/{S1}", {})["data"]["pictures"] == 2 and from_api(api, f"/sections/{S2}", {})["data"]["pictures"] == 0
+
+
+def test_the_page_says_that_a_picture_is_not_shown_and_where_to_see_it():
+    from test_rundskriv_comments_portal import find, render, text
+
+    document = {"kind": "forskrift", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2"}
+
+    def note(**row):
+        return render("pictureNote", {"__args": [document, row]})
+
+    one = note(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1")
+    assert text(one).startswith("Her har forskriften et bilde eller en figur som ikke vises her. Se det hos Lovdata")
+    assert [a["attrs"]["href"] for a in find(one, "a")] == ["https://lovdata.no/forskrift/2002-02-02-2/§1"]
+    more = note(pictures=3)
+    assert text(more).startswith("Her har forskriften 3 bilder eller figurer som ikke vises her. Se dem hos Lovdata") and find(more, "a")[0]["attrs"]["href"] == document["eli"]
+    assert note(pictures=0) is None
+    source = (ROOT / "site" / "portal" / "src" / "explorer.js").read_text("utf-8")
+    assert source.count("pictureNote(d, s)") == 1 and source.count("pictureNote(d, t)") == 1
+    for part, call in (("lab.js", "pictureNote(d, s)"), ("services.js", "pictureNote(r.section.document, r.section)")):   # the other views that show a section's text
+        assert call in (ROOT / "site" / "portal" / "src" / part).read_text("utf-8"), part
