@@ -150,7 +150,7 @@ def test_a_page_that_does_not_answer_is_asked_for_two_more_times_with_longer_wai
     assert len(calls) == 3 and waits == [15.0, 60.0]
 
 
-@pytest.mark.parametrize("code", [400, 401, 403, 404, 410])
+@pytest.mark.parametrize("code", [400, 401, 403, 404, 410, 501, 505])
 def test_a_refusal_or_a_page_that_is_gone_is_given_back_and_never_asked_for_again(code):
     asked, calls, waits = ask(http_error(code))
     assert asked() == (code, b"") and len(calls) == 1 and waits == []
@@ -211,3 +211,20 @@ def test_a_redirect_is_followed_only_on_the_same_site_and_over_https(to, site, f
             asked()
         assert network.asked == ["https://www.body.no/a"]   # the other site is never asked
     assert waits == []
+
+
+def test_get_json_follows_no_redirect_to_another_host_and_does_not_ask_again(monkeypatch):
+    network, waits = Site({URL: "https://elsewhere.org/api"}), []
+    monkeypatch.setattr("public_services.http.urllib.request.build_opener", lambda *handlers: _opener(*handlers, network))
+    with pytest.raises(RedirectRefused, match="elsewhere.org"):
+        get_json(URL, sleep=waits.append)
+    assert network.asked == [URL] and waits == []
+
+
+def test_get_json_follows_a_redirect_on_the_same_host(monkeypatch):
+    network = Site({URL: URL + "/2", URL + "/2": '{"ok": true}'})
+    monkeypatch.setattr("public_services.http.urllib.request.build_opener", lambda *handlers: _opener(*handlers, network))
+    assert get_json(URL) == {"ok": True}
+
+
+_opener = urllib.request.build_opener  # as it was before a test put its own network under it
