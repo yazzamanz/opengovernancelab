@@ -28,6 +28,9 @@ names the service, of a public body's page (issue #454) say it, or the id of a t
 model picked them. Both are choices a model made, so they come the same way as the entries (issue #527). The texts a model wrote stand in
 ``data/service_type_model_drafts.jsonl``, which nothing here reads. The build looks every quote up in its own law text
 (``ogl_publish.steps.services``); here only the rules of the lines are held.
+
+Which service types the rules in a chapter, or in a whole regulation, are about is a model's draft and is not read here: it comes
+to the build with ``--model-drafts`` (``core/publish/drafts/section_service_ties.jsonl``, read by ``ogl_publish.steps.services``).
 """
 
 from __future__ import annotations
