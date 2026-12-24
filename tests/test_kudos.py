@@ -166,6 +166,10 @@ def csv_of(*rows: dict[str, str]) -> str:
     return "\n".join(";".join(f'"{value}"' for value in line) for line in [HEADS, *[[r[h] for h in HEADS] for r in rows]])
 
 
+def test_a_supplement_is_not_the_bill_it_adds_to():
+    assert bills.key_of("Prop. 1 LS (2013–2014)") == ("prop", 1, "LS", "2013-2014") and bills.key_of("Prop. 1 LS Tillegg 1 (2013–2014)") is None
+
+
 def test_only_bills_with_law_text_are_picked_each_once_in_norwegian_with_an_address():
     english, bare = row(2, "Prop. 7 L (2024–2025)", language="en"), row(3, "Prop. 7 L (2024–2025)", external_public_url="")
     found = bills.listed(csv_of(bare, row(1, "Prop. 7 L (2024–2025)"), english, row(4, "Prop. 8 S (2024–2025)"), row(5, "Ot.prp. nr. 41 (2008-2009)"), row(6, "Prop. 1 LS (2024–2025)"),

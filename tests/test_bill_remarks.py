@@ -104,6 +104,12 @@ def test_a_bill_that_was_not_read_gives_nothing_and_a_wrong_address_or_an_empty_
     assert failed(built_with(tmp_path / "b", {**BILL, "page_url": "https://www.regjeringen.no/x"})) == ["bills: every address is the bill's page at Kudos"]
 
 
+def test_a_supplement_is_not_the_bill_it_adds_to():
+    """Lovdata names both behind one act of 2013: "Prop.1 LS (2013–2014) og Prop.1 LS Tillegg 1 (2013–2014)"."""
+    def named(text): return {"kind": "prop", "session": "2013-2014", "text": text}
+    assert billremarks.key_of(named("Prop.1 LS (2013–2014)")) == ("prop", 1, "2013") and billremarks.key_of(named("Prop.1 LS Tillegg 1 (2013–2014)")) is None
+
+
 # --- sections that Stortinget moved --------------------------------------------------------------------------------------
 
 LAW_NOW = {"1": "§ 1 Formål", "2": "§ 2 Virkeområde", "3": "§ 3 Klage på vedtak", "4": "§ 4 Overskridelse av representasjonsretten", "5": "§ 5 Straff"}

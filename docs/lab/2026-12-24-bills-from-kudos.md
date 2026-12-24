@@ -21,10 +21,10 @@ regjeringen.no does not let programs read the bills. DFØ's open service Kudos h
 | of them with remarks under a heading for each section | 1,718 |
 | Remarks | 33,029 |
 | Bills behind an act that made or changed a section of today's laws | 2,016, of them 2,007 read |
-| Remarks tied to a section | 21,930, under 15,970 sections |
+| Remarks tied to a section | 21,926, under 15,970 sections |
 | of them followed to a new number | 169 |
 
-Not tied, and why: the headings name a law the act did not change (5,323); no heading names the law (4,108); the act did not make or change the section that has the number today (3,563); the section's title is another (835); the heading speaks of a number that is gone (185). 43 paragraphs seemed to name a private person and were left out.
+Not tied, and why: the headings name a law the act did not change (5,239); no heading names the law (4,108); the act did not make or change the section that has the number today (3,562); the section's title is another (834); the heading speaks of a number that is gone (185). 43 paragraphs seemed to name a private person and were left out.
 
 ## Three traps
 

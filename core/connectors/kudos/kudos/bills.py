@@ -32,9 +32,9 @@ _FILE = re.compile(rf"^{re.escape(SITE)}/dokument/[0-9a-f-]{{36}}/filer/[0-9a-f-
 
 
 def key_of(title: str) -> tuple[str, int, str, str] | None:
-    """(series, number, letters, session) of a bill with law text; None for any other document."""
+    """(series, number, letters, session) of a bill with law text; None for any other document, a supplement ("Prop. 1 LS Tillegg 1") too."""
     found = _TITLE.match(title)
-    if not found or (found[1].startswith("P") and not found[3]):
+    if not found or (found[1].startswith("P") and not found[3]) or "tillegg" in found[0].lower():
         return None
     start = int(found[4])
     return "ot_prp" if found[1].startswith("O") else "prop", int(found[2]), found[3] or "", f"{start}-{start + 1}"

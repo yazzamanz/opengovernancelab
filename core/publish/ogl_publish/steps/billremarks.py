@@ -84,8 +84,9 @@ _PLAIN = frozenset("""ledd punktum bokstav første fyrste andre annet annen tred
 
 
 def key_of(named: Mapping[str, Any]) -> tuple[str, int, str] | None:
-    """(series, number, the year the session began) of a bill Lovdata names; the series is ``ot_prp`` or ``prop``."""
-    if named["kind"] not in ("ot_prp", "prop") or not named["session"]:
+    """(series, number, the year the session began) of a bill Lovdata names; the series is ``ot_prp`` or ``prop``.
+    A supplement ("Prop.1 LS Tillegg 1 (2013–2014)") is a document of its own and none of the bills read."""
+    if named["kind"] not in ("ot_prp", "prop") or not named["session"] or "tillegg" in named["text"].lower():
         return None
     number = _NUMBER.search(re.sub(r"\(.*$", "", named["text"]))
     return (named["kind"], int(number[1]), named["session"][:4]) if number else None
