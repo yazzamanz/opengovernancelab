@@ -198,15 +198,16 @@ def test_the_day_an_oral_hearing_is_held_is_never_called_a_deadline(change: dict
 def form_source() -> str:
     cited = re.search(r"function actWords\(.+?\n}\n", (ROOT / "site/portal/src/storting.js").read_text("utf-8"), re.S).group(0)
     cited += re.search(r"function statedAct\(.+?\n}\n", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.S).group(0)
+    cited += "".join(re.findall(r"^const (?:hoursWords|largeNumber|minutesWords) = .+\n", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.M))
     shared = re.search(r"const workbench = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench.js").read_text("utf-8"), re.S).group(0)
     return cited + shared + re.search(r"const formMessage = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_form.js").read_text("utf-8"), re.S).group(0)
 
 
-def form_matter(links: list[dict], changed: list[dict] = [], then: str = "m"):
+def form_matter(links: list[dict], changed: list[dict] = [], then: str = "m", more: dict = {}):
     """What the skjemaeier's workbench makes of one form, from rows made here. `then` is what is asked of the matter `m`."""
     helpers = """const day = w => { const [y, m, d] = w.slice(0, 10).split("-").map(Number); return d + "." + m + "." + y; }, number = String, sectionHead = n => "§ " + n, docName = (t, s) => s || t;"""
     source = form_source()
-    form = {"id": "f1", "title": "Prøveskjema", "number": "P-1", "owner_name": "PRØVEETATEN", "source_uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/1"}
+    form = {"id": "f1", "title": "Prøveskjema", "number": "P-1", "owner_name": "PRØVEETATEN", "source_uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/1", "hours_per_year": None, **more}
     base = {"form_id": "f1", "form_title": "Prøveskjema", "owner_name": "PRØVEETATEN", "title_as_written": None, "reference_as_written": None, "section_number": None, "to_id": None, "to_kind": None, "to_document_id": None, "to_document_title": None, "to_document_short_title": None, "target_status": "not_in_current_pack"}
     rows = [{**base, **link} for link in links]
     done = subprocess.run([NODE, "-e", f"{helpers}\n{source}\nconst m = formMessage.matterOf({json.dumps(form)}, {json.dumps(rows)}, {json.dumps(changed)}, {{ register: '2026-12-16', laws: null, regulations: null }});\nconsole.log(JSON.stringify({then}))"], capture_output=True, text=True)
@@ -240,6 +241,20 @@ def test_an_act_of_today_with_the_same_name_is_never_said_to_be_missing():
     # Two names for one act are one basis, and one name for two acts is two.
     assert len(form_matter([OLD, {**OLD, "title_as_written": "Gammelloven"}])["found"]) == 1
     assert [f["text"][:42] for f in form_matter([OLD, {**OLD, "to_document_id": "forskrift:1995-02-09-114"}])["found"]] == ["Registeret viser til lov 3.6.1994 nr. 15 f", "Registeret viser til forskrift 9.2.1995 nr"]
+
+
+@needs_node
+def test_the_time_a_form_takes_is_told_as_an_estimate_and_only_said_to_be_missing_when_it_is():
+    asked = "formMessage.textOf(m, formMessage.empty(), '2026-12-24')"
+    def said(more: dict) -> tuple[list[tuple], str]:
+        blocks = form_matter([PLACED], then=asked, more=more)
+        return [(b["label"], b["text"]) for b in blocks if b.get("label") and "innsending" in b["text"] or "til sammen" in b["text"]], " ".join(b["text"] for b in blocks)
+    timed, text = said({"minutes_electronic": 90, "minutes_paper": 120, "submissions_per_year": 40, "hours_per_year": 60.4})
+    assert timed == [("Fakta", "Etaten anslår i registeret at én innsending tar 1 time 30 min elektronisk og 2 timer på papir, og at det er 40 innsendinger i året."),
+                     ("Regnestykke fra Lovgraf Norge", "Det blir omtrent 60 timer i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.")]
+    assert "ikke tall for" not in text and "Om anslagene for tid i registeret stemmer i dag." in text
+    timed, text = said({})
+    assert timed == [] and text.count("ikke tall for") == 2 and "Anslagene for tid" not in text
 
 
 @needs_node

@@ -1,0 +1,65 @@
+"""The committees' recommendations on laws: which are listed, and which paragraphs are kept (issue #151). No network."""
+
+from __future__ import annotations
+
+import json
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+
+from stortinget import recommendations as step
+from stortinget.__main__ import run_recommendations
+
+NEW = """<?xml version="1.0" encoding="utf-8"?><Innstilling Status="Komplett"><Startseksjon><Navn>Innst. 302 L</Navn></Startseksjon><Hovedseksjon>
+<Kapittel><Tittel>Sammendrag</Tittel><Kapittel><Tittel>Formål</Tittel><A>Departementet foreslår at § 1 skal gjelde for alle som ber om prøving.</A><A>Et avsnitt uten henvisning.</A></Kapittel></Kapittel>
+<Kapittel><Tittel>Komiteens merknader</Tittel><A><Uth>Komiteen</Uth> viser til prøveloven § 1 og støtter forslaget.</A><A>«I prøveloven gjøres følgende endring:</A><A>I § 1 står det nå at prøving er for alle.</A><A>slik at loven blir klar.»</A>
+<A>Prøveloven § 2 skal lyde: Loven gjelder i hele landet fra nå av.</A></Kapittel>
+<Kapittel><Tittel>Komiteens tilråding</Tittel><A>Komiteen viser til § 1 og rår Stortinget til å gjøre slikt vedtak som under.</A></Kapittel>
+<VedtakTilLov><Paragraf><A>§ 1 Formålet med loven er at alle får prøving når de ber om det.</A></Paragraf></VedtakTilLov></Hovedseksjon></Innstilling>""".encode()
+OLD = """<innstilling><kapittel><tit>Merknader til § 1</tit><a>Etter § 1 er formålet at innbyggerne skal få prøving, slik departementet ser det.</a></kapittel></innstilling>""".encode()
+
+
+def test_the_paragraphs_that_name_a_section_are_kept_and_the_laws_own_words_are_not():
+    assert [(p["heading"], p["text"][:30]) for p in step.passages(NEW)] == [
+        ("Sammendrag › Formål", "Departementet foreslår at § 1 "), ("Komiteens merknader", "Komiteen viser til prøveloven ")]
+
+
+def test_the_layout_from_before_2009_is_read_too_and_another_is_not_guessed_at():
+    [only] = step.passages(OLD)
+    assert only["heading"] == "Merknader til § 1" and only["text"].startswith("Etter § 1 er formålet")
+    for body in (b"<sak/>", b"ikke xml"):
+        with pytest.raises(step.NotRead):
+            step.passages(body)
+
+
+@pytest.mark.parametrize("title, found", [
+    ("Innst. 302 L (2019–2020)", ("innst", 302, "2019-2020")), ("Innst. O. nr. 20 (2000-2001)", ("innst_o", 20, "2000-2001")),
+    ("Innst. 302 S (2019–2020)", None), ("Innst. S. nr. 20 (2000-2001)", None), (None, None)])
+def test_only_recommendations_on_laws_are_listed(title, found):
+    row = step.listed({"id": "x", "tittel": title})
+    assert (row and (row["kind"], row["number"], row["session"])) == found
+
+
+def test_a_reader_is_sent_to_the_recommendations_own_page():
+    assert step.address("inns-201920-302l", "innst", "2019-2020").endswith("/Innstillinger/Stortinget/2019-2020/inns-201920-302l/")
+    assert step.address("inno-200001-020", "innst_o", "2000-2001").endswith("/Innstillinger/Odelstinget/2000-2001/inno-200001-020/")
+
+
+def test_a_recommendation_read_before_is_not_asked_for_again(tmp_path, monkeypatch):
+    monkeypatch.setattr("stortinget.__main__.FEWEST_RECOMMENDATIONS", 1)
+    monkeypatch.setattr("stortinget.__main__.FIRST_RECOMMENDATIONS", 2019)
+    asked = []
+
+    def get(address, *_, **__):
+        asked.append(address)
+        query = parse_qs(urlparse(address).query)
+        if "publikasjonid" in query:
+            return NEW
+        return json.dumps({"publikasjoner_liste": [{"id": f"inns-{n}", "tittel": f"Innst. {n} L (2019–2020)"} for n in (1, 2)]}).encode()
+
+    first = run_recommendations(tmp_path / "a", newest=2019, get=get, pause=0, most=1)
+    assert first["ok"] and first["left_for_the_next_run"] == 1 and first["records"] == 1
+    before = [json.loads(line) for line in (tmp_path / "a" / "storting_recommendations.jsonl").read_text("utf-8").splitlines()]
+    asked.clear()
+    second = run_recommendations(tmp_path / "b", newest=2019, get=get, pause=0, before=before)
+    assert second["records"] == 2 and [a for a in asked if "publikasjonid" in a] == [a for a in asked if a.endswith("=inns-2")]

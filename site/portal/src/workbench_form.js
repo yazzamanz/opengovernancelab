@@ -4,7 +4,7 @@
 // said to be without a basis. The ways to solve it are the same for every form; AI has written nothing here, so what speaks for and
 // against each is the reader's to write.
 const formMessage = (() => {
-  const FACT = "Fakta", FOUND = "Funnet av et program", OWN = "Vår tekst", NAMED = 5;
+  const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Lovgraf Norge", OWN = "Vår tekst", NAMED = 5;
   const WAYS = [["same", "Fortsette som i dag"], ["correct", "Rette hjemmelen i registeret"], ["share", "Spørre én gang, sammen med en annen etat"], ["simplify", "Forenkle skjemaet"], ["end", "Avvikle skjemaet"]];
   const filled = text => text.trim() !== "";
   const written = l => [l.title_as_written ? "«" + l.title_as_written + "»" : "", l.reference_as_written ? "«" + l.reference_as_written + "»" : ""].filter(Boolean).join(", ") || "en hjemmel uten navn";
@@ -18,12 +18,17 @@ const formMessage = (() => {
   // last change of their law names.
   function matterOf(form, links, changed, asOf) {
     const own = links.filter(l => l.form_id === form.id), title = form.title + (form.number ? " (" + form.number + ")" : "");
-    const of = register("Oppgaveregisteret: " + title, (form.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/") || "https://data.brreg.no/oppgaveregisteret/oppslag/", asOf.register), whole = register("Oppgaveregisteret, alle skjemaene", "https://data.brreg.no/oppgaveregisteret/oppslag/", asOf.register);
+    const of = register("Oppgaveregisteret: " + title, form.register_page || (form.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/") || "https://data.brreg.no/oppgaveregisteret/oppslag/", asOf.register), whole = register("Oppgaveregisteret, alle skjemaene", "https://data.brreg.no/oppgaveregisteret/oppslag/", asOf.register);
     const law = { publisher: "Lovdata", title: "Gjeldende lover og sentrale forskrifter, åpne data", url: "https://api.lovdata.no/", date: asOf.laws ? "Lovene slik de sto " + day(asOf.laws) + (asOf.regulations ? ", forskriftene slik de sto " + day(asOf.regulations) : "") : "Vi vet ikke hvilken dag filene ble hentet" };
     const units = form.units_stated ? { label: FACT, text: "Registeret oppgir at skjemaet gjelder " + number(form.units_stated) + (form.units_stated === 1 ? " enhet." : " enheter."), refs: [of] } : null;
+    // The time the form takes. What one submission takes and how many there are is the body's own estimate; the hours of a year are worked out from them.
+    const each = form.minutes_electronic || form.minutes_paper, timed = form.hours_per_year !== null && form.hours_per_year !== undefined && each;
+    const time = !timed ? [] : [{ label: FACT, text: "Etaten anslår i registeret at én innsending tar " + minutesWords(each) + (form.minutes_electronic && form.minutes_paper ? " elektronisk og " + minutesWords(form.minutes_paper) + " på papir" : form.minutes_electronic ? "" : " på papir")
+        + ", og at det er " + number(form.submissions_per_year) + (form.submissions_per_year === 1 ? " innsending" : " innsendinger") + " i året.", refs: [of] },
+      { label: SUM, text: "Det blir " + (form.hours_per_year >= 1 ? "omtrent " : "") + hoursWords(form.hours_per_year) + " i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.", refs: [of] }];
     const facts = [{ label: FACT, text: "Skjemaet «" + form.title + "»" + (form.number ? ", nummer " + form.number + "," : "") + " står i Oppgaveregisteret med " + form.owner_name + " som eier.", refs: [of] },
       form.purpose ? { label: FACT, text: "Formålet, med registerets egne ord: «" + form.purpose.trim() + "»", refs: [of] } : null,
-      units].filter(Boolean);
+      units, ...time].filter(Boolean);
     const stated = once(own, written).map(l => ({ label: FACT, text: "Registeret oppgir denne hjemmelen: " + written(l) + ".", refs: [of] }));
     const outside = once(own.filter(l => !l.to_id && statedAct(l).sure), l => l.to_document_id), bare = once(own.filter(l => !l.to_id && l.to_document_id && !statedAct(l).sure), l => l.to_document_id), unread = once(own.filter(l => !l.to_id && !l.to_document_id), nameOf), missing = [...outside, ...bare, ...unread], placed = once(own.filter(l => l.to_id), l => l.to_id);
     const placeName = l => l.to_kind === "section" && l.section_number ? sectionHead(l.section_number) + " i " + docName(l.to_document_title, l.to_document_short_title) : docName(l.to_document_title, l.to_document_short_title);
@@ -46,7 +51,7 @@ const formMessage = (() => {
       const names = away.slice(0, NAMED).map(x => "«" + x.form_title + "» (" + x.owner_name + ")").join(", ");
       return { away: away.length, label: FOUND, text: number(rows.length) + (rows.length === 1 ? " annet skjema oppgir " : " andre skjemaer oppgir ") + name + ". " + (rows.length === 1 ? (away.length ? "Det har en annen eier: " + names : "Det har samme eier") + "." : away.length ? number(away.length) + " av dem har en annen eier: " + names + (away.length > NAMED ? " og " + number(away.length - NAMED) + " til" : "") + "." : "Ingen av dem har en annen eier."), refs: [whole] };
     }).filter(Boolean);
-    return { form, title, short, facts, units, stated, found, news, shared, missing: missing.length, outside: outside.length };
+    return { form, title, short, facts, units, time, stated, found, news, shared, missing: missing.length, outside: outside.length };
   }
   const empty = () => ({ v: 1, when: "", out: [], laws: [], basis: "", ways: Object.fromEntries(WAYS.map(([id]) => [id, { gives: "", costs: "" }])), own: { title: "", gives: "", costs: "" }, choice: "", why: "" });
   const picked = s => s.laws.map(l => l.split("\t")).filter(p => p.length === 2 && /^(law|forskrift):/.test(p[0])).map(([id, title]) => ({ id, title }));   // "id, tab, name", since a draft holds only strings
@@ -59,7 +64,7 @@ const formMessage = (() => {
   // What the data says of one way, beside the reader's own words. Null where it says nothing.
   function groundOf(m, id) {
     if (id === "share") return m.shared.filter(x => x.away);
-    if (id === "simplify") return m.units ? [m.units] : [];
+    if (id === "simplify") return m.time.length ? [...(m.units ? [m.units] : []), ...m.time] : [];
     return [];
   }
   const NO_GROUND = { share: "Vi fant ingen skjemaer fra andre etater med samme oppgitte hjemmel.", simplify: "Vi har ikke tall for hvor lang tid skjemaet tar.", end: "Vi vet ikke hvem som bruker opplysningene i dag.", same: "Registeret oppgir da fortsatt hjemmelen slik den står." };
@@ -81,7 +86,7 @@ const formMessage = (() => {
       if (a.id === "correct") {
         for (const l of picked(s)) blocks.push({ kind: "p", label: OWN + ", riktig hjemmel", text: l.title + ", " + lawPage(l.id) + " .", at });
         if (s.basis.trim()) mine(", riktig hjemmel", s.basis, at); else if (!picked(s).length) mine(", riktig hjemmel", "", at);
-      } else if (NO_GROUND[a.id]) p(groundOf(m, a.id).length && a.id === "share" ? "Skjemaene fra andre etater står over." : NO_GROUND[a.id], at);
+      } else if (NO_GROUND[a.id]) p(!groundOf(m, a.id).length ? NO_GROUND[a.id] : a.id === "share" ? "Skjemaene fra andre etater står over." : "Anslagene for tid står under «Skjemaet».", at);
       if (filled(a.own.gives)) mine(", for", a.own.gives, at);
       if (filled(a.own.costs)) mine(", mot", a.own.costs, at);
       if (!filled(a.own.gives) && !filled(a.own.costs)) p("Hva som taler for og mot, er ikke fylt ut.", at);
@@ -91,7 +96,7 @@ const formMessage = (() => {
     if (chosen) { blocks.push({ kind: "p", label: OWN, text: "Vi foreslår «" + chosen.title + "».", at: "valg" }); mine(", begrunnelse", s.why, "valg"); }
     else { p("Forslaget er ikke fylt ut. Den som sender meldingen, må skrive det.", "valg"); if (s.why.trim()) mine(", begrunnelse", s.why, "valg"); }
     head("DETTE KAN BARE EIEREN AV SKJEMAET BEKREFTE");
-    p("Hvilken hjemmel som gjelder for skjemaet i dag."); p("Hvem som bruker opplysningene, og til hva."); p("Hvor lang tid det tar å fylle ut skjemaet. Det har vi ikke tall for.");
+    p("Hvilken hjemmel som gjelder for skjemaet i dag."); p("Hvem som bruker opplysningene, og til hva."); p(m.time.length ? "Om anslagene for tid i registeret stemmer i dag." : "Hvor lang tid det tar å fylle ut skjemaet. Det har vi ikke tall for.");
     head("USIKKERHET");
     p("Hjemlene er sammenlignet med lovdataene av et program. Ingen fagperson har kontrollert resultatet.");
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før meldingen sendes.");
@@ -150,7 +155,7 @@ async function formBench(id) {
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(look, 250); });
     const correct = [el("p", { class: "wb-p" }, el("label", { for: "wb-lov" }, "Finn loven eller forskriften som er riktig i dag"), input, el("span", { class: "soft" }, "Søk i navnet, for eksempel «statistikk».")), count, taken, hits, ownPart("riktig hjemmel", field("Paragraf, eller en hjemmel som ikke finnes i søket", () => ui.s.basis, v => { ui.s.basis = v; }, "alt-correct"))];
     const way = ([id, title]) => { const ground = formMessage.groundOf(m, id), get = k => () => ui.s.ways[id][k], set = k => v => { ui.s.ways[id][k] = v; };
-      return el("article", { class: "wb-alt" }, el("h3", {}, title), id === "correct" ? correct : ground.length ? facts(ground) : null, formMessage.NO_GROUND[id] && !(id === "share" && ground.length) ? el("p", {}, formMessage.NO_GROUND[id]) : null,
+      return el("article", { class: "wb-alt" }, el("h3", {}, title), id === "correct" ? correct : ground.length ? facts(ground) : null, formMessage.NO_GROUND[id] && !ground.length ? el("p", {}, formMessage.NO_GROUND[id]) : null,
         el("details", {}, el("summary", {}, "Skriv hva som taler for og mot"), ownPart(title, field("Hva taler for?", get("gives"), set("gives"), "alt-" + id, 2), field("Hva taler mot?", get("costs"), set("costs"), "alt-" + id, 2))),
         tick("Ta med i teksten", () => !ui.s.out.includes(id), on => { ui.s.out = on ? ui.s.out.filter(x => x !== id) : [...ui.s.out, id]; }, "alternativer", "Ta med i teksten: " + title)); };
     none.addEventListener("click", () => { ui.s.choice = ""; ui.changed("valg"); drawChoice(ui); says.textContent = "Valget er fjernet."; const r = choiceBox.querySelector("input"); if (r) r.focus(); });

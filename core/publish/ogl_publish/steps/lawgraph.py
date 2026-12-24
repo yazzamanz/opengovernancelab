@@ -38,6 +38,8 @@ DOCUMENT = Table(
         Column("lov_id", description="date and number as Lovdata writes them, YYYY-MM-DD-N"),
         Column("title", nullable=False), Column("short_title"), Column("eli"), Column("dokid"),
         Column("source_path", description="the file in the pack"),
+        Column("ministries", "json", description="the names under \"Departement\" in Lovdata's header, as written and in its order, on the day of the pack; "
+                                                "mostly one. Null when the header names none"),
         Column("valid_from"), Column("valid_to"),
         Column("date_in_force_raw", description="Lovdata's field \"I kraft fra\" as the pack writes it, for example \"Kongen bestemmer\""),
         Column("in_force_as_of", description="the day the pack was made (YYYY-MM-DD): the day in_force_state is read against"),
@@ -238,7 +240,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.add(DOCUMENT, ({
         "id": n["id"], "kind": n["type"], "lov_id": n.get("lov_id"), "title": n["title"], "short_title": n.get("short_title"),
-        "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "valid_from": n.get("valid_from"),
+        "eli": n.get("eli"), "dokid": n.get("dokid"), "source_path": n.get("source_path"), "ministries": n.get("ministries") or None, "valid_from": n.get("valid_from"),
         "valid_to": n.get("valid_to"), "date_in_force_raw": n.get("date_in_force_raw"), "in_force_as_of": state[n["id"]]["as_of"],
         "in_force_state": state[n["id"]]["state"], "in_force_next": state[n["id"]]["next"],
         "will_repeal": [named(k) for k in sorted(will_repeal[n["id"]])] or None,
@@ -312,6 +314,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check("lawgraph: the graph is not empty", bool(documents) and bool(sections), f"{len(documents)} documents, {len(sections)} sections")
     build.check_none("lawgraph: every document has an in-force state when the graph names the day of its pack",
                      [k for k, v in state.items() if v["as_of"] and v["state"] not in inforce.STATES])
+    build.check_none("lawgraph: a ministry is a name, and a document names each once",
+                     (r["id"] for r in build.rows("document") if r["ministries"] is not None and (
+                         not all(isinstance(m, str) and m.strip() for m in r["ministries"]) or len(set(r["ministries"])) != len(r["ministries"]))))
     meta = graph.get("meta", {})
     dates = meta.get("pack_dates") or {}
     if dates:
@@ -323,6 +328,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.notes["law_graph"]["texts_outside_sections"] = {"texts": len(outside), "documents": len({r["document_id"] for r in outside}),
                                                          "characters": sum(r["characters"] for r in outside), "withheld": sorted(r["id"] for r in outside if r["withheld"])}
     build.notes["law_graph"]["references_not_placed"] = sum(1 for r in references if r["to_id"] is None)
+    build.notes["law_graph"]["documents_without_a_ministry"] = sum(1 for r in build.rows("document") if r["ministries"] is None)
     build.notes["law_graph"]["in_force_states"] = {kind: {str(s): n for s, n in sorted(Counter(str(state[k]["state"]) for k, node in nodes.items()
                                                                                                 if node["type"] == kind).items())}
                                                    for kind in DOCUMENT_KINDS}

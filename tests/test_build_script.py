@@ -58,6 +58,10 @@ def test_a_build_that_stops_at_its_first_step_names_that_step(tmp_path):
     assert 'build stopped in step "install" with exit code 1' in run.stderr
 
 
+# Inputs the build can read and the nightly build does not pass yet, each with what it waits for. A line goes when the script passes it.
+NOT_PASSED_YET = {"--repeals": "issue #554: no count of references to repealed provisions goes on the portal before a second reader has measured how many are right"}
+
+
 def test_the_build_script_passes_every_input_the_build_takes():
     """An input the build can read but the nightly build never passes is a table that never reaches the portal (#238).
     --retrieved-at is not a file of data. The drafts a model wrote are files of this repository; the next test holds them."""
@@ -80,7 +84,7 @@ def test_the_build_script_passes_every_input_the_build_takes():
     assert '${guides[@]+"${guides[@]}"}' in call
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
     missing = sorted(option for option in options if option not in call)
-    assert not missing, f"the build script does not pass {missing}"
+    assert missing == sorted(NOT_PASSED_YET), f"the build script does not pass {missing}; waiting: {sorted(NOT_PASSED_YET)}"
 
 
 def _draft_files() -> list[Path]:
@@ -90,18 +94,19 @@ def _draft_files() -> list[Path]:
 
 
 def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
-    """The texts in one joined file, and the sections AI found (live by the owner's yes of 23 December 2026, PR #481) in a file of their own."""
+    """The texts in one joined file, and the sections AI found (live by the owner's yes of 23 December 2026, PR #481) in a file of their own, as is what was read out of circulars."""
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', "core/publish/drafts/duty_finds.jsonl"]
+    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl"]
+    assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', *own]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
-    files = [f for f in _draft_files() if f != root / "core/publish/drafts/duty_finds.jsonl"]
-    assert len(files) == len(_draft_files()) - 1
+    files = [f for f in _draft_files() if f not in [root / name for name in own]]
+    assert len(files) == len(_draft_files()) - 2
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
-    assert {"description", "decision_sheet", "kommune_brief", "service_type"} <= {d["kind"] for d in joined}
+    assert {"description", "decision_sheet", "kommune_brief", "service_type", "section_service_tie", "service_count_tie"} <= {d["kind"] for d in joined}
 
 
 def test_the_build_script_looks_up_the_service_types_from_the_file_of_drafts():
@@ -182,10 +187,10 @@ echo "end $what" >> "$CALLS"
 """
 
 
-def _recorded(tmp_path, fails: str = "", packs: bool = True, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
+def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
     tmp_path.mkdir(exist_ok=True)
     python, calls = tmp_path / "python", tmp_path / "calls"
-    python.write_text(RECORDING_PYTHON, "utf-8")
+    python.write_text(python_code or RECORDING_PYTHON, "utf-8")
     python.chmod(0o755)
     folders = {name: tmp_path / name for name in ("packs", "lovtidend", "publishers")}
     for folder in folders.values():
@@ -370,3 +375,11 @@ def test_a_build_that_is_ended_from_outside_still_writes_its_last_line(tmp_path,
     run, _ = _recorded(tmp_path, GRAPH_TAKES="30")
     assert run.returncode == code
     assert run.stderr.splitlines()[-1].startswith(f'build stopped: step "law graph", exit code {code}, most memory used ')
+
+
+@needs_bash
+def test_the_last_line_has_the_connectors_own_words_of_what_was_wrong(tmp_path):
+    fake = RECORDING_PYTHON.replace('echo "a stand-in failure of $what"; exit 2', 'echo "error: SSB table 12364: HTTP 400 from https://data.ssb.no/x"; exit 2')
+    assert fake != RECORDING_PYTHON
+    run, _ = _recorded(tmp_path, fails="ssb_pxweb accounts", python_code=fake)
+    assert run.stderr.splitlines()[-1].endswith("SSB could not be read, or its answer did not pass the checks (SSB table 12364: HTTP 400 from https://data.ssb.no/x)")

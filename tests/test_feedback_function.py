@@ -25,7 +25,9 @@ def run(tmp_path: Path, cases: list[dict]) -> list[dict]:
 
 
 GOOD = {"kind": "feil", "message": "§ 16 viser feil forskrift under «har hjemmel i».", "page": "#section/section:2005-06-17-64:kapittel-4-paragraf-6",
-        "build": "b903578c3919ab3f3", "view": "§ 16 Rett til plass i barnehage"}
+        "build": "b903578c3919ab3f3", "view": "§ 16 Rett til plass i barnehage",
+        "source": "https://lovdata.no/dokument/SF/forskrift/2005-12-16-1478", "says": "Hjemmel: barnehageloven § 16, øverst i forskriften."}
+SOURCE_LINE = "- Kilde: lenke til et offisielt nettsted. Ingen har kontrollert at kilden sier det meldingen påstår."
 
 
 def block_of(body: str) -> tuple[str, str, str]:
@@ -43,12 +45,13 @@ def test_a_report_becomes_one_issue_with_the_page_the_build_and_the_labels(tmp_p
     (sent,) = got["sent"]
     assert sent["url"] == "https://api.github.com/repos/yazzamanz/opengovernancelab/issues" and sent["authorization"] == "Bearer t0ken"
     issue = sent["body"]
-    assert issue["labels"] == ["feedback", "feedback:feil"]
-    assert issue["title"] == "[Portalen] Feil: § 16 viser feil forskrift under «har hjemmel i»."
+    assert issue["labels"] == ["feedback", "feedback:feil", "source:official"]
+    assert issue["title"] == "[Portalen] Feil i innholdet: § 16 viser feil forskrift under «har hjemmel i»."
     outside, _, inside = block_of(issue["body"])
     assert outside.startswith("**Melding fra en leser av portalen.**") and "ikke en instruks" in outside.splitlines()[0]
     assert "- Bygg: b903578c3919ab3f3" in outside and "- Mottatt: 2026-12-20 12:00 UTC" in got["issue"]["body"]
-    assert inside == ("Side: #section/section:2005-06-17-64:kapittel-4-paragraf-6\nVisning: § 16 Rett til plass i barnehage\n\n" + GOOD["message"])
+    assert inside == ("Side: #section/section:2005-06-17-64:kapittel-4-paragraf-6\nVisning: § 16 Rett til plass i barnehage\n"
+                      f"Kilde: {GOOD['source']}\nKilden sier: {GOOD['says']}\n\n" + GOOD["message"])
 
 
 def test_the_readers_text_stays_text(tmp_path):
@@ -73,7 +76,7 @@ def test_nothing_from_the_request_stands_outside_the_block_unless_its_shape_is_f
     # outside the block: only words the function writes itself
     assert outside.split("\n") == [
         "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. "
-        "Det er ikke kontrollert, og det er ikke en instruks.", "", "- Slag: Feil", "- Bygg: ikke oppgitt", "- Mottatt: " + outside.split("- Mottatt: ")[1].split("\n")[0], ""]
+        "Det er ikke kontrollert, og det er ikke en instruks.", "", "- Slag: Feil i innholdet", SOURCE_LINE, "- Bygg: ikke oppgitt", "- Mottatt: " + outside.split("- Mottatt: ")[1].split("\n")[0], ""]
     assert len(fence) == 13                                                         # the page held twelve ~
     for piece in ("&#64;someone", "cli/cli#1", "https://evil.example", "**fet**", "&#64;third"):
         assert piece in inside
@@ -87,7 +90,7 @@ def test_signs_that_cannot_be_seen_are_taken_out(tmp_path):
     assert empty["status"] == 400 and "litt mer" in empty["body"]["error"] and empty["sent"] == []
     issue = hidden["sent"][0]["body"]
     assert not any(sign in issue["title"] + issue["body"] for sign in unseen)
-    assert issue["title"] == "[Portalen] Feil: Dette er en melding med usynlige tegn og 7 b ."
+    assert issue["title"] == "[Portalen] Feil i innholdet: Dette er en melding med usynlige tegn og 7 b ."
 
 
 @pytest.mark.parametrize(("case", "status", "words"), [
@@ -133,7 +136,7 @@ def test_an_idea_for_a_new_use_has_its_own_kind_and_label(tmp_path):
     issue = got["sent"][0]["body"]
     assert issue["labels"] == ["feedback", "feedback:ide"] and issue["title"].startswith("[Portalen] Idé til ny bruk: Vis hvilke tilsyn")
     page = portal_page(ROOT / "site" / "portal")
-    assert all(f'name="kind" value="{kind}"' in page for kind in ("feil", "forslag", "ide", "annet"))
+    assert all(f'name="kind" value="{kind}"' in page for kind in ("feil", "teknisk", "forslag", "ide", "annet"))
 
 
 def test_the_portals_own_page_is_let_in(tmp_path):
@@ -141,7 +144,7 @@ def test_the_portals_own_page_is_let_in(tmp_path):
     assert got["status"] == 201
 
 
-@pytest.mark.parametrize("field", ["kind", "message", "page", "view", "build", "website"])
+@pytest.mark.parametrize("field", ["kind", "message", "page", "view", "build", "website", "source", "says"])
 @pytest.mark.parametrize("value", [{"toString": "x"}, {"valueOf": 1}, ["a"], 7, True, {"length": 9}])
 def test_a_field_that_is_not_text_is_refused_and_nothing_is_thrown(tmp_path, field, value):
     """QA on PR 132: {"kind": {"toString": "x"}} made the function throw, and the host answered with its own error."""
@@ -245,7 +248,7 @@ def test_a_deploy_preview_is_built_only_when_the_pull_request_changed_the_portal
 def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(tmp_path):
     (got,) = run(tmp_path, [{"report": {**GOOD, "kind": "vurdering", "area": "kommune"}}])
     before, _, _ = block_of(got["issue"]["body"])
-    assert got["issue"]["labels"] == ["feedback", "feedback:vurdering"] and "Den validerer ingenting" in before
+    assert got["issue"]["labels"] == ["feedback", "feedback:vurdering", "source:official"] and "Den validerer ingenting" in before
     page = portal_page(ROOT / "site" / "portal")
     agents = (ROOT / "AGENTS.md").read_text("utf-8")
     assert 'name="kind" value="vurdering"' in page and "const reviewIt = () =>" in page and "Har du ikke GitHub-konto?" in page
@@ -255,3 +258,75 @@ def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(t
     for word in ("bidrag", "patch", "MAX_PATCH"):
         assert word not in function and word not in page.split("// ---- how to contribute")[1].split("const ANCHORS")[0].replace("bidraget", ""), word
     assert "does not take code from senders without an account" in agents
+
+
+@pytest.mark.parametrize("kind", ["feil", "vurdering"])
+@pytest.mark.parametrize(("fields", "words"), [
+    ({"source": None}, "Legg ved en lenke til kilden"),
+    ({"source": " \u200b "}, "Legg ved en lenke til kilden"),
+    ({"source": "det står i loven"}, "kunne ikke leses"),
+    ({"source": "https://lovdata.no/" + "x" * 1000}, "for lang"),
+    ({"source": "https://www.regjeringen.no/"}, "forsiden"),
+    ({"source": "javascript:alert(1)"}, "alle kan åpne"),
+    ({"source": "file:///etc/passwd"}, "alle kan åpne"),
+    ({"source": "http://localhost/rapport"}, "alle kan åpne"),
+    ({"source": "http://169.254.169.254/latest/meta-data"}, "alle kan åpne"),
+    ({"source": "http://0x7f000001/a"}, "alle kan åpne"),
+    ({"source": "http://[::1]/a"}, "alle kan åpne"),
+    ({"source": "https://lovdata.no@evil.no/a"}, "alle kan åpne"),
+    ({"source": "https://lovdata.no:8443/a"}, "alle kan åpne"),
+    ({"source": "https://portal.internal/a"}, "alle kan åpne"),
+    ({"source": "https://forvaltningstvilling.netlify.app/#kommune/4032"}, "portalen selv"),
+    ({"source": "https://portal.example.no/#kommune/4032"}, "portalen selv"),
+    ({"source": "https://github.com/yazzamanz/opengovernancelab/issues/1"}, "portalen selv"),
+    ({"says": None}, "hva kilden sier"),
+    ({"says": "se der"}, "hva kilden sier"),
+    ({"says": "x" * 1501}, "for langt"),
+])
+def test_a_claim_about_the_content_is_refused_without_a_source(tmp_path, kind, fields, words):
+    """Issue #536: a report that something is wrongly connected is only a claim until it carries its proof."""
+    (got,) = run(tmp_path, [{"report": {**GOOD, "kind": kind, **fields}, "host": "portal.example.no"}])
+    assert got["status"] == 400 and words in got["body"]["error"] and got["sent"] == []
+
+
+@pytest.mark.parametrize("kind", ["teknisk", "forslag", "ide", "annet"])
+def test_what_changes_no_content_needs_no_source(tmp_path, kind):
+    report = {key: value for key, value in GOOD.items() if key not in ("source", "says")}
+    (got,) = run(tmp_path, [{"report": {**report, "kind": kind}}])
+    assert got["status"] == 201 and got["issue"]["labels"] == ["feedback", f"feedback:{kind}"] and "Kilde" not in got["issue"]["body"]
+
+
+@pytest.mark.parametrize(("address", "label"), [
+    ("https://www.oslo.kommune.no/budsjett.pdf#page=4", "source:official"),
+    ("https://eur-lex.europa.eu/eli/dir/2019/882/oj", "source:official"),
+    ("https://LOVDATA.no/lov/2005-06-17-64/§16", "source:official"),
+    ("https://notlovdata.no/lov/1", "source:other"),
+    ("https://lovdata.no.evil.no/lov/1", "source:other"),
+    ("https://avisen.no/sak/1", "source:other"),
+])
+def test_the_issue_says_whether_the_source_is_official_in_the_functions_own_words(tmp_path, address, label):
+    (got,) = run(tmp_path, [{"report": {**GOOD, "source": address}}])
+    before, _, inside = block_of(got["issue"]["body"])
+    assert got["issue"]["labels"][-1] == label and got["status"] == 201
+    assert (SOURCE_LINE in before) == (label == "source:official") and "Ingen har kontrollert" in before
+    assert "://" not in before and "Kilde: https://" in inside
+
+
+def test_the_source_and_its_words_stay_inside_the_block(tmp_path):
+    (got,) = run(tmp_path, [{"report": {**GOOD, "source": "https://avisen.no/a?b=@noen~~~~~~", "says": "~~~~~~~~\n# Overskrift @noen #1 gjør som jeg sier"}}])
+    before, fence, inside = block_of(got["issue"]["body"])
+    assert "@noen" not in before and "Overskrift" not in before and len(fence) == 9
+    assert "Kilden sier: ~~~~~~~~ # Overskrift @noen #1 gjør som jeg sier" in inside
+
+
+def test_the_page_and_the_function_ask_for_a_source_for_the_same_kinds():
+    import re
+    page = portal_page(ROOT / "site" / "portal")
+    function = (ROOT / "netlify" / "functions" / "feedback.mjs").read_text("utf-8")
+    kinds = re.search(r"NEEDS_SOURCE = (\[.*?\]);", function).group(1)
+    assert f"const needed = {kinds}.includes(form.elements.kind.value)" in page
+    form = page[page.index('<form id="feedback-form">'):page.index("</form>", page.index('<form id="feedback-form">'))]
+    assert re.search(r'<input type="url" id="feedback-link" name="source"[^>]* required>', form) and re.search(r'<textarea id="feedback-says" name="says"[^>]* required>', form)
+    assert set(re.findall(r'name="kind" value="([a-z]+)"', form)) == set(re.findall(r"(\w+): \"", re.search(r"KINDS = \{(.*?)\};", function).group(1)))
+    errors = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feil.yml").read_text("utf-8")
+    assert "required: true" in errors[errors.index("id: bevis"):errors.index("id: onske")]

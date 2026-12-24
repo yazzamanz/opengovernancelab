@@ -101,6 +101,6 @@ def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data
 def test_the_forms_view_never_says_a_basis_is_repealed_or_missing_in_law():
     view = (SRC / "lists.js").read_text("utf-8")
     forms = view[view.index("async function formsView"):view.index("// ---- duty candidates")]
-    assert "opphevet" not in forms and "mangler hjemmel" not in forms and "ikke finnes i dataene" in forms
+    assert "opphevet" not in forms and "mangler hjemmel" not in forms and "som vi ikke har" in forms
     assert "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven" in forms
     assert "licenceNotConfirmed()" in forms and "caveats(links)" in forms

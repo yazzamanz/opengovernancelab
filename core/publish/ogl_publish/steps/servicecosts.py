@@ -173,6 +173,11 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def read_on(path: str | Path) -> str | None:
+    """The day SSB's figures were read, in UTC: the earliest among the tables. The page shows it: a build can use an earlier copy (issue #547)."""
+    return min((source["retrieved_at"][:10] for record in _lines(path) for source in record.get("source_details") or () if source.get("retrieved_at")), default=None)
+
+
 def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
     """The kommune as a whole: SSB's key figures of its economy, and its residents today and projected. Nothing is worked out here."""
     figures, people = [], []

@@ -34,6 +34,7 @@ const LOVDATA = /^https:\/\/lovdata\.no\/(eli|dokument|lov|forskrift)\//;
 export const ITSELF = {
   section: LOVDATA, document: LOVDATA, "changed-doc": LOVDATA, "screening-doc": LOVDATA, "duties-doc": LOVDATA,
   "eu-act": /^https:\/\/eur-lex\.europa\.eu\//, "law-decision": /^https:\/\/www\.stortinget\.no\//, form: /^https:\/\/(?!data\.brreg\.no\/oppgaveregisteret\/oppslag\/$)/,
+  "kor-duty": /^https:\/\/data\.brreg\.no\/kommunalt-rapporteringsregister\/oppslag\/rapporteringsplikter\/./,
 };
 // The pages that show nothing from a source, each with the reason. A new route is looked at unless it gets a line here.
 export const NO_SOURCE = {
