@@ -302,6 +302,7 @@ def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_us
             get(pxweb.data_url(number, {}))
         return [{"id": "a"}], {"tables": {}}
     monkeypatch.setattr(entry.users, "build", build)
+    monkeypatch.setattr(entry.production, "build", lambda kommuner, get, retrieved_at: ([], {}))
 
     def run(name, *more):
         return entry.main([command, "--out", str(tmp_path / name), "--last-good", str(tmp_path / "kept"), *more])

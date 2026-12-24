@@ -10,7 +10,8 @@
 
 ``population`` writes ``ssb_population_by_age.jsonl`` and ``ssb_population.manifest.json``.
 ``service-users`` writes ``ssb_service_users.jsonl`` and ``ssb_service_users.manifest.json``.
-``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``.
+``accounts`` writes ``ssb_kommune_accounts.jsonl`` and ``ssb_kommune_accounts.manifest.json``: the accounts, and one record per
+kommune with what its services cost to run and how much of them it delivers (``production``).
 ``function-totals`` writes ``ssb_kostra_function_totals.jsonl`` and ``ssb_kostra_function_totals.manifest.json``: the whole
 country's net and gross expenditure on every KOSTRA function, latest year (issue #191).
 ``duty-indicators`` writes ``ssb_duty_indicators.jsonl`` and ``ssb_duty_indicators.manifest.json``: the KOSTRA cells that
@@ -39,7 +40,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, counts, indicators, klass, population, pxweb, regions, users
+from . import __version__, accounts, catalogue, counts, indicators, klass, population, production, pxweb, regions, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -113,23 +114,29 @@ def run_service_users(out: Path, on: str, retrieved_at: str | None = None, get=p
 
 
 def run_accounts(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
-    return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get)
+    return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get, with_production=True)
 
 
 def run_duty_indicators(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     return _run_tables(out, on, indicators.TABLES, INDICATORS_FILE, INDICATORS_MANIFEST, retrieved_at, get)
 
 
-def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: str, retrieved_at, get) -> dict:
+def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: str, retrieved_at, get, with_production: bool = False) -> dict:
     """Fetch the cells named in ``tables`` for the kommuner valid on ``on`` and write records and manifest."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     kommuner = klass.kommuner_at(on, get)
     records, facts = users.build(kommuner, tables, get=get, retrieved_at=retrieved_at)
     failures = []
+    if with_production:   # one more record per kommune: what its services cost to run, and how much of them it delivers
+        produced, facts["production_tables"] = production.build(kommuner, get, retrieved_at)
+        records += produced
+        if any(t["kommuner_not_in_table"] for t in facts["production_tables"].values()):
+            failures.append("kommune_missing_in_table")
     if not kommuner:
         failures.append("no_kommuner")
     if any(t["kommuner_not_in_table"] for t in facts["tables"].values()):
         failures.append("kommune_missing_in_table")
+    failures = sorted(set(failures))
     ids = [r["id"] for r in records]
     if len(set(ids)) != len(ids):
         failures.append("duplicate_ids")

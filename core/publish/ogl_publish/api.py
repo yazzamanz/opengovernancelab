@@ -1142,6 +1142,60 @@ def kommune(request: Request) -> Answer:
     return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
 
 
+PRODUCTION_IS = ("Running cost is what the kommune spent on producing the service in the accounting year: its own production and what it bought in place of it "
+                 "(SSB's KOSTRA, table 12367, the kommune with its enterprises). Payouts to people stand apart and are not in it. Which KOSTRA functions make "
+                 "up a service, what is a payout and what is counted, is this project's own list, and nobody who knows the field has reviewed it. The "
+                 "cost of administration is shown by itself and is not spread over the services, so what a service costs in full is higher. The "
+                 "national figure is the sum of the kommuner whose payouts are known.")
+PRODUCTION_COMPARED = ("Kroner per unit is running cost divided by what SSB counts. It says nothing of whether the service is good, whether people got what "
+                       "they have a right to, or how long they waited. It moves with what the users need, with how the kommune books its costs and with how small "
+                       "it is. The comparison is the middle half of the kommuner of about the same size (under 5 000, 5 000 to 19 999, and 20 000 residents "
+                       "or more) that have at least 20 units; nothing is ranked, and a lower figure is not a saving anyone has found.")
+PRODUCTION_TABLES = ("service_production", "service_production_kommune", "service_production_spread")
+PRODUCTION_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "method": "written by the project (ogl_ontology.groups.production)",
+                         "meaning": "the figures are SSB's; what belongs to a service, what is a payout and what is counted is this project's own and is not reviewed"}
+
+
+def service_production_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every service in the list's order, with the comparison for each size of kommune beside it."""
+    spread: dict[str, dict[str, Any]] = {}
+    for row in map(dict, db.execute('SELECT * FROM "service_production_spread" ORDER BY service_id, size')):
+        spread.setdefault(row.pop("service_id"), {})[row.pop("size")] = row
+    return [dict(r, functions=json.loads(r["functions"]), tables=json.loads(r["tables"]), spread=spread.get(r["id"], {}))
+            for r in map(dict, db.execute('SELECT * FROM "service_production" ORDER BY ordinal'))]
+
+
+def service_production_kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
+    where, args = ("WHERE k.region_code = ?", (code,)) if code is not None else ("", ())
+    found: dict[str, dict[str, Any]] = {}
+    for row in map(dict, db.execute('SELECT k.* FROM "service_production_kommune" AS k JOIN "service_production" AS s ON s.id = k.service_id '
+                                    f"{where} ORDER BY k.region_code, s.ordinal", args)):
+        code, name, size = row.pop("region_code"), row.pop("region_name"), row.pop("size")
+        found.setdefault(code, {"region_code": code, "region_name": name, "size": size, "lines": []})["lines"].append(row)
+    return found
+
+
+def _has_production(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "service_production"):
+        raise ApiError(404, "this build has no figures for what services cost to run")
+
+
+def service_production(request: Request) -> Answer:
+    """What each service costs the kommuner to run, apart from what they pay out, against how much it delivers."""
+    _has_production(request.db)
+    return Answer(service_production_of(request.db), PRODUCTION_TABLES, statements=PRODUCTION_STATEMENTS, caveats=(PRODUCTION_IS, PRODUCTION_COMPARED))
+
+
+def service_production_kommune(request: Request) -> Answer:
+    """The same for one kommune."""
+    _has_production(request.db)
+    code = request.path_args["code"]
+    found = service_production_kommuner_of(request.db, code)
+    if code not in found:
+        raise ApiError(404, f"no kommune {code!r} has figures for what its services cost to run in this build")
+    return Answer(found[code], PRODUCTION_TABLES, statements=PRODUCTION_STATEMENTS, caveats=(PRODUCTION_IS, PRODUCTION_COMPARED))
+
+
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
 SERVICE_TYPES_ARE = ("A service type is a kind of service a kommune or fylkeskommune provides, written down by a language model from the text of the law: "
                      "who receives it, and the sections it is read from, each with a role (the right, the duty, who is responsible). The list was "
@@ -2777,6 +2831,15 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    PRODUCTION_IS: ("Drift er det kommunen brukte på å lage tjenesten i regnskapsåret: det den gjorde selv, og det den kjøpte i stedet (SSBs KOSTRA, tabell "
+                    "12367, kommunen med foretakene sine). Det som er betalt ut til folk, står for seg og er ikke med i driften. Hvilke regnskapsposter som hører til en "
+                    "tjeneste, hva som er utbetaling, og hva som er talt, er vårt eget oppsett. Ingen som kjenner fagfeltet, har gått gjennom det. "
+                    "Administrasjonen vises for seg og er ikke fordelt på tjenestene, så den fulle kostnaden for en tjeneste er høyere. Tallet for landet er "
+                    "summen av kommunene der utbetalingen er kjent."),
+    PRODUCTION_COMPARED: ("Kroner per sak eller bruker er driften delt på det SSB teller. Tallet sier ikke om tjenesten er god, om folk fikk det de har rett på, "
+                          "eller hvor lenge de ventet. Det varierer med hva brukerne trenger, hvordan kommunen fører regnskapet, og hvor liten den er. Vi "
+                          "sammenligner med den midterste halvdelen av kommunene på omtrent samme størrelse (under 5 000, 5 000 til 19 999, og 20 000 "
+                          "innbyggere eller flere) som har minst 20 saker eller brukere. Ingen er rangert, og et lavere tall er ikke en innsparing noen har funnet."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -2966,6 +3029,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
+    PRODUCTION_IS: "Tallene er SSBs, men hva som hører til hver tjeneste, er vårt oppsett, som ingen fagperson har gått gjennom.",
+    PRODUCTION_COMPARED: "Et lavt tall betyr ikke at tjenesten er god, og det er ikke en innsparing.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
@@ -3078,6 +3143,9 @@ ROUTES: tuple[Route, ...] = (
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
           kommune, (), KOMMUNE_TABLES),
+    Route("/v1/service-production", "What each service costs the kommuner to run, apart from what they pay out, against the cases, applications, children or users SSB "
+          "counts: SSB's figures, on the project's unreviewed list of services", service_production, (), PRODUCTION_TABLES),
+    Route("/v1/service-production/{code}", "The same for one kommune", service_production_kommune, (), PRODUCTION_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),

@@ -86,6 +86,8 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kommune_population", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
+    ("table service_production_kommune", "region_name"): _KOMMUNE,
+    ("data/service_production/*.json", "region_name"): _KOMMUNE,
     ("table section_kostra_indicator_kommune", "region_name"): _KOMMUNE,
     ("data/section_kostra_indicators.json", "region_name"): _KOMMUNE,
     ("table rundskriv_comment", "comment"): _COMMENT,
@@ -247,7 +249,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/service_production/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):

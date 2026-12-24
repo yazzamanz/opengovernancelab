@@ -8,6 +8,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/kommuner.html              every kommune with figures            les/kommune/<number>.html
     les/tjenester.html             the draft service types               les/tjeneste/<id>.html
     les/tjenesteomrader.html       service areas with cost and users     les/tjenesteomrade/<id>.html, les/kostnad/<line>.html
+    les/drift.html                 what each service costs to run, apart from what is paid out
     les/lover.html                 laws by first letter                  les/lover-<letter>.html
     les/forskrifter.html           regulations by year                   les/forskrifter-<year>.html
     les/dokument/<id>.html         one law or regulation with its text; a long one goes on in <id>-2.html and so on
@@ -427,15 +428,38 @@ def _planning_note(area: dict[str, Any], line: dict[str, Any]) -> str:
             "tjenestene, og kostnaden gjelder brukere i alle aldre. Beløpet per innbygger i gruppen er derfor ikke det en eldre innbygger koster.")
 
 
+PRODUCTION_HEADS = ["Tjeneste", "Betalt ut, 1000 kr", "Drift, 1000 kr", "Antall", "Drift per stykk, kr"]
+
+
+def _production_row(service: dict[str, Any], figures: dict[str, Any]) -> list[str]:
+    count = f"{number(figures['count'])} {service['count_label']}" if service["count_label"] and figures["count"] is not None else "ikke oppgitt"
+    return [escape(service["label"]), number(figures["payouts"]) if service["payout_label"] else "ingen", number(figures["operations"]), escape(count), number(figures["kroner_per_unit"])]
+
+
+def _production(pages: _Pages) -> None:
+    """What each service costs to run, apart from what is paid out: the country. A kommune's own figures stand on its page."""
+    services = pages.data("service_production.json", [])
+    if not services:
+        return
+    notes = [p(f"<strong>{escape(s['label'])}.</strong> ", escape(" ".join(x for x in (s["note"], s["no_count_reason"]) if x))) for s in services if s["note"] or s["no_count_reason"]]
+    pages.write("drift.html", "Hva det koster å drive tjenestene", [
+        p("Drift er det kommunene bruker på å lage tjenesten. Det som betales ut til folk, står for seg. Drift per stykk er driften delt på det SSB teller."),
+        p("Et lavt tall betyr ikke at tjenesten er god, og det er ikke en innsparing."),
+        table(f"Alle kommuner med tall lagt sammen, regnskap {services[0]['year']} (SSB KOSTRA)", PRODUCTION_HEADS, [_production_row(s, s) for s in services]),
+        "<h2>Hva tallene omfatter</h2>", *notes, p(pages.to("drift.html", "kommuner.html", "Velg en kommune"), " for å se dens egne tall.")], ["service_production"], "produksjon/alle", ["service_production.json"])
+
+
 def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, list[dict[str, Any]]]) -> None:
     lines = [(area, line) for area in areas for line in area["cost_lines"]]
     forecasts = pages.data("service_area_forecasts.json", {})
     names = {row["region_code"]: row["region_name"] for rows in figures.values() for row in rows}
     of = {(cost, row["region_code"]): row for cost, rows in figures.items() for row in rows}
     in_order = sorted(names, key=lambda code: (names[code].lower(), code))
+    production = {s["id"]: s for s in pages.data("service_production.json", [])}
     pages.write("kommuner.html", "Kommuner", [
         p(f"{number(len(names))} kommuner med regnskapstall fra SSB. Hver side viser hva kommunen brukte på {number(len(lines))} tjenester, brukerne, og SSBs framskriving av innbyggerne."),
         p("Tjenestene er de samme for alle kommuner, og står i ", pages.to("kommuner.html", "tjenester.html", "listen over tjenester"), "."),
+        p(pages.to("kommuner.html", "drift.html", "Hva det koster å drive tjenestene"), " i hele landet, uten det som betales ut.") if production else "",
         ul(pages.to("kommuner.html", f"kommune/{code}.html", names[code]) + f" ({code})" for code in in_order)], ["service_area_kommuner"], "kommune/alle", ["service_areas.json"])
     for code in in_order:
         here, short, blocks = f"kommune/{code}.html", [], []
@@ -474,11 +498,16 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             else:
                 blocks.append(p("Ingen framskriving for denne linjen."))
             short.append(escape(said + "."))
+        own = pages.data(f"service_production/{code}.json", {}) if production else None
+        if own:
+            blocks += ['<h2 id="drift">Hva det koster å drive tjenestene</h2>', p("Drift og det som er betalt ut, hver for seg. Et lavt tall betyr ikke at tjenesten er god. ", pages.to(here, "drift.html", "Hva tallene omfatter"), "."),
+                       table(f"{names[code]}, regnskap (SSB KOSTRA)", PRODUCTION_HEADS, [_production_row(production[x["service_id"]], x) for x in own["lines"]])]
         pages.write(here, f"{names[code]}: tjenester, kostnad og framskriving", [
             "<h2>Kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
-            *blocks], ["service_area_kommune"], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json"])
+            *blocks], ["service_area_kommune", *(["service_production_kommune"] if own else [])], f"kommune/{code}",
+            ["service_areas.json", "service_area_forecasts.json", *([f"service_production/{code}.json"] if own else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
         note = _planning_note(area, line)
@@ -700,6 +729,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     counted = _documents(pages, documents, {s["section_id"] for x in areas for s in x["sections"]})
     _lists_of_documents(pages, documents)
     _service_areas(pages, areas)
+    _production(pages)
     _kommuner(pages, areas, services["kommuner"])
     _service_types(pages, areas)
     _lovlab(pages, areas, counted)

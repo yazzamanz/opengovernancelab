@@ -26,6 +26,9 @@ years, each beside the figure for the whole country. ``population`` is the
 kommune's residents today and in SSB's projection, whole and per age group.
 Neither is worked out here, apart from adding ages together.
 
+``production`` is what it costs to run each service, apart from what is paid
+out, against how much is delivered: ``ogl_ontology.groups.production``.
+
 Amounts are in 1000 kroner, as SSB publishes them. Per resident and per user
 are in kroner. These are accounts for one year, not budgets.
 """
@@ -35,7 +38,7 @@ from __future__ import annotations
 from typing import Any, Iterable, Mapping, Sequence
 
 from ..ids.builders import region_id
-from . import _rows, load_service_areas, source_details
+from . import _rows, load_service_areas, production, source_details
 
 RECORD_TYPE = "kommune_service_costs"
 ACCOUNTS_TABLE = "ssb:table:12367"
@@ -114,6 +117,9 @@ def kommune_costs(
     """One record per kommune. ``profiles`` gives residents per group, ``user_observations`` SSB's user counts."""
     lines = list(lines if lines is not None else load_cost_lines())
     accounts, user_observations = list(accounts), list(user_observations)
+    produced = {r["region_code"]: r for r in accounts if r.get("type") == production.RECORD_TYPE}   # one record per kommune, not one per cell
+    accounts = [r for r in accounts if r.get("type") != production.RECORD_TYPE]
+    services = production.load_services() if produced else []
     tables = {d["table"]: d for d in source_details([*accounts, *user_observations])}
     amounts: dict[str, dict[tuple[str, str], Any]] = {}
     financing: dict[str, dict[str, Any]] = {}
@@ -144,6 +150,12 @@ def kommune_costs(
     for record in user_observations:
         cell = ";".join(f"{name}={value}" for name, value in sorted(record["dimensions"].items()))
         users[(record["region_code"], record["table"], record["contents_code"], cell)] = _year_value(record)
+
+    users_of: dict[str, list[Mapping[str, Any]]] = {}
+    for record in user_observations if produced else ():
+        users_of.setdefault(record["region_code"], []).append(record)
+    if any(r["year"] != year for r in produced.values() for year in years):
+        raise ValueError("the production records are from another year than the accounts")
 
     out = []
     for code in sorted(regions):
@@ -206,6 +218,8 @@ def kommune_costs(
                 {"figure": name, "years": {year: {"value": value, "country": (found.get("country_years") or {}).get(year)} for year, value in sorted(found["years"].items())}}
                 for name, art in KEY_FIGURES.items() if (found := key_figures.get(code, {}).get(art))],
             "population": populations.get(code),
+            "production": production.lines(produced[code], users_of.get(code, ()), next((g["registered"] for g in (populations.get(code) or {"groups": []})["groups"] if g["group_id"] == WHOLE), None),
+                                           services) if code in produced else [],
             "lines": out_lines,
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
             "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
