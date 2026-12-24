@@ -108,6 +108,7 @@ function servicesPart(s) {
     folded("Slik har vi regnet", el("ul", {}, ["KI har koblet " + number(s.sections) + " paragrafer til " + number(s.services) + " tjenester, og tjenestene til områder i regnskapet. " + number(s.sections_listed) + " av paragrafene står i listen over mulige plikter lenger opp. Resten av den listen er ikke med i regnestykket.",
       "Hvert område i regnskapet er telt én gang, også når mange paragrafer krever det samme. Hele området er med, også når loven bare krever en del av det.",
       "Tallene er lagt sammen fra regnskapene til " + number(s.kommuner_with_figures) + " kommuner. " + (same ? "Summen er den samme som SSBs eget tall for landet." : "SSBs eget tall for landet er " + kroner(s.ssb_all.gross) + "."),
+      "Når en kommune kjøper en tjeneste av en annen, kan utgiften stå i begge regnskapene. Derfor kan tallet før inntekter være noe for høyt. Vi vet ikke hvor mye.",
       "Pensjon som bare flytter utgifter mellom år, er holdt utenfor. Det samme gjelder fylkeskommunene, renter og avdrag."].map(t => el("li", {}, t)))),
     source(outside(ACCOUNTS, "SSB, tabell 12367"), " (regnskap for " + s.year + ") og Lovdata. Vi har lagt sammen tallene."));
 }

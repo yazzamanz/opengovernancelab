@@ -1151,7 +1151,7 @@ COUNTRY_ECONOMY_IS = ("The key figures and the figure for the whole country are 
                       "limit is set for what is good or bad.")
 COUNTRY_SERVICES_ARE = ("What the kommuner spent on the services that a law or regulation says they must have, added from each kommune's accounts (SSB table 12367). It is the cost of the whole service and not what the rules cause: "
                         "the law requires the service and does not set what it is to cost. Each KOSTRA function is counted once, and whole. A model wrote which sections a service rests on and which functions pay for it, and nobody has "
-                        "reviewed it. A function that is not tied to a section can be required by law too. Fylkeskommuner, interest and the settlement of pension costs between years are not in it.")
+                        "reviewed it. A function that is not tied to a section can be required by law too. Gross amounts can count a service twice when one kommune buys it from another. Fylkeskommuner, interest and the settlement of pension costs between years are not in it.")
 COUNTRY_BRIEF_IS = ("The summary is written by a language model from these figures and from named public sources, and nobody has reviewed it: each statement says whether it is a fact, an analysis or a "
                     "proposal, and names what it rests on.")
 COUNTRY_STATEMENTS = {"link_class": "derived", "review_status": None,
@@ -2821,7 +2821,7 @@ NORWEGIAN: dict[str, str] = {
                         "Paragrafer som er borte, er ikke med, så det mangler mest for de eldste årene."),
     COUNTRY_SERVICES_ARE: ("Det kommunene brukte på tjenester som lov eller forskrift sier at de må ha, lagt sammen fra regnskapet til hver kommune (SSB, tabell 12367). Det er kostnaden for hele tjenesten, ikke det reglene koster: "
                            "loven krever tjenesten, men fastsetter ikke hva den skal koste. Hvert område i regnskapet er telt én gang, og helt. KI har koblet paragrafene til tjenestene og tjenestene til regnskapet, og ingen har kontrollert det. "
-                           "Et område uten kobling kan også være krevd i lov. Fylkeskommunene, renter og pensjon som bare flytter utgifter mellom år, er ikke med."),
+                           "Et område uten kobling kan også være krevd i lov. Kjøper en kommune en tjeneste av en annen, kan bruttoutgiften være med hos begge. Fylkeskommunene, renter og pensjon som bare flytter utgifter mellom år, er ikke med."),
     COUNTRY_ECONOMY_IS: ("Nøkkeltallene og tallet for hele landet er SSBs egne (KOSTRA, tabell 12143). Hvor mange kommuner som er under null, medianene, gruppene etter størrelse og summene over kommunene har vi regnet "
                          "ut av SSBs tall, for de kommunene som har tall. Hvor mange det er, står ved siden av. Ett enkelt år sier lite om en kommune. Ingenting her er en rangering, og vi setter ingen grense for hva som er godt eller dårlig."),
     COUNTRY_BRIEF_IS: ("Oppsummeringen er skrevet av KI ut fra disse tallene og navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er et faktum, en analyse eller et forslag, og viser hva den bygger på."),
