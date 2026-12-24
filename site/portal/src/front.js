@@ -159,10 +159,10 @@ function roleChoice(now) {
     return now === "kommuneleder" ? el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"), all)
       : el("details", { class: "roles bytt not-in-note" }, el("summary", { id: "rolle-bytt" }, "Bytt rolle"), all); }
   return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
-    el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult."),
+    el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult. ", ISSUES_BY),
     el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
     el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
-    el("p", { class: "soft" }, ISSUES_BY + " Kildene vi bygger på, står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
+    el("p", { class: "soft" }, "Kildene til utfordringene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.

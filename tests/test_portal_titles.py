@@ -70,6 +70,12 @@ def test_every_view_has_exactly_one_h1_also_one_that_could_not_be_made(found):
     assert {view: found[view]["h1"] for view in VIEWS if len(found[view]["h1"]) != 1} == {}
 
 
+def test_a_roles_page_says_who_wrote_the_challenge_and_names_no_source_that_it_does_not_rest_on(found):
+    """QA on PR 651: "Kilde: Lovdata" stood between the heading and a challenge that AI wrote from Riksrevisjonen's report."""
+    page = found["for/utreder"]
+    assert "Kilde" not in page["after"] and page["listFrom"].startswith("Kilde") and "Lovdata" in page["listFrom"]   # the list of sections does come from there
+
+
 def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title(found):
     assert found[""]["title"] == SITE and found["finnes-ikke"]["title"] == SITE   # an address the router does not know shows the front page
     for view in VIEWS:
