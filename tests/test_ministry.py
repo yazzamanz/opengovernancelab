@@ -138,7 +138,7 @@ def figures_of(build: Build) -> MinistryFigures:
 
 
 def built(folder: Path, audits: list[dict] = AUDITS, **changed) -> Build:
-    build = make_build(folder, json.loads(json.dumps(small_graph()).replace("Kunnskapsdepartementet", HOD)))   # a law of the ministry the summary is of
+    build = make_build(folder, json.loads(json.dumps(small_graph()).replace('"Kunnskapsdepartementet"', f'"{HOD}", "Stortinget"')))   # a law of the ministry the summary is of
 
     def put(name: str, rows: list[dict]) -> None:
         path = folder / ("drafts.jsonl" if name == modeltext.INPUT else f"{name}.jsonl")   # the drafts the small build has are written over
@@ -181,7 +181,7 @@ def test_a_ministrys_answer_has_everything_its_page_shows(served):
 def test_the_list_has_each_in_short_and_the_audits_that_wait_without_findings(served):
     body = get(served[1], "/v1/ministries")
     assert [r["number"] for r in body["page"]["audits_waiting"]] == [9]
-    assert all("short" in r for r in body["data"])
+    assert {r["ministry"]: r["own_page"] for r in body["data"]} == {r["ministry"]: r["ministry"] != "Stortinget" for r in body["data"]} and len(body["data"]) > 1 and any("short" in r for r in body["data"])
 
 
 def test_each_ministry_has_one_file_and_the_static_portal_answers_as_the_service_does(served):
@@ -195,8 +195,8 @@ def test_each_ministry_has_one_file_and_the_static_portal_answers_as_the_service
 @needs_node
 def test_the_reader_gives_the_same_answer_from_the_files(served):
     dist, api = served
-    answers, outside = run_reader(dist, [("/ministries", {}), (f"/ministries/{HOD}", {})])
-    assert outside == [] and [x["body"]["data"] for x in answers] == [get(api, "/v1/ministries")["data"], get(api, "/v1/ministries/" + quote(HOD))["data"]]
+    answers, outside = run_reader(dist, [("/ministries", {}), (f"/ministries/{HOD}", {}), ("/ministries/Stortinget", {})])
+    assert outside == [] and [x["body"]["data"] for x in answers] == [get(api, "/v1/ministries")["data"], get(api, "/v1/ministries/" + quote(HOD))["data"], get(api, "/v1/ministries/Stortinget")["data"]]
 
 
 def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai_wrote(served):
@@ -282,9 +282,23 @@ def test_a_part_that_was_not_fetched_is_said_in_words_with_the_way_to_the_source
     assert "Vi fikk ikke hentet" in text(node) and "Det betyr ikke at det ikke finnes." in text(node) and source in find(node, "a")[0]["attrs"]["href"]
     glance = text(render("ministry.glance", {"__args": [HOD, {"budget": None, "staff": None, "lines": None, "audits": None}]}))
     assert glance.count("Ikke hentet denne gangen") == 4 and "0" not in glance
-    row = {"ministry": HOD, "short": {"budget": None, "fte": 100, "audits": None, "headline": None}}
+    row = {"ministry": HOD, "own_page": True, "short": {"budget": None, "fte": 100, "audits": None, "headline": None}}
     card = text(render("ministry.cards", {"__args": [[row]]}))
     assert "Budsjettet er ikke hentet denne gangen" in card and "rapportene fra Riksrevisjonen er ikke hentet" in card
+
+
+@needs_node
+def test_a_name_that_is_no_ministry_is_said_to_have_no_figures_and_not_that_they_were_not_fetched(served):
+    """Lovdata names Stortinget and Statsministerens kontor in some headers. The build fetched every source, so nothing may say that it did not."""
+    api = served[1]
+    data = get(api, "/v1/ministries/Stortinget")["data"]
+    assert data["own_page"] is False and data["documents"] and data["budget"] is data["brief"] is None
+    said = text(render("ministry.absent", {"__args": ["Stortinget", data]}))
+    assert "Stortinget er ikke et departement" in said and "ikke hentet" not in said and "KI-oppsummeringen" not in said
+    listed = text(render("ministry.cards", {"__args": [get(api, "/v1/ministries")["data"]]}))
+    assert HOD in listed and "Stortinget" not in listed and "ikke hentet" not in listed
+    empty = {"own_page": True, "budget": None, "staff": None, "lines": None, "audits": None, "brief": None}
+    assert "Vi fikk ikke hentet" in text(render("ministry.absent", {"__args": [HOD, empty]})) and render("ministry.absent", {"__args": [HOD, get(api, "/v1/ministries/" + quote(HOD))["data"]]}) is None
 
 
 def test_the_plain_page_says_what_was_not_fetched(served):
@@ -299,7 +313,7 @@ def test_figures_ahead_are_called_arithmetic_and_a_summary_on_the_list_carries_i
     api = served[1]
     said = text(render("ministry.linesPart", {"__args": [get(api, "/v1/ministries/" + quote(HOD))["data"]["lines"]]}))
     assert "Dette er et regnestykke, ikke en prognose." in said and "tabell 14825" in said
-    row = {"ministry": HOD, "short": {"budget": {"year_before": 2026, "year": 2027, "before": 100, "now": 140}, "fte": 100, "audits": {"read": 2, "sharpest": 1},
+    row = {"ministry": HOD, "own_page": True, "short": {"budget": {"year_before": 2026, "year": 2027, "before": 100, "now": 140}, "fte": 100, "audits": {"read": 2, "sharpest": 1},
                                       "headline": {"kind": "analyse", "text": "Flere eldre", "facts": ["x"], "mark": "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert."}}}
     card = text(render("ministry.cards", {"__args": [[row]]}))
     assert "Analyse fra KI" in card and "Ikke validert." in card and "2 rapporter fra Riksrevisjonen, 1 med strengeste kritikk" in card

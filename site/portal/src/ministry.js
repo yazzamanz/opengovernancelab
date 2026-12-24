@@ -78,7 +78,7 @@ function budgetPart(b) {
     el("h3", {}, "Hva slags utgifter det er"), country.bars(b.groups.map(g => ({ name: GROUP[g.group], said: kr(g.now) + ", " + more(g.now, g.before), parts: pair(g) })), Math.max(...b.groups.map(g => g.now), 1), "Utgifter etter type"),
     folded("Se alle kapitlene (" + number(b.chapters.length) + ")", dataTable("Vedtatt budsjett i millioner kroner, uten lån og kapital.", [{ head: "Kapittel", value: label, cell: c => outside(c.url, label(c)) }, { head: String(b.year_before), number: true, value: c => c.before, cell: c => number(Math.round(c.before / 1e6)) },
       { head: String(b.year), number: true, value: c => c.now, cell: c => number(Math.round(c.now / 1e6)) }, { head: "Endring", number: true, value: c => c.now - c.before, cell: c => signed(Math.round((c.now - c.before) / 1e6), number) }], b.chapters, { id: "d-kapitler", label: "Finn et kapittel" })),
-    b.adopted_by === "stortinget" ? null : el("p", {}, "Dette er det nyeste vedtatte budsjettet vi har. Har Stortinget vedtatt et nyere, fikk vi ikke hentet det. ", outside("https://www.stortinget.no/no/Saker-og-publikasjoner/Statsbudsjettet/", "Se statsbudsjettet hos Stortinget"), "."),
+    b.adopted_by === "stortinget" ? null : el("p", {}, "Dette er det nyeste vedtatte budsjettet vi har. Har Stortinget vedtatt et nyere, fikk vi ikke hentet det. ", outside("https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/", "Se vedtakene hos Stortinget"), "."),
     el("p", { class: "soft" }, "Tallene er ikke justert for prisvekst, og oppgaver kan ha flyttet mellom departementer. En endring betyr derfor ikke alltid mer eller mindre til tjenesten."),
     source(b.adopted_by === "stortinget" ? ["Stortingets budsjettvedtak for " + b.year + " og ", outside("https://statsregnskapet.dfo.no/", "DFØ"), " for " + b.year_before + ". Vi har lagt sammen tallene."] : [outside("https://statsregnskapet.dfo.no/", "DFØ, bevilgninger"), ". Vi har lagt sammen tallene."]));
 }
@@ -97,16 +97,21 @@ const unknown = m => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul
   ["Fristene for det departementet selv har på høring. ", link("horinger", "Se de nyeste høringene fra departementene"), "."]].filter(Boolean).map(t => el("li", {}, t))));
 
 const NO_BRIEF = "KI-oppsummeringen er ikke med denne gangen. Vi viser den bare når alle tallene den bygger på, er hentet og er de samme som da den ble skrevet.";
+const NO_PAGE = " er ikke et departement, men Lovdata oppgir navnet i noen lover eller forskrifter. Derfor har vi ikke laget en side med budsjett, tall og rapporter her. Under står lovene og forskriftene.";   // own_page false: nothing failed, there is nothing to fetch
 const NOTHING = "Vi fikk ikke hentet budsjettet, brukertallene, årsverkene eller rapportene fra Riksrevisjonen da siden ble bygget. Under står lovene og forskriftene.";
+// What the page says in place of what it does not have: a name with no page of figures, a build that fetched nothing, or a summary left out.
+function absent(name, m) {
+  const words = !m.own_page ? [name + NO_PAGE] : [m.brief ? null : NO_BRIEF, [m.budget, m.staff, m.lines, m.audits].some(Boolean) ? null : NOTHING].filter(Boolean);
+  return words.length ? el("div", {}, words.map(w => el("p", { class: "note" }, w))) : null;
+}
 async function open(...args) {
   const place = args.length > 1 && PLACES.includes(args.at(-1)) ? args.pop() : null, name = args.join("/");
   const body = await api("/ministries/" + enc(name)), m = body.data, held = [m.budget, m.staff, m.lines, m.audits].some(Boolean);
   visit(short(name, 30));
   const parts = !held ? [] : [["riksrevisjonen", "Riksrevisjonen"], !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
-  show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "Departement"), el("h1", { class: "small" }, name),
+  show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, m.own_page ? "Departement" : "Lover og forskrifter"), el("h1", { class: "small" }, name),
     held ? glance(name, m) : null,
-    m.brief ? brief.draw(m.brief, name, null, null, { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : el("p", { class: "note" }, NO_BRIEF),
-    held ? null : el("p", { class: "note" }, NOTHING),
+    m.brief ? brief.draw(m.brief, name, null, null, { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m),
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
     held ? [auditsPart(name, m.audits), linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
     el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
@@ -117,7 +122,7 @@ async function open(...args) {
 
 // The list: what each ministry has to decide on, in one line that AI wrote and is marked as such, and three figures. By name, so nobody is ranked.
 function cards(rows) {
-  const some = rows.filter(r => r.short).sort((a, b) => a.ministry.localeCompare(b.ministry, "nb"));
+  const some = rows.filter(r => r.own_page && r.short).sort((a, b) => a.ministry.localeCompare(b.ministry, "nb"));
   if (!some.length) return null;
   if (!some.some(r => r.short.budget || r.short.fte || r.short.audits)) return null;   // nothing was fetched: the list says so (lists.js)
   const one = r => { const s = r.short, b = s.budget; return el("li", {}, el("h3", {}, link(at(r.ministry), r.ministry)),
@@ -130,5 +135,5 @@ function waiting(rows) {
   return !rows || !rows.length ? null : el("section", {}, el("h2", {}, "Rapporter Stortinget ikke er ferdig med"), el("p", {}, "Riksrevisjonen har levert disse. Vi viser funnene på siden til departementet når komiteen har behandlet dem."),
     el("ul", {}, rows.map(a => el("li", {}, outside(a.document_url, a.title), " ", el("span", { class: "soft" }, auditName(a) + ". "), outside(a.case_url, "Se saken")))));
 }
-return { open, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, NOTHING };
+return { open, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
 })();

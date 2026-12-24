@@ -264,7 +264,7 @@ def ministries_of(db: sqlite3.Connection) -> dict[str, Any]:
                 row[f"{many}_with_duty_candidates"] += 1
                 row[f"{one}_duty_candidates"] += duties_on[key]
     pages = ministry_pages(db)
-    rows = [{"ministry": m, **row, "short": ministry_in_short(pages.get(m))} for m, row in found.items()]
+    rows = [{"ministry": m, "own_page": m in ministry_figures.MINISTRIES, **row, "short": ministry_in_short(pages.get(m))} for m, row in found.items()]
     rows.sort(key=lambda r: (-(r["law_duty_candidates"] or 0), -r["laws"], -r["regulations"], r["ministry"]))
     return {"rows": rows, "page": {"ministries": len(rows), **total, **without, "audits_waiting": audits_waiting(db)}, "duty_candidates": duties_on if with_duties else None}
 
@@ -338,7 +338,7 @@ def ministry(request: Request) -> Answer:
                  for d in request.rows('SELECT * FROM "document" WHERE EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)', (name,))]
     documents.sort(key=lambda d: (d["kind"] != "law", -(d["duty_candidates"] or 0), d["id"]))
     tables, said = _decrees_said(any(d["in_force_decree"] for d in documents))
-    page = ministry_pages(request.db).get(name) or dict.fromkeys(MINISTRY_PARTS)   # Stortinget and Statsministerens kontor stand in the headers of a few regulations, and have no page of their own
+    page = ministry_pages(request.db).get(name) or dict.fromkeys(MINISTRY_PARTS)   # own_page says it: Stortinget and Statsministerens kontor stand in the headers of a few regulations and have no page of figures
     return Answer({**row, **page, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
 
 
