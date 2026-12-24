@@ -2318,7 +2318,9 @@ MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
     "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
     "45 per cent in regulations; with the second set of rules 65 and 59. The project's QA, another AI session, read 10 finds by the second set of rules drawn at random, and all 10 were duties. A duty in a section "
-    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide.")
+    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide. "
+    "Checked on 24 December 2026 against the editors' notes in a register kommuner use for delegation, for one kommune: of the sections of laws with a duty, by the notes and by our program or AI, both lists together "
+    "have about 79 per cent, and in the six regulations the register covers about 65. Most of what is missing never names a kommune, such as duties on schools, on the child welfare service and at elections.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
 MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -2743,7 +2745,9 @@ NORWEGIAN: dict[str, str] = {
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
         "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
         "i forskrift. Med det nye programmet er det 65 og 59. Prosjektets QA, som også er KI, leste 10 trukne funn av det nye programmet, og alle 10 var plikter. En plikt i en paragraf som aldri nevner en "
-        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor."),
+        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor. "
+        "Kontrollert 24. desember 2026 mot merknadene i et register kommuner bruker til delegering, for én kommune: Av lovparagrafene som har en plikt både etter merknadene og etter programmet vårt eller KI, har de to listene "
+        "til sammen omtrent 79 prosent, og i de seks forskriftene registeret dekker, omtrent 65. Det meste som mangler, nevner aldri en kommune, for eksempel plikter for skoler, for barnevernet og ved valg."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
@@ -2963,7 +2967,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
     MORE_DUTIES_ARE: "Uvalidert utkast: paragrafene kan legge en plikt på en kommune, men ingen jurist har vurdert dem.",
     MORE_DUTIES_BY_AI: "Hvor ofte KI-funnene er riktige, er ikke målt; i en KI-prøve var 10 av 15 klare plikter.",
-    MORE_DUTIES_MEASURED: "Målt mot en fasit laget av KI: listene mangler fortsatt mange plikter, og tallene er trolig for gode.",
+    MORE_DUTIES_MEASURED: "KI-måling: listene mangler omtrent hver femte plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
     DUTIES_COMPARED: "Andre har talt oppgaver, denne listen teller paragrafer; like tall viser ikke at den er fullstendig.",
     KOR_IS: "Radene er rapporteringsplikter slik registeret KOR oppgir dem; om alle er med, er ukjent.",
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
