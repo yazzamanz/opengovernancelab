@@ -338,7 +338,7 @@ async function kommuneView(asked) {
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      said, picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
+      said, picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, whole ? ownSources(chosen.name, whole.data.own_sources) : null, notKnown(chosen.name, !!said), caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
     foot(...[types, areas, duties, whole].filter(Boolean));
     return;

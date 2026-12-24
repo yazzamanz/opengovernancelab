@@ -19,7 +19,9 @@
 // feil: what the portal says is wrong (a connection, a figure, a text). teknisk: the page itself does not work. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
 // vurdering: a person who knows the field says what is right and wrong in a draft. It is a reader's word like any other: it
 // validates nothing, since who wrote it is not known.
-export const KINDS = { feil: "Feil i innholdet", teknisk: "Noe på siden virker ikke", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", vurdering: "Faglig vurdering av et utkast", annet: "Annet" };
+// kilde: where a kommune publishes something the portal should know of (issue #605). Who sends it does not matter: the link leads to
+// the kommune's own site, or to a page that site links to, and that is what is checked before anything is used.
+export const KINDS = { feil: "Feil i innholdet", teknisk: "Noe på siden virker ikke", forslag: "Forslag til forbedring", ide: "Idé til ny bruk", vurdering: "Faglig vurdering av et utkast", kilde: "Tips om en kilde fra kommunen", annet: "Annet" };
 // The part of the portal a report is about, chosen by the reader from this list. Only the list's own words reach the issue.
 export const AREAS = { paragraf: "Paragrafer og hva som viser til dem", sok: "Søk i lovteksten", historikk: "Paragrafens historikk og Stortingets vedtak", horing: "Fra høring til vedtak",
   eu: "EU-rettsakter", skjema: "Skjemaer og lovhjemler", kommune: "Kommunens oppgaver og plikter", kostnad: "Brukere, kostnad og framskriving", lab: "Lovlab (prøv en endring)",
@@ -28,11 +30,11 @@ export const MAX_MESSAGE = 4000;
 // The kinds that say the content is right or wrong. Without a source such a report is only a claim, and the project does
 // not change a connection on a claim (the owner, 23 Dec 2026, issue #536). So these are not taken without a link to the
 // source ("source") and what the source says ("says"). What is wrong with the page itself can be seen on the page.
-export const NEEDS_SOURCE = ["feil", "vurdering"];
+export const NEEDS_SOURCE = ["feil", "vurdering", "kilde"];
 export const MAX_LINK = 1000, MAX_SAYS = 1500;
 // Sites where the law, a public body or the EU publishes its own texts and figures; a name covers what stands under it
 // (kommune.no covers oslo.kommune.no). It says where a link goes. It does not say that the source supports the report.
-export const OFFICIAL = ["lovdata.no", "stortinget.no", "regjeringen.no", "dep.no", "kommune.no", "ssb.no", "riksrevisjonen.no", "statsforvalteren.no", "domstol.no", "sivilombudet.no",
+export const OFFICIAL = ["lovdata.no", "stortinget.no", "regjeringen.no", "dep.no", "kommune.no", "herad.no", "suohkan.no", "ssb.no", "riksrevisjonen.no", "statsforvalteren.no", "domstol.no", "sivilombudet.no",
   "dfo.no", "digdir.no", "norge.no", "altinn.no", "brreg.no", "dibk.no", "udir.no", "bufdir.no", "helsedirektoratet.no", "helsetilsynet.no", "fhi.no", "nav.no", "skatteetaten.no", "imdi.no", "husbanken.no",
   "miljodirektoratet.no", "arbeidstilsynet.no", "datatilsynet.no", "uutilsynet.no", "kartverket.no", "geonorge.no", "dsb.no", "nve.no", "vegvesen.no", "mattilsynet.no", "europa.eu", "efta.int"];
 // The portal and its own repository are what a report is about, so they prove nothing.
@@ -60,6 +62,8 @@ const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 // Signs that cannot be seen: zero-width signs, direction marks and the like. They are taken out everywhere, so that a
 // report cannot look empty or read in another order than it is written.
 const UNSEEN = /[\p{Cf}\u2028\u2029]/gu;
+// A kommune's number is four digits. Anything else is not one and is not written.
+const kommuneOf = text => (/^\d{4}$/.test(String(text ?? "")) ? String(text) : null);
 const oneLine = text => String(text ?? "").replace(UNSEEN, "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
 // The title is plain text on GitHub, but it is shown in lists and in mail. Letters, digits and a few signs only: no
 // slash, colon, number sign or ampersand, so no address and nothing shaped like a reference to an issue.
@@ -78,7 +82,7 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 export function issueFor(report, now = new Date(), ownHost = "") {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "kommune"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
@@ -103,9 +107,11 @@ export function issueFor(report, now = new Date(), ownHost = "") {
   const body = [
     "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
+    ...(kind === "kilde" ? ["**Et tips om en kilde fra en kommune.** Hvem som har sendt det, er ikke kjent. Kilden brukes bare når den ligger på kommunens eget nettsted, eller kommunens eget nettsted lenker til den.", ""] : []),
     ...(kind === "vurdering" ? ["**En faglig vurdering fra en leser.** Den validerer ingenting: hvem som har skrevet den, er ikke kjent.", ""] : []),
     `- Slag: ${KINDS[kind]}`,
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
+    ...(kommuneOf(report.kommune) ? [`- Kommunenummer: ${kommuneOf(report.kommune)}`] : []),
     ...(source ? [`- Kilde: ${source.official ? "lenke til et offisielt nettsted" : "lenke til et nettsted som ikke er på listen over offisielle"}. Ingen har kontrollert at kilden sier det meldingen påstår.`] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,

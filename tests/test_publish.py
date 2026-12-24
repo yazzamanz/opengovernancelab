@@ -14,7 +14,7 @@ import pytest
 from ogl_publish.api import FORMS_LICENCE, MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -460,6 +460,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
                    Input(name="service_area_links", path=str(tmp_path / "area_links.jsonl"), **lovdata),
                    Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
                          sha256_covers=servicecosts.COVERS),
+                   Input(name=kommunesources.INPUT, path=str(kommunesources.FILE), source=kommunesources.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=kommunesources.ATTRIBUTION),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
                    Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="this project's drafts by a language model", licence="Apache-2.0", licence_verified=False, attribution=""),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
@@ -476,6 +477,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     origin.run(build, {})
     lawcases.run(build, {})
     servicecosts.run(build, {})
+    kommunesources.run(build, {})
     services.run(build, {})
     regelide.run(build, {})
     duties.run(build, {})
@@ -633,6 +635,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
+                elif entry["input"] == "kommune_sources":   # addresses this project collected from the kommuner's own sites; nobody states a licence for them
+                    assert entry["source"] == "kommune_own_sites" and entry["licence"] is None and entry["licence_verified"] is False
                 elif entry["input"] == "ministry_consultations":   # regjeringen.no states no licence for text
                     assert entry["source"] == "regjeringen.no" and entry["licence"] is None and entry["licence_verified"] is False
                 elif entry["input"] in ("storting_law_cases", "storting_hearings"):   # Stortinget's data service states NLOD in its terms

@@ -39,6 +39,8 @@ The owner decided on 23 Dec 2026 that nobody can have a connection changed by sa
 - **a link to the source**: a public web address to the page, document or PDF itself. A site's front page, the portal and its own repository are refused.
 - **what the source says and where**: the sentence or the figure, with section or page number.
 
+A tip about a source from the kommune itself (`feedback:kilde`, issue #605) needs the same two. How it is worked stands in [the note on sources from the kommune](2026-12-24-sources-from-the-kommune.md).
+
 The page asks for them and the function refuses a report that lacks them, so posting past the page does not get around it. The function does not open the link. It says in its own words whether the address is on a short list of official sites, and sets the label `source:official` or `source:other`. The label says where the link goes, and nothing about whether the source supports the claim.
 
 A fault in the page itself, a suggestion, an idea and a question need no source. They change no connection, figure or text in the data.

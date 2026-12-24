@@ -277,18 +277,19 @@ document.getElementById("search").addEventListener("submit", event => {
 const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", horinger: "horing", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
   arbeidsbenk: "kommune", kommune: "kommune", krav: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", departementer: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
   lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
+let standing = "";   // the page the reader stood on: a link to the form changes the address, and the view stays
 {
   const area = document.getElementById("feedback-area");
   let chosen = false;
   area.addEventListener("change", () => { chosen = true; });
-  const follow = () => { if (!chosen) area.value = AREA_OF[location.hash.replace(/^#/, "").split("/")[0]] || ""; };
+  const follow = () => { if (location.hash !== "#feedback") standing = location.hash; if (!chosen) area.value = AREA_OF[standing.replace(/^#/, "").split("/")[0]] || ""; };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
   document.getElementById("feedback-file").append(el("a", { href: REPO + "/issues/new?template=feil.yml", rel: "noopener" }, "Legg den ved i skjemaet på GitHub (krever konto)"), ".");
   // A report that the content is right or wrong needs a source; the other kinds do not (issue #536). The function that
   // takes the report holds the same rule. A field that is not shown is turned off, so that it cannot stop the form.
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
-  const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
+  const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
@@ -306,8 +307,10 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button");
   const heading = view.querySelector("h1") || view.querySelector("h2");
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
-                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
+                   page: standing || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
                    ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
+  const at = /^#kommune\/(\d{4})$/.exec(standing);   // which kommune a tip is about, when it is sent from the kommune's own page
+  if (at) report.kommune = at[1];
   button.disabled = true;
   result.replaceChildren("Sender …");
   try {
@@ -321,7 +324,7 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");

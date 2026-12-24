@@ -1111,8 +1111,9 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
-              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief")
+              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. The kommune's own sources are addresses only, found by a program or tipped by a "
+              "reader: a kommune without one is one we have found no address for, not one that publishes nothing.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief", "kommune_source")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1125,12 +1126,16 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "key_figures": [], "population": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "own_sources": [], "key_figures": [], "population": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
                 found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+    if _has_table(db, "kommune_source"):
+        for row in db.execute(f'SELECT * FROM "kommune_source" {where} ORDER BY region_code, kind', args):
+            if row["region_code"] in found:
+                found[row["region_code"]]["own_sources"].append({**{f: row[f] for f in ("kind", "url", "found_on", "read_on", "review_status")}, "closed_to_programs": bool(row["closed_to_programs"])})
     return found
 
 
