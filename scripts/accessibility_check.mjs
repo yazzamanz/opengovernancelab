@@ -96,6 +96,7 @@ export const ROUTES = [
   { name: "om-dataene", at: "om-dataene" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
+  { name: "personvern", at: "personvern" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
 ];

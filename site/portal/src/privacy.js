@@ -1,0 +1,89 @@
+// ---- the privacy statement (issue #640) -------------------------------------------------------------------------------------
+// What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
+// storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
+// is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
+const PRIVACY = { written: "2026-12-24", model: "Claude Opus 5.6" };
+const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
+  [["tema"], "om du har valgt dag- eller nattvisning"],
+  [["rolle"], "rollen du har valgt under «Vis som»"],
+  [["kommune", "kommune-navn", "lagret", "fant"], "kommunen du har valgt"],
+  [["folger"], "tjenesteområdene du følger"],
+  [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
+  [["endringer-vindu", "siste-lovdag"], "hvor langt tilbake du vil se endringer, og hvor nye lovdataene var sist du så på dem"],
+  [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
+  [["utforsk-1"], "oppsettet ditt i Utforsk, også visninger du har lagret"],
+];
+const SENT = [   // [the field; what the reader is told]
+  ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["message", "teksten du skrev"],
+  ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
+  ["page", "adressen til siden du sto på, og kommunen den gjelder"], ["view", "overskriften på siden"], ["build", "hvilken utgave av dataene du så"],
+  ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
+];
+// Everything this site has kept in the browser, and nothing another site has: a browser keeps each site's things apart.
+function forgetAll() {
+  for (const kind of ["localStorage", "sessionStorage"]) {
+    try { for (const key of Object.keys(window[kind])) if (key.startsWith("lovgraf")) window[kind].removeItem(key); } catch (error) { /* the browser keeps nothing */ }
+  }
+}
+function forgetButton() {   // asked twice, since a draft in a workbench is gone for good
+  const says = el("p", { role: "status" }), first = el("button", { type: "button" }, "Slett alt som er lagret i denne nettleseren");
+  const sure = el("button", { type: "button", class: "primary" }, "Ja, slett"), no = el("button", { type: "button" }, "Avbryt"), ask = el("p", { hidden: "" }, "Utkast du har skrevet, blir også borte og kan ikke hentes tilbake. ", sure, " ", no);
+  const open = on => { ask.hidden = !on; first.hidden = on; (on ? sure : first).focus(); };
+  first.addEventListener("click", () => { says.textContent = ""; open(true); });
+  no.addEventListener("click", () => open(false));
+  sure.addEventListener("click", () => {
+    forgetAll(); trail = []; for (const key of Object.keys(kept)) delete kept[key];   // also what the page itself remembers during the visit
+    document.getElementById("vis-som").value = ""; delete document.documentElement.dataset.theme; theme.paint(document.getElementById("tema"));
+    open(false); says.textContent = "Alt er slettet fra denne nettleseren.";
+  });
+  return el("div", {}, el("p", {}, first), ask, says);
+}
+async function privacyView() {
+  const body = await api("/build").catch(() => null);
+  const items = lines => el("ul", {}, lines.map(l => el("li", {}, l)));
+  const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
+  const out = (href, words) => el("a", { href, rel: "noopener" }, words);
+  const mail = part("Hvis du ber om varsel på e-post",
+    el("p", {}, "Da lagrer vi e-postadressen din, nummeret på saken og om du har sagt ja til spørsmål. Vi bruker det bare til å varsle deg om saken. Adressen vises ikke i den offentlige saken."),
+    items(["Du må bekrefte adressen først. Gjør du ikke det, slettes den etter sju dager.",
+      "Ellers slettes den når saken er ferdig eller når du stopper varslene, og senest etter ett år. Alle e-postene om saken har en lenke for å stoppe.",
+      "Den lagres hos Netlify i Frankfurt. E-posten sendes fra Danielsen Digital gjennom Gmail, som er levert av Google.",
+      "E-postene vi har sendt deg, kan bli liggende i postkassen de ble sendt fra, også etter at adressen er slettet hos Netlify. Be oss slette dem hvis du vil.",
+      "Svarer du på et spørsmål, blir svaret offentlig i saken."]));
+  mail.hidden = true;
+  // Shown only where the form offers it (issue #609): the form has the choice, and the host says that it can send mail.
+  if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { mail.hidden = false; });
+  show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
+    el("p", { class: "lead" }, "Du kan bruke Lovgraf Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
+    items(["Siden har ingen innlogging, ingen informasjonskapsler og ikke noe verktøy som måler hva du gjør.",
+      "Valgene dine lagres bare i din egen nettleser.",
+      "Det du sender med skjemaet «Si fra», blir offentlig."]),
+    el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
+    part("I nettleseren din",
+      el("p", {}, "Dette lagres i nettleseren på enheten du bruker, når du tar det i bruk. Det sendes ikke til oss."),
+      items(KEPT.map(([, words]) => words)),
+      el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
+    part("Når du åpner en side",
+      el("p", {}, "Nettstedet ligger hos Netlify, et amerikansk selskap. Netlify får IP-adressen din og hvilke filer nettleseren henter. Filene kan vise omtrent hva du ser på eller søker etter."),
+      el("p", {}, "Netlify logger IP-adresser for å finne feil og stoppe angrep, og loggingen kan ikke slås av. I 2021 opplyste Netlify at loggene lagres i mindre enn 30 dager. ", out("https://answers.netlify.com/t/can-access-logs-be-turned-off/34557", "Les svaret fra Netlify"), " eller ", out("https://www.netlify.com/privacy/", "Netlifys personvernerklæring"), "."),
+      el("p", {}, "Bruker du knappen som finner kommunen din, spør nettleseren deg først. Posisjonen brukes bare på enheten din. Den sendes ikke og lagres ikke, men kommunen du kommer til, lagres i nettleseren.")),
+    part("Når du bruker «Si fra»",
+      el("p", {}, "Meldingen blir en offentlig sak på GitHub, som er eid av Microsoft. Alle kan lese den. Ikke skriv navn, helseopplysninger eller andre personopplysninger. Dette sendes:"),
+      items(SENT.map(([, words]) => words)),
+      el("p", {}, "Tidspunktet blir også med. Skjemaet spør ikke etter navnet ditt, og IP-adressen din står ikke i saken. Meldingen går gjennom Netlify på veien."),
+      el("p", {}, "Vi bruker KI-verktøy, blant annet Claude fra Anthropic, når vi leser og følger opp saker."),
+      el("p", {}, "Saken blir liggende til vi sletter den. Det er ingen fast frist. Andre kan ha kopiert den før det.")),
+    mail,
+    part("Slik får du noe slettet",
+      items(["Det som ligger i nettleseren, sletter du selv med knappen over.",
+        ["En melding: skriv i ", el("a", { href: "#feedback" }, "«Si fra»"), " hvilket saksnummer det gjelder, og at du vil ha den slettet. Vi kan ikke se hvem som sendte den. Ikke gjenta det du vil ha bort, for den nye meldingen blir også offentlig."],
+        "Vil du ikke skrive det offentlig, ta kontakt direkte. Se under."])),
+    part("Hvem som har ansvaret, og rettighetene dine",
+      el("p", {}, "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste. Ta kontakt på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
+      el("p", {}, "Vi behandler meldinger og tekniske logger fordi vi trenger det for å rette feil og holde nettstedet trygt. Det kalles berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f)."),
+      el("p", {}, "Du kan be om å få se, rette eller slette opplysninger om deg, og du kan protestere mot at vi bruker dem. Du kan også ", out("https://www.datatilsynet.no/om-datatilsynet/kontakt-oss/klage-til-datatilsynet/", "klage til Datatilsynet"), "."),
+      el("p", {}, "Innholdet på portalen kommer fra åpne kilder. Noen personer er navngitt der i en offisiell rolle, for eksempel på Stortinget. Er du navngitt og mener det er feil, så si fra.")),
+    el("p", { class: "soft" }, "Koden er åpen, så alle kan kontrollere det som står her: ", out(REPO + "/blob/main/site/portal/src/privacy.js", "denne siden"), " og ", out(REPO + "/blob/main/netlify/functions/feedback.mjs", "det som tar imot meldingene"), "."));
+  foot(body);
+  for (const line of view.querySelectorAll(".sources")) line.remove();   // foot names the sources of the data, and this page shows none
+}
