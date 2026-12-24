@@ -1879,11 +1879,22 @@ FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: 
                      "was never in them, and the register may be out of date. It says only that the document named is not in the data.")
 FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
                  "this API have not been confirmed by the publisher. The data is shown so marked.")
+FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
+               "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
+               "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
 FORMS_STATEMENTS = {"link_class": "asserted", "review_status": None,
                     "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
-FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, d.title AS to_document_title, '
+FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, f.hours_per_year, d.title AS to_document_title, '
                  'd.short_title AS to_document_short_title, d.kind AS to_document_kind FROM "form_link" AS l JOIN "form" AS f ON f.id = l.form_id '
                  'LEFT JOIN "document" AS d ON d.id = l.to_document_id')
+
+
+FORM_JSON = ("purposes", "asks_for", "attachments", "reuses", "occasions", "languages", "industries", "organisation_forms")
+
+
+def form_of(row: Any) -> dict[str, Any]:
+    """A row of ``form`` as it is answered: its lists as lists."""
+    return dict(row, only_with_employees=bool(row["only_with_employees"]), **{k: json.loads(row[k]) for k in FORM_JSON})
 
 
 def _has_forms(request: Request) -> None:
@@ -1894,14 +1905,14 @@ def _has_forms(request: Request) -> None:
 def forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page('SELECT * FROM "form" WHERE 1 = 1', [])
-    return Answer(rows, ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def form(request: Request) -> Answer:
     _has_forms(request)
-    row = request.one("form", request.path_args["id"])
+    row = form_of(request.one("form", request.path_args["id"]))
     row["legal_basis"] = request.rows(f"{FORM_LINK_ROW} WHERE l.form_id = ? ORDER BY l.id", (request.path_args["id"],))
-    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE))
+    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE))
 
 
 def section_forms(request: Request) -> Answer:
@@ -1909,7 +1920,15 @@ def section_forms(request: Request) -> Answer:
     request.one("section", request.path_args["id"])
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_id = ?", [request.path_args["id"]], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+
+
+def hours_on(db: Any) -> Any:
+    """For a document's id: the hours a year of the forms that state it, each form once; None when none of them has hours."""
+    def of(document: str) -> float | None:
+        total = db.execute('SELECT SUM(hours_per_year) FROM "form" WHERE id IN (SELECT form_id FROM "form_link" WHERE to_document_id = ?)', (document,)).fetchone()[0]
+        return None if total is None else round(total, 1)
+    return of
 
 
 def document_forms(request: Request) -> Answer:
@@ -1918,22 +1937,22 @@ def document_forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_document_id = ?", [request.path_args["id"]], alias="l")
     total = request.rows('SELECT COUNT(*) AS links, COUNT(DISTINCT form_id) AS forms FROM "form_link" WHERE to_document_id = ?', (request.path_args["id"],))[0]
-    page.update(links=total["links"], forms=total["forms"])
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    page.update(links=total["links"], forms=total["forms"], hours_per_year=hours_on(request.db)(request.path_args["id"]))
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def form_links(request: Request) -> Answer:
     """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.target_status = 'not_in_current_pack'", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 SCREENING_IS = ("These are counts of links that are already in the data: what refers to a provision from other documents, the regulations "
@@ -2503,7 +2522,7 @@ KOR_FIGURES = ("The minutes are the register's estimate of the time one submissi
                "one kommune sends. The two must not be multiplied, or summed over rows, into the time kommuner use on reporting.")
 KOR_STATEMENTS = {"link_class": "asserted", "review_status": None,
                   "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
-_KOR_JSON = ("areas", "how_it_comes", "organisation_forms", "other_basis")
+_KOR_JSON = ("deadlines", "asks_for", "reuses", "areas", "how_it_comes", "organisation_forms", "other_basis")
 
 
 def kor_duties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
@@ -2902,6 +2921,10 @@ NORWEGIAN: dict[str, str] = {
     FORMS_ARE: ("Et skjema er et rapporteringsskjema i Oppgaveregisteret hos Brønnøysundregistrene: et skjema en statlig etat bruker for å hente inn "
                 "opplysninger fra næringslivet. Lovhjemmelen er den registeret selv oppgir, slått opp i Lovdatas filer. Ingenting er utledet av skjemaets "
                 "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
+    FORMS_HOURS: ("Timer per år er regnet ut: minuttene registeret oppgir for én innsending, ganget med innsendingene det oppgir for et år. Begge er "
+                  "etatens egne anslag, ikke målinger, og noen er runde gjetninger. Innsendingene er lest som tall for "
+                  "hele landet; registeret sier det ikke med ord. Et skjema "
+                  "som oppgir flere lover, teller fullt under hver av dem, så timene kan ikke legges sammen på tvers av lover."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
@@ -2990,6 +3013,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
+    FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
     FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",

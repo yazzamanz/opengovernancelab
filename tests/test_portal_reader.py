@@ -154,7 +154,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
             if route.endswith(f"{LAW}/forms"):
-                assert (mine["page"]["links"], mine["page"]["forms"]) == (theirs["page"]["links"], theirs["page"]["forms"])
+                assert all(mine["page"][k] == theirs["page"][k] for k in ("links", "forms", "hours_per_year"))
             continue
         if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)

@@ -5,14 +5,25 @@ const formsOn = path => all(path).catch(notThere);
 const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
 const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
   return number(forms.size) + (forms.size === 1 ? " skjema fra " : " skjemaer fra ") + number(bodies.size) + (bodies.size === 1 ? " etat" : " etater"); };
+// Hours and minutes as a person says them. Under one hour is said so, never rounded to 0.
+const hoursWords = h => h === null || h === undefined ? "ikke oppgitt" : h > 0 && h < 1 ? "under 1 time" : largeNumber(h) + (Math.round(h) === 1 ? " time" : " timer");
+// A large sum of estimates is said in millions with one decimal; the digits after that would claim more than the estimates hold.
+const largeNumber = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString("nb-NO") + " mill." : number(Math.round(n));
+const minutesWords = m => { const h = Math.floor(m / 60), rest = m % 60; return [h ? number(h) + (h === 1 ? " time" : " timer") : "", rest || !h ? number(rest) + " min" : ""].filter(Boolean).join(" "); };
+const figureTile = (label, figure, sub) => el("li", { class: "stat" }, el("div", { class: "label" }, label), el("div", { class: "figure" }, figure), sub ? el("div", { class: "sub" }, sub) : null);
+const hoursAreEstimates = () => el("p", { class: "soft" }, "Timene er regnet ut: minutter per innsending ganget med innsendinger per år. Begge tallene er etatens egne anslag i registeret, ikke målinger.");
 function formsList(id, heading, links, body) {
   const byForm = new Map();
   for (const l of links) if (!byForm.has(l.form_id)) byForm.set(l.form_id, l);
+  // The hours of all the forms here. The API gives the sum when the list is one of several pages; else it is made from the rows, each form once.
+  const known = [...byForm.values()].map(l => l.hours_per_year).filter(h => h !== null && h !== undefined), page = (body && body.page) || {};
+  const total = page.hours_per_year !== undefined ? page.hours_per_year : page.next_after || !known.length ? null : known.reduce((a, b) => a + b, 0);
   return el("section", { class: "group", id, tabindex: "-1", "aria-label": heading },
     el("h3", {}, heading + " (" + number(byForm.size) + ") ", licenceNotConfirmed()),
     el("p", { class: "soft" }, "Rapporteringsskjemaer i Oppgaveregisteret hos Brønnøysundregistrene som selv oppgir dette som lovhjemmel. Skjemaer og tjenester for innbyggere, og kommunenes, er ikke med."),
+    total === null ? null : el("p", {}, "Til sammen tar skjemaene næringslivet omtrent ", el("strong", {}, hoursWords(total)), " i året etter etatenes egne anslag."),
     el("ul", { class: "list" }, [...byForm.values()].map(l => el("li", {}, l.form_number ? el("span", { class: "tag" }, l.form_number) : null, link("form/" + enc(l.form_id), l.form_title),
-      el("div", { class: "soft" }, l.owner_name || "", l.units_stated ? " · gjelder " + number(l.units_stated) + " enheter ifølge registeret" : "", l.reference_as_written ? " · oppgir: " + l.reference_as_written : "")))), body ? caveats(body) : null);
+      el("div", { class: "soft" }, l.owner_name || "", l.units_stated ? " · gjelder " + number(l.units_stated) + " enheter ifølge registeret" : "", l.hours_per_year === null || l.hours_per_year === undefined ? "" : " · " + hoursWords(l.hours_per_year) + " i året", l.reference_as_written ? " · oppgir: " + l.reference_as_written : "")))), body ? caveats(body) : null);
 }
 function basisItem(l) {
   const target = l.to_id
@@ -22,17 +33,50 @@ function basisItem(l) {
     : l.target_status === "not_in_current_pack" ? el("span", { class: "tag warn" }, "ikke i datagrunnlaget") : el("span", { class: "tag warn" }, "hjemmelen kunne ikke leses");
   return el("li", {}, status, target, l.to_id && l.to_kind !== "section" && l.section_number ? el("span", { class: "soft" }, " (oppgir § " + l.section_number + ", som ikke er plassert på en paragraf)") : null,
     el("div", { class: "soft" }, "Registeret skriver: ", [l.title_as_written, l.reference_as_written].filter(Boolean).join(", ") || "ingenting", l.may_be_a_span ? " · kan være et spenn av paragrafer, som ikke er regnet ut" : "",
+      l.title_names_another_document ? " · tittelen registeret skriver, har ingen ord felles med tittelen på dokumentet koden peker på" : "",
       !l.to_id && l.target_url ? [" · ", outside(l.target_url, "åpne adressen hos Lovdata")] : null));
 }
-// The form's page at the body that owns it. Where the link gave no page we could be sure of, the register's own name for the form stands beside it,
-// so that a reader can search for it, and a link to the form's own record in the register (issue #424).
-function formPage(f) {
-  if (!f.web_address) return null;
-  // The register's page for a person has the address of its record with "oppslag" for "api".
-  const page = (f.source_uri || "").replace("/oppgaveregisteret/api/skjema/", "/oppgaveregisteret/oppslag/skjema/");
-  return [el("p", {}, outside(f.web_address, "Skjemaets side hos etaten")),
-    linkNote(f.web_address) ? el("p", {}, "Registeret kaller skjemaet «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || "etaten") + ". ",
-      page ? [outside(page, "Se skjemaet i Oppgaveregisteret"), "."] : null) : null];
+// The form's own page in the register comes first: it is there for every form. The address at the body is the register's own; where the
+// last check gave no page we could be sure of, the register's name for the form stands under it, so that a reader can search (issue #424).
+const IN_FORMS = { page: "Skjemaet i Oppgaveregisteret", site: "Skjemaets side hos etaten", it: "skjemaet", body: "etaten" };
+const IN_KOR = { page: "Plikten i Kommunalt rapporteringsregister", site: "Pliktens side hos organet", it: "plikten", body: "organet" };
+function formPage(f, words = IN_FORMS) {
+  return [el("p", {}, f.register_page ? outside(f.register_page, words.page) : null, f.register_page && f.web_address ? " · " : null,
+      f.web_address ? outside(f.web_address, words.site) : null),
+    f.web_address && linkNote(f.web_address) ? el("p", {}, "Registeret kaller " + words.it + " «" + f.title + "»" + (f.number ? ", nummer " + f.number : "") + ". Søk etter navnet eller nummeret hos " + (f.owner_name || words.body) + ".") : null];
+}
+const dayMonth = d => { const [m, n] = d.split("-").map(Number); return n + ". " + ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][m - 1]; };
+const timesWords = t => t === 1 ? "én gang i året" : t > 1 ? number(t) + " ganger i året" : "omtrent hvert " + number(Math.round(1 / t)) + ". år";
+const asWritten = text => el("span", { class: "aswritten" }, text);   // the register's own free text, with its lines
+// One way the form is used: how often, by when, what sets it off, and what it is for.
+function occasionItem(o) {
+  const facts = [o.times_per_year ? timesWords(o.times_per_year) : "", o.deadlines.length ? "frist " + o.deadlines.map(dayMonth).join(", ") : "", o.application || "", o.event && !o.event.startsWith("(") ? o.event : ""].filter(Boolean);
+  return el("li", {}, el("strong", {}, o.kind || "Bruk"), facts.length ? ": " + facts.join(" · ") : "",
+    o.gives ? el("div", {}, "Gir: ", asWritten(o.gives)) : null, o.leads_to ? el("div", {}, "Fører til: ", asWritten(o.leads_to)) : null, o.note ? el("div", { class: "soft" }, asWritten(o.note)) : null);
+}
+// What the register holds of the form itself, lifted out: only the lines that have something to say.
+function formFacts(f) {
+  const line = (name, ...what) => [el("dt", {}, name), el("dd", {}, ...what)], words = (list, text) => list.length || text ? [list.join(", "), list.length && text ? el("br") : null, text ? asWritten(text) : null] : null;
+  // "Andre opplysninger" and "Annet krav til vedlegg" only say that the free text has the answer: they are left out when it stands there.
+  const asks = f.asks_for.filter(a => !(f.asks_for_as_written && a === "Andre opplysninger")), attached = f.attachments.filter(a => !(f.attachments_as_written && a === "Annet krav til vedlegg"));
+  const who = [f.organisation_forms.join(", "), f.only_with_employees ? "bare de som har ansatte" : ""].filter(Boolean).join(" · ");
+  return el("dl", { class: "facts" },
+    words(asks, f.asks_for_as_written) ? line("Spør om", ...words(asks, f.asks_for_as_written)) : null,
+    words(attached, f.attachments_as_written) ? line("Krever vedlagt", ...words(attached, f.attachments_as_written)) : null,
+    f.occasions.length ? line("Når det sendes inn", el("ul", { class: "plain" }, f.occasions.map(occasionItem))) : null,
+    f.asks_for.length ? line("Henter fra andre registre", f.reuses.length ? f.reuses.join(", ") : "Registeret oppgir ingen") : null,
+    f.industries.length ? line("Næringer", f.industries.length > 6 ? el("details", {}, el("summary", {}, number(f.industries.length) + " næringer"), el("ul", { class: "plain" }, f.industries.map(i => el("li", {}, i.code + " " + (i.title || ""))))) : f.industries.map(i => i.title || i.code).join(", ")) : null,
+    who || f.audience_note ? line("Gjelder for", who, who && f.audience_note ? el("br") : null, f.audience_note ? asWritten(f.audience_note) : null) : null,
+    f.purposes.length ? line("Formål etter registerets inndeling", f.purposes.join(", ")) : null,
+    f.medium ? line("Sendes inn", f.medium, f.minutes_electronic && f.minutes_paper && f.paper_share_pct !== null ? " · " + number(f.paper_share_pct) + " % på papir" : "") : null,
+    f.languages.length ? line("Språk", f.languages.join(", ")) : null, f.eea ? line("EØS", f.eea) : null,
+    f.approved_on ? line("Sist godkjent i registeret", day(f.approved_on)) : null);
+}
+function formFigures(f) {
+  if (f.hours_per_year === null || f.hours_per_year === undefined) return null;
+  const both = f.minutes_electronic && f.minutes_paper, each = minutesWords(f.minutes_electronic || f.minutes_paper);
+  return [el("ul", { class: "stats", "aria-label": "Tidsbruk for skjemaet" },
+    figureTile("Tid i året", hoursWords(f.hours_per_year), "lest som tall for hele landet, regnet ut"), figureTile("Innsendinger i året", number(f.submissions_per_year), "etatens anslag"), figureTile("Tid per innsending", each, (both ? "elektronisk, " + minutesWords(f.minutes_paper) + " på papir · " : f.minutes_electronic ? "" : "på papir · ") + "etatens anslag")), hoursAreEstimates()];
 }
 async function formView(id) {
   const body = await api("/forms/" + enc(id));
@@ -45,7 +89,8 @@ async function formView(id) {
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
-    formPage(f),
+    formPage(f), formFigures(f),
+    el("h2", { class: "small" }, "Hva skjemaet krever"), formFacts(f),
     inside.length ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Skjemaet og lovhjemlene det oppgir"), picture] : null,
     el("h3", { id: "liste-skjemahjemmel", tabindex: "-1" }, "Lovhjemler skjemaet oppgir (" + number(f.legal_bases) + ")"),
     el("ul", { class: "list" }, f.legal_basis.map(basisItem)),
@@ -71,6 +116,28 @@ function formRows(forms, links) {
   return forms.map(f => { const s = stated.get(f.id) || { found: new Set(), missing: new Set(), documents: new Set() };
     return { ...f, found: [...s.found].sort().join("; "), missing: [...s.missing].sort().join("; "), documents: s.documents }; });
 }
+// What the forms take and ask for, counted over the rows on the page: by body, and by the register's kinds of information.
+function formsAnalysis(rows) {
+  const counted = rows.filter(r => r.hours_per_year !== null && r.hours_per_year !== undefined);
+  if (!counted.length) return null;
+  const hours = list => list.reduce((sum, r) => sum + (r.hours_per_year || 0), 0), total = hours(rows);
+  const group = keys => { const by = new Map(); for (const r of rows) for (const k of keys(r)) by.set(k, [...(by.get(k) || []), r]);
+    return [...by].map(([name, list]) => ({ name, forms: list.length, bodies: new Set(list.map(r => r.owner_name)).size, hours: hours(list) })); };
+  // The tables open by name. How much a body asks for is an estimate, so the page ranks nobody; a reader may sort on any column.
+  const table = (id, caption, label, head, list, last) => dataTable(caption + " Velg en overskrift for å sortere.", [{ head, value: r => r.name },
+    { head: "Timer i året", number: true, value: r => Math.round(r.hours) }, { head: "Skjemaer", number: true, value: r => r.forms }, last], list, { id, label, sort: 0 });
+  const percent = h => !total ? "–" : h && h / total < 0.0005 ? "under 0,1" : number(Math.round(1000 * h / total) / 10);
+  const bodies = group(r => [r.owner_name || "ukjent"]), kinds = group(r => r.asks_for), reusing = rows.filter(r => r.reuses.length);
+  return el("section", { class: "group", id: "skjema-analyse", "aria-label": "Tidsbruk og innhold i skjemaene" }, el("h2", { class: "small" }, "Hva skjemaene krever av næringslivet"),
+    el("ul", { class: "stats", "aria-label": "Tall for skjemaene" }, figureTile("Tid i året", hoursWords(total), "alle " + number(rows.length) + " skjemaene, regnet ut"),
+      figureTile("Innsendinger i året", largeNumber(rows.reduce((s, r) => s + (r.submissions_per_year || 0), 0)), "etatenes anslag"),
+      figureTile("Henter fra andre registre", number(reusing.length) + " av " + number(rows.length), "oppgir minst ett register de henter fra")),
+    hoursAreEstimates(),
+    table("opplysninger", "Hva skjemaene spør om, etter registerets inndeling.", "Avgrens på opplysning", "Opplysning", kinds, { head: "Etater", number: true, value: r => r.bodies }),
+    el("p", { class: "soft" }, "Et skjema som spør om flere slags opplysninger, er talt med alle timene under hver av dem, så de radene kan ikke legges sammen."),
+    el("details", {}, el("summary", {}, "Se timene for hver av de " + number(bodies.length) + " etatene"),
+      table("etater", "Etatene og tiden skjemaene deres tar.", "Avgrens på etat", "Etat", bodies, { head: "Prosent av timene", number: true, value: r => total ? 100 * r.hours / total : null, cell: r => percent(r.hours) })));
+}
 // One table for both addresses (issue #302): #forms, and #forms-outside with the box ticked. What stands after #forms/ narrows
 // it: a document's id gives the forms whose stated basis was placed on that document or a section of it (the same forms a
 // law's page counts), and any other text is put in the field.
@@ -81,22 +148,25 @@ async function formsView(outside, narrowed) {
   const documentName = named ? docName(named.data.title, named.data.short_title) : onDocument;
   const owners = [...new Set(rows.map(r => r.owner_name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
   const owner = el("select", { id: "skjema-etat" }, el("option", { value: "" }, "Alle etater"), owners.map(o => el("option", { value: o }, o)));
+  const asks = el("select", { id: "skjema-spor" }, el("option", { value: "" }, "Alt"), [...new Set(rows.flatMap(r => r.asks_for))].sort((a, b) => a.localeCompare(b, "nb")).map(o => el("option", { value: o }, o)));
   const only = el("input", { type: "checkbox", id: "skjema-utenfor", checked: outside ? "" : null });
   const table = dataTable("Rapporteringsskjemaer i Oppgaveregisteret og lovhjemlene hvert skjema selv oppgir. Velg en overskrift for å sortere.", [
     { head: "Skjema", value: r => r.title + " " + (r.number || ""), cell: r => [link("form/" + enc(r.id), r.title), r.number ? el("span", { class: "soft" }, " " + r.number) : null] },
     { head: "Etat", value: r => r.owner_name },
     { head: "Oppgitt hjemmel som er i dataene", value: r => r.found },
-    { head: "Oppgitt hjemmel som ikke finnes i dataene", value: r => r.missing },
+    { head: "Oppgitt hjemmel som vi ikke har", value: r => r.missing },
     { head: "Hjemler oppgitt", number: true, value: r => r.legal_bases },
+    { head: "Timer i året", number: true, value: r => r.hours_per_year, cell: r => r.hours_per_year === null || r.hours_per_year === undefined ? "–" : r.hours_per_year > 0 && r.hours_per_year < 1 ? "under 1" : number(Math.round(r.hours_per_year)) },
   ], rows, { id: "skjema", label: "Avgrens på lov, forskrift eller skjema", hint: "f.eks. skatteforvaltning", text: onDocument ? "" : narrowed || "",
-    of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!only.checked || r.missing !== ""),
-    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som ikke finnes i dataene")],
+    of: all.length, keep: r => (!owner.value || r.owner_name === owner.value) && (!asks.value || r.asks_for.includes(asks.value)) && (!only.checked || r.missing !== ""),
+    extra: [el("label", { for: "skjema-etat" }, "Etat", owner), el("label", { for: "skjema-spor" }, "Spør om", asks), el("label", { class: "check", for: "skjema-utenfor" }, only, " Bare skjemaer med en oppgitt hjemmel som vi ikke har")],
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
-  owner.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
+  owner.addEventListener("change", table.redraw); asks.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
   visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
   show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel som ikke er i datagrunnlaget" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
-    el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som ikke finnes i dataene, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
+    el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
+    formsAnalysis(rows), el("h2", { class: "small" }, "Alle skjemaene"),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting."),
     table, caveats(links));
   foot(body, links);
@@ -269,7 +339,7 @@ async function dutiesView(asked) {
     others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress(kind), "Se " + number(others.page.found) + " paragrafer til som ikke er med her"),
       others.page.found_by_a_model ? ", de fleste funnet av KI. Ingen er validert." : ", funnet av " + PROGRAM + ". Ingen er validert.") : null,
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
-    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("departementer", "Se hvilke departementer pliktene kommer fra")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+    el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere"), " · ", link("departementer", "Se hvilke departementer pliktene kommer fra")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
 // The words about them on a law's or a regulation's own page: in the lead, and over their table.
@@ -390,6 +460,83 @@ async function supervisionView() {
     el("p", { class: "lead" }, number(sections) + " paragrafer i " + number(body.page.laws) + " lover er funnet av et program som leter etter ord om tilsyn, pålegg, mulkt og gebyr der en kommune eller fylkeskommune er nevnt. Ingen av dem er validert av en person."),
     supervisionMisses(general.page.rows), reviewIt(), supervisionLists(body.data), supervisionCaveats(body),
     el("p", {}, link("duties", "Se paragrafer som kan legge en plikt på kommunen")));
+  foot(body);
+}
+
+// ---- reporting duties on kommuner: the register's own (KOR), and sections of law found by this project's program (issues #235, #429) ----
+const KOR_COMES = { periodic: "fast", event: "ved en hendelse", application: "ved en søknad" };
+const KOR_ON = { KOMM: "kommuner", FYLK: "fylkeskommuner", KF: "kommunale foretak", FKF: "fylkeskommunale foretak" };
+const korOn = r => Object.keys(KOR_ON).filter(k => r.organisation_forms[k]);
+const korMinutes = r => r.minutes_electronic || r.minutes_paper || null;   // 0 can mean that no time is stated
+const korTime = r => [r.minutes_electronic ? minutesWords(r.minutes_electronic) + (r.minutes_paper ? " elektronisk" : "") : "", r.minutes_paper ? minutesWords(r.minutes_paper) + " på papir" : ""].filter(Boolean).join(", ") || "ikke oppgitt";
+const korOften = r => r.times_per_year ? timesWords(r.times_per_year) : r.how_it_comes.map(h => KOR_COMES[h] || h).join(", ") || "ikke oppgitt";
+const korBases = r => [...new Set(r.legal_basis.map(b => b.to_document_title ? docName(b.to_document_title, b.to_document_short_title) : b.title_as_written).filter(Boolean))].join("; ");
+function korList(heading, body) {   // the duties that state a section or a document, on its own page
+  return el("section", { class: "group", id: "liste-kor", tabindex: "-1", "aria-label": heading }, el("h3", {}, heading + " (" + number(body.data.length) + (body.page && body.page.next_after ? "+" : "") + ")"),
+    el("p", { class: "soft" }, "Fra Kommunalt rapporteringsregister (KOR). Registeret oppgir selv hjemmelen. ", link("reporting", "Se alle rapporteringspliktene"), "."),
+    el("ul", { class: "list" }, body.data.map(r => el("li", {}, link("kor-duty/" + enc(r.id), r.title), el("div", { class: "soft" }, [r.owner_name, korTime(r) === "ikke oppgitt" ? "" : korTime(r) + " per innsending", korOften(r)].filter(Boolean).join(" · "))))), caveats(body));
+}
+const ASKS_FOR = { report: "rapport, data eller melding", document: "dokumentasjon", register: "register" };
+const RECIPIENT = { state: "staten", own_council: "eget kommunestyre eller fylkesting" };
+const asksWords = r => r.asks_for.map(a => ASKS_FOR[a] || a).join(", ");
+const recipientWords = r => [...new Set(r.statements.map(s => s.recipient_as_written).filter(Boolean))].join(", ") || r.recipients.map(a => RECIPIENT[a] || a).join(", ");
+const reportingSentences = r => el("ul", { class: "plain" }, [...new Set(r.statements.map(s => s.sentence))].map(s => el("li", {}, "«" + s + "»")));
+function reportingOnSection(body) {
+  return el("section", { class: "group", id: "liste-rapportering", tabindex: "-1", "aria-label": "Kan kreve rapportering" }, el("h3", {}, "Kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
+    body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker, slik teksten sier det: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
+}
+async function reportingView() {
+  const [kor, drafts] = await Promise.all([everyRow("/kor-duties").catch(notThere), everyRow("/reporting-duties").catch(notThere)]);
+  if (!kor && !drafts) throw new Error("Dette bygget har ingen rapporteringsplikter");
+  visit("Rapportering fra kommunen");
+  const choice = (id, label, values, words) => { const s = el("select", { id }, el("option", { value: "" }, "Alle"), values.map(v => el("option", { value: v }, words ? words[v] : v))); return [s, el("label", { for: id }, label, s)]; };
+  const sorted = list => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
+  const registered = () => {
+    const rows = kor.data, [body, bodyLabel] = choice("kor-etat", "Etat", sorted(rows.map(r => r.owner_name))), [area, areaLabel] = choice("kor-omrade", "Område", sorted(rows.flatMap(r => r.areas)));
+    const [who, whoLabel] = choice("kor-hvem", "Gjelder", Object.keys(KOR_ON).filter(k => rows.some(r => r.organisation_forms[k])), KOR_ON);
+    const table = dataTable("Rapporteringspliktene i Kommunalt rapporteringsregister. Velg en overskrift for å sortere.", [
+      { head: "Plikt", value: r => r.title, cell: r => link("kor-duty/" + enc(r.id), r.title) }, { head: "Etat", value: r => r.owner_name }, { head: "Område", value: r => r.areas.join(", ") },
+      { head: "Tid per innsending", number: true, value: korMinutes, cell: korTime }, { head: "Ganger i året", number: true, value: r => r.times_per_year, cell: korOften }, { head: "Frist", value: r => r.deadlines.join(" "), cell: r => r.deadlines.map(dayMonth).join(", ") }, { head: "Oppgitt hjemmel", value: korBases }],
+      rows, { id: "kor", label: "Avgrens på plikt eller lov", hint: "f.eks. barnevern", extra: [bodyLabel, areaLabel, whoLabel],
+        keep: r => (!body.value || r.owner_name === body.value) && (!area.value || r.areas.includes(area.value)) && (!who.value || r.organisation_forms[who.value] > 0) });
+    for (const s of [body, area, who]) s.addEventListener("change", table.redraw);
+    const noSection = rows.filter(r => !r.legal_basis.some(b => b.to_kind === "section")).length;
+    return el("section", { class: "group", id: "kor" }, el("h2", { class: "small" }, "Pliktene staten har registrert"),
+      el("ul", { class: "stats", "aria-label": "Tall for rapporteringspliktene" }, figureTile("Rapporteringsplikter", number(rows.length), "fra " + number(new Set(rows.map(r => r.owner_name)).size) + " statlige organer"),
+        figureTile("Gjelder kommuner", number(rows.filter(r => r.organisation_forms.KOMM).length), number(rows.filter(r => r.organisation_forms.FYLK).length) + " gjelder fylkeskommuner"),
+        figureTile("Uten paragraf vi kan slå opp", number(noSection), "hjemmelen er en hel lov, eller noe vi ikke har")),
+      table, caveats(kor));
+  };
+  const found = () => {
+    const rows = drafts.data, [asks, asksLabel] = choice("rapp-hva", "Ber om", Object.keys(ASKS_FOR), ASKS_FOR), [to, toLabel] = choice("rapp-til", "Mottaker", Object.keys(RECIPIENT), RECIPIENT);
+    const table = dataTable("Paragrafer der et program har funnet ord om å rapportere, dokumentere eller føre register. Velg en overskrift for å sortere.", [
+      { head: "Paragraf", value: r => docName(r.document_title, r.document_short_title) + " " + sectionHead(r.section_number), cell: r => [link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)), el("div", { class: "soft" }, docName(r.document_title, r.document_short_title))] },
+      { head: "Ber om", value: asksWords }, { head: "Mottaker, slik teksten sier det", value: recipientWords }, { head: "Setningen", value: r => r.statements.map(s => s.sentence).join(" "), cell: reportingSentences }],
+      rows, { id: "rapp", label: "Avgrens på lov eller ord", hint: "f.eks. statsforvalteren", extra: [asksLabel, toLabel], keep: r => (!asks.value || r.asks_for.includes(asks.value)) && (!to.value || r.recipients.includes(to.value)) });
+    for (const s of [asks, to]) s.addEventListener("change", table.redraw);
+    return el("section", { class: "group", id: "rapp" }, el("h2", { class: "small" }, "Paragrafer som kan kreve rapportering ", notReviewed()),
+      el("p", {}, number(rows.length) + " paragrafer i " + number(new Set(rows.map(r => r.document_id)).size) + " lover og forskrifter er funnet av et program. Ingen person har validert dem, og listen mangler mye."), reviewIt(), table, caveats(drafts));
+  };
+  show(trailBar(), el("p", { class: "overline" }, "Kommunen og staten"), el("h1", { class: "small" }, "Hva kommunen skal rapportere"),
+    el("p", { class: "lead" }, "Først det staten selv har registrert at kommuner og fylkeskommuner skal sende inn, med tid og hyppighet. Så paragrafene der loven ser ut til å kreve det."), kor ? registered() : null, drafts ? found() : null);
+  foot(...[kor, drafts].filter(Boolean));
+}
+async function korDutyView(id) {
+  const body = await everyRow("/kor-duties"), r = body.data.find(d => d.id === id);
+  if (!r) throw new Error("Ingen rapporteringsplikt har id " + id + " i dette bygget");
+  visit(short(r.title, 26));
+  const line = (name, ...what) => [el("dt", {}, name), el("dd", {}, ...what)], on = korOn(r), marked = r.legal_basis.filter(b => b.on_the_reporting_list).length;
+  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Rapporteringsplikt"), r.number ? el("span", { class: "tag" }, r.number) : null), el("h1", { class: "small" }, r.title), el("p", { class: "soft" }, r.owner_name || "Organet er ikke oppgitt"),
+    r.purpose ? el("p", {}, r.purpose) : null, formPage(r, IN_KOR),
+    el("h2", { class: "small" }, "Hva som skal rapporteres"), el("dl", { class: "facts" }, line("Tid per innsending", korTime(r), el("span", { class: "soft" }, " etter registerets anslag")), line("Hvor ofte", korOften(r), r.timing_as_written ? [el("br"), asWritten(r.timing_as_written)] : null),
+      r.deadlines.length ? line(r.deadlines.length > 1 ? "Frister" : "Frist", r.deadlines.map(dayMonth).join(", ")) : null,
+      r.asks_for.length || r.asks_for_as_written ? line("Spør om", r.asks_for.join(", "), r.asks_for.length && r.asks_for_as_written ? el("br") : null, r.asks_for_as_written ? asWritten(r.asks_for_as_written) : null) : null,
+      r.attachments_as_written ? line("Krever vedlagt", asWritten(r.attachments_as_written)) : null, r.reuses.length ? line("Datakilder registeret oppgir", r.reuses.join(", ")) : null, r.medium ? line("Sendes inn", r.medium) : null,
+      on.length ? line("Gjelder", on.map(k => number(r.organisation_forms[k]) + " " + KOR_ON[k]).join(", "), r.audience_note ? [el("br"), asWritten(r.audience_note)] : null) : null, r.areas.length ? line("Område", r.areas.join(", ")) : null,
+      r.submissions_per_year ? line("Innsendinger i året", number(r.submissions_per_year), el("span", { class: "soft" }, " slik organet har skrevet det; kan gjelde hele landet eller én kommune")) : null,
+      r.other_basis.length ? line("Annet grunnlag", r.other_basis.join("; ")) : null, r.approved_on ? line("Sist godkjent i registeret", day(r.approved_on)) : null),
+    el("h2", { class: "small" }, "Lovhjemler registeret oppgir (" + number(r.legal_bases) + ")"), el("ul", { class: "list" }, r.legal_basis.map(basisItem)),
+    marked ? el("p", { class: "soft" }, number(marked) + " av hjemlene står også på prosjektets egen liste over paragrafer som kan kreve rapportering. ", notReviewed()) : null, el("p", {}, link("reporting", "Se alle rapporteringspliktene")), caveats(body));
   foot(body);
 }
 
@@ -530,7 +677,7 @@ function guidanceBlock(body) {
     documents.map(pages => {
       const first = pages[0];
       return el("article", { class: "comment" },
-        el("p", {}, outside(first.document_url, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "")),
+        el("p", {}, outside(first.document_url, first.rundskriv_title), " · " + first.issuer + (first.document_kind ? " · utgiveren kaller det «" + first.document_kind + "»" : "") + (first.publisher_status ? " · utgiveren oppgir status «" + first.publisher_status + "»" : "")),
         first.publisher_notice ? el("p", {}, first.issuer + " skriver øverst på siden, om dokumentet er oppdatert: ", first.publisher_notice.split("\n").map((line, i) => [i ? " " : "", el("q", {}, line)]), " (lest " + day(first.publisher_notice_read) + ")") : null,
         el("ul", { class: "list" }, pages.map(r => el("li", {}, outside(r.section_url, r.chapter_heading || r.heading),
           " · " + (r.link_basis === "publisher_link" ? "utgiveren lenker til paragrafen" : "nevner «" + r.cited_as + "»"), r.last_changed ? " · sist endret " + day(r.last_changed) : r.published ? " · datert " + day(r.published) : " · uten dato",

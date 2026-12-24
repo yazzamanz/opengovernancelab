@@ -470,6 +470,9 @@ async function staticApi(path, params) {
   }
   // Reporting forms and the legal basis each states. Two files hold all of it: the forms, and every stated basis.
   const formLinks = () => file("form_links.json").catch(missing("Dette bygget har ingen skjemaer"));
+  // The hours a year of the forms in a list of stated bases, each form once; null when none of them has hours.
+  const hoursOf = links => { const known = [...new Map(links.map(l => [l.form_id, l.hours_per_year])).values()].filter(h => h !== null && h !== undefined);
+    return known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 10) / 10 : null; };
   if (parts[0] === "forms" && !parts[1]) { const [rows, page] = paged(await file("forms.json").catch(missing("Dette bygget har ingen skjemaer")), params); return envelope(rows, "forms_list", page); }
   if (parts[0] === "link-status") {  // what the outside links answered when they were last asked; the page itself asks for those it says something of
     if (!(await file("build.json")).has_link_status) throw new Error("Dette bygget har ingen kontroll av lenkene");
@@ -741,7 +744,7 @@ async function staticApi(path, params) {
     if (parts[2] === "forms") {
       const on = (await formLinks()).filter(l => l.to_document_id === doc.document.id);
       const [rows, page] = paged(on, params);
-      return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size });
+      return envelope(rows, "forms", { ...page, links: on.length, forms: new Set(on.map(l => l.form_id)).size, hours_per_year: hoursOf(on) });
     }
     if (parts[2] === "circular-requirements") return legalSourcesOf(doc, null, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "comments") {  // where the comments are, in the order of the document; their words are on each section

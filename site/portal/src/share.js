@@ -4,7 +4,7 @@
 // (the attribute data-note on the chart). The short note is in note.js.
 const LEFT_OUT = "button, input, select, textarea, svg, label, script, .takeaway, .trail, .not-in-note, [hidden]";
 const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
-const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure";
+const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
   if (node.nodeType === 1 && node.matches("th button")) return node.textContent;   // a heading that sorts is still the column's name
@@ -20,6 +20,11 @@ function asText(root) {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return;
     if (node.dataset && node.dataset.note) { out.push(node.dataset.note, ""); return; }
     if (node.matches("tr")) { out.push([...node.children].map(c => tidy(plain(c)).join(" ")).join(" | ")); return; }
+    if (node.matches("dl")) {   // a list of facts: one line for each, "name: what it says"
+      const rows = [...node.children], text = cell => tidy(plain(cell)).join("; ");
+      rows.forEach((row, i) => { if (row.matches("dt") && rows[i + 1]) out.push("- " + text(row) + ": " + text(rows[i + 1])); });
+      return;
+    }
     if (node.matches(BLOCK) || ![...node.children].some(c => c.matches(HOLDS_BLOCKS))) {
       const rows = tidy(plain(node));
       if (!rows.length) return;
@@ -75,6 +80,7 @@ const ASSISTANT_TASKS = {
   "law-decision": ["Lag en tidslinje fra forslag til vedtak slik utdraget viser den.", "Gjengi voteringene med tallene slik de står."],
   "changed-sections": ["Skriv et kort varsel til dem som eier skjemaene og tjenestene som er nevnt, om hvilke paragrafer som er endret."],
   changes: ["Lag en liste over endringene som kan angå en kommune, slik de står i utdraget."],
+  reporting: ["Lag en årsplan for rapporteringen: plikt, mottaker og hvor ofte, slik det står i utdraget."],
   form: ["Lag en sjekkliste for den som eier skjemaet: hvilke lovhjemler det oppgir, og hvilke som ikke er i dataene."],
   other: ["Forklar innholdet i klart språk.", "Lag en punktliste jeg kan lime inn i et notat."],
 };
@@ -205,7 +211,7 @@ const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover", "outdated-references": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", departementer: "kommune",
+  kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune", departementer: "kommune",
   "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
   utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", accuracy: "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
 function markMenu(name) {
@@ -239,7 +245,7 @@ function route() {
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "arbeidsbenk" ? workbench.open(args[0], args[1]) : name === "kommune" ? kommuneView(args[0]) : name === "krav" ? demandsView(args[0], args[1], args[2]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "horinger" ? hearingsView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "departementer" ? (args.length ? ministryView(args.join("/")) : ministriesView()) : name === "more-duties" ? moreDutiesView(args[0]) : name === "outdated-references" ? outdatedView(args.join("/")) : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+    : name === "departementer" ? (args.length ? ministryView(args.join("/")) : ministriesView()) : name === "more-duties" ? moreDutiesView(args[0]) : name === "outdated-references" ? outdatedView(args.join("/")) : name === "supervision" ? supervisionView() : name === "reporting" ? reportingView() : name === "kor-duty" ? korDutyView(args.join("/")) : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
   go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
