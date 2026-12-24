@@ -74,7 +74,7 @@ We found no terms of use, no robots.txt and no ban on reading on the register's 
 *Added 24 December 2026 (issue #606).* Opus 5.6 and Fable 5.2 each read, apart, all 273 unread sections in valgloven, barnevernsloven, opplæringslova and barnehageloven. The laws were chosen because the clear misses are mostly there; within them nothing was chosen, and nobody was told what the register says. Both call 112 a duty, 74 of them clear, and they agree on 266 of the 273. The 112 are now on the further list, marked as found by AI. Where a section names no kommune, the page says that it is AI that takes the duty to be the kommune's.
 
 - They hold 65 of the 134 real misses in laws, so the share found goes from 79 to about 89 per cent (561 of 630). That is probably too good: Fable judged both the misses and the finds.
-- 11 of the 112 do name an election board, such as distriktsvalgstyret, that the first round did not know as a body of a kommune.
+- 11 of the 112 do name an election board that the first round did not know as a body of a kommune. **Seven of those fall only on distriktsvalgstyret, which is not a kommune's body, and are not on the list** (issue #632), so 105 are: 73 clear and 32 borderline. The share stays at about 89 per cent, also if all seven were among the 65, since they then leave both sides of the count.
 
 ## The rest of the documents with duties
 
@@ -86,8 +86,16 @@ We found no terms of use, no robots.txt and no ban on reading on the register's 
 | Opus 5.6 says duty | 166 | 507 |
 | Fable 5.2 says duty | 115 | 480 |
 | They agree on | 3,234 (kappa 0.75) | 3,217 (kappa 0.94) |
-| **Both say duty, now on the further list** | **107** | **468** |
+| **Both say duty** | **107** | **468** |
 | Of them clear / borderline | 34 / 73 | 230 / 238 |
+| Left out by the rules below | 0 | 8 |
+| **On the further list** | **107** | **460** |
+| Of them clear / borderline | 34 / 73 | 217 / 243 |
+
+**The code decides over the models in two cases** (QA's review of pull request #653):
+
+- **Another election board.** Five sections of the regulation on elections to Sametinget fall only on opptellingsvalgstyret, which serves a whole constituency. They are left out, as with distriktsvalgstyret above. A section that also names a body of the kommune or the fylkeskommune stays, is always borderline, and the page names the other board.
+- **The same words twice.** Three chapters of the framework plan for SFO were found both as a chapter and as a chapter inside it. Only the inner one is on the list. The same rule takes four such chapters out of the finds of 22 December.
 
 - **Laws give little.** Most of the unread sections are in long laws on courts, criminal procedure and tax, with next to no duties on a kommune.
 - **Regulations give much.** The most are in opplæringsforskrifta (75), the regulation on fire services and emergency call centres (36), bevaringsforskrifta (31) and the regulation on budgets and accounts of kommuner (29).

@@ -58,6 +58,8 @@ def test_a_choice_or_somebody_elses_duty_is_not_read(sentence: str):
 def test_the_levels_words_name():
     assert levels_named("fylkeskommunen og kommunen") == ["fylkeskommune", "kommune"] and levels_named("Fylkesvalgstyret skal") == ["fylkeskommune"]
     assert levels_named("Valgstyret skal") == ["kommune"] and levels_named("elektronisk kommunikasjon") == [] and levels_named("Distriktsvalgstyret skal") == []
+    # Sametinget's rules on elections, § 69: one board counts for a whole constituency and is not a kommune's (QA on PR #653).
+    assert levels_named("fordeler opptellingsvalgstyret disse til kandidatene på listen") == [] and levels_named("Riksvalgstyret skal") == [] and levels_named("Samevalgstyret skal") == ["kommune"]
 
 
 # --- the table and its gate ---------------------------------------------------------------------------------------
@@ -147,6 +149,40 @@ def test_the_table_may_carry_a_models_finds_only_while_its_own_check_passes(tmp_
         build.check(moreduties.MARKING, own_check)
     modeltext.guard(build, {})
     assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
+
+
+ELECTIONS = {  # the words of valgloven § 11-4, of the regulation on elections to Sametinget §§ 66, 67 and 85, and of valgforskriften § 11-1
+    "11-4": ("Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater", "Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater mellom listene."),
+    "66": ("Opptellingsvalgstyret avgjør", "Dersom opptellingsvalgstyret finner feil i samevalgstyrets opptelling, skal feilene rettes. Opptellingsvalgstyret avgjør om stemmesedler skal godkjennes."),
+    "67": ("Samevalgstyret skal føre protokoll", "Samevalgstyret skal føre protokoll. Opptellingsvalgstyret skal føre protokoll."),
+    "85": ("plikter å gi de oppgaver", "Samevalgstyrene, opptellingsvalgstyrene og Sametinget plikter å gi de oppgaver som departementet krever."),
+    "11-1": ("skal stemmesedlene sorteres", "Når distriktsvalgstyret og fylkesvalgstyret teller, skal stemmesedlene sorteres i separate bunker."),
+}
+
+
+@pytest.mark.parametrize("number, levels, board", [
+    ("11-4", None, ""), ("66", None, ""), ("67", "kommune", "opptellingsvalgstyret"), ("85", "kommune", "opptellingsvalgstyret"), ("11-1", "fylkeskommune", "distriktsvalgstyret")])
+def test_a_duty_of_an_election_board_that_is_not_the_kommunes_is_no_kommune_duty(tmp_path: Path, monkeypatch, number: str, levels: str | None, board: str):
+    """The code decides over the models (issue #632): alone, the board's duty is left out; beside the kommune's own body, the row is borderline and names the board."""
+    quote, words = ELECTIONS[number]
+    made = graph()
+    next(n for n in made["nodes"] if n["id"] == f"paragraph:{S4}:1")["text"] = words
+    monkeypatch.setitem(globals(), "graph", lambda: made)
+    build = build_with(tmp_path, monkeypatch, {**FIND, "quote": quote})
+    row, left = rows_of(build).get(S4), build.notes["more_duties"]["lines_left_out"]
+    assert not failed(build)
+    if levels is None:
+        assert row is None and left == {"the duty falls on an election board that is not the kommune's": 1}
+    else:
+        assert (row["levels"], row["borderline"], row["other_boards"], left) == (levels, True, [board], {})
+
+
+def test_the_same_words_in_a_chapter_and_in_one_inside_it_are_counted_once():
+    outer, inner, other = "section:x:kapittel-2", "section:x:kapittel-2-kapittel-3", "section:x:kapittel-2-kapittel-4"
+    sections = {outer: {"text": "SFO skal gi omsorg.\nSFO skal gi lek."}, inner: {"text": "SFO skal gi omsorg."}, other: {"text": "SFO skal gi lek."}}
+    find = lambda *ids: {s: {"quote": sections[s]["text"].split("\n")[0]} for s in ids}  # noqa: E731
+    assert moreduties._said_again_inside(find(outer, inner, other), sections) == {outer}
+    assert moreduties._said_again_inside(find(outer, other), sections) == set()  # the outer chapter's words are in no other find
 
 
 # --- the routes and the page --------------------------------------------------------------------------------------
@@ -265,6 +301,8 @@ def test_a_space_lovdata_puts_before_a_mark_does_not_hide_the_words_and_a_missin
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
 def test_a_section_that_names_no_kommune_says_so_beside_the_row():
     row = {"levels": "", "found_by": ["model"], "statements": [], "quote": "Skolen skal ha ei leiing", "borderline": False, "only_a_ban": False, "mark": "Funnet av KI"}
-    assert "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten" in text(render("moreDutyItem", {"__args": [row]}))
+    assert "paragrafen nevner verken kommunen eller fylkeskommunen; KI mener at en av dem har plikten" in text(render("moreDutyItem", {"__args": [row]}))
     assert "gjelder kommune" in text(render("moreDutyItem", {"__args": [{**row, "levels": "kommune"}]}))
     assert "har plikten grensetilfelle" in text(render("moreDutyItem", {"__args": [{**row, "borderline": True}]}))
+    also = {**row, "levels": "kommune", "borderline": True, "other_boards": ["distriktsvalgstyret"]}
+    assert "gjelder kommune grensetilfelle nevner også distriktsvalgstyret, som ikke hører til kommunen" in text(render("moreDutyItem", {"__args": [also]}))

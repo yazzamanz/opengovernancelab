@@ -2384,7 +2384,7 @@ MORE_DUTIES_ARE = (
 MORE_DUTIES_BY_AI = (
     "Where found_by says model, a language model read the section on the day written_on, and a second model read it again without being told the answer and agreed. The model's answer is stored; no "
     "model is called when the data is made or read. borderline is true when a model says that the duty is only a limit on something the kommune may choose, or holds only when "
-    "it has chosen something, or that lawyers could differ. How often these finds are right is not measured. The project's QA, another AI session, read 15 finds drawn at random "
+    "it has chosen something, or that lawyers could differ; it is also true when the section names an election board that is not the kommune's, listed in other_boards. How often these finds are right is not measured. The project's QA, another AI session, read 15 finds drawn at random "
     "against the text of the law: 10 were clear duties, 2 say who has authority, and 3 were not duties; those 3 were marked as borderline. No person has checked the sample.")
 MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
@@ -2393,7 +2393,7 @@ MORE_DUTIES_MEASURED = (
     "that never names a kommune is found only in the 60 laws and 142 regulations that are read whole: of 100 such sections in all laws and regulations, 7 had one, and the range is wide. "
     "Checked on 24 December 2026 against the editors' notes in KF Delegeringsreglement, as the public page of Kongsvinger kommune showed them that day. Claude Fable 5.2 read the sections the notes call a duty and our lists lacked, "
     "without seeing the notes, and called some of them a duty. Counting those as missing, the lists had about 79 per cent of the duties in laws, and about 65 per cent in the six regulations the register covers. "
-    "After that, 687 sections that name no kommune were added. With the first 112 of them, from four laws, the share in laws became about 89 per cent. That is probably too good, since Claude Fable 5.2 also read those sections. It was not counted again with the other 575.")
+    "After that, 672 sections that name no kommune were added. With the first 105 of them, from four laws, the share in laws became about 89 per cent. That is probably too good, since Claude Fable 5.2 also read those sections. It was not counted again with the other 567.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
 MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -2413,7 +2413,7 @@ def _has_more_duties(request: Request) -> None:
 
 def _more_duty(row: dict[str, Any]) -> dict[str, Any]:
     read = lambda value: json.loads(value) if isinstance(value, str) else value  # noqa: E731
-    return dict(row, **{name: read(row[name]) for name in ("found_by", "statements", "generated_by", "confirmed_by")}, only_a_ban=bool(row["only_a_ban"]),
+    return dict(row, **{name: read(row[name]) for name in ("found_by", "statements", "other_boards", "generated_by", "confirmed_by")}, only_a_ban=bool(row["only_a_ban"]),
                 borderline=None if row["borderline"] is None else bool(row["borderline"]), under_kommuneloven=bool(row["under_kommuneloven"]))
 
 
@@ -2868,7 +2868,7 @@ NORWEGIAN: dict[str, str] = {
     MORE_DUTIES_BY_AI: (
         "«Funnet av KI» betyr at en språkmodell leste paragrafen den dagen som står ved funnet, og at en annen modell leste den på nytt uten å få vite svaret, og var enig. Svaret er "
         "lagret; ingen modell blir spurt når dataene lages eller leses. «Grensetilfelle» betyr at en av modellene sier at plikten bare er en grense for noe kommunen kan velge, at den bare gjelder når "
-        "kommunen har valgt noe, eller at jurister kan være uenige. Hvor ofte KI-funnene er riktige, er ikke målt. Prosjektets QA, som også er KI, leste 15 funn trukket tilfeldig "
+        "kommunen har valgt noe, eller at jurister kan være uenige. Paragrafer som også nevner et valgstyre som ikke hører til kommunen, er merket likt. Hvor ofte KI-funnene er riktige, er ikke målt. Prosjektets QA, som også er KI, leste 15 funn trukket tilfeldig "
         "mot lovteksten: 10 var klare plikter, 2 sier hvem som har myndighet, og 3 var ikke plikter. De 3 var merket som grensetilfeller. Ingen person har kontrollert utvalget."),
     MORE_DUTIES_MEASURED: (
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
@@ -2877,7 +2877,7 @@ NORWEGIAN: dict[str, str] = {
         "kommune, blir bare funnet i de 60 lovene og 142 forskriftene som er lest helt: Av 100 slike paragrafer i alle lover og forskrifter hadde 7 en plikt, og usikkerheten er stor. "
         "Kontrollert 24. desember 2026 mot merknadene i KF Delegeringsreglement, slik den åpne siden til Kongsvinger kommune viste dem den dagen. Claude Fable 5.2 leste paragrafene som merknadene kaller en plikt, og som manglet i listene våre, "
         "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
-        "Etterpå er 687 paragrafer som ikke nevner en kommune, lagt til. Med de første 112, fra fire lover, ble andelen i lov omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene. Det er ikke regnet på nytt med de andre 575."),
+        "Etterpå er 672 paragrafer som ikke nevner en kommune, lagt til. Med de første 105, fra fire lover, ble andelen i lov omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene. Det er ikke regnet på nytt med de andre 567."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
