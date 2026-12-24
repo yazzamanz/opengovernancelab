@@ -28,7 +28,8 @@ SOURCE = "kommune_own_sites"
 ATTRIBUTION = "Lenker til kommunenes egne nettsider, samlet av prosjektet."
 KINDS = ("meetings",)  # the calendar of the kommune's political meetings, with the case papers
 # The systems kommuner publish meetings in whose robots.txt said no to every program on 24 December 2026. A person can open them.
-CLOSED_TO_PROGRAMS = ("elementscloud.no", "innsynpluss.onacos.no", "opengov.360online.com", "documaster.no")
+# innsyn.onacos.no answers 403 to a program that asks for robots.txt, which we read as a no.
+CLOSED_TO_PROGRAMS = ("elementscloud.no", "innsynpluss.onacos.no", "innsyn.onacos.no", "opengov.360online.com", "documaster.no")
 FIELDS = {"region_code", "kind", "url", "found_on", "read_on"}
 
 KOMMUNE_SOURCE = Table(
