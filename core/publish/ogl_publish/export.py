@@ -361,7 +361,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_forms = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"))
     forms_on: dict[str, int] = {}
     if has_forms:
-        writer.write("data/forms.json", [dict(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
+        writer.write("data/forms.json", [api.form_of(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
         writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
         forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
 
@@ -545,11 +545,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
-        "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
-        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
-        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
+        "forms": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "forms_list": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
