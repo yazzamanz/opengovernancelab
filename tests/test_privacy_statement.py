@@ -44,9 +44,9 @@ def test_everything_the_feedback_form_sends_is_told():
     told = set(re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M))
     told = {a or b for a, b in told}
     assert "message" in fields
-    # "website" is a trap no person sees. The other three come with #605 and #609: the kommune is told beside the page, and the
-    # e-mail address and the yes to questions in the part about notices.
-    assert fields - {"website", "kommune", "email", "questions"} == told
+    # "website" is a trap no person sees. The other two come with #609 and are told in the part about notices. The kommune
+    # field that comes with #605 is not told yet: whoever adds it adds a line to SENT.
+    assert fields - {"website", "email", "questions"} == told
 
 
 def test_the_form_in_the_page_sends_only_what_is_told():
@@ -56,7 +56,7 @@ def test_the_form_in_the_page_sends_only_what_is_told():
     sent = set(re.findall(r"(?:^|[{,])\s*(\w+):", report)) - {"website"}   # a trap no person sees
     assert {"kind", "message", "page", "view", "build", "row", "source"} <= sent
     told = {a or b for a, b in re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M)}
-    assert sent - {"kommune", "email", "questions"} == told
+    assert sent - {"email", "questions"} == told
     assert not re.search(r"\breport(\.\w+|\[[^]]+\]) ?=[^=]|Object\.assign\(report", share)   # and nothing is added to it afterwards
     assert share.count('fetch("/api/feedback"') == 1 and "body: JSON.stringify(report)" in share
 

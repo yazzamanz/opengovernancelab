@@ -16,7 +16,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
 const SENT = [   // [the field; what the reader is told]
   ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["message", "teksten du skrev"],
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
-  ["page", "adressen til siden du sto på, og kommunen den gjelder"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
+  ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
 ];
 // Everything this site has kept in the browser, and nothing another site has: a browser keeps each site's things apart.
@@ -52,7 +52,7 @@ async function privacyView() {
       "Svarer du på et spørsmål, blir svaret offentlig i saken."]));
   mail.hidden = true;
   // Shown only where the form offers it (issue #609): the form has the choice, and the host says that it can send mail.
-  if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { mail.hidden = false; });
+  if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
     el("p", { class: "lead" }, "Du kan bruke Lovgraf Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
     items(["Siden har ingen innlogging, ingen informasjonskapsler og ikke noe verktøy som måler hva du gjør.",
@@ -71,13 +71,13 @@ async function privacyView() {
       el("p", {}, "Meldingen blir en offentlig sak på GitHub, som er eid av Microsoft. Alle kan lese den. Ikke skriv navn, helseopplysninger eller andre personopplysninger. Dette sendes:"),
       items(SENT.map(([, words]) => words)),
       el("p", {}, "Tidspunktet blir også med. Skjemaet spør ikke etter navnet ditt, og IP-adressen din står ikke i saken. Meldingen går gjennom Netlify på veien."),
-      el("p", {}, "Virker ikke skjemaet, får du en lenke som åpner meldingen din på GitHub. Lenken har teksten din i adressen. Sender du den inn der, eller bruker du et av skjemaene på GitHub, står GitHub-brukernavnet ditt offentlig i saken."),
+      el("p", {}, "Virker ikke skjemaet, får du en lenke som åpner meldingen din på GitHub. Lenken har teksten din i adressen. Sender du den inn der, eller bruker du et av skjemaene på GitHub, står GitHub-brukernavnet ditt offentlig i saken, og GitHubs egne vilkår gjelder."),
       el("p", {}, "Vi bruker KI-verktøy, blant annet Claude fra Anthropic, når vi leser og følger opp saker."),
       el("p", {}, "Saken blir liggende til vi sletter den. Det er ingen fast frist. Andre kan ha kopiert den før det.")),
     mail,
     part("Slik får du noe slettet",
       items(["Det som ligger i nettleseren, sletter du selv med knappen over.",
-        ["En melding: skriv i ", el("a", { href: "#feedback" }, "«Si fra»"), " hvilket saksnummer det gjelder, og at du vil ha den slettet. Vi kan ikke se hvem som sendte den. Ikke gjenta det du vil ha bort, for den nye meldingen blir også offentlig."],
+        ["En melding: skriv i ", el("a", { href: "#feedback" }, "«Si fra»"), " hvilket saksnummer det gjelder, og at du vil ha den slettet. Er den sendt med skjemaet her på siden, kan vi ikke se hvem som sendte den. Ikke gjenta det du vil ha bort, for den nye meldingen blir også offentlig."],
         "Vil du ikke skrive det offentlig, ta kontakt direkte. Se under."])),
     part("Hvem som har ansvaret, og rettighetene dine",
       el("p", {}, "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste. Ta kontakt på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
