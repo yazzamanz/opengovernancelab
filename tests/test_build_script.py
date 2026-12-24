@@ -200,7 +200,8 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
-    env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails, **more,
+    env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails,
+           "OGL_MINISTRY_LIST_ADDRESS": (tmp_path / "no-list").as_uri(), **more,
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
     # No dist/ of this checkout is touched: the script is run from a folder of its own.
     place = tmp_path / "checkout" / "scripts"
@@ -295,6 +296,15 @@ def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_a
     assert run.returncode == 7 and "start ogl_publish build" in calls, run.stderr
     assert "page goes out without the ministries' consultations" in run.stderr and "a stand-in failure of regjeringen" in run.stderr
     assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == ""
+
+
+@needs_bash
+def test_the_list_a_person_saved_is_used_and_the_feed_is_then_not_asked_for(tmp_path):
+    saved = tmp_path / "consultation_list.jsonl"
+    saved.write_text('{"list_saved": "2026-12-25"}\n', "utf-8")
+    run, calls = _recorded(tmp_path, OGL_MINISTRY_LIST_ADDRESS=saved.as_uri())
+    assert run.returncode == 7 and "start regjeringen consultation-feed" not in calls, run.stderr
+    assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == saved.read_text("utf-8")
 
 
 @needs_bash
