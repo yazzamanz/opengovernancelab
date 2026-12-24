@@ -100,8 +100,10 @@ def test_each_step_stands_under_its_time_with_the_laws_own_sentence():
 
 @needs_node
 def test_the_note_has_the_questions_the_steps_and_every_source():
+    for page in (text(drawn(sheet())), text(render("(s => el('p', {}, meetingNote(s, 'Prøveby', [])))", {"__args": [sheet()]}))):   # QA's review of #630: AI's sentence is never called a fact
+        assert "Fakta" not in page and "Gjengitt av KI" in page and "Kommunestyret. [2]" in page
     note = text(render("(s => el('p', {}, meetingNote(s, 'Prøveby', " + json.dumps(STEPS) + ")))", {"__args": [sheet()]}))
-    for words in (SHEET["question"], "[Analyse fra KI] Hvor mange som slutter. Kan endre: Om det går.", "Hva det koster: ikke vurdert for «Del».", "[Gjengitt av KI] Kommunen skal prøve. [2]", "[Forslag fra KI] Valgene: Som i dag; Flytt; Del.", "[Svar fra KI] Gjør during. (kommuneloven § 11-3)", "[1] SSB, Tabell 1. https://www.ssb.no/statbank/table/1", "[2] Lovdata, Prøveloven § 1. https://lovdata.no/x"):
+    for words in ("[Forslag fra KI] " + SHEET["question"], "[Gjengitt av KI] Kommunestyret. [2]", "Dette gjelder deg som sitter i kommunestyret.", "[Analyse fra KI] Hvor mange som slutter. Kan endre: Om det går.", "Hva det koster: ikke vurdert for «Del».", "[Gjengitt av KI] Kommunen skal prøve. [2]", "[Forslag fra KI] Valgene: Som i dag; Flytt; Del.", "[Svar fra KI] Gjør during. (kommuneloven § 11-3)", "[1] SSB, Tabell 1. https://www.ssb.no/statbank/table/1", "[2] Lovdata, Prøveloven § 1. https://lovdata.no/x"):
         assert words in note, words
 
 
@@ -158,3 +160,10 @@ def test_a_build_without_them_says_so(tmp_path: Path):
     status, _ = Api(database).answer("GET", "/v1/meeting-steps", "")
     export(database, tmp_path / "dist")
     assert status == 404 and not (tmp_path / "dist/data/meeting_steps.json").exists()
+
+
+@needs_node
+def test_a_source_several_facts_come_from_is_named_once_with_all_their_numbers():
+    twice = sheet(facts=[*SHEET["facts"], {**SHEET["facts"][0], "id": "tall2", "statement": "Prøver i morgen: 40."}])
+    note = text(render("(s => el('p', {}, meetingNote(s, 'Prøveby', [])))", {"__args": [twice]}))
+    assert "[1] [3] SSB, Tabell 1. https" in note and note.count("SSB, Tabell 1") == 1 and "[1] [3] SSB, Tabell 1" in text(drawn(twice))
