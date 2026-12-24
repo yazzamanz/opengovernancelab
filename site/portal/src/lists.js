@@ -263,12 +263,15 @@ const foundByTag = r => [byModel(r) ? el("span", { class: "tag draft merke-ki" }
 const foundByWords = r => whoFound(byModel(r), byWords(r));
 const moreRemarks = r => [r.borderline ? "grensetilfelle" : null, r.only_a_ban ? "bare en grense for hva kommunen kan gjøre" : null].filter(Boolean).join("; ");
 const moreWords = r => r.statements.length ? [...new Set(r.statements.map(st => st.sentence))] : [r.quote];
+// Where the section names no kommune, only for instance the school, the page says so: that the duty is the kommune's is what AI makes of it.
+const UNNAMED = "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten";
+const moreLevel = r => LEVELS[r.levels] || r.levels || UNNAMED;
 function moreDutyTable(rows, name) {
   const ai = rows.some(byModel);
   return dataTable(name + ": flere paragrafer som kan legge en plikt på kommunen, funnet av " + foundIn(rows) + ". Ingen rad er validert av en person.", [
     { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
     { head: "Kapittel", value: r => r.chapter_title },
-    { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
+    { head: "Gjelder", value: moreLevel },
     { head: "Ordene i paragrafen", value: r => moreWords(r).join(" "), cell: r => moreWords(r).map(w => el("div", {}, "«" + w + "»")) },
     { head: "Funnet av", value: foundByWords, cell: r => el("div", {}, foundByTag(r), r.generated_by ? el("div", { class: "soft" }, modelsOf(r)) : null) },
     { head: "Merk", value: moreRemarks },
@@ -276,7 +279,7 @@ function moreDutyTable(rows, name) {
   ], rows, { id: "plikt-flere", label: ai ? "Avgrens på ord i paragrafen, eller på KI eller program" : "Avgrens på ord i paragrafen", hint: ai ? "f.eks. KI" : "f.eks. et ord i setningen", empty: "Ingen paragrafer passer med det du har skrevet." });
 }
 function moreDutyItem(r) {
-  return el("li", {}, foundByTag(r), " ", el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
     el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
 }
 // The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.
