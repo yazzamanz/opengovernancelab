@@ -191,3 +191,8 @@ def test_a_challenge_page_saved_by_mistake_writes_nothing_and_a_wrong_day_is_ref
     assert saved_list(tmp_path, day="2026-12-10") == 1   # the list holds a consultation sent after that day
     with pytest.raises(SystemExit):
         saved_list(tmp_path, day="2999-01-01")
+
+
+def test_the_saved_list_in_the_repository_reads_whole(tmp_path: Path):
+    newest = sorted((ROOT / "core/connectors/regjeringen/saved").glob("*.csv"))[-1]
+    assert regjeringen_main(["saved-list", str(newest), "--saved-on", newest.stem, "--out", str(tmp_path)]) == 0
