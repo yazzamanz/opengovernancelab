@@ -39,7 +39,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, indicators, klass, population, pxweb, regions, users
+from . import __version__, accounts, catalogue, counts, indicators, klass, population, pxweb, regions, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -154,7 +154,8 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
 
 def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     """The whole country's spending on every KOSTRA function, latest year, as SSB sums it: the kommuner's functions (table 12367,
-    region EAK) and the fylkeskommuner's (table 12368, region EAFK). Both go in one file; each record names its table."""
+    region EAK) and the fylkeskommuner's (table 12368, region EAFK), and how many people SSB counts in the services they pay for
+    (``counts``). All go in one file; each record names its table, and a count has ``type: service_count``."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     records, failures, updated = [], [], {}
     for table, country, select in ((accounts.TOTALS_TABLE, accounts.COUNTRY, accounts.TOTALS_SELECT),
@@ -169,6 +170,8 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.as
         if len({r["year"] for r in found}) != 1:
             failures.append("more_than_one_year")
         records += found
+    counted = counts.read(retrieved_at, get)
+    records += counted
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
     failures = sorted(set(failures))
@@ -177,6 +180,7 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.as
         "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "table": accounts.TOTALS_TABLE,
         "table_updated": updated[accounts.TOTALS_TABLE], "region": accounts.COUNTRY,
         "fylkeskommuner": {"table": accounts.FYLKE_TOTALS_TABLE, "table_updated": updated[accounts.FYLKE_TOTALS_TABLE], "region": accounts.FYLKE_COUNTRY}, "records": len(records),
+        "service_counts": {r["id"]: {"table": r["table"], "year": r["year"], "table_updated": r["provenance"]["table_updated"]} for r in counted},
         "year": records[0]["year"] if records else None, "licence": population.LICENCE,
         "outputs": {TOTALS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,
