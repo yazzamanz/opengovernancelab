@@ -5,6 +5,7 @@
 const brief = (() => {
   const OLD_DAYS = 90;
   function draw(b, name, today, wayOn, words) {   // wayOn(decision) gives the way from a decision to its workbench; words, what the page says of where its figures are from
+    if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const w = words || { build: "tall siden henter fra SSB", figures: "Andre tall enn SSBs er fortalt med ord her og står hos kilden." };
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
