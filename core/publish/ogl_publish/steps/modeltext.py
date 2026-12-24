@@ -10,7 +10,7 @@ The drafts can come in several files, which are read as one.
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets (issue #464) and the kommuner's briefs (issue #160), which have gates of their own,
+count (issue #198), the decision sheets (issue #464), the kommuner's briefs (issue #160) and the texts on coming changes (issue #568), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;

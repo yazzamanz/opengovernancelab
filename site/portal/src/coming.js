@@ -132,5 +132,5 @@ const coming = (() => {
         undated ? el("li", {}, number(undated) + " er vedtatt uten dato.") : null),
       el("p", {}, link(ADDRESS, "Se hva som endres, og hva kommunen bør avklare")));
   }
-  return { view, onKommune, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
+  return { view, card, overview, onKommune, forKommune: () => api("/coming-changes", { on: "kommune", limit: 200 }) };
 })();
