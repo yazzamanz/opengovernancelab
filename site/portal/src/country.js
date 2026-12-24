@@ -46,7 +46,7 @@ function rulesPart(r) {
     folded("Se tallene i en tabell", dataTable("Paragrafer som kan legge en plikt på kommunen eller fylkeskommunen, paragrafer om rapportering, og krav i rundskrivene som er med her. Ikke validert.", [
       { head: "Departement", value: m => m.ministry, cell: m => link("departementer/" + enc(m.ministry), m.ministry) }, { head: "Plikter i lov", number: true, value: m => m.duty_sections_law }, { head: "Plikter i forskrift", number: true, value: m => m.duty_sections_regulation },
       t.reporting_sections === null ? null : { head: "Paragrafer om rapportering", number: true, value: m => m.reporting_sections }, t.circular_requirements === null ? null : { head: "Krav i rundskriv", number: true, value: m => m.circular_requirements }].filter(Boolean), r.ministries, { id: "land-departement", label: "Avgrens på navn" })),
-    el("h3", {}, "Lovene med flest slike paragrafer"),
+    el("h3", {}, "Lovene med flest slike paragrafer ", notReviewed()),
     el("ul", {}, r.top_laws.slice(0, 5).map(l => el("li", {}, link("document/" + enc(l.document_id), docName(l.title, l.short_title)), ": " + number(l.duty_sections) + " paragrafer"))),
     el("p", {}, link("duties", "Se paragrafene, lov for lov"), t.reporting_sections === null ? null : [" · ", link("reporting", "Se hva kommunene må rapportere"), r.registered_reporting_duties === null ? null : " (" + number(r.registered_reporting_duties) + " plikter i registeret til staten)"]),
     years.length ? [el("h3", {}, "Hvor ofte endres pliktene i lov?"), el("p", {}, "Så mange av paragrafene i lov ble endret hvert år. " + years.at(-1).year + " er ikke ferdig talt opp."),
@@ -124,7 +124,7 @@ function aheadPart(e) {
       return rows.length === ids.length && found.every(Boolean) ? { name, who, net: sum(rows, l => l.net), n: sum(found, a => a.net_change), kommuner: Math.min(...rows.map(l => l.kommuner)) } : null; }).filter(Boolean);
     const now19 = residents("19-66", "registered", e.now), then19 = residents("19-66", alternative, year), now80 = residents("80+", "registered", e.now), then80 = residents("80+", alternative, year);
     const ratio = (a, b) => (a / b).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    picture.replaceChildren(...[el("p", {}, "I " + year + " er det " + ratio(then19, then80) + " innbyggere i alderen 19–66 år for hver innbygger som er 80 år og eldre. I " + e.now + " er det " + ratio(now19, now80) + "."),
+    picture.replaceChildren(...[el("p", {}, "I " + year + " vil det være " + ratio(then19, then80) + " innbyggere i alderen 19–66 år for hver innbygger som er 80 år og eldre. I " + e.now + " er det " + ratio(now19, now80) + "."),
       el("h3", {}, "Innbyggere, endring fra " + e.now + " til " + year),
       bothWays(AGES.map(([g, words]) => { const a = residents(g, "registered", e.now), b = residents(g, alternative, year); return { name: words, n: b - a, said: signed(b - a, number) + " (" + pct(change(a, b)) + ")" }; }), "Endring i antall innbyggere etter alder"),
       groups.length ? [el("h3", {}, "Utgifter, hvis hver innbygger i aldersgruppen koster det samme som i dag"),
