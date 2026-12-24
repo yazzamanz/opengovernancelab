@@ -8,10 +8,13 @@ const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "
 const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).
+// A figure of SSB's opens on exactly that figure (`exact`, issue #582). A sum of ours has several parts, so its number leads to the table and the parts stand in the list of sources.
 function kiSource(f, at) {
-  const note = linkNote(f.url), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
-  return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(f.url), rel: "noopener", title: f.statement, "aria-label": names }, mark);
+  const one = (f.exact || []).length === 1 ? f.exact[0].url : f.url;
+  const note = linkNote(one), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
+  return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(one), rel: "noopener", title: f.statement, "aria-label": names }, mark);
 }
+const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, " Se akkurat ", f.exact.length > 1 ? "disse tallene" : "dette tallet", " hos SSB: ", f.exact.map((p, i) => [i ? " · " : "", outside(p.url, p.label)]), ".") : null;
 function kiMarked(row) {
   const made = row && row.generated_by, filled = v => typeof v === "string" && v.trim() !== "";
   return Boolean(made && filled(made.model) && filled(made.version) && /^\d{4}-\d\d-\d\d$/.test(row.written_on || "") && row.review_status === "unreviewed");
