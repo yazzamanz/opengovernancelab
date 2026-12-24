@@ -1,12 +1,22 @@
 """Proposed service types and their check against the law graph (issue #94). Invented law text in the small graph."""
 
 import copy
+import json
+from collections import Counter
+from pathlib import Path
 
 import pytest
 
 from ogl_ontology.groups import load_service_areas
-from ogl_ontology.services import (check_area_sections, check_catalogue_links, check_draft, load_catalogue_links, load_draft, load_reviews,
+from ogl_ontology.services import (LEFT_OUT_REASONS, check_area_sections, check_catalogue_links, check_descriptions, check_draft, load_reviews, read_drafts,
                                    review_sheet, service_types)
+
+ROOT = Path(__file__).resolve().parents[1]
+DRAFTS = ROOT / "core" / "publish" / "drafts" / "service_types.jsonl"   # read only where --model-drafts names it (issue #495)
+
+
+def load_draft() -> dict:
+    return read_drafts(DRAFTS)
 
 
 def node(type_, id_, **fields):
@@ -27,14 +37,14 @@ GRAPH = [
     *section("2001-01-01-1", "3", "§ 3. Bibliotek", "Til dette formålet skal alle kommuner ha et bibliotek."),
     *section("2001-01-01-1", "4", "§ 4. Opphevet", "Kommunen skal føre register.", status="repealed"),
 ]
-DRAFT = {"drafted": "2026-12-19", "laws_gone_through": ["Tjenesteloven"], "laws_not_gone_through_nb": "Resten.", "left_out_on_purpose": [],
-         "kostra_functions_note": "Note.", "service_types": [
-    {"id": "service_type:stoenad", "label_nb": "Stønad", "level": "kommune", "recipients_nb": "De som trenger det",
+WRITTEN = {"written_on": "2026-12-19", "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed"}
+DRAFT = {"service_types": [
+    {"id": "service_type:stoenad", **WRITTEN, "label_nb": "Stønad", "level": "kommune", "recipients_nb": "De som trenger det",
      "legal_basis": [{"ref": "LOV-2001-01-01-1 § 2", "role": "right"}, {"ref": "LOV-2001-01-01-1 § 1", "role": "responsibility"}],
-     "kostra_functions": ["281"], "service_area": None, "rationale": "Section 2 gives the claim.", "open_point": None},
-    {"id": "service_type:bibliotek", "label_nb": "Bibliotek", "level": "kommune", "recipients_nb": "Alle",
+     "kostra_functions": ["281"], "service_area": None},
+    {"id": "service_type:bibliotek", **WRITTEN, "label_nb": "Bibliotek", "level": "kommune", "recipients_nb": "Alle",
      "legal_basis": [{"ref": "LOV-2001-01-01-1 § 3", "role": "duty"}, {"ref": "LOV-2001-01-01-1 § 4", "role": "duty"}],
-     "kostra_functions": [], "service_area": None, "rationale": "Section 3 says so.", "open_point": "No function."},
+     "kostra_functions": [], "service_area": None},
 ]}
 NO_REVIEWS = {"decisions": {}}
 
@@ -66,14 +76,21 @@ def test_every_entry_is_a_proposal_until_the_owner_decides():
     lambda d, r: d["service_types"][0].update(id="Stønad"),
     lambda d, r: d["service_types"][1].update(id="service_type:stoenad"),
     lambda d, r: d["service_types"][0].update(level="stat"),
-    lambda d, r: d["service_types"][0].update(rationale=" "),
+    lambda d, r: d["service_types"][0].update(recipients_nb=" "),
     lambda d, r: d["service_types"][0].update(legal_basis=[]),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(role="basis"),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="sosialtjenesteloven § 18"),
     lambda d, r: d["service_types"][0]["legal_basis"][0].update(ref="RUNDSKRIV-2001-01-01-1 § 2"),
     lambda d, r: d["service_types"][0].update(kostra_functions=["28"]),
     lambda d, r: d["service_types"][0].update(service_area="service_area:finnes-ikke"),
-    lambda d, r: d["service_types"][0].update(drafted="21. desember 2026"),
+    lambda d, r: d["service_types"][0].update(written_on="21. desember 2026"),
+    lambda d, r: d["service_types"][0].pop("written_on"),
+    lambda d, r: d["service_types"][0].pop("generated_by"),                              # no model named
+    lambda d, r: d["service_types"][0].update(generated_by={"model": "testmodell", "version": " "}),
+    lambda d, r: d["service_types"][0].update(review_status="accepted"),                   # a person's decision stands in the reviews
+    lambda d, r: d["service_types"][0].pop("review_status"),
+    lambda d, r: d["service_types"][0].update(grouping={"text_nb": "Uten merke."}),
+    lambda d, r: d["service_types"][0].update(grouping={**WRITTEN, "text_nb": " "}),
     lambda d, r: r["decisions"].update({"service_type:ukjent": {"decision": "accepted", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "ok", "by": "x", "date": "2026-12-20"}}),
     lambda d, r: r["decisions"].update({"service_type:stoenad": {"decision": "accepted", "by": "x"}}),
@@ -86,11 +103,14 @@ def test_a_broken_draft_is_refused(change):
         check_draft(draft, reviews)
 
 
-def test_an_entry_added_later_keeps_its_own_drafted_date():
+def test_each_entry_says_which_model_wrote_it_and_on_which_day():
     draft = copy.deepcopy(DRAFT)
-    draft["service_types"][1]["drafted"] = "2026-12-21"
-    records = service_types(GRAPH, draft, NO_REVIEWS)["records"]
-    assert [r["drafted"] for r in records] == ["2026-12-19", "2026-12-21"]
+    draft["service_types"][1].update(written_on="2026-12-21", generated_by={"model": "testmodell", "version": "2"})
+    found = service_types(GRAPH, draft, NO_REVIEWS)
+    records = found["records"]
+    assert [(r["drafted"], r["generated_by"]["version"]) for r in records] == [("2026-12-19", "1"), ("2026-12-21", "2")]
+    assert found["report"]["written_by"] == {"testmodell 1, 2026-12-19": 1, "testmodell 2, 2026-12-21": 1}
+    assert "- **Written by:** testmodell 2, 2026-12-21 (AI)" in review_sheet(records, found["report"])
     assert {r["review_status"] for r in records} == {"unreviewed"}
 
 
@@ -99,19 +119,63 @@ def test_review_sheet_says_what_is_not_found():
     sheet = review_sheet(found["records"], found["report"])
     assert "## 1. Stønad" in sheet and "Lov om oppdiktede kommunale tjenester § 2 (right; found by: rights reader)" in sheet
     assert "Lov om oppdiktede kommunale tjenester § 4 (duty; found by: neither reader) — NOT FOUND IN FORCE IN THE LAW GRAPH" in sheet
-    assert "- **KOSTRA functions:** not worked out" in sheet and "- **Open point:** No function." in sheet
+    assert "- **KOSTRA functions:** not worked out" in sheet and "**Why:**" not in sheet
+
+
+def test_the_review_sheet_has_each_claim_with_its_sections_and_what_is_open_apart():
+    found = service_types(GRAPH, DRAFT, NO_REVIEWS)
+    claims = [{"text": "Den som trenger det, har krav på stønad.", "citations": [{"citation": "LOV-2001-01-01-1 § 2"}]}, {"text": "Hvem betaler?", "citations": [{"citation": "LOV-2001-01-01-1 § 1"}]}]
+    sheet = review_sheet(found["records"], found["report"], {"service_type:stoenad": {"claims": claims}})
+    assert "- **Why:** Den som trenger det, har krav på stønad. (LOV-2001-01-01-1 § 2)" in sheet and "- **Open:** Hvem betaler? (LOV-2001-01-01-1 § 1)" in sheet
+
+
+def test_every_service_type_has_a_norwegian_reasoning_and_every_claim_in_it_cites_a_section():
+    """Issue #455. Together the claims cite every section the service rests on, so none stands there without a reason."""
+    draft = load_draft()
+    assert set(draft["reasoning"]) == {e["id"] for e in draft["service_types"]}
+    for entry in draft["service_types"]:
+        text = draft["reasoning"][entry["id"]]
+        assert text["generated_by"]["model"] and text["generated_by"]["version"] and text["review_status"] == "unreviewed" and text["claims"], entry["id"]
+        assert all(c["text"].strip() and c["citations"] and all(x.get("citation") or x.get("section_id") for x in c["citations"]) for c in text["claims"]), entry["id"]
+        cited = {x.get("citation") for c in text["claims"] for x in c["citations"]}
+        by_id = {x["section_id"] for c in text["claims"] for x in c["citations"] if "section_id" in x}
+        assert by_id or {b["ref"] for b in entry["legal_basis"]} <= cited, entry["id"]
+        assert all("?" not in c["text"][:-1] for c in text["claims"]), entry["id"]          # a question ends its claim, so the page sets it among what is open
+        assert not any("loven sier ikke" in c["text"].lower() or ("vi har " in c["text"].lower() and not c["text"].endswith("?")) for c in text["claims"]), entry["id"]   # one section cannot show what a whole law leaves out, and a claim is on the law and not on this project
+        assert any(not c["text"].endswith("?") for c in text["claims"]), entry["id"]   # never only questions
+        assert not {"rationale", "open_point"} & set(entry)
 
 
 def test_the_committed_draft_keeps_the_rules_and_holds_no_decision_yet():
     draft, reviews = load_draft(), load_reviews()
     check_draft(draft, reviews)
     assert len(draft["service_types"]) == 95 and reviews["decisions"] == {}
-    assert "not covered in full" in draft["coverage_note"]
-    assert all(entry["rationale"][0].isupper() for entry in draft["service_types"])
-    # The entries of 21 December 2026 (issues #9 and #191) carry their date, a function each, and the laws they cite are listed as read.
-    added = [entry for entry in draft["service_types"] if entry.get("drafted") == "2026-12-21"]
-    assert len(added) == 10 and all(entry["kostra_functions"] for entry in added)
-    assert {"Veglova", "Plan- og bygningsloven", "Matrikkellova", "Kulturlova", "Friluftsloven"} <= set(draft["laws_gone_through"])
+    # Each names the model the history shows, and its day. The entries of 21 December 2026 (issues #9 and #191) have a function each.
+    assert Counter((entry["generated_by"]["model"], entry["generated_by"]["version"], entry["written_on"]) for entry in draft["service_types"]) == {
+        ("Claude Fable", "5.2", "2026-12-19"): 48, ("Claude Opus", "5.5", "2026-12-21"): 10, ("Claude Opus", "5.6", "2026-12-22"): 37}
+    assert all(entry["kostra_functions"] for entry in draft["service_types"] if entry["written_on"] == "2026-12-21")
+
+
+def test_the_service_types_are_read_only_where_the_option_names_the_file(tmp_path, capsys):
+    """Issue #495. A file a model wrote is no package data: no code and no package list names it, and the command cannot run without the option."""
+    from ogl_ontology.services import __main__ as command
+    named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "drafts/service_types.jsonl" in p.read_text("utf-8")]
+    assert named == [] and not list((ROOT / "core").rglob("service_types.json"))
+    (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
+    (tmp_path / "other.jsonl").write_text('{"id": "x", "kind": "decision_sheet"}\n', "utf-8")
+    for more in ([], ["--model-drafts", str(tmp_path / "other.jsonl")]):   # not given, and a file with no service type in it
+        with pytest.raises(SystemExit) as stopped:
+            command.main([str(tmp_path / "graph.json"), "--out", str(tmp_path / "out"), *more])
+        assert stopped.value.code == 2 and not (tmp_path / "out").exists()
+    assert "--model-drafts" in capsys.readouterr().err
+
+
+def test_the_command_writes_what_the_drafts_say_and_which_model_wrote_it(tmp_path):
+    from ogl_ontology.services import __main__ as command
+    (tmp_path / "graph.json").write_text(json.dumps({"nodes": GRAPH}), "utf-8")
+    assert command.main([str(tmp_path / "graph.json"), "--model-drafts", str(DRAFTS), "--out", str(tmp_path / "out")]) == 1   # the small graph has none of the sections
+    records = [json.loads(line) for line in (tmp_path / "out" / "service_types.jsonl").read_text("utf-8").splitlines()]
+    assert [(r["id"], r["generated_by"], r["drafted"]) for r in records] == [(e["id"], e["generated_by"], e["written_on"]) for e in load_draft()["service_types"]]
 
 
 def test_barnevern_rests_on_the_sections_its_service_type_is_read_from_and_says_why_its_age_section_is_not_one():
@@ -160,15 +224,15 @@ def test_a_basis_can_stand_in_a_central_regulation_and_in_a_law_without_a_number
 
 
 def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_registered_service():
-    draft, links = load_draft(), load_catalogue_links()
-    check_catalogue_links(links, draft)
-    entries = links["services"].values()
+    draft = load_draft()
+    check_catalogue_links(draft)
+    entries = draft["services"].values()
     assert len(entries) == 134 and sum("service_types" in e for e in entries) == 85
-    assert set(links["reasons"]) == {e["left_out"] for e in entries if "left_out" in e}
-    # An entry of 22 December is there because a kommune registered the service, not because the session thought of it.
+    assert set(LEFT_OUT_REASONS) == {e["left_out"] for e in entries if "left_out" in e}
+    # An entry of 22 December is there, or was written anew, because a kommune registered the service, not because the session thought of it.
     tied = {t for e in entries for t in e.get("service_types", [])}
-    added = {e["id"] for e in draft["service_types"] if e.get("drafted") == "2026-12-22"}
-    assert len(added) == 36 and added <= tied
+    added = {e["id"] for e in draft["service_types"] if e["written_on"] == "2026-12-22"}
+    assert len(added) == 37 and added <= tied
 
 
 @pytest.mark.parametrize("entry", [
@@ -177,13 +241,67 @@ def test_the_committed_links_cover_what_was_read_and_every_new_type_has_a_regist
 ])
 def test_a_link_that_says_nothing_or_two_things_is_refused(entry: dict):
     with pytest.raises(ValueError, match="service:altinn:x"):
-        check_catalogue_links({"services": {"service:altinn:x": entry}}, load_draft())
+        check_catalogue_links({**load_draft(), "services": {"service:altinn:x": entry}})
 
 
-def test_the_command_the_build_runs_stops_on_a_broken_link_file(tmp_path, monkeypatch):
+def test_the_command_the_build_runs_stops_on_a_broken_link(tmp_path):
     from ogl_ontology.services import __main__ as command
-    monkeypatch.setattr(command, "load_catalogue_links", lambda: {"services": {"service:altinn:x": {"service_types": ["service_type:finnes-ikke"]}}})
+    line = {"id": "link-x", "kind": "service_type_catalogue_service", **WRITTEN, "catalogue_service": "service:altinn:x", "service_types": ["service_type:finnes-ikke"]}
+    (tmp_path / "drafts.jsonl").write_text(DRAFTS.read_text("utf-8") + json.dumps(line) + "\n", "utf-8")
     (tmp_path / "graph.json").write_text('{"nodes": []}', "utf-8")
     with pytest.raises(ValueError, match="service:altinn:x"):
-        command.main([str(tmp_path / "graph.json"), "--out", str(tmp_path / "out")])
+        command.main([str(tmp_path / "graph.json"), "--model-drafts", str(tmp_path / "drafts.jsonl"), "--out", str(tmp_path / "out")])
     assert not (tmp_path / "out").exists()
+
+
+# --- what each service type is (issue #450) ----------------------------------------------------------------------
+
+def test_every_service_type_has_a_description_with_its_source():
+    entries = load_draft()["descriptions"]
+    check_descriptions(load_draft())
+    assert len(entries) == 95 and Counter(e["source_type"] for e in entries.values()) == {"law": 84, "public_body": 5, "model": 6}
+
+
+@pytest.mark.parametrize("kind", ["service_type_description", "service_type_catalogue_service"])
+@pytest.mark.parametrize("change", [lambda d: d.pop("generated_by"), lambda d: d.pop("written_on"), lambda d: d.update(review_status="accepted"), None])
+def test_a_choice_a_model_made_is_read_only_once_and_with_its_marks(tmp_path, kind, change):
+    """Issue #527: both were package data that named no model."""
+    lines = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
+    line = next(d for d in lines if d["kind"] == kind)
+    change(line) if change else lines.append(line)
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(d) + "\n" for d in lines), "utf-8")
+    with pytest.raises(ValueError):
+        read_drafts(tmp_path / "drafts.jsonl")
+
+
+def test_no_file_of_choices_a_model_made_is_left_in_the_package():
+    folder = ROOT / "core" / "ontology" / "ogl_ontology" / "services" / "data"
+    assert sorted(p.name for p in folder.glob("*.json")) == ["service_type_reviews.json", "solutions.json"]   # the first is for people's decisions; the second names its model
+
+
+@pytest.mark.parametrize("change", [
+    lambda e: e.pop("service_type:vigsel"),
+    lambda e: e.update({"service_type:finnes-ikke": e["service_type:vigsel"]}),
+    lambda e: e["service_type:vigsel"].update(source_type="ssb"),
+    lambda e: e["service_type:vigsel"].update(passages=[]),
+    lambda e: e["service_type:vigsel"]["passages"][0].pop("ref"),
+    lambda e: e["service_type:vigsel"]["passages"][0].update(quotes=[]),
+    lambda e: e["service_type:landbruksforvaltning"].pop("draft"),
+    lambda e: e["service_type:landbruksforvaltning"].update(draft="description-vigsel"),
+    lambda e: e["service_type:landbruksforvaltning"].update(claims=[{"text": "Ord utenom porten.", "citations": [{"citation": "LOV-2011-06-24-30 § 3-2"}]}]),
+    # a public body's words (issue #454): a page and quotes, what is shown otherwise, and a model's text below them only from the drafts
+    lambda e: e["service_type:stoettekontakt"].update(passages=[]),
+    lambda e: e["service_type:stoettekontakt"].pop("otherwise"),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].pop("page"),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].update(quotes=[" "]),
+    lambda e: e["service_type:stoettekontakt"]["passages"][0].update(page="http://www.helsedirektoratet.no/x"),
+    lambda e: e["service_type:stoettekontakt"]["otherwise"].update(draft="description-vigsel"),
+    lambda e: e["service_type:stoettekontakt"].update(otherwise=copy.deepcopy(e["service_type:brukerstyrt-personlig-assistanse"])),
+    lambda e: e["service_type:stoettekontakt"].update(otherwise=e["service_type:vigsel"], below=True),
+    lambda e: e["service_type:stoettekontakt"].update(text="Ord utenom kilden."),
+])
+def test_a_description_without_a_source_or_with_a_models_words_outside_the_gate_is_refused(change):
+    draft = copy.deepcopy(load_draft())
+    change(draft["descriptions"])
+    with pytest.raises(ValueError):
+        check_descriptions(draft)

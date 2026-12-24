@@ -80,26 +80,27 @@ LINKS = [
     {"form_id": "f1", "title_as_written": "Skatteforvaltningsloven", "reference_as_written": "§ 7-2", "in_build": 1, "to_document_id": "law:2016-05-27-14", "target_status": "current"},
     {"form_id": "f1", "title_as_written": "Lov om noe som er avløst", "reference_as_written": None, "in_build": 0, "to_document_id": "law:1985-06-21-78", "target_status": "not_in_current_pack"},
     {"form_id": "f1", "title_as_written": None, "reference_as_written": "se rundskriv", "in_build": 0, "to_document_id": None, "target_status": "unresolved"},
+    {"form_id": "f1", "title_as_written": "Luftfartsloven", "reference_as_written": "LOV-1993-06-11", "in_build": 0, "to_document_id": "law:1993-06-11-0", "target_status": "not_in_current_pack"},   # the link has a date and no number
 ]
 
 
 @pytest.mark.skipif(NODE is None, reason="node is not installed")
 def test_what_a_form_states_is_named_once_and_split_on_whether_it_is_in_the_data(tmp_path: Path):
-    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js"))
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "front.js", "lists.js", "storting.js"))
     stand_in = ("const document = { getElementById: () => ({ addEventListener() {}, append() {}, children: [], setAttribute() {} }), createElement: () => ({ setAttribute() {}, append() {}, addEventListener() {} }),"
                 " createTextNode: t => t, querySelector: () => null, documentElement: { dataset: {} } }; const window = {}; const location = { hash: '' }; const localStorage = { getItem: () => null };\n")
     (tmp_path / "run.js").write_text(stand_in + script + f"\n;\nconst rows = formRows({json.dumps(FORMS)}, {json.dumps(LINKS)});\n"
-                                     "process.stdout.write(JSON.stringify(rows.map(r => ({ id: r.id, found: r.found, missing: r.missing, documents: [...r.documents].sort() }))));\n", "utf-8")
+                                     "process.stdout.write(JSON.stringify(rows.map(r => ({ id: r.id, found: r.found, missing: r.missing, unsure: r.unsure, documents: [...r.documents].sort() }))));\n", "utf-8")
     done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-2000:]
     one, two = json.loads(done.stdout)
-    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst; se rundskriv", "documents": ["law:1985-06-21-78", "law:2016-05-27-14"]}
-    assert two == {"id": "f2", "found": "", "missing": "", "documents": []}
+    assert one == {"id": "f1", "found": "Skatteforvaltningsloven", "missing": "Lov om noe som er avløst, lov 21.6.1985 nr. 78", "unsure": "Luftfartsloven, lov 11.6.1993 uten nummer; se rundskriv (vi klarte ikke å lese henvisningen)", "documents": ["law:1985-06-21-78", "law:1993-06-11-0", "law:2016-05-27-14"]}
+    assert two == {"id": "f2", "found": "", "missing": "", "unsure": "", "documents": []}
 
 
 def test_the_forms_view_never_says_a_basis_is_repealed_or_missing_in_law():
     view = (SRC / "lists.js").read_text("utf-8")
     forms = view[view.index("async function formsView"):view.index("// ---- duty candidates")]
-    assert "opphevet" not in forms and "mangler hjemmel" not in forms and "ikke finnes i dataene" in forms
+    assert "opphevet" not in forms and "mangler hjemmel" not in forms and "som vi ikke har" in forms
     assert "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven" in forms
     assert "licenceNotConfirmed()" in forms and "caveats(links)" in forms

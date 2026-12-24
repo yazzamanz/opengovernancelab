@@ -1,0 +1,20 @@
+{
+  "issue": 594,
+  "checked_on": "2026-12-24",
+  "register": "KF Delegeringsreglement, the public page of one kommune (Kongsvinger), sorted by the words of the editors' notes",
+  "generated_by": {"model": "Claude Fable", "version": "5.2", "question": "core/ontology/lab/model_reading_test/question_duty.md"},
+  "review_status": "unreviewed",
+  "laws": {
+    "notes_say_duty": 800, "on_a_list": 496, "not_in_build": 1,
+    "read_and_left_out": {"sections": 79, "duty": 2, "borderline_duty": 19, "no_duty": 58},
+    "never_read": {"sections": 224, "duty": 42, "borderline_duty": 71, "no_duty": 111}
+  },
+  "regulations": {
+    "notes_say_duty": 168, "on_a_list": 91, "not_in_build": 1,
+    "read_and_left_out": {"sections": 6, "duty": 0, "borderline_duty": 3, "no_duty": 3},
+    "never_read": {"sections": 70, "duty": 31, "borderline_duty": 15, "no_duty": 24}
+  },
+  "no_duty_in_laws_falls_on": {"everyone in a role": 69, "somebody else": 50, "nobody": 50},
+  "on_our_lists_and_not_a_duty_in_the_notes": {"drawn": 100, "duty": 48, "borderline_duty": 48, "no_duty": 4},
+  "second_reader": {"model": "Claude Opus", "version": "5.6", "drawn": 80, "agree": 68, "kappa": 0.69, "only_first_says_duty": 10, "only_second_says_duty": 2}
+}

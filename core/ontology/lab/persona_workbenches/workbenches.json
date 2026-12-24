@@ -1,0 +1,764 @@
+{
+ "what_this_is": "What each persona's workbench must do, and the cases that test it. A workbench takes one issue through analysis and alternatives to a text the reader copies into the system they already use. Systems that carry the outcome out come later. This is a list of requirements, not a claim that they are met.",
+ "generated_by": {
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-22",
+  "how": "from the owner's order of 22 Dec 2026, the persona research and the pages as they are"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "decided_by_the_owner": "The four steps, and that the text is copied into the reader's own system in this first phase (22 Dec 2026).",
+ "assumed": "Every outcome and every receiving system is an assumption. No persona has been interviewed (issue 166).",
+ "ground": "For a workbench that is not built: whether the pages of today hold what a step needs. route is an address on the portal; @section and @link are found from it. It shows that a step can be built, not that it is.",
+ "requirements": [
+  {
+   "id": "W-01",
+   "step": "issue",
+   "need": "The page opens with the issue as a decision to take: what must be decided, by when, and why it matters to this reader.",
+   "passes": "The heading is the decision. When and why stand on the first screen at 1440 and 375 px."
+  },
+  {
+   "id": "W-02",
+   "step": "analysis",
+   "need": "Facts, facts retold by AI from another page, arithmetic by the project and AI analysis stand apart, each with its label in words. Every statement names the facts it rests on.",
+   "passes": "No statement in the analysis lacks a label or a source."
+  },
+  {
+   "id": "W-03",
+   "step": "alternatives",
+   "need": "Going on as today, and a place for the reader's own alternative, are always there. Where AI text is written, at least two proposals from different fields stand beside them, each with what speaks for and against it.",
+   "passes": "The no-change alternative and a field for the reader's own are on the page, and two or more proposals where AI text is written. A text with one alternative says so on the page."
+  },
+  {
+   "id": "W-04",
+   "step": "alternatives",
+   "need": "The page never chooses for the reader. No alternative is recommended beforehand, all stand alike, and no order is presented as a ranking.",
+   "passes": "On first opening nothing is recommended, and the copied text says that the recommendation is not filled in."
+  },
+  {
+   "id": "W-05",
+   "step": "text",
+   "need": "One finished text of the kind the reader's own system takes, shown in full before it is copied.",
+   "passes": "What is copied is, word for word, what the page showed."
+  },
+  {
+   "id": "W-06",
+   "step": "text",
+   "need": "Every statement in the copied text carries its label, and every one that is not the reader's own carries a reference number. The text ends in a list with publisher, title, full address and date for each number, or says that the date is not in the data.",
+   "passes": "Every number in the text is in the list, every row in the list has an address that starts with https, and no row is unused."
+  },
+  {
+   "id": "W-07",
+   "step": "text",
+   "need": "Labels, sources and dates are words in the text, so they survive as plain text and in Word. None of them rests on colour, a style, or a link that disappears.",
+   "passes": "The plain text and the rich text hold the same words, and the rich text needs no class or style to be understood."
+  },
+  {
+   "id": "W-08",
+   "step": "text",
+   "need": "What the reader has written is labelled as the reader's own, never as a source or as AI.",
+   "passes": "The reader's words stand in the copied text under their own label."
+  },
+  {
+   "id": "W-09",
+   "step": "analysis",
+   "need": "What is missing is said on the page and in the copied text: no figure, no AI text, nobody has validated.",
+   "passes": "A case without a figure or without AI text says so in both places."
+  },
+  {
+   "id": "W-10",
+   "step": "text",
+   "need": "What the reader writes stays in the reader's own browser and can be deleted there. Nothing is sent.",
+   "passes": "No request leaves the page's own address, and one button removes the draft."
+  },
+  {
+   "id": "W-11",
+   "step": "all",
+   "need": "The whole task can be done with a keyboard and on a phone, and what happens is said to a screen reader.",
+   "passes": "No sideways scroll at 375 px; the copy result is in a status element; every control has a name."
+  },
+  {
+   "id": "W-12",
+   "step": "all",
+   "need": "No score or rank for a body or a case, no lower figure called a saving, no verdict on whether the law is followed.",
+   "passes": "None of the words for these stand on the page or in the copied text, other than to deny them."
+  },
+  {
+   "id": "W-13",
+   "step": "all",
+   "need": "The workbench works where no AI text is written. The reader then gets the facts, the no-change alternative and their own.",
+   "passes": "A kommune without an AI summary gives a full text with no AI label in it."
+  }
+ ],
+ "personas": [
+  {
+   "id": "kommuneleder",
+   "name": "Kommuneleder",
+   "issue_number": 160,
+   "state": "built",
+   "key_issue": "Must set a budget and cut costs without one place that says what the law requires, what it costs and what is about to change.",
+   "evidence": [
+    {
+     "says": "43 % of kommuner called the 2026 budget process harder than the year before",
+     "source": "KS budsjettundersøkelse 2026",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "No complete overview of the requirements on kommuner exists",
+     "source": "Riksrevisjonen Dokument 3:15 (2025-2026), ch. 12.6.2",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "53 % of kommuner employ a jurist",
+     "source": "Rambøll for Juristforbundet, 2023 (an interested party)",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What to do about one matter in the budget and the økonomiplan, such as care when there are fewer people to do the work.",
+   "outcome": "A budget case that keeps what the law requires apart from what the kommune chooses, with alternatives and their grounds.",
+   "paste_into": "The kommune's case and archive system, or its budget tool",
+   "text_kind": "Saksframlegg (utkast)",
+   "steps": {
+    "issue": "One decision from the kommune's AI summary, or a service area the reader picks, with its date and why it matters.",
+    "analysis": "The facts the decision rests on; the area's net cost and residents now and in 2040; possible duties in the laws behind, for the reader to pick from.",
+    "alternatives": "The AI proposals from different fields, going on as today, and the reader's own. The reader marks which to include and which to recommend.",
+    "text": "Saken gjelder, bakgrunn, lovkrav, alternativer, økonomi, innstilling, usikkerhet and kilder."
+   },
+   "cases": [
+    {
+     "id": "WB-K1",
+     "task": "Lag en sak om omsorgen når det blir færre folk, og få den over i saksbehandlingssystemet.",
+     "given": "Fyresdal, which has an AI summary",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-05",
+      "W-06",
+      "W-07"
+     ],
+     "passes": "From the kommune's page to a copied case in at most six actions. The text has at least two alternatives with for and against, and every statement has a label and a source."
+    },
+    {
+     "id": "WB-K2",
+     "task": "Hva må vi gjøre etter loven, og hva kan vi velge?",
+     "given": "The same case",
+     "proves": [
+      "W-02",
+      "W-09",
+      "W-12"
+     ],
+     "passes": "The reader can find a possible duty by a word, tick it, and see it in the text with section, sentence, address and «Ikke validert». The text says the list is not complete and is no proof that the law is followed."
+    },
+    {
+     "id": "WB-K3",
+     "task": "Jeg er uenig med KI. Jeg vil skrive mitt eget alternativ og velge det.",
+     "given": "The same case",
+     "proves": [
+      "W-04",
+      "W-08"
+     ],
+     "passes": "Nothing is chosen beforehand. The reader's words and choice stand in the text under the reader's own label."
+    },
+    {
+     "id": "WB-K4",
+     "task": "Kommunen min har ingen KI-oppsummering. Får jeg laget en sak likevel?",
+     "given": "A kommune without an AI summary",
+     "proves": [
+      "W-09",
+      "W-13"
+     ],
+     "passes": "A full text with the area's figures and sources, no AI label, and words that say that no AI alternatives are written."
+    },
+    {
+     "id": "WB-K5",
+     "task": "Jeg ble avbrutt. Er utkastet mitt der når jeg kommer tilbake?",
+     "given": "The same case, opened again",
+     "proves": [
+      "W-10",
+      "W-11"
+     ],
+     "passes": "The reader's words are there after a reload, one button deletes them, and nothing was sent to any other address."
+    }
+   ],
+   "ground": [],
+   "missing": [
+    {
+     "what": "What a lawful minimum costs",
+     "today": "KOSTRA does not hold it; the text says so",
+     "issue": null
+    },
+    {
+     "what": "Whether the kommune meets each duty",
+     "today": "only in part, not on the page",
+     "issue": 233
+    },
+    {
+     "what": "AI text for 351 of 357 kommuner",
+     "today": "needs a way to write and check them",
+     "issue": null
+    },
+    {
+     "what": "Duties in regulations beside those in laws",
+     "today": "in the data, not tied to a service area",
+     "issue": 375
+    }
+   ]
+  },
+  {
+   "id": "utreder",
+   "name": "Utreder",
+   "issue_number": 161,
+   "state": "built",
+   "key_issue": "Writes rules under short deadlines, and the paper goes out without alternatives and with thin consequences for kommuner.",
+   "evidence": [
+    {
+     "says": "65 % of consultation cases assessed no alternative; about 70 % had missing or partial effect assessment",
+     "source": "DFØ-rapport 2025:1",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The state under-assesses what its requirements bind up in kommuner",
+     "source": "DFØ-rapport 2024:11",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "That finding every reference to a section is a felt pain is not evidenced",
+     "source": "docs/research/2026-12-21-personas-and-interaction-ideas.md",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "Which alternatives to assess, who is affected and how, and which regulations must follow when a section changes.",
+   "outcome": "A consequence chapter where alternatives and effects for kommuner are visible before the proposal goes out.",
+   "paste_into": "The ministry's or directorate's case system, as part of a høringsnotat",
+   "text_kind": "Konsekvenskapittel, ordered after the six questions in utredningsinstruksen",
+   "steps": {
+    "issue": "The section to be changed, and what the change is meant to do in the reader's own words. Draft law text is never asked for.",
+    "analysis": "Regulations issued under the section, what refers to it, services, users and cost with the spread between kommuner, forms, requirements in circulars, preparatory works, court decisions and EEA law, counts first.",
+    "alternatives": "Standard alternatives to a new rule (no change, guidance, money, an agreement, a narrower rule), each with what speaks for and against it, and with what the data holds of this section beside it.",
+    "text": "The six questions as headings, filled with what the data holds, and open where only the reader knows."
+   },
+   "cases": [
+    {
+     "id": "WB-U1",
+     "task": "Hvem blir berørt hvis helse- og omsorgstjenesteloven § 3-2 endres?",
+     "given": "helse- og omsorgstjenesteloven § 3-2",
+     "proves": [
+      "W-02",
+      "W-06",
+      "W-09"
+     ],
+     "passes": "The text names regulations, services and cost for kommuner with sources, and says what is not in the data."
+    },
+    {
+     "id": "WB-U2",
+     "task": "Gi meg minst to reelle alternativer til en ny plikt.",
+     "given": "The same section",
+     "proves": [
+      "W-03",
+      "W-04"
+     ],
+     "passes": "At least two alternatives besides no change, each with for and against, and with this section's own facts beside them."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "search/section/helse- og omsorgstjenesteloven § 3-2",
+     "needs": "§ 3-2",
+     "says": "the section is found from a citation",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "@section:helse- og omsorgstjenesteloven § 3-2",
+     "needs": "tjenesteområde",
+     "says": "the section leads to its service area and cost",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": "arbeidsbenk/paragraf",
+     "needs": "alternativer til en ny regel",
+     "says": "the workbench opens from the section; AI has written what speaks for and against each alternative, the same for every section",
+     "state": "in the build",
+     "issue": null
+    }
+   ],
+   "missing": [
+    {
+     "what": "Text for the alternatives that is reviewed, or written for the section at hand",
+     "today": "written by AI, not reviewed, and the same for every section",
+     "issue": 202
+    },
+    {
+     "what": "Preparatory works before Stortinget's recommendations, and the propositions themselves",
+     "today": "only the recommendations that name the section are in the build",
+     "issue": 151
+    },
+    {
+     "what": "Effects outside kommuner beyond forms",
+     "today": "not in the data",
+     "issue": null
+    },
+    {
+     "what": "A sum of what a new rule adds to the rest",
+     "today": "not built",
+     "issue": 216
+    }
+   ]
+  },
+  {
+   "id": "horingsinstans",
+   "name": "Høringsinstans",
+   "issue_number": 162,
+   "state": "built",
+   "key_issue": "Short deadlines to answer, and often no public trace of what the answer led to.",
+   "evidence": [
+    {
+     "says": "15 % of consultations in 2023 had under six weeks",
+     "source": "DFØ-rapport 2025:1",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "A public decision document was found for 142 of 243 finished cases",
+     "source": "Regelrådet, sluttrapport 2025",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "That sorting consultations is a weekly task with no notice service is not evidenced",
+     "source": "docs/research/2026-12-21-personas-and-interaction-ideas.md",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "Whether to answer, alone or with others, and what to argue.",
+   "outcome": "The consultations that matter are found within days, answered with facts, and can be followed to the final law.",
+   "paste_into": "The organisation's case system, or the answer form at regjeringen.no",
+   "text_kind": "Høringssvar (utkast)",
+   "steps": {
+    "issue": "One open consultation: who asks, what it is about in the ministry's own words, and the deadline or that it is not in the data.",
+    "analysis": "The cost and residents of the service area and the kommune the reader picks, and possible duties in the laws behind it and in those the consultation names.",
+    "alternatives": "Answer alone, answer with others, or leave it; and for the content: support, support with changes, oppose, or comments without a view. What speaks for and against is the reader's own words: the consultation paper is not read.",
+    "text": "An answer with the organisation's view in its own words, the facts with sources, and concrete changes asked for."
+   },
+   "cases": [
+    {
+     "id": "WB-H1",
+     "task": "Hvilke åpne høringer angår kommunen min, og når er fristen?",
+     "given": "Open consultations on the day",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-09"
+     ],
+     "passes": "A list with who asks and the deadline, or plain words that the deadline is not in the data."
+    },
+    {
+     "id": "WB-H2",
+     "task": "Lag et utkast til svar med våre egne tall.",
+     "given": "One consultation and a kommune",
+     "proves": [
+      "W-03",
+      "W-04",
+      "W-05",
+      "W-06",
+      "W-07",
+      "W-08",
+      "W-12",
+      "W-13"
+     ],
+     "passes": "A draft answer where the view is the reader's, the figures have sources, and nothing says what the ministry will do."
+    }
+   ],
+   "ground": [],
+   "missing": [
+    {
+     "what": "What came of the last consultation, and of this one",
+     "today": "the committee's hearings stand on a law decision's page; a ministry's consultation is not tied to its result",
+     "issue": 121
+    },
+    {
+     "what": "Search in one's own earlier answers",
+     "today": "not planned",
+     "issue": null
+    },
+    {
+     "what": "Deadlines for the ministries' consultations",
+     "today": "the feed does not give them",
+     "issue": 121
+    },
+    {
+     "what": "Which sections a consultation concerns",
+     "today": "texts are not fetched; the reader picks",
+     "issue": 162
+    },
+    {
+     "what": "AI text for the alternatives",
+     "today": "not written",
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "stortingsradgiver",
+   "name": "Stortingsrådgiver",
+   "issue_number": 163,
+   "state": "not built",
+   "key_issue": "Little time and thin background when a bill, a question or a proposal must be written.",
+   "evidence": [
+    {
+     "says": "The parties sent 178 assignments to Stortinget's research section in 2025",
+     "source": "Årsmelding 2025 for Stortingets utredningsseksjon",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "That party groups research the same section again and again is inferred",
+     "source": "docs/research/2026-12-21-personas-and-interaction-ideas.md",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What to ask, propose or support in one case.",
+   "outcome": "The history and effects of a section in minutes, with fewer factual errors in what is proposed.",
+   "paste_into": "A word processor, or the form for written questions",
+   "text_kind": "Bakgrunnsnotat with questions to the minister",
+   "steps": {
+    "issue": "One section or law decision: what is at stake and where in Stortinget it stands.",
+    "analysis": "The changes to the section by date with the decision behind each, the vote as Stortinget gives it, what refers to it, and services and cost.",
+    "alternatives": "Ask the minister, ask for an assessment, propose a change, or support as it stands, each with for and against. Never which party should do what.",
+    "text": "Background with sources, open questions, and the reader's own proposal."
+   },
+   "cases": [
+    {
+     "id": "WB-S1",
+     "task": "Gi meg bakgrunnen for barnehageloven § 16 på én side.",
+     "given": "barnehageloven § 16",
+     "proves": [
+      "W-02",
+      "W-05",
+      "W-06"
+     ],
+     "passes": "Dated changes with the decision behind each, what refers to the section, and sources that open."
+    },
+    {
+     "id": "WB-S2",
+     "task": "Hvilke spørsmål bør vi stille statsråden?",
+     "given": "The same section",
+     "proves": [
+      "W-03",
+      "W-04",
+      "W-12"
+     ],
+     "passes": "At least two ways forward and questions tied to a named gap in the facts. No party is advised."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "law-decisions",
+     "needs": "[Ll]ovvedtak",
+     "says": "the law decisions are listed",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "@section:barnehageloven § 16",
+     "needs": "[Hh]istorikk",
+     "says": "the section's history is on its page",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": null,
+     "needs": null,
+     "says": "no alternatives are written",
+     "state": "missing",
+     "issue": null
+    }
+   ],
+   "missing": [
+    {
+     "what": "Votes per party",
+     "today": "not in the build; the page says so",
+     "issue": null
+    },
+    {
+     "what": "Preparatory works",
+     "today": "not in the build",
+     "issue": 151
+    },
+    {
+     "what": "AI text for the alternatives",
+     "today": "not written",
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "naeringsradgiver",
+   "name": "Næringsrådgiver",
+   "issue_number": 163,
+   "state": "not built",
+   "key_issue": "A change in the law that brings a new or changed reporting duty must be caught for many clients at once.",
+   "evidence": [
+    {
+     "says": "Public reporting costs small and medium businesses about 20 billion kroner a year, by their own account",
+     "source": "NTB press release for NHO, Regnskap Norge and Revisorforeningen (an interest group; summary only)",
+     "read_in_full_or_part": false
+    },
+    {
+     "says": "That advisers lack a notice of changes tied to reporting is not evidenced",
+     "source": "docs/research/2026-12-21-personas-and-interaction-ideas.md",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "Which clients to warn, about what, and by when.",
+   "outcome": "An early warning to each client the change concerns.",
+   "paste_into": "E-mail or the client system",
+   "text_kind": "Kundevarsel (utkast)",
+   "steps": {
+    "issue": "One changed section that a reporting form rests on, with the date of the change.",
+    "analysis": "The forms that rest on it, who must report as the register states it, how often, and what changed.",
+    "alternatives": "Warn now, wait until the date is set, or ask the agency, each with for and against; and for an organisation: propose that a form is simplified.",
+    "text": "A short notice in plain words: what is changed, whom it concerns, what to do, and where it stands."
+   },
+   "cases": [
+    {
+     "id": "WB-N1",
+     "task": "Hvilke skjemaer hviler på noe som nettopp er endret?",
+     "given": "The newest changes",
+     "proves": [
+      "W-01",
+      "W-02"
+     ],
+     "passes": "Changed sections with the forms that rest on them, with dates."
+    },
+    {
+     "id": "WB-N2",
+     "task": "Skriv varselet jeg kan sende kundene.",
+     "given": "One of them",
+     "proves": [
+      "W-05",
+      "W-06",
+      "W-07",
+      "W-12"
+     ],
+     "passes": "A notice with date, form, section and sources, that does not say what a client must do by law beyond what the source says."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "changed-sections",
+     "needs": "skjema",
+     "says": "changed sections with the forms that rest on them",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "forms",
+     "needs": "Oppgaveregisteret",
+     "says": "the forms with who they come from",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": null,
+     "needs": null,
+     "says": "no alternatives are written",
+     "state": "missing",
+     "issue": null
+    }
+   ],
+   "missing": [
+    {
+     "what": "Dates for changes to come",
+     "today": "only in part in the data",
+     "issue": 120
+    },
+    {
+     "what": "Which client has which duty",
+     "today": "the reader's own knowledge; never asked for",
+     "issue": null
+    },
+    {
+     "what": "AI text for the alternatives",
+     "today": "not written",
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "kommunejurist",
+   "name": "Kommunejurist",
+   "issue_number": 163,
+   "state": "not built",
+   "key_issue": "Must answer for what the kommune is bound to do, with no complete list and no notice when it changes. About half of the kommuner employ no jurist.",
+   "evidence": [
+    {
+     "says": "53 % of kommuner employ a jurist; few of them work with health, care or schools",
+     "source": "Rambøll for Juristforbundet, 2023 (an interested party)",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The kommunedirektør answers for the internal control",
+     "source": "kommuneloven § 25-1",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "Which possible duties are real duties for this kommune, and who follows each up.",
+   "outcome": "A list of duties checked once by a person, that can be trusted, and a notice when one changes.",
+   "paste_into": "The kommune's quality and internal control system",
+   "text_kind": "Pliktoversikt, checked by the reader, as a table",
+   "steps": {
+    "issue": "One service area or law whose duties are to be checked, and how many are not yet looked at.",
+    "analysis": "Each possible duty with the sentence, kind, level, section and what changed, beside the law's own text.",
+    "alternatives": "For each: is a duty, is not a duty, does not concern us, or must be looked at more; and for follow-up: a routine, a named role, or a control.",
+    "text": "A table with the reader's verdict, date, section and address, and a list of what is left."
+   },
+   "cases": [
+    {
+     "id": "WB-J1",
+     "task": "Gå gjennom pliktene i barnehageloven og ta med de jeg har godkjent.",
+     "given": "barnehageloven",
+     "proves": [
+      "W-02",
+      "W-05",
+      "W-08"
+     ],
+     "passes": "Only what the reader has marked as a duty stands as checked, with the reader's date. The rest stands as not checked."
+    },
+    {
+     "id": "WB-J2",
+     "task": "Hva har programmet ikke funnet?",
+     "given": "The same law",
+     "proves": [
+      "W-09",
+      "W-12"
+     ],
+     "passes": "The text says what share of duties the program is measured to find, and does not call the list complete."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "duties",
+     "needs": "[Bb]arnehageloven",
+     "says": "the laws with possible duties are listed",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "@link:duties:duties-doc/:Barnehageloven",
+     "needs": "Ikke validert",
+     "says": "each possible duty stands with its sentence, not validated",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": null,
+     "needs": null,
+     "says": "the reader cannot mark a duty",
+     "state": "missing",
+     "issue": 409
+    }
+   ],
+   "missing": [
+    {
+     "what": "The reader's own marks kept in the browser",
+     "today": "not built",
+     "issue": 409
+    },
+    {
+     "what": "The list as a file",
+     "today": "not built",
+     "issue": 409
+    },
+    {
+     "what": "A notice when a duty changes",
+     "today": "not built",
+     "issue": 120
+    },
+    {
+     "what": "Four of ten duties in laws are not found by the program",
+     "today": "measured; the text must say so",
+     "issue": 327
+    }
+   ]
+  },
+  {
+   "id": "skjemaeier",
+   "name": "Skjemaeier",
+   "issue_number": 163,
+   "state": "built",
+   "key_issue": "Forms can name a legal basis that is out of date, and several agencies can ask for the same thing.",
+   "evidence": [
+    {
+     "says": "State bodies must report new and changed reporting duties to Oppgaveregisteret",
+     "source": "data.norge.no, Oppgaveregisteret",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "That a stale basis is acted on at Brønnøysund is not evidenced",
+     "source": "docs/research/2026-12-21-personas-and-interaction-ideas.md",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "For each form: correct the basis, simplify it, join it with another, or end it.",
+   "outcome": "Fewer forms, each with a legal basis that is in force.",
+   "paste_into": "A message to Oppgaveregisteret, or the agency's case system",
+   "text_kind": "Endringsmelding for one form",
+   "steps": {
+    "issue": "One form whose stated basis is not in the data or has changed, for one agency.",
+    "analysis": "The basis as stated, what the data holds of it, whether its section is named in the last change of the law, and other forms with the same basis.",
+    "alternatives": "Go on as today, correct the basis, ask once with another agency, simplify, end the form, or the owner's own, each with a place for what speaks for and against it.",
+    "text": "A message with form, stated basis, what was found and when, what is proposed, and what only the owner can confirm."
+   },
+   "cases": [
+    {
+     "id": "WB-F1",
+     "task": "Hvilke av våre skjemaer oppgir en hjemmel som ikke finnes i dataene?",
+     "given": "One agency",
+     "proves": [
+      "W-01",
+      "W-09",
+      "W-12"
+     ],
+     "passes": "The list says «oppgitt hjemmel finnes ikke i dataene» and never that the form lacks a basis."
+    },
+    {
+     "id": "WB-F2",
+     "task": "Lag meldingen som retter ett av dem.",
+     "given": "One form",
+     "proves": [
+      "W-03",
+      "W-05",
+      "W-06"
+     ],
+     "passes": "A message with the basis as stated, what was found, the date, and at least two ways to solve it."
+    }
+   ],
+   "ground": [],
+   "missing": [
+    {
+     "what": "Which law has taken the place of the one that is stated",
+     "today": "not in the data; the reader finds it by name and picks it",
+     "issue": null
+    },
+    {
+     "what": "AI text for the alternatives",
+     "today": "not written",
+     "issue": null
+    }
+   ]
+  }
+ ]
+}

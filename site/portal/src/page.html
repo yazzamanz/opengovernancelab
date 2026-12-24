@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
+<!-- plain pages: head -->
 <style>
 <!-- include: styles.css -->
 <!-- include: explore.css -->
@@ -63,14 +64,27 @@
   <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
   <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
   <form id="feedback-form">
-    <fieldset>
+    <div id="feedback-row" class="proof" hidden>
+      <p><strong>Du skriver om denne henvisningen:</strong> <span id="feedback-row-words"></span></p>
+      <fieldset>
+        <legend class="soft">Hva har du funnet ut? (må fylles ut)</legend>
+        <label><input type="radio" name="answer" value="outdated" required> Den er utdatert og bør endres</label>
+        <label><input type="radio" name="answer" value="right"> Den er riktig som den står</label>
+        <label><input type="radio" name="answer" value="unsure"> Usikker, men jeg har en kilde som kan hjelpe</label>
+      </fieldset>
+      <input type="hidden" name="row">
+      <button type="button" id="feedback-row-leave">Skriv om noe annet</button>
+    </div>
+    <fieldset id="feedback-kind">
       <legend class="soft">Hva gjelder det?</legend>
-      <label><input type="radio" name="kind" value="feil" checked> Noe er feil</label>
+      <label><input type="radio" name="kind" value="feil" checked> Noe i innholdet er feil, for eksempel en kobling, et tall eller en tekst</label>
+      <label><input type="radio" name="kind" value="teknisk"> Noe på siden virker ikke</label>
       <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
       <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>
       <label><input type="radio" name="kind" value="vurdering"> Faglig vurdering av et utkast merket «Ikke validert»</label>
-      <label><input type="radio" name="kind" value="annet"> Annet</label>
+      <label><input type="radio" name="kind" value="annet"> Annet, eller et spørsmål uten kilde</label>
     </fieldset>
+    <div id="feedback-where">
     <label for="feedback-area" class="soft">Hvilket område gjelder det?</label>
     <select id="feedback-area" name="area">
       <option value="">Vet ikke, eller noe annet</option>
@@ -88,8 +102,19 @@
       <option value="roller">Roller («Vis som») og forsiden</option>
       <option value="data">Dataene, kilder og lisens</option>
     </select>
+    </div>
     <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
     <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required></textarea>
+    <div id="feedback-source" class="proof">
+      <p><strong>Vis hvor det står.</strong> Vi endrer ikke innholdet uten en kilde som viser hva som er riktig.</p>
+      <label for="feedback-link" class="soft">Lenke til kilden (må fylles ut)</label>
+      <input type="url" id="feedback-link" name="source" maxlength="1000" autocomplete="off" aria-describedby="feedback-link-help" required>
+      <p class="soft" id="feedback-link-help">Helst en offisiell kilde: loven, et rundskriv, en rapport eller statistikk. Lenk til selve siden eller PDF-en, ikke til forsiden.</p>
+      <label for="feedback-says" class="soft">Hva sier kilden, og hvor står det? (må fylles ut)</label>
+      <textarea id="feedback-says" name="says" rows="3" maxlength="1500" aria-describedby="feedback-says-help" required></textarea>
+      <p class="soft" id="feedback-says-help">Lim inn setningen eller tallet, og skriv paragraf eller sidetall.</p>
+      <p class="soft">Har du bare en PDF-fil eller et skjermbilde? <span id="feedback-file"></span></p>
+    </div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <button type="submit">Send inn</button>
   </form>
@@ -102,14 +127,27 @@
 <script>
 <!-- include: core.js -->
 <!-- include: front.js -->
+<!-- include: history.js -->
 <!-- include: find.js -->
 <!-- include: lists.js -->
+<!-- include: outdated.js -->
+<!-- include: ki.js -->
 <!-- include: explorer.js -->
 <!-- include: explore.js -->
 <!-- include: services.js -->
+<!-- include: buildbasis.js -->
 <!-- include: kostra.js -->
 <!-- include: accuracy.js -->
 <!-- include: storting.js -->
+<!-- include: hearings.js -->
+<!-- include: outlook.js -->
+<!-- include: brief.js -->
+<!-- include: decision.js -->
+<!-- include: kommune.js -->
+<!-- include: workbench.js -->
+<!-- include: workbench_hearing.js -->
+<!-- include: workbench_form.js -->
+<!-- include: workbench_section.js -->
 <!-- include: lab.js -->
 <!-- include: accessibility.js -->
 <!-- include: share.js -->

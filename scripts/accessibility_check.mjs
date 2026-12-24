@@ -53,20 +53,39 @@ export const ROUTES = [
   { name: "screening-forskrift", at: "screening-forskrift/regulations_under" },
   { name: "screening-doc", from: "screening" },
   { name: "service-types", at: "service-types" },
-  { name: "service-type", from: "service-types" },
+  { name: "service-type", from: "build-basis" },
+  { name: "build-basis", at: "build-basis" },
   { name: "catalogue", at: "catalogue" },
+  { name: "regelide", at: "regelide" },
   { name: "kostra-functions", at: "kostra-functions" },
   { name: "service-areas", at: "service-areas" },
   { name: "service-area", from: "service-areas" },
   { name: "service-area-kommune", from: "service-area" },
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
+  { name: "krav", from: "kommune-chosen" },
+  { name: "decision", from: "kommune-chosen" },
+  { name: "arbeidsbenk", at: "arbeidsbenk/0301" },
+  { name: "arbeidsbenk-sak", from: "arbeidsbenk", address: "arbeidsbenk", kind: "arbeidsbenk" },
+  { name: "arbeidsbenk-svar", from: "horinger", address: "arbeidsbenk", kind: "arbeidsbenk" },
+  { name: "arbeidsbenk-skjemaer", at: "arbeidsbenk/skjema/etat-974760673" },
+  { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
+  { name: "arbeidsbenk-paragrafer", at: "arbeidsbenk/paragraf" },
+  { name: "arbeidsbenk-utredning", from: "arbeidsbenk-paragrafer", address: "arbeidsbenk", kind: "arbeidsbenk/paragraf" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
+  { name: "more-duties", at: "more-duties" },
   { name: "supervision", at: "supervision" },
+  { name: "outdated-references", at: "outdated-references" },
+  { name: "reporting", at: "reporting" },
+  { name: "kor-duty", from: "reporting" },
+  { name: "departementer", at: "departementer" },
+  { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
+  { name: "horinger", at: "horinger" },
+  { name: "horinger-kommune", at: "horinger/kommune" },
   { name: "forms", at: "forms" },
   { name: "forms-outside", at: "forms-outside" },
   { name: "form", from: "forms" },
@@ -187,6 +206,11 @@ async function open(context, address, at) {
   try {
     await page.goto(address + "/" + (at ? "#" + at : ""), { waitUntil: "networkidle", timeout: 60000 });
     await page.waitForFunction(() => ![...document.querySelectorAll("#view [role=status], .xnote")].some(e => e.textContent.startsWith("Henter …")), null, { timeout: 60000 });
+    // A view may put away "Henter …" before it has all it waits for (the laws wait for /build); the route is settled when it
+    // has moved the keyboard to the top of the view. Without this the Tab walk can start before that, on a busy machine.
+    // #utforsk and #feedback put the focus elsewhere. A view that never takes it is left to the walk to report.
+    if (at && !/^(utforsk|feedback)(\/|$)/.test(at))
+      await page.waitForFunction(() => document.activeElement && document.activeElement.id === "view", null, { timeout: 15000 }).catch(() => {});
     await page.evaluate(inPage);
     return page;
   } catch (error) { await page.close(); throw error; }
