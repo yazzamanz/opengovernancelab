@@ -315,12 +315,17 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, pictures, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, later_acts, tables, pictures, withheld, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
+def marks_row(row: dict[str, Any]) -> dict[str, Any]:
+    """The columns about the marks of an EU act, on a section or a text outside the sections, as the answer has them."""
+    return {**row, **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}, "later_acts": json.loads(row["later_acts"]) if row["later_acts"] else None}
+
+
 def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, "headings_above": json.loads(row["headings_above"]), **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}}
+    return {**marks_row(row), "headings_above": json.loads(row["headings_above"])}
 
 
 def document_outside_texts(request: Request) -> Answer:
@@ -345,8 +350,7 @@ def outside_text(request: Request) -> Answer:
 
 
 def section(request: Request) -> Answer:
-    row = request.one("section", request.path_args["id"])
-    row |= {k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}
+    row = marks_row(request.one("section", request.path_args["id"]))
     row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
