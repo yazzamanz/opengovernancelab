@@ -20,7 +20,7 @@ const sourcesOf = sheet => [...sheet.facts.reduce((by, f) => { const key = [f.pu
 const withRole = (sheet, ...roles) => sheet.facts.filter(f => f.sections.some(s => roles.includes(s.role)));
 function meetingSheet(sheet, name) {
   if (!kiMarked(sheet)) return null;
-  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [kiTold(s.kind), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
+  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), said = saidInKommune(sheet, name);
   const rows = facts => el("ul", { class: "ki-points" }, facts.map(f => el("li", {}, f.statement, refs([f.id]), proofs([f.id]))));
   return kiBlock("proposal", sheet, { id: "saken", about: "om " + sheet.question },
@@ -49,7 +49,7 @@ function meetingSteps(rows) {
 // The note to copy, in the order of the page. Every line says whether it is a fact or AI's.
 function meetingNote(sheet, name, steps) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), { asked, gaps } = questionsOf(sheet), marks = f => " [" + at[f.id] + "]";
-  const say = s => "[" + toldAs(s.kind) + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
+  const say = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), can = (steps || []).filter(kiMarked);
   return ["## Dette skal avgjøres", "[" + KI_STATEMENTS.forslag + "] " + sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "[" + KI_STATEMENTS.forslag + "] Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
     "## Spørsmål å ta med", ...asked.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change), ...gaps,

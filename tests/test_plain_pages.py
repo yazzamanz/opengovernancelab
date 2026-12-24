@@ -103,10 +103,10 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
     for x in brief["patterns"]:
         assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
     assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
-    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    assert all(f"<li>[{'Fakta' if f['from'] == 'build' else 'Gjengitt av KI'}] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
     # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
     lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
-    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Gjengitt av KI|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
     assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
     assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
 

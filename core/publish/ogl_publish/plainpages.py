@@ -454,7 +454,7 @@ def _planning_note(area: dict[str, Any], line: dict[str, Any]) -> str:
 ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av inntektene når driften, renter og avdrag er betalt."),
            "free_reserve": ("Disposisjonsfond", "Penger kommunen har satt av og kan bruke fritt."),
            "net_loan_debt": ("Netto lånegjeld", "Langsiktige lån uten pensjonsforpliktelser, fratrukket utlån og lån som ikke er brukt ennå.")}
-KI_STATEMENTS = {"fakta": "Fakta", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
+KI_STATEMENTS = {"fakta": "Gjengitt av KI", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
 
 
 WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
@@ -468,13 +468,13 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
 
     def said(kind: str, words: str, ids: Iterable[str]) -> str:
         sources = dict.fromkeys(pages.web(facts[i]["url"], f"{facts[i]['publisher']}: {facts[i]['title']}") for i in ids)
-        return f"[{KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
+        return f"[{'Fakta' if kind == 'figure' else KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
 
     def statement(s: dict[str, Any], title: str = "") -> str:
         return said(s["kind"], (f"{escape(title)}. " if title else "") + escape(s["text"]), s["facts"])
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
-            p(f"Skrevet av KI ({by}). Ingen har validert teksten. Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
+            p(f"Skrevet av KI ({by}). Ingen har validert teksten. «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
             p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), "<h3>Dette må kommunen ta stilling til</h3>"]
     for d in brief["decisions"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
@@ -484,7 +484,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(c['title'])} ({escape(c['when'])}, {escape(c['status'])})</h4>", ul([statement(c["fact"]), statement(c["here"])])]
     body += ["<h3>Dette henger sammen</h3>", ul(statement(x, x["title"]) for x in brief["patterns"]),
              "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
-             "<h3>Fakta og kilder</h3>", ul(said("fakta", escape(f["statement"]), [f["id"]]) + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+             "<h3>Kildene</h3>", ul(said("figure" if f["from"] == "build" else "fakta", escape(f["statement"]), [f["id"]]) + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
                                             for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
