@@ -5,7 +5,7 @@ date: 2026-12-24
 status: proposed
 source: "KF Delegeringsreglement, the public page of one kommune (Kongsvinger), opened 24 December 2026, used to check and not copied; Lovdata's open packs, fetched 22 December 2026, NLOD 2.0"
 related:
-  issues: [122, 327, 374, 375, 594]
+  issues: [122, 327, 374, 375, 594, 606]
   prs: [481]
 ---
 
@@ -71,7 +71,7 @@ We found no terms of use, no robots.txt and no ban on reading on the register's 
 
 ## What follows
 
-Read the sections that never name a kommune ourselves, from the text of the law and not from the register's list: every such section in a law that has other kommune duties. In laws with at least three sections on our lists that is some 3,600 sections, and it covers schools, elections, child welfare and health.
+Issue #606: read the sections that never name a kommune ourselves, from the text of the law and not from the register's list: every such section in a law that has other kommune duties. In laws with at least three sections on our lists that is some 3,600 sections, and it covers schools, elections, child welfare and health.
 
 ## Files
 
