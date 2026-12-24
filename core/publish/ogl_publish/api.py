@@ -1860,6 +1860,25 @@ def change_alternatives(request: Request) -> Answer:
     return Answer(change_alternatives_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=CHANGE_ALTERNATIVES_SAY, caveats=(CHANGE_ALTERNATIVES_ARE,))
 
 
+ROLE_BRIEF_TABLES = ("role_brief", "section", "document")
+ROLE_BRIEFS_ARE = ("Each brief is written by a language model before the build, for one kind of reader: what is going on, what changes, and what has to be decided, with alternatives from more than one field. "
+                   "It rests on law in this build and on named public sources, and nobody has reviewed it. Each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. "
+                   "What the law is quoted as saying was looked up in the build; nobody has checked that the other sources say what is told here. No one in any of the roles was interviewed. People decide.")
+ROLE_BRIEFS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections and pages it names; a draft for people to judge"}
+
+
+def role_briefs_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The brief of each role, by the role's name."""
+    return [{"role": r["role"], **{f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in _BRIEF}} for r in db.execute('SELECT * FROM "role_brief" ORDER BY role')]
+
+
+def role_briefs(request: Request) -> Answer:
+    """What is going on for each role, by a language model (issue #159)."""
+    if not _has_table(request.db, "role_brief"):
+        raise ApiError(404, "this build has no briefs for roles")
+    return Answer(role_briefs_of(request.db), ROLE_BRIEF_TABLES, statements=ROLE_BRIEFS_SAY, caveats=(ROLE_BRIEFS_ARE,))
+
+
 SERVICE_IDEA_TABLES = ("service_idea", "section", "document")
 SERVICE_IDEAS_ARE = ("Each idea for giving a service to more people is written by a language model before the build, from the law and from named pages about what others have done, and is not reviewed by "
                      "anyone. The model read the pages, and nobody has checked that they say what is told here. What worked in one kommune need not work in another. The ideas are not ranked. "
@@ -2770,6 +2789,9 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    ROLE_BRIEFS_ARE: ("Hver oppsummering er skrevet av KI før siden ble bygd, for én type leser: hva som skjer, hva som endrer seg, og hva som må avgjøres, med alternativer fra flere fag. "
+                      "Den bygger på lover i dataene våre og på navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er fakta, analyse eller forslag, og hva den bygger på. "
+                      "Sitatene fra loven er slått opp i dataene. Ingen har kontrollert at de andre kildene sier det som gjengis her. Ingen i rollene er intervjuet. Det er mennesker som bestemmer."),
     SERVICE_IDEAS_ARE: ("Hver idé til å gi en tjeneste til flere er skrevet av KI før siden ble bygd, ut fra loven og navngitte sider om hva andre har gjort. Ingen har validert den. "
                         "KI har lest sidene, og ingen har kontrollert at de sier det som gjengis her. Det som virket i én kommune, trenger ikke å virke i en annen. Ideene er ikke rangert. "
                         "De handler om hvordan arbeidet gjøres, og ikke om hvordan penger fordeles mellom grupper. Det er mennesker som bestemmer."),
@@ -3151,6 +3173,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    ROLE_BRIEFS_ARE: "Oppsummeringen er skrevet av KI og ikke validert, og ingen i rollen er intervjuet.",
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
@@ -3251,6 +3274,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
+    Route("/v1/role-briefs", "What is going on for each role the portal is made for, what changes and what has to be decided, by a language model, unreviewed (issue #159)", role_briefs, (), ROLE_BRIEF_TABLES),
     Route("/v1/service-ideas", "Ways to give a service to more people with the same people at work, by a language model, unreviewed, with the law and what others have done (issue #160)",
           service_ideas, (), SERVICE_IDEA_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "

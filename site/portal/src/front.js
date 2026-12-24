@@ -91,7 +91,7 @@ const NOW = [
     go: ["changed-sections", "Se paragrafene"],
     limits: "Leser Lovdatas noter i filene fra én dag; to dager er ikke sammenlignet. Bare lover, og bare siste endring. En paragraf som er opphevet helt, kan mangle. Hva endringen gikk ut på, står ikke der." },
   { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
-    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
+    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke og hvilke som oppgir en hjemmel som ikke finnes i dataene våre.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
@@ -121,19 +121,19 @@ const keep = { get(key) { try { return localStorage.getItem("lovgraf." + key); }
 // The kommune the reader has chosen as their own, or null (kommune.js has the rest).
 const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), name: keep.get("kommune-navn") || "" } : null;
 const ROLES = {
-  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
+  kommuneleder: { letter: "K", name: "Kommuneleder", issue: "Budsjettet skal legges uten ett sted som viser hva loven krever, hva det koster, og hva som er på vei.", choice: "Hva dere gjør når behovene endrer seg raskere enn budsjettet", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
     text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
-  utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
+  utreder: { letter: "U", name: "Utreder", issue: "Regelen skal skrives på kort tid, og alternativene rekker ofte ikke å bli utredet.", choice: "Hvilke alternativer som skal utredes, og hvem de berører", title: "Hvilke alternativer skal utredes, og hvem berører de?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
-  horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hvilke høringer er åpne, og hva hviler forslaget på?", start: () => ["horinger", "Se høringene du kan svare på"],
+  horingsinstans: { letter: "H", name: "Høringsinstans", issue: "Fristene er korte, og det er vanskelig å se hva svaret førte til.", choice: "Hvilke høringer som er verdt et svar, og hva dere skal foreslå", title: "Hvilke høringer er verdt et svar, og hva skal dere foreslå?", start: () => ["horinger", "Se høringene du kan svare på"],
     text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },
-  storting: { letter: "S", name: "Stortingsrådgiver", title: "Hva er bakgrunnen for bestemmelsen?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
+  storting: { letter: "S", name: "Stortingsrådgiver", issue: "Et forslag skal skrives på kort tid, uten utredningen som følger regjeringens forslag.", choice: "Hva dere skal spørre om, foreslå eller støtte", title: "Hva bør dere spørre om, foreslå eller støtte?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
     text: "For rådgivere og representanter: hva som har endret en paragraf, proposisjonen, innstillingen og vedtaket, saken og voteringene med tall for de to nyeste sesjonene, og hvor mye som henger på en lov." },
-  naering: { letter: "N", name: "Næringsrådgiver", title: "Hvilke skjemaer hviler på loven, og hva er endret?", start: () => ["forms", "Se skjemaene og lovhjemlene"],
+  naering: { letter: "N", name: "Næringsrådgiver", issue: "En ny plikt må oppdages i tide for mange kunder samtidig.", choice: "Hvem som skal varsles, om hva, og når", title: "Hvem må varsles, om hva, og når?", start: () => ["forms", "Se skjemaene og lovhjemlene"],
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
-  jurist: { letter: "J", name: "Kommunejurist", title: "Hvilke plikter legger loven på kommunen?", start: () => ["duties", "Se kandidatene, lov for lov"],
+  jurist: { letter: "J", name: "Kommunejurist", issue: "Kommunen skal sikre at lover følges, men staten har ikke en samlet oversikt over kravene.", choice: "Hvilke plikter dere kontrollerer først, og hvem som følger dem opp", title: "Hvilke plikter må kontrolleres først, og hvem følger dem opp?", start: () => ["duties", "Se kandidatene, lov for lov"],
     text: "For jurister og dem som har internkontrollen: paragrafene der et program har funnet «kommunen skal», og tjenestene prosjektet har lest ut av lovene. Alt er utkast, merket «Ikke validert»." },
-  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
+  skjemaeier: { letter: "E", name: "Skjemaeier", issue: "Flere etater kan spørre om det samme, og hjemmelen kan være utdatert.", choice: "Om skjemaet skal rettes, forenkles, slås sammen eller avvikles", title: "Skal skjemaet rettes, forenkles, slås sammen eller avvikles?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
     text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke er i datagrunnlaget." },
 };
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
@@ -143,14 +143,23 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
   pick.value = lens();
   pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
 }
-// The roles as buttons on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never
-// saw that there are roles (the owner, 22 Dec 2026). The buttons and "Vis som" are one choice; the keyboard stays on the button pressed.
-function roleChoice() {
-  const now = lens(), choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key; route(); const b = document.getElementById("rolle-" + (key || "alle")); if (b) b.focus({ preventScroll: true }); };
+// The roles on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never saw that there
+// are roles (the owner, 22 Dec 2026). The owner still did not see the personas and their challenges (24 Dec), so before a role is chosen
+// each stands with what makes the work hard and what has to be decided. Once one is chosen the others lie one press away, so that
+// the page opens with what it says to that role. The buttons and "Vis som" are one choice, and the keyboard stays on what was pressed.
+function roleChoice(now) {
+  const choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key;
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);   // from #for/<role> to the start page, which shows the role chosen now
+    route(); const b = document.getElementById("rolle-" + (key || "alle")), at = b && b.closest("details:not([open])") ? document.getElementById("rolle-bytt") : b; if (at) at.focus({ preventScroll: true }); };
+  const button = (key, name) => el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name), roles = Object.entries(ROLES);
+  if (now) { const all = el("div", { role: "group", "aria-label": "Velg rolle" }, button("", "Alle"), roles.map(([key, r]) => button(key, r.name)));
+    return now === "kommuneleder" ? el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"), all)
+      : el("details", { class: "roles bytt not-in-note" }, el("summary", { id: "rolle-bytt" }, "Bytt rolle"), all); }
   return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
-    el("p", { class: "soft" }, "Velg en rolle, så står oppgavene dine først. Ingenting blir skjult."),
-    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, [["", "Alle"], ...Object.entries(ROLES).map(([key, r]) => [key, r.name])].map(([key, name]) =>
-      el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name))));
+    el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult."),
+    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
+    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
+    el("p", { class: "soft" }, "Utfordringene er vår egen lesning av offentlige rapporter. Kildene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
@@ -193,20 +202,22 @@ function seenList() {
         forgetSeen(); box.replaceChildren(box.firstChild, done); done.focus(); } }, "Tøm listen")));
   return box;
 }
-async function home() {
-  const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+async function home(asked) {   // asked: the role in the address #for/<role>, shown without being kept
+  const role = asked || lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+  const own = as ? rolePage.parts(role) : null;
   const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
-      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
+      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, own ? as.issue : as.text),
         role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, el("a", { class: role === "kommuneleder" ? "open" : null, href: "#" + as.start()[0] }, as.start()[1])),
-        el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
+        own ? roleChoice(role) : el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
+    own ? own.nodes : null,
     as ? null : el("div", { class: "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
-      el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra."),
+      el("h1", {}, "Se hva som er på vei, og hva du må ta stilling til."),
+      el("p", { class: "lead" }, "Lovgraf Norge kobler lover og sentrale forskrifter med tjenester, tall og høringer. KI peker på det viktige og foreslår alternativer. Du ser kildene og bestemmer selv."),
       mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null),
-    roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
+    own ? null : roleChoice(role),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
     since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
@@ -219,6 +230,7 @@ async function home() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
+  if (own) await own.done;
   sinceLast(since, body).catch(error => { if (!error || !error.failed) throw error; });   // a list that did not come is no list; nothing is claimed
   return body;
 }
