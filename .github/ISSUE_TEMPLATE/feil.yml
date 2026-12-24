@@ -39,6 +39,15 @@ body:
     validations:
       required: true
   - type: textarea
+    id: bevis
+    attributes:
+      label: Hva viser at det er feil?
+      description: |
+        Er noe i innholdet feil (en kobling, et tall, en tekst): legg ved en lenke til kilden, eller dra inn PDF-en, helst fra et offentlig organ. Skriv hva kilden sier, og paragraf eller sidetall. Et skjermbilde av en kilde må ha med adressen til siden det er tatt av. Vi endrer ikke innholdet uten en kilde.
+        Virker noe på siden ikke: dra inn et skjermbilde, eller skriv hva du gjorde og hva som skjedde.
+    validations:
+      required: true
+  - type: textarea
     id: onske
     attributes:
       label: Slik ønsker jeg det

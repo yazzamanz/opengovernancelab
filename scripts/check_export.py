@@ -83,10 +83,12 @@ def main(argv: list[str]) -> int:
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
     whole += [("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
-    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works")):
+    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("circular_requirement", "circular-requirements")):
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
             whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
+            if route == "circular-requirements" and most:
+                whole.append((f"/documents/{db.execute('SELECT document_id FROM section WHERE id = ?', most).fetchone()[0]}/{route}", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'in_force_decree'").fetchone():
         for lov_id, number, on in db.execute('SELECT d.lov_id, s.number, s.id FROM "in_force_decree" AS i JOIN "document" AS d ON d.id = i.document_id '
                                                     'JOIN "section" AS s ON s.document_id = d.id ORDER BY i.state IS NULL, s.id LIMIT 1'):

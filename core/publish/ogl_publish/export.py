@@ -98,6 +98,15 @@ _PASSAGE = ("place", "heading", "passage")
 _OF_THE_ROW = ("id", "section_id", "document_id")
 
 
+_OF_THE_CIRCULAR = ("circular_title", "circular_number", "circular_kind", "issuer", "edition", "edition_is", "publisher_url", "held_against", "generated_by", "checked_by", "read_on", "review_status")
+
+
+def _circulars_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Requirements of circulars by section, with what is the same for every row of a circular said once in ``circulars``."""
+    circulars = {row["circular_id"]: {k: row[k] for k in _OF_THE_CIRCULAR} for row in rows}
+    return {"circulars": circulars, "sections": _by_section([{k: v for k, v in row.items() if k not in _OF_THE_CIRCULAR} for row in rows])}
+
+
 def _remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Preparatory works of one document with each act and each paragraph once: ``sections`` has [row id, act, paragraph] by section."""
     acts: dict[str, int] = {}
@@ -249,7 +258,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_cases = api._has_table(db, "storting_case")
     origin_tables = ("act_origin",) + (("storting_case_decision",) if has_cases else ())
     has_comments = api._has_table(db, "rundskriv_comment")
-    legal_sources = {name: rows for name, table, rows in (("court_decisions", "court_decision_section", api.RULING_ROWS), ("preparatory_works", "preparatory_remark", api.REMARK_ROWS))
+    legal_sources = {name: rows for name, table, rows in (("court_decisions", "court_decision_section", api.RULING_ROWS), ("preparatory_works", "preparatory_remark", api.REMARK_ROWS),
+                                                           ("circular_requirements", "circular_requirement", api.REQUIREMENT_ROWS))
                      if api._has_table(db, table)}
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
@@ -305,8 +315,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         # Court decisions and preparatory works have a file of their own, which only a section's page fetches (issues #153 and #151).
         legal: dict[str, Any] = {}
         for name, query in legal_sources.items():
-            if rows := [dict(row) for row in db.execute(query.format("document_id"), (key,))]:
-                legal[name] = _by_section(rows) if name == "court_decisions" else _remarks_once(rows)
+            of_document = "section_document_id" if name == "circular_requirements" else "document_id"
+            if rows := [dict(row) for row in db.execute(query.format(of_document), (key,))]:
+                if name == "circular_requirements":
+                    rows = [api.requirement_row(r) for r in rows]
+                    legal["circular_requirements_by_section"] = api.requirements_by_section(rows, sections)
+                legal[name] = {"preparatory_works": _remarks_once, "circular_requirements": _circulars_once}.get(name, _by_section)(rows)
         if legal:
             writer.write(f"data/legal_sources/{file_name(key)}.json", {"build": manifest["build_id"], **legal})
         # Text outside the sections: what there is stands in the document's file, the words in a file of their own. Annexes can be a
@@ -331,7 +345,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
-            **({"legal_sources": sorted(legal)} if legal_sources else {}),  # which of the two data/legal_sources has for this document
+            **({"legal_sources": sorted(legal)} if legal_sources else {}),  # what data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
         if size > largest[1]:
@@ -540,6 +554,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
+        **({"circular_requirements": [api.REQUIREMENTS_ARE]} if "circular_requirements" in legal_sources else {}),
         "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {
@@ -578,6 +593,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
                        **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
                        **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
+                       **({"circular_requirements": provenance("circular_requirement")} if "circular_requirements" in legal_sources else {}),
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
@@ -619,7 +635,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "ministries": api.MINISTRY_STATEMENTS, "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT,
+                       "ministries": api.MINISTRY_STATEMENTS,
+                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "circular_requirements": api.FOUND_BY_TWO_MODELS,
                        "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],

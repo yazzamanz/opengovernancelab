@@ -160,7 +160,8 @@ async function contributeView() {
     el("p", { class: "lead" }, "Lovgraf Norge er åpen kildekode. Du kan si fra om det som er feil, gå gjennom utkastene hvis du kjenner fagfeltet, eller levere en oppgave fra sakslisten, selv eller med kodeagenten din."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Si fra, med eller uten bilder"),
       el("ul", { class: "list" },
-        el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder."),
+        el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder. Mener du at noe i innholdet er feil, må du legge ved en lenke til kilden som viser det."),
+        el("li", {}, out("/issues/new?template=feil.yml", "Meld en feil på GitHub"), " når beviset er en PDF-fil eller et skjermbilde. Krever en GitHub-konto."),
         el("li", {}, out("/issues/new?template=forslag.yml", "Forslag med bilder på GitHub"), ": ett bilde av hvordan det er i dag, og ett av hvordan du ønsker det. Krever en GitHub-konto. Alt er offentlig, så sjekk at bildene ikke viser personopplysninger."))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Kjenner du fagfeltet?"),
       el("p", {}, "Listene over kommunenes tjenester og plikter er utkast, merket «Ikke validert». Kan du gå gjennom en lov eller et tjenesteområde, så ", out("/issues/new", "si fra i en sak"), ".")),
@@ -252,6 +253,13 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   const follow = () => { if (!chosen) area.value = AREA_OF[location.hash.replace(/^#/, "").split("/")[0]] || ""; };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
+  document.getElementById("feedback-file").append(el("a", { href: REPO + "/issues/new?template=feil.yml", rel: "noopener" }, "Legg den ved i skjemaet på GitHub (krever konto)"), ".");
+  // A report that the content is right or wrong needs a source; the other kinds do not (issue #536). The function that
+  // takes the report holds the same rule. A field that is not shown is turned off, so that it cannot stop the form.
+  const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
+  const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
+  form.addEventListener("change", ask); ask();
+  address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
 // A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
 if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replaceState(null, "", "#kommune/" + enc(mineKommune().code));
@@ -267,21 +275,22 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button");
   const heading = view.querySelector("h1") || view.querySelector("h2");
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
-                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "" };
+                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
+                   ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
   button.disabled = true;
   result.replaceChildren("Sender …");
   try {
     const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
     const body = await response.json();
     if (response.status === 201) {
-      form.elements.message.value = "";
+      form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
       result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");
