@@ -82,6 +82,12 @@ def test_a_page_of_a_real_bill_gives_each_section_its_own_text():
         ("6.2 Til ID-kortloven", "Til § 5 tredje ledd", "Ved lov 21. april 2017 nr. 16 om endringer i passloven og ID")]
 
 
+def test_words_set_piece_by_piece_are_kept_apart_as_on_the_page():
+    """As in Prop. 57 L (2022–2023): "Første", a space and "ledd" are three pieces, in two fonts. In others the pen is moved after a "§"."""
+    page = [(60, 700, "I", 11, "Første"), (92, 700, "B", 11, " "), (95, 700, "I", 11, "ledd"), (118, 700, "B", 11, " "), (121, 700, "I", 11, "første punktum"), (200, 700, "B", 11, " viser til §12.")]
+    assert [line.text for line in lines(pdf(page))] == ["Første ledd første punktum viser til § 12."]
+
+
 def test_what_a_body_heard_said_of_a_section_is_no_remark_and_the_proposed_law_gives_only_numbers_and_titles():
     record = bills.read({"id": "x"}, BILL)
     assert record["headings_elsewhere"] == 1 and "Mange av dem" not in json.dumps(record, ensure_ascii=False)
@@ -230,3 +236,11 @@ def test_a_refusal_is_not_asked_again_and_only_the_list_and_the_files_are_asked_
         with pytest.raises(SourceError):
             fetcher.get(address)
     assert asked == [bills.LIST]
+
+
+def test_the_list_is_asked_for_at_most_twice_a_minute_apart():
+    """kudos.dfo.no/apne-data allows two calls a minute and ten an hour for the list."""
+    asked, waited = [], []
+    fetcher = Fetcher(http=lambda a: asked.append(a) or (503, b""), sleep=waited.append)
+    assert fetcher.get(bills.LIST)[0] == 503
+    assert asked == [bills.LIST] * 2 and sum(waited) >= 60

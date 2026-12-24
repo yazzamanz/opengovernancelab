@@ -38,6 +38,7 @@ STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "bill_remarks.jsonl"
 MANIFEST_FILE = "bill_remarks.manifest.json"
 PAUSE_SECONDS = 1.0
+LIST_TRIES, LIST_WAIT_SECONDS = 2, 60.0  # Kudos allows two calls a minute and ten an hour for the list; a run makes one, or two when the first fails
 TRIES = 5  # connections are reset now and then
 MOST_BYTES = 100_000_000  # a file; the largest of 1,980 fetched on 24 Dec 2026 was well under this
 MOST_BILLS = 600
@@ -79,7 +80,8 @@ class Fetcher:
     def get(self, address: str) -> tuple[int, bytes]:
         if address != bills.LIST and not bills.is_file(address):
             raise SourceError(f"{address} is not an address this connector may ask for")
-        for left in range(TRIES - 1, -1, -1):
+        tries, wait = (LIST_TRIES, LIST_WAIT_SECONDS) if address == bills.LIST else (TRIES, self.pause * 5)
+        for left in range(tries - 1, -1, -1):
             if self.requested:
                 self.sleep(self.pause)
             self.requested.append(address)
@@ -88,13 +90,13 @@ class Fetcher:
             except SourceError:
                 if not left:
                     raise
-                self.sleep(self.pause * 5)
+                self.sleep(wait)
                 continue
             if status in (401, 403, 429):
                 raise SourceError(f"{address} answered {status}")  # the site says no, and it is not asked again
             if status < 500 or not left:
                 return status, body
-            self.sleep(self.pause * 5)
+            self.sleep(wait)
         raise AssertionError("unreachable")
 
 

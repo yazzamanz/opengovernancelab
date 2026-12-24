@@ -28,18 +28,9 @@ class Line:
     text: str
 
 
-# "Annet ledd" in italic and "første punktum" after it: a new word, while "ledd" and "ene" are one.
-_WORD_ENDS = re.compile(r"\b(?:ledd|punktum)$")
-_ENDING = re.compile(r"(?:et|ene|a|enes)\b")
-
-
 def _joined(pieces: list[str]) -> str:
-    """Pieces of one line. The space between two of them is a move of the pen in some files, and no character."""
-    out = ""
-    for piece in pieces:
-        apart = piece[:1].isalnum() and (out.endswith("§") or (_WORD_ENDS.search(out) and not _ENDING.match(piece)))
-        out += (" " if apart else "") + piece
-    return out.replace("\u00a0", " ").strip(" \t\r\n")
+    """Pieces of one line, as they stand. In some files the space after a "§" is set by moving the pen and is no character: it is put in."""
+    return re.sub(r"§(?=\d)", "§ ", re.sub(r"[ \u00a0\t]+", " ", "".join(pieces))).strip()
 
 
 def _opened(body: bytes) -> Any:
@@ -68,7 +59,7 @@ def lines(body: bytes) -> list[Line]:
             pieces: list[tuple[float, float, float, str, str]] = []
 
             def keep(text: str, _cm: Any, tm: list[float], font: Any, size: float, pieces: list[Any] = pieces) -> None:
-                if text.strip():
+                if text.strip() or (text and "\n" not in text):   # a space can be a piece of its own
                     name = str((font or {}).get("/BaseFont", "")).split("+")[-1].lstrip("/")
                     pieces.append((tm[4], tm[5], abs(tm[3] or tm[1]) * size, name, text))
 
