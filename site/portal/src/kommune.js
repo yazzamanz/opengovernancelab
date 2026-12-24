@@ -220,7 +220,8 @@ function sameFuture(side, chosen) {
       return el("tr", {}, el("th", { scope: "row" }, k === me ? el("strong", {}, k.region_name) : link("kommune/" + enc(k.region_code), k.region_name)), cells.map((c, i) => el("td", { class: "num", "data-head": heads[i + 1] }, c))); };
     found.replaceChildren(el("div", { class: "datatable" }, el("table", { class: "rows plain" },
       el("caption", {}, name + " først, så de andre etter kommunenummer." + (line ? " Utgiften gjelder " + line.label[0].toLowerCase() + line.label.slice(1) + "." : "") + " Trykk på et tall med strek under for å se det hos SSB."),
-      el("thead", {}, el("tr", {}, heads.map((h, i) => el("th", { scope: "col", class: i ? "num" : null }, h)))), el("tbody", {}, [me, ...alike].map(row)))));
+      el("thead", {}, el("tr", {}, heads.map((h, i) => el("th", { scope: "col", class: i ? "num" : null }, h)))), el("tbody", {}, [me, ...alike].map(row)))),
+      ...(line && line.planning_group ? [planningNote(line.group_id)] : []));   // said beside every figure for such a group (issue #221)
   };
   for (const p of [...Object.values(picks), service ? { node: service } : null].filter(Boolean)) p.node.addEventListener("change", draw);
   draw();

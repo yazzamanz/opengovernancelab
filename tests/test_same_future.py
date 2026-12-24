@@ -30,7 +30,7 @@ KOMMUNER = [
     ("4032", "Fyresdal", [1274, 1281], [749, 697], [78, 132], [25015, 320705]),
     ("4203", "Arendal", [46603, 47734], [27981, 27411], [2576, 4539], [759892, 294989]),
 ]
-LINE = {"id": "cost:omsorg-hjemme", "label": "Hjemmetjenester", "group_id": "group:age:80+", "year": "2025", "residents_year": "2026",
+LINE = {"id": "cost:omsorg-hjemme", "label": "Hjemmetjenester", "group_id": "group:age:80+", "year": "2025", "residents_year": "2026", "planning_group": True,
         "exact": {"net": ssbexact.BASE + "12367/data?region={code}&x=1", "residents": None}}
 PAGE = {"from": "2026", "to": "2040", "lines": [LINE], "exact": {g: [ssbexact.BASE + f"07459/{i}?region={{code}}&x=1", ssbexact.BASE + f"14746/{i}?region={{code}}&x=1"] for i, g in enumerate(("all", "19-66", "80+"))}}
 LIKE_ALESUND = ["1149", "1804", "3103", "3107", "3905", "3907", "3909", "4203"]
@@ -45,9 +45,9 @@ def alike(code: str, size: float = 1.5, old: float = 10, work: float = 5, withou
     return text(render(PICK, {"__args": [of or rows(), code, {"size": size, "old": old, "work": work}, without]})).split()
 
 
-def drawn(code: str, of: list[dict] | None = None) -> dict:
+def drawn(code: str, of: list[dict] | None = None, page: dict = PAGE) -> dict:
     name = next(k[1] for k in KOMMUNER if k[0] == code)
-    return render("((side, k) => sameFuture(side, k))", {"__args": [{"data": of or rows(), "page": PAGE}, {"code": code, "name": name}]})
+    return render("((side, k) => sameFuture(side, k))", {"__args": [{"data": of or rows(), "page": page}, {"code": code, "name": name}]})
 
 
 @needs_node
@@ -95,6 +95,15 @@ def test_the_page_says_what_same_means_and_ranks_nothing():
 
 
 @needs_node
+def test_an_age_we_chose_is_said_beside_the_table_and_not_in_the_fold():   # issue #221
+    words, inside = "Loven setter ingen aldersgrense for disse tjenestene. 80 år og eldre er prosjektets eget valg", lambda box: "".join(text(d) for d in find(box, "details"))
+    box = drawn("1508")
+    assert words in text(box) and "også yngre mottar tjenestene" in text(box) and words not in inside(box)
+    assert words not in text(drawn("1508", page={**PAGE, "lines": [{**LINE, "planning_group": False}]})), "where the law sets the age, nothing is said"
+    assert words not in text(drawn("0301")), "no table, no figure to say it of"
+
+
+@needs_node
 def test_a_kommune_with_none_is_told_which_limit_shuts_them_out():
     box = drawn("0301")
     assert "Ingen kommune ligner Oslo - Oslove innenfor alle de tre grensene." in text(box) and not find(box, "table")
@@ -118,5 +127,6 @@ def test_the_route_has_each_kommune_by_number_with_an_address_per_figure(tmp_pat
     assert today.replace("{code}", "0301") == ssbexact.residents("0301", "80+", "2026", 1)["url"]
     assert ahead.replace("{code}", "0301") == ssbexact.residents("0301", "80+", "2040", 1, "MMMM")["url"]
     line = body["page"]["lines"][0]
+    assert isinstance(line["planning_group"], bool)
     assert line["exact"]["net"] is None or line["exact"]["net"].count("{code}") == 1
     assert body["caveats"] == [api.SIDE_BY_SIDE_IS]

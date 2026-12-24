@@ -1148,7 +1148,7 @@ SIDE_BY_SIDE_IS = ("One row per kommune in the order of its number, never by its
                    "by the residents of the line's age group, by this project. Which kommuner a page calls alike follows from limits the page states and the reader "
                    "can move; it is no classification of SSB's. A difference in spending is not waste and not quality: need, distances, wages and how accounts are "
                    "kept count too. The projection of a small kommune is uncertain.")
-SIDE_BY_SIDE_TABLES = ("kommune_population", "service_area_cost", "service_area_cost_kommune")
+SIDE_BY_SIDE_TABLES = ("kommune_population", "service_area_cost", "service_area_cost_kommune", "service_area_link")
 SIDE_BY_SIDE_GROUPS, SIDE_BY_SIDE_TO = ("all", "19-66", "80+"), "2040"
 _ANY = "0000"  # stands for the kommune in an address until the reader's page puts in the number
 
@@ -1164,10 +1164,11 @@ def side_by_side_of(db: sqlite3.Connection) -> dict[str, Any]:
         row = rows.setdefault(r["region_code"], {"region_code": r["region_code"], "region_name": r["region_name"], "residents": {g: [None, None] for g in SIDE_BY_SIDE_GROUPS}, "spending": {}})
         row["residents"][group][r["series"] == "MMMM"] = r["residents"]
         first = r["year"] if r["series"] == "registered" else first
+    chosen_by_us = {tuple(r) for r in db.execute("SELECT DISTINCT service_area_id, group_id FROM service_area_link WHERE basis = 'not_age_limited'")}
     lines = []
     for line in db.execute("SELECT * FROM service_area_cost ORDER BY id"):
         functions, group = json.loads(line["functions"]), (line["group_id"] or "").removeprefix("group:age:")
-        lines.append({**{f: line[f] for f in ("id", "label", "group_id", "year", "residents_year")},
+        lines.append({**{f: line[f] for f in ("id", "label", "group_id", "year", "residents_year")}, "planning_group": (line["service_area_id"], line["group_id"]) in chosen_by_us,
                       "exact": {"net": _for_any(ssbexact.spending(_ANY, functions, "net", line["year"], 0)), "residents": _for_any(ssbexact.residents(_ANY, group, line["residents_year"], 0)) if group and line["residents_year"] else None}})
     for r in db.execute("SELECT region_code, cost_id, net, net_kroner_per_resident FROM service_area_cost_kommune ORDER BY region_code, cost_id"):
         if r["region_code"] in rows:
