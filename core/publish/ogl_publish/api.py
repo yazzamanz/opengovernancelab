@@ -2120,8 +2120,12 @@ DUTY_KINDS_ARE = (
     "to deal with an appeal; the state's supervision of kommuner is another list.")
 # The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
 DUTY_OUTSIDE_COUNTS = {kind: [
-    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)"},
-    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)"},
+    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)", "counter": "students",
+     "found_in": "Menon-rapport 46/2022, side 18",
+     "url": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/449/2022/05/Menon-rapport-46-2022-Staa-i-norske-kommuner.pdf#page=19"},   # printed page 18
+    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)", "counter": "committee",
+     "found_in": "NOU 2026: 1, side 27",
+     "url": "https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf#page=29"},   # printed page 27
 ] for kind, first, students, second, committee in (("law", "C-01", 420, "C-03", 450), ("forskrift", "C-02", 564, "C-04", 550))}
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
@@ -2354,6 +2358,27 @@ def duties(request: Request) -> Answer:
     tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
     return Answer(data, ("duty_candidate", "document", *tables), statements=statements, caveats=(*said, DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
+
+
+def duty_candidates(request: Request) -> Answer:
+    """The candidates of one kind of document, all or those with one kind of duty or level: the rows behind the counts of ``duties``."""
+    _has_duties(request)
+    kind = request.get("kind") or "law"
+    if kind not in DUTIES_BY_KIND:
+        raise ApiError(400, "kind must be law or forskrift")
+    where, args = "", [kind]
+    for name, field, known in (("kind_of_duty", "kinds", KINDS), ("chain_level", "chain_levels", CHAIN_LEVELS)):
+        if (value := request.get(name)) is not None:
+            if value not in (*known, UNKNOWN):
+                raise ApiError(400, f"{name} must be one of " + ", ".join((*known, UNKNOWN)))
+            where, args = where + f" AND EXISTS (SELECT 1 FROM json_each(c.{field}) AS j WHERE j.value = ?)", [*args, value]
+    statements, measured = DUTIES_BY_KIND[kind]
+    start = _offset(request)
+    rows = request.rows(DUTY_ROW + f" WHERE d.kind = ?{where} ORDER BY c.document_id, s.ordinal LIMIT ? OFFSET ?", (*args, request.limit + 1, start))
+    total = request.rows(f'SELECT COUNT(*) AS n FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?{where}', tuple(args))[0]["n"]
+    more = len(rows) > request.limit
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "candidates": total})
 
 
 def document_duties(request: Request) -> Answer:
@@ -2879,11 +2904,11 @@ NORWEGIAN: dict[str, str] = {
         "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
         "Etterpå er 112 paragrafer fra de fire lovene lagt til, og andelen i lov ble omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene."),
     DUTY_KINDS_ARE: (
-        "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
-        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk et slag, fikk det riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan» stemte i 15 av 15 og "
-        "«sørge for» i 8 av 15, der de andre for det meste var regler om saksgang. Om «norm» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
-        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. Nivået stemte i 119 og 126 av de 155. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
+        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk en type, fikk den riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan eller budsjett» stemte i 15 av 15 og "
+        "«sørge for noe» i 8 av 15, der de andre for det meste var regler om saksgang. Om «antall eller størrelse» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
+        "Av 15 setninger som ikke er plassert, sier 7 en plikt av en kjent type. Hva plikten styrer, stemte i 119 og 126 av de 155. «Tilsyn med andre» og «klagebehandling» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
     DUTIES_COMPARED: (
         "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
@@ -3105,7 +3130,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     DUTIES_ARE: "Uvalidert utkast: et program har funnet ord som kan gi kommuner plikter; det er ingen pliktoversikt.",
     DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
     DUTIES_MEASURED_IN_REGULATIONS: "KI-måling: programmet finner under halvparten av forskriftsparagrafene som legger en plikt på en kommune.",
-    DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
+    DUTY_KINDS_ARE: "Typen plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
     MORE_DUTIES_ARE: "Uvalidert utkast: paragrafene kan legge en plikt på en kommune, men ingen jurist har vurdert dem.",
     MORE_DUTIES_BY_AI: "Hvor ofte KI-funnene er riktige, er ikke målt; i en KI-prøve var 10 av 15 klare plikter.",
     MORE_DUTIES_MEASURED: "KI-måling: listene mangler trolig minst hver tiende plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
@@ -3195,6 +3220,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
     Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,
           (Param("kind", "law or forskrift; law when not given. The two were measured apart and are not added"), *PAGING),
+          ("duty_candidate",)),
+    Route("/v1/duty-candidates", "The sections behind the counts of /v1/duties: every candidate in laws or in central regulations, or those of one kind of duty or level", duty_candidates,
+          (Param("kind", "law or forskrift; law when not given"), Param("kind_of_duty", "one of " + ", ".join((*KINDS, UNKNOWN))), Param("chain_level", "one of " + ", ".join((*CHAIN_LEVELS, UNKNOWN))), *PAGING),
           ("duty_candidate",)),
     Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, and the rundskriv, veiledere and letters of interpretation that name it (issues #191 and #152)",

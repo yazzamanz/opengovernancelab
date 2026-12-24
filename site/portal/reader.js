@@ -543,6 +543,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
   }
+  if (parts[0] === "duty-candidates") {   // the rows behind the counts of kinds and levels below
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":") && (!params.kind_of_duty || (r.kinds || []).includes(params.kind_of_duty)) && (!params.chain_level || (r.chain_levels || []).includes(params.chain_level)));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "document_duties" + dutyMark(kind), { ...page, candidates: rows.length });
+  }
   if (parts[0] === "duties") {
     const kind = params.kind || "law";
     if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");

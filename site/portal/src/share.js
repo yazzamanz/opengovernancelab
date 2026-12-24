@@ -7,7 +7,7 @@ const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
 const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
-  if (node.nodeType === 1 && node.matches("thead th button")) return node.textContent;   // a heading that sorts is still the column's name
+  if (node.nodeType === 1 && node.matches("thead th button, .openline")) return node.textContent;   // a heading that sorts is still the column's name, and a line that opens the line's
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
@@ -72,7 +72,7 @@ function noteText() { return asText(view) + "\n\n" + sourceLine() + "\n\nOm data
 function noteHtml() {
   const copy = view.cloneNode(true);
   for (const n of copy.querySelectorAll("[data-note]")) n.replaceWith(el("p", {}, n.dataset.note));
-  for (const n of copy.querySelectorAll("thead th button")) n.replaceWith(document.createTextNode(n.textContent));
+  for (const n of copy.querySelectorAll("thead th button, .openline")) n.replaceWith(document.createTextNode(n.textContent));
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
   for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", location.origin + location.pathname + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
