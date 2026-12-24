@@ -36,6 +36,7 @@ from . import accuracy, circularrequirements, moreduties
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
+               "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                circularrequirements.KIND: "circular_requirement"}
 
@@ -78,6 +79,10 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                        "(ogl_publish.kommunebrief) with the figures of ogl_publish.countrybrief. steps/countrybrief.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
+    "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
+                                "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
+    "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
+                                      "unreviewed, with model, version and day.",
     "section_service_tie": "a chapter or a document tied to a service (issue #191): ids and the law's own chapter titles, no sentence a model wrote. "
                            "steps/services.py holds every line and every row unreviewed, with model, version and day.",
     "service_count": "one of SSB's counts tied to a service (issue #191): ids and a few words for who is counted, beside SSB's own name for the figure, "
@@ -101,6 +106,8 @@ MARKS_HELD_BY: dict[str, str] = {
     "service_count": "service counts: every tie from a count to a service is a draft, and says which model wrote it",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
+    "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
+    "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",
 }
 
 

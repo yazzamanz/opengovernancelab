@@ -3,7 +3,8 @@
     python -m ogl_ontology.services GRAPH.json --model-drafts DRAFTS.jsonl --out DIR
 
 Writes ``service_types.jsonl``, ``service_types_report.json`` and ``service_types_review.md`` into ``DIR``.
-The entries are the lines of kind ``service_type`` in the file of drafts (issue #495); no other file is read for them.
+The entries are the lines of kind ``service_type`` in the file of drafts (issue #495); no other file is read for them. The lines beside them, with what
+each service is and what registered services belong to it (issue #527), are checked too, and the build reads them itself.
 Exit 1 when a cited section is not found in force in the graph.
 """
 
@@ -13,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import check_catalogue_links, load_catalogue_links, load_descriptions, read_drafts, review_sheet, service_types
+from . import check_catalogue_links, check_descriptions, read_drafts, review_sheet, service_types
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,8 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     draft = read_drafts(args.model_drafts)
     if not draft["service_types"]:
         parser.error(f"{args.model_drafts} has no line of kind service_type")
-    check_catalogue_links(load_catalogue_links(), draft)   # a broken file stops the run here, before anything is written
-    found = service_types(json.loads(args.graph.read_text("utf-8"))["nodes"], draft, descriptions=load_descriptions())
+    check_catalogue_links(draft)   # a broken line stops the run here, before anything is written
+    check_descriptions(draft)
+    found = service_types(json.loads(args.graph.read_text("utf-8"))["nodes"], draft)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "service_types.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in found["records"]), "utf-8")
     (args.out / "service_types_report.json").write_text(json.dumps(found["report"], ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
