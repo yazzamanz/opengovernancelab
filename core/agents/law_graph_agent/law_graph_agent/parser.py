@@ -773,6 +773,11 @@ class GraphBuilder:
             self.nodes[-1]["pictures"] = len(found)
             self.pictures.update(id(p) for p in found)
 
+    def say_where_the_ledd_stand(self, element: Tag) -> None:
+        """Say on the section made last that its ledd stand inside numbered parts, so that no one counts the parts as ledd (issue #522)."""
+        if _ledd_stand_inside_parts(element):
+            self.nodes[-1]["ledd_inside_parts"] = True
+
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
         if node_id in self._node_ids:
@@ -1561,6 +1566,37 @@ def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, 
 
     read(section)
     return blocks
+
+
+_PART_IN_BRACKETS_RE = re.compile(r"[\W_]*\(\w+\)\s*")  # "(1)", also "*(3)"
+_HEADING_LIMIT = 120
+
+
+def _opens_with_a_heading(part: Tag) -> tuple[bool, Tag | None]:
+    """Whether the words after "(1)", before any block or list in the part, are a heading: short, and without a verb of ``_VERB``. And that block."""
+    words, after = [], None
+    for child in part.children:
+        if isinstance(child, Tag) and child.name in {"article", "ol", "ul", "table"}:
+            after = child
+            break
+        words.append(child.get_text() if isinstance(child, Tag) else str(child))
+    heading = _PART_IN_BRACKETS_RE.sub("", without_markers(_norm_space("".join(words))), count=1)
+    return 0 < len(heading) <= _HEADING_LIMIT and not re.search(_VERB, f" {heading}", re.IGNORECASE), after
+
+
+def _ledd_stand_inside_parts(element: Tag) -> bool:
+    """True when a section is divided into numbered parts that are not ledd themselves, so that its ledd cannot be counted (issue #522).
+
+    A part written "(1)" is a ledd, and a ``legalP`` in it is a further paragraph of that ledd. Parts of two kinds are not ledd:
+    those with another number ("5.1", "2.", "A.", "«3."), and those where "(1)" has a heading and the text stands in a ``legalP``
+    under it ("(1) (Feriepengegrunnlaget)" in ferieloven § 10). One such heading among ledd changes nothing: the first part must have one.
+    """
+    parts = [p for p in element.find_all("article", class_="numberedLegalP")
+             if p.find_parent("article", class_=["legalP", "numberedLegalP"]) is None and p.find_parent("li") is None and not _is_skipped(p)]
+    if not any(_PART_IN_BRACKETS_RE.match(without_markers(_text_of(p))) for p in parts):
+        return bool(parts)
+    opened = [_opens_with_a_heading(p) for p in parts]
+    return opened[0][0] and any(heading and after is not None and _has_class(after, "legalP") for heading, after in opened)
 
 
 def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None) -> list[tuple[str, str, str | None, str | None]]:
@@ -3009,6 +3045,7 @@ def _parse_nlod(
             builder.nodes[-1]["lovdata_url"] = addresses[id(article)]
             builder.nodes[-1]["lovdata_url_built_by"] = "connector"
         builder.count_pictures(article)
+        builder.say_where_the_ledd_stand(article)
         span = _section_range(article.get("data-name") or "")
         if span:
             builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
@@ -3133,6 +3170,7 @@ def _parse_nlod(
             )
             builder.in_sections.add(id(section))
             builder.count_pictures(section)
+            builder.say_where_the_ledd_stand(section)
             builder.add_edge("CONTAINS", chapter_id, section_id)
             for ordinal, (text, kind, label, _) in enumerate(parts, start=1):
                 paragraph_id = f"paragraph:{section_id}:{ordinal}"
