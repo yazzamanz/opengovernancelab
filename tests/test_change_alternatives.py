@@ -1,0 +1,71 @@
+"""What a language model says for and against each kind of alternative to a change in the law (issues #161, #202).
+
+The words pass the ordinary gate of model_text. These tests hold what is special: the name of each draft, both sides or none, and the
+same answer from the API and from the static files.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ogl_publish.api import CHANGE_ALTERNATIVES, NORWEGIAN, Api
+from ogl_publish.export import export
+from ogl_publish.store import load
+from test_kommune_brief import with_briefs
+from test_persona_workbenches import alternatives
+from test_portal_reader import NODE, run_reader
+from test_publish import get
+
+ROOT = Path(__file__).resolve().parents[1]
+NAMED = "model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal"
+ONE_MARK = "model text: both sides of an alternative have the same model and day, since one mark stands for the two"
+
+
+def failed(build) -> set[str]:
+    return {c["check"] for c in build.checks if not c["passed"]}
+
+
+def test_the_repository_has_both_sides_of_every_alternative_and_no_figure_in_them():
+    rows = alternatives()
+    assert {r["id"] for r in rows} == {f"change-alternative-{kind}-{side}" for kind in CHANGE_ALTERNATIVES for side in ("for", "against")}
+    assert all(r["review_status"] == "unreviewed" and r["kind"] == "proposal" and not any(ch.isdigit() for c in r["claims"] for ch in c["text"]) for r in rows)
+
+
+def test_the_route_and_the_file_give_the_same_and_every_claim_leads_to_its_section(tmp_path: Path):
+    build = with_briefs(tmp_path, *alternatives())
+    assert not failed(build) & {NAMED, ONE_MARK}
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    body = get(Api(database), "/v1/change-alternatives")
+    assert [r["id"] for r in body["data"]] == list(CHANGE_ALTERNATIVES) and body["statements"]["review_status"] == "unreviewed" and all(c in NORWEGIAN for c in body["caveats"])
+    for row in body["data"]:
+        assert row["mark"].startswith("Forslag fra KI (") and row["mark"].endswith("Ikke validert.") and row["for"] and row["against"]
+        assert all(s["url"].startswith("https://") and s["section_number"] for side in ("for", "against") for c in row[side] for s in c["sections"])
+    assert json.loads((tmp_path / "dist/data/change_alternatives.json").read_text("utf-8")) == body["data"]
+    assert json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_change_alternatives"] is True
+    if NODE is not None:
+        (answer,), _ = run_reader(tmp_path / "dist", [("/change-alternatives", {})])
+        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
+
+
+def test_an_alternative_with_one_side_refused_is_left_out_whole(tmp_path: Path):
+    rows = alternatives()
+    next(r for r in rows if r["id"] == "change-alternative-money-against")["claims"][0]["citations"] = [{"citation": "Prøveloven § 99"}]
+    database = load(with_briefs(tmp_path, *rows).write(tmp_path / "builds"), tmp_path / "served")
+    assert [r["id"] for r in get(Api(database), "/v1/change-alternatives")["data"]] == [k for k in CHANGE_ALTERNATIVES if k != "money"]
+
+
+def test_a_draft_no_page_would_find_and_two_marks_on_one_alternative_stop_the_build(tmp_path: Path):
+    rows = alternatives()
+    assert NAMED in failed(with_briefs(tmp_path / "name", *rows, {**rows[0], "id": "change-alternative-tax-for"}))
+    assert NAMED in failed(with_briefs(tmp_path / "kind", {**rows[0], "kind": "summary"}, *rows[1:]))
+    assert ONE_MARK in failed(with_briefs(tmp_path / "day", {**rows[0], "written_on": "2026-12-01"}, *rows[1:]))
+
+
+def test_a_build_without_them_says_so(tmp_path: Path):
+    database = load(with_briefs(tmp_path).write(tmp_path / "builds"), tmp_path / "served")
+    status, body = Api(database).answer("GET", "/v1/change-alternatives", "")
+    assert status == 404 and "no text on alternatives" in body["error"]["message"]
+    export(database, tmp_path / "dist")
+    assert not (tmp_path / "dist/data/change_alternatives.json").exists()

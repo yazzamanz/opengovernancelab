@@ -17,8 +17,10 @@ package have the same version. Anything else runs the step.
 if the store has another format, or if the store cannot be read or written, the step runs as if there were no store. A
 step that fails is never kept. A step that starts another program, opens a database or uses the network is not kept either:
 what it rests on would not be known. That holds for a process of multiprocessing that is started anew (``spawn``,
-``forkserver``) as for any other program. Three things are not seen, and no stored step may rest on them: an environment
-variable, whether a file that is never opened exists, and a file that a library in C opens by its name.
+``forkserver``) as for any other program. When a step only asks whether something is there (``os.path.exists``, ``isfile``,
+``stat``), the answer is written down: what kind of thing it is, the size of a file, where a link leads. Three things are not
+seen, and no stored step may rest on them: an environment variable, when a file was last changed, and a file that a library in
+C opens or asks for by its name.
 
 **The time a source was asked** (``retrieved_at`` in a .jsonl or .json file) counts with its day and not its hour. The same
 answer fetched twice in a day is then the same input. A kept output can so carry an earlier hour than a new run would
@@ -85,9 +87,27 @@ def listing_of(folder: Path) -> str:
     return hashlib.sha256("\n".join(names).encode("utf-8", "surrogateescape")).hexdigest()
 
 
+THERE, ITSELF = "there", "there itself"  # what a step was told of a place it did not read: with links followed, and without
+
+
+def told_of(kind: str, path: str) -> str | None:
+    """What a step that asks for a place is told of it, as far as it is the same in a new checkout: not when it was changed."""
+    try:
+        said = os.stat(path, follow_symlinks=kind == THERE)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except OSError as error:
+        return f"cannot be told ({type(error).__name__})"
+    if stat.S_ISREG(said.st_mode):
+        return f"a file of {said.st_size} bytes, {'' if said.st_mode & 0o111 else 'not '}to be run"
+    return f"a link to {os.readlink(path)}" if stat.S_ISLNK(said.st_mode) else "a folder" if stat.S_ISDIR(said.st_mode) else "something else"
+
+
 def state_of(kind: str, path: str) -> str | None:
     """What the store compares for one file or folder; None when nothing is there, and only then. Raises NotKept when something is
     there and what it holds cannot be told: that is never the same as nothing."""
+    if kind in (THERE, ITSELF):
+        return told_of(kind, path)
     try:
         mode = os.stat(path).st_mode
         if kind == "folder":
@@ -148,7 +168,7 @@ class Recorder:
             if isinstance(name, int) or name is None:
                 return
             flags = flags if isinstance(flags, int) else 0
-            path = self._place(name, getattr(self.here, "beside", None))
+            path, given = self._place(name, getattr(self.here, "beside", None))
             if path is None:
                 return
             if flags & (os.O_WRONLY | os.O_RDWR) and flags & os.O_TRUNC:
@@ -158,35 +178,40 @@ class Recorder:
             elif flags & os.O_WRONLY:
                 self._write("added to", path, os.path.realpath(path))  # cannot be read through this opening, but still holds the old
             else:
-                self._ground("folder" if os.path.isdir(path) else "read", path, self.here.given)
+                self._ground("folder" if os.path.isdir(path) else "read", path, given)
         elif event in ("os.listdir", "os.scandir"):
-            path = self._place("", args[0]) if isinstance(args[0], int) else self._place(args[0] if args[0] is not None else ".", None)
+            path, given = self._place("", args[0]) if isinstance(args[0], int) else self._place(args[0] if args[0] is not None else ".", None)
             if path is not None:
-                self._ground("folder", path, self.here.given)
+                self._ground("folder", path, given)
         elif event == "os.mkdir":
-            path = self._place(args[0], args[2])
+            path, _ = self._place(args[0], args[2])
             if path is not None and not os.path.lexists(path):
                 self._write("made", path)
         elif event in ("os.rename", "os.link", "os.symlink"):  # what stands at the new place is what stood at the old one
-            new = self._place(args[1], args[-1])
+            new, _ = self._place(args[1], args[-1])
             if event == "os.symlink":
-                old = None if new is None else self._stands_at(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
+                old, given = (None, None) if new is None else self._stands_at(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
             else:
-                old = self._place(args[0], args[2])
+                old, given = self._place(args[0], args[2])
             if old is None or new is None:
                 return
             if os.path.isdir(old):
                 self._write("unknown", f"a moved or linked folder, {os.path.basename(old)}")  # its files are not looked through
             else:
-                self._ground("read", old, self.here.given)
+                self._ground("read", old, given)
                 self._write("put", new, old)
+        elif event in (THERE, ITSELF):  # not an event of Python's: see watch_questions
+            path, given = self._place(*args)
+            if path is not None:
+                self._ground(event, path, given)
         elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
-            self._write("database", self._stands_at(os.fsdecode(args[0])))
+            self._write("database", self._stands_at(os.fsdecode(args[0]))[0])
         elif event in NOT_FOLLOWED:
             self._write("unknown", event)
 
-    def _place(self, name: Any, folder: int | None) -> str | None:
-        """The full path of a name, also of one that is given beside an open folder (``dir_fd``) or as the open folder itself."""
+    def _place(self, name: Any, folder: int | None) -> tuple[str | None, str | None]:
+        """As ``_stands_at``, also for a name that is given beside an open folder (``dir_fd``) or as the open folder itself. The path
+        is None when that folder's place cannot be told."""
         name = os.fsdecode(name)
         if folder is None or folder < 0 or os.path.isabs(name):
             return self._stands_at(name)
@@ -197,19 +222,20 @@ class Recorder:
         except OSError:
             pass
         self._write("unknown", "an open folder whose place cannot be told")
-        return None
+        return None, None
 
-    def _stands_at(self, name: str) -> str:
-        """The full path of a name. ``..`` after a linked folder leads to the folder above the one the link names (issue #514), so
-        such a name is also written down as it was given: the link can be pointed at another folder later."""
+    def _stands_at(self, name: str) -> tuple[str, str | None]:
+        """The full path of a name, and the name as it was given when that has to be looked up anew. ``..`` after a linked folder
+        leads to the folder above the one the link names (issue #514), so such a name is also written down as it was given: the link
+        can be pointed at another folder later."""
         path = os.path.abspath(name)
-        self.here.given = None
+        given = None
         if os.pardir in name.split(os.sep):
-            self.here.given = os.path.join(os.getcwd(), name)
-            if os.path.realpath(self.here.given) != os.path.realpath(path):
-                folder, last = os.path.split(self.here.given)
-                path = os.path.realpath(self.here.given) if last in ("", os.curdir, os.pardir) else os.path.join(os.path.realpath(folder), last)
-        return path
+            given = os.path.join(os.getcwd(), name)
+            if os.path.realpath(given) != os.path.realpath(path):
+                folder, last = os.path.split(given)
+                path = os.path.realpath(given) if last in ("", os.curdir, os.pardir) else os.path.join(os.path.realpath(folder), last)
+        return path, given
 
     def _ground(self, kind: str, path: str, given: str | None = None) -> None:
         """``given`` is the same place by the name the step used, when that name has to be looked up anew."""
@@ -269,6 +295,34 @@ def watch_opens_beside_a_folder(recorder: Recorder) -> None:
     os.open = posix.open = open_  # type: ignore[assignment]
 
 
+def watch_questions(recorder: Recorder) -> None:
+    """Python has no event for a step that only asks whether something is there (issue #508). Every way to ask that comes with Python
+    (``os.path``, ``pathlib``, ``glob``, ``shutil``) goes through these four functions. Python's own import asks elsewhere, and what it
+    finds is seen as it is opened or listed. Raises NotKept when this Python asks in another way: then it would go unseen."""
+    tell: Any = recorder
+
+    def watched(ask: Any, follows: bool) -> Any:
+        def asked(path: Any, *args: Any, dir_fd: int | None = None, **more: Any) -> Any:
+            if not isinstance(path, int):
+                tell(THERE if more.get("follow_symlinks", follows) else ITSELF, (path, dir_fd))
+            return ask(path, *args, **more) if dir_fd is None else ask(path, *args, dir_fd=dir_fd, **more)
+        for can in (os.supports_dir_fd, os.supports_fd, os.supports_follow_symlinks, os.supports_effective_ids):
+            if ask in can:
+                can.add(asked)
+        return asked
+
+    for name, follows in (("stat", True), ("access", True), ("lstat", False), ("readlink", False)):
+        setattr(os, name, watched(getattr(os, name), follows))
+    heard: list[Any] = []  # the store's own questions, which are no grounds of the step
+    tell = lambda *asked: heard.append(asked)  # noqa: E731
+    for ask in (os.path.exists, os.path.isfile, os.path.isdir, os.path.lexists, os.path.islink, lambda p: Path(p).exists(), lambda p: Path(p).is_file()):
+        heard.clear()
+        ask(__file__ + ".none")
+        if not heard:
+            raise NotKept("this Python asks whether a file is there in a way that is not seen")
+    tell = recorder
+
+
 def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | None]]:
     """[kind, path, state] of everything the step read or listed. The state is None for a place that was not there: it must still
     not be there for the output to be taken. Raises NotKept when something the step rests on cannot be told."""
@@ -277,6 +331,7 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
     folders: set[str] = set()  # the folders among them
     added_to: set[str] = set()
     rests_on: dict[tuple[str, str], str | None] = {}
+    asked_for: dict[tuple[str, str], str] = {}  # the places the step only asked for, and where each of them stands
     was_not_there: set[str] = set()  # and that is a ground: with something there, the step would have read or kept it
     real_outs = [os.path.realpath(out) for out in outs]
 
@@ -308,7 +363,7 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 added_to.add(state)
         elif kind == "put":
             (wrote.add if state in wrote else wrote.discard)(path)
-        elif kind == "read" and stands_at in wrote:  # a file the step made itself, from nothing, is no ground
+        elif kind in ("read", THERE, ITSELF) and stands_at in wrote:  # a file the step made itself, from nothing, is no ground
             if stands_at in begun:
                 was_not_there.add(stands_at)
         elif own := own_folder(stands_at):  # nor is what stands in a folder it made itself
@@ -318,9 +373,14 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 raise NotKept(f"{path} changed while the step ran")
         else:
             rests_on[kind, path] = state
+            if kind in (THERE, ITSELF):
+                asked_for[kind, path] = stands_at
     if any(map(in_out, added_to)):
         raise NotKept("the step added to what its output held before")
     for (kind, path), state in rests_on.items():
+        stands_at = asked_for.get((kind, path))
+        if state is None and stands_at and (stands_at in wrote or own_folder(stands_at)):
+            continue  # it asked, nothing was there, and it made it: that nothing was there is the ground
         if state_of(kind, path) != state or kind == "read" and os.path.realpath(path) in added_to:
             raise NotKept(f"{path} changed while the step ran")
     return [[kind, path, state] for (kind, path), state in rests_on.items()] + [["read", path, None] for path in sorted(was_not_there)]
@@ -463,8 +523,9 @@ def main(argv: list[str] | None = None) -> int:
         try:
             watch_new_programs(recorder)
             watch_opens_beside_a_folder(recorder)
-        except (ImportError, AttributeError):
-            recorder("a new program", ())  # it could do either unseen, so nothing it makes is kept
+            watch_questions(recorder)
+        except (ImportError, AttributeError, NotKept):
+            recorder("a new program", ())  # it could do one of them unseen, so nothing it makes is kept
         sys.addaudithook(recorder)
         out = _Tee(sys.stdout)
         with contextlib.redirect_stdout(out):

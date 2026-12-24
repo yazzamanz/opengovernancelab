@@ -61,7 +61,7 @@ def test_fact_analysis_and_proposal_differ_in_words_and_in_the_line_round_them()
 def test_the_words_are_the_gates():
     from ogl_publish.modeltext import MARKS
     kinds = dict(re.findall(r'(\w+): "([^"]+)"', re.search(r"const KI_KINDS = \{(.*?)\};", (SRC / "ki.js").read_text("utf-8")).group(1)))
-    assert kinds == {**MARKS, "reasoning": "Begrunnelse skrevet av KI"}   # the reasoning behind a draft is no kind of the gate's
+    assert kinds == {**MARKS, "reasoning": "Begrunnelse skrevet av KI", "analysis": "Analyse fra KI"}   # the reasoning behind a draft and an analysis on a workbench are no kinds of the gate's
 
 
 SOURCE = {"url": "https://eksempel.test/side", "publisher": "Prøveetaten", "title": "Side", "statement": "Det står her."}
