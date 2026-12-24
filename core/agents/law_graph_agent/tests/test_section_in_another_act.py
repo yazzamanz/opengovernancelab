@@ -38,12 +38,34 @@ def test_the_words_after_the_number_say_which_act_it_is_in(text, wanted):
     assert sorted(r for r in references(text) if r[0].startswith("§")) == sorted(wanted)
 
 
+@pytest.mark.parametrize(("text", "words"), [
+    ("§ 1 i lov om endringer i lov 9. juni 1978 nr. 50 om kulturminner, som", "i lov om endringer i lov 9. juni 1978 nr. 50 om kulturminner"),
+    ("jf. § 1 i lov om laksefisk og innlandsfisk m.v.", "i lov om laksefisk og innlandsfisk m.v"),
+    ("jf. § 1 i lov om produksjon, transport og omsetning av agn.", "i lov om produksjon, transport og omsetning av agn"),
+    ("etter § 1 i forskrift om fagskoleutdanning kan studentar som", "i forskrift om fagskoleutdanning"),
+    ("etter § 1 i lov om pensjonering for militærpersoner og, om nødvendig", "i lov om pensjonering for militærpersoner"),
+    ("etter § 1 i lov om arbeidervern i 2005. Den som", "i lov om arbeidervern i 2005"),
+    ("etter § 1 i lov om " + "ord uten slutt " * 12, "i lov om …"),
+])
+def test_an_act_named_by_its_title_alone_is_cited_by_the_title_and_not_by_the_sentence(text, words):
+    """QA on #542: "§ 9a i lov om endringer i lov 9" and "§ 1-1 i forskrift om fagskoleutdanning kan studentar som kan …"."""
+    assert (f"§ 1 {words}", None) in references(text)
+
+
 @pytest.mark.parametrize("text", [
     "Etter § 1 kan kommunen gi hjelp.", "etter § 1 i forskriften her gjelder", "etter § 1 i denne forskriften gjelder", "nemnd etter § 1 i forskriften, og", "§ 1 første ledd skal det opplyses om",
     "vilkårene i § 1 eller i forskrift gitt med hjemmel i lov", "§ 1 i forskrift av 1. januar 2001 nr. 1 om prøving", "etter § 1 i minst ti år", "§ 1, og i lov om bygg står det mer",
 ])
 def test_a_section_of_the_document_itself_is_still_found(text):
     assert ("§ 1 her", None) in references(text)
+
+
+def test_a_date_after_the_title_names_the_act_too():
+    """As in law 1975-12-19-26 § 1, which suspends a law of 1962."""
+    text = "I medhold av § 1 annet ledd i lov om skattefrie fondsavsetninger av 14. desember 1962 nr. 1 suspenderes loven med virkning"
+    assert references(text)[-1:] == [("§ 1 i lov om skattefrie fondsavsetninger av 14. desember 1962 nr. 1", "lov/1962-12-14-1/§1")]
+    of_another = "§ 1 i lov om endringer i lov av 9. juni 1903 nr. 7 om kontroll"   # the date is that of the law it changes
+    assert ("§ 1 i lov om endringer i lov av 9. juni 1903 nr. 7 om kontroll", None) in references(of_another)
 
 
 def test_a_law_calls_itself_the_law_and_the_regulation_is_another_act():

@@ -1972,8 +1972,19 @@ _PART_OF_SECTION = (
 _MORE_SECTIONS = rf"(?:,|og|eller|til|og/eller|[–—-])\s*(?:§+\s*{SECTION_BODY}|\d+(?:-\d+)*(?:\s?[a-z](?!\w))?|{_PART_OF_SECTION})"
 _BESIDE_SECTION_RE = re.compile(rf"(?:\s*(?:{_PART_OF_SECTION}|{_MORE_SECTIONS}))*+\s*", re.IGNORECASE | re.UNICODE)
 _DATE = r"(?:av\s+)?(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\.?\s+(?P<year>\d{2,4})(?:\s+(?:nr|nummer)\.?\s*(?P<nr>\d+))?"
+# The title of an act in running text. It ends at a sign or at a verb of the sentence. A point in a date ("9. juni"), in "nr." and in "m.v."
+# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn").
+_TITLE_LIMIT = 120
+_VERB = r"\s+(?:kan|skal|må|er|var|blir|får|har|gis|gjelder|gjeld|gjelda|fastsettes|oppheves|suspenderes|trer|tilsvarende|bare)(?!\w)"
+_TITLE_ENDS_RE = re.compile(rf"\s*(?:[,.;:()§]|$)|{_VERB}", re.IGNORECASE)
+_DATE_AFTER_TITLE_RE = re.compile(r"^(?P<title>(?:(?!\blov\b|\bforskrift\b).)+?)\s+av\s+(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\s+(?P<year>\d{4})(?:,?\s+nr\.?\s*(?P<nr>\d+))?", re.IGNORECASE)
+_TITLE = (
+    rf"(?P<title>(?:(?!{_VERB})"
+    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
+    rf"{{3,{_TITLE_LIMIT}}})"
+)
 _IN_AN_ACT_RE = re.compile(
-    rf"i\s+(?:(?:lov|lova|loven|forskrift|forskriften|forskrifta)\s+(?:{_DATE}|nr\.?\s*\d+|om\s+(?!at\b)[^,.;:()§]{{3,80}})"
+    rf"i\s+(?:(?:lov|lova|loven|forskrift|forskriften|forskrifta)\s+(?:{_DATE}|nr\.?\s*\d+|om\s+(?!at\b){_TITLE})"
     rf"|(?P<name>[a-zæøå][a-zæøå\-]+(?:loven|lova|forskriften|forskrifta))"
     rf"|(?P<parent>loven|lova|forskriften|forskrifta|forskriftene))(?!\w)(?P<her>\s+her\b)?",
     re.IGNORECASE | re.UNICODE,
@@ -2019,16 +2030,24 @@ def _other_act_named_after(text: str, end: int, builder: GraphBuilder) -> OtherA
     if name := found.group("name"):
         own = f"{document.get('title') or ''} {document.get('short_title') or ''}".lower()
         return None if name.lower() in own else OtherAct(words, builder.acts_by_name.get(name.lower()))
-    if found.group("day"):
-        month = next((i for i, m in enumerate(_MONTHS, start=1) if found.group("month").lower().startswith(m)), 0)
-        day = f"{found.group('year')}-{month:02d}-{int(found.group('day')):02d}"
-        number, own = found.group("nr"), str(builder.lov_id or "")
+    dated = found if found.group("day") else None
+    if title := found.group("title"):
+        kind_of_act = words[:words.lower().index(" om ") + 4]
+        if dated := _DATE_AFTER_TITLE_RE.match(title):  # "lov om skattefrie fondsavsetninger av 14. desember 1962 nr. 1"
+            words = kind_of_act + _norm_space(dated.group(0))
+        elif not _TITLE_ENDS_RE.match(text, found.end()):  # no end in sight: the words of the sentence are not shown as a title
+            return OtherAct(kind_of_act + "…")
+        else:
+            words = re.sub(r"(?:\s+(?:av|nr)(?:\s+\d+)?\.?|\s+(?:og|eller|etter|for|ved|til|i|med))+$", "", words)
+    if dated:
+        month = next((i for i, m in enumerate(_MONTHS, start=1) if dated.group("month").lower().startswith(m)), 0)
+        day = f"{dated.group('year')}-{month:02d}-{int(dated.group('day')):02d}"
+        number, own = dated.group("nr"), str(builder.lov_id or "")
         if own == f"{day}-{number}" if number else own.startswith(f"{day}-"):
             return None
         kind = "lov" if words.lower().startswith("i lov") else "forskrift"
-        return OtherAct(words, f"{kind}/{day}-{number}" if number and month and len(found.group("year")) == 4 else None)
-    words = re.sub(r"\s+(?:av|nr)(?:\s+\d+)?$", "", words)
-    return OtherAct(words if len(words) <= 60 else words[:60].rsplit(" ", 1)[0] + " …")  # a title that runs on into the sentence
+        return OtherAct(words, f"{kind}/{day}-{number}" if number and month and len(dated.group("year")) == 4 else None)
+    return OtherAct(words)
 
 
 def _extract_structure_refs(
