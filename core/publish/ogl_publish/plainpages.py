@@ -59,7 +59,7 @@ LEVEL = {"kommune": "kommunen", "fylkeskommune": "fylkeskommunen"}
 # Why the content may be used where the publisher states no licence: the same words as REUSE_GROUNDS and OUR_READING in the
 # portal's core.js, and a test holds them together.
 REUSE_GROUNDS = {
-    PUBLIC_STATEMENTS: "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+    PUBLIC_STATEMENTS: "forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
     OPEN_DOCUMENTS: "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
     NOT_PROTECTED: "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 }
