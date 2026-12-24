@@ -25,7 +25,38 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, serviceideas, services, supervision
+    from .steps import (  # one to a line, in alphabetical order (issue #620)
+        buildbasis,
+        changedsections,
+        changes,
+        decisionsheet,
+        duties,
+        euacts,
+        forms,
+        hearings,
+        inforcedecrees,
+        kommunebrief,
+        kor,
+        kostrafunctions,
+        kostraindicators,
+        lawcases,
+        lawgraph,
+        linkstatus,
+        markings,
+        modeltext,
+        moreduties,
+        origin,
+        outdatedreferences,
+        regelide,
+        reporting,
+        rulepower,
+        rundskrivcomments,
+        screening,
+        servicecosts,
+        serviceideas,
+        services,
+        supervision,
+    )
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
