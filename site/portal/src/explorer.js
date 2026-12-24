@@ -259,7 +259,7 @@ async function section(id) {
     notFound.length ? el("p", { class: "soft" }, "Vi fant ikke " + listed(notFound) + " knyttet til paragrafen i dataene. Det kan likevel finnes.") : null,
     noUsers || notRead ? el("p", { class: "soft" }, noUsers ? "Vi har ikke tall for antall brukere ennå. " : "", notRead ? notRead + (noUsers ? " er heller ikke med ennå." : " er ikke med ennå.") : "") : null,
     layer3 ? [el("h4", {}, "Neste steg: det som viser til disse forskriftene"), layer3] : null,
-    el("p", {}, link("lab/" + enc(s.id), "Prøv en endring i lovlaben"), " · ", link("arbeidsbenk/paragraf/" + enc(s.id), "Lag et utkast til konsekvenskapittel")));
+    el("p", {}, link("lab/" + enc(s.id), "Prøv en endring i lovlaben"), " · ", link("arbeidsbenk/paragraf/" + enc(s.id), "Lag et utkast til konsekvenskapittel"), " · ", link("arbeidsbenk/stortinget/" + enc(s.id), "Lag et bakgrunnsnotat til Stortinget")));
   // A long list shows its first rows and folds the rest (the owner, 22 Dec 2026: what the reader needs comes first). Every
   // row is still on the page, one press away, and the heading over the list says how many there are.
   const LIST_SHOWN = 12;

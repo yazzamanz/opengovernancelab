@@ -601,6 +601,7 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "regelide-services") return envelope(await file("regelide_services.json"), "regelide_services");  // Regel-IDE's catalogue, a machine proposal
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
+  if (parts[0] === "background-texts") return envelope(await file("background_texts.json").catch(missing("Dette bygget har ingen tekst til et bakgrunnsnotat")), "background_texts");  // for and against each thing Stortinget can do, and questions to the minister, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
     return envelope(sheets, "decision_sheets", { left_out });

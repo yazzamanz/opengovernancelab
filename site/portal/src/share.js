@@ -244,7 +244,7 @@ function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
-  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", paragraf: "lab" }[args[0]] || name : name);
+  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", paragraf: "lab" }[args[0]] || name : name);
   if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {

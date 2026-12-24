@@ -27,7 +27,7 @@ from typing import Any
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief
-from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
+from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -134,12 +134,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
-    # The workbench finds these by their id (api.change_alternatives_of): one with another name would be shown nowhere, and nobody would know.
-    named = {f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for kind in CHANGE_ALTERNATIVES for side in ("for", "against")}
+    # The workbenches find these by their id (api.change_alternatives_of, api.background_texts_of): one with another name would be shown nowhere, and nobody would know.
+    two_sided = [f"{start}{kind}" for start, kinds in ((CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES), (BACKGROUND_WAY_ID, BACKGROUND_WAYS)) for kind in kinds]
+    named = {f"{name}-{side}" for name in two_sided for side in ("for", "against")} | {BACKGROUND_QUESTION_ID + kind for kind in BACKGROUND_QUESTIONS}
     build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
-                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith((CHANGE_ALTERNATIVE_ID, "background-")) and (d["id"] not in named or d.get("kind") != "proposal")])
     build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
-                     sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
+                     sorted(name for name in two_sided if len({r["mark"] for r in rows if r["id"] in (f"{name}-for", f"{name}-against")}) > 1))
+    build.check_none("model text: a question to the minister is one question", [r["id"] for r in rows if r["id"].startswith(BACKGROUND_QUESTION_ID) and (len(r["claims"]) != 1 or not r["claims"][0]["text"].endswith("?"))])
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS

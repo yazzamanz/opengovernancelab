@@ -133,6 +133,7 @@ const workbench = (() => {
   const seen = b => { const note = linkNote(b.url); return note ? " " + note.words : ""; };
   const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date + seen(b) : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
   const plainOf = blocks => blocks.map((b, i) => (i && ["part", "sub"].includes(b.kind) ? "\n" : "") + words(b)).join("\n");
+  const wordsIn = blocks => plainOf(blocks.filter(b => b.kind !== "source" && b.text !== "KILDER")).split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
   const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
   // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
   const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
@@ -186,7 +187,7 @@ const workbench = (() => {
 
   // ---- BENCH: what every workbench has in common. It holds the draft, the text beside the fields, the copying, and the area with its
   // figures and possible duties. `o` is one persona's own part: `m` the matter, `first` an empty draft, `textOf` and `missingOf` the text,
-  // `parts` its three first steps, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
+  // `parts` its three first steps, `words` whether the length is told, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
   async function bench(o) {
     const { key, m, first, textOf, missingOf, areas } = o, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
     let s = stored || first(), copied = null, timer = null, storing = true, undo = null, search = "", showAll = false, asked = 0;
@@ -201,12 +202,13 @@ const workbench = (() => {
     document.addEventListener("visibilitychange", left); window.addEventListener("pagehide", left);
 
     // --- the text
-    const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
+    const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), size = el("p", { class: "soft", hidden: o.words ? null : "" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
     const preview = el("div", { class: "wb-preview", role: "region", "aria-label": "Teksten slik den blir kopiert", tabindex: "0" });
     let blocks = [];
     function draw(at) {
       blocks = textOf(m, s, now); preview.replaceChildren(...drawn(blocks, true));
       const lacks = [...missingOf(m, s), m.lost ? "Vi fikk ikke hentet tallene og lovkravene. Prøv igjen under «Analysen»." : null].filter(Boolean); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
+      size.textContent = "Teksten er på " + number(wordsIn(blocks)) + " ord, uten kildelisten.";
       if (copied && copied !== plainOf(blocks)) { copied = null; says.textContent = "Teksten er endret etter at du kopierte. Kopier på nytt."; }
       const to = at && preview.scrollHeight > preview.clientHeight + 4 && !preview.contains(document.activeElement) ? preview.querySelector('[data-at="' + CSS.escape(at) + '"]') : null;
       if (to) preview.scrollTop += to.getBoundingClientRect().top - preview.getBoundingClientRect().top - 12;
@@ -290,7 +292,7 @@ const workbench = (() => {
     const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
     const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + STEPS[i], nodes));
-    const teksten = part("wb-teksten", "4. Teksten", missing, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
+    const teksten = part("wb-teksten", "4. Teksten", missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
       el("p", { class: "soft" }, "Det du skriver, lagres bare i denne nettleseren. Andre som bruker samme nettleser, kan se det. Skriv ikke navn på privatpersoner eller noe som er taushetsbelagt."), el("p", { class: "wb-copy" }, remove, " ", again));
     const page = el("div", { class: "wb" }, el("div", { class: "wb-work" }, saken, analysen, alternativene), teksten);
     fill();
@@ -304,6 +306,7 @@ const workbench = (() => {
     if (code === "horing") return hearingBench(matter);
     if (code === "skjema") return formBench(matter);
     if (code === "paragraf") return sectionBench(matter);
+    if (code === "stortinget") return backgroundBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas")]);
@@ -357,5 +360,5 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, textOf, plainOf, wordsIn, figuresOf, factOf, slug };
 })();
