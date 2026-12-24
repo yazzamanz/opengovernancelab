@@ -181,6 +181,7 @@ def test_the_kommune_page_shows_the_open_hearings_that_may_concern_kommuner_with
     own = {"area:b": [{"net": 1000, "year": "2025", "net_share_of_kommune_net_pct": 5}]}
     said = view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, own, TODAY)
     assert said.startswith("1 høring med åpen frist i Stortinget kan angå kommuner. Ikke validert Første frist er 7.1.2027 kl. 23.59") and "Oslo brukte: Barnehage, netto" in said and "i 2025 (SSB)" in said
+    assert "At høringen gjelder dette, er foreslått ut fra ordene i teksten og tjenestelisten fra KI (Prøvemodell 1, 19.12.2026). Ikke validert" in said
     assert "straffeloven" not in said and "regulere konsum" not in said and "bestemme" not in said   # not marked, out of time, called off
     assert "Ikke validert" in said and "Vi fikk ikke hentet høringene fra departementene" in said and "Listen er lik for alle kommuner" in said
     assert "Oslo" not in view(tmp_path, ON_KOMMUNE, body, None, {}, TODAY)   # every kommune together has no figure of its own

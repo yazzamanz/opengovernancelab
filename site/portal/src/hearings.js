@@ -43,17 +43,18 @@ const ministriesMissing = () => el("p", {}, "Vi fikk ikke hentet høringene fra 
 // page of all kommuner together. Null when the build read no hearings; `short` is null when none is open.
 function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
   if (!body) return null;
-  if (body.failed) return { count: null, short: null, section: el("section", { class: "group", id: "k-horinger", tabindex: "-1" }, el("h2", { class: "small" }, "Høringer som kan angå kommuner"), notFetched("høringene", () => route())) };
+  const title = el("h2", { class: "small" }, chosen ? "Høringer som kan angå alle kommuner" : "Høringer som kan angå kommuner");
+  if (body.failed) return { count: null, short: null, section: el("section", { class: "group", id: "k-horinger", tabindex: "-1" }, title, notFetched("høringene", () => route())) };
   const SHOWN = 3, sent = body.data.ministry_consultations, open = body.data.storting_hearings.filter(h => h.may_concern_kommuner && hearingOpen(h, now));
   const ministries = (sent || []).filter(c => c.may_concern_kommuner);
   const spent = h => { if (!chosen) return null;
     const ids = new Set(h.service_words.map(s => (types.find(t => t.id === s.service_type_id) || {}).service_area_id));
     const rows = areas.filter(a => ids.has(a.id)).map(a => ({ a, cost: costOf(own[a.id] || []) })).filter(r => r.cost);
-    return rows.length ? el("div", { class: "soft" }, el("strong", {}, chosen.name + " brukte: "), rows.map(({ a, cost }, i) => [i ? "; " : "", link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), a.label), ", netto " + kroner(cost.net) + " i " + cost.year]), " (SSB).") : null; };
+    return rows.length ? el("div", { class: "soft" }, el("strong", {}, chosen.name + " brukte: "), rows.map(({ a, cost }, i) => [i ? "; " : "", link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), a.label), ", netto " + kroner(cost.net) + " i " + cost.year]), " (SSB). Beløpet er SSBs. At høringen gjelder dette, er foreslått ut fra ordene i teksten og tjenestelisten fra KI (" + aiWrote(h.service_words) + "). ", notReviewed()) : null; };
   const list = rows => el("ul", { class: "list" }, rows.map(h => stortingItem(h, now, spent(h))));
   const first = open.length ? dayAndHour(hearingEnd(open[0])) + " (" + daysLeft(hearingEnd(open[0]), now) + ")" : "";
   // The list is the same for every kommune, so on a kommune's own page the short note leaves it out and keeps what is the kommune's.
-  const section = el("section", { class: "group", id: "k-horinger", tabindex: "-1", ...(chosen ? { "data-in-full": "" } : {}) }, el("h2", { class: "small" }, "Høringer som kan angå kommuner"),
+  const section = el("section", { class: "group", id: "k-horinger", tabindex: "-1", ...(chosen ? { "data-in-full": "" } : {}) }, title,
     el("p", {}, open.length ? "Stortinget har " + hearingCount(open.length) + " med åpen frist som kan angå kommuner. Den første fristen er " + first + ". " : "Vi fant ingen høringer i Stortinget med åpen frist som kan angå kommuner. ",
       chosen ? "Listen er lik for alle kommuner. " + chosen.name + " kan selv velge å svare." : null),
     open.length ? list(open.slice(0, SHOWN)) : null,

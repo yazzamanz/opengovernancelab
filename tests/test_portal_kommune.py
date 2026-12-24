@@ -90,7 +90,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:7] == ["Høringer som kan angå kommuner", "Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:8] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -273,5 +273,12 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
 @needs_chrome
 def test_the_short_note_of_a_kommune_without_a_summary_holds_its_own_figures_and_not_the_hearings(used: dict):
     assert not used["other"]["ki"]
-    assert "Høringer som kan angå kommuner" in used["otherNote"] and "Høringer som kan angå kommuner" not in used["otherShort"]
+    assert "Høringer som kan angå alle kommuner" in used["otherNote"] and "Høringer som kan angå alle kommuner" not in used["otherShort"]
     assert "## Hvor godt rustet er dere i dag?" in used["otherShort"]
+
+
+@needs_chrome
+def test_a_kommunes_own_sections_stand_before_the_hearings_that_are_the_same_for_all(used: dict):
+    heads = used["other"]["sections"]
+    at = heads.index("Høringer som kan angå alle kommuner")
+    assert not used["other"]["ki"] and {"Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid"} <= set(heads[:at])
