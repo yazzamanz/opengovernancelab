@@ -71,8 +71,6 @@ def test_the_legend_claims_a_sign_only_where_there_is_one():
     assert "har et merke med ord og farge, og de fleste steder et tegn." in about and "ord, tegn og farge" not in about
 
 
-def test_the_list_of_changes_marks_the_unconfirmed_licence_outside_the_fold():
-    view = PARTS["storting.js"][PARTS["storting.js"].index("async function changesView()"):]
-    view = view[:view.index("foot(body);")]
-    assert "show(trailBar(), licence ? el(\"p\", {}, licenceNotConfirmed()) : null," in view
-    assert re.search(r"const licence = \(body\.caveats_nb \|\| \[\]\)\.some\(", view)
+def test_no_page_warns_that_a_licence_is_not_confirmed():
+    """What a public body has written itself is open content (AGENTS.md rule 6, the owner's rule of 22 Dec 2026)."""
+    assert not [name for name, text in PARTS.items() if re.search(r"isens\w* ikke bekreftet|isensen\b[^\"]*\bikke bekreftet", text)]

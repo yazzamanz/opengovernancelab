@@ -285,7 +285,7 @@ def test_the_page_shows_the_quote_with_its_source_and_says_the_ground_once():
     assert text(part) == "… " + said + " …Utdrag. Utdanningsdirektoratet, 17.4.2026"
     assert [a["attrs"]["href"] for q in (whole, part) for a in find(q, "a")] == [SITE + "#melding"] * 2
     words = text(block)
-    assert words.count(GROUND) == 1 and "Kilde: Udir. Lisens er ikke oppgitt. " + GROUND in words
+    assert words.count(GROUND) == 1 and "Kilde: Udir. " + GROUND in words
     [fold] = [d for d in find(block, "details") if GROUND in text(d)]
     assert text(find(fold, "summary")[0]) == "Kilde, og hvorfor vi kan gjengi teksten" and "Sitatene er utgiverens egne ord" not in text(fold)
     assert "bare hos utgiveren" not in words and "Ikke validert" in words and "Ikke validert" not in text(whole)
@@ -314,7 +314,7 @@ def test_two_sources_fetched_on_two_days_each_have_their_day():
 @needs_node
 def test_without_a_quote_the_page_has_no_box_and_no_ground():
     block = shown("commentsBlock", [(None, None)])
-    assert not find(block, "blockquote") and not find(block, "details") and "Kilde: Udir. Lisens: ikke oppgitt" in text(block) and GROUND not in text(block) and "teksten står bare hos utgiveren" in text(block)
+    assert not find(block, "blockquote") and not find(block, "details") and "Kilde: Udir." in text(block) and "isens" not in text(block) and GROUND not in text(block) and "teksten står bare hos utgiveren" in text(block)
     assert GROUND not in text(shown("commentedSections", [(None, None)]))
 
 

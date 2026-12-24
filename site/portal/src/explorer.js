@@ -81,10 +81,17 @@ function marksTakenOut(d, s, what = "paragrafen") {
   return el("p", { class: "soft" }, said,
     own ? outside(own, "Se " + (s.text || s.only_eu_markers ? what : "overskriften") + " hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
-// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: the text can be one to be followed only from a later date. No date is promised:
-// one list gives none, and the same code can stand for another act in another list (QA on #540). Issue #544 is for saying more.
-const laterTextNote = s => s && /[►◄]\s*M[XZ](?![\p{L}\p{N}])/u.test(s.text || "") ? el("p", { class: "soft" },
-  "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null;
+// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: it can be one to be followed only from a later date. ``later_acts`` has
+// what the regulation's own list says of each mark (issue #544). A mark the list does not explain gets the general words, and no date is guessed.
+function laterTextNote(s) {
+  const marks = [...new Set([...((s && s.text) || "").matchAll(/[►◄]\s*(M[XZ])(?![\p{L}\p{N}])/gu)].map(m => m[1]))].sort();
+  if (!marks.length) return null;
+  const said = (s.later_acts || []).filter(a => marks.includes(a.mark));
+  return [...said.map(a => el("p", { class: "soft" }, "►" + a.mark + " viser tekst fra " + a.act[0].toLowerCase() + a.act.slice(1) + ". ",
+      a.followed_from ? "Den skal følges i EØS fra " + day(a.followed_from) + ", etter listen over rettsakter i forskriften." : "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.",
+      a.list_id === s.id ? null : [" ", link("section/" + enc(a.list_id), "Se listen")])),
+    said.length < marks.length ? el("p", { class: "soft" }, "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null];
+}
 // A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
 const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) : s && s.only_eu_markers ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
 const sectionName = number => sectionHead(number, "art. ");
@@ -258,7 +265,7 @@ async function section(id) {
     { n: tied.length, label: "tjenester paragrafen kan gjelde", one: "tjeneste paragrafen kan gjelde: " + (tied.length ? tied[0].service.label : ""), none: services && services.page.through_chapters ? (regelide && regelide.data.length ? "andre tjenester" : "tjenester") : null, target: "liste-tjenestetype", mark: notReviewed },
     { n: registered.length, label: "digitale tjenester og skjemaer kommuner har registrert", one: "digital tjeneste eller skjema en kommune har registrert", none: tied.length ? "digitale tjenester og skjemaer registrert av kommuner" : null, target: "liste-digitale" },
     { n: regelide ? regelide.data.length : 0, label: "tjenester i Regel-IDEs katalog oppgir paragrafen som hjemmel", one: "tjeneste i Regel-IDEs katalog oppgir paragrafen som hjemmel", target: "liste-regelide", mark: notReviewed },
-    { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", target: "liste-tjeneste" },
+    { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", none: areas && !areas.data.length ? "tall fra kommunene for et tjenesteområde" : null, target: "liste-tjeneste" },
     { n: figures.spending.length, figure: one ? kroner(one.net) : null, label: "KOSTRA-funksjoner med kostnad for hele landet", one: one ? "brukte " + ACCOUNTS_OF[one.level] + " netto på hele funksjonen " + one.label + " i " + one.year + ", for hele landet og ikke for paragrafen" : "",
       none: services && services.page.through_chapters && !areaLines.length ? "kostnad" : null, target: "liste-kostnad" },
     { n: figures.counts.length, figure: figures.counts.length === 1 ? number(figures.counts[0].count) : null, label: "tall for hvor mange tjenestene når i hele landet, ikke for paragrafen",
@@ -386,7 +393,7 @@ function formsOnDocument(d, forms) {
   if (n === null || n === undefined) return null;
   const name = docName(d.title, d.short_title);
   return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
-    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ");
 }
 // Text that stands outside the sections of a document (issue #515): an annex, an EU act, remarks. It is listed among the sections where it
 // stands in the source, and has a page of its own.

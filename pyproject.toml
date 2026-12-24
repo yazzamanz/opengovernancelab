@@ -23,6 +23,7 @@ dependencies = [
 # law_graph_agent pytest + SHACL gate (tests.yml installs .[dev]).
 dev = [
   "pytest>=8.0",
+  "pytest-xdist>=3.6",
   "pyshacl>=0.26",
   "rdflib>=7.0",
 ]

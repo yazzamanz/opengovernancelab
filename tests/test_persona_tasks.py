@@ -42,7 +42,7 @@ PASSING = {
     "section/b251": "<h1>§ 25-1</h1><p>KOSTRA-tabell 13124, tall for 2024.</p>",
     "search/section/barnevernloven § 4-5": '<div class="cite"><p>Barnevernloven fra 1992 er avløst av en ny lov.</p><a href="#document/c">Barnevernsloven</a></div>',
     "search/section/forvaltningsloven § 28": '<a href="#section/d28">Gå til Forvaltningsloven § 28</a> (LOV-0000) <a href="#section/e28">Gå til Forvaltningsloven § 28</a> (ny)',
-    "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><a href="#service-area/x">Prøveområde</a>',
+    "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser hit.</p><a href="#service-area/x">Prøveområde</a>',
     "service-types": '<h1>Tjenester</h1><a href="#service-type/t">Prøving</a>',
     "service-type/t": '<h1>Prøving</h1><span>Ikke validert</span><p>Begrunnelsen er skrevet av KI.</p>',
 }
@@ -54,7 +54,7 @@ FAILING = {**PASSING,
     "section/b251": "<h1>§ 25-1</h1><p>Tilsynsplikt.</p>",
     # a hit that holds the word "opphevet", and a document whose name only ends in the new law's name: not the portal's answer
     "search/section/barnevernloven § 4-5": '<p>24 treff</p><p>Forskriften er opphevet.</p><a href="#document/f">Forskrift om politiattest etter barnevernsloven</a>',
-    "section/d28": "<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p>",
+    "section/d28": "<h1>§ 28</h1><p>Steder i 135 dokumenter viser hit.</p>",
     # only the box every page has speaks of KI: the program cannot tell whether a model wrote anything here
     "service-type/t": '<h1>Prøving</h1><div class="takeaway">Til KI-assistenten din</div><span>Ikke validert</span>',
 }
@@ -107,7 +107,7 @@ def test_each_miss_the_live_portal_had_is_found_and_said_in_words(tmp_path: Path
     assert ("FAIL", "the KOSTRA table number is on the section's page", "KOSTRA is not named on the page") in said["P-2"]
     assert said["P-3"][0][0] == "FAIL" and said["P-3"][0][2].startswith("neither in the search's answer to the citation; the page opens with: 24 treff")
     assert ("FAIL", "a section in a sector leads to its service area, where the kommune cost tables are", "helse- og omsorgstjenesteloven § 3-2: no link to a service area") in said["P-4"]
-    assert ("ok", "the laws and regulations that refer to forvaltningsloven § 28 are counted on its page", "135 dokumenter viser til paragrafen") in said["P-4"]
+    assert ("ok", "the laws and regulations that refer to forvaltningsloven § 28 are counted on its page", "i 135 dokumenter viser hit") in said["P-4"]
     assert ("FAIL", "a section the data ties to no service area says so, or leads to the areas it is tied to", "forvaltningsloven § 28: no link to a service area, and no words that there is none") in said["P-4"]
     assert said["P-5"][0][0] == "not judged" and "cannot tell whether a model wrote" in said["P-5"][0][2]
     assert "0 of 5 tasks pass, 4 fail, 1 not judged" in done.stdout
@@ -116,12 +116,12 @@ def test_each_miss_the_live_portal_had_is_found_and_said_in_words(tmp_path: Path
 @needs_browser
 def test_a_section_tied_to_no_service_area_passes_when_the_page_says_so_in_plain_words(tmp_path: Path):
     """The pass mark of P-4 as changed on 22 Dec 2026: no cost table is asked of a section the data ties to no service area."""
-    views = {**PASSING, "section/d28": "<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><p>Paragrafen er ikke koblet til noe tjenesteområde i dataene, så det står ingen kostnadstall her.</p>"}
+    views = {**PASSING, "section/d28": "<h1>§ 28</h1><p>Steder i 135 dokumenter viser hit.</p><p>Vi fant ikke tall fra kommunene for et tjenesteområde knyttet til paragrafen i dataene.</p>"}
     done, out = _run(tmp_path / "none", views, "--only", "P-4")
     assert done.returncode == 0 and out["P-4"]["verdict"] == "ok"
-    assert out["P-4"]["checks"][-1]["saw"].startswith("«Paragrafen er ikke koblet til noe tjenesteområde i dataene")
+    assert out["P-4"]["checks"][-1]["saw"].startswith("«Vi fant ikke tall fra kommunene for et tjenesteområde")
     # a link to the list of all service areas is no way to this section's cost: without the words it is a miss
-    listed = {**PASSING, "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser til paragrafen.</p><a href="#service-areas">Se tjenesteområdene som har tall</a>'}
+    listed = {**PASSING, "section/d28": '<h1>§ 28</h1><p>Steder i 135 dokumenter viser hit.</p><a href="#service-areas">Se tjenesteområdene som har tall</a>'}
     done, out = _run(tmp_path / "listed", listed, "--only", "P-4")
     assert done.returncode == 1 and out["P-4"]["verdict"] == "FAIL"
 

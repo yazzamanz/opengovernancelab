@@ -1,6 +1,5 @@
 // ---- reporting forms (Brønnøysund's Oppgaveregisteret) ---------------------------------------------------------
 // A build may be without forms; then these give nothing and the views leave the forms out.
-const licenceNotConfirmed = () => el("span", { class: "tag warn" }, "Lisens ikke bekreftet");
 const formsOn = path => all(path).catch(notThere);
 const formNode = l => ({ label: l.form_number || short(l.form_title, 22), sub: short(l.form_title, 28), hash: "form/" + enc(l.form_id), link: l });
 const formsWords = links => { const forms = new Set(links.map(l => l.form_id)), bodies = new Set(links.map(l => l.owner_name));
@@ -19,7 +18,7 @@ function formsList(id, heading, links, body) {
   const known = [...byForm.values()].map(l => l.hours_per_year).filter(h => h !== null && h !== undefined), page = (body && body.page) || {};
   const total = page.hours_per_year !== undefined ? page.hours_per_year : page.next_after || !known.length ? null : known.reduce((a, b) => a + b, 0);
   return el("section", { class: "group", id, tabindex: "-1", "aria-label": heading },
-    el("h3", {}, heading + " (" + number(byForm.size) + ") ", licenceNotConfirmed()),
+    el("h3", {}, heading + " (" + number(byForm.size) + ") "),
     el("p", { class: "soft" }, "Rapporteringsskjemaer i Oppgaveregisteret hos Brønnøysundregistrene som selv oppgir dette som lovhjemmel. Skjemaer og tjenester for innbyggere, og kommunenes, er ikke med."),
     total === null ? null : el("p", {}, "Til sammen tar skjemaene næringslivet omtrent ", el("strong", {}, hoursWords(total)), " i året etter etatenes egne anslag."),
     el("ul", { class: "list" }, [...byForm.values()].map(l => el("li", {}, l.form_number ? el("span", { class: "tag" }, l.form_number) : null, link("form/" + enc(l.form_id), l.form_title),
@@ -92,7 +91,7 @@ async function formView(id) {
   const picture = focusGraph({ label: f.number || f.title, sub: "Skjema" }, [
     { key: "skjemahjemmel", nodes: inside.map(l => ({ label: l.to_kind === "section" ? sectionHead(l.section_number) : docName(l.to_document_title, l.to_document_short_title),
       sub: l.to_kind === "section" ? docName(l.to_document_title, l.to_document_short_title) : (KIND[l.to_kind] || ""), hash: l.to_kind === "section" ? "section/" + enc(l.to_id) : "document/" + enc(l.to_id) })), max: 8 }]);
-  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null, licenceNotConfirmed()),
+  show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Skjema"), f.number ? el("span", { class: "tag" }, f.number) : null),
     el("h1", { class: "small" }, f.title),
     el("p", { class: "soft" }, f.owner_name || "", f.units_stated ? " · gjelder " + number(f.units_stated) + " enheter ifølge registeret" : ""),
     f.purpose ? el("p", {}, f.purpose) : null,
@@ -173,7 +172,7 @@ async function formsView(outside, narrowed) {
     empty: "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven: registeret kan mangle opplysningen, eller skrive lovens navn på en annen måte." });
   owner.addEventListener("change", table.redraw); asks.addEventListener("change", table.redraw); only.addEventListener("change", table.redraw);
   visit(onDocument ? "Skjemaer: " + documentName : outside ? "Hjemler utenfor datagrunnlaget" : "Skjemaer");   // the narrowed view has a name of its own in the trail
-  show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel vi ikke fant i dataene" : "Rapporteringsskjemaer og lovhjemlene de oppgir", " ", licenceNotConfirmed()),
+  show(trailBar(), el("p", { class: "overline" }, "Skjemaer til næringslivet"), el("h1", { class: "small" }, outside ? "Skjemaer som oppgir en hjemmel vi ikke fant i dataene" : "Rapporteringsskjemaer og lovhjemlene de oppgir"),
     el("p", { class: "lead" }, "Skjemaene statlige etater bruker for å hente inn opplysninger fra næringslivet, slik de står i Oppgaveregisteret, med lovhjemlene hvert skjema selv oppgir. En hjemmel som vi ikke har, kan være en lokal forskrift, en lov som er avløst, eller en opplysning i registeret som ikke er oppdatert."),
     onDocument ? el("p", { class: "cite" }, "Viser bare skjemaene som oppgir ", link("document/" + enc(onDocument), documentName), " eller en paragraf i det som lovhjemmel: " + number(rows.length) + " av " + number(all.length) + ". ", link(outside ? "forms-outside" : "forms", "Vis alle skjemaene"), ".") : null,
     outside ? el("p", {}, link("arbeidsbenk/skjema", "Eier du et av skjemaene? Velg etat, og lag en melding som retter hjemmelen")) : null,
@@ -263,12 +262,15 @@ const foundByTag = r => [byModel(r) ? el("span", { class: "tag draft merke-ki" }
 const foundByWords = r => whoFound(byModel(r), byWords(r));
 const moreRemarks = r => [r.borderline ? "grensetilfelle" : null, r.only_a_ban ? "bare en grense for hva kommunen kan gjøre" : null].filter(Boolean).join("; ");
 const moreWords = r => r.statements.length ? [...new Set(r.statements.map(st => st.sentence))] : [r.quote];
+// Where the section names no kommune, only for instance the school, the page says so: that the duty is the kommune's is what AI makes of it.
+const UNNAMED = "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten";
+const moreLevel = r => LEVELS[r.levels] || r.levels || UNNAMED;
 function moreDutyTable(rows, name) {
   const ai = rows.some(byModel);
   return dataTable(name + ": flere paragrafer som kan legge en plikt på kommunen, funnet av " + foundIn(rows) + ". Ingen rad er validert av en person.", [
     { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
     { head: "Kapittel", value: r => r.chapter_title },
-    { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
+    { head: "Gjelder", value: moreLevel },
     { head: "Ordene i paragrafen", value: r => moreWords(r).join(" "), cell: r => moreWords(r).map(w => el("div", {}, "«" + w + "»")) },
     { head: "Funnet av", value: foundByWords, cell: r => el("div", {}, foundByTag(r), r.generated_by ? el("div", { class: "soft" }, modelsOf(r)) : null) },
     { head: "Merk", value: moreRemarks },
@@ -276,7 +278,7 @@ function moreDutyTable(rows, name) {
   ], rows, { id: "plikt-flere", label: ai ? "Avgrens på ord i paragrafen, eller på KI eller program" : "Avgrens på ord i paragrafen", hint: ai ? "f.eks. KI" : "f.eks. et ord i setningen", empty: "Ingen paragrafer passer med det du har skrevet." });
 }
 function moreDutyItem(r) {
-  return el("li", {}, foundByTag(r), " ", el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
     el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
 }
 // The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.
@@ -576,7 +578,7 @@ async function screeningView(by, kind) {
   const body = await load(null, null);
   const withForms = body.data.some(r => r.forms !== null && r.forms !== undefined) || body.provenance.some(p => p.input === "forms");
   visit("Hva henger det mest på");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "overline" }, "Første steg mot forenkling"), el("h1", { class: "small" }, "Hva henger det mest på?"),
     el("p", { class: "lead" }, "Lover og forskrifter ordnet etter én telling om gangen, størst først. Tallene sier hvor mye som er knyttet til et dokument, ikke at det bør endres."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i et dokument er også et dokument som viser til det. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
@@ -591,7 +593,7 @@ async function screeningDocument(id, by) {
   const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/screening", { by })]);
   const d = doc.data, withForms = body.data.some(r => r.forms !== null && r.forms !== undefined);
   visit(short(docName(d.title, d.short_title), 26) + " · tellinger");
-  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), withForms ? licenceNotConfirmed() : null),
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "overline" }, "Tellinger per paragraf"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer har minst én telling. Paragrafer uten noen telling står ikke i listen."),
     el("p", { class: "soft" }, "En forskrift med hjemmel i en paragraf er også et dokument som viser til den. Det første tallet er derfor en del av det andre; de to kan ikke legges sammen."),
@@ -614,10 +616,9 @@ const showsWords = r => r.comment || r.quote || r.summary || r.remark;
 // The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
 function commentLicence(body, withDay = true) {
   const grounds = body.data.some(showsWords) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
-  const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
-  const sources = [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+  const sources = [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + "." + (statesNone(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
     : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + (withDay ? fetchedOn(p) : "")))];
-  return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
+  return [...sources, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
 // The text over a block, and then its sources. Where the block shows the publisher's words, the sources are folded with the reason
 // they can be shown: the lines under the heading stay short, and the footer has the same in full. The day the text was fetched is
@@ -654,7 +655,7 @@ function commentsBlock(body) {
 function commentsOnly(body) {
   const rows = body.data;
   return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": issuersOf(rows) + " kommentar" },
-    el("h3", {}, issuersOf(rows) + (rows.length > 1 ? " kommentarer " : " kommentar "), el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
+    el("h3", {}, issuersOf(rows) + (rows.length > 1 ? " kommentarer " : " kommentar "), el("span", { class: "tag draft" }, "Direktoratets tolkning")),
     introOf(body, "Teksten under er direktoratets egen tolkning av paragrafen, med direktoratets egne ord, uendret og uforkortet. ",
       "Den er ikke lovens tekst og ikke dette prosjektets syn. "),
     rows.map(c => el("article", { class: "comment" },
@@ -685,7 +686,7 @@ function documentsIn(rows) {
 function guidanceBlock(body) {
   const documents = documentsIn(body.data), found = body.data.some(r => r.link_basis === "cited_in_text");
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Rundskriv og veiledere som nevner paragrafen" },
-    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
+    el("h3", {}, "Rundskriv og veiledere som nevner paragrafen (" + number(documents.length) + ") ", found ? notReviewed() : null),
     introOf(body, body.data.some(r => r.quote) ? "Sitatene er utgiverens egne ord, ikke lovens og ikke våre. " : "Dokumentene er utgiverens egne, og teksten står bare hos utgiveren. ",
       found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "Et dokument kan handle om paragrafen uten å stå her. "),
     documents.map(pages => {
@@ -839,7 +840,7 @@ function statementsBlock(body) {
     r.quote ? el("details", { class: "more" }, el("summary", {}, "Vis sitatet" + (r.published ? " fra " + day(r.published) : "")), quoteOf(r)) : null);
   const older = rows.slice(STATEMENTS_SHOWN);
   return el("section", { class: "group", id: "liste-uttalelse", tabindex: "-1", "aria-label": "Tolkningsuttalelser som nevner paragrafen" },
-    el("h3", {}, "Tolkningsuttalelser som nevner paragrafen (" + number(rows.length) + ") ", found ? notReviewed() : null, licenceNotConfirmed()),
+    el("h3", {}, "Tolkningsuttalelser som nevner paragrafen (" + number(rows.length) + ") ", found ? notReviewed() : null),
     introOf(body, "Uttalelsene er svar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") + " på spørsmål om loven. Hvert svar gjelder det som ble spurt om, slik reglene var den dagen" + (rows.some(r => r.quote) ? ". " : ", og teksten står bare hos utgiveren. "),
       found ? "Et program har funnet henvisningene i teksten; ingen har kontrollert dem. " : "", "En uttalelse kan handle om paragrafen uten å stå her. "),
     el("ul", { class: "list" }, rows.slice(0, STATEMENTS_SHOWN).map(line)),
@@ -857,7 +858,7 @@ function guidedSections(body) {
   for (const r of body.data) { if (!bySection.has(r.section_id)) bySection.set(r.section_id, []); bySection.get(r.section_id).push(r); }
   const documents = documentsIn(body.data).length;
   return el("section", { class: "group", id: "liste-veiledning", tabindex: "-1", "aria-label": "Paragrafer som er nevnt i " + documentWords(body.data) },
-    el("h3", {}, "Paragrafer som er nevnt i " + documentWords(body.data) + " (" + number(bySection.size) + ") ", notReviewed(), licenceNotConfirmed()),
+    el("h3", {}, "Paragrafer som er nevnt i " + documentWords(body.data) + " (" + number(bySection.size) + ") ", notReviewed()),
     el("p", { class: "soft" }, number(documents) + (documents === 1 ? " dokument" : " dokumenter") + " fra " + [...new Set(body.data.map(r => r.issuer))].join(" og ") +
       " nevner paragrafer her. Et program har funnet henvisningene; ingen har kontrollert dem. En paragraf som ikke står i listen, kan likevel være omtalt. ", commentLicence(body)),
     el("ul", { class: "list" }, [...bySection].map(([id, rows]) => { const n = documentsIn(rows).length, own = sectionOwnTitle(rows[0].section_number, rows[0].section_title);
@@ -868,7 +869,7 @@ function commentedOnly(body) {
   const rows = body.data, seen = new Set();
   const sections = rows.filter(r => !seen.has(r.section_id) && seen.add(r.section_id));
   return el("section", { class: "group", id: "liste-kommentar", tabindex: "-1", "aria-label": "Paragrafer med kommentar fra direktoratet" },
-    el("h3", {}, "Paragrafer med " + issuersOf(rows) + " kommentar (" + number(sections.length) + ") ", el("span", { class: "tag draft" }, "Direktoratets tolkning"), licenceNotConfirmed()),
+    el("h3", {}, "Paragrafer med " + issuersOf(rows) + " kommentar (" + number(sections.length) + ") ", el("span", { class: "tag draft" }, "Direktoratets tolkning")),
     el("p", { class: "soft" }, number(sections.length) + (sections.length === 1 ? " paragraf" : " paragrafer") + " i dokumentet har en kommentar fra " + [...new Set(rows.map(r => r.issuer))].join(" og ") +
       " i et rundskriv «med kommentarer». Kommentaren står med direktoratets egne ord på siden for paragrafen. Den er direktoratets tolkning, ikke lovens tekst og ikke dette prosjektets syn. ", commentLicence(body)),
     el("ul", { class: "list" }, sections.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionName(r.section_number) + (sectionOwnTitle(r.section_number, r.section_title) ? " " + sectionOwnTitle(r.section_number, r.section_title) : "")),

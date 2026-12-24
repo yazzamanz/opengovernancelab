@@ -11,7 +11,7 @@ function plain(node) {   // the text of a node; a mark such as "Ikke validert" i
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
-  return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
+  return node.matches(".tag") ? " [" + inner.trim() + "] " : node.matches("div, p, br, li") ? "\n" + inner : node.matches("span") ? inner + " " : inner;
 }
 function asText(root) {
   const out = [];
@@ -219,7 +219,7 @@ async function contributeView() {
 // What a view is called (issue #296): its one h1. The browser's tab says it, so a reader with many tabs, a bookmark or a
 // screen reader's list of windows can tell the pages apart, and the content area is named by it, so that when focus moves
 // there after a change of view a screen reader says the heading and not the whole page. The main area is not a live region:
-// what changes in place has its own small status. Marks beside the heading ("Lisens ikke bekreftet") are not part of the name.
+// what changes in place has its own small status. Marks beside the heading ("Ikke validert") are not part of the name.
 const SITE_TITLE = document.title;
 function headingText(h) {
   const words = node => node.nodeType === 3 ? node.nodeValue : node.classList && node.classList.contains("tag") ? "" : [...node.childNodes].map(words).join("");
