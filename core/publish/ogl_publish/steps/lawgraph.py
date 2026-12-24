@@ -84,7 +84,7 @@ SECTION = Table(
         Column("only_eu_markers", "boolean", nullable=False,
                description="true when the pack has nothing but such marks for the section's text, so that no words are missing here; false when a mark stood in the title alone"),
         Column("ledd", "integer", nullable=False, description="how many ledd the section has: the paragraphs the pack marks as ledd, and the parts of a section divided "
-                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"2.\" (in the text or the margin), "
+                                                       "\"(1)\", \"(2)\". 0 when that is not known: the pack marks none, or the section is divided \"1.\", \"5.1\" or \"A.\" (in the text or the margin), or \"(1)\" is followed by a heading only, "
                                                        "where the ledd stand inside the parts"),
         Column("pictures", "integer", nullable=False, description="how many pictures the source has here (issue #516). They are not carried: a page says so and links to Lovdata"),
         Column("referred_by", "integer", nullable=False, description="references that land on this section"),
@@ -197,6 +197,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         if node["type"] == "paragraph" and (str(node.get("kind")).partition(":")[0] == "nummer"  # numbered in the margin (issue #488)
                                             or node.get("kind") == "ledd" and NUMBERED_PART.match(without_markers(node.get("text") or ""))):
             ledd[node["section_id"]] = 0
+        elif node["type"] == "section" and node.get("ledd_inside_parts"):  # "5.1", or "(1)" with only a heading after it (issue #522)
+            ledd[node["id"]] = 0
     for node in nodes.values():
         if node["type"] == "paragraph" and node.get("text"):
             with_words.add(node["section_id"])
