@@ -180,11 +180,11 @@ def test_the_kommune_page_shows_the_open_hearings_that_may_concern_kommuner_with
     body = {"data": {"storting_hearings": rows, "ministry_consultations": None, "sessions_read": ["2026-2027"]}}
     own = {"area:b": [{"net": 1000, "year": "2025", "net_share_of_kommune_net_pct": 5}]}
     said = view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, own, TODAY)
-    assert said.startswith("1 høring kan angå kommuner. Ikke validert Første frist er 7.1.2027 kl. 23.59") and "Oslo i dag: Barnehage, netto utgift" in said and "i 2025 (SSB)" in said
+    assert said.startswith("1 høring med åpen frist i Stortinget kan angå kommuner. Ikke validert Første frist er 7.1.2027 kl. 23.59") and "Oslo brukte: Barnehage, netto" in said and "i 2025 (SSB)" in said
     assert "straffeloven" not in said and "regulere konsum" not in said and "bestemme" not in said   # not marked, out of time, called off
     assert "Ikke validert" in said and "Vi fikk ikke hentet høringene fra departementene" in said and "Listen er lik for alle kommuner" in said
     assert "Oslo" not in view(tmp_path, ON_KOMMUNE, body, None, {}, TODAY)   # every kommune together has no figure of its own
-    assert "netto utgift" not in view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, {}, TODAY)   # no figure from SSB, none said
+    assert "brukte" not in view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, {}, TODAY)   # no figure from SSB, none said
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")

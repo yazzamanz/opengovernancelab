@@ -35,7 +35,7 @@ function stortingItem(h, now, more) {   // more: what a page adds of its own to 
       h.cases.filter(c => c.url && c.reference).map(c => [" · ", outside(c.url, c.reference)])),
     kommuneSigns(h), more, open ? answerIt(h) : null);
 }
-const answerIt = h => el("p", {}, el("a", { href: "#arbeidsbenk/horing/" + enc(h.id), "aria-label": "Lag et svar: " + (h.title || h.cases[0].title) }, "Lag et svar"));   // the workbench, workbench_hearing.js
+const answerIt = h => el("p", { class: "not-in-note" }, el("a", { href: "#arbeidsbenk/horing/" + enc(h.id), "aria-label": "Lag et svar: " + (h.title || h.cases[0].title) }, "Lag et svar"));   // the workbench, workbench_hearing.js
 const ministryItem = (c, more) => el("li", {}, el("span", { class: "tag" }, "Lagt ut " + day(c.published)), " ", outside(c.url, c.title), c.summary ? el("div", {}, c.summary) : null, kommuneSigns(c), more, answerIt(c));
 const ministriesMissing = () => el("p", {}, "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det kan finnes åpne høringer som ikke står her. ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "Se dem hos regjeringen.no"), ".");
 // On the kommune's page (lab.js): the open hearings that may concern kommuner. The hearings are the same for every kommune. What is the
@@ -49,10 +49,11 @@ function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
   const spent = h => { if (!chosen) return null;
     const ids = new Set(h.service_words.map(s => (types.find(t => t.id === s.service_type_id) || {}).service_area_id));
     const rows = areas.filter(a => ids.has(a.id)).map(a => ({ a, cost: costOf(own[a.id] || []) })).filter(r => r.cost);
-    return rows.length ? el("div", { class: "soft" }, el("strong", {}, chosen.name + " i dag: "), rows.map(({ a, cost }, i) => [i ? "; " : "", link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), a.label), ", netto utgift " + kroner(cost.net) + " i " + cost.year]), " (SSB).") : null; };
+    return rows.length ? el("div", { class: "soft" }, el("strong", {}, chosen.name + " brukte: "), rows.map(({ a, cost }, i) => [i ? "; " : "", link("service-area-kommune/" + enc(a.id) + "/" + enc(chosen.code), a.label), ", netto " + kroner(cost.net) + " i " + cost.year]), " (SSB).") : null; };
   const list = rows => el("ul", { class: "list" }, rows.map(h => stortingItem(h, now, spent(h))));
   const first = open.length ? dayAndHour(hearingEnd(open[0])) + " (" + daysLeft(hearingEnd(open[0]), now) + ")" : "";
-  const section = el("section", { class: "group", id: "k-horinger", tabindex: "-1" }, el("h2", { class: "small" }, "Høringer som kan angå kommuner"),
+  // The list is the same for every kommune, so on a kommune's own page the short note leaves it out and keeps what is the kommune's.
+  const section = el("section", { class: "group", id: "k-horinger", tabindex: "-1", ...(chosen ? { "data-in-full": "" } : {}) }, el("h2", { class: "small" }, "Høringer som kan angå kommuner"),
     el("p", {}, open.length ? "Stortinget har " + hearingCount(open.length) + " med åpen frist som kan angå kommuner. Den første fristen er " + first + ". " : "Vi fant ingen høringer i Stortinget med åpen frist som kan angå kommuner. ",
       chosen ? "Listen er lik for alle kommuner. " + chosen.name + " kan selv velge å svare." : null),
     open.length ? list(open.slice(0, SHOWN)) : null,
@@ -60,7 +61,7 @@ function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
     !sent ? ministriesMissing() : ministries.length ? el("details", {}, el("summary", {}, "Fra departementene, nyeste først (" + number(ministries.length) + ")"),
       el("p", { class: "soft" }, "Kilden oppgir ikke fristen. Den står på høringens egen side hos regjeringen.no. Noen av fristene kan ha gått ut."), el("ul", { class: "list" }, ministries.map(c => ministryItem(c, spent(c))))) : null,
     el("p", { class: "soft" }, "Et program har valgt høringene ut fra ordene i tittelen og omtalen. Det kan ta feil, og en høring som ikke står her, kan også angå kommuner. ", link("horinger", "Se alle høringene"), "."));
-  const short = open.length ? el("p", { class: "k-horinger-kort not-in-note" }, el("strong", {}, hearingCount(open.length) + " kan angå kommuner."), " ", notReviewed(), " Første frist er " + first + ". ") : null;
+  const short = open.length ? el("p", { class: "k-horinger-kort not-in-note" }, el("strong", {}, hearingCount(open.length) + " med åpen frist i Stortinget kan angå kommuner."), " ", notReviewed(), " Første frist er " + first + ". ") : null;
   return { count: open.length, short, section };
 }
 async function hearingsView(only) {

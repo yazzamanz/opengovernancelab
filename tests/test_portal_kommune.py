@@ -268,3 +268,10 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
     assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead
+
+
+@needs_chrome
+def test_the_short_note_of_a_kommune_without_a_summary_holds_its_own_figures_and_not_the_hearings(used: dict):
+    assert not used["other"]["ki"]
+    assert "Høringer som kan angå kommuner" in used["otherNote"] and "Høringer som kan angå kommuner" not in used["otherShort"]
+    assert "## Hvor godt rustet er dere i dag?" in used["otherShort"]
