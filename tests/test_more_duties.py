@@ -265,5 +265,5 @@ def test_a_space_lovdata_puts_before_a_mark_does_not_hide_the_words_and_a_missin
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
 def test_a_section_that_names_no_kommune_says_so_beside_the_row():
     row = {"levels": "", "found_by": ["model"], "statements": [], "quote": "Skolen skal ha ei leiing", "borderline": False, "only_a_ban": False, "mark": "Funnet av KI"}
-    assert "paragrafen nevner ikke kommunen; KI mener plikten er dens" in text(render("moreDutyItem", {"__args": [row]}))
+    assert "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten" in text(render("moreDutyItem", {"__args": [row]}))
     assert "gjelder kommune" in text(render("moreDutyItem", {"__args": [{**row, "levels": "kommune"}]}))
