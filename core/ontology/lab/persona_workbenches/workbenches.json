@@ -210,7 +210,7 @@
    "id": "utreder",
    "name": "Utreder",
    "issue_number": 161,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Writes rules under short deadlines, and the paper goes out without alternatives and with thin consequences for kommuner.",
    "evidence": [
     {
@@ -235,8 +235,8 @@
    "text_kind": "Konsekvenskapittel, ordered after the six questions in utredningsinstruksen",
    "steps": {
     "issue": "The section to be changed, and what the change is meant to do in the reader's own words. Draft law text is never asked for.",
-    "analysis": "Regulations issued under the section, what refers to it, services, users and cost with the spread between kommuner, forms, and EEA law, counts first.",
-    "alternatives": "Standard alternatives to a new rule (no change, guidance, money, an agreement, a narrower rule), each with what the data says for it and against it in this case.",
+    "analysis": "Regulations issued under the section, what refers to it, services, users and cost with the spread between kommuner, forms, requirements in circulars, preparatory works, court decisions and EEA law, counts first.",
+    "alternatives": "Standard alternatives to a new rule (no change, guidance, money, an agreement, a narrower rule), each with what speaks for and against it, and with what the data holds of this section beside it.",
     "text": "The six questions as headings, filled with what the data holds, and open where only the reader knows."
    },
    "cases": [
@@ -259,7 +259,7 @@
       "W-03",
       "W-04"
      ],
-     "passes": "At least two alternatives besides no change, each with for and against tied to this section's facts."
+     "passes": "At least two alternatives besides no change, each with for and against, and with this section's own facts beside them."
     }
    ],
    "ground": [
@@ -281,22 +281,22 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
-     "issue": 202
+     "route": "arbeidsbenk/paragraf",
+     "needs": "alternativer til en ny regel",
+     "says": "the workbench opens from the section; AI has written what speaks for and against each alternative, the same for every section",
+     "state": "in the build",
+     "issue": null
     }
    ],
    "missing": [
     {
-     "what": "AI text or reviewed standard text for the alternatives",
-     "today": "not written",
+     "what": "Text for the alternatives that is reviewed, or written for the section at hand",
+     "today": "written by AI, not reviewed, and the same for every section",
      "issue": 202
     },
     {
-     "what": "Preparatory works",
-     "today": "not in the build",
+     "what": "Preparatory works before Stortinget's recommendations, and the propositions themselves",
+     "today": "only the recommendations that name the section are in the build",
      "issue": 151
     },
     {
