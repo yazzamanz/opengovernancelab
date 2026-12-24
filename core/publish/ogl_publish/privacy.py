@@ -130,6 +130,8 @@ ADDRESSES: dict[str, str] = {
     "data/reporting_duties.json": _LAW,
     "table supervision_power": _LAW,
     "data/supervision_powers.json": _LAW,
+    "table outdated_reference": _LAW,
+    "data/outdated_references.json": _LAW,
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
@@ -137,6 +139,7 @@ ADDRESSES: dict[str, str] = {
     "les/dokument/*.html": _LAW,
     "les/tjeneste/*.html": _LAW,
     "les/skjemaer/*.html": _FORM,
+    "les/utdaterte-henvisninger*.html": _LAW,
     "les/rapportering.html": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
 }
 
@@ -254,6 +257,8 @@ def place_of(relative: str) -> str:
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):
         if relative.startswith(folder) and relative.endswith(".html"):
             return f"{folder}*.html"
+    if relative.startswith("les/utdaterte-henvisninger") and relative.endswith(".html"):
+        return "les/utdaterte-henvisninger*.html"
     if relative.startswith("data/build_basis/"):
         return "data/build_basis/*" + Path(relative).suffix
     return relative

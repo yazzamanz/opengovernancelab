@@ -40,7 +40,11 @@ def test_the_words_after_the_number_say_which_act_it_is_in(text, wanted):
 
 @pytest.mark.parametrize(("text", "words"), [
     ("§ 1 i lov om endringer i lov 9. juni 1978 nr. 50 om kulturminner, som", "i lov om endringer i lov 9. juni 1978 nr. 50 om kulturminner"),
-    ("jf. § 1 i lov om laksefisk og innlandsfisk m.v.", "i lov om laksefisk og innlandsfisk m.v"),
+    ("jf. § 1 i lov om laksefisk og innlandsfisk m.v.", "i lov om laksefisk og innlandsfisk m.v."),
+    ("etter § 1 i lov om skipsfart mv. Den som", "i lov om skipsfart mv."),
+    ("(jf. § 1 i lov om skipsfart m.m) gjelder", "i lov om skipsfart m.m"),
+    ("tilskott etter § 1 i forskrift om tilskott etter tilskottsloven kapittel 4 eller tillegg etter § 3 i forskrift om tillegg.", "i forskrift om tilskott etter tilskottsloven kapittel 4"),
+    ("etter § 1 i lov om jakt og fangst.", "i lov om jakt og fangst"),
     ("jf. § 1 i lov om produksjon, transport og omsetning av agn.", "i lov om produksjon, transport og omsetning av agn"),
     ("etter § 1 i forskrift om fagskoleutdanning kan studentar som", "i forskrift om fagskoleutdanning"),
     ("etter § 1 i lov om pensjonering for militærpersoner og, om nødvendig", "i lov om pensjonering for militærpersoner"),
@@ -66,6 +70,13 @@ def test_a_date_after_the_title_names_the_act_too():
     assert references(text)[-1:] == [("§ 1 i lov om skattefrie fondsavsetninger av 14. desember 1962 nr. 1", "lov/1962-12-14-1/§1")]
     of_another = "§ 1 i lov om endringer i lov av 9. juni 1903 nr. 7 om kontroll"   # the date is that of the law it changes
     assert ("§ 1 i lov om endringer i lov av 9. juni 1903 nr. 7 om kontroll", None) in references(of_another)
+
+
+@pytest.mark.parametrize("and_so_on", ["m.v.", "m. v.", "mv.", "m.m."])
+def test_a_date_is_read_after_a_title_that_ends_in_and_so_on(and_so_on):
+    """"§ 28 i lov om løsgjengeri m.v. av 31. mai 1900" (issue #587)."""
+    assert references(f"straff etter § 1 i lov om løsgjengeri {and_so_on} av 31. mai 1900 nr. 5 kan") == [(f"§ 1 i lov om løsgjengeri {and_so_on} av 31. mai 1900 nr. 5", "lov/1900-05-31-5/§1")]
+    assert references(f"straff etter § 1 i lov om løsgjengeri {and_so_on} av 31. mai 1900.") == [(f"§ 1 i lov om løsgjengeri {and_so_on} av 31. mai 1900", None)]
 
 
 def test_a_law_calls_itself_the_law_and_the_regulation_is_another_act():
