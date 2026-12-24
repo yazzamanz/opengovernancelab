@@ -27,6 +27,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
+    data/building_checklists.json  DiBK's checklists for building permits, with the places in the law each point names (read by a language model, unreviewed)
+    data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
@@ -448,6 +450,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_ideas:
         writer.write("data/service_ideas.json", api.service_ideas_of(db))
 
+    # --- DiBK's checklists for building permits, and the demos of services (only when the build was given the drafts for them) ---
+    has_checklists = api._has_table(db, "checklist_point")
+    if has_checklists:
+        writer.write("data/building_checklists.json", api.building_checklists_of(db))
+    has_prototypes = api._has_table(db, "service_prototype")
+    if has_prototypes:
+        prototypes = api.service_prototypes_of(db)
+        writer.write("data/service_prototypes.json", prototypes)
+        if site is not None and (without := [p["path"] for p in prototypes if not (site / p["path"] / "index.html").is_file()]):
+            raise ExportError(f"the build names {len(without)} demo(s) the site's folder does not have: " + ", ".join(without))
+
     # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
     has_links = api._has_table(db, "link_status")
     if has_links:
@@ -553,6 +566,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
         "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
         "service_ideas": ([api.SERVICE_IDEAS_ARE] if has_ideas else []),
+        **({name: [api.CHECKLIST_POINTS_ARE, api.CHECKLIST_READINGS_ARE, api.CHECKLIST_DOUBTS_ARE] for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
+        **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
         "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
@@ -598,6 +613,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
                        **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
+                       **({name: provenance(*api.CHECKLIST_TABLES) for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
+                       **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
@@ -648,6 +665,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_regelide": has_regelide,
         "has_decision_sheets": has_sheets,
         "has_service_ideas": has_ideas,
+        "checklist_documents": api.checklist_documents_of(db) if has_checklists else None,  # only sections of these can have checklist points, so the page asks for the file only there
+        "has_service_prototypes": has_prototypes,
         "has_change_alternatives": has_alternatives,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
@@ -666,7 +685,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
-                       "accuracy": api.ACCURACY_STATEMENTS,
+                       "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
@@ -696,6 +715,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for path in sorted(site.iterdir()):
             if path.is_file():
                 shutil.copy2(path, out / path.name)
+        for path in sorted((site / "demo").glob("*/*")):  # the demos of services (issue #638): each a folder of its own, and nothing but pages, scripts and data
+            if path.is_file() and path.suffix in (".html", ".js", ".json"):
+                (out / "demo" / path.parent.name).mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, out / "demo" / path.parent.name / path.name)
         (out / "index.html").write_text(plainpages.front(page(site)), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
     links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too

@@ -1,12 +1,13 @@
 """An answer key from DiBK's national checklists for building permits, and what the law graph has of it (issues #215, #198).
 
-    python core/ontology/lab/run_building_checklists.py copy DIR          the publisher's JSON files -> points.json
+    python core/ontology/lab/run_building_checklists.py copy DIR          the publisher's JSON files -> ogl_ontology/checklists/data/building_permits.json
     python core/ontology/lab/run_building_checklists.py check GRAPH.json --out DIR
 
 ``copy`` reads ``ES.json`` … ``TA.json``, one file for each process category, as ``API/{category}`` gave them. It fetches
 nothing. It keeps each point's id, owner, name, theme and legal basis word for word, and leaves the guidance texts out.
 
-``check`` looks up what ``readings.json`` says each wording names. The readings were made by an AI session. Nothing here
+``check`` looks up what the readings say each wording names. An AI session made them, and they stand with the other drafts in
+``core/publish/drafts/model_drafts.jsonl`` as lines of kind ``checklist_reading``. Nothing here
 scores: every figure is k of n, and "in the graph" says that the section is there, not that it is the right basis.
 """
 
@@ -21,11 +22,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from ogl_ontology.checklists import POINTS_FILE, key, readings_by_key, readings_of
 from ogl_ontology.duties import METHOD_VERSION, candidates
 from ogl_ontology.ids import resolve_legal_ref
 from ogl_ontology.lawgraph import LawGraph
 
 HOME = Path(__file__).with_name("building_checklists")
+DRAFTS = Path(__file__).parents[2] / "publish" / "drafts" / "model_drafts.jsonl"
 API = "https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/"
 CATEGORIES = ("ES", "ET", "FA", "IG", "MB", "NV", "RS", "TA")
 PBL = "law:2008-06-27-71"
@@ -73,12 +76,9 @@ def points_of(files: Mapping[str, list[dict[str, Any]]]) -> list[dict[str, Any]]
 
 # --- the check ------------------------------------------------------------------------------------------------
 
-def key(basis: Mapping[str, Any]) -> tuple[str, str | None]:
-    return basis["as_written"], basis["link"]
-
-
-def readings_by_key(readings: Mapping[str, Any]) -> dict[tuple[str, str | None], dict[str, Any]]:
-    return {(r["as_written"], link): r for r in readings["readings"] for link in r["links"]}
+def readings() -> dict[str, Any]:
+    """What each wording names, put together from the drafts."""
+    return readings_of(json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines() if line.strip())
 
 
 def drawn(points: Iterable[Mapping[str, Any]], n: int = 60) -> list[Mapping[str, Any]]:
@@ -211,11 +211,10 @@ def main(argv: list[str] | None = None) -> int:
             "owners": {"974760223": "DiBK", "971526920": "KOSTRA (Statistisk sentralbyrå)", "3205": "Lillestrøm kommune", "3212": "Nesodden kommune"},
             "points": points_of(files),
         }
-        (HOME / "points.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        POINTS_FILE.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
         return 0
     data = json.loads(args.graph.read_text("utf-8"))
-    record = check(LawGraph(data["nodes"], data["edges"]), data["nodes"], json.loads((HOME / "points.json").read_text("utf-8"))["points"],
-                   json.loads((HOME / "readings.json").read_text("utf-8")))
+    record = check(LawGraph(data["nodes"], data["edges"]), data["nodes"], json.loads(POINTS_FILE.read_text("utf-8"))["points"], readings())
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "building_checklists.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(json.dumps(record["summary"], ensure_ascii=False, indent=1))

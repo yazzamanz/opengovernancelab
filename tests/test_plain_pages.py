@@ -75,7 +75,7 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert {p.relative_to(folder).as_posix() for p in (folder / "les").rglob("*.html")} <= found
     listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
     assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
-    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n"
+    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
 def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):

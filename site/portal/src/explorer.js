@@ -206,6 +206,7 @@ async function section(id) {
   const [korHere, reportingHere] = await Promise.all(["/kor-duties", "/reporting-duties"].map(path => api("/sections/" + enc(id) + path).catch(notThere)));   // null when the build has none
   const [rulings, remarks, asked] = await Promise.all(["court-decisions", "preparatory-works", "circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
   const regelide = await api("/sections/" + enc(id) + "/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
+  const checked = await api("/sections/" + enc(id) + "/checklist-points").catch(notThere);   // null when the build has no checklists; an empty list for nearly every section
   const s = body.data, d = s.document;
   // Many forms state a whole law or regulation as their legal basis and no section: they are counted for the document, and said to be so.
   const onDocument = await formsOn("/documents/" + enc(d.id) + "/forms");
@@ -264,6 +265,7 @@ async function section(id) {
     { n: tied.length, label: "tjenester paragrafen kan gjelde", one: "tjeneste paragrafen kan gjelde: " + (tied.length ? tied[0].service.label : ""), none: services && services.page.through_chapters ? (regelide && regelide.data.length ? "andre tjenester" : "tjenester") : null, target: "liste-tjenestetype", mark: notReviewed },
     { n: registered.length, label: "digitale tjenester og skjemaer kommuner har registrert", one: "digital tjeneste eller skjema en kommune har registrert", none: tied.length ? "digitale tjenester og skjemaer registrert av kommuner" : null, target: "liste-digitale" },
     { n: regelide ? regelide.data.length : 0, label: "tjenester i Regel-IDEs katalog oppgir paragrafen som hjemmel", one: "tjeneste i Regel-IDEs katalog oppgir paragrafen som hjemmel", target: "liste-regelide", mark: notReviewed },
+    { n: checked ? checked.data.length : 0, label: "sjekkpunkter for byggesak viser til paragrafen", one: "sjekkpunkt for byggesak viser til paragrafen", target: "liste-sjekkpunkter", mark: notReviewed },
     { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", none: areas && !areas.data.length ? "tall fra kommunene for et tjenesteområde" : null, target: "liste-tjeneste" },
     { n: figures.spending.length, figure: one ? kroner(one.net) : null, label: "KOSTRA-funksjoner med kostnad for hele landet", one: one ? "brukte " + ACCOUNTS_OF[one.level] + " netto på hele funksjonen " + one.label + " i " + one.year + ", for hele landet og ikke for paragrafen" : "",
       none: services && services.page.through_chapters && !areaLines.length ? "kostnad" : null, target: "liste-kostnad" },
@@ -336,6 +338,7 @@ async function section(id) {
       el("h3", {}, "Tjenester i Regel-IDEs katalog som oppgir paragrafen som hjemmel (" + number(regelide.data.length) + ")"),
       regelideMark(regelide), el("ul", { class: "list" }, regelide.data.map(t => regelideItem(t, s.id))),
       el("p", { class: "soft" }, link("regelide", "Se hele katalogen med hjemlene")), caveats(regelide)) : null,
+    checked && checked.data.length ? sectionChecklist(checked, s.id) : null,
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", tabindex: "-1", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
@@ -365,7 +368,7 @@ async function section(id) {
       el("div", { class: "text" }, el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Det samme står som lister på siden."), focusGraph({ label: name, sub: law }, groups))),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
+  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked), checked && checked.data.length ? checked : null);
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (layer3) {
     const BOUND = 40;

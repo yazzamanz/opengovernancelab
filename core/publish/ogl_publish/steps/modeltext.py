@@ -13,7 +13,7 @@ one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists th
 count (issue #198), the decision sheets (issue #464) the kommuner's briefs and the ideas for services (issue #160), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
-circulars (issue #152). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), and the demos (issue #638). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
 """
 
@@ -24,6 +24,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from typing import Any
 
+from ogl_ontology.checklists import DOUBT, READING
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief, serviceideas
@@ -38,7 +39,7 @@ INPUT = "model_drafts"
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, serviceideas.KIND: serviceideas.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
-               circularrequirements.KIND: "circular_requirement"}
+               circularrequirements.KIND: "circular_requirement", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -93,6 +94,11 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                             "holds every row to the document's own words, its place there, both models' names and being unreviewed.",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
+    READING: "which place in the law a checklist's words name (issue #637): ids and no sentence. steps/buildingchecklists.py holds every line unreviewed, with model, version and day.",
+    DOUBT: "a checklist point whose cited place seems to be about something else (issue #637): it quotes the one section it is about, and two models were asked. "
+           "steps/buildingchecklists.py looks the quote up word for word and holds every line unreviewed, with both models and the day.",
+    "service_prototype": "a demo of a service (issue #638): how it was built and what was missing, and nothing about what the law says. steps/prototypes.py holds every row unreviewed, "
+                         "with model, version and day.",
 }
 MARKS_HELD_BY: dict[str, str] = {
     **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
@@ -105,6 +111,9 @@ MARKS_HELD_BY: dict[str, str] = {
     "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
     "service_count": "service counts: every tie from a count to a service is a draft, and says which model wrote it",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
+    READING: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
+    DOUBT: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
+    "service_prototype": "service prototypes: every row is unreviewed and says which model wrote it and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
     "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
     "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",

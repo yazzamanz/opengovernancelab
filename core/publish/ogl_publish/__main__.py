@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+from ogl_ontology.checklists import POINTS_FILE
+
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from .store import load
 
@@ -217,6 +219,15 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=circularrequirements.INPUT, path=str(read[0]), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                                 attribution=circularrequirements.ATTRIBUTION, retrieved_at=circularrequirements.READ_ON, sha256_covers=circularrequirements.COVERS))
             steps.append(circularrequirements.run)
+        from .steps import buildingchecklists, prototypes
+
+        if any(buildingchecklists.holds(path) for path in args.model_drafts):
+            # DiBK's national checklists for building permits (issue #637). The points are DiBK's words and travel with the code; what each wording names comes
+            # with the drafts. No licence was found on the publisher's pages. The owner decided on 21 December 2026 that the lists can be reused and published.
+            inputs.append(Input(name=buildingchecklists.INPUT, path=str(POINTS_FILE), source=buildingchecklists.SOURCE, licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
+                                attribution=buildingchecklists.ATTRIBUTION, retrieved_at=buildingchecklists.read_on(POINTS_FILE)))
+        steps.append(buildingchecklists.run)
+        steps.append(prototypes.run)  # after services: a demo is of a service type
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
     if args.service_types:
@@ -286,7 +297,7 @@ def _serve(args: argparse.Namespace) -> int:
 
     api = Api(args.database)
     site = args.site.resolve() if args.site else None
-    kinds = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
+    kinds = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8"}
 
     def app(environ, start_response):  # the API under /v1, and the portal's own files beside it when --site is given
         path = environ.get("PATH_INFO", "/")
@@ -297,7 +308,9 @@ def _serve(args: argparse.Namespace) -> int:
 
             start_response("200 OK", [("Content-Type", kinds[".html"]), ("Cache-Control", "no-cache")])
             return [page(site).encode("utf-8")]
-        target = (site / (path.lstrip("/") or "index.html")).resolve()
+        target = (site / path.lstrip("/")).resolve()
+        if path.endswith("/"):  # a folder's own page, such as demo/<slug>/, as a static host serves it
+            target = target / "index.html"
         if site not in target.parents or not target.is_file() or target.suffix not in kinds:
             start_response("404 Not Found", [("Content-Type", "text/plain; charset=utf-8")])
             return [b"not found"]
