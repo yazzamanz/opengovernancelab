@@ -15,7 +15,7 @@ from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
 from ogl_publish.steps import kommunebrief as step
-from ogl_publish.steps import modeltext
+from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
@@ -60,6 +60,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
     build.input_sha256[modeltext.INPUT] = sha256_of(path)
     modeltext.run(build, {})
     step.run(build, {})
+    serviceideas.run(build, {})
     modeltext.guard(build, {})
     return build
 
