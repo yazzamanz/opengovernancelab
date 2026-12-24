@@ -62,7 +62,7 @@
 <section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
   <p class="overline">Tilbakemelding</p>
   <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
-  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
+  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger i teksten. Saken kan følges på GitHub.</p>
   <form id="feedback-form">
     <fieldset>
       <legend class="soft">Hva gjelder det?</legend>
@@ -104,6 +104,16 @@
       <p class="soft" id="feedback-says-help">Lim inn setningen eller tallet, og skriv paragraf eller sidetall.</p>
       <p class="soft">Har du bare en PDF-fil eller et skjermbilde? <span id="feedback-file"></span></p>
     </div>
+    <fieldset id="feedback-notice" hidden disabled>
+      <legend class="soft">Vil du høre hva som skjer?</legend>
+      <label><input type="checkbox" name="notify"> Send meg e-post når saken endrer status, og når endringen er live</label>
+      <div id="feedback-notice-more" hidden>
+        <label for="feedback-email" class="soft">E-postadressen din</label>
+        <input type="email" id="feedback-email" name="email" maxlength="254" autocomplete="email" aria-describedby="feedback-email-help" required disabled>
+        <label><input type="checkbox" name="questions"> Dere kan sende meg oppklarende spørsmål skrevet av KI (høyst tre)</label>
+        <p class="soft" id="feedback-email-help">Du får først en e-post der du må bekrefte. Adressen vises ikke i den offentlige saken og brukes bare til varsel om den. Den lagres hos Netlify i EU, og slettes når saken er ferdig eller når du stopper varslene, senest etter ett år. E-posten kommer fra Danielsen Digital.</p>
+      </div>
+    </fieldset>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <button type="submit">Send inn</button>
   </form>

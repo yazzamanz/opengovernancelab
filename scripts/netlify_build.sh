@@ -500,6 +500,10 @@ step "the page's own reader, run over the folder, against the database (stops he
 # its own, since it is about the build and not the law: every other file is the same with a store and without (issue #432).
 printf '{"found":%s,"reused":%s,"steps":%s}\n' "$store_found" "$reused" "$steps" > dist/data/store.json
 
+# The commit this folder is built from, so that a person who asked for it can be told when a change is live (issue #609).
+# Netlify gives it as COMMIT_REF; elsewhere there is no such file.
+if [ -n "${COMMIT_REF:-}" ]; then printf '{"commit":"%s"}\n' "$COMMIT_REF" > dist/data/deployed.json; fi
+
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked
 # and counted, not offered for download, until the publisher has confirmed. The owner decided on 20 Dec 2026 that such

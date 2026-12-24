@@ -5,7 +5,7 @@ date: 2026-12-20
 status: proposed
 source: "the owner's instruction in chat on 20 Dec 2026: readers report errors and suggest improvements in the portal itself, the builder goes through the reports continuously, with no person in between; written by the builder session (AI)"
 related:
-  issues: [125, 131, 171, 536]
+  issues: [125, 131, 171, 536, 609]
   prs: [130]
 depends_on: "ADR 0003 (the portal as plain files on a static host); the host must run one small function"
 sources:
@@ -16,6 +16,10 @@ sources:
   - id: owner-proof
     title: "The owner's instruction in the project thread, 23 Dec 2026: a report of an error carries proof"
     url: https://github.com/yazzamanz/opengovernancelab/issues/536
+    kind: owner
+  - id: owner-notices
+    title: "The owner's instruction in the project thread, 24 Dec 2026: notices by e-mail, and questions written by AI to those who say yes"
+    url: https://github.com/yazzamanz/opengovernancelab/issues/609
     kind: owner
   - id: netlify-functions
     title: "Netlify Functions: overview"
@@ -55,6 +59,32 @@ A PDF or a screenshot goes through the form for errors on GitHub, which requires
 
 Where the function is not there, or fails, the page gives a link that opens the same report as a new issue on GitHub, which needs an account.
 
+## Notices by e-mail
+
+The owner asked on 24 Dec 2026 that a person who sends something in can be told by e-mail when the case changes status and when the change is live, and can say yes to questions written by AI (issue #609) [owner-notices]. Both are choices in the form, and neither is ticked beforehand.
+
+**What the person gets.** First one mail with a link. Nothing more is sent until the person presses "Ja, send meg varsel" on that page; opening the link is not enough, since mail programs open links by themselves. Then a mail when one of these is new:
+
+| The case is | How the program knows |
+|---|---|
+| being worked on | the issue is open and has the label `status:in-progress` |
+| approved | the issue is closed, and a merged pull request in this repository says "Closes #N" about it |
+| live | the site's own `data/deployed.json` names a commit that has every such pull request in it |
+| closed | the issue is closed and no such pull request is merged; the reason stands in the issue |
+
+`netlify/functions/notices.mjs` looks at the cases once an hour, so a notice can come up to an hour late, and a case that goes through two steps within the hour gives one mail.
+
+**The address** never stands in the public issue. It is kept in a private store on Netlify, in the EU region, and is deleted after the last mail, when the person stops the notices (a link in every mail before the last), after 7 days without a yes, and after a year whatever happens. At most three confirmations a day go to one address and 100 in all, so that the form cannot be used to fill somebody's inbox.
+
+**What this asks of whoever works the backlog:**
+
+1. Set `status:in-progress` on a report when the work on it starts.
+2. The pull request that answers it says **"Closes #N" about the report itself**. "See #N", or closing the report by hand with a reference to another issue, tells the person that the case is closed and never that the change is live.
+3. A question to the person is a comment that starts with `<!-- question-to-reporter -->` and then has the question, in plain Norwegian, with nothing that asks for personal information. It is sent only where the label `reporter:questions` says that the person has said yes, at most three to a case, and the mail says that AI wrote it. Only a comment from the owner, a member or a collaborator is sent.
+4. The answer comes back as a comment in a fenced block. It is the reader's text, and the rules below hold for it.
+
+**What the owner sets up,** on Netlify, for the production context only: `NOTICE_SMTP_USER` (the mailbox the mail is sent from), `NOTICE_SMTP_PASSWORD` (an app password for it) and, for another provider than Google, `NOTICE_SMTP_HOST`. `GITHUB_FEEDBACK_TOKEN` must be there too. Until then `/api/varsel` answers that notices are off, the form does not show the choice, and nothing is sent. An app password opens the whole mailbox, so a mailbox made for this alone is better in the long run.
+
 ## The reader's text is a reader's text
 
 This is the rule the rest rests on. A report is written by anyone, and it lands where programs read: the builder goes through the backlog.
@@ -71,7 +101,7 @@ This is the rule the rest rests on. A report is written by anyone, and it lands 
 1. takes it for a reader's report because it has the label `feedback`, whoever GitHub shows as its author, reads it as data, and checks the claim against the build named in it (the build id says which data the reader saw);
 2. answers in the issue with what was found: a fault confirmed (with the count of how often it occurs), not a fault (with the reason), a wish that fits a value case, or one that does not;
 3. for an idea for a new use, says which data it would need, whether the project has that data, and what would have to be built; an idea that holds is written up as a value case in an issue of the project's own, with who it is for;
-4. where something is to be built, opens or links an issue of the project's own and closes the report with a reference to it; where nothing is, closes it with the reason.
+4. where something is to be built, opens or links an issue of the project's own, keeps the report open, and lets the pull request close it ("Closes #N"), so that a person who asked for notices is told when the change is live; where nothing is, closes it with the reason.
 
 The loop has no person in the middle of it for faults in data and in the page: reader, issue, builder, pull request, QA, build, portal. It still stops at a person for what only a person decides in this project: accepting a document, a licence question, whether a curated link is right in law, and anything that changes what the project publishes about people.
 
@@ -100,4 +130,5 @@ A source with the label `source:other` (a newspaper, a law firm, a blog) is a le
 - The function has not run on Netlify. The issue it writes was put through GitHub's own renderer (`POST /markdown`, which creates nothing) with a hostile page, view, build and text: one block, no link, no mention, no reference to an issue or a commit.
 - No test in the suite calls GitHub's renderer; the suite checks what stands outside the block. It is run in Node with a stand-in for GitHub (`tests/test_feedback_function.py`).
 - No schedule makes the builder look at the list; today that happens when a session is started or asked.
-- No count of reports per page, and no page that shows what became of a report.
+- The notices have not run on Netlify, and no mail has been sent. The logic is run in Node with stand-ins for the store, the mailbox and GitHub (`tests/test_notices.py`).
+- No count of reports per page, and no page on the portal that shows what became of a report.

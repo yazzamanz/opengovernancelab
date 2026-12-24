@@ -1,0 +1,10 @@
+{
+  "name": "opengovernancelab-functions",
+  "private": true,
+  "description": "The two packages the functions in netlify/ use for notices by e-mail. The portal page itself uses none.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "nodemailer": "11.1.0"
+  }
+}

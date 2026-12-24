@@ -291,6 +291,15 @@ let standing = "";   // the page the reader stood on: a link to the form changes
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
   const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
+  // Notices by e-mail (issue #609) are offered only where the host says that they work. It is asked when the form comes near the screen.
+  const notice = document.getElementById("feedback-notice"), more = document.getElementById("feedback-notice-more");
+  notice.addEventListener("change", () => { more.hidden = form.elements.email.disabled = !form.elements.notify.checked; });
+  const near = new IntersectionObserver(seen => {
+    if (!seen.some(entry => entry.isIntersecting)) return;
+    near.disconnect();
+    fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { if (said && said.on === true) notice.hidden = notice.disabled = false; }).catch(() => {});
+  }, { rootMargin: "600px" });
+  near.observe(form);
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
 // A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
@@ -311,14 +320,18 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
                    ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
   const at = /^#kommune\/(\d{4})$/.exec(standing);   // which kommune a tip is about, when it is sent from the kommune's own page
   if (at) report.kommune = at[1];
+  const told = !form.elements.notify.matches(":disabled") && form.elements.notify.checked;   // sent beside the report; the address is never part of the public issue
+  const wanted = told ? { email: form.elements.email.value, questions: form.elements.questions.checked ? "ja" : "" } : {};
   button.disabled = true;
   result.replaceChildren("Sender …");
   try {
-    const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
+    const response = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...report, ...wanted }) });
     const body = await response.json();
     if (response.status === 201) {
       form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
-      result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
+      result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".",
+        body.notice === "confirm" ? " Vi har sendt deg en e-post. Åpne lenken i den for å bekrefte at du vil ha varsel." : body.notice ? " Vi fikk ikke sendt e-post, så du får ikke varsel. Du kan følge saken på GitHub." : "");
+      form.elements.notify.checked = form.elements.questions.checked = false; form.elements.email.value = ""; form.elements.email.disabled = document.getElementById("feedback-notice-more").hidden = true;
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
     } else throw new Error(body.error || "ikke tilgjengelig");
@@ -327,6 +340,6 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
-      " (krever en GitHub-konto).");
+      " (krever en GitHub-konto).", told ? " Da får du ikke varsel på e-post fra oss." : "");
   } finally { button.disabled = false; }
 });

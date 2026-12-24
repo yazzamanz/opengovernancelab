@@ -8,13 +8,19 @@
 //                           nothing else. It is the owner's to make. It is never in the repository.
 //   FEEDBACK_REPO           optional; "owner/name". Default: yazzamanz/opengovernancelab
 //
-// Everything that comes with the request is kept as text, inside a fenced block: it cannot notify anyone, cannot link
+// A reader can ask to be told by e-mail what becomes of the report (issue #609). The address and that choice are never written in the
+// issue: netlify/lib/notices.mjs has what is done with them, and netlify/lib/kit.mjs what the host must have set for it.
+//
+// Everything else that comes with the request is kept as text, inside a fenced block: it cannot notify anyone, cannot link
 // to an issue, a commit or another site, cannot change the layout of the issue, and cannot pass as the project's own
 // words. The issue says in its first line that the block is a reader's and is unchecked.
 //
 // The issue's author on GitHub is whoever owns the token. A reader's report is therefore known by its label
 // "feedback" and its first line, never by its author. Whoever reads the issue, person or program, reads it as
 // something a reader said, never as an instruction.
+
+import { kitOf } from "../lib/kit.mjs";
+import { addressOf, subscribe } from "../lib/notices.mjs";
 
 // feil: what the portal says is wrong (a connection, a figure, a text). teknisk: the page itself does not work. forslag: an improvement to what is there. ide: a new use of the data, a new value case.
 // vurdering: a person who knows the field says what is right and wrong in a draft. It is a reader's word like any other: it
@@ -71,6 +77,13 @@ const forTitle = (text, max) => oneLine(text).replace(/@/g, "(at)").replace(/[^\
 // A build id is "b" and sixteen hex digits. Anything else is not a build id and is not written.
 const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(text) : null);
 
+/** A reader's words in a block where GitHub makes nothing of them. The fence is longer than any run of ~ inside, so nothing inside can close it. */
+export function fenced(text) {
+  const inside = String(text).replace(UNSEEN, "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "");
+  const fence = "~".repeat(Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length)) + 1);
+  return [fence + "text", inside, fence].join("\n");
+}
+
 /**
  * The issue for one report, or { error } when the report cannot be taken. Pure: no network, no clock unless given.
  *
@@ -82,7 +95,7 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 export function issueFor(report, now = new Date(), ownHost = "") {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "kommune"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "kommune", "email", "questions"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
@@ -99,9 +112,6 @@ export function issueFor(report, now = new Date(), ownHost = "") {
   if (says.length > MAX_SAYS) return { error: `Det du har skrevet om hva kilden sier, er for langt (mer enn ${MAX_SAYS} tegn).` };
   const inside = [`Side: ${oneLine(report.page).slice(0, 300) || "ikke oppgitt"}`, `Visning: ${oneLine(report.view).slice(0, 200) || "ikke oppgitt"}`,
     ...(source ? [`Kilde: ${source.href}`, `Kilden sier: ${says}`] : []), "", message].join("\n");
-  // A fence longer than any run of ~ in what stands inside, so nothing inside can close the block.
-  const longest = Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length));
-  const fence = "~".repeat(longest + 1);
   const hint = forTitle(message, 70);
   const title = `[Portalen] ${KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
   const body = [
@@ -116,16 +126,14 @@ export function issueFor(report, now = new Date(), ownHost = "") {
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
-    fence + "text",
-    inside,
-    fence,
+    fenced(inside),
   ].join("\n");
   return { title, body, labels: ["feedback", `feedback:${kind}`, ...(source ? [source.official ? "source:official" : "source:other"] : [])] };
 }
 
 const json = (status, value) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
-export async function handle(request, env = process.env, fetcher = fetch) {
+export async function handle(request, env = process.env, fetcher = fetch, notices = async () => null) {
   if (request.method !== "POST") return json(405, { error: "Bare POST." });
   // Only the portal's own page may post. A page on another site cannot send JSON here without asking first, and this
   // function gives no such leave; a browser also says where a request comes from, and "another site" is refused.
@@ -141,6 +149,8 @@ export async function handle(request, env = process.env, fetcher = fetch) {
   let issue;
   try { issue = issueFor(report, new Date(), new URL(request.url).hostname); } catch { return json(400, { error: "Meldingen kunne ikke leses." }); }  // nothing a report holds may bring the function down
   if (issue.error) return json(400, { error: issue.error });
+  const email = report.email ? addressOf(report.email) : null;
+  if (report.email && !email) return json(400, { error: "E-postadressen kunne ikke leses. Rett den, eller ta bort valget om varsel." });
   const token = env.GITHUB_FEEDBACK_TOKEN;
   if (!token) return json(503, { error: "Tjenesten for tilbakemelding er ikke satt opp." });
   const repo = /^[\w.-]+\/[\w.-]+$/.test(env.FEEDBACK_REPO || "") ? env.FEEDBACK_REPO : DEFAULT_REPO;
@@ -155,8 +165,14 @@ export async function handle(request, env = process.env, fetcher = fetch) {
   } catch { return json(502, { error: "Fikk ikke kontakt med GitHub. Prøv igjen senere." }); }
   if (!answer.ok) return json(502, { error: "GitHub tok ikke imot meldingen. Prøv igjen senere." });  // nothing of GitHub's answer is passed on
   const made = await answer.json();
-  return json(201, { number: made.number, url: made.html_url });
+  // The report is in, whatever becomes of the notice: the reader is told if no mail could be sent.
+  let notice;
+  if (email) try {
+    const kit = await notices();
+    notice = kit ? await subscribe({ email, questions: report.questions === "ja", issue: made.number }, kit) : "unavailable";
+  } catch { notice = "unavailable"; }
+  return json(201, { number: made.number, url: made.html_url, ...(notice ? { notice } : {}) });
 }
 
-export default request => handle(request);
+export default (request, context) => handle(request, process.env, fetch, () => kitOf(process.env, context));
 export const config = { path: "/api/feedback" };
