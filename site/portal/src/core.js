@@ -175,13 +175,11 @@ function caveats(body) {
 }
 // The sources of everything on the view: the main answer's, and those of any other answer shown with it (forms).
 // What is the case for a licence that is not marked as verified. The words follow the input's own text, source by source:
-// one publisher has confirmed nothing, another names no licence for the files, a third states the licence itself and
-// only this project's own check is missing.
+// the publisher states the licence itself, and only this project's own check is missing. Where the publisher states none for what
+// is shown, no licence is named at all (statesNone).
 const LICENCE_NOTES = {
-  "not stated for these files by the publisher": "utgiveren oppgir ingen lisens for akkurat disse filene",
   "as SSB states it; not marked verified in the contract": "slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene",
   "as the dataset's page states it; not marked verified in the contract": "slik datasettets side oppgir den; prosjektet har ikke kontrollert vilkårene",
-  "as Helsedirektoratet states it for its open data; not marked verified for these pages": "slik Helsedirektoratet oppgir den for sine åpne data",
 };
 // Where a reader can open each source (the owner's order, 22 Dec 2026: every source is in the view and can be opened). The key
 // is what the build names the input's source by; the most telling part comes first. An address here is a page for readers, and was
@@ -235,7 +233,10 @@ const REUSE_GROUNDS = {
 const licenceNote = licence => { if (!licence) return "prosjektet har ikke funnet noen lisens fra utgiveren"; const m = /\((.*)\)\s*$/.exec(licence || ""); return (m && LICENCE_NOTES[m[1]]) || "ikke kontrollert av prosjektet"; };
 // The terms of one source. A licence is named only where the publisher states one; without it the line gives the ground for
 // reuse and no warning, since what a public body has published itself needs no licence (the owner's rule, AGENTS.md rule 6).
-const statesNone = p => !!REUSE_GROUNDS[p.reuse_basis] && (!p.licence || /\(not confirmed by the publisher\)$/.test(p.licence));
+// NOT_FOR_THESE is the build's own test (licence_stated in ogl_publish/build.py): a licence the publisher states for something
+// else than what is shown here is none. tests/test_plain_pages.py holds the two together.
+const NOT_FOR_THESE = /\(.*\b(?:not stated|not confirmed|not marked verified for these pages)\b.*\)/;
+const statesNone = p => !!REUSE_GROUNDS[p.reuse_basis] && (!p.licence || NOT_FOR_THESE.test(p.licence));
 function termsOf(p) {
   const ground = REUSE_GROUNDS[p.reuse_basis], bare = (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "");
   return [statesNone(p) ? null : "Lisens: " + (p.licence_verified ? bare + " (bekreftet)." : bare + " (" + licenceNote(p.licence) + ")."),

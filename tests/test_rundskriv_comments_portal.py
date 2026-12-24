@@ -19,7 +19,6 @@ from test_portal_reader import NODE, ROOT, run_reader
 from test_publish import LAW, REG, R1, S1, S2, get, make_build
 
 COMMENT = "Bestemmelsen sier hva loven skal sikre."
-LICENCE_NB = "NLOD (slik Helsedirektoratet oppgir den for sine åpne data)."
 needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's code")
 
 
@@ -135,7 +134,7 @@ def test_the_section_shows_the_directorates_words_whole_with_source_date_and_lic
     words = text(shown)
     assert "Helsedirektoratets kommentar" in words and "Direktoratets tolkning" in words and "ikke bekreftet" not in words
     assert "egen tolkning av paragrafen" in words and "ikke lovens tekst og ikke dette prosjektets syn" in words
-    assert "Kilde: Helsedirektoratet. Lisens: " + LICENCE_NB in words
+    assert "Kilde: Helsedirektoratet." in words and "Lisens:" not in words and "åndsverkloven § 14" in words   # NLOD is stated for its open data, not for these pages
     assert "Siste faglige endring 28.5.2025" in words and "Prøveloven med kommentarer" in words
     assert "proveloven-med-kommentarer" not in words                                       # the title, not the address slug (issue #247)
     assert "Fra rundskrivet Prøveloven med kommentarer, 1. Formål · " in words            # and the chapter apart from it (issue #261)
@@ -175,7 +174,7 @@ def test_the_laws_page_counts_its_commented_sections_and_links_each(built):
     words = text(shown)
     assert "Paragrafer med Helsedirektoratets kommentar (1)" in words and "1 paragraf i dokumentet har en kommentar fra Helsedirektoratet" in words
     assert [a["attrs"]["href"] for a in find(shown, "a")] == ["#section/" + S1.replace(":", "%3A")]
-    assert "Direktoratets tolkning" in words and LICENCE_NB in words
+    assert "Direktoratets tolkning" in words and "Kilde: Helsedirektoratet." in words and "Lisens:" not in words
 
 
 def test_the_views_ask_for_the_comments_and_show_nothing_without_them():

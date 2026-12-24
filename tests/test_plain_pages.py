@@ -12,7 +12,7 @@ from urllib.parse import unquote, urljoin, urldefrag
 import pytest
 
 from ogl_publish import plainpages
-from ogl_publish.build import OPEN_DOCUMENTS
+from ogl_publish.build import _NOT_FOR_THESE, OPEN_DOCUMENTS
 from ogl_publish.export import export
 from ogl_publish.portal import page
 from ogl_publish.store import load
@@ -195,3 +195,8 @@ def test_the_plain_pages_give_the_ground_in_the_portals_own_words():
     for basis, words in plainpages.REUSE_GROUNDS.items():
         assert f'"{basis}": "{words}"' in core
     assert f'"{plainpages.OUR_READING}"' in core
+
+
+def test_the_portal_and_the_plain_pages_agree_on_what_is_no_stated_licence():
+    core = (ROOT / "site/portal/src/core.js").read_text(encoding="utf-8")
+    assert f"const NOT_FOR_THESE = /{_NOT_FOR_THESE.pattern}/;" in core

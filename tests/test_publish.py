@@ -15,7 +15,7 @@ from urllib.parse import quote
 import pytest
 
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
-from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
+from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
 from ogl_publish.store import load, open_readonly
@@ -1816,7 +1816,7 @@ def test_the_footer_says_of_each_source_what_is_the_case_for_its_licence():
     source = Path(command.__file__).read_text("utf-8")
     import re
     notes = set(re.findall(r'licence="[^"(]*\(([^)]*)\)"', source))
-    assert notes - {"not confirmed by the publisher"} == {note for note in notes if f'"{note}":' in page}, notes   # the register's is no statement, so the page names no licence
+    assert {note for note in notes if licence_stated(f"NLOD ({note})")} == {note for note in notes if f'"{note}":' in page}, notes   # where none is stated for what is shown, the page names no licence
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's code")
@@ -1825,7 +1825,7 @@ def test_the_footer_says_of_each_source_what_is_the_case_for_its_licence():
     (dict(licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS), "", "offentleglova § 7"),
     (dict(licence="NLOD", licence_verified=True, reuse_basis=None), "Lisens: NLOD (bekreftet).", ""),
     (dict(licence=SSB["licence"], licence_verified=False, reuse_basis=None), "Lisens: CC-BY-4.0 (slik SSB selv oppgir den; prosjektet har ikke kontrollert vilkårene).", ""),
-    (dict(licence=LOVTIDEND["licence"], licence_verified=False, reuse_basis=NOT_PROTECTED), "Lisens: NLOD-2.0 (utgiveren oppgir ingen lisens for akkurat disse filene).", "åndsverkloven § 14"),
+    (dict(licence=LOVTIDEND["licence"], licence_verified=False, reuse_basis=NOT_PROTECTED), "", "åndsverkloven § 14"),
     (dict(licence=None, licence_verified=False, reuse_basis=None), "Lisens: ikke oppgitt (prosjektet har ikke funnet noen lisens fra utgiveren).", ""),
 ])
 def test_a_source_line_gives_the_ground_for_reuse_and_no_warning_where_no_licence_is_stated(source: dict, licence: str, ground: str):
