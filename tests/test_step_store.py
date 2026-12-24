@@ -457,6 +457,16 @@ def test_a_python_that_asks_in_an_unseen_way_keeps_nothing(tmp_path, monkeypatch
         step_store.watch_questions(recorder)
 
 
+def test_the_stores_own_questions_are_no_grounds_of_the_step(tmp_path, monkeypatch):
+    for name in ("stat", "lstat", "access", "readlink"):
+        monkeypatch.setattr(os, name, getattr(os, name))
+    log = tmp_path / "log"
+    step_store.watch_questions(step_store.Recorder(log, step_store.Places(log, [])))
+    assert log.read_text("utf-8") == ""
+    os.path.exists(tmp_path / "asked")  # and the step's own are, from then on
+    assert [json.loads(line)[:2] for line in log.read_text("utf-8").splitlines()] == [["there", str(tmp_path / "asked")]]
+
+
 def test_what_is_there_and_cannot_be_read_is_not_the_same_as_nothing(tmp_path):
     os.mkfifo(tmp_path / "pipe")
     (tmp_path / "loop").symlink_to(tmp_path / "loop")
