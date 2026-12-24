@@ -10,7 +10,8 @@ them has the project not yet described": a count in kroner, not a score.
 - **A cell without a figure is empty**, with SSB's mark (``.`` not possible for that year); it is never read as zero.
 - **The tie to a service type is the project's draft** (``service_type.kostra_functions``), unreviewed like the
   service types themselves. A function no service type names is "not described yet"; nothing more is claimed.
-- Functions of fylkeskommuner are not in this table; a service type that names only such functions has no row here.
+- **The fylkeskommuner's functions are in a table of their own** (``kostra_function_fylkeskommune``, SSB's table 12368, region
+  "Landet", where Oslo is both). They are never added to the kommuner's. A file without them gives no such table.
 
 **Licence.** SSB states CC BY 4.0; the contract does not mark it verified. The owner decided on 20 December 2026 that
 SSB is used and named.
@@ -22,6 +23,7 @@ import hashlib
 import json
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -51,7 +53,12 @@ KOSTRA_FUNCTION = Table(
         Column("source_url", nullable=False, description="the address the figures were read from"),
         Column("table_updated", description="when SSB last updated the table"),
     ))
-TABLES = (KOSTRA_FUNCTION,)
+FYLKE_TABLE = "12368"   # SSB's table for the fylkeskommuner's accounts
+KOSTRA_FUNCTION_FYLKE = replace(
+    KOSTRA_FUNCTION, name="kostra_function_fylkeskommune",
+    description="What the fylkeskommuner in the whole country spent on one KOSTRA function in one year, as SSB sums it (table 12368), "
+                "with the project's draft service types that name the function.")
+TABLES = (KOSTRA_FUNCTION, KOSTRA_FUNCTION_FYLKE)
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -66,17 +73,16 @@ def records_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def read_on(path: str | Path) -> str | None:
+    """The day SSB's figures were read, in UTC. The page shows it: a build can use an earlier copy (issue #547)."""
+    return min((at[:10] for record in _lines(path) if (at := (record.get("provenance") or {}).get("retrieved_at"))), default=None)
+
+
 def is_function(code: str) -> bool:
     return len(code) == 3 and code.isdigit()
 
 
-def run(build: Build, options: Mapping[str, Any]) -> None:
-    records = _lines(build.input(INPUT).path)
-    named: dict[str, list[str]] = {}
-    if "service_type" in build.tables:
-        for row in build.rows("service_type"):
-            for code in row["kostra_functions"]:
-                named.setdefault(str(code), []).append(row["id"])
+def _rows(records: list[Mapping[str, Any]], named: Mapping[str, list[str]]) -> list[dict[str, Any]]:
     rows = []
     for record in records:
         code = str(record["function"])
@@ -87,8 +93,29 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "ssb_marks": dict(record.get("marks") or {}), "service_types": sorted(named.get(code, [])) if is_function(code) else [],
             "source_url": record["provenance"]["source_url"], "table_updated": record["provenance"].get("table_updated"),
         })
+    return rows
+
+
+def run(build: Build, options: Mapping[str, Any]) -> None:
+    records = _lines(build.input(INPUT).path)
+    named: dict[str, list[str]] = {}
+    if "service_type" in build.tables:
+        for row in build.rows("service_type"):
+            for code in row["kostra_functions"]:
+                named.setdefault(str(code), []).append(row["id"])
+    rows = _rows([r for r in records if r.get("table") != FYLKE_TABLE], named)
+    fylke = _rows([r for r in records if r.get("table") == FYLKE_TABLE], named)
     build.add(KOSTRA_FUNCTION, rows)
 
+    if fylke:
+        build.add(KOSTRA_FUNCTION_FYLKE, fylke)
+        build.check("kostra functions, fylkeskommuner: SSB's table was read whole", len(fylke) >= FEWEST_ROWS, f"{len(fylke)} functions and groups; at least {FEWEST_ROWS}")
+        build.check("kostra functions, fylkeskommuner: all figures are for one year", len({r["year"] for r in fylke}) == 1, ", ".join(sorted({r["year"] for r in fylke})))
+        build.check_none("kostra functions, fylkeskommuner: no function is there twice, and none is a kommune's",
+                         [k for k, n in Counter(r["code"] for r in (*rows, *fylke)).items() if n > 1])
+        build.check_none("kostra functions, fylkeskommuner: a figure that is empty carries SSB's mark",
+                         [f"{r['code']} {field}" for r in fylke for field in ("net_operating_expenditure", "gross_operating_expenditure")
+                          if r[field] is None and field not in r["ssb_marks"]])
     functions = [r for r in rows if r["kind"] == "function"]
     build.check("kostra functions: SSB's table was read whole", len(rows) >= FEWEST_ROWS, f"{len(rows)} functions and groups; at least {FEWEST_ROWS}")
     build.check_none("kostra functions: no function is there twice", [k for k, n in Counter(r["code"] for r in rows).items() if n > 1])
@@ -107,6 +134,6 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "functions_with_a_service_type": sum(1 for r in functions if r["service_types"]),
         "net_operating_expenditure_1000_kr": total, "of_which_on_functions_with_a_service_type": described,
         "service_type_functions_not_in_the_table": sorted(code for code in named if is_function(code) and code not in in_table),
-        "what_is_not_here": "the fylkeskommuner's functions; how the spending on a function splits over several services; "
+        "what_is_not_here": "the fylkeskommuner's functions, which have a table of their own; how the spending on a function splits over several services; "
                             "any judgement of which services matter most beyond the kroner SSB counts",
     }

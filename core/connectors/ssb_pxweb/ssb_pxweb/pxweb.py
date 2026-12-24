@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from math import prod
 from typing import Any, Callable, Iterator, Mapping, Sequence
 from urllib.parse import urlencode
@@ -12,6 +13,16 @@ BASE = "https://data.ssb.no/api/pxwebapi/v2"
 MAX_CELLS = 800_000  # the limit SSB states at /config on 2026-12-19
 
 Get = Callable[[str], Any]
+
+
+def ask(url: str) -> Any:
+    """SSB's answer to one of this connector's own requests. They are the same each time, so a 400 is a passing fault at SSB and not in
+    the request: it is asked once more (issue #547). An error names the table."""
+    try:
+        return get_json(url, once_more=frozenset({400}))
+    except SourceError as error:
+        table = re.search(r"/tables/(\d+)/", url)
+        raise type(error)(f"SSB {'table ' + table[1] if table else 'Klass'}: {error}") from error
 
 
 def data_url(table: str, selection: Mapping[str, Sequence[str] | str], lang: str = "no") -> str:

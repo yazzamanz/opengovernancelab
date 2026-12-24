@@ -51,14 +51,14 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.services import LEFT_OUT_REASONS, basis_document, entry_of, load_catalogue_links
+from ogl_ontology.services import LEFT_OUT_REASONS, REASONING_ID, basis_document, entry_of, load_catalogue_links
 
 from .. import privacy
 from ..build import Build, BuildFailed
 from ..modeltext import REVIEW_STATUS, Sources, marking_faults
 from ..quoting import may_be_quoted
 from ..tables import Column, Table
-from .modeltext import INPUT as DRAFTS, ONLY_WHILE_CHECKED, drafts_of
+from .modeltext import INPUT as DRAFTS, MARKS_HELD_BY, drafts_of
 
 TYPES, CATALOGUE = "service_types", "catalogue_services"
 INPUTS = (TYPES, CATALOGUE)
@@ -83,8 +83,8 @@ SERVICE_TYPE = Table(
         Column("recipients", description="who receives the service, in the project's words"),
         Column("kostra_functions", "json", nullable=False, description="the KOSTRA functions the project reads the service into; not checked against the KOSTRA guide"),
         Column("service_area_id", description="the service area with figures the type belongs to, where the project has one"),
-        Column("rationale", description="the project's own reasoning for the legal basis, as written (in English)"),
-        Column("open_point", description="what the project itself is unsure of"),
+        Column("reasoning_text_id", nullable=False, description="the row of model_text that says why the service rests on its sections (issue #455); not there when the gate refused the text"),
+        Column("grouping", "json", description="why several rules stand as one service, where it was said: text_nb, with generated_by, written_on and review_status of its own; about this project and not about the law"),
         Column("drafted", nullable=False, description="the day the model wrote the entry (YYYY-MM-DD)"), Column("proposed_by", description="who drafted it: an AI session"),
         Column("generated_by", "json", nullable=False, description="the model that wrote the entry: model and version"),
         Column("legal_bases", "integer", nullable=False), Column("legal_bases_in_build", "integer", nullable=False),
@@ -143,7 +143,23 @@ SERVICE_TYPE_CATALOGUE = Table(
         Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
     ))
 
-TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, SERVICE_TYPE_DESCRIPTION, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE)
+SECTION_SERVICE_TIE = Table(
+    name="section_service_tie", sources=(TYPES, DRAFTS),
+    description="A section whose chapter, or whole document, a language model proposed is about a service type that is not read from the section itself. Made only when the build was given the drafts. Not reviewed by anyone.",
+    key=("section_id", "service_type_id"), indexes=(("service_type_id", "section_id"),),
+    columns=(
+        Column("section_id", nullable=False), Column("service_type_id", nullable=False), Column("document_id", nullable=False),
+        Column("via", nullable=False, description="what the project tied: named (the section by its number), chapter (a chapter the section stands in) or document (the whole law or regulation)"),
+        Column("chapter_id", description="the chapter that was tied; empty when it was the whole document"), Column("chapter_title"),
+        Column("link_class", nullable=False, description="curated on every row"), Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
+        Column("generated_by", "json", nullable=False, description="the model and version that proposed the tie"), Column("drafted", nullable=False, description="the day it did (YYYY-MM-DD)"),
+    ))
+
+TABLES = (SERVICE_TYPE, SERVICE_TYPE_BASIS, SERVICE_TYPE_DESCRIPTION, CATALOGUE_SERVICE, SERVICE_TYPE_CATALOGUE, SECTION_SERVICE_TIE)
+VIA = ("named", "chapter", "document")
+TIE_LINE = "section_service_tie"   # a line of this kind in the file of drafts (--model-drafts) is one place a model tied to services
+TIE_FIELDS = {"id", "kind", "document_id", "document_title", "chapter_id", "chapter_title", "service_types", "written_on", "generated_by", "review_status"}
+TIES_MARKED = "services: every tie from a section through its chapter or document is a draft, and says which model wrote it"
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -161,16 +177,17 @@ def records_sha256(path: str | Path) -> str:
 def as_drafted(entry: Mapping[str, Any]) -> tuple[Any, ...]:
     """What a model wrote of a service type, from a line of the drafts or from the record made of it: the two must say the same."""
     return (entry["id"], entry.get("label_nb"), entry.get("level"), entry.get("recipients_nb"), [(b.get("ref"), b.get("role")) for b in entry.get("legal_basis") or ()],
-            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("rationale"), entry.get("open_point"), entry.get("generated_by"),
+            list(entry.get("kostra_functions") or ()), entry.get("service_area"), entry.get("grouping"), entry.get("generated_by"),
             entry.get("written_on") or entry.get("drafted"))
 
 
 def not_from_the_drafts(build: Build, types: list[dict[str, Any]]) -> list[str]:
-    """The service types that are not a line of the file of drafts, word for word, and the lines that are not marked or have no service type."""
+    """The service types that are not a line of the file of drafts, word for word, and the lines that are not marked, stand twice or have no service type."""
     lines = drafts_of(build, SERVICE_TYPE.name)
     drafted = {entry["id"]: as_drafted(entry) for entry in map(entry_of, lines)}
     given = {record["id"]: as_drafted(record) for record in types}
-    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line)})
+    return sorted({k for k in drafted.keys() | given.keys() if drafted.get(k) != given.get(k)} | {str(line.get("id")) for line in lines if marking_faults(line) or (line.get("grouping") is not None and marking_faults({"id": "x", **line["grouping"]}))}
+                  | {str(k) for k, n in Counter(line.get("id") for line in lines).items() if n > 1})
 
 
 def _text(value: Any) -> str | None:
@@ -178,6 +195,86 @@ def _text(value: Any) -> str | None:
     if isinstance(value, Mapping):
         return next((value[k] for k in ("nb", "nn", "no", "en") if value.get(k)), None) or next(iter(value.values()), None)
     return value or None
+
+
+def _number(value: Any) -> str:
+    return str(value or "").replace(" ", "").lower()
+
+
+def tie_faults(lines: list[Any], known: set[str]) -> list[tuple[str, list[str]]]:
+    """What is wrong with the lines a model wrote: how each is marked (AGENTS.md, rule 4), a service type that is not known, a place tied twice."""
+    found: list[tuple[str, list[str]]] = []
+    ids: set[str] = set()
+    places: set[tuple[str, str | None, str | None]] = set()
+    for line in lines:
+        faults = list(marking_faults(line))
+        if set(line) - {"sections"} != TIE_FIELDS:
+            faults.append("fields: " + ", ".join(sorted((set(line) - {"sections"}) ^ TIE_FIELDS)))
+        else:
+            chapter, types, numbers = line["chapter_id"], line["service_types"], line.get("sections", [None])
+            if (chapter is None) != (line["chapter_title"] is None) or (chapter and chapter.split(":")[1] != line["document_id"].split(":")[1]):
+                faults.append("chapter")
+            if not types or len(set(types)) != len(types) or not set(types) <= known:
+                faults.append("service_types")
+            here = [(line["document_id"], chapter, n and _number(n)) for n in numbers]
+            if not here or len(set(here)) != len(here) or places & set(here) or line["id"] in ids:
+                faults.append("tied twice, or to nothing")
+            places |= set(here)
+            ids.add(line["id"])
+        if faults:
+            found.append((str(line.get("id")), faults))
+    return found
+
+
+def section_ties(lines: list[Mapping[str, Any]], sections: list[Mapping[str, Any]], chapters: list[Mapping[str, Any]], known: set[str],
+                 read_from: set[tuple[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """One row per section and service type it inherits, from the nearest place that is tied, and the places this build does not have.
+
+    Nearest first: a tie that names the section, then the section's own chapter, then the chapters around it, then the document.
+    A chapter is known by its id and its title. When a later pack has another title there, the law has been changed and the tie
+    is left out until someone has read it again; nothing is carried over to a chapter that may be about something else.
+    """
+    titles, parent = {c["id"]: c["title"] for c in chapters}, {c["id"]: c["parent_chapter_id"] for c in chapters}
+    ties_in: dict[str, list[Mapping[str, Any]]] = {}
+    for line in lines:
+        ties_in.setdefault(line["document_id"], []).append(line)
+    of_document: dict[str, list[Mapping[str, Any]]] = {}
+    for section in sections:
+        if section["document_id"] in ties_in:
+            of_document.setdefault(section["document_id"], []).append(section)
+    rows, gone = [], []
+    for document, ties in ties_in.items():
+        if document not in of_document:
+            gone.append(document)
+            continue
+        named: dict[tuple[str | None, str], Mapping[str, Any]] = {}
+        whole: dict[str | None, Mapping[str, Any]] = {}
+        for tie in ties:
+            chapter = tie["chapter_id"]
+            if chapter is not None and titles.get(chapter) != tie["chapter_title"]:
+                gone.append(chapter)
+                continue
+            for number in tie.get("sections", []):
+                named[(chapter, _number(number))] = tie
+            if "sections" not in tie:
+                whole[chapter] = tie
+        for section in of_document[document]:
+            around, chapter = [], section["chapter_id"]
+            while chapter:
+                around.append(chapter)
+                chapter = parent.get(chapter)
+            around.append(None)
+            number = _number(section["number"])
+            tie, via = next(((named[(c, number)], "named") for c in around if (c, number) in named), (None, None))
+            if tie is None:
+                tie, via = next(((whole[c], "chapter" if c else "document") for c in around if c in whole), (None, None))
+            if tie is None:
+                continue
+            rows += [{"section_id": section["id"], "service_type_id": t, "document_id": document, "via": via, "chapter_id": tie["chapter_id"],
+                      "chapter_title": tie["chapter_title"], "link_class": "curated", "review_status": tie["review_status"],
+                      "generated_by": tie["generated_by"], "drafted": tie["written_on"]}
+                     for t in tie["service_types"] if t in known and (section["id"], t) not in read_from]
+    return rows, gone
 
 
 def _words(text: str) -> str:
@@ -283,7 +380,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "id": record["id"], "label": record["label_nb"], "level": record["level"], "recipients": record.get("recipients_nb"),
             "kostra_functions": list(record.get("kostra_functions") or []),
             "service_area_id": record.get("service_area") if record.get("service_area") in areas else None,
-            "rationale": record.get("rationale"), "open_point": record.get("open_point"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
+            "reasoning_text_id": REASONING_ID + record["id"].removeprefix("service_type:"), "grouping": record.get("grouping"), "drafted": record.get("drafted"), "proposed_by": record.get("proposed_by"), "generated_by": record["generated_by"],
             "legal_bases": len(bases), "legal_bases_in_build": sum(1 for b in bases if b["in_build"]),
             "link_class": record["link_class"], "review_status": record["review_status"],
         })
@@ -311,11 +408,22 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "project_reading": None if form != KOMMUNE_FORM else "service_type" if entry.get("service_types") else "left_out" if entry.get("left_out") else "not_read",
             "left_out_reason": entry.get("left_out"),
         })
+    # What a model proposed comes only with the drafts. Without them there is no table, and nothing says that a chapter was looked at.
+    tie_lines = drafts_of(build, TIE_LINE)
+    broken = tie_faults(tie_lines, known)
+    build.check_none("services: every tie a model proposed names its model and version, its day, known services and one place", broken)
+    section_tie_rows, ties_gone = section_ties([] if broken else tie_lines, build.rows("section"), build.rows("chapter"), known,
+                                              {(b["section_id"], b["service_type_id"]) for b in basis_rows if b["section_id"]})
+    if tie_lines:
+        build.add(SECTION_SERVICE_TIE, section_tie_rows)
+        build.check_none(TIES_MARKED, [f"{r['section_id']} {r['service_type_id']}" for r in section_tie_rows
+                                       if (r["link_class"], r["review_status"]) != ("curated", "unreviewed") or r["via"] not in VIA or not r["drafted"]
+                                       or not all(r["generated_by"].get(k) for k in ("model", "version"))])
     build.add(CATALOGUE_SERVICE, service_rows)
     build.add(SERVICE_TYPE_CATALOGUE, tie_rows)
 
     build.check("services: the list of service types was read whole", len(type_rows) >= FEWEST_TYPES, f"{len(type_rows)} service types; at least {FEWEST_TYPES}")
-    build.check_none(ONLY_WHILE_CHECKED[SERVICE_TYPE.name], not_from_the_drafts(build, types))
+    build.check_none(MARKS_HELD_BY[SERVICE_TYPE.name], not_from_the_drafts(build, types))
     build.check_none("services: every service type is curated and unreviewed", [r["id"] for r in type_rows if (r["link_class"], r["review_status"]) != ("curated", "unreviewed")])
     build.check_none("services: every service type has a legal basis", [r["id"] for r in type_rows if not r["legal_bases"]])
     build.check_none("services: every legal basis has a role the page knows", [f"{b['service_type_id']} {b['ref']}" for b in basis_rows if b["role"] not in ROLES])
@@ -378,6 +486,10 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         "laws_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("law:")}),
         "regulations_with_a_service_type": len({b["document_id"] for b in basis_rows if b["in_build"] and b["document_id"].startswith("forskrift:")}),
         "by_role": dict(Counter(b["role"] for b in basis_rows)),
+        "sections_tied_through_chapter_or_document": {
+            "sections": len({r["section_id"] for r in section_tie_rows}), "documents": len({r["document_id"] for r in section_tie_rows}),
+            "sections_with_any_service": len({r["section_id"] for r in section_tie_rows} | {b["section_id"] for b in basis_rows if b["section_id"]}),
+            "places_not_in_this_build": sorted(ties_gone)},
         "catalogue_services": len(service_rows), "catalogue_services_that_state_a_legal_basis": sum(1 for r in service_rows if r["legal_bases_stated"]),
         "catalogue_bodies": len({r["authority_name"] for r in service_rows if r["authority_name"]}),
         "what_is_not_here": "a full list of the services of kommuner; review by a person who knows the field; a legal basis for a catalogue service that states none; "

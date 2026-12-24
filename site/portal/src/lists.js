@@ -178,8 +178,8 @@ const notReviewed = () => el("span", { class: "tag warn merke-ikke-validert" }, 
 const aiWrote = rows => [...new Set(rows.filter(r => r && r.generated_by).map(r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.drafted)))].join("; ");
 const typesByAi = (rows, what = "Skrevet") => { const by = aiWrote(rows); return [notReviewed(), by ? el("span", { class: "soft" }, " " + what + " av KI (" + by + ").") : null]; };
 // From a draft to the form, with the kind set: a person who knows the field says what is right and what is not. No account is needed.
-const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) r.checked = true; } }, "Si hva som stemmer og hva som ikke stemmer"),
-  ". Det krever ingen konto. Skriv ikke navn; det du skriver, blir offentlig.");
+const reviewIt = () => el("p", { class: "not-in-note" }, "Kjenner du fagfeltet? ", el("a", { href: "#feedback", onclick: () => { const r = document.querySelector('#feedback-form input[value="vurdering"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } } }, "Si hva som stemmer og hva som ikke stemmer"),
+  ". Det krever ingen konto, men en lenke til kilden du bygger på. Skriv ikke navn; det du skriver, blir offentlig.");
 const LEVELS = { kommune: "kommune", fylkeskommune: "fylkeskommune", "fylkeskommune+kommune": "kommune og fylkeskommune" };
 // What kind of duty a sentence states, and where in the result chain it steers: a rule's draft (issue #271). The words are those of duty_kinds.json.
 const DUTY_KINDS = { task: "sørge for", right: "rettighet", norm: "norm", competence: "kompetanse", process: "prosess", documentation: "dokumentasjon", organisation: "organisering", plan: "plan", supervision: "tilsyn", appeal: "klage", unknown: "ukjent" };
@@ -239,6 +239,60 @@ function dutyTable(rows, name) {
     { head: "Status", value: () => "Ikke validert", cell: notReviewed },
   ].filter(Boolean), rows, { id: "plikt", label: "Avgrens på ord i paragrafen, setningen eller slaget", hint: "f.eks. et ord i setningen", empty: "Ingen kandidater passer med det du har skrevet." });
 }
+// Sections the first list lacks (issues #327, #375). A find by a language model never stands without the words that say so, with the
+// model and the day (r.mark), and never in the first list's count. The mark is a shape and words, not a colour alone.
+const byModel = r => r.found_by.includes("model"), byWords = r => r.found_by.includes("words");
+// Who found the rows, from the rows themselves: a build without drafts has no find by AI, and then the page does not say that AI found any.
+const PROGRAM = "et program som leter etter bestemte ord";
+const whoFound = (ai, program) => [ai ? "KI" : null, program ? PROGRAM : null].filter(Boolean).join(" og ");
+const foundIn = rows => whoFound(rows.some(byModel), rows.some(byWords));
+const foundByTag = r => [byModel(r) ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, byWords(r) ? el("span", { class: "tag" }, "Funnet av " + PROGRAM) : null];
+const foundByWords = r => whoFound(byModel(r), byWords(r));
+const moreRemarks = r => [r.borderline ? "grensetilfelle" : null, r.only_a_ban ? "bare en grense for hva kommunen kan gjøre" : null].filter(Boolean).join("; ");
+const moreWords = r => r.statements.length ? [...new Set(r.statements.map(st => st.sentence))] : [r.quote];
+function moreDutyTable(rows, name) {
+  const ai = rows.some(byModel);
+  return dataTable(name + ": flere paragrafer som kan legge en plikt på kommunen, funnet av " + foundIn(rows) + ". Ingen rad er validert av en person.", [
+    { head: "Paragraf", value: r => sectionLabel(r.section_number, r.section_title), cell: r => link("section/" + enc(r.section_id), sectionLabel(r.section_number, r.section_title)) },
+    { head: "Kapittel", value: r => r.chapter_title },
+    { head: "Gjelder", value: r => LEVELS[r.levels] || r.levels },
+    { head: "Ordene i paragrafen", value: r => moreWords(r).join(" "), cell: r => moreWords(r).map(w => el("div", {}, "«" + w + "»")) },
+    { head: "Funnet av", value: foundByWords, cell: r => el("div", {}, foundByTag(r), r.generated_by ? el("div", { class: "soft" }, modelsOf(r)) : null) },
+    { head: "Merk", value: moreRemarks },
+    { head: "Status", value: () => "Ikke validert", cell: notReviewed },
+  ], rows, { id: "plikt-flere", label: ai ? "Avgrens på ord i paragrafen, eller på KI eller program" : "Avgrens på ord i paragrafen", hint: ai ? "f.eks. KI" : "f.eks. et ord i setningen", empty: "Ingen paragrafer passer med det du har skrevet." });
+}
+function moreDutyItem(r) {
+  return el("li", {}, foundByTag(r), " ", el("span", { class: "tag" }, "gjelder " + (LEVELS[r.levels] || r.levels)), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+    el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
+}
+// The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.
+const modelsOf = r => r.generated_by.model + " " + r.generated_by.version + ", " + day(r.written_on) + "; " + r.confirmed_by.model + " " + r.confirmed_by.version + " er enig";
+const moreAddress = kind => "more-duties" + (kind === "law" ? "" : "/forskrift");
+const moreLead = (p, words) => el("p", { class: "lead" }, number(p.found) + " paragrafer i " + number(p[words.total]) + " " + words.plural + " kan legge en plikt på kommunen, men står ikke på den første listen. "
+      + (p.found_by_a_model && p.found_by_words ? "KI har funnet " + number(p.found_by_a_model) + " av dem, og " + PROGRAM + ", har funnet " + number(p.found_by_words) + ". Noen kan være funnet av begge. "
+        : p.found_by_a_model ? "De er funnet av KI. " : "De er funnet av " + PROGRAM + ", og som kjenner flere måter å skrive en plikt på enn programmet bak den første listen. ")
+      + (p.borderline ? number(p.borderline) + (p.borderline === 1 ? " er et grensetilfelle. " : " er grensetilfeller. ") : "")
+      + "Ingen er validert av en person.");
+async function moreDutiesView(asked) {
+  const kind = asked === "forskrift" ? "forskrift" : "law", words = DUTY_KIND[kind], list = el("ol", { class: "list" }), wrap = el("div", {}, list);
+  const load = async (after, button) => {
+    const body = await api("/more-duties", { limit: 100, after, kind });
+    list.append(...body.data.map(r => el("li", {}, link("duties-doc/" + enc(r.document_id), docName(r.title, r.short_title)), " ", inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)),
+      el("div", { class: "soft" }, number(r.found) + (r.found === 1 ? " paragraf" : " paragrafer") + " · " + [r.found_by_a_model ? number(r.found_by_a_model) + " funnet av KI" : null, r.found_by_words ? number(r.found_by_words) + " funnet av et program" : null].filter(Boolean).join(", ")))));
+    if (button) button.remove();
+    const next = more(body, load); if (next) wrap.append(next);
+    return body;
+  };
+  const body = await load(null, null), p = body.page;
+  visit("Flere pliktkandidater (utkast)");
+  show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), p.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, notReviewed()),
+    el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, "Flere paragrafer i " + (kind === "law" ? "lov" : "sentrale forskrifter") + " som kan legge en plikt på kommunen"),
+    moreLead(p, words),
+    el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(moreAddress("law"), "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(moreAddress("forskrift"), "sentrale forskrifter")),
+    el("p", {}, link(words.address, "Se den første listen")), reviewIt(), caveats(body), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
+  foot(body);
+}
 // Laws and central regulations are two lists: how often the program is right was counted apart, and the two are never added.
 const DUTY_KIND = {
   law: { address: "duties", over: "Mulige kommuneplikter i lov", title: "Paragrafer i lov som kan legge en plikt på kommunen", plural: "lover", total: "laws", back: "Tilbake til alle lover",
@@ -277,28 +331,35 @@ async function dutiesView(asked) {
     const next = more(body, load); if (next) wrap.append(next);
     return body;
   };
-  const body = await load(null, null);
+  const body = await load(null, null), others = await api("/more-duties", { limit: 1, kind }).catch(notThere);   // null when the build has none
   visit(kind === "law" ? "Pliktkandidater (utkast)" : "Pliktkandidater i forskrift (utkast)");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed()),
     el("p", { class: "overline" }, words.over), el("h1", { class: "small" }, words.title),
     el("p", { class: "lead" }, number(body.page.candidates) + " paragrafer i " + number(body.page[words.total]) + " " + words.plural + " er funnet av et program som leter etter «kommunen skal», «kommunestyret skal», «barnevernstjenesten skal» og lignende. Ingen av dem er validert av en person. Listen er et utkast til gjennomgang, ikke en oversikt over pliktene." + (words.misses || "")),
+    others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress(kind), "Se " + number(others.page.found) + " paragrafer til som ikke er med her"),
+      others.page.found_by_a_model ? ", de fleste funnet av KI. Ingen er validert." : ", funnet av " + PROGRAM + ". Ingen er validert.") : null,
     el("p", {}, "Vis: ", kind === "law" ? el("strong", {}, "lover") : link(DUTY_KIND.law.address, "lover"), " · ", kind === "forskrift" ? el("strong", {}, "sentrale forskrifter") : link(DUTY_KIND.forskrift.address, "sentrale forskrifter")),
     el("p", {}, link("supervision", "Se paragrafer som kan gi staten tilsyn med kommunen"), " · ", link("reporting", "Se hva kommunen skal rapportere")), reviewIt(), caveats(body), dutyKinds(body.page), dutyCounts(kind, body.page), el("h2", { class: "small" }, kind === "law" ? "Lov for lov" : "Forskrift for forskrift"), wrap);
   foot(body);
 }
+// The words about them on a law's or a regulation's own page: in the lead, and over their table.
+const moreFound = rows => "I tillegg har " + foundIn(rows) + (rows.some(byWords) ? "," : "") + " funnet " + number(rows.length) + (rows.length === 1 ? " paragraf" : " paragrafer") + ", i egen tabell nederst. ";
+const moreSection = (further, name) => el("section", { class: "group", id: "flere-plikter" }, el("h2", { class: "small" }, "Flere paragrafer, funnet av " + foundIn(further.data) + " (" + number(further.data.length) + ") ", notReviewed()),
+      el("p", {}, "Disse står for seg fordi de er funnet på en annen måte. Ordene er paragrafens egne." + (further.data.some(byModel) ? " Der KI har funnet paragrafen, står modellen og datoen i raden." : "")), caveats(further), moreDutyTable(further.data, name));
 async function dutiesDocument(id) {
-  const [doc, body] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties")]);
-  const d = doc.data;
+  const [doc, body, others] = await Promise.all([api("/documents/" + enc(id)), all("/documents/" + enc(id) + "/duties"), all("/documents/" + enc(id) + "/more-duties").catch(notThere)]);
+  const d = doc.data, further = others && others.data.length ? others : null;
   visit(short(docName(d.title, d.short_title), 24) + " · pliktkandidater");
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree || d.in_force_decrees)),
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
-    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. Ingen er validert av en person."),
+    el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. " + (further ? moreFound(further.data) : "") + "Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
     dutyNote(id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Slaget er satt av faste regler over ordene i setningen, ikke av en person."),
-    dutyTable(body.data, docName(d.title, d.short_title)));
-  foot(body);
+    body.data.length ? dutyTable(body.data, docName(d.title, d.short_title)) : el("p", {}, "Det første programmet har ikke funnet noen kandidater her."),
+    further ? moreSection(further, docName(d.title, d.short_title)) : null);
+  foot(body, ...(further ? [further] : []));
 }
 
 // ---- the state's supervision of a kommune (issue #234): sections whose words name a kommune. A draft; no row is reviewed ----
@@ -332,7 +393,10 @@ function supervisionCaveats(body) {
     "En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller overtredelsesgebyr) som en kommune kan møte. Alle radene på denne siden nevner en kommune eller fylkeskommune, eller sier at kapittel 30 i kommuneloven gjelder. Programmet leser ordene og ikke noe annet.",
     "Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf.",
     "Målt 22. desember 2026, for versjon 1 av programmet: To KI-økter leste de 26 paragrafene som da nevnte en kommune, hver for seg, og fant at myndigheten stemte i alle 26. Den ene økten hadde skrevet programmet og sett de fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. At radene stemmer, viser ikke at listen er fullstendig.",
-    ...body.caveats_nb.slice(-1)] });
+    ...body.caveats_nb.slice(-1)],
+    // The short forms of the page's own three (issue #415), and the API's own for the last. The box shows the first two.
+    caveats_nb_short: Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === body.caveats_nb.length ? ["Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune.", "Ingen rad er validert, og ingen jurist har vurdert paragrafene.",
+      "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(-1)] : undefined });
 }
 async function supervisionView() {
   const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);
@@ -365,7 +429,7 @@ const asksWords = r => r.asks_for.map(a => ASKS_FOR[a] || a).join(", ");
 const recipientWords = r => [...new Set(r.statements.map(s => s.recipient_as_written).filter(Boolean))].join(", ") || r.recipients.map(a => RECIPIENT[a] || a).join(", ");
 const reportingSentences = r => el("ul", { class: "plain" }, [...new Set(r.statements.map(s => s.sentence))].map(s => el("li", {}, "«" + s + "»")));
 function reportingOnSection(body) {
-  return el("section", { class: "group", id: "liste-rapportering", "aria-label": "Kan kreve rapportering" }, el("h3", {}, "Kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
+  return el("section", { class: "group", id: "liste-rapportering", tabindex: "-1", "aria-label": "Kan kreve rapportering" }, el("h3", {}, "Kan kreve at kommunen rapporterer eller dokumenterer ", notReviewed()),
     body.data.map(r => [el("p", {}, "Ber om: " + asksWords(r) + (recipientWords(r) ? ". Mottaker, slik teksten sier det: " + recipientWords(r) : "") + "."), reportingSentences(r)]), el("p", {}, link("reporting", "Se alle paragrafene")), caveats(body));
 }
 async function reportingView() {
@@ -479,11 +543,13 @@ async function screeningDocument(id, by) {
 // folded, and the fold says how long it is. The page says where it stands that it is the directorate's reading.
 const LONG_COMMENT = 1500;
 const fetchedOn = p => p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "";
+// Whether a row has the publisher's own words: a comment, a quote or a court's summary.
+const showsWords = r => r.comment || r.quote || r.summary;
 // The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
 function commentLicence(body, withDay = true) {
-  const grounds = body.data.some(r => r.comment || r.quote) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
+  const grounds = body.data.some(showsWords) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
   const noLicence = p => grounds.length && !p.licence && REUSE_GROUNDS[p.reuse_basis];
-  const sources = [...new Set(body.provenance.map(p => p.attribution + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
+  const sources = [...new Set(body.provenance.map(p => p.attribution.replace(/\.$/, "") + "." + (noLicence(p) ? "" : " Lisens: " + (p.licence_verified ? (p.licence || "ikke oppgitt") + " (bekreftet)."
     : (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + " (" + licenceNote(p.licence) + ").")) + (withDay ? fetchedOn(p) : "")))];
   return [...sources, body.provenance.some(noLicence) ? "Lisens er ikke oppgitt." : null, ...grounds.map(g => "Teksten er gjengitt fordi " + g + "."), grounds.length ? OUR_READING : null].filter(Boolean).join(" ");
 }
@@ -496,7 +562,7 @@ function fetchedDays(body) {
     : "Hentet fra utgiveren: " + [...new Set(from.map(p => p.attribution.replace(/^Kilde: /, "") + " " + day(p.retrieved_at)))].join(", ") + ".";
 }
 function introOf(body, ...words) {
-  const shown = body.data.some(r => r.comment || r.quote);
+  const shown = body.data.some(showsWords);
   return [el("p", { class: "soft" }, words, shown ? fetchedDays(body) : commentLicence(body)),
     shown ? el("details", { class: "more" }, el("summary", {}, "Kilde, og hvorfor vi kan gjengi teksten"), el("p", { class: "soft" }, commentLicence(body, false))) : null];
 }
@@ -567,6 +633,105 @@ function guidanceBlock(body) {
         el("p", { class: "soft" }, first.binding_words ? ["Om det er bindende, sier dokumentet selv: ", el("q", {}, first.binding_words)]
           : "Vi fant ingen setning der dokumentet selv sier om det er bindende."));
     }));
+}
+// What the circulars that are read ask of a kommune under the section (issue #152). They are not duties in law and stand apart from those.
+// Three voices, each named where it speaks: the document's own words, the law's own words, and AI's sentence about the two.
+const STANDS = [
+  ["circular", "KI fant ikke i loven", "Kravet står i dokumentet. KI fant det ikke i lovene den lette i. Det kan stå i en annen lov."],
+  ["sharper", "Går lenger enn lovens ord, ifølge KI", "Loven har en plikt eller en adgang på området, og dokumentet sier mer enn lovteksten: en frist, en gruppe, en fremgangsmåte, eller hva en generell plikt betyr i praksis."],
+  ["models_differ", "KI-modellene er uenige", "To modeller leste kravet hver for seg og svarte ulikt på om det står i loven. Her trengs det et menneske."],
+  ["elsewhere", "Bygger på en annen lov, ifølge KI", "Dokumentet viser selv til en annen lov eller forskrift."],
+  ["law", "Står også i loven, ifølge KI", "Dokumentet gjentar eller forklarer det loven alt krever."]];
+const READING = { circular: "ikke funnet i loven", sharper: "går lenger enn loven", elsewhere: "bygger på en annen lov", law: "står også i loven" };
+const KS_ASKS = { remove: "KS-rapport foreslår at kravet fjernes", should_not_must: "KS-rapport foreslår «bør» i stedet for «skal»", name_the_basis: "KS-rapport vil at rundskrivet oppgir hjemmelen" };
+const REQUIREMENTS_SHOWN = 3;
+const requirementsWords = n => number(n) + " krav";
+const modelName = of => of.model + " " + of.version;
+const newestRead = rows => rows.map(r => r.read_on).sort().pop();
+// Who read the requirements and when, beside them wherever they are shown (rule 4 in AGENTS.md).
+const readByModels = rows => modelName(rows[0].generated_by) + " leste " + (new Set(rows.flatMap(r => r.circulars ? r.circulars.map(c => c.circular_id) : [r.circular_id])).size === 1 ? "dokumentet" : "dokumentene") + ", og " +
+  modelName(rows[0].checked_by) + " vurderte hvert krav på nytt, " + day(newestRead(rows)) + ". ";
+// The same answer with the circulars themselves as its sources, each with its own page, for the lines that name the sources.
+function circularsOf(asked) {
+  if (!asked || !asked.data.length) return null;
+  const read = new Map(asked.data.flatMap(r => r.circulars || [r]).map(c => [c.circular_id, c]));
+  return { ...asked, provenance: asked.provenance.flatMap(p => p.source !== "circulars_read" ? [p] : [...read.values()].map(c => ({ ...p, page: ["circulars_read", c.circular_number, c.publisher_url] }))) };
+}
+function requirementItem(r) {
+  return el("article", { class: "comment" },
+    el("p", {}, el("strong", {}, r.asks), " ", el("span", { class: "tag draft" }, "Skrevet av KI"), r.strength === "bør" ? el("span", { class: "tag" }, "anbefaling") : r.strength === "måles" ? el("span", { class: "tag" }, "måles i tilsyn") : null),
+    el("p", {}, outside(r.read_from, r.circular_number + (r.edition_is === "older" ? " (utgaven fra " + r.edition.slice(0, 4) + ")" : "")), " sier: ", el("q", {}, r.quote)),
+    r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
+    r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
+    r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
+    r.difference ? el("p", { class: "soft" }, "KI om forskjellen: " + r.difference) : null,
+    r.raised_by_ks ? el("p", {}, el("span", { class: "tag strong" }, "KS-rapport foreslår endring"), " ", outside(r.raised_by_ks.url, KS_ASKS[r.raised_by_ks.proposes] + " (punkt " + r.raised_by_ks.code + ")")) : null);
+}
+// One line for each document that was read: which edition, and that a newer one may be in force.
+const EDITION = { older: "Dette er en eldre utgave enn den som gjelder. Kravene kan være endret.", publishers_own: "Lest hos utgiveren.", only_one_known: "Vi fant ingen senere utgave." };
+const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r => [r.circular_id, r])).values()].map(r => el("li", {}, outside(r.publisher_url, r.circular_number + " " + r.circular_title), " · " + r.issuer + " · utgaven fra " + day(r.edition) + ". " + EDITION[r.edition_is],
+  r.edition_is === "publishers_own" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + r.read_from.split("/")[2].replace(/^www\./, "")), "."],
+  el("div", { class: "soft" }, "Sammenlignet med " + r.held_against + "."))));
+function requirementsBlock(body) {
+  const rows = body.data, of = key => rows.filter(r => r.stands_in === key), more = of("sharper").length, none = of("circular").length, disputed = rows.filter(r => r.raised_by_ks).length;
+  return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
+    el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(rows.length) + ") ", notReviewed()),
+    el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " " + (more ? requirementsWords(more) + " går lenger enn lovens ord, ifølge KI. " : "") + (none ? requirementsWords(none) + " fant KI ikke i loven. " : "") +
+      (of("law").length ? requirementsWords(of("law").length) + " står også i loven. " : "") + (of("elsewhere").length ? requirementsWords(of("elsewhere").length) + " bygger på en annen lov eller forskrift. " : "") + (of("models_differ").length ? "Om " + requirementsWords(of("models_differ").length) + " er KI-modellene uenige. " : "") + (disputed ? "En KS-rapport ber om endring av " + requirementsWords(disputed) + "." : "")),
+    el("p", { class: "soft" }, "Et krav i et rundskriv er ikke en plikt i lov eller forskrift, og vi teller det ikke som en. " + readByModels(rows) + "Ingen jurist har kontrollert det. ",
+      "Vi sier hvor ordene står, ikke om et krav er lovlig. "),
+    el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), " La en jurist se på kravene som går lenger enn loven, før dere endrer en rutine."),
+    STANDS.map(([key, name, says]) => { const some = of(key); if (!some.length) return null;
+      const items = some.map(requirementItem), rest = items.slice(REQUIREMENTS_SHOWN);
+      return el("details", { class: "more", open: key === "circular" || (key === "sharper" && more) ? "" : null }, el("summary", {}, name + " (" + number(some.length) + ")"),
+        el("p", { class: "soft" }, says), items.slice(0, REQUIREMENTS_SHOWN),
+        rest.length ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rest.length) + " andre"), rest) : null); }),
+    el("h4", {}, "Dokumentene som er lest"), documentsRead(rows), caveats(body));
+}
+// On a law's page: how many requirements circulars add, in all and under each section, the sections with most beyond the law first.
+function askedSections(body) {
+  const rows = [...body.data].sort((a, b) => (b.sharper + b.circular) - (a.sharper + a.circular)), sum = key => rows.reduce((n, r) => n + r[key], 0);
+  const item = r => el("li", {}, link("section/" + enc(r.section_id), sectionNameWithTitle(r.section_number, r.section_title)), ": " + requirementsWords(r.requirements) + ", " + number(r.sharper + r.circular) + " ut over lovens ord ifølge KI",
+    r.raised_by_ks ? el("span", { class: "tag strong", style: "margin-left:8px" }, "KS-rapport foreslår endring") : null);
+  return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
+    el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(sum("requirements")) + ") ", notReviewed()),
+    el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " Rundskrivene som er lest, stiller " + requirementsWords(sum("requirements")) + " under " + number(rows.length) + (rows.length === 1 ? " paragraf" : " paragrafer") + " her. " +
+      number(sum("sharper")) + " går lenger enn lovens ord ifølge KI, " + number(sum("circular")) + " fant KI ikke i loven, og " + number(sum("law")) + " står også i loven. " + number(sum("elsewhere")) + " bygger på en annen lov eller forskrift. Om " + number(sum("models_differ")) + " er KI-modellene uenige."),
+    el("p", { class: "soft" }, "Dette er ikke plikter i lov eller forskrift. " + readByModels(rows) + "Ingen jurist har kontrollert det. Paragrafene med flest krav ut over lovens ord, slik KI leser dem, står først."),
+    el("ul", { class: "list" }, rows.slice(0, 10).map(item)),
+    rows.length > 10 ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rows.length - 10) + " andre"), el("ul", { class: "list" }, rows.slice(10).map(item))) : null, caveats(body));
+}
+// Høyesterett's decisions that name the section, newest first, with the court's own title and summary (issue #153).
+const RULINGS_SHOWN = 5;
+function rulingsBlock(body) {
+  const rows = body.data, older = rows.slice(RULINGS_SHOWN);
+  const one = r => el("article", { class: "comment" },
+    el("p", {}, outside(r.url, r.title), " · " + (r.kind || "Avgjørelse") + " " + r.number + " · " + day(r.decided)),
+    el("p", { class: "soft" }, (r.link_basis === "court_lists_it" ? "Høyesterett fører opp " : "Tittelen eller sammendraget nevner ") + "«" + r.cited_as + "»" + (r.key_paragraphs ? ". Nøkkelavsnitt, sier domstolen: " + r.key_paragraphs : "") + ".",
+      r.section_changed_since ? " Paragrafen er endret etter avgjørelsen (" + day(r.section_changed_since) + "), så den kan gjelde den gamle ordlyden." : ""),
+    r.summary ? el("details", { class: "lawtext" }, el("summary", {}, "Høyesteretts sammendrag" + (r.paragraphs_left_out ? " (ikke helt)" : "")), el("div", { class: "text" }, r.summary)) : null,
+    r.paragraphs_left_out ? el("p", { class: "soft" }, (r.paragraphs_left_out === 1 ? "Ett avsnitt er utelatt" : number(r.paragraphs_left_out) + " avsnitt er utelatt") + ", fordi det kan nevne en person eller ikke lot seg lese. ", outside(r.url, "Les hele sammendraget hos Høyesterett")) : null);
+  return el("section", { class: "group", id: "liste-dommer", tabindex: "-1", "aria-label": "Avgjørelser fra Høyesterett som nevner paragrafen" },
+    el("h3", {}, "Avgjørelser fra Høyesterett som nevner paragrafen (" + number(rows.length) + ") ", notReviewed()),
+    introOf(body, "Tittel og sammendrag er Høyesteretts egne ord. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Bare avgjørelser fra 1. november 2021 er med, og ingen fra lavere domstoler. "),
+    rows.slice(0, RULINGS_SHOWN).map(one),
+    older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + (older.length === 1 ? " eldre avgjørelse" : " eldre avgjørelser")), older.map(one)) : null, caveats(body));
+}
+// What the committees at Stortinget wrote of the section when it was made or changed: by act, the newest first, each paragraph
+// word for word under its own heading (issue #151).
+const REMARKS_OPEN = 3;
+function remarksBlock(body) {
+  const byAct = new Map();
+  for (const r of body.data) { const key = r.act_id + " " + r.recommendation; if (!byAct.has(key)) byAct.set(key, []); byAct.get(key).push(r); }
+  return el("section", { class: "group", id: "liste-forarbeider", tabindex: "-1", "aria-label": "Forarbeider som nevner paragrafen" },
+    el("h3", {}, "Forarbeider: avsnitt i innstillinger fra Stortinget som nevner paragrafen (" + number(body.data.length) + ") ", notReviewed()),
+    el("p", { class: "soft" }, "Avsnittene er tatt ordrett fra innstillingene. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Regjeringens egne merknader i proposisjonen er ikke med, fordi regjeringen.no ikke lar programmer lese dem. ", commentLicence({ ...body, provenance: body.provenance.filter(p => p.input === "storting_recommendations") })),
+    [...byAct.values()].map((rows, i) => { const r = rows[0], n = rows.length; return el("article", { class: "comment" },
+      el("p", {}, el("strong", {}, r.act_title || actWords("lov/" + r.act_id.slice(4))), " · " + (r.made_the_law ? "loven paragrafen står i" : "endret paragrafen") + " · " + day(r.act_date)),
+      el("p", {}, outside(r.url, "Åpne " + r.recommendation), r.proposal ? " · bygger på " + r.proposal : null),
+      el("details", { class: "lawtext", open: i === 0 && n <= REMARKS_OPEN ? "" : null }, el("summary", {}, n === 1 ? "Ett avsnitt nevner paragrafen" : number(n) + " avsnitt nevner paragrafen"),
+        rows.map(p => el("div", {}, p.heading ? el("p", { class: "soft" }, p.heading) : null, el("div", { class: "text" }, p.passage))))); }),
+    caveats(body));
 }
 // The letters of interpretation that name the section, newest first: title, day and citation. A section may have thirty, so the older are folded.
 const STATEMENTS_SHOWN = 5;

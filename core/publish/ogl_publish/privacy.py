@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree
 
+from law_graph_agent.private_persons import ELEVEN_DIGITS, is_national_id
+
 SMALLEST_CELL = 10
 SMALL = f"under {SMALLEST_CELL}"
 
@@ -69,6 +71,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
     ("data/service_types.json", "authority_name"): _BODY,
+    ("data/section_services.json", "authority_name"): _BODY,
     ("table form", "owner_name"): _BODY,
     ("data/forms.json", "owner_name"): _BODY,
     ("data/form_links.json", "owner_name"): _BODY,
@@ -79,6 +82,9 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kor_duty", "web_address"): _REPORTS_AT,
     ("data/kor_duties.json", "web_address"): _REPORTS_AT,
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
+    ("table kommune_key_figure", "region_name"): _KOMMUNE,
+    ("table kommune_population", "region_name"): _KOMMUNE,
+    ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
     ("table section_kostra_indicator_kommune", "region_name"): _KOMMUNE,
     ("data/section_kostra_indicators.json", "region_name"): _KOMMUNE,
@@ -103,9 +109,11 @@ _LAW = "the text of a law or a regulation, as Lovdata publishes it"
 _LAW_BEFORE = "the text of a law or a regulation, as Lovdata published it before it changed"
 ADDRESSES: dict[str, str] = {
     "table section": _LAW,
+    "table outside_text": _LAW,
     "table reference": _LAW,
     "table section_change": _LAW,
     "data/doc/*.json": _LAW + ", and a directorate's comments to it",
+    "data/outside_text/*.json": _LAW,
     "data/explore.json": _LAW,
     "data/build_basis/*.json": _LAW,
     "data/build_basis/*.md": _LAW,
@@ -113,6 +121,8 @@ ADDRESSES: dict[str, str] = {
     "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table more_duty": _LAW,
+    "data/more_duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
     "data/kor_duties.json": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
     "table reporting_duty": _LAW,
@@ -129,7 +139,6 @@ _WORDS = re.compile(r"[a-z]+")
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _FIELD = re.compile(r"[A-Za-zÆØÅæøå][\wæøå -]*")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_ELEVEN = re.compile(r"(?<![0-9A-Za-z.])\d{6} ?\d{5}(?![0-9A-Za-z])")  # not a run of digits inside a checksum
 _WORD_FILE = re.compile(r"w-[a-z0-9æøå_]{1,3}\.json")
 _NUMBER = re.compile(r"-?\d+(?:[.,]\d+)?")
 _CODE = re.compile(r"[a-z0-9æøå][a-z0-9æøå_:.-]{0,59}")
@@ -164,22 +173,6 @@ def from_readers(name: str) -> bool:
     return bool(_READER.search(_spaced(name)))
 
 
-def is_national_id(digits: str) -> bool:
-    """Whether eleven digits are a Norwegian national id: a day, a month and two check digits (modulus 11).
-
-    A D-number has 40 added to the day. The numbers made for testing have 40 or 80 added to the month; they are found
-    too, so that the tests here need no number that could be someone's.
-    """
-    d = [int(c) for c in digits if c.isdigit()]
-    if len(d) != 11:
-        return False
-    day, month = d[0] * 10 + d[1], d[2] * 10 + d[3]
-    if not (1 <= day <= 31 or 41 <= day <= 71) or not (1 <= month <= 12 or 41 <= month <= 52 or 81 <= month <= 92):
-        return False
-    return (sum(w * n for w, n in zip((3, 7, 6, 1, 8, 9, 4, 5, 2, 1), d)) % 11 == 0
-            and sum(w * n for w, n in zip((5, 4, 3, 2, 7, 6, 5, 4, 3, 2, 1), d)) % 11 == 0)
-
-
 def _name_faults(place: str, field: str, holds_text: bool = True) -> Iterator[str]:
     spaced = _spaced(field)
     if _TRAIT.search(spaced):
@@ -190,7 +183,7 @@ def _name_faults(place: str, field: str, holds_text: bool = True) -> Iterator[st
 
 def _text_faults(place: str, text: str) -> Iterator[str]:
     # What was found is not repeated in the message: a build's log is read by more people than the file.
-    if any(is_national_id(m) for m in _ELEVEN.findall(text)):
+    if any(is_national_id(m) for m in ELEVEN_DIGITS.findall(text)):
         yield f"{place}: holds a number with the check digits of a national id"
     if place not in ADDRESSES and "@" in text and _EMAIL.search(text):
         yield f"{place}: holds an e-mail address"
@@ -249,7 +242,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     if relative.startswith("data/build_basis/"):

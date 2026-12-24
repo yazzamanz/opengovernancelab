@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's law cases, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's hearings and law cases, the ministries' newest consultations, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -47,10 +47,13 @@ memory() {  # what the container itself says of its memory (cgroup version 2, el
   limit=$(cat "$at/memory.max" 2> /dev/null || cat "$at/memory/memory.limit_in_bytes" 2> /dev/null || true)
   ended=$(cat "$at/memory.events" "$at/memory/memory.oom_control" 2> /dev/null | sed -n 's/^oom_kill //p' | head -n 1 || true)
   case "$peak" in ''|*[!0-9]*) peak="not known" ;; *) peak="$((peak / 1048576)) MB" ;; esac
-  case "$limit" in ''|*[!0-9]*) limit="no limit known" ;; *) limit="limit $((limit / 1048576)) MB" ;; esac
+  case "$limit" in ''|*[!0-9]*|9223372036854??????) limit="no limit known" ;;  # the last is how version 1 says that there is none
+    *) limit="limit $((limit / 1048576)) MB" ;; esac
   echo "most memory used $peak ($limit), processes ended for lack of memory: ${ended:-not known}"
 }
 rm -f "$WORK/failed-source"
+# What the jobs of an earlier run in this work folder said is not about this one: a job whose files are there is not started.
+rm -f "$WORK/stortinget.log" "$WORK/registers.log" "$WORK/ssb.log" "$WORK/helsedirektoratet.log"
 from_source() {  # from_source NAME COMMAND...: when the command fails, NAME is the source to blame
   local name="$1" code=0
   shift
@@ -75,8 +78,12 @@ step() {
 stopped() {
   local code=$?
   [ "$code" -eq 0 ] && return 0
-  local job source=""
-  if [ -s "$WORK/failed-source" ]; then source=$(head -n 1 "$WORK/failed-source" | cut -f 2); fi  # before the jobs are ended below: they did not fail
+  local job source="" words=""
+  if [ -s "$WORK/failed-source" ]; then  # read before the jobs are ended below: they did not fail
+    source=$(head -n 1 "$WORK/failed-source" | cut -f 2)
+    job=$(head -n 1 "$WORK/failed-source" | cut -f 1)
+    words=$(sed -n 's/^error: //p' "$WORK/$job.log" 2> /dev/null | tail -n 1 | cut -c 1-300 || true)  # the connector's own: which table, which status
+  fi
   for job in $(jobs -p); do  # nobody needs what is still being fetched
     pkill -P "$job" 2> /dev/null || true
     kill "$job" 2> /dev/null || true
@@ -89,10 +96,12 @@ stopped() {
       tail -n 30 "$log" >&2
     fi
   done
-  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks}" >&2
+  echo "build stopped: step \"$STEP\", exit code $code, $(memory)${source:+; because of a source: $source could not be read, or its answer did not pass the checks${words:+ ($words)}}" >&2
   return "$code"
 }
 trap stopped EXIT
+trap 'exit 143' TERM  # ended from outside: the last line is written then too
+trap 'exit 129' HUP
 
 step "install"
 # The conformance extra (rdflib, pyshacl) reads Regel-IDE's JSON-LD catalogue and checks it against CPSV-AP-NO (issue #209).
@@ -125,15 +134,19 @@ KORDIR="${OGL_KOR_DIR:-$WORK/kor}"
 FDKDIR="${OGL_FDK_DIR:-$WORK/fdk}"
 SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 HDDIR="${OGL_HELSEDIR_DIR:-$WORK/helsedirektoratet}"
+HEARDIR="${OGL_HEARINGS_DIR:-$WORK/hearings}"
 RIDIR="${OGL_REGELIDE_DIR:-$WORK/regelide}"
-mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$RIDIR"
+mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$HEARDIR" "$RIDIR"
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
 # allows. A session starts on 1 October.
 # A build by day takes the answers an earlier build got the same day in UTC, and never older ones (scripts/same_day.py, issue
 # #432). The nightly build is started by a build hook and always asks for every case, and so does a build with no store.
-# Set OGL_STORTINGET_DIR to a folder that already holds stortinget_law_cases_{session}.jsonl files to build without asking.
+# The lists of committee hearings for the same sessions, with cases and deadlines, are asked for first, one request each and in
+# every build (issues #121 and #162).
+# Set OGL_STORTINGET_DIR to a folder that already holds stortinget_law_cases_{session}.jsonl files, and OGL_HEARINGS_DIR to
+# one that holds stortinget_hearing_list_{session}.jsonl and consultation_feed.jsonl, to build without asking.
 ask_stortinget() {
   local sessions session
   sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
@@ -145,7 +158,24 @@ ask_stortinget() {
   # shellcheck disable=SC2086
   if [ -n "$STORE" ]; then "$PYTHON" scripts/same_day.py keep --store "$STORE/today" --out "$CASES" $sessions; fi
 }
-if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then beside stortinget ask_stortinget; fi
+ask_stortinget_all() {
+  local sessions session
+  if ! ls "$HEARDIR"/stortinget_hearing_list_*.jsonl > /dev/null 2>&1; then
+    sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
+    for session in $sessions; do from_source "Stortinget" "$PYTHON" -m stortinget hearings "$session" --list-only --out "$HEARDIR" || return 1; done
+  fi
+  if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then ask_stortinget; fi
+}
+beside stortinget ask_stortinget_all
+
+# The ministries' 100 newest consultations, from the RSS feed regjeringen.no offers, in one request (issue #121). The owner
+# said yes to the feed on 22 Dec 2026. The command reads the site's robots.txt first and asks for the feed only when that answers
+# and does not close it. When the feed is not asked for, or does not answer, the site is published without those consultations and the page says so: the file is then empty, and the job does not fail.
+ask_ministries() {
+  if [ -s "$HEARDIR/consultation_feed.jsonl" ]; then return 0; fi
+  if ! "$PYTHON" -m regjeringen consultation-feed --out "$HEARDIR"; then : > "$HEARDIR/consultation_feed.jsonl"; fi
+}
+beside ministries ask_ministries
 
 # Brønnøysundregistrene's two registers and Felles datakatalog, one after the other: KOR asks the catalogue for its licence.
 # Reporting forms and the legal basis each one states come from Oppgaveregisteret (two requests to its open API). The
@@ -176,16 +206,18 @@ beside registers ask_registers
 # whole country's spending on every KOSTRA function (issues #18 and #191). SSB states CC BY 4.0; the contract does not mark
 # it verified, and the owner decided on 20 Dec 2026 that the source is used and named. Set OGL_SSB_DIR to a folder that
 # already holds the ssb_*.jsonl files to build without asking SSB.
+# When a table cannot be read, the figures an earlier build read are used, if they are at most two weeks old: the log says so, and the
+# portal shows the day they were read (issue #547). With no such figures the build stops.
 ask_ssb() {
   if [ ! -s "$SSBDIR/ssb_kommune_accounts.jsonl" ]; then
-    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" || return 1
-    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" || return 1
-    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb population --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb service-users --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
+    from_source "SSB" "$PYTHON" -m ssb_pxweb accounts --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1
   fi
-  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_kostra_function_totals.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb function-totals --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1; fi
   # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
   # each bears on; the ties are unreviewed and the build holds them there.
-  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" || return 1; fi
+  if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1; fi
 }
 beside ssb ask_ssb
 
@@ -286,6 +318,7 @@ wc -l "$WORK/law-changes/law_changes.jsonl"
 step "users and cost of service areas (SSB)"
 mkdir -p "$WORK/service-areas"
 wait_for ssb "SSB's figures"
+if [ -f "$WORK/ssb.log" ]; then grep '^\[figures\]' "$WORK/ssb.log" || true; fi
 stored service-area-links --out "$WORK/service-areas/group_links.jsonl" --out "$WORK/service-areas/kommune_user_groups.jsonl" -- core/ontology/lab/run_kommune_groups.py --population "$SSBDIR/ssb_population_by_age.jsonl" --users "$SSBDIR/ssb_service_users.jsonl" \
   --laws-pack "$PACKS/gjeldende-lover.tar.bz2" --out "$WORK/service-areas" > "$WORK/service-area-links.log"
 stored service-area-costs --out "$WORK/service-areas/kommune_service_costs.jsonl" -- core/ontology/lab/run_kommune_costs.py --accounts "$SSBDIR/ssb_kommune_accounts.jsonl" --profiles "$WORK/service-areas/kommune_user_groups.jsonl" \
@@ -329,7 +362,9 @@ publishers=()
 [ ! -s "$PUBLISHERS/nav_statements.jsonl" ] || publishers+=(--nav-statements "$PUBLISHERS/nav_statements.jsonl")
 [ ! -s "$PUBLISHERS/bufdir_documents.jsonl" ] || publishers+=(--bufdir-documents "$PUBLISHERS/bufdir_documents.jsonl")
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
-echo "$((${#publishers[@]} / 2)) of 5 sources go into the build"
+[ ! -s "$PUBLISHERS/storting_recommendations.jsonl" ] || publishers+=(--recommendations "$PUBLISHERS/storting_recommendations.jsonl")
+[ ! -s "$PUBLISHERS/court_decisions.jsonl" ] || publishers+=(--court-decisions "$PUBLISHERS/court_decisions.jsonl")
+echo "$((${#publishers[@]} / 2)) of 7 sources go into the build"
 
 # What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
 # (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.
@@ -351,9 +386,16 @@ step "how often the graph is right (the count kept in the repository)"
 "$PYTHON" core/ontology/lab/run_graph_accuracy.py result --out "$WORK/graph_accuracy.json" > "$WORK/graph-accuracy.log"
 
 # The law cases asked for at the start.
-step "Stortinget's law cases (waiting for them)"
-wait_for stortinget "Stortinget's law cases"
+step "Stortinget's hearings and law cases, and the ministries' consultations (waiting for them)"
+wait_for stortinget "Stortinget's hearings and law cases"
 if [ -f "$WORK/stortinget.log" ]; then grep '^\[store\]' "$WORK/stortinget.log" || true; fi
+wait_for ministries "The ministries' consultations"
+if [ ! -s "$HEARDIR/consultation_feed.jsonl" ]; then
+  tail -n 5 "$WORK/ministries.log" >&2
+  echo "The feed of regjeringen.no was not read (the lines above say why): the page goes out without the ministries' consultations" >&2
+fi
+cat "$HEARDIR"/stortinget_hearing_list_*.jsonl > "$WORK/storting_hearings.jsonl"
+wc -l "$WORK/storting_hearings.jsonl" "$HEARDIR/consultation_feed.jsonl"
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
 wc -l "$WORK/storting_law_cases.jsonl"
 
@@ -363,9 +405,11 @@ wc -l "$WORK/storting_law_cases.jsonl"
 # so two builds of different days have different ids. When the law data is from is read from the packs themselves.
 
 # The texts a language model wrote before the build, joined to the one file the build takes: what each service is (issue #450),
-# the decision sheets (issue #464) and the list of services (issue #495). They are sources in the repository, and no model is called. Each text is let in by its
-# gate or left out; what is wrong in a decision sheet or a service itself stops the build. A new file of drafts is added to this line.
-awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl > "$WORK/model_drafts.jsonl"
+# the decision sheets (issue #464), the briefs for a kommune (issue #160) and the list of services (issue #495). They are
+# sources in the repository, and no model is called. Each text is let in by its gate or left out; what is wrong in a decision
+# sheet or a service itself stops the build. A new file of drafts is added to this line.
+# The duty finds (issues #327, #375) and what circulars ask of a kommune (issue #152) go to the build as files of their own, so that each table names the file its rows are from.
+awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl core/publish/drafts/section_service_ties.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
 rm -rf "$WORK/builds" "$WORK/served" dist
@@ -375,6 +419,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --duties "$WORK/duties/kommune_duty_sections.jsonl" \
   --kor-duties "$KORDIR/kor_duties.jsonl" --kor-links "$WORK/kor-links/service_law_links_asserted.jsonl" \
   --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
+  --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
@@ -383,11 +428,30 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --regelide "$RIDIR/regelide_services.manifest.json" \
   --model-drafts "$WORK/model_drafts.jsonl" \
+  --model-drafts core/publish/drafts/duty_finds.jsonl \
+  --model-drafts core/publish/drafts/circular_requirements.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
+
+# The outline of every kommune from Kartverket (issues #160 and #318), so that the page can find the reader's kommune from
+# the place. About 70 seconds, four requests at a time. It is a map beside the build and no part of it, so if Kartverket
+# cannot be read the site is published without it and the page does not show the button. The owner said yes to these lines
+# on 22 Dec 2026. Set OGL_KARTVERKET_DIR to a folder that already holds kommunegrenser.json to build without asking.
+step "kommune boundaries (Kartverket)"
+KVDIR="${OGL_KARTVERKET_DIR:-$WORK/kartverket}"
+mkdir -p "$KVDIR"
+borders=()
+if [ -s "$KVDIR/kommunegrenser.json" ] || "$PYTHON" -m kartverket boundaries --out "$KVDIR" > "$WORK/kartverket.log" 2>&1; then
+  borders=(--kommune-borders "$KVDIR/kommunegrenser.json")
+  wc -c "$KVDIR/kommunegrenser.json"
+else
+  tail -n 5 "$WORK/kartverket.log"
+  rm -f "$KVDIR/kommunegrenser.json"
+  echo "Kartverket's boundaries could not be read: the page goes out without the button that finds the kommune" >&2
+fi
 
 step "plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
@@ -427,7 +491,7 @@ if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist
