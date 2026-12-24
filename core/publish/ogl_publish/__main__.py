@@ -20,6 +20,7 @@ SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
 LINK_CHECK = "Prosjektets egen kontroll av lenkene på portalen."
+EU_OFFICE = "Kilde: Den europeiske unions publikasjonskontor (EUR-Lex). © Den europeiske union. Bare utgaven i Den europeiske unions tidende er den offisielle."
 LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) tilgjengeliggjort av Stiftelsen Lovdata."
 
 
@@ -167,6 +168,18 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=publisher.input, path=str(path), source=publisher.source, licence=publisher.licence, licence_verified=publisher.licence_verified, reuse_basis=publisher.reuse_basis,
                                 attribution=publisher.attribution, retrieved_at=rundskrivcomments.fetched_on(path),
                                 content_sha256=rundskrivcomments.records_sha256(path), sha256_covers=rundskrivcomments.COVERS))
+    if args.eu_act_texts or args.eea_decisions:
+        from .steps import eutexts
+
+        if not args.eu_act_texts:
+            print("--eea-decisions needs --eu-act-texts: a decision is shown beside the act it takes in", file=sys.stderr)
+            return 2
+        for name, path in ((eutexts.ACTS, args.eu_act_texts), (eutexts.DECISIONS, args.eea_decisions)):
+            if path:
+                # The EU's Publications Office (issue #577). Its legal notice allows reuse when the source is named (eutexts.LICENCE).
+                inputs.append(Input(name=name, path=str(path), source="eurlex", licence=eutexts.LICENCE, licence_verified=eutexts.LICENCE_VERIFIED, reuse_basis=eutexts.REUSE_BASIS[name], attribution=EU_OFFICE,
+                                    retrieved_at=eutexts.fetched_on(path), content_sha256=eutexts.records_sha256(path), sha256_covers=eutexts.COVERS))
+        steps.append(eutexts.run)  # after euacts: only acts that a law or regulation links
     if args.court_decisions or args.recommendations:
         from .steps import legalsources
 
@@ -334,6 +347,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
     build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
+    build.add_argument("--eu-act-texts", type=Path, help="eu_acts.jsonl from python -m eurlex: the EU acts Norwegian law links, with their text in English")
+    build.add_argument("--eea-decisions", type=Path, help="eea_decisions.jsonl from python -m eurlex: the EEA Joint Committee's decisions; needs --eu-act-texts")
     build.add_argument("--court-decisions", type=Path, help="court_decisions.jsonl from python -m domstol decisions")
     build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")

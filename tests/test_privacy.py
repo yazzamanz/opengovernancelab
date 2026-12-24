@@ -219,4 +219,5 @@ def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: 
         if path.is_file():
             place, text = privacy.place_of(path.relative_to(folder).as_posix()), path.read_text("utf-8")
             there |= {(place, field) for (where, field) in privacy.NAMED if where == place and re.search(f'"{field}":|<{field}>', text)}
-    assert set(privacy.NAMED) <= there
+    of_the_eu = {("table eu_act", "short_name"), ("data/eu_text/*.json", "short_name")}   # this build has no texts of the EU; tests/test_eu_texts.py uses them
+    assert set(privacy.NAMED) - of_the_eu <= there

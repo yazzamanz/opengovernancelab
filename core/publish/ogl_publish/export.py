@@ -13,6 +13,9 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
     data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/eu_acts_list.json     each act a document says it carries out, with its name, its EEA status and how many such documents may put duties on kommuner
+    data/eu_text/<shard>.json  what the EU's Publications Office says of each act, the decisions of the EEA Joint Committee, and the recitals and articles in English;
+                               the acts are spread over 200 files by ``eunames.shard`` (issue #577)
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
@@ -62,7 +65,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, plainpages, privacy, sectionhistory
+from . import api, buildbasis, eunames, outsidelinks, plainpages, privacy, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -284,6 +287,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                               'SUM(relation = \'names\') AS names FROM "eu_act_mention" WHERE document_id = ? AND section_id IS NOT NULL '
                               'GROUP BY section_id, act ORDER BY section_id, act', (key,)):
             in_sections[row["section_id"]].append([row["act"], row["mentions"], row["carries_out"], row["names"]])
+        # What the links of each act point to inside it, for the document as a whole under "" and for each section; and what each act is called (issue #577).
+        act_parts = {"": eunames.parts_of_document(db, key), **{s: p for s, p in sorted(eunames.parts(db, "document_id", key).items(), key=lambda i: i[0] or "") if s}} if acts else {}
+        act_names = {act: [named[k] for k in eunames.NAMES] for act, named in eunames.names(db, (a["act"] for a in acts)).items() if any(v is not None for v in named.values())}
         # A section's history: the acts its note names, newest first. The note's own words are long and the same for every
         # act it names, so each note is written once per section and the rows point at it by place.
         # With the acts' own markings in the build, each section's rows are those of the API: the note's acts, and the acts that mark the
@@ -346,6 +352,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                            r["href"], r["evidence"], *_marks(r)] for r in outgoing],
             "eu_acts": [list(a) for a in acts],
             "section_eu_acts": in_sections,  # section id -> the EU acts linked from inside it
+            **({"eu_act_parts": act_parts} if act_parts.get("") else {}),  # section id, or "" for the whole document -> act -> the parts its links point to
+            **({"eu_act_names": act_names} if act_names else {}),  # act -> eunames.NAMES, for the acts this build has a record of
             "section_changes": history,       # section id -> {notes: the notes' words, rows: the acts named, newest first, each with the place of its note}
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
@@ -361,6 +369,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for row in db.execute('SELECT act, document_id, mentions, carries_out FROM "eu_act_document" ORDER BY act, document_id'):
         acts[row["act"]].append([position[row["document_id"]], row["mentions"], row["carries_out"]])
     writer.write("data/eu_acts.json", acts)
+    # The list of the acts carried out, with names where the build has them: also written when it has none.
+    writer.write("data/eu_acts_list.json", {"build": manifest["build_id"], "columns": list(eunames.LIST), "rows": [[row[k] for k in eunames.LIST] for row in eunames.list_rows(db, "carries_out")]})
+    has_eu_texts = eunames.has_texts(db)
+    if has_eu_texts:
+        for shard, content in eunames.shards(db, manifest["build_id"]):
+            writer.write(f"data/eu_text/{shard}.json", content)
 
     # --- reporting forms and the legal basis each states (only when the build has them) ---------------------------
     has_forms = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"))
@@ -537,6 +551,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "outside_text": [api.OUTSIDE_TEXT_IS, api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
+        "eu_act_rows": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, *api._eu_names_say(db)[1], api.CURRENT_LAW_ONLY], "eu_act_list": list(api.eu_list_caveats(db)),
+        **({"eu_texts": list(api.EU_TEXT_CAVEATS)} if has_eu_texts else {}),
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
@@ -587,6 +603,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     writer.write("data/build.json", {
         "build": {"id": manifest["build_id"], "law_data_as_of": (manifest["notes"].get("law_graph") or {}).get("pack_dates")},
         "provenance": {"law_graph": provenance("document", "section", "reference"), "eu_acts": provenance("eu_act_mention"),
+                       "eu_act_rows": provenance("eu_act_mention", *eunames.tables(db)), "eu_act_list": provenance(*api.eu_list_tables(db)),
+                       **({"eu_texts": provenance(*api.eu_text_tables(db))} if has_eu_texts else {}),
                        "changes": provenance("document_change", "document", *(("form_link",) if has_forms else ())), "section_changes": provenance("section_change", *(("section_change_marking",) if has_markings else ()), *(origin_tables if has_origin else ())),
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
@@ -627,6 +645,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"circular_requirements": provenance("circular_requirement")} if "circular_requirements" in legal_sources else {}),
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
+        "has_eu_texts": has_eu_texts,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
         sectionhistory.FLAG: section_history is not None,
         sectionhistory.CHECKSUM: history_sha256,
@@ -662,7 +681,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "caveats_nb_short": {kind: [api.NORWEGIAN_SHORT.get(c) or local_short.get(c) or c for c in lines] for kind, lines in caveats.items()},
-        "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
+        "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "eu_act_rows": api.EU_STATEMENTS, "eu_act_list": api.EU_STATEMENTS, "eu_texts": api.EU_TEXT_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,

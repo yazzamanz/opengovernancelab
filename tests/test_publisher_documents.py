@@ -19,8 +19,9 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish import eunames
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import legalsources, rundskrivcomments
+from ogl_publish.steps import eutexts, legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -164,7 +165,7 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS) | set(eutexts.INPUTS)
     assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
 
 
@@ -418,11 +419,58 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
     assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 7 sources go into the build" if stored else "0 of 7 sources go into the build") in done.stdout
+    assert (f"{2 if stored else 0} of {len(pd.SOURCES)} sources go into the build") in done.stdout
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+@pytest.mark.parametrize("there", [(), ("eu_acts",), ("eu_acts", "eea_decisions")])
+def test_the_eu_texts_are_passed_on_when_they_are_in_the_copy_and_the_build_is_as_today_when_not(tmp_path, there):
+    """Issue #577: each flag follows its own file, and a flag the script passes is one the build knows."""
+    for name in ("court_decisions", *there):
+        (tmp_path / f"{name}.jsonl").write_text("{}\n", "utf-8")
+    script = SCRIPT.read_text("utf-8")
+    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# What the outside links answered")]
+    done = subprocess.run(["bash", "-c", 'set -euo pipefail\nstep() { echo "== $1"; }\n' + step + '\nprintf "ARG %s\\n" ${publishers[@]+"${publishers[@]}"}'], cwd=ROOT,
+                          env={**os.environ, "PYTHON": "false", "WORK": str(tmp_path), "OGL_PUBLISHERS_DIR": str(tmp_path)}, capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    flags = {"eu_acts": "--eu-act-texts", "eea_decisions": "--eea-decisions"}
+    wanted = [("--court-decisions", "court_decisions"), *((flags[name], name) for name in there)]
+    assert re.findall(r"^ARG (.*)$", done.stdout, re.MULTILINE) == [part for flag, name in wanted for part in (flag, str(tmp_path / f"{name}.jsonl"))]
+    assert f"{len(wanted)} of {len(pd.SOURCES)} sources go into the build" in done.stdout
+    known = subprocess.run([sys.executable, "-m", "ogl_publish", "build", "--help"], capture_output=True, text=True, cwd=ROOT,
+                           env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}).stdout
+    assert all(flag in known for flag, _ in wanted)
+
+
+def test_the_acts_asked_for_are_those_in_the_packs_and_the_publications_office_is_asked_as_robots_txt_allows(tmp_path, monkeypatch):
+    """Every act linked is asked for; the text of those a law links or a document says it carries out. The office's robots.txt stands at op.europa.eu."""
+    from eurlex import __main__ as connector
+    from test_publish import make_build
+
+    build, told = make_build(tmp_path / "build"), {}
+    packs = {"gjeldende-lover": "laws_pack", "gjeldende-sentrale-forskrifter": "regulations_pack"}
+    monkeypatch.setattr(pd, "_pack", lambda name, folder: Path(build.input(packs[name]).path))
+
+    def run_acts(out, cache, wanted, fetcher, before, most):
+        told.update(wanted=dict(wanted), before=before, most=most, http=fetcher.http)
+        return {}
+
+    monkeypatch.setattr(connector, "run_acts", run_acts)
+    monkeypatch.setattr(connector, "http_send", lambda *a: (200, b"asked"))
+    asked = []
+    pd._eu_acts(tmp_path / "out", tmp_path / "cache" / "publications.europa.eu", pd.Asked(
+        lambda address, agent: asked.append((address, agent)) or (200, "User-agent: *\nDisallow: /closed/")), [{"celex": "x"}])
+    assert asked == [("https://op.europa.eu/robots.txt", "opengovernancelab-eurlex")]
+    assert set(told["wanted"]) == {eunames.base(r["act"]).upper() for r in build.rows("eu_act_mention")}
+    assert told["wanted"]["32009L0103"] and told["wanted"]["32011L0083"] and told["wanted"]["32020R0691"] and not told["wanted"]["32002R0178"]
+    assert told["before"] == [{"celex": "x"}] and told["most"] == pd.MOST_ACTS
+    assert told["http"]("https://publications.europa.eu/resource/celex/32016R0679", None, {}) == (200, b"asked")
+    with pytest.raises(pd.Refused):
+        told["http"]("https://publications.europa.eu/closed/1", None, {})
 
 
 def test_the_build_script_never_asks_a_publisher():
     script = SCRIPT.read_text("utf-8")
-    assert not re.search(r"-m\s+(?:udir|nav_no|bufdir)\b|(?:udir|nav|bufdir)\.no\b", script)
+    assert not re.search(r"-m\s+(?:udir|nav_no|bufdir|eurlex)\b|(?:udir|nav|bufdir)\.no\b", script)
     assert script.index("publisher_documents.py read") < script.index("-m ogl_publish build")
     assert "publisher_documents.py fetch" not in script

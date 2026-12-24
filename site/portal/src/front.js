@@ -44,8 +44,8 @@ const NOW = [
     limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er bare delvis med, og står på siden til hver paragraf." },
   { thing: "lover", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
     text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
-    go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
-    limits: "Opplysningen er dokumentets egen og er ikke kontrollert mot EØS-avtalen. Hvilken artikkel en paragraf gjennomfører, er ikke kartlagt." },
+    go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"], more: ["eu-acts", "Se alle EU-rettsaktene norske regler gjennomfører"],
+    limits: "At en lov eller forskrift gjennomfører rettsakten, er dens egen opplysning. Hvilken artikkel en paragraf gjennomfører, er ikke kartlagt." },
   { thing: "lover", title: "Søk i lovteksten",
     text: "Søk etter ord i alle paragrafer eller i titler, og gå rett til paragrafen.",
     go: ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "Se eksempel: rett til plass i barnehage"],
@@ -155,7 +155,7 @@ function roleChoice() {
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
 const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.draft ? el("span", { class: "tag draft merke-utkast" }, "Første utkast") : el("span", { class: "tag ok merke-ok" }, "Kan brukes")),
-  el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
+  el("p", { class: "go" }, link(c.go[0], c.go[1])), c.more ? el("p", { class: "go" }, link(c.more[0], c.more[1])) : null, el("p", { class: "limits" }, c.limits));
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
   ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
@@ -387,6 +387,7 @@ async function search(where, q) {
   const beside = found => { if (!found || !found.failed) return found ? besideBlock(found, q) : null;
     const node = notFetched("tjenestene og kommunene", async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); }); return node; };
   const looking = citing ? null : lookThere();
+  const numbered = euLookUp(q).catch(error => error && error.failed ? [] : Promise.reject(error));   // an EU act by its number (issue #577)
   const body = await api("/search", { q, in: where, limit: 50 });
   const cited = citing ? block(await citing) : null;
   const found = looking ? await looking : null, near = beside(found);
@@ -396,11 +397,12 @@ async function search(where, q) {
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
   const count = body.data.length + (body.data.length === 50 ? " første treff" : " treff");
-  show(cited, el("h1", { class: "small" }, near ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
+  const eu = euFound(await numbered);
+  show(cited, eu, el("h1", { class: "small" }, near ? "Søk på «" + q + "»" : count + " på «" + q + "»"), near,
     near ? el("h2", {}, count + (where === "section" ? " i lovteksten" : " blant navnene på lover og forskrifter")) : null,
     !near && found && body.data.length && found.types.length ? nothingBeside() : null,
     near ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
-    body.data.length ? el("ul", { class: "list" }, items) : noHits(where, q, (found && found.areas) || [], near), caveats(body));
+    body.data.length ? el("ul", { class: "list" }, items) : noHits(where, q, (found && found.areas) || [], near || eu), caveats(body));
   foot(body);
 }
 

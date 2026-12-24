@@ -351,8 +351,8 @@ def test_a_brief_document_answer_has_the_same_counts_as_the_whole_one(both):
 
 def test_documents_and_eu_acts_have_the_picture_too_and_the_change_list_says_what_is_not_read():
     page = portal_page(ROOT / "site" / "portal")
-    assert "Dokumentet og det det henger sammen med" in page and "Rettsakten og dokumentene som lenker til den" in page
-    assert 'id: "liste-paragraf"' in page and 'id: "liste-eu"' in page and 'id: "liste-alle"' in page   # where "+ N til" in a picture leads
+    assert "Dokumentet og det det henger sammen med" in page and 'sub: "EU-rettsakt" }, [{ key: "gjennomforer"' in page
+    assert 'id: "liste-paragraf"' in page and 'id: "liste-eu"' in page and 'id: "liste-gjennomforer"' in page and 'id: "liste-nevner"' in page   # where "+ N til" in a picture leads
     assert "For forskrifter står det ikke: notene under forskrifter er ikke lest." in page
 
 

@@ -622,7 +622,8 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 
 # --- API ----------------------------------------------------------------------------------------------------
 
-LEGAL_SOURCES = ("/v1/sections/{id}/court-decisions", "/v1/sections/{id}/preparatory-works", "/v1/sections/{id}/circular-requirements", "/v1/documents/{id}/circular-requirements")   # this build has no such tables
+LEGAL_SOURCES = ("/v1/sections/{id}/court-decisions", "/v1/sections/{id}/preparatory-works", "/v1/sections/{id}/circular-requirements", "/v1/documents/{id}/circular-requirements",
+                 "/v1/eu-acts/{act}/about", "/v1/eu-acts/{act}/text")   # this build has no such tables; the last two: tests/test_eu_texts.py
 
 
 def test_every_route_answers_with_the_envelope(api: Api):

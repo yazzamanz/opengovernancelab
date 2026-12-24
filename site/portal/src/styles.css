@@ -378,6 +378,11 @@
   .layers.around .figure { font-size: 1.25rem; line-height: 1.5rem; }
   .layers button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 24px; }
   .figure.inline { font-size: 1.35rem; }
+  /* an EU act (issue #577): the number in EUR-Lex stands small after the name; a lettered point of an article is set in */
+  .celex { font-size: .85em; color: var(--soft); white-space: nowrap; }
+  .facts button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 32px; }
+  .eu-articles > * { scroll-margin-top: 3rem; } h2.small.eu-part { margin-top: 30px; }
+  .eu-in { padding-left: 1.4rem; } .eu-hit { font-weight: 400; margin-top: 4px; } .eu-articles h3 { font-size: 1rem; margin: 22px 0 8px; overflow-wrap: anywhere; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
   .takeaway p > button { margin: 4px 0; }

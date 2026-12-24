@@ -24,6 +24,9 @@ letter only sentences on the law in general, so that what it says of a person's 
 Two sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153), and
 the paragraphs of a committee's recommendation that name a section (issue #151). Their connectors have already left out what is not to be shown.
 For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+The same holds for two sources from the EU's Publications Office (issue #577): the EU acts that Norwegian law links, with their text in English, and the decisions of the
+EEA Joint Committee. Which acts are linked is read from Lovdata's two open packs, fetched from api.lovdata.no as the build does. Of every act linked the copy has the EU's data;
+the text is read for those a law links or a document says it carries out.
 The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
@@ -64,7 +67,7 @@ from pathlib import Path
 from typing import Any
 
 from ogl_publish import citedin, modeltext, quoting
-from ogl_publish.steps import legalsources, rundskrivcomments
+from ogl_publish.steps import euacts, eutexts, legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
@@ -73,7 +76,10 @@ FORMAT = 1
 LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
 FULL_READ_DAYS = 27  # the fourth weekly run after a full one is a full one
 OLD_DAYS = 21  # three weekly runs have then not read the source
-MOST_BYTES = 50_000_000
+MOST_BYTES = 300_000_000  # unpacked; the EU's texts are most of it (issue #577)
+MOST_PACK_BYTES = 200_000_000
+# Pages one run asks the Publications Office for. At about a second each the two take under 40 of the workflow's 90 minutes.
+MOST_ACTS, MOST_EEA_DECISIONS = 1100, 1100
 MOST_ROBOTS = 1_000_000  # bytes; those of 22 Dec 2026 are under a thousand
 
 # --- the words of a citation ----------------------------------------------------------------------------------------
@@ -318,12 +324,57 @@ def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str
     return connector.run_recommendations(out, before=before)
 
 
+def _pack(name: str, folder: Path) -> Path:
+    """One of Lovdata's two open packs of current law, fetched once in a run from the address the build fetches it from."""
+    path = folder / f"{name}.tar.bz2"
+    if not path.exists():
+        folder.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(urllib.request.Request(f"{PACKS}/{path.name}", headers={"User-Agent": "opengovernancelab-build"}), timeout=300) as response:
+            body = response.read(MOST_PACK_BYTES + 1)
+        if len(body) > MOST_PACK_BYTES:
+            raise Refused(f"{path.name} is larger than {MOST_PACK_BYTES} bytes")
+        path.write_bytes(body)
+    return path
+
+
+def eu_mentions(packs: tuple[Path, ...]) -> list[dict[str, Any]]:
+    """Every link to an EU act in the packs, as the build's own step reads them."""
+    return [row for pack in packs for name, text in euacts._members(pack) for row in euacts.mentions_in(name, text)]
+
+
+def _eurlex(cache: Path, asked: Asked) -> Any:
+    """The connector's own fetcher, held to robots.txt. Its address on this site leads to the one of op.europa.eu, the same office's, and holds here too."""
+    from eurlex import __main__ as connector
+    rules, agent = asked.rules_of(EURLEX_RULES, "opengovernancelab-eurlex"), "opengovernancelab-eurlex"
+
+    def http(address: str, *rest: Any) -> Any:
+        if not rules.can_fetch(agent, address):
+            raise Refused(f"robots.txt disallows {address}")
+        return connector.http_send(address, *rest)
+
+    return connector.Fetcher(cache, pause=max(connector.PAUSE_SECONDS, float(rules.crawl_delay(agent) or 0)), http=http)
+
+
+def _eu_acts(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from eurlex import __main__ as connector
+    packs = tuple(_pack(name, cache.parent / "lovdata-packs") for name in ("gjeldende-lover", "gjeldende-sentrale-forskrifter"))
+    return connector.run_acts(out, cache, connector.wanted_from_mentions(eu_mentions(packs)), fetcher=_eurlex(cache, asked), before=before, most=MOST_ACTS)
+
+
+def _eea_decisions(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from eurlex import eea
+    return eea.run_decisions(out, cache, fetcher=_eurlex(cache, asked), before=before, most=MOST_EEA_DECISIONS)
+
+
+EURLEX, EURLEX_RULES, PACKS = "https://publications.europa.eu", "https://op.europa.eu", "https://api.lovdata.no/v1/publicData/get"
 DOMSTOL, STORTINGET = "https://www.domstol.no", "https://data.stortinget.no"
 SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
            Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
-           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True))
+           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True),
+           Source(eutexts.ACTS, EURLEX, _eu_acts, whole=True), Source(eutexts.DECISIONS, EURLEX, _eea_decisions, whole=True))
+REUSE_BASIS = {**legalsources.REUSE_BASIS, **eutexts.REUSE_BASIS}
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST, **eutexts.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------
@@ -468,7 +519,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
                                   "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"],
-                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else legalsources.REUSE_BASIS[name]}
+                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else REUSE_BASIS[name]}
         if rules:
             index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
         index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}

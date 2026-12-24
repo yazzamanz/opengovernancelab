@@ -45,6 +45,7 @@ export const ROUTES = [
   { name: "section", from: "search" },
   { name: "document", from: "section" },
   { name: "eu-act", from: "front" },
+  { name: "eu-acts", at: "eu-acts" },
   { name: "changes", at: "changes" },
   { name: "changed-sections", at: "changed-sections/service-types" },
   { name: "changed-doc", from: "changed-sections", kind: "document" },

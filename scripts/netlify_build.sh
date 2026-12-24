@@ -371,7 +371,10 @@ publishers=()
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
 [ ! -s "$PUBLISHERS/storting_recommendations.jsonl" ] || publishers+=(--recommendations "$PUBLISHERS/storting_recommendations.jsonl")
 [ ! -s "$PUBLISHERS/court_decisions.jsonl" ] || publishers+=(--court-decisions "$PUBLISHERS/court_decisions.jsonl")
-echo "$((${#publishers[@]} / 2)) of 7 sources go into the build"
+[ ! -s "$PUBLISHERS/eu_acts.jsonl" ] || publishers+=(--eu-act-texts "$PUBLISHERS/eu_acts.jsonl")
+[ ! -s "$PUBLISHERS/eea_decisions.jsonl" ] || publishers+=(--eea-decisions "$PUBLISHERS/eea_decisions.jsonl")
+# How many there are is counted from the lines above, so a new line needs no other change.
+echo "$((${#publishers[@]} / 2)) of $(grep -c '^\[ ! -s "$PUBLISHERS/' scripts/netlify_build.sh) sources go into the build"
 
 # What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
 # (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.

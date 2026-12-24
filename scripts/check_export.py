@@ -89,6 +89,14 @@ def main(argv: list[str]) -> int:
             whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
             if route == "circular-requirements" and most:
                 whole.append((f"/documents/{db.execute('SELECT document_id FROM section WHERE id = ?', most).fetchone()[0]}/{route}", {}))
+    # The EU acts a section and a document link, and the list of those carried out, have the acts' names; an act's own text is in the files by number (issue #577).
+    linking = db.execute('SELECT section_id, document_id FROM "eu_act_mention" WHERE section_id IS NOT NULL GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
+    whole += [(f"/sections/{linking[0]}/eu-acts", {}), (f"/documents/{linking[1]}/eu-acts", {"limit": 200})] if linking else []
+    whole.append(("/eu-acts", {"relation": "carries_out", "limit": 200}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'eu_act'").fetchone():
+        for order in ("recitals + articles DESC", "text_read, act", "eea_decisions DESC, act", "eea_decisions, act"):
+            for (of,) in db.execute(f'SELECT act FROM "eu_act" ORDER BY {order} LIMIT 1'):
+                whole += [(f"/eu-acts/{of}/about", {}), (f"/eu-acts/{of}/text", {"limit": 200}), (f"/eu-acts/{of}/text", {"part": "article", "limit": 200})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'in_force_decree'").fetchone():
         for lov_id, number, on in db.execute('SELECT d.lov_id, s.number, s.id FROM "in_force_decree" AS i JOIN "document" AS d ON d.id = i.document_id '
                                                     'JOIN "section" AS s ON s.document_id = d.id ORDER BY i.state IS NULL, s.id LIMIT 1'):

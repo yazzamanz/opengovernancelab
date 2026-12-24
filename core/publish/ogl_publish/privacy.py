@@ -62,6 +62,7 @@ FEATURES = {"feature", "features"}  # where a model or a method lists what it re
 _BODY = "the public body that owns the form or is responsible for the service"
 _MANAGES = "the public body that manages a reporting duty"
 _REPORTS_AT = "the web address where a reporting duty is met"
+_EU_ACT = "the name of an EU act, from its title"
 _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
@@ -77,6 +78,8 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/form_links.json", "owner_name"): _BODY,
     ("table form", "web_address"): _WEB,
     ("data/forms.json", "web_address"): _WEB,
+    ("table eu_act", "short_name"): _EU_ACT,
+    ("data/eu_text/*.json", "short_name"): _EU_ACT,
     ("table kor_duty", "owner_name"): _MANAGES,
     ("data/kor_duties.json", "owner_name"): _MANAGES,
     ("table kor_duty", "web_address"): _REPORTS_AT,
@@ -251,7 +254,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/eu_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):

@@ -5,6 +5,9 @@ that is live and needs no build. Nothing is asked for here.
 
 **Lovdata's addresses are not in it.** They are never asked (AGENTS.md rule 2), and nearly every section has one: with them the
 list was 31.5 MB, more than a host takes of one file, and no build could be put on the site.
+
+**Nor are the addresses in the files of the EU's texts** (``data/eu_text``, issue #577). They are thousands of pages of one site, each made
+from the number the EU's own register gave the act, and a weekly question to each of them would tell nothing but how much that site takes.
 """
 
 from __future__ import annotations
@@ -85,7 +88,7 @@ def collect(dist: Path) -> dict[str, Link]:
     for path in sorted((dist / "data").rglob("*.json")):
         file = path.relative_to(dist).as_posix()
         # The search index holds no links, and the files about links would keep addresses that nothing carries any more.
-        if file.startswith("data/search/") or file in OWN_FILES:
+        if file.startswith(("data/search/", "data/eu_text/")) or file in OWN_FILES:
             continue
         content = json.loads(path.read_text("utf-8"))
         document = content["document"]["id"] if file.startswith("data/doc/") else None

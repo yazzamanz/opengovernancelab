@@ -237,7 +237,7 @@ async function section(id) {
         sub: r.to_kind === "section" ? docName(r.to_document_title, r.to_document_short_title) : (KIND[r.to_kind] || ""), hash: r.to_kind === "section" ? "section/" + enc(r.to_id) : "document/" + enc(r.to_document_id), row: r }
     : { label: r.citation || r.href || "ukjent mål", sub: "ikke plassert", hash: null, row: r }).filter(n => n.hash));
   const notPlaced = outgoing.data.filter(r => !r.to_id);
-  const eu = acts.data.map(a => ({ label: a.act.toUpperCase(), sub: a.carries_out ? "sier selv: gjennomfører" : "nevnt", hash: "eu-act/" + enc(a.act), act: a }));
+  const eu = acts.data.map(euNode);
   const groups = [
     { key: "over", nodes: [{ label: law, sub: KIND[d.kind] || d.kind, hash: "document/" + enc(d.id) }], max: 1 },
     { key: "hjemmel", nodes: hjemmel, max: 4 }, { key: "hjemmeltekst", nodes: hjemmeltekst, max: 2 }, { key: "henviser", nodes: henviser, max: 4 }, { key: "endrer", nodes: endrer, max: 2 },
@@ -358,7 +358,8 @@ async function section(id) {
         : el("p", { class: "soft" }, d.kind === "law" ? ["Paragrafen har ingen note om endringer i datagrunnlaget" + (markedFrom === undefined ? "" : ", og ingen lov sier selv at den endrer den") + ". Det betyr ikke at den aldri er endret. ", historyLimits] : "Notene i forskrifter er ikke lest, så historikken til paragrafer i forskrifter er ikke med.")),
     ut.length ? list("ut", ut, "") : null,
     notPlaced.length ? el("p", { class: "soft" }, number(notPlaced.length) + " henvisninger fra paragrafen er ikke plassert på et dokument i datagrunnlaget, for eksempel til avtaler og dokumenter utenfor de to datasettene.") : null,
-    eu.length ? list("eu", eu, "") : null,
+    eu.length ? el("section", { class: "group", id: "liste-eu", tabindex: "-1", "aria-label": KINDS_OF_LINK.eu.label }, el("h3", {}, KINDS_OF_LINK.eu.label + " (" + number(eu.length) + ")"),
+      folded(eu.map(n => el("li", {}, euLine(n.act, el("span", { class: "tag" }, n.act.carries_out ? "Paragrafen sier selv at den gjennomfører den" : "Nevnt")))))) : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     // The figure of the same links is folded and stands last: it shows nothing the lists do not, and the reader came for the text.
     el("details", { class: "lawtext not-in-note" }, el("summary", {}, "Se sammenhengene som figur"),
@@ -471,7 +472,7 @@ async function documentView(id) {
   const allSections = await all("/documents/" + enc(id) + "/sections");
   const most = allSections.data.filter(x => x.referred_by > 0).sort((x, y) => y.referred_by - x.referred_by)
     .map(x => ({ label: sectionName(x.number), sub: number(x.referred_by) + " viser hit", hash: "section/" + enc(x.id) }));
-  const euNodes = [...carried, ...named].map(a => ({ label: a.act.toUpperCase(), sub: a.carries_out ? "sier selv: gjennomfører" : "nevnt", hash: "eu-act/" + enc(a.act) }));
+  const euNodes = [...carried, ...named].map(euNode);
   const onDocument = await formsOn("/documents/" + enc(id) + "/forms");
   const seenForms = new Set();
   const skjema = onDocument ? onDocument.data.map(formNode).filter(n => !seenForms.has(n.hash) && seenForms.add(n.hash)) : [];
@@ -481,7 +482,7 @@ async function documentView(id) {
     { key: "skjema", nodes: skjema, max: 3 },
   ]);
   const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length || skjema.length;
-  const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
+  const actItem = a => el("li", {}, euLine(a, el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker"))));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
   show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
@@ -510,38 +511,6 @@ async function documentView(id) {
     commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
     ...inBlock, caveats(incoming));
   foot(body, onDocument, origin, korHere && korHere.data.length ? korHere : null, commented && someOf(commented, commented.data), circularsOf(asked));
-}
-
-async function euAct(act) {
-  const holder = el("ul", { class: "list" });
-  const wrap = el("div", {}, holder);
-  const load = async (after, button) => {
-    const body = await api("/eu-acts/" + enc(act), { limit: 100, after });
-    holder.append(...body.data.map(r => el("li", {}, el("span", { class: "tag" }, KIND[r.kind] || r.kind),
-      r.carries_out ? el("span", { class: "tag strong" }, "sier selv at det gjennomfører") : el("span", { class: "tag" }, "nevner"),
-      link("document/" + enc(r.document_id), r.title), " ", el("span", { class: "soft" }, r.mentions + (r.mentions === 1 ? " lenke" : " lenker")))));
-    if (button) button.remove();
-    const next = more(body, load); if (next) wrap.append(next);
-    return body;
-  };
-  const body = await load(null, null);
-  const other = body.page.other_form;
-  const celex = /^3\d{4}[a-z]{1,2}\d{4}$/.test(act) ? "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + act.toUpperCase() : null;   // the number as the EU's own register writes it
-  visit("EU " + act.toUpperCase());
-  const linking = await all("/eu-acts/" + enc(act));
-  const node = r => ({ label: short(docName(r.title, r.short_title), 24), sub: number(r.mentions) + (r.mentions === 1 ? " lenke" : " lenker"), hash: "document/" + enc(r.document_id), n: r.mentions });
-  const picture = focusGraph({ label: act.toUpperCase(), sub: "EU-rettsakt" }, [
-    { key: "gjennomforer", nodes: linking.data.filter(r => r.carries_out).map(node).sort((x, y) => y.n - x.n), max: 5 },
-    { key: "nevner", nodes: linking.data.filter(r => !r.carries_out).map(node).sort((x, y) => y.n - x.n), max: 5 }]);
-  show(trailBar(), el("h1", { class: "small" }, "EU-rettsakt " + act.toUpperCase()),
-    el("p", { class: "soft" }, "Nummeret er hentet fra lenken i kilden, slik det står der. Lover og forskrifter som lenker til rettsakten:"),
-    celex ? el("p", { class: "soft source" }, outside(celex, "Les rettsakten hos EUR-Lex"), " (EUs egen side, på engelsk).") : null,
-    other ? el("p", {}, "Samme nummer er også skrevet ", link("eu-act/" + enc(other.act), other.act.toUpperCase()), " i lenker, i " + other.documents +
-      (other.documents === 1 ? " dokument" : " dokumenter") + " som ikke står i denne listen. De to skrivemåtene er ikke slått sammen, fordi det ikke er kjent hva stjernen betyr.") : null,
-    el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Rettsakten og dokumentene som lenker til den"), picture,
-    el("h3", { id: "liste-alle", tabindex: "-1" }, "Alle dokumenter som lenker til rettsakten"),
-    wrap, caveats(body));
-  foot(body);
 }
 
 // Where an act came from, as Lovdata's line in Norsk Lovtidend names it: the proposal, the committee's recommendation and

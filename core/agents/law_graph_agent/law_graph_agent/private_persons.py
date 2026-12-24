@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Collection
 
 PRIVATE_PERSONS = "private_persons"  # why a text is not carried: outside_text.withheld
 ELEVEN_DIGITS = re.compile(r"(?<![0-9A-Za-z.])\d{6} ?\d{5}(?![0-9A-Za-z])")  # not a run of digits inside a checksum
@@ -164,6 +165,13 @@ def mark_of(name: str) -> str:
 
 def _has_a_name_nobody_read(text: str, text_id: str) -> bool:
     return not {mark_of(name) for name in names_in(text)} <= set(NAMES_READ.get(text_id.removeprefix("outside_text:"), ("", ""))[1].split())
+
+
+def holds_an_identity(text: str, read: Collection[str] = ()) -> bool:
+    """Yes when a birth date, a passport number or a national id stands in the text, or something that looks like a person's name and
+    is not one of those someone has read (``read``, marks from ``mark_of``)."""
+    return (bool(_IDENTITY_RE.search(text)) or any(is_national_id(m) for m in ELEVEN_DIGITS.findall(text))
+            or not {mark_of(name) for name in names_in(text)} <= set(read))
 
 
 def is_about_private_persons(heading: str, text: str, tables: int, text_id: str = "") -> bool:

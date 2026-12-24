@@ -28,11 +28,13 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from datetime import date
 from html import escape
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import quote, urldefrag
 
+from . import eunames
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, licence_stated
 
@@ -42,6 +44,8 @@ SHORT_CHARACTERS = 5_000  # a document without sections is given whole on its ye
 WITHHELD = "Teksten vises ikke, fordi den kan navngi privatpersoner"
 NAMED = 40                # regulations named under one section; the rest are counted
 CHANGES = 200
+EU_ACTS = 120             # EU acts on one page; a year with more goes on over the next
+EU_FIRST_YEAR = 1990      # older acts stand on one page
 DRAFT = "[Ikke validert]"
 ROLE = {"right": "rettigheten", "duty": "plikten", "responsibility": "hvem som har ansvaret", "procedure": "saksbehandlingen",
         "may": "noe kommunen kan gjøre", "purpose": "formålet"}  # services.js ROLE
@@ -78,6 +82,7 @@ SOURCE_PAGES = [
     ("nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"),
     ("bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
+    ("eurlex", "EUR-Lex", "https://eur-lex.europa.eu/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
@@ -802,6 +807,72 @@ def _outdated(pages: _Pages) -> None:
             ul(_outdated_row(pages, name, r) for r in part)], says, "outdated-references", files)
 
 
+def _eu_decision(pages: _Pages, d: dict[str, Any]) -> str:
+    """One decision of the EEA Joint Committee, in the portal's words (euacts.js euDecision). A date is the Publications Office's own."""
+    if d.get("original_agreement"):  # an annex to the Agreement as signed: never called a decision of the Committee
+        annex = re.search(r"\b(?:annex|vedlegg)\s+([IVXLC]+)\b", d["title"] or "", re.IGNORECASE)
+        return "sto der fra starten, i " + pages.web(d["url"], (f"vedlegg {annex[1].upper()}" if annex else "et vedlegg") + " slik avtalen ble undertegnet i 1992") + (f", punkt {escape(d['point'])}" if d["point"] else "")
+    decided = date.fromisoformat(d["decided"]) if d["decided"] else None
+    said = pages.web(d["url"], "EØS-komiteens beslutning" + (f" nr. {d['number']}" if d["number"] else "") + (f" av {decided.day}. {MONTHS[decided.month - 1]} {decided.year}" if decided else ""))
+    said += ", som endring av en annen rettsakt" if d["taken_in_as"] == "amendment" else ""
+    if d["in_force_from"]:
+        return said + f", gjelder fra {day(d['in_force_from'])} ifølge EUs egne data"
+    return said + (", som gjelder først når partene har gitt meldinger etter artikkel 103 i EØS-avtalen. Vi vet ikke om det har skjedd" if d["conditional"] else "")
+
+
+def _eu_acts(pages: _Pages, documents: list[list[Any]]) -> None:
+    """The EU acts a Norwegian document says it carries out, a page for each year (issue #577). Names and links only: the act's
+    own text is in the data files. An act with no decision found is said to be that, and never to stand outside the EEA Agreement."""
+    listing, files = "eu-rettsakter.html", ["eu_acts.json", "eu_acts_list.json"]
+    whole = pages.data("eu_acts_list.json", {"columns": [], "rows": []})
+    named = {row["act"]: row for row in (dict(zip(whole["columns"], r)) for r in whole["rows"])}
+    decisions: dict[str, list[dict[str, Any]]] = {}
+    for path in sorted((pages.out / "data" / "eu_text").glob("*.json")):
+        for act, held in json.loads(path.read_text("utf-8"))["acts"].items():
+            decisions[act] = held["decisions"]
+    years: dict[str, list[str]] = defaultdict(list)
+    carried = {act: [documents[r[0]] for r in rows if r[2]] for act, rows in pages.data("eu_acts.json", {}).items()}
+    for act in sorted(act for act, by in carried.items() if by):
+        year = int(act[1:5]) if re.match(r"3\d{4}[a-z]", act) else 0
+        years["andre" if not year else str(year) if year >= EU_FIRST_YEAR else f"for-{EU_FIRST_YEAR}"].append(act)
+
+    def entry(here: str, act: str) -> str:
+        row, by, celex = named.get(act) or {}, carried[act], act.rstrip("*").upper()
+        name = row.get("designation_no") or row.get("short_name")
+        head = f"<strong>{escape(name)}</strong>" if name else f"<strong>{escape(act.upper())}</strong>"
+        head += f' (<span lang="en">{escape(row["short_name"])}</span>)' if name and row.get("short_name") and row["short_name"] != name else ""
+        lines = [head + (f', <span lang="en">{escape(row["subject"])}</span>' if row.get("subject") else "") + "."]
+        if row.get("in_force_in_eu") in (False, 0):
+            lines.append("Ikke lenger i kraft i EU.")
+        lines.append("Gjennomført i " + "; ".join(pages.to(here, pages.document_page[d[0]], doc_name(d[3], d[4])) for d in by[:NAMED])
+                     + (f"; og {number(len(by) - NAMED)} til" if len(by) > NAMED else "") + ".")
+        found = decisions.get(eunames.base(act), [])
+        if found:
+            lines.append("EØS-avtalen: " + "; ".join(_eu_decision(pages, d) for d in found) + ".")
+        elif row.get("eea_status"):
+            lines.append("Vi har ikke funnet den i EØS-avtalen eller i noen beslutning fra EØS-komiteen.")
+        if re.fullmatch(r"3\d{4}[A-Z]{1,2}\d{4}", celex):
+            lines.append(pages.web(f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}", f"Teksten hos EUR-Lex ({celex})") + ".")
+        return " ".join(lines)
+
+    says, order = ["eu_acts", "eu_texts"], sorted(years, key=lambda y: (y.isdigit(), y), reverse=True)
+    none_found = "At vi ikke har funnet en rettsakt i EØS-avtalen, betyr ikke at rettsakten står utenfor EØS-avtalen. Vi har ikke lest alle vedleggene til avtalen, og vi kan mangle beslutninger."
+    ways = []
+    for year in order:
+        title = f"EU-rettsakter fra før {EU_FIRST_YEAR}" if year.startswith("for-") else "EU-rettsakter uten vanlig nummer" if year == "andre" else f"EU-rettsakter fra {year}"
+        parts = [years[year][i:i + EU_ACTS] for i in range(0, len(years[year]), EU_ACTS)]
+        for n, part in enumerate(parts, 1):
+            here = f"eu-rettsakter-{year}" + (f"-{n}" if n > 1 else "") + ".html"
+            called = title + (f", del {n} av {len(parts)}" if len(parts) > 1 else "")
+            ways.append((here, called, len(part)))
+            pages.write(here, called, [p("Rettsakter som minst én norsk lov eller forskrift selv sier at den gjennomfører. ", pages.to(here, listing, "Alle årene"), "."),
+                                       p(none_found) if decisions else "", ul(entry(here, act) for act in part)], says, "eu-acts", files)
+    pages.write(listing, "EU-regler i norsk rett", [
+        p(f"Norske lover og forskrifter sier selv at de gjennomfører {number(sum(map(len, years.values())))} EU-rettsakter. De står etter året i nummeret, det nyeste først."),
+        p("I Norge gjelder en EU-rettsakt bare gjennom den norske loven eller forskriften som tar den inn. Navnene er EUs egne, på engelsk, og teksten i rettsakten står ikke på disse sidene."),
+        p(none_found) if decisions else "", ul(pages.to(listing, here, called) + f" ({number(n)})" for here, called, n in ways)], says, "eu-acts", files)
+
+
 # The way in: the page under les/, what it is called, and what it holds. The front page and les/index.html give the same list.
 WAYS_IN = [
     ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, økonomi, innbyggere og SSBs framskriving, og for noen en oppsummering fra KI"),
@@ -816,6 +887,7 @@ WAYS_IN = [
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
+    ("eu-rettsakter.html", "EU-regler i norsk rett", "EU-rettsakter som norske lover og forskrifter selv sier at de gjennomfører, med stedet i EØS-avtalen der vi har funnet det"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
 ]
 
@@ -830,9 +902,10 @@ def _index(pages: _Pages) -> None:
         ul(["<code>#kommune/1103</code> og <code>#service-area-kommune/…/1103</code>: kommunen med nummer 1103 i " + pages.to(here, "kommuner.html", "listen over kommuner"),
             "<code>#service-type/…</code>: " + pages.to(here, "tjenester.html", "tjenester"), "<code>#service-area/…</code>: " + pages.to(here, "tjenesteomrader.html", "brukere og kostnad"),
             "<code>#document/law:2005-06-17-64</code>, <code>#section/…</code> og <code>#lab/…</code>: loven med den datoen og det nummeret i " + pages.to(here, "lover.html", "lover") + " eller " + pages.to(here, "forskrifter.html", "forskrifter"),
-            "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer")]),
+            "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer"),
+            "<code>#eu-act/32016r0679</code>: rettsakten med det nummeret, under året den er fra, i " + pages.to(here, "eu-rettsakter.html", "EU-regler i norsk rett")]),
         "<h2>Ikke med på disse sidene</h2>",
-        p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
+        p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, teksten i EU-rettsaktene, EU-rettsakter som norske regler bare nevner, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 
@@ -867,6 +940,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _duties_and_reporting(pages)
     _changes(pages)
     _outdated(pages)
+    _eu_acts(pages, documents)
     _index(pages)
     pages.check()
     robots = "User-agent: *\nAllow: /\n"

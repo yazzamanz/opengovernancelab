@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, unquote
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
-from . import VERSION, citedin, ssbexact
+from . import VERSION, citedin, eunames, ssbexact
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -521,6 +521,22 @@ EU_MEASURED = ("How often the rule is right: QA labelled mentions by hand withou
                "\"samt tilhørende\"); that is version 2, the one used here, and it has not been measured.")
 EU_STATEMENTS = {"link_class": "asserted", "review_status": None,
                  "meaning": "the link is the source's own; carries_out or names is read from where the link stands by the rule in basis"}
+# The EU's own texts and the decisions of the EEA Joint Committee (issue #577).
+EU_TEXT_IS = ("The title, the dates and the words of an EU act are the EU's own, in English, from the Publications Office of the European Union. In Norway an act binds only through the Norwegian law or "
+              "regulation that takes it in. The text is the act as first adopted: changes made later are not in it, and the text of the annexes is not here. A program divided the page into recitals and "
+              "articles, and parts_not_read says how many paragraphs it could not place. A recital or an article that tells of a private person is held back, and says so. Only the version in the Official Journal of the European Union is authentic.")
+EU_NAMES_ARE = ("designation_no, short_name and subject are made by a program from the act's English title; they are empty when the title does not fit the rule or this build has no record of the act. "
+                "in_force_in_eu is what the Publications Office says, and says nothing of Norwegian law.")
+EEA_STATUS_IS = ("taken_in means that a decision of the EEA Joint Committee that was read names the act as one it takes into the EEA Agreement, or that an annex to the Agreement as it was signed lists it (original_agreement). "
+                 "no_decision_found means that neither was found, and not that the act is outside the Agreement: not every decision and annex has been read. Whether a decision that waits for notifications has begun to apply, or a later one has taken "
+                 "the act out again, is not checked.")
+EU_TEXT_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                      "meaning": "the words and dates are the Publications Office's own; which act a decision takes in, the act's number and its name are read from the text by a program, and no person has reviewed them"}
+
+
+def _eu_names_say(db: sqlite3.Connection) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """The tables and the caveats that come with the names and the EEA status of an act; none in a build without them."""
+    return (eunames.tables(db), (EU_NAMES_ARE, EEA_STATUS_IS)) if eunames.has_texts(db) else ((), ())
 
 
 def _relation(request: Request) -> str | None:
@@ -537,7 +553,9 @@ def document_eu_acts(request: Request) -> Answer:
     if relation := _relation(request):
         sql += f" AND {relation} > 0"
     rows, page = request.page(sql, args, key="act")
-    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED, CURRENT_LAW_ONLY), page=page)
+    document, (tables, said) = request.path_args["id"], _eu_names_say(request.db)
+    rows = eunames.with_names(request.db, rows, eunames.parts_of_document(request.db, document))
+    return Answer(rows, ("eu_act_mention", "eu_act_document", *tables), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED, *said, CURRENT_LAW_ONLY), page=page)
 
 
 def document_eu_mentions(request: Request) -> Answer:
@@ -565,7 +583,9 @@ def section_eu_acts(request: Request) -> Answer:
     rows = request.rows(
         'SELECT act, COUNT(*) AS mentions, SUM(relation = \'carries_out\') AS carries_out, SUM(relation = \'names\') AS names '
         'FROM "eu_act_mention" WHERE section_id = ? GROUP BY act ORDER BY act', (request.path_args["id"],))
-    return Answer(rows, ("eu_act_mention",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED))
+    tables, said = _eu_names_say(request.db)
+    rows = eunames.with_names(request.db, rows, eunames.parts(request.db, "section_id", request.path_args["id"]).get(request.path_args["id"], {}))
+    return Answer(rows, ("eu_act_mention", *tables), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, EU_MEASURED, *said, CURRENT_LAW_ONLY))
 
 
 CHANGES_ARE = ("A change is what Lovdata's pack says of one: the note under a part of a law that names the acts that have changed it, and the "
@@ -2746,15 +2766,56 @@ def eu_act(request: Request) -> Answer:
 
 
 def eu_acts(request: Request) -> Answer:
-    """Every EU act some document links, with how many documents."""
-    sql, args = "SELECT act, COUNT(*) AS documents, SUM(mentions) AS mentions, SUM(carries_out > 0) AS documents_that_carry_it_out FROM eu_act_document", []
-    if (after := request.get("after")) is not None:
-        sql, args = sql + " WHERE act > ?", [after]
-    rows = request.rows(sql + " GROUP BY act ORDER BY act LIMIT ?", [*args, request.limit + 1])
+    """Every EU act some document links, with how many documents and what the act is called. ``relation`` keeps the acts at least one document carries out, or names."""
+    rows = eunames.list_rows(request.db, _relation(request), request.get("after"), request.limit + 1)
     more = len(rows) > request.limit
     rows = rows[: request.limit]
-    return Answer(rows, ("eu_act_document",), statements=EU_STATEMENTS, caveats=(EU_MENTION, EU_RELATION, CURRENT_LAW_ONLY),
+    return Answer(rows, eu_list_tables(request.db), statements=EU_STATEMENTS, caveats=eu_list_caveats(request.db),
                   page={"limit": request.limit, "next_after": rows[-1]["act"] if more else None})
+
+
+def eu_list_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("eu_act_document", *(("duty_candidate",) if _has_table(db, "duty_candidate") else ()), *_eu_names_say(db)[0])
+
+
+def eu_list_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (EU_MENTION, EU_RELATION, *_eu_names_say(db)[1], *((DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), CURRENT_LAW_ONLY)
+
+
+def eu_text_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("eu_act_text", *eunames.tables(db), "eu_act_document")
+
+
+EU_TEXT_CAVEATS = (EU_TEXT_IS, EU_NAMES_ARE, EEA_STATUS_IS, NOT_LEGAL_ADVICE)
+
+
+def _eu_act_about(request: Request) -> dict[str, Any]:
+    if not eunames.has_texts(request.db):
+        raise ApiError(404, "this build has no texts of EU acts")
+    if (found := eunames.about(request.db, request.path_args["act"])) is None:
+        raise ApiError(404, f"this build has no record of the EU act {request.path_args['act']!r}")
+    return found
+
+
+def eu_act_about(request: Request) -> Answer:
+    """What the EU's own data says of an act, the decisions of the EEA Joint Committee that take it in, and how many Norwegian documents link it."""
+    return Answer(_eu_act_about(request), eu_text_tables(request.db), statements=EU_TEXT_STATEMENTS, caveats=EU_TEXT_CAVEATS)
+
+
+def eu_act_text(request: Request) -> Answer:
+    """The recitals and articles of an act in English, in the act's order. An act whose text was not read has none, and /about says so."""
+    act = _eu_act_about(request)["act"]
+    sql, args = f'SELECT ordinal, {", ".join(eunames.TEXT)} FROM "eu_act_text" WHERE act = ?', [act]
+    if part := request.get("part"):
+        if part not in ("recital", "article"):
+            raise ApiError(400, "part must be recital or article")
+        sql, args = sql + " AND part = ?", [*args, part]
+    after = _offset(request)
+    rows = request.rows(sql + " AND ordinal > ? ORDER BY ordinal LIMIT ?", [*args, after, request.limit + 1])
+    more = len(rows) > request.limit
+    rows = rows[: request.limit]
+    return Answer(rows, eu_text_tables(request.db), statements=EU_TEXT_STATEMENTS, caveats=EU_TEXT_CAVEATS,
+                  page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
 RELATION = Param("relation", "carries_out or names")
@@ -2838,6 +2899,14 @@ NORWEGIAN: dict[str, str] = {
                   "endringsrettsakter; det betyr ikke at dokumentet ikke har noe med rettsakten å gjøre. Noen lover har EØS-henvisningen i en fotnote og "
                   "ikke øverst i dokumentet; en fotnote leses ikke som en slik opplysning, så de står som «nevner». Hvilken artikkel i rettsakten en paragraf "
                   "gjennomfører, er ikke kartlagt."),
+    EU_TEXT_IS: ("Tittelen, datoene og ordene i en EU-rettsakt er EUs egne, på engelsk, fra Den europeiske unions publikasjonskontor. I Norge gjelder en rettsakt bare gjennom den norske loven eller "
+                 "forskriften som tar den inn. Teksten er rettsakten slik den først ble vedtatt: senere endringer er ikke med, og teksten i vedleggene er ikke her. Et program har delt siden i fortalepunkter og "
+                 "artikler, og vi viser hvor mange avsnitt det ikke klarte å plassere. Et punkt eller en artikkel som forteller om en privatperson, vises ikke, og det står der. Bare utgaven i Den europeiske unions tidende er den offisielle."),
+    EU_NAMES_ARE: ("Nummeret, kortnavnet og emnet er laget av et program ut fra rettsaktens engelske tittel. De mangler når tittelen ikke passer regelen, eller når vi ikke har opplysninger om rettsakten. "
+                   "Om den er i kraft i EU, er det publikasjonskontoret som sier, og det sier ikke noe om norsk rett."),
+    EEA_STATUS_IS: ("«Tatt inn» betyr at vi har lest en beslutning fra EØS-komiteen som tar rettsakten inn i EØS-avtalen, eller at rettsakten står i et vedlegg til avtalen slik den ble undertegnet. "
+                    "«Ikke funnet» betyr at vi ikke har funnet noe av dette, og ikke at rettsakten står utenfor avtalen: vi har ikke lest alle beslutninger og vedlegg. Om en beslutning som venter på meldinger fra landene, har begynt å gjelde, eller om en senere "
+                    "beslutning har tatt rettsakten ut igjen, er ikke kontrollert."),
     EU_MEASURED: ("Hvor ofte regelen treffer: QA merket omtaler for hånd uten å se programmets svar, og målte regelen slik den var i commit b9df1a6 (versjon 1). "
                   "Av 100 omtaler av alle slag stemte 100. Av 60 lenker som står før ordene «gjelder som …» i en inkorporasjonsbestemmelse, stemte 59; "
                   "den ene er en merking QA selv var usikker på. Fire skrivemåter som den versjonen leste som «nevner», er rettet etterpå (oppføringer "
@@ -3101,6 +3170,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SHARED_CHAPTER: "Et kapittelnummer er ikke entydig: en del eller et vedlegg kan ha eget kapittel 1.",
     EU_MENTION: "En omtale er en lenke til en EU-rettsakt, slik den står i Lovdatas fil.",
     EU_RELATION: "«Sier selv at det gjennomfører» er dokumentets opplysning, ikke kontrollert mot EØS-avtalen; «nevner» utelukker ingen tilknytning.",
+    EU_TEXT_IS: "EUs egen tekst på engelsk, slik den først ble vedtatt; i Norge gjelder den bare gjennom norsk lov eller forskrift.",
+    EU_NAMES_ARE: "Et program har laget nummer, kortnavn og emne ut fra den engelske tittelen.",
+    EEA_STATUS_IS: "At vi ikke fant noen beslutning fra EØS-komiteen, betyr ikke at rettsakten står utenfor EØS-avtalen.",
     EU_MEASURED: "Treffsikkerheten er målt for versjon 1 av regelen; versjon 2, som brukes her, er ikke målt.",
     DUTIES_ARE: "Uvalidert utkast: et program har funnet ord som kan gi kommuner plikter; det er ingen pliktoversikt.",
     DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
@@ -3297,7 +3369,12 @@ ROUTES: tuple[Route, ...] = (
           (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/documents/{id}/eu-act-mentions", "Each link to an EU act in a document, in the order of the file", document_eu_mentions,
           (RELATION, Param("act", "the act as written in the link"), *PAGING), ("eu_act_mention",)),
-    Route("/v1/eu-acts", "Every EU act some document links", eu_acts, PAGING, ("eu_act_document",)),
+    Route("/v1/eu-acts", "Every EU act some document links, with its name, its EEA status and how many documents that carry it out have duty candidates for kommuner", eu_acts, (RELATION, *PAGING),
+          ("eu_act_document", "eu_act", "duty_candidate")),
+    Route("/v1/eu-acts/{act}/about", "What the EU's Publications Office says of one EU act, and the decisions of the EEA Joint Committee that take it in (issue #577)", eu_act_about, (),
+          ("eu_act", "eu_act_eea_decision", "eu_act_document")),
+    Route("/v1/eu-acts/{act}/text", "The recitals and articles of one EU act in English, as first adopted (issue #577)", eu_act_text,
+          (Param("part", "recital or article; both when not given"), *PAGING), ("eu_act_text",)),
     Route("/v1/eu-acts/{act}", "The documents that link one EU act", eu_act, (RELATION, *PAGING), ("eu_act_document",)),
     Route("/v1/lookup", "Sections of a document by number; may be more than one", lookup,
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),

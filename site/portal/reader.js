@@ -460,6 +460,21 @@ async function legalSourcesOf(doc, section, name, none) {
   // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
   return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
 }
+// The EU's own texts (issue #577). Many acts share a file; which one is found from the act's number, by the same rule as ogl_publish/eunames.py.
+const euBase = act => String(act).toLowerCase().replace(/\*+$/, "").replace(/r\(\d+\)$/, "");
+const euShard = act => { let h = 0; for (const sign of euBase(act)) h = (h * 31 + sign.codePointAt(0)) % 1000003; return String(h % 200).padStart(3, "0"); };
+async function euTextOf(act) {
+  if (!(await file("build.json")).has_eu_texts) throw new Error("Dette bygget har ingen tekster fra EU");
+  const name = "eu_text/" + euShard(act) + ".json", none = "Vi har ingen opplysninger fra EU om rettsakten " + act;
+  const whole = await sameBuild(await file(name).catch(missing(none)), name), found = whole.acts[euBase(act)];
+  if (!found) throw new Error(none);
+  return found;
+}
+// What a row says of an act beside its number: null where the build has no record of it. place is a section's id, or "" for the document.
+function euNamesOf(doc, place, act) {
+  const [designation_no, short_name, subject, eea_status, in_force_in_eu] = (doc.eu_act_names || {})[act] || [null, null, null, null, null];
+  return { designation_no, short_name, subject, eea_status, in_force_in_eu, parts: (((doc.eu_act_parts || {})[place] || {})[act]) || [] };
+}
 async function staticApi(path, params) {
   params = params || {};
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -722,7 +737,7 @@ async function staticApi(path, params) {
     if (parts[2] === "circular-requirements") return legalSourcesOf(doc, section, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
     if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
-    if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
+    if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3], ...euNamesOf(doc, section.id, a[0]) })), "eu_act_rows");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
@@ -780,9 +795,21 @@ async function staticApi(path, params) {
     if (parts[2] === "sections") { const [rows, page] = paged(doc.sections.map(s => ({ ...s, text: undefined, document_id: doc.document.id })), params); return envelope(rows, "section", page); }
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by, true, params);
     if (parts[2] === "eu-acts") {
-      const [rows, page] = paged(doc.eu_acts.map(a => ({ act: a[0], document_id: doc.document.id, mentions: a[1], carries_out: a[2], names: a[3] })), params);
-      return envelope(rows, "eu_acts", page);
+      const kept = params.relation ? doc.eu_acts.filter(a => a[params.relation === "names" ? 3 : 2] > 0) : doc.eu_acts;
+      const [rows, page] = paged(kept.map(a => ({ act: a[0], document_id: doc.document.id, mentions: a[1], carries_out: a[2], names: a[3], ...euNamesOf(doc, "", a[0]) })), params);
+      return envelope(rows, "eu_act_rows", page);
     }
+  }
+  if (parts[0] === "eu-acts" && !parts[1] && params.relation === "carries_out") {   // the list the files hold: the acts some document says it carries out
+    const list = await sameBuild(await file("eu_acts_list.json"), "eu_acts_list.json"), [rows, page] = paged(list.rows, params);
+    return envelope(rows.map(r => Object.fromEntries(list.columns.map((c, i) => [c, r[i]]))), "eu_act_list", page);
+  }
+  if (parts[0] === "eu-acts" && (parts[2] === "about" || parts[2] === "text")) {
+    const kept = await euTextOf(parts[1]);
+    if (parts[2] === "about") return envelope({ ...kept.about, decisions: kept.decisions }, "eu_texts");
+    const rows = kept.text.map(([part, number, heading, title, text, withheld], i) => ({ ordinal: i + 1, part, number, heading, title, text, withheld }));
+    const [slice, page] = paged(params.part ? rows.filter(r => r.part === params.part) : rows, params);
+    return envelope(slice, "eu_texts", page);
   }
   if (parts[0] === "eu-acts" && parts[1]) {
     const acts = await file("eu_acts.json"), act = parts[1];
