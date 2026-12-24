@@ -170,7 +170,7 @@ def build_info(request: Request) -> Answer:
                   tables=tuple(t["table"] for t in manifest["tables"]))
 
 
-DOCUMENT_JSON = ("will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
+DOCUMENT_JSON = ("ministries", "will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
 
 
 def document_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -223,11 +223,76 @@ def documents(request: Request) -> Answer:
         sql, args = sql + " AND kind = ?", [kind]
     if lov_id := request.get("lov_id"):
         sql, args = sql + " AND lov_id = ?", [*args, lov_id]
+    if ministry := request.get("ministry"):
+        sql, args = sql + " AND EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)", [*args, ministry]
     rows, page = request.page(sql, args)
     found = decrees_in_force(request.db)
     data = [document_with_decrees(r, found) for r in rows]
     tables, caveats = _decrees_said(any(map(has_decrees, data)))
     return Answer(data, ("document", *tables), caveats=(*caveats, CURRENT_LAW_ONLY), page=page)
+
+
+MINISTRIES_ARE = ("The ministry is the name Lovdata gives under \"Departement\" in the header of the law or regulation, on the day of the pack: an old act has today's "
+                  "ministry, and a few regulations have Stortinget or Statsministerens kontor. It says where the text belongs in the government, not whom it binds. "
+                  "A document with more than one name is counted under each, so the rows add up to more than the totals in page.")
+MINISTRY_DUTIES_ARE = ("The sections that may put a duty on a kommune are candidates a program found by the words, unreviewed. The program misses duties, more of them in "
+                       "regulations than in laws, so a ministry with no candidate may still have duties for kommuner. Only the first list of candidates (/v1/duties) is counted.")
+
+
+def ministries_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """Each ministry with its laws and regulations, and how many of them have a section that may put a duty on a kommune.
+
+    ``duty_candidates`` is by document. The counts of duties are None in a build without duty candidates; none is not zero.
+    """
+    with_duties = _has_table(db, "duty_candidate")
+    duties_on = {r[0]: r[1] for r in db.execute('SELECT document_id, COUNT(*) FROM "duty_candidate" GROUP BY document_id')} if with_duties else {}
+    names = ("laws", "regulations", "laws_with_duty_candidates", "law_duty_candidates", "regulations_with_duty_candidates", "regulation_duty_candidates")
+
+    def empty() -> dict[str, Any]:
+        return {n: None if "duty" in n and not with_duties else 0 for n in names}
+
+    total, found, without = empty(), {}, {"laws_without_a_ministry": 0, "regulations_without_a_ministry": 0}
+    for key, kind, written in db.execute('SELECT id, kind, ministries FROM "document" ORDER BY id'):
+        many, one = ("laws", "law") if kind == "law" else ("regulations", "regulation")
+        ministries = json.loads(written) if written else []
+        without[f"{many}_without_a_ministry"] += not ministries
+        for row in (total, *(found.setdefault(m, empty()) for m in ministries)):
+            row[many] += 1
+            if key in duties_on:
+                row[f"{many}_with_duty_candidates"] += 1
+                row[f"{one}_duty_candidates"] += duties_on[key]
+    rows = [{"ministry": m, **row} for m, row in found.items()]
+    rows.sort(key=lambda r: (-(r["law_duty_candidates"] or 0), -r["laws"], -r["regulations"], r["ministry"]))
+    return {"rows": rows, "page": {"ministries": len(rows), **total, **without}, "duty_candidates": duties_on if with_duties else None}
+
+
+def ministry_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), CURRENT_LAW_ONLY)
+
+
+def ministry_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("document", *(("duty_candidate",) if _has_table(db, "duty_candidate") else ()))
+
+
+def ministries(request: Request) -> Answer:
+    """Every ministry, the one with most sections of law that may put a duty on a kommune first."""
+    found = ministries_of(request.db)
+    return Answer(found["rows"], ministry_tables(request.db), statements=MINISTRY_STATEMENTS, caveats=ministry_caveats(request.db), page=found["page"])
+
+
+def ministry(request: Request) -> Answer:
+    """One ministry with its laws and then its regulations, those with most duty candidates first."""
+    name, found = request.path_args["name"], ministries_of(request.db)
+    row = next((r for r in found["rows"] if r["ministry"] == name), None)
+    if row is None:
+        raise ApiError(404, f"no law or regulation in this build names the ministry {name!r}")
+    duties_on, decrees = found["duty_candidates"], decrees_in_force(request.db)
+    documents = [{**{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")}, "in_force_decree": brief_decree(decrees, d["id"]),
+                  "ministries": json.loads(d["ministries"]), "duty_candidates": None if duties_on is None else duties_on.get(d["id"], 0)}
+                 for d in request.rows('SELECT * FROM "document" WHERE EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)', (name,))]
+    documents.sort(key=lambda d: (d["kind"] != "law", -(d["duty_candidates"] or 0), d["id"]))
+    tables, said = _decrees_said(any(d["in_force_decree"] for d in documents))
+    return Answer({**row, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
 
 
 def document(request: Request) -> Answer:
@@ -1231,8 +1296,9 @@ SECTION_SERVICES_ARE = ("The services beside a section are this project's readin
                         "others are there because an AI model read the chapter the section stands in, or the whole law or regulation, as being about the "
                         "service; via says which, and that the section itself mentions the service is not claimed. The model read titles, not the text of "
                         "every section. A section without a service here may still matter to one.")
-SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function or service area. They are never the cost "
-                           "or the users of one section or one service: a function can hold several services. Where there is no figure, SSB counts none "
+SECTION_SERVICE_FIGURES = ("Spending and users are SSB's figures for the whole country and for a whole KOSTRA function, service area or service. They are never the cost "
+                           "or the users of one section, and spending is not that of one service: a function can hold several. A count may be of the service itself; "
+                           "that it belongs to the service is a draft no person has reviewed. Where there is no figure, SSB counts none "
                            "or this project has not read it; it is never zero.")
 SECTION_SERVICES_READ = ("The services beside a section are this project's reading, and no person has reviewed it. Only services read from the section itself are "
                          "here: this build has no reading of what each chapter is about. A section without a service here may still matter to one.")
@@ -1286,13 +1352,20 @@ def section_services_of(db: sqlite3.Connection, section_id: str | None = None) -
         lines = [dict(r, functions=json.loads(r["functions"])) for r in map(dict, db.execute(
             'SELECT c.id, c.service_area_id, c.label, c.functions, c.users, c.users_label, c.users_year, c.kommuner_with_users, c.users_table '
             'FROM "service_area_cost" AS c WHERE c.users IS NOT NULL ORDER BY c.id'))]
+    counted: dict[str, list[dict[str, Any]]] = {}
+    if wanted and _has_table(db, "service_count"):
+        for r in map(dict, db.execute('SELECT id, count, words, contents_label, part_label, ssb_table, year, generated_by, drafted, service_types FROM "service_count" ORDER BY id')):
+            for kind in json.loads(r.pop("service_types")):
+                counted.setdefault(kind, []).append(dict(r, generated_by=json.loads(r["generated_by"])))
     services = {}
     for r in map(dict, db.execute('SELECT id, label, level, recipients, kostra_functions, review_status FROM "service_type" ORDER BY id')) if wanted else ():
         if r["id"] in wanted:
             functions = json.loads(r.pop("kostra_functions"))
             services[r["id"]] = dict(r, kostra_functions=functions, registered_services=registered.get(r["id"], []),
                                      spending=[spending[c] for c in functions if c in spending],
-                                     users=[line for line in lines if set(line["functions"]) & set(functions)])
+                                     counts=counted.get(r["id"], []),
+                                     # a count of the service itself says more than the users of the whole line of cost it is part of
+                                     users=[] if r["id"] in counted else [line for line in lines if set(line["functions"]) & set(functions)])
     return {"services": services, "sections": ties, "through_chapters": _has_table(db, "section_service_tie")}
 
 
@@ -1302,7 +1375,7 @@ def section_services_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
 
 def section_services_tables(db: sqlite3.Connection) -> tuple[str, ...]:
     return ("service_type", "service_type_basis", *(t for t in ("section_service_tie", "service_type_catalogue_service", "catalogue_service", "kostra_function",
-                                                                "kostra_function_fylkeskommune", "service_area_cost") if _has_table(db, t)))
+                                                                "kostra_function_fylkeskommune", "service_area_cost", "service_count") if _has_table(db, t)))
 
 
 def section_services(request: Request) -> Answer:
@@ -1806,11 +1879,22 @@ FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: 
                      "was never in them, and the register may be out of date. It says only that the document named is not in the data.")
 FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
                  "this API have not been confirmed by the publisher. The data is shown so marked.")
+FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
+               "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
+               "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
 FORMS_STATEMENTS = {"link_class": "asserted", "review_status": None,
                     "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
-FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, d.title AS to_document_title, '
+FORM_LINK_ROW = ('SELECT l.*, f.number AS form_number, f.title AS form_title, f.owner_name, f.units_stated, f.hours_per_year, d.title AS to_document_title, '
                  'd.short_title AS to_document_short_title, d.kind AS to_document_kind FROM "form_link" AS l JOIN "form" AS f ON f.id = l.form_id '
                  'LEFT JOIN "document" AS d ON d.id = l.to_document_id')
+
+
+FORM_JSON = ("purposes", "asks_for", "attachments", "reuses", "occasions", "languages", "industries", "organisation_forms")
+
+
+def form_of(row: Any) -> dict[str, Any]:
+    """A row of ``form`` as it is answered: its lists as lists."""
+    return dict(row, only_with_employees=bool(row["only_with_employees"]), **{k: json.loads(row[k]) for k in FORM_JSON})
 
 
 def _has_forms(request: Request) -> None:
@@ -1821,14 +1905,14 @@ def _has_forms(request: Request) -> None:
 def forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page('SELECT * FROM "form" WHERE 1 = 1', [])
-    return Answer(rows, ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def form(request: Request) -> Answer:
     _has_forms(request)
-    row = request.one("form", request.path_args["id"])
+    row = form_of(request.one("form", request.path_args["id"]))
     row["legal_basis"] = request.rows(f"{FORM_LINK_ROW} WHERE l.form_id = ? ORDER BY l.id", (request.path_args["id"],))
-    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE))
+    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE))
 
 
 def section_forms(request: Request) -> Answer:
@@ -1836,7 +1920,15 @@ def section_forms(request: Request) -> Answer:
     request.one("section", request.path_args["id"])
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_id = ?", [request.path_args["id"]], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+
+
+def hours_on(db: Any) -> Any:
+    """For a document's id: the hours a year of the forms that state it, each form once; None when none of them has hours."""
+    def of(document: str) -> float | None:
+        total = db.execute('SELECT SUM(hours_per_year) FROM "form" WHERE id IN (SELECT form_id FROM "form_link" WHERE to_document_id = ?)', (document,)).fetchone()[0]
+        return None if total is None else round(total, 1)
+    return of
 
 
 def document_forms(request: Request) -> Answer:
@@ -1845,22 +1937,22 @@ def document_forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_document_id = ?", [request.path_args["id"]], alias="l")
     total = request.rows('SELECT COUNT(*) AS links, COUNT(DISTINCT form_id) AS forms FROM "form_link" WHERE to_document_id = ?', (request.path_args["id"],))[0]
-    page.update(links=total["links"], forms=total["forms"])
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_LICENCE), page=page)
+    page.update(links=total["links"], forms=total["forms"], hours_per_year=hours_on(request.db)(request.path_args["id"]))
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def form_links(request: Request) -> Answer:
     """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.target_status = 'not_in_current_pack'", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
 
 
 SCREENING_IS = ("These are counts of links that are already in the data: what refers to a provision from other documents, the regulations "
@@ -1874,6 +1966,8 @@ SCREENING_LIMITS = ("What the counts do not see: circulars, court decisions and 
                     "duties in it cost. Acts in notes are counted for laws only, since the notes of regulations are not read, and a law's note "
                     "names acts back to different years for different sections. A count cannot be compared across laws of different age and size "
                     "without knowing that.")
+MINISTRY_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                       "meaning": "the ministry is stated by Lovdata; the counts of sections that may put a duty on a kommune are of unreviewed candidates"}
 COUNTED = {"link_class": "asserted", "review_status": None,
            "meaning": "counts of links the sources themselves state; no link is made by this project and no row is a proposal"}
 SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
@@ -2133,7 +2227,7 @@ def duties(request: Request) -> Answer:
     statements, measured = DUTIES_BY_KIND[kind]
     start = _offset(request)
     rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, d.in_force_state, d.in_force_next, COUNT(*) AS candidates, '
-                        "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
+                        "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune, d.ministries "
                         'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? GROUP BY c.document_id '
                         "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (kind, request.limit + 1, start))
     more = len(rows) > request.limit
@@ -2141,7 +2235,7 @@ def duties(request: Request) -> Answer:
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
     decrees = decrees_in_force(request.db)
-    data = [{**r, "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
+    data = [{**document_row(r), "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
     tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
     return Answer(data, ("duty_candidate", "document", *tables), statements=statements, caveats=(*said, DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
@@ -2375,7 +2469,7 @@ KOR_FIGURES = ("The minutes are the register's estimate of the time one submissi
                "one kommune sends. The two must not be multiplied, or summed over rows, into the time kommuner use on reporting.")
 KOR_STATEMENTS = {"link_class": "asserted", "review_status": None,
                   "meaning": "stated by the register itself; target_status says whether the document named is in Lovdata's packs"}
-_KOR_JSON = ("areas", "how_it_comes", "organisation_forms", "other_basis")
+_KOR_JSON = ("deadlines", "asks_for", "reuses", "areas", "how_it_comes", "organisation_forms", "other_basis")
 
 
 def kor_duties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
@@ -2630,6 +2724,11 @@ NORWEGIAN: dict[str, str] = {
                          "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
                          "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
                          "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
+                     "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
+                     "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
+    MINISTRY_DUTIES_ARE: ("Paragrafene som kan legge en plikt på kommunen, er kandidater et program har funnet ut fra ordene, og ingen har validert dem. Programmet finner ikke alle pliktene, og det "
+                          "mangler flere i forskrifter enn i lover. Et departement uten kandidater kan derfor likevel ha plikter for kommunene. Bare den første listen over kandidater er talt."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
@@ -2676,7 +2775,7 @@ NORWEGIAN: dict[str, str] = {
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
-                        "området er lest ut av, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+                        "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -2706,8 +2805,9 @@ NORWEGIAN: dict[str, str] = {
                            "likevel ha noe å si for en."),
     SECTION_SERVICES_READ: ("KI har koblet tjenester til paragrafen ut fra teksten i den, og ingen person har validert det. Hva resten av kapitlet handler om, er ikke vurdert her. "
                             "En paragraf uten tjeneste her kan likevel ha noe å si for en."),
-    SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon eller et helt tjenesteområde. De er aldri kostnaden eller brukerne "
-                              "til én paragraf eller én tjeneste: en funksjon kan romme flere tjenester. Der tallet mangler, teller SSB det ikke, eller vi har "
+    SECTION_SERVICE_FIGURES: ("Kostnad og brukere er SSBs tall for hele landet og for en hel KOSTRA-funksjon, et tjenesteområde eller en tjeneste. De er aldri kostnaden eller brukerne "
+                              "til én paragraf, og kostnaden er ikke for én tjeneste: en funksjon kan romme flere. Et brukertall kan gjelde tjenesten selv; at det hører "
+                              "til tjenesten, er et utkast ingen person har validert. Der tallet mangler, teller SSB det ikke, eller vi har "
                               "ikke hentet det ennå; det er aldri null."),
     BUILD_BASIS_IS: ("Grunnlaget viser hva portalen har for å bygge en tjeneste, og hva som mangler: paragrafer, forskrifter, rundskriv og tall, og for noen få "
                      "tjenester også regler, data, saksgang og testtilfeller. Den delen er skrevet av en KI-økt, som er navngitt, og ingen fagperson har lest den. "
@@ -2716,8 +2816,8 @@ NORWEGIAN: dict[str, str] = {
     SOLUTIONS_ARE: ("Løsningene og katalogene er en liste en KI-økt har laget fra utgivernes egne sider den dagen som står der. Den er ikke fullstendig, og den sier ikke at en "
                     "løsning er god, sikker eller følger norske regler. Lisens står bare der en lisens er lest."),
     SERVICE_TYPES_ARE: ("En tjenestetype er en type tjeneste en kommune eller fylkeskommune yter, skrevet ned av en språkmodell ut fra lovteksten: "
-                        "hvem som får den, og paragrafene den er lest ut av, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
-                        "er skrevet av en KI-økt, og hver oppføring sier hvilken modell og hvilken dag. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
+                        "hvem som får den, og paragrafene den bygger på, hver med en rolle (rettigheten, plikten, hvem som har ansvaret). Listen "
+                        "er skrevet av KI, og hver oppføring sier hvilken modell og hvilken dag. Ingen som kjenner fagfeltet, har gått gjennom den, og ingen jurist har vurdert en oppføring: den "
                         "er et utkast en person må gå gjennom, ikke en oversikt over hva kommunene må tilby. Den er ikke fullstendig: bare noen "
                         "lover er gjennomgått, og ikke alle tjenester i de lovene har en oppføring. Noen oppføringer hviler på en sentral "
                         "forskrift. De registrerte tjenestene ved en oppføring har en kommune lagt inn i Felles datakatalog; at de hører til "
@@ -2759,6 +2859,10 @@ NORWEGIAN: dict[str, str] = {
     FORMS_ARE: ("Et skjema er et rapporteringsskjema i Oppgaveregisteret hos Brønnøysundregistrene: et skjema en statlig etat bruker for å hente inn "
                 "opplysninger fra næringslivet. Lovhjemmelen er den registeret selv oppgir, slått opp i Lovdatas filer. Ingenting er utledet av skjemaets "
                 "navn eller formål. Skjemaer og tjenester for innbyggere, og kommunenes, står ikke i registeret og er ikke med."),
+    FORMS_HOURS: ("Timer per år er regnet ut: minuttene registeret oppgir for én innsending, ganget med innsendingene det oppgir for et år. Begge er "
+                  "etatens egne anslag, ikke målinger, og noen er runde gjetninger. Innsendingene er lest som tall for "
+                  "hele landet; registeret sier det ikke med ord. Et skjema "
+                  "som oppgir flere lover, teller fullt under hver av dem, så timene kan ikke legges sammen på tvers av lover."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
@@ -2818,6 +2922,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
     REPORTING_IS: "Et program har funnet ord som kan pålegge rapportering eller dokumentasjon; ingen rad er validert.",
     REPORTING_MEASURED: "KI-måling: listen mangler mye, omtrent like mange paragrafer som den har, eller flere.",
+    MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
+    MINISTRY_DUTIES_ARE: "Pliktene er kandidater fra et program, ikke validert, og listen er ikke fullstendig.",
     SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
     SUPERVISION_MEASURED: "KI-måling: listen mangler flere paragrafer enn den har, og mange rader med generelle ord gjelder andre.",
     SCREENING_IS: "Dette er tellinger av lenker; et høyt tall er ikke et forslag om å forenkle noe.",
@@ -2842,6 +2948,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
+    FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
     FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
@@ -2857,7 +2964,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
-    SECTION_SERVICE_FIGURES: "Kostnad og brukere gjelder hele landet og en hel funksjon eller et helt tjenesteområde, aldri én paragraf eller tjeneste.",
+    SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
@@ -2865,7 +2972,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
     Route("/v1/documents", "Laws and regulations", documents,
-          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), *PAGING), ("document", "in_force_decree")),
+          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), Param("ministry", "a ministry's name as /v1/ministries gives it"), *PAGING),
+          ("document", "in_force_decree")),
+    Route("/v1/ministries", "The ministries Lovdata's headers name, each with its laws and regulations and how many have a section that may put a duty on a kommune (unreviewed candidates)",
+          ministries, (), ("document", "duty_candidate")),
+    Route("/v1/ministries/{name}", "One ministry with its laws and regulations", ministry, (), ("document", "duty_candidate", "in_force_decree")),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),

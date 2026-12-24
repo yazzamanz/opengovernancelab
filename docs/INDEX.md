@@ -9,7 +9,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
-| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131; PR #130 |
+| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536; PR #130 |
 | [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
@@ -46,8 +46,11 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-kor-register.md](lab/2026-12-22-kor-register.md) | lab | proposed | 2026-12-22 | issues #122, #235; PRs #371, #400 |
+| [docs/lab/2026-12-23-outdated-references.md](lab/2026-12-23-outdated-references.md) | lab | proposed | 2026-12-23 | issues #119, #216, #554 |
 | [docs/lab/2026-12-22-reporting-duties.md](lab/2026-12-22-reporting-duties.md) | lab | proposed | 2026-12-22 | issues #122, #235, #254; PR #371 |
+| [docs/lab/2026-12-22-sources-kept-and-shown.md](lab/2026-12-22-sources-kept-and-shown.md) | lab | proposed | 2026-12-22 | issues #429, #73, #74, #75, #76, #121, #235; PR #428 |
 | [docs/lab/2026-12-22-kinds-of-duty.md](lab/2026-12-22-kinds-of-duty.md) | lab | proposed | 2026-12-22 | issues #122, #198, #217, #234, #271 |
 | [docs/lab/2026-12-22-supervision-powers.md](lab/2026-12-22-supervision-powers.md) | lab | proposed | 2026-12-22 | issues #122, #234; PR #359 |
 | [docs/lab/2026-12-22-duty-indicators-and-kostra.md](lab/2026-12-22-duty-indicators-and-kostra.md) | lab | proposed | 2026-12-22 | issues #122, #232, #233 |
+| [docs/lab/2026-12-22-ai-models-reading-law.md](lab/2026-12-22-ai-models-reading-law.md) | lab | proposed | 2026-12-22 | issues #122, #215, #327, #331; PRs #330, #353, #476 |
 | [docs/notes/2026-12-22-decisions.md](notes/2026-12-22-decisions.md) | notes | draft | 2026-12-22 | issues #121, #152, #258, #271; PR #444 |

@@ -104,7 +104,7 @@ NAMED: dict[tuple[str, str], str] = {
 KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
-_FORM = "the purpose of a form, as Oppgaveregisteret writes it"
+_FORM = "the purpose of a form and what it asks for, as Oppgaveregisteret writes it"
 _LAW = "the text of a law or a regulation, as Lovdata publishes it"
 _LAW_BEFORE = "the text of a law or a regulation, as Lovdata published it before it changed"
 ADDRESSES: dict[str, str] = {
@@ -132,6 +132,11 @@ ADDRESSES: dict[str, str] = {
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
+    # The same official texts on the ordinary pages (plainpages.py), which are made from the files above and hold no other.
+    "les/dokument/*.html": _LAW,
+    "les/tjeneste/*.html": _LAW,
+    "les/skjemaer/*.html": _FORM,
+    "les/rapportering.html": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
 }
 
 _FOLD = str.maketrans({"ø": "o", "æ": "ae", "å": "a"})
@@ -245,6 +250,9 @@ def place_of(relative: str) -> str:
     for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
+    for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):
+        if relative.startswith(folder) and relative.endswith(".html"):
+            return f"{folder}*.html"
     if relative.startswith("data/build_basis/"):
         return "data/build_basis/*" + Path(relative).suffix
     return relative

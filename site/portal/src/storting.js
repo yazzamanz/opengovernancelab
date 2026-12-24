@@ -73,10 +73,10 @@ async function lawDecisionView(id) {
     caveats(body));
   foot(body);
 }
-// "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91".
+// "lov/2020-06-19-91" as it is cited: "lov 19.6.2020 nr. 91". A link with only a date is stored with the number 0, which is no number and is not written.
 function actWords(href) {
   const m = /^(lov|forskrift)\/(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?/.exec(href || "");
-  return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (m[5] ? " nr. " + Number(m[5]) : "") : String(href || "");
+  return m ? m[1] + " " + Number(m[4]) + "." + Number(m[3]) + "." + m[2] + (Number(m[5]) ? " nr. " + Number(m[5]) : "") : String(href || "");
 }
 // A law is changed by a law. When Lovdata's link for a law's change goes to something filed as a regulation (a constitutional
 // amendment announced by resolution, a treaty change), it is not called a regulation: it is a decision Lovdata files as one.

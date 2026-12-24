@@ -98,6 +98,10 @@ const NOW = [
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
     limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Den første listen mangler mange: I forskrifter har den under halvparten av paragrafene med en plikt. Flere, også funnet av KI, står på en egen liste." },
+  { thing: "kommune", title: "Hvilke departementer kommer kommunens plikter fra?", roles: ["kommuneleder", "jurist", "storting"], draft: true,
+    text: "Se hvilket departement hver lov og forskrift hører til, og hvor mange av dem som har paragrafer som kan legge en plikt på kommunen.",
+    go: ["departementer", "Se departementene"],
+    limits: "Departementet er det Lovdata oppgir. Pliktene er et utkast fra et program, ikke validert, og mange mangler." },
   { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
@@ -129,7 +133,7 @@ const ROLES = {
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
   jurist: { letter: "J", name: "Kommunejurist", title: "Hvilke plikter legger loven på kommunen?", start: () => ["duties", "Se kandidatene, lov for lov"],
     text: "For jurister og dem som har internkontrollen: paragrafene der et program har funnet «kommunen skal», og tjenestene prosjektet har lest ut av lovene. Alt er utkast, merket «Ikke validert»." },
-  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["forms-outside", "Se skjemaene med en hjemmel som ikke er i dataene"],
+  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
     text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke er i datagrunnlaget." },
 };
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
@@ -157,7 +161,7 @@ const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service
   ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
 const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
-  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det tar et minutt og krever ingen konto." };
+  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
   const order = [...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first));   // the role's thing first; the rest keep their order
   return el("div", { class: "groups" }, order.map(([key, name, start]) => { const mine = tasks.filter(c => c.thing === key);

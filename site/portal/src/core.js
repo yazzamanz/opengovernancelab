@@ -1,5 +1,7 @@
 "use strict";
 const view = document.getElementById("view");
+// What a tool that runs no script reads instead of the page (ogl_publish.plainpages): taken away before the first view is drawn.
+{ const front = document.getElementById("plain-front"); if (front && front.remove) front.remove(); }
 const TYPE = { HENVISER_TIL: "viser til", HJEMLER: "har hjemmel i", HJEMMEL_IN_TEXT: "nevner som hjemmel i teksten", ENDRER: "endrer", OPPHEVER: "opphever" };
 const TYPE_IN = { HENVISER_TIL: "henvisninger", HJEMLER: "hjemler (fra forskriftens hode)", HJEMMEL_IN_TEXT: "steder der ordene «hjemmel i» står i teksten", ENDRER: "endringer", OPPHEVER: "opphevelser" };
 // A legal basis is of two types (issue #174). A regulation's header names the provisions it is issued under (HJEMLER):
@@ -205,10 +207,15 @@ const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").i
 const pageOf = p => p.page || sourcePage(p.source);   // a view can name the page of a source itself, when one source has several
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
+// The day SSB's figures were read (issue #547). A build can use figures from an earlier day when SSB does not answer, so it is always said.
+const figuresRead = provenance => {
+  const days = [...new Set(provenance.filter(p => p.source === "ssb-kostra" && p.retrieved_at).map(p => p.retrieved_at.slice(0, 10)))].sort().map(day);
+  return days.length ? "Tall hentet fra SSB " + days.join(" og ") + "." : null;
+};
 // The sources of the view, under its heading, each with the way to it. The footer has them again with their licences.
 function openableSources(provenance) {
   const pages = [...new Map(provenance.map(pageOf).filter(Boolean).map(page => [page[1] + page[2], page])).values()];
-  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)])) : null;
+  return pages.length ? el("p", { class: "soft sources" }, pages.length === 1 ? "Kilde: " : "Kilder: ", pages.map(([, name, href], i) => [i ? " · " : "", outside(href, name)]), figuresRead(provenance) ? ". " + figuresRead(provenance) : null) : null;
 }
 // The act as it was announced in Norsk Lovtidend, at Lovdata. Lovdata's own id for it is "LTI/" and the link's words
 // ("LTI/forskrift/2026-12-11-2762"), and its page is /dokument/ and that id. Lovtidend is there from 2001. On 22 Dec 2026 all but

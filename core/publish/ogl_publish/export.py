@@ -5,6 +5,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
 
     data/build.json            the build, its sources and licences, and the caveats every view shows
     data/documents.json        every law and regulation: id, kind, titles, counts
+    data/ministries.json       each ministry Lovdata's headers name, with counts, and the duty candidates by document
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
@@ -36,6 +37,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
+    les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
+    robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
@@ -56,7 +59,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, privacy, sectionhistory
+from . import api, buildbasis, outsidelinks, plainpages, privacy, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -198,7 +201,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     decrees = api.decrees_in_force(db)  # what Lovtidend's decrees say of a law the field does not call wholly in force (issue #283)
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
                                            d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"],
-                                           api.brief_decree(decrees, d["id"])] for d in documents])
+                                           api.brief_decree(decrees, d["id"]), json.loads(d["ministries"]) if d["ministries"] else None] for d in documents])
+    # Each ministry with its counts, and the duty candidates by document; the reader joins the titles from documents.json.
+    writer.write("data/ministries.json", api.ministries_of(db))
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -358,7 +363,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_forms = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"))
     forms_on: dict[str, int] = {}
     if has_forms:
-        writer.write("data/forms.json", [dict(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
+        writer.write("data/forms.json", [api.form_of(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
         writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
         forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
 
@@ -535,17 +540,18 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
+        "ministries": list(api.ministry_caveats(db)),
         "more_duties": ([*api.more_duties_say(db), api.CURRENT_LAW_ONLY] if has_more_duties else []),
         "document_more_duties": ([*api.more_duties_say(db)] if has_more_duties else []),
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
-        "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
-        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
-        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
+        "forms": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "forms_list": [api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS, api.FORMS_LICENCE],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS, api.FORMS_LICENCE],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
@@ -575,6 +581,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        **({"kommune": provenance(*api.KOMMUNE_TABLES)} if kommuner else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance(*api.law_decision_tables(db)),
+                       "ministries": provenance(*api.ministry_tables(db)),
                        **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
@@ -630,6 +637,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
+                       "ministries": api.MINISTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "circular_requirements": api.FOUND_BY_TWO_MODELS,
                        "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
@@ -646,13 +654,17 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             feeds.append(f"feed/{name}")
     if kommune_borders is not None:
         shutil.copyfile(kommune_borders, out / "data" / "kommunegrenser.json")
+    # The main content as ordinary pages, for a reader that runs no script. They are made from the files above.
+    plain = plainpages.write(out, site_url)
+    if writer.files + plain > MAX_FILES:
+        raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):
             if path.is_file():
                 shutil.copy2(path, out / path.name)
-        (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
+        (out / "index.html").write_text(plainpages.front(page(site)), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
     links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
     writer.write(outsidelinks.FILE, links)
@@ -663,5 +675,5 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "feeds": feeds, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "plain_pages": plain, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

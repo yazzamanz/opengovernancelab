@@ -7,10 +7,11 @@ import json
 import sys
 import tarfile
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
-from ogl_publish.api import FORMS_LICENCE, ROUTES, Api, openapi
+from ogl_publish.api import FORMS_LICENCE, MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from ogl_publish.portal import page as portal_page
 from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
@@ -26,8 +27,10 @@ OUT = f"outside_text:{LAW}:vedlegg-1"   # text outside the sections (issue #515)
 
 def small_graph() -> dict:
     nodes = [
-        {"id": LAW, "type": "law", "title": "Lov om prøving", "short_title": "Prøveloven", "eli": "https://lovdata.no/eli/lov/2001/01/01/1", "lov_id": "2001-01-01-1"},
-        {"id": REG, "type": "forskrift", "title": "Forskrift om prøving av barnehager", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2", "lov_id": "2002-02-02-2"},
+        {"id": LAW, "type": "law", "title": "Lov om prøving", "short_title": "Prøveloven", "eli": "https://lovdata.no/eli/lov/2001/01/01/1", "lov_id": "2001-01-01-1",
+         "ministries": ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"]},
+        {"id": REG, "type": "forskrift", "title": "Forskrift om prøving av barnehager", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2", "lov_id": "2002-02-02-2",
+         "ministries": ["Kunnskapsdepartementet"]},
         {"id": "chapter:2001-01-01-1:kapittel-1", "type": "chapter", "law_id": LAW, "number": "1", "title": "Innledning"},
         {"id": "chapter:2002-02-02-2:0", "type": "chapter", "law_id": REG, "number": "0", "title": "Uten kapittel"},
         {"id": S1, "type": "section", "law_id": LAW, "chapter_id": "chapter:2001-01-01-1:kapittel-1", "number": "1", "title": "Formål", "status": "in_force"},
@@ -53,7 +56,8 @@ def small_graph() -> dict:
 def document_file(dokid: str, title: str, header: str, body: str) -> str:
     legacy = ("LOV-" if "/lov/" in dokid else "FOR-") + dokid.rsplit("/", 1)[1]   # as the packs write it; the parser reads the id from it
     return (f'<html lang="nb"><head><title>{title}</title></head><body><header class="documentHeader"><dl class="data-document-key-info">'
-            f'<dt class="legacyID">Datokode</dt><dd class="legacyID">{legacy}</dd><dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>{header}</dl></header>'
+            f'<dt class="legacyID">Datokode</dt><dd class="legacyID">{legacy}</dd><dt class="dokid">DokumentID</dt><dd class="dokid">{dokid}</dd><dt class="title">Tittel</dt><dd class="title">{title}</dd>'
+            f'<dt class="ministry">Departement</dt><dd class="ministry"><ul><li>Kunnskapsdepartementet</li></ul></dd>{header}</dl></header>'
             f'<main class="documentBody" id="dokument">{body}</main></body></html>')
 
 
@@ -100,10 +104,13 @@ FORM, FORM2 = "service:brreg:101", "service:brreg:102"
 WHEN = {"provenance": {"retrieved_at": "2026-12-19T17:50:07Z"}}
 FORMS = [
     {"id": FORM, "form_number": "BR-1080", "title": "Melding om prøving", "owner": {"id": "974760673", "name": "REGISTERENHETEN I BRØNNØYSUND"},
-     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/skjema"],
+     "purpose": "Holde oversikt over prøving.", "target_group": {"units_stated": 11923}, "web_addresses": ["https://www.brreg.no/skjema", "https://www.brreg.no/annen"],
+     "approved_as_written": "23.12.2025 08:42:37",
+     "content": {"asks_for": ["Kontaktinformasjon"], "occasions": [{"kind": "Søknad / registrering", "times_per_year": None, "deadlines": []}],
+                 "minutes_electronic": 5, "minutes_paper": 10, "submissions_per_year": 882, "paper_share_pct": 34, "hours_per_year": 98.5},
      "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101", **WHEN},
     {"id": FORM2, "form_number": "RF-1", "title": "Oppgave over barnehager", "owner": {"id": "974761076", "name": "SKATTEETATEN"}, "purpose": None,
-     "target_group": {}, "web_addresses": [], "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
+     "target_group": {}, "web_addresses": ["https://www.example.org/skjema"], "content": {"hours_per_year": 1.5}, "uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/102", **WHEN},
 ]
 
 
@@ -229,10 +236,10 @@ BUILD_SOLUTIONS = {"generated_by": {"model": "test-model", "version": "2026-12-2
                    "shared_parts": [{**_ENTRY, "id": "skjema", "title": "Skjemabyggeren", "kind": "source_available", "licence": None, "does": "Lager skjemaer."}],
                    "catalogues": [{**_ENTRY, "id": "katalog", "title": "Katalogen", "state": "open", "holds": "Flere systemer."}]}
 CATALOGUE = [
-    {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
+    {"id": FORM, "type": "public_service", "title": {"nb": "Melding om prøving", "en": "Notice of testing"}, "description": {"en": "Say that you test.", "nb": "Meld fra om at du prøver."}, "legal_link_count": 3, "catalogue_page": "https://data.norge.no/nb/services/1",
      "competent_authority": [{"id": "974760673", "id_scheme": "no-orgnr", "name": {"nb": "Registerenheten i Brønnøysund"}}],
      "contact_points": [{"email": ["en.person@etat.example"]}], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z", "query_sha256": "e" * 64}},
-    {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
+    {"id": "service:altinn:prove", "type": "public_service", "title": {"nn": "Søknad om prøving"}, "description": {"nn": "Søknad om prøving"}, "legal_link_count": 0, "catalogue_page": "https://data.norge.no/nb/services/2",
      "competent_authority": [{"id": "971526920", "id_scheme": "no-orgnr", "name": {"nb": "Prøvingsetaten"}}], "contact_points": [], "provenance": {"retrieved_at": "2026-12-20T19:00:00Z"}},
 ]
 def kommune_service(key: str, title: str, form: str | None = "KOMM") -> dict:
@@ -610,7 +617,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
             continue
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the envelope
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         assert set(body) >= {"data", "build", "provenance", "statements", "caveats"}, route.path
         assert body["build"]["id"] == api.manifest["build_id"]
@@ -1510,6 +1517,14 @@ def test_a_service_that_is_not_a_kommunes_is_not_tied_whatever_its_name_says(tmp
     assert build.rows("service_type_catalogue_service") == [] and {r["project_reading"] for r in build.rows("catalogue_service")} == {None}
 
 
+def test_a_description_with_an_e_mail_address_is_left_out_and_does_not_stop_the_build(tmp_path: Path, monkeypatch):
+    """The bodies write these texts themselves and change them any day; the build's own check for private data would stop at one."""
+    monkeypatch.setattr(sys.modules[__name__], "CATALOGUE", [CATALOGUE[0], dict(CATALOGUE[1], description={"nb": "Søk her, eller skriv til post@example.org."})])
+    build = make_build(tmp_path)
+    build.write(tmp_path / "builds")
+    assert {r["id"]: r["description"] for r in build.rows("catalogue_service")} == {CATALOGUE[0]["id"]: "Meld fra om at du prøver.", CATALOGUE[1]["id"]: None}
+
+
 def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validated():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     reading = page[page.index("function kommuneReading(r) {"):page.index("function serviceTypeItem(")]
@@ -1937,6 +1952,29 @@ def test_a_form_with_what_it_states_and_a_basis_not_in_the_packs_is_not_called_r
     assert len(unresolved) == 1 and unresolved[0]["to_id"] is None
 
 
+def test_a_service_says_what_it_is_unless_the_words_only_repeat_its_name(api: Api):
+    said = {r["id"]: r["description"] for r in get(api, "/v1/catalogue-services")["data"]}
+    assert said[FORM] == "Meld fra om at du prøver." and said["service:altinn:prove"] is None
+
+
+def test_what_a_form_asks_for_is_answered_as_lists_and_its_hours_are_counted_once_per_document(api: Api):
+    data = get(api, f"/v1/forms/{FORM}")["data"]
+    assert data["asks_for"] == ["Kontaktinformasjon"] and data["occasions"][0]["kind"] == "Søknad / registrering" and data["only_with_employees"] is False
+    assert (data["hours_per_year"], data["submissions_per_year"], data["approved_on"]) == (98.5, 882, "2025-12-23")
+    on_law = get(api, f"/v1/documents/{LAW}/forms")   # the first form states the law twice and is counted once
+    assert on_law["page"]["hours_per_year"] == 100.0 and {r["form_id"]: r["hours_per_year"] for r in on_law["data"]} == {FORM: 98.5, FORM2: 1.5}
+    assert any("not measurements" in c for c in on_law["caveats"]) and any("ikke målinger" in c for c in on_law["caveats_nb"])
+
+
+def test_the_note_gives_a_list_of_facts_one_line_each():
+    share = (Path(__file__).resolve().parents[1] / "site/portal/src/share.js").read_text("utf-8")
+    assert 0 < share.index('node.matches("dl")') < share.index("if (node.matches(BLOCK)")   # before the rule that takes a node without blocks as one line
+
+
+def test_a_form_has_the_first_address_the_register_gives(api: Api):
+    assert [get(api, f"/v1/forms/{f}")["data"]["web_address"] for f in (FORM, FORM2)] == ["https://www.brreg.no/skjema", "https://www.example.org/skjema"]
+
+
 def test_the_list_of_last_changes_says_how_many_forms_rest_on_the_document(api: Api):
     (row,) = get(api, "/v1/changes")["data"]
     assert row["document_id"] == LAW and row["forms"] == 2
@@ -1973,6 +2011,44 @@ def test_the_time_the_register_was_fetched_is_not_in_the_build(tmp_path: Path):
 def test_the_registers_date_is_the_newest_approval_it_states():
     assert forms._newest_approval([{"approved_as_written": "23.01.2025 09:22:19"}, {"approved_as_written": "07.12.2026 15:07:20"}, {"approved_as_written": None}, {}]) == "2026-12-07"
     assert forms._newest_approval([{"approved_as_written": "not a date"}]) is None
+
+
+def test_a_document_names_its_ministries_and_can_be_asked_for_by_one(api: Api):
+    assert get(api, f"/v1/documents/{LAW}")["data"]["ministries"] == ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"]
+    assert get(api, f"/v1/sections/{R1}")["data"]["document"]["ministries"] == ["Kunnskapsdepartementet"]
+    asked = lambda name: [d["id"] for d in get(api, "/v1/documents", f"ministry={quote(name)}")["data"]]
+    assert asked("Kommunal- og distriktsdepartementet") == [LAW] and set(asked("Kunnskapsdepartementet")) == {LAW, REG}
+    assert asked("Kunnskaps") == []   # the whole name, never a part of it
+    assert next(r for r in get(api, "/v1/duties")["data"] if r["document_id"] == LAW)["ministries"][0] == "Kommunal- og distriktsdepartementet"
+
+
+def test_a_ministry_is_counted_with_its_laws_and_the_duty_candidates_in_them(api: Api):
+    body = get(api, "/v1/ministries")
+    rows = {r["ministry"]: r for r in body["data"]}
+    per_law, per_regulation = (get(api, "/v1/duties", f"kind={k}")["page"] for k in ("law", "forskrift"))
+    assert set(rows) == {"Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"} and body["page"]["ministries"] == 2
+    # a law with two ministries is under both, and once in the totals
+    assert [rows[m]["laws"] for m in sorted(rows)] == [1, 1] and body["page"]["laws"] == 1 and body["page"]["laws_without_a_ministry"] == 0
+    assert body["page"]["law_duty_candidates"] == per_law["candidates"] and body["page"]["laws_with_duty_candidates"] == per_law["laws"]
+    assert body["page"]["regulation_duty_candidates"] == per_regulation["candidates"]
+    assert rows["Kommunal- og distriktsdepartementet"]["regulation_duty_candidates"] == 0
+    assert MINISTRIES_ARE in body["caveats"] and MINISTRY_DUTIES_ARE in body["caveats"]
+    one = get(api, "/v1/ministries/" + quote("Kunnskapsdepartementet"))["data"]
+    assert [d["id"] for d in one["documents"]] == [LAW, REG] and sum(d["duty_candidates"] for d in one["documents"] if d["kind"] == "law") == one["law_duty_candidates"]
+    assert api.answer("GET", "/v1/ministries/Finnes-ikke", "")[0] == 404
+
+
+def test_without_duty_candidates_the_ministries_have_no_count_of_them_and_not_zero(tmp_path: Path):
+    graph = small_graph()
+    del graph["nodes"][1]["ministries"]   # and a document whose header names none is said to have none
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(graph), "utf-8")
+    build = Build([Input(name="law_graph", path=str(path), source="x", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata")])
+    lawgraph.run(build, {})
+    assert build.notes["law_graph"]["documents_without_a_ministry"] == 1
+    body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), "/v1/ministries")
+    assert all(r["law_duty_candidates"] is None for r in body["data"]) and body["page"]["laws_with_duty_candidates"] is None
+    assert body["page"]["regulations_without_a_ministry"] == 1 and MINISTRY_DUTIES_ARE not in body["caveats"]
 
 
 def test_the_counts_for_screening_are_what_the_tables_hold(api: Api):
@@ -2106,7 +2182,7 @@ def test_a_duty_candidate_is_shown_as_an_unreviewed_candidate_with_what_was_meas
     laws = get(api, "/v1/duties")
     assert laws["data"] == [{"document_id": LAW, "title": laws["data"][0]["title"], "short_title": laws["data"][0]["short_title"], "sections": 2,
                              "in_force_state": laws["data"][0]["in_force_state"], "in_force_next": laws["data"][0]["in_force_next"],
-                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "in_force_decree": None}]
+                             "candidates": 1, "naming_a_kommune": 1, "naming_a_fylkeskommune": 1, "ministries": ["Kommunal- og distriktsdepartementet", "Kunnskapsdepartementet"], "in_force_decree": None}]
     assert laws["page"]["candidates"] == 1 and laws["page"]["laws"] == 1
     for body in (laws, get(api, f"/v1/documents/{LAW}/duties"), get(api, f"/v1/sections/{S2}/duties")):
         assert body["statements"]["link_class"] == "suggested" and body["statements"]["review_status"] == "unreviewed"
@@ -2273,7 +2349,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
             continue
         if route.path in ("/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status"):   # this build has no such table; tests/test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py and test_link_status_portal.py check the caveats
             continue
-        path = route.path.replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
+        path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
         untranslated = [c for c, nb in zip(body["caveats"], body["caveats_nb"]) if c == nb]
         if untranslated:
