@@ -161,3 +161,33 @@ def test_the_build_script_goes_on_without_the_feed_and_not_without_stortinget():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert script.index("--list-only") < script.index("-m regjeringen consultation-feed") < script.index("-m ogl_publish build")
     assert ': > "$HEARDIR/consultation_feed.jsonl"' in script and "OGL_HEARINGS_DIR" in script
+
+
+LIST = ("\ufeffHøringsnavn;Url;Departement;Utsendt;Frist;Dager;Status\r\n" + "\r\n".join(
+    f"{title};https://www.regjeringen.no/no/dokumenter/horing/id{n}/;Finansdepartementet;{sent};{deadline};1;{status}" for n, title, sent, deadline, status in (
+        (1, "Gammel", "2020-01-06", "2020-04-06", "Under behandling"), (2, "Åpen", "2026-12-01", "2027-03-01", "På høring"),
+        (3, "Lang frist", "2025-10-01", "2026-01-15", "Ferdigbehandlet"), (4, "Uten frist", "2026-12-20", "", "På høring"),
+        (5, "Uten dato", "", "2027-01-01", "På høring"))) + "\r\n").encode("utf-8")
+
+
+def saved_list(tmp_path: Path, body: bytes = LIST, day: str = "2026-12-24") -> int:
+    (tmp_path / "saved.csv").write_bytes(body)
+    return regjeringen_main(["saved-list", str(tmp_path / "saved.csv"), "--saved-on", day, "--out", str(tmp_path / "out")])
+
+
+def test_a_saved_list_gives_the_ministry_and_the_deadline_and_asks_for_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(report, "OPEN", lambda *a, **k: pytest.fail("a request was made"))
+    assert saved_list(tmp_path) == 0
+    rows = [json.loads(line) for line in (tmp_path / "out" / "consultation_list.jsonl").read_text("utf-8").splitlines()]
+    assert [(r["page_id"], r["published"], r["deadline"]) for r in rows] == [("4", "2026-12-20", None), ("2", "2026-12-01", "2027-03-01"), ("3", "2025-10-01", "2026-01-15")]
+    assert all(r["ministry"] == "Finansdepartementet" and r["list_saved"] == "2026-12-24" and r["summary"] is None for r in rows)
+    manifest = json.loads((tmp_path / "out" / "consultation_list.manifest.json").read_text("utf-8"))
+    assert manifest["rows_in_the_list"] == 5 and manifest["left_out_without_a_date_sent"] == ["regjeringen:consultation:5"]
+    assert manifest["deadline_on_or_after_the_day_saved"] == 1 and manifest["without_a_deadline"] == 1 and manifest["requests"] == 0
+
+
+def test_a_challenge_page_saved_by_mistake_writes_nothing_and_a_wrong_day_is_refused(tmp_path: Path):
+    assert saved_list(tmp_path, b"<!DOCTYPE html><html><head><title>Just a moment...</title></head></html>") == 2 and not (tmp_path / "out").exists()
+    assert saved_list(tmp_path, day="2026-12-10") == 1   # the list holds a consultation sent after that day
+    with pytest.raises(SystemExit):
+        saved_list(tmp_path, day="2999-01-01")

@@ -32,6 +32,12 @@ Reads the 100 newest consultations from the site's RSS feed, in one request afte
 when robots.txt answers and does not close it; otherwise the command stops with exit code 2. Writes ``consultation_feed.jsonl`` and its
 manifest. The feed has no deadlines.
 
+    python -m regjeringen saved-list FILE --saved-on 2026-12-25 --out data/derived/regjeringen
+
+Asks for nothing. Reads the list of all consultations (the file ``consultations`` asks for) from a file a person has saved in
+their browser, since the site refuses programs that file. Keeps the consultations sent, or with a deadline, in the year before
+the day it was saved, or later. Writes ``consultation_list.jsonl``, with ministry, deadline and status, and its manifest.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -48,7 +54,7 @@ import urllib.error
 import urllib.request
 from collections import Counter
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from public_services.http import RedirectRefused
@@ -610,6 +616,46 @@ def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | N
     return manifest
 
 
+LIST_DAYS_BACK = 365
+
+
+def run_saved_list(out: Path, saved: Path, saved_on: str) -> dict:
+    """The consultations of the last year and later, from the site's own list as a person saved it. No request is made."""
+    day = date.fromisoformat(saved_on)
+    if day > datetime.now(timezone.utc).date() + timedelta(days=1):   # Norway is ahead of UTC
+        raise ValueError(f"--saved-on {saved_on} is in the future")
+    body = saved.read_bytes()
+    provenance = {"source": "regjeringen.no", "source_url": consultations.URL, "retrieved_at": day.isoformat(), "retrieved_by": "a person, in a browser",
+                  "source_sha256": hashlib.sha256(body).hexdigest(), "licence": LICENCE["claimed"], "attribution": LICENCE["attribution"]}
+    try:
+        read, problems = consultations.build(body, provenance)
+    except consultations.FileError as error:
+        raise report.SourceError(f"{saved.name} is not the list from regjeringen.no: {error}") from error
+    first = (day - timedelta(days=LIST_DAYS_BACK)).isoformat()
+    without_a_date = [r["id"] for r in read if r["sent"] is None]
+    kept = [r for r in read if r["sent"] is not None and max(r["sent"], r["deadline"] or "") >= first]
+    records = [{"type": "ministry_consultation", "id": r["id"], "page_id": r["page_id"], "url": r["url"], "title": r["title"], "summary": None,
+                "published": r["sent"], "ministry": r["ministry_as_named_today"] or None, "deadline": r["deadline"],
+                "status_as_written": r["status_as_written"] or None, "list_saved": day.isoformat(), "provenance": provenance}
+               for r in sorted(kept, key=lambda r: (r["sent"], int(r["page_id"])), reverse=True)]
+    failures = [name for name, failed in (("no_rows", not records), ("rows_not_read", problems),
+                                          ("duplicate_ids", len({r["id"] for r in read}) != len(read)),
+                                          ("sent_after_the_list_was_saved", any(r["published"] > day.isoformat() for r in records))) if failed]
+    written = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "consultation_list.jsonl").write_bytes(written)
+    manifest = {
+        "connector": "regjeringen", "connector_version": __version__, "source_url": consultations.URL, "requests": 0, "saved_on": day.isoformat(),
+        "source_sha256": provenance["source_sha256"], "rows_in_the_list": len(read), "kept_from": first, "consultations": len(records),
+        "deadline_on_or_after_the_day_saved": sum((r["deadline"] or "") >= day.isoformat() for r in records),
+        "without_a_deadline": sum(r["deadline"] is None for r in records), "left_out_without_a_date_sent": without_a_date, "problems": problems,
+        "licence": LICENCE, "outputs": {"consultation_list.jsonl": {"sha256": hashlib.sha256(written).hexdigest(), "bytes": len(written)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "consultation_list.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="regjeringen", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -648,6 +694,10 @@ def main(argv: list[str] | None = None) -> int:
     six = commands.add_parser("consultation-feed", help="the 100 newest consultations, from the site's RSS feed")
     six.add_argument("--out", type=Path, required=True)
     six.add_argument("--retrieved-at")
+    seven = commands.add_parser("saved-list", help="the list of consultations, from a file a person saved in a browser")
+    seven.add_argument("file", type=Path)
+    seven.add_argument("--saved-on", required=True, help="the day the file was saved, YYYY-MM-DD")
+    seven.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "proposition-statements":
@@ -662,6 +712,8 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
         elif args.command == "consultation-feed":
             manifest = run_feed(args.out, retrieved_at=args.retrieved_at)
+        elif args.command == "saved-list":
+            manifest = run_saved_list(args.out, args.file, args.saved_on)
         elif args.command == "consultations":
             manifest = run_consultations(args.out, retrieved_at=args.retrieved_at)
         else:
