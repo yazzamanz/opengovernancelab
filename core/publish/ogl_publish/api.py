@@ -2152,8 +2152,8 @@ FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "metho
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
                     "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
-                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is read in the edition of 1 July 2020, which is older than the one in "
-                    "force: what it asks may have been changed since.")
+                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is given as it was last changed on 8 December 2026. "
+                    "Where models_read_edition is set, the models read the requirement in that older edition, and a program found the same words in today's.")
 FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
                        "meaning": "the quotes are the document's and the law's own words; two AI models found them and said how they compare, and no person has reviewed it"}
 # What two models did not agree on and what is not in the law comes first, since that is what a person must look at.
@@ -2727,7 +2727,7 @@ NORWEGIAN: dict[str, str] = {
     REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
                        "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
-                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 er lest i utgaven fra 1. juli 2020, som er eldre enn den som gjelder: kravet kan være endret siden."),
+                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
     REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
                   "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
                   "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
@@ -3006,7 +3006,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
     REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader er ikke med.",
-    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og R-35 er en eldre utgave.",
+    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare fire dokumenter er lest.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",

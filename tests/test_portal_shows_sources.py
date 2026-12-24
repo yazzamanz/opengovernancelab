@@ -18,7 +18,6 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
-    "/v1/decision-sheets": "the first sheets are in the build; the page for them comes with the workbenches (issue #464)",
     "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
@@ -28,7 +27,6 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_SHEET = "a part of a decision sheet; the page for the sheets comes with the workbenches (issue #464)"
 NOT_NAMED = {
     ("kor_link", "duty_id"): _ID,
     ("service_type_description", "model_text_id"): _ID,
@@ -64,7 +62,6 @@ NOT_NAMED = {
     ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
     ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
     ("model_text", "premise_findings"): "for answers to questions; the build has none, only descriptions and decision sheets",
-    **{("decision_sheet", name): _SHEET for name in ("decide_by", "why_now", "as_today", "unknowns")},
     **{(f"accuracy_{name}", "counted_by"): _ANOTHER for name in ("section", "reference", "link")},
     ("accuracy_figure", "value_case"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
