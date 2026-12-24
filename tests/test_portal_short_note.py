@@ -133,6 +133,15 @@ def test_the_whole_page_is_still_there_as_the_second_choice(notes):
     assert "Om dataene:" in notes["care"]["all"] and "data-short" not in notes["care"]["allHtml"]
 
 
+@needs_chrome
+@pytest.mark.parametrize("page, plain", [("care", "kommune/0301"), ("kommune", "kommune/0301"), ("area", "tjenesteomrade/proving"), ("type", "tjeneste/proving"),
+                                         ("section", "dokument/law-2001-01-01-1"), ("lab", "dokument/law-2001-01-01-1"), ("forms", "skjemaer"), ("form", "skjemaer"),
+                                         ("decisions", "stortinget"), ("changes", "endringer"), ("kinds", "plikter")])
+def test_a_note_names_an_ordinary_page_an_assistant_can_open(notes, page, plain):
+    """The portal's own address has its content after #, which never reaches a server; test_plain_pages.py holds that these pages are written."""
+    assert re.search(rf"For en KI-assistent: http://127\.0\.0\.1:\d+/les/{re.escape(plain)}\.html ", notes[page]["short"])
+
+
 @needs_node
 def test_what_is_cut_is_counted_table_by_table_and_from_the_whole_table():
     note = (ROOT / "site" / "portal" / "src" / "note.js").read_text("utf-8")

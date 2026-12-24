@@ -201,3 +201,19 @@ def test_check_export_stops_a_folder_that_would_offer_a_dead_link(built, tmp_pat
     finally:
         file.write_text(whole, "utf-8")
         page.write_text(before, "utf-8")
+
+
+def test_the_ordinary_pages_offer_no_dead_link_either(built):
+    """The pages for a reader that runs no script (ogl_publish.plainpages) say the same of a link as the portal's own (front.js linkNote)."""
+    from ogl_publish.plainpages import link_note
+
+    pages = "".join(p.read_text("utf-8") for p in (built[0] / "les").rglob("*.html"))
+    assert f'href="{FORM_PAGE}"' not in pages
+    assert f"(Lenken svarte 404 da vi sjekket den 22.12.2026. Adressen er <code>{FORM_PAGE}</code>)" in pages
+    noted = {r["url"]: r for r in RECORDS if r["verdict"] in LINKS_NOTED}
+    front = (SRC / "front.js").read_text("utf-8")
+    for url, words in (("https://etat.example.no/b", "Lenken førte til forsiden av et nettsted da vi sjekket den 22.12.2026."), ("https://etat.example.no/c", "Vi kom ikke fram til siden da vi sjekket lenken 22.12.2026."),
+                       ("https://etat.example.no/e", "Lenken svarte 400 da vi sjekket den 22.12.2026.")):
+        assert link_note(url, noted) == (True, words)
+        assert words.split(" da vi")[0].replace("400", '" + status') in front
+    assert link_note("https://etat.example.no/a", noted) is None and link_note("www.altinn.no", noted) is None and link_note("ta kontakt", noted)[0] is False

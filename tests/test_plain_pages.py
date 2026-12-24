@@ -1,0 +1,197 @@
+"""The portal as ordinary pages (ogl_publish.plainpages): what a reader that runs no script gets. No network."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urldefrag
+
+import pytest
+
+from ogl_publish import plainpages
+from ogl_publish.build import OPEN_DOCUMENTS
+from ogl_publish.export import export
+from ogl_publish.portal import page
+from ogl_publish.store import load
+
+from test_publish import make_build, small_graph
+from test_rundskriv_comments_portal import needs_node
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site" / "portal"
+BARE = "forskrift:2003-03-03-3"  # a regulation with no sections, as 1,299 documents of the pinned packs are
+LETTER = "forskrift:2003-04-04-4"  # and one whose text is not divided into sections
+
+
+@pytest.fixture(scope="module")
+def folder(tmp_path_factory) -> Path:
+    tmp = tmp_path_factory.mktemp("plain")
+    graph = small_graph()
+    graph["nodes"].append({"id": BARE, "type": "forskrift", "title": "Delegering av myndighet", "eli": "https://lovdata.no/eli/forskrift/2003/03/03/3", "lov_id": "2003-03-03-3"})
+    letter = {"type": "outside_text", "law_id": LETTER, "after_sections": 0, "headings_above": [], "part": 1, "tables": 0}
+    graph["nodes"] += [{"id": LETTER, "type": "forskrift", "title": "Vedtak om unntak", "eli": "https://lovdata.no/eli/forskrift/2003/04/04/4", "lov_id": "2003-04-04-4"},
+                       {**letter, "id": f"outside_text:{LETTER}:dokument", "ordinal": 1, "title": None, "text": "Vi viser til <søknad>.\nUnntak gis.", "source_anchor": "dokument"},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1"}]
+    export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
+    return tmp / "dist"
+
+
+def seen(text: str) -> str:
+    """What is left for a tool that drops scripts and styles."""
+    return re.sub(r"(?s)<(script|style)\b.*?</\1>", "", text)
+
+
+def data(folder: Path, name: str):
+    return json.loads((folder / "data" / name).read_text("utf-8"))
+
+
+def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
+    """An assistant may follow only addresses it has been shown. It starts at the front page and never guesses."""
+    found, waiting = set(), ["index.html"]
+    while waiting:
+        here = waiting.pop()
+        if here in found:
+            continue
+        found.add(here)
+        text = seen((folder / here).read_text("utf-8"))
+        for href in re.findall(r'<a [^>]*?href="([^"]+)"', text):
+            there, anchor = urldefrag(unquote(urljoin(here, html.unescape(href))))
+            if re.match(r"https?:|mailto:", there) or not there.endswith(".html"):
+                continue
+            assert (folder / there).is_file(), f"{here} -> {href}"
+            if there.startswith("les/") and anchor:
+                assert f'id="{anchor}"' in (folder / there).read_text("utf-8"), f"{here} -> {href}"
+            waiting.append(there)
+    assert {p.relative_to(folder).as_posix() for p in (folder / "les").rglob("*.html")} <= found
+    listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
+    assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
+    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n"
+
+
+def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
+    services, forecasts = data(folder, "service_areas.json"), data(folder, "service_area_forecasts.json")
+    for line, rows in services["kommuner"].items():
+        for row in rows:
+            text = (folder / "les" / "kommune" / f"{row['region_code']}.html").read_text("utf-8")
+            part = text[text.index(f'<h2 id="{plainpages.slug(line)}">'):].split("<h2", 2)[1]
+            assert f"<td>Netto driftsutgifter, 1000 kr</td><td>{plainpages.number(row['net'])}</td>" in part
+            for alternative, year, residents, net, _ in forecasts.get(line, {}).get(row["region_code"], []):
+                if alternative == "MMMM" and row["residents"]:
+                    assert re.search(rf"<td>{year}</td><td>{plainpages.number(residents)}</td>.*?<td>{plainpages.number(net)}</td>", part)
+    assert "ikke en budsjettprognose" in text and "Tallene sier ikke hva loven krever." in text and "Et lavere tall er ikke en innsparing" in text
+
+
+def test_drafts_keep_their_mark_and_the_laws_own_text_is_whole(folder):
+    for t in data(folder, "service_types.json"):
+        text = (folder / "les" / "tjeneste" / f"{plainpages.slug(t['id'])}.html").read_text("utf-8")
+        by = f"{t['generated_by']['model']} {t['generated_by']['version']}, {plainpages.day(t['drafted'])}"
+        assert f"Utkast skrevet av KI ({by}). [Ikke validert]" in text
+        assert by in (folder / "les" / "tjenester.html").read_text("utf-8")
+    for file in (folder / "data" / "doc").glob("*.json"):
+        whole = json.loads(file.read_text("utf-8"))
+        text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
+        for section in whole["sections"]:
+            for line in filter(str.strip, (section["text"] or "").splitlines()):
+                assert f"<p>{html.escape(line)}</p>" in text
+    duties = data(folder, "duties.json")
+    assert duties and "Kandidat til plikt for kommunen, funnet av et program [Ikke validert]" in text + "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").iterdir())
+
+
+def test_a_law_page_says_what_stands_outside_its_sections(folder):
+    """Annexes have files of their own (issue #515). A page that kept quiet about them would pass for the whole law."""
+    files = {f.stem for f in (folder / "data" / "outside_text").glob("*.json")}
+    assert files
+    for file in (folder / "data" / "doc").glob("*.json"):
+        outside = json.loads(file.read_text("utf-8")).get("outside_texts") or []
+        if file.stem in (BARE.replace(":", "-"), LETTER.replace(":", "-")):
+            continue
+        text = "".join(p.read_text("utf-8") for p in (folder / "les" / "dokument").glob(f"{file.stem}*.html"))
+        assert ("Vedlegg og annen tekst utenfor paragrafene</h2>" in text) == bool(outside)
+        assert (f"data/outside_text/{file.stem}.json" in text) == any(o["characters"] for o in outside)
+        assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
+
+
+def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
+    """The years' pages have the short texts that are not divided into sections; only annexes and long texts are left out (issue #562)."""
+    text = (folder / "les" / "index.html").read_text("utf-8")
+    left_out = text[text.index("Ikke med på disse sidene"):]
+    assert "vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer" in left_out and "annen tekst utenfor paragrafene" not in left_out
+
+
+def test_documents_without_sections_stand_on_one_page_a_year(folder):
+    """Their own pages would take a tenth of the files a host lets the folder have."""
+    page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")
+    text = page_of_year.read_text("utf-8")
+    assert f'<h2 id="{anchor}">Delegering av myndighet</h2>' in text and "Vi har bare tittelen, ingen tekst." in text and f"data/doc/{anchor}.json" in text
+    assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
+    own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
+    assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
+    assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
+
+
+@needs_node
+def test_the_portals_own_address_for_a_document_is_a_page_that_is_there(folder):
+    share = (SITE / "src" / "share.js").read_text("utf-8")
+    script = """const document = { getElementById: () => ({}) }, location = { origin: "", pathname: "/" };
+const view = { querySelector: s => s.includes("2001-01-01-1") ? {} : null };\n""" + share[share.index("const PLAIN_LISTS"):share.index("// The document a section's page")] + """
+console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3"].map(h => plainAddress(h, null))));"""
+    whole, bare = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert (folder / whole.lstrip("/")).is_file()
+    file, anchor = bare.lstrip("/").split("#")
+    assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
+
+
+def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
+    for path in (folder / "les").rglob("*.html"):
+        text = path.read_text("utf-8")
+        assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
+        if path.name != "index.html":
+            assert "Åpne kilden: " in text, path
+    core = (SITE / "src" / "core.js").read_text("utf-8")
+    listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)
+    assert listed == plainpages.SOURCE_PAGES
+
+
+def test_a_long_law_goes_on_over_several_pages_with_every_section_once():
+    sections = [{"id": n, "text": "x" * 25_000} for n in range(7)]
+    parts = plainpages._in_parts(sections)
+    assert [s["id"] for part in parts for s in part] == list(range(7)) and len(parts) == 4
+    assert plainpages._in_parts([]) == [[]]
+
+
+def test_a_link_that_leads_nowhere_stops_the_export(folder, monkeypatch):
+    pages = plainpages._Pages(folder)
+    pages.anchors = {"a.html": {"here"}}
+    pages.to("a.html", "a.html#here", "x")
+    pages.check()
+    pages.to("a.html", "a.html#gone", "x")
+    with pytest.raises(plainpages.PlainPageError, match="a.html#gone"):
+        pages.check()
+
+
+def test_the_page_served_beside_the_api_has_an_empty_main_area_and_offers_no_plain_pages():
+    joined = page(SITE)
+    assert plainpages.HEAD_MARK in joined and plainpages.MAIN_MARK in joined and 'id="plain-pages"' not in joined
+    front = plainpages.front(joined)
+    assert 'id="plain-pages"' in front and '<main id="view" class="wrap" tabindex="-1"><div id="plain-front">' in front
+
+
+def test_a_licence_is_named_only_where_the_publisher_states_one(folder):
+    """The register of forms has no licence its publisher has stated, so the line gives the ground and not NLOD (AGENTS.md rule 6)."""
+    pages = plainpages._Pages(folder)
+    line = plainpages.source_line(pages, {"source": "brreg-oppgaveregisteret", "attribution": "Kilde: Brønnøysundregistrene, Oppgaveregisteret.",
+                                          "licence": "NLOD-2.0 (not confirmed by the publisher)", "licence_verified": False, "reuse_basis": OPEN_DOCUMENTS})
+    assert "Lisens" not in line and "NLOD" not in line
+    assert "Vi kan bruke innholdet fordi dokumenter fra offentlige organer er åpne (offentleglova § 7). Dette er vår lesning" in line
+    stated = plainpages.source_line(pages, {"source": "x", "attribution": "Kilde: X.", "licence": "NLOD-2.0", "reuse_basis": None})
+    assert stated.startswith("Kilde: X. Lisens: NLOD-2.0.") and "Vi kan bruke" not in stated
+
+
+def test_the_plain_pages_give_the_ground_in_the_portals_own_words():
+    core = (ROOT / "site/portal/src/core.js").read_text(encoding="utf-8")
+    for basis, words in plainpages.REUSE_GROUNDS.items():
+        assert f'"{basis}": "{words}"' in core
+    assert f'"{plainpages.OUR_READING}"' in core

@@ -15,6 +15,7 @@ python -m ogl_publish serve served/<build id>.sqlite --site site/portal     # th
 | --- | --- |
 | `tables.py` | What a table is. One description checks rows, creates the database table and feeds the API document |
 | `build.py` | Inputs with licence flags, hard checks, the manifest `build.json`, the build id (a checksum of input bytes, what is stated about each input, tables, checks and this package's source), and `publish` |
+| `plainpages.py` | The export's content as ordinary HTML pages under `les/`, for a reader that runs no script (an AI assistant that fetches an address), with `robots.txt` and `sitemap.xml` |
 | `privacy.py` | No person, no small count of readers and no protected trait: hard checks over every table (`Build.write`) and every exported file (`export`). `cell` and `cells` write a count of readers |
 | `steps/` | One module per layer or value case. `lawgraph.py` writes `document`, `chapter`, `section`, `reference`. `euacts.py` writes `eu_act_mention`, `eu_act_document` |
 | `store.py` | Loads a build into `<build id>.sqlite`, read-only, with indexes and word search |
