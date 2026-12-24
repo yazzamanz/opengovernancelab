@@ -89,7 +89,7 @@ def test_the_economy_counts_only_the_kommuner_with_a_figure_and_ranks_none():
 
 
 def service(name: str, functions: list[str], level: str = "kommune") -> dict:
-    return {"id": name, "label": name.capitalize(), "level": level, "kostra_functions": functions}
+    return {"id": name, "label": name.capitalize(), "level": level, "kostra_functions": functions, "generated_by": {"model": "Prøvemodell", "version": "1"}, "drafted": "2026-12-20" if name == "leksehjelp" else "2026-12-19"}
 
 
 def rests_on(name: str, document: str, section: str | None, role: str) -> dict:
@@ -118,6 +118,30 @@ def test_a_service_is_counted_once_however_many_sections_require_it():
     assert [(l["document_id"], [p["number"] for p in l["sections"]]) for l in at["202"]["laws"]] == [("forskrift:c", ["c1"]), ("law:a", ["a1", "a9"])]
     assert (s["services"], s["sections"], s["sections_listed"]) == (2, 3, 2)
     assert {m["ministry"]: (m["functions"], m["gross"]) for m in s["ministries"]} == {"Ett": (2, 150), "To": (2, 150)}
+
+
+def test_sections_stand_in_the_order_of_the_law():
+    basis = [rests_on("skole", "law:a", n, "duty") for n in ("11-13", "2-6", "11-4", "3 b", "3 a")]
+    [law] = country(**{**SERVICES, "service_type_basis": basis})["services"]["functions"][0]["laws"]
+    assert [p["number"] for p in law["sections"]] == ["2-6", "3 a", "3 b", "11-4", "11-13"]
+
+
+def marks(node) -> int:
+    return text(node).count("Ikke validert Koblet til krav av KI (Prøvemodell 1, 19.12.2026; Prøvemodell 1, 20.12.2026).")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+def test_every_sum_that_rests_on_the_ties_says_who_made_them_and_that_nobody_has_checked():
+    whole = country(**SERVICES)
+    s = whole["services"]
+    assert [(t["generated_by"]["model"], t["drafted"]) for t in s["ties_by"]] == [("Prøvemodell", "2026-12-19"), ("Prøvemodell", "2026-12-20")] and s["review_status"] == "unreviewed"
+    page = render("country.servicesPart", {"__args": [s]})
+    bars, tables = [u for u in find(page, "ul") if (u["attrs"].get("class") or "") == "l-bars"], find(page, "caption")
+    assert len(bars) == 3 and len(tables) == 2 and [marks(c) for c in tables] == [1, 1] and marks(page) == len(bars) + len(tables)
+    [caption] = find(render("country.kommunerPart", {"__args": [whole["economy"], s]}), "caption")
+    assert marks(caption) == 1
+    [plain] = find(render("country.kommunerPart", {"__args": [whole["economy"], None]}), "caption")
+    assert "Koblet" not in text(plain) and "koblet" not in text(plain)
 
 
 def test_the_kommuner_add_up_to_the_country():

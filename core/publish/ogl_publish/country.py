@@ -19,6 +19,7 @@ summary may name) get the same answer.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
@@ -210,6 +211,11 @@ def _list(value: Any) -> list[Any]:
     return json.loads(value) if isinstance(value, str) else value or []
 
 
+def _in_order(number: str) -> list[tuple[int, str]]:
+    """§ 11-4 before § 11-13: the numbers in a section's number by their size, each with the letter after it."""
+    return [(int(n), letter) for n, letter in re.findall(r"(\d+)\s*([a-zæøå]*)", number)]
+
+
 def services_of(rows: Rows) -> dict[str, Any] | None:
     """What the kommuner spend on the services the law says they must have: section -> service -> KOSTRA function -> each kommune -> the country.
 
@@ -254,9 +260,11 @@ def services_of(rows: Rows) -> dict[str, Any] | None:
                     by_ministry[m].add(code)
         out.append({"code": code, "label": f["label"], "net": amounts["net"][code], "gross": amounts["gross"][code], "required": bool(laws),
                     "services": [{"id": s["id"], "label": s["label"]} for s in sorted(tied[code], key=lambda s: s["label"])],
-                    "laws": [{**law, "sections": [{"section_id": i, "number": n} for i, n in sorted(law["sections"].items())]} for _, law in sorted(laws.items())]})
+                    "laws": [{**law, "sections": [{"section_id": i, "number": n} for i, n in sorted(law["sections"].items(), key=lambda p: (_in_order(p[1]), p[0]))]} for _, law in sorted(laws.items())]})
     out.sort(key=lambda r: (-r["gross"], r["code"]))
     held = {r["code"] for r in out if r["required"]}
+    # Who tied them, each pair of model and day once: the page says it beside every sum that rests on the ties.
+    ties = {(json.dumps(s["generated_by"] if isinstance(s["generated_by"], Mapping) else json.loads(s["generated_by"]), sort_keys=True, ensure_ascii=False), s["drafted"]) for code in held for s in tied[code]}
 
     def add(kept: Callable[[str], bool]) -> dict[str, int]:
         return {f: sum(n for code, n in sums.items() if kept(code)) for f, sums in amounts.items()}
@@ -271,6 +279,7 @@ def services_of(rows: Rows) -> dict[str, Any] | None:
     return {"year": max(r["year"] for r in spending), "kommuner_with_figures": len(kommuner), "required": add(lambda c: c in held), "all": add(lambda c: c not in PENSION), "pension": add(lambda c: c in PENSION),
             "ssb_all": {f: sum(r[f"{f}_operating_expenditure"] or 0 for r in functions if r["kind"] == "function" and r["code"] not in PENSION) for f in amounts},   # SSB's own sums for the country, to hold the kommuner's against
             "services": len({s["id"] for code in held for s in tied[code]}), "sections": len(sections), "sections_listed": len(sections & listed),
+            "ties_by": [{"generated_by": json.loads(made), "drafted": day} for made, day in sorted(ties, key=lambda t: (t[1] or "", t[0]))], "review_status": "unreviewed",
             "functions": out, "ministries": sorted(ministries, key=lambda r: (-r["gross"], r["ministry"])),
             "kommuner": [{"region_code": code, **{f: k[f] for f in ("net", "gross", "all_net", "all_gross")}} for code, k in sorted(kommuner.items())]}
 
