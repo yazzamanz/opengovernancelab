@@ -196,6 +196,21 @@ def type_record(key: str, label: str, bases: list[tuple[str, str, str | None]], 
             "link_class": "curated", "method": "editor_reading_of_the_law", "review_status": "unreviewed", "reviewed_by": None, "description": LAW_SAYS, **more}
 
 
+MADE = {"written_on": "2026-12-22", "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed"}
+# The project's reading of what kommuner have registered (issue #527).
+READINGS = {"service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
+            "service:altinn:borte": {"service_types": [TYPE]}}   # no longer in the catalogue
+
+
+def quotes_line(record: dict) -> list[dict]:
+    """The line of the drafts that says which sentences say what the service is; none when the record has no description."""
+    return [{"id": "quotes-" + record["id"].removeprefix("service_type:"), "kind": "service_type_description", **MADE, "description": record["description"]}] if record["description"] else []
+
+
+def link_lines() -> list[dict]:
+    return [{"id": f"link-{n}", "kind": "service_type_catalogue_service", **MADE, "catalogue_service": name, "title_as_read": "Som lest", **entry} for n, (name, entry) in enumerate(READINGS.items())]
+
+
 def type_line(record: dict) -> dict:
     """The line of the drafts a record is made of (issue #495)."""
     return {"id": "service-type-" + record["id"].removeprefix("service_type:"), "kind": "service_type", "written_on": record["drafted"], "generated_by": record["generated_by"], "review_status": "unreviewed",
@@ -205,8 +220,8 @@ def type_line(record: dict) -> dict:
 
 def write_types(folder: Path, types: list[dict], drafts: tuple[dict, ...] = ()) -> None:
     """The service types with their sections looked up, and the file of drafts they come from, with other drafts after them."""
-    (folder / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in types), "utf-8")
-    (folder / "drafts.jsonl").write_text("".join(json.dumps(d) + "\n" for d in (*map(type_line, types), *drafts)), "utf-8")
+    (folder / "service_types.jsonl").write_text("".join(json.dumps(c) + "\n" for c in ({k: v for k, v in t.items() if k != "description"} for t in types)), "utf-8")
+    (folder / "drafts.jsonl").write_text("".join(json.dumps(d) + "\n" for d in (*map(type_line, types), *(q for t in types for q in quotes_line(t)), *link_lines(), *drafts)), "utf-8")
 
 
 SERVICE_TYPES = [
@@ -253,9 +268,6 @@ def kommune_service(key: str, title: str, form: str | None = "KOMM") -> dict:
 REGISTERED = [kommune_service("app_dihe_motorferdsel", "Søknad om motorferdsel i utmark"), kommune_service("app_dihe_salg-fyrverkeri", "Søk om tillatelse til salg og oppbevaring av fyrverkeri"),
               kommune_service("nyere", "Ny tjeneste")]
 CATALOGUE += REGISTERED
-services.load_catalogue_links = lambda: {"services": {   # the project's reading, for the records of this small build
-    "service:altinn:app_dihe_motorferdsel": {"service_types": [TYPE]}, "service:altinn:app_dihe_salg-fyrverkeri": {"left_out": "no_section_found"},
-    "service:altinn:borte": {"service_types": [TYPE]}}}   # no longer in the catalogue
 TIES = [{"id": "tie-1", "kind": "section_service_tie", "document_id": REG, "document_title": "Forskrift om prøving", "chapter_id": None, "chapter_title": None, "service_types": [TYPE],   # the regulation as a whole is about the service
          "written_on": "2026-12-22", "generated_by": {"model": "a model", "version": "1"}, "review_status": "unreviewed"}]
 FDK = dict(source="fdk", licence="CC0-1.0 (as the dataset's page states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Felles datakatalog")
@@ -1265,11 +1277,11 @@ def test_a_draft_a_service_type_names_that_is_not_among_the_drafts_stops_the_bui
 
 
 def test_the_committed_drafts_are_the_ones_the_service_types_name_and_each_is_marked():
-    from ogl_ontology.services import load_descriptions
+    from ogl_ontology.services import read_drafts
     from ogl_publish.modeltext import marking_faults
     folder = Path(__file__).resolve().parents[1] / "core" / "ontology" / "ogl_ontology" / "services" / "data"
     drafts = [json.loads(line) for line in (folder / "service_type_model_drafts.jsonl").read_text("utf-8").splitlines()]
-    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for entry in load_descriptions()["descriptions"].values() if (e := entry.get("otherwise", entry))["source_type"] == "model")
+    assert sorted(d["id"] for d in drafts) == sorted(e["draft"] for entry in read_drafts(Path(__file__).resolve().parents[1] / "core/publish/drafts/service_types.jsonl")["descriptions"].values() if (e := entry.get("otherwise", entry))["source_type"] == "model")
     assert not [d["id"] for d in drafts if marking_faults(d) or d["kind"] != "description" or not all(c["citations"] for c in d["claims"])]
 
 
@@ -1327,11 +1339,59 @@ def test_a_service_type_that_is_not_a_marked_line_of_the_drafts_stops_the_build(
         build.tables.pop(table.name)
     lines = [type_line(r) for r in SERVICE_TYPES]
     change(lines)
+    lines += [*(q for r in SERVICE_TYPES for q in quotes_line(r)), *link_lines()]
     (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines), "utf-8")
     services.run(build, {})
     modeltext.guard(build, {})
     failed = [c["check"] for c in build.checks if not c["passed"]]
     assert failed[0] == FROM_THE_DRAFTS and "model text: no table but model_text" in failed[1]   # and the table is then not let past the guard
+
+
+QUOTES_CHECK = "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when"
+LINKS_CHECK = "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when"
+
+
+@pytest.mark.parametrize(("kind", "check"), [("service_type_description", QUOTES_CHECK), ("service_type_catalogue_service", LINKS_CHECK)])
+@pytest.mark.parametrize("change", [
+    lambda line, lines: line.update(review_status="accepted"), lambda line, lines: line.pop("review_status"),
+    lambda line, lines: line.update(generated_by={"model": "testmodell"}), lambda line, lines: line.update(written_on="i går"),
+    lambda line, lines: lines.append(dict(line)), lambda line, lines: lines.append(dict(line, id="noe-annet") if "catalogue_service" in line else dict(line)),
+])
+def test_a_choice_a_model_made_that_is_not_marked_or_stands_twice_stops_the_build(tmp_path: Path, kind, check, change):
+    """Issue #527: which sentences say what a service is, and which service a kommune's entry belongs to."""
+    from ogl_publish.steps import modeltext
+    build = make_build(tmp_path)
+    assert not [c for c in build.checks if not c["passed"]]
+    build.checks.clear()
+    for table in services.TABLES:
+        build.tables.pop(table.name)
+    lines = [json.loads(line) for line in (tmp_path / "drafts.jsonl").read_text("utf-8").splitlines()]
+    change(next(line for line in lines if line["kind"] == kind), lines)
+    (tmp_path / "drafts.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines), "utf-8")
+    services.run(build, {})
+    modeltext.guard(build, {})
+    failed = [c["check"] for c in build.checks if not c["passed"]]
+    assert failed[0] == check and "model text: no table but model_text" in failed[-1]
+
+
+def test_sentences_picked_for_no_service_type_stop_the_build(tmp_path: Path):
+    build = make_build(tmp_path)
+    build.checks.clear()
+    for table in services.TABLES:
+        build.tables.pop(table.name)
+    with (tmp_path / "drafts.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"id": "quotes-finnes-ikke", "kind": "service_type_description", **MADE, "description": LAW_SAYS}) + "\n")
+    services.run(build, {})
+    assert [c["check"] for c in build.checks if not c["passed"]] == [QUOTES_CHECK]
+
+
+def test_the_answers_say_which_model_picked_the_sentences_and_read_the_registered_services(api: Api):
+    by = {"model": "testmodell", "version": "1"}
+    data = get(api, f"/v1/service-types/{TYPE}")["data"]
+    assert (data["description"]["chosen_by"], data["description"]["chosen_on"]) == (by, "2026-12-22") and data["description"]["generated_by"] is None   # it picked the law's words and did not write them
+    assert [(r["read_by"], r["read_on"]) for r in data["registered_services"]] == [(by, "2026-12-22")]
+    rows = get(api, "/v1/catalogue-services")["data"]
+    assert all(((r["read_by"], r["read_on"]) == (by, "2026-12-22")) == (r["project_reading"] in ("service_type", "left_out")) for r in rows) and any(r["read_by"] is None for r in rows)
 
 
 def test_service_types_without_the_drafts_stop_the_build(tmp_path: Path):
@@ -1533,7 +1593,7 @@ def test_a_description_with_an_e_mail_address_is_left_out_and_does_not_stop_the_
 def test_the_portal_says_beside_a_registered_service_that_the_tie_is_not_validated():
     page = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "services.js").read_text("utf-8")
     reading = page[page.index("function kommuneReading(r) {"):page.index("function serviceTypeItem(")]
-    assert reading.count("notReviewed()") == 1 and "typesByAi(r.service_types" in reading and "Kommunene oppgir ingen lovhjemmel" in reading
+    assert reading.count("notReviewed()") == 2 and "readBy([r])" in reading and "Kommunene oppgir ingen lovhjemmel" in reading
     assert all(reason in page for reason in ("internal:", "technical:", "no_section_found:"))
 
 
