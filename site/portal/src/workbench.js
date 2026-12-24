@@ -12,7 +12,7 @@ const workbench = (() => {
   const OLD_DAYS = 90, ROWS = 5, SAID = 3, STORE = "arbeidsbenk.";
   const slug = text => String(text).toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const areaKey = a => "omrade-" + slug(a.id.split(":").pop());
-  const lower = text => text.charAt(0).toLowerCase() + text.slice(1);
+  const lower = text => /^\p{Lu}[\p{Lu}-]/u.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1);   // «KI i tjenesten» keeps its capitals
   const lines = text => String(text || "").split("\n").map(l => l.trim()).filter(Boolean);
   const andList = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " og " + words[words.length - 1];
 
@@ -52,7 +52,8 @@ const workbench = (() => {
   }
   // Ideas for giving the service in another way (/v1/service-ideas): those for the area of the case, and those every service can use. None is in the text until the reader takes it in.
   const WAYS = { digital: "Digital hjelp", ai: "KI i tjenesten", own_tool: "Eget verktøy", simpler: "Enklere arbeidsmåte", tasks: "Oppgaver og kompetanse", together: "Samarbeid", prevent: "Forebygging" };
-  const ideasFor = (m, s) => (m.ideas || []).filter(i => i.areas.includes("all") || (s.area && i.areas.includes(s.area)));
+  // Before an area is chosen, the areas the case itself rests on (m.near) stand in for it. Those for the service come before those for every service.
+  const ideasFor = (m, s) => { const near = s.area ? [s.area] : m.near || [], all = m.ideas || []; return [...all.filter(i => i.areas.some(a => near.includes(a))), ...all.filter(i => i.areas.includes("all"))]; };
   const lawRefs = c => c.sections.filter(x => x.url).map(x => ({ publisher: "Lovdata", title: docName(x.document_title, x.document_short_title) + " " + sectionHead(x.section_number), url: x.url, date: "Slik loven sto i Lovdatas åpne data da siden ble bygd" }));
   const exampleOf = e => ({ label: LABEL.retold, text: e.who + ": " + e.did + " " + (e.measured || "Vi fant ikke at virkningen er målt."), refs: [{ publisher: e.source.publisher, title: e.source.title, url: e.source.url, date: "Lest av KI " + day(e.source.read_on) }] });
   const lawOf = c => ({ label: LABEL.analysis, more: ", loven", text: c.text, refs: lawRefs(c) });
@@ -169,7 +170,7 @@ const workbench = (() => {
   const address = (code, matter) => "arbeidsbenk/" + enc(code) + (matter ? "/" + enc(matter) : "");
   const way = (code, d) => el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + address(code, slug(d.title)) }, "Lag en sak av dette"));   // stands under a decision in the kommune's brief
   const tag = label => el("span", { class: "tag ki-kind " + LOOK[Object.keys(LABEL).find(k => LABEL[k] === label)] }, label);
-  const sourcesOf = refs => refs.length ? el("span", { class: "wb-source" }, refs.length > 1 ? " Kilder: " : " Kilde: ", refs.map((r, i) => [i ? " · " : "", outside(r.url, r.publisher + ", " + lower(r.title))])) : null;
+  const sourcesOf = refs => refs.length ? el("span", { class: "wb-source" }, refs.length > 1 ? " Kilder: " : " Kilde: ", refs.map((r, i) => [i ? " · " : "", outside(r.url, r.publisher + ", " + r.title)])) : null;
   const statement = (st, as = "li") => el(as, {}, tag(st.label), " ", st.text, sourcesOf(st.refs));
   const own = whole => kiMarked(whole.data.brief) ? whole.data.brief : null;   // a text that does not say how AI made it is not used at all, as in kiBlock
   const inBox = (kind, b, about, ...body) => kiBlock(kind, { ...b, mark: null }, { about }, ...body);   // the brief's own mark names the summary, and this box may hold a part of it that is a proposal
@@ -326,6 +327,8 @@ const workbench = (() => {
     const m = { code, name, kommune: name, decision: !!decision, title: decision ? decision.title : "Hva skal " + name + " gjøre med " + lower(about.label) + "?", when: decision ? decision.when : "", why: decision ? decision.why : null, options: decision ? decision.options : [], facts: decision ? b.facts : [],
       ideas: others ? others.data.filter(i => kiMarked(i) && WAYS[i.way]) : [], made: b ? madeBy(b) : "", old: !!b && (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS, areas, figures: null, duties: null, lawSource: {} };
     const guess = [["omsorg:", "service_area:omsorgstjenester"], ["skole:", "service_area:grunnskole"]].filter(([start]) => rests.some(f => f.startsWith(start))).map(g => g[1]).filter(id => areas.some(a => a.id === id));
+    // The areas whose people or money the case's own figures are about: they pick which ideas are shown before the reader has chosen an area, and fill in nothing.
+    m.near = [[/^(omsorg:|(pop|sum|diff):80\+:|per80:)/, "service_area:omsorgstjenester"], [/^(skole:|(pop|sum|diff):6-15:)/, "service_area:grunnskole"], [/^(pop|sum|diff):1-5:/, "service_area:barnehage"]].filter(([about]) => rests.some(f => about.test(f))).map(g => g[1]).filter(id => areas.some(a => a.id === id));
     const rewritten = stored => stored && decision && stored.written_on && stored.written_on !== b.written_on;
     // --- the recommendation: one of the alternatives in the text, or none
     const choiceBox = el("div", { class: "wb-options" }), few = el("p", { class: "note", hidden: "" }, "Teksten har bare ett alternativ. De som skal avgjøre saken, bør ha noe å velge mellom."), choiceSays = el("p", { role: "status", class: "soft" });
@@ -344,7 +347,7 @@ const workbench = (() => {
         return el("article", { class: "wb-alt" }, el("h4", {}, i.title), el("p", {}, tag(LABEL.proposal), " " + WAYS[i.way] + (i.areas.includes("all") ? ". Kan brukes i alle tjenester." : "")), el("p", {}, el("strong", {}, "For: "), i.gives), el("p", {}, el("strong", {}, "Mot: "), i.costs),
           i.examples.length ? [el("p", { class: "wb-group" }, i.examples.length === 1 ? "En som har gjort det" : "Noen som har gjort det"), el("ul", { class: "wb-facts" }, i.examples.map(e => statement(exampleOf(e))))] : el("p", { class: "soft" }, "KI har ikke funnet noen som har gjort dette."),
           i.law.length ? [el("p", { class: "wb-group" }, "Hva loven sier"), el("ul", { class: "wb-facts" }, i.law.map(c => statement(lawOf(c))))] : null, i.needs_new_law ? el("p", { class: "note" }, NEW_LAW) : null, el("label", { class: "wb-tick" }, box, "Ta med i teksten")); };
-      ideaBox.replaceChildren(...(rows.length ? [el("h3", {}, "Andre måter å gjøre det på"), el("p", {}, "Slik kan de samme folkene hjelpe flere" + (area ? " i " + lower(area.label) : "") + ". Ta med dem dere vil se på. Rekkefølgen er ikke en rangering."), area ? null : el("p", { class: "note" }, "Velg et tjenesteområde under «Saken» for å se flere."),
+      ideaBox.replaceChildren(...(rows.length ? [el("h3", {}, "Andre måter å gjøre det på"), el("p", {}, "Slik kan de samme folkene hjelpe flere" + (area ? " i " + lower(area.label) : "") + ". Ta med dem dere vil se på. Rekkefølgen er ikke en rangering."), area ? null : el("p", { class: "soft" }, (m.near.length ? "Vi viser forslag for " + m.near.map(id => lower(areas.find(a => a.id === id).label)).join(" og for ") + ", som tallene i saken gjelder. " : "") + "Velg et tjenesteområde under «Saken» for å se forslagene for det."),
         ...makers.map(by => { const own = rows.filter(i => madeBy(i) === by); return kiBlock("proposal", { ...own[0], mark: null }, { about: "til andre måter å gjøre det på" }, own.slice(0, 4).map(card), own.length > 4 ? el("details", { class: "more" }, el("summary", {}, "Vis " + number(own.length - 4) + " til"), own.slice(4).map(card)) : null); })].filter(Boolean) : []));
     }
     return bench({ key: code + "." + matter, m, areas, textOf, missingOf, into: "saksbehandlingssystemet", pick: "Velg et tjenesteområde under «Saken» for å se kostnad, innbyggere og mulige plikter.", written_on: b ? b.written_on : "",

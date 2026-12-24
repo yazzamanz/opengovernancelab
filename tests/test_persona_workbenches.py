@@ -105,6 +105,7 @@ def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: 
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 FAULTS = {
     "an idea in the text that the reader has not taken in": ('ideasFor(m, s).filter(i => s.ideas.includes(i.id))', 'ideasFor(m, s)', "WB-K6", "W-04 none is in the text"),
+    "an idea for one service in a case about another": ('all.filter(i => i.areas.some(a => near.includes(a)))', 'all.filter(i => !i.areas.includes("all"))', "WB-K6", "a case with no area chosen"),
     "an example that hides that nothing was measured": ('(e.measured || "Vi fant ikke at virkningen er målt.")', '(e.measured || "")', "WB-K6", "W-14 who has done it"),
     "a label lost on the way to the clipboard": ('(b.label ? b.label + ": " : "")', '""', "WB-K1", "W-05"),
     "a proposal chosen beforehand": ('r.checked = ui.s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
@@ -143,7 +144,7 @@ def alternatives() -> list[dict]:
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory) -> dict:
     tmp = tmp_path_factory.mktemp("workbench")
-    export(load(with_briefs(tmp, held(), *alternatives(), idea(id="service-idea-first"), idea(id="service-idea-second", title="Prøv hjelp på skjerm", way="digital")).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    export(load(with_briefs(tmp, held(), *alternatives(), idea(id="service-idea-first"), idea(id="service-idea-second", title="Prøv hjelp på skjerm", way="digital", areas=["service_area:proving"])).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
     page = (tmp / "dist" / "index.html").read_text("utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()

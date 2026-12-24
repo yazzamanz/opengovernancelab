@@ -342,6 +342,8 @@ Build order: høringsinstans second, skjemaeier third and utreder fourth (all bu
 - **The AI summaries** of the six kommuner state the challenge and propose ways to give the same service to more people. The build refuses a summary that proposes to move money between groups.
 - **`Andre måter å gjøre det på`** stands under the alternatives in every kommune's case, also where there is no AI summary. An idea is digital help, AI in the service, a small tool the kommune makes itself, a simpler way to work, other tasks and skills, doing it with others, or prevention. Each has for and against, who has done it with the page that says so, whether it was measured, and what the law says.
 - **None is in the text beforehand.** There can be many, and the reader takes in those they want to look at. One that is taken in can also be recommended.
+- **Before a service is chosen** the page shows the ideas for the services the case's own figures are about, and says which. Those for the service stand before those every service can use.
+- **The decision sheets** follow the same rule: a sheet that proposes to move money between groups stops the build. Ålesund's sheet now asks how the people who give care can reach more, with four ways to do it.
 
 ## 6. Testing the design
 
