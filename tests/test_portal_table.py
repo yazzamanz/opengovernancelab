@@ -103,4 +103,4 @@ def test_the_forms_view_never_says_a_basis_is_repealed_or_missing_in_law():
     forms = view[view.index("async function formsView"):view.index("// ---- duty candidates")]
     assert "opphevet" not in forms and "mangler hjemmel" not in forms and "som vi ikke har" in forms
     assert "Ingen skjemaer oppgir dette i dataene. Det sier ikke at ingen skjemaer hviler på loven" in forms
-    assert "licenceNotConfirmed()" in forms and "caveats(links)" in forms
+    assert "caveats(links)" in forms

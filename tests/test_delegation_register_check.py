@@ -44,7 +44,10 @@ def test_what_the_api_says_is_what_the_counts_say():
         c = counts[kind]
         missed = sum(c[g][d] for g in ("read_and_left_out", "never_read") for d in ("duty", "borderline_duty"))
         share[kind] = int(100 * c["on_a_list"] / (c["on_a_list"] + missed) + 0.5)
+    laws = counts["laws"]
+    whole = laws["on_a_list"] + sum(laws[g][d] for g in ("read_and_left_out", "never_read") for d in ("duty", "borderline_duty"))
+    after = int(100 * (laws["on_a_list"] + counts["real_misses_in_laws_found_in_the_first_batch_of_issue_606"]) / whole + 0.5)
     said = api.MORE_DUTIES_MEASURED
-    assert f"have about {share['laws']} per cent" in said and f"covers about {share['regulations']}." in said
+    assert f"had about {share['laws']} per cent" in said and f"about {share['regulations']} per cent in the six" in said and f"became about {after} per cent" in said
     norwegian = api.NORWEGIAN[said]
-    assert f"omtrent {share['laws']} prosent" in norwegian and f"omtrent {share['regulations']}." in norwegian
+    assert f"omtrent {share['laws']} prosent" in norwegian and f"omtrent {share['regulations']} prosent i de seks" in norwegian and f"ble omtrent {after} prosent" in norwegian

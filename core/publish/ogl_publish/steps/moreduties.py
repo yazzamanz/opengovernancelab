@@ -51,7 +51,7 @@ MORE_DUTY = Table(
         Column("id", nullable=False), Column("section_id", nullable=False), Column("document_id", nullable=False),
         Column("chapter_title", description="the heading the section stands under"),
         Column("found_by", "json", nullable=False, description="words (written rules), model (a language model read the section), or both"),
-        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: whom the words name. For a find by a model, whom the quoted words name, or else the whole section"),
+        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: whom the words name. For a find by a model, whom the quoted words name, or else the whole section; empty when the section names neither, only for instance a school"),
         Column("statements", "json", nullable=False, description="each sentence the rules marked: sentence, the words that marked it, form (other_subject, present, passive, responsible, authority or ban), paragraph; empty when only the model found the section"),
         Column("only_a_ban", "boolean", nullable=False, description="the rules found nothing but a limit on what the kommune may do ('kan ikke', 'kan bare')"),
         Column("quote", description="the words of the section the model pointed at, as they stand in this build; null when the model did not find it"),

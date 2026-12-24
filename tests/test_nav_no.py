@@ -484,7 +484,7 @@ def test_the_section_lists_the_newest_statements_and_folds_the_older():
 
     shown = render("commentsBlock", _statement_rows(7))
     [block] = find(shown, "section")
-    assert "Tolkningsuttalelser som nevner paragrafen (7)" in text(block) and "Ikke validert" in text(block) and "Lisens ikke bekreftet" in text(block)
+    assert "Tolkningsuttalelser som nevner paragrafen (7)" in text(block) and "Ikke validert" in text(block) and "ikke bekreftet" not in text(block)
     assert [text(a) for a in find(block, "a")] == [f"Om sak {n}" for n in range(6, -1, -1)]
     [older] = find(block, "details")
     assert "Vis 2 eldre uttalelser" in text(older) and "Paragrafen er endret etter det (1.1.2021)" in text(older) and "Om sak 1 · 2.1.2011 · nevner «sotjl. § 18»" in text(older)
