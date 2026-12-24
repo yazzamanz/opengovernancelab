@@ -170,7 +170,7 @@ def build_info(request: Request) -> Answer:
                   tables=tuple(t["table"] for t in manifest["tables"]))
 
 
-DOCUMENT_JSON = ("will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
+DOCUMENT_JSON = ("ministries", "will_repeal", "will_be_repealed_by")  # the document table's lists, kept as JSON text in the database (issue #255)
 
 
 def document_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -223,11 +223,76 @@ def documents(request: Request) -> Answer:
         sql, args = sql + " AND kind = ?", [kind]
     if lov_id := request.get("lov_id"):
         sql, args = sql + " AND lov_id = ?", [*args, lov_id]
+    if ministry := request.get("ministry"):
+        sql, args = sql + " AND EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)", [*args, ministry]
     rows, page = request.page(sql, args)
     found = decrees_in_force(request.db)
     data = [document_with_decrees(r, found) for r in rows]
     tables, caveats = _decrees_said(any(map(has_decrees, data)))
     return Answer(data, ("document", *tables), caveats=(*caveats, CURRENT_LAW_ONLY), page=page)
+
+
+MINISTRIES_ARE = ("The ministry is the name Lovdata gives under \"Departement\" in the header of the law or regulation, on the day of the pack: an old act has today's "
+                  "ministry, and a few regulations have Stortinget or Statsministerens kontor. It says where the text belongs in the government, not whom it binds. "
+                  "A document with more than one name is counted under each, so the rows add up to more than the totals in page.")
+MINISTRY_DUTIES_ARE = ("The sections that may put a duty on a kommune are candidates a program found by the words, unreviewed. The program misses duties, more of them in "
+                       "regulations than in laws, so a ministry with no candidate may still have duties for kommuner. Only the first list of candidates (/v1/duties) is counted.")
+
+
+def ministries_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """Each ministry with its laws and regulations, and how many of them have a section that may put a duty on a kommune.
+
+    ``duty_candidates`` is by document. The counts of duties are None in a build without duty candidates; none is not zero.
+    """
+    with_duties = _has_table(db, "duty_candidate")
+    duties_on = {r[0]: r[1] for r in db.execute('SELECT document_id, COUNT(*) FROM "duty_candidate" GROUP BY document_id')} if with_duties else {}
+    names = ("laws", "regulations", "laws_with_duty_candidates", "law_duty_candidates", "regulations_with_duty_candidates", "regulation_duty_candidates")
+
+    def empty() -> dict[str, Any]:
+        return {n: None if "duty" in n and not with_duties else 0 for n in names}
+
+    total, found, without = empty(), {}, {"laws_without_a_ministry": 0, "regulations_without_a_ministry": 0}
+    for key, kind, written in db.execute('SELECT id, kind, ministries FROM "document" ORDER BY id'):
+        many, one = ("laws", "law") if kind == "law" else ("regulations", "regulation")
+        ministries = json.loads(written) if written else []
+        without[f"{many}_without_a_ministry"] += not ministries
+        for row in (total, *(found.setdefault(m, empty()) for m in ministries)):
+            row[many] += 1
+            if key in duties_on:
+                row[f"{many}_with_duty_candidates"] += 1
+                row[f"{one}_duty_candidates"] += duties_on[key]
+    rows = [{"ministry": m, **row} for m, row in found.items()]
+    rows.sort(key=lambda r: (-(r["law_duty_candidates"] or 0), -r["laws"], -r["regulations"], r["ministry"]))
+    return {"rows": rows, "page": {"ministries": len(rows), **total, **without}, "duty_candidates": duties_on if with_duties else None}
+
+
+def ministry_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), CURRENT_LAW_ONLY)
+
+
+def ministry_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("document", *(("duty_candidate",) if _has_table(db, "duty_candidate") else ()))
+
+
+def ministries(request: Request) -> Answer:
+    """Every ministry, the one with most sections of law that may put a duty on a kommune first."""
+    found = ministries_of(request.db)
+    return Answer(found["rows"], ministry_tables(request.db), statements=MINISTRY_STATEMENTS, caveats=ministry_caveats(request.db), page=found["page"])
+
+
+def ministry(request: Request) -> Answer:
+    """One ministry with its laws and then its regulations, those with most duty candidates first."""
+    name, found = request.path_args["name"], ministries_of(request.db)
+    row = next((r for r in found["rows"] if r["ministry"] == name), None)
+    if row is None:
+        raise ApiError(404, f"no law or regulation in this build names the ministry {name!r}")
+    duties_on, decrees = found["duty_candidates"], decrees_in_force(request.db)
+    documents = [{**{k: d[k] for k in ("id", "kind", "title", "short_title", "in_force_state", "in_force_next")}, "in_force_decree": brief_decree(decrees, d["id"]),
+                  "ministries": json.loads(d["ministries"]), "duty_candidates": None if duties_on is None else duties_on.get(d["id"], 0)}
+                 for d in request.rows('SELECT * FROM "document" WHERE EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)', (name,))]
+    documents.sort(key=lambda d: (d["kind"] != "law", -(d["duty_candidates"] or 0), d["id"]))
+    tables, said = _decrees_said(any(d["in_force_decree"] for d in documents))
+    return Answer({**row, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
 
 
 def document(request: Request) -> Answer:
@@ -1882,6 +1947,8 @@ SCREENING_LIMITS = ("What the counts do not see: circulars, court decisions and 
                     "duties in it cost. Acts in notes are counted for laws only, since the notes of regulations are not read, and a law's note "
                     "names acts back to different years for different sections. A count cannot be compared across laws of different age and size "
                     "without knowing that.")
+MINISTRY_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                       "meaning": "the ministry is stated by Lovdata; the counts of sections that may put a duty on a kommune are of unreviewed candidates"}
 COUNTED = {"link_class": "asserted", "review_status": None,
            "meaning": "counts of links the sources themselves state; no link is made by this project and no row is a proposal"}
 SCREENING_BY = ("regulations_under", "referring_documents", "references_from_others", "acts_in_notes", "forms", "duty_candidates")
@@ -2142,7 +2209,7 @@ def duties(request: Request) -> Answer:
     statements, measured = DUTIES_BY_KIND[kind]
     start = _offset(request)
     rows = request.rows('SELECT c.document_id, d.title, d.short_title, d.sections, d.in_force_state, d.in_force_next, COUNT(*) AS candidates, '
-                        "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune "
+                        "SUM(c.levels != 'fylkeskommune') AS naming_a_kommune, SUM(c.levels != 'kommune') AS naming_a_fylkeskommune, d.ministries "
                         'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ? GROUP BY c.document_id '
                         "ORDER BY candidates DESC, c.document_id LIMIT ? OFFSET ?", (kind, request.limit + 1, start))
     more = len(rows) > request.limit
@@ -2150,7 +2217,7 @@ def duties(request: Request) -> Answer:
                          'COALESCE(SUM(NOT c.under_kommuneloven), 0) AS candidates_outside_kommuneloven '
                          'FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?', (kind,))[0]
     decrees = decrees_in_force(request.db)
-    data = [{**r, "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
+    data = [{**document_row(r), "in_force_decree": brief_decree(decrees, r["document_id"])} for r in rows[: request.limit]]
     tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
     return Answer(data, ("duty_candidate", "document", *tables), statements=statements, caveats=(*said, DUTIES_ARE, measured, DUTY_KINDS_ARE, DUTIES_COMPARED, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
@@ -2639,6 +2706,11 @@ NORWEGIAN: dict[str, str] = {
                          "denne listen ikke har, og som har et ord om rapportering, dokumenter, meldinger eller registre, ber 13 og 17 om én av de tre. Regnet opp er det omtrent 56 eller "
                          "73 paragrafer i den halvparten som ikke står på listen (spennet er omtrent 35 til 196), mot de 52 som gjør det: omtrent like mange som den har, eller flere. Av "
                          "40 trukne paragrafer med et slikt ord som pliktleseren ikke merker, fant ingen av dem noen; det viser ikke at det ikke finnes noen."),
+    MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
+                     "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
+                     "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
+    MINISTRY_DUTIES_ARE: ("Paragrafene som kan legge en plikt på kommunen, er kandidater et program har funnet ut fra ordene, og ingen har validert dem. Programmet finner ikke alle pliktene, og det "
+                          "mangler flere i forskrifter enn i lover. Et departement uten kandidater kan derfor likevel ha plikter for kommunene. Bare den første listen over kandidater er talt."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
                      "overtredelsesgebyr) som en kommune kan møte. Programmet leser ordene og ikke noe annet. Når de nevner en kommune, eller sier at kapittel 30 i "
                      "kommuneloven gjelder, er raden merket som kommuneplikt: en plikt bare kommuner har. Når de bare sier at loven skal følges, er den merket som "
@@ -2828,6 +2900,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
     REPORTING_IS: "Et program har funnet ord som kan pålegge rapportering eller dokumentasjon; ingen rad er validert.",
     REPORTING_MEASURED: "KI-måling: listen mangler mye, omtrent like mange paragrafer som den har, eller flere.",
+    MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
+    MINISTRY_DUTIES_ARE: "Pliktene er kandidater fra et program, ikke validert, og listen er ikke fullstendig.",
     SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
     SUPERVISION_MEASURED: "KI-måling: listen mangler flere paragrafer enn den har, og mange rader med generelle ord gjelder andre.",
     SCREENING_IS: "Dette er tellinger av lenker; et høyt tall er ikke et forslag om å forenkle noe.",
@@ -2875,7 +2949,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
 ROUTES: tuple[Route, ...] = (
     Route("/v1/build", "The build this server answers from: inputs, checks and tables", build_info),
     Route("/v1/documents", "Laws and regulations", documents,
-          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), *PAGING), ("document", "in_force_decree")),
+          (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), Param("ministry", "a ministry's name as /v1/ministries gives it"), *PAGING),
+          ("document", "in_force_decree")),
+    Route("/v1/ministries", "The ministries Lovdata's headers name, each with its laws and regulations and how many have a section that may put a duty on a kommune (unreviewed candidates)",
+          ministries, (), ("document", "duty_candidate")),
+    Route("/v1/ministries/{name}", "One ministry with its laws and regulations", ministry, (), ("document", "duty_candidate", "in_force_decree")),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
