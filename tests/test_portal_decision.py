@@ -138,3 +138,46 @@ def test_a_sheet_that_is_not_there_is_said_plainly_and_a_lost_request_is_not_cal
 def test_the_view_has_an_address_a_place_in_the_menu_and_a_task_for_the_assistant():
     share = (SRC / "share.js").read_text("utf-8")
     assert 'name === "decision" ? decisionView(args[0])' in share and share.count('decision: "kommune"') == 2 and 'decision: ["Skriv et utkast til saksframlegg' in share
+
+
+# --- the ground beside the claim (issue #583) ---------------------------------------------------------------------------
+
+EXACT = [{"label": "Innbyggere i alt, 2026", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/07459/data?x=1", "value": 2925}, {"label": "Netto utgift, 2025", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/12367/data?x=1", "value": 998473}]
+TOLD = {"id": "plan", "from": "source", "statement": "Kommunen mangler folk.", "publisher": "Prøveby", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-24", "sections": [], "figure": None, "exact": [], "passages": []}
+
+
+def proof(fact: dict, href: str | None = None) -> str:
+    return " ".join(text(render("((f, h) => kiProof(f, h))", {"__args": [fact, href]})).split())
+
+
+@needs_node
+def test_each_ground_says_in_words_which_of_four_things_it_is():
+    law, figure = SHEET["facts"][1], {**SHEET["facts"][0], "figure": {"value": 2925, "column": "residents"}, "exact": EXACT[:1]}
+    assert proof(law, "#section/x") == "Står i loven: «… skal prøve …» Prøveloven § 1."
+    assert proof({**TOLD, "passages": ["Vi mangler folk.", "Det blir verre."]}) == "Står i kilden: «Vi mangler folk.» «Det blir verre.» Prøveby, Plan (lest 24.12.2026)."
+    assert proof(figure) == "Står i kilden: Prøver: 30. Se tallet hos SSB."
+    assert proof(TOLD) == "Gjengitt av KI: Kommunen mangler folk. Vi mangler avsnittet fra kilden her. Åpne kilden og se selv. Prøveby, Plan (lest 24.12.2026)."
+
+
+@needs_node
+def test_a_sum_of_ours_is_never_said_to_stand_in_the_source_and_shows_its_parts():
+    worked = {**SHEET["facts"][0], "statement": "Trenger 212 mill. kr mer.", "figure": {"value": 212, "column": "net_change"}, "exact": EXACT}
+    assert proof(worked).startswith("Regnet ut av oss: Trenger 212 mill. kr mer. Bygger på: Innbyggere i alt, 2026: 2 925 · Netto utgift, 2025: 998,5 mill. kr.")
+    assert proof({**worked, "exact": EXACT[:1]}).startswith("Regnet ut av oss") and proof({**worked, "exact": []}).startswith("Regnet ut av oss")
+
+
+@needs_node
+def test_the_ground_is_open_under_why_now_and_one_press_away_in_the_table():
+    block = drawn(sheet())
+    closed = [d for d in find(block, "details") if text(d).startswith("Se grunnlaget")]
+    assert closed and all("not-in-note" in d["attrs"]["class"] for d in closed) and "Se grunnlaget (1)" in text(find(block, "tbody")[0])
+    now = next(ul for ul in find(block, "ul") if ul["attrs"].get("class") == "ki-points")
+    assert not find(now, "details") and "Står i loven: «… skal prøve …»" in text(now)
+    assert "Et sitat viser hva kilden sier, ikke at KI har forstått den riktig." in text(block)
+    assert not [w for w in ("✓", "✔", "% sikker") if w in text(block)]
+
+
+@needs_node
+def test_the_note_carries_the_sources_own_words():
+    note = text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet(facts=[*copy.deepcopy(SHEET["facts"]), {**TOLD, "passages": ["Vi mangler folk."]}])]}))
+    assert "[3] Kommunen mangler folk. Prøveby, Plan. https://example.org/plan Kilden sier: «Vi mangler folk.»" in note
