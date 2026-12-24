@@ -84,6 +84,13 @@ def failed(build) -> list[str]:
     return [c["check"] for c in build.checks if not c["passed"]]
 
 
+def test_the_pyramid_marks_guidance_that_ai_tied_as_unreviewed_and_names_the_models(site):
+    dist, served = site
+    for data in (get(served, "/v1/pyramid")["data"], json.loads((dist / "data" / "pyramid.json").read_text("utf-8"))):
+        tied = [n for n in data["nodes"] if n.get("tied_by_ai")]
+        assert len(tied) == 1 and tied[0]["unreviewed"] is True and (tied[0]["generated_by"], tied[0]["checked_by"], tied[0]["read_on"]) == (FABLE, OPUS, step.READ_ON)
+
+
 # --- the readings in the repository ------------------------------------------------------------------------------
 
 

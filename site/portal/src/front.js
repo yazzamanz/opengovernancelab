@@ -93,7 +93,7 @@ const NOW = [
   { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
     text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
-    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
+    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret." },
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
@@ -107,12 +107,24 @@ const NOW = [
     go: ["screening", "Se tellingene per lov"],
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
-const LATER = [
-  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, part: true },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Lagt ut: listen over sist endrede dokumenter, som kan følges som feed, og paragrafene som Lovdatas noter knytter til siste endring. Det som gjenstår: forskrifter, paragrafer som er opphevet helt, og å sammenligne filene fra dag til dag.", issue: 120, part: true },
-  { title: "Fra høring til vedtak", text: "Koble høringen til lovforslaget den førte til. Forslaget, saken, vedtaket og voteringene i Stortinget er lagt ut for de to nyeste sesjonene, og de åpne høringene har en egen side. Det som gjenstår: hvilken høring fra departementet som førte til hvilket forslag, og eldre sesjoner.", issue: 121, part: true },
-  { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, part: true },
-];
+// "Dette arbeider vi med" (issue #645): the words are in the issues with the label "portal", and how far each has come is read from
+// GitHub when the portal is built (scripts/on_the_way.py). Nothing about progress is written here, since it goes out of date.
+const ON_THE_WAY = { waiting: ["tag draft", "Venter på kontroll"], partly: ["tag draft", "Delvis lagt ut"], planned: ["tag", "Ikke bygget ennå"] };
+const issueLink = (number, words) => el("a", { href: ISSUES + number, rel: "noopener" }, words);
+async function onTheWay(place) {
+  const all = el("a", { href: REPO + "/issues", rel: "noopener" }, "alle sakene på GitHub");
+  let list = null;
+  try { const r = await fetch("data/on_the_way.json"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) list = await r.json(); } catch (error) { /* said below */ }
+  if (!list || !list.cards.length) return place.replaceChildren(el("p", {}, "Listen kunne ikke hentes nå. Se ", all, "."));
+  const live = list.cards.filter(c => c.state === "live");
+  place.replaceChildren(
+    el("p", { class: "soft" }, "Hentet fra sakene våre på GitHub " + day(list.read_on) + ". «Venter på kontroll» betyr at det er bygget og blir prøvd før det legges ut. Se også ", all, "."),
+    el("ul", { class: "cards" }, list.cards.filter(c => c.state !== "live").map(c => el("li", { class: "card later" },
+      el("span", { class: ON_THE_WAY[c.state][0] }, ON_THE_WAY[c.state][1]), el("h3", {}, c.title), el("p", {}, c.text),
+      el("p", { class: "limits" }, issueLink(c.issue, "Følg arbeidet i sak " + c.issue + " på GitHub"))))),
+    live.length ? el("h3", {}, "Ferdig de siste 30 dagene") : "",
+    live.length ? el("ul", {}, live.map(c => el("li", {}, c.title + ", " + day(c.closed_on) + ". ", issueLink(c.issue, "Sak " + c.issue)))) : "");
+}
 // ---- the lens (issue #159): the reader's role puts its tasks first. Nothing is hidden from any role, and the way in is the task.
 // The choice is kept in the reader's own browser, where the browser allows it; the site has no accounts.
 const kept = {};   // what a browser that keeps nothing holds until the page is closed
@@ -242,7 +254,7 @@ async function lawsView() {
 // ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
 async function aboutView() {
   const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
-  const about = el("ul", {});
+  const about = el("ul", {}), way = el("div", { "aria-live": "polite" }, el("p", { class: "soft" }, "Henter listen …"));
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
     el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
@@ -254,22 +266,21 @@ async function aboutView() {
     el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
-      el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
-      el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
-        c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), el("h3", {}, c.title), el("p", {}, c.text),
-        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
+      way));
+  onTheWay(way);
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
   const dates = body ? body.build.law_data_as_of || {} : {};
   about.append(
     el("li", {}, "Kilden er Lovdatas åpne datasett for gjeldende lover og sentrale forskrifter, under Norsk lisens for offentlige data (NLOD 2.0)."),
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
-    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
+    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene."),
+    el("li", {}, "Det norske offentlige organer selv har skrevet og publisert, er åpent innhold, og vi viser det med kilde og lenke også når utgiveren ikke oppgir noen lisens. Se ", link("section/" + enc("section:2018-06-15-40:kapittel-1-paragraf-14"), "åndsverkloven § 14"), " og ", link("section/" + enc("section:2006-05-19-16:kapittel-2-paragraf-5"), "offentleglova § 7"), ". " + OUR_READING + " Bilder, andres rapporter og personopplysninger gjengir vi ikke."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
-    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
+    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
     el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
@@ -282,7 +293,7 @@ async function aboutView() {
       stat("Paragrafer", rows.section, "i lover og forskrifter"),
       stat("Henvisninger", rows.reference, placed === null ? "som dokumentene selv oppgir" : number(placed) + " av dem peker på et dokument eller en paragraf i datagrunnlaget"),
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
-      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
+      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler") : null].filter(Boolean));
   }
   const links = body && (body.data.notes || {}).link_status;
   if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + (links.oldest_checked_on === links.checked_on ? "" : "mellom " + day(links.oldest_checked_on) + " og ") + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +

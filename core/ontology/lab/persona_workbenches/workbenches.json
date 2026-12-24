@@ -89,6 +89,12 @@
    "step": "all",
    "need": "The workbench works where no AI text is written. The reader then gets the facts, the no-change alternative and their own.",
    "passes": "A kommune without an AI summary gives a full text with no AI label in it."
+  },
+  {
+   "id": "W-14",
+   "step": "alternatives",
+   "need": "The page says what will happen, and the alternatives are about how the work can be done in another way. It never proposes to take money from one group for another; that is a political question.",
+   "passes": "No proposal moves money between groups. An idea from others names who did it, what they did, and what was measured or that nothing was found, with the page that says so."
   }
  ],
  "personas": [
@@ -122,7 +128,7 @@
    "steps": {
     "issue": "One decision from the kommune's AI summary, or a service area the reader picks, with its date and why it matters.",
     "analysis": "The facts the decision rests on; the area's net cost and residents now and in 2040; possible duties in the laws behind, for the reader to pick from.",
-    "alternatives": "The AI proposals from different fields, going on as today, and the reader's own. The reader marks which to include and which to recommend.",
+    "alternatives": "The AI proposals from different fields, ideas for giving the service in another way with what others have done, going on as today, and the reader's own. The reader marks which to include and which to recommend.",
     "text": "Saken gjelder, bakgrunn, lovkrav, alternativer, økonomi, innstilling, usikkerhet and kilder."
    },
    "cases": [
@@ -180,6 +186,18 @@
       "W-11"
      ],
      "passes": "The reader's words are there after a reload, one button deletes them, and nothing was sent to any other address."
+    },
+    {
+     "id": "WB-K6",
+     "task": "Hvordan kan vi hjelpe flere med de folkene vi har? Vis meg hva andre har gjort.",
+     "given": "A service area in a kommune without an AI summary",
+     "proves": [
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-14"
+     ],
+     "passes": "Ideas for the area with for, against, the law and who has done it. None is in the text until the reader takes it in, and then its sources come along."
     }
    ],
    "ground": [],

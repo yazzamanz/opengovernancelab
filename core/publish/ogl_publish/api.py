@@ -315,12 +315,17 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, pictures, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, later_acts, tables, pictures, withheld, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
+def marks_row(row: dict[str, Any]) -> dict[str, Any]:
+    """The columns about the marks of an EU act, on a section or a text outside the sections, as the answer has them."""
+    return {**row, **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}, "later_acts": json.loads(row["later_acts"]) if row["later_acts"] else None}
+
+
 def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, "headings_above": json.loads(row["headings_above"]), **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}}
+    return {**marks_row(row), "headings_above": json.loads(row["headings_above"])}
 
 
 def document_outside_texts(request: Request) -> Answer:
@@ -345,8 +350,7 @@ def outside_text(request: Request) -> Answer:
 
 
 def section(request: Request) -> Answer:
-    row = request.one("section", request.path_args["id"])
-    row |= {k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}
+    row = marks_row(request.one("section", request.path_args["id"]))
     row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
@@ -835,12 +839,12 @@ def changes(request: Request) -> Answer:
     with_forms = bool(request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form_link'"))
     if with_forms:
         # How many forms state the changed document, or a section of it, as legal basis: who may need to look at the change.
-        # The count is from the register, so the answer names that source and says its licence is not confirmed.
+        # The count is from the register, so the answer names that source.
         for row in rows:
             row["forms"] = request.rows('SELECT COUNT(DISTINCT form_id) AS n FROM "form_link" WHERE to_document_id = ?', (row["document_id"],))[0]["n"]
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("document_change", "document") + (("form_link",) if with_forms else ()), statements=ASSERTED,
-                  caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()),
+                  caveats=(CHANGES_ARE, CHANGES_REACH, CURRENT_LAW_ONLY),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None})
 
 
@@ -884,7 +888,7 @@ def changed_totals(db: sqlite3.Connection) -> dict[str, Any]:
 
 
 def _changed_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    return (CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST) + ((FORMS_LICENCE,) if _has_table(db, "form_link") else ())
+    return (CHANGED_SECTIONS_ARE, CHANGED_SECTIONS_REST)
 
 
 def changed_sections(request: Request) -> Answer:
@@ -1672,6 +1676,24 @@ def explore(request: Request) -> Answer:
     return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
+PYRAMID_IS = ("The pyramid is every law and central regulation in the build, with the guidance, services and forms tied to them, in four layers with one side per ministry. The ministry of a law or "
+              "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Guidance, services and forms stand with the "
+              "ministry of the documents they name most, which this project works out. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
+              "and an AI model found some of them. Guidance is read from only a few bodies, so an empty place does not mean that there is none. A form or service that names no document in the build is "
+              "counted in left_out and not drawn. Nothing is scored or ranked.")
+PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
+                      "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
+                                 "forms is worked out by this project, and the ties of guidance and services are unreviewed"}
+
+
+def pyramid(request: Request) -> Answer:
+    """Every law and regulation with what stands under it, in layers and by ministry (issue #497)."""
+    from . import pyramid as whole
+    found = whole.of(request.db, decrees_in_force(request.db))
+    tables, said = _decrees_said(any(n.get("in_force_decree") for n in found["nodes"]))
+    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+
+
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
 CATALOGUE_STATEMENTS = {"link_class": "asserted", "review_status": None,
                         "meaning": "the service, the body and its organisation form are stated by the catalogue; project_reading, left_out_reason and "
@@ -1860,6 +1882,30 @@ def change_alternatives(request: Request) -> Answer:
     return Answer(change_alternatives_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=CHANGE_ALTERNATIVES_SAY, caveats=(CHANGE_ALTERNATIVES_ARE,))
 
 
+SERVICE_IDEA_TABLES = ("service_idea", "section", "document")
+SERVICE_IDEAS_ARE = ("Each idea for giving a service to more people is written by a language model before the build, from the law and from named pages about what others have done, and is not reviewed by "
+                     "anyone. The model read the pages, and nobody has checked that they say what is told here. What worked in one kommune need not work in another. The ideas are not ranked. "
+                     "They are about how the work is done, and not about how money is shared between groups. People decide.")
+SERVICE_IDEAS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections and pages it names; a draft for people to judge"}
+
+
+def service_ideas_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The ideas by kind and title, an order that is no ranking; what each says of the law with the sections it cites."""
+    rows = [dict(r, **{k: json.loads(r[k]) for k in ("areas", "law", "examples", "generated_by")}, needs_new_law=bool(r["needs_new_law"]))
+            for r in map(dict, db.execute('SELECT * FROM "service_idea" ORDER BY way, title, id'))]
+    named = _named_sections(db, {x["section_id"] for r in rows for c in r["law"] for x in c["citations"]})
+    for section_id, row in named.items():
+        row["url"] = db.execute('SELECT COALESCE(s.lovdata_url, d.eli) FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id = ?', (section_id,)).fetchone()[0]
+    return [dict(r, law=[{"text": c["text"], "sections": [named[s] for s in dict.fromkeys(x["section_id"] for x in c["citations"])]} for c in r["law"]]) for r in rows]
+
+
+def service_ideas(request: Request) -> Answer:
+    """Ways to give a service to more people with the same people at work, by a language model (issue #160)."""
+    if not _has_table(request.db, "service_idea"):
+        raise ApiError(404, "this build has no ideas for services")
+    return Answer(service_ideas_of(request.db), SERVICE_IDEA_TABLES, statements=SERVICE_IDEAS_SAY, caveats=(SERVICE_IDEAS_ARE,))
+
+
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
              "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
              "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
@@ -1965,8 +2011,6 @@ FORMS_ARE = ("A form is a reporting form in Brønnøysund's Oppgaveregisteret: a
              "Forms and services for citizens, and those of kommuner, are not in the register and are not here.")
 FORMS_NOT_IN_PACK = ("A basis that is not in the packs is not thereby repealed: the packs hold current laws and central regulations, a local regulation "
                      "was never in them, and the register may be out of date. It says only that the document named is not in the data.")
-FORMS_LICENCE = ("The licence for the register's data is not confirmed. Brønnøysundregistrene publishes its open data under NLOD, but the terms for "
-                 "this API have not been confirmed by the publisher. The data is shown so marked.")
 FORMS_HOURS = ("Hours per year are worked out: the minutes the register gives for one submission times the submissions it gives for a year. Both are "
                "the owning body's own estimates, not measurements, and some are round guesses. The submissions are read as "
                "figures for the whole country; the register does not say so in words. A form that states several laws counts in full under each, so hours cannot be added across laws.")
@@ -1993,14 +2037,14 @@ def _has_forms(request: Request) -> None:
 def forms(request: Request) -> Answer:
     _has_forms(request)
     rows, page = request.page('SELECT * FROM "form" WHERE 1 = 1', [])
-    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer([form_of(r) for r in rows], ("form",), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def form(request: Request) -> Answer:
     _has_forms(request)
     row = form_of(request.one("form", request.path_args["id"]))
     row["legal_basis"] = request.rows(f"{FORM_LINK_ROW} WHERE l.form_id = ? ORDER BY l.id", (request.path_args["id"],))
-    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE))
+    return Answer(row, ("form", "form_link"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS))
 
 
 def section_forms(request: Request) -> Answer:
@@ -2008,7 +2052,7 @@ def section_forms(request: Request) -> Answer:
     request.one("section", request.path_args["id"])
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_id = ?", [request.path_args["id"]], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def hours_on(db: Any) -> Any:
@@ -2026,21 +2070,21 @@ def document_forms(request: Request) -> Answer:
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.to_document_id = ?", [request.path_args["id"]], alias="l")
     total = request.rows('SELECT COUNT(*) AS links, COUNT(DISTINCT form_id) AS forms FROM "form_link" WHERE to_document_id = ?', (request.path_args["id"],))[0]
     page.update(links=total["links"], forms=total["forms"], hours_per_year=hours_on(request.db)(request.path_args["id"]))
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_HOURS), page=page)
 
 
 def form_links(request: Request) -> Answer:
     """Every legal basis a form states, in or out of the packs (issue #302): what a reader filters the forms on."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE 1 = 1", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_ARE, FORMS_NOT_IN_PACK, FORMS_HOURS), page=page)
 
 
 def forms_not_in_packs(request: Request) -> Answer:
     """Stated legal bases whose document is not in Lovdata's packs (value case 2, the second list)."""
     _has_forms(request)
     rows, page = request.page(f"{FORM_LINK_ROW} WHERE l.target_status = 'not_in_current_pack'", [], alias="l")
-    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS, FORMS_LICENCE), page=page)
+    return Answer(rows, ("form_link", "form"), statements=FORMS_STATEMENTS, caveats=(FORMS_NOT_IN_PACK, FORMS_ARE, FORMS_HOURS), page=page)
 
 
 SCREENING_IS = ("These are counts of links that are already in the data: what refers to a provision from other documents, the regulations "
@@ -2094,8 +2138,12 @@ DUTY_KINDS_ARE = (
     "to deal with an appeal; the state's supervision of kommuner is another list.")
 # The same outside counts as rows, by the kind of document, for a table beside the draft. ``source`` is shown on the portal.
 DUTY_OUTSIDE_COUNTS = {kind: [
-    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)"},
-    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)"},
+    {"id": first, "value": students, "qualifier": "at least", "unit": "tasks", "source": "Studenter for departementet (Menon 46/2022 s. 18)", "counter": "students",
+     "found_in": "Menon-rapport 46/2022, side 18",
+     "url": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/449/2022/05/Menon-rapport-46-2022-Staa-i-norske-kommuner.pdf#page=19"},   # printed page 18
+    {"id": second, "value": committee, "qualifier": "at least", "unit": "tasks", "source": "NOU 2023: 9 (gjengitt i NOU 2026: 1 s. 27)", "counter": "committee",
+     "found_in": "NOU 2026: 1, side 27",
+     "url": "https://www.regjeringen.no/contentassets/edf80b0fe8604da4baf52a06d4093851/no/pdfs/nou202620260001000dddpdfs.pdf#page=29"},   # printed page 27
 ] for kind, first, students, second, committee in (("law", "C-01", 420, "C-03", 450), ("forskrift", "C-02", 564, "C-04", 550))}
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "subject_beside_duty_verb, version 2",
              "meaning": "found by this project's program from the words of the law; a candidate for a person to judge, never a statement of what the law requires"}
@@ -2330,6 +2378,27 @@ def duties(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, **total, **duty_kind_counts(request.rows, kind), "outside_counts": DUTY_OUTSIDE_COUNTS[kind]})
 
 
+def duty_candidates(request: Request) -> Answer:
+    """The candidates of one kind of document, all or those with one kind of duty or level: the rows behind the counts of ``duties``."""
+    _has_duties(request)
+    kind = request.get("kind") or "law"
+    if kind not in DUTIES_BY_KIND:
+        raise ApiError(400, "kind must be law or forskrift")
+    where, args = "", [kind]
+    for name, field, known in (("kind_of_duty", "kinds", KINDS), ("chain_level", "chain_levels", CHAIN_LEVELS)):
+        if (value := request.get(name)) is not None:
+            if value not in (*known, UNKNOWN):
+                raise ApiError(400, f"{name} must be one of " + ", ".join((*known, UNKNOWN)))
+            where, args = where + f" AND EXISTS (SELECT 1 FROM json_each(c.{field}) AS j WHERE j.value = ?)", [*args, value]
+    statements, measured = DUTIES_BY_KIND[kind]
+    start = _offset(request)
+    rows = request.rows(DUTY_ROW + f" WHERE d.kind = ?{where} ORDER BY c.document_id, s.ordinal LIMIT ? OFFSET ?", (*args, request.limit + 1, start))
+    total = request.rows(f'SELECT COUNT(*) AS n FROM "duty_candidate" AS c JOIN "document" AS d ON d.id = c.document_id WHERE d.kind = ?{where}', tuple(args))[0]["n"]
+    more = len(rows) > request.limit
+    return Answer([_duty(r) for r in rows[: request.limit]], ("duty_candidate", "section"), statements=statements, caveats=(DUTIES_ARE, measured, DUTY_KINDS_ARE),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "candidates": total})
+
+
 def document_duties(request: Request) -> Answer:
     """The candidates of one law or regulation, in the order of its text."""
     _has_duties(request)
@@ -2353,7 +2422,8 @@ def section_duties(request: Request) -> Answer:
 MORE_DUTIES_ARE = (
     "A row is a section of a law or a central regulation that may put a duty on a kommune or fylkeskommune and that is not on the first list of candidates. found_by says who found it: words "
     "is a second set of written rules, for forms the first program does not know (\"Kommunen gir tillatelse\", \"er ansvarlig for\", \"kan ikke\"). "
-    "Only sections that name a kommune or a body of one were read. No row is reviewed, and no lawyer has judged a section: this is a draft for a person to go through.")
+    "Sections that name a kommune or a body of one were read. Of the sections that do not, only those in four laws are read: valgloven, barnevernsloven, opplæringslova and barnehageloven. "
+    "There levels is often empty: the words are for instance about the school, or a pupil's right, and that the kommune is the one who must act is the models' reading. No row is reviewed, and no lawyer has judged a section: this is a draft for a person to go through.")
 MORE_DUTIES_BY_AI = (
     "Where found_by says model, a language model read the section on the day written_on, and a second model read it again without being told the answer and agreed. The model's answer is stored; no "
     "model is called when the data is made or read. borderline is true when a model says that the duty is only a limit on something the kommune may choose, or holds only when "
@@ -2363,9 +2433,10 @@ MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
     "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
     "45 per cent in regulations; with the second set of rules 65 and 59. The project's QA, another AI session, read 10 finds by the second set of rules drawn at random, and all 10 were duties. A duty in a section "
-    "that never names a kommune is not found: of 100 such sections, 7 had one, which would be some 670 sections, and the range is wide. "
-    "Checked on 24 December 2026 against the editors' notes in a register kommuner use for delegation, for one kommune: of the sections of laws with a duty, by the notes and by our program or AI, both lists together "
-    "have about 79 per cent, and in the six regulations the register covers about 65. Most of what is missing never names a kommune, such as duties on schools, on the child welfare service and at elections.")
+    "that never names a kommune is found only in the four laws that are read whole: of 100 such sections in all laws and regulations, 7 had one, and the range is wide. "
+    "Checked on 24 December 2026 against the editors' notes in KF Delegeringsreglement, as the public page of Kongsvinger kommune showed them that day. Claude Fable 5.2 read the sections the notes call a duty and our lists lacked, "
+    "without seeing the notes, and called some of them a duty. Counting those as missing, the lists had about 79 per cent of the duties in laws, and about 65 per cent in the six regulations the register covers. "
+    "After that, 112 sections from the four laws were added, and the share in laws became about 89 per cent. That is probably too good, since Claude Fable 5.2 also read those sections.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
 MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -2663,7 +2734,7 @@ def _offset(request: Request) -> int:
 
 def screening(request: Request) -> Answer:
     """Documents by one count, largest first (value case 11). The order is the count asked for and nothing else."""
-    by, with_forms, with_duties = _screening(request)
+    by, _, with_duties = _screening(request)
     sql, args = ('SELECT i.*, d.title, d.short_title FROM "document_indicator" AS i JOIN "document" AS d ON d.id = i.document_id WHERE i."' + by + '" > 0', [])
     if kind := request.get("kind"):
         if kind not in ("law", "forskrift"):
@@ -2673,20 +2744,20 @@ def screening(request: Request) -> Answer:
     rows = request.rows(f'{sql} ORDER BY i."{by}" DESC, i.document_id LIMIT ? OFFSET ?', [*args, request.limit + 1, start])
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("document_indicator", "document"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
+                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS, CURRENT_LAW_ONLY) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
 def document_screening(request: Request) -> Answer:
     """The sections of one document that have a count, by one count, largest first."""
-    by, with_forms, with_duties = _screening(request)
+    by, _, with_duties = _screening(request)
     request.one("document", request.path_args["id"])
     start = _offset(request)
     rows = request.rows('SELECT i.*, s.number, s.title FROM "section_indicator" AS i JOIN "section" AS s ON s.id = i.section_id '
                         f'WHERE i.document_id = ? ORDER BY i."{by}" DESC, s.ordinal LIMIT ? OFFSET ?', (request.path_args["id"], request.limit + 1, start))
     more = len(rows) > request.limit
     return Answer(rows[: request.limit], ("section_indicator", "section"), statements=COUNTED,
-                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS) + ((FORMS_LICENCE,) if with_forms else ()) + ((DUTIES_ARE,) if with_duties else ()),
+                  caveats=(SCREENING_IS, SCREENING_OVERLAP, SCREENING_LIMITS) + ((DUTIES_ARE,) if with_duties else ()),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if more else None, "by": by})
 
 
@@ -2746,6 +2817,9 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    SERVICE_IDEAS_ARE: ("Hver idé til å gi en tjeneste til flere er skrevet av KI før siden ble bygd, ut fra loven og navngitte sider om hva andre har gjort. Ingen har validert den. "
+                        "KI har lest sidene, og ingen har kontrollert at de sier det som gjengis her. Det som virket i én kommune, trenger ikke å virke i en annen. Ideene er ikke rangert. "
+                        "De handler om hvordan arbeidet gjøres, og ikke om hvordan penger fordeles mellom grupper. Det er mennesker som bestemmer."),
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                               "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
@@ -2792,6 +2866,11 @@ NORWEGIAN: dict[str, str] = {
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
+    PYRAMID_IS: ("Pyramiden viser alle lover og sentrale forskrifter i bygget, med veiledningen, tjenestene og skjemaene som er knyttet til dem, i lag og med én side per departement. "
+                 "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Veiledning, tjenester og skjemaer er lagt "
+                 "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
+                 "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. Veiledning er hentet fra bare noen få organer, så et tomt felt betyr ikke at den ikke finnes. Skjemaer "
+                 "og tjenester som ikke viser til noe dokument i bygget, er ikke tegnet. Ingenting er vurdert eller rangert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
     CURRENT_LAW_ONLY: ("Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med, slik de var på datoen som står nederst på siden. "
                        "Filene har også lover som er vedtatt, men ikke trådt i kraft; siden sier det ved hver av dem. "
@@ -2832,7 +2911,8 @@ NORWEGIAN: dict[str, str] = {
     MORE_DUTIES_ARE: (
         "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. «Funnet av et program som leter etter bestemte ord» "
         "betyr et nytt program, som også kjenner former det første programmet ikke finner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). "
-        "Bare paragrafer som nevner en kommune eller et organ i den, er lest. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf: dette er et utkast en person må gå gjennom."),
+        "Paragrafer som nevner en kommune eller et organ i den, er lest. Av paragrafene som ikke gjør det, er bare de i fire lover lest: valgloven, barnevernsloven, opplæringslova og barnehageloven. "
+        "Der handler ordene for eksempel om skolen eller om en rett eleven har, og det er KI som mener at kommunen er den som må gjøre det. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf: dette er et utkast en person må gå gjennom."),
     MORE_DUTIES_BY_AI: (
         "«Funnet av KI» betyr at en språkmodell leste paragrafen den dagen som står ved funnet, og at en annen modell leste den på nytt uten å få vite svaret, og var enig. Svaret er "
         "lagret; ingen modell blir spurt når dataene lages eller leses. «Grensetilfelle» betyr at en av modellene sier at plikten bare er en grense for noe kommunen kan velge, at den bare gjelder når "
@@ -2842,15 +2922,16 @@ NORWEGIAN: dict[str, str] = {
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
         "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
         "i forskrift. Med det nye programmet er det 65 og 59. Prosjektets QA, som også er KI, leste 10 trukne funn av det nye programmet, og alle 10 var plikter. En plikt i en paragraf som aldri nevner en "
-        "kommune, blir ikke funnet: Av 100 slike paragrafer hadde 7 en plikt. Det tilsvarer omtrent 670 paragrafer, og usikkerheten er stor. "
-        "Kontrollert 24. desember 2026 mot merknadene i et register kommuner bruker til delegering, for én kommune: Av lovparagrafene som har en plikt både etter merknadene og etter programmet vårt eller KI, har de to listene "
-        "til sammen omtrent 79 prosent, og i de seks forskriftene registeret dekker, omtrent 65. Det meste som mangler, nevner aldri en kommune, for eksempel plikter for skoler, for barnevernet og ved valg."),
+        "kommune, blir bare funnet i de fire lovene som er lest helt: Av 100 slike paragrafer i alle lover og forskrifter hadde 7 en plikt, og usikkerheten er stor. "
+        "Kontrollert 24. desember 2026 mot merknadene i KF Delegeringsreglement, slik den åpne siden til Kongsvinger kommune viste dem den dagen. Claude Fable 5.2 leste paragrafene som merknadene kaller en plikt, og som manglet i listene våre, "
+        "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
+        "Etterpå er 112 paragrafer fra de fire lovene lagt til, og andelen i lov ble omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene."),
     DUTY_KINDS_ARE: (
-        "Hver merket setning har fått et slag plikt og et nivå i resultatkjeden av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
-        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk et slag, fikk det riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan» stemte i 15 av 15 og "
-        "«sørge for» i 8 av 15, der de andre for det meste var regler om saksgang. Om «norm» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
-        "Av 15 setninger med slag «ukjent» sier 7 en plikt av et kjent slag. Nivået stemte i 119 og 126 av de 155. «Tilsyn» og «klage» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
+        "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk en type, fikk den riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan eller budsjett» stemte i 15 av 15 og "
+        "«sørge for noe» i 8 av 15, der de andre for det meste var regler om saksgang. Om «antall eller størrelse» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
+        "Av 15 setninger som ikke er plassert, sier 7 en plikt av en kjent type. Hva plikten styrer, stemte i 119 og 126 av de 155. «Tilsyn med andre» og «klagebehandling» er kommunens egne plikter til å føre tilsyn med andre og behandle klager; statens tilsyn med kommunene er en annen liste."),
     DUTIES_COMPARED: (
         "Tellinger andre har gjort, satt ved siden av denne listen og ikke lik den: Studenter på oppdrag for departementet (KDD) fant minst 420 oppgaver i lov og 564 i forskrift (Menon 46/2022 s. 18), "
         "uten plikter etter kommuneloven og plikter alle arbeidsgivere eller offentlige organer har. NOU 2023: 9 fant minst 450 i lov og 550 i forskrift (gjengitt i NOU 2026: 1 s. 27), "
@@ -3029,8 +3110,6 @@ NORWEGIAN: dict[str, str] = {
     LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
-    FORMS_LICENCE: ("Lisensen for registerets data er ikke bekreftet. Brønnøysundregistrene legger ut sine åpne data under NLOD, men vilkårene for dette "
-                    "datasettet er ikke bekreftet av utgiveren. Dataene vises med dette forbeholdet."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
                    "Et treff er en post med ord fra kilden, aldri et skrevet svar."),
     SEARCH_LANGUAGE: ("Bokmål og nynorsk: alle lover og forskrifter i bygget søkes likt, enten Lovdata merker filen bokmål, nynorsk eller bare "
@@ -3063,6 +3142,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
+    PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; for resten har prosjektet regnet det ut.",
     NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
     CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",
     REFERENCES_COVER: "Bare henvisningene dokumentene selv oppgir er med, ikke rundskriv, rettsavgjørelser eller forarbeider.",
@@ -3074,10 +3154,10 @@ NORWEGIAN_SHORT: dict[str, str] = {
     DUTIES_ARE: "Uvalidert utkast: et program har funnet ord som kan gi kommuner plikter; det er ingen pliktoversikt.",
     DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
     DUTIES_MEASURED_IN_REGULATIONS: "KI-måling: programmet finner under halvparten av forskriftsparagrafene som legger en plikt på en kommune.",
-    DUTY_KINDS_ARE: "Slaget plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
+    DUTY_KINDS_ARE: "Typen plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
     MORE_DUTIES_ARE: "Uvalidert utkast: paragrafene kan legge en plikt på en kommune, men ingen jurist har vurdert dem.",
     MORE_DUTIES_BY_AI: "Hvor ofte KI-funnene er riktige, er ikke målt; i en KI-prøve var 10 av 15 klare plikter.",
-    MORE_DUTIES_MEASURED: "KI-måling: listene mangler omtrent hver femte plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
+    MORE_DUTIES_MEASURED: "KI-måling: listene mangler trolig minst hver tiende plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
     DUTIES_COMPARED: "Andre har talt oppgaver, denne listen teller paragrafer; like tall viser ikke at den er fullstendig.",
     KOR_IS: "Radene er rapporteringsplikter slik registeret KOR oppgir dem; om alle er med, er ukjent.",
     KOR_FIGURES: "Minuttene og antall innsendinger må ikke ganges eller summeres til tidsbruk på rapportering.",
@@ -3113,7 +3193,6 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
     FORMS_NOT_IN_PACK: "En hjemmel som ikke er i filene, er ikke dermed opphevet.",
     FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
-    FORMS_LICENCE: "Lisensen for registerets data er ikke bekreftet.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
     SEARCH_SIGN: "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer.",
@@ -3124,6 +3203,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
@@ -3164,6 +3244,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/forms", "The forms that state a section as legal basis", section_forms, PAGING, ("form_link", "form")),
     Route("/v1/duties", "Laws, or central regulations, with sections that may put a duty on a kommune: unreviewed candidates (value case 9, a draft)", duties,
           (Param("kind", "law or forskrift; law when not given. The two were measured apart and are not added"), *PAGING),
+          ("duty_candidate",)),
+    Route("/v1/duty-candidates", "The sections behind the counts of /v1/duties: every candidate in laws or in central regulations, or those of one kind of duty or level", duty_candidates,
+          (Param("kind", "law or forskrift; law when not given"), Param("kind_of_duty", "one of " + ", ".join((*KINDS, UNKNOWN))), Param("chain_level", "one of " + ", ".join((*CHAIN_LEVELS, UNKNOWN))), *PAGING),
           ("duty_candidate",)),
     Route("/v1/documents/{id}/duties", "The duty candidates of one law or regulation, in the order of its text", document_duties, PAGING, ("duty_candidate",)),
     Route("/v1/sections/{id}/comments", "A directorate's own comments to a section, and the rundskriv, veiledere and letters of interpretation that name it (issues #191 and #152)",
@@ -3223,6 +3306,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
+    Route("/v1/service-ideas", "Ways to give a service to more people with the same people at work, by a language model, unreviewed, with the law and what others have done (issue #160)",
+          service_ideas, (), SERVICE_IDEA_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
@@ -3233,6 +3318,8 @@ ROUTES: tuple[Route, ...] = (
           "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
     Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
+    Route("/v1/pyramid", "Every law and central regulation with the guidance, services and forms tied to it, in layers and by ministry, for the pyramid in Utforsk (issue #497)", pyramid, (),
+          ("document", "reference", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",

@@ -20,6 +20,7 @@ dependencies = [
 # law_graph_agent pytest + SHACL gate (tests.yml installs .[dev]).
 dev = [
   "pytest>=8.0",
+  "pytest-xdist>=3.6",
   "pyshacl>=0.26",
   "rdflib>=7.0",
 ]
@@ -52,7 +53,7 @@ include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregns
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 public_services = ["reference/*.json", "reference/*.ttl"]
-ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "services/data/build_basis/*.json", "duties/data/*.json"]
+ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "duties/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]

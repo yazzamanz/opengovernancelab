@@ -543,6 +543,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
   }
+  if (parts[0] === "duty-candidates") {   // the rows behind the counts of kinds and levels below
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":") && (!params.kind_of_duty || (r.kinds || []).includes(params.kind_of_duty)) && (!params.chain_level || (r.chain_levels || []).includes(params.chain_level)));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "document_duties" + dutyMark(kind), { ...page, candidates: rows.length });
+  }
   if (parts[0] === "duties") {
     const kind = params.kind || "law";
     if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
@@ -589,6 +596,10 @@ async function staticApi(path, params) {
     const { build, ...data } = graph;
     return withDecrees(await envelope(data, "explore"), data.nodes.some(n => n.in_force_decree));
   }
+  if (parts[0] === "pyramid") {  // every law and regulation with what stands under it, by layer and ministry
+    const { build, ...data } = await sameBuild(await file("pyramid.json"), "pyramid.json");
+    return withDecrees(await envelope(data, "pyramid"), data.nodes.some(n => n.in_force_decree));
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");
@@ -607,6 +618,7 @@ async function staticApi(path, params) {
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "regelide-services") return envelope(await file("regelide_services.json"), "regelide_services");  // Regel-IDE's catalogue, a machine proposal
+  if (parts[0] === "service-ideas") return envelope(await file("service_ideas.json").catch(missing("Dette bygget har ingen ideer til tjenester")), "service_ideas");  // ways to give a service to more people, by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));

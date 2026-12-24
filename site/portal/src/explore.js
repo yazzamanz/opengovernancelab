@@ -325,7 +325,7 @@ const exploreView = (() => {
       el("p", { class: "xnote" }, "Datoene er fra dokumentets hode i " + asOf + ", ikke fra når filene ble lest.")], x.doc);
   }
   function about() {
-    const sources = [...new Set((body.provenance || []).map(p => p.attribution + " Lisens: " + (p.licence || "ikke oppgitt").replace(/\s*\(.*\)$/, "") + (p.licence_verified ? "" : " (ikke bekreftet av prosjektet)")))];
+    const sources = [...new Set((body.provenance || []).map(p => p.attribution.replace(/\.?$/, ".") + " " + termsOf(p)))];
     modal("Om utsnittet", [(body.caveats_nb || []).map(c => el("p", {}, c)), el("h2", {}, "Kilder"), el("ul", {}, sources.map(s => el("li", {}, s))), el("p", { class: "xnote" }, "Bygg " + body.build.id + ".")]);
   }
 
@@ -444,6 +444,10 @@ const exploreView = (() => {
     });
   }
 
+  // The two pictures of the law graph: this one, a slice with the links between its points, and the pyramid with everything (issue #497).
+  const PICTURES = [["utforsk", "Graf"], ["utforsk/pyramide", "Pyramide"]];
+  const pictures = now => el("nav", { class: "pictures", "aria-label": "Velg bilde" }, PICTURES.map(([at, words]) => el("a", { href: "#" + at, "aria-current": at === now ? "page" : null }, words)));
+
   // ---- the view's own elements ------------------------------------------------------------------------------------------
   function shell() {
     const check = (attr, key, words, colour, n) => el("label", { class: "chk" }, el("input", { type: "checkbox", [attr]: key }), colour ? dot(colour) : null, words, el("span", { class: "n" }, n ?? ""));
@@ -484,8 +488,10 @@ const exploreView = (() => {
           el("div", { class: "saverow" }, el("input", { id: "xp-vname", type: "search", placeholder: "Navn på visningen", "aria-label": "Navn på visningen" }), button("save", "Lagre", "btn pri")),
           el("p", { class: "xnote" }, "Visninger og størrelser lagres bare i denne nettleseren. ", button("reset", "Nullstill", "lnk")),
           el("p", { class: "xnote" }, button("about", "Om utsnittet og kildene", "lnk"), " · ", el("a", { href: "#feedback" }, "Si fra"))),
-        el("section", { id: "xp-mid", "aria-label": "Graf" }, el("div", { id: "xp-khint", role: "status", "aria-live": "polite" }), graph,
+        el("section", { id: "xp-mid", "aria-label": "Graf" }, pictures("utforsk"), el("div", { id: "xp-khint", role: "status", "aria-live": "polite" }), graph,
           el("div", { class: "zoom" }, button("zin", "+", "btn"), button("zout", "−", "btn"), button("fit", "Vis alt", "btn"))),
+        el("section", { id: "xp-pyramid", "aria-labelledby": "xp-ptitle" },
+          el("div", { class: "phead" }, el("h1", { id: "xp-ptitle", tabindex: "-1" }, "Lovpyramiden"), pictures("utforsk/pyramide")), el("div", { id: "xp-pbody" })),
         el("aside", { id: "xp-right", class: "xcard", "aria-label": "Detaljer", "aria-live": "polite" }, el("div", { id: "xp-det" })),
         el("section", { id: "xp-tbl", class: "xcard", "aria-label": "Tabell" },
           el("div", { class: "tbar" }, el("b", { id: "xp-tcount" }), button("selall", "Velg alle"), button("only", "Vis bare valgte i grafen"), button("copy", "Kopier valgte som tabell"),
@@ -604,7 +610,8 @@ const exploreView = (() => {
     const start = state.sel && N[state.sel] ? state.sel : N["service_type:grunnskoleopplaering"] ? "service_type:grunnskoleopplaering" : (nodes[0] || {}).id;
     if (start) select(start, false);
   }
-  function open() {
+  function open(picture) {
+    const pyramid = picture === "pyramide";
     if (!root) {
       root = el("div", { id: "xp", role: "region", "aria-label": "Utforsk lovgrafen" }, el("h1", { id: "xp-title", tabindex: "-1" }, "Utforsk lovgrafen"), el("p", { class: "xnote" }, "Henter …"));
       document.body.append(root);
@@ -613,13 +620,19 @@ const exploreView = (() => {
           el("p", { class: "error", role: "alert" }, "Det gikk ikke å hente utsnittet: " + error.message), el("p", {}, el("a", { class: "close", href: "#" }, "Tilbake til forsiden"))));
       });
     }
-    if (root.hidden || !pageTitle) {
-      pageTitle = document.title;
-      document.title = "Utforsk lovgrafen – Lovgraf Norge";
+    const opened = root.hidden || !pageTitle, changed = root.classList.contains("pyramid") !== pyramid;
+    if (opened) pageTitle = document.title;
+    document.title = (pyramid ? "Lovpyramiden" : "Utforsk lovgrafen") + " – Lovgraf Norge";
+    root.classList.toggle("pyramid", pyramid);
+    if (opened) {
       root.hidden = false;
       for (const node of document.body.children) if (node !== root) node.inert = true;  // the page under the view is out of reach until it closes
       document.documentElement.style.overflow = "hidden";
+    }
+    if (opened || changed) {
       ready.then(() => {
+        if (root.hidden || root.classList.contains("pyramid") !== pyramid) return;  // the reader has gone on while it was fetched
+        if (pyramid && $("pyramid")) { pyramidView.open($("pyramid")); $("ptitle").focus({ preventScroll: true }); return; }
         if (sel && N[sel] && vis(N[sel])) focusOn(N[sel], false); else if (nodes.length) fit(false);
         const heading = document.getElementById("xp-title"); if (heading) heading.focus({ preventScroll: true });  // the keyboard and a screen reader start at its top
       });

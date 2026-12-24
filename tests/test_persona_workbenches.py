@@ -25,6 +25,7 @@ from ogl_publish.store import load
 
 from test_accessibility_check import NODE, Quiet, needs_browser
 from test_kommune_brief import held, with_briefs
+from test_service_ideas import idea
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +104,9 @@ def test_a_copied_text_is_judged_by_its_labels_sources_and_words(old: str, new: 
 
 # One fault each, put into a copy of the page: what is changed, and the case and the check that must find it.
 FAULTS = {
+    "an idea in the text that the reader has not taken in": ('ideasFor(m, s).filter(i => s.ideas.includes(i.id))', 'ideasFor(m, s)', "WB-K6", "W-04 none is in the text"),
+    "an idea for one service in a case about another": ('all.filter(i => i.areas.some(a => near.includes(a)))', 'all.filter(i => !i.areas.includes("all"))', "WB-K6", "a case with no area chosen"),
+    "an example that hides that nothing was measured": ('(e.measured || "Vi fant ikke at virkningen er målt.")', '(e.measured || "")', "WB-K6", "W-14 who has done it"),
     "a label lost on the way to the clipboard": ('(b.label ? b.label + ": " : "")', '""', "WB-K1", "W-05"),
     "a proposal chosen beforehand": ('r.checked = ui.s.choice === a.id', 'r.checked = true', "WB-K3", "W-04"),
     "the reader's words under AI's label": ('own: "Vår tekst" }', 'own: "Forslag fra KI" }', "WB-K3", "W-08"),
@@ -114,8 +118,8 @@ FAULTS = {
     "a title AI proposed as the case's own": ('m.title + (m.decision ? PROPOSED : "")', 'm.title', "WB-K1", "W-02 a title and a time"),
     "a title AI proposed as the page's heading": ('decision ? "Sak foreslått av KI" : m.title)', 'm.title)', "WB-K1", "W-02 a title and a time"),
     "a time AI proposed told as a deadline": ('say({ label: LABEL.proposal, more: ", når saken bør avgjøres", text: m.when + ".", refs: of(m.why.facts) }, "saken");', 'p("Frist: " + m.when + ".", "saken");', "WB-K1", "W-02 a title and a time"),
-    "a choice AI proposed without its mark": ('el("span", {}, a.title + (a.option ? PROPOSED : ""))', 'el("span", {}, a.title)', "WB-K1", "W-02 a title and a time"),
-    "a recommendation that hides that AI proposed it": ('"Vi anbefaler «" + chosen.title + "»" + (chosen.option ? PROPOSED : "")', '"Vi anbefaler «" + chosen.title + "»"', "WB-K3", "W-02 a proposal of AI's that the reader recommends"),
+    "a choice AI proposed without its mark": ('el("span", {}, a.title + (a.option || a.idea ? PROPOSED : ""))', 'el("span", {}, a.title)', "WB-K1", "W-02 a title and a time"),
+    "a recommendation that hides that AI proposed it": ('"Vi anbefaler «" + chosen.title + "»" + (chosen.option || chosen.idea ? PROPOSED : "")', '"Vi anbefaler «" + chosen.title + "»"', "WB-K3", "W-02 a proposal of AI's that the reader recommends"),
     "a form said to be without a basis": ('"Oppgitt hjemmel finnes ikke i dataene: " + r.missing', '"Skjemaet mangler hjemmel: " + r.missing', "WB-F1", "W-12 no form is said to be without a basis"),
     "a basis not in the data called repealed": ('". Den finnes ikke i dataene, som har', '". Hjemmelen er opphevet. Den finnes ikke i dataene, som har', "WB-F2", "W-12 no basis is called repealed"),
     "a basis told by its name and not by the act the register leads to": ('"Registeret viser til " + actOf(l) + " for " + titled(l)', '"Vi fant ikke " + titled(l)', "WB-F2", "the message has the basis as stated"),
@@ -140,7 +144,7 @@ def alternatives() -> list[dict]:
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory) -> dict:
     tmp = tmp_path_factory.mktemp("workbench")
-    export(load(with_briefs(tmp, held(), *alternatives()).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    export(load(with_briefs(tmp, held(), *alternatives(), idea(id="service-idea-first"), idea(id="service-idea-second", title="Prøv hjelp på skjerm", way="digital", areas=["service_area:proving"])).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
     page = (tmp / "dist" / "index.html").read_text("utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -169,14 +173,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-F1", "WB-F2")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-F1", "WB-F2")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
     assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHF"} == {"not built"}
-    assert "11 of 17 cases pass, 0 fail, 0 not judged, 6 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert "12 of 18 cases pass, 0 fail, 0 not judged, 6 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser

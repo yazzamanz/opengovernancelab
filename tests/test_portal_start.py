@@ -16,7 +16,7 @@ FRONT = (SRC / "front.js").read_text("utf-8")
 ROUTER = (SRC / "share.js").read_text("utf-8")
 NODE = shutil.which("node")
 
-NOW = FRONT[FRONT.index("const NOW = ["):FRONT.index("const LATER = [")]
+NOW = FRONT[FRONT.index("const NOW = ["):FRONT.index("const ON_THE_WAY = {")]
 HOME = FRONT[FRONT.index("const taskItem"):FRONT.index("// ---- about the data")]
 
 
