@@ -314,11 +314,11 @@ function aboutReference(r) {
   document.getElementById("feedback-kind").hidden = document.getElementById("feedback-where").hidden = !!r;
   for (const answer of form.elements.answer) { answer.checked = false; answer.disabled = !r; }   // a field that is not shown cannot stop the form
   form.elements.row.value = r ? r.id : "";
-  document.getElementById("feedback-row-words").textContent = r ? citingName(r) + " viser til " + citedName(r) + " " + citedPlaces(r) : "";
+  document.getElementById("feedback-row-words").textContent = r ? citingName(r) + ": Lovdatas lenke går til " + citedName(r) + " " + citedPlaces(r) : "";
   if (r) { form.elements.kind.value = "vurdering"; document.getElementById("feedback-area").value = "paragraf"; form.dispatchEvent(new Event("change")); }
   const file = document.querySelector("#feedback-file a");   // proof that is a file goes through GitHub's own form, which then names the row too
   if (file) file.setAttribute("href", REPO + "/issues/new?template=feil.yml" + (r ? "&title=" + enc("Mulig utdatert henvisning: " + citingName(r)) + "&i-dag=" + enc(r.id + "\n" + document.getElementById("feedback-row-words").textContent) : ""));
-  if (!text.value.trim() || text.value === suggested) text.value = r ? "Henvisningen i " + citingName(r) + " til " + (citedName(r) + " " + citedPlaces(r)).trim() + "." : "";
+  if (!text.value.trim() || text.value === suggested) text.value = r ? "Henvisningen i " + citingName(r) + ", der Lovdatas lenke går til " + (citedName(r) + " " + citedPlaces(r)).trim() + "." : "";
   suggested = r ? text.value : "";
 }
 function reportReference(r) {

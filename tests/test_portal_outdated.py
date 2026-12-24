@@ -129,7 +129,7 @@ def test_the_ordinary_pages_give_the_same_rows_with_their_mark_and_the_way_to_re
         page = laws if r["document_kind"] == "law" else regulations
         assert page.count("../#outdated-references/outdated%3A" + r["id"].split(":")[1]) == 1
     assert laws.count("[Ikke validert]") + regulations.count("[Ikke validert]") == len(rows) == 3
-    assert "viser til lov 4. mars 1983 nr. 3 § 8, § 10 ledd 2. [Ikke validert]" in laws and "Lov om statens ansatte (2017-06-16-67) i Norsk Lovtidend: «Følgende lov oppheves" in laws
+    assert ": Lovdatas lenke går til lov 4. mars 1983 nr. 3 § 8, § 10 ledd 2. [Ikke validert]" in laws and "Lov om statens ansatte (2017-06-16-67) i Norsk Lovtidend: «Følgende lov oppheves" in laws
     assert "Det betyr ikke at den er opphevet." in laws and "Antallet er ikke et antall feil." in laws and "ikke en påvist feil" in regulations
     assert "1 av 3 er kontrollert mot en kilde." in laws and "Kontrollene er uenige." in laws and CHECK["source"] in laws and CHECK["report"] in laws
     assert 'href="les/utdaterte-henvisninger.html"' in (built[1] / "index.html").read_text("utf-8")

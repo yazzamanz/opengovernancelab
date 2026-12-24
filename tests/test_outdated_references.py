@@ -269,3 +269,13 @@ def test_the_sample_is_drawn_among_the_rows_not_set_aside_and_does_not_rest_on_w
 
 def test_a_row_says_whether_its_section_mentions_a_kommune(rows):
     assert [k[0] for k, r in rows.items() if k != "notes" and r["mentions_kommune"]] == ["2001-01-01-1:paragraf-2"]
+
+
+@pytest.mark.parametrize("text, mentions", [
+    ("Kommunen skal gi hjelp.", True), ("Forskrift om kommunale avgifter", True), ("fylkeskommunens ansvar", True), ("vertskommunen", True), ("etter kommuneloven § 5-1", True), ("Kommunar og fylke", True),
+    ("elektronisk kommunikasjon", False), ("Nasjonal kommunikasjonsmyndighet", False), ("kommunikasjonskontroll og telekommunikasjonsutstyr", False), ("slik at de kan kommunisere", False),
+    ("Kommunal- og moderniseringsdepartementet fastsetter", False), ("Kommunal- og distriktsdepartementet", False), ("Kommunaldepartementet", False),
+    ("Kommunal- og moderniseringsdepartementet kan pålegge kommunen", True),
+])
+def test_a_word_that_only_begins_like_kommune_and_a_ministry_do_not_count(text, mentions):
+    assert step.mentions_kommune(text) is mentions

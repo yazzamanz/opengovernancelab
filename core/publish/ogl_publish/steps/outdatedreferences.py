@@ -90,7 +90,7 @@ OUTDATED_REFERENCE = Table(
         Column("lovdata_footnotes", "json", nullable=False, description="footnotes in the same section where Lovdata's editors say that something is a slip (\"Inkurie\"), repealed or to be read as another provision; "
                                                                         "they can be about another citation in the section"),
         Column("set_aside", description="why the row is kept apart: " + ", ".join(SET_ASIDE) + "; null when nothing in the words says so, which does not make it a fault"),
-        Column("mentions_kommune", "boolean", nullable=False, description="the section that cites, or the title of its document, has the word kommune in some form"),
+        Column("mentions_kommune", "boolean", nullable=False, description="the section that cites, or the title of its document, has the word kommune or fylkeskommune in some form (kommunal, vertskommune); kommunikasjon and a ministry's name do not count"),
         Column("in_sample", "boolean", nullable=False, description=f"one of the {SAMPLE} rows drawn at random among those not set aside; only from these can a share be given, when all are read"),
         Column("method", nullable=False), Column("method_version", "integer", nullable=False),
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
@@ -295,6 +295,15 @@ def find(files: list[Mapping[str, Any]], repeals: Iterable[Mapping[str, Any]]) -
     return list(rows.values()), count
 
 
+# "Kommunal- og moderniseringsdepartementet" is a ministry and no kommune; "kommunikasjon" and "kommunisere" are other words.
+_MINISTRY = re.compile(r"kommunal(?:- og [\w -]{0,40}?)?departement", re.I)
+_KOMMUNE = re.compile(r"kommun(?!ika|is)", re.I)
+
+
+def mentions_kommune(text: str) -> bool:
+    return bool(_KOMMUNE.search(_MINISTRY.sub(" ", text)))
+
+
 def _faults(check: Mapping[str, Any], row: Mapping[str, Any] | None) -> list[str]:
     """What is wrong with a line somebody wrote. A line about a row that is gone is right: the law may have been put in order."""
     if set(check) != _CHECK_FIELDS or not all(isinstance(v, str) and v.strip() for v in check.values()):
@@ -338,7 +347,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         if row["cited_section_id"] not in sections:
             row["cited_section_id"] = None
         said = f"{documents[row['document_id']].get('title')} {sections[row['section_id']].get('title')} {sections[row['section_id']].get('text')} {row['words']}"
-        row["mentions_kommune"] = "kommun" in said.lower()
+        row["mentions_kommune"] = mentions_kommune(said)
     drawn = {r["id"] for r in sorted((r for r in kept if not r["set_aside"]), key=lambda r: r["id"])[:SAMPLE]}
     for row in kept:
         row["in_sample"] = row["id"] in drawn

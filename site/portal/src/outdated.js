@@ -1,8 +1,8 @@
 // ---- possible outdated references (issue #559): what a program found, for anyone to check with proof --------------------
 // A row is never called a fault, and the number of rows is never given as a number of faults. A provision is called
 // repealed only where the row has the words that say so. Whoever checks a row sends a report through the form under the page.
-const REASON = { document_repealed: "Loven eller forskriften det vises til, er opphevet", section_repealed: "Paragrafen det vises til, er opphevet", chapter_repealed: "Kapitlet det vises til, er opphevet",
-  document_not_in_packs: "Loven eller forskriften det vises til, finnes ikke i dataene våre", section_not_found: "Paragrafen det vises til, ble ikke funnet", ledd_not_found: "Leddet det vises til, ble ikke funnet" };
+const REASON = { document_repealed: "Loven eller forskriften lenken går til, er opphevet", section_repealed: "Paragrafen lenken går til, er opphevet", chapter_repealed: "Kapitlet lenken går til, er opphevet",
+  document_not_in_packs: "Loven eller forskriften lenken går til, finnes ikke i dataene våre", section_not_found: "Paragrafen lenken går til, ble ikke funnet", ledd_not_found: "Leddet lenken går til, ble ikke funnet" };
 const NOT_FOUND = { document_not_in_packs: "Det betyr ikke at den er opphevet. Det kan være en lokal forskrift, en endringslov eller noe som ble opphevet før 2001.",
   section_not_found: "Loven finnes, men programmet fant ingen paragraf med dette nummeret.", ledd_not_found: "Paragrafen finnes, men programmet talte færre ledd i den." };
 const CHECKED = { outdated: "utdatert", right: "riktig som den står", unsure: "usikker" };
@@ -48,10 +48,10 @@ function reportButton(r) {
   return button;
 }
 function outdatedTable(rows, extra, keep) {
-  return dataTable("Paragrafer som viser til en bestemmelse programmet ikke finner i gjeldende regler. Dette er mulige feil, ikke påviste. Velg en overskrift for å sortere.", [
+  return dataTable("Paragrafer der Lovdatas lenke går til en bestemmelse programmet ikke finner i gjeldende regler. Dette er mulige feil, ikke påviste. Velg en overskrift for å sortere.", [
     { head: "Her står henvisningen", value: r => docName(r.document_title, r.document_short_title) + " " + sectionLabel(r.section_number, r.section_title),
       cell: r => link("section/" + enc(r.section_id), docName(r.document_title, r.document_short_title) + " " + sectionLabel(r.section_number, r.section_title)) },
-    { head: "Den viser til", value: r => citedName(r) + " " + citedPlaces(r),
+    { head: "Lovdatas lenke går til", value: r => citedName(r) + " " + citedPlaces(r),
       cell: r => [r.cited_section_id ? link("section/" + enc(r.cited_section_id), citedName(r) + " " + citedPlaces(r)) : r.cited_document_title ? [link("document/" + enc(r.cited_document_id), citedName(r)), " " + citedPlaces(r)] : citedName(r) + " " + citedPlaces(r)] },
     { head: "Ordene i teksten", value: r => r.words, cell: r => citingWords(r) },
     { head: "Derfor står den på listen", value: r => REASON[r.kind] || r.kind, cell: reasonCell },
@@ -73,7 +73,7 @@ async function outdatedView(one) {
   const reason = el("select", { id: "henvisning-grunn" }, el("option", { value: "" }, "Alle grunner"), Object.entries(REASON).filter(([key]) => rows.some(r => r.kind === key)).map(([value, words]) => el("option", { value }, words)));
   const kommune = el("input", { type: "checkbox", id: "henvisning-kommune" }), sample = el("input", { type: "checkbox", id: "henvisning-utvalg" });
   const table = only ? outdatedTable(only) : outdatedTable(rows, [el("label", { for: "henvisning-slag" }, "Hvor henvisningen står", kind), el("label", { for: "henvisning-grunn" }, "Derfor står den på listen", reason),
-    el("label", { class: "check", for: "henvisning-kommune" }, kommune, " Bare paragrafer som nevner kommunen"), el("label", { class: "check", for: "henvisning-utvalg" }, sample, " Bare det tilfeldige utvalget")],
+    el("label", { class: "check", for: "henvisning-kommune" }, kommune, " Bare paragrafer som nevner kommune eller fylkeskommune"), el("label", { class: "check", for: "henvisning-utvalg" }, sample, " Bare det tilfeldige utvalget (valgt etter en sjekksum, ikke etter innhold)")],
     r => (!kind.value || r.document_kind === kind.value) && (!reason.value || r.kind === reason.value) && (!kommune.checked || r.mentions_kommune) && (!sample.checked || r.in_sample));
   for (const field of [kind, reason, kommune, sample]) field.addEventListener("change", () => table.redraw());
   const laws = rows.filter(r => r.document_kind === "law").length;

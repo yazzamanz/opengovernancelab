@@ -46,9 +46,9 @@ ROLE = {"right": "rettigheten", "duty": "plikten", "responsibility": "hvem som h
         "may": "noe kommunen kan gjøre", "purpose": "formålet"}  # services.js ROLE
 OUTDATED_ROWS = 200       # possible outdated references in regulations on one page
 OUTDATED_REASON = {       # outdated.js REASON and NOT_FOUND; a test holds the two alike
-    "document_repealed": "Loven eller forskriften det vises til, er opphevet", "section_repealed": "Paragrafen det vises til, er opphevet",
-    "chapter_repealed": "Kapitlet det vises til, er opphevet", "document_not_in_packs": "Loven eller forskriften det vises til, finnes ikke i dataene våre",
-    "section_not_found": "Paragrafen det vises til, ble ikke funnet", "ledd_not_found": "Leddet det vises til, ble ikke funnet"}
+    "document_repealed": "Loven eller forskriften lenken går til, er opphevet", "section_repealed": "Paragrafen lenken går til, er opphevet",
+    "chapter_repealed": "Kapitlet lenken går til, er opphevet", "document_not_in_packs": "Loven eller forskriften lenken går til, finnes ikke i dataene våre",
+    "section_not_found": "Paragrafen lenken går til, ble ikke funnet", "ledd_not_found": "Leddet lenken går til, ble ikke funnet"}
 OUTDATED_NOT_FOUND = {
     "document_not_in_packs": "Det betyr ikke at den er opphevet. Det kan være en lokal forskrift, en endringslov eller noe som ble opphevet før 2001.",
     "section_not_found": "Loven finnes, men programmet fant ingen paragraf med dette nummeret.", "ledd_not_found": "Paragrafen finnes, men programmet talte færre ledd i den."}
@@ -677,7 +677,7 @@ def _outdated_row(pages: _Pages, here: str, row: dict[str, Any]) -> str:
                      + pages.web(c["report"], "Se meldingen") + "." for c in row["checks"])
     disagree = " Kontrollene er uenige." if len({c["answer"] for c in row["checks"]}) > 1 else ""
     return (pages.section(here, row["section_id"], f"{doc_name(row['document_title'], row['document_short_title'])} {section_head(row['section_number'])}")
-            + f" viser til {escape(_cited(row))}. {DRAFT} Teksten: «{escape(row['words'])}» {reason}{notes}{disagree}{checks} " + pages.portal(here, "outdated-references/" + quote(row["id"], safe=""), "Si hva som er riktig") + ".")
+            + f": Lovdatas lenke går til {escape(_cited(row))}. {DRAFT} Teksten: «{escape(row['words'])}» {reason}{notes}{disagree}{checks} " + pages.portal(here, "outdated-references/" + quote(row["id"], safe=""), "Si hva som er riktig") + ".")
 
 
 def _outdated(pages: _Pages) -> None:
