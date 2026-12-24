@@ -39,7 +39,7 @@ ARGS = {"search": "section/barnehage*", "section": S1, "document": LAW, "eu-act"
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
 WITH_DUTY = "section/" + S2   # a section the build has a duty candidate on: its page lists the candidate
-VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift", WITH_DUTY]
+VIEWS = [name + ("/" + ARGS[name] if name in ARGS else "") for name in NAMES] + ["", "finnes-ikke", "duties/forskrift", "departementer/Kunnskapsdepartementet", WITH_DUTY]
 
 
 @pytest.fixture(scope="module")
@@ -98,6 +98,11 @@ def test_the_duty_candidates_of_laws_and_of_regulations_are_two_views_with_names
 
 def test_the_supervision_of_a_kommune_is_a_view_with_a_name_of_its_own(found):
     assert found["supervision"]["h1"] == ["Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"]
+
+
+def test_the_ministries_are_a_view_and_each_ministry_is_one_named_by_it(found):
+    assert found["departementer"]["h1"] == ["Hvilke departementer kommer kommunens plikter fra?"]
+    assert found["departementer/Kunnskapsdepartementet"]["h1"] == ["Kunnskapsdepartementet"]
 
 
 def test_a_mark_beside_the_heading_is_not_part_of_the_tabs_title(found):

@@ -31,7 +31,7 @@ import ogl_ontology.duties
 
 from ..build import Build
 from ..tables import Column, Table
-from .kostrafunctions import COVERS, _lines, records_sha256  # noqa: F401  (the time and address of the fetch are left out in the same way)
+from .kostrafunctions import COVERS, _lines, read_on, records_sha256  # noqa: F401  (the time and address of the fetch are left out in the same way)
 
 TIES, FIGURES = INPUTS = ("kostra_indicator_ties", "kostra_indicator_figures")
 TIES_FILE = Path(ogl_ontology.duties.__file__).parent / "data" / "kostra_indicators.json"

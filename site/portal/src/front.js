@@ -26,10 +26,12 @@ function linkNote(address) {
   if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
   return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
 }
+// The link alone, or the words where the address was dead. Who calls this says the note in its own place: the workbench's copied text does.
+const linkUnlessDead = (address, words, note = linkNote(address)) => note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
 function outside(address, words) {
   if (!address) return words;
   const note = linkNote(address);
-  const shown = note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+  const shown = linkUnlessDead(address, words, note);
   return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
 }
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
@@ -39,7 +41,7 @@ const NOW = [
   { thing: "lover", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
-    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
+    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er bare delvis med, og står på siden til hver paragraf." },
   { thing: "lover", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
     text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
     go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
@@ -95,7 +97,11 @@ const NOW = [
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Mange plikter mangler: I forskrifter fant programmet under halvparten av paragrafene med en plikt." },
+    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Den første listen mangler mange: I forskrifter har den under halvparten av paragrafene med en plikt. Flere, også funnet av KI, står på en egen liste." },
+  { thing: "kommune", title: "Hvilke departementer kommer kommunens plikter fra?", roles: ["kommuneleder", "jurist", "storting"], draft: true,
+    text: "Se hvilket departement hver lov og forskrift hører til, og hvor mange av dem som har paragrafer som kan legge en plikt på kommunen.",
+    go: ["departementer", "Se departementene"],
+    limits: "Departementet er det Lovdata oppgir. Pliktene er et utkast fra et program, ikke validert, og mange mangler." },
   { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
@@ -127,7 +133,7 @@ const ROLES = {
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
   jurist: { letter: "J", name: "Kommunejurist", title: "Hvilke plikter legger loven på kommunen?", start: () => ["duties", "Se kandidatene, lov for lov"],
     text: "For jurister og dem som har internkontrollen: paragrafene der et program har funnet «kommunen skal», og tjenestene prosjektet har lest ut av lovene. Alt er utkast, merket «Ikke validert»." },
-  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["forms-outside", "Se skjemaene med en hjemmel som ikke er i dataene"],
+  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
     text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke er i datagrunnlaget." },
 };
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
@@ -155,7 +161,7 @@ const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service
   ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
 const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
-  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det tar et minutt og krever ingen konto." };
+  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
   const order = [...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first));   // the role's thing first; the rest keep their order
   return el("div", { class: "groups" }, order.map(([key, name, start]) => { const mine = tasks.filter(c => c.thing === key);

@@ -4,7 +4,7 @@
 // leads straight to the source. Nothing in the box changes data: people read, check and decide.
 const brief = (() => {
   const OLD_DAYS = 90;
-  function draw(b, name, today) {
+  function draw(b, name, today, wayOn) {   // wayOn(decision) gives the way from a decision to its workbench
     if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
@@ -23,7 +23,7 @@ const brief = (() => {
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li"))),
         el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Dere vurderer og bestemmer.")),
-        part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)))))),
+        part("Dette må dere ta stilling til", b.decisions.map(d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),

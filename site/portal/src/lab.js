@@ -134,7 +134,7 @@ async function labView(id, asked) {
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
-    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), s.text ? el("div", { class: "text" }, s.text) : el("p", { class: "soft" }, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
+    el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
@@ -177,6 +177,15 @@ function kommuneNamed(kommuner, typed) {
   const found = kommunerNamed(kommuner, typed);
   return found.length === 1 ? found[0] : null;
 }
+// Every kommune the build has figures for, with code and name.
+async function kommuneNames(withFigures) {
+  const names = [];
+  if (withFigures.length) for (let after = null, first = true; first || after; first = false) {
+    const part = await api("/service-areas/" + enc(withFigures[0].id) + "/kommuner", { limit: 200, after });
+    names.push(...part.data.map(r => ({ code: r.region_code, name: r.region_name }))); after = part.page.next_after;
+  }
+  return names;
+}
 // Without a code the page opens on the reader's own kommune, which is kept in their browser; "alle" is every kommune together. Only a
 // choice the reader makes is kept: a kommune opened from someone's link does not take the place of their own.
 async function kommuneView(asked) {
@@ -184,11 +193,7 @@ async function kommuneView(asked) {
   const [whole, types, areas, duties, changed, sheets] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
     changedAll().catch(notThere), api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null)]);   // the page stands without them, and says so
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
-  const kommuner = [];
-  if (withFigures.length) for (let after = null, first = true; first || after; first = false) {
-    const part = await api("/service-areas/" + enc(withFigures[0].id) + "/kommuner", { limit: 200, after });
-    kommuner.push(...part.data.map(r => ({ code: r.region_code, name: r.region_name }))); after = part.page.next_after;
-  }
+  const kommuner = await kommuneNames(withFigures);
   const chosen = kommuner.find(k => k.code === code) || null;
   const own = {};   // the chosen kommune's own lines of cost, per service area
   if (chosen) await Promise.all(withFigures.map(a => api("/service-areas/" + enc(a.id) + "/kommuner/" + enc(chosen.code)).then(b => { own[a.id] = b.data.lines; }).catch(notThere)));
@@ -207,15 +212,15 @@ async function kommuneView(asked) {
     el("button", { type: "submit" }, "Vis"), chosen ? link("kommune/alle", "Alle kommuner samlet") : null, forget, pickSays);
   const place = locator(kommuner, pick, k => { keep.set("fant", k.code); go(k, true); });
   picker.prepend(place.box);
+  picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
+    const several = k ? [] : kommunerNamed(kommuner, pick.value);
+    if (k) go(k); else if (several.length > 1 && several.length < 7) pickSays.replaceChildren("Flere kommuner passer. Velg: ", ...several.map(s => el("button", { type: "button", onclick: () => go(s) }, s.name)));
+    else pickSays.textContent = pick.value.trim() ? "Fant ikke én kommune med det navnet. Velg et navn fra listen." : "Skriv navnet på kommunen først."; });
   if (!chosen && code !== "alle" && kommuner.length) {   // a mistyped or outdated number is said, and no figures stand under it (issue #461)
     show(trailBar(), el("h1", { class: "small" }, "Vi fant ingen kommune med nummer " + code), el("p", {}, "Numrene endres når kommuner slås sammen eller deles. Velg kommunen din her."), picker);
     foot(areas); return;
   }
   if (!home && !asked) placeAllowed().then(yes => { if (yes && picker.isConnected) borders().then(place.look).catch(() => {}); });
-  picker.addEventListener("submit", event => { event.preventDefault(); const k = kommuneNamed(kommuner, pick.value);
-    const several = k ? [] : kommunerNamed(kommuner, pick.value);
-    if (k) go(k); else if (several.length > 1 && several.length < 7) pickSays.replaceChildren("Flere kommuner passer. Velg: ", ...several.map(s => el("button", { type: "button", onclick: () => go(s) }, s.name)));
-    else pickSays.textContent = pick.value.trim() ? "Fant ikke én kommune med det navnet. Velg et navn fra listen." : "Skriv navnet på kommunen først."; });
   // The areas with accounts, a row for each line of cost. The figures are SSB's; the order is the build's, and nothing is ranked.
   const accountRows = withFigures.flatMap(a => { return a.cost_lines.map(l => ({ a, l })); });
   const accountYears = [...new Set(accountRows.map(r => r.l.year))].sort().join(" og ");
@@ -322,8 +327,8 @@ async function kommuneView(asked) {
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
-    const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name) : null;
-    const jumps = el("p", { class: "tabs row" }, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
+    const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d)) : null;
+    const jumps = el("p", { class: "tabs row" }, whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),

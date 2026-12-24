@@ -158,11 +158,11 @@ class Recorder:
             elif flags & os.O_WRONLY:
                 self._write("added to", path, os.path.realpath(path))  # cannot be read through this opening, but still holds the old
             else:
-                self._ground("folder" if os.path.isdir(path) else "read", path)
+                self._ground("folder" if os.path.isdir(path) else "read", path, self.here.given)
         elif event in ("os.listdir", "os.scandir"):
             path = self._place("", args[0]) if isinstance(args[0], int) else self._place(args[0] if args[0] is not None else ".", None)
             if path is not None:
-                self._ground("folder", path)
+                self._ground("folder", path, self.here.given)
         elif event == "os.mkdir":
             path = self._place(args[0], args[2])
             if path is not None and not os.path.lexists(path):
@@ -170,7 +170,7 @@ class Recorder:
         elif event in ("os.rename", "os.link", "os.symlink"):  # what stands at the new place is what stood at the old one
             new = self._place(args[1], args[-1])
             if event == "os.symlink":
-                old = None if new is None else os.path.abspath(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
+                old = None if new is None else self._stands_at(os.path.join(os.path.dirname(new), os.fsdecode(args[0])))
             else:
                 old = self._place(args[0], args[2])
             if old is None or new is None:
@@ -178,10 +178,10 @@ class Recorder:
             if os.path.isdir(old):
                 self._write("unknown", f"a moved or linked folder, {os.path.basename(old)}")  # its files are not looked through
             else:
-                self._ground("read", old)
+                self._ground("read", old, self.here.given)
                 self._write("put", new, old)
         elif event == "sqlite3.connect":  # SQLite opens its files itself, so what it reads is not seen
-            self._write("database", os.path.abspath(os.fsdecode(args[0])))
+            self._write("database", self._stands_at(os.fsdecode(args[0])))
         elif event in NOT_FOLLOWED:
             self._write("unknown", event)
 
@@ -189,17 +189,35 @@ class Recorder:
         """The full path of a name, also of one that is given beside an open folder (``dir_fd``) or as the open folder itself."""
         name = os.fsdecode(name)
         if folder is None or folder < 0 or os.path.isabs(name):
-            return os.path.abspath(name)
+            return self._stands_at(name)
         try:
             base = os.readlink(f"/proc/self/fd/{folder}")
             if os.path.isdir(base) and os.path.samestat(os.stat(base), os.fstat(folder)):
-                return os.path.abspath(os.path.join(base, name))
+                return self._stands_at(os.path.join(base, name))
         except OSError:
             pass
         self._write("unknown", "an open folder whose place cannot be told")
         return None
 
-    def _ground(self, kind: str, path: str) -> None:
+    def _stands_at(self, name: str) -> str:
+        """The full path of a name. ``..`` after a linked folder leads to the folder above the one the link names (issue #514), so
+        such a name is also written down as it was given: the link can be pointed at another folder later."""
+        path = os.path.abspath(name)
+        self.here.given = None
+        if os.pardir in name.split(os.sep):
+            self.here.given = os.path.join(os.getcwd(), name)
+            if os.path.realpath(self.here.given) != os.path.realpath(path):
+                folder, last = os.path.split(self.here.given)
+                path = os.path.realpath(self.here.given) if last in ("", os.curdir, os.pardir) else os.path.join(os.path.realpath(folder), last)
+        return path
+
+    def _ground(self, kind: str, path: str, given: str | None = None) -> None:
+        """``given`` is the same place by the name the step used, when that name has to be looked up anew."""
+        self._ground_at(kind, path)
+        if given is not None:
+            self._ground_at(kind, given, path)
+
+    def _ground_at(self, kind: str, path: str, stands_at: str | None = None) -> None:
         if path.endswith(".pyc"):  # a module read from its compiled file: the source is what counts
             with contextlib.suppress(ValueError):
                 source = importlib.util.source_from_cache(path)
@@ -209,12 +227,12 @@ class Recorder:
         if (kind, path) not in self.seen and not self.places.skip(path):
             self.seen.add((kind, path))
             try:
-                self._write(kind, path, state_of(kind, path))
+                self._write(kind, path, state_of(kind, path), stands_at)
             except NotKept as reason:
                 self._write("unknown", str(reason))
 
-    def _write(self, kind: str, what: str, state: str | None = None) -> None:
-        os.write(self.file, (json.dumps([kind, what, state]) + "\n").encode("utf-8"))
+    def _write(self, kind: str, what: str, state: str | None = None, stands_at: str | None = None) -> None:
+        os.write(self.file, (json.dumps([kind, what, state, stands_at or what]) + "\n").encode("utf-8"))
 
 
 def watch_new_programs(recorder: Recorder) -> None:
@@ -269,7 +287,7 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
         return next((f for f in (path, *map(str, Path(path).parents)) if f in folders), None) if folders else None
 
     for line in log.read_text("utf-8").splitlines():
-        kind, path, state = json.loads(line)
+        kind, path, state, stands_at = json.loads(line)
         if kind == "unknown":
             raise NotKept(f"the step used {path}")
         if kind == "database":
@@ -290,10 +308,10 @@ def recorded(log: Path, places: Places, outs: list[Path]) -> list[list[str | Non
                 added_to.add(state)
         elif kind == "put":
             (wrote.add if state in wrote else wrote.discard)(path)
-        elif kind == "read" and path in wrote:  # a file the step made itself, from nothing, is no ground
-            if path in begun:
-                was_not_there.add(path)
-        elif own := own_folder(path):  # nor is what stands in a folder it made itself
+        elif kind == "read" and stands_at in wrote:  # a file the step made itself, from nothing, is no ground
+            if stands_at in begun:
+                was_not_there.add(stands_at)
+        elif own := own_folder(stands_at):  # nor is what stands in a folder it made itself
             was_not_there.add(own)
         elif (kind, path) in rests_on:
             if rests_on[kind, path] != state:  # two processes saw it differently
