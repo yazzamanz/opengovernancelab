@@ -6,10 +6,11 @@
 // Reads the drafts (core/publish/drafts/model_drafts.jsonl) and opens each outside source a decision sheet quotes, once, in a
 // real browser, since several budgets are drawn by a script. Every passage is looked for word for word; only spaces and line
 // breaks may differ. A PDF is read with pdftotext, both as it lies and column by column. robots.txt is asked first and obeyed, and one page at a time is asked for
-// per site, with a pause. Run by a person or an agent when a quote is written or renewed; never by the build or the page.
+// per site, with a pause. A site that gives no answer is asked once more when the others are done. Run when a quote is written or
+// renewed, and once a week by .github/workflows/source-passages.yml (issue #648); never by the build or the page.
 // It says that the words stand there. It does not say that the fact beside them reads them right.
 //
-// Exits 1 when a passage is not found, 2 when a source could not be read and nothing else is wrong. Playwright is needed (NODE_PATH may name it).
+// Exits 1 when a passage is not found or none could be read at all, 2 when a source could not be read and nothing else is wrong. Playwright is needed (NODE_PATH may name it).
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -41,19 +42,24 @@ export function quotedIn(lines, only) {
   return sources;
 }
 
+export const verdict = (found, lost, unread) => lost || !found ? 1 : unread ? 2 : 0;
+const CLOSED = "closed by robots.txt";
+
 async function main(argv) {
   const at = argv.indexOf("--only"), only = at < 0 ? null : argv.splice(at, 2)[1];
   const file = argv[0] || fileURLToPath(new URL("../core/publish/drafts/model_drafts.jsonl", import.meta.url));
-  const sources = quotedIn(readFileSync(file, "utf8").split("\n"), only), hosts = Map.groupBy(sources.keys(), u => new URL(u).host);
+  const sources = quotedIn(readFileSync(file, "utf8").split("\n"), only);
   const browser = await createRequire(import.meta.url)("playwright").chromium.launch(), context = await browser.newContext({ userAgent: AGENT + "/1.0 (+https://github.com/yazzamanz/opengovernancelab)" });
-  const lost = [], unread = []; let found = 0;
+  const lost = []; let found = 0;
+  // Reads the addresses, the sites side by side, and gives those that could not be read, each with why.
+  const read = async list => { const hosts = new Map(), unread = []; for (const u of list) hosts.set(new URL(u).host, [...(hosts.get(new URL(u).host) || []), u]);
   await Promise.all([...hosts].map(async ([host, addresses]) => {
     const asked = await context.request.get(`https://${host}/robots.txt`).catch(() => null), robots = asked && asked.ok() && !/<html/i.test((await asked.text()).slice(0, 500)) ? await asked.text() : "";
     for (const address of addresses) {
       const url = new URL(address), wanted = sources.get(address);
       try {
         if (!asked || asked.status() >= 500) throw new Error("robots.txt gave no answer");
-        if (!allowed(robots, url.pathname + url.search)) throw new Error("closed by robots.txt");
+        if (!allowed(robots, url.pathname + url.search)) throw new Error(CLOSED);
         await new Promise(r => setTimeout(r, PAUSE));
         let text;
         if (/\.pdf$/i.test(url.pathname)) {
@@ -67,12 +73,15 @@ async function main(argv) {
         }
         const gone = missing(text, wanted.map(w => w.passage)); found += wanted.length - wanted.filter(w => gone.includes(w.passage)).length;
         lost.push(...wanted.filter(w => gone.includes(w.passage)).map(w => `${w.where}: «${w.passage}»\n    ${address}`));
-      } catch (error) { unread.push(`${address}: ${error.message.split("\n")[0]}`); }
+      } catch (error) { unread.push([address, error.message.split("\n")[0]]); }
     }
   }));
+  return unread; };
+  const first = await read(sources.keys()), again = first.filter(([, why]) => why !== CLOSED).map(([address]) => address);
+  const unread = [...first.filter(([, why]) => why === CLOSED), ...await read(again)].map(([address, why]) => `${address}: ${why}`);
   await browser.close();
   console.log(`${sources.size} sources, ${found} passages found word for word, ${lost.length} not found, ${unread.length} sources not read`);
   for (const line of [...lost.map(l => "NOT FOUND " + l), ...unread.map(l => "NOT READ " + l)]) console.log(line);
-  return lost.length ? 1 : unread.length || !found ? 2 : 0;
+  return verdict(found, lost.length, unread.length);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(await main(process.argv.slice(2)));
