@@ -33,12 +33,14 @@ export function allowed(robots, path, agent = AGENT) {
   const hit = rules.filter(([, rule]) => fits(rule)).sort((a, b) => b[1].length - a[1].length || b[0] - a[0])[0];
   return hit ? hit[0] : true;
 }
-// Address -> the passages quoted from it, with the sheet and the fact each stands in.
+// Address -> the passages quoted from it, with the text and the fact each stands in. A kommune's summary names its pages apart, in `sources`.
 export function quotedIn(lines, only) {
   const sources = new Map();
-  for (const sheet of lines.filter(l => l.trim()).map(l => JSON.parse(l)).filter(d => d.kind === "decision_sheet"))
-    for (const [name, f] of Object.entries(sheet.facts)) if (f.from === "source" && f.passages.length && (!only || f.url.includes(only)))
-      sources.set(f.url, [...(sources.get(f.url) || []), ...f.passages.map(passage => ({ where: sheet.id + " " + name, passage }))]);
+  for (const sheet of lines.filter(l => l.trim()).map(l => JSON.parse(l)).filter(d => d.kind === "decision_sheet" || d.kind === "kommune_brief"))
+    for (const [name, f] of Object.entries(sheet.facts)) {
+      const url = f.url || ((sheet.sources || {})[f.source] || {}).url;
+      if (url && (f.passages || []).length && (!only || url.includes(only))) sources.set(url, [...(sources.get(url) || []), ...f.passages.map(passage => ({ where: sheet.id + " " + name, passage }))]);
+    }
   return sources;
 }
 

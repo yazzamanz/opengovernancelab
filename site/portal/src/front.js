@@ -74,6 +74,10 @@ const NOW = [
     text: "Velg en paragraf og se lag for lag hva som er koblet til den: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Sett inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune.",
     go: ["lab", "Åpne lovlaben"],
     limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
+  { thing: "kommune", title: "Hva bør jeg spørre om før kommunestyret stemmer?", roles: ["folkevalgt"], draft: true,
+    text: "Én sak om gangen: hva som skal avgjøres, det som ikke er vurdert, hva som er åpent for dere, og hva du kan gjøre før, i og etter møtet. To sider å skrive ut, med kilder.",
+    go: ["formotet", "Gjør deg klar til møtet"],
+    limits: "Sakene er skrevet av KI og ikke validert. Vi har dem bare for noen få kommuner ennå. Kommunen kan ha egne regler for møtet." },
   { thing: "kommune", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
     text: "Tjenestene prosjektet har lest ut av lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
     go: ["kommune", "Se kommunens oppgaver"],
@@ -135,6 +139,8 @@ const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), nam
 const ROLES = {
   kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
     text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
+  folkevalgt: { letter: "F", name: "Folkevalgt", title: "Hva skal avgjøres, og hva bør jeg spørre om?", start: () => ["formotet", "Gjør deg klar til møtet"],
+    text: "For deg som sitter i kommunestyret: saken kort, spørsmål å ta med, hva som er åpent, og hva loven lar deg gjøre før, i og etter møtet." },
   utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
   horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hvilke høringer er åpne, og hva hviler forslaget på?", start: () => ["horinger", "Se høringene du kan svare på"],
@@ -171,7 +177,7 @@ const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.d
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
   ["horinger", "Høringer", "horinger"], ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
-const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "horinger", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
+const FIRST_THING = { kommuneleder: "kommune", folkevalgt: "kommune", utreder: "lover", horingsinstans: "horinger", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
   limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
@@ -230,7 +236,7 @@ async function home() {
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
     el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
-  hearingsNow(answer, role === "kommuneleder" || role === "jurist").catch(error => { if (!error || !error.failed) throw error; });   // the menu and the task below still lead there
+  hearingsNow(answer, FIRST_THING[role] === "kommune").catch(error => { if (!error || !error.failed) throw error; });   // the menu and the task below still lead there
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);

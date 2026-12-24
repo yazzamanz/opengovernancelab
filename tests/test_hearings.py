@@ -229,4 +229,4 @@ def test_a_law_and_a_service_show_the_open_hearings_that_lead_to_them_and_nothin
 
 def test_the_front_page_and_the_page_of_the_stortings_decisions_ask_for_them():
     source = ROOT / "site" / "portal" / "src"
-    assert "hearingsNow(answer, role ===" in (source / "front.js").read_text("utf-8") and "hearingsNow(answer, false)" in (source / "storting.js").read_text("utf-8")
+    assert 'hearingsNow(answer, FIRST_THING[role] === "kommune")' in (source / "front.js").read_text("utf-8") and "hearingsNow(answer, false)" in (source / "storting.js").read_text("utf-8")

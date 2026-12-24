@@ -267,6 +267,7 @@ const MENU_OF = {
   "duties-doc": "kommune",
   "eu-act": "lover",
   form: "skjemaer",
+  formotet: "kommune",
   forms: "skjemaer",
   "forms-outside": "skjemaer",
   horinger: "horinger",
@@ -345,6 +346,7 @@ function route() {
     : name === "duties-doc" ? dutiesDocument(args[0])
     : name === "eu-act" ? euAct(args.join("/"))
     : name === "form" ? formView(args.join("/"))
+    : name === "formotet" ? meetingView(args[0])
     : name === "forms" ? formsView(false, args.join("/"))
     : name === "forms-outside" ? formsView(true, args.join("/"))
     : name === "horinger" ? hearingsView(args[0])
@@ -401,6 +403,7 @@ const AREA_OF = {
   "duties-doc": "kommune",
   "eu-act": "eu",
   form: "skjema",
+  formotet: "kommune",
   forms: "skjema",
   "forms-outside": "skjema",
   horinger: "horing",
@@ -440,6 +443,10 @@ const AREA_OF = {
   document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
+// What is folded on the screen stands open on paper, and folds again after.
+const unfolded = [];
+window.addEventListener("beforeprint", () => { for (const d of document.querySelectorAll("details.opens-in-print:not([open])")) { d.open = true; unfolded.push(d); } });
+window.addEventListener("afterprint", () => { for (const d of unfolded.splice(0)) d.open = false; });
 // A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
 if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replaceState(null, "", "#kommune/" + enc(mineKommune().code));
 // What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).

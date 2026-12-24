@@ -8,6 +8,8 @@ const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 58, widths: [1920, 2560, 
 // order by route, and leaves the figures above alone; the page adds them up. A new run of the whole battery empties the list.
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
+  { route: "formotet", what: "listen over saker før møtet", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
+  { route: "formotet-sak", what: "siden «Før møtet» for én sak", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
   { route: "outdated-references", what: "listen over mulige utdaterte henvisninger", day: "2026-12-24", build: "bea9e2776e810904f", faults: 0, open: 11, left: 4 },
   { route: "pyramide", what: "lovpyramiden i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 174, left: 16 },
 ];
