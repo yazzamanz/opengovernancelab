@@ -8,7 +8,7 @@ import tarfile
 from collections import Counter
 from html import unescape
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, NamedTuple
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -167,7 +167,7 @@ _JUNK_OM_TAILS = frozenset(
 # The reader of "hjemmel i" in running text: the patterns below and the last part of _extract_structure_refs. A change to what
 # it reads is a new version (core/ontology/lab/reader_rules.py, issue #289). It has no labelled count yet.
 HJEMMEL_METHOD = "hjemmel_i_in_text"
-HJEMMEL_METHOD_VERSION = 2  # 2: a link goes to the law its own address names, also when the same words went to another law before it (#345)
+HJEMMEL_METHOD_VERSION = 3  # 3: the words of every block of a section are read, not only ledd and lists (#494). 2: a link goes to the law its own address names, also when the same words went to another law before it (#345)
 # Start of an authorization phrase; body runs to the clause end (see _hjemmel_clause_body).
 # Exclude "uten hjemmel" and compound "registerhjemmel".
 HJEMMEL_START_RE = re.compile(
@@ -762,6 +762,7 @@ class GraphBuilder:
         self.bare_links: dict[tuple[str, str, str], list[Tag]] = {}
         self._named_links: set[tuple[str, str, str]] = set()
         self.sections_with_words_left_out: list[str] = []
+        self.acts_by_name: dict[str, str] = {}
         self.in_sections: set[int] = set()  # id() of each element that is a section of the graph: what stands in no such element is outside_text
 
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
@@ -1554,24 +1555,6 @@ def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, 
     return blocks
 
 
-def _text_for_references(article: Tag) -> list[str]:
-    """The text of a section that references are read from: its ledd, its lists, and those in a changed text.
-
-    The other blocks are left out. Many quote or name the sections of another act, or have a heading such as "§ 7.1.", and
-    the reader of citations would take those numbers for sections of this document (issue #494). A link in them is read all the same.
-    """
-    def outermost(parent: Tag) -> Iterable[Tag]:
-        for child in parent.children:
-            if isinstance(child, Tag) and not _is_skipped(child):
-                if child.name in {"ol", "ul"} or _is_ledd(child):
-                    yield child
-                elif parent is not article or _has_class(child, "document-change"):
-                    yield from outermost(child)
-
-    return [without_markers(text) for part in outermost(article)
-            for text, _ in _with_whole_ledd(_ledd_blocks(part, "ledd") if part.name == "article" else _points_of(part, None))]
-
-
 def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None) -> list[tuple[str, str, str | None, str | None]]:
     """A block that is no ledd of its own: its words, and the points of the lists in it."""
     return [
@@ -1991,6 +1974,94 @@ def _other_law_named_before(text: str, start: int, builder: GraphBuilder) -> boo
     ):
         return True
     return False
+
+
+# What can stand between a section number and the act it is in: the parts of the section, and more sections of the same act.
+# Possessive, so that a long list of numbers is read once.
+_ORDINAL_LEDD = r"(?:første|fyrste|andre|annet|anna|tredje|fjerde|femte|sjette|sjuende|syvende|åttende|niende|tiende|siste|\d+\.)"
+_PART_OF_SECTION = (
+    rf"(?:{_ORDINAL_LEDD}(?:\s*(?:,|og|eller|til)\s*{_ORDINAL_LEDD})*+\s+(?:ledd(?:et)?|punktum|setning)"
+    rf"|(?:bokstav(?:ene)?|litra)\s+[a-zæøå](?!\w)\)?|(?:nr|nummer|punkt|pkt)\.?\s*\d+(?:\.\d+)*[a-z]?(?!\w)|\(\d+\)|ledd)"
+)
+_MORE_SECTIONS = rf"(?:,|og|eller|til|og/eller|[–—-])\s*(?:§+\s*{SECTION_BODY}|\d+(?:-\d+)*(?:\s?[a-z](?!\w))?|{_PART_OF_SECTION})"
+_BESIDE_SECTION_RE = re.compile(rf"(?:\s*(?:{_PART_OF_SECTION}|{_MORE_SECTIONS}))*+\s*", re.IGNORECASE | re.UNICODE)
+_DATE = r"(?:av\s+)?(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\.?\s+(?P<year>\d{2,4})(?:\s+(?:nr|nummer)\.?\s*(?P<nr>\d+))?"
+# The title of an act in running text. It ends at a sign or at a verb of the sentence. A point in a date ("9. juni"), in "nr." and in "m.v."
+# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn").
+_TITLE_LIMIT = 120
+_VERB = r"\s+(?:kan|skal|må|er|var|blir|får|har|gis|gjelder|gjeld|gjelda|fastsettes|oppheves|suspenderes|trer|tilsvarende|bare)(?!\w)"
+_TITLE_ENDS_RE = re.compile(rf"\s*(?:[,.;:()§]|$)|{_VERB}", re.IGNORECASE)
+_DATE_AFTER_TITLE_RE = re.compile(r"^(?P<title>(?:(?!\blov\b|\bforskrift\b).)+?)\s+av\s+(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\s+(?P<year>\d{4})(?:,?\s+nr\.?\s*(?P<nr>\d+))?", re.IGNORECASE)
+_TITLE = (
+    rf"(?P<title>(?:(?!{_VERB})"
+    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
+    rf"{{3,{_TITLE_LIMIT}}})"
+)
+_IN_AN_ACT_RE = re.compile(
+    rf"i\s+(?:(?:lov|lova|loven|forskrift|forskriften|forskrifta)\s+(?:{_DATE}|nr\.?\s*\d+|om\s+(?!at\b){_TITLE})"
+    rf"|(?P<name>[a-zæøå][a-zæøå\-]+(?:loven|lova|forskriften|forskrifta))"
+    rf"|(?P<parent>loven|lova|forskriften|forskrifta|forskriftene))(?!\w)(?P<her>\s+her\b)?",
+    re.IGNORECASE | re.UNICODE,
+)
+_TO_READ_RE = re.compile(r"skal\s+(?:nå\s+)?(?:lyde|lese)\b", re.IGNORECASE)
+
+
+class OtherAct(NamedTuple):
+    """The act that the words after a section number place it in. ``words`` is "" when they only say that it is not this document."""
+
+    words: str = ""
+    address: str | None = None  # "forskrift/2004-10-01-1339", when the words or the document's own links say which act it is
+
+
+def _acts_by_name(soup: BeautifulSoup) -> dict[str, str]:
+    """What the document's own links say a short name stands for: "fagskoleloven § 8" that goes to lov/2018-06-08-28. A name two acts share is left out."""
+    found: dict[str, set[str]] = {}
+    for anchor in soup.find_all("a", href=True):
+        name = re.match(r"[a-zæøå\-]+(?:loven|lova|forskriften|forskrifta)(?!\w)", _text_of(anchor), re.IGNORECASE)
+        act = re.match(r"(?:lov|forskrift)/\d{4}-\d{2}-\d{2}(?:-\d+)?(?=/|$)", anchor["href"], re.IGNORECASE)
+        if name and act:
+            found.setdefault(name.group(0).lower(), set()).add(act.group(0))
+    return {name: next(iter(acts)) for name, acts in found.items() if len(acts) == 1}
+
+
+def _other_act_named_after(text: str, end: int, builder: GraphBuilder) -> OtherAct | None:
+    """The act a section number is in, when words after it say so: "§ 3 første ledd i forskrift av … nr. 92" (issue #494).
+
+    None when nothing says that it is another act: "i forskriften her", "i loven" in the law itself, or the document's own name.
+    """
+    at = _BESIDE_SECTION_RE.match(text, end).end()
+    if _TO_READ_RE.match(text, at):  # "§ 12 skal lyde:", a changed text
+        return OtherAct()
+    found = _IN_AN_ACT_RE.match(text, at)
+    if not found or found.group("her"):
+        return None
+    words = _norm_space(found.group(0))
+    document = next((n for n in builder.nodes if n["type"] in {"law", "forskrift"}), {})
+    if parent := found.group("parent"):
+        if _TO_READ_RE.match(text, _BESIDE_SECTION_RE.match(text, found.end()).end()):  # "§ 1 i forskriften skal lyde:"
+            return OtherAct()
+        return OtherAct(words) if parent.lower().startswith("lov") != (document.get("type") == "law") else None
+    if name := found.group("name"):
+        own = f"{document.get('title') or ''} {document.get('short_title') or ''}".lower()
+        return None if name.lower() in own else OtherAct(words, builder.acts_by_name.get(name.lower()))
+    dated = found if found.group("day") else None
+    if title := found.group("title"):
+        kind_of_act = words[:words.lower().index(" om ") + 4]
+        if dated := _DATE_AFTER_TITLE_RE.match(title):  # "lov om skattefrie fondsavsetninger av 14. desember 1962 nr. 1"
+            words = kind_of_act + _norm_space(dated.group(0))
+        elif not _TITLE_ENDS_RE.match(text, found.end()):  # no end in sight: the words of the sentence are not shown as a title
+            return OtherAct(kind_of_act + "…")
+        else:
+            words = re.sub(r"(?:\s+(?:av|nr)(?:\s+\d+)?\.?|\s+(?:og|eller|etter|for|ved|til|i|med))+$", "", words)
+    if dated:
+        month = next((i for i, m in enumerate(_MONTHS, start=1) if dated.group("month").lower().startswith(m)), 0)
+        day = f"{dated.group('year')}-{month:02d}-{int(dated.group('day')):02d}"
+        number, own = dated.group("nr"), str(builder.lov_id or "")
+        if own == f"{day}-{number}" if number else own.startswith(f"{day}-"):
+            return None
+        kind = "lov" if words.lower().startswith("i lov") else "forskrift"
+        return OtherAct(words, f"{kind}/{day}-{number}" if number and month and len(dated.group("year")) == 4 else None)
+    return OtherAct(words)
 
 
 def _extract_structure_refs(
@@ -2467,6 +2538,8 @@ def _extract_structure_refs(
                     target_law=_href_law_id(href),
                 )
 
+    # What follows "… skal lyde:" is the text of another act as it is to read, and its bare numbers are that act's (issue #494).
+    first_changed = next((i for i, text in enumerate(text_list) if re.search(r"skal\s+(?:nå\s+)?lyde\s*:?\s*$", text, re.IGNORECASE)), len(text_list))
     seen_opphever: set[str] = set()
     for text_index, text in enumerate(text_list):
         covered = covered_by_text[text_index]
@@ -2544,6 +2617,8 @@ def _extract_structure_refs(
             )
 
         for match in BARE_SECTION_RE.finditer(text):
+            if not match.start() and re.match(r"\.\d", text[match.end():]):
+                continue  # "§ 7.1. Veiledningens innhold": the heading of a part of the section, not a citation (issue #494)
             covered_match = _span_covered(covered, match.start(), match.end())
             letter_tail_probe = None
             probe_num = _normalize_section_body(match.group("body") or "")
@@ -2596,11 +2671,15 @@ def _extract_structure_refs(
             foreign_law = inherited
             if foreign_law is None and _other_law_named_before(text, match.start(), builder):
                 foreign_law = "other:named"
+            in_act = None if foreign_law else OtherAct() if text_index > first_changed else _other_act_named_after(text, match.end(), builder)
+            if in_act is not None:
+                foreign_law = _href_law_id(in_act.address) or "other:named"
             for section_num in nums:
                 matched_href = _anchor_href_for_section(section_num)
                 href_law = _href_law_id(matched_href) if matched_href else None
-                if href_law and builder.lov_id and href_law != builder.lov_id:
-                    foreign_law = foreign_law or href_law
+                linked = bool(href_law and builder.lov_id and href_law != builder.lov_id) and not (in_act and in_act.address)
+                if linked:  # a link in the section goes to this number of another act: it says which
+                    foreign_law = href_law if in_act is not None else foreign_law or href_law
                 # One edge per citation — skip if a Lovdata link already claimed this §.
                 if any(key_sec == section_num.lower() for _, key_sec in linked_section_keys):
                     if foreign_law is None or (foreign_law, section_num.lower()) in linked_section_keys:
@@ -2608,9 +2687,9 @@ def _extract_structure_refs(
                 if (foreign_law, section_num.lower()) in linked_section_keys:
                     continue
                 link_ref(
-                    f"§ {section_num}",
+                    f"§ {section_num} {in_act.words}" if in_act and in_act.words and not linked else f"§ {section_num}",
                     "HENVISER_TIL",
-                    href=matched_href if href_law and href_law != builder.lov_id else None,
+                    href=f"{in_act.address}/§{section_num}" if in_act and in_act.address else matched_href if linked else None,
                     target_section=section_num,
                     target_law=foreign_law,
                     evidence="bare section citation",
@@ -2952,7 +3031,7 @@ def _parse_nlod(
             )
         ]
         # Join only when "oppheves" is split from its lov/forskrift target across blocks.
-        relation_texts = _text_for_references(article)
+        relation_texts = [words for text, _ in _with_whole_ledd(blocks) if (words := without_markers(text))]  # a block can be a mark alone
         needs_oppheves_join = any(
             re.search(r"\boppheves\b", t, re.I)
             and not re.search(
@@ -3230,6 +3309,7 @@ def parse_law_html(
     if ministries:
         law_node["ministries"] = ministries
     builder.add_node(law_node)
+    builder.acts_by_name = _acts_by_name(soup)
 
     nesting: dict[str, list[tuple[str, str, str]]] = {}
     parsed = _parse_nlod(soup, source=source, builder=builder, law_node_id=law_node_id, lov_id=lov_id, nesting=nesting)
