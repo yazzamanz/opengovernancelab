@@ -91,7 +91,7 @@ const NOW = [
     go: ["changed-sections", "Se paragrafene"],
     limits: "Leser Lovdatas noter i filene fra én dag; to dager er ikke sammenlignet. Bare lover, og bare siste endring. En paragraf som er opphevet helt, kan mangle. Hva endringen gikk ut på, står ikke der." },
   { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
-    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke og hvilke som oppgir en hjemmel som ikke finnes i dataene våre.",
+    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke finnes i dataene våre.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
     limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret." },
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
@@ -127,7 +127,7 @@ const ROLES = {
     text: "For den som leder et departement eller en avdeling i det: lovene departementet har ansvar for, hva de krever av kommunene, og hva Stortinget og Riksrevisjonen venter av styringen." },
   utreder: { letter: "U", name: "Utreder", issue: "Regelen skal skrives på kort tid, og alternativene rekker ofte ikke å bli utredet.", choice: "Hvilke alternativer som skal utredes, og hvem de berører", title: "Hvilke alternativer skal utredes, og hvem berører de?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
-  horingsinstans: { letter: "H", name: "Høringsinstans", issue: "Fristene er korte, og det er vanskelig å se hva svaret førte til.", choice: "Hvilke høringer som er verdt et svar, og hva dere skal foreslå", title: "Hvilke høringer er verdt et svar, og hva skal dere foreslå?", start: () => ["horinger", "Se høringene du kan svare på"],
+  horingsinstans: { letter: "H", name: "Høringsinstans", issue: "Fristene kan være korte, og bare et mindretall av innbyggerne tror at innspill blir tatt hensyn til.", choice: "Hvilke høringer som er verdt et svar, og hva dere skal foreslå", title: "Hvilke høringer er verdt et svar, og hva skal dere foreslå?", start: () => ["horinger", "Se høringene du kan svare på"],
     text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },
   storting: { letter: "S", name: "Stortingsrådgiver", issue: "Et forslag skal skrives på kort tid, uten utredningen som følger regjeringens forslag.", choice: "Hva dere skal spørre om, foreslå eller støtte", title: "Hva bør dere spørre om, foreslå eller støtte?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
     text: "For rådgivere og representanter: hva som har endret en paragraf, proposisjonen, innstillingen og vedtaket, saken og voteringene med tall for de to nyeste sesjonene, og hvor mye som henger på en lov." },
@@ -138,6 +138,7 @@ const ROLES = {
   skjemaeier: { letter: "E", name: "Skjemaeier", issue: "Flere etater kan spørre om det samme, og hjemmelen kan være utdatert.", choice: "Om skjemaet skal rettes, forenkles, slås sammen eller avvikles", title: "Skal skjemaet rettes, forenkles, slås sammen eller avvikles?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
     text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke er i datagrunnlaget." },
 };
+const ISSUES_BY = "Utfordringene er skrevet av KI (Claude Opus 5.6, 24.12.2026) ut fra offentlige rapporter. Ikke validert.";   // stands wherever `issue` and `choice` do
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
 {
   const pick = document.getElementById("vis-som");
@@ -161,7 +162,7 @@ function roleChoice(now) {
     el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult."),
     el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
     el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
-    el("p", { class: "soft" }, "Utfordringene er vår egen lesning av offentlige rapporter. Kildene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
+    el("p", { class: "soft" }, ISSUES_BY + " Kildene vi bygger på, står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
@@ -210,7 +211,7 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
   const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
-      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, own ? as.issue : as.text),
+      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, own ? as.issue : as.text), own ? el("p", { class: "soft" }, ISSUES_BY) : null,
         role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, el("a", { class: role === "kommuneleder" ? "open" : null, href: "#" + as.start()[0] }, as.start()[1])),
         own ? roleChoice(role) : el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
     own ? own.nodes : null,
