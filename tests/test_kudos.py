@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from kudos import bills, people, remarks
-from kudos.__main__ import Fetcher, SourceError, run_bills
+from kudos.__main__ import Fetcher, SourceError, http_get, run_bills
 from kudos.pdf import NotRead, lines
 
 UUID = "00000000-0000-4000-8000-{:012d}"
@@ -86,6 +86,28 @@ def test_words_set_piece_by_piece_are_kept_apart_as_on_the_page():
     """As in Prop. 57 L (2022–2023): "Første", a space and "ledd" are three pieces, in two fonts. In others the pen is moved after a "§"."""
     page = [(60, 700, "I", 11, "Første"), (92, 700, "B", 11, " "), (95, 700, "I", 11, "ledd"), (118, 700, "B", 11, " "), (121, 700, "I", 11, "første punktum"), (200, 700, "B", 11, " viser til §12.")]
     assert [line.text for line in lines(pdf(page))] == ["Første ledd første punktum viser til § 12."]
+
+
+def test_a_heading_of_another_law_or_chapter_in_the_texts_own_typeface_ends_the_remark():
+    """As in Prop. 107 L (2017–2018): what is said of the next law is not said of the last section of this one. "Til tredje ledd" is a part of the section."""
+    page = column(60, 760, ("H", "9 Merknader til de enkelte bestemmelsene"), ("H", "9.1 Endringer i prøveloven"), ("I", "Til § 4"), ("B", "Paragrafen gir kommunen en plikt til å prøve saken."))
+    page += [(60, 690, "I", 11, "Til tredje ledd"), (60, 677, "B", 11, "Leddet er nytt."), (60, 640, "I", 11, "Til nr. 22 (endringer i lov om skjønn"), (60, 627, "I", 11, "og takst)"), (60, 614, "B", 11, "Bare en retting."),
+             (60, 580, "I", 11, "Til § 9"), (60, 567, "B", 11, "Ny paragraf.")]
+    found = {p["heading"]: p for p in bills.read({"id": "x"}, pdf(page))["passages"]}
+    assert found["Til § 4"]["text"] == "Paragrafen gir kommunen en plikt til å prøve saken.\n\nTil tredje ledd Leddet er nytt."
+    assert found["Til § 9"]["under"][-1] == "Til nr. 22 (endringer i lov om skjønn og takst)" and found["Til § 9"]["text"] == "Ny paragraf."
+
+
+def test_a_heading_in_small_letters_with_no_space_is_a_heading():
+    """As in the scanned Ot.prp. nr. 2 (2002–2003)."""
+    page = [*column(60, 760, ("H", "9 Merknader til de enkelte bestemmelsene"), ("I", "Til § 6"), ("B", "Paragrafen er ny og sier hvor lang fristen er.")), (60, 700, "I", 9, "Til§ 7 Design"), (60, 687, "B", 11, "Paragrafen er ny og sier hva designen er.")]
+    assert [(p["heading"], p["text"]) for p in bills.read({"id": "x"}, pdf(page))["passages"]] == [("Til § 6", "Paragrafen er ny og sier hvor lang fristen er."), ("Til § 7 Design", "Paragrafen er ny og sier hva designen er.")]
+
+
+def test_a_line_that_starts_with_a_small_figure_is_not_a_footnote():
+    page = column(60, 760, ("H", "9 Merknader til de enkelte bestemmelsene"), ("I", "Til § 4"), ("B", "Paragrafen gjelder utslipp av CO"))
+    page += [(60, 721, "B", 6, "2"), (64, 721, "B", 11, "-utslipp fra denne bedriften."), (60, 100, "B", 8, "1 En fotnote.")]
+    assert "utslipp fra denne bedriften" in (said := bills.read({"id": "x"}, pdf(page))["passages"][0]["text"]) and "fotnote" not in said
 
 
 def test_what_a_body_heard_said_of_a_section_is_no_remark_and_the_proposed_law_gives_only_numbers_and_titles():
@@ -248,3 +270,17 @@ def test_the_list_is_asked_for_at_most_twice_a_minute_apart():
     fetcher = Fetcher(http=lambda a: asked.append(a) or (503, b""), sleep=waited.append)
     assert fetcher.get(bills.LIST)[0] == 503
     assert asked == [bills.LIST] * 2 and sum(waited) >= 60
+
+
+def test_an_answer_that_is_no_pdf_is_asked_for_again_next_time(tmp_path):
+    manifest, records = run(tmp_path / "a", server(ROWS[:1], b"<!doctype html><title>Feil</title>")[0])
+    assert records == [] and [f["reason"] for f in manifest["files_not_fetched"]] == ["the answer is no PDF"]
+    assert len(run(tmp_path / "b", server(ROWS[:1])[0], before=records)[1]) == 1
+
+
+def test_a_file_that_is_cut_short_is_not_taken_for_whole(monkeypatch):
+    class Answer(io.BytesIO):
+        status, headers = 200, {"Content-Length": "500"}
+    monkeypatch.setattr("urllib.request.OpenerDirector.open", lambda *_, **__: Answer(b"%PDF-1.4 bare begynnelsen"))
+    with pytest.raises(SourceError, match="cut short"):
+        http_get(f"{bills.SITE}/x")

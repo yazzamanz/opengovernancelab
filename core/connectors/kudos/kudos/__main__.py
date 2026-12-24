@@ -63,6 +63,8 @@ def http_get(address: str, timeout: float = 60.0) -> tuple[int, bytes]:
             body = response.read(MOST_BYTES + 1)
             if len(body) > MOST_BYTES:
                 raise SourceError(f"{address} answered with more than {MOST_BYTES} bytes")
+            if (length := response.headers.get("Content-Length")) and length.isdigit() and int(length) != len(body):
+                raise SourceError(f"{address} was cut short: {len(body)} of {length} bytes")
             return response.status, body
     except urllib.error.HTTPError as error:
         return error.code, b""
@@ -139,6 +141,9 @@ def run_bills(out: Path, fetcher: Fetcher | None = None, retrieved_at: str | Non
             continue
         if status != 200:
             not_fetched.append({"address": bill["document_url"], "reason": f"answered {status}"})
+            continue
+        if b"%PDF-" not in body[:1024]:  # a page that says something went wrong is no answer about the bill, so it is asked for next time
+            not_fetched.append({"address": bill["document_url"], "reason": "the answer is no PDF"})
             continue
         try:
             record = bills.read(bill, body)

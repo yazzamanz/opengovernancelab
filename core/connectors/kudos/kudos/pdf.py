@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import logging
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
@@ -23,7 +24,7 @@ class Line:
     page: int  # from 1
     x: float
     y: float  # from the foot of the page
-    size: float
+    size: float  # of most of the line: one that starts with the "2" of CO2 is not a small one
     font: str  # the font most of the line is set in
     text: str
 
@@ -67,11 +68,13 @@ def lines(body: bytes) -> list[Line]:
             line: list[tuple[float, float, float, str, str]] = []
             for piece in [*pieces, None]:
                 if line and (piece is None or abs(piece[1] - line[0][1]) > 2 or line[-1][4].endswith("\n")):
-                    letters: dict[str, int] = {}
-                    for _, _, _, font, text in line:
-                        letters[font] = letters.get(font, 0) + len(text.strip())
+                    letters: Counter[str] = Counter()
+                    sizes: Counter[float] = Counter()
+                    for _, _, size, font, text in line:
+                        letters[font] += len(text.strip())
+                        sizes[size] += len(text.strip())
                     if words := _joined([p[4] for p in line]):
-                        out.append(Line(number, line[0][0], line[0][1], line[0][2], max(letters, key=lambda f: letters[f]), words))
+                        out.append(Line(number, line[0][0], line[0][1], sizes.most_common(1)[0][0], letters.most_common(1)[0][0], words))
                     line = []
                 if piece is not None:
                     line.append(piece)

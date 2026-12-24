@@ -75,7 +75,8 @@ def read(bill: Mapping[str, Any], body: bytes) -> dict[str, Any]:
     page = lines(body)
     found = remarks.remarks(page)
     kept = [_kept(r) for r in found if remarks.is_remark(r)]
-    return {**bill, "read_by": READER, "pages": page[-1].page, "proposed": remarks.proposed(page), "passages": [k for k in kept if not people.names_a_person(k["heading"])],
+    passages = [k for k in kept if not people.names_a_person(k["heading"])]
+    return {**bill, "read_by": READER, "pages": page[-1].page, "proposed": remarks.proposed(page), "passages": passages, "headings_that_name_a_person": len(kept) - len(passages),
             "headings_elsewhere": len(found) - len(kept), "file_sha256": hashlib.sha256(body).hexdigest()}
 
 
@@ -88,4 +89,4 @@ def counted(records: Iterable[Mapping[str, Any]]) -> dict[str, int]:
     whole = [r for r in records if not r.get("left_out")]
     passages = [p for r in whole for p in r["passages"]]
     return {"read": len(whole), "with_remarks": sum(bool(r["passages"]) for r in whole), "remarks": len(passages), "remarks_without_text": sum(not p["text"] for p in passages),
-            "paragraphs_left_out": sum(p["paragraphs_left_out"] for p in passages)}
+            "paragraphs_left_out": sum(p["paragraphs_left_out"] for p in passages), "headings_that_name_a_person": sum(r["headings_that_name_a_person"] for r in whole)}

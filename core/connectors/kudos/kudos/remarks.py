@@ -22,7 +22,11 @@ from .pdf import Line
 _RUNNING_HEAD = re.compile(r"\b(?:Ot\.\s?prp\.|Prop\.)\s*(?:nr\.\s*)?\d+")
 _NUMBERED = re.compile(r"^\d{1,2}(?:\.\d{1,2})*\.?\s+\S")
 # "Til § 4", "Til ny § 7 a", "Til lovens § 3", "Merknad til § 2", "Ad §§ 3 og 4", "Til kapittel 2 § 3", and "§ 3-8 Skolemiljø" alone.
-SECTION_HEADING = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2})*\.?\s+)?(?:(?:Til|Ad|(?:Merknad(?:er|ar)?|Kommentar(?:er|ar)?)\s+til)\s+(?:[^\s§.]+\s+){0,6})?§§?\s*\d", re.IGNORECASE)
+SECTION_HEADING = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2})*\.?\s+)?(?:(?:Til|Ad|(?:Merknad(?:er|ar)?|Kommentar(?:er|ar)?)\s+til)\s+(?:[^\s§.]+\s+){0,6}|(?:Til|Ad)(?=§))?§§?\s*\d", re.IGNORECASE)
+# A new chapter or another law, set in italic or bold of the text's own typeface: "Til kapittel 3", "Til nr. 22 (endringer i ligningsloven)", "9. Lov 17. juli 1925 nr. 11
+# om Svalbard". The text under it is not about the section before. "Til første ledd" and "Til bokstav b" are parts of a section, and are not here.
+_ANOTHER_PART = re.compile(r"^(?:Til\s+(?:nr\b|kap|del\b|endring|lov\b|ikraft|overgang|[IVX]+\b)|Kap(?:ittel|\.)\s|Del\s+[\dIVX]|\d+\.?\s+(?:I\s+)?[A-ZÆØÅ].*lov|Lov\s+(?:av\s+)?\d|Endring(?:er|ar|ene|ane)?\s+(?:i|av)\b"
+                           r"|(?:\d+(?:\.\d+)*\s+)?Merknad(?:er|ar)?\s+til\b|Ikraft|Overgangs)")
 _THE_END = re.compile(r"^(?:t\s?i\s?l\s?r\s?å\s?r|t\s?i\s?l\s?r\s?å\s?d\s?e\s?r|tilrår)\s*:?$", re.IGNORECASE)
 _SIGNED = re.compile(r"^(?:[\w,-]+ ){0,9}\w*departementet$|^Statsministerens kontor$", re.IGNORECASE)
 _PROPOSAL = re.compile(r"^(?:Forslag|Framlegg)(?:\s+til\s+(?:lov|vedtak|endring).*)?$", re.IGNORECASE)
@@ -68,7 +72,7 @@ def _body(lines: Sequence[Line]) -> tuple[str, float]:
 
 
 def _without_heads(lines: Iterable[Line], size: float) -> list[Line]:
-    """The lines without the running head, the page's number, notes and tables in small type."""
+    """The lines without the running head, the page's number and the notes at the foot of the page."""
     kept: list[Line] = []
     pages: dict[int, list[Line]] = {}
     for line in lines:
@@ -77,9 +81,10 @@ def _without_heads(lines: Iterable[Line], size: float) -> list[Line]:
         top = max(line.y for line in page)
         head = next((line.y for line in page if line.y > top - 45 and _RUNNING_HEAD.search(line.text)), None)
         for line in page:
-            if head is not None and (line.y > head - 3 or (line.y > head - 50 and line.size < size - 0.4)):
+            small = SECTION_HEADING.match(line.text) and not line.text.startswith("§")  # a scanned bill has headings in small letters
+            if head is not None and (line.y > head - 3 or (line.y > head - 50 and line.size < size - 0.4 and not small)):
                 continue
-            if line.size < size - 1.4:
+            if line.size < size - (2.3 if small else 1.4):
                 continue
             before = kept[-1] if kept else None
             if before and before.page == line.page and abs(before.y - line.y) < 1.5 and 0 < line.x - before.x and _family(before.font) == _family(line.font):
@@ -97,6 +102,7 @@ def _blocks(lines: Sequence[Line]) -> list[_Block]:
         lefts.setdefault(line.page, Counter())[round(line.x)] += 1
     out: list[_Block] = []
     before: Line | None = None
+    part: Line | None = None  # the last line of such a heading as _ANOTHER_PART knows
     for line in lines:
         other = _family(line.font) != family
         section = bool(SECTION_HEADING.match(line.text)) and line.font != "" and (other or "Italic" in line.font or "Bold" in line.font or "Oblique" in line.font)
@@ -104,6 +110,17 @@ def _blocks(lines: Sequence[Line]) -> list[_Block]:
         rank = (round(line.size), int("Bold" in line.font or "-Bd" in line.font or "Semibold" in line.font))
         last = out[-1] if out else None
         near = before is not None and before.page == line.page and 0 <= before.y - line.y < 1.7 * line.size
+        styled = not heading and any(style in line.font for style in ("Italic", "Bold", "Oblique"))
+        if part is not None and last is not None and styled and near and part.font == line.font:
+            last.text = add(last.text, line.text)
+            before = part = line
+            continue
+        part = None
+        if styled and not near and _ANOTHER_PART.match(line.text):
+            sections = [b.rank[0] for b in out if b.heading and SECTION_HEADING.match(b.text)]
+            out.append(_Block(True, (max(sections[-1] if sections else 0, round(line.size)) + 0.5, 0), line.text, line.page))  # over the sections, whatever size those are set in
+            before = part = line
+            continue
         if heading:
             goes_on = (last is not None and last.heading and not last.paragraphs and last.rank == rank and near and before is not None and before.font == line.font
                        and not _NUMBERED.match(line.text) and not re.match(r"(?:Til|Ad)\s", line.text) and not (section and last.text.endswith(".")))
@@ -150,7 +167,7 @@ def remarks(lines: Sequence[Line]) -> list[dict[str, Any]]:
         while above and (above[-1].rank <= block.rank):
             above.pop()
         if SECTION_HEADING.match(block.text):
-            out.append({"heading": block.text, "under": [b.text for b in above], "page": block.page, "text": [p.replace("\u00ad", "") for p in block.paragraphs]})
+            out.append({"heading": re.sub(r"(?<=\w)§", " §", block.text), "under": [b.text for b in above], "page": block.page, "text": [p.replace("\u00ad", "") for p in block.paragraphs]})
         above.append(block)
     if out and out[-1]["text"]:  # the ministry signs right before "tilrår"
         last = out[-1]["text"]
