@@ -9,10 +9,12 @@ const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 58, widths: [1920, 2560, 
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
   { route: "outdated-references", what: "listen over mulige utdaterte henvisninger", day: "2026-12-24", build: "bea9e2776e810904f", faults: 0, open: 11, left: 4 },
+  { route: "pyramide", what: "lovpyramiden i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 174, left: 16 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);
-  return { ...run, routes: run.routes + apart.length, faults: run.faults + more("faults"), open: run.open + more("open"), openLeft: run.openLeft + more("left") };
+  return { ...run, routes: run.routes + apart.length, faults: run.faults + more("faults"), open: run.open + more("open"),
+    openInUtforsk: run.openInUtforsk + apart.filter(a => a.route === "pyramide").reduce((n, a) => n + a.open, 0), openLeft: run.openLeft + more("left") };
 }
 async function accessibilityView() {
   const r = measured(ACCESSIBILITY_RUN, MEASURED_APART), body = await api("/build").catch(() => null);
@@ -33,7 +35,7 @@ async function accessibilityView() {
     part("Dette fant målingen",
       el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
       el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
-      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle. Blant dem er også pilene og tegnene på fire knapper i lovpyramiden, der spørsmålet var om knappens navn passer med det du ser." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",

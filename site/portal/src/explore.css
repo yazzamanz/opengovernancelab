@@ -174,4 +174,38 @@
   @media(prefers-reduced-motion:reduce){#xp .halo{animation:none}}
   #xp .far .nd:not(.hub) text{display:none}
   #xp .chgmark{fill:var(--chg);stroke:#fff;stroke-width:1.5}
-  @media(max-width:900px){#xp{position:fixed;inset:0;z-index:100;overflow:auto}#xp #xp-app{position:static;display:flex;flex-direction:column;pointer-events:auto}#xp #xp-mid{order:2;height:70vh;pointer-events:auto}#xp #xp-mid #xp-graph{position:absolute}#xp #xp-left{order:1;margin:12px}#xp #xp-right{order:3;margin:12px}#xp #xp-tbl{order:4;max-height:70vh}#xp .rz{display:none}#xp .news{flex-wrap:wrap;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear,#xp .news .proto{height:38px}}
+  /* The two pictures, graph and pyramid, and the way from one to the other (issue #497). */
+  #xp .pictures{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--solid);pointer-events:auto;box-shadow:0 2px 8px #1e2b3c18}
+  #xp .pictures a{min-height:36px;display:flex;align-items:center;padding:0 16px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600}
+  #xp .pictures a:hover{background:var(--tint)}
+  #xp .pictures a[aria-current]{background:var(--accent);color:var(--on)}
+  #xp #xp-mid .pictures{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2}
+  #xp #xp-mid:has(#xp-graph:focus-visible) #xp-khint{top:66px}
+  #xp #xp-pyramid{display:none}
+  #xp.pyramid #xp-left,#xp.pyramid #xp-mid,#xp.pyramid #xp-right,#xp.pyramid #xp-tbl,#xp.pyramid .rz{display:none}
+  #xp.pyramid #xp-pyramid{display:flex;flex-direction:column;grid-row:2/-1;grid-column:1/-1;pointer-events:auto;background:var(--bg2)}
+  #xp .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px 16px}
+  #xp .phead h1{margin:0}
+  #xp .phead h1:focus,#xp #xp-pname:focus{outline:none}
+  #xp #xp-pbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+  #xp #xp-pstage{position:relative;overflow:hidden}
+  #xp #xp-pcanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+  #xp #xp-pcanvas:focus-visible{outline-offset:-4px}
+  #xp #xp-players{position:absolute;left:16px;top:4px;margin:0;padding:0;list-style:none;pointer-events:none;font-size:14px}
+  #xp #xp-players li{display:flex;align-items:center;gap:8px;min-height:24px}
+  #xp #xp-ptools{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+  #xp #xp-ptools .btn{pointer-events:auto;min-height:44px;min-width:44px}
+  #xp #xp-pside-panel{margin:0 12px 12px 0;padding:14px 18px 24px}
+  #xp #xp-pside-panel h2{margin-top:20px}
+  #xp #xp-pback{margin-top:12px}
+  #xp #xp-pside-panel h3{margin-top:14px;overflow-wrap:anywhere}
+  #xp .plist{list-style:none;margin:0 0 8px;padding:0}
+  #xp .plist button{display:block;width:100%;min-height:44px;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  #xp .plist button:hover{background:var(--tint)}
+  #xp .plist small{display:block;font-size:13px;color:var(--soft)}
+  #xp .pcross{color:var(--chg)}
+  #xp #xp-pyramid table{width:100%;table-layout:auto}
+  #xp #xp-pyramid th,#xp #xp-pyramid td{padding:4px;white-space:normal;position:static;background:none}
+  #xp #xp-pyramid td .lnk{min-height:36px}
+  @media(max-width:900px){#xp{position:fixed;inset:0;z-index:100;overflow:auto}#xp #xp-app{position:static;display:flex;flex-direction:column;pointer-events:auto}#xp #xp-mid{order:2;height:70vh;pointer-events:auto}#xp #xp-mid #xp-graph{position:absolute}#xp #xp-left{order:1;margin:12px}#xp #xp-right{order:3;margin:12px}#xp #xp-tbl{order:4;max-height:70vh}#xp.pyramid #xp-pyramid{order:2}#xp #xp-pbody{display:block}#xp #xp-pstage{height:62vh;min-height:360px}#xp #xp-pcanvas{touch-action:pan-y}#xp #xp-pside-panel{margin:12px;overflow:visible}#xp .rz{display:none}#xp .news{flex-wrap:wrap;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear,#xp .news .proto{height:38px}}
+  @media(max-width:600px){#xp #xp-players{right:16px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 14px;font-size:13px}#xp #xp-ptools{left:8px;right:8px;bottom:8px;gap:4px}#xp #xp-ptools .btn{flex:auto;padding:4px 8px}}

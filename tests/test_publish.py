@@ -1519,6 +1519,37 @@ def test_the_explore_slice_holds_the_service_types_their_sections_and_what_the_b
     assert body["statements"]["review_status"] == "unreviewed" and "Nothing is scored or ranked" in body["caveats"][0]
 
 
+def test_the_pyramid_holds_every_law_and_regulation_with_its_ministry_and_what_rests_on_it(api: Api):
+    """Issue #497: the pyramid in Utforsk draws this answer; every link is one the build holds, and nothing is left out in silence."""
+    body = get(api, "/v1/pyramid")
+    data = body["data"]
+    nodes = {n["id"]: n for n in data["nodes"]}
+    ids = [n["id"] for n in data["nodes"]]
+    documents = get(api, "/v1/documents", "limit=200")["data"]
+    assert {i for i in ids if nodes[i]["t"] in ("law", "forskrift")} == {d["id"] for d in documents} and len(ids) == len(set(ids))
+    for d in documents:  # all the ministries the header names, in its order; a document with none has none
+        written = json.loads(d["ministries"]) if isinstance(d["ministries"], str) else d["ministries"]
+        assert [data["ministries"][m] for m in nodes[d["id"]]["m"]] == (written or []) and nodes[d["id"]]["eli"] == d["eli"]
+    links = {(ids[a], ids[b]) for a, b in data["links"]}
+    assert (REG, LAW) in links and (TYPE, LAW) in links and (FORM, LAW) in links and not [1 for a, b in links if a == b]
+    # a service or a form stands with one ministry at most, that of what it names; one that names nothing here is counted, not drawn
+    assert all(len(n["m"]) <= 1 for n in nodes.values() if n["t"] in ("service", "form", "guidance"))
+    assert TYPE_GONE not in nodes and data["left_out"]["services"] >= 1
+    services = [n for n in nodes.values() if n["t"] == "service"]
+    assert services and all(n["unreviewed"] is True and n["generated_by"] == {"model": "testmodell", "version": "1"} and n["drafted"] for n in services)
+    assert body["statements"]["review_status"] == "unreviewed" and "Nothing is scored or ranked" in " ".join(body["caveats"])
+
+
+def test_the_pyramid_never_takes_hjemmel_i_in_running_text_for_a_basis(tmp_path: Path):
+    graph = small_graph()
+    for edge in graph["edges"]:
+        if edge["type"] == "HJEMLER":
+            edge["type"] = "HJEMMEL_IN_TEXT"
+    data = get(Api(load(make_build(tmp_path, graph).write(tmp_path / "builds"), tmp_path / "served")), "/v1/pyramid")["data"]
+    ids = [n["id"] for n in data["nodes"]]
+    assert REG in ids and (REG, LAW) not in {(ids[a], ids[b]) for a, b in data["links"]}
+
+
 def test_the_explore_slice_never_takes_hjemmel_i_in_running_text_for_the_basis_a_regulation_is_issued_under(tmp_path: Path):
     """Issue #174 holds in the Explore view too: its HJEMLER links are only those a regulation's header names."""
     graph = small_graph()

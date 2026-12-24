@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Lovpyramiden, skisse</title>
+<meta name="claude:search" content="A sketch of the Norwegian law graph as a 3D pyramid you can turn: laws at the top, then regulations, guidance, and services and forms, with one side per ministry. Drag to rotate, look from the side or from above, search, click a point to see what it rests on and what rests on it, or read the same as a list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1e2b3c,#e8edf5);--soft:light-dark(#4f5562,#a9b5c7);--line:light-dark(#d2d5d8,#2c3e5a);--bg:light-dark(#fff,#0a1526);--panel:light-dark(#f4f5f6,#101f36);--tint:light-dark(#e9f1fa,#14294a);--accent:light-dark(#0062ba,#6fb9f5);--on:light-dark(#fff,#071321);
+--t0:light-dark(#0062ba,#56c8ff);--t1:light-dark(#6a4bb0,#b39cf0);--t2:light-dark(#0a6b1d,#8fd89b);--t3:light-dark(#d4520f,#ff9a62);--x:light-dark(#b3251e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;font-weight:600;line-height:1.2;margin:0}h1 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+h2{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:600;overflow-wrap:anywhere}h3{font-size:15px;margin:18px 0 4px;font-weight:600}
+p{margin:0 0 10px}.soft{color:var(--soft);font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 14px}
+button{cursor:pointer}button:hover{background:var(--tint)}button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.find{flex:1 1 220px;max-width:420px;margin-left:auto}.find input{width:100%}
+#stage{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tools{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}#tools>*{pointer-events:auto}
+#tiers{position:absolute;left:16px;top:12px;font-size:14px;line-height:1.75;pointer-events:none}
+#tiers i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:18px 20px 32px}
+aside a{color:var(--accent)}
+ul{list-style:none;margin:0;padding:0}li button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 6px;min-height:44px;border-bottom:1px solid var(--line);border-radius:0;line-height:1.35;font-size:15px}
+li small{display:block;color:var(--soft);font-size:13px}.x{color:var(--x)}
+.more{margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left;padding-left:0}td button{min-height:44px;border:0;background:none;padding:0;text-align:left;color:var(--accent);line-height:1.25}
+@media(max-width:820px){body{grid-template:auto minmax(0,56%) minmax(0,1fr)/minmax(0,1fr)}header{padding:8px 16px}h1 small{display:none}h1{font-size:18px}aside{border-left:0;border-top:1px solid var(--line);padding:14px 16px 32px}#tools{left:8px;right:8px;bottom:8px;gap:4px}#tools button{padding:0 10px;font-size:14px}#tiers{left:10px;right:10px;top:6px;font-size:13px;line-height:1.5;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 14px}#tools button{flex:auto}.find{flex-basis:150px}}
+</style></head><body>
+<header><h1>Lovpyramiden<small>Skisse på ekte data, ikke en del av portalen</small></h1>
+<div class="find"><input id="q" type="search" placeholder="Søk i lover, forskrifter, tjenester" aria-label="Søk i lover, forskrifter, veiledning, tjenester og skjemaer" autocomplete="off"></div></header>
+<div id="stage"><canvas id="c" tabindex="0" role="application" aria-label="Pyramide. Pil venstre og høyre dreier, pil opp og ned vipper, pluss og minus zoomer, Escape går tilbake. Listen ved siden av har det samme innholdet."></canvas>
+<div id="tiers"></div>
+<div id="tools"><button id="side" aria-pressed="true">Fra siden</button><button id="top" aria-pressed="false">Ovenfra</button><button id="left" aria-label="Drei mot venstre">←</button><button id="right" aria-label="Drei mot høyre">→</button><button id="out" aria-label="Zoom ut">−</button><button id="in" aria-label="Zoom inn">+</button><button id="cross" aria-pressed="false">Krysser departement</button></div></div>
+<aside id="p" aria-live="polite"><p>Henter lovene …</p></aside>
+<script>
+{
+const $=i=>document.getElementById(i),TN=['Lover','Forskrifter','Veiledning','Tjenester og skjemaer'],ONE=['Lov','Forskrift','Veiledning',''];
+// The order round the pyramid is the sketch's own choice: ministries that share many readers stand beside each other.
+const ORDER=['Helse','Barne','Kunnskap','Kultur','Arbeids','Kommunal','Digital','Stats','Stortinget','Utenriks','Forsvar','Justis','Finans','Nærings','Landbruk','Klima','Energi','Samferdsel'];
+const BAND=[[.07,.36],[.40,.76],[.80,.88],[.92,1.1]],Y=r=>.78-1.3*r,TAU=Math.PI*2,nf=new Intl.NumberFormat('nb-NO');
+const cv=$('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let N=[],S=[],up=[],dn=[],wedge=[],cam={a:0,t:.42,z:1,x:0,y:0},goal=null,sel=-1,sec=-1,cross=false,W=0,H=0,raf=0,col={},apex=-1,big=[];
+const short=m=>m.replace('departementet','').replace(/(omsorg|beredskap|distrikt|Kunnskap|Forsvar|Samferdsel|inkludering|likestilling|forvaltning)s$/,'$1');
+const el=(t,a,...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{}))n.startsWith('on')?e.addEventListener(n.slice(2),v):e.setAttribute(n,v);e.append(...k.flat(9).filter(x=>x!=null&&x!==false));return e};
+function colours(){const p=document.createElement('i');document.body.append(p);for(const k of['ink','soft','line','bg','panel','tint','accent','t0','t1','t2','t3','x']){p.style.color=`var(--${k})`;col[k]=getComputedStyle(p).color}p.remove()}
+function place(){
+  const n=S.map(()=>0);for(const p of N)n[p.s]++;
+  const w=n.map(x=>Math.sqrt(x)+6),sum=w.reduce((a,b)=>a+b);let a=0;
+  const ord=S.map((_,i)=>i).sort((x,y)=>ORDER.findIndex(o=>S[x].startsWith(o))-ORDER.findIndex(o=>S[y].startsWith(o)));
+  for(const i of ord){const d=w[i]/sum*TAU;wedge[i]={i,a0:a,a1:a+d,mid:a+d/2,half:d/2,name:short(S[i]),n:[0,0,0,0]};a+=d}
+  for(const p of N)wedge[p.s].n[p.t]++;
+  for(const w of wedge)for(let t=0;t<4;t++){
+    const L=N.filter(p=>p.s===w.i&&p.t===t&&p.i!==apex);if(!L.length)continue;
+    const[r0,r1]=BAND[t],span=2*w.half*.9,at=(p,r,f)=>{const th=w.a0+w.half*.1+f*span;set(p,w,r,th)};
+    if(t===0){L.sort((a,b)=>dn[b.i].length-dn[a.i].length);const s=Math.sqrt((r1*r1-r0*r0)/2*span/L.length),R=Math.max(1,Math.round((r1-r0)/s));let k=0;
+      const cap=[...Array(R)].map((_,j)=>r0+(r1-r0)*(j+.5)/R),tot=cap.reduce((a,b)=>a+b);let acc=0;
+      cap.forEach((r,j)=>{acc+=r;const end=j===R-1?L.length:Math.round(L.length*acc/tot),c=end-k;for(let q=0;k<end;k++,q++)at(L[k],r,(q+.5)/c)})}
+    else{for(const p of L){const f=up[p.i].filter(u=>N[u].th!=null&&N[u].s===w.i).map(u=>(N[u].th-w.a0)/(2*w.half));p.f=f.length?f.reduce((a,b)=>a+b)/f.length:.5}
+      L.sort((a,b)=>a.f-b.f||a.i-b.i);const s=Math.sqrt((r1*r1-r0*r0)/2*span/L.length),R=Math.max(1,Math.round((r1-r0)/s)),C=Math.ceil(L.length/R);
+      L.forEach((p,k)=>at(p,r0+(r1-r0)*((k%R)+.5)/R,(Math.floor(k/R)+.5)/C))}
+  }
+  const q=N[apex];q.x=q.z=0;q.y=.78;q.th=wedge[q.s].mid;
+}
+function set(p,w,r,th){const f=r*Math.cos(w.half)/Math.cos(th-w.mid);p.th=th;p.x=f*Math.sin(th);p.z=f*Math.cos(th);p.y=Y(r)}
+function corner(w,r,th){const p={};set(p,w,r,th);return p}
+let ca,sa,ct,st,K,V=0,U=0;
+function prep(){ca=Math.cos(cam.a);sa=Math.sin(cam.a);ct=Math.cos(cam.t);st=Math.sin(cam.t);U=W<600?$('tiers').offsetHeight:0;V=H-$('tools').offsetHeight-22-U;K=Math.min(W/2.75,V/2.5)*cam.z}
+function pr(p){const x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y*ct-z*st,d=p.y*st+z*ct,k=K*4/(4-d);return[W/2+(x-cam.x)*k,U+V/2+4+(-y-.17*ct*ct+cam.y)*k,d]}
+const front=q=>{let s=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]}return s<0};
+const rad=p=>Math.min(6.5,1.1+Math.sqrt(dn[p.i].length)*.38+(p.t===0?.9:0))*Math.min(2.2,Math.sqrt(cam.z));
+const isX=p=>p.x1;
+function draw(){
+  raf=0;const d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);prep();
+  const near=new Set(),faces=[];
+  for(const w of wedge){const q=BAND.map(([a,b])=>[corner(w,a,w.a0),corner(w,b,w.a0),corner(w,b,w.a1),corner(w,a,w.a1)].map(pr));const f=front(q[1]);if(f)near.add(w.i);faces.push({w,q,f})}
+  const rel=sel>=0?new Set([sel,...up[sel],...dn[sel]]):null;
+  const pts=N.map(p=>pr(p));
+  const layer=f=>{
+    for(const F of faces)if(F.f===f)F.q.forEach((q,t)=>{g.beginPath();q.forEach((c,i)=>i?g.lineTo(c[0],c[1]):g.moveTo(c[0],c[1]));g.closePath();g.globalAlpha=f?(sec<0||sec===F.w.i?.88:.6):.35;g.fillStyle=sec===F.w.i?col.tint:col.panel;g.fill();g.globalAlpha=f?1:.4;g.strokeStyle=col.line;g.lineWidth=1;g.stroke()});
+    for(let t=3;t>=0;t--)for(const pass of[0,1]){g.fillStyle=pass?col.x:col['t'+t];g.beginPath();let any=0;
+      for(const p of N){if(p.t!==t||(near.has(p.s)||p.i===apex)!==f||!!(cross&&p.x1)!==!!pass||(rel&&rel.has(p.i)))continue;const c=pts[p.i];if(c[0]<-9||c[0]>W+9||c[1]<-9||c[1]>H+9)continue;if(sec>=0&&p.s!==sec&&f&&p.i!==apex)continue;const r=rad(p)+(pass?.8:0);if(r<1.6)g.rect(c[0]-r,c[1]-r,2*r,2*r);else{g.moveTo(c[0]+r,c[1]);g.arc(c[0],c[1],r,0,TAU)}any=1}
+      g.globalAlpha=(f?.95:.13)*(rel?.28:cross&&!pass?.3:1);if(any)g.fill()}
+    if(sec>=0&&f){g.globalAlpha=.16;for(let t=0;t<4;t++){g.fillStyle=col['t'+t];g.beginPath();for(const p of N)if(p.t===t&&p.s!==sec&&near.has(p.s)&&!(rel&&rel.has(p.i))){const c=pts[p.i];g.rect(c[0]-1.2,c[1]-1.2,2.4,2.4)}g.fill()}}
+  };
+  layer(false);layer(true);g.globalAlpha=1;
+  const used=[],label=(txt,x,y,o={})=>{g.font=(o.b?'600 ':'')+(o.s||13)+'px Inter,system-ui,sans-serif';const w=g.measureText(txt).width,l=o.c?x-w/2:x,b=[l-3,y-(o.s||13),l+w+3,y+5];if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2){if(!o.f)return null;const dx=b[0]<2?2-b[0]:b[2]>W-2?W-2-b[2]:0;b[0]+=dx;b[2]+=dx}
+    if(!o.f&&used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))return null;used.push(b);g.globalAlpha=.86;g.fillStyle=o.bg||col.bg;g.fillRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);g.globalAlpha=1;g.fillStyle=o.k||col.ink;g.fillText(txt,b[0]+3,y);return b};
+  if(rel){const s=pts[sel];for(const j of[...up[sel],...dn[sel]]){const c=pts[j],xx=!N[j].ms.some(m=>N[sel].ms.includes(m));g.strokeStyle=xx?col.x:col['t'+Math.max(N[j].t,N[sel].t)];const far=!near.has(N[j].s)&&j!==apex;g.globalAlpha=(dn[sel].length>150?.3:.65)*(far?.25:1);g.lineWidth=xx?1.4:1;g.setLineDash(xx?[5,3]:[]);g.beginPath();g.moveTo(s[0],s[1]);g.lineTo(c[0],c[1]);g.stroke()}
+    g.setLineDash([]);g.globalAlpha=1;for(const j of rel){const c=pts[j];g.globalAlpha=near.has(N[j].s)||j===sel||j===apex?1:.25;g.fillStyle=col['t'+N[j].t];g.beginPath();g.arc(c[0],c[1],Math.max(2.6,rad(N[j]))+(j===sel?3:0),0,TAU);g.fill();if(j===sel){g.strokeStyle=col.ink;g.lineWidth=2.5;g.stroke()}}
+    label(cut(N[sel].n,44),s[0]+12,s[1]-10,{b:1,s:15,f:1})}
+  hot=[];
+  for(const F of faces){if(!F.f)continue;const w=F.w,c=pr(corner(w,1.14,w.mid)),e=F.q[3],wide=Math.hypot(e[1][0]-e[2][0],e[1][1]-e[2][1]);if(wide<26&&sec!==w.i)continue;
+    const b=label(w.name,c[0],c[1]+4,{c:1,b:sec===w.i,s:W<500?12:14,k:sec===w.i?col.accent:col.ink});if(b)hot.push([b,w.i])}
+  if(rel){for(const j of up[sel].slice(0,8))label(cut(N[j].n,30),pts[j][0]+8,pts[j][1]+4)}
+  else{label('Grunnloven',pts[apex][0]+10,pts[apex][1]+2,{b:1});for(const p of big){if(!near.has(p.s)||(sec>=0&&p.s!==sec)||(cam.z<1.5&&p.rank>5&&sec<0))continue;const c=pts[p.i];label(cut(p.n,28),c[0]+rad(p)+4,c[1]+4,{s:12})}}
+  P=pts;NEAR=near;
+}
+let P=[],NEAR=new Set(),hot=[];
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const ask=()=>{raf||=requestAnimationFrame(tick)};
+function tick(){if(goal){let far=0;for(const k in goal){const d=goal[k]-cam[k];if(Math.abs(d)>.002&&!calm){cam[k]+=d*.16;far=1}else cam[k]=goal[k]}if(!far)goal=null;draw();if(goal)ask()}else draw()}
+function go(o){if(o.a!=null){o.a=cam.a+Math.atan2(Math.sin(o.a-cam.a),Math.cos(o.a-cam.a))}goal={...goal,...o};ask()}
+function mode(top){$('side').setAttribute('aria-pressed',!top);$('top').setAttribute('aria-pressed',top)}
+function home(top){go({t:top?Math.PI/2:.42,z:1,x:0,y:0});mode(top)}
+function look(i,z=1){ // turn the side of a ministry towards the reader
+  const w=wedge[i];go({a:w.mid,z,x:0,y:0})}
+const under=(i,t)=>dn[i].filter(j=>N[j].t===t);
+const meta=p=>(p.e||ONE[p.t])+' · '+p.ms.map(m=>wedge[m].name).join(', ');
+function item(j,from){const p=N[j],x=from!=null&&!p.ms.some(m=>N[from].ms.includes(m));return el('li',{},el('button',{onclick:()=>pick(j,true)},p.n,el('small',{class:x?'x':''},meta(p)+(x?' · annet departement':''))))}
+function list(js,from,n=8){const u=el('ul'),more=el('button',{class:'more',onclick:()=>{u.append(...js.slice(n).map(j=>item(j,from)));more.remove()}},`Vis alle ${nf.format(js.length)}`);u.append(...js.slice(0,n).map(j=>item(j,from)));return[u,js.length>n?more:null]}
+const show=(...k)=>{$('p').replaceChildren(...k.flat(9).filter(Boolean));$('p').scrollTop=0};
+const back=()=>el('button',{onclick:clear},'← Hele pyramiden');
+function pick(i,turn){sel=i;const p=N[i];if(sec>=0&&sec!==p.s)sec=-1;if(turn)look(p.s,Math.max(1,sec>=0?1.06:1));
+  const dep=[...new Set([...dn[i],i].flatMap(j=>N[j].ms))],url=p.t<2?'#document/'+encodeURIComponent(p.u):p.u.startsWith('service_type')?'#service-type/'+encodeURIComponent(p.u):null;
+  show(back(),el('h2',{style:'margin-top:14px'},p.n),el('p',{class:'soft'},meta(p)),
+    el('div',{class:'row'},url?el('a',{href:'https://forvaltningstvilling.netlify.app/'+url},'Åpne i Lovgraf'):el('a',{href:p.u},'Åpne kilden'),p.t<2?el('a',{href:'https://lovdata.no/'+p.u.replace('law:','lov/').replace(':','/').replace(/-0$/,'')},'Åpne på Lovdata'):null),
+    dn[i].length?el('p',{},dep.length>1?`${nf.format(dn[i].length)} dokumenter, tjenester og skjemaer står rett under, hos ${dep.length} departementer.`:`${nf.format(dn[i].length)} står rett under, alle hos samme departement.`):el('p',{},'Ingenting i dataene står under.'),
+    up[i].length?[el('h3',{},p.t===1?'Gitt med hjemmel i':'Viser til'),list(up[i],i,12)]:p.t===1?el('p',{class:'soft'},'Forskriftens hode oppgir ingen hjemmel som finnes i dataene.'):null,
+    [1,2,3].map(t=>{const u=under(i,t);return u.length?[el('h3',{},`${TN[t]} under (${nf.format(u.length)})`),list(u,i)]:null}));ask()}
+function sector(i){sec=i;sel=-1;const w=wedge[i];look(i,1.06);const L=N.filter(p=>p.s===i&&p.t===0).sort((a,b)=>dn[b.i].length-dn[a.i].length).map(p=>p.i),x=N.filter(p=>p.s===i&&p.x1).map(p=>p.i);
+  show(back(),el('h2',{style:'margin-top:14px'},S[i]),el('p',{class:'soft'},TN.map((t,k)=>`${nf.format(w.n[k])} ${['lover','forskrifter','veiledninger','tjenester og skjemaer'][k]}`).join(', ')),
+    w.n[2]?null:el('p',{},'Ingen veiledning herfra er hentet inn ennå. Det betyr ikke at den ikke finnes.'),
+    L.length?[el('h3',{},'Lover, de med mest under seg først'),list(L,null,12)]:el('p',{},'Ingen lover ligger her, bare forskrifter.'),
+    x.length?[el('h3',{},`Forskrifter med hjemmel bare hos andre departementer (${x.length})`),list(x,null,6)]:null);ask()}
+function clear(){sel=sec=-1;home(cam.t>1.2);over()}
+function over(){const X=N.filter(p=>p.x1).length,R=N.filter(p=>p.t===1&&up[p.i].some(j=>N[j].t===0)).length;
+  show(el('h2',{},'Én side per departement, lovene øverst'),el('p',{},'Dra for å dreie. Velg et departement eller klikk på et punkt for å se hva det bygger på og hva som står under.'),
+    cross?el('p',{class:'x'},`${nf.format(X)} av ${nf.format(R)} forskrifter med hjemmel i lov bygger bare på lover som andre departementer har ansvar for. De er røde.`):null,
+    el('table',{},el('thead',{},el('tr',{},['Departement','Lover','Forskr.','Veil.','Tj. og skj.'].map(t=>el('th',{scope:'col'},t)))),el('tbody',{},[...wedge].sort((a,b)=>a.mid-b.mid).map(w=>el('tr',{},el('td',{},el('button',{onclick:()=>sector(w.i)},w.name)),w.n.map(n=>el('td',{},nf.format(n))))))),
+    el('h3',{},'Slik er den laget'),
+    el('p',{class:'soft'},'Fakta: departementet og hjemmelen står i hodet på hver lov og forskrift hos Lovdata, hentet 22. desember 2026. Et dokument med flere departementer står hos det første.'),
+    el('p',{class:'soft'},'Regnet ut: veiledning, tjenester og skjemaer er lagt hos departementet for dokumentet de viser mest til. Koblingene fra veiledning og tjenester er ikke validert. Tjenestelisten er et utkast laget av KI.'),
+    el('p',{class:'soft'},'Mangler: veiledning er bare hentet fra Helsedirektoratet, Udir, Nav og Bufdir. 87 skjemaer uten hjemmel i dataene er ikke tegnet. Rekkefølgen på sidene er valgt for skissen.'))}
+function near(x,y){let b=-1,m=(matchMedia('(pointer:coarse)').matches?22:12)**2;for(const p of N){if(!NEAR.has(p.s)||(sec>=0&&p.s!==sec&&!(sel>=0)))continue;const c=P[p.i];let d=(c[0]-x)**2+(c[1]-y)**2;if(sel>=0&&(up[sel].includes(p.i)||dn[sel].includes(p.i)))d*=.3;if(d<m){m=d;b=p.i}}return b}
+const ptr=new Map();let moved=0,pin=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1)moved=0;pin=0});
+cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o){return}const dx=e.offsetX-o[0],dy=e.offsetY-o[1];ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);if(moved<5)return;goal=null;
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)zoom(d/pin);pin=d}else{cam.a-=dx*.007/Math.sqrt(cam.z);cam.t=Math.max(0,Math.min(Math.PI/2,cam.t+dy*.006/Math.sqrt(cam.z)));mode(cam.t>1.2)}ask()});
+const lift=e=>{if(ptr.delete(e.pointerId)&&moved<5&&e.type==='pointerup'){const x=e.offsetX,y=e.offsetY,h=hot.find(([b])=>x>b[0]-4&&x<b[2]+4&&y>b[1]-8&&y<b[3]+8);if(h)return sector(h[1]);const i=near(x,y);if(i>=0)pick(i);else if(sel>=0){sel=-1;sec>=0?sector(sec):over();ask()}}};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+function zoom(f){cam.z=Math.max(.7,Math.min(9,cam.z*f));goal=null;ask()}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))},{passive:false});
+const turn=d=>go({a:(goal?.a??cam.a)+d});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>turn(-.25),ArrowRight:()=>turn(.25),ArrowUp:()=>{const t=Math.max(0,cam.t-.15);go({t});mode(t>1.2)},ArrowDown:()=>{const t=Math.min(Math.PI/2,cam.t+.15);go({t});mode(t>1.2)},'+':()=>zoom(1.25),'-':()=>zoom(.8),Escape:clear}[e.key];if(k){e.preventDefault();k()}});
+$('side').onclick=()=>{home(false);if(sec>=0)look(sec,1.06)};$('top').onclick=()=>{home(true);if(sec>=0)look(sec,1.06)};$('left').onclick=()=>turn(-.35);$('right').onclick=()=>turn(.35);$('in').onclick=()=>zoom(1.35);$('out').onclick=()=>zoom(1/1.35);
+$('cross').onclick=()=>{cross=!cross;$('cross').setAttribute('aria-pressed',cross);if(sel<0&&sec<0)over();ask()};
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();if(q.length<2){if(!q)clear();return}const h=N.filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>a.t-b.t||(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q))||dn[b.i].length-dn[a.i].length).map(p=>p.i);
+  show(el('h2',{},h.length?`${nf.format(h.length)} treff på «${$('q').value.trim()}»`:`Ingen treff på «${$('q').value.trim()}»`),list(h,null,20))});
+(async()=>{try{
+  const d=await(await fetch('data.json')).json();S=d.sectors;N=d.nodes.map(([t,ms,n,u,e],i)=>({i,t,ms:t>1?ms.slice(0,1):ms,s:ms[0],n,u,e}));up=N.map(()=>[]);dn=N.map(()=>[]);for(const[a,b]of d.edges){up[a].push(b);dn[b].push(a)}
+  for(const p of N)if(p.t===1){const l=up[p.i].filter(j=>N[j].t===0);p.x1=l.length>0&&!l.some(j=>N[j].ms.some(m=>p.ms.includes(m)))}
+  for(const a of up)a.sort((x,y)=>N[x].t-N[y].t);for(const a of dn)a.sort((x,y)=>dn[y].length-dn[x].length);
+  apex=N.findIndex(p=>p.u==='law:1814-05-17-0');place();
+  S.forEach((_,s)=>N.filter(p=>p.s===s&&p.t===0&&p.i!==apex).sort((a,b)=>dn[b.i].length-dn[a.i].length).slice(0,9).forEach((p,k)=>{p.rank=k;big.push(p)}));big.sort((a,b)=>a.rank-b.rank);
+  $('tiers').replaceChildren(...TN.map((t,i)=>el('div',{},el('i',{style:`background:var(--t${i})`}),`${t} ${nf.format(N.filter(p=>p.t===i).length)}`)));
+  colours();cam.a=wedge[S.findIndex(s=>s.startsWith('Helse'))].mid;
+  const ro=new ResizeObserver(()=>{W=$('stage').clientWidth;H=$('stage').clientHeight;ask()});ro.observe($('stage'));
+  const re=()=>{colours();ask()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);const mo=new MutationObserver(re);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  over();window.T={N,up,dn,pick,sector,home,cam,draw,wedge};
+}catch(e){show(el('p',{},'Dataene kunne ikke hentes. Last siden på nytt.'));console.error(e)}})();
+}
+</script></body></html>
