@@ -2,9 +2,9 @@
 // It fails closed: a text that does not say which model and version wrote it, on which day, and that nobody has reviewed it,
 // is not drawn at all. The head says it in words before the text, the foot says it again after, and a copied note has both.
 // A row is { generated_by: { model, version }, written_on, review_status, mark }; mark is the gate's own line, and stands in the foot. The kinds and the words are those of the gate
-// (ogl_publish.modeltext, MARKS), and one more for the reasoning behind a draft, which has its own table (issue #455). Inside, a statement is one of three things, told apart by its words and by the line round
+// (ogl_publish.modeltext, MARKS), and two more: the reasoning behind a draft, which has its own table (issue #455), and what AI reads out of a section, on a workbench. Inside, a statement is one of three things, told apart by its words and by the line round
 // them (whole, dashed, dotted), so that nothing rests on colour: what a source says, what KI reads out of it, what KI suggests.
-const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI", description: "Skrevet av KI", reasoning: "Begrunnelse skrevet av KI" };
+const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI", analysis: "Analyse fra KI", description: "Skrevet av KI", reasoning: "Begrunnelse skrevet av KI" };
 const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).

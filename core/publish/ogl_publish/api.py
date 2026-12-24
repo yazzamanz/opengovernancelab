@@ -315,12 +315,12 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, tables, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, tables, withheld, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
 def _outside_text_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, "headings_above": json.loads(row["headings_above"])}
+    return {**row, "headings_above": json.loads(row["headings_above"]), **{k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}}
 
 
 def document_outside_texts(request: Request) -> Answer:
@@ -346,6 +346,7 @@ def outside_text(request: Request) -> Answer:
 
 def section(request: Request) -> Answer:
     row = request.one("section", request.path_args["id"])
+    row |= {k: bool(row[k]) for k in ("eu_markers_removed", "only_eu_markers")}
     row["document"] = document_with_decrees(request.one("document", row["document_id"]), decrees_in_force(request.db))
     chain, chapter_id = [], row["chapter_id"]
     while chapter_id and len(chain) < 12:
@@ -1772,6 +1773,48 @@ def decision_sheets(request: Request) -> Answer:
                   page={"left_out": decision_sheets_left_out(request.db)})
 
 
+# What speaks for and against each kind of answer to a problem in the law (issues #161, #202). The words are drafts of kind proposal in model_text, let in by its gate;
+# the id says which kind and which side: change-alternative-<kind>-<for|against>.
+CHANGE_ALTERNATIVE_ID = "change-alternative-"
+CHANGE_ALTERNATIVES = ("same", "change", "guidance", "money", "agreement", "narrower")
+CHANGE_ALTERNATIVES_ARE = ("What speaks for and against each kind of alternative to a change in a law or regulation is written by a language model before the build, on the sections "
+                           "it cites, and is not reviewed by anyone. It is written for rules that bind kommuner and is the same for every section of the law: it says nothing about the section that is to be changed, and no alternative is "
+                           "ranked or called the best. An alternative that lacks one of the two sides is left out. People decide.")
+CHANGE_ALTERNATIVES_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections it cites; a draft for people to judge"}
+CHANGE_ALTERNATIVE_TABLES = ("model_text", "section", "document")
+
+
+def has_change_alternatives(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)).fetchone() is not None
+
+
+def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
+    texts = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)))}
+    claims = {k: [(c["text"], list(dict.fromkeys(x["section_id"] for x in c["citations"]))) for c in json.loads(r["claims"])] for k, r in texts.items()}
+    named = _named_sections(db, {s for rows in claims.values() for _, ids in rows for s in ids})
+    # A point of an instruction has no address of its own at Lovdata: the document's stands in its place.
+    for section_id, row in named.items():
+        row["url"] = db.execute('SELECT COALESCE(s.lovdata_url, d.eli) FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id = ?', (section_id,)).fetchone()[0]
+
+    rows = []
+    for kind in CHANGE_ALTERNATIVES:
+        sides = {side: f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for side in ("for", "against")}
+        if not all(name in texts for name in sides.values()):
+            continue
+        one = texts[sides["for"]]   # both sides have the same mark: steps/modeltext.py holds it
+        rows.append({"id": kind, **{side: [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[name]] for side, name in sides.items()},
+                     "generated_by": json.loads(one["generated_by"]), "written_on": one["written_on"], "review_status": one["review_status"], "mark": one["mark"]})
+    return rows
+
+
+def change_alternatives(request: Request) -> Answer:
+    """What a language model says for and against each kind of alternative to a change in the law (issues #161, #202)."""
+    if not has_change_alternatives(request.db):
+        raise ApiError(404, "this build has no text on alternatives")
+    return Answer(change_alternatives_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=CHANGE_ALTERNATIVES_SAY, caveats=(CHANGE_ALTERNATIVES_ARE,))
+
+
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
              "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
              "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
@@ -2656,6 +2699,9 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
+                              "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
+                              "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
                           "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
@@ -3025,6 +3071,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
@@ -3122,6 +3169,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
+    Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
+          "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "

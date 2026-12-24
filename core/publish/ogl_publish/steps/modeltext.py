@@ -27,6 +27,7 @@ from typing import Any
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief
+from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -133,6 +134,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
+    # The workbench finds these by their id (api.change_alternatives_of): one with another name would be shown nowhere, and nobody would know.
+    named = {f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for kind in CHANGE_ALTERNATIVES for side in ("for", "against")}
+    build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
+    build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
+                     sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS
