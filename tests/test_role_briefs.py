@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -16,6 +18,7 @@ from ogl_publish.steps import rolebrief as step
 from ogl_publish.steps.modeltext import MARKS_HELD_BY
 from ogl_publish.store import load
 from test_kommune_brief import with_briefs
+from test_portal_start import STAND_IN
 from test_publish import get, make_build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,10 +26,9 @@ BRIEFS = [d for d in map(json.loads, (ROOT / "core/publish/drafts/model_drafts.j
 
 
 def law(tmp: Path) -> dict:
-    """A section in force of the small build, to quote."""
+    """A section of the small build, to quote."""
     build = make_build(tmp)
-    state = {d["id"]: d["in_force_state"] for d in build.rows("document")}
-    return next(s for s in build.rows("section") if state[s["document_id"]] == "in_force" and s["status"] in (None, "in_force") and (s["text"] or "").strip())
+    return next(s for s in build.rows("section") if s["status"] in (None, "in_force") and (s["text"] or "").strip())
 
 
 def brief(section: dict, **change) -> dict:
@@ -93,3 +95,28 @@ def test_the_briefs_offer_ways_across_fields_and_move_no_money():
         assert len(b["decisions"]) >= 2 and all(len({o["field"] for o in d["options"]}) >= 3 for d in b["decisions"]), b["role"]
         assert any(re.search("intelligens|Digital|Data", o["field"]) for d in b["decisions"] for o in d["options"]), b["role"]   # the owner, 24 Dec 2026: show how AI and digital tools can help
         assert not MOVES_MONEY.search(json.dumps(b, ensure_ascii=False)), b["role"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_the_page_draws_the_brief_with_its_mark_and_a_lost_request_is_not_told_as_nothing_there(tmp_path: Path, section: dict):
+    build = held(tmp_path, brief(section))
+    body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), "/v1/role-briefs")
+    parts = "\n;\n".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("core.js", "ki.js", "lists.js", "brief.js", "roles.js", "front.js"))
+    api = "const api = async () => { throw"
+    assert api in STAND_IN
+    run = STAND_IN.replace(api, "let answer = null; const api = async path => { if (answer && answer[path]) return answer[path]; throw answer ? new Error('404') : Object.assign(new Error('502'), { failed: true }); throw") + parts + """
+;(async () => {
+  const page = async role => { const p = rolePage.parts(role); await p.done; return p.nodes.map(text); };
+  const out = { lost: await page("utreder"), none: rolePage.parts("kommuneleder") };
+  answer = { "/role-briefs": BODY }; out.drawn = await page("utreder"); out.other = await page("jurist");
+  process.stdout.write(JSON.stringify(out));
+})();""".replace("BODY", json.dumps(body))
+    (tmp_path / "run.js").write_text(run, "utf-8")
+    done = subprocess.run(["node", str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-3000:]
+    out = json.loads(done.stdout)
+    assert out["none"] is None and all("Vi fikk ikke hentet" in part and "Det betyr ikke at noe mangler" in part for part in out["lost"])
+    drawn = out["drawn"][0]
+    for words in ("Prøvemodell", "Ikke validert", "Hva nå?", "Gjør noe", "Bra.", "Tar tid.", "Loven sier noe.", "Etaten"):
+        assert words in drawn, words
+    assert out["other"][0] == "Dette bygget har ingen oppsummering for denne rollen."

@@ -12,7 +12,8 @@ from dataclasses import replace
 from typing import Any
 
 from ..build import Build
-from ..modeltext import REVIEW_STATUS, Sources, mark, marking_faults
+from ..kommunebrief import marking_faults
+from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..rolebrief import KIND, ROLES, check
 from ..tables import Column, Table
 from .kommunebrief import KOMMUNE_BRIEF, _named

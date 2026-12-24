@@ -22,7 +22,7 @@ CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chro
 
 ITEMS = re.findall(r'<a href="#([a-z-]+)" data-menu="([a-z]+)">([^<]+)</a>', PAGE)
 MENU_OF = dict(re.findall(r'"?([a-z-]+)"?: "([a-z]+)"', ROUTER[ROUTER.index("const MENU_OF = {"):ROUTER.index("function markMenu")]))
-ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback"}
+ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback", "for"}   # a role's page belongs to the start page, not to one thing
 
 
 def test_the_menu_names_the_five_things_then_the_two_tools_and_the_project_stands_apart():
@@ -47,7 +47,7 @@ def test_every_address_the_page_knows_belongs_to_one_item_of_the_menu():
 def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
     assert 'name === "om-dataene" ? aboutView()' in ROUTER and '"om-dataene"' not in ROUTER[ROUTER.index("const ANCHORS"):ROUTER.index("const MENU_OF")]
     about = FRONT[FRONT.index("async function aboutView()"):FRONT.index("// A citation such as")]
-    home = FRONT[FRONT.index("async function home()"):FRONT.index("async function aboutView()")]
+    home = FRONT[FRONT.index("async function home("):FRONT.index("async function aboutView()")]
     for words in ("Hvor opplysningene kommer fra", "Dette arbeider vi med", "Nøkkeltall fra datagrunnlaget", "ikke en tjeneste fra en offentlig myndighet", "Dette er en betaversjon"):
         assert words in about and words not in home, words
     assert 'link("om-dataene", "Om dataene")' in home and "Dette kan du gjøre nå" in home

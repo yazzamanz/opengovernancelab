@@ -9,7 +9,7 @@ const rolePage = (() => {
     naering: ["changed-sections/forms", "Se endrede paragrafer med skjemaer"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
   const law = r => docName(r.title, r.short_title), changed = r => "Loven sist endret" + (r.in_force ? " med virkning fra " + day(r.in_force) : "");
   const row = (to, words, under, ...more) => el("li", {}, to ? link(to, words) : words, under ? el("div", { class: "soft" }, under) : null, more);
-  const sectionRow = under => r => row("section/" + enc(r.section_id), law(r) + " " + sectionHead(r.number) + (r.section_title && !r.section_title.startsWith("§") ? " " + r.section_title : ""), changed(r) + under(r));
+  const sectionRow = under => r => row("section/" + enc(r.section_id), law(r) + " " + sectionHead(r.number) + (sectionOwnTitle(r.number, r.section_title) ? " " + sectionOwnTitle(r.number, r.section_title) : ""), changed(r) + under(r));
   const changedList = async (on, title, lead, under, all, words) => { const body = await api("/changed-sections", { on, limit: SHOWN });
     return { title, lead, rows: body.data.map(sectionRow(under)), all: [all, words] }; };
   const several = (n, one, many) => number(n) + " " + (n === 1 ? one : many);

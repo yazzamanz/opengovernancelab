@@ -35,8 +35,10 @@ def test_robots_txt_is_obeyed(robots, path, may):
 
 @needs_node
 def test_every_outside_fact_of_the_sheets_is_looked_up_or_has_no_quote():
-    sheets = [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == "decision_sheet"]
+    drafts = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
+    sheets = [d for d in drafts if d["kind"] == "decision_sheet"]
+    summaries = [f for d in drafts if d["kind"] in ("kommune_brief", "role_brief") for f in d["facts"].values() if f.get("source")]
     facts = [f for s in sheets for f in s["facts"].values() if f["from"] == "source"]
     listed = ask(f"[...m.quotedIn((await import('node:fs')).readFileSync({json.dumps(str(DRAFTS))}, 'utf8').split('\\n')).values()].flat().length")
-    assert listed == sum(len(f["passages"]) for f in facts) > 0
+    assert listed == sum(len(f.get("passages", [])) for f in [*facts, *summaries]) > sum(len(f["passages"]) for f in facts) > 0
     assert {f["publisher"] for f in facts if not f["passages"]} <= {"SSB"}, "a table has no sentence to quote; every other source has its words here"

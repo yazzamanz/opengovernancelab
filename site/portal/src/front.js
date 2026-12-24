@@ -149,7 +149,7 @@ const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
 // the page opens with what it says to that role. The buttons and "Vis som" are one choice, and the keyboard stays on what was pressed.
 function roleChoice(now) {
   const choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key;
-    if (location.hash) history.pushState(null, "", location.pathname + location.search);   // from #for/<role> to the start page, which shows the role chosen now
+    if (location.hash) history.pushState(null, "", location.pathname);   // from #for/<role> to the start page, which shows the role chosen now
     route(); const b = document.getElementById("rolle-" + (key || "alle")), at = b && b.closest("details:not([open])") ? document.getElementById("rolle-bytt") : b; if (at) at.focus({ preventScroll: true }); };
   const button = (key, name) => el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name), roles = Object.entries(ROLES);
   if (now) { const all = el("div", { role: "group", "aria-label": "Velg rolle" }, button("", "Alle"), roles.map(([key, r]) => button(key, r.name)));

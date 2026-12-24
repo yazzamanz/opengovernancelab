@@ -43,7 +43,7 @@ def test_lover_has_a_start_of_its_own_and_the_list_of_changes_keeps_its_address(
 
 STAND_IN = """
 class Element { constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.nodeType = 1; this.className = ""; this.value = ""; }
-  setAttribute(k, v) { this.attrs[k] = String(v); } append(...n) { this.children.push(...n); } replaceChildren(...n) { this.children = n; } get firstChild() { return this.children[0] || null; }
+  setAttribute(k, v) { this.attrs[k] = String(v); } append(...n) { this.children.push(...n); } replaceChildren(...n) { this.children = n; } get firstChild() { return this.children[0] || null; } querySelector() { return null; }
   addEventListener(kind, run) { (this.on = this.on || {})[kind] = run; } click() { if (this.on && this.on.click) this.on.click({ preventDefault() {} }); } focus() { this.focused = true; } }
 const shown = [];
 const document = { createElement: t => new Element(t), createTextNode: t => ({ nodeType: 3, text: String(t) }), querySelector: () => null, querySelectorAll: () => [], documentElement: { dataset: {} }, addEventListener() {}, title: "",
@@ -64,6 +64,7 @@ RUN = """
     const root = { nodeType: 1, tag: "root", children: shown.filter(Boolean) };
     out[role || "alle"] = { h1: all(root, "h1").map(text), groups: all(root, "h3").map(text), tasks: all(root, "h4").map(h => text(h).replace(/ (Kan brukes|Første utkast)$/, "")),
       tags: all(root, "h4").map(h => text(h).match(/(Kan brukes|Første utkast)$/)[1]), limits: all(root, "li").filter(l => l.className === "task").map(l => text(l.children[2])).filter(Boolean).length,
+      cards: all(root, "ul").filter(u => u.className === "rolecards").flatMap(u => u.children.map(text)), change: all(root, "summary").filter(s => s.attrs.id === "rolle-bytt").length,
       search: all(root, "form").length, forms: all(root, "form").map(f => f.attrs.role) };
   }
   process.stdout.write(JSON.stringify(out));
@@ -76,7 +77,7 @@ def pages(tmp_path_factory) -> dict:
     if NODE is None:
         pytest.skip("node is not installed")
     tmp = tmp_path_factory.mktemp("start")
-    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js", "history.js"))
+    script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "brief.js", "roles.js", "front.js", "history.js"))
     (tmp / "run.js").write_text(STAND_IN + script + RUN, "utf-8")
     done = subprocess.run([NODE, str(tmp / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
@@ -88,9 +89,19 @@ TITLES = re.findall(r'thing: "[a-z]+", title: "([^"]+)"', NOW)
 
 def test_with_no_role_the_page_is_the_heading_the_search_and_six_groups_holding_every_task_once(pages: dict):
     page = pages["alle"]
-    assert page["h1"] == ["Se hva en lovbestemmelse henger sammen med."] and page["forms"] == ["search"]
+    assert page["h1"] == ["Se hva som er på vei, og hva du må ta stilling til."] and page["forms"] == ["search"]
     assert page["groups"] == ["Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Verktøy"]
     assert sorted(page["tasks"]) == sorted(TITLES + ["Si fra om feil, og kom med ideer"])
+
+
+def test_before_a_role_is_chosen_every_persona_stands_with_its_challenge_and_what_it_has_to_decide(pages: dict):
+    """The owner on 24 Dec 2026: "I don't see any of the personas, their challenges, and the foundation for the decision space"."""
+    roles = re.findall(r'^  ([a-z]+): \{ letter: "[A-Z]", name: "([^"]+)"', FRONT[FRONT.index("const ROLES = {"):], re.M)
+    assert len(roles) == 7 and len(pages["alle"]["cards"]) == 7
+    for (_, name), card in zip(roles, pages["alle"]["cards"]):
+        challenge, choice = card[len(name):].split("Du må velge: ")
+        assert card.startswith(name) and len(challenge.split()) > 6 and len(choice.split()) > 4, card
+    assert pages["naering"]["cards"] == [] and pages["naering"]["change"] == 1   # a chosen role opens with its own page, the others one press away
 
 
 def test_every_task_keeps_its_mark_and_its_limits_on_the_start_page(pages: dict):
