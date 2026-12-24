@@ -69,5 +69,5 @@ def test_the_view_claims_nothing_it_does_not_have():
     # a perspective whose data the view does not hold says so, and is not drawn as if it were there
     assert 'value: "storting", disabled: true' in JS and "Ikke med ennå" in JS
     # what the slice is, in the answer's own words, and where it is from; the dates are Lovdata's, named as such
-    assert "body.caveats_nb" in JS and "body.provenance" in JS and "licence_verified" in JS
+    assert "body.caveats_nb" in JS and "body.provenance" in JS and "termsOf(p)" in JS
     assert '"Lovdatas filer per " + fmt(dates.laws)' in JS and "ikke fra når filene ble lest" in JS

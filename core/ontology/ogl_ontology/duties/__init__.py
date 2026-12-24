@@ -121,9 +121,9 @@ def _levels(words: str) -> list[str]:
 
 
 def levels_named(words: str) -> list[str]:
-    """The levels any words name, by the letters or by a body this reader knows. Wider than what the reader marks with: "kommunale organer" names a kommune."""
+    """The levels any words name, by the letters or by a body this reader knows. Wider than what the reader marks with: "kommunale organer" names a kommune. "Distriktsvalgstyret" names neither: it runs a Storting election."""
     found = set(_levels(words))
-    found |= {"fylkeskommune" if match.group(1) else "kommune" for match in re.finditer(r"(fylkes)?(?:kommun(?!i[ks])|valgstyre|stemmestyre)", words, re.IGNORECASE)}
+    found |= {"fylkeskommune" if match.group(1) else "kommune" for match in re.finditer(r"(fylkes)?(?:kommun(?!i[ks])|(?<!distrikts)valgstyre|stemmestyre)", words, re.IGNORECASE)}
     return sorted(found)
 
 
