@@ -23,9 +23,11 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
+    data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
+    data/meeting_steps.json    what a member of a kommunestyre can do before, in and after the meeting, by a language model (unreviewed)
     data/role_briefs.json        what is going on for each role and what it has to decide, by a language model (unreviewed)
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
@@ -63,7 +65,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, plainpages, privacy, sectionhistory
+from . import api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -415,6 +417,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
 
+    # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
+    writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
+
     # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
     has_build_basis = api._has_table(db, "service_build_basis")
     if has_build_basis:
@@ -440,6 +445,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/decision_sheets.json", {"sheets": api.decision_sheets_of(db), "left_out": api.decision_sheets_left_out(db)})
 
     # --- what a language model says for and against each kind of alternative to a change in the law (only when the build was given it) ---
+    has_meeting = api.has_meeting_steps(db)   # what can be done around a meeting, by a language model (issue #585)
+    if has_meeting:
+        writer.write("data/meeting_steps.json", api.meeting_steps_of(db))
     has_alternatives = api.has_change_alternatives(db)
     if has_alternatives:
         writer.write("data/change_alternatives.json", api.change_alternatives_of(db))
@@ -558,6 +566,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
         "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
         "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
+        "meeting_steps": ([api.MEETING_STEPS_ARE] if has_meeting else []),
         "role_briefs": ([api.ROLE_BRIEFS_ARE] if has_role_briefs else []),
         "service_ideas": ([api.SERVICE_IDEAS_ARE] if has_ideas else []),
         "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
@@ -585,6 +594,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS],
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        "pyramid": [api.PYRAMID_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
@@ -604,6 +614,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({name: provenance(*buildbasis.tables(db)) for name in ("build_basis", "service_build_basis")} if has_build_basis else {}),
                        **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
                        **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
+                       **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
                        **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
@@ -629,6 +640,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
+                       "pyramid": provenance(*pyramid.tables(db)),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
                        **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
                        **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
@@ -655,6 +667,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_build_basis": has_build_basis,
         "has_regelide": has_regelide,
         "has_decision_sheets": has_sheets,
+        "has_meeting_steps": has_meeting,
         "has_role_briefs": has_role_briefs,
         "has_service_ideas": has_ideas,
         "has_change_alternatives": has_alternatives,
@@ -674,10 +687,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "circular_requirements": api.FOUND_BY_TWO_MODELS,
                        "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,

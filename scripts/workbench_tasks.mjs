@@ -22,7 +22,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CATALOGUE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../core/ontology/lab/persona_workbenches/workbenches.json"), "utf-8"));
-export const LABELS = ["Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Funnet av et program", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
+export const LABELS = ["Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge, gjengitt av KI", "Regnestykke fra Lovgraf Norge", "Tall fra SSB, gjengitt av KI", "Mulig plikt, ikke validert", "Funnet av et program", "Analyse fra KI", "Forslag fra KI", "Vår tekst"];
 const HEADS = { "SAKSFRAMLEGG (UTKAST)": ["SAKEN GJELDER", "LOVKRAV", "ALTERNATIVER", "ØKONOMI", "INNSTILLING", "USIKKERHET"],
   "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"],
   "ENDRINGSMELDING FOR ET SKJEMA (UTKAST)": ["SKJEMAET", "OPPGITT HJEMMEL", "DETTE FANT VI", "ANDRE SKJEMAER MED SAMME HJEMMEL", "ALTERNATIVER", "FORSLAG", "DETTE KAN BARE EIEREN AV SKJEMAET BEKREFTE", "USIKKERHET"],

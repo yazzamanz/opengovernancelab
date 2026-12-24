@@ -11,7 +11,7 @@ The drafts can come in several files, which are read as one.
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
 count (issue #198), the decision sheets (issue #464) the kommuner's briefs and the ideas for services (issue #160), which have gates of their own,
-Regel-IDE's catalogue (issue #209), the build basis's list of solutions (issue #191), the list of services (issue #495),
+Regel-IDE's catalogue (issue #209), the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
@@ -27,7 +27,7 @@ from typing import Any
 from ogl_ontology.services import REASONING_ID
 
 from .. import decisionsheet, kommunebrief, rolebrief, serviceideas
-from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES
+from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -35,7 +35,8 @@ from . import accuracy, circularrequirements, moreduties
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, moreduties.KIND: "more_duty", "service_type": "service_type",
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND,
+               moreduties.KIND: "more_duty", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                circularrequirements.KIND: "circular_requirement"}
@@ -93,6 +94,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "suggested, unreviewed and says what made it\"",
     "circular_requirement": "what two models read out of circulars (issue #152): lines of a kind of their own, with the publishers' own words. steps/circularrequirements.py "
                             "holds every row to the document's own words, its place there, both models' names and being unreviewed.",
+    "service_build_basis": "what is needed to build a service (issue #191): rules, steps and test cases, not a list of claims. ogl_ontology.services.build_basis "
+                           "wants a source behind every rule, and the build looks each quote from the law up. steps/buildbasis.py holds every row unreviewed, with model and day.",
     "service_solution": "the build basis's list of systems that exist (issue #191): it says nothing about the law, so the gate, which asks for a section "
                         "behind every claim, cannot read it. steps/buildbasis.py holds every row unreviewed, with model and day.",
 }
@@ -107,6 +110,7 @@ MARKS_HELD_BY: dict[str, str] = {
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
     "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
     "service_count": "service counts: every tie from a count to a service is a draft, and says which model wrote it",
+    "service_build_basis": "build basis: every basis says which model wrote it and is unreviewed",
     "service_solution": "build basis: every solution is unreviewed and says which model wrote it and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
     "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
@@ -153,6 +157,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(CHANGE_ALTERNATIVE_ID) and (d["id"] not in named or d.get("kind") != "proposal")])
     build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
                      sorted(kind for kind in CHANGE_ALTERNATIVES if len({r["mark"] for r in rows if r["id"] in (f"{CHANGE_ALTERNATIVE_ID}{kind}-for", f"{CHANGE_ALTERNATIVE_ID}{kind}-against")}) > 1))
+    # The page before the meeting finds these by their id too (api.meeting_steps_of), and shows the law's sentence beside each step.
+    build.check_none("model text: every draft on a meeting is for before, during or after it, is an answer, and quotes the law in every claim",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(MEETING_STEP_ID)
+                      and (d["id"] not in {MEETING_STEP_ID + when for when in MEETING_STEPS} or d.get("kind") != "answer"
+                           or not all(c.get("citations") and all(x.get("quote") for x in c["citations"]) for c in d.get("claims") or [] if isinstance(c, dict)))])
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS

@@ -19,7 +19,7 @@ const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, 
 // The quote shows what the source says, not that KI read it right, and the page says that too. No tick and no per cent.
 const PROOF = { law: "Står i loven", source: "Står i kilden", ours: "Regnet ut av oss", told: "Gjengitt av KI" };
 const FROM_SSB = ["net", "gross", "own_production", "purchased_production", "transfers", "user_fees", "operating_income", "residents", "users", "value"];   // columns that hold SSB's own figure; the others are worked out from it, and so is a sum of several of SSB's rows
-const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || (f.exact || []).some(p => p.rows > 1) || !FROM_SSB.includes(f.figure && f.figure.column) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
+const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || (f.exact || []).some(p => p.rows > 1) || (f.worked_out === undefined ? !FROM_SSB.includes(f.figure && f.figure.column) : f.worked_out) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
 const partValue = p => /\/12367\//.test(p.url) ? kroner(p.value) : /\/12143\//.test(p.url) ? p.value.toLocaleString("nb-NO") + " %" : number(p.value);
 const quoted = words => el("span", { class: "proof-words" }, "«" + words + "»");
 function kiProof(f, href) {
@@ -31,6 +31,11 @@ function kiProof(f, href) {
     : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
     : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : [f.statement, " Vi mangler avsnittet fra kilden her. Åpne kilden og se selv."],
     f.from === "build" && kind === "source" ? "." : [" ", open, f.read_on ? " (lest " + day(f.read_on) + ")" : "", "."]);
+}
+// The grounds under one claim, as [fact, the address here or null]: open, or one press away.
+function kiProofs(rows, open) {
+  const list = el("ul", { class: "proof" }, rows.map(([f, href]) => kiProof(f, href)));
+  return !rows.length ? null : open ? list : el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se grunnlaget (" + number(rows.length) + ")"), list);
 }
 function kiMarked(row) {
   const made = row && row.generated_by, filled = v => typeof v === "string" && v.trim() !== "";

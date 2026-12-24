@@ -164,7 +164,7 @@ def test_the_banner_is_the_kommuneleders_own(used: dict):
 def test_the_roles_are_buttons_on_the_start_page_and_the_same_choice_as_in_the_header(used: dict):
     """The owner did not find the roles on a phone, where "Vis som" lies behind "Meny" (22 Dec 2026)."""
     roles = used["roles"]
-    assert roles["names"] == ["Alle", "Kommuneleder", "Departementsleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
+    assert roles["names"] == ["Alle", "Kommuneleder", "Folkevalgt", "Departementsleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
     assert roles["start"]["pressed"] == ["Alle"] and roles["start"]["header"] == "" and roles["start"]["banner"] is None
     assert roles["chosen"] == {"pressed": ["Kommuneleder"], "header": "kommuneleder", "focus": "rolle-kommuneleder", "banner": "Kommuneleder · arbeidsflate"}
 
@@ -266,5 +266,8 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     assert figure.startswith("https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?") and "=0301&" in figure and figure.endswith("=2040")
     assert ki["links"][1] == "https://example.no/budsjett" and not ki["unlinked"] and ki["buttons"] == 0
     assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
+    # what each claim rests on: one press away in the summary, open inside a part the reader has unfolded (issue #583)
+    assert ki["grounds"][0].startswith("Se grunnlaget (2)") and "Står i kilden: Innbyggere 80 år og eldre i 2026: 90. Se tallet hos SSB." in ki["grounds"][0] and not ki["firstOpen"]
+    assert re.match("Gjengitt av KI|Står i kilden|Regnet ut av oss", ki["inside"])
     assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead

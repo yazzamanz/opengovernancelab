@@ -43,9 +43,24 @@ def test_the_battery_opens_every_address_the_page_knows():
     assert known - set(ROUTES) == set()   # a new address is given its line in the battery, or this fails
 
 
+def _apart() -> list[dict]:
+    """The pages measured after the run of the whole battery, one object to a line."""
+    lines = re.search(r"const MEASURED_APART = \[\n(.*?)\];", STATEMENT, re.S).group(1).splitlines()
+    return [json.loads(re.sub(r"(\w+): ", r'"\1": ', line.strip().rstrip(","))) for line in lines]
+
+
+def test_a_page_measured_for_itself_has_one_line_with_its_own_day_and_build():
+    apart = _apart()
+    assert [a["route"] for a in apart] == sorted({a["route"] for a in apart}) and {a["route"] for a in apart} <= set(ROUTES)
+    for a in apart:
+        assert set(a) == {"route", "what", "day", "build", "faults", "open", "left"}, a
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["day"]) and re.fullmatch(r"b[0-9a-f]{16}", a["build"]) and 0 <= a["left"] <= a["open"], a
+
+
 def test_the_statement_gives_the_size_of_the_battery_it_reports():
     run = re.search(r"const ACCESSIBILITY_RUN = \{(.*?)\};", STATEMENT, re.S).group(1)
-    assert int(re.search(r"routes: (\d+)", run).group(1)) == len(ROUTES) == len(set(ROUTES))
+    apart = _apart()
+    assert int(re.search(r"routes: (\d+)", run).group(1)) + len(apart) == len(ROUTES) == len(set(ROUTES))
     assert re.search(r"widths: \[([\d, ]+)\]", run).group(1) == re.search(r"MODES = \[([\d, ]+)\]", CODE).group(1)
     of = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)[,\s]", run + ",")}
     assert of["openLeft"] + of["openLow"] <= of["openInUtforsk"] <= of["open"]
@@ -271,4 +286,4 @@ def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
     assert opened.index("Henter …") < opened.index('document.activeElement.id === "view"') < opened.index("page.evaluate(inPage)")
     assert "(utforsk|feedback)" in opened
     share = (SRC / "share.js").read_text("utf-8")
-    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share
+    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(args\[0\]\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share

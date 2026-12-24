@@ -17,7 +17,7 @@
    "@id": "https://opengovernancelab.no/law-graph/duty-kind",
    "@type": "skos:ConceptScheme",
    "skos:prefLabel": {
-    "nb": "Slag plikt (utkast)",
+    "nb": "Type plikt (utkast)",
     "en": "Kind of duty (draft)"
    },
    "dct:source": "Lund & Co og BDO for KS, FoU 244022, desember 2024, kapittel 3.3, as listed in issue #271; the definitions are this project's own",
@@ -30,7 +30,7 @@
    "@type": "skos:Concept",
    "skos:notation": "task",
    "skos:prefLabel": {
-    "nb": "sørge for",
+    "nb": "sørge for noe",
     "en": "task"
    },
    "skos:definition": {
@@ -49,7 +49,7 @@
    "@type": "skos:Concept",
    "skos:notation": "right",
    "skos:prefLabel": {
-    "nb": "rettighet",
+    "nb": "oppfylle en rettighet",
     "en": "individual right"
    },
    "skos:definition": {
@@ -68,7 +68,7 @@
    "@type": "skos:Concept",
    "skos:notation": "norm",
    "skos:prefLabel": {
-    "nb": "norm",
+    "nb": "antall eller størrelse",
     "en": "norm"
    },
    "skos:definition": {
@@ -87,7 +87,7 @@
    "@type": "skos:Concept",
    "skos:notation": "competence",
    "skos:prefLabel": {
-    "nb": "kompetanse",
+    "nb": "krav til kompetanse",
     "en": "competence"
    },
    "skos:definition": {
@@ -106,7 +106,7 @@
    "@type": "skos:Concept",
    "skos:notation": "process",
    "skos:prefLabel": {
-    "nb": "prosess",
+    "nb": "saksgang og arbeidsmåte",
     "en": "process"
    },
    "skos:definition": {
@@ -125,7 +125,7 @@
    "@type": "skos:Concept",
    "skos:notation": "documentation",
    "skos:prefLabel": {
-    "nb": "dokumentasjon",
+    "nb": "dokumentasjon og rapportering",
     "en": "documentation"
    },
    "skos:definition": {
@@ -144,7 +144,7 @@
    "@type": "skos:Concept",
    "skos:notation": "organisation",
    "skos:prefLabel": {
-    "nb": "organisering",
+    "nb": "organisering og samarbeid",
     "en": "organisation"
    },
    "skos:definition": {
@@ -163,7 +163,7 @@
    "@type": "skos:Concept",
    "skos:notation": "plan",
    "skos:prefLabel": {
-    "nb": "plan",
+    "nb": "plan eller budsjett",
     "en": "plan"
    },
    "skos:definition": {
@@ -182,7 +182,7 @@
    "@type": "skos:Concept",
    "skos:notation": "supervision",
    "skos:prefLabel": {
-    "nb": "tilsyn",
+    "nb": "tilsyn med andre",
     "en": "supervision"
    },
    "skos:definition": {
@@ -201,7 +201,7 @@
    "@type": "skos:Concept",
    "skos:notation": "appeal",
    "skos:prefLabel": {
-    "nb": "klage",
+    "nb": "klagebehandling",
     "en": "appeal"
    },
    "skos:definition": {
@@ -232,7 +232,7 @@
    "@type": "skos:Concept",
    "skos:notation": "input",
    "skos:prefLabel": {
-    "nb": "innsats",
+    "nb": "ressurser",
     "en": "input"
    },
    "skos:definition": {
@@ -251,7 +251,7 @@
    "@type": "skos:Concept",
    "skos:notation": "activity",
    "skos:prefLabel": {
-    "nb": "aktivitet",
+    "nb": "gjennomføring",
     "en": "activity"
    },
    "skos:definition": {

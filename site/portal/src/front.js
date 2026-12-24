@@ -74,6 +74,10 @@ const NOW = [
     text: "Velg en paragraf og se lag for lag hva som er koblet til den: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Sett inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune.",
     go: ["lab", "Åpne lovlaben"],
     limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
+  { thing: "kommune", title: "Hva bør jeg spørre om før kommunestyret stemmer?", roles: ["folkevalgt"], draft: true,
+    text: "Én sak om gangen: hva som skal avgjøres, det som ikke er vurdert, hva som er åpent for dere, og hva du kan gjøre før, i og etter møtet. To sider å skrive ut, med kilder.",
+    go: ["formotet", "Gjør deg klar til møtet"],
+    limits: "Sakene er skrevet av KI og ikke validert. Vi har dem bare for noen få kommuner ennå. Kommunen kan ha egne regler for møtet." },
   { thing: "kommune", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
     text: "Tjenestene vi har funnet i lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
     go: ["kommune", "Se kommunens oppgaver"],
@@ -107,12 +111,24 @@ const NOW = [
     go: ["screening", "Se tellingene per lov"],
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
-const LATER = [
-  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, part: true },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Lagt ut: listen over sist endrede dokumenter, som kan følges som feed, og paragrafene som Lovdatas noter knytter til siste endring. Det som gjenstår: forskrifter, paragrafer som er opphevet helt, og å sammenligne filene fra dag til dag.", issue: 120, part: true },
-  { title: "Fra høring til vedtak", text: "Koble høringen til lovforslaget den førte til. Forslaget, saken, vedtaket og voteringene i Stortinget er lagt ut for de to nyeste sesjonene, og de åpne høringene har en egen side. Det som gjenstår: hvilken høring fra departementet som førte til hvilket forslag, og eldre sesjoner.", issue: 121, part: true },
-  { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, part: true },
-];
+// "Dette arbeider vi med" (issue #645): the words are in the issues with the label "portal", and how far each has come is read from
+// GitHub when the portal is built (scripts/on_the_way.py). Nothing about progress is written here, since it goes out of date.
+const ON_THE_WAY = { waiting: ["tag draft", "Venter på kontroll"], partly: ["tag draft", "Delvis lagt ut"], planned: ["tag", "Ikke bygget ennå"] };
+const issueLink = (number, words) => el("a", { href: ISSUES + number, rel: "noopener" }, words);
+async function onTheWay(place) {
+  const all = el("a", { href: REPO + "/issues", rel: "noopener" }, "alle sakene på GitHub");
+  let list = null;
+  try { const r = await fetch("data/on_the_way.json"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) list = await r.json(); } catch (error) { /* said below */ }
+  if (!list || !list.cards.length) return place.replaceChildren(el("p", {}, "Listen kunne ikke hentes nå. Se ", all, "."));
+  const live = list.cards.filter(c => c.state === "live");
+  place.replaceChildren(
+    el("p", { class: "soft" }, "Hentet fra sakene våre på GitHub " + day(list.read_on) + ". «Venter på kontroll» betyr at det er bygget og blir prøvd før det legges ut. Se også ", all, "."),
+    el("ul", { class: "cards" }, list.cards.filter(c => c.state !== "live").map(c => el("li", { class: "card later" },
+      el("span", { class: ON_THE_WAY[c.state][0] }, ON_THE_WAY[c.state][1]), el("h3", {}, c.title), el("p", {}, c.text),
+      el("p", { class: "limits" }, issueLink(c.issue, "Følg arbeidet i sak " + c.issue + " på GitHub"))))),
+    live.length ? el("h3", {}, "Ferdig de siste 30 dagene") : "",
+    live.length ? el("ul", {}, live.map(c => el("li", {}, c.title + ", " + day(c.closed_on) + ". ", issueLink(c.issue, "Sak " + c.issue)))) : "");
+}
 // ---- the lens (issue #159): the reader's role puts its tasks first. Nothing is hidden from any role, and the way in is the task.
 // The choice is kept in the reader's own browser, where the browser allows it; the site has no accounts.
 const kept = {};   // what a browser that keeps nothing holds until the page is closed
@@ -123,6 +139,8 @@ const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), nam
 const ROLES = {
   kommuneleder: { letter: "K", name: "Kommuneleder", issue: "Budsjettet skal legges uten ett sted som viser hva loven krever, hva det koster, og hva som er på vei.", choice: "Hva dere gjør når behovene endrer seg raskere enn budsjettet", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
     text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
+  folkevalgt: { letter: "F", name: "Folkevalgt", title: "Hva skal avgjøres, og hva bør jeg spørre om?", start: () => ["formotet", "Gjør deg klar til møtet"],
+    text: "For deg som sitter i kommunestyret: saken kort, spørsmål å ta med, hva som er åpent, og hva loven lar deg gjøre før, i og etter møtet." },
   departement: { letter: "D", name: "Departementsleder", issue: "Etatene skal gi mer for pengene, men departementet mangler oversikt over hva pengene gir.", choice: "Hva etatene skal prioritere og vise, og hvilke regler og krav som kan bli enklere", title: "Hva skal etatene prioritere, og hva kan bli enklere?", start: () => ["departementer", "Velg departementet ditt"],
     text: "For den som leder et departement eller en avdeling i det: lovene departementet har ansvar for, hva de krever av kommunene, og hva Stortinget og Riksrevisjonen venter av styringen." },
   utreder: { letter: "U", name: "Utreder", issue: "Regelen skal skrives på kort tid, og alternativene rekker ofte ikke å bli utredet.", choice: "Hvilke alternativer som skal utredes, og hvem de berører", title: "Hvilke alternativer skal utredes, og hvem berører de?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
@@ -161,7 +179,7 @@ function roleChoice(now) {
   return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
     el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult. ", ISSUES_BY),
     el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
-    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
+    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), r.issue ? [el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")] : [el("p", {}, r.title), el("p", {}, link(...r.start()))]))),
     el("p", { class: "soft" }, "Kildene til utfordringene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
@@ -171,7 +189,7 @@ const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.d
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
   ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
-const FIRST_THING = { kommuneleder: "kommune", departement: "stortinget", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
+const FIRST_THING = { kommuneleder: "kommune", folkevalgt: "kommune", departement: "stortinget", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
   limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
@@ -257,7 +275,7 @@ async function lawsView() {
 // ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
 async function aboutView() {
   const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
-  const about = el("ul", {});
+  const about = el("ul", {}), way = el("div", { "aria-live": "polite" }, el("p", { class: "soft" }, "Henter listen …"));
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
     el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
@@ -269,10 +287,8 @@ async function aboutView() {
     el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
-      el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
-      el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
-        c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), el("h3", {}, c.title), el("p", {}, c.text),
-        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
+      way));
+  onTheWay(way);
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
   const dates = body ? body.build.law_data_as_of || {} : {};
@@ -285,7 +301,7 @@ async function aboutView() {
     body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
-    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
+    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
     el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {

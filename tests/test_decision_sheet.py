@@ -40,7 +40,7 @@ def sheet(**more) -> dict:
     return {
         "id": "care-4032", "kind": "decision_sheet", "region_code": "4032", "service_area_id": None, "written_on": "2026-12-22",
         "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed",
-        "question": "Hvordan skal kommunen prøve leker?", "headline": say("Prøvingen koster {net} i dag.", "net"),
+        "question": "Hvordan skal kommunen prøve leker?", "instead_of": None, "headline": say("Prøvingen koster {net} i dag.", "net"),
         "who_decides": say("Kommunen avgjør.", kind="fakta"), "decide_by": {"date": None, "statement": say("Før neste budsjett.", "plan", kind="fakta")},
         "why_now": [say("Etter prøveloven § 1 skal kommunen sikre prøving.", kind="fakta"), say("Planen sier «vi går tom for folk».", "plan", kind="fakta")],
         "as_today": option("Som i dag", None), "options": [option("Del med naboen", "Samarbeid"), option("Lær opp egne", "Arbeid")],

@@ -28,8 +28,7 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
-from .kommunebrief import MOVES_MONEY
-from .modeltext import REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
+from .modeltext import MOVES_MONEY, REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
 
 KIND = "decision_sheet"
 KINDS = ("fakta", "analyse", "forslag")
@@ -37,7 +36,7 @@ KINDS = ("fakta", "analyse", "forslag")
 POINTS = ("law", "cost", "staff", "who_gains_who_loses", "risk", "can_be_undone")
 FEWEST_OPTIONS = 2  # besides "as today"
 FIELDS = {"id", "kind", "region_code", "service_area_id", "written_on", "generated_by", "review_status", "question", "headline", "who_decides", "decide_by", "why_now",
-          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256"}
+          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256", "instead_of"}
 STATEMENT, OPTION = {"kind", "text", "facts"}, {"title", "field", "what", "points", "weakest_point", "against"}
 FACTS = {
     "section": {"from", "statement", "citations"},
@@ -227,7 +226,7 @@ def _option_faults(where: str, option: Any, facts: Mapping[str, Any], today: boo
         yield "weakest_point", f"{where}: {weakest['point']} is assessed, and why it is the weakest is not said"
 
 
-def _are_passages(value: Any) -> bool:
+def are_passages(value: Any) -> bool:
     """Whether the words fit the form. Whether the source has them is not seen here: ``scripts/source_passages.mjs`` opens the source and looks."""
     return isinstance(value, list) and len(value) <= PASSAGES and all(
         _text(p) and SHORTEST_PASSAGE <= len(p) <= LONGEST_PASSAGE and p == " ".join(p.split()) and "…" not in p and "..." not in p for p in value)
@@ -248,7 +247,7 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "cites_nothing", f"{where}: a source has a publisher, a title and an address"
     if kind == "source" and not _is_day(fact["read_on"]):
         yield "form", f"{where}: read_on is not a day"
-    if kind == "source" and not _are_passages(fact["passages"]):
+    if kind == "source" and not are_passages(fact["passages"]):
         yield "form", f"{where}: passages is a list of at most {PASSAGES} texts, each the source's own words, {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and unshortened; empty when we have none"
     if kind == "build" and (not _text(fact["table"]) or not _text(fact["column"]) or not isinstance(fact["key"], Mapping) or not fact["key"]):
         yield "form", f"{where}: a figure of the build is named by table, key and column"
@@ -280,6 +279,8 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
     if not (sheet["region_code"] is None or isinstance(sheet["region_code"], str) and re.fullmatch(r"\d{4}", sheet["region_code"])) \
             or not (sheet["service_area_id"] is None or _text(sheet["service_area_id"])):
         out.append(("form", "region_code is a kommune's four digits, and service_area_id the id of a service area, or null"))
+    if sheet["instead_of"] is not None and not _text(sheet["instead_of"]):
+        out.append(("form", "instead_of is the title of the matter in the kommune's summary that this sheet is about too, or null"))
     for name, fact in facts.items():
         out += _fact_faults(name, fact)
     out += _statement_faults("headline", sheet["headline"], facts)
@@ -446,7 +447,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     made_by = {k: sheet["generated_by"][k] for k in ("model", "version")}
     by = sheet["decide_by"]
     return {"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "written_on": sheet["written_on"],
-            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"],
+            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"], "instead_of": sheet["instead_of"],
             "headline": said(sheet["headline"]),
             "who_decides": said(sheet["who_decides"]), "decide_by": None if by is None else {"date": by["date"], "statement": said(by["statement"])},
             "why_now": [said(s) for s in sheet["why_now"]], "as_today": option(sheet["as_today"]), "options": [option(o) for o in sheet["options"]],

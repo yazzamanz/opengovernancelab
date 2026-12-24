@@ -37,7 +37,7 @@ def brief(section: dict, **change) -> dict:
     return {"id": "role_brief-utreder", "kind": KIND, "role": "utreder", "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
             "headline": said("analyse", "lov"), "summary": [said("fakta", "lov", "side")], "changes": [{"title": "Ny regel", "when": "2027", "status": "vedtatt", "until": None, "fact": said("fakta", "side"), "here": said("analyse", "side")}],
             "patterns": [{"title": "To ting", **said("analyse", "lov", "side")}], "decisions": [{"title": "Hva nå?", "when": "Nå", "why": said("analyse", "lov"), "options": [option("Jus"), option("Teknologi")]}], "unsure": ["Mye."],
-            "facts": {"lov": {"section_id": section["id"], "statement": "Loven sier noe.", "passages": [" ".join(section["text"].split()[:4])]}, "side": {"source": "s", "statement": "Siden sier noe.", "passages": ["Noe."]}},
+            "facts": {"lov": {"section_id": section["id"], "statement": "Loven sier noe.", "passages": [" ".join(section["text"].split()[:4])]}, "side": {"source": "s", "statement": "Siden sier noe.", "passages": ["Siden sier noe om saken."]}},
             "sources": {"s": {"publisher": "Etaten", "title": "Siden", "url": "https://example.no/s", "read_on": "2026-12-24"}}, "figures_sha256": fingerprint({}), **change}
 
 
@@ -61,7 +61,7 @@ def test_the_route_and_the_file_give_the_same_with_the_law_quoted(tmp_path: Path
     (row,) = body["data"]
     assert row["role"] == "utreder" and row["review_status"] == body["statements"]["review_status"] == "unreviewed" and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert."
     quoted, page = row["facts"]
-    assert quoted["publisher"] == "Lovdata" and quoted["url"].startswith("https://") and quoted["sections"][0]["section_id"] == section["id"] and page["sections"] == [] and page["passages"] == ["Noe."]
+    assert quoted["publisher"] == "Lovdata" and quoted["url"].startswith("https://") and quoted["sections"][0]["section_id"] == section["id"] and page["sections"] == [] and page["passages"] == ["Siden sier noe om saken."]
     assert json.loads((tmp_path / "dist/data/role_briefs.json").read_text("utf-8")) == body["data"] and json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_role_briefs"] is True
     assert NORWEGIAN[ROLE_BRIEFS_ARE] and NORWEGIAN_SHORT[ROLE_BRIEFS_ARE]
 
@@ -82,10 +82,10 @@ def test_a_brief_without_its_mark_stops_the_build(tmp_path: Path, section: dict)
     assert [c["check"] for c in build.checks if not c["passed"]] == ["role brief: every brief names its model and version, its day and review_status unreviewed"]
 
 
-def test_every_role_but_the_kommuneleder_has_one_brief_and_a_page():
+def test_every_role_without_a_page_of_its_own_has_one_brief_and_a_page():
     assert sorted(b["role"] for b in BRIEFS) == sorted(ROLES)
     front, page = (ROOT / "site/portal/src/front.js").read_text("utf-8"), (ROOT / "site/portal/src/roles.js").read_text("utf-8")
-    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder"}
+    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder", "folkevalgt"}
     for role in ROLES:
         assert re.search(rf'\b{role}: \["', page) and re.search(rf"^    {role}: ", page, re.M), role
 
@@ -101,7 +101,7 @@ def test_the_briefs_offer_ways_across_fields_and_move_no_money():
 def test_the_page_draws_the_brief_with_its_mark_and_a_lost_request_is_not_told_as_nothing_there(tmp_path: Path, section: dict):
     build = held(tmp_path, brief(section))
     body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), "/v1/role-briefs")
-    parts = "\n;\n".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("core.js", "ki.js", "lists.js", "brief.js", "roles.js", "front.js"))
+    parts = "\n;\n".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("core.js", "ki.js", "lists.js", "decision.js", "brief.js", "roles.js", "front.js"))
     api = "const api = async () => { throw"
     assert api in STAND_IN
     run = STAND_IN.replace(api, "let answer = null; const api = async path => { if (answer && answer[path]) return answer[path]; throw answer ? new Error('404') : Object.assign(new Error('502'), { failed: true }); throw") + parts + """

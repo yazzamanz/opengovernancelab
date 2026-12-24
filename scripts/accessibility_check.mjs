@@ -65,6 +65,8 @@ export const ROUTES = [
   { name: "kommune-chosen", at: "kommune/0301" },
   { name: "krav", from: "kommune-chosen" },
   { name: "decision", from: "kommune-chosen" },
+  { name: "formotet", at: "formotet" },
+  { name: "formotet-sak", from: "formotet", address: "formotet", kind: "formotet" },
   { name: "arbeidsbenk", at: "arbeidsbenk/0301" },
   { name: "arbeidsbenk-sak", from: "arbeidsbenk", address: "arbeidsbenk", kind: "arbeidsbenk" },
   { name: "arbeidsbenk-svar", from: "horinger", address: "arbeidsbenk", kind: "arbeidsbenk" },
@@ -95,6 +97,7 @@ export const ROUTES = [
   { name: "lab", at: "lab" },
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
+  { name: "pyramide", at: "utforsk/pyramide", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
   { name: "accuracy", at: "accuracy" },
