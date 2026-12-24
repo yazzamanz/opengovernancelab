@@ -434,8 +434,12 @@ ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av
 KI_STATEMENTS = {"fakta": "Fakta", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
 
 
+WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
+
+
 def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
-    """What a language model has written about one kommune, as brief.js shows it: each statement with its kind before it and its sources after it."""
+    """What a language model has written about one kommune, as brief.js shows it. Every line of it has its mark in front, since a tool
+    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source."""
     facts = {f["id"]: f for f in brief["facts"]}
     by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
 
@@ -443,22 +447,22 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
         sources = dict.fromkeys(pages.web(facts[i]["url"], f"{facts[i]['publisher']}: {facts[i]['title']}") for i in ids)
         return f"[{KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
 
-    def statement(s: dict[str, Any]) -> str:
-        return said(s["kind"], escape(s["text"]), s["facts"])
+    def statement(s: dict[str, Any], title: str = "") -> str:
+        return said(s["kind"], (f"{escape(title)}. " if title else "") + escape(s["text"]), s["facts"])
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
             p(f"Skrevet av KI ({by}). Ingen har validert teksten. Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
             p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), "<h3>Dette må kommunen ta stilling til</h3>"]
     for d in brief["decisions"]:
-        body += [f"<h4>{escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
+        body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
                  ul(said("forslag", f"{escape(o['field'])}: {escape(o['title'])}. For: {escape(o['gives'])} Mot: {escape(o['costs'])}", o["facts"]) for o in d["options"])]
     body.append("<h3>Dette endrer seg</h3>")
     for c in brief["changes"]:
-        body += [f"<h4>{escape(c['title'])} ({escape(c['when'])}, {escape(c['status'])})</h4>", ul([statement(c["fact"]), statement(c["here"])])]
-    body += ["<h3>Dette henger sammen</h3>", ul(f"{escape(x['title'])}. {statement(x)}" for x in brief["patterns"]),
-             "<h3>Dette er KI usikker på</h3>", ul(map(escape, brief["unsure"])),
-             "<h3>Fakta og kilder</h3>", ul(escape(f["statement"]) + " " + pages.web(f["url"], f"{f['publisher']}: {f['title']}")
-                                            + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})") for f in brief["facts"]),
+        body += [f"<h4>{WRITTEN_BY_KI} {escape(c['title'])} ({escape(c['when'])}, {escape(c['status'])})</h4>", ul([statement(c["fact"]), statement(c["here"])])]
+    body += ["<h3>Dette henger sammen</h3>", ul(statement(x, x["title"]) for x in brief["patterns"]),
+             "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
+             "<h3>Fakta og kilder</h3>", ul(said("fakta", escape(f["statement"]), [f["id"]]) + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+                                            for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
 
@@ -481,7 +485,7 @@ def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
             low, high = (residents.get((group, s, year)) for s in ("LLML", "HHMH"))
             return number(residents.get((group, "MMMM", year))) + (f" ({number(low)} til {number(high)})" if low is not None and high is not None else "")
         body += ['<h2 id="innbyggere">Innbyggerne</h2>',
-                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes", ["Alder", *(f"{y}, registrert" for y in today), *ahead],
+                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes (SSB, tabell 14746)", ["Alder", *(f"{y}, registrert" for y in today), *ahead],
                        [["Alle" if g == "group:age:all" else group_words(g), *(number(residents.get((g, "registered", y))) for y in today), *(cell(g, y) for y in ahead)] for g in groups])]
     return body
 

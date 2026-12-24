@@ -92,13 +92,20 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
     own = text[text.index('<h2 id="ki">'):text.index("<h2>Tjenestene kort</h2>")]
     assert text.index("<h2") == text.index('<h2 id="ki">') and own.count("Prøvemodell 1, 22.12.2026") == 2 and own.count("[Ikke validert]") == 2
     links = {f["id"]: f'<a href="{html.escape(f["url"])}">' for f in brief["facts"]}
-    statements = [brief["headline"], *brief["summary"], *brief["patterns"], *(c[k] for c in brief["changes"] for k in ("fact", "here")), *(d["why"] for d in brief["decisions"])]
+    statements = [brief["headline"], *brief["summary"], *(c[k] for c in brief["changes"] for k in ("fact", "here")), *(d["why"] for d in brief["decisions"])]
     for s in statements:
         after = own[own.index(f"[{plainpages.KI_STATEMENTS[s['kind']]}] {html.escape(s['text'])} (Kilde: "):].split("\n")[0].split("</li>")[0]
         assert all(links[i] in after for i in s["facts"])
     for option in (o for d in brief["decisions"] for o in d["options"]):
         assert f"[Forslag fra KI] {option['field']}: {option['title']}. For: {option['gives']} Mot: {option['costs']} (Kilde: " in own
-    assert all(html.escape(words) in own for words in brief["unsure"])
+    for x in brief["patterns"]:
+        assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
+    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
+    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
+    lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
     assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
 
 
@@ -108,6 +115,7 @@ def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
     assert whole["brief"] is None and 'id="ki"' not in text
     economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
     assert whole["key_figures"] and whole["population"]
+    assert "(SSB, tabell 12143)" in economy and "(SSB, tabell 14746)" in residents
     for figure in whole["key_figures"]:
         if figure["value"] is not None:
             assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
