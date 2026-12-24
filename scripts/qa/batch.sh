@@ -9,7 +9,8 @@ for p in "$@"; do N=${p%%:*}; H=${p#*:}; git fetch -q -f origin pull/$N/head:ref
 git branch -f qa-pr$L $c; echo "stack on $m: ${ok[*]}"
 QPACKS=$S/packs22 QA_HOME=$S WT=$S/wt$L bash scripts/qa/chain.sh qa-pr$L > $S/logs/$L.out 2>&1
 X=$(grep "DONE $L" $S/logs/chain.log | tail -1); echo "$X" | cut -c1-200; grep -E "^FAILED" $S/logs/q$L-full.log | head -8
-case "$X" in *failed*|*error*|"") echo "chain not clean, no merge"; exit 0;; esac
+echo "$X" | grep -qE "full: [0-9]+ passed" && echo "$X" | grep -qE "conn: [0-9]+ passed" && echo "$X" | grep -q "docs-lint: ok" && ! echo "$X" | grep -qiE "failed|error" || { echo "chain not clean, no merge"; exit 0; }
+[ "$(df --output=avail -k / | tail -1)" -gt 3000000 ] || { echo "disk low, no merge"; exit 0; }
 args=(); for p in "${ok[@]}"; do N=${p%%:*}; H=${p#*:}; s=$(gh api repos/yazzamanz/opengovernancelab/pulls/$N --jq .head.sha); case "$s" in $H*) ;; *) echo "head $N moved, no merge"; exit 0;; esac
   until r=$(gh api repos/yazzamanz/opengovernancelab/commits/$s/check-runs --jq '[.check_runs[]|select(.name=="pytest")|(.conclusion//.status)]|join(",")'); case "$r" in *progress*|*queued*) false;; *) true;; esac; do sleep 60; done
   echo "pytest $N $r"; [ -n "$r" ] && [ -z "$(echo "$r" | tr , "\n" | grep -vx success)" ] || { echo "pytest $N not green ($r), no merge"; exit 0; }

@@ -277,3 +277,15 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** The tester brief told testers to fetch a PR into `refs/qa/prN` and clean up afterwards. A tester on #615 also deleted `refs/qa/pr589`, while batch Y22c was waiting to merge #589. `batch.sh` then asked GitHub for the check runs of the text "refs/qa/pr589". GitHub answered 422, and the gate only refused results that contained "failure" or "cancel". So #589 was merged without its pytest being read. Afterwards, QA checked: #589's pytest was green, so nothing wrong reached main.
 
 **Check.** The merge gate takes the head SHA from GitHub's API, not from a local ref, and passes only when every pytest result is exactly `success`. Testers fetch into `refs/tester/`, and the brief forbids them to touch `refs/qa/`.
+
+## 2026-12-24: the disk filled up during a chain, and the chain line read "EEEE"
+
+**What happened.** Testers' worktrees, old pytest folders and per-file graph dumps filled the disk, so chain Y22g (#607, #563) died at the start. Its line read `full: EEEEEEEEEEEEEEEE | conn:  | lint: `. `batch.sh` refused only lines that contain "failed" or "error", so it went on to the merge step. `merge_batch.sh` refused in turn, because it wants "conn: N passed" and "docs-lint: ok". QA also stopped the batch by hand. Nothing was merged.
+
+**Check.** The batch gate passes only on a positive line: "full: N passed", "conn: N passed" and "docs-lint: ok", with no "failed" or "error". It also stops with "disk low" when less than 3 GB is free. Testers delete their worktrees and dumps. QA clears old `pt-*` and `wt*` folders at each hourly round.
+
+## 2026-12-24: a step in the merge line waited for a step that had been stopped
+
+**What happened.** Each batch waits for the output file of the batch before it to show an outcome line. When QA stopped and replaced a batch, the next one kept waiting on the stopped batch's file, which never gets one, and would have waited forever.
+
+**Check.** When a batch is stopped, restart every batch queued after it, pointed at the replacement.
