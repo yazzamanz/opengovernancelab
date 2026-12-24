@@ -12,10 +12,13 @@ from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from public_services.http import RedirectRefused, same_site_opener
+
 from . import __version__
 
 BASE = "https://data.stortinget.no/eksport"
 TERMS_URL = "https://data.stortinget.no/om-datatjenesten/bruksvilkar/"
+OPEN = same_site_opener()  # a redirect to another host is not read as Stortinget's answer (issue #524)
 CALLS_PER_MINUTE = 100  # the limit the terms state
 
 # The JSON answer gives these as numbers. The names are the ones the XML answer gives for the same cases
@@ -54,8 +57,10 @@ def http_get(address: str, attempts: int = 3, timeout: float = 120.0) -> bytes:
     last = "no attempt made"
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with OPEN(request, timeout) as response:
                 return response.read()
+        except RedirectRefused as error:
+            raise SourceError(str(error)) from error
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             last = f"{type(error).__name__}: {error}"
             if attempt + 1 < attempts:
