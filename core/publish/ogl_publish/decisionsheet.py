@@ -41,9 +41,10 @@ FIELDS = {"id", "kind", "region_code", "service_area_id", "written_on", "generat
 STATEMENT, OPTION = {"kind", "text", "facts"}, {"title", "field", "what", "points", "weakest_point", "against"}
 FACTS = {
     "section": {"from", "statement", "citations"},
-    "source": {"from", "statement", "publisher", "title", "url", "read_on"},
+    "source": {"from", "statement", "publisher", "title", "url", "read_on", "passages"},
     "build": {"from", "statement", "table", "key", "column"},
 }
+PASSAGES, SHORTEST_PASSAGE, LONGEST_PASSAGE = 3, 20, 700  # the source's own words, at most three pieces, each whole sentences in its own language
 ROLES = ("must", "may", "how")  # how the model reads a cited section: what it demands, what it leaves open, how it is to be done; null when not read so
 LONGEST_HEADLINE = 200
 STATBANK = "https://www.ssb.no/statbank/table/"
@@ -226,6 +227,12 @@ def _option_faults(where: str, option: Any, facts: Mapping[str, Any], today: boo
         yield "weakest_point", f"{where}: {weakest['point']} is assessed, and why it is the weakest is not said"
 
 
+def _are_passages(value: Any) -> bool:
+    """Whether the words fit the form. Whether the source has them is not seen here: ``scripts/source_passages.mjs`` opens the source and looks."""
+    return isinstance(value, list) and len(value) <= PASSAGES and all(
+        _text(p) and SHORTEST_PASSAGE <= len(p) <= LONGEST_PASSAGE and p == " ".join(p.split()) and "…" not in p and "..." not in p for p in value)
+
+
 def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
     where = f"facts.{name}"
     kind = fact.get("from") if isinstance(fact, Mapping) else None
@@ -241,6 +248,8 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "cites_nothing", f"{where}: a source has a publisher, a title and an address"
     if kind == "source" and not _is_day(fact["read_on"]):
         yield "form", f"{where}: read_on is not a day"
+    if kind == "source" and not _are_passages(fact["passages"]):
+        yield "form", f"{where}: passages is a list of at most {PASSAGES} texts, each the source's own words, {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and unshortened; empty when we have none"
     if kind == "build" and (not _text(fact["table"]) or not _text(fact["column"]) or not isinstance(fact["key"], Mapping) or not fact["key"]):
         yield "form", f"{where}: a figure of the build is named by table, key and column"
     elif kind == "build" and _figures_of(fact) is None:
@@ -388,7 +397,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     values: dict[str, float] = {}
     places: dict[str, str] = {}
     for name in _used(sheet):
-        fact, made = sheet["facts"][name], {"id": name, "from": sheet["facts"][name]["from"], "sections": [], "figure": None, "read_on": None, "exact": []}
+        fact, made = sheet["facts"][name], {"id": name, "from": sheet["facts"][name]["from"], "sections": [], "figure": None, "read_on": None, "exact": [], "passages": []}
         if fact["from"] == "section":
             citations = [{k: v for k, v in c.items() if k != "role"} for c in fact["citations"]]
             row, why = check_claim({"text": fact["statement"], "citations": citations}, sources, sheet["written_on"])
@@ -409,7 +418,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
             places[name] = written(values[name], found["figure"]["unit"])
             made |= {"statement": fact["statement"].replace("{value}", places[name]), **found}
         else:
-            made |= {k: fact[k] for k in ("statement", "publisher", "title", "url", "read_on")}
+            made |= {k: fact[k] for k in ("statement", "publisher", "title", "url", "read_on", "passages")}
         facts[name] = made
     if not any(sheet["facts"][n]["from"] == "build" and n not in values for n in _used(sheet)) and values and (now := fingerprint(values)) != sheet["figures_sha256"]:
         reasons.append(f"figures_changed: {now}")
