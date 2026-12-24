@@ -178,3 +178,58 @@ async function demandsView(id, part, code) {
   const place = part && part !== "plikter" ? document.getElementById("krav-" + part) : null;   // the count the reader pressed leads to its own list
   if (place) requestAnimationFrame(() => requestAnimationFrame(() => place.scrollIntoView()));
 }
+
+// "Samme framtid" (issue #592): the kommuner that are alike in size and face the same change in residents. What "alike" means is
+// three limits that stand on the page and that the reader can move. In the order of the number; nothing is scored or sorted by a figure.
+const SAME_LIMITS = { size: [1.5, [1.25, 1.5, 2, 3]], old: [10, [5, 10, 20, 30]], work: [5, [3, 5, 10, 15]] };
+const sameMeasured = k => ["all", "19-66", "80+"].every(g => k.residents[g][0] && k.residents[g][1] !== null);
+const sameChangeOf = (k, g) => (k.residents[g][1] / k.residents[g][0] - 1) * 100;   // per cent, from today to the last year
+function sameTests(me, limits) {   // a hair's breadth for the arithmetic: a kommune exactly on the limit is inside
+  const near = (g, most) => k => Math.abs(sameChangeOf(k, g) - sameChangeOf(me, g)) <= most + 1e-9;
+  return { size: k => { const times = k.residents.all[0] / me.residents.all[0]; return Math.max(times, 1 / times) <= limits.size + 1e-9; }, old: near("80+", limits.old), work: near("19-66", limits.work) };
+}
+function sameKommuner(rows, me, limits, without) {   // without: a limit that is not asked for
+  const tests = Object.entries(sameTests(me, limits)).filter(([name]) => name !== without).map(([, test]) => test);
+  return rows.filter(k => k.region_code !== me.region_code && sameMeasured(k) && tests.every(test => test(k)));
+}
+function sameFuture(side, chosen) {
+  const rows = side.data, { from, to, lines, exact } = side.page, me = rows.find(k => k.region_code === chosen.code), name = chosen.name;
+  const box = (...inner) => el("section", { class: "group", id: "k-samme", tabindex: "-1" }, el("h2", { class: "small" }, "Samme framtid"), inner);
+  if (!me || !sameMeasured(me)) return box(el("p", {}, "SSB har ikke alle innbyggertallene for " + name + ", så siden kan ikke finne kommuner som ligner."));
+  const at = (address, code, words) => address ? outside(address.replace("{code}", code), words) : words;
+  const pick = (id, label, name, words) => ({ label, node: el("select", { id }, SAME_LIMITS[name][1].map(v => el("option", { value: v, ...(v === SAME_LIMITS[name][0] ? { selected: "" } : {}) }, words(v)))) });
+  const picks = { size: pick("samme-storrelse", "Størrelsen", "size", v => "inntil " + v.toLocaleString("nb-NO") + " ganger større eller mindre"),
+    old: pick("samme-eldre", "Endringen i innbyggere over 80 år", "old", v => "inntil " + v + " prosentpoeng forskjell"), work: pick("samme-arbeid", "Endringen i innbyggere 19–66 år", "work", v => "inntil " + v + " prosentpoeng forskjell") };
+  const service = lines.length ? el("select", { id: "samme-tjeneste" }, lines.map(l => el("option", { value: l.id, ...(l.id === "cost:omsorg-hjemme" ? { selected: "" } : {}) }, l.label))) : null;
+  const says = el("p", { role: "status" }), choose = service ? el("p", {}, el("label", { for: "samme-tjeneste" }, "Vis utgiften til: "), service) : null, found = el("div", {});
+  const people = (k, g) => [at((exact[g] || [])[0], k.region_code, number(k.residents[g][0])), " → ", at((exact[g] || [])[1], k.region_code, number(k.residents[g][1])), el("div", { class: "soft" }, percent(k.residents[g][0], k.residents[g][1]) || "0 %")];
+  const draw = () => {
+    const limits = Object.fromEntries(Object.entries(picks).map(([key, p]) => [key, Number(p.node.value)])), alike = sameKommuner(rows, me, limits);
+    says.textContent = alike.length ? number(alike.length) + (alike.length === 1 ? " kommune" : " kommuner") + " er omtrent like stor" + (alike.length === 1 ? "" : "e") + " som " + name + " og får omtrent samme endring fram til " + to + ", i SSBs framskriving."
+      : "Ingen kommune ligner " + name + " innenfor alle de tre grensene.";
+    if (choose) choose.hidden = !alike.length;   // no table, so no service to choose
+    if (!alike.length) {
+      const names = { size: "størrelsen", old: "endringen i innbyggere over 80 år", work: "endringen i innbyggere 19–66 år" };
+      found.replaceChildren(el("p", {}, "Så mange ligner hvis du ser bort fra én av grensene:"), el("ul", { class: "list" }, Object.keys(names).map(key => el("li", {}, "Uten grensen for " + names[key] + ": " + number(sameKommuner(rows, me, limits, key).length)))));
+      return;
+    }
+    const line = service ? lines.find(l => l.id === service.value) : null, heads = ["Kommune", "Innbyggere " + from, "80 år og eldre, " + from + " → " + to, "19–66 år, " + from + " → " + to, ...(line ? ["Netto utgift " + line.year, line.group_id ? "Per innbygger " + groupWords(line.group_id) : "Per innbygger"] : [])];
+    const row = k => { const spent = line ? k.spending[line.id] || [null, null] : null;
+      const cells = [at((exact.all || [])[0], k.region_code, number(k.residents.all[0])), people(k, "80+"), people(k, "19-66"),
+        ...(line ? [spent[0] === null ? "–" : at(line.exact.net, k.region_code, kroner(spent[0])), spent[1] === null ? "–" : [number(Math.round(spent[1])) + " kr"]] : [])];
+      return el("tr", {}, el("th", { scope: "row" }, k === me ? el("strong", {}, k.region_name) : link("kommune/" + enc(k.region_code), k.region_name)), cells.map((c, i) => el("td", { class: "num", "data-head": heads[i + 1] }, c))); };
+    found.replaceChildren(el("div", { class: "datatable" }, el("table", { class: "rows plain" },
+      el("caption", {}, name + " først, så de andre etter kommunenummer." + (line ? " Utgiften gjelder " + line.label[0].toLowerCase() + line.label.slice(1) + "." : "") + " Trykk på et tall med strek under for å se det hos SSB."),
+      el("thead", {}, el("tr", {}, heads.map((h, i) => el("th", { scope: "col", class: i ? "num" : null }, h)))), el("tbody", {}, [me, ...alike].map(row)))));
+  };
+  for (const p of [...Object.values(picks), service ? { node: service } : null].filter(Boolean)) p.node.addEventListener("change", draw);
+  draw();
+  return box(says, choose, found,
+    el("p", {}, "Dette er ingen rangering. Ulik utgift er verken sløsing eller bedre tjenester: Behov, avstander, lønn og måten regnskapet føres på, spiller også inn. Spør heller hva de andre gjør."),
+    el("details", { class: "servicegroup" }, el("summary", {}, "Hva betyr «samme»? Endre grensene"),
+      el("p", {}, "To kommuner er like her når de er innenfor alle de tre grensene under. Grensene er prosjektets valg, ikke SSBs. Andre grenser gir andre kommuner."),
+      Object.values(picks).map(p => el("p", {}, el("label", { for: p.node.id }, p.label + ": "), p.node)),
+      el("ul", { class: "list" }, el("li", {}, "Innbyggerne i " + from + " er registrert hos SSB. Tallene for " + to + " er SSBs hovedalternativ. De er usikre, og mest for små kommuner."),
+        el("li", {}, "Inntekt, avstander og hvor sentral kommunen er, er ikke med."),
+        el("li", {}, "Netto utgift er fra regnskapet hos SSB og gjelder alle som får tjenesten. Beløpet per innbygger har prosjektet regnet ut: utgiften delt på innbyggerne i aldersgruppen."))));
+}
