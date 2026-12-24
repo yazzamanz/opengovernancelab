@@ -121,6 +121,7 @@ def test_a_chart_goes_into_the_whole_note_with_its_values(notes):
 def test_a_table_keeps_its_column_names_and_a_cut_is_told(notes):
     assert "Tjenesteområde | Netto | Brukere" in notes["kommuner"]["short"]
     assert "<th>Netto</th>" in notes["kommuner"]["shortHtml"].replace(' xmlns="http://www.w3.org/1999/xhtml"', "")
+    assert not any("Følg |" in notes[page]["short"] for page in PAGES)
     assert "Skjema | Etat" in notes["forms"]["all"]   # the heads that sort are buttons, and still names
     for page in PAGES:
         if "\nOg " in notes[page]["short"]:

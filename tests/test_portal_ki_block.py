@@ -45,6 +45,12 @@ def test_no_row_and_no_known_kind_draw_nothing():
 
 
 @needs_node
+def test_a_kommunes_summary_without_its_marks_is_not_drawn_either():
+    drawn = render('(b => brief.draw(b, "Prøvestad") || document.createElement("nothing"))', {"facts": [], "written_on": "2026-12-22", "review_status": "unreviewed"})
+    assert drawn["tag"] == "nothing"
+
+
+@needs_node
 def test_fact_analysis_and_proposal_differ_in_words_and_in_the_line_round_them():
     tags = render('(() => el("p", {}, ["fakta", "analyse", "forslag"].map(kiTag)))', {})
     assert [text(t) for t in find(tags, "span")] == ["Fakta", "Analyse fra KI", "Forslag fra KI"]
@@ -72,3 +78,9 @@ def test_a_source_is_a_link_with_its_name_and_a_dead_one_is_told_and_is_no_link(
 @needs_node
 def test_the_block_gives_the_short_note_the_words_it_was_given():
     assert block(options={"short": "Oppsummert av KI: kort."})["attrs"]["data-short"] == "Oppsummert av KI: kort."
+
+
+def test_no_other_part_draws_a_box_of_its_own():
+    for path in SRC.glob("*.js"):
+        if path.name != "ki.js":
+            assert 'class: "ki"' not in path.read_text("utf-8") and "ki-head" not in path.read_text("utf-8"), path.name
