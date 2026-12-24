@@ -91,7 +91,7 @@ function servicesPart(s) {
   if (!s) return null;
   const all = s.all.gross, must = s.required.gross, rest = s.functions.filter(f => !f.required), share = n => Math.round(n / all * 100) + " %", tied = s.functions.filter(f => f.required);
   const amount = f => number(Math.round(f.gross / 1000)), same = Math.abs(s.ssb_all.gross - all) <= all / 1000;
-  const lawsOf = f => f.laws.map((l, i) => [i ? "; " : null, link("document/" + enc(l.document_id), docName(l.title, l.short_title)), " ", l.sections.map((p, j) => [j ? ", " : null, link("section/" + enc(p.section_id), "§ " + p.number)])]);
+  const lawsOf = f => f.laws.map((l, i) => [i ? "; " : null, link("document/" + enc(l.document_id), docName(l.title, l.short_title)), " ", l.sections.map((p, j) => [j ? ", " : null, link("section/" + enc(p.section_id), sectionHead(p.number))])]);
   return el("section", {}, heading("tjenestene", "Hva koster tjenestene kommunene må ha?"),
     el("p", {}, "I " + s.year + " brukte kommunene " + kroner(must) + " på tjenester som KI har koblet til et krav i lov eller forskrift. Det er " + share(must) + " av utgiftene til drift. ", notReviewed()),
     bars([{ name: "Tjenester koblet til et krav", said: kroner(must) + ", " + share(must), parts: [{ n: must, look: "solid", words: "Tusen kroner" }] }, { name: "Ikke koblet til et krav", said: kroner(all - must) + ", " + share(all - must), parts: [{ n: all - must, look: "pale", words: "Tusen kroner" }] }], all, "Kommunenes utgifter til drift, etter om tjenesten er koblet til et krav"),
