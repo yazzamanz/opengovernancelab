@@ -121,7 +121,7 @@ FAULTS = {
     "a basis told by its name and not by the act the register leads to": ('"Registeret viser til " + actOf(l) + " for " + titled(l)', '"Vi fant ikke " + titled(l)', "WB-F2", "the message has the basis as stated"),
     "a way to solve it chosen beforehand": ('r.checked = a.id === ui.s.choice', 'r.checked = true', "WB-F2", "W-04"),
     "an alternative chosen beforehand": ('r.checked = a.id === picked', 'r.checked = true', "WB-U2", "W-04"),
-    "what AI has read out of the section outside AI's frame": ('kiBlock("summary", x.by, { about: lowerFirst(l.title) },', 'el("section", {},', "WB-U1", "W-02 everything AI has read out"),
+    "what AI has read out of the section outside AI's frame": ('kiBlock("analysis", x.by, { about: lowerFirst(l.title) },', 'el("section", {},', "WB-U1", "W-02 everything AI has read out"),
     "a cost told as the section's own": ('if (l.note) p(l.note, at);', '', "WB-U1", "the text has what the kommuner spent"),
     "a list that is cut without a word": ('const rows = documents(all.filter(issuedUnder)), words', 'const rows = documents(all.filter(issuedUnder)).slice(1), words', "WB-U1", "the "),
     "a missing AI text that is not told of": ('"KI har ikke skrevet hva som taler for og mot. Det må dere skrive."', '"Skriv for og mot."', "WB-U2", "W-13"),
@@ -392,3 +392,10 @@ def test_without_ais_text_each_alternative_asks_the_reader_for_the_reasons_until
     told = section_report("said()")
     assert told.count("Må fylles ut av dere: hva som taler for og mot.") == 6 and not any("det samme for alle paragrafer" in line for line in told)
     assert section_report("(s.ways.money.gives = 'Prøve', said())").count("Må fylles ut av dere: hva som taler for og mot.") == 5
+
+
+def test_two_laws_with_one_name_are_told_apart_by_their_date_and_whether_they_are_in_force():
+    """QA on PR #566: «forvaltningsloven § 28» gave two rows a reader could not tell apart."""
+    code = (ROOT / "site" / "portal" / "src" / "workbench_section.js").read_text("utf-8")
+    row = code[code.index("Flere paragrafer passer"):]
+    assert "madeOn(s), inForceTag(s.document_in_force_state" in row[:row.index("Vi fant ikke paragrafen")]
