@@ -30,6 +30,12 @@ done
 want_tree=$(git -C $REPO rev-parse "$tested^{tree}"); got_tree=$(git -C $REPO rev-parse "$prev^{tree}")
 [ "$want_tree" = "$got_tree" ] || { echo "the batch onto main now gives tree $got_tree, not the tested $want_tree. Retest."; exit 1; }
 echo "batch checked: tree $got_tree"
+# GitHub's own merge can refuse what git merges cleanly (two merge bases, LESSONS 24 Dec). Ask GitHub about every PR before merging any.
+for item in "$@"; do
+  IFS=: read -r n want review <<< "$item"
+  for try in 1 2 3 4 5 6; do st=$(gh api $R/pulls/$n --jq .mergeable_state); [ "$st" = unknown ] || break; sleep 10; done
+  [ "$st" = dirty ] && { echo "GitHub calls #$n dirty (merge conflicts); nothing merged"; exit 1; }
+done
 
 i=0; last=$#
 for item in "$@"; do
@@ -38,8 +44,9 @@ for item in "$@"; do
   label=$(gh api $R/pulls/$n --jq '.head.label' | tr ':' '/')
   title="Merge pull request #$n from $label"
   if [ $i -lt $last ] || [ "${DEPLOY:-1}" = 0 ]; then title="$title [skip netlify]"; fi
-  gh api -X POST $R/pulls/$n/reviews -f commit_id=$full -f event=COMMENT -F body=@$review --jq .html_url || exit 1
-  gh api -X PUT $R/pulls/$n/merge -f sha=$full -f merge_method=merge -f commit_title="$title" --jq '.sha[0:7]+" "+.message' || exit 1
+  # Merge first, then say "merged": a review must never claim a merge that GitHub refused.
+  gh api -X PUT $R/pulls/$n/merge -f sha=$full -f merge_method=merge -f commit_title="$title" --jq '.sha[0:7]+" "+.message' || { echo "GitHub refused to merge #$n; stopped, no review posted for it"; exit 1; }
+  gh api -X POST $R/pulls/$n/reviews -f commit_id=$full -f event=COMMENT -F body=@$review --jq .html_url
 done
 git -C $REPO fetch -q origin main
 main_tree=$(git -C $REPO rev-parse "origin/main^{tree}")

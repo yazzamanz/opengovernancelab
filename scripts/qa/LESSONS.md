@@ -289,3 +289,9 @@ Check: to test reuse across builds, keep `OGL_STORE_DIR` and give each run a **n
 **What happened.** Each batch waits for the output file of the batch before it to show an outcome line. When QA stopped and replaced a batch, the next one kept waiting on the stopped batch's file, which never gets one, and would have waited forever.
 
 **Check.** When a batch is stopped, restart every batch queued after it, pointed at the replacement.
+
+## 24 Dec 2026: a review said "merged" for a PR GitHub refused (#622)
+
+Batch Y22h stacked #615, #618 and #622 and the chain passed. merge_batch.sh posted each "merged" review before the merge call. #615 and #618 merged; GitHub then refused #622 with "merge conflicts", though git merged the same stack cleanly: the branch and main had two merge bases (criss-cross history from earlier merges of main). The review on #622 claimed a merge that never happened, and main held only part of the tested tree. The builder caught it.
+
+**Check now:** merge_batch.sh asks GitHub for `mergeable_state` of every PR in the batch before merging any, and stops on `dirty`. It merges first and posts the "merged" review only after GitHub answers with the merge.
