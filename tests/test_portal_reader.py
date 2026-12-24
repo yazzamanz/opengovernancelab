@@ -94,6 +94,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
+    *(("/duty-candidates", {"limit": 200, **asked}) for asked in ({}, {"kind_of_duty": "task"}, {"chain_level": "unknown"}, {"kind": "forskrift", "kind_of_duty": "documentation"})),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/ministries", {}), ("/ministries/Kunnskapsdepartementet", {}), ("/ministries/Kommunal- og distriktsdepartementet", {}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
@@ -136,9 +137,11 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert len(mine["caveats_nb_short"]) == len(mine["caveats_nb"]) and all(s and len(s.split()) <= 20 for s in mine["caveats_nb_short"]), route
         if mine["caveats"] == theirs["caveats"]:
             assert mine["caveats_nb_short"] == theirs["caveats_nb_short"], route
-        if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
+        if route.endswith("duties") or route == "/duty-candidates":   # candidates: the rows, and that each answer says they are unreviewed and what was measured
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
+            if route == "/duty-candidates":
+                assert mine["page"]["candidates"] == theirs["page"]["candidates"] == len(mine["data"])
             if route == "/duties":
                 totals = {"kinds", "chain_levels", "outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
                 assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}

@@ -80,7 +80,7 @@ def test_the_skos_list_has_the_kinds_and_the_levels_and_the_page_uses_its_words(
     page = (Path(__file__).parents[1] / "site/portal/src/lists.js").read_text("utf-8")
     for concepts, name in ((schemes["duty-kind"], "DUTY_KINDS"), (schemes["duty-chain-level"], "CHAIN_LEVELS")):
         line = next(x for x in page.splitlines() if x.startswith(f"const {name} = "))
-        assert all(f'{c["skos:notation"]}: "{c["skos:prefLabel"]["nb"]}"' in line for c in concepts) and 'unknown: "ukjent"' in line
+        assert all(f'{c["skos:notation"]}: "{c["skos:prefLabel"]["nb"]}"' in line for c in concepts) and 'unknown: "ikke plassert"' in line
 
 
 def test_the_test_is_drawn_from_candidates_the_rules_were_not_written_from():
@@ -102,11 +102,13 @@ def test_the_page_shows_the_kinds_beside_the_total_with_the_unit_and_the_test():
             "chain_levels": [{"chain_level": "input", "candidates": 3}, {"chain_level": "unknown", "candidates": 9}]}
     node = render("dutyKinds", page)
     rows = [[text(c) for c in find(r, "th") + find(r, "td")][:3] for r in find(node, "tr")]
-    assert rows[0] == ["Slag", "Paragrafer", "Riktig i test"] and ["norm et antall eller en størrelse er satt", "3", "5 og 13 av 15"] in rows and ["ukjent ingen regel leste setningen", "9", "8 av 15"] in rows
+    assert rows[0] == ["Type", "Paragrafer", "Riktig type i stikkprøve"]
+    assert ["Antall eller størrelse loven setter et tall, for eksempel på bemanning", "3", "5–13 av 15"] in rows and ["Ikke plassert programmet klarte ikke å velge en type", "9", "8 av 15"] in rows
+    assert "to KI-lesere" in text(node) and "Ingen jurist har kontrollert" in text(node)   # the figure is what two AI readers said, and the page says so where it stands
     shown = text(render("dutyKinds", {**page, "kinds": [*page["kinds"], {"kind": "supervision", "candidates": 1}]}))
     assert "ikke statens tilsyn med kommunen" in shown   # the word is read as the state's supervision otherwise (QA on PR 369)
     assert "mest" not in text(node) and "minst" not in text(node)   # no order between the levels: nothing in the data shows one (QA on PR 369)
-    assert "Ikke validert" in text(node) and "paragrafer av 12 kandidater" in text(node) and "kan ikke legges sammen" in text(node)
+    assert "Ikke validert" in text(node) and "sortert de 12 paragrafene" in text(node) and "kan ikke legges sammen" in text(node)
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
@@ -116,5 +118,25 @@ def test_each_sentence_says_its_kind_and_a_row_without_one_says_nothing():
     said = {"sentence": "Kommunen skal lage en plan.", "followed_by_not": False}
     # the candidates stand in the shared table (issue #302): the kind is a column of its own, and is left out when no row has one
     with_kind = text(render("dutyTable", {"__args": [[{**row, "statements": [{**said, "kind": "plan", "chain_level": "activity"}]}], "en lov"]}))
-    assert "Slag" in with_kind and "plan (nivå: aktivitet)" in with_kind
-    assert "Slag" not in text(render("dutyTable", {"__args": [[{**row, "statements": [said]}], "en lov"]}))
+    assert "Type" in with_kind and "plan eller budsjett (styrer: arbeidsmåte)" in with_kind
+    assert "Type" not in text(render("dutyTable", {"__args": [[{**row, "statements": [said]}], "en lov"]}))
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+def test_a_line_opens_with_a_button_that_says_if_it_is_open_and_is_closed_at_first():
+    from test_rundskriv_comments_portal import find, render
+    node = render("dutyKinds", {"candidates": 1, "kinds": [{"kind": "plan", "candidates": 1, "right_in_test": [15, 15], "read_in_test": 15}], "chain_levels": [{"chain_level": "activity", "candidates": 1}]})
+    buttons, inside = find(node, "button"), [r for r in find(node, "tr") if r["attrs"].get("class") == "opened"]
+    assert len(buttons) == len(inside) == 2 and all("hidden" in r["attrs"] for r in inside)
+    assert [(b["attrs"]["aria-expanded"], b["attrs"]["aria-controls"]) for b in buttons] == [("false", r["attrs"]["id"]) for r in inside]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+@pytest.mark.parametrize("row, words", [
+    ({"kind": "plan", "right_in_test": [15, 15], "read_in_test": 15}, "Hver av dem mente at typen var riktig i 15 av 15."),
+    ({"kind": "norm", "right_in_test": [5, 13], "read_in_test": 15}, "Den ene mente at typen var riktig i 5, den andre i 13."),
+    ({"kind": "unknown", "right_in_test": [8, 8], "read_in_test": 15}, "Hver av dem mente at ingen av typene passet i 8 av 15."),
+    ({"kind": "plan"}, "Denne typen er ikke prøvd.")])
+def test_the_test_is_said_in_words_for_each_type(row, words):
+    from test_rundskriv_comments_portal import render, text
+    assert words in text(render('(r => el("p", {}, testedWords(r)))', row))

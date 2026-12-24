@@ -2282,6 +2282,16 @@ def test_the_duty_candidates_are_counted_by_kind_and_level_and_the_answer_says_h
     assert DUTY_KINDS_ARE in get(api, f"/v1/documents/{LAW}/duties")["caveats"] and DUTY_KINDS_ARE in get(api, f"/v1/sections/{S2}/duties")["caveats"]
 
 
+def test_the_sections_behind_each_count_of_a_kind_or_a_level_can_be_asked_for(api: Api):
+    for kind in ("law", "forskrift"):
+        page = get(api, "/v1/duties", f"kind={kind}")["page"]
+        for field, name, param in (("kinds", "kind", "kind_of_duty"), ("chain_levels", "chain_level", "chain_level")):
+            for row in page[field]:
+                body = get(api, "/v1/duty-candidates", f"kind={kind}&{param}={row[name]}")
+                assert body["page"]["candidates"] == len(body["data"]) == row["candidates"] and all(row[name] in r[field] for r in body["data"])
+    assert api.answer("GET", "/v1/duty-candidates", "kind_of_duty=slag")[0] == api.answer("GET", "/v1/duty-candidates", "chain_level=kommune")[0] == api.answer("GET", "/v1/duty-candidates", "kind=x")[0] == 400
+
+
 def test_kinds_from_rules_that_were_not_measured_stop_the_build(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(duties, "KINDS_VERSION", 2)
     build = make_build(tmp_path)
