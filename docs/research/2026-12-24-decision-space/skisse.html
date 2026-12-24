@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Én sak, tre lesere: skisse</title>
+<style>
+:root{--ink:#1e2b3c;--soft:#54606e;--line:#d5dbe1;--bg:#fff;--tint:#e8f1fb;--accent:#0062ba;--on:#fff;--warn:#fff6df;--warnline:#e3c46f}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf3;--soft:#a9b5c2;--line:#33414f;--bg:#0e1722;--tint:#142842;--accent:#7ab8f5;--on:#0b1420;--warn:#2b2410;--warnline:#7a6526}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.06rem/1.55 Inter,system-ui,sans-serif}
+main{max-width:76rem;margin:0 auto;padding:20px 20px 80px}h1{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.18;font-weight:500;margin:.3em 0 .4em;max-width:26em;text-wrap:balance}h2{font-size:1.35rem;margin:36px 0 8px;font-weight:600}h3{font-size:1.08rem;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:42em}a{color:var(--accent);text-underline-offset:3px}.soft{color:var(--soft)}
+.sketch{background:var(--warn);border:1px solid var(--warnline);border-radius:8px;padding:12px 16px;margin-bottom:20px}.sketch p{margin:0;max-width:none}
+.doors{display:grid;gap:10px;margin:22px 0 8px}.doors button{font:inherit;text-align:left;padding:12px 16px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer}.doors button strong{display:block}.doors button span{color:var(--soft);font-size:.95rem}.doors button[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tag{display:inline-block;font-size:.85rem;border:1.5px solid var(--soft);border-radius:4px;padding:1px 8px;margin:0 6px 4px 0}.tag.calc{border-style:double;border-width:3px}.tag.ai{border-style:dashed}.tag.prop{border-style:dotted;border-width:2px}
+.claims{display:grid;gap:0;border-top:1px solid var(--line)}.claim{display:grid;gap:6px 40px;padding:16px 0;border-bottom:1px solid var(--line)}.claim p{margin:0}.says{font-size:1.12rem}
+.proof{border-left:4px solid var(--accent);padding:2px 0 2px 14px;font-size:.98rem}.proof.gap{border-left:4px dashed var(--soft)}.proof b{font-weight:600}.proof q{font-style:italic}.proof table{border-collapse:collapse;margin:4px 0}.proof td,.proof th{padding:2px 18px 2px 0;text-align:left;font-weight:400}.proof td{font-variant-numeric:tabular-nums;font-weight:600}
+.cols{display:grid;gap:22px 32px}.col{border-top:3px solid var(--ink);padding-top:10px}.col ul{margin:0;padding-left:1.1em}.col li{margin-bottom:10px}
+.ki{border:2px dashed var(--accent);border-radius:8px;overflow:hidden;margin:16px 0}.ki>.head{background:var(--tint);border-bottom:2px dashed var(--accent);padding:8px 18px;margin:0;max-width:none}.ki>.in{padding:14px 18px}.ki ol,.ki ul{margin:0;padding-left:1.3em}.ki li{margin-bottom:10px;max-width:44em}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.steps li{display:grid;gap:2px 28px;padding:12px 0;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer}.check label{display:flex;gap:12px;padding:9px 0;max-width:46em}.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+pre{white-space:pre-wrap;font:inherit;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0 0}
+[hidden]{display:none!important}
+@media (min-width:56rem){.doors{grid-template-columns:repeat(3,1fr)}.claim{grid-template-columns:1fr 1fr;align-items:start}.cols{grid-template-columns:repeat(3,1fr)}.steps li{grid-template-columns:11rem 1fr}}
+@media print{.doors,.btn{display:none}}
+</style></head><body><main>
+<div class="sketch"><p><strong>Skisse, ikke en side på nettstedet.</strong> Den viser en idé med ekte tall og lovtekst for Ålesund, hentet 24. desember 2026. Ingen ved kommunen eller Stortinget har vært med på den.</p></div>
+<p class="soft">Ålesund · En beslutning å ta</p>
+<h1>Hvordan skal Ålesund fordele pengene når det blir flere eldre og færre elever?</h1>
+<p>Alle ser de samme fakta. Det som skiller, er hva du skal gjøre med dem.</p>
+<div class="doors" role="group" aria-label="Hvem er du?">
+<button type="button" data-d="k" aria-pressed="false"><strong>Jeg lager saken</strong><span>Kommunedirektør og stab</span></button>
+<button type="button" data-d="f" aria-pressed="true"><strong>Jeg skal stemme over den</strong><span>Medlem av kommunestyret</span></button>
+<button type="button" data-d="s" aria-pressed="false"><strong>Jeg lager reglene</strong><span>Stortinget og rådgivere</span></button></div>
+
+<h2>Dette vet vi</h2>
+<div class="claims" id="claims"></div>
+
+<section data-p="f">
+<h2>Hva er egentlig åpent for dere?</h2>
+<div class="cols">
+<div class="col"><h3>Bundet av lov</h3><ul><li>Elevene har rett til en skole i nærmiljøet. <a href="https://lovdata.no/lov/2023-06-09-30/§2-6">Opplæringslova § 2-6</a></li><li>Den som bare kan få forsvarlig hjelp på sykehjem eller i tilsvarende bolig, skal få det. <a href="https://lovdata.no/lov/2011-06-24-30/§3-2a">Helse- og omsorgstjenesteloven § 3-2 a</a></li><li>Budsjettet skal gå i balanse. <a href="https://lovdata.no/lov/2018-06-22-83/§14-4">Kommuneloven § 14-4</a></li></ul></div>
+<div class="col"><h3>Bundet av noe dere har sagt</h3><ul><li><span class="tag ai">Gjengitt av KI</span> Kommunedirektøren viser til politiske signaler om ikke å endre skolestrukturen eller tallet på sykehjemsplasser. <a href="https://alesund.kommune.no/aktuelt/siste-nytt/forslag-til-budsjett-for-alesund-legges-fram.75711.aspx">Ålesund kommune</a></li></ul><p class="soft">Et signal er ikke et vedtak.</p></div>
+<div class="col"><h3>Åpent</h3><ul><li>Om kommunen skal ha eiendomsskatt. <a href="https://lovdata.no/lov/1975-06-06-29/§2">Eigedomsskattelova § 2</a></li><li><span class="tag ai">Analyse fra KI</span> Hvor mye av hjelpen som gis hjemme, så lenge den er forsvarlig.</li><li><span class="tag ai">Analyse fra KI</span> Hvordan pengene deles mellom skole og omsorg innenfor lovens krav.</li></ul></div></div>
+<h2>Spørsmål du kan stille</h2>
+<div class="ki"><p class="head"><strong>Forslag fra KI</strong> · Claude Opus 5.6, 24.12.2026 · Ikke validert</p><div class="in"><ol><li>Hva betyr hvert valg for de ansatte? <span class="soft">Vi har ikke funnet noen vurdering.</span></li><li>Hvor mye av skolens utgifter går faktisk ned når det blir færre elever? <span class="soft">Vi vet det ikke.</span></li><li>Hvilke skoler får færre elever, og hvor langt får barna å reise? <span class="soft">Vi vet det ikke.</span></li></ol></div></div>
+<h2>Dette kan du gjøre, og når</h2>
+<ul class="steps"><li><strong>Når papirene kommer</strong><span>Sjekk at dokumentene er med. Mangler de, kan saken bare avgjøres hvis verken møtelederen eller en tredel av dem som møter, sier nei. <a href="https://lovdata.no/lov/2018-06-22-83/§11-3">§ 11-3</a></span></li><li><strong>I møtet</strong><span>Du kan stille spørsmål til lederen, også om saker som ikke står på listen. <a href="https://lovdata.no/lov/2018-06-22-83/§11-2">§ 11-2</a></span></li><li><strong>Hvis saken ikke er klar</strong><span>Flertallet kan vedta å utsette den. <a href="https://lovdata.no/lov/2018-06-22-83/§11-3">§ 11-3</a></span></li><li><strong>Hvis noe mangler</strong><span>Tre stemmer er nok til at kommunestyret krever innsyn i dokumentene. For taushetsbelagte opplysninger trengs flertall. <a href="https://lovdata.no/lov/2018-06-22-83/§11-13">§ 11-13</a></span></li><li><strong>Etter vedtaket</strong><span>Tre medlemmer kan sammen kreve lovlighetskontroll innen tre uker. <a href="https://lovdata.no/lov/2018-06-22-83/§27-1">§ 27-1</a></span></li></ul>
+<p class="soft" style="margin-top:10px">Paragrafene er i kommuneloven. Kommunen kan ha egne regler i tillegg, blant annet om frister.</p>
+</section>
+
+<section data-p="k" hidden>
+<h2>Det svakeste i saken nå</h2>
+<p><strong>Arket har ingen vurdering av hva valgene betyr for de ansatte.</strong> Finn ut av det før saken sendes.</p>
+<h2>Før du sender den fra deg</h2>
+<p>Saken hviler mest på disse tre. Har du lest hva kilden sier? Du kan hoppe over, men da står det i teksten.</p>
+<div class="check" id="check"><label><input type="checkbox"> <span>3 547 innbyggere på 80 år og eldre i 2030</span></label><label><input type="checkbox"> <span>212,3 millioner kroner mer til hjemmetjenester, med dagens pengebruk</span></label><label><input type="checkbox"> <span>Retten til en skole i nærmiljøet</span></label></div>
+<p style="margin-top:12px"><button class="btn" type="button" id="make">Vis teksten som blir med</button></p><pre id="out" hidden></pre>
+<h2>Stopper en regel dere?</h2>
+<p>Se først om regelen faktisk sier det dere tror. Så kan dere melde det videre, med kilden på plass.</p>
+<ul class="steps"><li><strong>Loven</strong><span><q>Elevane har rett til å gå på ein skole i nærmiljøet.</q> <a href="https://lovdata.no/lov/2023-06-09-30/§2-6">Opplæringslova § 2-6</a></span></li><li><strong>Rundskrivet</strong><span><span class="tag ai">Gjengitt av KI</span> Kommunestyret skal kjenne synspunktene til dem som berøres, før det legger ned en skole. <a href="https://www.udir.no/regelverkstolkninger/opplaring/Narskole-og-skolekretsgrenser/Udir-2-2012---Behandlingen-av-saker-om-skolenedleggelser-og-kretsgrenser/">Udir-2-2012</a></span></li><li><strong>Hva dere kan melde</strong><span>Hva regelen gjør hos dere · hvem den beskytter · hva dere foreslår. <span class="soft">Fylles ut av dere. Vi sender ingenting.</span></span></li></ul>
+</section>
+
+<section data-p="s" hidden>
+<h2>Det samme spørsmålet i hele landet</h2>
+<div class="claims" id="nat"></div>
+<h2>Reglene som setter rammen for Ålesund her</h2><p class="soft">KI har sortert dem i «må» og «kan». Ikke validert.</p>
+<div class="cols"><div class="col"><h3>Må</h3><ul><li>Skole i nærmiljøet. <a href="https://lovdata.no/lov/2023-06-09-30/§2-6">Opplæringslova § 2-6</a></li><li>Sykehjem eller tilsvarende bolig når bare det er forsvarlig. <a href="https://lovdata.no/lov/2011-06-24-30/§3-2a">Helse- og omsorgstjenesteloven § 3-2 a</a></li></ul></div><div class="col"><h3>Kan</h3><ul><li>Eiendomsskatt, opp til et tak. <a href="https://lovdata.no/lov/1975-06-06-29/§2">Eigedomsskattelova § 2</a> og <a href="https://lovdata.no/lov/1975-06-06-29/§11">§ 11</a></li></ul></div><div class="col"><h3>Hvem reglene beskytter</h3><ul><li>Elever og familier i små bygder.</li><li>Den som trenger hjelp hele døgnet.</li></ul><p><span class="tag ai">Analyse fra KI</span></p></div></div>
+<h2>Spørsmål til statsråden</h2>
+<div class="ki"><p class="head"><strong>Forslag fra KI</strong> · Claude Opus 5.6, 24.12.2026 · Ikke validert</p><div class="in"><ul><li>Hvor mange flere årsverk trenger kommunene i omsorgen fram til 2030, med dagens tjenester?</li><li>Hvor stor er forskjellen mellom små og store kommuner?</li><li>Når skal det måles om pengene strakk til?</li></ul><p class="soft" style="margin:8px 0 0">Laget av det vi ikke fant svar på. Det betyr ikke at svaret ikke finnes.</p></div></div>
+</section>
+<h2>Fant du en feil?</h2><p>Si fra om akkurat den påstanden. Rettelser skal stå åpent, med hva som var galt og når det ble rettet.</p>
+</main><script>
+const A="https://data.ssb.no/api/pxwebapi/v2/tables/",AGE=[...Array(25)].map((_,i)=>String(80+i).padStart(3,"0")).join(",")+",105%2B";
+const pop=(t,r,c,y)=>A+t+"/data?lang=no&outputFormat=html&valueCodes[Region]="+r+"&valueCodes[Kjonn]=*&valueCodes[Alder]="+AGE+"&valueCodes[ContentsCode]="+c+"&valueCodes[Tid]="+y;
+const cost=A+"12367/data?lang=no&outputFormat=html&valueCodes[KOKkommuneregion0000]=1508&valueCodes[KOKregnskapsomfa0000]=A&valueCodes[KOKfunksjon0000]=257,258&valueCodes[KOKart0000]=AGD2&valueCodes[ContentsCode]=KOSbelop0000&valueCodes[Tid]=2025";
+const l=(h,t)=>`<a href="${h}" rel="noopener">${t}</a>`;
+const claim=(tag,cls,says,proof,gap)=>`<div class="claim"><p class="says"><span class="tag ${cls}">${tag}</span><br>${says}</p><div class="proof ${gap?"gap":""}">${proof}</div></div>`;
+claims.innerHTML=claim("Står i kilden","","SSB venter 3 547 innbyggere på 80 år og eldre i 2030. I dag er tallet 2 925.",`<b>SSB sier</b><table><tr><th>2026, folkeregistrert</th><td>2 925</td></tr><tr><th>2030, hovedalternativet</th><td>3 547</td></tr></table>Se tallene hos SSB, alder for alder: ${l(pop("07459","1508","Personer1","2026"),"2026")} og ${l(pop("14746","1508","Personer","2030"),"2030")}`)
++claim("Regnet ut av oss","calc","Med dagens pengebruk trenger hjemmetjenestene 212,3 millioner kroner mer i 2030.",`<b>Slik er det regnet</b><table><tr><th>Brukt i 2025</th><td>998,5 mill. kr</td></tr><tr><th>Delt på 2 925 innbyggere</th><td>341 358 kr hver</td></tr><tr><th>Ganget med 3 547</th><td>1 210,8 mill. kr</td></tr></table>Ikke en prognose. ${l(cost,"Se 2025-tallet hos SSB")} (to deler som legges sammen)`)
++claim("Står i loven","","Elevene har rett til å gå på en skole i nærmiljøet.",`<b>Loven sier</b><br><q>Elevane har rett til å gå på ein skole i nærmiljøet.</q><br>${l("https://lovdata.no/lov/2023-06-09-30/§2-6","Opplæringslova § 2-6")}`)
++claim("Gjengitt av KI","ai","Kommunedirektøren har meldt om politiske signaler om ikke å endre skolestrukturen.",`<b>Vi mangler avsnittet fra kilden her.</b> KI har lest siden og fortalt med egne ord. Les selv før du bruker det: ${l("https://alesund.kommune.no/aktuelt/siste-nytt/forslag-til-budsjett-for-alesund-legges-fram.75711.aspx","Ålesund kommune")}`,1);
+nat.innerHTML=claim("Regnet ut av oss","calc","Landet får 177 173 flere innbyggere på 80 år og eldre fram til 2040.",`<b>Slik er det regnet</b><table><tr><th>2026</th><td>284 939</td></tr><tr><th>2040, hovedalternativet</th><td>462 112</td></tr></table>Se tallene hos SSB: ${l(pop("07459","0","Personer1","2026"),"2026")} og ${l(pop("14746","0","Personer","2040"),"2040")}`)
++claim("Står i kilden","","Staten har ikke en samlet oversikt over kravene kommunene må følge.",`<b>Flertallet i kontroll- og konstitusjonskomiteen skriver at staten</b><br><q>detaljstyrer mer enn før, men har ikke en samlet oversikt over kravene kommunene må følge</q><br>${l("https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-053s.pdf#page=4","Innst. 53 S (2026–2027), side 4")}`);
+const doors=[...document.querySelectorAll("[data-d]")];doors.forEach(b=>b.onclick=()=>{doors.forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.d)});
+make.onclick=()=>{const n=[...check.querySelectorAll("input")].filter(x=>x.checked).length;out.hidden=false;out.textContent="Saken gjelder: Hvordan skal Ålesund fordele pengene når det blir flere eldre og færre elever?\n\nFakta: SSB venter 3 547 innbyggere på 80 år og eldre i 2030, mot 2 925 i dag. [1] [2]\nRegnestykke fra Lovgraf Norge: Hjemmetjenestene trenger 212,3 millioner kroner mer i 2030 med dagens pengebruk. Ikke en prognose. [2] [3]\nLovkrav: «Elevane har rett til å gå på ein skole i nærmiljøet.» [4]\nIkke vurdert: hva valgene betyr for ansatte.\n\nKontroll av kildene: "+(n===3?"Saksbehandler har lest kildene til de tre viktigste påstandene.":n?"Saksbehandler har lest kildene til "+n+" av de 3 viktigste påstandene.":"Kildene er ikke kontrollert av saksbehandler.")+"\n\nForslag til vedtak: (skrives av den som har saken)\n\n[1] SSB, tabell 07459, 2026  [2] SSB, tabell 14746, 2030  [3] SSB, tabell 12367, 2025  [4] Opplæringslova § 2-6"};
+</script></body></html>
