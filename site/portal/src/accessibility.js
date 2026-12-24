@@ -2,10 +2,8 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-// #outdated-references (#559) was measured apart, on 24 December: no fault, 11 places left open by axe, 4 of them still undecided (the form under the page).
-// The page says so, with the build. The other 58 are one run.
-const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 59, widths: [1920, 2560, 375], axe: "4.14.1", build: "bb7fe0a4df4ca5a68", faults: 0,
-  open: 3560, openInUtforsk: 1204, openLow: 6, openLeft: 101, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 61, widths: [1920, 2560, 375], axe: "4.14.1", build: "b82f2e79a2a2ffd58", faults: 0,
+  open: 3718, openInUtforsk: 1194, openLow: 6, openLeft: 69, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
 async function accessibilityView() {
   const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
