@@ -162,6 +162,7 @@ async function contributeView() {
       el("ul", { class: "list" },
         el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder. Mener du at noe i innholdet er feil, må du legge ved en lenke til kilden som viser det."),
         el("li", {}, out("/issues/new?template=feil.yml", "Meld en feil på GitHub"), " når beviset er en PDF-fil eller et skjermbilde. Krever en GitHub-konto."),
+        body && body.data.tables.some(t => t.table === "outdated_reference") ? el("li", {}, link("outdated-references", "Kontroller en mulig utdatert henvisning"), ". Et program har funnet henvisninger som kan vise til opphevede regler. Du kan si hva som er riktig, med en lenke til kilden. Krever ingen konto.") : null,
         el("li", {}, out("/issues/new?template=forslag.yml", "Forslag med bilder på GitHub"), ": ett bilde av hvordan det er i dag, og ett av hvordan du ønsker det. Krever en GitHub-konto. Alt er offentlig, så sjekk at bildene ikke viser personopplysninger."))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Kjenner du fagfeltet?"),
       el("p", {}, "Listene over kommunenes tjenester og plikter er utkast, merket «Ikke validert». Kan du gå gjennom en lov eller et tjenesteområde, så ", out("/issues/new", "si fra i en sak"), ".")),
@@ -201,7 +202,7 @@ function arrived(name) {
 const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // The menu names the five things the data holds and the two tools (issue #297). Every address the page knows belongs to
 // one item, and that item is marked as the current one, so a reader sees where they stand. The front page belongs to none.
-const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover",
+const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover", "outdated-references": "lover",
   screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
   "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
   kommune: "kommune", arbeidsbenk: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune",
@@ -210,6 +211,12 @@ const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
 }
+// The form is shown, with the focus where the reader starts: at the text, or at the answer when the form is about one reference.
+function atForm() {
+  const form = document.getElementById("feedback-form"), about = !document.getElementById("feedback-row").hidden;
+  document.getElementById("feedback").scrollIntoView();
+  (about ? form.querySelector('input[name="answer"]') : document.getElementById("feedback-message")).focus({ preventScroll: true });
+}
 function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
@@ -217,12 +224,11 @@ function route() {
   if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {
-    const there = () => { document.getElementById("feedback").scrollIntoView(); document.getElementById("feedback-message").focus({ preventScroll: true }); };
-    if (view.firstChild) { there(); return; }
+    if (view.firstChild) { atForm(); return; }
     // Opened directly, the form lies under the front page, also when that could not be made. While the page loads, the browser
     // goes to the address's place by itself and takes the focus away again, so the form waits until that is done.
     const loaded = document.readyState === "complete" ? null : new Promise(done => window.addEventListener("load", () => setTimeout(done, 0), { once: true }));
-    home().catch(fail).then(() => { arrived(""); return loaded; }).then(there);
+    home().catch(fail).then(() => { arrived(""); return loaded; }).then(atForm);
     return;
   }
   // The last search does not stand above another page. #utforsk and #feedback return above: they lie over or under the
@@ -233,7 +239,7 @@ function route() {
   let shown = name;
   const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "arbeidsbenk" ? workbench.open(args[0], args[1]) : name === "kommune" ? kommuneView(args[0]) : name === "krav" ? demandsView(args[0], args[1], args[2]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "horinger" ? hearingsView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "more-duties" ? moreDutiesView(args[0]) : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+    : name === "more-duties" ? moreDutiesView(args[0]) : name === "outdated-references" ? outdatedView(args.join("/")) : name === "supervision" ? supervisionView() : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
   go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
@@ -242,10 +248,11 @@ document.getElementById("search").addEventListener("submit", event => {
   event.preventDefault();
   location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
 });
+let suggested = "";   // the text the form has put in for the reader (aboutReference below)
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", horinger: "horing", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
   arbeidsbenk: "kommune", kommune: "kommune", krav: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
-  lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", catalogue: "skjema" };
+  lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", "outdated-references": "paragraf", catalogue: "skjema" };
 {
   const area = document.getElementById("feedback-area");
   let chosen = false;
@@ -259,6 +266,8 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
   const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
+  aboutReference(null);
+  document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
 // A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
@@ -266,16 +275,37 @@ if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replac
 // What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).
 readLinkStatus().then(() => { window.addEventListener("hashchange", route); route(); });
 
+// The form about one possible outdated reference (issue #559): the row's id goes with the report, so that it can be matched, and the
+// reader says one of three things. The kind and the area are then given. A text the reader has begun is never written over.
+function aboutReference(r) {
+  const form = document.getElementById("feedback-form"), text = form.elements.message;
+  document.getElementById("feedback-row").hidden = !r;
+  document.getElementById("feedback-kind").hidden = document.getElementById("feedback-where").hidden = !!r;
+  for (const answer of form.elements.answer) { answer.checked = false; answer.disabled = !r; }   // a field that is not shown cannot stop the form
+  form.elements.row.value = r ? r.id : "";
+  document.getElementById("feedback-row-words").textContent = r ? citingName(r) + " viser til " + citedName(r) + " " + citedPlaces(r) : "";
+  if (r) { form.elements.kind.value = "vurdering"; document.getElementById("feedback-area").value = "paragraf"; form.dispatchEvent(new Event("change")); }
+  const file = document.querySelector("#feedback-file a");   // proof that is a file goes through GitHub's own form, which then names the row too
+  if (file) file.setAttribute("href", REPO + "/issues/new?template=feil.yml" + (r ? "&title=" + enc("Mulig utdatert henvisning: " + citingName(r)) + "&i-dag=" + enc(r.id + "\n" + document.getElementById("feedback-row-words").textContent) : ""));
+  if (!text.value.trim() || text.value === suggested) text.value = r ? "Henvisningen i " + citingName(r) + " til " + (citedName(r) + " " + citedPlaces(r)).trim() + "." : "";
+  suggested = r ? text.value : "";
+}
+function reportReference(r) {
+  aboutReference(r); document.getElementById("feedback-result").replaceChildren();
+  if (location.hash === "#feedback") atForm(); else location.hash = "feedback";
+}
+
 // ---- a reader's report (issue #131) ---------------------------------------------------------------------
 // Sent to the function at /api/feedback on the page's own address, which writes it as an issue. Where there is no such
 // function (another host, a fault), the reader gets a link that opens the same report as a new issue on GitHub.
 const REPOSITORY = "https://github.com/yazzamanz/opengovernancelab";
 document.getElementById("feedback-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button");
+  const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button[type=submit]");
   const heading = view.querySelector("h1") || view.querySelector("h2");
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
                    page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
+                   ...(form.elements.row.value ? { row: form.elements.row.value, answer: form.elements.answer.value, page: "#outdated-references/" + form.elements.row.value } : {}),
                    ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
   button.disabled = true;
   result.replaceChildren("Sender …");
@@ -284,13 +314,14 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     const body = await response.json();
     if (response.status === 201) {
       form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
+      aboutReference(null);
       result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");

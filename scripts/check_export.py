@@ -143,6 +143,8 @@ def main(argv: list[str]) -> int:
         supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
                        ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
         whole += supervision
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'outdated_reference'").fetchone():
+        whole += [("/outdated-references", {"limit": 200}), ("/outdated-references", {"kind": "forskrift", "limit": 50, "after": "50"})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'more_duty'").fetchone():
         first = db.execute('SELECT section_id, document_id FROM "more_duty" ORDER BY generated_by IS NULL, id LIMIT 1').fetchone()
         more = [("/more-duties", {"limit": 200}), ("/more-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/more-duties", {})]
@@ -195,7 +197,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties", "/more-duties") and mine["page"] != theirs["page"]:
+            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/outdated-references", "/reporting-duties", "/kor-duties", "/more-duties") and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")

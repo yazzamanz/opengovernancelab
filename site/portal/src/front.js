@@ -229,6 +229,8 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    if (rows.outdated_reference !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Hjelp til med å finne utdaterte henvisninger", draft: true, go: ["outdated-references", "Se listen og si hva som er riktig"],
+      limits: "Et program har funnet henvisninger som kan vise til opphevede regler. Det er mulige feil, ikke påviste. Du trenger ingen konto, men en lenke til kilden." }));
     counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }
   foot(body);
 }

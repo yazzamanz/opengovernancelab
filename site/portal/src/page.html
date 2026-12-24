@@ -63,7 +63,18 @@
   <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
   <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
   <form id="feedback-form">
-    <fieldset>
+    <div id="feedback-row" class="proof" hidden>
+      <p><strong>Du skriver om denne henvisningen:</strong> <span id="feedback-row-words"></span></p>
+      <fieldset>
+        <legend class="soft">Hva har du funnet ut? (må fylles ut)</legend>
+        <label><input type="radio" name="answer" value="outdated" required> Den er utdatert og bør endres</label>
+        <label><input type="radio" name="answer" value="right"> Den er riktig som den står</label>
+        <label><input type="radio" name="answer" value="unsure"> Usikker, men jeg har en kilde som kan hjelpe</label>
+      </fieldset>
+      <input type="hidden" name="row">
+      <button type="button" id="feedback-row-leave">Skriv om noe annet</button>
+    </div>
+    <fieldset id="feedback-kind">
       <legend class="soft">Hva gjelder det?</legend>
       <label><input type="radio" name="kind" value="feil" checked> Noe i innholdet er feil, for eksempel en kobling, et tall eller en tekst</label>
       <label><input type="radio" name="kind" value="teknisk"> Noe på siden virker ikke</label>
@@ -72,6 +83,7 @@
       <label><input type="radio" name="kind" value="vurdering"> Faglig vurdering av et utkast merket «Ikke validert»</label>
       <label><input type="radio" name="kind" value="annet"> Annet, eller et spørsmål uten kilde</label>
     </fieldset>
+    <div id="feedback-where">
     <label for="feedback-area" class="soft">Hvilket område gjelder det?</label>
     <select id="feedback-area" name="area">
       <option value="">Vet ikke, eller noe annet</option>
@@ -89,6 +101,7 @@
       <option value="roller">Roller («Vis som») og forsiden</option>
       <option value="data">Dataene, kilder og lisens</option>
     </select>
+    </div>
     <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
     <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required></textarea>
     <div id="feedback-source" class="proof">
@@ -116,6 +129,7 @@
 <!-- include: history.js -->
 <!-- include: find.js -->
 <!-- include: lists.js -->
+<!-- include: outdated.js -->
 <!-- include: ki.js -->
 <!-- include: explorer.js -->
 <!-- include: explore.js -->

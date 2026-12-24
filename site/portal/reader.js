@@ -524,6 +524,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
   }
+  // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
+  if (parts[0] === "outdated-references") {
+    if (params.kind && !["law", "forskrift"].includes(params.kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await file("outdated_references.json").catch(missing("Dette bygget har ingen liste over mulige utdaterte henvisninger"))).filter(r => !params.kind || r.document_kind === params.kind);
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "outdated_references", { ...page, rows: rows.length, checked: rows.filter(r => r.checks.length).length });
+  }
   // Supervision and sanctions a kommune can meet: one file holds every row, in the API's order.
   const powers = () => file("supervision_powers.json").catch(missing("Dette bygget har ingen tilsynshjemler"));
   if (parts[0] === "supervision-powers") {

@@ -466,6 +466,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_supervision:
         writer.write("data/supervision_powers.json", [api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)])
 
+    # --- possible outdated references, each with the checks made of it: every row the words do not explain (only when the build has them) ---
+    has_outdated = api._has_table(db, "outdated_reference")
+    if has_outdated:
+        checks = api.outdated_checks(db)
+        writer.write("data/outdated_references.json", [api.outdated_reference(dict(r), checks) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)])
+
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
         writer.write("data/screening.json", [dict(r) for r in db.execute(
@@ -539,6 +545,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_more_duties": ([*api.more_duties_say(db)] if has_more_duties else []),
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
+        "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
         "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
@@ -581,6 +588,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"more_duties": provenance("more_duty", "document"), "document_more_duties": provenance("more_duty", "section")} if has_more_duties else {}),
                        **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
                        **({"kor_duties": provenance("kor_duty", "kor_link")} if has_kor else {}),
+                       **({"outdated_references": provenance(*api.OUTDATED_TABLES, *(("outdated_reference_check",) if api._has_table(db, "outdated_reference_check") else ()))} if has_outdated else {}),
                        **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
@@ -602,6 +610,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_reporting_duties": has_reporting,
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
+        "has_outdated_references": has_outdated,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_hearings": has_hearings,
@@ -631,7 +640,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "circular_requirements": api.FOUND_BY_TWO_MODELS,
-                       "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
+                       "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
