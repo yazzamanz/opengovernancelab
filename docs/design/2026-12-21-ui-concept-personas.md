@@ -182,7 +182,7 @@ The base stays: the neutral surfaces, the blue accent, the 4 and 8 px corners an
 
 **Colour by meaning, used the same way everywhere:**
 
-- green "Kan brukes"; blue "Første utkast"; amber "Ikke validert" and "Lisens ikke bekreftet"; grey for neutral facts ("Lov", "Forskrift");
+- green "Kan brukes"; blue "Første utkast"; amber "Ikke validert"; grey for neutral facts ("Lov", "Forskrift");
 - one set of five colours for the kinds of thing in diagrams and legends (law, regulation, section, service, form), always with a text label or a line pattern as well;
 - the accent blue for links, the primary button and key figures only.
 

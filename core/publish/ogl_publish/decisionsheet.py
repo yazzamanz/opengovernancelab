@@ -6,7 +6,7 @@ file of drafts (``--model-drafts``). No model is called here or on the portal. T
 **Two kinds of fault, and they end differently.**
 
 - *The sheet itself is wrong* (``form_faults``): an option lacks a point the others have, a claim names no fact, no fact is
-  a section of a law, a figure is typed in, a field is there that the format does not know, such as a score. That does not
+  a section of a law, a figure is typed in, a field is there that the format does not know, such as a score, or a text proposes to take money from one group for another. That does not
   change from night to night, so it is a hard check: the build stops.
 - *The sheet no longer fits tonight's data* (``check``): a cited section is gone, repealed or worded in another way, a
   figure has changed. Then the analysis may no longer follow. The sheet is left out whole, the build's notes say why, and
@@ -28,6 +28,7 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
+from .kommunebrief import MOVES_MONEY
 from .modeltext import REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
 
 KIND = "decision_sheet"
@@ -308,6 +309,8 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
         return out
     out += [("figure_typed_in", where) for where, text in _loose_texts(sheet) if typed_figures(text) or _PLACE.search(text)]
     out += [("form", f"{where}: sets one option above the others") for where, text in _loose_texts(sheet) if _RANKS.search(text)]
+    # What an outside source says may be told in a fact. The sheet's own words propose no such thing: that is a political question.
+    out += [("moves_money", where) for where, text in [*((w, s["text"]) for w, s in statements(sheet)), *_loose_texts(sheet)] if MOVES_MONEY.search(text)]
     if not _text(sheet["sections_sha256"]):
         out.append(("form", "sections_sha256: the checksum of the cited sections' text"))
     if not any(facts[f]["from"] == "section" for f in _used(sheet)):
