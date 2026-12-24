@@ -55,6 +55,8 @@ DOCUMENTS: Mapping[str, Mapping[str, Any]] = {
     "r35-2026": {  # the publisher's page, which a person saved on 23 December 2026: its robots.txt lets no program but search engines ask for it
         "title": "Rundskriv til Lov om sosiale tjenester i arbeids- og velferdsforvaltningen", "number": "R35-00", "kind": "Rundskriv", "issuer": "Arbeids- og velferdsdirektoratet",
         "edition": "2026-12-08", "edition_is": "saved_by_a_person", "publisher_url": "https://lovdata.no/nav/rundskriv/r35-00", "read_from": "https://lovdata.no/nav/rundskriv/r35-00",
+        # What the models read before that day they read in the edition of 2020; a program found the same words in the saved page.
+        "saved_on": "2026-12-23", "read_before_in": {"edition": "2020-07-01", "url": "https://pvi.no/onewebmedia/LOVER%20OG%20FORSKRIFTER/Rundskriv%20til%20Lov%20om%20sosiale%20tjenester%20i%20NAV%20-%20Lovdata.pdf"},
         "held_against": SOCIAL_LAWS + ". Krav som er nye eller endret siden 2020, er også sammenlignet med deler av kommuneloven, helse- og omsorgstjenesteloven, plan- og bygningsloven, tolkeloven, "
                                       "arbeids- og velferdsforvaltningsloven og lov om kommunenes ansvar på det boligsosiale feltet"},
     "h-2-14": {
@@ -87,7 +89,10 @@ CIRCULAR_REQUIREMENT = Table(
         Column("circular_number", nullable=False, description="the publisher's number, or what the document is called where it has none"), Column("circular_kind", nullable=False), Column("issuer", nullable=False),
         Column("edition", nullable=False, description="the day of the edition that was read"),
         Column("edition_is", nullable=False, description="older: a newer edition is in force and was not read; publishers_own: read at the publisher; saved_by_a_person: the publisher's own page, saved by a person since the site lets no program read it; only_one_known: no later edition was found"),
-        Column("publisher_url", nullable=False, description="the document at its publisher"), Column("read_from", nullable=False, description="the copy that was read, at the page of the PDF or the section's place on the web page"),
+        Column("saved_on", description="the day a person saved the page, for saved_by_a_person"),
+        Column("publisher_url", nullable=False, description="the document at its publisher"), Column("read_from", nullable=False, description="where the quote stands: the copy, at the page of the PDF or the section's place on the web page"),
+        Column("models_read_edition", description="set when the models read the requirement in an older edition than edition, before the page was saved; a program then found the same words in the saved page"),
+        Column("models_read_url", description="the copy of that older edition"),
         Column("held_against", nullable=False, description="the laws the readers looked in; what stands in another law may have been missed"),
         Column("section_id", nullable=False, description="the section the circular's passage is about"), Column("section_document_id", nullable=False),
         Column("under", description="the heading in the document"), Column("quote", nullable=False, description="the document's own words"),
@@ -146,6 +151,11 @@ def _place(of: Mapping[str, Any], record: Mapping[str, Any]) -> str:
     return f"{of['read_from']}#page={record['pdf_page']}" if record["pdf_page"] else record["page_url"]
 
 
+def _earlier(of: Mapping[str, Any], read_on: str) -> Mapping[str, Any]:
+    """The edition the models read, when they read the requirement before the page was saved; else nothing."""
+    return of["read_before_in"] if of.get("saved_on") and read_on < of["saved_on"] else {}
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     sections = {s["id"]: s for s in build.rows("section")}
     titles = {d["id"]: d["short_title"] or d["title"] for d in build.rows("document")}
@@ -164,7 +174,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         of, ks = DOCUMENTS[r["document"]], r["raised_by_ks"]
         rows.append({
             "id": r["id"], "place": place, "circular_id": r["document"], "circular_title": of["title"], "circular_number": of["number"], "circular_kind": of["kind"], "issuer": of["issuer"],
-            "edition": of["edition"], "edition_is": of["edition_is"], "publisher_url": of["publisher_url"], "read_from": _place(of, r), "held_against": of["held_against"],
+            "edition": of["edition"], "edition_is": of["edition_is"], "saved_on": of.get("saved_on"), "publisher_url": of["publisher_url"], "read_from": _place(of, r), "held_against": of["held_against"],
+            "models_read_edition": _earlier(of, r["written_on"]).get("edition"), "models_read_url": _earlier(of, r["written_on"]).get("url"),
             "section_id": r["section_id"], "section_document_id": about["document_id"], "under": r["under"], "quote": r["quote"], "strength": r["strength"], "asks": r["asks"],
             "stands_in": r["stands_in"] if r["stands_in"] == r["second_reading"] else "models_differ", "first_reading": r["stands_in"], "second_reading": r["second_reading"],
             "law_section_id": r["law_section_id"], "law_section_number": law and law["number"], "law_document_id": law and law["document_id"], "law_document_title": law and titles.get(law["document_id"]),

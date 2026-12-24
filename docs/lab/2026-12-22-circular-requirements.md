@@ -50,7 +50,7 @@ The health circular follows its law more closely than R-35 does: 37 per cent of 
 
 R-35 was first read in the edition of 1 July 2020, in a print at pvi.no, and gave 608 requirements. On 23 December 2026 the owner saved the page as it stands today, and the reading was brought up to it:
 
-- **566 of the 608 stand word for word in the circular today.** A program compared letters and figures. Their readings are kept, with the quote in today's spelling and a link to its place. 42 of them said something about the law or the edition that no longer fits, and were read again by both models.
+- **566 of the 608 have the same words in the circular today** (563 different quotes, since a few stand in more than one row). A program compared letters and figures only, so signs, capitals and spaces can differ; the quote we show is today's. The readings are kept, with a link to the quote's place. For 524 of them the models read the edition of 2020 and not the saved page, and the portal says so beside each. The other 42 said something about the law or the edition that no longer fits, and were read again by both models.
 - **42 are changed or gone.** They are taken out. Some are in again in their new words. Among those gone: that the kommune should set up forums for general cooperation, and that internal control should be close to daily work.
 - **81 are new or in new words.** A program found the sentences that were not in the edition from 2020, and the two models read those as before: Fable 5.2 first, then Opus 5.6 without seeing the answers. One was left out since the act falls on the child coordinator, and three sentences were put right after the second reading.
 

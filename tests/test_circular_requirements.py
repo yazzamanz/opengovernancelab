@@ -216,8 +216,8 @@ def test_the_page_keeps_the_three_voices_apart(site):
     said = render("requirementsBlock", get(site[1], f"/v1/sections/{S1}/circular-requirements"))
     words = text(said)
     assert "Krav til kommunen som står i rundskriv (5)" in words and "Ikke validert" in words and "ikke en plikt i lov eller forskrift" in words
-    assert "2 krav går lenger enn lovens ord, ifølge KI. 1 krav fant KI ikke i loven. 1 krav står også i loven. Om 1 krav er KI-modellene uenige. En KS-rapport ber om endring av 1 krav." in words
-    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, 22.12.2026." in words and "fant vi" not in words   # rule 4: the models and the day, and whose finding it is
+    assert "2 krav går lenger enn lovens ord, ifølge KI. 1 krav fant KI ikke i loven. 1 krav står også i loven, ifølge KI. Om 1 krav er KI-modellene uenige. En KS-rapport ber om endring av 1 krav." in words
+    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, sist 22.12.2026." in words and "fant vi" not in words   # rule 4: the models and the day, and whose finding it is
     assert "H-2/14 sier: Kommunen skal gjøre ting nummer 3." in words and "Loven sier: " in words and "KI om forskjellen: Rundskrivet setter en frist." in words and "Skrevet av KI" in words
     assert "Første modell: går lenger enn loven. Andre modell: ikke funnet i loven." in words and "Forslag fra KI" in words
     assert any(a["attrs"]["href"].startswith(step.KS_REPORT) for a in find(said, "a")) and "KS-rapport foreslår at kravet fjernes (punkt A3)" in words
@@ -237,12 +237,22 @@ def test_an_older_edition_and_the_copy_it_was_read_in_are_named_where_the_quote_
 
 
 @needs_node
-def test_a_page_a_person_saved_is_said_to_be_that_and_each_quote_opens_its_place_there(tmp_path, monkeypatch, records):
-    place = step.DOCUMENTS["r35-2026"]["read_from"] + "#KAPITTEL_5-1-2-4"
-    build = built_with(tmp_path, monkeypatch, [reading(1, "circular", document="r35-2026", pdf_page=None, page_url=place)])
-    said = render("requirementsBlock", get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements"))
-    assert "R35-00 sier: " in text(said) and "utgaven fra 8.12.2026. Et menneske lagret nettsiden 23.12.2026, og KI leste den lagrede filen." in text(said) and "en kopi på" not in text(said)
-    assert place in [a["attrs"]["href"] for a in find(said, "a")] and failed(build) == []
+def test_a_page_a_person_saved_says_what_ai_read_in_the_file_and_what_in_an_older_edition(tmp_path, monkeypatch, records):
+    """QA on PR 561: a requirement read before the page was saved must not be said to be read from the saved file."""
+    of, place = step.DOCUMENTS["r35-2026"], step.DOCUMENTS["r35-2026"]["read_from"] + "#KAPITTEL_5-1-2-4"
+    r35 = {"document": "r35-2026", "pdf_page": None, "page_url": place}
+    build = built_with(tmp_path, monkeypatch, [reading(1, "circular", **r35), reading(2, "circular", **r35), reading(3, "circular", written_on=of["saved_on"], **r35)])
+    assert [r["models_read_edition"] for r in build.rows("circular_requirement")] == ["2020-07-01", "2020-07-01", None] and failed(build) == []
+    body = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements")
+    said = render("requirementsBlock", body)
+    words, links = text(said), [a["attrs"]["href"] for a in find(said, "a")]
+    assert "utgaven fra 8.12.2026. Et menneske lagret nettsiden 23.12.2026. KI leste 1 krav i den lagrede filen. KI leste 2 krav i utgaven fra 1.7.2020, i en kopi på pvi.no" in words
+    assert "Et program fant de samme ordene i den lagrede filen." in words and words.count("KI leste kravet i utgaven fra 2020.") == 2
+    assert {place, of["read_before_in"]["url"]} <= set(links)
+    only_new = text(render("requirementsBlock", {**body, "data": [r for r in body["data"] if not r["models_read_edition"]]}))
+    assert "KI leste 1 krav i den lagrede filen." in only_new and "1.7.2020" not in only_new and "KI leste kravet i utgaven fra 2020." not in only_new
+    only_old = text(render("requirementsBlock", {**body, "data": [r for r in body["data"] if r["models_read_edition"]]}))
+    assert "KI leste 2 krav i utgaven fra 1.7.2020" in only_old and "krav i den lagrede filen" not in only_old
 
 
 def test_no_reading_points_at_a_number_only_the_readers_had():
@@ -253,8 +263,8 @@ def test_no_reading_points_at_a_number_only_the_readers_had():
 @needs_node
 def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
     words = text(render("askedSections", get(site[1], f"/v1/documents/{LAW}/circular-requirements")))
-    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, og 1 står også i loven." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
-    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, 22.12.2026." in words and "slik KI leser dem, står først" in words   # rule 4: the models and the day
+    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, og 1 står ifølge KI også i loven." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
+    assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, sist 22.12.2026." in words and "slik KI leser dem, står først" in words   # rule 4: the models and the day
     assert "ikke plikter i lov" in words
 
 
