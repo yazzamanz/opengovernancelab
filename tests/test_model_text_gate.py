@@ -418,7 +418,7 @@ def test_the_gates_exceptions_are_one_list_with_a_reason_each_and_the_contract_h
     contract = (ROOT / "docs" / "contract" / "CONTRACT.md").read_text("utf-8")
     for name, reason in modeltext.NOT_THROUGH_THE_GATE.items():
         assert reason.strip() and f"`{name}` is named in `NOT_THROUGH_THE_GATE`" in contract, name
-    assert set(modeltext.OTHER_KINDS) <= set(modeltext.NOT_THROUGH_THE_GATE)
+    assert set(modeltext.OTHER_KINDS.values()) <= set(modeltext.NOT_THROUGH_THE_GATE) == set(modeltext.MARKS_HELD_BY)
 
 
 def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate_or_in_the_list():
@@ -437,7 +437,7 @@ def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_che
     build = law_build(tmp_path)
     build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     if own_check is not None:
-        build.check(modeltext.ONLY_WHILE_CHECKED["service_solution"], own_check)
+        build.check(modeltext.MARKS_HELD_BY["service_solution"], own_check)
     modeltext.guard(build, {})
     assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 

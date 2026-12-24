@@ -113,6 +113,13 @@ def test_a_law_page_says_what_stands_outside_its_sections(folder):
         assert all(html.escape(o["title"]) in text for o in outside[:plainpages.NAMED] if o["title"])
 
 
+def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
+    """The years' pages have the short texts that are not divided into sections; only annexes and long texts are left out (issue #562)."""
+    text = (folder / "les" / "index.html").read_text("utf-8")
+    left_out = text[text.index("Ikke med på disse sidene"):]
+    assert "vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer" in left_out and "annen tekst utenfor paragrafene" not in left_out
+
+
 def test_documents_without_sections_stand_on_one_page_a_year(folder):
     """Their own pages would take a tenth of the files a host lets the folder have."""
     page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")

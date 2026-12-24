@@ -51,11 +51,14 @@ SOURCE_PAGES = [
     ("brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"),
     ("ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"),
     ("stortinget", "Stortinget", "https://data.stortinget.no/"),
+    ("regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"),
     ("fdk", "Felles datakatalog", "https://data.norge.no/nb/services"),
     ("helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"),
     ("udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"),
     ("nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"),
     ("bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"),
+    ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
+    ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
 # The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
@@ -196,7 +199,7 @@ class _Pages:
         note = link_note(href, self.noted)
         if note is None:
             return a(whole(href), words)
-        return a(whole(href), words) + f" ({escape(note[1])})" if note[0] else f"{escape(words)} ({escape(note[1])} Adressen er <code>{escape(href)}</code>)"
+        return a(whole(href), words) + f" ({escape(note[1].rstrip('.'))})" if note[0] else f"{escape(words)} ({escape(note[1])} Adressen er <code>{escape(href)}</code>)"
 
     def section(self, here: str, section_id: str | None, words: str) -> str:
         there = self.section_page.get(section_id or "")
@@ -315,7 +318,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 pages.section_page[s["id"]] = f"{name}#{anchor}"
         state = in_force_words(about["in_force_state"], about["in_force_next"], kind, about.get("in_force_decrees"))
         head = [p(f"<strong>{escape(state)}.</strong>") if state else "",
-                p(escape(title), ". ", "Lov" if kind == "law" else "Forskrift", f" {escape(lov_id)}. ", pages.web(about["eli"], "Åpne hos Lovdata"), ".")]
+                p(escape(title.rstrip(".")), ". ", "Lov" if kind == "law" else "Forskrift", f" {escape(lov_id)}. ", pages.web(about["eli"], "Åpne hos Lovdata"), ".")]
         intro = [p(f"{number(about['sections'])} paragrafer eller deler. {number(about['referred_by_others'])} henvisninger hit fra andre lover og forskrifter.")]
         if whole["last_change"]:
             intro.append(p("Sist endret ved ", escape(", ".join(c["act_href"] for c in whole["last_change"])), f", gjelder fra {day(whole['last_change'][0]['in_force'])}."))
@@ -340,7 +343,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
-            bare[lov_id[:4]].append("\n".join([f'<h2 id="{key.replace(":", "-")}">{escape(titles[key])}</h2>', *(h for h in head if h), intro[1] if whole["last_change"] else "",
+            bare[lov_id[:4]].append("\n".join([f'<h2 id="{key.replace(":", "-")}">{escape(titles[key])}</h2>', *(h for h in [*head, intro[1] if whole["last_change"] else ""] if h),
                                                *words, p("Dataene: ", ", ".join(pages.file(here, f) for f in [f"doc/{key.replace(':', '-')}.json", *outside_file]), ".")]))
             continue
         for n, (name, part) in enumerate(zip(names, parts), 1):
@@ -670,7 +673,7 @@ def _index(pages: _Pages) -> None:
             "<code>#document/law:2005-06-17-64</code>, <code>#section/…</code> og <code>#lab/…</code>: loven med den datoen og det nummeret i " + pages.to(here, "lover.html", "lover") + " eller " + pages.to(here, "forskrifter.html", "forskrifter"),
             "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer")]),
         "<h2>Ikke med på disse sidene</h2>",
-        p("KI-oppsummeringen og nøkkeltallene for hver kommune, vedlegg og annen tekst utenfor paragrafene, EU-rettsakter, tilsyn, historikken til hver paragraf, etatenes kommentarer til paragrafene, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
+        p("KI-oppsummeringen og nøkkeltallene for hver kommune, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen for hver, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 

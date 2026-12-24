@@ -78,7 +78,12 @@ TOTALS_SELECT = {"KOKkommuneregion0000": [COUNTRY], "KOKregnskapsomfa0000": [SCO
                  "KOKart0000": list(TOTAL_ARTS), "ContentsCode": ["KOSbelop0000"], "Tid": "top(1)"}
 
 
-def function_totals(dataset: dict[str, Any], url: str, retrieved_at: str) -> list[dict[str, Any]]:
+# The same for the fylkeskommuner, whose functions are in a table of their own. Region EAFK is SSB's "Landet"; Oslo, which is both, is in it.
+FYLKE_TOTALS_TABLE, FYLKE_COUNTRY = "12368", "EAFK"
+FYLKE_TOTALS_SELECT = {"KOKfylkesregion0000": [FYLKE_COUNTRY], **{k: v for k, v in TOTALS_SELECT.items() if k != "KOKkommuneregion0000"}}
+
+
+def function_totals(dataset: dict[str, Any], url: str, retrieved_at: str, table: str = TOTALS_TABLE, country: str = COUNTRY) -> list[dict[str, Any]]:
     """One record per KOSTRA function: SSB's code and label, the year, net and gross expenditure in 1000 kroner.
 
     A cell SSB leaves without a figure is ``None``, with SSB's own mark; it is never read as zero.
@@ -92,7 +97,7 @@ def function_totals(dataset: dict[str, Any], url: str, retrieved_at: str) -> lis
         cell = dict(zip(dataset["id"], codes))
         key = (cell["KOKfunksjon0000"], cell["Tid"])
         record = by_function.setdefault(key, {
-            "id": f"ssb:{TOTALS_TABLE}:{COUNTRY}:{key[1]}:{key[0]}", "table": TOTALS_TABLE, "region": COUNTRY, "scope": SCOPE,
+            "id": f"ssb:{table}:{country}:{key[1]}:{key[0]}", "table": table, "region": country, "scope": SCOPE,
             "year": key[1], "function": key[0], "function_label": names.get(key[0], key[0]), "unit": "1000 kr", "marks": {},
         })
         field = TOTAL_ARTS[cell["KOKart0000"]]

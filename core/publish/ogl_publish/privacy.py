@@ -71,6 +71,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
     ("data/service_types.json", "authority_name"): _BODY,
+    ("data/section_services.json", "authority_name"): _BODY,
     ("table form", "owner_name"): _BODY,
     ("data/forms.json", "owner_name"): _BODY,
     ("data/form_links.json", "owner_name"): _BODY,
@@ -103,7 +104,7 @@ NAMED: dict[tuple[str, str], str] = {
 KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
-_FORM = "the purpose of a form, as Oppgaveregisteret writes it"
+_FORM = "the purpose of a form and what it asks for, as Oppgaveregisteret writes it"
 _LAW = "the text of a law or a regulation, as Lovdata publishes it"
 _LAW_BEFORE = "the text of a law or a regulation, as Lovdata published it before it changed"
 ADDRESSES: dict[str, str] = {
@@ -120,6 +121,8 @@ ADDRESSES: dict[str, str] = {
     "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table more_duty": _LAW,
+    "data/more_duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
     "data/kor_duties.json": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
     "table reporting_duty": _LAW,

@@ -108,6 +108,8 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         "legal_links_by_pattern": dict(sorted(Counter(l["pattern"] for l in links).items())),
         "law_links_with_a_section": sum("/§" in (l["target_url"] or "") for l in laws),
         "law_links_without_a_section": sum("/§" not in (l["target_url"] or "") for l in laws),
+        "forms_with_hours": sum(r["content"]["hours_per_year"] is not None for r in records),
+        "hours_per_year": round(sum(r["content"]["hours_per_year"] or 0 for r in records)),
         "links_whose_reference_may_be_a_span": sum(l["reference_may_be_a_span"] for l in links),
         "links_whose_reference_has_a_span": sum(bool(l["spans_as_written"]) for l in links),
         "links_to_a_section_between_the_ends_of_a_span": sum(l["section_between_the_ends_of_a_span"] for l in links),

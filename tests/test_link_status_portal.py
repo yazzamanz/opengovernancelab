@@ -125,7 +125,7 @@ def shown(function: str, argument: dict, rows: list[dict] = RECORDS) -> dict:
     return render(f"((x) => {{ for (const r of {json.dumps(marks)}) linksNoted.set(r.url, r); return el('div', {{}}, {function}(x)); }})", argument)
 
 
-A_FORM = {"title": "Skogfond", "number": "LDIR-910", "owner_name": "Landbruksdirektoratet", "web_address": FORM_PAGE, "source_uri": "https://data.brreg.no/oppgaveregisteret/api/skjema/101"}
+A_FORM = {"title": "Skogfond", "number": "LDIR-910", "owner_name": "Landbruksdirektoratet", "web_address": FORM_PAGE, "register_page": "https://data.brreg.no/oppgaveregisteret/oppslag/skjema/101"}
 
 
 @needs_node
@@ -153,21 +153,21 @@ def test_what_is_no_web_address_is_text(address):
 def test_a_link_without_a_clear_answer_is_still_a_link_with_a_note(answer, words):
     """A timeout, a fault at the site or an odd answer does not say that the page is gone; a reader may well get through."""
     page = shown("formPage", A_FORM, [record(FORM_PAGE, *answer)])
-    assert find(page, "a")[0]["attrs"]["href"] == FORM_PAGE and "Skjemaets side hos etaten. " + words in text(page)
+    assert FORM_PAGE in [a["attrs"]["href"] for a in find(page, "a")] and "Skjemaets side hos etaten. " + words in text(page)
     assert "finnes ikke" not in text(page) and "Registeret kaller skjemaet" in text(page)
 
 
 @needs_node
 @pytest.mark.parametrize("address", ["https://etat.example.no/a", "https://etat.example.no/d", "https://ny.example.no/ikke-sjekket"])
 def test_a_link_that_worked_or_was_refused_or_not_checked_is_a_plain_link(address):
-    page = shown("formPage", {**A_FORM, "web_address": address})
+    page = shown("formPage", {**A_FORM, "web_address": address, "register_page": None})
     assert [a["attrs"] for a in find(page, "a")] == [{"href": address, "rel": "noopener"}] and text(page) == "Skjemaets side hos etaten"
 
 
 @needs_node
 def test_an_address_without_https_is_a_link_to_that_site_and_not_to_ours():
-    assert find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no"}), "a")[0]["attrs"]["href"] == "https://www.altinn.no"
-    assert not find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "source_uri": None}, [record("www.altinn.no", "dead", 404)]), "a")
+    assert find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "register_page": None}), "a")[0]["attrs"]["href"] == "https://www.altinn.no"
+    assert not find(shown("formPage", {**A_FORM, "web_address": "www.altinn.no", "register_page": None}, [record("www.altinn.no", "dead", 404)]), "a")
 
 
 def test_no_part_of_the_page_makes_a_link_to_an_address_in_the_data_by_itself():
