@@ -238,18 +238,20 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
+def check(brief: Mapping[str, Any], figures: Figures, key: str = "region_code") -> tuple[dict[str, Any] | None, list[str]]:
+    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
+
+    ``key`` is the field that says whom the brief is for: a kommune here, a role in ``ogl_publish.rolebrief``."""
+    if set(brief) != FIELDS - {"region_code"} | {key} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures)
+        return _check(brief, figures, key)
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
+def _check(brief: Mapping[str, Any], figures: Figures, key: str) -> tuple[dict[str, Any] | None, list[str]]:
+    outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
     facts: list[dict[str, Any]] = []
@@ -315,6 +317,6 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {"region_code": code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
             "facts": facts}, []

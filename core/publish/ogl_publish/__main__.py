@@ -51,6 +51,7 @@ def _build(args: argparse.Namespace) -> int:
         outdatedreferences,
         regelide,
         reporting,
+        rolebrief,
         rundskrivcomments,
         screening,
         servicecosts,
@@ -239,6 +240,7 @@ def _build(args: argparse.Namespace) -> int:
                                 licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
+        steps.append(rolebrief.run)  # after the law graph, which its quotes are looked up in
         steps.append(serviceideas.run)  # after the service areas, which an idea names
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
         from .steps import circularrequirements

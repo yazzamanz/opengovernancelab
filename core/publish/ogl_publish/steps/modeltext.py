@@ -26,7 +26,7 @@ from typing import Any
 
 from ogl_ontology.services import REASONING_ID
 
-from .. import decisionsheet, kommunebrief, serviceideas
+from .. import decisionsheet, kommunebrief, rolebrief, serviceideas
 from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
@@ -35,7 +35,7 @@ from . import accuracy, circularrequirements, moreduties
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, serviceideas.KIND: serviceideas.KIND,
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND,
                moreduties.KIND: "more_duty", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
@@ -76,6 +76,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                  "unreviewed, and a find by a model with both models, the day and the AI mark.",
     kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
                        "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
+    rolebrief.KIND: "a brief for one role (issue #159): the same shape and the same gate as a kommune's brief, and every quote from the law is looked up in the build, by "
+                    "ogl_publish.rolebrief. steps/rolebrief.py holds every row unreviewed, with model, version and the AI mark.",
     "service_type": "the list of services (issue #495): a name, who gets it and the sections it is read from, not a list of claims. steps/services.py holds "
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     serviceideas.KIND: "an idea for giving a service in another way (issue #160): it rests on what others have done as well as on law. ogl_publish.serviceideas holds it: what it says "
@@ -101,6 +103,7 @@ MARKS_HELD_BY: dict[str, str] = {
     **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
     decisionsheet.KIND: "decision sheet: every row carries generated_by, review_status unreviewed and the AI mark",
     kommunebrief.KIND: "kommune brief: every row carries generated_by, review_status unreviewed and the AI mark",
+    rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
     "circular_requirement": circularrequirements.MARKING,
