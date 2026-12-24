@@ -5,7 +5,8 @@
 const rolePage = (() => {
   const SHOWN = 5;
   // Where each role takes a decision further: the workbench where there is one, otherwise the list the work starts from.
-  const ON = { utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["law-decisions", "Se hva Stortinget har vedtatt"],
+  const ON = { departement: ["departementer", "Åpne siden til departementet ditt"],
+    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["law-decisions", "Se hva Stortinget har vedtatt"],
     naering: ["changed-sections/forms", "Se endrede paragrafer med skjemaer"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
   const law = r => docName(r.title, r.short_title), changed = r => "Loven sist endret" + (r.in_force ? " med virkning fra " + day(r.in_force) : "");
   const row = (to, words, under, ...more) => el("li", {}, to ? link(to, words) : words, under ? el("div", { class: "soft" }, under) : null, more);
@@ -15,6 +16,9 @@ const rolePage = (() => {
   const several = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
   // Each gives the heading, one line on what the list is, the rows, and the way to all of them.
   const READY = {
+    departement: async () => { const all = (await api("/ministries")).data.filter(m => /departementet$|^Statsministerens kontor$/.test(m.ministry));   // Lovdata names Stortinget here too
+      return { title: "Siden til hvert departement", lead: "Velg departementet ditt. Lovene og forskriftene er dem Lovdata oppgir at departementet har ansvar for.", all: ["departementer", "Se departementene side om side"],
+        rows: all.sort((a, b) => a.ministry.localeCompare(b.ministry, "nb")).map(m => row("departementer/" + enc(m.ministry), m.ministry, several(m.laws, "lov", "lover") + " · " + several(m.regulations, "sentral forskrift", "sentrale forskrifter"))) }; },
     utreder: async () => { const body = await api("/changed-sections", { limit: SHOWN });
       return { title: "Paragrafer som nylig er endret", lead: "Velg en og se hva som bygger på den, hvem den berører, og alternativene.", all: ["changed-sections", "Se alle endrede paragrafer"],
         rows: body.data.map(r => row("arbeidsbenk/paragraf/" + enc(r.section_id), law(r) + " " + sectionHead(r.number), changed(r))) }; },

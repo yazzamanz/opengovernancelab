@@ -25,7 +25,7 @@ from .kommunebrief import check as check_brief
 from .modeltext import Sources
 
 KIND = "role_brief"
-ROLES = ("utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier")   # the keys of ROLES in site/portal/src/front.js; the kommuneleder has the kommune's own page
+ROLES = ("departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier")   # the keys of ROLES in site/portal/src/front.js; the kommuneleder has the kommune's own page
 NO_FIGURES = Figures((), (), (), ())
 
 

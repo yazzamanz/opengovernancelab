@@ -97,7 +97,7 @@ def test_with_no_role_the_page_is_the_heading_the_search_and_six_groups_holding_
 def test_before_a_role_is_chosen_every_persona_stands_with_its_challenge_and_what_it_has_to_decide(pages: dict):
     """The owner on 24 Dec 2026: "I don't see any of the personas, their challenges, and the foundation for the decision space"."""
     roles = re.findall(r'^  ([a-z]+): \{ letter: "[A-Z]", name: "([^"]+)"', FRONT[FRONT.index("const ROLES = {"):], re.M)
-    assert len(roles) == 7 and len(pages["alle"]["cards"]) == 7
+    assert len(roles) == 8 and len(pages["alle"]["cards"]) == 8
     for (_, name), card in zip(roles, pages["alle"]["cards"]):
         challenge, choice = card[len(name):].split("Du må velge: ")
         assert card.startswith(name) and len(challenge.split()) > 6 and len(choice.split()) > 4, card
@@ -124,7 +124,7 @@ def test_a_role_puts_its_tasks_first_and_hides_nothing(pages: dict, role: str):
 
 def test_a_roles_thing_stands_first_among_the_groups_when_tasks_are_left_in_it():
     assert "[...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first))" in HOME and 'key === first ? " first" : ""' in HOME
-    assert re.search(r"FIRST_THING = \{ kommuneleder: \"kommune\", utreder: \"lover\"", HOME)
+    assert re.search(r"FIRST_THING = \{ kommuneleder: \"kommune\", departement: \"stortinget\", utreder: \"lover\"", HOME)
 
 
 def test_the_start_search_is_wired_through_the_page_and_no_part_hands_el_a_handler_it_does_not_wire():
