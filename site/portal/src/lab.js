@@ -195,9 +195,9 @@ async function kommuneNames(withFigures) {
 // choice the reader makes is kept: a kommune opened from someone's link does not take the place of their own.
 async function kommuneView(asked) {
   const code = asked || keep.get("kommune") || "alle";
-  const [whole, types, areas, duties, changed, sheets, side] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
+  const [whole, types, areas, duties, changed, sheets, side, hearings] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
     changedAll().catch(notThere), api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null),
-    /^\d{4}$/.test(code) ? api("/kommuner").catch(notThere) : null]);   // the page stands without them, and says so
+    /^\d{4}$/.test(code) ? api("/kommuner").catch(notThere) : null, api("/hearings").catch(error => error && error.failed ? { failed: true } : null)]);   // the page stands without them, and says so
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = await kommuneNames(withFigures);
   const chosen = kommuner.find(k => k.code === code) || null;
@@ -321,6 +321,9 @@ async function kommuneView(asked) {
       el("p", { class: "soft" }, "Paragrafer der Lovdatas note nevner lovens siste endring, og som en tjeneste bygger på, slik prosjektet leser loven. Datoen er når den endringen gjelder fra."),
       el("p", {}, el("label", { for: "endringer-vindu" }, "Tell endringer som gjelder: "), windowPick), onlyMine ? el("p", {}, onlyMine, " ", el("label", { for: "endringer-folger" }, "Bare områdene jeg følger")) : null, changedBody,
       el("p", { class: "not-in-note" }, link("changed-sections/service-types", "Se listen over endrede paragrafer"), " · ", link("changes", "Følg endringene som feed"))) : null;
+  const heard = kommuneHearings(hearings, chosen, types.data, withFigures, own), hearingsBody = hearings && !hearings.failed ? hearings : null;
+  const heardTab = heard ? jump("k-horinger", "Høringer" + (heard.count === null ? "" : " (" + number(heard.count) + ")")) : null;
+  if (heard && heard.short) heard.short.append(jump("k-horinger", "Se høringene"));
   if (chosen) {
     const foundHere = keep.get("fant") === chosen.code, saved = keep.get("lagret") === chosen.code; keep.set("fant", ""); keep.set("lagret", "");   // said once, right after the choice
     const other = home && home.code !== chosen.code, panel = el("details", { class: "bytt not-in-note" }, el("summary", {}, "Bytt kommune"), picker);
@@ -334,16 +337,17 @@ async function kommuneView(asked) {
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d)) : null;
+    const matters = decisionsFor(sheets, chosen.code), farDown = said || matters.length;   // then the hearings are said at the top too
     const alike = side ? sameFuture(side, chosen) : null;
-    const jumps = el("p", { class: "tabs row" }, whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), alike ? jump("k-samme", "Samme framtid") : null, touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
+    const jumps = el("p", { class: "tabs row" }, whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null, heardTab, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), alike ? jump("k-samme", "Samme framtid") : null, touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, alike, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
+      heard && farDown ? heard.short : null, said, matters, heard && heard.section, picture || jumps, areaTable, alike, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
-    foot(...[types, areas, duties, whole, side].filter(Boolean));
+    foot(...[types, areas, duties, whole, side, hearingsBody].filter(Boolean));
     return;
   }
   const title = el("h1", { class: "small" }, "Hva må en kommune levere, hvordan og hvorfor?");
@@ -357,7 +361,8 @@ async function kommuneView(asked) {
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), "alle kommuner, regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),
-    el("p", { class: "tabs" }, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
+    el("p", { class: "tabs" }, heardTab, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
+    heard && heard.section,
     accounts,
     services,
     changes,
@@ -366,5 +371,5 @@ async function kommuneView(asked) {
       el("p", {}, link("duties", "Se kandidatene, lov for lov"))) : null,
     el("p", { class: "soft" }, "Ikke med: forskrifter, rundskriv og veiledere, som ofte sier mer om hvordan enn loven gjør. Fylkeskommunens tjenester står i ", link("service-types", "hele listen"), "."),
     caveats(types));
-  foot(quotedOnly(types, []), areas, duties);
+  foot(quotedOnly(types, []), areas, duties, hearingsBody);
 }
