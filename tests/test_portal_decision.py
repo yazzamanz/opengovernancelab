@@ -67,9 +67,9 @@ def test_what_nobody_has_assessed_is_said_in_the_cell_and_for_all_the_courses():
 def test_every_statement_says_what_kind_it_is():
     block = drawn(sheet())
     for row in find(find(block, "tbody")[0], "tr")[:-1]:
-        named = "KI" in text(find(row, "th")[0]) or "Fakta" in text(find(row, "th")[0])
+        named = "KI" in text(find(row, "th")[0])
         for cell in find(row, "td"):
-            assert named or "Ikke vurdert" in text(cell) or "KI" in text(cell) or "Fakta" in text(cell), text(cell)
+            assert named or "Ikke vurdert" in text(cell) or "KI" in text(cell), text(cell)
     assert text(block).startswith("Forslag fra KI Prøvemodell 1, 22.12.2026") and SHEET["mark"] in text(block)
 
 
@@ -296,3 +296,10 @@ def test_the_way_goes_from_the_kommunes_list_by_its_own_links_to_a_finished_text
     matter = ways[1][1].rsplit("/", 1)[1]   # the workbench finds the sheet by the id in the address
     note = draft_of(next(x for x in [s] if x["id"] == matter), choice="del", why="Det er best for oss.")
     assert s["question"] in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note
+
+
+@needs_node
+def test_no_sentence_of_ais_is_called_a_fact_on_the_page_or_in_its_note():
+    """QA settled it on 24 Dec 2026: the comparison and the page before the meeting use the same labels."""
+    for words in (text(drawn(sheet())), text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet()]}))):
+        assert "Fakta er" not in words and "[Fakta]" not in words and "FaktaKommunestyret" not in words and "Fakta Kommunestyret" not in words and "Gjengitt av KI" in words
