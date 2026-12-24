@@ -169,6 +169,8 @@ def test_the_overview_counts_the_duty_candidates_and_jumps_to_them():
 
 def test_the_page_names_what_it_did_not_find_in_one_line_and_shows_no_row_of_zero():
     assert "around.filter(a => a.n).map(" in SECTION and '"Vi fant ikke " + listed(notFound)' in SECTION and "Det kan likevel finnes." in SECTION
+    # persona task P-4: a reader looking for what the kommuner spend must see that there is none, not guess it
+    assert 'none: areas && !areas.data.length ? "tall fra kommunene for et tjenesteområde" : null' in SECTION
     for empty in ('list("hjemmel", hjemmel, "")', 'list("henviser", henviser, "")', 'list("ut", ut, "")'):
         assert ".length ? " + empty in SECTION
 

@@ -38,6 +38,10 @@ def folder(tmp_path_factory) -> Path:
                        {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1", "pictures": 1}]
     next(n for n in graph["nodes"] if n["id"] == S1).update(pictures=2)
     next(n for n in graph["nodes"] if n["id"] == R1).update(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1", lovdata_url_built_by="connector")
+    # issue #544: a list of acts at the top of the letter, and text from one of them under it
+    graph["nodes"] += [{**letter, "id": f"outside_text:{LETTER}:kapittel-1", "ordinal": 3, "title": "Konsolidert forordning", "source_anchor": "kapittel-1",
+                        "text": "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)\n►MZ Forordning (EU) 2026/196"},
+                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -254,3 +258,12 @@ def test_the_plain_pages_give_the_ground_in_the_portals_own_words():
 def test_the_portal_and_the_plain_pages_agree_on_what_is_no_stated_licence():
     core = (ROOT / "site/portal/src/core.js").read_text(encoding="utf-8")
     assert f"const NOT_FOR_THESE = /{_NOT_FOR_THESE.pattern}/;" in core
+
+
+def test_text_to_be_followed_only_from_a_later_date_is_said_to_be_so(folder):
+    """In the words of the portal's own page (issue #544)."""
+    page = next(t for f in (folder / "les").rglob("*.html") if "►MZ Furan ◄MZ" in (t := f.read_text("utf-8")))
+    before = page[:page.index("►MZ Furan ◄MZ")]
+    dated = "<p>►MX viser tekst fra forordning (EU) 2026/1890. Den skal følges i EØS fra 1.1.2028, etter listen over rettsakter i forskriften.</p>"
+    undated = "<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.</p>"
+    assert before.count(dated) == 1 and before.count(undated) == 2 and before.rstrip().endswith(undated + "\n<p>")

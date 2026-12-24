@@ -353,6 +353,40 @@ def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
     assert [s["ledd"] for s in real_law(tmp_path, bracketed).sections.values()] == [4]
 
 
+def in_parts(tmp_path: Path, *parts: str) -> list[int]:
+    """The ledd counted in a section with these numbered parts. A "|" starts a ``legalP`` inside the part."""
+    def part(text: str) -> str:
+        own, *inside = text.split("|")
+        return '<article class="numberedLegalP">' + own + "".join(f'<article class="legalP">{one}</article>' for one in inside) + "</article>"
+    start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+    html = WAR_PENSIONS[:start] + "".join(map(part, parts)) + "</article></main></body></html>"
+    return [s["ledd"] for s in real_law(tmp_path, html).sections.values()]
+
+
+@pytest.mark.parametrize("parts", [
+    ("5.1 Stedsutvikling: Det skal legges til rette for boliger.",),                      # forskrift 2025-01-24-69 part 5
+    ("2. Partene skal sikre dette.", "3. Partene skal sikre mer."),
+    ("A. Er bare en del godkjent, skjer samordning.", "B. Ved samordning gjelder dette."),   # forskrift 1966-12-31-4089 § 1
+    ("«3. I tilfelle av alvorlig risiko skal myndigheten varsle.",),
+    ("(1) (Feriepengegrunnlaget)|Feriepenger beregnes av vederlaget.|Følgende inngår ikke.", "(2) (Den alminnelige prosentsats)|Arbeidstaker har rett til feriepenger."),   # ferieloven § 10
+    ("(1) Generelt|Bokstavene skal være like høye.", "(2) Luftfartøy lettere enn luft"),  # forskrift 2002-11-23-1332 § 4
+])
+def test_parts_with_another_number_or_a_heading_are_not_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
+    """The ledd stand inside such parts, and the count is not known (issue #522)."""
+    assert in_parts(tmp_path, *parts) == [0]
+
+
+@pytest.mark.parametrize("parts", [
+    ("(1) Navnet må ikke forveksles.|Når særlige grunner foreligger, kan navnet nektes.", "(2) Kongen kan gi forskrift."),   # partiloven § 3
+    ("(1) Banen skal merkes.", "*(2) Lysene skal være røde."),                           # an asterisk, forskrift 2006-07-06-968
+    ("(1) Styret oppnevner nemnda.", "2) Klagen skal være skriftlig."),                  # a bracket left out, forskrift 2024-10-24-3634 § 6-1
+    ("(1) Som selvstendig bolig regnes kun hus som<ul><li>innlagt vann</li></ul>|I boenhet der det bor flere, settes kravet til 20 kvadratmeter.", "(2) Bolig skal ha vann."),   # words before a list, forskrift 1999-11-19-1158 § 3-1-4
+    ("(1) Utregningene skal utføres.", "(2) Godkjenning av stabilitet:|Beregningene skal sendes inn."),   # one heading among ledd, forskrift 2011-02-08-130 § 9
+])
+def test_parts_in_brackets_are_still_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
+    assert in_parts(tmp_path, *parts) == [2]
+
+
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
     text = premise_findings("Hva krever barnevernloven § 4-5?", sources, DAY)[0]["text"]
     assert "«barnevernloven»" in text and "opphev" not in text
