@@ -330,7 +330,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
     assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
     # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
-    assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
+    assert 'utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ' in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
@@ -379,7 +379,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     assert '"aria-pressed"' in page and 'role: "status"' in page
     assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
     assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
-    assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
+    assert "part: true" not in page and '"Delvis lagt ut"' in page   # read from the issues now (issue #645)
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
