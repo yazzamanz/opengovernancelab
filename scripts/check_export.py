@@ -27,6 +27,19 @@ sys.path.insert(0, str(ROOT / "core" / "publish"))
 
 from ogl_publish.api import Api  # noqa: E402
 
+# The lists that come in one piece in the export and in pages from the API. One to a line, in alphabetical order (issue #620).
+PAGED = (
+    "/catalogue-services",
+    "/changed-sections",
+    "/decision-sheets",
+    "/kor-duties",
+    "/ministries",
+    "/more-duties",
+    "/outdated-references",
+    "/reporting-duties",
+    "/supervision-powers",
+)
+
 
 def dead_links_offered(dist: Path, db: sqlite3.Connection) -> list[str]:
     """The links that were dead when last asked and that the page would still offer as links (issue #424).
@@ -205,7 +218,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/outdated-references", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
+            if route in PAGED and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
