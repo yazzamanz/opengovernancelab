@@ -55,6 +55,7 @@ RULES = {
     "cites_nothing": "every claim names a fact, and every fact its source",
     "no_section": "every sheet has sections of a law among its facts, and what the law says of an option rests on one",
     "figure_typed_in": "no text holds a figure typed in; the build writes it from its own source",
+    "moves_money": "no sheet proposes to take money from one group and give it to another; that is a political question",
 }
 
 
