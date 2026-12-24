@@ -2003,16 +2003,18 @@ _MORE_SECTIONS = rf"(?:,|og|eller|til|og/eller|[–—-])\s*(?:§+\s*{SECTION_BO
 _BESIDE_SECTION_RE = re.compile(rf"(?:\s*(?:{_PART_OF_SECTION}|{_MORE_SECTIONS}))*+\s*", re.IGNORECASE | re.UNICODE)
 _DATE = r"(?:av\s+)?(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\.?\s+(?P<year>\d{2,4})(?:\s+(?:nr|nummer)\.?\s*(?P<nr>\d+))?"
 # The title of an act in running text. It ends at a sign or at a verb of the sentence. A point in a date ("9. juni"), in "nr." and in "m.v."
-# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn").
+# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn"). The last point of "m.v." belongs to the title;
+# the title goes on after it only to a date ("lov om løsgjengeri m.v. av 31. mai 1900").
 _TITLE_LIMIT = 120
 _VERB = r"\s+(?:kan|skal|må|er|var|blir|får|har|gis|gjelder|gjeld|gjelda|fastsettes|oppheves|suspenderes|trer|tilsvarende|bare)(?!\w)"
 _TITLE_ENDS_RE = re.compile(rf"\s*(?:[,.;:()§]|$)|{_VERB}", re.IGNORECASE)
 _DATE_AFTER_TITLE_RE = re.compile(r"^(?P<title>(?:(?!\blov\b|\bforskrift\b).)+?)\s+av\s+(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\s+(?P<year>\d{4})(?:,?\s+nr\.?\s*(?P<nr>\d+))?", re.IGNORECASE)
 _TITLE = (
     rf"(?P<title>(?:(?!{_VERB})"
-    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
+    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|(?<=[.\sm][mv])\.(?=\s+av\s+\d)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
     rf"{{3,{_TITLE_LIMIT}}})"
 )
+_AND_SO_ON_RE = re.compile(r"\bm(?:\.\s?)?[mv]$", re.IGNORECASE)
 _IN_AN_ACT_RE = re.compile(
     rf"i\s+(?:(?:lov|lova|loven|forskrift|forskriften|forskrifta)\s+(?:{_DATE}|nr\.?\s*\d+|om\s+(?!at\b){_TITLE})"
     rf"|(?P<name>[a-zæøå][a-zæøå\-]+(?:loven|lova|forskriften|forskrifta))"
@@ -2069,6 +2071,10 @@ def _other_act_named_after(text: str, end: int, builder: GraphBuilder) -> OtherA
             return OtherAct(kind_of_act + "…")
         else:
             words = re.sub(r"(?:\s+(?:av|nr)(?:\s+\d+)?\.?|\s+(?:og|eller|etter|for|ved|til|i|med))+$", "", words)
+            if text.startswith("§", found.end()):  # "… kapittel 4 eller tillegg etter § 3": the next citation has begun
+                words = re.sub(r"\s+(?:og|eller)\s+\w+$", "", words)
+            if _AND_SO_ON_RE.search(words) and text.startswith(".", found.end()):
+                words += "."
     if dated:
         month = next((i for i, m in enumerate(_MONTHS, start=1) if dated.group("month").lower().startswith(m)), 0)
         day = f"{dated.group('year')}-{month:02d}-{int(dated.group('day')):02d}"

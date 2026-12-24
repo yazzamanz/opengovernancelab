@@ -1,0 +1,78 @@
+---
+title: "Our list of kommune duties against a delegation register written by people"
+type: lab
+date: 2026-12-24
+status: proposed
+source: "KF Delegeringsreglement, the public page of one kommune (Kongsvinger), opened 24 December 2026, used to check and not copied; Lovdata's open packs, fetched 22 December 2026, NLOD 2.0"
+related:
+  issues: [122, 327, 374, 375, 594, 606]
+  prs: [481]
+---
+
+# Our list of kommune duties against a delegation register
+
+**About 8 in 10 of the duties in laws are on our two lists, not 97 per cent. Of the 304 sections of laws that the register's notes call a duty and we lack, 134 are real misses, 169 are not duties on a kommune by our definition, and 1 is not in our data.** Nearly all the clear misses never name a kommune, so we never read them. The sorting is by AI models. No lawyer has read a section.
+
+## What was done
+
+1. **Matched section by section.** KF Delegeringsreglement is a register kommuner use to decide who may act under each section. Its editors write a note on most sections. We sorted the notes by their words ("plikt", "myndighet") and looked each section up on our lists (the first list, and the further list from PR #481).
+2. **Read blind.** Fable 5.2 read 479 sections: every one that the notes call a duty and we lack, and 100 of ours that the notes do not call a duty, drawn with seed 594. The issue asked for 50 each way; reading all the misses avoids a sample there. The reader got the text of the law and our question (`model_reading_test/question_duty.md`), and not the notes, which side a section came from, or that a register was involved.
+3. **Read again.** Opus 5.6 read 80 of the 479, drawn with another seed, and fixed its answers before it opened Fable's. It had seen Fable's short summary of its hard cases. They agree on 68 (kappa 0.69). All 12 differences are ones Fable calls borderline; in 10 of them only Fable says duty.
+
+## Result
+
+| Sections the notes call a duty | Laws | Regulations |
+| --- | --- | --- |
+| In all | 800 | 168 |
+| On one of our lists | 496 (62 %) | 91 (54 %) |
+| Missing, a clear duty | 44 | 31 |
+| Missing, a borderline duty | 90 | 18 |
+| Missing, not a duty on a kommune by our definition | 169 | 27 |
+| Not in our data | 1 | 1 |
+
+The register has only six regulations, so the figures for regulations say little about the rest.
+
+| Share found | Laws | Regulations |
+| --- | --- | --- |
+| Raw, all the notes call a duty | 62 % | 54 % |
+| **Real misses counted, clear and borderline** | **79 %** (496 of 630) | **65 %** (91 of 140) |
+| Only clear misses counted | 92 % (496 of 540) | 75 % (91 of 122) |
+| Said on 22 December for all sections | roughly 90 % | roughly 70 % |
+| Said on 22 December for sections that name a kommune | 97 % | 99 % |
+
+The third row flatters us: it leaves borderline cases out of the misses and not out of what was found. Use the second.
+
+**Where the misses come from, in laws:**
+
+- **Never read, 224 sections, because they do not name a kommune.** 42 are clear duties and 71 borderline. The clear ones are mostly in valgloven (14), barnevernsloven (9), opplæringslova (9) and helse- og omsorgstjenesteloven (4). The duty is on a body the kommune runs ("skolen", "barnevernstjenesten"), follows from someone's right, or is in the passive. This is the real gap.
+- **Read and left out, 79 sections.** 21 are duties, of which 2 are clear. So leaving them out was mostly right, and within the sections that name a kommune, this check does not contradict the 97 per cent.
+- **Errors in the matching** are few: 2 sections that are not in our data.
+
+**The other way:** of the 100 of ours that the notes do not call a duty, 96 are duties by the blind reading (48 clear, 48 borderline) and 4 are not. That the register is silent does not show that a find of ours is wrong. The 4 are two rows on the first list and two on the further list; they are left where they are until a person has looked.
+
+## What counts as a duty on a kommune
+
+- **A body the kommune runs counts,** such as a school, a kindergarten, the child welfare service or the election board. For schools and kindergartens the duty is also on private ones, so these are marked borderline.
+- **A role anyone can have does not count,** such as "arbeidsgiver", "den dataansvarlige" or "enhver virksomhet", unless the law ties it to a kommune. The register does count them, which is right for its purpose: 69 of the 169 are of this kind. A kommune still has to follow these rules, and our lists do not show them.
+- Of the rest, 50 put the duty on somebody else and 50 put no duty on anyone.
+
+The owner or a lawyer can choose a wider definition. It would lower the share found.
+
+## What limits it
+
+- One register, for one kommune. It covers 139 laws and is made for delegation, not as a list of duties. A duty that neither the register nor we have is not seen, so the true share may be lower.
+- The 496 and 91 that both have were not read again. The 4 of 100 above suggests that a few are not duties.
+- The sorting of the notes is by words. A note on authority to delegate a duty is sorted as a duty.
+- Fable is also one of the two models behind the further list, and leans towards duty where it is in doubt.
+
+## The register's terms
+
+We found no terms of use, no robots.txt and no ban on reading on the register's site or the publisher's. It is still a commercial product. The page was opened once. Its notes and its list are not in this repository or on the portal, only counts, and **no section was added to our lists because the register has it**.
+
+## What follows
+
+Issue #606: read the sections that never name a kommune ourselves, from the text of the law and not from the register's list: every such section in a law that has other kommune duties. In laws with at least three sections on our lists that is some 3,600 sections, and it covers schools, elections, child welfare and health.
+
+## Files
+
+`core/ontology/lab/run_delegation_register_check.py` makes the matching counts from a saved copy of the page, and stores nothing. `core/ontology/lab/delegation_register_test/result.json` has the counts of the readings. The answers for each section are not kept here, since they would show the register's list.
