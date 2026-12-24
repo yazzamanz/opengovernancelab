@@ -5,7 +5,7 @@
 //
 // Reads the drafts (core/publish/drafts/model_drafts.jsonl) and opens each outside source a decision sheet quotes, once, in a
 // real browser, since several budgets are drawn by a script. Every passage is looked for word for word; only spaces and line
-// breaks may differ. A PDF is read with pdftotext. robots.txt is asked first and obeyed, and one page at a time is asked for
+// breaks may differ. A PDF is read with pdftotext, both as it lies and column by column. robots.txt is asked first and obeyed, and one page at a time is asked for
 // per site, with a pause. Run by a person or an agent when a quote is written or renewed; never by the build or the page.
 // It says that the words stand there. It does not say that the fact beside them reads them right.
 //
@@ -58,7 +58,8 @@ async function main(argv) {
         let text;
         if (/\.pdf$/i.test(url.pathname)) {
           const got = await context.request.get(address); if (!got.ok()) throw new Error("HTTP " + got.status());
-          text = execFileSync("pdftotext", ["-layout", "-", "-"], { input: await got.body(), maxBuffer: 1 << 28 }).toString("utf8");
+          const pdf = await got.body(), read = (...how) => execFileSync("pdftotext", [...how, "-", "-"], { input: pdf, maxBuffer: 1 << 28 }).toString("utf8");
+          text = read("-layout") + "\n" + read();   // as it lies on the page, and column by column with words joined over a line break
         } else {
           const page = await context.newPage(), got = await page.goto(address, { timeout: 30000 });
           if (got && !got.ok()) throw new Error("HTTP " + got.status());
