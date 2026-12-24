@@ -193,6 +193,7 @@ async function section(id) {
   const services = await api("/sections/" + enc(id) + "/services").catch(notThere);   // null when the build has no service types; an empty list for many sections
   const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
+  const power = await api("/documents/" + enc(body.data.document.id) + "/who-can-change").catch(notThere);   // null when the build does not say it (issue #593)
   const kept = await api("/sections/" + enc(id) + "/versions").catch(notThere);   // null when the build keeps no earlier wordings
   const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
@@ -310,7 +311,7 @@ async function section(id) {
       sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     // Then everything around it, how much and where on the page, so that nobody has to scroll to learn what is there.
-    impact,
+    impact, whoCanChange(s, power),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     asked && asked.data.length ? requirementsBlock(asked) : null,
     rulings && rulings.data.length ? rulingsBlock(rulings) : null, remarks && remarks.data.length ? remarksBlock(remarks) : null,

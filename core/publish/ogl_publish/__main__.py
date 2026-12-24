@@ -25,7 +25,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
-    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rundskrivcomments, screening, servicecosts, services, supervision
+    from .steps import buildbasis, changedsections, changes, decisionsheet, duties, euacts, forms, hearings, inforcedecrees, kommunebrief, kor, kostrafunctions, kostraindicators, lawcases, lawgraph, linkstatus, markings, modeltext, moreduties, origin, outdatedreferences, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, services, supervision
 
     steps = [lawgraph.run, euacts.run, changes.run]
     if args.forms or args.form_links:
@@ -229,6 +229,7 @@ def _build(args: argparse.Namespace) -> int:
                             licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
                             attribution="Tellingen er prosjektets utkast og er ikke validert. " + LOVDATA + " " + BRREG))
         steps.append(accuracy.run)
+    steps.append(rulepower.run)  # who the basis of each regulation lets make it
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
     steps.append(modeltext.guard)  # reads the tables of every step: no model text goes past the gate
