@@ -361,7 +361,7 @@
   .coverage { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 28px; }
   .coverage li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .coverage .tag { margin-right: 0; flex: none; }
   details.lawtext > .inside { padding: 4px 18px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .inside dt { font-weight: 500; margin-top: 10px; } .inside dd { margin: 0; max-width: 70ch; }
-  .list li > strong + .tag { margin-left: 8px; }
+  .list li > strong + .tag { margin-left: 8px; } .list li > .tag { white-space: normal; }
   details.sources { margin: 4px 0 0; } details.sources summary { cursor: pointer; font-size: .92rem; padding: 6px 0; min-height: 24px; }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
