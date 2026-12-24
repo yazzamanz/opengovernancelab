@@ -74,6 +74,19 @@ def test_a_line_that_is_left_out_is_counted_unless_it_is_the_parties_the_judges_
     assert len(record["summary"]) == 1 and record["paragraphs_dropped"] == 1 + counted
 
 
+@pytest.mark.parametrize("head", [
+    "<p>Høyesteretts ankeutvalgs kjennelse 26. juni 2026,</p><p>HR-2026-9001-U, (sak nr. 26-1SIV-HRET), sivil sak, anke over dom.</p>",   # as HR-2024-2388-U
+    "<p>Høyesteretts ankeutvalgs kjennelse26. juni 2026, HR-2026-9001-U, (sak nr. 26-1SIV-HRET), sivil sak, anke over dom.</p>",          # as HR-2024-2299-U
+    "<p>Høyesteretts ankeutvalgs kjennelse, 26.juni 2026, HR-2026-9001-U (sak nr. 26-1SIV-HRET), sivil sak, anke over dom.</p>",          # as HR-2023-766-A
+])
+def test_the_line_with_the_number_and_the_date_is_read_in_the_ways_the_court_writes_it(head):
+    """Eleven of 420 pages were not read on 23 December 2026, and the run stopped: the line was split in two, or had no space before the day or the month."""
+    title = "Høyesteretts dom 26. juni 2024 (HR-2024-9009-A) omgjøres ikke"   # as HR-2025-452-U: a title with a number and a date of its own
+    record = rulings.read_page(OLD_SHAPE, f"<main><h1>{title}</h1>{head}<p>Kommunen fikk medhold i at kravet var foreldet.</p></main>")
+    assert (record["number"], record["kind"], record["published"], record["document_title"]) == ("HR-2026-9001-U", "Kjennelse", "2026-06-26", title)
+    assert record["summary"] == ["Kommunen fikk medhold i at kravet var foreldet."] and record["paragraphs_dropped"] == 0
+
+
 def test_a_page_in_another_layout_is_not_guessed_at():
     for markup in ("<p>Ingen main</p>", "<main><h1>Tittel</h1><p>Uten nummer og dato</p></main>"):
         with pytest.raises(rulings.LayoutChanged):
