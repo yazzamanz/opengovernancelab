@@ -3,6 +3,9 @@
 // and the kommunedirektør read the same. The questions are what the sheet itself says is not known, and what its table has not assessed. What a
 // member can do is a language model's text from the Local Government Act (/v1/meeting-steps), with the law's own sentence beside each step.
 const MOST_QUESTIONS = 5;
+// Every sentence of the sheet is AI's, also where it retells a source, so none is called "Fakta" here (QA's review of #630).
+const toldAs = kind => kind === "fakta" ? PROOF.told : KI_STATEMENTS[kind];
+const STEPS_FOR = "Dette gjelder deg som sitter i kommunestyret. Kommunen kan ha egne regler i tillegg.";
 const MEETING_WHEN = { before: "Før møtet", during: "I møtet", after: "Etter møtet" };
 const meetingAddress = sheet => "formotet/" + enc(sheet.id);
 // What the table leaves open, point by point: the empty cells as they stand, not a view of AI's.
@@ -14,10 +17,12 @@ function questionsOf(sheet) {
 }
 // What the kommune itself has said or decided, as the sheet holds it. The publisher tells: a name like "Kárášjohka - Karasjok" has two parts.
 const saidInKommune = (sheet, name) => sheet.facts.filter(f => f.from === "source" && (name || "").split(" - ").some(part => part && f.publisher.includes(part + " kommune")));
+// The facts by the source they come from, in the order they are met: one table of SSB's is named once, with all its numbers.
+const sourcesOf = sheet => [...sheet.facts.reduce((by, f) => { const key = [f.publisher, f.title, f.url].join("|"); return by.set(key, [...(by.get(key) || []), f]); }, new Map()).values()];
 const withRole = (sheet, ...roles) => sheet.facts.filter(f => f.sections.some(s => roles.includes(s.role)));
 function meetingSheet(sheet, name) {
   if (!kiMarked(sheet)) return null;
-  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
+  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [el("span", { class: "tag ki-kind ki-" + s.kind }, toldAs(s.kind)), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), said = saidInKommune(sheet, name);
   const rows = facts => el("ul", { class: "ki-points" }, facts.map(f => el("li", {}, f.statement, refs([f.id]), proofs([f.id]))));
   return kiBlock("proposal", sheet, { id: "saken", about: "om " + sheet.question },
@@ -31,14 +36,14 @@ function meetingSheet(sheet, name) {
     open.length ? [el("h3", {}, "Her kan kommunen velge"), rows(open)] : el("p", {}, "Paragrafene i denne saken peker ikke ut noe kommunen kan velge. Valgene står over."),
     said.length ? [el("h3", {}, "Dette har kommunen sagt eller vedtatt"), el("p", { class: "soft" }, "Det binder dere ikke alltid. Spør hvem som har bestemt det, og om det er vedtatt."), rows(said)] : null,
     bound.length ? el("details", { class: "more opens-in-print" }, el("summary", {}, "Dette krever loven (" + number(bound.length) + ")"), el("h3", { class: "only-print" }, "Dette krever loven"), rows(bound)) : null,
-    el("details", { class: "more opens-in-print" }, el("summary", {}, "Kildene (" + number(sheet.facts.length) + ")"), el("h3", { class: "only-print" }, "Kildene"), el("ul", { class: "meet-sources" }, sheet.facts.map(f => el("li", {}, "[" + at[f.id] + "] ", here(f) ? el("a", { href: here(f) }, f.publisher + ", " + f.title) : outside(f.url, f.publisher + ", " + f.title), f.read_on ? " (lest " + day(f.read_on) + ")" : "", el("span", { class: "only-print" }, " " + (f.url || "").replace(/^https:\/\/(www\.)?/, "")))))),
+    el("details", { class: "more opens-in-print" }, el("summary", {}, "Kildene (" + number(sheet.facts.length) + ")"), el("h3", { class: "only-print" }, "Kildene"), el("ul", { class: "meet-sources" }, sourcesOf(sheet).map(([f, ...more]) => el("li", {}, [f, ...more].map(x => "[" + at[x.id] + "] ").join(""), here(f) ? el("a", { href: here(f) }, f.publisher + ", " + f.title) : outside(f.url, f.publisher + ", " + f.title), f.read_on ? " (lest " + day(f.read_on) + ")" : "", el("span", { class: "only-print" }, " " + (f.url || "").replace(/^https:\/\/(www\.)?/, "")))))),
     reviewIt());
 }
 function meetingSteps(rows) {
   const mine = (rows || []).filter(kiMarked);
   if (!mine.length) return null;
   const section = s => link("section/" + enc(s.section_id), (s.document_short_title || s.document_title) + " " + sectionLabel(s.section_number, s.section_title));
-  return kiBlock("answer", mine[0], { id: "kan-gjore", about: "om hva du kan gjøre" }, el("h2", {}, "Dette kan du gjøre, og når"), el("p", { class: "soft" }, "Dette gjelder deg som sitter i kommunestyret. Kommunen kan ha egne regler i tillegg."),
+  return kiBlock("answer", mine[0], { id: "kan-gjore", about: "om hva du kan gjøre" }, el("h2", {}, "Dette kan du gjøre, og når"), el("p", { class: "soft" }, STEPS_FOR),
     mine.map(r => [el("h3", {}, MEETING_WHEN[r.id]), el("ul", { class: "ki-points" }, r.steps.map(s => el("li", {}, s.text,
       el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se hva loven sier"), el("ul", { class: "proof" }, s.sections.map(x => el("li", {}, el("strong", { class: "proof-mark proof-law" }, PROOF.law), ": ", quoted(x.quote), " ", section(x), ".")))),
       el("span", { class: "only-print" }, " (" + [...new Set(s.sections.map(x => "kommuneloven § " + x.section_number))].join(", ") + ")"))))]));
@@ -46,13 +51,13 @@ function meetingSteps(rows) {
 // The note to copy, in the order of the page. Every line says whether it is a fact or AI's.
 function meetingNote(sheet, name, steps) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), { asked, gaps } = questionsOf(sheet), marks = f => " [" + at[f.id] + "]";
-  const say = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
+  const say = s => "[" + toldAs(s.kind) + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), can = (steps || []).filter(kiMarked);
-  return ["## Dette skal avgjøres", sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "[" + KI_STATEMENTS.forslag + "] Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
+  return ["## Dette skal avgjøres", "[" + KI_STATEMENTS.forslag + "] " + sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "[" + KI_STATEMENTS.forslag + "] Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
     "## Spørsmål å ta med", ...asked.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change), ...gaps,
     "## Her kan kommunen velge", ...rows(open), "## Dette har kommunen sagt eller vedtatt", ...rows(saidInKommune(sheet, name)), "## Dette krever loven", ...rows(bound),
-    ...can.flatMap(r => ["## " + (r.id === "before" ? "Dette kan du gjøre før møtet" : r.id === "during" ? "Dette kan du gjøre i møtet" : "Dette kan du gjøre etter møtet"), ...r.steps.map(s => "[Svar fra KI] " + s.text + " (" + [...new Set(s.sections.map(x => "kommuneloven § " + x.section_number))].join(", ") + ")")]),
-    "## Kilder", ...sheet.facts.map(f => "[" + at[f.id] + "] " + f.publisher + ", " + f.title + (f.url ? ". " + f.url : ""))].join("\n");
+    ...(can.length ? ["## Dette kan du gjøre, og når", STEPS_FOR] : []), ...can.flatMap(r => ["## " + (r.id === "before" ? "Dette kan du gjøre før møtet" : r.id === "during" ? "Dette kan du gjøre i møtet" : "Dette kan du gjøre etter møtet"), ...r.steps.map(s => "[Svar fra KI] " + s.text + " (" + [...new Set(s.sections.map(x => "kommuneloven § " + x.section_number))].join(", ") + ")")]),
+    "## Kilder", ...sourcesOf(sheet).map(([f, ...more]) => [f, ...more].map(x => "[" + at[x.id] + "] ").join("") + f.publisher + ", " + f.title + (f.url ? ". " + f.url : ""))].join("\n");
 }
 // With no matter in the address: the matters there is a page for, the reader's own kommune first.
 async function meetingList() {
