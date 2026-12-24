@@ -35,6 +35,11 @@ async function run() {
   type(at("#kommune-velg"), "alsta"); submit(); await wait(() => words(at("h1")) === "Alstahaug", "Alstahaug");
   out.other = { ki: !!at(".ki"), sections: all("#view h2").map(words), note: words(at("#view > .note")), kept: frame.contentWindow.localStorage.getItem("lovgraf.kommune"), economy: all(".o-eco li").map(words), gap: words(at("#k-okonomi details")), filter: at("#endringer-folger") && at("#endringer-folger").checked, followed: at(".follow").getAttribute("aria-pressed") === "true" };
   out.otherShort = frame.contentWindow.eval("shortText()"); out.otherNote = frame.contentWindow.eval("noteText()");
+  // On a day when one of the build's hearings is open, what stands above the kommune's own picture.
+  const real = frame.contentWindow.Date.now; frame.contentWindow.Date.now = () => Date.parse("2020-04-01T12:00:00Z"); await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
+  await open("kommune/1820", () => words(at("h1")) === "Alstahaug" && at("#k-horinger"));
+  out.openDay = { hearings: words(at("#k-horinger")), above: all("#view > *").filter(n => before(n, at(".outlook")) && !n.contains(at(".outlook"))).map(words).join(" "), button: all(".tabs button").map(words).find(w => /^Høringer/.test(w)) };
+  frame.contentWindow.Date.now = real;
   await open("krav/service_area:proving", () => /hva ber loven/.test(words(at("h1")) || "")); out.demands = { h2: all("#view h2").map(words), h3: all("#view h3").map(words), duties: at("#view a[href^='#duties-doc/']") && words(at("#view a[href^='#duties-doc/']")) };
   await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.stillMine = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
   await open("kommune/9999", () => /9999/.test(words(at("h1")) || "")); out.notFound = { h1: words(at("h1")), choose: !!at("#kommune-velg"), tables: all("#view table, #view .stats, #view .ki").length, text: words(at("#view")) };

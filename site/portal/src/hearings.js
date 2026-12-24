@@ -40,11 +40,11 @@ const ministryItem = (c, more) => el("li", {}, el("span", { class: "tag" }, "Lag
 const ministriesMissing = () => el("p", {}, "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det kan finnes åpne høringer som ikke står her. ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "Se dem hos regjeringen.no"), ".");
 // On the kommune's page (lab.js): the open hearings that may concern kommuner. The hearings are the same for every kommune. What is the
 // kommune's own is the account of the service area a hearing's words lead to, when SSB has one figure for it. `chosen` is null on the
-// page of all kommuner together. Null when the build read no hearings; `short` is null when none is open.
+// page of all kommuner together. Null when the build read no hearings.
 function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
   if (!body) return null;
   const title = el("h2", { class: "small" }, chosen ? "Høringer som kan angå alle kommuner" : "Høringer som kan angå kommuner");
-  if (body.failed) return { count: null, short: null, section: el("section", { class: "group", id: "k-horinger", tabindex: "-1" }, title, notFetched("høringene", () => route())) };
+  if (body.failed) return { count: null, section: el("section", { class: "group", id: "k-horinger", tabindex: "-1" }, title, notFetched("høringene", () => route())) };
   const SHOWN = 3, sent = body.data.ministry_consultations, open = body.data.storting_hearings.filter(h => h.may_concern_kommuner && hearingOpen(h, now));
   const ministries = (sent || []).filter(c => c.may_concern_kommuner);
   const spent = h => { if (!chosen) return null;
@@ -62,8 +62,7 @@ function kommuneHearings(body, chosen, types, areas, own, now = Date.now()) {
     !sent ? ministriesMissing() : ministries.length ? el("details", {}, el("summary", {}, "Fra departementene, nyeste først (" + number(ministries.length) + ")"),
       el("p", { class: "soft" }, "Kilden oppgir ikke fristen. Den står på høringens egen side hos regjeringen.no. Noen av fristene kan ha gått ut."), el("ul", { class: "list" }, ministries.map(c => ministryItem(c, spent(c))))) : null,
     el("p", { class: "soft" }, "Et program har valgt høringene ut fra ordene i tittelen og omtalen. Det kan ta feil, og en høring som ikke står her, kan også angå kommuner. ", link("horinger", "Se alle høringene"), "."));
-  const short = open.length ? el("p", { class: "k-horinger-kort not-in-note" }, el("strong", {}, hearingCount(open.length) + " med åpen frist i Stortinget kan angå kommuner."), " ", notReviewed(), " Første frist er " + first + ". ") : null;
-  return { count: open.length, short, section };
+  return { count: open.length, section };
 }
 async function hearingsView(only) {
   const body = await api("/hearings"), d = body.data, now = Date.now(), kommune = only === "kommune";

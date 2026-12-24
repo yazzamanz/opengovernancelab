@@ -170,7 +170,7 @@ def open_hearing(number: int, title: str, deadline: str, **more) -> dict:
 
 KINDERGARTEN = READER.read("Lovfestet rett til barnehageplass")["service_words"][0]["service_type_id"]
 TODAY = 1799000000000   # 3 January 2027
-ON_KOMMUNE = "(function (body, chosen, own, now) { const p = kommuneHearings(body, chosen, [{ id: '%s', service_area_id: 'area:b' }], [{ id: 'area:b', label: 'Barnehage' }], own, now); return p && el('div', {}, p.short, ' | ', p.section); })" % KINDERGARTEN
+ON_KOMMUNE = "(function (body, chosen, own, now) { const p = kommuneHearings(body, chosen, [{ id: '%s', service_area_id: 'area:b' }], [{ id: 'area:b', label: 'Barnehage' }], own, now); return p && p.section; })" % KINDERGARTEN
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
@@ -180,7 +180,7 @@ def test_the_kommune_page_shows_the_open_hearings_that_may_concern_kommuner_with
     body = {"data": {"storting_hearings": rows, "ministry_consultations": None, "sessions_read": ["2026-2027"]}}
     own = {"area:b": [{"net": 1000, "year": "2025", "net_share_of_kommune_net_pct": 5}]}
     said = view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, own, TODAY)
-    assert said.startswith("1 høring med åpen frist i Stortinget kan angå kommuner. Ikke validert Første frist er 7.1.2027 kl. 23.59") and "Oslo brukte: Barnehage, netto" in said and "i 2025 (SSB)" in said
+    assert "Stortinget har 1 høring med åpen frist som kan angå kommuner. Den første fristen er 7.1.2027 kl. 23.59" in said and "Oslo brukte: Barnehage, netto" in said and "i 2025 (SSB)" in said
     assert "At høringen gjelder dette, er foreslått ut fra ordene i teksten og tjenestelisten fra KI (Prøvemodell 1, 19.12.2026). Ikke validert" in said
     assert "straffeloven" not in said and "regulere konsum" not in said and "bestemme" not in said   # not marked, out of time, called off
     assert "Ikke validert" in said and "Vi fikk ikke hentet høringene fra departementene" in said and "Listen er lik for alle kommuner" in said

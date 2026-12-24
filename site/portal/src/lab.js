@@ -323,7 +323,6 @@ async function kommuneView(asked) {
       el("p", { class: "not-in-note" }, link("changed-sections/service-types", "Se listen over endrede paragrafer"), " · ", link("changes", "Følg endringene som feed"))) : null;
   const heard = kommuneHearings(hearings, chosen, types.data, withFigures, own), hearingsBody = hearings && !hearings.failed ? hearings : null;
   const heardTab = heard ? jump("k-horinger", "Høringer" + (heard.count === null ? "" : " (" + number(heard.count) + ")")) : null;
-  if (heard && heard.short) heard.short.append(jump("k-horinger", "Se høringene"));
   if (chosen) {
     const foundHere = keep.get("fant") === chosen.code, saved = keep.get("lagret") === chosen.code; keep.set("fant", ""); keep.set("lagret", "");   // said once, right after the choice
     const other = home && home.code !== chosen.code, panel = el("details", { class: "bytt not-in-note" }, el("summary", {}, "Bytt kommune"), picker);
@@ -344,7 +343,7 @@ async function kommuneView(asked) {
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      heard && heard.short, said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, alike, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null,
+      said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, alike, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null,
       heard && heard.section, changes, overview, folded, notKnown(chosen.name, !!said), caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
     foot(...[types, areas, duties, whole, side, hearingsBody].filter(Boolean));

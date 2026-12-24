@@ -282,3 +282,10 @@ def test_a_kommunes_own_sections_stand_before_the_hearings_that_are_the_same_for
     heads = used["other"]["sections"]
     at = heads.index("Høringer som kan angå alle kommuner")
     assert not used["other"]["ki"] and {"Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid"} <= set(heads[:at])
+
+
+@needs_chrome
+def test_nothing_about_the_hearings_stands_above_the_kommunes_own_picture(used: dict):
+    day = used["openDay"]
+    assert day["hearings"].startswith("Høringer som kan angå alle kommuner") and "1 høring med åpen frist" in day["hearings"] and day["button"] == "Høringer (1)"
+    assert "Alstahaug" in day["above"] and not re.search(r"\d+ høring|Se høringene|kan angå", day["above"])   # the line of sources names the feed, and may
