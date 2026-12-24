@@ -125,6 +125,20 @@ def test_an_empty_figure_without_a_mark_or_a_second_year_stops_the_build(tmp_pat
     assert {"kostra functions: a figure that is empty carries SSB's mark", "kostra functions: all figures are for one year"} <= failed
 
 
+def test_the_build_says_the_day_each_file_of_ssbs_was_read(tmp_path):
+    """Issue #547: the page shows it, since a build can use figures an earlier build read."""
+    from ogl_publish.steps import kostrafunctions, kostraindicators, servicecosts
+    totals, costs, none = (tmp_path / name for name in ("totals", "costs", "none"))
+    totals.write_text('{"provenance": {"retrieved_at": "2026-12-11T10:00:00Z"}}\n', "utf-8")
+    costs.write_text('{"source_details": [{"retrieved_at": "2026-12-23T10:00:00Z"}, {"retrieved_at": "2026-12-12T10:00:00Z"}, {}]}\n{}\n', "utf-8")
+    none.write_text("{}\n", "utf-8")
+    assert (kostrafunctions.read_on(totals), kostraindicators.read_on(totals), servicecosts.read_on(costs)) == ("2026-12-11", "2026-12-11", "2026-12-12")
+    assert kostrafunctions.read_on(none) is None is servicecosts.read_on(none)
+    source = (Path(kostrafunctions.__file__).parents[1] / "__main__.py").read_text("utf-8")
+    for call in ("servicecosts.read_on(args.kommune_costs)", "kostrafunctions.read_on(args.kostra_functions)", "kostraindicators.read_on(args.kostra_indicators)"):
+        assert f"retrieved_at={call}" in source
+
+
 # --- how many a service reaches ---------------------------------------------------------------------------------
 
 LEARNERS = {"laerlinger": counts.COUNTS["laerlinger"]}

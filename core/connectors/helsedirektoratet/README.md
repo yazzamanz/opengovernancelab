@@ -6,7 +6,7 @@ Package `helsedirektoratet` (issues #152 and #191). It reads Helsedirektoratet's
 python -m helsedirektoratet commentaries --out data/derived/helsedirektoratet --cache .cache/helsedirektoratet
 ```
 
-It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
+It reads `https://www.helsedirektoratet.no/sitemap.xml` and then each chapter page of every `/rundskriv/<name>-med-kommentarer/` the sitemap lists. One rundskriv, helse- og omsorgstjenesteloven med kommentarer, is on the site but not in the sitemap: its first page is asked for by name (`NOT_IN_THE_SITEMAP`), and the chapters are the ones that page links to. The manifest says how many pages came from the sitemap (`pages_in_the_sitemap`) and lists a first page that gave no chapters (`first_pages_without_chapters`). It asks for one page at a time, with a pause of three seconds, and keeps the pages in the cache folder so a rerun asks for nothing twice. It writes `helsedirektoratet_commentaries.jsonl` and `helsedirektoratet_commentaries.manifest.json`. Nothing is committed.
 
 A second command reads five pages of the directorate's guides (veiledere) that say in plain words what a service is (issue #454):
 
@@ -50,6 +50,10 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
   - psykisk helsevernloven: 11;
   - alkoholforskriften: 82.
 - **Not read:** three blocks of alkoholforskriften have no section link and are listed in the manifest.
+
+## What was added on 22 Dec 2026
+
+Helse- og omsorgstjenesteloven med kommentarer: 13 pages, 90 section blocks, 89 with a comment. Chapters 1 to 4 are written; the directorate says that the rest is being written.
 
 ## Licence and limits
 

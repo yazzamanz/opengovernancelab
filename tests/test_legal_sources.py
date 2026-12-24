@@ -46,7 +46,7 @@ def built_with(tmp_path: Path, rulings=RULINGS, recommendations=RECOMMENDATIONS)
     for name, records in ((legalsources.RULINGS, rulings), (legalsources.RECOMMENDATIONS, recommendations)):
         path = tmp_path / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), "utf-8")
-        credit = STORTINGET if name == legalsources.RECOMMENDATIONS else dict(source="domstol", licence=None, licence_verified=False, reuse_basis=legalsources.REUSE_BASIS[name], attribution="Kilde: Høyesterett, domstol.no")
+        credit = STORTINGET if name == legalsources.RECOMMENDATIONS else dict(source="domstol", licence=None, licence_verified=False, reuse_basis=legalsources.REUSE_BASIS[name], attribution="Kilde: Høyesterett, domstol.no.")
         build.input_sha256[name] = legalsources.records_sha256(path)
         build.inputs.append(Input(name=name, path=str(path), **credit, retrieved_at="2026-12-22", content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
     legalsources.run(build, {})
@@ -172,7 +172,7 @@ def test_the_page_says_how_many_paragraphs_of_the_summary_are_left_out(site):
 def test_the_page_shows_the_committees_paragraphs_under_their_act(site):
     said = render("remarksBlock", get(site[1], f"/v1/sections/{S1}/preparatory-works"))
     words = text(said)
-    assert "Forarbeider: hva komiteen på Stortinget skrev om paragrafen (2)" in words and "Ikke validert" in words and PASSAGES[0]["text"] in words
+    assert "Forarbeider: avsnitt i innstillinger fra Stortinget som nevner paragrafen (2)" in words and "Ikke validert" in words and PASSAGES[0]["text"] in words
     assert "bygger på Prop. 96 L (2019–2020)" in words and "endret paragrafen" in words and "Kilde: Stortinget" in words and "Lovtidend" not in words.split("Lov om endringer")[0]
     assert INNST in [a["attrs"]["href"] for a in find(said, "a")]
 
@@ -181,7 +181,7 @@ def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
     assert '["domstol", "Høyesterett"' in page
-    assert '"preparatory-works"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
+    assert '"circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
     # Both are named in the overview at the top of the page, which leads down to them, and the page no longer says that they are not there.
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     for target in ("liste-dommer", "liste-forarbeider"):

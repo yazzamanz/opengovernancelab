@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from public_services.http import SourceError, get_json
+from public_services.http import SourceError
 
 from . import pxweb
 
@@ -52,7 +52,7 @@ COUNTS: dict[str, tuple[str, str, Mapping[str, list[str]]]] = {
 }
 
 
-def read(retrieved_at: str, get=get_json, counts: Mapping[str, tuple[str, str, Mapping[str, list[str]]]] = COUNTS) -> list[dict[str, Any]]:
+def read(retrieved_at: str, get=pxweb.ask, counts: Mapping[str, tuple[str, str, Mapping[str, list[str]]]] = COUNTS) -> list[dict[str, Any]]:
     """One record for each count. A cell SSB leaves without a figure is ``None`` with SSB's mark, never zero."""
     records = []
     for name, (table, contents, select) in counts.items():

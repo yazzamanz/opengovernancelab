@@ -157,7 +157,7 @@ const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service
   ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
 const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
-  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det tar et minutt og krever ingen konto." };
+  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
   const order = [...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first));   // the role's thing first; the rest keep their order
   return el("div", { class: "groups" }, order.map(([key, name, start]) => { const mine = tasks.filter(c => c.thing === key);
