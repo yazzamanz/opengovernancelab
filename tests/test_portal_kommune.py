@@ -90,7 +90,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:5] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:6] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -262,7 +262,9 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     ki = used["ki"]
     assert ki["head"] == "Oppsummert av KI Prøvemodell 1, 22.12.2026 Ikke validert" and ki["foot"].endswith("Ikke validert.") and ki["first"]
     assert ki["kinds"] == ["Fakta", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
-    assert ki["links"][:2] == ["https://www.ssb.no/statbank/table/14746", "https://example.no/budsjett"] and not ki["unlinked"] and ki["buttons"] == 0
+    figure = ki["links"][0]   # opens on the one figure at SSB, not on the front of its table (issue #582)
+    assert figure.startswith("https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?") and "=0301&" in figure and figure.endswith("=2040")
+    assert ki["links"][1] == "https://example.no/budsjett" and not ki["unlinked"] and ki["buttons"] == 0
     assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
     assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead

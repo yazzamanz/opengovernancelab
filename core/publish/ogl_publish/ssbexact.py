@@ -1,0 +1,103 @@
+"""The address of exactly the figure a text names, at SSB: the kommune, the row and the year, and nothing else (issue #582).
+
+A link to the front of a table leaves the reader to find the kommune, the row and the year among thousands. SSB's open API
+answers a plain page for a selection, so a link can open on the one figure. The address is made here and put in the build;
+nothing is asked for, neither by the build nor by the page. The reader opens it, or does not.
+
+Each part is ``{"label", "url", "value"}``: what the reader finds there, the address, and our own figure for it. Where the
+address gives several rows, their sum is the value, and the label says so. ``scripts/exact_figures.py`` holds the two against
+each other. A figure this module has no selection for gets no part, and keeps its link to the whole table.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+from urllib.parse import quote
+
+BASE = "https://data.ssb.no/api/pxwebapi/v2/tables/"
+REGISTERED, PROJECTED, ACCOUNTS, KEY_FIGURES = "07459", "14746", "12367", "12143"
+COUNTRY_OF_KOMMUNER = "EAK"  # SSB's code for all the kommuner in its accounts
+_CONTENTS = {"MMMM": "Personer", "LLML": "Personer1", "HHMH": "Personer2"}  # SSB's alternatives in table 14746
+_SERIES = {"MMMM": "hovedalternativet", "LLML": "lav vekst", "HHMH": "høy vekst"}
+# SSB's own groups of ages, so that the reader meets one row and not one for each age: (from, to) -> (SSB's grouping, its code there).
+_GROUPS = {("80", None): ("agg_Funksjonell5", "F6"), ("6", "15"): ("agg_Funksjonell1a", "F302"), ("1", "5"): ("agg_Funksjonell4", "F312"), ("0", "17"): ("agg_Funksjonell8", "I340")}
+# A column of service_area_cost_kommune -> SSB's type of spending or income, and its name in words.
+ARTS = {"net": ("AGD2", "netto utgift"), "gross": ("AGD10", "brutto utgift"), "own_production": ("AGD4", "egen produksjon"), "purchased_production": ("AGD51", "kjøp fra andre"),
+        "transfers": ("AG34", "overføringer"), "user_fees": ("A600", "brukerbetaling"), "operating_income": ("AGD14", "driftsinntekter")}
+KEYS = {"net_operating_result": ("AGD23", "netto driftsresultat"), "free_reserve": ("56", "disposisjonsfond"), "net_loan_debt": ("KG31", "netto lånegjeld")}
+
+
+def _address(table: str, select: Sequence[tuple[str, str]]) -> str:
+    # Written out by hand: brackets, a plus and the letters of a code must reach SSB as they are.
+    said = [("lang", "no"), ("outputFormat", "html"), ("outputFormatParams", "IncludeTitle"), *select]
+    return BASE + table + "/data?" + "&".join(f"{quote(k, safe='')}={quote(v, safe=',')}" for k, v in said)
+
+
+def _in_words(group: str) -> str:
+    if group == "all":
+        return "Innbyggere i alt"
+    first, last = _ages(group)
+    return f"Innbyggere {first} år og eldre" if last is None else f"Innbyggere {first}–{last} år"
+
+
+def _ages(group: str) -> tuple[str, str | None]:
+    if group.endswith("+"):
+        return group[:-1], None
+    first, _, last = group.partition("-")
+    return first, last
+
+
+def residents(region: str, group: str, year: str, value: float, alternative: str | None = None) -> dict[str, Any] | None:
+    """Residents of one age group (``80+``, ``6-15`` or ``all``) in one year: registered, or in one of SSB's alternatives."""
+    contents = _CONTENTS.get(alternative) if alternative else "Personer1"
+    if contents is None:
+        return None
+    select = [("valueCodes[Region]", region)]
+    label = _in_words(group)
+    if group != "all":  # left out, SSB sums every age, as it sums women and men
+        first, last = _ages(group)
+        if (first, last) in _GROUPS:
+            grouping, code = _GROUPS[(first, last)]
+            select += [("codelist[Alder]", grouping), ("outputValues[Alder]", "aggregated"), ("valueCodes[Alder]", code)]
+        else:
+            ages = [f"{age:03d}" for age in range(int(first), int(last or 104) + 1)] + ([] if last else ["105+"])
+            select.append(("valueCodes[Alder]", ",".join(ages)))
+            label += ", alder for alder"
+    select += [("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", year)]
+    return {"label": f"{label}, {year}" + (f", {_SERIES[alternative]}" if alternative else ""), "url": _address(PROJECTED if alternative else REGISTERED, select), "value": value}
+
+
+def spending(region: str, functions: Sequence[str], column: str, year: str, value: float) -> dict[str, Any] | None:
+    """What the kommune spent on the KOSTRA functions of one line of cost, in 1000 kroner."""
+    if column not in ARTS or not functions:
+        return None
+    art, words = ARTS[column]
+    return {"label": f"{words[0].upper()}{words[1:]}, {year}" + (f", {len(functions)} rader som legges sammen" if len(functions) > 1 else ""),
+            "url": _address(ACCOUNTS, [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKregnskapsomfa0000]", "A"), ("valueCodes[KOKfunksjon0000]", ",".join(functions)),
+                                       ("valueCodes[KOKart0000]", art), ("valueCodes[ContentsCode]", "KOSbelop0000"), ("valueCodes[Tid]", year)]), "value": value}
+
+
+def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, Any] | None:
+    """One key figure of the kommune's economy, in per cent of its income; ``EAK`` is all the kommuner."""
+    if figure not in KEYS:
+        return None
+    code, words = KEYS[figure]
+    return {"label": f"{words[0].upper()}{words[1:]}, {year}" + (", landet" if region == COUNTRY_OF_KOMMUNER else ""),
+            "url": _address(KEY_FIGURES, [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKartkap0000]", code), ("valueCodes[ContentsCode]", "KOSbelopbrinv0000"), ("valueCodes[Tid]", year)]),
+            "value": value}
+
+
+def parts_of(table: str, column: str, row: Mapping[str, Any], line: Mapping[str, Any], of_today: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The parts behind one figure of the build: ``row`` holds it, ``line`` is its row in service_area_cost, and ``of_today`` its kommune's row in service_area_cost_kommune."""
+    region, group = row["region_code"], (line.get("group_id") or "").removeprefix("group:age:")
+    then = [residents(region, group, row["year"], row["residents"], row["alternative"])] if table == "service_area_forecast_kommune" and group else []
+    if column == "residents" and then:
+        return [p for p in then if p]
+    today = [residents(region, group, line["residents_year"], of_today["residents"])] if group and line.get("residents_year") and of_today.get("residents") is not None else []
+    spent = [spending(region, line.get("functions") or (), "net" if column not in ARTS else column, line["year"], of_today["net" if column not in ARTS else column])] if line.get("year") and of_today else []
+    if table == "service_area_cost_kommune":
+        found = today if column == "residents" else spent if column in ARTS else [*spent, *today] if column == "net_kroner_per_resident" else []
+    else:
+        found = [*spent, *today, *then]  # a sum of ours: what was spent, on how many, and how many there will be
+    return [p for p in found if p and p["value"] is not None]

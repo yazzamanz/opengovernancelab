@@ -1,6 +1,6 @@
 // Runs one of the portal's view functions outside a browser, with a small stand-in for the page's DOM.
 //   node tests/portal_view_run.js <site/portal/src> <function name> <argument.json>
-// Loads the parts the views share (core.js, front.js, find.js, lists.js, outdated.js, ki.js, explorer.js, services.js, storting.js, hearings.js), calls the function with the argument
+// Loads the parts the views share (core.js, front.js, find.js, lists.js, outdated.js, ki.js, explorer.js, services.js, kommune.js, storting.js, hearings.js), calls the function with the argument
 // (or, when the argument is {"__args": [...]}, with those arguments in order),
 // and prints the node it returns as JSON: {tag, attrs, children}, with text as plain strings. Nothing is fetched.
 "use strict";
@@ -15,6 +15,9 @@ class Element {
   append(...nodes) { this.children.push(...nodes); }
   replaceChildren(...nodes) { this.children = nodes; }
   addEventListener() {}
+  set textContent(words) { this.children = [document.createTextNode(words)]; }
+  set value(words) { this.given = words; }
+  get value() { if (this.given !== undefined) return this.given; const chosen = this.children.find(o => "selected" in (o.attrs || {})) || this.children[0]; return this.attrs.value !== undefined ? this.attrs.value : chosen && chosen.attrs ? chosen.attrs.value : ""; }   // a select's chosen option
 }
 const document = {
   createElement: tag => new Element(tag), createElementNS: (ns, tag) => new Element(tag),
@@ -25,7 +28,7 @@ const plain = node => typeof node === "string" ? node : node.nodeType === 3 ? no
   : { tag: node.tag, attrs: { ...node.attrs, ...(node.className ? { class: node.className } : {}) }, children: node.children.map(plain) };
 
 const context = vm.createContext({ document, console, location: { hash: "" } });
-const code = ["core.js", "front.js", "find.js", "history.js", "lists.js", "outdated.js", "ki.js", "explorer.js", "services.js", "storting.js", "hearings.js", "brief.js", "decision.js"].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("\n;\n");
+const code = ["core.js", "front.js", "find.js", "history.js", "lists.js", "outdated.js", "ki.js", "explorer.js", "services.js", "kommune.js", "storting.js", "hearings.js", "brief.js", "decision.js"].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("\n;\n");
 const argument = JSON.parse(fs.readFileSync(argumentFile, "utf8"));
 context.__argument = argument;
 const node = vm.runInContext(code + "\n;\n" + name + "(...(__argument && Array.isArray(__argument.__args) ? __argument.__args : [__argument]));", context, { filename: name });

@@ -425,7 +425,7 @@
   .o-causes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:500;font-size:1rem} .o-causes li{display:flex;align-items:center;gap:7px}
   .o-causes svg{width:18px;height:18px;flex:none}
   .o-land{display:block;width:100%;touch-action:pan-y;font-family:inherit}
-  .o-land text{fill:var(--ink);font-size:13px} .o-land .halo{paint-order:stroke;stroke:var(--sky-2);stroke-width:4px;stroke-linejoin:round}
+  .o-land text{fill:var(--ink);font-size:13px} .o-land .halo{paint-order:stroke;stroke:var(--sky-2);stroke-width:4px;stroke-linejoin:round} .o-land .on-hill{stroke:var(--hill-2)}
   .o-years{position:relative;height:58px;margin:0;padding:0;border:0;background:var(--hill-2)}
   .o-years label,.o-years .today{position:absolute;top:4px;transform:translateX(-50%);min-width:52px;min-height:46px;display:grid;place-items:center;font-weight:500;border-radius:23px;cursor:pointer;white-space:nowrap}
   .o-years .today{cursor:default;color:var(--soft);font-size:.95rem;min-width:0;font-weight:400}

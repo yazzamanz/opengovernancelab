@@ -62,6 +62,13 @@ function atLovdata(d, s, what = "paragrafen") {
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til " + what + " er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
+// A picture in the source is never copied. Where one stands, the page says so and where to see it (issue #516).
+function pictureNote(d, row) {
+  if (!row.pictures) return null;
+  const { whole, own } = lovdataAddresses(d, row), at = own || whole, one = row.pictures === 1;
+  return el("p", {}, "Her har " + itOf(d)[0] + " " + (one ? "et bilde eller en figur" : number(row.pictures) + " bilder eller figurer") + " som ikke vises her. ",
+    at ? outside(at, one ? "Se det hos Lovdata" : "Se dem hos Lovdata") : (one ? "Se det" : "Se dem") + " hos Lovdata.");
+}
 // Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
 function marksTakenOut(d, s, what = "paragrafen") {
   if (!s || !s.eu_markers_removed) return null;
@@ -298,6 +305,7 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
+    pictureNote(d, s),
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
@@ -408,6 +416,7 @@ async function outsideText(id) {
     el("h1", { class: "small" }, outsideName(t)),
     el("p", { class: "soft" }, "Denne teksten står utenfor paragrafene i " + itOf(d)[0] + "."),
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
+    t.withheld ? null : pictureNote(d, t),
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
         laterTextNote(t), el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]

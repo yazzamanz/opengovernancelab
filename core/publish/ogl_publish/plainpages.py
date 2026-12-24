@@ -261,6 +261,16 @@ def _document_page(document_id: str) -> str:
     return "dokument/" + document_id.replace(":", "-") + ".html"
 
 
+def _picture_line(pages: Any, document: dict[str, Any], row: dict[str, Any]) -> list[str]:
+    """Where the source has a picture: that it is not here, and where to see it, in the words of the portal's own page (issue #516)."""
+    if not row.get("pictures") or row.get("withheld"):
+        return []
+    many, address = row["pictures"] > 1, row.get("lovdata_url") or document.get("eli")
+    see = f"Se {'dem' if many else 'det'} hos Lovdata"
+    return [p(f"Her har {'loven' if document['kind'] == 'law' else 'forskriften'} {number(row['pictures']) + ' bilder eller figurer' if many else 'et bilde eller en figur'} som ikke vises her. ",
+              pages.web(address, see) if address else see + ".")]
+
+
 def _without_sections(year: str) -> str:
     """One page a year for the documents that have no sections: 1,299 in the pinned packs, whose own pages would take a tenth of the folder's files."""
     return f"dokument/uten-paragrafer-{year}.html"
@@ -351,6 +361,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
             elif outside_file and sum(o["characters"] or 0 for o in outside) <= SHORT_CHARACTERS:
                 said = pages.data(outside_file[0])["texts"]
                 words = [x for o in outside for x in ([f"<h3>{escape(o['title'])}</h3>"] if o["title"] else [])
+                         + _picture_line(pages, whole["document"], o)
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
@@ -367,6 +378,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body.append(f'<h3 id="{anchors[s["id"]]}">{escape(_section_name(s))}</h3>')
                 if s["status"] != "in_force":
                     body.append(p("<strong>Paragrafen er merket som opphevet i kilden.</strong>"))
+                body += _picture_line(pages, whole["document"], s)
                 body += [p(escape(line)) for line in (s["text"] or "Vi har ingen tekst for denne paragrafen.").splitlines() if line.strip()]
                 rows = incoming.get(s["id"], [])
                 under = sorted({r[1] for r in rows if r[0] == "HJEMLER"})

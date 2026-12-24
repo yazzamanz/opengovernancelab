@@ -762,8 +762,16 @@ class GraphBuilder:
         self.bare_links: dict[tuple[str, str, str], list[Tag]] = {}
         self._named_links: set[tuple[str, str, str]] = set()
         self.sections_with_words_left_out: list[str] = []
+        self.pictures: set[int] = set()  # id() of each picture that the node of its section tells of
         self.acts_by_name: dict[str, str] = {}
         self.in_sections: set[int] = set()  # id() of each element that is a section of the graph: what stands in no such element is outside_text
+
+    def count_pictures(self, element: Tag) -> None:
+        """Say on the section made last how many pictures its element has. They are not carried, and the page says that they stand there (issue #516)."""
+        found = _pictures(element)
+        if found:
+            self.nodes[-1]["pictures"] = len(found)
+            self.pictures.update(id(p) for p in found)
 
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
@@ -1611,6 +1619,13 @@ def _is_heading_of_section(tag: Tag) -> bool:
     return isinstance(tag, Tag) and _is_own_heading(tag) and not _has_class(tag, "legalArticleHeader")
 
 
+def _pictures(tag: Tag) -> list[Tag]:
+    """The pictures under an element, or the element itself (issue #516). The little sign for a file type inside a link is no picture of the law."""
+    found = [tag] if tag.name == "img" else tag.find_all("img")
+    return [p for p in found if not any(_is_skipped(e) for e in p.parents if isinstance(e, Tag))
+            and (re.search(r"\d", str(p.get("src") or "")) or p.find_parent("a") is None)]
+
+
 def _outside_signs(main: Tag, in_sections: set[int]) -> str:
     """The words of a document that stand in no section of the graph, as they are in the file, headings and all.
 
@@ -1665,7 +1680,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
         first = len(runs), seen
 
         def end() -> None:
-            if any(_signs(_raw_words(part)) for part in parts):
+            if any(_signs(_raw_words(part)) or (isinstance(part, Tag) and _pictures(part)) for part in parts):
                 runs.append((container, above, seen, list(parts)))
             parts.clear()
 
@@ -1709,7 +1724,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             if number and not _raw_words(point).strip():  # a point to fill in, or taken out: its number is all it says
                 point.string = str(number)
                 del point["data-name"], point["value"]
-        tables = holder.find_all("table")
+        tables, pictures = holder.find_all("table"), len(_pictures(holder))
         for row in holder.find_all("tr"):
             row.insert(0, NavigableString(_ROW))
             for cell in row.find_all(["td", "th"], recursive=False)[1:]:
@@ -1725,6 +1740,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             "type": "outside_text", "law_id": document_id, "ordinal": len(nodes) + 1, "after_sections": before,
             "title": titles[id(container)] or None, "headings_above": [titles[id(e)] for e in above if titles[id(e)]], "part": times[anchor], "text": text or None, "tables": len(tables),
             "source_anchor": container.get("id"),
+            **({"pictures": pictures} if pictures else {}),
             **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
         })
         if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
@@ -2986,6 +3002,7 @@ def _parse_nlod(
         if id(article) in addresses:
             builder.nodes[-1]["lovdata_url"] = addresses[id(article)]
             builder.nodes[-1]["lovdata_url_built_by"] = "connector"
+        builder.count_pictures(article)
         span = _section_range(article.get("data-name") or "")
         if span:
             builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
@@ -3109,6 +3126,7 @@ def _parse_nlod(
                 }
             )
             builder.in_sections.add(id(section))
+            builder.count_pictures(section)
             builder.add_edge("CONTAINS", chapter_id, section_id)
             for ordinal, (text, kind, label, _) in enumerate(parts, start=1):
                 paragraph_id = f"paragraph:{section_id}:{ordinal}"
@@ -3323,6 +3341,7 @@ def parse_law_html(
     builder.resolve_references()
     _add_headings_above(builder, law_node_id, lov_id, nesting)
     # Read last: it takes the file's tree apart, and no node or edge made before it gets another id.
+    in_file = [p for body in soup.find_all("main", class_="documentBody") for p in _pictures(body)]
     outside_texts, outside_left_out = _outside_texts(soup, builder.in_sections, law_node_id)
     for node in outside_texts:
         builder.add_node(node)
@@ -3355,6 +3374,9 @@ def parse_law_html(
             "sections_with_words_left_out": builder.sections_with_words_left_out,
             # Whether a word outside the sections is in no outside_text, or not in its place (issue #515). False unless a reader is at fault.
             "outside_text_left_out": outside_left_out,
+            # Pictures in the file that neither a section nor a text outside the sections tells of (issue #516). 0 unless a reader is at fault.
+            "pictures": len(in_file),  # each once; a chapter and a part of it that are both sections of the graph each tell of the picture in the part
+            "pictures_not_told_of": sum(1 for p in in_file if id(p) not in builder.pictures) - sum(n.get("pictures", 0) for n in outside_texts),
         },
         "nodes": builder.nodes,
         "edges": builder.edges,
