@@ -137,6 +137,7 @@ async function labView(id, asked) {
     el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
     el("p", { class: "lead" }, "Lag for lag: det som er koblet til paragrafen i dataene. Laben sier hva noen må se på, ikke hva en endring vil bety."),
+    pictureNote(d, s),
     el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst"), sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Hva tester du?"), el("p", { role: "group", "aria-label": "Hva som skjer med paragrafen" }, choose.change, " ", choose.repeal), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
@@ -194,8 +195,9 @@ async function kommuneNames(withFigures) {
 // choice the reader makes is kept: a kommune opened from someone's link does not take the place of their own.
 async function kommuneView(asked) {
   const code = asked || keep.get("kommune") || "alle";
-  const [whole, types, areas, duties, changed, sheets] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
-    changedAll().catch(notThere), api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null)]);   // the page stands without them, and says so
+  const [whole, types, areas, duties, changed, sheets, side] = await Promise.all([/^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null, api("/service-types"), api("/service-areas").catch(notThere), api("/duties", { limit: 1 }).catch(notThere),
+    changedAll().catch(notThere), api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null),
+    /^\d{4}$/.test(code) ? api("/kommuner").catch(notThere) : null]);   // the page stands without them, and says so
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = await kommuneNames(withFigures);
   const chosen = kommuner.find(k => k.code === code) || null;
@@ -332,15 +334,16 @@ async function kommuneView(asked) {
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d)) : null;
-    const jumps = el("p", { class: "tabs row" }, whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
+    const alike = side ? sameFuture(side, chosen) : null;
+    const jumps = el("p", { class: "tabs row" }, whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null, whole ? jump("k-varsel", "Vær oppmerksom på") : null, economy ? jump("k-okonomi", "Økonomi") : null, jump("k-omrader", "Tjenesteområder"), alike ? jump("k-samme", "Samme framtid") : null, touchedTab, overview ? jump("k-krav", "Krav") : null, jump("ta-med", "Kopier notat"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
+      said, decisionsFor(sheets, chosen.code), picture || jumps, areaTable, alike, changes, ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null, overview, folded, notKnown(chosen.name, !!said), caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
-    foot(...[types, areas, duties, whole].filter(Boolean));
+    foot(...[types, areas, duties, whole, side].filter(Boolean));
     return;
   }
   const title = el("h1", { class: "small" }, "Hva må en kommune levere, hvordan og hvorfor?");
