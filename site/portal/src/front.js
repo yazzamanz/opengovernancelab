@@ -229,7 +229,7 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
-    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
+    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."), own ? null : el("div", { "data-sources-here": "" }));
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);

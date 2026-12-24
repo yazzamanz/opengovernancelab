@@ -57,7 +57,7 @@ const rolePage = (() => {
   function parts(role) {
     if (!READY[role]) return null;
     const waits = () => el("div", {}, el("p", { class: "soft", role: "status" }, "Henter …")), top = waits(), under = waits();
-    under.className = "sources";   // the list names its own sources, so foot() puts no line of the build's sources under the heading, over a challenge that rests on others
+    under.setAttribute("data-own-sources", "");   // the list names its own sources, so foot() puts no line of the build's sources under the heading, over a challenge that rests on others
     return { nodes: [top, under], done: Promise.all([said(role, top), ready(role, under)]) };
   }
   return { parts };

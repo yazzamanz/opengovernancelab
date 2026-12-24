@@ -74,6 +74,7 @@ def test_a_roles_page_says_who_wrote_the_challenge_and_names_no_source_that_it_d
     """QA on PR 651: "Kilde: Lovdata" stood between the heading and a challenge that AI wrote from Riksrevisjonen's report."""
     page = found["for/utreder"]
     assert "Kilde" not in page["after"] and page["listFrom"].startswith("Kilde") and "Lovdata" in page["listFrom"]   # the list of sections does come from there
+    assert "Kilde" not in found[""]["after"]   # nor over what the start page says of itself
 
 
 def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title(found):
