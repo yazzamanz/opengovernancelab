@@ -322,6 +322,151 @@ def test_what_is_seen_through_an_open_folder_is_a_ground(step, how):
     assert told == (step / "x").read_text() and ("two" in told or "more.txt" in told)
 
 
+BY_A_LINK_AND_UP = {
+    "opened": "say((w / 'lnk' / '..' / 'in.txt').read_text())",
+    "opened by a name from the working folder": "os.chdir(w); say(open('lnk/../in.txt').read())",
+    "opened beside an open folder": "fd = os.open(w, os.O_RDONLY); say(os.read(os.open('lnk/../in.txt', os.O_RDONLY, dir_fd=fd), 9))",
+    "listed": "say(sorted(n + (w / 'lnk' / '..' / n).read_text() for n in os.listdir(w / 'lnk' / '..') if n.endswith('.txt')))",
+    "opened to read and write": "say(open(w / 'lnk' / '..' / 'in.txt', 'r+').read())",
+    "linked to": "own = w / 'own'; own.is_symlink() or own.symlink_to('lnk/../in.txt'); say(own.read_text())",
+}
+
+
+@pytest.mark.parametrize("change", ["the file", "the link", "a folder becomes a link"])
+@pytest.mark.parametrize("how", BY_A_LINK_AND_UP)
+def test_up_from_a_linked_folder_is_the_folder_above_the_one_it_names(step, how, change):
+    looker = step / "code" / "looker.py"
+    looker.write_text("import sys, os, pathlib\nout, w = map(pathlib.Path, sys.argv[1:3])\nsay = lambda v: out.write_text(repr(v))\n" + BY_A_LINK_AND_UP[how] + "\n", "utf-8")
+    w = step / "w"
+    for folder, text in (("sub", "one"), ("other", "two")):
+        (w / folder / "deep").mkdir(parents=True)
+        (w / folder / "in.txt").write_text(text, "utf-8")
+    (w / "in.txt").write_text("not this one", "utf-8")
+    link = w / "lnk"
+    link.mkdir() if change == "a folder becomes a link" else link.symlink_to(w / "sub" / "deep")
+    command = (str(looker), str(step / "x"), str(w))
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0, first.stderr
+    again = run(step, out="x", command=command)
+    assert "taken from the store" in again.stderr or how == "linked to", first.stderr + again.stderr
+    if change == "the file":
+        (w / "sub" / "in.txt").write_text("new", "utf-8")
+    else:
+        link.rmdir() if change == "a folder becomes a link" else link.unlink()
+        link.symlink_to(w / "other" / "deep")
+    run(step, out="x", command=command)
+    told = (step / "x").read_text()
+    run(step, store=None, out="x", command=command)
+    assert told == (step / "x").read_text() and ("new" if change == "the file" else "two") in told
+
+
+def test_a_file_the_step_made_is_no_ground_by_a_name_with_up_in_it_either(step):
+    maker = step / "code" / "maker.py"
+    maker.write_text("import sys, pathlib, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    t = pathlib.Path(d) / 's'\n    t.mkdir()\n    (t / '..' / 't').write_text('made')\n"
+                     "    pathlib.Path(sys.argv[1]).write_text((t / '..' / 't').read_text())\n", "utf-8")
+    command = (str(maker), str(step / "x"))
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+
+
+ASKS = {
+    "os.path.exists": "say(os.path.exists(p))", "os.path.isfile": "say(os.path.isfile(p))", "os.path.lexists": "say(os.path.lexists(p))",
+    "Path.exists": "say(p.exists())", "Path.is_file": "say(p.is_file())", "os.access": "say(os.access(p, os.R_OK))",
+    "glob of a name": "import glob; say(len(glob.glob(str(p))))",
+    "os.stat": "try:\n    os.stat(p); say('there')\nexcept OSError:\n    say('not')",
+    "beside an open folder": "fd = os.open(p.parent / 'deep', os.O_RDONLY)\ntry:\n    os.stat('../cfg', dir_fd=fd); say('there')\nexcept OSError:\n    say('not')",
+    "in a forked process": "import multiprocessing\nwith multiprocessing.Pool(1) as pool:\n    say(pool.map(os.path.exists, [str(p)]))",
+    "through a linked folder and up": "say((p.parent / 'lnk' / '..' / 'cfg').exists())",
+}
+
+
+def _asker(step, code):
+    asker = step / "code" / "asker.py"
+    asker.write_text("import sys, os, pathlib\nout, p = map(pathlib.Path, sys.argv[1:3])\nsay = lambda v: out.write_text(repr(v))\n" + code + "\n", "utf-8")
+    (step / "d" / "deep").mkdir(parents=True)
+    (step / "d" / "lnk").symlink_to(step / "d" / "deep")
+    return str(asker), str(step / "x"), str(step / "d" / "cfg")
+
+
+def _same_as_without_a_store(step, command) -> str:
+    run(step, out="x", command=command)
+    told = (step / "x").read_text()
+    run(step, store=None, out="x", command=command)
+    assert told == (step / "x").read_text()
+    return told
+
+
+@pytest.mark.parametrize("how", ASKS)
+def test_a_step_that_only_asks_whether_a_file_is_there_runs_again_when_that_changes(step, how):
+    command = _asker(step, ASKS[how])
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0, first.stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    before = (step / "x").read_text()
+    (step / "d" / "cfg").write_text("one", "utf-8")
+    there = _same_as_without_a_store(step, command)
+    assert there != before
+    os.utime(step / "d" / "cfg", (1, 1))  # a new checkout gives every file a new time
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "d" / "cfg").unlink()
+    assert _same_as_without_a_store(step, command) == before
+
+
+@pytest.mark.parametrize("code, change", [
+    ("say(p.stat().st_size)", lambda p: p.write_text("longer", "utf-8")),
+    ("say(p.is_dir())", lambda p: (p.unlink(), p.mkdir())),
+    ("say(p.is_symlink())", lambda p: (p.unlink(), p.symlink_to("deep"))),
+    ("say(os.readlink(p.parent / 'lnk'))", lambda p: ((p.parent / "lnk").unlink(), (p.parent / "lnk").symlink_to("elsewhere"))),
+    ("say(os.path.realpath(p.parent / 'lnk'))", lambda p: ((p.parent / "lnk").unlink(), (p.parent / "lnk").symlink_to("elsewhere"))),
+    ("say(os.access(p, os.X_OK))", lambda p: p.chmod(0o755)),
+])
+def test_what_a_step_is_told_of_a_file_it_does_not_open_is_a_ground(step, code, change):
+    command = _asker(step, code)
+    (step / "d" / "cfg").write_text("one", "utf-8")
+    run(step, out="x", command=command)
+    before = (step / "x").read_text()
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    change(step / "d" / "cfg")
+    assert _same_as_without_a_store(step, command) != before
+
+
+@pytest.mark.parametrize("code", [
+    "own = p.parent / 'own'\nif not own.exists():\n    own.mkdir()\nsay(own.is_dir())",
+    "if not p.exists():\n    p.write_text('made')\nsay(p.read_text())",
+    "if not p.exists():\n    new = p.with_name('new'); new.write_text('made'); os.replace(new, p)\nsay(p.read_text())",
+    "import tempfile, shutil\nd = pathlib.Path(tempfile.mkdtemp()); (d / 'a').write_text('a'); say((d / 'a').exists() and not (d / 'b').exists()); shutil.rmtree(d)",
+])
+def test_a_step_that_makes_what_was_not_there_is_kept_and_runs_again_when_it_is(step, code):
+    command = _asker(step, code)
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    for made in ("own", "cfg"):
+        path = step / "d" / made
+        shutil.rmtree(path) if path.is_dir() else path.unlink(missing_ok=True)
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+    (step / "d" / "cfg").write_text("mine", "utf-8")
+    _same_as_without_a_store(step, command)
+
+
+def test_a_python_that_asks_in_an_unseen_way_keeps_nothing(tmp_path, monkeypatch):
+    for name in ("stat", "lstat", "access", "readlink"):
+        monkeypatch.setattr(os, name, getattr(os, name))
+    log = tmp_path / "log"
+    recorder = step_store.Recorder(log, step_store.Places(log, []))
+    monkeypatch.setattr(os.path, "isfile", lambda path: False)  # stands in for one written in C
+    with pytest.raises(step_store.NotKept, match="not seen"):
+        step_store.watch_questions(recorder)
+
+
+def test_the_stores_own_questions_are_no_grounds_of_the_step(tmp_path, monkeypatch):
+    for name in ("stat", "lstat", "access", "readlink"):
+        monkeypatch.setattr(os, name, getattr(os, name))
+    log = tmp_path / "log"
+    step_store.watch_questions(step_store.Recorder(log, step_store.Places(log, [])))
+    assert log.read_text("utf-8") == ""
+    os.path.exists(tmp_path / "asked")  # and the step's own are, from then on
+    assert [json.loads(line)[:2] for line in log.read_text("utf-8").splitlines()] == [["there", str(tmp_path / "asked")]]
+
+
 def test_what_is_there_and_cannot_be_read_is_not_the_same_as_nothing(tmp_path):
     os.mkfifo(tmp_path / "pipe")
     (tmp_path / "loop").symlink_to(tmp_path / "loop")
