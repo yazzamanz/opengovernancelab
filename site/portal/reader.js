@@ -589,6 +589,10 @@ async function staticApi(path, params) {
     const { build, ...data } = graph;
     return withDecrees(await envelope(data, "explore"), data.nodes.some(n => n.in_force_decree));
   }
+  if (parts[0] === "pyramid") {  // every law and regulation with what stands under it, by layer and ministry
+    const { build, ...data } = await sameBuild(await file("pyramid.json"), "pyramid.json");
+    return withDecrees(await envelope(data, "pyramid"), data.nodes.some(n => n.in_force_decree));
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");

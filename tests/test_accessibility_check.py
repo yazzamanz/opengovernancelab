@@ -271,4 +271,4 @@ def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
     assert opened.index("Henter …") < opened.index('document.activeElement.id === "view"') < opened.index("page.evaluate(inPage)")
     assert "(utforsk|feedback)" in opened
     share = (SRC / "share.js").read_text("utf-8")
-    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share
+    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(args\[0\]\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share
