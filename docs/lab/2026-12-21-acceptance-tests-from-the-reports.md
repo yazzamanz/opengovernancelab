@@ -107,5 +107,27 @@ The figures are the script's reading on that day and are not kept up to date her
 
 - The fixtures were typed from the reports by an AI session. Each row says where in the report it stands, so a person can check it; none has been checked by a person yet.
 - Forty indicators are those Menon could measure with public data. They are not a random sample of kommune duties and cannot give a recall figure for the reader as a whole.
-- The duty reader reads laws only. Regulation sections can be found in the graph but are never marked.
+- *Corrected 22 Dec 2026.* This note first said that the duty reader reads laws only. It reads central regulations too since PR #353: 719 sections in 208 regulations, which is fewer than half of those with a duty ([the count](2026-12-22-kommune-duties-in-regulations.md)). Further rules and a reading by two AI models add to both lists ([the count](2026-12-22-more-kommune-duties-rules-and-ai.md)). Local regulations, delegations and instructions are still not read.
 - The page numbers are the report's printed numbers where we checked them, and PDF pages where marked "(PDF)".
+
+## The workbenches as a script
+
+The cases for each persona's workbench, from the issue to a text copied into another system, are in `core/ontology/lab/persona_workbenches/workbenches.json` and are walked by `scripts/workbench_tasks.mjs`:
+
+```
+node scripts/workbench_tasks.mjs http://127.0.0.1:8000 --kommune 4032 --without 5601
+```
+
+Unlike the battery above, it clicks, types and reads the clipboard. It sends nothing. A workbench that is not built gives "not built", never a pass; for those it says which steps today's pages hold data for.
+
+**First run, 22 Dec 2026**, this page over the data of the preview of PR #413 (build `b4a1f6fe616947f09`): the kommuneleder's 5 cases pass, and the 12 cases of the other six personas are not built. The page was then broken in five ways, one at a time, on a small build, and the case meant to find each fault failed each time (`tests/test_persona_workbenches.py`).
+
+**Second run, 22 Dec 2026**, on a full build of the same day (`b1732473e079458f1`, with 31 open committee hearings and the 100 newest ministry consultations): the kommuneleder's 5 cases and the høringsinstans's 2 pass, and the 10 cases of the other five personas are not built. Three more faults were put into the page, one at a time, and each was found. Before that run, one case failed once because two cases shared the browser's clipboard. The battery now lets one case at a time copy and read.
+
+**Third run, 22 Dec 2026**, on a new full build after main was merged in (`b650a68bce00e4c84`): the first try failed WB-H1. The list of consultations had begun to say "Holdes" and "Frist for skriftlig innspill", while the workbench still wrote "Frist" before the day an oral hearing is held. The workbench was put right, and all seven cases passed.
+
+**Fourth run, 23 Dec 2026**, on a new full build with #413 and #444 in main (`bba9e229a13abef0f`): all seven cases passed. The workbenches' AI text now stands in the portal's shared KI block.
+
+**The skjemaeier's two cases**, 23 Dec 2026, on the same build (`bba9e229a13abef0f`) with the page of the pull request that built them: both passed on the forms of Registerenheten i Brønnøysund (10 of its 20 forms state a basis that is not in the data). Eight cases of the other four personas are not built.
+
+**The text pasted into a word processor**, 22 Dec 2026. The kommuneleder's text (Fyresdal, one duty ticked) was copied with the page's own button in Chromium and pasted into LibreOffice Writer through the system clipboard, once with formatting and once without. Each was saved as a Word file (.docx) and read back. Both held every word of the text: labels, source numbers, addresses and dates. With formatting, the headings became Word headings and the addresses links. It has not been tried in Microsoft Word itself or in a kommune's case system.

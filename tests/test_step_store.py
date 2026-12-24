@@ -322,6 +322,53 @@ def test_what_is_seen_through_an_open_folder_is_a_ground(step, how):
     assert told == (step / "x").read_text() and ("two" in told or "more.txt" in told)
 
 
+BY_A_LINK_AND_UP = {
+    "opened": "say((w / 'lnk' / '..' / 'in.txt').read_text())",
+    "opened by a name from the working folder": "os.chdir(w); say(open('lnk/../in.txt').read())",
+    "opened beside an open folder": "fd = os.open(w, os.O_RDONLY); say(os.read(os.open('lnk/../in.txt', os.O_RDONLY, dir_fd=fd), 9))",
+    "listed": "say(sorted(n + (w / 'lnk' / '..' / n).read_text() for n in os.listdir(w / 'lnk' / '..') if n.endswith('.txt')))",
+    "opened to read and write": "say(open(w / 'lnk' / '..' / 'in.txt', 'r+').read())",
+    "linked to": "own = w / 'own'; own.is_symlink() or own.symlink_to('lnk/../in.txt'); say(own.read_text())",
+}
+
+
+@pytest.mark.parametrize("change", ["the file", "the link", "a folder becomes a link"])
+@pytest.mark.parametrize("how", BY_A_LINK_AND_UP)
+def test_up_from_a_linked_folder_is_the_folder_above_the_one_it_names(step, how, change):
+    looker = step / "code" / "looker.py"
+    looker.write_text("import sys, os, pathlib\nout, w = map(pathlib.Path, sys.argv[1:3])\nsay = lambda v: out.write_text(repr(v))\n" + BY_A_LINK_AND_UP[how] + "\n", "utf-8")
+    w = step / "w"
+    for folder, text in (("sub", "one"), ("other", "two")):
+        (w / folder / "deep").mkdir(parents=True)
+        (w / folder / "in.txt").write_text(text, "utf-8")
+    (w / "in.txt").write_text("not this one", "utf-8")
+    link = w / "lnk"
+    link.mkdir() if change == "a folder becomes a link" else link.symlink_to(w / "sub" / "deep")
+    command = (str(looker), str(step / "x"), str(w))
+    first = run(step, out="x", command=command)
+    assert first.returncode == 0, first.stderr
+    again = run(step, out="x", command=command)
+    assert "taken from the store" in again.stderr or how == "linked to", first.stderr + again.stderr
+    if change == "the file":
+        (w / "sub" / "in.txt").write_text("new", "utf-8")
+    else:
+        link.rmdir() if change == "a folder becomes a link" else link.unlink()
+        link.symlink_to(w / "other" / "deep")
+    run(step, out="x", command=command)
+    told = (step / "x").read_text()
+    run(step, store=None, out="x", command=command)
+    assert told == (step / "x").read_text() and ("new" if change == "the file" else "two") in told
+
+
+def test_a_file_the_step_made_is_no_ground_by_a_name_with_up_in_it_either(step):
+    maker = step / "code" / "maker.py"
+    maker.write_text("import sys, pathlib, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    t = pathlib.Path(d) / 's'\n    t.mkdir()\n    (t / '..' / 't').write_text('made')\n"
+                     "    pathlib.Path(sys.argv[1]).write_text((t / '..' / 't').read_text())\n", "utf-8")
+    command = (str(maker), str(step / "x"))
+    assert "not kept" not in run(step, out="x", command=command).stderr
+    assert "taken from the store" in run(step, out="x", command=command).stderr
+
+
 def test_what_is_there_and_cannot_be_read_is_not_the_same_as_nothing(tmp_path):
     os.mkfifo(tmp_path / "pipe")
     (tmp_path / "loop").symlink_to(tmp_path / "loop")

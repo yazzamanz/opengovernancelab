@@ -177,6 +177,15 @@ def test_the_sections_in_a_document_file_come_in_the_order_of_the_source(tmp_pat
     assert [s["number"] for s in read(tmp_path / "dist", "doc/law-2001-01-01-1.json")["sections"]] == ["1", "2", "0"]
 
 
+def test_the_kommune_boundaries_are_copied_as_they_are_and_only_when_given(exported, tmp_path: Path):
+    folder, api, _ = exported
+    assert not (folder / "data" / "kommunegrenser.json").exists()
+    borders = tmp_path / "kommunegrenser.json"
+    borders.write_text(json.dumps({"licence": "CC-BY-4.0", "attribution": "© Kartverket", "kommuner": {"0301": [[104000, 598000, 109000, 598000, 109000, 601000]]}}), "utf-8")
+    export(next((tmp_path / "served").glob("*.sqlite")), tmp_path / "with", None, kommune_borders=borders)
+    assert (tmp_path / "with" / "data" / "kommunegrenser.json").read_bytes() == borders.read_bytes()
+
+
 def test_the_folder_lists_the_outside_links_it_carries_and_nothing_was_asked(exported):
     """What the link check asks for (issue #424): each address once, with where it stands."""
     folder, _, summary = exported

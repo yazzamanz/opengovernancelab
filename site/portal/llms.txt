@@ -13,7 +13,17 @@
 
 ## How to read the site
 
-The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. Fetch the data files instead; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier som notat" or "Til KI-assistenten din".
+The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. The main content is also written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
+
+- [les/index.html](les/index.html): where to begin, and where an address with `#` is found.
+- [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users and SSB's projection.
+- [les/tjenester.html](les/tjenester.html): the draft service types, each with the law's own text. Unreviewed.
+- [les/tjenesteomrader.html](les/tjenesteomrader.html): cost and users per service area, for the country and kommune by kommune.
+- [les/lovlab.html](les/lovlab.html): what Lovlab shows for a section, and the sum it does.
+- [les/lover.html](les/lover.html) and [les/forskrifter.html](les/forskrifter.html): laws and regulations with their text; a long one goes on over several pages.
+- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/om-dataene.html](les/om-dataene.html).
+
+For whole tables, fetch the data files below; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier alt på siden" or "Til KI-assistenten din".
 
 ## Data files
 
@@ -30,6 +40,7 @@ The pages are one HTML file with addresses after `#` (for example `#lab/…`, `#
 - `data/build_basis/{service}.md` and `data/build_basis/{service}.json` (for example `data/build_basis/redusert-foreldrebetaling-i-barnehage.md`): everything a team or an AI agent needs to prototype one service, starting with the task. Where the rules are not written yet, the task is to write them, not to build. Drafted by AI, unreviewed.
 - [data/service_types.json](data/service_types.json): the project's draft list of services kommuner and fylkeskommuner provide, each with the sections it is read from. Unreviewed.
 - [data/duties.json](data/duties.json): sections of laws and central regulations where a program found wording such as "kommunen skal". Unreviewed candidates; laws and regulations were measured apart (`method`).
+- [data/more_duties.json](data/more_duties.json): sections that may put a duty on a kommune and are not in `duties.json`, found by further word rules (`found_by: words`) or by a language model whose answer a second model confirmed (`found_by: model`, with `generated_by` and `confirmed_by`). Unreviewed candidates; no lawyer has judged one.
 - [data/kor_duties.json](data/kor_duties.json): the reporting duties the state has put on kommuner, as Kommunalt rapporteringsregister (Brønnøysundregistrene) states them, each with its legal basis and the estimated minutes per submission. Do not multiply or sum the figures.
 - [data/reporting_duties.json](data/reporting_duties.json): sections of laws and central regulations where a program found wording that may make a kommune report, document or keep a register. Unreviewed candidates; the list lacks about as many as it has, or more.
 - [data/supervision_powers.json](data/supervision_powers.json): sections where a program found wording that may give a state body supervision, or a sanction, a kommune can meet. Unreviewed candidates; those with `over: law` often concern no kommune.

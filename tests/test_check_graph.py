@@ -43,6 +43,11 @@ def test_a_sound_graph_passes_and_says_what_it_saw(graph):
     assert failed == [] and seen["documents"] == 2 and seen["sections"] == 3 and seen["laws"] == 1
 
 
+def test_a_graph_without_the_ministries_is_stopped(graph):
+    """Lovdata's header names one on nearly every document; when hardly any has it, the field has another name (it is not a law without a ministry)."""
+    assert any("name a ministry" in f for f in broken(graph, lambda g: [n.pop("ministries", None) for n in g["nodes"]]))
+
+
 def broken(graph, how):
     bad = copy.deepcopy(graph)
     how(bad)

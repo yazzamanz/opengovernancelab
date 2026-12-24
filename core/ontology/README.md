@@ -393,6 +393,8 @@ The first draft of the list the value cases need: the services a kommune or fylk
 python -m ogl_ontology.services GRAPH.json --model-drafts core/publish/drafts/service_types.jsonl --out /tmp/svc
 ```
 
+**Chapters and services.** Which chapters, or whole laws and regulations, are rules about which service types is a proposal by an AI model, and stands with the other drafts in `core/publish/drafts/section_service_ties.jsonl` (see `core/publish/README.md`).
+
 **Every entry is a proposal.** The owner asked the builder to draft and propose with a rationale. The entries are the lines of `core/publish/drafts/service_types.jsonl` (49 on 19 December 2026, 95 on 22 December) and are `unreviewed`. The owner has said the field is not theirs to judge, and that the release will have a screen for the review. So a person who knows the field, named by the owner, accepts or rejects each entry; the decision goes in `service_type_reviews.json` with who decided, and only then may an entry be shown or have figures joined to it. Who that person is has not been decided. The command writes `service_types_review.md`, the same proposals as a page to read.
 
 **AI wrote every entry, and the entry says which model.** Each line has `generated_by` (model and version), `written_on` and `review_status: unreviewed`. The model is the one the `Co-Authored-By` line of the commit names that added the entry or last changed its words: 48 entries of 19 December, 10 of 21 December and 37 of 22 December, one model each day. The file is read only where `--model-drafts` names it (issue #495): by this command, and by the build, which stops when an entry it is given is not a line of the drafts.

@@ -1,0 +1,118 @@
+"""Every answer the API gives is shown somewhere on the portal, or the list below says why it is not (issue #429).
+
+A source that is read, built and answered, but that no page asks for, is work no reader can see. Kommunalt rapporteringsregister
+and the sections that ask for reporting stood like that. The check reads the page's source for the last fixed part of each
+route; it does not judge whether the page shows enough of what the answer holds.
+"""
+
+from __future__ import annotations
+
+import importlib
+import pkgutil
+import re
+from pathlib import Path
+
+from ogl_publish import steps
+from ogl_publish.api import ROUTES
+from ogl_publish.build import Table
+
+SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+NOT_SHOWN = {
+    "/v1/decision-sheets": "the first sheets are in the build; the page for them comes with the workbenches (issue #464)",
+    "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
+    "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
+    "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
+}
+
+# Columns of the build that no page names, each with the reason. A new column gets a place on a page, or a line here.
+_ID = "an id or a file name that ties rows together, for machines"
+_VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
+_ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
+_NO_PAGE = "no reference of this kind goes on the portal before a second reader has measured how many are right (issue #554, in the contract)"
+_SHEET = "a part of a decision sheet; the page for the sheets comes with the workbenches (issue #464)"
+NOT_NAMED = {
+    ("kor_link", "duty_id"): _ID,
+    ("service_type_description", "model_text_id"): _ID,
+    **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
+    ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
+    ("regelide_service_basis", "service_id"): _ID, ("regelide_service", "legal_bases_in_build"): "a count of the sections the page lists",
+    ("regelide_service_basis", "not_mapped"): "the page says of each address that it does not point to exactly one section; which of the four reasons is for the one who mends it",
+    ("regelide_service", "life_events"): "the same life event for every service so far, and the page's heading names it",
+    ("service_type_catalogue_service", "catalogue_service_id"): _ID,
+    ("catalogue_service", "authority_organisation_number"): _ID, ("section", "source_anchor"): _ID, ("document", "dokid"): _ID,
+    ("document", "source_path"): _ID, ("act_origin", "source_file"): _ID,
+    ("service_area_link", "age_rule_section_id"): _ID, ("reference", "from_id"): _ID, ("reference", "from_kind"): _ID,
+    ("reference", "target_law"): _ID, ("reference", "target_section"): _ID,
+    ("duty_candidate", "kinds_version"): _VERSION, ("duty_candidate", "method_version"): _VERSION,
+    ("reporting_duty", "method_version"): _VERSION, ("supervision_power", "method_version"): _VERSION,
+    ("form", "legal_bases_in_the_packs"): _ANOTHER, ("kor_duty", "legal_bases_in_the_packs"): _ANOTHER,
+    ("service_type", "legal_bases_in_build"): _ANOTHER, ("storting_case", "first_event"): _ANOTHER,
+    ("section_change", "stands_under"): _ANOTHER, ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
+    ("eu_act_mention", "relation"): _ANOTHER,
+    ("section_change_marking", "source_file"): _ID, ("section_change_marking", "in_note"): _ANOTHER,
+    ("section_change_marking", "paths"): "the act's own path to each marked part, for machines; the page names the section",
+    ("section", "lovdata_url_built_by"): "says who put the address together, for machines",
+    ("eu_act_mention", "act_well_formed"): "a mark on how Lovdata wrote the number, for the build's checks",
+    ("eu_act_mention", "starred"): "a mark on how Lovdata wrote the number, for the build's checks",
+    ("document", "valid_to"): "empty for every document in the packs: they hold what is current",
+    ("kor_link", "on_the_duty_list"): "a comparison with the project's own list of candidates; the section's page shows both",
+    ("supervision_power", "duty_kind"): "a guess from the words; the page shows over whom, which it is made from",
+    ("catalogue_service", "authority_form"): "used to count the bodies that are a kommune; the page shows the body's name",
+    ("document_indicator", "sections_with_a_note"): "a count for machines; the document's own list of changes shows the notes",
+    ("document", "valid_from"): "sent to the page under a shorter name, for the lab",
+    ("storting_vote", "alternative_to"): "Stortinget gives an id only; the page says that alternatives stand as two rows",
+    ("section_kostra_indicator", "contents_code"): _ID, ("section_kostra_indicator_kommune", "indicator_id"): _ID,
+    ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
+    ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
+    ("model_text", "premise_findings"): "for answers to questions; the build has none, only descriptions and decision sheets",
+    **{("decision_sheet", name): _SHEET for name in ("decide_by", "why_now", "as_today", "unknowns")},
+    **{(f"accuracy_{name}", "counted_by"): _ANOTHER for name in ("section", "reference", "link")},
+    ("accuracy_figure", "value_case"): _ANOTHER,
+    ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
+    ("accuracy_link", "stated_document"): _ANOTHER, ("accuracy_link", "stated_numbers"): _ANOTHER,
+    ("service_type", "reasoning_text_id"): _ID, ("outside_text", "source_anchor"): _ID, ("more_duty", "method_version"): _VERSION,
+    ("outside_text", "lovdata_url_built_by"): "says who put the address together, for machines",
+    ("storting_hearing", "state_as_written"): "Stortinget's own word for the state; the page says what the deadline shows",
+    ("circular_requirement", "circular_kind"): _ANOTHER,
+    ("circular_requirement", "settled_by"): "the model that settled seven of the rows; the page names the two that read every row",
+    **{("outdated_reference", name): _NO_PAGE for name in ("cited_document_id", "cited_section_id", "cited_paths", "lovdata_footnotes", "method_version", "set_aside")},
+    ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
+    ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
+    ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
+}
+
+
+def asked_for(route: str, source: str) -> bool:
+    last = [part for part in route.removeprefix("/v1").split("/") if part and not part.startswith("{")][-1]
+    listed = {name for names in re.findall(r"\[([^\[\]]*)\]\.map\(\w+ => api\(", source) for name in re.findall(r'"([\w-]+)"', names)}   # ["a", "b"].map(of => api(… + of))
+    return last in listed or re.search(r"/" + re.escape(last) + r"(?![\w-])", source) is not None
+
+
+def test_every_route_is_asked_for_by_a_page_or_has_a_reason():
+    source = "\n".join(part.read_text("utf-8") for part in sorted(SRC.glob("*.js")))
+    unseen = {route.path for route in ROUTES if not asked_for(route.path, source)}
+    assert unseen == set(NOT_SHOWN), "a new answer needs a place on the portal, or a reason in NOT_SHOWN; one that is shown needs no reason"
+
+
+def test_the_check_sees_a_route_no_page_asks_for():
+    assert asked_for("/v1/sections/{id}/kor-duties", 'api("/kor-duties")') and not asked_for("/v1/kor", 'api("/kor-duties")')
+    assert asked_for("/v1/sections/{id}/court-decisions", '["court-decisions", "comments"].map(of => api("/sections/" + id + "/" + of))')
+    assert not asked_for("/v1/sections/{id}/court-decisions", 'link("court-decisions", "Se alle")')
+
+
+def test_every_column_of_the_build_is_named_by_a_page_or_has_a_reason():
+    """The name standing in the page's source is a weak sign that it is shown, but a column named nowhere cannot be."""
+    source = "\n".join(part.read_text("utf-8") for part in (*sorted(SRC.glob("*.js")), SRC.parent / "reader.js"))
+    modules = [importlib.import_module(f"{steps.__name__}.{found.name}") for found in pkgutil.iter_modules(steps.__path__)]
+    tables = {value.name: value for module in modules for value in vars(module).values() if isinstance(value, Table)}
+    unnamed = {(name, column.name) for name, table in tables.items() for column in table.columns
+               if not re.search(rf"\b{re.escape(column.name)}\b", source)}
+    assert unnamed == set(NOT_NAMED), "a new column needs a place on the portal, or a reason in NOT_NAMED; one that is named needs no reason"
+
+
+def test_the_pages_of_forms_and_duties_rank_no_body_by_burden():
+    """The hours are estimates. The tables open by name and a reader sorts them; no tile gives a place or names who asks for most."""
+    lists = (SRC / "lists.js").read_text("utf-8")
+    analysis = lists[lists.index("function formsAnalysis"):lists.index("// One table for both addresses")]
+    assert "sort: 0 }" in analysis and ".sort(" not in analysis
+    assert "Plass etter" not in lists and "Flest fra" not in lists
