@@ -8,6 +8,8 @@
 // - Nothing but one confirmation is sent before the person has pressed a button on the page that mail links to. That mail holds
 //   nothing the sender of the report wrote, so the form cannot be used to send words to a stranger.
 // - At most MAILS_AN_ADDRESS confirmations a day to one address and MAILS_A_DAY in all.
+// - The store is the only place the address is deleted from: a copy of each mail can stay in the mailbox it is sent from, and the
+//   words to the person say so. "feedback-notice" and { on } are also read by the page #personvern (issue #640).
 // - Every mail has a link that stops the notices and deletes the address. After the last notice of a case it is deleted anyway.
 // - A question written by AI is sent only to a person who said yes to that, and says that AI wrote it.
 import { createHash, randomBytes } from "node:crypto";
@@ -33,8 +35,8 @@ const caseLine = (record, repo) => `Saken: https://github.com/${repo}/issues/${r
 export function letter(record, token, { site, repo }, subject, lines, last = false) {
   const stop = linkTo(site, token);
   return { to: record.email, subject: `Lovgraf Norge: ${subject}`, stop,
-           text: [...lines, "", caseLine(record, repo), "", last ? "Dette er siste e-post om saken. Adressen din blir nå slettet hos oss."
-                    : `Vil du ikke ha flere e-poster om saken? Stopp varslene her, så slettes adressen din: ${stop}`, "", "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste."].join("\n") };
+           text: [...lines, "", caseLine(record, repo), "", last ? "Dette er siste e-post om saken. Adressen din blir nå slettet fra varslingslisten. E-poster vi har sendt deg, kan bli liggende i postkassen vår."
+                    : `Vil du ikke ha flere e-poster om saken? Stopp varslene her, så slettes adressen din fra varslingslisten: ${stop}`, "", "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste."].join("\n") };
 }
 
 /** Keeps the address and sends the one mail that asks for a yes. Answers "confirm" when it is sent and "unavailable" when not. */
@@ -50,7 +52,7 @@ export async function subscribe({ email, questions, issue }, { store, send, site
     await send(letter(record, token, { site, repo }, "bekreft at du vil ha varsel", [
       "Noen har bedt om varsel til denne adressen om en sak de har sendt inn på Lovgraf Norge.", "",
       `Er det deg? Bekreft her: ${linkTo(site, token)}`, "",
-      `Er det ikke deg, trenger du ikke gjøre noe. Adressen slettes etter ${UNCONFIRMED_DAYS} dager, og du får ingen flere e-poster.`]));
+      `Er det ikke deg, trenger du ikke gjøre noe. Adressen slettes fra varslingslisten etter ${UNCONFIRMED_DAYS} dager, og du får ingen flere e-poster.`]));
   } catch (error) { await store.drop(keyOf(token)); throw error; }
   return "confirm";
 }

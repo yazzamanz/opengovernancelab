@@ -13,13 +13,13 @@ const page = (status, title, ...parts) => new Response(`<!doctype html><html lan
 <style>body{font:1.05rem/1.6 system-ui,sans-serif;max-width:38rem;margin:0 auto;padding:24px 20px;color:#1b2733;background:#fff}h1{font-size:1.5rem;line-height:1.3}form{margin:20px 0}textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:8px 0}button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid #0b5cad;border-radius:4px;background:#0b5cad;color:#fff}button.quiet{background:#fff;color:#0b5cad}blockquote{margin:12px 0;padding-left:16px;border-left:3px solid #0b5cad;white-space:pre-wrap}a{color:#0b5cad}</style></head>
 <body><main><h1>${safe(title)}</h1>${parts.join("\n")}<p><a href="/">Til Lovgraf Norge</a></p></main></body></html>`, { status, headers: HEADERS });
 const button = (token, action, words, quiet = false) => `<form method="post"><input type="hidden" name="n" value="${token}"><input type="hidden" name="action" value="${action}"><button${quiet ? ' class="quiet"' : ""}>${words}</button></form>`;
-const gone = () => page(404, "Vi finner ikke varselet", "<p>Lenken er brukt opp, varslene er stoppet, eller saken er ferdig. Adressen din er da slettet hos oss.</p>");
+const gone = () => page(404, "Vi finner ikke varselet", "<p>Lenken er brukt opp, varslene er stoppet, eller saken er ferdig. Adressen din er da slettet fra varslingslisten.</p>");
 const caseLink = (kit, record) => `<a href="https://github.com/${kit.repo}/issues/${Number(record.issue)}" rel="noopener noreferrer">sak ${Number(record.issue)} på GitHub</a>`;
 const STOP = "Stopp varslene og slett adressen min";
 
 function show(token, record, kit, said = "") {
   if (!record.confirmed) return page(200, "Vil du ha varsel om saken?", `<p>Du får e-post når ${caseLink(kit, record)} endrer status, og når endringen er live.${record.questions ? " Du har også sagt ja til oppklarende spørsmål skrevet av KI, høyst tre." : ""}</p>`,
-    "<p>Adressen brukes bare til dette og vises ikke i saken. Den slettes når saken er ferdig, og senest etter ett år.</p>", button(token, "confirm", "Ja, send meg varsel"), button(token, "stop", "Nei, slett adressen min", true));
+    "<p>Adressen brukes bare til dette og vises ikke i saken. Den slettes fra varslingslisten når saken er ferdig, og senest etter ett år. E-poster vi har sendt deg, kan bli liggende i postkassen vår.</p>", button(token, "confirm", "Ja, send meg varsel"), button(token, "stop", "Nei, slett adressen min", true));
   return page(200, said || "Varsel om saken din", `<p>Du får varsel om ${caseLink(kit, record)}.</p>`,
     record.question ? `<h2>Et spørsmål til deg</h2><p>Skrevet av KI:</p><blockquote>${safe(record.question)}</blockquote>
 <form method="post"><input type="hidden" name="n" value="${token}"><input type="hidden" name="action" value="answer"><label for="svar">Svaret ditt. Det blir <strong>offentlig</strong> i saken, så ikke skriv navn eller andre personopplysninger.</label><textarea id="svar" name="answer" rows="6" maxlength="${MAX_ANSWER}" required></textarea><button>Send svaret</button></form>` : "",
@@ -45,7 +45,7 @@ export async function handle(request, kit) {
   if (action === "stop") {
     await kit.store.drop(keyOf(token));   // first, and whatever GitHub answers
     if (record.confirmed && record.questions) await kit.github(`${labels}/${encodeURIComponent(MAY_ASK)}`, { method: "DELETE" }).catch(() => null);
-    return page(200, "Varslene er stoppet", "<p>Adressen din er slettet hos oss. Saken er fortsatt åpen for alle på GitHub.</p>");
+    return page(200, "Varslene er stoppet", "<p>Adressen din er slettet fra varslingslisten. E-poster vi har sendt deg, kan bli liggende i postkassen vår. Saken er fortsatt åpen for alle på GitHub.</p>");
   }
   if (action === "confirm") {
     if (record.confirmed) return show(token, record, kit);

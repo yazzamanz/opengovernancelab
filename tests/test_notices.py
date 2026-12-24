@@ -62,7 +62,7 @@ def test_one_mail_for_each_new_status_and_the_address_is_deleted_after_the_last(
     said = [[step[0], *(s.removeprefix("Lovgraf Norge: ") for s in step[1:])] for step in out["steps"]]
     assert said == [["same"], ["sent", "vi arbeider med saken"], ["same"], ["sent", "endringen er godkjent"], ["sent", "endringen er live"]]
     assert out["left"] == []
-    assert "Adressen din blir nå slettet" in out["liveText"] and "Stopp varslene" not in out["liveText"]
+    assert "slettet fra varslingslisten. E-poster vi har sendt deg, kan bli liggende" in out["liveText"] and "Stopp varslene" not in out["liveText"]
 
 
 def test_live_is_said_only_of_our_own_merged_change_that_the_site_has(out):
@@ -115,6 +115,15 @@ def test_the_form_hides_the_choice_until_the_host_says_yes_and_ticks_nothing():
     assert "skrevet av KI" in block and "slettes" in block
     # The form's fieldsets are laid out as a grid, which would show a hidden one.
     assert "#feedback fieldset[hidden] { display: none; }" in (ROOT / "site/portal/src/styles.css").read_text(encoding="utf-8")
+
+
+def test_nothing_says_that_the_address_is_gone_from_the_mailbox_too(out):
+    """Gmail keeps a copy of what it sends, so only the list of notices can be said to be emptied."""
+    kept = "kan bli liggende i postkassen vår"
+    page = (ROOT / "site/portal/src/page.html").read_text(encoding="utf-8")
+    assert kept in page and kept in out["opened"]["html"] and kept in out["stop"]["html"]
+    for path in (*(ROOT / "netlify").rglob("*.mjs"), ROOT / "site/portal/src/page.html"):
+        assert "slettet hos oss" not in path.read_text(encoding="utf-8"), path.name
 
 
 def test_no_address_in_the_code():

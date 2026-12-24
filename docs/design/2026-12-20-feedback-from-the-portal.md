@@ -76,6 +76,8 @@ The owner asked on 24 Dec 2026 that a person who sends something in can be told 
 
 **The address** never stands in the public issue. It is kept in a private store on Netlify, in the EU region, and is deleted after the last mail, when the person stops the notices (a link in every mail before the last), after 7 days without a yes, and after a year whatever happens. At most three confirmations a day go to one address and 100 in all, so that the form cannot be used to fill somebody's inbox.
 
+The mailbox is another matter. Gmail keeps a copy of what is sent through it, with the address, and nothing here deletes that copy. The form, the page and the mails therefore say that the address is deleted from the list of notices ("varslingslisten") and that mails we have sent can stay in our mailbox. The privacy page (issue #640) says the same; change one and the other must follow. It shows its part about notices when the form has the element `feedback-notice` and `/api/varsel` answers `{"on": true}`.
+
 **What this asks of whoever works the backlog:**
 
 1. Set `status:in-progress` on a report when the work on it starts.
