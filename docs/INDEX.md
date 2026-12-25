@@ -28,6 +28,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-19-service-to-law-linking-norway.md](research/2026-12-19-service-to-law-linking-norway.md) | research | proposed | 2026-12-19 | issues #8, #9, #23 |
 | [docs/research/2026-12-19-norwegian-consultations-and-bills-data.md](research/2026-12-19-norwegian-consultations-and-bills-data.md) | research | proposed | 2026-12-19 | issues #119, #121 |
 | [docs/research/2026-12-20-value-cases-on-current-foundation.md](research/2026-12-20-value-cases-on-current-foundation.md) | research | proposed | 2026-12-20 | issues #116, #117, #118, #119, #120, #121, #122, #123, #124 |
+| [docs/research/2026-12-25-form-home-care-checklist.md](research/2026-12-25-form-home-care-checklist.md) | research | proposed | 2026-12-25 | issue #596 |
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
 | [docs/notes/2026-12-21-backlog-groomed.md](notes/2026-12-21-backlog-groomed.md) | notes | draft | 2026-12-21 | issues #8, #9, #10, #13, #14, #16, #18, #36, #37, #96, #116, #117, #118, #119, #121, #123, #124, #125, #127, #147, #157, #160, #161, #162, #174, #176, #179, #180, #181, #182, #183, #185; PRs #177, #184, #186, #187 |
 | [docs/notes/2026-12-21-observer-first-session.md](notes/2026-12-21-observer-first-session.md) | notes | draft | 2026-12-21 | issues #122, #151, #152, #153, #161, #165, #166, #171, #176, #198, #199, #200 |
