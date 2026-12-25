@@ -34,6 +34,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
     data/building_checklists.json  DiBK's checklists for building permits, with the places in the law each point names (read by a language model, unreviewed)
     data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
+    data/rule_faults.json      possible faults in laws, regulations, circulars and registers, each with its proof and a proposed correction (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
@@ -49,6 +50,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/s-*.json       the sections by number: id, document, number, title
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
+    _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
@@ -69,7 +71,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
+from . import address, api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -557,6 +559,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         checks = api.outdated_checks(db)
         writer.write("data/outdated_references.json", [api.outdated_reference(dict(r), checks) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)])
 
+    # --- possible faults in the rules, each with its proof and a proposed correction, by a language model (only when the build was given them) ---
+    has_rule_faults = api._has_table(db, "rule_fault")
+    if has_rule_faults:
+        writer.write("data/rule_faults.json", [api.rule_fault(dict(r)) for r in db.execute('SELECT * FROM "rule_fault"' + api.RULE_FAULT_ORDER)])
+
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
         writer.write("data/screening.json", [dict(r) for r in db.execute(
@@ -628,7 +635,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
-        "kommune": [api.KOMMUNE_IS, *([api.ROBEK_IS] if api._has_table(db, "robek_register") else [])] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
+        "kommune": [api.KOMMUNE_IS, *([api.ROBEK_IS] if api._has_table(db, "robek_register") else []), *([api.STATE_GRANTS_ARE] if api._has_table(db, "state_grant_year") else [])] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
@@ -641,6 +648,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
+        "rule_faults": (list(api.RULE_FAULT_CAVEATS) if has_rule_faults else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
         "forms": [api.FORMS_ARE, api.FORMS_HOURS],
@@ -674,6 +682,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
                        **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
+                       **({"rule_faults": provenance(*api.RULE_FAULT_TABLES)} if has_rule_faults else {}),
                        **({name: provenance(*api.CHECKLIST_TABLES) for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
                        **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
@@ -722,6 +731,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
         "has_outdated_references": has_outdated,
+        "has_rule_faults": has_rule_faults,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_hearings": has_hearings,
@@ -761,6 +771,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,
+                       "rule_faults": api.RULE_FAULTS_SAY,
                        "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "duty_services": api.DUTY_SERVICES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
@@ -781,6 +792,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if writer.files + plain > MAX_FILES:
         raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
+    if forward := address.redirects(site_url):
+        (out / "_redirects").write_text(forward, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):

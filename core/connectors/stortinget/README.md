@@ -103,11 +103,11 @@ python -m stortinget audits --out data/derived/stortinget
 
 It lists every audit Riksrevisjonen has sent Stortinget as `Dokument 3:N` since the session 2023-2024, and reads the control committee's recommendation on each as XML (`publikasjon?publikasjonid=inns-…s`). The recommendation opens with Riksrevisjonen's own conclusions, assessment and advice. It writes `storting_audits.jsonl` and `storting_audits.manifest.json`.
 
-- **Kept, word for word:** the conclusions, the sentences of the assessment that hold one of Riksrevisjonen's grades, and the advice. The committee's remarks, the minister's answer and the background are left out.
+- **Kept, word for word:** the conclusions, the sentences of the assessment where Riksrevisjonen gives one of its grades, and the advice. The committee's remarks, the minister's answer, the background and the earlier audit that a follow-up retells are left out. A sentence where the ministry or the committee speaks gives no grade, and one that points back ("Dette er kritikkverdig.") is kept with what it points to.
 - **Ministries** are the ones the assessment or the advice names, else the conclusions, else the ones the audit says it is of; `ministries_from` says which. Two that have changed their name get today's.
 - **Listed only:** an audit the committee has not finished, and the yearly collections (Dokument 3:1 and 3:2). `read` is false, and nothing is said of what they found.
 - riksrevisjonen.no refuses programs, and is not asked.
 
-`grades_of` gives each ministry its own grades: those of the graded sentences that name it, or all when the audit is of it alone.
+`grades_of` gives each ministry its own grades: those of the graded passages that name it, or all when the audit is of it alone. `sentences` are the places of those passages in `graded_sentences`.
 
 The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's.

@@ -46,7 +46,7 @@ function shortGroups(root) {
 }
 function shortSource() {
   const pill = document.getElementById("status"), from = view.querySelector(".sources"), plain = plainAddress(location.hash, documentHere());
-  return (from ? oneLine(from) + ". " : "") + "Hentet via Lovgraf Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
+  return (from ? oneLine(from).replace(/\.$/, "") + ". " : "") + "Hentet via Lovgraf Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     ")." + (plain ? " For en KI-assistent: " + plain + " ." : "") + " «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }
 // The page's head, where it is a box of its own round the heading (the kommune page): its marks are the page's.

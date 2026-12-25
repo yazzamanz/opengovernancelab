@@ -110,11 +110,16 @@ def circulars_of(rows: Rows) -> list[dict[str, Any]] | None:
     if found is None:
         return None
     out: dict[str, dict[str, Any]] = {}
+    laws: dict[str, Counter[str]] = {}
     for r in found:
         row = out.setdefault(r["circular_id"], {**{f: r[f] for f in ("circular_id", "circular_title", "circular_number", "issuer", "edition", "edition_is", "publisher_url")},
-                                                "document_id": r["section_document_id"], "requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0})
+                                                "document_id": None, "requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "law_changed": 0})
         row["requirements"] += 1
         row[r["stands_in"]] += 1
+        row["law_changed"] += r["law_today"] == "changed"
+        laws.setdefault(r["circular_id"], Counter())[r["section_document_id"]] += 1
+    for of, row in out.items():
+        row["document_id"] = laws[of].most_common(1)[0][0]   # a circular can be about several laws: the one with most of its requirements
     return [out[k] for k in sorted(out)]
 
 

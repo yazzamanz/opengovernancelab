@@ -349,7 +349,7 @@ async function kommuneView(asked) {
       el("ul", { class: "list" }, el("li", {}, link("duties", "Mulige plikter, lov for lov"), el("div", { class: "soft" }, number(duties.page.candidates) + " paragrafer i " + number(duties.page.laws) + " lover")),
         el("li", {}, link("duties/forskrift", "Mulige plikter i forskrifter")), el("li", {}, link("supervision", "Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"))),
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
-    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, robek = whole ? robekPart(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null;
+    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, robek = whole ? robekPart(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null, state = whole ? statePart(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
     const alike = side ? sameFuture(side, chosen) : null;
@@ -357,6 +357,7 @@ async function kommuneView(asked) {
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
       robek ? jump("k-robek", "ROBEK") : null,
+      state ? jump("k-stat", "Pengene fra staten") : null,
       economy ? jump("k-okonomi", "Økonomi") : null,
       jump("k-omrader", "Tjenesteområder"),
       houses ? jump("k-bygg", "Bygg") : null,
@@ -383,7 +384,7 @@ async function kommuneView(asked) {
       folded,
       notKnown(chosen.name, !!said),
       caveats(types));
-    if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, robek, economy, jumps });
+    if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, robek, state, economy, jumps });
     foot(...[types, areas, duties, whole, side, hearingsBody].filter(Boolean));
     return;
   }

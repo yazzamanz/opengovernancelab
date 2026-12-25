@@ -46,6 +46,12 @@ MARKUP = ("<html><body>" + BREADCRUMB + "<h1>\n 2. Rett til prøving </h1>"
           + "<footer><p>Kontakt oss og personvern</p></footer></body></html>")
 
 
+@pytest.fixture(autouse=True)
+def _one_first_page(monkeypatch):
+    """The runs below ask for one first page that is not in the sitemap; what is in the real list is tested on its own."""
+    monkeypatch.setattr(commentaries, "NOT_IN_THE_SITEMAP", (COVER,))
+
+
 def test_each_section_block_is_tied_to_its_section_by_the_pages_own_markup():
     page = commentaries.read_page(MARKUP, PAGE)
     assert page["title"] == "Prøveloven med kommentarer" and page["blocks"] == 4
@@ -61,10 +67,33 @@ def test_each_section_block_is_tied_to_its_section_by_the_pages_own_markup():
     assert page["unread"] == ["§ 2-4 Uten lenke"]                                           # a block without a section link is listed, not guessed
 
 
+NAMED = f"{SITE_PATH}/{commentaries.NAMED[0]}"
+
+
+def letter(heading: str, text: str) -> str:
+    """A block for one letter of a section, which has the comment alone and no link to the section."""
+    return f"""<div class="b-collapsible b-collapsible--background" data-parent-id="y"><button><span class="b-collapsible__heading h2">{heading}</span></button>
+      <div class="b-collapsible__content"><div class="t-body-text"><p>{text}</p><h3>Eksempler</h3><p>Et eksempel.</p></div><button>Lukk</button><p>Siste faglige endring:</p><p>8. juni 2026</p></div></div>"""
+
+
+def test_a_comment_to_a_letter_goes_under_the_section_above_it_and_never_under_another():
+    markup = ("<html><body><h1>3. Omtale</h1>" + block("paragraf-4", "SF/forskrift/2011-12-16-1255/§4", "§ 4 Barn", "Om barn.") + block("paragraf-5", "SF/forskrift/2011-12-16-1255/§5", "§ 5 Hjelp", "Om hjelp.")
+              + letter("§ 5 bokstav a – det som ikke kan vente", "Om a.") + letter("§ 5 bokstav b – fødsel", "Om b.") + letter("§ 4 bokstav a – feil sted", "Hører ikke hjemme her.") + "</body></html>")
+    page = commentaries.read_page(markup, NAMED + "/omtale")
+    four, five = page["records"]
+    assert four["comment"] == "Om barn.\nAndre avsnitt." and four["last_changed"] == "2024-05-31"
+    assert five["comment"] == ("Om hjelp.\nAndre avsnitt.\n\n§ 5 bokstav a – det som ikke kan vente\n\nOm a.\nEksempler\nEt eksempel."
+                               "\n\n§ 5 bokstav b – fødsel\n\nOm b.\nEksempler\nEt eksempel.")
+    assert five["last_changed"] == "2026-06-08" and five["section_id"] == "section:2011-12-16-1255:paragraf-5"
+    assert page["unread"] == ["§ 4 bokstav a – feil sted"]
+
+
 def test_only_commentary_pages_and_the_sitemap_may_be_asked_for():
     commentaries.allowed(commentaries.SITEMAP)
     commentaries.allowed(PAGE)
-    for address in ("https://www.helsedirektoratet.no/retningslinjer/x", "https://lovdata.no/lov/2001-01-01-1", PAGE + "/../../search"):
+    commentaries.allowed(NAMED)
+    commentaries.allowed(NAMED + "/omtale")
+    for address in ("https://www.helsedirektoratet.no/retningslinjer/x", "https://lovdata.no/lov/2001-01-01-1", f"{SITE_PATH}/folketrygdloven-kap-5/x", PAGE + "/../../search"):
         with pytest.raises(commentaries.NotAllowed):
             commentaries.allowed(address)
 

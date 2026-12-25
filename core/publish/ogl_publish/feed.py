@@ -26,6 +26,7 @@ from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
+from .address import feed_site
 from .api import section_head
 
 ENTRIES = 200
@@ -96,7 +97,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
                                 "Betaversjon fra et privat initiativ, ikke en offentlig tjeneste."
                                 + (" Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene." if with_forms else ""))
         + "</subtitle>",
-        f"  <id>{escape(site)}/feed/{name}</id>",
+        f"  <id>{escape(feed_site(site))}/feed/{name}</id>",
         f"  <link rel=\"self\" type=\"application/atom+xml\" href={quoteattr(f'{site}/feed/{name}')}/>",
         f"  <link rel=\"alternate\" type=\"text/html\" href={quoteattr(f'{site}/#changes')}/>",
         f"  <updated>{newest}T00:00:00Z</updated>",

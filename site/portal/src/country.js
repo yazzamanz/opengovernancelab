@@ -57,13 +57,14 @@ function rulesPart(r) {
 
 function circularsPart(r) {
   if (!r.circulars || !r.circulars.length) return null;
-  const t = r.total, most = Math.max(...r.circulars.map(c => c.requirements)), beyond = c => c.sharper + c.circular, rest = c => c.elsewhere + c.models_differ;
+  const t = r.total, most = Math.max(...r.circulars.map(c => c.requirements)), beyond = c => c.sharper + c.circular, rest = c => c.elsewhere + c.models_differ, outdated = r.circulars.filter(c => c.law_changed);
   const older = c => c.edition_is === "older" ? "En nyere utgave gjelder nå. " : "";
   return el("section", {}, heading("rundskriv", "Ber rundskrivene om mer enn loven?"),
     el("p", {}, el("span", { class: "tag draft merke-ki" }, "Funnet av KI"), " " + number(t.circular_requirements) + " krav til kommunen i " + number(r.circulars.length) + " rundskriv og veiledere. " + number(t.circular_beyond_law) + " av dem går lenger enn lovens ord, eller KI fant dem ikke i loven. ", notReviewed()),
+    outdated.length ? el("p", {}, el("span", { class: "tag draft merke-ki" }, "KI-analyse"), " I " + number(outdated.length) + " av rundskrivene er det krav der loven sier noe annet i dag, ifølge KI, til sammen " + number(outdated.reduce((n, c) => n + c.law_changed, 0)) + " krav. Departementene står bak rundskrivene og kan rette dem.") : null,
     el("p", {}, "Staten har mange flere rundskriv enn disse. Et krav som går lenger enn loven, kan være godt begrunnet. Tallet viser bare hvor kravet står."),
     legend([["solid", "Går lenger enn loven, eller ikke funnet i loven"], ["pale", "Står også i loven"], ["faint", "Viser til en annen lov, eller KI-modellene var uenige"]]),
-    bars(r.circulars.map(c => ({ name: outside(c.publisher_url, c.circular_title + " (" + c.circular_number + ")"), said: [number(beyond(c)) + " av " + number(c.requirements) + ". ", el("span", { class: "soft" }, c.issuer + ", utgaven fra " + day(c.edition) + ". " + older(c)), link("document/" + enc(c.document_id), "Se kravene på siden til loven")],
+    bars(r.circulars.map(c => ({ name: outside(c.publisher_url, c.circular_title + " (" + c.circular_number + ")"), said: [number(beyond(c)) + " av " + number(c.requirements) + ". ", el("span", { class: "soft" }, c.issuer + ", utgaven fra " + day(c.edition) + ". " + older(c) + (c.law_changed ? "For " + number(c.law_changed) + " krav sier loven noe annet i dag, ifølge KI. " : "")), link("document/" + enc(c.document_id), "Se kravene på siden til loven")],
       parts: [{ n: beyond(c), look: "solid", words: "Går lenger enn loven, eller ikke funnet i loven" }, { n: c.law, look: "pale", words: "Står også i loven" }, { n: rest(c), look: "faint", words: "Viser til en annen lov, eller uenighet" }] })), most, "Krav i rundskriv, etter hvor de står"));
 }
 
