@@ -56,6 +56,7 @@ def _build(args: argparse.Namespace) -> int:
         moreduties,
         origin,
         outdatedreferences,
+        publishedguidance,
         regelide,
         reporting,
         robek,
@@ -66,6 +67,7 @@ def _build(args: argparse.Namespace) -> int:
         servicecosts,
         serviceideas,
         services,
+        stategrants,
         supervision,
     )
 
@@ -136,6 +138,9 @@ def _build(args: argparse.Namespace) -> int:
         # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
         inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))
         steps.append(robek.run)
+        # What each kommune gets from the state next year, from the ministry's circular after the vote, kept in the repository in the same way.
+        inputs.append(Input(name=stategrants.INPUT, path=str(stategrants.FILE), source=stategrants.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=stategrants.ATTRIBUTION))
+        steps.append(stategrants.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
         return 2
@@ -222,6 +227,11 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=rundskrivcomments.MINISTRY, path=str(rundskrivcomments.MINISTRY_FILE), source="ministry-circulars", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                             attribution=rundskrivcomments.ministries(), retrieved_at=rundskrivcomments.fetched_on(rundskrivcomments.MINISTRY_FILE),
                             content_sha256=rundskrivcomments.records_sha256(rundskrivcomments.MINISTRY_FILE), sha256_covers=rundskrivcomments.COVERS))
+        # Which circulars and guides the state has published, by title and address (issue #497), kept in the repository for the same reason.
+        for name, (path, source, attribution) in publishedguidance.INPUTS.items():
+            inputs.append(Input(name=name, path=str(path), source=source, licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=attribution,
+                                retrieved_at=max(r["read_on"] for r in publishedguidance.rows_of(path))))
+        steps.append(publishedguidance.run)
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
                             (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
                             (rundskrivcomments.BUFDIR_STATEMENTS, args.bufdir_statements)):
