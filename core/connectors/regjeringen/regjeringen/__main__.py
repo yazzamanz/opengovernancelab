@@ -38,6 +38,12 @@ Asks for nothing. Reads the list of all consultations (the file ``consultations`
 their browser, since the site refuses programs that file. Keeps the consultations sent, or with a deadline, in the year before
 the day it was saved, or later. Writes ``consultation_list.jsonl``, with ministry, deadline and status, and its manifest.
 
+    python -m regjeringen circulars --out FOLDER [--id id3198347 ...] [--most 50]
+
+Reads the ministries' circulars, only where regjeringen.no lets this client in, as it is. A refusal is the site's no, and the command is
+not moved to another machine or network to get past it. It reads robots.txt first, the list, then the documents that are new or changed since the last run in ``FOLDER``, with their own files. The first refusal ends the run (exit code 2; what was read is kept).
+Nothing it writes is for the portal before a person has looked (``look_at``).
+
     python -m regjeringen fetch-list --out FOLDER
 
 Asks for that list itself, after robots.txt, and only when robots.txt answers and does not close it; otherwise exit code 2 and
@@ -63,9 +69,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from kudos.people import names_a_person
 from public_services.http import RedirectRefused
 
-from . import __version__, consultations, feed, pages, propositions, report
+from . import __version__, circulars, consultations, feed, pages, propositions, report
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -726,6 +733,10 @@ def main(argv: list[str] | None = None) -> int:
     seven.add_argument("file", type=Path)
     seven.add_argument("--saved-on", required=True, help="the day the file was saved, YYYY-MM-DD")
     seven.add_argument("--out", type=Path, required=True)
+    nine = commands.add_parser("circulars", help="the ministries' circulars, only where regjeringen.no lets this client in; it stops at the first refusal")
+    nine.add_argument("--out", type=Path, required=True, help="a folder outside the repository; it keeps what earlier runs read")
+    nine.add_argument("--id", action="append", default=[], help="only this document, as id3198347; can be given more than once")
+    nine.add_argument("--most", type=int, default=50, help="at most this many documents in one run (50)")
     eight = commands.add_parser("fetch-list", help="ask for that list, only when the site's robots.txt answers and allows it")
     eight.add_argument("--out", type=Path, required=True, help="the folder the file is put in, named by the day")
     args = parser.parse_args(argv)
@@ -742,6 +753,15 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
         elif args.command == "consultation-feed":
             manifest = run_feed(args.out, retrieved_at=args.retrieved_at)
+        elif args.command == "circulars":
+            for key in args.id:
+                circulars.checked_id(key)   # before anything is asked for
+            if args.most < 1:
+                raise ValueError(f"--most is at least 1, got {args.most}")
+            manifest = circulars.run(args.out, circulars.Site(), datetime.now(ZoneInfo("Europe/Oslo")).date().isoformat(), names_a_person, args.most, args.id)
+            if manifest["stopped"]:
+                print(json.dumps(manifest, ensure_ascii=False, indent=2))
+                return 2
         elif args.command == "fetch-list":
             manifest = run_fetch_list(args.out)
         elif args.command == "saved-list":
@@ -752,7 +772,7 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run(args.out, args.session, args.url, args.name, retrieved_at=args.retrieved_at)
     except ValueError as error:
         parser.error(str(error))
-    except (report.SourceError, OSError) as error:
+    except (report.SourceError, circulars.Stop, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
     print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "chapters", "notes", "addresses_requested")}, ensure_ascii=False, indent=2))
