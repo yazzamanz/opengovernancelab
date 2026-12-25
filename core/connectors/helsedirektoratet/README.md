@@ -55,6 +55,10 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
 
 Helse- og omsorgstjenesteloven med kommentarer: 13 pages, 90 section blocks, 89 with a comment. Chapters 1 to 4 are written; the directorate says that the rest is being written.
 
+## A comment goes on under its own headings
+
+A heading inside a comment ("Første ledd", "Personer som ikke har lovlig opphold") used to end it. Until 25 December 2026, 34 of 232 comments were therefore cut short, 11 of them to nothing. The comment now goes on under the heading, and ends where the page's own block ends.
+
 ## Licence and limits
 
 - **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
