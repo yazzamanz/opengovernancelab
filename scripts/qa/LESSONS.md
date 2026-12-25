@@ -319,3 +319,11 @@ The hourly clean-up spared the running chain's worktree (wtY22x) but deleted its
 ## 2026-12-25: a "Your turn" comment on a PR did not reach its author (#650, #567)
 Authors' sessions do not always see PR comments. #650 waited three hours for a turn call it never got.
 **Check now:** if a PR has not moved within 30 minutes of a turn call, ask the operations session to reach that author's thread. Operations can message QA, but QA cannot message it, so say it in the hourly round.
+
+## 2026-12-25: PRs merged from the owner's account past QA's chain (#664, #666, #670, #654, #671)
+Five PRs were merged from the owner's GitHub account between 08:16 and 09:57 UTC, while QA's chain was running or before QA's review was posted. #654 merged at a head QA had not seen (0ee935e): it held only a merge of main, so the risk was small. #671 merged before its review was posted. Each time, batch.sh then found that main had moved and merged nothing, and the chain's work was lost.
+**Check now:**
+- After any "main moved, no merge", list the merges since the stack base, with the merger and the merged head.
+- Compare each merged head with the head QA passed, and read any extra commits with `--remerge-diff`.
+- Run the next chain on the new main, so the merged work is tested together.
+- Tell the owner about each merge QA did not make.
