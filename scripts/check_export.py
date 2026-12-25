@@ -97,7 +97,7 @@ def main(argv: list[str]) -> int:
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
     whole += [("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
-    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("circular_requirement", "circular-requirements")):
+    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("bill_remark", "bill-remarks"), ("circular_requirement", "circular-requirements")):
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
             whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
@@ -180,6 +180,10 @@ def main(argv: list[str]) -> int:
         whole.append(("/decision-sheets", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'change-alternative-%'").fetchone():
         whole.append(("/change-alternatives", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'role_brief'").fetchone():
+        whole.append(("/role-briefs", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'meeting-step-%'").fetchone():
+        whole.append(("/meeting-steps", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())

@@ -211,6 +211,9 @@
   /* the start page (issue #299): the search, then the tasks under the thing each is about */
   .roles { margin: 22px 0 8px; } .roles h2 { margin: 0 0 2px; } .roles p { margin: 0 0 10px; }
   .roles div { display:flex; flex-wrap: wrap; gap: 8px; } .roles button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .rolecards { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 12px; }
+  .rolecards li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg); } .rolecards p { margin: 8px 0 0; font-size: .95rem; }
+  details.roles { margin: 10px 0 0; } details.roles > div { margin-top: 10px; }
   .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
   .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
@@ -361,7 +364,7 @@
   .coverage { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 28px; }
   .coverage li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .coverage .tag { margin-right: 0; flex: none; }
   details.lawtext > .inside { padding: 4px 18px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .inside dt { font-weight: 500; margin-top: 10px; } .inside dd { margin: 0; max-width: 70ch; }
-  .list li > strong + .tag { margin-left: 8px; }
+  .list li > strong + .tag { margin-left: 8px; } .list li > .tag { white-space: normal; }
   details.sources { margin: 4px 0 0; } details.sources summary { cursor: pointer; font-size: .92rem; padding: 6px 0; min-height: 24px; }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
@@ -546,14 +549,21 @@
   /* what the brief of a kommune adds to it (issue #160) */
   .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
   .proof{list-style:none;padding:0 0 0 12px;margin:6px 0 4px;border-left:2px solid var(--line);font-size:.92rem;max-width:none} .proof li,.ki-points .proof li{padding:3px 0;border:0;margin:0;overflow-wrap:anywhere;max-width:70ch} .proof-mark{font-weight:600}
-  .proof-fold summary{font-size:.92rem;cursor:pointer;padding:4px 0} @media print{.proof-fold{display:none}}
+  .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
+  /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
+  @page meet{margin:10mm 11mm}
+  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+    body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
+    body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
+    body:has(.meet-ask) #view .meet-sources{columns:3;column-gap:12pt} body:has(.meet-ask) #view .meet-courses{columns:2} body:has(.meet-ask) #view .note[role=note]{border:0;padding:0;margin:2pt 0;background:none} body:has(.meet-ask) #view .ki .ki-say{margin:0 0 2pt;max-width:none} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}
+  .ki-say{margin:0 0 12px;max-width:70ch} .proof-fold summary{font-size:.92rem;cursor:pointer;padding:4px 0} @media print{.proof-fold{display:none}}
   .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
   .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
   .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
   .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
   .ki-options{list-style:none;padding:0;margin:0} .ki-options li{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px} .ki-facts li{margin-bottom:8px;overflow-wrap:anywhere}
   @media (min-width:60rem){.ki-head{padding:10px 28px}.ki-body{padding:24px 28px 16px}.ki-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.ki-top h3{margin-top:10px}.ki-parts{grid-template-columns:repeat(3,1fr);gap:8px 36px;align-items:start}}
-  @media (min-width:100rem){.ki-points li,.ki-top summary strong{font-size:1.2rem;line-height:1.5}}
+  @media (min-width:100rem){.ki-points>li,.ki-top summary strong{font-size:1.2rem;line-height:1.5} .ki-points .proof,.ki-points .proof-fold summary{font-size:.92rem}}
   /* the decision sheet (issue #464): the courses side by side, and stacked on a phone */
   .ki-lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 6px;color:var(--ink)} #beslutning h2{font-size:1.35rem;margin:26px 0 8px;letter-spacing:0} .ki-body>h2:first-child{margin-top:0}
   .decide-who{display:grid;gap:8px 48px;margin:12px 0 0} .decide-who dt{font-weight:600} .decide-who dd{margin:2px 0 8px} .decide-missing{border-left:4px solid var(--ink);padding:4px 0 4px 14px}

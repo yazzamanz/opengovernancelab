@@ -35,7 +35,7 @@ def _kept_by_the_pages() -> set[str]:
 def test_everything_the_pages_keep_in_the_browser_is_told():
     told = set(re.findall(r'"([a-z0-9.-]+)"', "".join(re.findall(r"\[\[(.*?)\]", _list("KEPT")))))
     kept = _kept_by_the_pages()
-    assert {"tema", "rolle", "kommune", "folger", "sist", "utforsk-1", "arbeidsbenk."} <= kept
+    assert {"tema", "rolle", "kommune", "folger", "sist", "arbeidsbenk."} <= kept
     assert kept == told
 
 
@@ -64,7 +64,7 @@ def test_the_form_in_the_page_sends_only_what_is_told():
 def test_what_a_reader_may_not_expect_is_told():
     assert "søkeordene dine" in STATEMENT and "GitHub-brukernavnet ditt" in STATEMENT and "uten at du trykker på knappen" in STATEMENT
     opened = STATEMENT[STATEMENT.index("Noe lagres bare ved at du åpner en side"):].split("Resten lagres", 1)[0]
-    assert all(words in opened for words in ("de siste sidene", "hvor nye lovdataene var", "oppsettet i Utforsk", "Kommunen din"))
+    assert all(words in opened for words in ("de siste sidene", "hvor nye lovdataene var", "Kommunen din"))
 
 
 def test_the_pages_set_no_cookie_and_ask_no_one_else():

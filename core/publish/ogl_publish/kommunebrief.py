@@ -36,9 +36,11 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
-from .modeltext import REVIEW_STATUS, mark
+from .decisionsheet import _is_day, are_passages
+from .modeltext import MOVES_MONEY, REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
+GIVEN_BY_SSB = ("pop", "key", "land")  # the first word of the ids of figures SSB prints; every other figure of a brief is worked out from them
 KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
@@ -57,12 +59,11 @@ _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ans
 _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
 
-_GROUP = r"(?:eldre\w*|omsorg\w*|sykehjem\w*|skole\w*|elev\w*|barn\w*|ungdom\w*)"
-# Taking from one group for another, in the words such a proposal is written with. It finds the plain cases and not every one.
-MOVES_MONEY = re.compile(rf"\b(?:flytt\w*|omfordel\w*|overfør\w*|ta|tar|hent\w*)\b[^.?!]{{0,40}}\b(?:peng\w*|midl\w*|ressurs\w*|budsjett\w*|kroner)\b[^.?!]{{0,60}}\b{_GROUP}\b"
-                         rf"|\b(?:peng\w*|midl\w*|ressurs\w*)\b[^.?!]{{0,40}}\bfra\b[^.?!]{{0,30}}\b{_GROUP}\b[^.?!]{{0,30}}\btil\b"
-                         rf"|\bpeng\w*\s+til\s+{_GROUP}\b[^.?!]{{0,40}}\bfra\b"
-                         rf"|\b(?:færre|mindre)\s+(?:elev\w*|barn|skole\w*)\b[^.?!]{{0,40}}\bbetal\w*\b", re.IGNORECASE)
+
+
+def document_of(url: str) -> str:
+    """The document an address leads to, without the place in it. Two chapters of one budget are one source, whatever they are called."""
+    return url.split("#")[0].rstrip("/")
 
 
 @dataclass(frozen=True)
@@ -237,18 +238,20 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
+def check(brief: Mapping[str, Any], figures: Figures, key: str = "region_code") -> tuple[dict[str, Any] | None, list[str]]:
+    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
+
+    ``key`` is the field that says whom the brief is for: a kommune here, a role in ``ogl_publish.rolebrief``."""
+    if set(brief) != FIELDS - {"region_code"} | {key} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures)
+        return _check(brief, figures, key)
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
+def _check(brief: Mapping[str, Any], figures: Figures, key: str) -> tuple[dict[str, Any] | None, list[str]]:
+    outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
     facts: list[dict[str, Any]] = []
@@ -264,16 +267,22 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
                 reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
             if _PLACE.search(fact["statement"]):
                 reasons.append(f"figure_not_among_its_facts: {name}")
-            comes_from[name] = fact["source"]
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, "exact": []})
+            # A fact may lead to its own chapter, but only of the document its source names, and says itself which day it was read.
+            if document_of(str(fact.get("url", source["url"]))) != document_of(source["url"]) or not _is_day(fact.get("read_on", source["read_on"])):
+                reasons.append(f"source_not_named: {name}")
+            if not are_passages(fact.get("passages", [])):
+                reasons.append(f"passage_not_whole: {name}")
+            comes_from[name] = document_of(source["url"])
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, "ssb-" + figure.table
+        read[name], comes_from[name] = figure, STATBANK + figure.table
         facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
-                      "url": STATBANK + figure.table, "read_on": None, "exact": list(figure.exact)})
+                      "url": STATBANK + figure.table, "read_on": None, "exact": list(figure.exact), "passages": [],
+                      "worked_out": name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact)})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
@@ -308,6 +317,6 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {"region_code": code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
             "facts": facts}, []

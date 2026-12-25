@@ -106,6 +106,8 @@ No code in the address: use the reader's own kommune if one is remembered, else 
 
 ### 3.2 The workbench: `#arbeidsbenk/<kommune code>/<matter>`
 
+**A decision sheet as the matter** (issue #584). When `<matter>` is the id of a decision sheet for that kommune, the workbench takes the question, the facts, the alternatives and what nobody has assessed from the sheet, word for word, and links back to the comparison on `#decision/<id>`. That page has "Lag saken", which leads here. Every statement of the sheet is labelled as AI's, also where it retells a source or stands round a figure ("Tall fra SSB, gjengitt av KI", "Regnestykke fra Lovgraf Norge, gjengitt av KI"); on the page those figures stand in AI's own frame. The source's own words follow it where the sheet has them.
+
 DOM order is reading order at every width. The grid only places the last section to the right.
 
 ```text

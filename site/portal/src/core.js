@@ -32,6 +32,8 @@ const KIND = { law: "Lov", forskrift: "Forskrift" };
     const set = open => { top.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
     button.addEventListener("click", () => set(!top.classList.contains("open")));
     window.addEventListener("hashchange", () => set(false));
+    // A role chosen in "Vis som" on the start page changes the page and not the address, and the page would lie under the open menu.
+    document.getElementById("vis-som").addEventListener("change", () => { if (top.classList.contains("open")) { set(false); button.focus(); } });
     // Escape closes the menu from the button or from inside what it opened. In the search field Escape is the field's own.
     document.addEventListener("keydown", event => { const at = document.activeElement;
       if (event.key === "Escape" && top.classList.contains("open") && !(at && at.closest && at.closest("#search"))) { set(false); button.focus(); } });
@@ -196,6 +198,7 @@ const SOURCE_PAGES = [
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+  ["kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
   // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
   ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
@@ -226,7 +229,7 @@ const announced = (href, words) => { const at = announcedAt(href); return at ? o
 const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.";
 // The ground on which a text is reused when its publisher states no licence for it (issue #456). It is not the publisher's word.
 const REUSE_GROUNDS = {
-  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
   "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };
@@ -252,7 +255,8 @@ function foot(body, ...others) {
   if (newest) { pill.hidden = false; pill.replaceChildren("Lover per " + day(asOf.laws) + " · forskrifter per " + day(asOf.regulations)); }
   const dates = body.build.law_data_as_of || {};
   const heading = view.querySelector("h1"), sources = openableSources([body, ...others.filter(Boolean)].flatMap(b => b.provenance));
-  if (heading && sources && !view.querySelector(".sources")) heading.after(sources);
+  const place = view.querySelector("[data-sources-here]");   // where the text under the heading is this project's own, the line stands at what does come from there
+  if (heading && sources && !view.querySelector(".sources, [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
   footer.append(
     el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
@@ -275,7 +279,7 @@ function more(body, load) {
 const TABLE_ROWS = 50;
 function dataTable(caption, columns, rows, options) {
   const o = options || {}, id = o.id || "tabell";
-  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "";
+  let sort = o.sort === undefined ? null : o.sort, down = !!o.down, page = 0, text = o.text || "", seen = [];
   const body = el("tbody"), count = el("p", { class: "soft count", role: "status" }), pager = el("p", { class: "pager" });
   const field = el("input", { type: "search", id: id + "-filter", value: text, placeholder: o.hint || null, autocomplete: "off" });
   const heads = columns.map((c, i) => el("th", { scope: "col", class: c.number ? "num" : null },
@@ -283,7 +287,7 @@ function dataTable(caption, columns, rows, options) {
   const said = v => v === null || v === undefined || v === "" ? "–" : v;
   function draw() {
     const needle = text.trim().toLowerCase();
-    let seen = o.keep ? rows.filter(o.keep) : rows;
+    seen = o.keep ? rows.filter(o.keep) : rows;
     if (needle) seen = seen.filter(r => columns.some(c => String(c.value(r) === null || c.value(r) === undefined ? "" : c.value(r)).toLowerCase().includes(needle)));
     if (sort !== null) {
       const c = columns[sort];
@@ -305,6 +309,7 @@ function dataTable(caption, columns, rows, options) {
   const node = el("div", { class: "datatable" }, el("div", { class: "tablebar" }, el("label", { for: id + "-filter" }, o.label || "Avgrens", field), o.extra || null, count),
     el("div", { class: "figures-wrap" }, el("table", { class: "rows" }, el("caption", {}, caption), el("thead", {}, el("tr", {}, heads)), body)), pager);
   node.redraw = () => { page = 0; draw(); };
+  node.rows = () => seen;   // every row the reader has narrowed to, in the order shown, also those on other pages
   draw();
   return node;
 }
