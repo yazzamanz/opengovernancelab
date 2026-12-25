@@ -42,7 +42,10 @@ def with_law(words: str = LIMIT) -> dict:
 
 
 def built(folder: Path, source: dict = SMALL, graph: dict | None = None):
-    build = make_build(folder, graph)
+    return with_register(make_build(folder, graph), folder, source)
+
+
+def with_register(build, folder: Path, source: dict = SMALL):
     path = folder / "robek.json"
     path.write_text(json.dumps(source), "utf-8")
     build.inputs.append(Input(name=robek.INPUT, path=str(path), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))

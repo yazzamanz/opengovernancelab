@@ -352,7 +352,7 @@ What a build and an exported file may hold about people, readers and protected t
 | `table service_area_cost_kommune` | `region_name` | a kommune, by SSB's name for it |
 | `table kommune_key_figure` | `region_name` | a kommune, by SSB's name for it |
 | `table kommune_population` | `region_name` | a kommune, by SSB's name for it |
-| `table robek_kommune` | `region_name` | a kommune, as the list names it |
+| `table robek_kommune` | `region_name` | a kommune, by SSB's name for it |
 | `data/kommune/*.json` | `region_name` | a kommune, by SSB's name for it |
 | `data/country.json` | `region_name` | a kommune, by SSB's name for it |
 | `data/kommuner.json` | `region_name` | a kommune, by SSB's name for it |

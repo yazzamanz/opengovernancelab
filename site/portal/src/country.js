@@ -90,7 +90,7 @@ function economyPart(e) {
 const FYLKER = { "03": "Oslo", 11: "Rogaland", 15: "Møre og Romsdal", 18: "Nordland", 31: "Østfold", 32: "Akershus", 33: "Buskerud", 34: "Innlandet", 39: "Vestfold", 40: "Telemark", 42: "Agder", 46: "Vestland", 50: "Trøndelag", 55: "Troms", 56: "Finnmark" };
 const middle = values => { const v = values.filter(n => n !== null && n !== undefined).sort((a, b) => a - b); return v.length ? Math.round((v[v.length >> 1] + v[(v.length - 1) >> 1]) * 5) / 10 : null; };
 // ROBEK: who is in the register, what sets them apart in SSB's figures, and who has overspending without being there. In the order of the number.
-function robekPart(e, r) {
+function robekOfCountry(e, r) {
   if (!r) return null;
   const inside = e.kommuner.filter(k => r.kommuner.includes(k.region_code)), others = e.kommuner.filter(k => !r.kommuner.includes(k.region_code)), used = k => k.uncovered_overspending === null || k.uncovered_overspending === undefined ? null : Math.max(0, -k.uncovered_overspending);
   const close = others.filter(k => used(k) >= ROBEK_NEAR), over = r.limit_pct === null ? [] : close.filter(k => used(k) > r.limit_pct);
@@ -211,7 +211,7 @@ async function open(place) {
     el("p", { class: "lead" }, "Her er det som gjelder hver kommune, lagt sammen. Du kan gå fra hvert tall til departementet, loven eller kommunen bak."),
     d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." }) : null,
     el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link("landet/" + id, words))))), caveats(body),
-    rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekPart(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
+    rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
     el("section", {}, el("h2", {}, "Gå videre"), el("ul", {}, el("li", {}, link("horinger", "Høringer med åpen frist")), el("li", {}, link("law-decisions", "Lovvedtak i Stortinget, nyeste først")), el("li", {}, link("service-areas", "Hva tjenestene koster, for landet og hver kommune")), el("li", {}, link("lab", "Se hva som henger på en paragraf før den endres")))), reviewIt()));
   foot(body);
   const target = PLACES.includes(place) && document.getElementById("l-" + place);
