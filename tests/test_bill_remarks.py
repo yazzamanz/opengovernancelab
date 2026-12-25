@@ -86,6 +86,12 @@ def test_a_remark_stands_only_under_a_section_of_the_law_its_headings_name_that_
     assert not_tied["act_did_not_make_or_change_it"] == 1 and not_tied["heading_names_a_law_the_act_did_not_change"] == 1 and not_tied["no_text_under_the_heading"] == 1
 
 
+def test_a_paragraph_that_names_a_private_party_is_held_back_in_the_build_too(tmp_path):
+    build = built_with(tmp_path, bill(said("Til § 1", "Første ledd er nytt.\n\nJf. sak C-1/02 Testesen.\n\nJf. sak C-2/02 Henkel.")))
+    row, = build.rows("bill_remark")
+    assert row["remark"] == "Første ledd er nytt.\n\nJf. sak C-2/02 Henkel." and row["paragraphs_left_out"] == 1
+
+
 @pytest.mark.parametrize("remark, how", [
     (said("Til prøveloven ny § 1", under=(CHAPTER,)), "in_the_heading"),
     (said("Til § 1", under=("Endringer i forvaltningsloven og prøveloven", CHAPTER, "Til endringene i prøveloven")), "in_a_heading_above")])   # the bill's own title over the chapter names one law of many

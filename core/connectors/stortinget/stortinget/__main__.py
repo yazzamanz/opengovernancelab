@@ -378,7 +378,7 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     records, not_read, left, asked = [], [], 0, 0
     for key, found in listed.items():
         if key in had:
-            records.append(recommendations.cleaned(had[key], members_of))
+            records.append(recommendations.marked(had[key], members_of))
             continue
         if asked >= most:
             left += 1
@@ -392,7 +392,7 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
             not_read.append({"publication_id": key, "reason": " ".join(str(error).split())[:200]})
             continue
         page = recommendations.address(key, found["kind"], found["session"])
-        records.append(recommendations.cleaned({**found, "id": f"storting:publication:{key}", "document_url": page, "page_url": page, "passages": passages,
+        records.append(recommendations.marked({**found, "id": f"storting:publication:{key}", "document_url": page, "page_url": page, "passages": passages,
                         "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(body).hexdigest()}}, members_of))
     failures = []
     if len(listed) < FEWEST_RECOMMENDATIONS:
@@ -403,7 +403,7 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     manifest = {
         "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "attribution": LICENCE["attribution"], "licence": LICENCE,
         "calls": fetch.calls, "listed": len(listed), "records": len(records), "asked_for": asked, "left_for_the_next_run": left, "not_read": not_read,
-        "passages": sum(len(r["passages"]) for r in records), "passages_that_name_a_person": sum(r["passages_that_name_a_person"] for r in records),
+        "passages": sum(len(r["passages"]) for r in records), "passages_that_name_members_only": sum("names_members_only" in p for r in records for p in r["passages"]),
         "outputs": {RECOMMENDATIONS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,
     }
