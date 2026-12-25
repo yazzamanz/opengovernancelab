@@ -25,9 +25,9 @@ MENU_OF = dict(re.findall(r'"?([a-z-]+)"?: "([a-z]+)"', ROUTER[ROUTER.index("con
 ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback", "for"}   # a role's page belongs to the start page, not to one thing
 
 
-def test_the_menu_names_the_five_things_then_the_two_tools_and_the_project_stands_apart():
+def test_the_menu_names_the_six_things_then_the_two_tools_and_the_project_stands_apart():
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
-    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Utforsk", "Lovlab"]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Utforsk", "Lovlab"]
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
     assert re.findall(r">([^<>]+)</a>", second) == ["Om dataene", "Si fra", "Bidra"]
     assert "Bruksområder" not in PAGE
@@ -86,7 +86,7 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     assert found, done.stderr[-2000:]
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     assert out["front"] == [] and out["back"] == []
-    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Stortinget=page"], ["Skjemaer=page"],
+    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Høringer=page"], ["Skjemaer=page"],
                                       ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
     assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen

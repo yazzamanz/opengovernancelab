@@ -13,7 +13,7 @@
 
 ## How to read the site
 
-The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. The main content is also written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
+The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. An address copied from a view that has an ordinary page names that page before the `#` (`les/kommune/0301.html#kommune/0301`) and can be fetched as it is. An address with nothing before the `#` can be made into one: `#document/law%3A1982-12-17-84` is `les/dokument/law-1982-12-17-84.html`. The main content is written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
 
 - [les/index.html](les/index.html): where to begin, and where an address with `#` is found.
 - [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users, key figures, residents and SSB's projection. Some open with a summary a language model wrote, marked "Ikke validert", where every line has its own mark: each statement says whether it is a fact, an analysis or a proposal and links to its sources, a heading says that AI wrote it, and what AI is unsure of stands as its analysis, without a source.
