@@ -108,7 +108,7 @@ def test_files_cited_from_another_document_are_not_fetched_and_a_person_is_told(
     web = Web()
     web.answers[address("id3000001")] = Answer(200, document(ROWS[0][1], f'<a href="/contentassets/{FOLDER}/h-1.pdf">Last ned</a><a href="/contentassets/{OTHER}/annet.pdf">Se</a>', "Skrevet til Kari Testesen."))
     found = run(web, tmp_path, only=["id3000001"])
-    assert found["to_look_at"]["id3000001"] == ["files that may be another document's were not fetched", "the text may name a private person"]
+    assert found["to_look_at"]["id3000001"] == ["files were not fetched: another document's, or more than the reader takes", "the text may name a private person"]
     assert not any("contentassets" in a for a in web.asked)
 
 
@@ -137,3 +137,26 @@ def test_the_folder_with_most_files_is_the_documents_own():
     page = "".join(f'<a href="/contentassets/{folder}/{name}">x</a>' for folder, name in ((FOLDER, "vedlegg-1.xlsx"), (OTHER, "prop.pdf"), (FOLDER, "vedlegg-2.xlsx")))
     own, others = circulars.own_files(page)
     assert [f.rsplit("/", 1)[-1] for f in own] == ["vedlegg-1.xlsx", "vedlegg-2.xlsx"] and [f.rsplit("/", 1)[-1] for f in others] == ["prop.pdf"]
+
+
+@pytest.mark.parametrize("most", [0, -1])
+def test_a_run_reads_at_least_one_document_so_a_number_below_one_is_refused_before_anything_is_written(tmp_path: Path, most: int):
+    with pytest.raises(ValueError):
+        run(Web(), tmp_path, most=most)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("gone", [b'<meta name="DC.Title" content="Rundskriv H-1/26 Om budsjett">', b'<meta name="DC.Date" content="2026-12-02">'])
+def test_a_document_page_with_another_layout_ends_the_run_and_its_files_are_not_asked_for(tmp_path: Path, gone: bytes):
+    web = Web()
+    first = address(ROWS[0][0])
+    web.answers[first] = Answer(200, web.answers[first].body.replace(gone, b""))
+    result = run(web, tmp_path)
+    assert not result["ok"] and "layout" in result["stopped"] and result["read"] == 0
+    assert web.asked[-1] == first
+
+
+def test_no_more_than_the_first_files_of_a_document_are_fetched_and_the_rest_are_listed():
+    links = "".join(f'<a href="/contentassets/{FOLDER}/{n}.pdf">v</a>' for n in range(circulars.MOST_FILES + 2))
+    own, rest = circulars.own_files(links)
+    assert len(own) == circulars.MOST_FILES and [r.rsplit("/", 1)[1] for r in rest] == ["20.pdf", "21.pdf"]

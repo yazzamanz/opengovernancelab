@@ -35,6 +35,7 @@ PAUSE_SECONDS = 3.0
 MOST_BYTES = 50_000_000
 MOST_REDIRECTS = 3
 MOST_LIST_PAGES = 200
+MOST_FILES = 20   # of one document; the rest are listed for a person
 FEWEST_KEPT = 0.8   # a list with fewer rows than this part of the last one is taken to be cut short
 _ID = re.compile(r"id\d{3,9}")
 _LIST_PAGE = re.compile(re.escape(LIST) + r"(?:\?page=\d{1,3})?")
@@ -182,11 +183,12 @@ def own_files(page: str) -> tuple[list[str], list[str]]:
 
     The site keeps the files of one document in one folder under /contentassets/. A page with several folders also cites others' files. Then the
     document's own are those of the folder with more than half of the files (H-3/26: four annexes, and two bills). When no folder has, nothing
-    says which are which, so none is fetched. What is not fetched is listed for a person."""
+    says which are which, so none is fetched. No more than ``MOST_FILES`` are. What is not fetched is listed for a person."""
     found = list(dict.fromkeys(urllib.parse.urljoin(BASE, html.unescape(href)).split("#")[0] for href in _FILE_LINK.findall(page)))
     known = [f for f in found if kind_of(f) == "file"]
     folder = {f: _FILE.fullmatch(f)[1].lower() for f in known}  # type: ignore[index]
     own = [f for f in known if 2 * sum(o == folder[f] for o in folder.values()) > len(known)]
+    own = own[:MOST_FILES]
     return own, [f for f in found if f not in own]
 
 
@@ -195,12 +197,10 @@ def look_at(record: Mapping[str, Any], row: Mapping[str, Any], names_a_person: C
     found = []
     if not record["title"] or not row["title"] or record["title"].casefold() != row["title"].casefold():
         found.append("the page's title is not the list's")
-    if not record["date"]:
-        found.append("the page has no date")
     if not record["number"]:
         found.append("no number was found in the title")
     if record["files_not_fetched"]:
-        found.append("files that may be another document's were not fetched")
+        found.append("files were not fetched: another document's, or more than the reader takes")
     if names_a_person(text):
         found.append("the text may name a private person")
     return found
@@ -238,6 +238,8 @@ def run(out: Path, site: Site, today: str, names_a_person: Callable[[str], bool]
     """The list, then the documents that are new or whose row in the list has changed, the newest first and at most ``most`` of them.
 
     ``out`` keeps what earlier runs read. A document is written once it is whole, so a run that is stopped loses nothing and the next goes on."""
+    if most < 1:
+        raise ValueError(f"at least one document is read in a run, got {most}")
     wanted = [checked_id(i) for i in only or []]
     rows = read_list(site)
     before = _read(out / "circulars_list.jsonl")
@@ -254,12 +256,14 @@ def run(out: Path, site: Site, today: str, names_a_person: Callable[[str], bool]
         try:
             address, body = site.get(row["url"])
             page = body.decode("utf-8", "replace")
+            meta = {META[name]: html.unescape(value) or None for name, value in _META.findall(page) if name in META}
+            if not meta.get("title") or not meta.get("date"):
+                raise Stop(f"{address} has no title or no date where the reader looks for them, so its layout is not one it knows")
             files, unsure = own_files(page)
             fetched = [(f, site.get(f)[1]) for f in files]
         except Stop as error:
             stopped = str(error)
             break
-        meta = {META[name]: html.unescape(value) or None for name, value in _META.findall(page) if name in META}
         folder = out / "documents" / checked_id(row["id"])
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "page.html").write_bytes(body)

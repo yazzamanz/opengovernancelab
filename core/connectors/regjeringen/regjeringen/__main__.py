@@ -756,6 +756,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "circulars":
             for key in args.id:
                 circulars.checked_id(key)   # before anything is asked for
+            if args.most < 1:
+                raise ValueError(f"--most is at least 1, got {args.most}")
             manifest = circulars.run(args.out, circulars.Site(), datetime.now(ZoneInfo("Europe/Oslo")).date().isoformat(), names_a_person, args.most, args.id)
             if manifest["stopped"]:
                 print(json.dumps(manifest, ensure_ascii=False, indent=2))
