@@ -134,7 +134,7 @@ class Rules:
         groups: dict[str, dict[str, Any]] = {}
         named: list[str] = []
         reading_names = False
-        for line in text.splitlines():
+        for line in text.removeprefix("\ufeff").splitlines():   # a byte order mark first would hide the first rule, often the one that closes the site
             key, colon, value = line.split("#", 1)[0].partition(":")
             key, value = key.strip().lower(), value.strip()
             if not colon:
