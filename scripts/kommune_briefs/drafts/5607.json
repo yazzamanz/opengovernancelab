@@ -71,18 +71,19 @@
   {
    "title": "Mer gratis SFO",
    "when": "Fra 1. august 2027",
-   "status": "foreslått",
+   "status": "vedtatt",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Et flertall i en komité på Stortinget foreslo penger til noen timer gratis SFO også på fjerde trinn i de minst sentrale kommunene.",
+    "text": "Stortinget har vedtatt penger til noen timer gratis SFO også på fjerde trinn i de minst sentrale kommunene. Om det blir en plikt i loven, er ikke avgjort.",
     "facts": [
-     "sfo"
+     "sfo",
+     "sfo-vedtak"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere er i en av klassene forslaget gjelder. Vi har ikke lest hva Stortinget vedtok om dette. SSB venter flere barn fra 6 til 15 år fram til 2030.",
+    "text": "Dere er i en av klassene pengene gjelder. SSB venter flere barn fra 6 til 15 år fram til 2030.",
     "facts": [
      "tf",
      "sfo",

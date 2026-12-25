@@ -34,7 +34,8 @@ CENTRAL = {1: "er blant de mest sentrale kommunene", 2: "er i den nest mest sent
 # What must stand on the page for a fact for all kommuner to hold.
 WORDS = {"valg": ["mandag 13. september 2027"], "esa": ["from 1 January 2022 to 31 December 2027"],
          "avlop": ["1. januar 2025", "31. juli 2027"],
-         "sfo": ["12 timer gratis SFO på 4. trinn i sentralitetssone 4, 5 og 6 fra 1. august"]}
+         "sfo": ["12 timer gratis SFO på 4. trinn i sentralitetssone 4, 5 og 6 fra 1. august", "Flertallet vil vurdere behovet for lovfesting", "60 Innbyggertilskudd 214 243 977 000"],
+         "sfo-vedtak": ["60 Innbyggertilskudd 214 243 977 000", "Tilrådinga frå komiteen vart vedteken med 53 mot 49 røyster"]}
 
 
 def pdf_text(body: bytes) -> str:
@@ -133,7 +134,7 @@ def main(argv: list[str]) -> int:
             kommune["facts"], kommune["least_central"] = facts[code], central
     for name, words in WORDS.items():
         body = asking.get(sources[held["for_all"][name]["source"]]["url"])
-        page = re.sub(r"\s+", " ", pdf_text(body) if body[:5] == b"%PDF-" else framsikt.plain(body.decode("utf-8", "replace")))
+        page = re.sub(r"[\s|]+", " ", pdf_text(body) if body[:5] == b"%PDF-" else framsikt.plain(body.decode("utf-8", "replace")))
         for missing in (w for w in words if w not in page):
             wrong += 1
             print(f"{name}: the page does not say «{missing}»")

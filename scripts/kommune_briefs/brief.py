@@ -164,7 +164,7 @@ def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[s
     for name, statement in own["facts"].items():
         facts[name] = {"source": {"tf": "tf", "sone": "soner", "dsb": "dsb"}[name], "statement": statement}
     for name, fact in everything["for_all"].items():
-        if (name == "esa" and "sone" not in facts) or (name == "sfo" and not own["least_central"]):
+        if (name == "esa" and "sone" not in facts) or (name.startswith("sfo") and not own["least_central"]):
             continue
         facts[name] = dict(fact)
     if (live(code).get("robek") or {}).get("listed"):

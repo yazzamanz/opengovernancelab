@@ -417,7 +417,11 @@
  "for_all": {
   "sfo": {
    "source": "innst",
-   "statement": "Et flertall i kommunalkomiteen på Stortinget foreslo i budsjettet for 2027 penger til noen timer gratis SFO også på fjerde trinn fra 1. august, i kommuner i de tre minst sentrale av seks klasser."
+   "statement": "Budsjettet for 2027 har penger til noen timer gratis SFO også på fjerde trinn fra 1. august 2027, i kommuner i de tre minst sentrale av seks klasser. Det var et forslag fra flertallet i kommunalkomiteen. Om det blir en plikt i loven, er ikke avgjort: flertallet vil vurdere det senere."
+  },
+  "sfo-vedtak": {
+   "source": "referat",
+   "statement": "Stortinget vedtok 15. desember 2026 det kommunalkomiteen tilrådde om rammetilskudd til kommunene i 2027."
   },
   "valg": {
    "source": "valg",
@@ -473,6 +477,12 @@
    "publisher": "Stortinget",
    "title": "Innst. 16 S (2026–2027), kommunal- og forvaltningskomiteens innstilling om statsbudsjettet for 2027",
    "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-016s/?all=true",
+   "read_on": "2026-12-25"
+  },
+  "referat": {
+   "publisher": "Stortinget",
+   "title": "Referat fra møtet 15. desember 2026",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/?all=true",
    "read_on": "2026-12-25"
   }
  },
