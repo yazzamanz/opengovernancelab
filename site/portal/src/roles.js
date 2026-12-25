@@ -6,7 +6,7 @@ const rolePage = (() => {
   const SHOWN = 5;
   // Where each role takes a decision further: the workbench where there is one, otherwise the list the work starts from.
   const ON = { folkevalgt: ["formotet", "Gjør deg klar til møtet"], departement: ["departementer", "Åpne siden til departementet ditt"],
-    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["law-decisions", "Se hva Stortinget har vedtatt"],
+    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat om en paragraf"],
     naering: ["changed-sections/forms", "Se endrede paragrafer med skjemaer"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
   const law = r => docName(r.title, r.short_title), changed = r => "Loven sist endret" + (r.in_force ? " med virkning fra " + day(r.in_force) : "");
   const row = (to, words, under, ...more) => el("li", {}, to ? link(to, words) : words, under ? el("div", { class: "soft" }, under) : null, more);
@@ -33,7 +33,7 @@ const rolePage = (() => {
           ...(dated ? [] : undated(d).slice(0, SHOWN)).map(c => row("arbeidsbenk/horing/" + enc(c.id), c.title, "Lagt ut " + day(c.published)))] }; },
     storting: async get => { const body = await get("/law-decisions", { limit: SHOWN });
       return { title: "Siste lovvedtak", lead: "Forslaget, innstillingen, behandlingen og voteringene for hver sak.", all: ["law-decisions", "Se alle lovvedtakene"],
-        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)) }; },
+        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)), more: el("p", {}, link("landet", "Se kravene til kommunene og økonomien deres for hele landet")) }; },
     naering: get => changedList(get, "forms", "Endrede paragrafer som skjemaer bygger på", "Hvert skjema oppgir paragrafen som hjemmel. Vi vet ikke om endringen betyr noe for skjemaet.", r => " · " + several(r.forms, "skjema", "skjemaer"), "changed-sections/forms", "Se alle med skjemaer"),
     jurist: get => changedList(get, "duties", "Endrede paragrafer som kan legge en plikt på kommunen", "Et program har funnet ord som kan bety en plikt. Ingen har validert treffene.", () => "", "changed-sections/duties", "Se alle med mulige plikter"),
     skjemaeier: async get => { const [forms, links] = await Promise.all([get("/forms", null, everyRow), get("/forms-not-in-packs", null, everyRow)]), owner = new Map(forms.data.map(f => [f.id, f])), by = new Map();

@@ -201,6 +201,8 @@ def main(argv: list[str]) -> int:
         whole += [("/building-checklists", {})] + [(f"/sections/{on}/checklist-points", {}) for on in ([named[0]] if named else []) + [section]]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_prototype'").fetchone():
         whole.append(("/service-prototypes", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'background-%'").fetchone():
+        whole.append(("/background-texts", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
