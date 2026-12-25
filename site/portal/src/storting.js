@@ -22,12 +22,14 @@ async function lawDecisionsView() {
   };
   const body = await load(null, null);
   visit("Fra forslag til vedtak");
+  const answer = el("div", {});   // the hearings that can be answered now (hearings.js), when they are there
   show(trailBar(), el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, "Lovvedtak og saken bak dem i Stortinget"),
     el("p", { class: "lead" }, number(body.page.law_decisions) + " lovvedtak, nyeste først. For hvert vedtak: forslaget, komiteens innstilling, behandlingen i Stortinget og voteringene, slik Stortinget selv oppgir dem."),
-    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Departementets høring før forslaget er ikke koblet på ennå. ", link("horinger", "Se høringene som er åpne nå"), "."),
-    stortingRead(body),
+    el("p", { class: "soft" }, sessionsRead(body.page.sessions_read), " Departementets høring før forslaget er ikke koblet på ennå."),
+    stortingRead(body), answer,
     caveats(body), wrap);
   foot(body);
+  hearingsNow(answer, false).catch(error => { if (!error || !error.failed) throw error; });   // the menu still leads there
 }
 async function lawDecisionView(id) {
   const body = await api("/law-decisions/" + enc(id));

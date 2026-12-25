@@ -88,7 +88,7 @@ PREPARATORY_REMARK = Table(
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed"}
 
 
-def _lines(path: str | Path) -> list[dict[str, Any]]:
+def read_lines(path: str | Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
 
 
@@ -96,7 +96,7 @@ def _lines(path: str | Path) -> list[dict[str, Any]]:
 
 
 def _rulings(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
-    records = _lines(build.input(RULINGS).path)
+    records = read_lines(build.input(RULINGS).path)
     linker.not_tied.clear()
     linker.refused.clear()
     rows, tied = [], set()
@@ -143,7 +143,7 @@ def _after(note: str, act: str) -> str | None:
     return None
 
 
-class _Acts:
+class Acts:
     """Which sections each act made or changed, under the number they still have."""
 
     def __init__(self, build: Build):
@@ -186,8 +186,8 @@ def _ties(mentions: Iterable[Any], changed: Mapping[str, set[str]], numbers: Map
 
 
 def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
-    records = {(r["kind"], r["number"], r["session"]): r for r in _lines(build.input(RECOMMENDATIONS).path)}
-    acts, sources = _Acts(build), linker.sources
+    records = {(r["kind"], r["number"], r["session"]): r for r in read_lines(build.input(RECOMMENDATIONS).path)}
+    acts, sources = Acts(build), linker.sources
     rows, used, wanted, without_a_tie = [], set(), set(), 0
     for origin in build.rows("act_origin"):
         act = origin["act_id"]

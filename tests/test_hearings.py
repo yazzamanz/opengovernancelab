@@ -161,3 +161,72 @@ def test_the_build_script_goes_on_without_the_feed_and_not_without_stortinget():
     script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
     assert script.index("--list-only") < script.index("-m regjeringen consultation-feed") < script.index("-m ogl_publish build")
     assert ': > "$HEARDIR/consultation_feed.jsonl"' in script and "OGL_HEARINGS_DIR" in script
+
+
+def open_hearing(number: int, title: str, deadline: str, **more) -> dict:
+    return {"id": f"storting:hearing:{number}", "written": True, "cancelled": False, "state_as_written": "Aktiv", "input_deadline": deadline, "start": None, "request_deadline": None, "committee": "Utdanningskomiteen",
+            "url": f"https://www.stortinget.no/h{number}", "cases": [{"title": title, "reference": None, "url": None}], **READER.read(title), **more}
+
+
+KINDERGARTEN = READER.read("Lovfestet rett til barnehageplass")["service_words"][0]["service_type_id"]
+TODAY = 1799000000000   # 3 January 2027
+ON_KOMMUNE = "(function (body, chosen, own, now) { const p = kommuneHearings(body, chosen, [{ id: '%s', service_area_id: 'area:b' }], [{ id: 'area:b', label: 'Barnehage' }], own, now); return p && p.section; })" % KINDERGARTEN
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_the_kommune_page_shows_the_open_hearings_that_may_concern_kommuner_with_its_own_figure(tmp_path: Path):
+    rows = [open_hearing(1, "Lovfestet rett til barnehageplass", "2027-01-07T23:59:00+01:00"), open_hearing(2, "Endringer i straffeloven", "2027-01-08T23:59:00+01:00"),
+            open_hearing(3, "La kommunene selv regulere konsum", "2027-01-02T23:59:00+01:00"), open_hearing(4, "La kommunene bestemme", "2027-01-09T23:59:00+01:00", cancelled=True)]
+    body = {"data": {"storting_hearings": rows, "ministry_consultations": None, "sessions_read": ["2026-2027"]}}
+    own = {"area:b": [{"net": 1000, "year": "2025", "net_share_of_kommune_net_pct": 5}]}
+    said = view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, own, TODAY)
+    assert "Stortinget har 1 høring med åpen frist som kan angå kommuner. Den første fristen er 7.1.2027 kl. 23.59" in said and "Oslo brukte: Barnehage, netto" in said and "i 2025 (SSB)" in said
+    assert "At høringen gjelder dette, er foreslått ut fra ordene i teksten og tjenestelisten fra KI (Prøvemodell 1, 19.12.2026). Ikke validert" in said
+    assert "straffeloven" not in said and "regulere konsum" not in said and "bestemme" not in said   # not marked, out of time, called off
+    assert "Ikke validert" in said and "Vi fikk ikke hentet høringene fra departementene" in said and "Listen er lik for alle kommuner" in said
+    assert "Oslo" not in view(tmp_path, ON_KOMMUNE, body, None, {}, TODAY)   # every kommune together has no figure of its own
+    assert "brukte" not in view(tmp_path, ON_KOMMUNE, body, {"code": "0301", "name": "Oslo"}, {}, TODAY)   # no figure from SSB, none said
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_kommune_page_without_open_hearings_or_without_an_answer_says_so(tmp_path: Path):
+    empty = {"data": {"storting_hearings": [], "ministry_consultations": [], "sessions_read": []}}
+    assert "Vi fant ingen høringer i Stortinget med åpen frist" in view(tmp_path, ON_KOMMUNE, empty, None, {}, TODAY)
+    assert "Vi fikk ikke hentet høringene akkurat nå" in view(tmp_path, ON_KOMMUNE, {"failed": True}, None, {}, TODAY)
+
+
+NOW = "(function (body, kommune, now) { return openHearings(body, kommune, now); })"
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_the_front_page_shows_the_three_open_hearings_with_the_nearest_deadline(tmp_path: Path):
+    rows = [open_hearing(1, "Endringer i sjøloven", "2027-01-02T23:59:00+01:00"), open_hearing(2, "Endringer i straffeloven", "2027-01-04T23:59:00+01:00"),
+            open_hearing(3, "Endringer i tolloven", "2027-01-05T23:59:00+01:00"), open_hearing(4, "La kommunene bestemme", "2027-01-06T23:59:00+01:00"),
+            open_hearing(5, "La kommunene selv regulere konsum", "2027-01-07T23:59:00+01:00")]
+    body = {"data": {"storting_hearings": rows, "ministry_consultations": None, "sessions_read": ["2026-2027"]}}
+    everyone = view(tmp_path, NOW, body, False, TODAY)
+    assert "Stortinget har 4 høringer med åpen frist. Her er de 3 med kortest frist." in everyone and "Frist 4.1.2027 kl. 23.59" in everyone
+    assert "sjøloven" not in everyone and "regulere konsum" not in everyone   # out of time; the fourth
+    assert everyone.index("straffeloven") < everyone.index("tolloven") < everyone.index("bestemme") and "Ikke validert" not in everyone
+    assert "Vi fikk ikke hentet høringene fra departementene" in everyone and "Se alle høringene" in everyone
+    kommune = view(tmp_path, NOW, body, True, TODAY)
+    assert "2 høringer med åpen frist som kan angå kommuner." in kommune and "Ikke validert" in kommune and "straffeloven" not in kommune and "regulere konsum" in kommune
+    assert "Vi fant ingen høringer i Stortinget med åpen frist." in view(tmp_path, NOW, {"data": {"storting_hearings": [], "ministry_consultations": []}}, False, TODAY)
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_law_and_a_service_show_the_open_hearings_that_lead_to_them_and_nothing_when_none_does(tmp_path: Path):
+    rows = [open_hearing(1, "Lovfestet rett til barnehageplass", "2027-01-07T23:59:00+01:00"), open_hearing(2, "Rett til barnehageplass for flere", "2027-01-02T23:59:00+01:00"),
+            open_hearing(3, "Endringer i en lov", "2027-01-08T23:59:00+01:00", laws=[{"document_id": "law:1", "as_written": "en lov", "duty_sections": None}])]
+    body = {"data": {"storting_hearings": rows, "ministry_consultations": None}}
+    about = "(function (kind, id, body, now) { return hearingsAbout(body, kind, id, now) || el('p', {}, 'INGEN'); })"
+    service = view(tmp_path, about, "service", KINDERGARTEN, body, TODAY)
+    assert "Høringer som kan gjelde tjenesten" in service and "Lovfestet rett" in service and "for flere" not in service and "Endringer i en lov" not in service and "Ikke validert" in service
+    law = view(tmp_path, about, "law", "law:1", body, TODAY)
+    assert "Høringer som nevner loven" in law and "Endringer i en lov" in law and "barnehageplass" not in law
+    assert view(tmp_path, about, "law", "law:2", body, TODAY) == "INGEN"
+
+
+def test_the_front_page_and_the_page_of_the_stortings_decisions_ask_for_them():
+    source = ROOT / "site" / "portal" / "src"
+    assert 'hearingsNow(answer, FIRST_THING[role] === "kommune")' in (source / "front.js").read_text("utf-8") and "hearingsNow(answer, false)" in (source / "storting.js").read_text("utf-8")

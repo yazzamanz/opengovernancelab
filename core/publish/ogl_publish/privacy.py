@@ -65,6 +65,7 @@ _REPORTS_AT = "the web address where a reporting duty is met"
 _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
+_MADE_UP = "a figure for a made-up person, whose id says so"
 _PROJECT = "the project itself, as the feed's author"
 _AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
 NAMED: dict[tuple[str, str], str] = {
@@ -92,7 +93,11 @@ NAMED: dict[tuple[str, str], str] = {
     ("table rundskriv_comment", "comment"): _COMMENT,
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
+    **{(place, field): what for place in ("table service_build_basis", "data/build_basis/*.json") for field, what in
+       {"born": _MADE_UP + ", so that siblings can be put in order", "personal_income": _MADE_UP + ", in a test case"}.items()},
     ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type or a form",
+    ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
     ("feed/changes.xml", "author"): _PROJECT,

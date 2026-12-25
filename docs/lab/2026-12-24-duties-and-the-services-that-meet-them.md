@@ -59,7 +59,7 @@ So for these the service exists, and our list should have it. These counts are n
 
 ## Not done
 
-- Central regulations, laws not in force, and duties on the fylkeskommune alone.
+- Central regulations, laws not in force, duties on the fylkeskommune alone, and the sections of laws that came on the lists of candidates later the same day (issue #606).
 - A settled answer on help in accidents (sosialtjenesteloven, the paragraph issue #641 asks about). The two readers differed; the third reading tied it to psychosocial preparedness. Helseberedskapsloven § 2-2 was read as a duty to have a plan, not a service.
 - New services on our list for the 97. That is the natural next step.
 - A person's reading (#96).
