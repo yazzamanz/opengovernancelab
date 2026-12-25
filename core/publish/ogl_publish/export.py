@@ -526,7 +526,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/duty_services.json", api._duty_service(db, db.execute(api.DUTY_SERVICE_ROW + api.DUTY_SERVICE_ORDER)))
     has_reporting = api._has_table(db, "reporting_duty")
     if has_reporting:
-        writer.write("data/reporting_duties.json", [api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)])
+        writer.write("data/reporting_duties.json", api.with_law_decree((api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)), decrees))
 
     # --- the reporting duties KOR states, each with its legal bases (only when the build has them) ---
     has_kor = api._has_table(db, "kor_duty")
@@ -536,7 +536,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- supervision and sanctions a kommune can meet: every row, those over a kommune first (only when the build has them) ---
     has_supervision = api._has_table(db, "supervision_power")
     if has_supervision:
-        writer.write("data/supervision_powers.json", [api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)])
+        writer.write("data/supervision_powers.json", api.with_law_decree((api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)), decrees))
 
     # --- possible outdated references, each with the checks made of it: every row the words do not explain (only when the build has them) ---
     has_outdated = api._has_table(db, "outdated_reference")

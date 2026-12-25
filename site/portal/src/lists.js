@@ -500,7 +500,7 @@ const POWER_WORDS = { supervision: ["Tilsyn", "Ordene kan gi et statlig organ ti
 function supervisionItem(r) {
   const duties = (r.duty_sections_referred_to || []).length;
   return el("li", {}, link("section/" + enc(r.section_id), docName(r.document_title, r.document_short_title) + " " + sectionLabel(r.section_number, r.section_title)), " ",
-    inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id)), r.chapter_30_applies ? el("span", { class: "tag" }, "nevner kapittel 30 i kommuneloven") : null,
+    inForceTag(r.in_force_state, r.in_force_next, kindOfId(r.document_id), r.in_force_decree), r.chapter_30_applies ? el("span", { class: "tag" }, "nevner kapittel 30 i kommuneloven") : null,
     el("ul", {}, r.statements.map(st => el("li", { class: "soft" }, "«" + st.sentence + "»"))),
     duties ? el("div", { class: "soft" }, "Paragrafen viser til " + (duties < r.duty_candidates_in_law ? "minst " + number(duties) + " av " + number(r.duty_candidates_in_law) + " pliktkandidater" : duties === 1 ? "den ene pliktkandidaten" : "alle " + number(duties) + " pliktkandidatene") + " i loven (ikke validert). ", link("duties-doc/" + enc(r.document_id), "Se kandidatene")) : null);
 }
@@ -518,16 +518,18 @@ function supervisionMisses(general) {
     el("p", {}, "Forskrifter og klageordninger er ikke lest. At en lov ikke står her, betyr ikke at staten ikke kan føre tilsyn etter den."));
 }
 // The API's caveats are about all its rows, also those with general words, and name laws that are not on this page. The page has its own;
-// the last of the API's, on what current law the data holds, is true of both.
+// the last of the API's, on what current law the data holds, is true of both. When a row here has a decree, the API's caveat on
+// decrees comes after that one, and is kept too (issue #425).
 function supervisionCaveats(body) {
+  const kept = (body.data || []).some(r => r.in_force_decree) ? -2 : -1;
   return caveats({ caveats_nb: [
     "En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller overtredelsesgebyr) som en kommune kan møte. Alle radene på denne siden nevner en kommune eller fylkeskommune, eller sier at kapittel 30 i kommuneloven gjelder. Programmet leser ordene og ikke noe annet.",
     "Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf.",
     "Målt 22. desember 2026, for versjon 1 av programmet: To KI-økter leste de 26 paragrafene som da nevnte en kommune, hver for seg, og fant at myndigheten stemte i alle 26. Den ene økten hadde skrevet programmet og sett de fleste på forhånd; for den er dette ikke en prøve på ukjente paragrafer. At radene stemmer, viser ikke at listen er fullstendig.",
-    ...body.caveats_nb.slice(-1)],
-    // The short forms of the page's own three (issue #415), and the API's own for the last. The box shows the first two.
+    ...body.caveats_nb.slice(kept)],
+    // The short forms of the page's own three (issue #415), and the API's own for what is kept. The box shows the first two.
     caveats_nb_short: Array.isArray(body.caveats_nb_short) && body.caveats_nb_short.length === body.caveats_nb.length ? ["Et program har lett etter ord som kan gi staten tilsyn med, eller sanksjoner mot, en kommune.", "Ingen rad er validert, og ingen jurist har vurdert paragrafene.",
-      "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(-1)] : undefined });
+      "At radene stemmer, viser ikke at listen er fullstendig.", ...body.caveats_nb_short.slice(kept)] : undefined });
 }
 async function supervisionView() {
   const [body, general] = await Promise.all([api("/supervision-powers", { over: "kommune", limit: 200 }), api("/supervision-powers", { over: "law", limit: 1 })]);

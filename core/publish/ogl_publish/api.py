@@ -218,6 +218,15 @@ def _decrees_said(any_here: bool) -> tuple[tuple[str, ...], tuple[str, ...]]:
     return (("in_force_decree",), (DECREES_ARE,)) if any_here else ((), ())
 
 
+def with_law_decree(rows: Iterable[dict[str, Any]], found: Mapping[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rows of sections, each with what the decrees say of its law, or None (issue #425).
+
+    An answer of such rows names the decrees after its other caveats, not before as ``duties`` does: the first caveats are
+    those a page shows, and they should stay the ones about the rows themselves.
+    """
+    return [{**r, "in_force_decree": brief_decree(found, r["document_id"])} for r in rows]
+
+
 def documents(request: Request) -> Answer:
     sql, args = 'SELECT * FROM "document" WHERE 1 = 1', []
     if kind := request.get("kind"):
@@ -2780,8 +2789,10 @@ def supervision_powers(request: Request) -> Answer:
     only = " WHERE " + " AND ".join(where) if where else ""
     rows = request.rows(SUPERVISION_ROW + only + SUPERVISION_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
     total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS laws FROM "supervision_power" AS p' + only, tuple(values))[0]
-    return Answer([_supervision(r) for r in rows[: request.limit]], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
-                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY),
+    data = with_law_decree(map(_supervision, rows[: request.limit]), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("supervision_power", "section", *tables), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY, *said),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
 
 
@@ -2790,8 +2801,10 @@ def section_supervision_powers(request: Request) -> Answer:
     _has_supervision(request)
     request.one("section", request.path_args["id"])
     rows = request.rows(SUPERVISION_ROW + " WHERE p.section_id = ?" + SUPERVISION_ORDER, (request.path_args["id"],))
-    return Answer([_supervision(r) for r in rows], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
-                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY))
+    data = with_law_decree(map(_supervision, rows), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("supervision_power", "section", *tables), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY, *said))
 
 
 REPORTING_IS = ("A row is a section of a law or a central regulation where a program found words that may make a kommune or fylkeskommune report (give a report, or give a state "
@@ -2835,8 +2848,10 @@ def reporting_duties(request: Request) -> Answer:
     rows = request.rows(REPORTING_ROW + only + REPORTING_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
     total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS documents FROM "reporting_duty" AS p JOIN "document" AS d ON d.id = p.document_id' + only,
                          tuple(values))[0]
-    return Answer([_reporting(r) for r in rows[: request.limit]], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
-                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY),
+    data = with_law_decree(map(_reporting, rows[: request.limit]), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("reporting_duty", "section", *tables), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY, *said),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
 
 
@@ -2845,8 +2860,10 @@ def section_reporting_duties(request: Request) -> Answer:
     _has_reporting(request)
     request.one("section", request.path_args["id"])
     rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
-    return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
-                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+    data = with_law_decree(map(_reporting, rows), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("reporting_duty", "section", *tables), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY, *said))
 
 
 WHO_CAN_CHANGE_IS = ("For a law the answer is Stortinget, with the words of the Constitution. For a regulation the answer is what the sections it names as its basis say themselves: a program finds the sentences that let "
@@ -3602,9 +3619,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/more-duties", "Whether a section is a further duty candidate, and who found it: one row or none", section_more_duties, (), ("more_duty",)),
     Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
           reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
-                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
+                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty", "in_force_decree")),
     Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
-          section_reporting_duties, (), ("reporting_duty",)),
+          section_reporting_duties, (), ("reporting_duty", "in_force_decree")),
     Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
@@ -3612,9 +3629,9 @@ ROUTES: tuple[Route, ...] = (
           outdated_references, (Param("kind", "law or forskrift: the kind of document that cites; both when not given"), *PAGING), ("outdated_reference", "outdated_reference_check")),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
-                               Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
+                               Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power", "in_force_decree")),
     Route("/v1/sections/{id}/supervision-powers", "The supervision and sanctions a section may give over a kommune: one row per power, or none",
-          section_supervision_powers, (), ("supervision_power",)),
+          section_supervision_powers, (), ("supervision_power", "in_force_decree")),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),
