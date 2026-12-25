@@ -43,7 +43,8 @@ KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
+UNREAD = "council_unread"   # only on a kommune's brief, and only when the council's own decision on the budget could not be read (issue #635)
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", UNREAD}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -197,6 +198,14 @@ def fingerprint(values: Mapping[str, float]) -> str:
     return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
 
 
+def _is_basis(told: Any) -> bool:
+    """What was read in the place of the council's decision: a document in words and its day, or ``read`` null when no budget could be read at all."""
+    if not isinstance(told, Mapping) or set(told) != {"read", "dated"}:
+        return False
+    read, dated = told["read"], told["dated"]
+    return dated is None if read is None else isinstance(read, str) and 10 <= len(read.strip()) <= 160 and not loose_digits(read) and (dated is None or _is_day(dated))
+
+
 def _texts(part: Any) -> Iterator[str]:
     """Every string of the brief that a reader may meet."""
     if isinstance(part, str):
@@ -259,7 +268,7 @@ def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more
 
     ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
     ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
-    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
+    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
         return _check(brief, figures, key, more)
@@ -322,6 +331,8 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
+    if brief.get(UNREAD) is not None and not _is_basis(brief[UNREAD]):
+        reasons.append("council_unread_not_told")
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
@@ -338,4 +349,4 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
     return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
-            "facts": facts}, []
+            "facts": facts, **({UNREAD: brief.get(UNREAD)} if brief["kind"] == KIND else {})}, []
