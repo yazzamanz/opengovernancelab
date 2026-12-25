@@ -95,7 +95,7 @@
                   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
   #search:focus-within .hint { display: block; }
   /* The field's own words are set a little smaller than what the reader types, so they show whole beside the choice and the
-     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has eight items) the field is short, and its words are the short ones
+     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has nine items) the field is short, and its words are the short ones
      (core.js sets them): "Lov, forskrift". */
   #search input[type=search]::placeholder { font-size: .88rem; }
   /* A wide screen: the brand and the menu on the first row; the search, "Vis som", day/night and the project's links on the
@@ -104,7 +104,7 @@
     .top { position: sticky; top: 0; z-index: 20; }
     html { scroll-padding-top: 8rem; }
     .top .wrap { gap: 4px 16px; }
-    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 14px; }
+    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 10px; font-size: .94rem; }   /* nine items keep one row from 1152 pixels */
     #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
   /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
@@ -121,7 +121,7 @@
   /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
   @media (min-width: 110rem) {
-    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 12px; }   /* eight items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
+    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 8px; }   /* nine items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
     .top nav.fold { flex: 0 1 auto; } #search { max-width: none; }
     .about-row { flex-basis: 100%; justify-content: flex-end; margin-top: -2px; }
   }
@@ -129,7 +129,7 @@
      then the tools. */
   @media (max-width: 71.99rem) {
     .brand { margin-right: auto; } #search { flex: 1 0 100%; }
-    .top nav.fold ul { gap: 4px 12px; }   /* the brand and the menu's eight items share a row on a tablet on its side */
+    .top nav.fold ul { gap: 4px 12px; }   /* nine items stand in one row under the brand on a tablet on its side */
   }
   /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
      the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the

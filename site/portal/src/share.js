@@ -291,7 +291,7 @@ const MENU_OF = {
   "law-decisions": "stortinget",
   lover: "lover",
   "more-duties": "kommune",
-  "mulige-feil": "lover",
+  "mulige-feil": "feil",
   "om-dataene": "om",
   "outdated-references": "lover",
   personvern: "om",
