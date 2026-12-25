@@ -30,6 +30,8 @@ from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
+from . import ministry as ministry_figures
+from . import ministrybrief
 from .rulepower import passes_on
 from .store import manifest_of, open_readonly
 
@@ -262,17 +264,61 @@ def ministries_of(db: sqlite3.Connection) -> dict[str, Any]:
             if key in duties_on:
                 row[f"{many}_with_duty_candidates"] += 1
                 row[f"{one}_duty_candidates"] += duties_on[key]
-    rows = [{"ministry": m, **row} for m, row in found.items()]
+    pages = ministry_pages(db)
+    rows = [{"ministry": m, "own_page": m in ministry_figures.MINISTRIES, **row, "short": ministry_in_short(pages.get(m))} for m, row in found.items()]
     rows.sort(key=lambda r: (-(r["law_duty_candidates"] or 0), -r["laws"], -r["regulations"], r["ministry"]))
-    return {"rows": rows, "page": {"ministries": len(rows), **total, **without}, "duty_candidates": duties_on if with_duties else None}
+    return {"rows": rows, "page": {"ministries": len(rows), **total, **without, "audits_waiting": audits_waiting(db)}, "duty_candidates": duties_on if with_duties else None}
+
+
+MINISTRY_BUDGET_IS = ("The budget is what Stortinget adopted in December before the year (from DFØ, or from Stortinget's own decisions for a year DFØ does not have yet). Changes made during the year are not in it. "
+                      "Income, loans and capital, and the transfer to the oil fund are not in a ministry's total; the last two stand apart. The amounts are not adjusted for prices, and tasks can have moved between ministries, "
+                      "so a change is not the same as more or less for a service. A chapter that is new this year has the ministry of the chapters beside it.")
+MINISTRY_LINES_ARE = ("Which counts speak to a ministry is this project's choice, and they are examples: a ministry does more than they show. People of an age are not the same as people with a right, which can depend on more than age. "
+                      "The figures ahead are arithmetic: today's share of each age group times SSB's projected residents. They are no forecast, and take no view on health, rules, prices or habits.")
+MINISTRY_STAFF_IS = "Staff is SSB's count of the state's employees in a ministry and everything under it. Hospitals, state-owned companies and kommuner are not in it. Units have moved between ministries over the years."
+MINISTRY_AUDITS_ARE = ("The findings are Riksrevisjonen's own words, as the control committee's recommendation to Stortinget gives them, since the session 2023-2024. An audit stands with every ministry its assessment, advice or conclusions name. "
+                       "The page does not say what the ministry has done since. The yearly reports (Dokument 1, 3:1 and 3:2) are not read, and an audit the committee has not dealt with is listed without findings.")
+MINISTRY_BRIEF_IS = ("The summary and the ideas are written by a language model from these figures and from named public sources, and nobody has reviewed them: each statement says whether it is a fact, an analysis or a "
+                     "proposal, and names what it rests on.")
+_MINISTRY_SAID = ((MINISTRY_BUDGET_IS, "ministry_budget"), (MINISTRY_LINES_ARE, "ministry_line"), (MINISTRY_STAFF_IS, "ministry_staff"), (MINISTRY_AUDITS_ARE, "ministry_audit"), (MINISTRY_BRIEF_IS, ministrybrief.KIND))
 
 
 def ministry_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), CURRENT_LAW_ONLY)
+    return (MINISTRIES_ARE, *((MINISTRY_DUTIES_ARE,) if _has_table(db, "duty_candidate") else ()), *(words for words, table in _MINISTRY_SAID if _has_table(db, table)), CURRENT_LAW_ONLY)
 
 
 def ministry_tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", *(("duty_candidate",) if _has_table(db, "duty_candidate") else ()))
+    return ("document", *(t for t in ("duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND) if _has_table(db, t)))
+
+
+MINISTRY_PARTS = ("budget", "staff", "lines", "audits", "brief")
+
+
+def ministry_pages(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """What a ministry's page shows beside its laws (issue #634), by ministry: budget, staff, lines, audits and the brief a model wrote. A part the build lacks is None."""
+    rows = ministry_figures.rows_of(db)
+    briefs = {r["ministry"]: {f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)}
+              for r in db.execute(f'SELECT * FROM "{ministrybrief.KIND}"')} if _has_table(db, ministrybrief.KIND) else {}
+    held = {name: rows(name) for name in ministry_figures.TABLES}   # read once for all sixteen
+    return {m: {**ministry_figures.landing_of(held.get, m), "brief": briefs.get(m)} for m in ministry_figures.MINISTRIES}
+
+
+def ministry_in_short(page: Mapping[str, Any] | None) -> dict[str, Any]:
+    """What the list of ministries says of one: the budget, the staff, the strongest grade of criticism, and the headline of the brief."""
+    if page is None:
+        return {"budget": None, "fte": None, "audits": None, "headline": None}
+    budget, staff, audits, brief = page["budget"], page["staff"], page["audits"], page["brief"]
+    return {"budget": budget and {k: budget[k] for k in ("year_before", "year", "before", "now")}, "fte": staff and staff["fte"][max(staff["fte"])],
+            "audits": None if audits is None else {"read": len(audits), "sharpest": sum("sterkt kritikkverdig" in a["own_grades"] for a in audits)},
+            "headline": brief and {**brief["headline"], "mark": brief["mark"]}}
+
+
+def audits_waiting(db: sqlite3.Connection) -> list[dict[str, Any]] | None:
+    """The audits the committee has not dealt with: their title and address, and nothing of what they found."""
+    if not _has_table(db, "ministry_audit"):
+        return None
+    return [dict(zip(("number", "session", "title", "document_url", "case_url"), tuple(r))) for r in
+            db.execute('SELECT number, session, title, document_url, case_url FROM "ministry_audit" WHERE recommendation_url IS NULL AND NOT yearly ORDER BY session DESC, number DESC')]
 
 
 def ministries(request: Request) -> Answer:
@@ -293,7 +339,8 @@ def ministry(request: Request) -> Answer:
                  for d in request.rows('SELECT * FROM "document" WHERE EXISTS (SELECT 1 FROM json_each(ministries) WHERE value = ?)', (name,))]
     documents.sort(key=lambda d: (d["kind"] != "law", -(d["duty_candidates"] or 0), d["id"]))
     tables, said = _decrees_said(any(d["in_force_decree"] for d in documents))
-    return Answer({**row, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
+    page = ministry_pages(request.db).get(name) or dict.fromkeys(MINISTRY_PARTS)   # own_page says it: Stortinget and Statsministerens kontor stand in the headers of a few regulations and have no page of figures
+    return Answer({**row, **page, "documents": documents}, (*ministry_tables(request.db), *tables), statements=MINISTRY_STATEMENTS, caveats=(*said, *ministry_caveats(request.db)))
 
 
 def document(request: Request) -> Answer:
@@ -3215,6 +3262,15 @@ NORWEGIAN: dict[str, str] = {
     MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
                      "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
                      "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
+    MINISTRY_BUDGET_IS: ("Budsjettet er det Stortinget vedtok i desember før året begynte (fra DFØ, eller fra Stortingets egne vedtak for et år DFØ ikke har ennå). Endringer gjennom året er ikke med. Inntekter, lån og kapital "
+                         "og overføringen til oljefondet er ikke med i summen for et departement; de to siste står for seg. Beløpene er ikke justert for prisstigning, og oppgaver kan ha flyttet mellom departementer. En endring er derfor "
+                         "ikke det samme som mer eller mindre til en tjeneste. Et kapittel som er nytt i år, står med departementet til kapitlene ved siden av."),
+    MINISTRY_LINES_ARE: ("Hvilke tall som sier noe om et departement, har vi valgt. De er eksempler, og departementet gjør mer enn de viser. Å være i en alder er ikke det samme som å ha rett til en tjeneste; retten kan avhenge av mer enn alder. "
+                         "Tallene framover er et regnestykke: like stor del av hver aldersgruppe som i dag, ganget med SSBs framskriving av folketallet. De er ingen prognose, og sier ingenting om helse, regler, priser eller vaner."),
+    MINISTRY_STAFF_IS: "Årsverkene er SSBs telling av ansatte i staten, i departementet og alt som ligger under det. Sykehus, selskaper staten eier, og kommuner er ikke med. Virksomheter har flyttet mellom departementer gjennom årene.",
+    MINISTRY_AUDITS_ARE: ("Funnene er Riksrevisjonens egne ord, slik kontroll- og konstitusjonskomiteens innstilling til Stortinget gjengir dem, fra og med stortingssesjonen 2023–2024. En revisjon står hos hvert departement som vurderingen, "
+                          "anbefalingene eller konklusjonene nevner. Siden sier ikke hva departementet har gjort siden. De årlige rapportene (Dokument 1, 3:1 og 3:2) er ikke med, og en revisjon komiteen ikke har behandlet, står bare med tittel."),
+    MINISTRY_BRIEF_IS: ("Oppsummeringen og ideene er skrevet av KI ut fra disse tallene og navngitte offentlige kilder, og ingen har validert dem. Hver påstand sier om den er et faktum, en analyse eller et forslag, og hva den bygger på."),
     MINISTRY_DUTIES_ARE: ("Paragrafene som kan legge en plikt på kommunen, er kandidater et program har funnet ut fra ordene, og ingen har validert dem. Programmet finner ikke alle pliktene, og det "
                           "mangler flere i forskrifter enn i lover. Et departement uten kandidater kan derfor likevel ha plikter for kommunene. Bare den første listen over kandidater er talt."),
     SUPERVISION_IS: ("En rad er en paragraf i en lov der et program har funnet ord som kan gi et statlig organ tilsyn eller en sanksjon (pålegg om retting, mulkt eller "
@@ -3435,6 +3491,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTDATED_CHECKS: "En kontrollert rad viser svaret og kilden, men er ikke vurdert av en jurist.",
     OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
+    MINISTRY_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember, uten inntekter, lån og overføringen til oljefondet.",
+    MINISTRY_LINES_ARE: "Tallene er eksempler vi har valgt, og tallene framover er regnestykker, ikke prognoser.",
+    MINISTRY_STAFF_IS: "Årsverkene er SSBs, uten sykehus, statlige selskaper og kommuner.",
+    MINISTRY_AUDITS_ARE: "Funnene er Riksrevisjonens egne ord; hva departementet har gjort siden, står ikke her.",
+    MINISTRY_BRIEF_IS: "Oppsummeringen og ideene er skrevet av KI og ikke validert.",
     MINISTRY_DUTIES_ARE: "Pliktene er kandidater fra et program, ikke validert, og listen er ikke fullstendig.",
     SUPERVISION_IS: "Et program har funnet ord om tilsyn eller sanksjon; ingen rad er validert.",
     SUPERVISION_MEASURED: "KI-måling: listen mangler flere paragrafer enn den har, og mange rader med generelle ord gjelder andre.",
@@ -3496,9 +3557,10 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents", "Laws and regulations", documents,
           (Param("kind", "law or forskrift"), Param("lov_id", "date and number, YYYY-MM-DD-N"), Param("ministry", "a ministry's name as /v1/ministries gives it"), *PAGING),
           ("document", "in_force_decree")),
-    Route("/v1/ministries", "The ministries Lovdata's headers name, each with its laws and regulations and how many have a section that may put a duty on a kommune (unreviewed candidates)",
-          ministries, (), ("document", "duty_candidate")),
-    Route("/v1/ministries/{name}", "One ministry with its laws and regulations", ministry, (), ("document", "duty_candidate", "in_force_decree")),
+    Route("/v1/ministries", "The ministries Lovdata's headers name, each with its laws and regulations, how many have a section that may put a duty on a kommune (unreviewed candidates), and its budget, staff and audits in short",
+          ministries, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND)),
+    Route("/v1/ministries/{name}", "One ministry: its state budget, its staff, the people its services are for and what the ages alone will bring, what Riksrevisjonen found, an AI summary, and its laws and regulations",
+          ministry, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND, "in_force_decree")),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
