@@ -337,3 +337,8 @@ Run Y24a passed (6268 passed) with #679 and #686 from jedi-raa's fork. merge_bat
 
 #696 made the AI box refuse text with no link to a source. Its check took any `#…` or `http(s)://` link as a source, and the box's own "Si hva som stemmer" feedback link (`#feedback`) is inside the box, so every box passed.
 **Check:** when a PR adds a "must link to a source" rule, test three cases: a box with no source plus the feedback link, a box whose only link is an in-page jump (`#k-varsel`), and a box whose only link is a bare `https://`. None of them may pass.
+
+## 25 Dec 2026: a hand-typed table of ministry codes swapped four ministries (#713)
+
+`published_guidance.py` gave the four ministries whose names begin with K their codes in one order and used them in another. 63 guides stood under the wrong ministry, and the tests passed, because they used the same table.
+**Check:** when a PR ties bodies to ministries by hand, compare a sample with an outside list. DFØ's `bevilgninger_full_historikk.zip` gives the ministry of each budget chapter per year. Ask for a test that pins at least one body per ministry.
