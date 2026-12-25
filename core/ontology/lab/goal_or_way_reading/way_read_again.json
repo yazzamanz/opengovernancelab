@@ -1,78 +1,16 @@
-{
- "generated_by": "claude-opus-5-6",
- "review_status": "unreviewed",
- "read_on": "2026-12-25",
- "what": "The third limit: rows both models sorted as way, read again for a right or a safety demand. Read by the session that wrote the question, on the same model as one of the readers.",
- "rows": [
-  {
-   "n": 38,
-   "finding": "arguable",
-   "what": "approval before a kindergarten may open"
-  },
-  {
-   "n": 130,
-   "finding": "arguable",
-   "what": "expert assessment before a decision on special help"
-  },
-  {
-   "n": 131,
-   "finding": "arguable",
-   "what": "what that assessment must settle"
-  },
-  {
-   "n": 133,
-   "finding": "arguable",
-   "what": "what the decision on special help must say"
-  },
-  {
-   "n": 134,
-   "finding": "arguable",
-   "what": "what the decision on special help must say"
-  },
-  {
-   "n": 135,
-   "finding": "arguable",
-   "what": "what the decision on special help must say"
-  },
-  {
-   "n": 136,
-   "finding": "arguable",
-   "what": "what the decision on special help must say"
-  },
-  {
-   "n": 137,
-   "finding": "arguable",
-   "what": "what the decision on special help must say"
-  },
-  {
-   "n": 147,
-   "finding": "arguable",
-   "what": "expert assessment before a decision on sign language"
-  },
-  {
-   "n": 162,
-   "finding": "clear",
-   "what": "how measures against a bad environment are chosen"
-  },
-  {
-   "n": 164,
-   "finding": "clear",
-   "what": "what the plan against bullying must hold"
-  },
-  {
-   "n": 165,
-   "finding": "clear",
-   "what": "what the plan against bullying must hold"
-  },
-  {
-   "n": 166,
-   "finding": "clear",
-   "what": "what the plan against bullying must hold"
-  },
-  {
-   "n": 167,
-   "finding": "clear",
-   "what": "what the plan against bullying must hold"
-  }
- ]
-}
+{"generated_by": "claude-opus-5-6", "review_status": "unreviewed", "read_on": "2026-12-25", "what": "The third limit: rows both models sorted as way, read again for a right or a safety demand. Read by the session that wrote the question, on the same model as one of the readers.", "rows": [
+{"n": 38, "finding": "arguable", "what": "approval before a kindergarten may open"},
+{"n": 130, "finding": "arguable", "what": "expert assessment before a decision on special help"},
+{"n": 131, "finding": "arguable", "what": "what that assessment must settle"},
+{"n": 133, "finding": "arguable", "what": "what the decision on special help must say"},
+{"n": 134, "finding": "arguable", "what": "what the decision on special help must say"},
+{"n": 135, "finding": "arguable", "what": "what the decision on special help must say"},
+{"n": 136, "finding": "arguable", "what": "what the decision on special help must say"},
+{"n": 137, "finding": "arguable", "what": "what the decision on special help must say"},
+{"n": 147, "finding": "arguable", "what": "expert assessment before a decision on sign language"},
+{"n": 162, "finding": "clear", "what": "how measures against a bad environment are chosen"},
+{"n": 164, "finding": "clear", "what": "what the plan against bullying must hold"},
+{"n": 165, "finding": "clear", "what": "what the plan against bullying must hold"},
+{"n": 166, "finding": "clear", "what": "what the plan against bullying must hold"},
+{"n": 167, "finding": "clear", "what": "what the plan against bullying must hold"}
+]}
