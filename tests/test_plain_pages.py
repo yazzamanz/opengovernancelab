@@ -128,6 +128,8 @@ def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
             assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
     for row in whole["population"]:
         assert re.search(rf"[>( ]{plainpages.number(row['residents'])}[<) ]", residents), row
+    houses = text[text.index('<h2 id="bygg">'):text.index('<h2 id="innbyggere">')]
+    assert [h["year"] for h in whole["buildings"]] == ["2024", "2025"] and "<td>40</td>" in houses and "<td>112</td>" in houses and "931 822 kvadratmeter i 2025" in houses
     own, marks = (SITE / "src" / "kommune.js").read_text("utf-8"), (SITE / "src" / "ki.js").read_text("utf-8")
     assert all(f'{key}: ["{name}", "{means}"]' in own for key, (name, means) in plainpages.ECONOMY.items())
     assert "const KI_STATEMENTS = { " + ", ".join(f'{k}: "{v}"' for k, v in plainpages.KI_STATEMENTS.items()) + " };" in marks

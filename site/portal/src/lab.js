@@ -349,7 +349,7 @@ async function kommuneView(asked) {
       el("ul", { class: "list" }, el("li", {}, link("duties", "Mulige plikter, lov for lov"), el("div", { class: "soft" }, number(duties.page.candidates) + " paragrafer i " + number(duties.page.laws) + " lover")),
         el("li", {}, link("duties/forskrift", "Mulige plikter i forskrifter")), el("li", {}, link("supervision", "Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"))),
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
-    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
+    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
     const alike = side ? sameFuture(side, chosen) : null;
@@ -358,6 +358,7 @@ async function kommuneView(asked) {
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
       economy ? jump("k-okonomi", "Økonomi") : null,
       jump("k-omrader", "Tjenesteområder"),
+      houses ? jump("k-bygg", "Bygg") : null,
       alike ? jump("k-samme", "Samme framtid") : null,
       heardTab,
       touchedTab,
@@ -372,6 +373,7 @@ async function kommuneView(asked) {
       decisionsFor(sheets, chosen.code, !!said),
       picture || jumps,
       areaTable,
+      houses,
       alike,
       ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null,
       heard && heard.section,

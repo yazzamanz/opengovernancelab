@@ -88,6 +88,19 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
             "value": value, "rows": 1}
 
 
+def maintenance(region: str, year: str, value: float) -> dict[str, Any]:
+    """What the kommune spent on maintenance per square metre of the buildings it owns, in kroner."""
+    return {"label": f"Vedlikehold per kvadratmeter, {year}", "value": value, "rows": 1,
+            "url": _address("12051", [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[ContentsCode]", "KOSvedlikeholdpe0000"), ("valueCodes[Tid]", year)])}
+
+
+def owned_area(region: str, year: str, value: float) -> dict[str, Any]:
+    """The square metres of buildings the kommune owns."""
+    return {"label": f"Areal kommunen eier, {year}", "value": value, "rows": 1,
+            "url": _address("11906", [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKeieform0000]", "eid"), ("valueCodes[KOKfunksjon0000]", "FGK6"),
+                                      ("valueCodes[ContentsCode]", "KOSareal0000"), ("valueCodes[Tid]", year)])}
+
+
 def parts_of(table: str, column: str, row: Mapping[str, Any], line: Mapping[str, Any], of_today: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The parts behind one figure of the build: ``row`` holds it, ``line`` is its row in service_area_cost, and ``of_today`` its kommune's row in service_area_cost_kommune."""
     region, group = row["region_code"], (line.get("group_id") or "").removeprefix("group:age:")

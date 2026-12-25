@@ -26,6 +26,10 @@ years, each beside the figure for the whole country. ``population`` is the
 kommune's residents today and in SSB's projection, whole and per age group.
 Neither is worked out here, apart from adding ages together.
 
+``buildings`` is, per year, what the kommune spent on maintenance per square metre of
+the buildings it owns, the same for the country without Oslo, and the square metres it
+owns. All three are SSB's own figures.
+
 ``functions`` is the kommune's net and gross expenditure on every KOSTRA function,
 carried along as SSB gives it. A function without a figure is not there.
 
@@ -48,6 +52,7 @@ KEY_FIGURES_TABLE = "ssb:table:12143"
 KEY_FIGURES = {  # name -> code in table 12143, in per cent of gross operating income
     "net_operating_result": "AGD23", "free_reserve": "56", "net_loan_debt": "KG31",
 }
+BUILDINGS = {"ssb:table:12051": "maintenance_per_m2", "ssb:table:11906": "owned_m2"}  # table -> the field its figure is kept in
 WHOLE = "group:age:all"
 # The groups shown for a kommune as a whole. Children under one year are in the whole and have no row of their own.
 SHOWN_GROUPS = ("group:age:1-5", "group:age:6-15", "group:age:16-18", "group:age:19-66", "group:age:67-79", "group:age:80+")
@@ -124,6 +129,7 @@ def kommune_costs(
     regions: dict[str, Mapping[str, Any]] = {}
     years: set[str] = set()
     key_figures: dict[str, dict[str, Any]] = {}
+    buildings: dict[str, dict[str, dict[str, Any]]] = {}
     functions: dict[str, dict[str, Any]] = {}
     for record in accounts:
         code = record["region_code"]
@@ -134,6 +140,12 @@ def kommune_costs(
             continue
         if record["table"] == KEY_FIGURES_TABLE:   # several years, so apart from the accounts of the latest one
             key_figures.setdefault(code, {})[record["dimensions"]["KOKartkap0000"]] = record
+            continue
+        if record["table"] in BUILDINGS:   # several years here too
+            for at, figure in record["years"].items():
+                buildings.setdefault(code, {}).setdefault(at, {})[BUILDINGS[record["table"]]] = figure
+            for at, figure in (record.get("country_years") or {}).items():
+                buildings.setdefault(code, {}).setdefault(at, {})["maintenance_per_m2_without_oslo"] = figure
             continue
         year, value = _year_value(record)
         years.add(year)
@@ -214,11 +226,12 @@ def kommune_costs(
             "key_figures": [
                 {"figure": name, "years": {year: {"value": value, "country": (found.get("country_years") or {}).get(year)} for year, value in sorted(found["years"].items())}}
                 for name, art in KEY_FIGURES.items() if (found := key_figures.get(code, {}).get(art))],
+            "buildings": dict(sorted(buildings.get(code, {}).items())),
             "population": populations.get(code),
             "functions": functions.get(code, {}),
             "lines": out_lines,
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
-            "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
+            "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | (set(BUILDINGS) if code in buildings else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
         })
         out[-1]["source_details"] = [tables[table] for table in out[-1]["sources"] if table in tables]
     return out

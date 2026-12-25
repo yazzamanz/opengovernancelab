@@ -66,6 +66,21 @@ def test_one_missing_figure_means_no_picture_rather_than_a_lighter_sack(tmp_path
 
 
 @needs_node
+def test_little_maintenance_is_a_warning_only_under_half_of_the_country_without_oslo(tmp_path: Path):
+    def spends(*figures: int | None) -> dict:
+        case = kommune()
+        case["whole"]["buildings"] = [{"year": str(2026 - len(figures) + i), "maintenance_per_m2": n, "maintenance_per_m2_without_oslo": 112} for i, n in enumerate(figures)]
+        return case
+    said = run(tmp_path, "outlook.watchOf(m).map(w => w.title)", spends(55), spends(56), spends(20, 90), spends(20, None), spends(None))
+    title = "Vedlikehold av bygg: {} kroner per kvadratmeter her, 112 i landet uten Oslo"
+    assert said == [[title.format(55)], [], [], [title.format(20)], []]
+    full = kommune(people={"80+": {2030: .3}, "19-66": {2030: -.1}, "6-15": {2030: -.3}, "1-5": {2030: -.3}}, figures={"net_operating_result": (-1, 2)})
+    full["whole"]["buildings"] = spends(20)["whole"]["buildings"]
+    (titles,), = [run(tmp_path, "outlook.watchOf(m).map(w => w.title)", full)]
+    assert len(titles) == 5 and title.format(20) not in titles   # it never takes the place of a warning about people or the economy
+
+
+@needs_node
 def test_the_head_says_which_way_and_never_how_bad(tmp_path: Path):
     asked = {-.6: "mindre", -.05: "mindre", -.004: "like mye", 0: "like mye", .004: "like mye", .05: "mer", .6: "mer"}
     (said, amounts), = run(tmp_path, f"[{json.dumps(list(asked))}.map(x => outlook.wayOf(x).word), [.1, .25, -.33, .5, 1, 2].map(outlook.amountWords)]", kommune())
