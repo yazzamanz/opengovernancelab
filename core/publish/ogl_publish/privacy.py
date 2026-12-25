@@ -145,6 +145,8 @@ ADDRESSES: dict[str, str] = {
     "table rule_power": _LAW,
     "table outdated_reference": _LAW,
     "data/outdated_references.json": _LAW,
+    "table rule_fault": _LAW + " or a circular, and the names of public bodies in it",
+    "data/rule_faults.json": _LAW + " or a circular, and the names of public bodies in it",
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
@@ -153,6 +155,7 @@ ADDRESSES: dict[str, str] = {
     "les/tjeneste/*.html": _LAW,
     "les/skjemaer/*.html": _FORM,
     "les/utdaterte-henvisninger*.html": _LAW,
+    "les/mulige-feil*.html": _LAW + " or a circular, and the names of public bodies in it",
     "les/rapportering.html": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
 }
 

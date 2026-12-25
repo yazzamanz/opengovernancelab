@@ -33,6 +33,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/role_briefs.json        what is going on for each role and what it has to decide, by a language model (unreviewed)
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
     data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
+    data/rule_faults.json      possible faults in laws, regulations, circulars and registers, each with its proof and a proposed correction (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
@@ -553,6 +554,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         checks = api.outdated_checks(db)
         writer.write("data/outdated_references.json", [api.outdated_reference(dict(r), checks) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)])
 
+    # --- possible faults in the rules, each with its proof and a proposed correction, by a language model (only when the build was given them) ---
+    has_rule_faults = api._has_table(db, "rule_fault")
+    if has_rule_faults:
+        writer.write("data/rule_faults.json", [api.rule_fault(dict(r)) for r in db.execute('SELECT * FROM "rule_fault"' + api.RULE_FAULT_ORDER)])
+
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
         writer.write("data/screening.json", [dict(r) for r in db.execute(
@@ -636,6 +642,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
+        "rule_faults": (list(api.RULE_FAULT_CAVEATS) if has_rule_faults else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
         "forms": [api.FORMS_ARE, api.FORMS_HOURS],
@@ -669,6 +676,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
                        **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
+                       **({"rule_faults": provenance(*api.RULE_FAULT_TABLES)} if has_rule_faults else {}),
                        **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
@@ -716,6 +724,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
         "has_outdated_references": has_outdated,
+        "has_rule_faults": has_rule_faults,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_hearings": has_hearings,
@@ -754,6 +763,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,
+                       "rule_faults": api.RULE_FAULTS_SAY,
                        "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "duty_services": api.DUTY_SERVICES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
