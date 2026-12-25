@@ -64,6 +64,8 @@ def test_a_build_without_ideas_says_so(tmp_path: Path):
     ({"law": [{"text": "Kommunen kan prøve.", "citations": [{"citation": "Prøveloven § 99"}]}]}, "section_not_in_build"),
     ({"law": [], "examples": []}, "rests_on_nothing"),
     ({"extra": "Et felt ingen leser."}, "idea_not_read"),
+    ({"gives": " "}, "idea_not_read"),
+    ({"costs": ""}, "idea_not_read"),
 ])
 def test_an_idea_that_breaks_a_rule_is_left_out_with_the_reason(tmp_path: Path, change: dict, reason: str):
     assert any(r.startswith(reason) for r in refused(tmp_path, **change))

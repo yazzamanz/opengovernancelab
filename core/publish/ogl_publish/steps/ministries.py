@@ -51,14 +51,14 @@ MINISTRY_LINE = Table(
     ))
 MINISTRY_AUDIT = Table(
     name="ministry_audit", sources=(AUDITS,),
-    description="An audit Riksrevisjonen has sent to Stortinget since 2023, with its own conclusions, grades and advice word for word from the control committee's recommendation.",
+    description="An audit Riksrevisjonen has sent to Stortinget since 2023, with its own conclusions, grades and advice, word for word as the control committee's recommendation renders them.",
     key=("id",),
     columns=(
         Column("id", nullable=False), Column("number", "integer", nullable=False, description="N in Dokument 3:N"), Column("session", nullable=False), Column("title", nullable=False),
         Column("yearly", "boolean", nullable=False, description="Dokument 3:1 and 3:2, which gather many cases; they are listed only"), Column("read", "boolean", nullable=False, description="whether the findings were read; false while the committee is at work"),
         Column("ministries", "json", nullable=False, description="those the assessment, the advice or the conclusions name"), Column("ministries_from"),
-        Column("grades", "json", nullable=False, description="Riksrevisjonen's own grades of criticism, the strongest first"), Column("graded_sentences", "json", nullable=False),
-        Column("grades_of", "json", nullable=False, description="ministry and grades: those of the sentences that name it, or all when the audit is of it alone. An empty list: no graded sentence names it"), Column("conclusions", "json", nullable=False),
+        Column("grades", "json", nullable=False, description="Riksrevisjonen's own grades of criticism, the strongest first"), Column("graded_sentences", "json", nullable=False, description="text and items: the passages where Riksrevisjonen gives a grade, with what they lean on; items is the list a passage leads"),
+        Column("grades_of", "json", nullable=False, description="ministry, grades and sentences (places in graded_sentences): those that name it, or all when the audit is of it alone. Empty lists: no graded passage names it"), Column("conclusions", "json", nullable=False),
         Column("advice", "json", nullable=False, description="kind (paragraph or item) and text"), Column("document_url", nullable=False), Column("recommendation_url"), Column("case_url", nullable=False),
     ))
 TABLES = (MINISTRY_BUDGET, MINISTRY_STAFF, MINISTRY_LINE, MINISTRY_AUDIT)

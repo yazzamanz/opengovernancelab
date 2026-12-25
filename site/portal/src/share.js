@@ -57,13 +57,15 @@ const PLAIN_LISTS = {
   lab: "lovlab",
   "law-decisions": "stortinget",
   lover: "lover",
+  "mulige-feil": "mulige-feil",
   "om-dataene": "om-dataene",
   "outdated-references": "utdaterte-henvisninger",
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
 };
 // The plain page of a ministry, named as plainpages.ministry_file names it. Stortinget and Statsministerens kontor have laws but no page of their own.
-const ministryPage = name => /departementet$/.test(name) ? "departement/" + name.toLowerCase().replace(/[æøå]/g, c => ({ æ: "ae", ø: "o", å: "a" })[c]).replace(/[^a-z]+/g, "-") : "departementer";
+const faultSlug = name => name.toLowerCase().replace(/[æøå]/g, c => ({ æ: "ae", ø: "o", å: "a" })[c]).replace(/[^a-z]+/g, "-");   // plainpages.body_slug
+const ministryPage = name => /departementet$/.test(name) ? "departement/" + faultSlug(name) : "departementer";
 const PORTAL = location.origin + location.pathname, FOLDER = PORTAL.replace(/[^/]*$/, "");   // read once: the address bar changes below
 function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
@@ -72,6 +74,7 @@ function plainAddress(hash, documentId) {
   const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
   const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
     : name === "departementer" && args[0] ? ministryPage(args[0])
+    : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
     : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
@@ -288,6 +291,7 @@ const MENU_OF = {
   "law-decisions": "stortinget",
   lover: "lover",
   "more-duties": "kommune",
+  "mulige-feil": "lover",
   "om-dataene": "om",
   "outdated-references": "lover",
   personvern: "om",
@@ -404,6 +408,7 @@ function route() {
     : name === "law-decisions" ? lawDecisionsView()
     : name === "lover" ? lawsView()
     : name === "more-duties" ? moreDutiesView(args[0])
+    : name === "mulige-feil" ? faultsView(...args)
     : name === "om-dataene" ? aboutView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
@@ -463,6 +468,7 @@ const AREA_OF = {
   "law-decision": "historikk",
   "law-decisions": "historikk",
   "more-duties": "kommune",
+  "mulige-feil": "paragraf",
   "outdated-references": "paragraf",
   regelide: "kommune",
   screening: "paragraf",

@@ -127,6 +127,10 @@ class Figures:
     def _residents(self, code: str, group: str, year: str) -> int:
         return self.people[(code, group, year)]
 
+    def _expected(self, code: str, group: str, year: str) -> str:
+        """The words that tell a figure of the years ahead from one that is counted: a projection is not what will happen."""
+        return "" if self.series[(code, group, year)] == "registered" else ", etter SSBs framskriving"
+
     def _at_ssb(self, code: str, group: str, *years: str) -> tuple[Mapping[str, Any], ...]:
         found = (ssbexact.residents(code, group, year, self.people[(code, group, year)], None if self.series[(code, group, year)] == "registered" else "MMMM") for year in years)
         return tuple(p for p in found if p)
@@ -155,18 +159,18 @@ class Figures:
         kind = parts[0]
         if kind == "pop":
             value = self._residents(code, parts[1], parts[2])
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people, self._at_ssb(code, parts[1], parts[2]))
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}{self._expected(code, parts[1], parts[2])}: {number(value)}.", *people, self._at_ssb(code, parts[1], parts[2]))
         if kind == "diff":
             first, then = self._residents(code, parts[1], parts[2]), self._residents(code, parts[1], parts[3])
-            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people, self._at_ssb(code, parts[1], parts[2], parts[3]))
+            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}{self._expected(code, parts[1], parts[3])}, en endring på {number(then - first)}.", *people, self._at_ssb(code, parts[1], parts[2], parts[3]))
         if kind == "per80":
             working, old = self._residents(code, "19-66", parts[1]), self._residents(code, "80+", parts[1])
-            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people, self._at_ssb(code, "19-66", parts[1]) + self._at_ssb(code, "80+", parts[1]))
+            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}{self._expected(code, '80+', parts[1])}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people, self._at_ssb(code, "19-66", parts[1]) + self._at_ssb(code, "80+", parts[1]))
         if kind == "sum":
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
             names = [self.names[k] for k in codes]   # which kommuner, so that a reader can add them up from the source
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people,
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen{self._expected(codes[0], parts[1], parts[2])}: {number(value)}.", *people,
                           tuple({**p, "label": f"{self.names[k]}: {p['label'][0].lower()}{p['label'][1:]}"} for k in codes for p in self._at_ssb(k, parts[1], parts[2])))
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]

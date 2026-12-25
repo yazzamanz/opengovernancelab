@@ -4,15 +4,21 @@ Riksrevisjonen sends its audits to Stortinget as ``Dokument 3:N``. The control c
 opens with Riksrevisjonen's own conclusions, its overall assessment and its recommendations, before the committee's remarks. Stortinget's
 open data gives that text as XML. riksrevisjonen.no answers programs with 403, and is not asked.
 
-**Kept, word for word:** the conclusions, the sentences of the overall assessment that hold one of Riksrevisjonen's grades, and what it
-recommends. The committee's remarks, the minister's answer and the background are left out. Nothing is summed up or put in other words.
+**Kept, word for word:** the conclusions, the sentences of the overall assessment where Riksrevisjonen gives one of its grades, and what it
+recommends. The committee's remarks, the minister's answer, the background and the earlier audit that a follow-up retells are left out. Nothing
+is summed up or put in other words. The words are the committee's rendering of the report, not read from the report itself.
+
+**A grade is Riksrevisjonen's own** (``given``): a sentence where the ministry, the minister or the committee speaks gives none, and nor does one that
+only calls something by the word ("de kritikkverdige forholdene"). **A sentence that leans on others stands with them** (``passages``): "Dette er
+kritikkverdig." with the paragraph it sums up, and "Det er kritikkverdig at" with its list. A bare "Kritikkverdig" is a heading, not a sentence.
 
 **The ministries** are the ones the assessment or the advice names, else the ones the conclusions name, and otherwise the ones named under "Mål og problemstillinger" or in the
 introduction as the ones the audit is of. ``ministries_from`` says which. A ministry that has changed its name is given today's, by the
 table ``SUCCESSORS``; one that was split has no row there and is kept as it is written.
 
-**A grade is one ministry's only when the graded sentence names it** (``grades_of``), or when the audit is of that ministry alone. In an audit of
-several, a sentence that names none of them gives none of them the grade; the sentence itself is kept.
+**A grade is one ministry's only when the graded passage names it** (``grades_of``), or when the audit is of that ministry alone. In an audit of
+several, a passage that names none of them gives none of them the grade; the passage itself is kept. An audit that names one ministry but criticises
+"departementene" is of several.
 
 An audit the committee has not finished has no such text. It is listed with its title and its address, and nothing is said of what it found.
 The yearly collections (Dokument 1, 3:1 and 3:2) hold many cases for many ministries in one text, and are listed only.
@@ -32,7 +38,8 @@ REFERENCE = re.compile(r"Dokument (?P<series>3):(?P<number>\d+) \((?P<first>\d{4
 RECOMMENDATION = re.compile(r"Innst\.\s*(?P<number>\d+)\s*S\s*\((?P<first>\d{4})\s*[-–−]\s*(?P<second>\d{4})\)")
 YEARLY = (1, 2)   # Dokument 3:1 follows up earlier audits and 3:2 is on the companies the state owns; each is many cases
 # Strongest first. Riksrevisjonen has three grades of criticism; nynorsk texts have their own form of the mildest.
-GRADES = (("sterkt kritikkverdig", re.compile(r"\bsterkt kritikkverdig", re.I)), ("kritikkverdig", re.compile(r"(?<!sterkt )\bkritikkverdig", re.I)),
+# "Kritikkverdige" before a noun only speaks of what was criticised; it gives no grade.
+GRADES = (("sterkt kritikkverdig", re.compile(r"\bsterkt kritikkverdig(?:e(?!\s+\w))?\b", re.I)), ("kritikkverdig", re.compile(r"(?<!sterkt )(?<!ikke )(?<!ikkje )\bkritikkverdig(?:e(?!\s+\w))?\b", re.I)),
           ("ikke tilfredsstillende", re.compile(r"\bikk?j?e (?:er )?tilfredss?till(?:ende|ande)", re.I)))
 MINISTRIES = ("Arbeids- og inkluderingsdepartementet", "Barne- og familiedepartementet", "Digitaliserings- og forvaltningsdepartementet", "Energidepartementet", "Finansdepartementet",
               "Forsvarsdepartementet", "Helse- og omsorgsdepartementet", "Justis- og beredskapsdepartementet", "Klima- og miljødepartementet", "Kommunal- og distriktsdepartementet",
@@ -45,6 +52,14 @@ _COMMITTEE = re.compile(r"komit[eé]|merknad", re.I)
 _PART = re.compile(r"Dokument 3:(\d+) \((\d{4})")   # one recommendation can treat two audits, each under its own heading
 _SUBJECT = re.compile(r"revisjonsobjekt|ansvarlig departement|forelagt|lagt fram for|presentert for|forelagd", re.I)
 _OF_THE_CASE = re.compile(r"^(?:Dokumenta?(?:ene)? i saka|Sakens dokumenter)\b.*stortinget\.no", re.I)   # Stortinget's own line on where the papers are
+_EARLIER = re.compile(r"^(?:Utdyping|Forslag|Opprinnelig undersøkelse|Opphavleg undersøking)", re.I)   # a follow-up retells what the first audit found and advised
+_SEVERAL = re.compile(r"\bdepartement(?:ene|er|a)\b", re.I)
+# Someone else is speaking: "Departementet understreker at …", "etter komiteens syn …".
+_OTHER_SPEAKER = re.compile(r"\b(?:\w*departementet|statsråden|ministeren|regjeringen|regjeringa|komit[eé]en|flertallet|fleirtalet|mindretallet|mindretalet|medlemmene|medlemene)\s+(?:\w+\s+){0,2}"
+                            r"(?:understrek|men(?:er|te)\b|mein(?:er|te)\b|sier|seier|skriv|uttal|opplys|påpek|pek(?:er|te)\b|vis(?:er|te)\b|erkjenn|vurder(?:er|te)\b|svar(?:er|te)\b|fremhev|framhev)"
+                            r"|\better (?:\w*departementets|statsrådens|komit[eé]ens)\b", re.I)
+_CONCEDED = re.compile(r"^(?:Selv|Sjølv) om\b[^,]*$", re.I)   # "Selv om Riksrevisjonen vurderer forholdene som ikke tilfredsstillende, er det positivt …": the criticism is given elsewhere
+_LEANS, _SAYS_WHAT = re.compile(r"\b(?:dette|disse|desse)\b", re.I), re.compile(r"^(?:\s+\w+){0,4}\s+at\b")
 _SENTENCE = re.compile(r"(?<=[.!?»])\s+(?=[A-ZÆØÅ«])")
 
 
@@ -93,7 +108,7 @@ def _walk(element: Any, headings: tuple[str, ...]) -> Iterator[tuple[tuple[str, 
 
 def _place(headings: tuple[str, ...]) -> str | None:
     """Which part of Riksrevisjonen's own text a passage stands in, by the innermost heading that says so."""
-    if any(_COMMITTEE.search(h) for h in headings) or any(re.match(r"(?:Utdyping|Forslag)", h) for h in headings):
+    if any(_COMMITTEE.search(h) for h in headings) or any(_EARLIER.search(h) for h in headings):
         return None
     for heading in reversed(headings):
         for place, pattern in _HEADING.items():
@@ -106,12 +121,69 @@ def _ministries(texts: list[str]) -> list[str]:
     return list(dict.fromkeys(SUCCESSORS.get(n, n) for text in texts for n in _NAMES.findall(text)))
 
 
-def grades_of(ministries: list[str], grades: list[str], graded: list[str]) -> list[dict[str, Any]]:
-    """For each ministry the audit is of, the grades that are given to it: all of them when it stands alone, else those of the sentences that name it."""
-    if len(ministries) == 1:
-        return [{"ministry": ministries[0], "grades": list(grades)}]
-    own = {m: [s for s in graded if m in _ministries([s])] for m in ministries}
-    return [{"ministry": m, "grades": [name for name, pattern in GRADES if any(pattern.search(s) for s in own[m])]} for m in ministries]
+def given(sentence: str) -> list[str]:
+    """The grades Riksrevisjonen gives in this sentence, the strongest first; none when someone else is speaking in it, or when it only concedes the grade."""
+    found = [(name, m) for name, pattern in GRADES if (m := pattern.search(sentence))]
+    return [name for name, m in found if not _OTHER_SPEAKER.search(sentence[: m.start()]) and not _CONCEDED.search(sentence[: m.start()])]
+
+
+def _leans(sentence: str) -> bool:
+    """Whether the sentence says what is criticised only by pointing back: "Dette er kritikkverdig." """
+    m = next(m for _, pattern in GRADES if (m := pattern.search(sentence)))
+    return bool(_LEANS.search(sentence[: m.start()])) and not _SAYS_WHAT.search(sentence[m.end():])
+
+
+def _label(text: str) -> bool:
+    return any((m := pattern.match(text)) and not text[m.end():].strip(" .:") for _, pattern in GRADES)
+
+
+def passages(blocks: list[tuple[tuple[str, ...], str, str]]) -> list[dict[str, Any]]:
+    """The graded sentences, each as ``text`` and the ``items`` of the list it leads, with so much before it that a reader sees what is criticised.
+
+    A sentence that points back, or whose paragraph has named the ministry before it, stands with its paragraph from the start. When it is the
+    first of its paragraph, the paragraph before it under the same heading comes along. One that needs more than there is, is left out."""
+    out: list[dict[str, Any]] = []
+    for at, (headings, kind, text) in enumerate(blocks):
+        if _label(text):
+            continue
+        sentences = _SENTENCE.split(text)
+        graded = [n for n, s in enumerate(sentences) if given(s)]
+        if not graded:
+            continue
+        before, spoken = "", [sentences[n] for n in graded]
+        back = [n for n in graded if _leans(sentences[n])]
+        if back or any(not _ministries([sentences[n]]) and _ministries(sentences[:n]) for n in graded):
+            if 0 in back:
+                if not at or blocks[at - 1][0] != headings or _label(blocks[at - 1][2]):
+                    continue
+                before = blocks[at - 1][2] + " "
+            spoken = [before + " ".join(sentences[: graded[-1] + 1])]
+        items: list[str] = []
+        if kind == "paragraph" and graded[-1] == len(sentences) - 1 and not re.search(r"[.!?»]$", text):
+            for following, its_kind, item in blocks[at + 1:]:
+                if following != headings or its_kind != "item":
+                    break
+                items.append(item)
+            if not items and re.search(r"(?:\bat|:)$", text):
+                spoken.pop()
+        out += [{"text": s, "items": items if n == len(spoken) - 1 else []} for n, s in enumerate(spoken)]
+    return [p for n, p in enumerate(out) if p not in out[:n]]
+
+
+def _whole(passage: Mapping[str, Any]) -> list[str]:
+    return [passage["text"], *passage["items"]]
+
+
+def grades_of(ministries: list[str], grades: list[str], graded: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """For each ministry the audit is of, the grades given to it and the passages they stand in (``sentences``, by their place in the list).
+
+    All of them when the ministry stands alone, else those of the passages that name it."""
+    named = [_ministries(_whole(p)) for p in graded]
+    if len(ministries) == 1 and not any(not names and _SEVERAL.search(" ".join(_whole(p))) for names, p in zip(named, graded, strict=True)):
+        return [{"ministry": ministries[0], "grades": list(grades), "sentences": list(range(len(graded)))}]
+    own = {m: [n for n, names in enumerate(named) if m in names] for m in ministries}
+    held = [{g for s in _SENTENCE.split(p["text"]) for g in given(s)} for p in graded]
+    return [{"ministry": m, "grades": [name for name, _ in GRADES if any(name in held[n] for n in own[m])], "sentences": own[m]} for m in ministries]
 
 
 def read(body: bytes, number: int, session: str) -> dict[str, Any]:
@@ -124,6 +196,7 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
         raise NotRead(f"the answer is a {root.tag}")
     kept: dict[str, list[tuple[str, str]]] = {place: [] for place in _HEADING}
     grade_headings: list[str] = []
+    assessment: list[tuple[tuple[str, ...], str, str]] = []
     whole = list(_walk(root, ()))
     parts = {(int(m[1]), m[2]) for headings, _, _ in whole for h in headings[:2] if (m := _PART.search(h)) and not _COMMITTEE.search(h)}
     for headings, kind, text in whole:
@@ -134,15 +207,15 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
         if place and not _OF_THE_CASE.search(text):
             kept[place].append((kind, text))
             if place == "assessment":
-                grade_headings += [h for h in headings if any(p.search(h) for _, p in GRADES) and h not in grade_headings]
+                assessment.append((headings, kind, text))
+                grade_headings += [h for h in (*headings, *([text] if _label(text) else [])) if given(h) and h not in grade_headings]
     points = [text for kind, text in kept["conclusions"] if kind == "item"] or [text for _, text in kept["conclusions"]]
-    graded = [s for _, text in kept["assessment"] for s in _SENTENCE.split(text) if any(p.search(s) for _, p in GRADES)]
-    found = {name for name, pattern in GRADES for text in (*graded, *grade_headings) if pattern.search(text)}
+    graded = passages(assessment) or [{"text": h, "items": []} for h in grade_headings]   # a grade that stands in the heading alone is shown as it stands there
+    found = {name for text in (*(s for p in graded for s in _SENTENCE.split(p["text"])), *grade_headings) for name in given(text)}
     grades = [name for name, _ in GRADES if name in found]
     advice = [{"kind": kind, "text": text} for kind, text in kept["advice"]]
     named = _ministries([*(t for _, t in kept["assessment"]), *(a["text"] for a in advice)]) or _ministries(points)
     source = "findings" if named else None
     if not named and (named := _ministries([t for _, t in kept["scope"] if _SUBJECT.search(t)])):
         source = "scope"
-    graded = list(dict.fromkeys(graded))
     return {"conclusions": points, "grades": grades, "grades_of": grades_of(named, grades, graded), "graded_sentences": graded, "advice": advice, "ministries": named, "ministries_from": source}

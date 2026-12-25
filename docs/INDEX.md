@@ -14,6 +14,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
 | [docs/design/2026-12-24-first-principles-until-the-beta.md](design/2026-12-24-first-principles-until-the-beta.md) | design | proposed | 2026-12-24 | issues #160, #161, #464, #470, #583, #584, #585, #590; PRs #552, #586, #589 |
+| [docs/design/2026-12-25-faults-in-the-rules.md](design/2026-12-25-faults-in-the-rules.md) | design | proposed | 2026-12-25 | issues #554, #559, #697 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
@@ -41,6 +42,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
 | [docs/lab/2026-12-21-building-permit-checklists.md](lab/2026-12-21-building-permit-checklists.md) | lab | proposed | 2026-12-21 | issues #116, #122, #198, #215, #253, #254, #319, #339; PRs #288, #315, #324, #328, #351 |
 | [docs/lab/2026-12-21-passive-duties-hand-reading.md](lab/2026-12-21-passive-duties-hand-reading.md) | lab | proposed | 2026-12-21 | issues #254, #122, #214; PRs #239, #260 |
+| [docs/lab/2026-12-25-must-get-nursing-home.md](lab/2026-12-25-must-get-nursing-home.md) | lab | proposed | 2026-12-25 | issue #691 |
 | [docs/lab/2026-12-25-goal-or-way-kindergarten.md](lab/2026-12-25-goal-or-way-kindergarten.md) | lab | proposed | 2026-12-25 | issue #691 |
 | [docs/lab/2026-12-24-duties-and-the-services-that-meet-them.md](lab/2026-12-24-duties-and-the-services-that-meet-them.md) | lab | proposed | 2026-12-24 | issues #641, #603, #606, #233 |
 | [docs/lab/2026-12-24-kommune-duties-against-a-delegation-register.md](lab/2026-12-24-kommune-duties-against-a-delegation-register.md) | lab | proposed | 2026-12-24 | issues #122, #327, #374, #375, #594, #606; PR #481 |

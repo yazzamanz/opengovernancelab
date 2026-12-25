@@ -1,12 +1,13 @@
 """An answer key from DiBK's national checklists for building permits, and what the law graph has of it (issues #215, #198).
 
-    python core/ontology/lab/run_building_checklists.py copy DIR          the publisher's JSON files -> points.json
-    python core/ontology/lab/run_building_checklists.py check GRAPH.json --out DIR
+    python core/ontology/lab/run_building_checklists.py copy DIR          the publisher's JSON files -> ogl_ontology/checklists/data/building_permits.json
+    python core/ontology/lab/run_building_checklists.py check GRAPH.json --model-drafts FILE --out DIR
 
 ``copy`` reads ``ES.json`` … ``TA.json``, one file for each process category, as ``API/{category}`` gave them. It fetches
 nothing. It keeps each point's id, owner, name, theme and legal basis word for word, and leaves the guidance texts out.
 
-``check`` looks up what ``readings.json`` says each wording names. The readings were made by an AI session. Nothing here
+``check`` looks up what the readings say each wording names. An AI session made them. They are lines of kind
+``checklist_reading`` in a file of drafts, which has to be named, as in a build. Nothing here
 scores: every figure is k of n, and "in the graph" says that the section is there, not that it is the right basis.
 """
 
@@ -21,6 +22,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from ogl_ontology.checklists import POINTS_FILE, key, readings_by_key, readings_of
 from ogl_ontology.duties import METHOD_VERSION, candidates
 from ogl_ontology.ids import resolve_legal_ref
 from ogl_ontology.lawgraph import LawGraph
@@ -73,12 +75,9 @@ def points_of(files: Mapping[str, list[dict[str, Any]]]) -> list[dict[str, Any]]
 
 # --- the check ------------------------------------------------------------------------------------------------
 
-def key(basis: Mapping[str, Any]) -> tuple[str, str | None]:
-    return basis["as_written"], basis["link"]
-
-
-def readings_by_key(readings: Mapping[str, Any]) -> dict[tuple[str, str | None], dict[str, Any]]:
-    return {(r["as_written"], link): r for r in readings["readings"] for link in r["links"]}
+def readings(drafts: Path) -> dict[str, Any]:
+    """What each wording names, put together from the file of drafts."""
+    return readings_of(json.loads(line) for line in drafts.read_text("utf-8").splitlines() if line.strip())
 
 
 def drawn(points: Iterable[Mapping[str, Any]], n: int = 60) -> list[Mapping[str, Any]]:
@@ -196,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     copy.add_argument("--read", required=True, help="the day the files were read, YYYY-MM-DD")
     look = sub.add_parser("check")
     look.add_argument("graph", type=Path)
+    look.add_argument("--model-drafts", type=Path, required=True, metavar="FILE", help="the file of drafts with the readings")
     look.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "copy":
@@ -211,11 +211,10 @@ def main(argv: list[str] | None = None) -> int:
             "owners": {"974760223": "DiBK", "971526920": "KOSTRA (Statistisk sentralbyrå)", "3205": "Lillestrøm kommune", "3212": "Nesodden kommune"},
             "points": points_of(files),
         }
-        (HOME / "points.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        POINTS_FILE.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
         return 0
     data = json.loads(args.graph.read_text("utf-8"))
-    record = check(LawGraph(data["nodes"], data["edges"]), data["nodes"], json.loads((HOME / "points.json").read_text("utf-8"))["points"],
-                   json.loads((HOME / "readings.json").read_text("utf-8")))
+    record = check(LawGraph(data["nodes"], data["edges"]), data["nodes"], json.loads(POINTS_FILE.read_text("utf-8"))["points"], readings(args.model_drafts))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "building_checklists.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(json.dumps(record["summary"], ensure_ascii=False, indent=1))

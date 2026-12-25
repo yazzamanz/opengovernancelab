@@ -38,6 +38,7 @@ PAGED = (
     "/more-duties",
     "/outdated-references",
     "/reporting-duties",
+    "/rule-faults",
     "/supervision-powers",
 )
 
@@ -165,6 +166,8 @@ def main(argv: list[str]) -> int:
         whole += supervision
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'outdated_reference'").fetchone():
         whole += [("/outdated-references", {"limit": 200}), ("/outdated-references", {"kind": "forskrift", "limit": 50, "after": "50"})]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'rule_fault'").fetchone():
+        whole += [("/rule-faults", {"limit": 200}), ("/rule-faults", {"responsible": "Kommunal- og distriktsdepartementet", "limit": 20, "after": "20"}), ("/rule-faults", {"state": "open", "limit": 5})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'more_duty'").fetchone():
         first = db.execute('SELECT section_id, document_id FROM "more_duty" ORDER BY generated_by IS NULL, id LIMIT 1').fetchone()
         more = [("/more-duties", {"limit": 200}), ("/more-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/more-duties", {})]
@@ -193,6 +196,9 @@ def main(argv: list[str]) -> int:
         whole.append(("/meeting-steps", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'checklist_reading'").fetchone():
+        named = db.execute('SELECT section_id FROM "checklist_reading" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
+        whole += [("/building-checklists", {})] + [(f"/sections/{on}/checklist-points", {}) for on in ([named[0]] if named else []) + [section]]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_prototype'").fetchone():
         whole.append(("/service-prototypes", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())

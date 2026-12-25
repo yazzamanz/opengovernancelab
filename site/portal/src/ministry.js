@@ -1,6 +1,6 @@
 // ---- one ministry (issue #634): what Stortinget gave it, whom its services are for, what the ages will bring, and what Riksrevisjonen found ----
 // The AI summary stands first, in its box, with the decisions, the alternatives and the ideas. Under it are the figures and the findings it rests on, each with its
-// source (ogl_publish.ministry). Riksrevisjonen's words are its own; which counts speak to a ministry is our choice, and the page says so. The laws come last.
+// source (ogl_publish.ministry). Riksrevisjonen's words are quoted from the committee's rendering; which counts speak to a ministry is our choice, and the page says so. The laws come last.
 const ministry = (() => {
 const PLACES = ["riksrevisjonen", "horinger", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
 const GROUP = { operations: "Drift", investment: "Investeringer", transfers_within_state: "Overføringer til andre deler av staten", transfers_to_kommuner: "Overføringer til kommuner og fylkeskommuner", transfers_to_others: "Overføringer til personer, foretak, organisasjoner og andre" };
@@ -34,16 +34,19 @@ function auditsPart(name, audits) {
   const one = a => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, a.title), el("span", { class: "ki-when" }, auditName(a) + " · " + gradeWords(a)), a.conclusions.length ? el("span", { class: "d-first" }, "«" + a.conclusions[0] + "»") : null)),
     el("div", { class: "d-in" }, a.conclusions.length ? [el("h4", {}, "Dette fant Riksrevisjonen"), el("ul", {}, a.conclusions.map(c => el("li", {}, c)))] : null,
       a.advice.length ? [el("h4", {}, "Dette anbefaler Riksrevisjonen"), a.advice.some(x => x.kind === "item") ? advice(a.advice) : a.advice.map(x => el("p", {}, x.text))] : null,
-      a.graded_sentences.length ? [el("h4", {}, "Slik ordlegger Riksrevisjonen kritikken"), el("ul", {}, a.graded_sentences.map(s => el("li", {}, "«" + s + "»")))] : null,
+      a.graded_sentences.length ? [el("h4", {}, "Slik ordlegger Riksrevisjonen kritikken"), el("ul", {}, a.graded_sentences.map(quoted))] : null,
+      a.other_graded_sentences.length ? [el("h4", {}, "Kritikk i rapporten som ikke navngir dette departementet"), el("ul", {}, a.other_graded_sentences.map(quoted))] : null,
       a.ministries.length > 1 ? el("p", { class: "soft" }, "Rapporten gjelder også ", a.ministries.filter(x => x !== name).map((x, i) => [i ? ", " : "", link(at(x), x)]), ".") : null,
       el("p", {}, a.recommendation_url ? [outside(a.recommendation_url, "Les Stortingets behandling"), " · "] : null, outside(a.document_url, "Les hele rapporten"), " · ", outside(a.case_url, "Se saken"))));
   const rows = [...audits].sort((a, b) => strength(a) - strength(b)), shown = rows.slice(0, 4), rest = rows.slice(4);
   return el("section", { class: "d-audits" }, heading("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre"),
-    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de med strengest kritikk av departementet først. Ordene er Riksrevisjonens egne. Hva departementet har gjort etterpå, står ikke her."),
+    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de med strengest kritikk av departementet først. Sitatene er hentet ordrett fra innstillingene, der komiteen gjengir rapportene. Hva departementet har gjort etterpå, står ikke her."),
       shown.map(one), rest.length ? folded("Vis " + number(rest.length) + (rest.length === 1 ? " rapport til" : " rapporter til"), rest.map(one)) : null]
       : el("p", {}, "Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet. Vi har sett på rapporter Stortinget har behandlet siden høsten 2023."),
     source("Riksrevisjonen, gjengitt i innstillingene fra Stortingets kontroll- og konstitusjonskomité."));
 }
+// A quote, with the list it leads inside the quotation marks.
+const quoted = s => el("li", {}, "«" + s.text + (s.items.length ? "" : "»"), s.items.length ? el("ul", {}, s.items.map((x, i) => el("li", {}, x + (i === s.items.length - 1 ? "»" : "")))) : null);
 // A paragraph leads the items that follow it, so they are drawn as its list.
 function advice(rows) {
   const out = []; let list = null;

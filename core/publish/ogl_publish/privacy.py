@@ -68,6 +68,8 @@ _COMMENT = "a directorate's own comment to a section, from its published rundskr
 _MADE_UP = "a figure for a made-up person, whose id says so"
 _PROJECT = "the project itself, as the feed's author"
 _AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
+_POINT = "a point of the checklists for building permits, in the publisher's words"
+_OWNS_POINT = "the public body that owns a checklist point: DiBK, KOSTRA or a kommune"
 _INVENTED = "a figure or a yes or no in an invented test case of a demo, about nobody"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
@@ -88,6 +90,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kommune_population", "region_name"): _KOMMUNE,
     ("table kommune_buildings", "region_name"): _KOMMUNE,
     ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/country.json", "region_name"): _KOMMUNE,
     ("data/kommuner.json", "region_name"): _KOMMUNE,
@@ -104,6 +107,10 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
+    ("table checklist_point", "name"): _POINT,
+    ("data/building_checklists.json", "name"): _POINT,
+    ("table checklist_point", "owner_name"): _OWNS_POINT,
+    ("data/building_checklists.json", "owner_name"): _OWNS_POINT,
     ("demo/*/tests.json", "personal_income"): _INVENTED,
     ("demo/*/tests.json", "named_by_person"): _INVENTED,
     ("feed/changes.xml", "author"): _PROJECT,
@@ -146,6 +153,8 @@ ADDRESSES: dict[str, str] = {
     "table rule_power": _LAW,
     "table outdated_reference": _LAW,
     "data/outdated_references.json": _LAW,
+    "table rule_fault": _LAW + " or a circular, and the names of public bodies in it",
+    "data/rule_faults.json": _LAW + " or a circular, and the names of public bodies in it",
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
@@ -154,6 +163,7 @@ ADDRESSES: dict[str, str] = {
     "les/tjeneste/*.html": _LAW,
     "les/skjemaer/*.html": _FORM,
     "les/utdaterte-henvisninger*.html": _LAW,
+    "les/mulige-feil*.html": _LAW + " or a circular, and the names of public bodies in it",
     "les/rapportering.html": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
 }
 

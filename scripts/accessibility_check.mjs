@@ -84,6 +84,8 @@ export const ROUTES = [
   { name: "more-duties", at: "more-duties" },
   { name: "duty-services", at: "duty-services" },
   { name: "supervision", at: "supervision" },
+  { name: "mulige-feil", at: "mulige-feil" },
+  { name: "mulige-feil-hos", at: "mulige-feil/hos/" + encodeURIComponent("Kommunal- og distriktsdepartementet") },
   { name: "outdated-references", at: "outdated-references" },
   { name: "reporting", at: "reporting" },
   { name: "kor-duty", from: "reporting" },
