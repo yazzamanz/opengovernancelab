@@ -5,6 +5,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
 
     data/build.json            the build, its sources and licences, and the caveats every view shows
     data/documents.json        every law and regulation: id, kind, titles, counts
+    data/country.json         the whole country: rules on kommuner by ministry, the economy of all of them, and an AI summary
     data/ministries.json       each ministry Lovdata's headers name, with counts, and the duty candidates by document
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
@@ -231,6 +232,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                                            api.brief_decree(decrees, d["id"]), json.loads(d["ministries"]) if d["ministries"] else None] for d in documents])
     # Each ministry with its counts, and the duty candidates by document; the reader joins the titles from documents.json.
     writer.write("data/ministries.json", api.ministries_of(db))
+    writer.write("data/country.json", api.country_of(db))
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -608,6 +610,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
         "ministries": list(api.ministry_caveats(db)),
+        "country": list(api.country_caveats(db)),
         "more_duties": ([*api.more_duties_say(db), api.CURRENT_LAW_ONLY] if has_more_duties else []),
         "document_more_duties": ([*api.more_duties_say(db)] if has_more_duties else []),
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
@@ -658,6 +661,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"kommuner": provenance(*api.SIDE_BY_SIDE_TABLES)} if has_side_by_side else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance(*api.law_decision_tables(db)),
                        "ministries": provenance(*api.ministry_tables(db)),
+                       "country": provenance(*api.country_tables(db)),
                        **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
@@ -724,6 +728,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
+                       "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,
                        "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
