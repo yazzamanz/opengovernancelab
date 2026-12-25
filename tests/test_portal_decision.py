@@ -7,6 +7,7 @@ import copy
 import json
 from pathlib import Path
 
+from ogl_publish import ssbexact
 from test_rundskriv_comments_portal import find, needs_node, render, text
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
@@ -66,9 +67,9 @@ def test_what_nobody_has_assessed_is_said_in_the_cell_and_for_all_the_courses():
 def test_every_statement_says_what_kind_it_is():
     block = drawn(sheet())
     for row in find(find(block, "tbody")[0], "tr")[:-1]:
-        named = "KI" in text(find(row, "th")[0]) or "Fakta" in text(find(row, "th")[0])
+        named = "KI" in text(find(row, "th")[0])
         for cell in find(row, "td"):
-            assert named or "Ikke vurdert" in text(cell) or "KI" in text(cell) or "Fakta" in text(cell), text(cell)
+            assert named or "Ikke vurdert" in text(cell) or "KI" in text(cell), text(cell)
     assert text(block).startswith("Forslag fra KI Prøvemodell 1, 22.12.2026") and SHEET["mark"] in text(block)
 
 
@@ -138,3 +139,183 @@ def test_a_sheet_that_is_not_there_is_said_plainly_and_a_lost_request_is_not_cal
 def test_the_view_has_an_address_a_place_in_the_menu_and_a_task_for_the_assistant():
     share = (SRC / "share.js").read_text("utf-8")
     assert 'name === "decision" ? decisionView(args[0])' in share and share.count('decision: "kommune"') == 2 and 'decision: ["Skriv et utkast til saksframlegg' in share
+
+
+# --- the ground beside the claim (issue #583) ---------------------------------------------------------------------------
+
+EXACT = [{"label": "Innbyggere i alt, 2026", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/07459/data?x=1", "value": 2925, "rows": 1}, {"label": "Netto utgift, 2025", "url": "https://data.ssb.no/api/pxwebapi/v2/tables/12367/data?x=1", "value": 998473, "rows": 2}]
+TOLD = {"id": "plan", "from": "source", "statement": "Kommunen mangler folk.", "publisher": "Prøveby", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-24", "sections": [], "figure": None, "exact": [], "passages": []}
+
+
+def proof(fact: dict, href: str | None = None) -> str:
+    return " ".join(text(render("((f, h) => kiProof(f, h))", {"__args": [fact, href]})).split())
+
+
+@needs_node
+def test_each_ground_says_in_words_which_of_four_things_it_is():
+    law, figure = SHEET["facts"][1], {**SHEET["facts"][0], "figure": {"value": 2925, "column": "residents"}, "exact": EXACT[:1]}
+    assert proof(law, "#section/x") == "Står i loven: «… skal prøve …» Prøveloven § 1."
+    assert proof({**TOLD, "passages": ["Vi mangler folk.", "Det blir verre."]}) == "Står i kilden: «Vi mangler folk.» «Det blir verre.» Prøveby, Plan (lest 24.12.2026)."
+    assert proof(figure) == "Står i kilden: Prøver: 30. Se tallet hos SSB."
+    assert proof(TOLD) == "Gjengitt av KI: Kommunen mangler folk. Vi mangler avsnittet fra kilden her. Åpne kilden og se selv. Prøveby, Plan (lest 24.12.2026)."
+
+
+@needs_node
+def test_a_sum_of_ours_is_never_said_to_stand_in_the_source_and_shows_its_parts():
+    worked = {**SHEET["facts"][0], "statement": "Trenger 212 mill. kr mer.", "figure": {"value": 212, "column": "net_change"}, "exact": EXACT}
+    assert proof(worked).startswith("Regnet ut av oss: Trenger 212 mill. kr mer. Bygger på: Innbyggere i alt, 2026: 2 925 · Netto utgift, 2025: 998,5 mill. kr.")
+    assert proof({**worked, "exact": EXACT[:1]}).startswith("Regnet ut av oss") and proof({**worked, "exact": []}).startswith("Regnet ut av oss")
+
+
+@needs_node
+def test_a_sum_of_several_rows_at_ssb_is_ours_although_it_has_one_address():   # QA on #615: SSB prints 484 581 and 513 892, not their sum
+    parts = [ssbexact.spending("1508", ["257", "258"], "net", "2025", 998473)]
+    fact = {**SHEET["facts"][0], "statement": "Hjemmetjenester, netto driftsutgifter: 998,5 millioner kroner.", "figure": {"value": 998473, "column": "net"}, "exact": parts}
+    assert proof(fact) == ("Regnet ut av oss: Hjemmetjenester, netto driftsutgifter: 998,5 millioner kroner. Bygger på: Netto utgift, 2025, 2 rader som legges sammen: 998,5 mill. kr. SSB, Tabell 1.")
+    assert proof({**fact, "exact": [ssbexact.spending("1508", ["232"], "net", "2025", 5)]}).startswith("Står i kilden")
+    assert proof({**fact, "figure": {"value": 1, "column": "residents"}, "exact": [ssbexact.residents("1508", "19-66", "2026", 1)]}).startswith("Regnet ut av oss")
+
+
+@needs_node
+def test_the_ground_is_open_under_why_now_and_one_press_away_in_the_table():
+    block = drawn(sheet())
+    closed = [d for d in find(block, "details") if text(d).startswith("Se grunnlaget")]
+    assert closed and all("not-in-note" in d["attrs"]["class"] for d in closed) and "Se grunnlaget (1)" in text(find(block, "tbody")[0])
+    now = next(ul for ul in find(block, "ul") if ul["attrs"].get("class") == "ki-points")
+    assert not find(now, "details") and "Står i loven: «… skal prøve …»" in text(now)
+    assert "Et sitat viser hva kilden sier, ikke at KI har forstått den riktig." in text(block)
+    assert not [w for w in ("✓", "✔", "% sikker") if w in text(block)]
+
+
+@needs_node
+def test_the_note_carries_the_sources_own_words():
+    note = text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet(facts=[*copy.deepcopy(SHEET["facts"]), {**TOLD, "passages": ["Vi mangler folk."]}])]}))
+    assert "[3] Kommunen mangler folk. Prøveby, Plan. https://example.org/plan Kilden sier: «Vi mangler folk.»" in note
+    assert "Et sitat viser hva kilden sier, ikke at KI har forstått den riktig." in note
+
+
+def test_a_closed_fold_is_not_printed_as_an_empty_line():
+    assert "@media print{.proof-fold{display:none}}" in (SRC / "styles.css").read_text("utf-8")
+
+
+# --- the way on to the workbench (issue #584) -----------------------------------------------------------------------------
+
+BENCH = (SRC / "workbench.js").read_text("utf-8")
+
+
+def draft_of(s: dict, **chosen) -> str:
+    """The text the workbench makes of a sheet, before and after the reader's own choices."""
+    empty = {"title": "", "when": "", "area": "", "ai": True, "out": [], "duties": [], "same": {"gives": "", "costs": ""}, "own": {"title": "", "gives": "", "costs": ""}, "choice": "", "why": "", **chosen}
+    return text(render(f"((sheet, s) => {{ {BENCH}\n const m = {{ code: '0301', name: 'Prøveby', kommune: 'Prøveby', decision: true, areas: [], figures: null, duties: null, lawSource: {{}}, made: 'Prøvemodell 1, 22.12.2026',"
+                       " ...workbench.sheetMatter(sheet) }; return el('p', {}, workbench.plainOf(workbench.textOf(m, s, '2026-12-24'))); })", {"__args": [s, empty]}))
+
+
+def every_word(s: dict) -> list[str]:
+    courses = [s["as_today"], *s["options"]]
+    return [x["text"] for x in (s["headline"], s["who_decides"], *(c[k] for c in courses for k in ("what", "against")), *(p for c in courses for p in c["points"].values() if p))]
+
+
+@needs_node
+def test_the_text_has_the_same_question_and_the_same_words_for_every_course_as_the_decision_page():
+    note, page = draft_of(sheet()), text(drawn(sheet()))
+    assert SHEET["question"] + " (forslag fra KI)" in note
+    for words in every_word(sheet()):
+        assert words in note and words in page, words
+    assert note.index("\nSom i dag\n") < note.index("\nFlytt (forslag fra KI)\n") < note.index("\nDel (forslag fra KI)\n")
+    assert "Fortsette som i dag" not in note and "Vi har ikke tall for hva dette vil koste framover." not in note
+
+
+@needs_node
+def test_the_text_says_what_nobody_has_assessed_who_decides_and_what_is_not_known():
+    note = draft_of(sheet())
+    assert note.count("Ikke vurdert: ") == 3 and "Ikke vurdert: hva det koster og hva det betyr for ansatte." in note
+    assert "Gjengitt av KI fra kilden, hvem som avgjør: Kommunestyret. [" in note and "Analyse fra KI, det vi ikke vet: Hvor mange som slutter. Kan endre: Om det går." in note
+    assert "Tekst merket «fra KI» eller «av KI» er skrevet av Prøvemodell 1, 22.12.2026. Ingen fagperson har validert den." in note
+
+
+@needs_node
+def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
+    facts = [{**SHEET["facts"][0], "statement": "Regnestykke: 5 millioner kroner mer.", "figure": {"value": 5, "column": "net_change"}, "exact": EXACT}, SHEET["facts"][1], {**TOLD, "passages": ["Vi mangler folk."]}]
+    own = {**SHEET["facts"][0], "id": "eget", "statement": "Prøver i dag: 7.", "figure": {"value": 7, "column": "net"}}   # SSB's own figure, in a sentence AI wrote (QA's review of PR #624)
+    s = sheet(facts=copy.deepcopy([*facts, own]))
+    s["headline"]["facts"] = ["tall", "lov", "plan", "eget"]
+    note = draft_of(s)
+    assert "Tall fra SSB, gjengitt av KI: Prøver i dag: 7. [" in note
+    assert "Regnestykke fra Lovgraf Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
+    assert "Fakta" not in note
+    assert 'm.sheet ? inBox("summary", b, "om tallene saken bygger på"' in BENCH   # on the page they stand in AI's own frame
+
+
+@needs_node
+def test_what_the_reader_takes_out_and_chooses_is_followed():
+    note = draft_of(sheet(), out=["flytt"], choice="del", why="Det er best for oss.")
+    assert "Gjør Flytt" not in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note
+    assert "Innstillingen er ikke fylt ut." in draft_of(sheet())
+
+
+def test_the_decision_page_and_the_workbench_lead_to_each_other():
+    page = (SRC / "decision.js").read_text("utf-8")
+    assert '"#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken")' in page
+    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
+
+
+# --- one list of matters (issue #584) -------------------------------------------------------------------------------------
+
+DRAFTS = [json.loads(line) for line in (Path(__file__).resolve().parents[1] / "core" / "publish" / "drafts" / "model_drafts.jsonl").read_text("utf-8").splitlines()]
+
+
+@needs_node
+def test_a_matter_the_two_have_in_common_stands_once_with_the_comparison_first():
+    decisions = [{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}]
+    listed = lambda same: text(render('((d, s) => el("p", {}, mattersOf(d, s).map(m => (m.sheet ? "side om side: " : "") + m.title).join(" | ")))', {"__args": [decisions, [sheet(instead_of=same)]]}))  # noqa: E731
+    assert listed("Skal vi flytte?") == "side om side: Hvordan skal Prøveby prøve? | Skal vi låne?"
+    assert listed(None) == "side om side: Hvordan skal Prøveby prøve? | Skal vi flytte? | Skal vi låne?"
+
+
+@needs_node
+def test_the_decisions_are_not_shown_a_second_time_under_the_summary():
+    under = lambda listed: text(render('((b, c, l) => el("div", {}, decisionsFor(b, c, l)))', {"__args": [{"data": [sheet()], "page": {"left_out": []}}, "0301", listed]}))  # noqa: E731
+    assert SHEET["question"] in under(False) and under(True) == ""
+
+
+@needs_node
+def test_a_reader_sees_the_way_to_a_comparison_without_opening_anything():
+    """Three presses from the front page: Kommune, which one, and the comparison (issue #667)."""
+    row = {"headline": {"kind": "fakta", "text": "Det blir flere.", "facts": ["kilde"]}, "summary": [], "decisions": [], "changes": [], "patterns": [], "unsure": [], "written_on": "2026-12-23",
+           "generated_by": SHEET["generated_by"], "review_status": "unreviewed", "mark": SHEET["mark"], "region_code": "0301",
+           "facts": [{"id": "kilde", "statement": "Det blir flere.", "from": "source", "publisher": "Prøveetaten", "title": "Side", "url": "https://eksempel.test/side", "read_on": "2026-12-23", "exact": [], "passages": []}]}   # a summary with no source is not drawn at all
+    block = render(f"((b, s) => {{ {BENCH}\n globalThis.workbench = workbench; return brief.draw(b, 'Prøvestad', '2026-12-25', null, [s]); }})", {"__args": [row, sheet()]})
+    folded = [text(a) for d in find(block, "details") for a in find(d, "a")]
+    assert "Sammenlign 3 valg" in [text(a) for a in find(block, "a")] and "Sammenlign 3 valg" not in folded and "Lag saken" not in folded
+
+
+def test_what_a_sheet_stands_instead_of_is_a_matter_in_its_own_kommunes_summary():
+    briefs = {d["region_code"]: [x["title"] for x in d["decisions"]] for d in DRAFTS if d["kind"] == "kommune_brief"}
+    named = {d["region_code"]: d["instead_of"] for d in DRAFTS if d["kind"] == "decision_sheet"}
+    assert all(title is None or title in briefs[code] for code, title in named.items()) and any(named.values())
+
+
+@needs_node
+def test_the_way_goes_from_the_kommunes_list_by_its_own_links_to_a_finished_text():
+    s = sheet(instead_of="Skal vi flytte?")
+    listed = render(f"((d, all) => {{ {BENCH}\n globalThis.workbench = workbench; return el('div', {{}}, mattersOf(d, sheetsOf(all, '0301')).map(m => m.sheet ? [sheetMatterIn(m.sheet), sheetWays(m.sheet)] : workbench.way('0301', m.decision))); }})",
+                    {"__args": [[{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}], {"data": [s]}]})
+    ways = [(text(a), a["attrs"]["href"]) for a in find(listed, "a")]
+    assert [words for words, _ in ways] == ["Sammenlign 3 valg", "Lag saken", "Før møtet", "Lag en sak av dette"]
+    assert ways[0][1] == "#decision/" + s["id"] and ways[1][1] == "#arbeidsbenk/0301/" + s["id"] and ways[2][1] == "#formotet/" + s["id"]
+    matter = ways[1][1].rsplit("/", 1)[1]   # the workbench finds the sheet by the id in the address
+    note = draft_of(next(x for x in [s] if x["id"] == matter), choice="del", why="Det er best for oss.")
+    assert s["question"] in note and "Vår tekst: Vi anbefaler «Del» (forslag fra KI)." in note and "Vår tekst, begrunnelse: Det er best for oss." in note
+
+
+@needs_node
+def test_no_sentence_of_ais_is_called_a_fact_on_the_page_or_in_its_note():
+    """QA settled it on 24 Dec 2026: the comparison and the page before the meeting use the same labels."""
+    for words in (text(drawn(sheet())), text(render('(s => el("p", {}, decisionNote(s)))', {"__args": [sheet()]}))):
+        assert "Fakta er" not in words and "[Fakta]" not in words and "FaktaKommunestyret" not in words and "Fakta Kommunestyret" not in words and "Gjengitt av KI" in words
+
+
+def test_the_workbench_names_the_sources_of_all_it_shows():
+    """The ideas and the comparison are answers of their own, so their sources stand in the foot too (QA's note on #630)."""
+    assert "bodies: [whole, all, others, sheet ? sheets : null].filter(Boolean)" in BENCH

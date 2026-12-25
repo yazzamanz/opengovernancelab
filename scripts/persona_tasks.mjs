@@ -125,8 +125,8 @@ export const TASKS = [
       const section = cited(hits, "forvaltningsloven", "28");   // the first is the law in force
       if (!section) { checks.push(unjudged("forvaltningsloven § 28 is found", "the search did not answer with a way to § 28")); return checks; }
       const page = await go(section.href.slice(1));
-      const refers = page.text.match(/(\d[\d\s\u00a0]*)\s+dokumenter viser til paragrafen/), area = first(page, oneArea);
-      const none = page.text.match(/[^.\n]*ikke koblet til noe tjenesteområde i dataene[^.\n]*\./);
+      const refers = page.text.match(/\bi\s+(\d[\d\s\u00a0]*)\s+dokument(?:er)? viser hit/), area = first(page, oneArea);
+      const none = page.text.match(/Vi fant ikke [^.\n]*tall fra kommunene for et tjenesteområde[^.\n]*\./);
       checks.push(given("the laws and regulations that refer to forvaltningsloven § 28 are counted on its page", !!refers && Number(refers[1].replace(/\D/g, "")) > 0, refers ? cut(refers[0], 80) : "no count of documents that refer to it"),
         given("a section the data ties to no service area says so, or leads to the areas it is tied to", !!area || !!none, area ? "forvaltningsloven § 28: link «" + cut(area.text, 60) + "»" : none ? "«" + cut(none[0], 110) + "»" : "forvaltningsloven § 28: no link to a service area, and no words that there is none"));
       return checks;

@@ -22,7 +22,7 @@ function shortGroups(root) {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
     if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
     if (node.matches("table")) { const of = { name: oneLine(node.querySelector("thead tr:last-child th") || node.querySelector("th") || node).slice(0, 60), rows: Number((node.querySelector("tbody[data-rows]") || node).getAttribute("data-rows")) || 0 };
-      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]") || (tr.closest("thead") && tr.nextElementSibling)) continue;   // of two rows of heads, the last has the names
+      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden], [data-in-full]") || (tr.closest("thead") && tr.nextElementSibling)) continue;   // of two rows of heads, the last has the names
         const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, of, cells, text: cells.join(" | ") }); }
       return; }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };

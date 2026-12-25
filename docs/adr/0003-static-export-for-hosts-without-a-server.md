@@ -99,7 +99,7 @@ The owner linked the repository to a Netlify project on 20 December 2026 and wan
 
 The script is not tied to Netlify. Cloudflare Pages takes the same command and the same folder.
 
-**The nightly run is the owner's to set up on Netlify:** a build hook for the project, called once a night (Netlify's scheduled functions can do that). Lovdata's packs carry times around 02:30 UTC.
+**The nightly run** (issue #611) is the workflow `.github/workflows/nightly-build.yml`. At 03:11 UTC it calls a build hook on Netlify, waits, and is red unless a production build was published (`scripts/nightly_build.py`). The owner makes the hook on Netlify and keeps its address in the repository secret `NETLIFY_BUILD_HOOK`. Lovdata's packs carry times around 02:30 UTC. Until 24 December 2026 there was no nightly run: the portal was built only when something was merged.
 
 **Time, measured on 22 December 2026** (issue #432), on a cloud machine with four cores, from an empty folder and without the publishers' own pages: 11 min 56 s with the sources asked one after another, of which about 220 seconds were spent waiting for answers. The sources are therefore asked beside the rest, one job per publisher, and each is waited for in the step that needs it: 10 min 3 s, with the same files byte for byte. The issue has the time of each step.
 

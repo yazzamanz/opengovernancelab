@@ -95,7 +95,7 @@
                   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
   #search:focus-within .hint { display: block; }
   /* The field's own words are set a little smaller than what the reader types, so they show whole beside the choice and the
-     button also with a wider font than Inter. Below the widest layout the field is short, and its words are the short ones
+     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has eight items) the field is short, and its words are the short ones
      (core.js sets them): "Lov, forskrift". */
   #search input[type=search]::placeholder { font-size: .88rem; }
   /* A wide screen: the brand and the menu on the first row; the search, "Vis som", day/night and the project's links on the
@@ -107,10 +107,21 @@
     .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 14px; }
     #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
+  /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
+     search asks for 35rem, which is the field's 320 pixels and the choice and the button in a wide font. The links and the
+     day of the data ask only for the room of the wider of the two, and then stand as two short lines within the height of
+     the row; the search takes the room that is left first, and when it is full the links and the day get one line again.
+     Where the second row has no room for them they take a third row of their own, as before, in one slim line. */
+  @media (min-width: 72rem) and (max-width: 109.99rem) {
+    #search { flex: 1000 0 35rem; }
+    .about-row { flex: 1 1 0; flex-wrap: wrap; row-gap: 0; } .about-row ul { flex-wrap: nowrap; } .about-row li { display: flex; }   /* a link is as tall as its own line, 24 pixels */
+    .about-row nav.second a { padding-top: 0; padding-bottom: 0; white-space: nowrap; }
+    .about-row .status { white-space: nowrap; line-height: 1.2; padding-top: 1px; padding-bottom: 1px; }
+  }
   /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
   @media (min-width: 110rem) {
-    .top .wrap { gap: 0 20px; }
+    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 12px; }   /* eight items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
     .top nav.fold { flex: 0 1 auto; } #search { max-width: none; }
     .about-row { flex-basis: 100%; justify-content: flex-end; margin-top: -2px; }
   }
@@ -118,6 +129,7 @@
      then the tools. */
   @media (max-width: 71.99rem) {
     .brand { margin-right: auto; } #search { flex: 1 0 100%; }
+    .top nav.fold ul { gap: 4px 12px; }   /* the brand and the menu's eight items share a row on a tablet on its side */
   }
   /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
      the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the
@@ -211,6 +223,9 @@
   /* the start page (issue #299): the search, then the tasks under the thing each is about */
   .roles { margin: 22px 0 8px; } .roles h2 { margin: 0 0 2px; } .roles p { margin: 0 0 10px; }
   .roles div { display:flex; flex-wrap: wrap; gap: 8px; } .roles button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .rolecards { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 12px; }
+  .rolecards li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg); } .rolecards p { margin: 8px 0 0; font-size: .95rem; }
+  details.roles { margin: 10px 0 0; } details.roles > div { margin-top: 10px; }
   .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { display:flex; flex-wrap: wrap; gap: 8px; align-items: end; max-width: 52rem; margin: 18px 0 8px; }
   .startsearch label { flex-basis: 100%; font-weight: 500; } .startsearch input[type=search] { flex: 1 1 16rem; min-height: 56px; font-size: 1.15rem; }
@@ -218,7 +233,7 @@
   .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   .examples { margin: 0 0 8px; }
   .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
-  @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(3, 1fr); } }   /* six groups: three and three, not five and one; wider than this the lines would grow too long */
+  @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
   /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
   .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
   .groups .group.first { border-color: var(--accent); background: var(--tint); }
@@ -258,13 +273,15 @@
   #feedback .wrap { padding-top: 28px; padding-bottom: 12px; max-width: 46rem; margin-left: max(20px, calc((100vw - var(--page)) / 2 + 20px)); margin-right: auto; padding-left: 0; }
   #feedback form { display: block; margin: 12px 0; }
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
+  #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
   #feedback input[type=radio] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
   #feedback legend, #feedback label[for] { font-weight: 500; padding: 0; margin-bottom: 4px; }
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback select { display: block; max-width: 100%; margin: 6px 0 12px; }
   #feedback .proof { border-left: 3px solid var(--accent); padding-left: 16px; margin: 4px 0 20px; } #feedback .proof p { margin: 0 0 12px; }
-  #feedback .proof input { display: block; width: 100%; margin: 6px 0; }
+  #feedback .proof input[type=url] { display: block; width: 100%; margin: 6px 0; }
+  #feedback-form #feedback-row-leave { background: var(--panel); border-color: var(--line); color: var(--ink); } #feedback-form #feedback-row-leave:hover { border-color: var(--soft); }
   .trap { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
   @media (max-width: 40rem) { #feedback .wrap { margin-left: 20px; margin-right: 20px; } }
 
@@ -299,7 +316,13 @@
   .figures.explained thead th:not(:first-child) { white-space: normal; }
   .figures.explained th .soft { display: block; font-weight: 400; font-size: .9em; }
   .figures-wrap { overflow-x: auto; }
-  .datatable { margin: 16px 0; }
+  .opening thead th:first-child { width: 99%; }   /* the words get the room, and the figures only what they need */
+  .opening .opens { cursor: pointer; } .opening .opens:hover { background: var(--panel); }
+  .openline { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+  .openline::before { content: "▸"; flex: none; width: 1.3em; color: var(--accent); } .openline[aria-expanded=true]::before { content: "▾"; }
+  .figures.opening .opens > td { line-height: 44px; } .figures.opening .opens th .soft { margin-left: 1.45em; }
+  .figures.opening .opened > td { text-align: left; white-space: normal; padding: 4px 4px 18px 1.4em; overflow-wrap: anywhere; } .opened .list div { margin-top: 4px; }
+  .datatable { margin: 16px 0; } .datatable td p { margin: 8px 0 0; }
   .tablebar { display:flex; flex-wrap:wrap; gap: 8px 16px; align-items:end; margin: 0 0 10px; }
   .tablebar label { display:grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: .92rem; color: var(--soft); min-width: 0; max-width: 100%; }
   .tablebar label.check { display:flex; align-items:center; gap: 8px; min-height: 48px; color: var(--ink); }
@@ -328,6 +351,12 @@
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
   svg.graph { width: 100%; height: auto; display:block; }
+  /* The picture is 760 units wide and takes the width it is given, so its words shrink with it: the smallest are 11.5 px
+     (.n2), and are 12 px on the screen only when the picture is 794 px wide (760 * 12 / 11.5). Around it stand up to 96 px
+     (the page's margins, and on a section's page the box it is folded in), and a scrollbar can take 17 px: 907 px in all.
+     On a narrower screen the words cannot be read, on a phone they are 5 px high, so the picture is not shown there. The
+     lists on the page hold the same content. On paper it is drawn as before. (Issue #398.) */
+  @media screen and (max-width: 906px) { .graphbox, .with-graph { display: none; } }
   svg.graph .edge { stroke-width: 2; fill: none; }
   svg.graph .dashed, .swatch.dashed { stroke-dasharray: 7 5; }
   svg.graph .dotted, .swatch.dotted { stroke-dasharray: 2 5; }
@@ -353,7 +382,7 @@
   .coverage { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 28px; }
   .coverage li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .coverage .tag { margin-right: 0; flex: none; }
   details.lawtext > .inside { padding: 4px 18px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .inside dt { font-weight: 500; margin-top: 10px; } .inside dd { margin: 0; max-width: 70ch; }
-  .list li > strong + .tag { margin-left: 8px; }
+  .list li > strong + .tag { margin-left: 8px; } .list li > .tag { white-space: normal; }
   details.sources { margin: 4px 0 0; } details.sources summary { cursor: pointer; font-size: .92rem; padding: 6px 0; min-height: 24px; }
   .tag.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
   /* What a thing is, told by a small sign and a colour beside the words (the owner, 22 Dec 2026). The words always stand:
@@ -423,7 +452,7 @@
   .o-causes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:500;font-size:1rem} .o-causes li{display:flex;align-items:center;gap:7px}
   .o-causes svg{width:18px;height:18px;flex:none}
   .o-land{display:block;width:100%;touch-action:pan-y;font-family:inherit}
-  .o-land text{fill:var(--ink);font-size:13px} .o-land .halo{paint-order:stroke;stroke:var(--sky-2);stroke-width:4px;stroke-linejoin:round}
+  .o-land text{fill:var(--ink);font-size:13px} .o-land .halo{paint-order:stroke;stroke:var(--sky-2);stroke-width:4px;stroke-linejoin:round} .o-land .on-hill{stroke:var(--hill-2)}
   .o-years{position:relative;height:58px;margin:0;padding:0;border:0;background:var(--hill-2)}
   .o-years label,.o-years .today{position:absolute;top:4px;transform:translateX(-50%);min-width:52px;min-height:46px;display:grid;place-items:center;font-weight:500;border-radius:23px;cursor:pointer;white-space:nowrap}
   .o-years .today{cursor:default;color:var(--soft);font-size:.95rem;min-width:0;font-weight:400}
@@ -456,7 +485,7 @@
   @media (min-width:80rem){.wb{grid-template-columns:minmax(0,1fr) minmax(0,min(44%,44rem));align-items:start}}
   @media (min-width:80rem) and (min-height:40rem){.wb-text{position:sticky;top:8rem;max-height:calc(100vh - 9rem);display:flex;flex-direction:column} .wb-text>*{flex:none} .wb-text .wb-preview{flex:1 1 auto;overflow:auto;min-height:10rem}}
   @media print{.wb-work,.wb-steps,.wb-copy,.wb-missing{display:none} .wb-text{position:static;max-height:none}.wb-text .wb-preview{overflow:visible}}
-  .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
+  .o-sec{padding-top:52px} #k-robek h3{margin:22px 0 8px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 
   /* sekken */
@@ -471,7 +500,7 @@
 
   /* vær oppmerksom på */
   .o-watch{list-style:none;margin:20px 0 0;padding:0;position:relative}
-  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start} .o-watch li.plain{grid-template-columns:1fr}
   .o-watch .mini{width:108px;height:88px;overflow:visible} .o-watch .mini text{font-size:12px;fill:var(--soft)}
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
@@ -531,19 +560,46 @@
   }
   /* the KI block (issue #307): the one box for text a language model wrote */
   .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
+  .landet>section{margin:44px 0} .landet>section.ki{margin:20px 0 32px} .landet>section:not(.ki) h3{margin:26px 0 6px;font-size:1.1rem}
+  .l-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0 0 12px} .l-jump a{display:inline-block;padding:10px 0}
+  .l-bars{list-style:none;padding:0;margin:8px 0 12px;max-width:76rem} .l-bars li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,17rem);gap:2px 16px;align-items:center;padding:6px 0;max-width:none}
+  .l-name{overflow-wrap:anywhere} .l-said{font-variant-numeric:tabular-nums} .l-track{display:flex;gap:2px;border-left:1px solid var(--soft)}
+  .l-bar{display:block;box-sizing:border-box;height:16px;min-width:2px} .l-bar:last-child{border-radius:0 4px 4px 0} .solid{background:var(--accent)} .pale{background:var(--tint);border:1.5px solid var(--accent)} .faint{background:var(--line);border:1px solid var(--soft)}
+  .l-both .l-track{border:0;gap:0} .l-half{display:flex;flex:1 1 0;min-width:0} .l-half:first-child{justify-content:flex-end;border-right:1px solid var(--soft)} .l-half:first-child .l-bar{border-radius:4px 0 0 4px}
+  .l-key{display:inline-block;box-sizing:border-box;width:16px;height:12px;border-radius:2px;flex:none} .landet .l-legend{display:flex;gap:6px 18px;border-top:0;padding:0;margin:6px 0;max-width:none} .l-legend li{max-width:none}
+  .l-choices{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0} .l-choices>label{display:grid;gap:4px} .l-choices input[type=number]{min-height:44px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px} .l-choice{border:0;padding:0;margin:0} .l-choice legend{padding:0;font-weight:500} .l-choice label{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-right:16px}
+  @media (max-width:46rem){.l-bars li{grid-template-columns:minmax(0,1fr);padding:9px 0} .landet>section{margin:32px 0}}
+  /* a ministry's page (issue #634) */
+  .d-glance{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px 28px;max-width:none} .d-glance li{display:flex;flex-direction:column;max-width:none;border-top:2px solid var(--accent);padding-top:8px} .d-glance strong{font-size:1.6rem;font-weight:650;line-height:1.25} .d-glance a{padding:4px 0}
+  .d-cards{list-style:none;padding:0;margin:0;display:grid;gap:0 48px;max-width:none} .d-cards li{max-width:none;border-top:1px solid var(--line);padding:12px 0} .landet .d-cards h3{margin:0 0 4px} .d-cards p{margin:0 0 6px} .d-facts{font-variant-numeric:tabular-nums}
+  @media (min-width:60rem){.d-cards{grid-template-columns:1fr 1fr}}
+  .d-line{margin:0 0 30px} .d-first{display:block;margin-top:4px;max-width:70ch} .d-audits>details,.d-audits>details details{border-top:1px solid var(--line)} .d-audits summary{min-height:44px;padding:10px 0;cursor:pointer} .d-audits summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .d-in{padding:0 0 12px 18px} .d-in h4{margin:12px 0 4px}
+  @media (min-width:60rem){.ki-ideas .ki-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:8px 36px}}
+  @media (forced-colors:active){.l-bar,.l-key{forced-color-adjust:none}}
   .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
   .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}
   .ki-refs{font-size:.85rem;white-space:normal} .ki-refs a{display:inline-block;padding:2px 3px}
   .ki-body{padding:18px 20px 14px} .ki-foot{margin:18px 0 0} .ki .ki-body>h2{margin-top:0}
   /* what the brief of a kommune adds to it (issue #160) */
   .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
+  .proof{list-style:none;padding:0 0 0 12px;margin:6px 0 4px;border-left:2px solid var(--line);font-size:.92rem;max-width:none} .proof li,.ki-points .proof li{padding:3px 0;border:0;margin:0;overflow-wrap:anywhere;max-width:70ch} .proof-mark{font-weight:600}
+  .power-list blockquote,.power-list li{overflow-wrap:anywhere} .power-text{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px} #makt-virkning{width:100%;max-width:70ch}
+  .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
+  /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
+  @page meet{margin:10mm 11mm}
+  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+    body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
+    body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
+    body:has(.meet-ask) #view .meet-sources{columns:3;column-gap:12pt} body:has(.meet-ask) #view .meet-courses{columns:2} body:has(.meet-ask) #view .note[role=note]{border:0;padding:0;margin:2pt 0;background:none} body:has(.meet-ask) #view .ki .ki-say{margin:0 0 2pt;max-width:none} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}
+  .ki-say{margin:0 0 12px;max-width:70ch} .proof-fold summary{font-size:.92rem;cursor:pointer;padding:4px 0} @media print{.proof-fold{display:none}}
   .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
   .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
   .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
   .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
+  .ki-matter{padding-bottom:10px} .ki-matter>p{margin:0 0 6px 18px} .ki-ways a{white-space:nowrap}
   .ki-options{list-style:none;padding:0;margin:0} .ki-options li{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px} .ki-facts li{margin-bottom:8px;overflow-wrap:anywhere}
   @media (min-width:60rem){.ki-head{padding:10px 28px}.ki-body{padding:24px 28px 16px}.ki-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.ki-top h3{margin-top:10px}.ki-parts{grid-template-columns:repeat(3,1fr);gap:8px 36px;align-items:start}}
-  @media (min-width:100rem){.ki-points li,.ki-top summary strong{font-size:1.2rem;line-height:1.5}}
+  @media (min-width:100rem){.ki-points>li,.ki-top summary strong{font-size:1.2rem;line-height:1.5} .ki-points .proof,.ki-points .proof-fold summary{font-size:.92rem}}
   /* the decision sheet (issue #464): the courses side by side, and stacked on a phone */
   .ki-lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;margin:0 0 6px;color:var(--ink)} #beslutning h2{font-size:1.35rem;margin:26px 0 8px;letter-spacing:0} .ki-body>h2:first-child{margin-top:0}
   .decide-who{display:grid;gap:8px 48px;margin:12px 0 0} .decide-who dt{font-weight:600} .decide-who dd{margin:2px 0 8px} .decide-missing{border-left:4px solid var(--ink);padding:4px 0 4px 14px}

@@ -15,7 +15,7 @@ from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
 from ogl_publish.steps import kommunebrief as step
-from ogl_publish.steps import modeltext
+from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
@@ -60,6 +60,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
     build.input_sha256[modeltext.INPUT] = sha256_of(path)
     modeltext.run(build, {})
     step.run(build, {})
+    serviceideas.run(build, {})
     modeltext.guard(build, {})
     return build
 
@@ -67,7 +68,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
 @pytest.fixture(scope="module")
 def figures(tmp_path_factory) -> Figures:
     build = make_build(tmp_path_factory.mktemp("figures"))
-    return Figures(*(build.rows(t) for t in step.FIGURES))
+    return Figures(*(build.rows(t) for t in step.FIGURES), build.rows("service_area_cost"))
 
 
 def judged(figures: Figures, change: Callable[[dict], None]) -> list[str]:
@@ -82,9 +83,43 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert [s["text"] for s in row["summary"]] == ["Det er 90 innbyggere over 80 år i dag og 92 i 2040.", "Reserven på 6,1 prosent rekker ikke til bygget."]
     assert row["patterns"][0]["text"] == "Bygget er dyrt, og veksten er på 2."
     assert [f["id"] for f in row["facts"]] == ["pop:80+:2040", "bygg", "pop:80+:2026", "key:free_reserve:2025", "valg", "diff:80+:2026:2040"]
-    assert row["facts"][0] == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    exact = {f["id"]: [(p["label"], p["value"]) for p in f["exact"]] for f in row["facts"]}
+    assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
+    assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
+    assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
+
+
+def test_the_sources_own_words_go_through_and_a_shortened_quote_does_not(figures: Figures):   # issue #583
+    brief = held()
+    brief["facts"]["bygg"]["passages"] = ["Bygget er berekna å koste 12,5 millionar kroner."]   # the source's figure, in its own words
+    row, reasons = check(brief, figures)
+    assert reasons == [] and {f["id"]: f["passages"] for f in row["facts"] if f["passages"]} == {"bygg": brief["facts"]["bygg"]["passages"]}
+    assert judged(figures, lambda b: b["facts"]["bygg"].update(passages=["Bygget er berekna å koste … kroner."])) == ["passage_not_whole: bygg"]
+
+
+def test_a_chapter_is_a_better_address_and_not_another_source(figures: Figures):
+    chapter = "https://example.no/budsjett#/kapittel-3"
+    row, reasons = check((lambda b: b["facts"]["bygg"].update(url=chapter, read_on="2026-12-24") or b)(held()), figures)
+    (fact,) = [f for f in row["facts"] if f["id"] == "bygg"]
+    assert reasons == [] and (fact["url"], fact["read_on"]) == (chapter, "2026-12-24")
+    # a pattern that rests on two chapters of one document still rests on one source
+    def two_chapters(b):
+        b["facts"]["bygg2"] = {**b["facts"]["bygg"], "url": chapter}
+        b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
+    assert "pattern_from_one_source" in judged(figures, two_chapters)
+    assert "source_not_named: bygg" in judged(figures, lambda b: b["facts"]["bygg"].update(url="http://example.no/x"))
+    # QA on #622: nor do two names for one document, or a chapter that leads to another site or has no day
+    def two_names(b):
+        plan = next(k for k, v in b["sources"].items() if v["url"] == b["sources"][b["facts"]["bygg"]["source"]]["url"])
+        b["sources"]["plan2"] = {**b["sources"][plan], "url": b["sources"][plan]["url"] + "#/kapittel-7"}
+        b["facts"]["bygg2"] = {"statement": "Bygget er dyrt.", "source": "plan2"}
+        b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
+    assert "pattern_from_one_source" in judged(figures, two_names)
+    for wrong in ({"url": "https://annet.example/side"}, {"read_on": "ikke en dag"}):
+        assert "source_not_named: bygg" in judged(figures, lambda b, w=wrong: b["facts"]["bygg"].update(w))
 
 
 @pytest.mark.parametrize("change, reason", [
@@ -191,3 +226,13 @@ def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_ag
     both = figures.of("sum:80+:2040:0301,1820", "0301")
     assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
     assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")
+
+
+def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_fact_leads_to(figures: Figures):   # issue #668
+    def told(region: str):
+        def change(brief: dict) -> None:
+            brief["sources"][brief["facts"]["bygg"]["source"]]["url"] = "https://www.ssb.no/statbank/table/11789"
+            brief["facts"]["bygg"]["ssb"] = {"contents": ["KOSaarsgebyravlo0000"], "regions": [region, "EAK"], "years": ["2025"]}
+        return change
+    assert "figures_not_named: bygg" in judged(figures, told("9999"))
+    assert "figures_not_named: bygg" not in judged(figures, told(held()["region_code"]))

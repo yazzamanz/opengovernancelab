@@ -23,7 +23,7 @@ from ogl_publish.store import load
 
 from test_kommune_brief import held, with_briefs
 from test_portal_layout import CHROME, Quiet
-from test_rundskriv_comments_portal import needs_node
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "site" / "portal" / "src" / "lab.js"
@@ -90,7 +90,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:5] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:9] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Holder dere byggene i stand?", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -164,7 +164,7 @@ def test_the_banner_is_the_kommuneleders_own(used: dict):
 def test_the_roles_are_buttons_on_the_start_page_and_the_same_choice_as_in_the_header(used: dict):
     """The owner did not find the roles on a phone, where "Vis som" lies behind "Meny" (22 Dec 2026)."""
     roles = used["roles"]
-    assert roles["names"] == ["Alle", "Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
+    assert roles["names"] == ["Alle", "Kommuneleder", "Folkevalgt", "Departementsleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"] and roles["before"]
     assert roles["start"]["pressed"] == ["Alle"] and roles["start"]["header"] == "" and roles["start"]["banner"] is None
     assert roles["chosen"] == {"pressed": ["Kommuneleder"], "header": "kommuneleder", "focus": "rolle-kommuneleder", "banner": "Kommuneleder · arbeidsflate"}
 
@@ -229,7 +229,7 @@ def test_any_official_name_finds_a_kommune_and_a_shared_name_gives_a_choice(tmp_
 def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
     source = (LAB.parent / "kommune.js").read_text("utf-8")
     assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
-    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no"}   # the link to the dataset; nothing is asked there
+    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no", "https://rif.no"}   # links to the dataset, the tables and a report; nothing is asked there
     assert set(re.findall(r'fetch\("([^"]+)"', source)) == {"data/kommunegrenser.json"}
     assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
 
@@ -253,7 +253,7 @@ def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: 
     lines = [line for line in used["shortNote"].split("\n") if line.startswith("- ")]
     assert lines[0].startswith("- Oppsummert av KI, Prøvemodell 1, 22.12.2026. [Ikke validert]")
     said, decisions = [line for line in lines if "(Kilde: " in line], [line for line in lines if "Dette må dere ta stilling til" in line]
-    assert len(said) == 3 and all(re.match(r"- \[(Fakta|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
+    assert len(said) == 3 and all(re.match(r"- \[(Gjengitt av KI|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
     assert decisions == ["- [Forslag fra KI] Dette må dere ta stilling til: Skal bygget bygges nå? (2027)"] and not re.search(r"\[\d+\]", used["shortNote"])
 
 
@@ -261,8 +261,44 @@ def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: 
 def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict):
     ki = used["ki"]
     assert ki["head"] == "Oppsummert av KI Prøvemodell 1, 22.12.2026 Ikke validert" and ki["foot"].endswith("Ikke validert.") and ki["first"]
-    assert ki["kinds"] == ["Fakta", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
-    assert ki["links"][:2] == ["https://www.ssb.no/statbank/table/14746", "https://example.no/budsjett"] and not ki["unlinked"] and ki["buttons"] == 0
-    assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
-    assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
+    assert ki["kinds"] == ["Gjengitt av KI", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
+    figure = ki["links"][0]   # opens on the one figure at SSB, not on the front of its table (issue #582)
+    assert figure.startswith("https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?") and "=0301&" in figure and figure.endswith("=2040")
+    assert ki["links"][1] == "https://example.no/budsjett" and not ki["unlinked"] and ki["buttons"] == 0
+    assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Kildene (6)"]
+    # what each claim rests on: one press away in the summary, open inside a part the reader has unfolded (issue #583)
+    assert ki["grounds"][0].startswith("Se grunnlaget (2)") and "Står i kilden: Innbyggere 80 år og eldre i 2026: 90. Se tallet hos SSB." in ki["grounds"][0] and not ki["firstOpen"]
+    assert re.match("Gjengitt av KI|Står i kilden|Regnet ut av oss", ki["inside"])
+    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead
+
+
+@needs_chrome
+def test_the_short_note_of_a_kommune_without_a_summary_holds_its_own_figures_and_not_the_hearings(used: dict):
+    assert not used["other"]["ki"]
+    assert "Høringer som kan angå alle kommuner" in used["otherNote"] and "Høringer som kan angå alle kommuner" not in used["otherShort"]
+    assert "## Hvor godt rustet er dere i dag?" in used["otherShort"]
+
+
+@needs_chrome
+def test_a_kommunes_own_sections_stand_before_the_hearings_that_are_the_same_for_all(used: dict):
+    heads = used["other"]["sections"]
+    at = heads.index("Høringer som kan angå alle kommuner")
+    assert not used["other"]["ki"] and {"Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid"} <= set(heads[:at])
+
+
+@needs_chrome
+def test_nothing_about_the_hearings_stands_above_the_kommunes_own_picture(used: dict):
+    day = used["openDay"]
+    assert day["hearings"].startswith("Høringer som kan angå alle kommuner") and "1 høring med åpen frist" in day["hearings"] and day["button"] == "Høringer (1)"
+    assert "Alstahaug" in day["above"] and not re.search(r"\d+ høring|Se høringene|kan angå", day["above"])   # the line of sources names the feed
+
+
+@needs_node
+def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
+    """Most kommuner have no summary from AI (issue #635). One line says so, and a request that failed is not told as that."""
+    line = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
+    assert text(line) == "Siden har ikke en oppsummering fra KI for Prøvestad nå. Du kan se hvordan det står til i alle kommuner eller lage en sak med tallene for kommunen."
+    assert [a["attrs"]["href"] for a in find(line, "a")] == ["#landet", "#arbeidsbenk/9999"]
+    view = LAB.read_text("utf-8")
+    assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")

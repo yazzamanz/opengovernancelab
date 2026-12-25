@@ -95,7 +95,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         f"  <title>{escape(TITLE_WITH_FORMS if only_with_forms else TITLE)}</title>",
         "  <subtitle>" + escape("Bygger på det Lovdatas åpne filer selv sier om siste endring. Sier ikke hva endringen gikk ut på. "
                                 "Betaversjon fra et privat initiativ, ikke en offentlig tjeneste."
-                                + (" Skjemaene er fra Oppgaveregisteret; lisensen for de dataene er ikke bekreftet av Brønnøysundregistrene." if with_forms else ""))
+                                + (" Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene." if with_forms else ""))
         + "</subtitle>",
         f"  <id>{escape(feed_site(site))}/feed/{name}</id>",
         f"  <link rel=\"self\" type=\"application/atom+xml\" href={quoteattr(f'{site}/feed/{name}')}/>",
@@ -103,7 +103,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         f"  <updated>{newest}T00:00:00Z</updated>",
         "  <author><name>Lovgraf Norge</name></author>",
         "  <rights>" + escape("Lovdata: Norsk lisens for offentlige data (NLOD 2.0)."
-                              + (" Brønnøysundregistrene, Oppgaveregisteret: lisens ikke bekreftet av utgiveren." if with_forms else "")) + "</rights>",
+                              + (" Brønnøysundregistrene, Oppgaveregisteret: åpne dokumenter fra et offentlig organ (offentleglova § 7)." if with_forms else "")) + "</rights>",
     ]
     for row in rows:
         title = (row["short_title"] or "").split(" – ")[0] or row["title"]
@@ -122,7 +122,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         if with_forms:
             # "det" would point back at the section named in the sentence before; the count is for the whole document
             whole = "loven eller en paragraf i den" if row["kind"] == "law" else "forskriften eller en paragraf i den"
-            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir {whole} som lovhjemmel (lisens ikke bekreftet)." if row["forms"]
+            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir {whole} som lovhjemmel." if row["forms"]
                          else f"Ingen skjemaer i Oppgaveregisteret oppgir {whole} som lovhjemmel.")
         link = f"{site}/#document/{quote(row['document_id'], safe='')}"
         lines += [

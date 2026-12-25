@@ -5,6 +5,7 @@
     python -m ssb_pxweb accounts --out data/derived/ssb
     python -m ssb_pxweb function-totals --out data/derived/ssb
     python -m ssb_pxweb duty-indicators --out data/derived/ssb
+    python -m ssb_pxweb state-services --out data/derived/ssb
     python -m ssb_pxweb regions --out data/derived/regions
     python -m ssb_pxweb tables --out data/derived/ssb [--variables 14746,11642]
 
@@ -15,10 +16,12 @@
 country's net and gross expenditure on every KOSTRA function, latest year (issue #191).
 ``duty-indicators`` writes ``ssb_duty_indicators.jsonl`` and ``ssb_duty_indicators.manifest.json``: the KOSTRA cells that
 speak to a duty of the kommuner, latest year (issue #233).
+``state-services`` writes ``ssb_state_services.jsonl`` and ``ssb_state_services.manifest.json``: whom the state's own services reach,
+the state's staff per ministry, and the residents of every age, registered and projected (issue #634).
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
-With ``--last-good DIR`` the first five keep the files of each good run in DIR. When SSB then cannot be read, the files kept there are
+With ``--last-good DIR`` the first six keep the files of each good run in DIR. When SSB then cannot be read, the files kept there are
 used, if they are at most 14 days old and for the same set of kommuner, and the run says so in a line that starts with ``[figures]``
 (issue #547). They keep the time they were read, and the portal shows that day. A 401 or 403 is a refusal and no fault that passes:
 then nothing kept is used.
@@ -39,11 +42,14 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, counts, indicators, klass, population, pxweb, regions, users
+from . import __version__, accounts, catalogue, counts, indicators, klass, population, pxweb, regions, state_services, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
 MANIFEST_FILE = "ssb_population.manifest.json"
+STATE_FILE = "ssb_state_services.jsonl"
+STATE_MANIFEST = "ssb_state_services.manifest.json"
+MINISTRIES = 16
 USERS_FILE = "ssb_service_users.jsonl"
 USERS_MANIFEST = "ssb_service_users.manifest.json"
 ACCOUNTS_FILE = "ssb_kommune_accounts.jsonl"
@@ -113,15 +119,19 @@ def run_service_users(out: Path, on: str, retrieved_at: str | None = None, get=p
 
 
 def run_accounts(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
-    return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get)
+    def every_function(kommuner, get, retrieved_at):
+        dataset = get(pxweb.data_url(accounts.TOTALS_TABLE, accounts.SPENDING_SELECT))
+        pxweb.check(dataset, accounts.TOTALS_TABLE)
+        return accounts.function_spending(dataset, kommuner, retrieved_at)
+    return _run_tables(out, on, accounts.TABLES, ACCOUNTS_FILE, ACCOUNTS_MANIFEST, retrieved_at, get, every_function)
 
 
 def run_duty_indicators(out: Path, on: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
     return _run_tables(out, on, indicators.TABLES, INDICATORS_FILE, INDICATORS_MANIFEST, retrieved_at, get)
 
 
-def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: str, retrieved_at, get) -> dict:
-    """Fetch the cells named in ``tables`` for the kommuner valid on ``on`` and write records and manifest."""
+def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: str, retrieved_at, get, more=None) -> dict:
+    """Fetch the cells named in ``tables`` for the kommuner valid on ``on`` and write records and manifest. ``more`` gives one further record per kommune."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     kommuner = klass.kommuner_at(on, get)
     records, facts = users.build(kommuner, tables, get=get, retrieved_at=retrieved_at)
@@ -130,6 +140,11 @@ def _run_tables(out: Path, on: str, tables, records_file: str, manifest_file: st
         failures.append("no_kommuner")
     if any(t["kommuner_not_in_table"] for t in facts["tables"].values()):
         failures.append("kommune_missing_in_table")
+    if more:
+        found = more(kommuner, get, retrieved_at)
+        if len(found) != len(kommuner):
+            failures.append("kommune_missing_in_functions")
+        records += found
     ids = [r["id"] for r in records]
     if len(set(ids)) != len(ids):
         failures.append("duplicate_ids")
@@ -192,6 +207,32 @@ def run_function_totals(out: Path, retrieved_at: str | None = None, get=pxweb.as
 
 
 REGIONS_FILE, REGION_CHANGES_FILE, REGIONS_MANIFEST = "regions.jsonl", "region_changes.jsonl", "ssb_regions.manifest.json"
+
+
+def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
+    """What a ministry's page needs from SSB, for the whole country (issue #634): see ``state_services``."""
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    lines, staff, ages = state_services.series(retrieved_at, get), state_services.staff(retrieved_at, get), state_services.ages(retrieved_at, get)
+    records = [*lines, *staff, *ages]
+    failures = []
+    if len({r["id"] for r in records}) != len(records):
+        failures.append("duplicate_ids")
+    if empty := sorted(r["id"] for r in lines if all(v is None for v in r["years"].values())):
+        failures.append("line_without_a_figure")
+    if sum("departementet" in r["unit_name"] for r in staff) != MINISTRIES:
+        failures.append("not_every_ministry_in_the_staff_table")
+    if len({r["age"] for r in ages if r["status"] == "registered"}) != 106:
+        failures.append("ages_missing")
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
+    manifest = {
+        "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "records": len(records), "lines": len(state_services.SERIES), "lines_without_a_figure": empty,
+        "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages),
+        "licence": population.LICENCE, "outputs": {STATE_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / STATE_FILE).write_bytes(body)
+    (out / STATE_MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
 
 
 def run_regions(out: Path, to: str, retrieved_at: str | None = None, get=pxweb.ask) -> dict:
@@ -271,7 +312,7 @@ def run_tables(out: Path, with_variables: list[str], retrieved_at: str | None = 
 
 
 KEPT = {"population": (RECORDS_FILE, MANIFEST_FILE), "service-users": (USERS_FILE, USERS_MANIFEST), "accounts": (ACCOUNTS_FILE, ACCOUNTS_MANIFEST),
-        "duty-indicators": (INDICATORS_FILE, INDICATORS_MANIFEST), "function-totals": (TOTALS_FILE, TOTALS_MANIFEST)}
+        "duty-indicators": (INDICATORS_FILE, INDICATORS_MANIFEST), "function-totals": (TOTALS_FILE, TOTALS_MANIFEST), "state-services": (STATE_FILE, STATE_MANIFEST)}
 
 
 def _with_last_good(command: str, out: Path, kept: Path, on: str | None, ask) -> dict:
@@ -318,6 +359,9 @@ def main(argv: list[str] | None = None) -> int:
     tot = commands.add_parser("function-totals", help="the whole country's spending on every KOSTRA function, latest year")
     tot.add_argument("--out", type=Path, required=True)
     tot.add_argument("--retrieved-at", type=_stamp)
+    sta = commands.add_parser("state-services", help="whom the state's own services reach, the state's staff, and the residents by age, for the whole country")
+    sta.add_argument("--out", type=Path, required=True)
+    sta.add_argument("--retrieved-at", type=_stamp)
     reg = commands.add_parser("regions", help="region codes with validity dates and changes, from Klass")
     reg.add_argument("--out", type=Path, required=True)
     reg.add_argument("--to", type=_day, default=date.today().isoformat(), help="last day to cover (default: today)")
@@ -326,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     cat.add_argument("--out", type=Path, required=True)
     cat.add_argument("--variables", default=",".join(catalogue.DEFAULT_TABLES), help="tables whose variables and value codes are read (default: %(default)s)")
     cat.add_argument("--retrieved-at", type=_stamp)
-    for keeps in (pop, use, acc, ind, tot):
+    for keeps in (pop, use, acc, ind, tot, sta):
         keeps.add_argument("--last-good", type=Path, help="a folder that keeps the files of the last good run, for a run in which SSB cannot be read")
     args = parser.parse_args(argv)
     if args.command == "population" and args.last_good and args.alternatives != pop.get_default("alternatives"):
@@ -337,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
         "service-users": lambda: run_service_users(args.out, args.date, args.retrieved_at),
         "duty-indicators": lambda: run_duty_indicators(args.out, args.date, args.retrieved_at),
         "function-totals": lambda: run_function_totals(args.out, args.retrieved_at),
+        "state-services": lambda: run_state_services(args.out, args.retrieved_at),
         "accounts": lambda: run_accounts(args.out, args.date, args.retrieved_at),
         "population": lambda: run_population(args.out, args.date, [a for a in args.alternatives.split(",") if a], args.retrieved_at),
     }

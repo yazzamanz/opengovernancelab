@@ -11,6 +11,11 @@ Two finders, and every row says in ``found_by`` which of them has it:
 The rows stand in a table of their own and not among the duty candidates: the readers of kinds, reporting duties and
 supervision were counted on the first reader's sections, and a model's answer is never added to a count a rule made.
 
+**What the code decides over a model.** An election board that is not the kommune's (distriktsvalgstyret, opptellingsvalgstyret)
+gives no kommune a duty: a find that falls only on such a board is left out, and one in a section that also names a kommune's or
+fylkeskommune's body is kept as borderline, with the board named (issue #632). A find in a chapter is left out when the same
+words stand in a find in a chapter inside it, so that they are counted once.
+
 **The gate for a model's lines.** The words must stand word for word in the section as this build has it, so that a section that
 has changed since the model read it falls out by itself. A line that is not marked as rule 4 in AGENTS.md asks stops the build.
 """
@@ -25,7 +30,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from ogl_ontology.duties import levels_named, section_texts
+from ogl_ontology.duties import levels_named, other_boards_named, section_texts
 from ogl_ontology.duties.otherwords import FORMS, in_other_words
 from ogl_ontology.duties.regulations import regulation_texts
 
@@ -51,11 +56,12 @@ MORE_DUTY = Table(
         Column("id", nullable=False), Column("section_id", nullable=False), Column("document_id", nullable=False),
         Column("chapter_title", description="the heading the section stands under"),
         Column("found_by", "json", nullable=False, description="words (written rules), model (a language model read the section), or both"),
-        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: whom the words name. For a find by a model, whom the quoted words name, or else the whole section"),
+        Column("levels", nullable=False, description="kommune, fylkeskommune, or fylkeskommune+kommune: whom the words name. For a find by a model, whom the quoted words name, or else the whole section; empty when the section names neither, only for instance a school"),
         Column("statements", "json", nullable=False, description="each sentence the rules marked: sentence, the words that marked it, form (other_subject, present, passive, responsible, authority or ban), paragraph; empty when only the model found the section"),
         Column("only_a_ban", "boolean", nullable=False, description="the rules found nothing but a limit on what the kommune may do ('kan ikke', 'kan bare')"),
         Column("quote", description="the words of the section the model pointed at, as they stand in this build; null when the model did not find it"),
-        Column("borderline", "boolean", description="one of the two models says the duty is only a limit on something the kommune may choose, or holds only when the kommune has chosen something, or that lawyers could differ; null when the model did not find it"),
+        Column("borderline", "boolean", description="one of the two models says the duty is only a limit on something the kommune may choose, or holds only when the kommune has chosen something, or that lawyers could differ; or the section also names an election board that is not the kommune's (other_boards); null when the model did not find it"),
+        Column("other_boards", "json", nullable=False, description="the election boards the section names that are not a kommune's or a fylkeskommune's, for a find by a model; else empty"),
         Column("generated_by", "json", description="the model and version that found it; null when only the rules did"),
         Column("confirmed_by", "json", description="the model and version that read the section apart and also called it a duty; null when only the rules found it"),
         Column("written_on", description="the day the model read the section (YYYY-MM-DD)"),
@@ -111,6 +117,19 @@ def line_faults(line: Mapping[str, Any]) -> list[str]:
     return faults
 
 
+def falls_on_another_board(quote: str, text: str) -> bool:
+    """Whether the duty falls only on an election board that is not the kommune's: by the quoted words where they name anybody, or else by the section."""
+    who = quote if levels_named(quote) or other_boards_named(quote) else text
+    return bool(other_boards_named(who)) and not levels_named(who)
+
+
+def _said_again_inside(by_model: Mapping[str, Mapping[str, Any]], sections: Mapping[str, Mapping[str, Any]]) -> set[str]:
+    """The chapters found whose words stand in a chapter inside them that is found too."""
+    said = lambda section_id, line: _spaces(line["quote"]) in _spaces(sections[section_id]["text"])  # noqa: E731
+    return {outer for inner in by_model for end in re.finditer("-kapittel-", inner)
+            if (outer := inner[:end.start()]) in by_model and said(inner, by_model[outer])}
+
+
 def run(build: Build, options: Mapping[str, Any]) -> None:
     nodes = json.loads(Path(build.input(INPUT).path).read_text("utf-8"))["nodes"]
     first = {r["section_id"] for r in build.rows("duty_candidate")}
@@ -132,8 +151,14 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             left_out["the words are not in the section as it stands now"] += 1
         elif section["id"] in first:
             left_out["the first reader marks the section"] += 1
+        elif falls_on_another_board(line["quote"], section["text"]):
+            left_out["the duty falls on an election board that is not the kommune's"] += 1
         else:
-            by_model[section["id"]] = line
+            boards = other_boards_named(section["text"])
+            by_model[section["id"]] = {**line, "borderline": line["borderline"] or bool(boards), "other_boards": boards}
+    for section_id in _said_again_inside(by_model, sections):
+        del by_model[section_id]
+        left_out["the same words are found in a chapter inside it"] += 1
 
     rows = []
     for section_id in sorted(by_words.keys() | by_model.keys()):
@@ -147,6 +172,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             "statements": [{k: s[k] for k in ("sentence", "words", "form", "paragraph")} for s in words["statements"]] if words else [],
             "only_a_ban": bool(words) and all(s["form"] == "ban" for s in words["statements"]) and not (line and not line["borderline"]),
             "quote": _spaces(line["quote"]) if line else None, "borderline": line["borderline"] if line else None,
+            "other_boards": line["other_boards"] if line else [],
             "generated_by": line["generated_by"] if line else None, "confirmed_by": line["confirmed_by"] if line else None,
             "written_on": line["written_on"] if line else None, "mark": mark(line) if line else None,
             "under_kommuneloven": section["document_id"] in of_kommuneloven,

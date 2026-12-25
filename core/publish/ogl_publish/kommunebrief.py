@@ -33,26 +33,36 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from . import ssbexact
+from .decisionsheet import _is_day, are_passages
 from .modeltext import REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
+GIVEN_BY_SSB = ("pop", "key", "land")  # the first word of the ids of figures SSB prints; every other figure of a brief is worked out from them
 KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until"}   # ids, dates and marks
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
 SCHOOL = ("cost:grunnskole", "cost:skolefritidsordning")
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
-KEY = {"net_operating_result": "Netto driftsresultat", "free_reserve": "Disposisjonsfond", "net_loan_debt": "Netto lånegjeld"}
+KEY = {"net_operating_result": "Netto driftsresultat", "free_reserve": "Disposisjonsfond", "net_loan_debt": "Netto lånegjeld",
+       "uncovered_overspending": "Merforbruk som ikke er dekket inn (under null når det finnes)", "net_interest": "Netto renter"}
 _PLACE = re.compile(r"\{([^{}]*)\}")
 _MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
 _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ansatte|barn|plasser"
 # The only digits a text may hold: a date, the number of an NOU, an age and a year.
-_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b"
+_ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b|\b(?:over|under) \d{{1,2}} år\b|\b\d{{1,2}} til \d{{1,2}} år\b|\b\d{{1,2}} år og eldre\b"
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
+
+
+
+def document_of(url: str) -> str:
+    """The document an address leads to, without the place in it. Two chapters of one budget are one source, whatever they are called."""
+    return url.split("#")[0].rstrip("/")
 
 
 @dataclass(frozen=True)
@@ -64,6 +74,18 @@ class Figure:
     statement: str
     table: str
     title: str
+    exact: tuple[Mapping[str, Any], ...] = ()  # the addresses of exactly these figures at SSB (ssbexact)
+    publisher: str = "SSB"
+    url: str | None = None   # the address of what is not a table of SSB's (ogl_publish.countrybrief)
+    calculated: bool = False   # this project's own arithmetic on the years ahead: no source says it, so no statement may call it a fact (ogl_publish.ministrybrief)
+    given: bool | None = None  # whether the source prints this very figure; None where the id says it (GIVEN_BY_SSB)
+    origin: str | None = None  # the document the figure comes from, where the address is another: two figures of one budget are one source
+
+    @property
+    def source(self) -> dict[str, str]:
+        if self.url:
+            return {"publisher": self.publisher, "title": self.title, "url": self.url}
+        return {"publisher": self.publisher, "title": f"Tabell {self.table}: {self.title}", "url": STATBANK + self.table}
 
 
 def number(value: float, decimals: int = 0) -> str:
@@ -85,9 +107,16 @@ class Figures:
     """The figures of a build that a brief may name, by kommune."""
 
     def __init__(self, population: Iterable[Mapping[str, Any]], key_figures: Iterable[Mapping[str, Any]], costs: Iterable[Mapping[str, Any]],
-                 forecasts: Iterable[Mapping[str, Any]]) -> None:
-        self.people = {(r["region_code"], r["group_id"].removeprefix("group:age:"), r["year"]): r["residents"]
-                       for r in population if r["series"] in ("registered", "MMMM")}
+                 forecasts: Iterable[Mapping[str, Any]], lines: Iterable[Mapping[str, Any]] = ()) -> None:
+        self.people, self.series = {}, {}
+        for r in population:
+            if r["series"] in ("registered", "MMMM"):
+                at = (r["region_code"], r["group_id"].removeprefix("group:age:"), r["year"])
+                self.people[at], self.series[at] = r["residents"], r["series"]
+        costs, forecasts = list(costs), list(forecasts)
+        self.lines = {r["id"]: r for r in lines}   # the lines of cost: which functions, which age group, which year
+        self.of_line = {(r["region_code"], r["cost_id"]): r for r in costs}
+        self.ahead = {(r["region_code"], r["cost_id"], r["year"]): r for r in forecasts if r["alternative"] == "MMMM"}
         self.key: dict[tuple[str, str, str], Mapping[str, Any]] = {}
         for r in key_figures:
             self.key[(r["region_code"], r["figure"], r["year"])] = r
@@ -97,6 +126,19 @@ class Figures:
 
     def _residents(self, code: str, group: str, year: str) -> int:
         return self.people[(code, group, year)]
+
+    def _at_ssb(self, code: str, group: str, *years: str) -> tuple[Mapping[str, Any], ...]:
+        found = (ssbexact.residents(code, group, year, self.people[(code, group, year)], None if self.series[(code, group, year)] == "registered" else "MMMM") for year in years)
+        return tuple(p for p in found if p)
+
+    def _sum_at_ssb(self, code: str, ids: Iterable[str], year: str) -> tuple[Mapping[str, Any], ...]:
+        """What was spent on the lines, on how many residents, and how many there will be: the parts of a sum of ours."""
+        ids = [i for i in ids if i in self.lines]
+        if not ids:
+            return ()
+        parts = [p for i in ids for p in ssbexact.parts_of("service_area_forecast_kommune", "net_change", self.ahead[(code, i, year)], self.lines[i], self.of_line[(code, i)])]
+        spent = ssbexact.spending(code, [f for i in ids for f in self.lines[i]["functions"]], "net", self.lines[ids[0]]["year"], sum(self.net[(code, i)] for i in ids))
+        return tuple({p["url"]: p for p in ([spent] if spent else []) + [p for p in parts if "/" + ssbexact.ACCOUNTS + "/" not in p["url"]]}.values())
 
     def of(self, name: str, code: str) -> Figure | None:
         """The figure ``name`` of the kommune, or None when the build does not hold it."""
@@ -113,28 +155,31 @@ class Figures:
         kind = parts[0]
         if kind == "pop":
             value = self._residents(code, parts[1], parts[2])
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people)
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people, self._at_ssb(code, parts[1], parts[2]))
         if kind == "diff":
             first, then = self._residents(code, parts[1], parts[2]), self._residents(code, parts[1], parts[3])
-            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people)
+            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people, self._at_ssb(code, parts[1], parts[2], parts[3]))
         if kind == "per80":
             working, old = self._residents(code, "19-66", parts[1]), self._residents(code, "80+", parts[1])
-            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people)
+            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people, self._at_ssb(code, "19-66", parts[1]) + self._at_ssb(code, "80+", parts[1]))
         if kind == "sum":
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
             names = [self.names[k] for k in codes]   # which kommuner, so that a reader can add them up from the source
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people)
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people,
+                          tuple({**p, "label": f"{self.names[k]}: {p['label'][0].lower()}{p['label'][1:]}"} for k in codes for p in self._at_ssb(k, parts[1], parts[2])))
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
             value = row["value"] if kind == "key" else row["country"]
-            return Figure(value, number(value, 1), f"{KEY[parts[1]]} i {parts[2]}{'' if kind == 'key' else ', landet'}: {number(value, 1)} prosent av brutto driftsinntekter.", "12143", "Nøkkeltall for kommunens økonomi")
+            return Figure(value, number(value, 1), f"{KEY[parts[1]]} i {parts[2]}{'' if kind == 'key' else ', landet'}: {number(value, 1)} prosent av brutto driftsinntekter.", "12143", "Nøkkeltall for kommunens økonomi",
+                          tuple(p for p in [ssbexact.key_figure(code if kind == "key" else ssbexact.COUNTRY_OF_KOMMUNER, parts[1], parts[2], value)] if p))
         if kind in LINES and parts[1] == "add":
             label, lines = LINES[kind]
             net, change = sum(self.net[(code, line)] for line in lines), sum(self.change[(code, line, parts[2])] for line in lines)
             in_billions = f" ({number(change / 1e6, 1)} milliarder)" if abs(change) >= 1e6 else ""
             return Figure(change, amount(change), f"{label}: {money(net)} netto i dag. Med samme beløp per innbygger i aldersgruppen er endringen "
-                                  f"{money(change)}{in_billions} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)")
+                                  f"{money(change)}{in_billions} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.", "12367", "KOSTRA-regnskapet, ganget med SSBs framskriving (tabell 14746)",
+                          self._sum_at_ssb(code, lines, parts[2]))
         return None
 
 
@@ -182,6 +227,8 @@ def _statements(brief: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str],
         yield "decisions", "forslag", shared, f"{d['title']} {d['when']}"
         for o in d["options"]:
             yield "decisions", "forslag", o["facts"], " ".join((o["field"], o["title"], o["gives"], o["costs"]))
+    for i in brief.get("ideas", ()):   # only a ministry's brief has them (ogl_publish.ministrybrief)
+        yield "ideas", "forslag", i["facts"], " ".join((i["title"], i["what"], i["gives"], i["needs"]))
 
 
 def fact_ids(brief: Mapping[str, Any]) -> list[str]:
@@ -203,18 +250,21 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all."""
-    if set(brief) != FIELDS or not isinstance(brief["facts"], Mapping):
+def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
+    """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
+
+    ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
+    ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
+    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures)
+        return _check(brief, figures, key, more)
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] | None, list[str]]:
-    outside, sources, code = brief["facts"], brief["sources"], brief["region_code"]
+def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ...]) -> tuple[dict[str, Any] | None, list[str]]:
+    outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
     facts: list[dict[str, Any]] = []
@@ -230,21 +280,32 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
                 reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
             if _PLACE.search(fact["statement"]):
                 reasons.append(f"figure_not_among_its_facts: {name}")
-            comes_from[name] = fact["source"]
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}})
+            # A fact may lead to its own chapter, but only of the document its source names, and says itself which day it was read.
+            if document_of(str(fact.get("url", source["url"]))) != document_of(source["url"]) or not _is_day(fact.get("read_on", source["read_on"])):
+                reasons.append(f"source_not_named: {name}")
+            if not are_passages(fact.get("passages", [])):
+                reasons.append(f"passage_not_whole: {name}")
+            if "ssb" in fact and not ssbexact.is_look(fact["ssb"], str(fact.get("url", source["url"])), code):
+                reasons.append(f"figures_not_named: {name}")
+                continue
+            comes_from[name] = document_of(source["url"])
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [ssbexact.looked_at(fact["ssb"], str(fact.get("url", source["url"])))] if "ssb" in fact else [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, "ssb-" + figure.table
-        facts.append({"id": name, "statement": figure.statement, "from": "build", "publisher": "SSB", "title": f"Tabell {figure.table}: {figure.title}",
-                      "url": STATBANK + figure.table, "read_on": None})
+        read[name], comes_from[name] = figure, figure.origin or (figure.source["url"] if not figure.url else f"{figure.publisher}-{figure.table}".lower())
+        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [],
+                      "worked_out": not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact),
+                      **({"calculated": True} if figure.calculated else {})})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
         if not names:
             reasons.append(f"rests_on_nothing: {where}")
+        if kind == "fakta" and (ours := [n for n in names if n in read and read[n].calculated]):
+            reasons.append(f"arithmetic_called_a_fact: {where}: {', '.join(ours)}")
         if strange := [n for n in _PLACE.findall(text) if n not in names or n in outside]:
             reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
     reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]
@@ -271,6 +332,6 @@ def _check(brief: Mapping[str, Any], figures: Figures) -> tuple[dict[str, Any] |
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {"region_code": code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
-            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
+            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
             "facts": facts}, []

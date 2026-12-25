@@ -13,7 +13,7 @@ from dataclasses import replace
 from typing import Any
 
 from ..build import Build
-from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, statements
+from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, grounds_now, statements
 from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..tables import Column, Table
 from .modeltext import INPUT, drafts_of, sources_of
@@ -33,6 +33,7 @@ DECISION_SHEET = Table(
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
         Column("question", nullable=False, description="the decision as a question"),
+        Column("instead_of", description="the title of the matter in the kommune's summary that is about the same, so that a page shows it once; null when there is none"),
         Column("headline", "json", nullable=False, description="what is going on, in one statement: kind (fakta, analyse or forslag), text, and the ids of the facts it rests on"),
         Column("who_decides", "json", description="a statement; null when no fact says who"),
         Column("decide_by", "json", description="date (or null) and a statement; null when no fact gives one"),
@@ -40,7 +41,7 @@ DECISION_SHEET = Table(
         Column("as_today", "json", nullable=False, description="to go on as today, an option as the others with field null; shown first"),
         Column("options", "json", nullable=False, description="at least two other courses, from at least two fields: title, field, what, points, weakest_point (point and why) and against"),
         Column("unknowns", "json", nullable=False, description="what is not known, and what it would change"),
-        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) and figure (table, key, column, value, unit, period)"),
+        Column("facts", "json", nullable=False, description="id, from (section, source or build), statement, publisher, title, url, read_on, sections (as the citations of model_text, each with role) figure (table, key, column, value, unit, period) and exact (label, url and value of each part of the figure, where SSB has an address for exactly that)"),
     ))
 TABLES = (DECISION_SHEET,)
 
@@ -71,7 +72,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         row, reasons = check(sheet, sources, tables, areas)
         if row is None:
-            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons})
+            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons,
+                            "question": sheet["question"], "mark": mark("proposal", sheet["generated_by"], sheet["written_on"]), "now": grounds_now(sheet, tables)})
         else:
             rows.append(row)
     for rule, words in RULES.items():

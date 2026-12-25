@@ -98,10 +98,28 @@ def test_a_section_with_nothing_but_a_mark_is_not_said_to_lack_text_we_should_ha
 
 def test_a_text_to_be_followed_only_from_a_later_date_has_a_hint_beside_the_mark():
     """forskrift 2015-07-03-870 artikkel 10: its own list says that MX is an act to be followed from 1 January 2028 (issues #502 and #544)."""
-    note = '(s => laterTextNote(s) || document.createElement("nothing"))'
+    note = '(s => { const said = laterTextNote(s), box = document.createElement(said ? "div" : "nothing"); if (said) box.append(...said.filter(Boolean)); return box; })'
     said = "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er."
     for words in ("1. ► MX Næringsmidler kan omsettes ◄ MX", "►MZ | E 407 | 300 | ◄MZ"):
         assert text(render(note, {"__args": [{"text": words}]})) == said
     for words in ("Kjøretøy i klasse M1", "►EØS Norge ◄EØS", None):
         assert render(note, {"__args": [{"text": words}]})["tag"] == "nothing"
     assert "laterTextNote(t)" in EXPLORER
+
+
+def test_the_note_names_the_act_and_the_date_the_list_gives_and_links_to_the_list():
+    """The words of the lists in forskrift 2011-06-06-668: one gives a date for MX, another gives none (issue #544)."""
+    note = '(s => { const said = laterTextNote(s), box = document.createElement(said ? "div" : "nothing"); if (said) box.append(...said.filter(Boolean)); return box; })'
+    dated = {"mark": "MX", "act": "Forordning (EU) 2025/666", "followed_from": "2027-04-27", "list_id": "outside_text:forskrift:2011-06-06-668:kapittel-2-kapittel-1"}
+    row = {"id": "x", "text": "►MX NB: For E 466 ◄MX\n►MZ | E 407 | ◄MZ"}
+    shown = render(note, {"__args": [{**row, "later_acts": [dated, {**dated, "mark": "MZ", "act": "Forordning (EU) 2026/196", "followed_from": None}]}]})
+    assert [text(p) for p in find(shown, "p")] == [
+        "►MX viser tekst fra forordning (EU) 2025/666. Den skal følges i EØS fra 27.4.2027, etter listen over rettsakter i forskriften. Se listen",
+        "►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS. Se listen"]
+    assert find(shown, "a")[0]["attrs"]["href"] == "#section/outside_text%3Aforskrift%3A2011-06-06-668%3Akapittel-2-kapittel-1"
+    half = [text(p) for p in find(render(note, {"__args": [{**row, "later_acts": [dated]}]}), "p")]   # MZ is not in the list: the general words
+    assert len(half) == 2 and half[1].startswith("►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato.")
+    # On the list itself the note is left out, since the list says the same (issue #628): a mark the list explains gives no words at all.
+    listed = {"id": dated["list_id"], "text": "►MX Forordning (EU) 2025/666 (skal gjelde / må følges i EØS fra 27. april 2027)", "later_acts": [dated]}
+    assert find(render(note, {"__args": [listed]}), "p") == []
+    assert [text(p)[:20] for p in find(render(note, {"__args": [{**listed, "text": listed["text"] + "\n►MZ Ukjent"}]}), "p")] == ["►MX og ►MZ viser tek"]   # a mark it does not explain: the general words

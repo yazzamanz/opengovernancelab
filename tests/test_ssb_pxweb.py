@@ -292,6 +292,8 @@ def test_a_400_on_one_table_is_asked_once_more_and_then_the_last_good_file_is_us
     monkeypatch.setattr(pxweb, "check", lambda dataset, number: None)
     monkeypatch.setattr(entry.accounts, "function_totals", lambda dataset, url, at, number, country: [{"id": f"{number}:{n}", "year": "2025"} for n in range(entry.FEWEST_FUNCTIONS)])
 
+    monkeypatch.setattr(entry.accounts, "function_spending", lambda dataset, kommuner, at: [{"id": f"functions:{code}"} for code in kommuner])
+
     def read(retrieved_at, get):
         get(pxweb.data_url("12005", {}))   # one of the counts of people in a service, which go in the same file
         return [{"id": "ssb:count:a", "table": "12005", "year": "2025", "provenance": {"table_updated": "2026-12-01"}}]
