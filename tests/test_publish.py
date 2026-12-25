@@ -14,6 +14,8 @@ from urllib.parse import quote
 
 import pytest
 
+from ogl_ontology.services.build_basis import basis_lines, solution_lines
+from ogl_publish.__main__ import DRAFTS_LICENCE
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
@@ -241,16 +243,28 @@ BUILD_BASIS = {"service_type": TYPE, "generated_by": {"model": "test-model", "ve
                "parameters": [{"id": "price", "label": "Pris", "unit": "kroner", "values": [{"value": 100}], "basis": [{"source": "svar"}]}],
                "data_needed": [{"label": "Alder", "from_where": "Folkeregisteret", "access": "API.", "used_by": ["R01"], "basis": [{"source": "svar"}]}],
                "rules": [{"id": "R01", "title": "Rett til prøving", "kind": "condition", "decided_by": "system", "text": "Barn får prøving.",
-                          "basis": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving."}]}],
+                          "basis": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving."}],
+                          "control": {"ask": "Fikk barnet prøving?", "evidence": ["done_on"], "on_time": True}}],
+               "requirements": [{"source": "lov", "section": "1", "quote": "Loven skal sikre prøving.", "rules": ["R01"]}, {"source": "svar", "says": "Rådet skal møtes hvert år.", "words": ["Rådet møtes årlig."], "outside": "organisation"}],
                "process": [{"step": 1, "title": "Vedtak", "who": "system", "does": "Fatter vedtak.", "rules": ["R01"]}], "human_decisions": ["Klager."],
                "data_protection": [{"text": "Hent bare alder.", "basis": [{"source": "svar"}]}], "costs": [{"text": "Ingen tall.", "basis": []}], "in_use": None,
                "conflicts": [{"id": "C1", "title": "Uklar alder", "text": "To kilder er uenige.", "suggestion": "Spør.", "who_decides": "Kommunen.", "basis": [{"source": "svar"}]}],
                "insights": [{"title": "Lik en annen", "text": "Kan deles.", "basis": [{"source": "svar"}]}], "missing": ["Pris for voksne."],
-               "tests": [{"id": "T01", "title": "Ett barn", "kind": "period", "origin": "worked_out", "given": {"applied": "2026-06-15", "year_starts": "2026-08-01"},
-                          "expect": {"from": "2026-08-01", "to": "2027-07-31"}, "source": None}]}
-_ENTRY = {"owner": "Prøveby kommune", "url": "https://example.no/system", "checked_on": "2026-12-22"}
-BUILD_SOLUTIONS = {"generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed",
-                   "solutions": [{**_ENTRY, "id": "proving", "title": "Prøvingssystemet", "kind": "open_source", "licence": "MIT", "does": "Tar imot søknader.", "service_types": [TYPE]}],
+               "application": [{"id": "child", "label": "Hvilket barn", "type": "person", "required": True, "filled_from": "Folkeregisteret", "rules": ["R01"]}],
+               "statuses": [{"id": "received", "label": "Mottatt", "who": "Systemet", "next": ["decided"], "does": "Bekrefter."}, {"id": "decided", "label": "Vedtatt", "who": "Systemet", "next": [], "does": "Sender brev."}],
+               "letter": [{"text": "Hva som er bestemt.", "required": True, "basis": [{"source": "svar"}]}],
+               "choices": [{"id": "V1", "title": "Alder", "choice": "Regn alder ved årets slutt.", "because": "Loven sier det ikke.", "who_decides": "Kommunen.", "rules": ["R01"]}],
+               "lookups": [{"id": "group", "label": "Prisgruppe", "text": "Alle er like.", "as_of": "2026-01-01", "groups": [{"value": "all", "label": "Alle", "codes": ["0301"]}], "basis": [{"source": "svar"}]}],
+               "local_settings": [{"id": "own_price", "label": "Kommunens pris", "needed": True, "default": "Ingen pris.", "rules": ["R01"], "basis": [{"source": "svar"}]}],
+               "statements": [{"id": "body", "who": "Prøvingsrådet", "required": True, "when": "Før vedtak", "deadline": "To uker.", "asks_about": "Om prøvingen er trygg", "rules": ["R01"], "basis": [{"source": "svar"}]}],
+               "sample_data": [{"id": "ok", "system": "Folkeregisteret", "case": "Ett barn", "means": "Bruk alderen.", "format": "made_up", "request": {"child": "SYNTETISK-1"}, "response": {"id": "SYNTETISK-1", "born": "2023-05-01"}, "basis": [{"source": "svar"}]}],
+               "test_format": [{"field": "applied, year_starts, from, to", "means": "Datoer."}, {"field": "members, income, handled_by", "means": "Inntekten."}],
+               "tests": [{"id": "T01", "rules": ["R01"], "title": "Ett barn", "kind": "period", "origin": "worked_out", "given": {"applied": "2026-06-15", "year_starts": "2026-08-01"},
+                          "expect": {"from": "2026-08-01", "to": "2027-07-31"}, "source": None},
+                         {"id": "T02", "rules": ["R01"], "title": "Én voksen", "kind": "income", "origin": "worked_out", "given": {"members": [{"relation": "applicant", "personal_income": 1, "capital_income": 0}]},
+                          "expect": {"income": 1, "handled_by": "system"}, "source": None}]}
+_ENTRY = {"owner": "Prøveby kommune", "url": "https://example.no/system", "checked_on": "2026-12-22", "generated_by": {"model": "test-model", "version": "2026-12-22"}, "review_status": "unreviewed"}
+BUILD_SOLUTIONS = {"solutions": [{**_ENTRY, "id": "proving", "title": "Prøvingssystemet", "kind": "open_source", "licence": "MIT", "does": "Tar imot søknader.", "service_types": [TYPE]}],
                    "shared_parts": [{**_ENTRY, "id": "skjema", "title": "Skjemabyggeren", "kind": "source_available", "licence": None, "does": "Lager skjemaer."}],
                    "catalogues": [{**_ENTRY, "id": "katalog", "title": "Katalogen", "state": "open", "holds": "Flere systemer."}]}
 CATALOGUE = [
@@ -450,7 +464,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
         (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
-    write_types(tmp_path, SERVICE_TYPES, tuple(TIES if drafts is None else drafts))
+    write_types(tmp_path, SERVICE_TYPES, (*basis_lines(BUILD_BASIS), *solution_lines(BUILD_SOLUTIONS), *(TIES if drafts is None else drafts)))
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     regelide_manifest = write_regelide(tmp_path / "regelide")
@@ -476,7 +490,8 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
                    Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
                          sha256_covers=servicecosts.COVERS),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
-                   Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="this project's drafts by a language model", licence="Apache-2.0", licence_verified=False, attribution=""),
+                   Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="this project's drafts by a language model", licence=DRAFTS_LICENCE, licence_verified=False,
+                         reuse_basis=PUBLIC_STATEMENTS, attribution=""),
                    Input(name="catalogue_services", path=str(tmp_path / "catalogue.jsonl"), **FDK, content_sha256=services.records_sha256(tmp_path / "catalogue.jsonl"),
                          sha256_covers=services.COVERS),
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
@@ -500,7 +515,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     kor.run(build, {})
     hearings.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
-    buildbasis.run(build, {"build_bases": {TYPE: BUILD_BASIS}, "build_solutions": BUILD_SOLUTIONS})
+    buildbasis.run(build, {})
     rulepower.run(build, {})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -623,7 +638,7 @@ def test_the_database_file_is_named_by_the_build_and_cannot_be_written(tmp_path:
 
 # --- API ----------------------------------------------------------------------------------------------------
 
-LEGAL_SOURCES = ("/v1/sections/{id}/court-decisions", "/v1/sections/{id}/preparatory-works", "/v1/sections/{id}/circular-requirements", "/v1/documents/{id}/circular-requirements")   # this build has no such tables
+LEGAL_SOURCES = ("/v1/sections/{id}/court-decisions", "/v1/sections/{id}/preparatory-works", "/v1/sections/{id}/bill-remarks", "/v1/sections/{id}/circular-requirements", "/v1/documents/{id}/circular-requirements")   # this build has no such tables
 
 
 def test_every_route_answers_with_the_envelope(api: Api):
@@ -631,7 +646,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/meeting-steps", "/v1/change-alternatives", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references"):   # this build has no such table; tests/test_meeting.py, test_service_ideas.py, test_change_alternatives.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
+        if route.path in ("/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references"):   # this build has no such table; tests/test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -661,7 +676,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
                 elif entry["input"] == "law_origin":   # Lovtidend: Lovdata's list names no licence for the files, and every answer built on them says so
                     assert entry["source"] == "lovdata-lovtidend" and entry["licence_verified"] is False and "not stated" in entry["licence"]
                 elif entry["input"] == "model_drafts":   # what a model wrote is named as that, and no publisher states a licence for it
-                    assert "language model" in entry["source"] and entry["licence_verified"] is False
+                    assert "language model" in entry["source"] and entry["licence_verified"] is False and entry["reuse_basis"] == PUBLIC_STATEMENTS
                 else:
                     assert entry["source"] == "lovdata" and entry["licence"] == "NLOD-2.0" and entry["licence_verified"] is True
                     assert entry["input"] in ("law_graph", "laws_pack", "regulations_pack", "kommune_duties", "service_area_links", "service_types")   # the last three: our own reading of, and links on, Lovdata's words
@@ -1531,6 +1546,10 @@ def test_the_pyramid_holds_every_law_and_regulation_with_its_ministry_and_what_r
     for d in documents:  # all the ministries the header names, in its order; a document with none has none
         written = json.loads(d["ministries"]) if isinstance(d["ministries"], str) else d["ministries"]
         assert [data["ministries"][m] for m in nodes[d["id"]]["m"]] == (written or []) and nodes[d["id"]]["eli"] == d["eli"]
+    changes = {}
+    for x in get(api, "/v1/changes", "limit=200")["data"]:  # the latest day a change applies from, and none where the build has no change
+        changes[x["document_id"]] = max(x["in_force"], changes.get(x["document_id"], ""))
+    assert changes and {i: n["changed"] for i, n in nodes.items() if "changed" in n} == changes
     links = {(ids[a], ids[b]) for a, b in data["links"]}
     assert (REG, LAW) in links and (TYPE, LAW) in links and (FORM, LAW) in links and not [1 for a, b in links if a == b]
     # a service or a form stands with one ministry at most, that of what it names; one that names nothing here is counted, not drawn
@@ -2469,7 +2488,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/meeting-steps", "/v1/change-alternatives", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references"):   # this build has no such table; tests/test_meeting.py, test_service_ideas.py, test_change_alternatives.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
+        if route.path in ("/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references"):   # this build has no such table; tests/test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))

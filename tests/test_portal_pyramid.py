@@ -18,15 +18,15 @@ JS = (SRC / "pyramid.js").read_text("utf-8")
 EXPLORE = (SRC / "explore.js").read_text("utf-8")
 
 
-def test_utforsk_has_a_way_from_the_graph_to_the_pyramid_and_back_at_addresses_of_their_own():
+def test_utforsk_opens_on_the_pyramid_with_the_table_beside_it():
     joined = page(ROOT / "site" / "portal")
     assert joined.index("const exploreView") < joined.index("const pyramidView") < joined.index("function route()")
-    assert 'const PICTURES = [["utforsk", "Graf"], ["utforsk/pyramide", "Pyramide"]];' in EXPLORE
-    assert 'pictures("utforsk")' in EXPLORE and 'pictures("utforsk/pyramide")' in EXPLORE and 'picture === "pyramide"' in EXPLORE
+    assert 'const PICTURES = [["utforsk", "Pyramide"], ["utforsk/tabell", "Tabell"]];' in EXPLORE
+    assert "pyramidView.open(" in EXPLORE and "pyramidView.items()" in EXPLORE and "pyramidView.sources()" in EXPLORE
 
 
-def test_the_pyramid_reads_only_the_builds_own_answer_when_it_is_opened_and_calls_no_other_site():
-    assert 'api("/pyramid")' in JS and 'api("/pyramid")' not in EXPLORE   # the graph does not fetch it
+def test_the_pyramid_reads_only_the_builds_own_answer_and_calls_no_other_site():
+    assert 'api("/pyramid")' in JS and 'api("/pyramid")' not in EXPLORE   # one part fetches it
     assert "fetch(" not in JS and not re.search(r"https?://", JS)
     assert "innerHTML" not in JS and "insertAdjacentHTML" not in JS and "outerHTML" not in JS
 
