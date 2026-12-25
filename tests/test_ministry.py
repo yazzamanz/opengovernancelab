@@ -6,6 +6,7 @@ The figures here are made up and small, in the shape the connectors write, so th
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -23,6 +24,7 @@ from ogl_publish.store import load
 
 from test_hearings import TODAY, consultation, open_hearing, view
 from test_kommune_brief import a
+from test_plain_pages import ki_lines_without_a_source, ssb_tables_without_a_link
 from test_portal_reader import run_reader
 from test_publish import AI_DRAFT, REASONS, get, make_build, small_graph
 from test_rundskriv_comments_portal import find, needs_node, render, text
@@ -205,6 +207,11 @@ def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai
     own = page[page.index('<h2 id="ki">'):page.index('<h2 id="riksrevisjonen">')]
     assert own.count("[Ikke validert]") == 2 and "[Forslag fra KI] Idé en. KI lager utkast. Gir: Mer tid. Krever: En som kontrollerer. (Kilde: " in own and "Dette må departementet ta stilling til" in own
     assert "Ventetiden er for lang." in page and "Kritikk: sterkt kritikkverdig." in page and "SSBs framskriving" in page and 'id="budsjett"' in page and 'id="ansatte"' in page
+    # Issue #701: what KI is unsure of says that it has no source, every other line of KI's has one with a link, and the SSB table is a link.
+    assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own and own.count(plainpages.NO_SOURCE) >= 1
+    assert ki_lines_without_a_source(own) == [] and len(ki_lines_without_a_source(own.replace(" " + plainpages.NO_SOURCE, ""))) == own.count(plainpages.NO_SOURCE)
+    assert "ikke en hel nettadresse" not in own and '(Regnet ut av <a href="#brukere">Lovgraf Norge</a>)' in own   # the ministry's own sums: a link to them on this page
+    assert ssb_tables_without_a_link(page) == [] and re.search(r'\(<a href="https://www\.ssb\.no/statbank/table/(\d{5})">SSB, tabell \1</a>\)</caption>', page)
     listing = (served[0] / "les" / "departementer.html").read_text("utf-8")
     assert "[Analyse fra KI] Flere eldre på sykehus (Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert.)" in listing
 

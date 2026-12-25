@@ -51,6 +51,17 @@ def seen(text: str) -> str:
     return re.sub(r"(?s)<(script|style)\b.*?</\1>", "", text)
 
 
+def ki_lines_without_a_source(text: str) -> list[str]:
+    """The lines marked as KI's own that neither name a source with a link nor say that KI has not found this out (issue #701)."""
+    lines = re.findall(r"<(?:p|li)>(?:<strong>)?(\[(?:Gjengitt av KI|Analyse fra KI|Forslag fra KI)\] .*?)(?:</strong>)?</(?:p|li)>", text, re.S)
+    return [line for line in lines if not re.search(r'\(Kilde: <a href="[^"]+">', line) and not line.endswith(plainpages.NO_SOURCE)]
+
+
+def ssb_tables_without_a_link(text: str) -> list[str]:
+    """The SSB tables a page names by number outside a link (issue #701)."""
+    return re.findall(r"tabell\s+\d{5}", re.sub(r"(?s)<a\b.*?</a>", "", seen(text)))
+
+
 def data(folder: Path, name: str):
     return json.loads((folder / "data" / name).read_text("utf-8"))
 
@@ -107,12 +118,20 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
         assert f"[Forslag fra KI] {option['field']}: {option['title']}. For: {option['gives']} Mot: {option['costs']} (Kilde: " in own
     for x in brief["patterns"]:
         assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
-    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
+    # Issue #701: what KI is unsure of has no facts in the drafts. The page says so above the lines, and each line says it too.
+    assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own
+    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)} {plainpages.NO_SOURCE}</li>" in own for words in brief["unsure"])
+    assert ki_lines_without_a_source(own) == []
+    # The check fails on the line as it stood before, and on a statement whose link is taken away.
+    before = own.replace(" " + plainpages.NO_SOURCE, "")
+    assert ki_lines_without_a_source(before) == [f"[Analyse fra KI] {html.escape(words)}" for words in brief["unsure"]]
+    bare = re.sub(r"\(Kilde: .*?\)</strong>", "(Kilde: SSB)</strong>", own, count=1)
+    assert [line.split("]")[0] for line in ki_lines_without_a_source(bare)] == [f"[{plainpages.KI_STATEMENTS[brief['headline']['kind']]}"]
     assert all(f"<li>[{'Fakta' if f['from'] == 'build' else 'Gjengitt av KI'}] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
-    # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
+    # A tool may quote one line alone, so every line but the page's own four (who wrote it, "Alternativer", what KI has not found out, the end) has its mark in front.
     lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
     unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Gjengitt av KI|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
-    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
+    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Dette", "Slutt"} and len(unmarked) == 3 + len(brief["decisions"])
     assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
 
 
@@ -122,7 +141,12 @@ def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
     assert whole["brief"] is None and 'id="ki"' not in text
     economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
     assert whole["key_figures"] and whole["population"]
-    assert "(SSB, tabell 12143)" in economy and "(SSB, tabell 14746)" in residents
+    # Issue #701: each SSB table named is a link to that table.
+    table = lambda n: f'(<a href="https://www.ssb.no/statbank/table/{n}">SSB, tabell {n}</a>'
+    assert table("12143") + ")</caption>" in economy and table("14746") + ")</caption>" in residents
+    assert table("12051") + ")</caption>" in text and table("11906") + ")." in text
+    assert ssb_tables_without_a_link(text) == []
+    assert ssb_tables_without_a_link(text.replace(table("12143"), "(SSB, tabell 12143", 1)) == ["tabell 12143"]   # the check fails on the caption as it stood before
     for figure in whole["key_figures"]:
         if figure["value"] is not None:
             assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
