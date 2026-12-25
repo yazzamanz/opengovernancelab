@@ -759,7 +759,7 @@ async function staticApi(path, params) {
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
     const chain = [];
-    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
+    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], document_id: doc.document.id, parent_chapter_id: c[1], number: c[2], title: c[3] });
     return withDecrees(await envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section"), documentHasDecrees(doc.document));
   }
   if (parts[0] === "outside-texts") {  // a text outside the sections (issue #515): its id holds the document's, and its words are in a file of their own
