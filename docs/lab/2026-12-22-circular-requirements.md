@@ -148,3 +148,17 @@ The method is the same: Claude Fable 5.2 read each circular whole beside the law
 - Left out: a circular on a refund for child welfare costs up to 2016, one sentence that falls on the state, one that falls on the owner of a beach, and one that a page break cuts in two. The other four of the 21 pages are H-2/14, which was here already, A-1/2026 (rates), H-3/26 (the state grant) and one with no requirement on a kommune.
 - 65 sentences by the first model said more or less than the quote; they were put right (`settled_by`).
 - A new motorferdsellov of 19 June 2026 is passed but not in force. T-1/96 was not held against it.
+
+## A third reading of 87 rows from the health circular, 25 December 2026
+
+In issue #706 an outside agent (Claude Fable 5.2, the same model as the first reader, which did not see its answers) read again the 87 rows where the first reader said that the health circular goes further than the law's words. All 87 quotes stood on the page that day. It agreed on 70, disagreed on 16 and could not tell on one. Claude Opus 5.6 looked at the 17 beside the law's text, knowing all the answers, and changed five to "the law says the same" (`settled_by`):
+
+| Row | Where the law says it |
+|---|---|
+| `384:2` no waiting list when a place is the only sound offer | helse- og omsorgstjenesteloven § 3-2 a first paragraph: the kommune must offer the place; its waiting list is for those who can live at home |
+| `504:1` refer the patient on | helsepersonelloven § 4 second paragraph |
+| `572:1` meet those who stay in the kommune | § 3-9 c; who the kommune answers for stands in § 3-1, which the circular names |
+| `605:1` the patient, with relatives, takes part when a service is changed | kvalitetsforskriften (27 June 2003 no. 792) § 3 |
+| `608:1` respect for self-determination and dignity | the same regulation § 1; the reader had pointed to the regulation for the elderly alone |
+
+The other twelve stay as they were. There the law has the duty, but the circular adds a word that is not in it: "kapasitet", "samlet", that routines must say who answers for the patient. That is what "goes further than the law's words" means here, and a jurist may draw the line in another place. The table under "How" is from before this; the health circular now has 75 that go further, 116 where the law says the same, 13 where the models do not agree and 7 that name another law.
