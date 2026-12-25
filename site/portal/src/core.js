@@ -198,6 +198,7 @@ const SOURCE_PAGES = [
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
   ["nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"],
   ["bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"],
+  ["kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
   // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
   ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
@@ -228,7 +229,7 @@ const announced = (href, words) => { const at = announcedAt(href); return at ? o
 const OUR_READING = "Dette er vår lesning av loven, ikke en juridisk vurdering.";
 // The ground on which a text is reused when its publisher states no licence for it (issue #456). It is not the publisher's word.
 const REUSE_GROUNDS = {
-  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+  "åndsverkloven § 14 første ledd; offentleglova § 7; åndsverkloven § 29": "forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
   "offentleglova/vidarebruk": "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
   "åndsverkloven § 14": "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 };

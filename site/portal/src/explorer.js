@@ -204,7 +204,7 @@ async function section(id) {
   const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
   const [korHere, reportingHere] = await Promise.all(["/kor-duties", "/reporting-duties"].map(path => api("/sections/" + enc(id) + path).catch(notThere)));   // null when the build has none
-  const [rulings, remarks, asked] = await Promise.all(["court-decisions", "preparatory-works", "circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
+  const [rulings, remarks, asked, bills] = await Promise.all(["court-decisions", "preparatory-works", "circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
   const regelide = await api("/sections/" + enc(id) + "/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
   const s = body.data, d = s.document;
   // Many forms state a whole law or regulation as their legal basis and no section: they are counted for the document, and said to be so.
@@ -257,6 +257,7 @@ async function section(id) {
     { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
     { n: asked ? asked.data.length : 0, label: "krav til kommunen i rundskriv, funnet av KI", one: "krav til kommunen i et rundskriv, funnet av KI", target: "liste-rundskrivkrav", mark: notReviewed },   // nothing is said where there is none: only a few documents are read
     { n: rulings ? rulings.data.length : 0, label: "avgjørelser fra Høyesterett nevner paragrafen", one: "avgjørelse fra Høyesterett nevner paragrafen", none: rulings ? "avgjørelser fra Høyesterett siden november 2021" : null, target: "liste-dommer", mark: notReviewed },
+    { n: bills ? bills.data.length : 0, label: "merknader fra regjeringen om paragrafen, i lovforslaget", one: "merknad fra regjeringen om paragrafen, i lovforslaget", none: bills ? "merknader i regjeringens lovforslag" : null, target: "liste-lovforslag", mark: notReviewed },
     { n: remarks ? remarks.data.length : 0, label: "avsnitt i innstillinger fra Stortinget nevner paragrafen", one: "avsnitt i en innstilling fra Stortinget nevner paragrafen", none: remarks ? "forarbeider fra Stortinget" : null, target: "liste-forarbeider", mark: notReviewed },
     { n: duties.length, label: "kandidater: ord i paragrafen kan legge en plikt på kommunen", one: "kandidat: ord i paragrafen kan legge en plikt på kommunen", target: duty && duty.data.length ? "liste-plikt" : "liste-plikt-flere", mark: notReviewed },
     { n: korHere ? korHere.data.length : 0, label: "rapporteringsplikter i KOR oppgir paragrafen som hjemmel", one: "rapporteringsplikt i KOR oppgir paragrafen som hjemmel", target: "liste-kor" },
@@ -284,7 +285,7 @@ async function section(id) {
   const notFound = around.filter(a => !a.n && a.none).map(a => a.none);
   const listed = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " eller " + words[words.length - 1];
   const noUsers = tied.length && !areaLines.length && !figures.users.length && !figures.counts.length;
-  const notRead = rulings && remarks ? "" : rulings ? "Forarbeider" : remarks ? "Rettsavgjørelser" : "Rettsavgjørelser og forarbeider";   // what this build has not read at all
+  const notRead = rulings && (remarks || bills) ? "" : rulings ? "Forarbeider" : remarks || bills ? "Rettsavgjørelser" : "Rettsavgjørelser og forarbeider";   // what this build has not read at all
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
     el("h3", { id: "impact-title" }, "Hva henger sammen med ", el("span", { style: "white-space: nowrap" }, name)),
     el("p", { class: "soft" }, "Oversikten sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
@@ -320,7 +321,7 @@ async function section(id) {
     impact,
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     asked && asked.data.length ? requirementsBlock(asked) : null,
-    rulings && rulings.data.length ? rulingsBlock(rulings) : null, remarks && remarks.data.length ? remarksBlock(remarks) : null,
+    rulings && rulings.data.length ? rulingsBlock(rulings) : null, bills && bills.data.length ? billsBlock(bills) : null, remarks && remarks.data.length ? remarksBlock(remarks, bills) : null,
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", tabindex: "-1", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
@@ -365,7 +366,7 @@ async function section(id) {
       el("div", { class: "text" }, el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Det samme står som lister på siden."), focusGraph({ label: name, sub: law }, groups))),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
+  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, bills && bills.data.length ? bills : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (layer3) {
     const BOUND = 40;

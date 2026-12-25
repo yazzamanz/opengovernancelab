@@ -2285,12 +2285,19 @@ RULINGS_ARE = ("A row is a decision of Høyesterett from 1 November 2021 or late
                "court has read the section. Whether a decision still states the law is for a lawyer to say.")
 REMARKS_ARE = ("A row is one paragraph, word for word, of the recommendation Stortinget's committee gave on an act that made or changed the section, where that paragraph names it. A paragraph may give "
                "the ministry's proposal, the committee's view or a minority's; the heading over it often says which. The number is the one the recommendation uses, so where the numbering was changed before the act was passed, the paragraph may be about another section. A program tied it to the section, and no person has reviewed it. The remarks to each "
-               "section in the government's proposition are not here, since regjeringen.no does not let programs read them. Laws from before 2001, and changes the note under the section does not name, "
+               "section in the government's bill are not here; a build that has read them gives them at /v1/sections/{id}/bill-remarks. Laws from before 2001, and changes the note under the section does not name, "
                "are not here either.")
+BILLS_ARE = ("A row is what the ministry wrote of a section in the government's bill, word for word, as read at Kudos, DFØ's open collection of public documents. It is the government's proposal and not the law: "
+             "Stortinget may have changed the wording or the numbers before the act was passed, and later acts may have changed the section since. A program tied the remark to the section by the act the bill led to, "
+             "the law the headings name and the section's number, and no person has reviewed it. number_in_the_bill is set where the section's title shows that it got another number in the act. Paragraphs that seem to "
+             "name a private person are left out and counted. Footnotes and tables in small type are left out too. Bills behind acts from before 2001, bills without a heading for each section, and the general chapters of a bill are not here; so no row does "
+             "not mean that the bill says nothing of the section.")
 FOUND_BY_CITATION = {"link_class": "suggested", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
                      "meaning": "the text is the court's own; this project's program tied it to the section by the citation in it, and no person has reviewed the tie"}
 FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_that_changed_the_section_and_number_in_the_paragraph, version 1",
                 "meaning": "the text is the committee's own; this project's program tied it to the section by the act that changed it and the number in the paragraph, and no person has reviewed the tie"}
+FOUND_BY_HEADING = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_of_the_bill_law_named_in_the_headings_and_number, version 1",
+                    "meaning": "the text is the ministry's own; this project's program tied it to the section by the act the bill led to, the law the headings name and the number, and no person has reviewed the tie"}
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
                     "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
@@ -2303,6 +2310,16 @@ REQUIREMENT_ROWS = ('SELECT * FROM "circular_requirement" WHERE {} = ? ORDER BY 
                     "WHEN 'elsewhere' THEN 3 ELSE 4 END, raised_by_ks IS NULL, place")
 RULING_ROWS = 'SELECT * FROM "court_decision_section" WHERE {} = ? ORDER BY section_id, decided DESC, number DESC'
 REMARK_ROWS = 'SELECT * FROM "preparatory_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, recommendation, place'
+
+BILL_ROWS = 'SELECT * FROM "bill_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, bill, place'
+
+
+def section_bill_remarks(request: Request) -> Answer:
+    """What the ministry wrote of a section in the bills behind the acts that made or changed it, the newest act first."""
+    if not _has_table(request.db, "bill_remark"):
+        raise ApiError(404, "this build has no bills")
+    request.one("section", request.path_args["id"])
+    return Answer(request.rows(BILL_ROWS.format("section_id"), (request.path_args["id"],)), ("bill_remark",), statements=FOUND_BY_HEADING, caveats=(BILLS_ARE,))
 
 
 def section_court_decisions(request: Request) -> Answer:
@@ -2903,9 +2920,14 @@ NORWEGIAN: dict[str, str] = {
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
                        "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
                        "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
+    BILLS_ARE: ("En rad er det departementet skrev om en paragraf i regjeringens lovforslag, ord for ord, lest i Kudos, DFØs åpne samling av offentlige dokumenter. Det er regjeringens forslag og ikke loven: "
+                "Stortinget kan ha endret ordlyden eller nummeret før loven ble vedtatt, og senere lover kan ha endret paragrafen. Et program har koblet merknaden til paragrafen ut fra hvilken lov forslaget ble til, "
+                "hvilken lov overskriftene nevner, og nummeret. Ingen har kontrollert det. Der tittelen viser at paragrafen fikk et annet nummer i loven, står nummeret fra forslaget. Avsnitt som ser ut til å "
+                "navngi en privatperson, er utelatt og telt. Fotnoter og tabeller med liten skrift er også utelatt. Lover fra før 2001, forslag uten egen overskrift for hver paragraf og de generelle kapitlene i forslaget er ikke med. At ingen rad står her, betyr "
+                "derfor ikke at forslaget ikke sier noe om paragrafen."),
     REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
                   "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
-                  "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
+                  "Departementets merknader til hver paragraf i regjeringens lovforslag er ikke med her; der de er lest, står de for seg. Lover fra før 2001, og endringer som ikke står i noten under "
                   "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
@@ -3191,7 +3213,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
-    REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader er ikke med.",
+    REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader står for seg.",
+    BILLS_ARE: "Dette er regjeringens forslag, ikke loven; Stortinget kan ha endret det, og ingen har kontrollert koblingen til paragrafen.",
     REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare fire dokumenter er lest.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
@@ -3309,6 +3332,8 @@ ROUTES: tuple[Route, ...] = (
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/sections/{id}/court-decisions", "The decisions of Høyesterett from 1 November 2021 on that name a section, as the court presents them (issue #153)",
           section_court_decisions, (), ("court_decision_section",)),
+    Route("/v1/sections/{id}/bill-remarks", "What the ministry wrote of a section in the government's bills behind the acts that made or changed it, as read at Kudos (issue #574)",
+          section_bill_remarks, (), ("bill_remark",)),
     Route("/v1/sections/{id}/preparatory-works", "Paragraphs of the committees' recommendations that name a section, from the acts that made or changed it (issue #151)",
           section_preparatory_works, (), ("preparatory_remark",)),
     Route("/v1/sections/{id}/circular-requirements", "What the circulars that are read ask of a kommune under a section, and whether the law asks for the same (issue #152)",
