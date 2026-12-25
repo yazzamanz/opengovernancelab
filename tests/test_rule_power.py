@@ -146,10 +146,19 @@ def test_the_text_to_copy_for_a_law_does_not_say_a_program_found_it():
     assert "program" not in text(render("((s, d) => el('p', {}, powerText(s, d, powerAnswer(d), '')))", {"__args": [SECTION, d]}))
 
 
+@needs_node
+def test_where_nothing_was_found_the_page_and_the_text_do_not_say_that_a_program_found_it():
+    none, silent = answer("forskrift"), answer("forskrift", basis("1"))
+    assert "Et program" not in drawn(none) and "Et program har lett etter setningene." in drawn(silent) and "Et program har funnet" not in drawn(silent)
+    for d in (none["data"], silent["data"]):
+        assert "program" not in text(render("((s, d) => el('p', {}, powerText(s, d, powerAnswer(d), '')))", {"__args": [SECTION, d]}))
+
+
 @pytest.mark.parametrize("title, passes", [
     ("Delegering av myndighet til Luftfartstilsynet etter luftfartsloven.", True), ("Myndighetsfordeling etter lov om matproduksjon.", True),
     ("Forskrift om opprettelse av fiskerisone ved Jan Mayen. Delegering av fullmakt.", True), ("Tildeling av myndighet etter tollavgiftsloven", True),
-    ("Forskrift om opptak til høgare utdanning", False), (None, False)])
+    ("Delegasjon av myndighet etter veglova", True), ("Overføring av ansvaret for losvesenet", True), ("Endringer i departementsstrukturen og i ansvarsfordelingen mellom departementene", True),
+    ("Funksjonsfordeling innen myndigheten", True), ("Forskrift om opptak til høgare utdanning", False), (None, False)])
 def test_the_title_says_whether_an_act_passes_power_on(title, passes: bool):
     assert passes_on(title) is passes
 
