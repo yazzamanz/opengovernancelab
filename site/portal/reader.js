@@ -541,6 +541,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return withDecrees(await envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
+  // Possible faults in the rules, open ones first: one file holds every row, in the API's order.
+  if (parts[0] === "rule-faults") {
+    if (params.state && !["open", "text_changed", "fixed", "not_a_fault"].includes(params.state)) throw new Error("state må være open, text_changed, fixed eller not_a_fault");
+    const rows = (await file("rule_faults.json").catch(missing("Dette bygget har ingen liste over mulige feil i regelverket"))).filter(r => (!params.responsible || r.responsible.includes(params.responsible)) && (!params.state || r.state === params.state));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "rule_faults", { ...page, rows: rows.length });
+  }
   // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
   if (parts[0] === "outdated-references") {
     if (params.kind && !["law", "forskrift"].includes(params.kind)) throw new Error("kind må være law eller forskrift");

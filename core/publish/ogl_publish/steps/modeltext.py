@@ -13,7 +13,8 @@ one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists th
 count (issue #198), the decision sheets (issue #464) the kommuner's briefs and the ideas for services (issue #160), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
-circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), and the demos (issue #638). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
+circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), the demos (issue #638), and the
+possible faults in the rules (issue #697). ``MARKS_HELD_BY`` names the hard check that holds the marks of each;
 without that check, passed, the table is stopped too.
 """
 
@@ -40,7 +41,7 @@ OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommun
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
-               circularrequirements.KIND: "circular_requirement", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype"}
+               circularrequirements.KIND: "circular_requirement", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -110,6 +111,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
            "steps/buildingchecklists.py looks the quote up word for word and holds every line unreviewed, with both models and the day.",
     "service_prototype": "a demo of a service (issue #638): how it was built and what was missing, and nothing about what the law says. steps/prototypes.py holds every row unreviewed, "
                          "with model, version and day.",
+    "rule_fault": "a possible fault in a rule: what the source says, what it does not fit with, and a correction. It says that a rule is wrong and names acts that are repealed, which the "
+                  "gate refuses, so it has rules of its own, ogl_publish.rulefaults. steps/rulefaults.py looks the words up in the build and holds every row unreviewed, with both models and the day.",
 }
 MARKS_HELD_BY: dict[str, str] = {
     **{t.name: accuracy.MARKING for t in accuracy.TABLES if any(c.name == "generated_by" for c in t.columns)},
@@ -130,6 +133,7 @@ MARKS_HELD_BY: dict[str, str] = {
     READING: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
     DOUBT: "building checklists: every reading and every doubt is unreviewed and says which model wrote it and when",
     "service_prototype": "service prototypes: every row is unreviewed and says which model wrote it and when",
+    "rule_fault": "rule faults: every row is unreviewed and says which models wrote and checked it, and when",
     "service_type": "services: every service type is a line of the drafts given with --model-drafts, and says which model wrote it and when",
     "service_type_description": "services: every choice of sentences is a line of the drafts for a service type, once, and says which model made it and when",
     "service_type_catalogue_service": "services: every reading of a registered service is a line of the drafts, once, and says which model made it and when",

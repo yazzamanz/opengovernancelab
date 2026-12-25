@@ -151,7 +151,7 @@ def test_a_choice_that_is_not_of_the_form_is_refused(look, url):
 def test_the_drafts_choices_are_of_the_kommune_they_are_about():
     drafts = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()]
     found = [(d, f, f.get("url") or d["sources"][f["source"]]["url"]) for d in drafts if d["kind"] in ("kommune_brief", "decision_sheet") for f in d["facts"].values() if "ssb" in f]
-    assert len(found) >= 10 and all(ssbexact.is_look(f["ssb"], url, d["region_code"]) and f["ssb"]["regions"] == [d["region_code"], "EAK"] for d, f, url in found)
+    assert len(found) >= 14 and all(ssbexact.is_look(f["ssb"], url, d["region_code"]) and f["ssb"]["regions"] == [d["region_code"], "EAK"] for d, f, url in found)
     left = [f["statement"] for d in drafts if d["kind"] in ("kommune_brief", "decision_sheet") for f in d["facts"].values()
             if (f.get("url") or (d.get("sources") or {}).get(f.get("source"), {}).get("url") or "").startswith("https://www.ssb.no/statbank/") and "ssb" not in f and not f.get("passages")]
     assert left == []   # every fact from a table of SSB's opens on its figures

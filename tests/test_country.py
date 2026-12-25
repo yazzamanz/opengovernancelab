@@ -41,7 +41,7 @@ TABLES = {
     "more_duty": [duty("law:a", "a2"), duty("law:b", "b1")],   # a2 is found by both and counts once
     "reporting_duty": [duty("law:a", "a1")],
     "circular_requirement": [{"id": f"r{i}", "circular_id": "x", "circular_title": "Rundskriv X", "circular_number": "X-1", "issuer": "Etat", "edition": "2026-01-01", "edition_is": "publishers_own",
-                              "publisher_url": "https://example.no/x", "section_document_id": "law:a", "stands_in": s} for i, s in enumerate(["law", "sharper", "circular", "elsewhere", "models_differ"])],
+                              "publisher_url": "https://example.no/x", "section_document_id": "law:a", "stands_in": s, "law_today": "changed" if s == "circular" else None} for i, s in enumerate(["law", "sharper", "circular", "elsewhere", "models_differ"])],
     "section_change": [{"section_id": "a1", "role": "amending_act", "act_date": "2025-06-20", "act_id": "x"}, {"section_id": "a2", "role": "amending_act", "act_date": "2025-06-20", "act_id": "x"},
                        {"section_id": "c1", "role": "amending_act", "act_date": "2025-06-20", "act_id": "x"}, {"section_id": "a1", "role": "in_force", "act_date": "2024-01-01", "act_id": "y"}],
     "kommune_key_figure": [result("0301", "2024", -1.0, -0.4), result("0301", "2025", 3.0, 2.3), result("1820", "2024", None, -0.4), result("1820", "2025", -2.0, 2.3)],
@@ -66,7 +66,7 @@ def test_a_section_is_counted_once_and_a_document_under_each_of_its_ministries()
 def test_what_circulars_ask_is_kept_apart_from_duties_and_says_what_the_law_does_not():
     rules = country()["rules"]
     assert (rules["total"]["circular_requirements"], rules["total"]["circular_beyond_law"]) == (5, 2)
-    assert rules["circulars"][0]["requirements"] == 5 and rules["circulars"][0]["sharper"] == 1
+    assert rules["circulars"][0]["requirements"] == 5 and rules["circulars"][0]["sharper"] == 1 and (rules["circulars"][0]["law_changed"], rules["circulars"][0]["document_id"]) == (1, "law:a")
 
 
 def test_a_change_counts_sections_of_law_with_a_duty_and_each_act_once():

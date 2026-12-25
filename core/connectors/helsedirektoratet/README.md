@@ -55,6 +55,12 @@ The law text the page quotes is not kept: it is Lovdata's, and the build already
 
 Helse- og omsorgstjenesteloven med kommentarer: 13 pages, 90 section blocks, 89 with a comment. Chapters 1 to 4 are written; the directorate says that the rest is being written.
 
+## What was added on 25 Dec 2026
+
+Personer uten fast opphold i riket (last changed 8 June 2026), which comments on each section of forskrift 16 December 2011 no. 1255. It is not called "med kommentarer" and is not in the sitemap, so it is asked for by name (`NAMED`, `NOT_IN_THE_SITEMAP`): 8 section blocks, 7 with a comment. Comments to a letter ("§ 5 bokstav a") are blocks of their own without a link to the section. Their text goes after the comment to the section above, under its own heading, and only when the heading names that section. Chapters 4 and 5, on payment, are not set out by section and are not in these records; what they ask of a kommune is in `core/publish/drafts/circular_requirements.jsonl`.
+
+The directorate has 21 rundskriv in its sitemap. The others with requirements for kommuner are not set out by section either. One of them, on child welfare and health, is read for its requirements in the same file. Not read yet: the police and health services, coercion against people with intellectual disabilities (a PDF from 2015), voluntary organisations, images and recordings, and the development of AI.
+
 ## A comment goes on under its own headings
 
 A heading inside a comment ("Første ledd", "10.1.1 Virkeområde") used to end it. Until 25 December 2026, 34 of 232 comments were therefore cut short, 11 of them to nothing. The comment now goes on under the heading, and ends where the page's own block ends.
@@ -62,5 +68,5 @@ A heading inside a comment ("Første ledd", "10.1.1 Virkeområde") used to end i
 ## Licence and limits
 
 - **Licence.** Helsedirektoratet states that content fetched from helsedirektoratet.no is under the Norwegian licence for public data (NLOD), and that Helsedirektoratet is to be named as the source (helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten, read 21 Dec 2026). That page is about the directorate's open data APIs; the rundskriv pages are ordinary web pages, not API content. So the licence is not marked as verified (rule 6): it is NLOD as the publisher states it for its open data, as for SSB and Felles datakatalog.
-- **Limits.** robots.txt allows `/rundskriv/`. `commentaries` refuses any address but the sitemap and the shape `/rundskriv/<name>-med-kommentarer/<page>`. robots.txt allows `/veiledere/` too (read 23 Dec 2026), and `guides` refuses any address that is not in its list.
+- **Limits.** robots.txt allows `/rundskriv/`. `commentaries` refuses any address but the sitemap, the shape `/rundskriv/<name>-med-kommentarer/<page>` and the pages of the rundskriv in `NAMED`. robots.txt allows `/veiledere/` too (read 23 Dec 2026), and `guides` refuses any address that is not in its list.
 - **Approval.** The owner approved Helsedirektoratet as a source under the grant recorded on issue #191.
