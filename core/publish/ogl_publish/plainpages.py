@@ -697,6 +697,34 @@ def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[st
     return body
 
 
+def _ministry_hearings(pages: _Pages, name: str) -> list[str]:
+    """The hearings ministry.js shows on the ministry's page. A plain page has no clock, so it lists the deadlines from the day of the law data on and says that day."""
+    title, held = '<h2 id="horinger">Høringer</h2>', pages.data("hearings.json", {})
+    source = "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"
+    if not held:
+        return [title, p("Vi fikk ikke hentet høringene da siden ble bygget. Det betyr ikke at det ikke finnes. ", pages.web(source, "Se dem hos regjeringen.no"), ".")]
+    since, sent = str((pages.build["build"].get("law_data_as_of") or {}).get("laws") or "")[:10], held["ministry_consultations"]
+    mine = {d[0] for d in pages.data("documents.json") if name in (d[12] or [])}
+
+    def end(h: dict[str, Any]) -> str:
+        return h.get("deadline") or h.get("input_deadline") or h.get("start") or ""
+
+    def line(h: dict[str, Any]) -> str:
+        who = h["committee"] if "cases" in h else h["ministry"]
+        what = "Frist" if "cases" not in h or h["input_deadline"] else "Holdes"
+        return f"{what} {day(end(h))}: " + pages.web(h["url"], h["cases"][0]["title"] if "cases" in h else h["title"]) + (f" ({escape(who)})" if who else "")
+    coming = sorted((h for h in [*held["storting_hearings"], *(sent or [])] if end(h)[:10] >= since and end(h) and not h.get("cancelled")), key=end)
+    own = [h for h in coming if h.get("ministry") == name]
+    others = [h for h in coming if h.get("ministry") != name and any(law["document_id"] in mine for law in h["laws"])]
+    dated, saved = any(c["deadline"] for c in sent or []), max((c["list_saved"] for c in sent or [] if c["list_saved"]), default=None)
+    return [title, p(f"Her står høringer med frist {day(since)} eller senere. Noen av fristene kan ha gått ut når du leser dette."),
+            *([p("Sendt ut av departementet:") + ul(map(line, own)) if own else p("Vi fant ingen fra dette departementet.")] if dated else []),
+            p("Høringer som nevner en lov der Lovdata oppgir dette departementet. Et program har funnet lovens navn i tittelen eller omtalen, og det kan ta feil. [Ikke validert]") + ul(map(line, others)) if others
+            else p("Vi fant ingen " + ("andre " if dated else "") + "høringer som nevner en lov der Lovdata oppgir dette departementet."),
+            p("Høringene fra departementene er fra ", pages.web(source, "listen hos regjeringen.no"), f", lagret {day(saved)}. Nye høringer og endrede frister etter den dagen er ikke med.") if saved
+            else "" if dated else p("Fristene for høringene fra departementene er ikke i dataene våre. ", pages.web(source, "Se dem hos regjeringen.no"), ".")]
+
+
 def _ministries(pages: _Pages) -> None:
     listing, held = "departementer.html", pages.data("ministries.json", {})
     rows, files = sorted(held.get("rows", []), key=lambda r: r["ministry"].lower()), {f["ministry"]: f["file"] for f in held.get("files", [])}
@@ -712,7 +740,9 @@ def _ministries(pages: _Pages) -> None:
         p("Hvert departement med statsbudsjettet, hvem tjenestene er for, hva Riksrevisjonen har funnet, og ideer til forbedring.") if files else p("Vi fikk ikke hentet budsjettet, brukertallene, årsverkene eller rapportene fra Riksrevisjonen da siden ble bygget."), ul(map(said, rows))], ["ministries"], "departementer", ["ministries.json"])
     for name, file in files.items():
         here = ministry_file(name)
-        pages.write(here, name, _ministry(pages, here, name, pages.data(file)), ["ministries"], f"departementer/{quote(name, safe='')}", [file])
+        heard = [f for f in ("hearings.json",) if (pages.out / "data" / f).is_file()]
+        pages.write(here, name, _ministry(pages, here, name, pages.data(file)) + _ministry_hearings(pages, name), ["ministries", *(["hearings"] if heard else [])],
+                    f"departementer/{quote(name, safe='')}", [file, *heard])
 
 
 def _service_areas(pages: _Pages, areas: list[dict[str, Any]]) -> None:

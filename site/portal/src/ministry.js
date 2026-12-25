@@ -2,7 +2,7 @@
 // The AI summary stands first, in its box, with the decisions, the alternatives and the ideas. Under it are the figures and the findings it rests on, each with its
 // source (ogl_publish.ministry). Riksrevisjonen's words are its own; which counts speak to a ministry is our choice, and the page says so. The laws come last.
 const ministry = (() => {
-const PLACES = ["riksrevisjonen", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
+const PLACES = ["riksrevisjonen", "horinger", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
 const GROUP = { operations: "Drift", investment: "Investeringer", transfers_within_state: "Overføringer til andre deler av staten", transfers_to_kommuner: "Overføringer til kommuner og fylkeskommuner", transfers_to_others: "Overføringer til personer, foretak, organisasjoner og andre" };
 const GRADES = ["sterkt kritikkverdig", "kritikkverdig", "ikke tilfredsstillende"];
 const heading = (id, words) => el("h2", { id: "d-" + id, tabindex: "-1" }, words), kr = amount => kroner(amount / 1000), source = (...parts) => el("p", { class: "soft source" }, "Kilde: ", parts);
@@ -91,11 +91,31 @@ function staffPart(s) {
     country.bars(years.map(y => ({ name: y, said: number(s.fte[y]), parts: [{ n: s.fte[y], look: "solid", words: "Årsverk" }] })), Math.max(...years.map(y => s.fte[y])), "Avtalte årsverk år for år"), source(outside(s.url, "SSB, tabell " + s.table), "."));
 }
 
+// What can be answered now: the consultations the ministry has sent out itself, and the others that name one of its laws (hearings.js). `body` is null when the build read none.
+const HEARINGS = "https://www.regjeringen.no/no/dokument/hoyringar/id1763/";
+function hearingsPart(name, documents, body, now = Date.now()) {
+  if (!body) return missing("horinger", "Høringer med åpen frist", "høringene", HEARINGS, "Se dem hos regjeringen.no");
+  const SHOWN = 3, sent = body.data.ministry_consultations, dated = (sent || []).some(c => c.deadline), ids = new Set(documents.map(d => d.id)), names = h => h.laws.some(l => ids.has(l.document_id));
+  const open = openOnes(body.data, now), own = open.filter(h => h.ministry === name), others = open.filter(h => h.ministry !== name && names(h)), fed = undated(body.data).filter(names);
+  const list = rows => rows.length ? [el("ul", { class: "list" }, rows.slice(0, SHOWN).map(h => hearingItem(h, now))),
+    rows.length > SHOWN ? folded("Vis " + number(rows.length - SHOWN) + " til", el("ul", { class: "list" }, rows.slice(SHOWN).map(h => hearingItem(h, now)))) : null] : null;
+  return el("section", {}, heading("horinger", "Høringer med åpen frist"),
+    dated ? [el("h3", {}, "Sendt ut av departementet"), el("p", {}, own.length ? "Departementet har " + hearingCount(own.length) + " som " + (own.length === 1 ? "er åpen" : "er åpne") + " for svar. Den første fristen er " + day(hearingEnd(own[0])) + " (" + daysLeft(hearingEnd(own[0]), now) + ")." : "Vi fant ingen høringer fra dette departementet med åpen frist."), list(own)] : null,
+    el("h3", {}, dated ? "Andre høringer som nevner en lov under departementet" : "Høringer som nevner en lov under departementet"),
+    el("p", {}, others.length || fed.length ? [dated ? "Fra Stortinget eller andre departementer. " : null, "Lovdata oppgir dette departementet for loven. Et program har funnet lovens navn i tittelen eller omtalen. Det kan ta feil. ", notReviewed()]
+      : "Vi fant ingen åpne høringer " + (dated ? "fra Stortinget eller andre departementer" : "i Stortinget") + " som nevner en lov der Lovdata oppgir dette departementet."),
+    list(others), undatedFold(fed, now), ministriesNote(sent), el("p", { class: "go" }, link("horinger", "Se alle høringene")));
+}
+// Set in after the page is drawn, so that the page does not wait for the list or fall with it.
+async function putHearings(place, name, documents) {
+  try { place.replaceChildren(hearingsPart(name, documents, await api("/hearings").catch(notThere))); }
+  catch (error) { if (!error || !error.failed) throw error; place.replaceChildren(el("section", {}, heading("horinger", "Høringer med åpen frist"), notFetched("høringene", () => putHearings(place, name, documents)))); }
+}
+
 const unknown = m => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul", {}, [
   "Hvor gode tjenestene er for dem som bruker dem. Tallene viser penger, folk og antall.", "Hva departementet har gjort etter kritikken fra Riksrevisjonen.",
   m.lines && m.lines.length ? "Hvor mange som har rett til hver tjeneste. Vi viser hvem som bruker den, eller hvem som har alderen for det." : null,
-  ].filter(Boolean).map(t => el("li", {}, t))),
-  el("p", {}, "Det departementet selv har på høring, står på en egen side: ", link("horinger", "Se høringene fra departementene, med frister"), "."));
+  ].filter(Boolean).map(t => el("li", {}, t))));
 
 const NO_BRIEF = "KI-oppsummeringen er ikke med denne gangen. Vi viser den bare når alle tallene den bygger på, er hentet og er de samme som da den ble skrevet.";
 const NO_PAGE = " er ikke et departement, men Lovdata oppgir navnet i noen lover eller forskrifter. Derfor har vi ikke laget en side med budsjett, tall og rapporter her. Under står lovene og forskriftene.";   // own_page false: nothing failed, there is nothing to fetch
@@ -109,16 +129,18 @@ async function openMinistry(...args) {
   const place = args.length > 1 && PLACES.includes(args.at(-1)) ? args.pop() : null, name = args.join("/");
   const body = await api("/ministries/" + enc(name)), m = body.data, held = [m.budget, m.staff, m.lines, m.audits].some(Boolean);
   visit(short(name, 30));
-  const parts = !held ? [] : [["riksrevisjonen", "Riksrevisjonen"], !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
+  const parts = !held ? [] : [["riksrevisjonen", "Riksrevisjonen"], m.own_page ? ["horinger", "Høringer"] : null, !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
+  const heard = m.own_page ? el("div", {}, el("section", {}, heading("horinger", "Høringer med åpen frist"), el("p", { class: "soft" }, "Henter høringene."))) : null;
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, m.own_page ? "Departement" : "Lover og forskrifter"), el("h1", { class: "small" }, name),
     held ? glance(name, m) : null,
     m.brief ? brief.draw(m.brief, name, null, null, [], { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m),
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
-    held ? [auditsPart(name, m.audits), linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
+    held ? auditsPart(name, m.audits) : null, heard, held ? [linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
     el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
   foot(body);
-  const target = place && document.getElementById("d-" + place);
-  if (target) setTimeout(() => { target.scrollIntoView(); target.focus({ preventScroll: true }); }, 0);   // after the route has put the reader at the top
+  const jump = () => setTimeout(() => { const target = document.getElementById("d-" + place); if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); } }, 0);   // after the route has put the reader at the top
+  const filled = heard ? putHearings(heard, name, m.documents) : Promise.resolve();
+  if (place) filled.finally(jump);   // the list pushes down what stands under it, so the jump waits for it
 }
 
 // The list: what each ministry has to decide on, in one line that AI wrote and is marked as such, and three figures. By name, so nobody is ranked.
@@ -136,5 +158,5 @@ function waiting(rows) {
   return !rows || !rows.length ? null : el("section", {}, el("h2", {}, "Rapporter Stortinget ikke er ferdig med"), el("p", {}, "Riksrevisjonen har levert disse. Vi viser funnene på siden til departementet når komiteen har behandlet dem."),
     el("ul", {}, rows.map(a => el("li", {}, outside(a.document_url, a.title), " ", el("span", { class: "soft" }, auditName(a) + ". "), outside(a.case_url, "Se saken")))));
 }
-return { open: openMinistry, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
+return { open: openMinistry, cards, waiting, glance, auditsPart, hearingsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
 })();
