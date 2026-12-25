@@ -27,7 +27,7 @@ The check follows 127,724 links in the text in force and gives 4,650 rows. For 3
 
 A row is one section and one provision it cites. A section that cites two sections of the same repealed law is two rows.
 
-**These are not counts of faults.** They stay off the portal until a second reader, best a lawyer, has measured how many are right.
+**These are not counts of faults.** Since 24 December 2026 the portal shows the rows as possible faults that anyone can check with proof (issue #559), and says that it does not know how many are right.
 
 ## Against the first test
 
@@ -50,5 +50,8 @@ In laws the same reading judged 52 of the 177 to cite old law on purpose, 16 to 
 
 ## Next
 
-1. A lawyer reads a random sample of rows with `set_aside` null, laws and regulations apart. Then a count can be shown.
-2. The nightly build does not make the table yet, since its counts would then stand in `data/build.json`. When the sample is read, `scripts/netlify_build.sh` needs the command `repeals` on the packs it already has, and `--repeals`. `NOT_PASSED_YET` in `tests/test_build_script.py` names it until then.
+The owner decided on 23 December 2026 not to wait for a lawyer: "anyone can join in the improvement and bughunt by uploading proof". So (issue #559):
+
+1. The nightly build makes the table, and the page `#outdated-references` lists the rows with `set_aside` null.
+2. Whoever knows a row sends a report with a source. When the source has been opened and says what the report says, a line goes into `core/publish/checks/outdated_references.jsonl`, and the row shows it.
+3. A share of right rows can be given when the 100 rows drawn at random (`in_sample`) are all read. Reports alone cannot give it, since people report what looks wrong.

@@ -4,8 +4,8 @@ A link to the front of a table leaves the reader to find the kommune, the row an
 answers a plain page for a selection, so a link can open on the one figure. The address is made here and put in the build;
 nothing is asked for, neither by the build nor by the page. The reader opens it, or does not.
 
-Each part is ``{"label", "url", "value"}``: what the reader finds there, the address, and our own figure for it. Where the
-address gives several rows, their sum is the value, and the label says so. ``scripts/exact_figures.py`` holds the two against
+Each part is ``{"label", "url", "value", "rows"}``: what the reader finds there, the address, our own figure for it, and how many
+rows the address gives. With more than one, SSB does not print the figure: their sum is ours, and the label says so. ``scripts/exact_figures.py`` holds the two against
 each other. A figure this module has no selection for gets no part, and keeps its link to the whole table.
 """
 
@@ -54,7 +54,7 @@ def residents(region: str, group: str, year: str, value: float, alternative: str
     if contents is None:
         return None
     select = [("valueCodes[Region]", region)]
-    label = _in_words(group)
+    label, rows = _in_words(group), 1
     if group != "all":  # left out, SSB sums every age, as it sums women and men
         first, last = _ages(group)
         if (first, last) in _GROUPS:
@@ -63,9 +63,9 @@ def residents(region: str, group: str, year: str, value: float, alternative: str
         else:
             ages = [f"{age:03d}" for age in range(int(first), int(last or 104) + 1)] + ([] if last else ["105+"])
             select.append(("valueCodes[Alder]", ",".join(ages)))
-            label += ", alder for alder"
+            label, rows = label + ", alder for alder", len(ages)
     select += [("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", year)]
-    return {"label": f"{label}, {year}" + (f", {_SERIES[alternative]}" if alternative else ""), "url": _address(PROJECTED if alternative else REGISTERED, select), "value": value}
+    return {"label": f"{label}, {year}" + (f", {_SERIES[alternative]}" if alternative else ""), "url": _address(PROJECTED if alternative else REGISTERED, select), "value": value, "rows": rows}
 
 
 def spending(region: str, functions: Sequence[str], column: str, year: str, value: float) -> dict[str, Any] | None:
@@ -75,7 +75,7 @@ def spending(region: str, functions: Sequence[str], column: str, year: str, valu
     art, words = ARTS[column]
     return {"label": f"{words[0].upper()}{words[1:]}, {year}" + (f", {len(functions)} rader som legges sammen" if len(functions) > 1 else ""),
             "url": _address(ACCOUNTS, [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKregnskapsomfa0000]", "A"), ("valueCodes[KOKfunksjon0000]", ",".join(functions)),
-                                       ("valueCodes[KOKart0000]", art), ("valueCodes[ContentsCode]", "KOSbelop0000"), ("valueCodes[Tid]", year)]), "value": value}
+                                       ("valueCodes[KOKart0000]", art), ("valueCodes[ContentsCode]", "KOSbelop0000"), ("valueCodes[Tid]", year)]), "value": value, "rows": len(functions)}
 
 
 def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, Any] | None:
@@ -85,7 +85,7 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
     code, words = KEYS[figure]
     return {"label": f"{words[0].upper()}{words[1:]}, {year}" + (", landet" if region == COUNTRY_OF_KOMMUNER else ""),
             "url": _address(KEY_FIGURES, [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKartkap0000]", code), ("valueCodes[ContentsCode]", "KOSbelopbrinv0000"), ("valueCodes[Tid]", year)]),
-            "value": value}
+            "value": value, "rows": 1}
 
 
 def parts_of(table: str, column: str, row: Mapping[str, Any], line: Mapping[str, Any], of_today: Mapping[str, Any]) -> list[dict[str, Any]]:

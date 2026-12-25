@@ -312,6 +312,13 @@ mkdir -p "$WORK/law-changes"
 stored law-changes --out "$WORK/law-changes" -- -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
 wc -l "$WORK/law-changes/law_changes.jsonl"
 
+# The laws and regulations each act says it repeals whole (issues #554 and #559): the same packs again, nothing fetched. With them the
+# build lists references in current law to provisions that are gone, as possible faults for anyone to check with proof.
+step "Norsk Lovtidend: what each act repeals"
+mkdir -p "$WORK/repeals"
+stored repeals --out "$WORK/repeals" -- -m lovtidend repeals "${lovtidend_packs[@]}" --out "$WORK/repeals" > "$WORK/repeals.log"
+wc -l "$WORK/repeals/repeals.jsonl"
+
 # Users and cost of service areas (issue #18), with SSB's figures asked for above. This project's own links from a section to a
 # service area are looked up in tonight's pack of laws, and the accounts are put on the lines of cost. The links are
 # unreviewed and the build holds them there.
@@ -364,7 +371,8 @@ publishers=()
 [ ! -s "$PUBLISHERS/bufdir_statements.jsonl" ] || publishers+=(--bufdir-statements "$PUBLISHERS/bufdir_statements.jsonl")
 [ ! -s "$PUBLISHERS/storting_recommendations.jsonl" ] || publishers+=(--recommendations "$PUBLISHERS/storting_recommendations.jsonl")
 [ ! -s "$PUBLISHERS/court_decisions.jsonl" ] || publishers+=(--court-decisions "$PUBLISHERS/court_decisions.jsonl")
-echo "$((${#publishers[@]} / 2)) of 7 sources go into the build"
+[ ! -s "$PUBLISHERS/bill_remarks.jsonl" ] || publishers+=(--bill-remarks "$PUBLISHERS/bill_remarks.jsonl")
+echo "$((${#publishers[@]} / 2)) of 8 sources go into the build"
 
 # What the outside links answered when they were last asked (issue #424). The build asks none of them: a weekly workflow
 # (.github/workflows/link-status.yml) does, and keeps one file on a release of this repository, which this step fetches.
@@ -421,6 +429,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
+  --repeals "$WORK/repeals/repeals.jsonl" --reference-checks core/publish/checks/outdated_references.jsonl \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
   ${guides[@]+"${guides[@]}"} \
@@ -499,6 +508,12 @@ step "the page's own reader, run over the folder, against the database (stops he
 # How this build was made, for a person without access to the host's log: how many steps came from the store. It is a file of
 # its own, since it is about the build and not the law: every other file is the same with a store and without (issue #432).
 printf '{"found":%s,"reused":%s,"steps":%s}\n' "$store_found" "$reused" "$steps" > dist/data/store.json
+
+# What "Dette arbeider vi med" says (issue #645): the issues with the label portal, and how far each has come, from GitHub's open
+# API. A file of its own like store.json, since it is about the work and not the law. When GitHub does not answer, the list on
+# the live site is kept with its date, and with none the page links to the issues. It never stops the build.
+step "what is on its way (GitHub's issues)"
+"$PYTHON" scripts/on_the_way.py --out dist/data/on_the_way.json --live "$LIVE" || echo "the list of what is on its way was not made" >&2
 
 # The earlier page for six sections (site/index.html) is not copied into dist/. Its data file is built from sources whose
 # licence the contract marks as not verified (SSB, Klass, Felles datakatalog), and issue #125 says such data is linked

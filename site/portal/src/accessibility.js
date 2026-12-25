@@ -2,10 +2,31 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 59, widths: [1920, 2560, 375], axe: "4.14.1", build: "ba5168962205a078f", faults: 0,
-  open: 3804, openInUtforsk: 1204, openLow: 6, openLeft: 101, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 57, widths: [1920, 2560, 375], axe: "4.14.1", build: "bb7fe0a4df4ca5a68", faults: 0,
+  open: 2345, openLow: 6, openLeft: 95, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
+// That run also measured the graph in Utforsk (one route, 1204 places axe could not decide, 2 of them still undecided). The graph was taken away the same
+// day, so its share is taken out of the figures above, and what stands there now is measured apart below. openLow is what the run before it found.
+// The pages that came after that run, each measured for itself with --only (issue #620). A change that adds a page adds one line here, in alphabetical
+// order by route, and leaves the figures above alone; the page adds them up. A new run of the whole battery empties the list.
+// `open` is what axe could not decide on the page, and `left` what is still undecided.
+const MEASURED_APART = [
+  { route: "for", what: "siden for utrederen", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
+  { route: "for-departement", what: "siden for departementslederen", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
+  { route: "for-skjemaeier", what: "siden for skjemaeieren", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
+  { route: "formotet", what: "listen over saker før møtet", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
+  { route: "formotet-sak", what: "siden «Før møtet» for én sak", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
+  { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
+  { route: "outdated-references", what: "listen over mulige utdaterte henvisninger", day: "2026-12-24", build: "bea9e2776e810904f", faults: 0, open: 11, left: 4 },
+  { route: "utforsk", what: "lovpyramiden i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 172, left: 16 },
+  { route: "utforsk-tabell", what: "tabellen i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 96, left: 0 },
+];
+function measured(run, apart) {
+  const more = key => apart.reduce((n, a) => n + a[key], 0);
+  return { ...run, routes: run.routes + apart.length, faults: run.faults + more("faults"), open: run.open + more("open"),
+    openInUtforsk: apart.filter(a => /^utforsk/.test(a.route)).reduce((n, a) => n + a.open, 0), openLeft: run.openLeft + more("left") };
+}
 async function accessibilityView() {
-  const r = ACCESSIBILITY_RUN, body = await api("/build").catch(() => null);
+  const r = measured(ACCESSIBILITY_RUN, MEASURED_APART), body = await api("/build").catch(() => null);
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Tilgjengelighetserklæring"),
@@ -23,7 +44,7 @@ async function accessibilityView() {
     part("Dette fant målingen",
       el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
       el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
-      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk: navn i grafen som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det er rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk, i en graf som siden er byttet ut med lovpyramiden: navn som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det ble rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle. Blant dem er også pilene og tegnene på fire knapper i lovpyramiden, der spørsmålet var om knappens navn passer med det du ser." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
@@ -34,6 +55,6 @@ async function accessibilityView() {
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",
       el("p", {}, el("a", { href: "#feedback" }, "Si fra i skjemaet her på siden"), ". Det krever ingen konto. Meldingen blir offentlig, så ikke skriv helseopplysninger eller andre personopplysninger."),
-      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
+      el("p", { class: "soft" }, "Programmet som måler, ligger åpent ", el("a", { href: REPO + "/blob/main/scripts/accessibility_check.mjs", rel: "noopener" }, "i prosjektet på GitHub"), ". Målt på bygget ", el("code", {}, r.build), r.live ? ", som var ute da målingen ble gjort." : ", et fullt bygg som ble laget til målingen samme dag, og ikke det som var ute på nettstedet.", MEASURED_APART.length ? [" Disse sidene er målt for seg og regnet med i tallene: ", MEASURED_APART.map((a, i) => [i ? "; " : "", a.what + ", " + day(a.day) + ", på bygget ", el("code", {}, a.build)]), "."] : null, " Nettstedet kan ha fått nyere data siden; hvilket bygg du ser nå, står nederst på siden.")));
   foot(body);
 }

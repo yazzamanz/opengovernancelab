@@ -762,8 +762,21 @@ class GraphBuilder:
         self.bare_links: dict[tuple[str, str, str], list[Tag]] = {}
         self._named_links: set[tuple[str, str, str]] = set()
         self.sections_with_words_left_out: list[str] = []
+        self.pictures: set[int] = set()  # id() of each picture that the node of its section tells of
         self.acts_by_name: dict[str, str] = {}
         self.in_sections: set[int] = set()  # id() of each element that is a section of the graph: what stands in no such element is outside_text
+
+    def count_pictures(self, element: Tag) -> None:
+        """Say on the section made last how many pictures its element has. They are not carried, and the page says that they stand there (issue #516)."""
+        found = _pictures(element)
+        if found:
+            self.nodes[-1]["pictures"] = len(found)
+            self.pictures.update(id(p) for p in found)
+
+    def say_where_the_ledd_stand(self, element: Tag) -> None:
+        """Say on the section made last that its ledd stand inside numbered parts, so that no one counts the parts as ledd (issue #522)."""
+        if _ledd_stand_inside_parts(element):
+            self.nodes[-1]["ledd_inside_parts"] = True
 
     def add_node(self, node: dict[str, Any], *, allow_existing: bool = False) -> str:
         node_id = str(node["id"])
@@ -1555,6 +1568,37 @@ def _section_blocks(section: Tag, *, act: bool = False) -> list[tuple[str, str, 
     return blocks
 
 
+_PART_IN_BRACKETS_RE = re.compile(r"[\W_]*\(\w+\)\s*")  # "(1)", also "*(3)"
+_HEADING_LIMIT = 120
+
+
+def _opens_with_a_heading(part: Tag) -> tuple[bool, Tag | None]:
+    """Whether the words after "(1)", before any block or list in the part, are a heading: short, and without a verb of ``_VERB``. And that block."""
+    words, after = [], None
+    for child in part.children:
+        if isinstance(child, Tag) and child.name in {"article", "ol", "ul", "table"}:
+            after = child
+            break
+        words.append(child.get_text() if isinstance(child, Tag) else str(child))
+    heading = _PART_IN_BRACKETS_RE.sub("", without_markers(_norm_space("".join(words))), count=1)
+    return 0 < len(heading) <= _HEADING_LIMIT and not re.search(_VERB, f" {heading}", re.IGNORECASE), after
+
+
+def _ledd_stand_inside_parts(element: Tag) -> bool:
+    """True when a section is divided into numbered parts that are not ledd themselves, so that its ledd cannot be counted (issue #522).
+
+    A part written "(1)" is a ledd, and a ``legalP`` in it is a further paragraph of that ledd. Parts of two kinds are not ledd:
+    those with another number ("5.1", "2.", "A.", "«3."), and those where "(1)" has a heading and the text stands in a ``legalP``
+    under it ("(1) (Feriepengegrunnlaget)" in ferieloven § 10). One such heading among ledd changes nothing: the first part must have one.
+    """
+    parts = [p for p in element.find_all("article", class_="numberedLegalP")
+             if p.find_parent("article", class_=["legalP", "numberedLegalP"]) is None and p.find_parent("li") is None and not _is_skipped(p)]
+    if not any(_PART_IN_BRACKETS_RE.match(without_markers(_text_of(p))) for p in parts):
+        return bool(parts)
+    opened = [_opens_with_a_heading(p) for p in parts]
+    return opened[0][0] and any(heading and after is not None and _has_class(after, "legalP") for heading, after in opened)
+
+
 def _other_blocks(tag: Tag, kind: str = OTHER_BLOCK, ledd_key: str | None = None) -> list[tuple[str, str, str | None, str | None]]:
     """A block that is no ledd of its own: its words, and the points of the lists in it."""
     return [
@@ -1611,6 +1655,13 @@ def _is_heading_of_section(tag: Tag) -> bool:
     return isinstance(tag, Tag) and _is_own_heading(tag) and not _has_class(tag, "legalArticleHeader")
 
 
+def _pictures(tag: Tag) -> list[Tag]:
+    """The pictures under an element, or the element itself (issue #516). The little sign for a file type inside a link is no picture of the law."""
+    found = [tag] if tag.name == "img" else tag.find_all("img")
+    return [p for p in found if not any(_is_skipped(e) for e in p.parents if isinstance(e, Tag))
+            and (re.search(r"\d", str(p.get("src") or "")) or p.find_parent("a") is None)]
+
+
 def _outside_signs(main: Tag, in_sections: set[int]) -> str:
     """The words of a document that stand in no section of the graph, as they are in the file, headings and all.
 
@@ -1665,7 +1716,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
         first = len(runs), seen
 
         def end() -> None:
-            if any(_signs(_raw_words(part)) for part in parts):
+            if any(_signs(_raw_words(part)) or (isinstance(part, Tag) and _pictures(part)) for part in parts):
                 runs.append((container, above, seen, list(parts)))
             parts.clear()
 
@@ -1709,7 +1760,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             if number and not _raw_words(point).strip():  # a point to fill in, or taken out: its number is all it says
                 point.string = str(number)
                 del point["data-name"], point["value"]
-        tables = holder.find_all("table")
+        tables, pictures = holder.find_all("table"), len(_pictures(holder))
         for row in holder.find_all("tr"):
             row.insert(0, NavigableString(_ROW))
             for cell in row.find_all(["td", "th"], recursive=False)[1:]:
@@ -1725,6 +1776,7 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             "type": "outside_text", "law_id": document_id, "ordinal": len(nodes) + 1, "after_sections": before,
             "title": titles[id(container)] or None, "headings_above": [titles[id(e)] for e in above if titles[id(e)]], "part": times[anchor], "text": text or None, "tables": len(tables),
             "source_anchor": container.get("id"),
+            **({"pictures": pictures} if pictures else {}),
             **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
         })
         if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
@@ -1987,16 +2039,18 @@ _MORE_SECTIONS = rf"(?:,|og|eller|til|og/eller|[–—-])\s*(?:§+\s*{SECTION_BO
 _BESIDE_SECTION_RE = re.compile(rf"(?:\s*(?:{_PART_OF_SECTION}|{_MORE_SECTIONS}))*+\s*", re.IGNORECASE | re.UNICODE)
 _DATE = r"(?:av\s+)?(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\.?\s+(?P<year>\d{2,4})(?:\s+(?:nr|nummer)\.?\s*(?P<nr>\d+))?"
 # The title of an act in running text. It ends at a sign or at a verb of the sentence. A point in a date ("9. juni"), in "nr." and in "m.v."
-# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn").
+# does not end it, nor does the comma of a list ("produksjon, transport og omsetning av agn"). The last point of "m.v." belongs to the title;
+# the title goes on after it only to a date ("lov om løsgjengeri m.v. av 31. mai 1900").
 _TITLE_LIMIT = 120
 _VERB = r"\s+(?:kan|skal|må|er|var|blir|får|har|gis|gjelder|gjeld|gjelda|fastsettes|oppheves|suspenderes|trer|tilsvarende|bare)(?!\w)"
 _TITLE_ENDS_RE = re.compile(rf"\s*(?:[,.;:()§]|$)|{_VERB}", re.IGNORECASE)
 _DATE_AFTER_TITLE_RE = re.compile(r"^(?P<title>(?:(?!\blov\b|\bforskrift\b).)+?)\s+av\s+(?P<day>\d{1,2})\.?\s*(?P<month>[a-zæøå]+)\s+(?P<year>\d{4})(?:,?\s+nr\.?\s*(?P<nr>\d+))?", re.IGNORECASE)
 _TITLE = (
     rf"(?P<title>(?:(?!{_VERB})"
-    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
+    r"(?:[^,.;:()§]|(?<=\d)\.(?=\s*(?-i:[a-zæøå]))|(?<=\bnr)\.|(?<=\bm)\.(?=\s?[mv]\b)|(?<=[.\sm][mv])\.(?=\s+av\s+\d)|,(?=\s+(?-i:[a-zæøå]+)\s+og\s)))"
     rf"{{3,{_TITLE_LIMIT}}})"
 )
+_AND_SO_ON_RE = re.compile(r"\bm(?:\.\s?)?[mv]$", re.IGNORECASE)
 _IN_AN_ACT_RE = re.compile(
     rf"i\s+(?:(?:lov|lova|loven|forskrift|forskriften|forskrifta)\s+(?:{_DATE}|nr\.?\s*\d+|om\s+(?!at\b){_TITLE})"
     rf"|(?P<name>[a-zæøå][a-zæøå\-]+(?:loven|lova|forskriften|forskrifta))"
@@ -2053,6 +2107,10 @@ def _other_act_named_after(text: str, end: int, builder: GraphBuilder) -> OtherA
             return OtherAct(kind_of_act + "…")
         else:
             words = re.sub(r"(?:\s+(?:av|nr)(?:\s+\d+)?\.?|\s+(?:og|eller|etter|for|ved|til|i|med))+$", "", words)
+            if text.startswith("§", found.end()):  # "… kapittel 4 eller tillegg etter § 3": the next citation has begun
+                words = re.sub(r"\s+(?:og|eller)\s+\w+$", "", words)
+            if _AND_SO_ON_RE.search(words) and text.startswith(".", found.end()):
+                words += "."
     if dated:
         month = next((i for i, m in enumerate(_MONTHS, start=1) if dated.group("month").lower().startswith(m)), 0)
         day = f"{dated.group('year')}-{month:02d}-{int(dated.group('day')):02d}"
@@ -2986,6 +3044,8 @@ def _parse_nlod(
         if id(article) in addresses:
             builder.nodes[-1]["lovdata_url"] = addresses[id(article)]
             builder.nodes[-1]["lovdata_url_built_by"] = "connector"
+        builder.count_pictures(article)
+        builder.say_where_the_ledd_stand(article)
         span = _section_range(article.get("data-name") or "")
         if span:
             builder.nodes[-1]["number_first"], builder.nodes[-1]["number_last"] = span
@@ -3109,6 +3169,8 @@ def _parse_nlod(
                 }
             )
             builder.in_sections.add(id(section))
+            builder.count_pictures(section)
+            builder.say_where_the_ledd_stand(section)
             builder.add_edge("CONTAINS", chapter_id, section_id)
             for ordinal, (text, kind, label, _) in enumerate(parts, start=1):
                 paragraph_id = f"paragraph:{section_id}:{ordinal}"
@@ -3323,6 +3385,7 @@ def parse_law_html(
     builder.resolve_references()
     _add_headings_above(builder, law_node_id, lov_id, nesting)
     # Read last: it takes the file's tree apart, and no node or edge made before it gets another id.
+    in_file = [p for body in soup.find_all("main", class_="documentBody") for p in _pictures(body)]
     outside_texts, outside_left_out = _outside_texts(soup, builder.in_sections, law_node_id)
     for node in outside_texts:
         builder.add_node(node)
@@ -3355,6 +3418,9 @@ def parse_law_html(
             "sections_with_words_left_out": builder.sections_with_words_left_out,
             # Whether a word outside the sections is in no outside_text, or not in its place (issue #515). False unless a reader is at fault.
             "outside_text_left_out": outside_left_out,
+            # Pictures in the file that neither a section nor a text outside the sections tells of (issue #516). 0 unless a reader is at fault.
+            "pictures": len(in_file),  # each once; a chapter and a part of it that are both sections of the graph each tell of the picture in the part
+            "pictures_not_told_of": sum(1 for p in in_file if id(p) not in builder.pictures) - sum(n.get("pictures", 0) for n in outside_texts),
         },
         "nodes": builder.nodes,
         "edges": builder.edges,

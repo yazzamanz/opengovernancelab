@@ -139,18 +139,23 @@ REGULATIONS = {
     "sf/sf-20030303-0003.xml": document(R, "Forskrift om siteringer", section(R, "1", f"Se {link('forskrift/1990-01-06-7', 'forskrift 6. januar 1990 nr. 7')} og {link(B + '/§9', '§ 9')}."),
                                         section(R, "2", f"Se {link(B + '/§3', '§ 3')}.")),
 }
-DOCUMENT = Table(name="document", description="d", key=("id",), columns=(Column("id"), Column("source_path")))
-SECTION = Table(name="section", description="s", key=("id",), columns=(Column("id"),))
+DOCUMENT = Table(name="document", description="d", key=("id",), columns=(Column("id"), Column("source_path"), Column("title")))
+SECTION = Table(name="section", description="s", key=("id",), columns=(Column("id"), Column("title"), Column("text")))
 FEW = {"fewest_repeals": 1, "fewest_links": 1}
 
 
-def made(tmp_path: Path, repeals_file: Path) -> Build:
+def made(tmp_path: Path, repeals_file: Path, checks: list[dict] | None = None) -> Build:
     lovdata = dict(source="lovdata", licence="NLOD-2.0", licence_verified=True, attribution="Lovdata")
     build = Build([Input(name="laws_pack", path=str(_pack(tmp_path / "laws.tar.bz2", {k: (v, 1) for k, v in LAWS.items()})), **lovdata),
                    Input(name="regulations_pack", path=str(_pack(tmp_path / "regs.tar.bz2", {k: (v, 1) for k, v in REGULATIONS.items()})), **lovdata),
                    Input(name=step.INPUT, path=str(repeals_file), **LOVTIDEND, content_sha256=step.records_sha256(repeals_file), sha256_covers=step.COVERS)])
-    build.add(DOCUMENT, [{"id": step.document_of(k)[0], "source_path": None} for k in (A, B, R)])
-    build.add(SECTION, [{"id": f"section:{k.split('/')[1]}:paragraf-{n}"} for k, numbers in ((A, range(1, 8)), (B, (1, 2, 3)), (R, (1, 2))) for n in numbers])
+    build.add(DOCUMENT, [{"id": step.document_of(k)[0], "source_path": None, "title": "Lov"} for k in (A, B, R)])
+    if checks is not None:
+        path = tmp_path / "checks.jsonl"
+        path.write_text("".join(json.dumps(c) + "\n" for c in checks), "utf-8")
+        build.inputs.append(Input(name=step.CHECKS, path=str(path), source="this project's checks", licence="Apache-2.0", licence_verified=False, attribution="Prosjektet"))
+        build.input_sha256[step.CHECKS] = "0" * 64
+    build.add(SECTION, [{"id": f"section:{k.split('/')[1]}:paragraf-{n}", "title": "Om noe", "text": "Kommunen skal." if (k, n) == (A, 2) else "Tekst."} for k, numbers in ((A, range(1, 8)), (B, (1, 2, 3)), (R, (1, 2))) for n in numbers])
     return build
 
 
@@ -212,3 +217,65 @@ def test_packs_that_were_not_read_whole_stop_the_build(tmp_path, repeals_file):
     build = made(tmp_path, repeals_file)
     step.run(build, {})
     assert {c["check"].split(": ")[1] for c in build.checks if not c["passed"]} == {"Lovtidend's packs were read whole", "the links of both packs were read"}
+
+
+# --- what somebody has checked, with proof (issue #559) --------------------------------------------------------------
+
+def checked(row: dict, **other) -> dict:
+    return {"reference_id": row["id"], "section_id": row["section_id"], "cited_document_id": row["cited_document_id"], "answer": "outdated", "source": "https://lovdata.no/dokument/LTI/lov/2021-12-10-1",
+            "source_says": "Fra samme tid oppheves lov 5. januar 1990 nr. 5.", "report": "https://github.com/yazzamanz/opengovernancelab/issues/1", "checked_on": "2026-12-24", **other}
+
+
+def with_checks(tmp_path, repeals_file, checks: list[dict]) -> Build:
+    build = made(tmp_path, repeals_file, checks)
+    step.run(build, FEW)
+    return build
+
+
+def test_checks_that_disagree_are_both_kept_and_the_row_stays_unreviewed(tmp_path, repeals_file, rows):
+    row = rows["2001-01-01-1:paragraf-2", "document_repealed"]
+    build = with_checks(tmp_path, repeals_file, [checked(row), checked(row, answer="right", report="https://github.com/yazzamanz/opengovernancelab/issues/2"), checked(row, reference_id="outdated:" + "0" * 20)])
+    assert [c for c in build.checks if not c["passed"]] == []
+    assert sorted(c["answer"] for c in build.rows("outdated_reference_check")) == ["outdated", "right"]
+    notes = build.notes["outdated_references"]
+    assert (notes["checked"], notes["checks_of_rows_that_are_gone"], notes["reviewed"]) == (1, 1, 0)   # a row the law has put in order takes its check with it
+    assert {r["review_status"] for r in build.rows("outdated_reference")} == {"unreviewed"}
+    build.write(tmp_path / "with")
+
+
+@pytest.mark.parametrize("wrong, words", [
+    ({"answer": "feil"}, "answer is not"), ({"source": "https://lovdata.no/"}, "source is not"), ({"source": "http://lovdata.no/a"}, "source is not"), ({"source_says": " "}, "the fields are not"),
+    ({"report": "https://github.com/else/where/issues/1"}, "report is not"), ({"checked_on": "i dag"}, "checked_on is not"), ({"cited_document_id": "law:1999-01-01-1"}, "another reference"),
+    ({"checked_by": "Kari"}, "the fields are not")])
+def test_a_check_without_its_proof_or_with_a_field_of_its_own_stops_the_build(tmp_path, repeals_file, rows, wrong, words):
+    build = with_checks(tmp_path, repeals_file, [checked(rows["2001-01-01-1:paragraf-2", "document_repealed"], **wrong)])
+    with pytest.raises(BuildFailed, match=words):
+        build.write(tmp_path / "with")
+
+
+def test_the_file_of_checks_in_the_repository_can_be_read():
+    path = Path(__file__).parents[1] / "core/publish/checks/outdated_references.jsonl"
+    assert [step._faults(json.loads(line), None) for line in path.read_text("utf-8").splitlines() if line.strip()] in ([], [[]] * len(path.read_text("utf-8").splitlines()))
+
+
+def test_the_sample_is_drawn_among_the_rows_not_set_aside_and_does_not_rest_on_what_they_say(rows, monkeypatch, tmp_path, repeals_file):
+    listed = [r for k, r in rows.items() if k != "notes"]
+    assert all(r["in_sample"] == (r["set_aside"] is None) for r in listed)   # fewer than a hundred: all of them
+    monkeypatch.setattr(step, "SAMPLE", 2)
+    build = with_checks(tmp_path, repeals_file, [])
+    left = sorted(r["id"] for r in build.rows("outdated_reference") if not r["set_aside"])
+    assert sorted(r["id"] for r in build.rows("outdated_reference") if r["in_sample"]) == left[:2]
+
+
+def test_a_row_says_whether_its_section_mentions_a_kommune(rows):
+    assert [k[0] for k, r in rows.items() if k != "notes" and r["mentions_kommune"]] == ["2001-01-01-1:paragraf-2"]
+
+
+@pytest.mark.parametrize("text, mentions", [
+    ("Kommunen skal gi hjelp.", True), ("Forskrift om kommunale avgifter", True), ("fylkeskommunens ansvar", True), ("vertskommunen", True), ("etter kommuneloven § 5-1", True), ("Kommunar og fylke", True),
+    ("elektronisk kommunikasjon", False), ("Nasjonal kommunikasjonsmyndighet", False), ("kommunikasjonskontroll og telekommunikasjonsutstyr", False), ("slik at de kan kommunisere", False),
+    ("Kommunal- og moderniseringsdepartementet fastsetter", False), ("Kommunal- og distriktsdepartementet", False), ("Kommunaldepartementet", False),
+    ("Kommunal- og moderniseringsdepartementet kan pålegge kommunen", True),
+])
+def test_a_word_that_only_begins_like_kommune_and_a_ministry_do_not_count(text, mentions):
+    assert step.mentions_kommune(text) is mentions

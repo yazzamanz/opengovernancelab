@@ -28,7 +28,7 @@ from test_rundskriv_comments_portal import needs_node
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {"care": "service-area-kommune/service_area:proving/0301", "kommune": "kommune/0301", "kommuner": "kommune/alle", "area": "service-area/service_area:proving",
          "section": "section/section:2001-01-01-1:paragraf-1", "lab": "lab/section:2001-01-01-1:paragraf-1", "type": "service-type/service_type:proving",
-         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101"}
+         "duties": "duties-doc/law:2001-01-01-1", "forms": "forms", "changes": "changes", "kinds": "duties", "decisions": "law-decisions", "form": "form/service:brreg:101", "role": "for/utreder"}
 
 
 @pytest.fixture(scope="module")
@@ -80,7 +80,7 @@ def test_the_care_note_begins_with_the_figures_and_keeps_what_they_do_not_say(no
 # What a list, a table or a count needs said about it. The list may be cut; these words may not (QA on PR 480).
 LIMITS = {"kommuner": ["Tallene gjelder hele tjenesteområdet, ikke en enkelt paragraf."],
           "type": ["Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."],
-          "kinds": ["«Riktig i test» er", "KI-lesere"], "decisions": ["Sesjonene som er lest fra Stortinget:"], "form": ["Det betyr ikke at loven eller forskriften er opphevet."]}
+          "kinds": ["«Riktig type i stikkprøve» er", "KI-lesere"], "decisions": ["Sesjonene som er lest fra Stortinget:"], "form": ["Det betyr ikke at loven eller forskriften er opphevet."]}
 
 
 @needs_chrome
@@ -95,6 +95,14 @@ def test_a_build_basis_gives_the_short_note_its_summary_and_who_wrote_it(notes):
     short, whole = notes["type"]["short"], notes["type"]["all"]
     assert "Skrevet av KI (" in short and "Ingen fagperson eller jurist har lest det." in short
     assert "Det KI ser på tvers av kildene" in whole and "Det KI ser på tvers av kildene" not in short
+
+
+@needs_chrome
+def test_a_roles_note_has_one_line_of_sources_and_not_the_list_they_stand_in(notes):
+    """QA on PR 651: the wrapper round the list had the class of the source line, so the whole list came along as the source."""
+    lines = re.findall(r"^Kilder?: .+$", notes["role"]["short"], re.M)
+    assert len(lines) == 1 and len(lines[0].split(". Hentet via ")[0]) < 80 and "Lovdata" in lines[0]
+    assert "Se alle endrede paragrafer" not in lines[0] and "Klart til å arbeide med" not in lines[0]
 
 
 @needs_chrome

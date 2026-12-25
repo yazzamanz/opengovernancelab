@@ -120,10 +120,19 @@ def _levels(words: str) -> list[str]:
     return sorted(found)
 
 
+# Election boards for a district of a Storting or a Sameting election. They are not a kommune's, and neither is riksvalgstyret.
+_OTHER_BOARD_RE = re.compile(r"\b(distrikts|opptellings)valgstyre", re.IGNORECASE)
+
+
+def other_boards_named(words: str) -> list[str]:
+    """The election boards the words name that are not a kommune's or a fylkeskommune's (issue #632)."""
+    return sorted({match.group(1).lower() + "valgstyret" for match in _OTHER_BOARD_RE.finditer(words)})
+
+
 def levels_named(words: str) -> list[str]:
-    """The levels any words name, by the letters or by a body this reader knows. Wider than what the reader marks with: "kommunale organer" names a kommune."""
+    """The levels any words name, by the letters or by a body this reader knows. Wider than what the reader marks with: "kommunale organer" names a kommune. The boards of ``other_boards_named`` and riksvalgstyret name neither."""
     found = set(_levels(words))
-    found |= {"fylkeskommune" if match.group(1) else "kommune" for match in re.finditer(r"(fylkes)?(?:kommun(?!i[ks])|valgstyre|stemmestyre)", words, re.IGNORECASE)}
+    found |= {"fylkeskommune" if match.group(1) else "kommune" for match in re.finditer(r"(fylkes)?(?:kommun(?!i[ks])|(?<!distrikts)(?<!opptellings)(?<!riks)valgstyre|stemmestyre)", words, re.IGNORECASE)}
     return sorted(found)
 
 

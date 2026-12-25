@@ -18,7 +18,6 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
-    "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
 }
@@ -27,7 +26,6 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_NO_PAGE = "no reference of this kind goes on the portal before a second reader has measured how many are right (issue #554, in the contract)"
 NOT_NAMED = {
     ("kor_link", "duty_id"): _ID,
     ("service_type_description", "model_text_id"): _ID,
@@ -46,7 +44,6 @@ NOT_NAMED = {
     ("form", "legal_bases_in_the_packs"): _ANOTHER, ("kor_duty", "legal_bases_in_the_packs"): _ANOTHER,
     ("service_type", "legal_bases_in_build"): _ANOTHER, ("storting_case", "first_event"): _ANOTHER,
     ("section_change", "stands_under"): _ANOTHER, ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
-    ("eu_act_mention", "relation"): _ANOTHER,
     ("section_change_marking", "source_file"): _ID, ("section_change_marking", "in_note"): _ANOTHER,
     ("section_change_marking", "paths"): "the act's own path to each marked part, for machines; the page names the section",
     ("section", "lovdata_url_built_by"): "says who put the address together, for machines",
@@ -72,7 +69,8 @@ NOT_NAMED = {
     ("storting_hearing", "state_as_written"): "Stortinget's own word for the state; the page says what the deadline shows",
     ("circular_requirement", "circular_kind"): _ANOTHER,
     ("circular_requirement", "settled_by"): "the model that settled seven of the rows; the page names the two that read every row",
-    **{("outdated_reference", name): _NO_PAGE for name in ("cited_document_id", "cited_section_id", "cited_paths", "lovdata_footnotes", "method_version", "set_aside")},
+    ("outdated_reference", "set_aside"): "the page's answer leaves out the rows set aside and says so; the reason for each stands in the data (issue #559)",
+    ("outdated_reference", "method_version"): _VERSION, ("outdated_reference_check", "reference_id"): _ID,
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",

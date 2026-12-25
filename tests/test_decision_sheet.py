@@ -40,7 +40,7 @@ def sheet(**more) -> dict:
     return {
         "id": "care-4032", "kind": "decision_sheet", "region_code": "4032", "service_area_id": None, "written_on": "2026-12-22",
         "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed",
-        "question": "Hvordan skal kommunen prøve leker?", "headline": say("Prøvingen koster {net} i dag.", "net"),
+        "question": "Hvordan skal kommunen prøve leker?", "instead_of": None, "headline": say("Prøvingen koster {net} i dag.", "net"),
         "who_decides": say("Kommunen avgjør.", kind="fakta"), "decide_by": {"date": None, "statement": say("Før neste budsjett.", "plan", kind="fakta")},
         "why_now": [say("Etter prøveloven § 1 skal kommunen sikre prøving.", kind="fakta"), say("Planen sier «vi går tom for folk».", "plan", kind="fakta")],
         "as_today": option("Som i dag", None), "options": [option("Del med naboen", "Samarbeid"), option("Lær opp egne", "Arbeid")],
@@ -49,7 +49,8 @@ def sheet(**more) -> dict:
             "duty": {"from": "section", "statement": "Kommunen skal sikre prøving.",
                      "citations": [{"citation": "prøveloven § 1", "quote": "Kommunen skal sikre prøving av leker.", "role": "must"}]},
             "net": {"from": "build", "statement": "Netto driftsutgifter: {value}.", **NET},
-            "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22"},
+            "plan": {"from": "source", "statement": "Kommunen skriver at den mangler folk.", "publisher": "Testkommunen", "title": "Plan", "url": "https://example.org/plan", "read_on": "2026-12-22",
+                     "passages": ["Vi går tom for folk før vi går tom for penger i 2030."]},
         },
         "sections_sha256": sections_fingerprint({S1: {"text": "Kommunen skal sikre prøving av leker. Prøving er gratis."}}), "figures_sha256": fingerprint({"net": 12345}), **more}
 
@@ -96,6 +97,17 @@ def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
     assert facts["plan"]["read_on"] == "2026-12-22"
     assert [tuple(o["points"]) for o in (row["as_today"], *row["options"])] == [POINTS] * 3 and row["as_today"]["points"]["staff"] is None
     assert build.notes["decision_sheet"]["shown"] == 1
+
+
+def test_the_sources_own_words_go_through_as_they_are(tmp_path: Path):   # issue #583
+    (row,) = build_with(tmp_path, sheet()).rows("decision_sheet")
+    assert {f["id"]: f["passages"] for f in row["facts"]} == {**{f["id"]: [] for f in row["facts"]}, "plan": ["Vi går tom for folk før vi går tom for penger i 2030."]}
+
+
+@pytest.mark.parametrize("passages", [None, "Vi går tom for folk.", ["Kort."], ["x" * 701], ["Vi går tom for folk … før pengene."], ["Vi går tom  for folk i kommunen."], ["Vi går tom for folk i kommunen."] * 4, [7]])
+def test_a_passage_that_is_cut_or_not_a_passage_stops_the_build(tmp_path: Path, passages):
+    build = build_with(tmp_path, changed(lambda s: s["facts"]["plan"].update(passages=passages)))
+    assert failed(build) and build.rows("decision_sheet") == []
 
 
 def test_who_decides_and_by_when_may_be_unknown(tmp_path: Path):
@@ -146,6 +158,8 @@ def _lacks_a_point(s):
     ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
     ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen mangler 40 prosent.")),
     ("figure_typed_in", lambda s: s.update(question="Skal vi kutte 5 prosent?")),
+    ("moves_money", lambda s: s["options"][0]["what"].update(text="Flytt pengene fra skolen til omsorgen.")),
+    ("moves_money", lambda s: s["options"][0].update(title="Flytt penger til eldreomsorgen")),
     ("marking", lambda s: s.pop("generated_by")),
     ("marking", lambda s: s.update(review_status="reviewed")),
 ])

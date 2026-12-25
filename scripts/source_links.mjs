@@ -14,7 +14,7 @@
 // On each route:
 //   named     the sources of the view stand under its heading, and each is a link.
 //   itself    a page about one law, regulation, section, form, decision or EU act has a link to that very thing, not only to
-//             the publisher's front page. In Utforsk every window over a change, and the details of one point of each type, are opened.
+//             the publisher's front page. In Utforsk every window over a change, and the details of one law, one regulation and one guidance document, are opened.
 //   visible   that link is drawn and not folded away.
 //   address   a link to a law or regulation at Lovdata (ELI) is the one the build holds for that document. It is compared with
 //             the build's own file, since lovdata.no is never asked by a program (AGENTS.md rule 2).
@@ -57,10 +57,10 @@ async function open(context, address, at) {
   return page;
 }
 
-// Utforsk has its sources in windows and in the details on the right, so each is opened as a reader would.
+// Utforsk has its sources in windows and in the details beside the pyramid, so each is opened as a reader would.
 async function utforsk(page) {
   const seen = [];
-  const take = async (where, root) => seen.push({ where, links: await page.evaluate(linksIn, root), text: await page.evaluate(r => document.querySelector(r).textContent.replace(/\s+/g, " ").trim().slice(0, 80), root) });
+  const take = async (where, root, elsewhere = false) => seen.push({ where, elsewhere, links: await page.evaluate(linksIn, root), text: await page.evaluate(r => document.querySelector(r).textContent.replace(/\s+/g, " ").trim().slice(0, 80), root) });
   // The strip holds each change twice, so that it can run round.
   const changes = await page.evaluate(() => [...new Set([...document.querySelectorAll("#xp [data-news]")].map(b => Number(b.dataset.news)))]);
   for (const i of changes) {
@@ -68,11 +68,15 @@ async function utforsk(page) {
     await take("the window over change " + (i + 1), "#xp-modal .dlg");
     await page.evaluate(() => document.querySelector("#xp-mclose").click());
   }
-  const rows = await page.evaluate(() => [...document.querySelectorAll("#xp-table tbody tr")].map(r => ({ id: r.dataset.row, type: r.dataset.row.split(":")[0] })));
-  for (const type of new Set(rows.map(r => r.type))) {
-    if (type === "service_type") continue;   // the project's own draft: its sources are the sections it is read from
-    await page.evaluate(id => document.querySelector(`#xp-table [data-go="${CSS.escape(id)}"]`).click(), rows.find(r => r.type === type).id);
-    await take("the details of a " + type, "#xp-det");
+  // One item of each type that has a source outside the project, by the way a reader has to it: the table, the type, the first name.
+  // A service is the project's own draft, whose sources are the sections it is read from.
+  for (const type of ["Lov", "Forskrift", "Veiledning"]) {
+    await page.evaluate(() => { location.hash = "utforsk/tabell"; });
+    await page.waitForSelector("#xp-ttype", { state: "visible", timeout: 30000 });
+    if (!await page.evaluate(t => { const s = document.querySelector("#xp-ttype"); if (![...s.options].some(o => o.value === t)) return false; s.value = t; s.dispatchEvent(new Event("change", { bubbles: true })); return true; }, type)) continue;
+    await page.evaluate(() => document.querySelector("#xp-table [data-go]").click());
+    await page.waitForSelector("#xp-pback", { state: "visible", timeout: 30000 });
+    await take("the details of a «" + type + "»", "#xp-ppanel", type === "Veiledning");
   }
   return seen;
 }
@@ -83,9 +87,17 @@ async function look(context, address, route, at, eli) {
     const isOutside = l => /^https?:/.test(l.href), itself = ITSELF[route.name];
     const correct = async l => { const name = documentOf(l.href); if (!name) return; const held = await eli(name); if (held !== l.href) faults.push(`address: ${l.href} is not the address the build holds for the document (${held || "the document is not in the build"})`); };
     if (route.name === "utforsk") {
+      const whole = (await page.evaluate(linksIn, "#xp-pyramid")).filter(isOutside);
+      if (!whole.some(l => l.named && l.drawn)) faults.push("named: no source with a link beside the pyramid");
+      links.push(...whole);
       const seen = await utforsk(page), ways = new Set();
       if (!seen.length) faults.push("itself: no change and no point could be opened");
       for (const s of seen) {
+        if (s.elsewhere) {   // guidance is published by many, so any link out of the portal is the way to it
+          if (!s.links.some(l => isOutside(l) && l.drawn)) faults.push(`itself: ${s.where} has no link to where it is published («${s.text}»)`);
+          links.push(...s.links.filter(isOutside));
+          continue;
+        }
         const out = s.links.filter(l => documentOf(l.href));
         if (!out.length) faults.push(`itself: ${s.where} has no link to the document at Lovdata («${s.text}»)`);
         else if (!out.some(l => l.drawn)) faults.push(`visible: ${s.where} has the link, but folded away`);
@@ -96,7 +108,7 @@ async function look(context, address, route, at, eli) {
       }
       for (const way of [...ways].slice(0, 3)) await open(context, address, way).then(p => p.close(), error => faults.push(`way: #${way} did not open: ${error.message.split("\n")[0]}`));
     } else {
-      links.push(...(await page.evaluate(linksIn, "#view")).filter(isOutside));
+      links.push(...(await page.evaluate(linksIn, route.name === "utforsk-tabell" ? "#xp-table" : "#view")).filter(isOutside));
       if (!links.some(l => l.named && l.drawn)) faults.push("named: no source with a link under the heading");
       const own = itself ? links.filter(l => !l.named && itself.test(l.href)) : [];
       if (itself && !own.length) faults.push("itself: no link to the very thing the page is about");

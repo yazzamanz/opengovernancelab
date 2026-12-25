@@ -84,6 +84,13 @@ def failed(build) -> list[str]:
     return [c["check"] for c in build.checks if not c["passed"]]
 
 
+def test_the_pyramid_marks_guidance_that_ai_tied_as_unreviewed_and_names_the_models(site):
+    dist, served = site
+    for data in (get(served, "/v1/pyramid")["data"], json.loads((dist / "data" / "pyramid.json").read_text("utf-8"))):
+        tied = [n for n in data["nodes"] if n.get("tied_by_ai")]
+        assert len(tied) == 1 and tied[0]["unreviewed"] is True and (tied[0]["generated_by"], tied[0]["checked_by"], tied[0]["read_on"]) == (FABLE, OPUS, step.READ_ON)
+
+
 # --- the readings in the repository ------------------------------------------------------------------------------
 
 
@@ -271,7 +278,7 @@ def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
 def test_the_section_page_has_the_requirements_apart_from_the_duties():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("requirementsBlock(asked)") < page.index("rulingsBlock(rulings)") < page.index('id: "liste-plikt"')
-    assert page.count('"/circular-requirements").catch(notThere)') == 1 and '"circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449)
+    assert page.count('"/circular-requirements").catch(notThere)') == 1 and '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449)
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     assert 'target: "liste-rundskrivkrav", mark: notReviewed' in around and "funnet av KI" in around   # the overview at the top leads down to them
     assert page.count("circularsOf(asked));") == 2   # the line of sources under the heading, for a section and for a law, names them
