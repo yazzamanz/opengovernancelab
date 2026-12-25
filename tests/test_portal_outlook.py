@@ -74,6 +74,9 @@ def test_little_maintenance_is_a_warning_only_under_half_of_the_country_without_
     said = run(tmp_path, "outlook.watchOf(m).map(w => w.title)", spends(55), spends(56), spends(20, 90), spends(20, None), spends(None))
     title = "Vedlikehold av bygg: {} kroner per kvadratmeter her, 112 i landet uten Oslo"
     assert said == [[title.format(55)], [], [], [title.format(20)], []]
+    (item,), = [run(tmp_path, "outlook.watchOf(m)[0]", spends(55))]
+    assert item["mini"] == {"a": 112, "b": 55, "la": "uten Oslo", "lb": "her"}   # "landet" is SSB's figure with Oslo, another number
+    assert "Vi har satt grensen" in item["text"]
     full = kommune(people={"80+": {2030: .3}, "19-66": {2030: -.1}, "6-15": {2030: -.3}, "1-5": {2030: -.3}}, figures={"net_operating_result": (-1, 2)})
     full["whole"]["buildings"] = spends(20)["whole"]["buildings"]
     (titles,), = [run(tmp_path, "outlook.watchOf(m).map(w => w.title)", full)]
