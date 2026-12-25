@@ -44,6 +44,6 @@ The program named a body in 145 of the 200.
 ## What it does not show
 
 - Both readers are AI. A lawyer may read some of these in another way.
-- **None wrong in 145 does not mean none wrong in all.** With that sample, up to about 2 of 100 could be wrong without one being drawn.
+- **None wrong in 145 does not mean none wrong in all.** With that sample, up to about 2 of 100 could be wrong without one being drawn. The sample was also not fully held out: the unusual sentences of all sections were read while the program was corrected (step 1), and some of these 200 can be among them. QA later read all the sentences that name another body than Kongen or departementet, and the unusual ones about those two, and found none wrong.
 - It was measured section by section. A regulation often rests on several, and the program cannot say which sentence it was made under.
 - **Passing on of power is shown, not read.** Where the header names an act whose title says that it passes power on ("Delegering av myndighet til Luftfartstilsynet …"), the page links to it. 1,966 of the references to a basis go to another regulation, and about 1,500 of those are to such acts. Whether the act covers this regulation, the reader must see there. For every body the page says that the power can have been passed on.

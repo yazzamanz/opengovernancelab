@@ -19,7 +19,7 @@ function powerText(s, d, answer, leads) {
   const law = docName(s.document.title, s.document.short_title);
   return ["Forslag om å endre en regel", "", "Regelen: " + law + " " + sectionLabel(s.number, s.title), s.lovdata_url ? "Lovdata: " + s.lovdata_url : null, "", "Dette sier regelen:", s.text || "(Teksten er ikke i dataene.)", "",
     "Hvem kan endre den: " + answer, ...d.basis.flatMap(b => b.powers.map(p => basisName(b) + ": «" + p.quote + "»")), ...passedOn(d).map(b => "Makten, eller en del av den, er gitt videre i: " + docName(b.document_title, b.document_short_title)), !d.constitution && d.ministries.length ? "Ansvarlig departement, slik Lovdata oppgir det: " + d.ministries.join(", ") : null, "",
-    "Dette fører regelen til:", leads.trim() || "(Skriv her.)", "", d.kind === "law" ? "Teksten er satt sammen i Lovgraf Norge." : "Ikke validert: Et program i Lovgraf Norge har funnet hvem som kan endre regelen, og ingen fagperson har sett over det."].filter(l => l !== null).join("\n");
+    "Dette fører regelen til:", leads.trim() || "(Skriv her.)", "", d.kind === "law" || !bodiesOf(d).length ? "Teksten er satt sammen i Lovgraf Norge." : "Ikke validert: Et program i Lovgraf Norge har funnet hvem som kan endre regelen, og ingen fagperson har sett over det."].filter(l => l !== null).join("\n");
 }
 function whoCanChange(s, power) {
   if (!power) return null;
@@ -35,5 +35,5 @@ function whoCanChange(s, power) {
     !d.constitution && d.ministries.length ? el("p", {}, "Ansvarlig departement, slik Lovdata oppgir det: " + d.ministries.join(", ") + ".") : null,
     el("p", { class: "soft" }, d.kind === "law" ? "Alle kan foreslå en endring til departementet eller til partiene på Stortinget. " : "", link("horinger", "Se om det er en åpen høring"), ". Vi har ikke en liste over endringer som er på vei i hver lov."),
     el("h3", {}, "Skriv et forslag"), el("p", {}, el("label", { for: "makt-virkning" }, "Hva fører regelen til for deg eller dem du arbeider for?")), leads, el("p", { class: "soft" }, "Ikke skriv om navngitte personer. Ingenting blir sendt eller lagret."), el("p", {}, copy), status, by,
-    d.kind === "law" ? null : el("p", { class: "soft" }, "Et program har funnet setningene. ", notReviewed(), " En KI leste " + POWER_READ.sections + " paragrafer som forskrifter bygger på, trukket tilfeldig, uten å se svarene. Svaret var likt på " + POWER_READ.same + ". På " + POWER_READ.none + " av dem fant ingen av dem noen. På de " + POWER_READ.missed + " andre fant programmet færre enn KI-en. I dette utvalget nevnte programmet ingen som KI-en ikke også fant."));
+    d.kind === "law" || !d.basis.length ? null : el("p", { class: "soft" }, shown.length ? "Et program har funnet setningene. " : "Et program har lett etter setningene. ", notReviewed(), " To KI-er leste til sammen " + POWER_READ.sections + " paragrafer som forskrifter bygger på, trukket tilfeldig, uten å se svarene. Svaret var likt på " + POWER_READ.same + ". På " + POWER_READ.none + " av dem fant ingen av dem noen. På de " + POWER_READ.missed + " andre fant programmet færre enn KI-en. I dette utvalget nevnte programmet ingen som KI-en ikke også fant."));
 }

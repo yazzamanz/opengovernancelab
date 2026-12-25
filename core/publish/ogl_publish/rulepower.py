@@ -57,7 +57,7 @@ _SENTENCE = re.compile(r"(?<=[.;:])\s+(?=[A-ZÆØÅ(§])|\n+")
 
 
 # An act that passes power on says so in its title: "Delegering av myndighet til Luftfartstilsynet etter luftfartsloven".
-_PASSES_ON = re.compile(r"\bdelegering|\bmyndighetsfordeling\b|\b(?:tildeling|overføring) av (?:\w+ )?(?:myndighet|fullmakt|kompetanse)", re.IGNORECASE)
+_PASSES_ON = re.compile(r"\bdeleg(?:ering|asjon)|\b(?:myndighets|ansvars|funksjons)fordeling|\b(?:tildeling|overføring) av (?:\w+ )?(?:myndighet|fullmakt|kompetanse|ansvar)", re.IGNORECASE)
 
 
 def passes_on(title: str | None) -> bool:
