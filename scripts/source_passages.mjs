@@ -36,7 +36,7 @@ export function allowed(robots, path, agent = AGENT) {
 // Address -> the passages quoted from it, with the text and the fact each stands in. A summary for a role or a kommune names its pages apart, in `sources`.
 // A fact from the law has no address here: the build looks its words up in the law's own text.
 export function quotedIn(lines, only) {
-  const sources = new Map(), KINDS = ["decision_sheet", "kommune_brief", "role_brief"];
+  const sources = new Map(), KINDS = ["decision_sheet", "kommune_brief", "country_brief", "role_brief"];
   for (const sheet of lines.filter(l => l.trim()).map(l => JSON.parse(l)).filter(d => KINDS.includes(d.kind)))
     for (const [name, f] of Object.entries(sheet.facts)) {
       const url = f.url || ((sheet.sources || {})[f.source] || {}).url;
