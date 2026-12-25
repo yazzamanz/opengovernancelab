@@ -188,10 +188,10 @@ def ul(items: Iterable[str]) -> str:
     return "<ul>\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ul>"
 
 
-def table(caption: str, heads: list[str], rows: Iterable[list[str]]) -> str:
-    """A table of cells that are already markup."""
+def table(caption: str, heads: list[str], rows: Iterable[list[str]], source: str = "") -> str:
+    """A table of cells that are already markup. ``source`` is markup too, and ends the caption in brackets: the link to where the figures are from."""
     body = "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return (f'<div class="wide"><table><caption>{escape(caption)}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in heads)
+    return (f'<div class="wide"><table><caption>{escape(caption)}{f" ({source})" if source else ""}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in heads)
             + f"</tr></thead>\n<tbody>{body}</tbody></table></div>")
 
 
@@ -205,6 +205,11 @@ def source_line(pages: _Pages, source: dict[str, Any]) -> str:
     ground = REUSE_GROUNDS.get(source.get("reuse_basis") or "")
     place = next(((name, href) for key, name, href in SOURCE_PAGES if key in str(source["source"])), None)
     return said + (f" Lisens: {escape(licence)}." if licence else "") + (f" Vi kan bruke innholdet fordi {ground}. {OUR_READING}" if ground else "") + (" " + pages.web(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
+
+
+def ssb_table(pages: "_Pages", number: str, more: str = "") -> str:
+    """An SSB table named on a page, as a link to that table in Statistikkbanken (issue #701); ``source_line`` opens the same address."""
+    return pages.web(f"https://www.ssb.no/statbank/table/{number}", f"SSB, tabell {number}") + escape(more)
 
 
 class _Pages:
@@ -264,7 +269,8 @@ class _Pages:
         if sources:
             foot.append("<h2>Kilder</h2>\n" + ul(sources))
         if caveats:
-            foot.append("<h2>Forbehold</h2>\n" + ul(escape(c) for c in caveats))
+            # A caveat that names an SSB table by its number opens it there, as the page's own lines do (issue #701).
+            foot.append("<h2>Forbehold</h2>\n" + ul(re.sub(r"\btabell (\d{5})\b", lambda m: self.web(f"https://www.ssb.no/statbank/table/{m[1]}", m[0]), escape(c)) if "SSB" in c else escape(c) for c in caveats))
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -511,17 +517,28 @@ ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av
 KI_STATEMENTS = {"fakta": "Gjengitt av KI", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
 
 
+# The lines under "Dette er KI usikker på" are plain words in the drafts, with no facts of their own (issue #701). The page says so where they stand,
+# and each line says it again, since a tool may quote one line alone. Every other line marked as KI's has "(Kilde: …)" with a link.
+NOT_FOUND_OUT = "Dette har KI ikke funnet ut. Linjene under har derfor ingen egen kilde."
+NO_SOURCE = "(Ingen kilde: dette har KI ikke funnet ut)"
 WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
 
 
 def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen", figures: str = "tall siden henter fra SSB") -> list[str]:
     """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
-    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source."""
+    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
     facts = {f["id"]: f for f in brief["facts"]}
     by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
 
+    def source(fact: dict[str, Any], words: str = "") -> str:
+        # A ministry's own sums give the portal's view of them as their address ("#departementer/<name>/budsjett"). On this page the same
+        # figures stand under that heading, so the source is a link to it (issue #701); as an address out it would be no link at all.
+        here = re.fullmatch(r"#departementer/[^/]+/([a-z]+)", fact["url"] or "")
+        words = words or f"{fact['publisher']}: {fact['title']}"
+        return a("#" + here[1], words) if here else pages.web(fact["url"], words)
+
     def said(kind: str, words: str, ids: Iterable[str]) -> str:
-        sources = dict.fromkeys(pages.web(facts[i]["url"], f"{facts[i]['publisher']}: {facts[i]['title']}") for i in ids)
+        sources = dict.fromkeys(source(facts[i]) for i in ids)
         return f"[{'Fakta' if kind == 'figure' else KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
 
     def statement(s: dict[str, Any], title: str = "") -> str:
@@ -539,8 +556,8 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
     body += ["<h3>Dette henger sammen</h3>", ul(statement(x, x["title"]) for x in brief["patterns"]),
              *(["<h3>Ideer: slik kan KI, digitalisering og enklere regler hjelpe</h3>",
                 ul(said("forslag", f"{escape(i['title'])}. {escape(i['what'])} Gir: {escape(i['gives'])} Krever: {escape(i['needs'])}", i["facts"]) for i in brief["ideas"])] if brief.get("ideas") else []),
-             "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
-             "<h3>Kildene</h3>", ul((f"[Regnestykke] {escape(f['statement'])} (Regnet ut av {pages.web(f['url'], f['publisher'])})" if f.get("calculated") else said("figure" if f["from"] == "build" else "fakta", escape(f["statement"]), [f["id"]])) + (f" ({figures})" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+             "<h3>Dette er KI usikker på</h3>", p(NOT_FOUND_OUT), ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)} {NO_SOURCE}" for words in brief["unsure"]),
+             "<h3>Kildene</h3>", ul((f"[Regnestykke] {escape(f['statement'])} (Regnet ut av {source(f, f['publisher'])})" if f.get("calculated") else said("figure" if f["from"] == "build" else "fakta", escape(f["statement"]), [f["id"]])) + (f" ({figures})" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
                                             for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
@@ -569,23 +586,23 @@ def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> l
     if years:
         rows = [[escape(f"{words}, {who}"), *(number(figures[key, y][field]) if (key, y) in figures else "ikke oppgitt" for y in years)]
                 for key, (words, _) in ECONOMY.items() for field, who in (("value", name), ("country", "landet"))]
-        body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter (SSB, tabell 12143)", ["Nøkkeltall", *years], rows),
+        body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter", ["Nøkkeltall", *years], rows, ssb_table(pages, "12143")),
                  ul(f"{words}: {means}" for words, means in ECONOMY.values()),
                  p("Dette er regnskap, ikke en prognose. Vi har ikke kommunens budsjetter for årene framover. Tallene sier ikke om økonomien er god eller dårlig.")]
     houses = [h for h in whole.get("buildings", ()) if h["maintenance_per_m2"] is not None]
     if houses:
         owned = [h for h in houses if h["owned_m2"]]
         body += ['<h2 id="bygg">Byggene kommunen eier</h2>',
-                 table("Vedlikehold, kroner per kvadratmeter (SSB, tabell 12051)", ["", *(h["year"] for h in houses)],
+                 table("Vedlikehold, kroner per kvadratmeter", ["", *(h["year"] for h in houses)], source=ssb_table(pages, "12051"), rows=
                        [[escape(who), *("ikke oppgitt" if h[field] is None else number(h[field]) for h in houses)] for who, field in ((name, "maintenance_per_m2"), ("Landet uten Oslo", "maintenance_per_m2_without_oslo"))]),
-                 p(f"Kommunen eide {number(owned[-1]['owned_m2'])} kvadratmeter i {owned[-1]['year']} (SSB, tabell 11906).") if owned else "",
+                 p(f"Kommunen eide {number(owned[-1]['owned_m2'])} kvadratmeter i {owned[-1]['year']} (", ssb_table(pages, "11906"), ").") if owned else "",
                  p("Tallet er fra driftsregnskapet, så oppussing som er ført som investering, er ikke med. Det sier ikke hvordan det står til med byggene.")]
     if robek := whole.get("robek"):
         used = max(((y, -f["value"]) for (key, y), f in figures.items() if key == "uncovered_overspending" and f["value"] is not None), default=None)
         body += ['<h2 id="robek">ROBEK</h2>',
                  p(f"{escape(name)} {'sto' if robek['listed'] else 'sto ikke'} i ROBEK {day(robek['as_of'])}. ROBEK er statens register over kommuner med økonomi i ubalanse. Staten kontrollerer budsjettet deres og må godkjenne nye lån (kommuneloven § 28-3). "
                    "Kommuner kan ha kommet til eller gått ut siden."),
-                 p(f"Merforbruk som ikke var dekket inn i {used[0]}: {number(max(0, used[1]))} prosent av brutto driftsinntekter (SSB, tabell 12143, kommunen med foretakene sine).") if used else "",
+                 p(f"Merforbruk som ikke var dekket inn i {used[0]}: {number(max(0, used[1]))} prosent av brutto driftsinntekter (", ssb_table(pages, "12143", ", kommunen med foretakene sine"), ").") if used else "",
                  p("Kilde: ", pages.web(robek["register_url"], "Kommunal- og distriktsdepartementets liste"), ", lest fra ", pages.web(robek["read_from_url"], f"kopien hos {robek['read_from']}"), f" {day(robek['read_on'])}.")]
     if grants := whole.get("state_grants"):
         body += _state_grants(pages, grants, name)
@@ -597,7 +614,7 @@ def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> l
             low, high = (residents.get((group, s, year)) for s in ("LLML", "HHMH"))
             return number(residents.get((group, "MMMM", year))) + (f" ({number(low)} til {number(high)})" if low is not None and high is not None else "")
         body += ['<h2 id="innbyggere">Innbyggerne</h2>',
-                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes (SSB, tabell 14746)", ["Alder", *(f"{y}, registrert" for y in today), *ahead],
+                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes", ["Alder", *(f"{y}, registrert" for y in today), *ahead], source=ssb_table(pages, "14746"), rows=
                        [["Alle" if g == "group:age:all" else group_words(g), *(number(residents.get((g, "registered", y))) for y in today), *(cell(g, y) for y in ahead)] for g in groups])]
     return body
 
@@ -728,7 +745,7 @@ def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[st
         body += missing("ansatte", "Hvor mange som arbeider der", "tallet på årsverk", "https://www.ssb.no/statbank/table/12623", "Se tallene hos SSB")
     else:
         s = m["staff"]
-        body += ['<h2 id="ansatte">Hvor mange som arbeider der</h2>', table(f"Avtalte årsverk i departementet og virksomhetene under det (SSB, tabell {s['table']})", ["År", "Årsverk"], [[y, number(v)] for y, v in sorted(s["fte"].items())])]
+        body += ['<h2 id="ansatte">Hvor mange som arbeider der</h2>', table("Avtalte årsverk i departementet og virksomhetene under det", ["År", "Årsverk"], [[y, number(v)] for y, v in sorted(s["fte"].items())], ssb_table(pages, str(s["table"])))]
     return body
 
 
