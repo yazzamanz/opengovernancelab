@@ -86,6 +86,9 @@ def parties(text: str) -> frozenset[str]:
     return frozenset(out)
 
 
-def names_a_person(text: str) -> bool:
-    return bool(_COMPLAINT.search(text) or parties(text)) or any(
-        found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(text, found.start()) for found in _PAIR.finditer(text))
+def names_a_person(text: str, allowed: re.Pattern[str] | None = None) -> bool:
+    """Whether a text seems to name a private person. ``allowed`` matches whole names that may stand, but not in the place of a party in a case."""
+    if _COMPLAINT.search(text) or parties(text):
+        return True
+    rest = allowed.sub("…", text) if allowed else text
+    return any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(rest, found.start()) for found in _PAIR.finditer(rest))

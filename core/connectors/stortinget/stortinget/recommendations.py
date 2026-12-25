@@ -7,15 +7,15 @@ from about 2009 has ``Kapittel``/``Tittel``/``A``, the older ``kapittel``/``tit`
 **Kept are the paragraphs with a "§", word for word, each with the headings it stands under.** The text of the law that
 is proposed or adopted, and the proposals to vote over, are left out: they are the law's words and not a reason for them.
 No field holds a name, and a paragraph that seems to name a person, or stands under a heading that does, is left out and
-counted, by the same rule as for the government's bills (``kudos.people``; AGENTS.md, rule 3). That takes paragraphs that name
-members of Stortinget too.
+counted, by the same rule as for the government's bills (``kudos.people``; AGENTS.md, rule 3). Members of Stortinget may be
+named, as Stortinget's own text names them: those on its list of representatives for the four years the session is in.
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Collection, Iterable, Iterator, Mapping
-from typing import Any
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
+from typing import Any, NamedTuple
 
 from kudos import people
 from lxml import etree
@@ -108,7 +108,40 @@ def passages(body: bytes) -> list[dict[str, Any]]:
     return out
 
 
-def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
-    """A record, new or of an earlier run, without the paragraphs that seem to name a person by today's rule."""
-    kept = [p for p in record["passages"] if not people.names_a_person(p["text"]) and not people.names_a_person(p["heading"] or "")]
+class Members(NamedTuple):
+    """The names on Stortinget's list of representatives for one period. They are only compared with, and never written anywhere."""
+
+    elected: re.Pattern[str]
+    with_deputies: re.Pattern[str]
+
+
+# "medlemmene fra Arbeiderpartiet, …", "Medlemene i komiteen frå …": who sits in the committee, and there a deputy is a member.
+_COMMITTEE = re.compile(r"\bmedlem\w* (?:\w+ ){0,3}?fr[aå]\b", re.IGNORECASE)
+
+
+def period(session: str) -> str:
+    """The four years Stortinget is elected for that a session is in: 2024-2025 is in 2021-2025."""
+    year = int(session[:4])
+    start = year - (year - 1) % 4
+    return f"{start}-{start + 4}"
+
+
+def members(rows: Iterable[Mapping[str, Any]]) -> Members:
+    names = {" ".join(f"{r['fornavn']} {r['etternavn']}".split()): r["vara_representant"] for r in sorted(rows, key=lambda r: not r["vara_representant"])}
+    elected = [name for name, deputy in names.items() if not deputy]
+    if not elected:
+        raise NotRead("the list of representatives has no elected member")
+    return Members(*(re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, sorted(some, key=len, reverse=True)))})(?!\w)") for some in (elected, names)))
+
+
+def cleaned(record: Mapping[str, Any], members_of: Callable[[str], Members]) -> dict[str, Any]:
+    """A record, new or of an earlier run, without the paragraphs that seem to name a private person by today's rule.
+    ``members_of`` gives the members of a period, and is asked only when a paragraph names someone."""
+    def named(text: str) -> bool:
+        if not people.names_a_person(text):
+            return False
+        sitting = members_of(period(record["session"]))
+        return people.names_a_person(text, sitting.with_deputies if _COMMITTEE.search(text) else sitting.elected)
+
+    kept = [p for p in record["passages"] if not named(p["text"]) and not named(p["heading"] or "")]
     return {**record, "passages": kept, "passages_that_name_a_person": record.get("passages_that_name_a_person", 0) + len(record["passages"]) - len(kept)}
