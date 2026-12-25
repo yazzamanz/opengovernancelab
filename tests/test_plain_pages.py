@@ -12,6 +12,7 @@ from urllib.parse import unquote, urljoin, urldefrag
 import pytest
 
 from ogl_publish import plainpages
+from ogl_publish.build import _NOT_FOR_THESE, OPEN_DOCUMENTS
 from ogl_publish.export import export
 from ogl_publish.portal import page
 from ogl_publish.store import load
@@ -37,6 +38,10 @@ def folder(tmp_path_factory) -> Path:
                        {**letter, "id": f"outside_text:{LETTER}:vedlegg-1", "ordinal": 2, "title": "Vedlegg 1", "text": None, "withheld": "private_persons", "source_anchor": "vedlegg-1", "pictures": 1}]
     next(n for n in graph["nodes"] if n["id"] == S1).update(pictures=2)
     next(n for n in graph["nodes"] if n["id"] == R1).update(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1", lovdata_url_built_by="connector")
+    # issue #544: a list of acts at the top of the letter, and text from one of them under it
+    graph["nodes"] += [{**letter, "id": f"outside_text:{LETTER}:kapittel-1", "ordinal": 3, "title": "Konsolidert forordning", "source_anchor": "kapittel-1",
+                        "text": "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)\n►MZ Forordning (EU) 2026/196"},
+                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -103,10 +108,10 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
     for x in brief["patterns"]:
         assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
     assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
-    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    assert all(f"<li>[{'Fakta' if f['from'] == 'build' else 'Gjengitt av KI'}] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
     # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
     lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
-    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Gjengitt av KI|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
     assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
     assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
 
@@ -173,6 +178,32 @@ def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
     assert "vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer" in left_out and "annen tekst utenfor paragrafene" not in left_out
 
 
+def test_a_section_names_what_refers_to_it_and_what_a_regulations_basis_covers(folder):
+    """A reader that has only this page asked which provisions refer to a section, and which part of a regulation rests on it."""
+    text = (folder / "les" / "dokument" / "law-2001-01-01-1.html").read_text("utf-8")
+    own = text[text.index('<h3 id="paragraf-1">'):].split("<h3 ")[1]
+    rows = [r for r in data(folder, "doc/law-2001-01-01-1.json")["referred_by"] if r[4] == S1]
+    assert {r[0] for r in rows} >= {"HENVISER_TIL"}
+    line = own[own.index("som viser hit ("):].split("</li>")[0]
+    assert line.startswith("som viser hit (2): samme dokument § 2; <a href=") and line.endswith("§ 1")
+    assert "Hjemmelen er oppgitt for hele forskriften, ikke for hver paragraf i den: <a href=" in text
+
+
+def test_references_to_a_section_are_named_by_document_and_the_long_lists_counted():
+    class Pages:
+        document_page = {f"{k}:{n}": f"{k}-{n}.html" for k in ("law", "forskrift") for n in range(9)}
+
+        def to(self, here, there, words):
+            return f"[{words}]"
+
+    titles = {d: d.replace(":", " ") for d in Pages.document_page}
+    row = lambda d, at, *more: ["HENVISER_TIL", d, at and f"section:{d}:{at}", at, "x", "", *more]
+    said = plainpages._who_refers(Pages(), "x", "law:1", [row("forskrift:2", "10"), row("forskrift:2", "2"), row("law:3", None, None, "remarks"), row("law:1", "4", "7"), row("law:3", None, None, "outside_sections")], 5, titles)
+    assert said == ("Steder som viser hit (5): samme dokument § 4 (merket lenke: den kan gå til feil dokument); [law 3] i merknadene, utenfor paragrafene; [forskrift 2] § 2, § 10")
+    many = plainpages._who_refers(Pages(), "x", "law:1", [row(d, "1") for d in sorted(titles)][:plainpages.REFERRING + 1], 11, titles)
+    assert many.startswith("Bestemmelser som viser hit (11): ") and many.count("§ 1") == plainpages.REFERRING and many.endswith("; og 1 dokument til i datafilen")
+
+
 def test_documents_without_sections_stand_on_one_page_a_year(folder):
     """Their own pages would take a tenth of the files a host lets the folder have."""
     page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")
@@ -195,6 +226,24 @@ console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift
     assert (folder / whole.lstrip("/")).is_file()
     file, anchor = bare.lstrip("/").split("#")
     assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
+
+
+@needs_node
+def test_an_address_copied_from_the_portal_opens_the_view_in_a_browser(folder):
+    """The page before the # is for an assistant; les/portal.js sends a browser on, and leaves the pages' own anchors alone."""
+    share = (SITE / "src" / "share.js").read_text("utf-8")
+    lists = share[share.index("const PLAIN_LISTS = {"):share.index("};", share.index("const PLAIN_LISTS = {"))]
+    assert sorted(plainpages.VIEWS) == sorted(n for n in re.findall(r'^  "?([a-z-]*)"?: "', lists, re.M) if n)
+    anchors = {i for path in (folder / "les").rglob("*.html") for i in re.findall(r' id="([^"]+)"', path.read_text("utf-8"))}
+    assert anchors and not anchors & set(plainpages.VIEWS) and not any("/" in i for i in anchors)
+    for path in (folder / "les").rglob("*.html"):
+        script = re.search(r'<script src="([^"]+)"></script>', path.read_text("utf-8"))
+        assert (path.parent / script[1]).resolve() == (folder / "les" / "portal.js").resolve()
+    hashes = ["", "#document/law%3A2001-01-01-1", "#lover", *(f"#{i}" for i in sorted(anchors)[:20])]
+    run = """const at = []; for (const hash of %s) { let to = null; const location = { hash, replace: x => { to = x; } }, document = { currentScript: { src: "https://x.no/les/portal.js" } };
+new Function("location", "document", %s)(location, document); at.push(to); } console.log(JSON.stringify(at));""" % (json.dumps(hashes), json.dumps((folder / "les" / "portal.js").read_text("utf-8")))
+    sent = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert sent[:3] == [None, "https://x.no/#document/law%3A2001-01-01-1", "https://x.no/#lover"] and set(sent[3:]) == {None}
 
 
 def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
@@ -230,3 +279,35 @@ def test_the_page_served_beside_the_api_has_an_empty_main_area_and_offers_no_pla
     assert plainpages.HEAD_MARK in joined and plainpages.MAIN_MARK in joined and 'id="plain-pages"' not in joined
     front = plainpages.front(joined)
     assert 'id="plain-pages"' in front and '<main id="view" class="wrap" tabindex="-1"><div id="plain-front">' in front
+
+
+def test_a_licence_is_named_only_where_the_publisher_states_one(folder):
+    """The register of forms has no licence its publisher has stated, so the line gives the ground and not NLOD (AGENTS.md rule 6)."""
+    pages = plainpages._Pages(folder)
+    line = plainpages.source_line(pages, {"source": "brreg-oppgaveregisteret", "attribution": "Kilde: Brønnøysundregistrene, Oppgaveregisteret.",
+                                          "licence": "NLOD-2.0 (not confirmed by the publisher)", "licence_verified": False, "reuse_basis": OPEN_DOCUMENTS})
+    assert "Lisens" not in line and "NLOD" not in line
+    assert "Vi kan bruke innholdet fordi dokumenter fra offentlige organer er åpne (offentleglova § 7). Dette er vår lesning" in line
+    stated = plainpages.source_line(pages, {"source": "x", "attribution": "Kilde: X", "licence": "NLOD-2.0", "reuse_basis": None})
+    assert stated.startswith("Kilde: X. Lisens: NLOD-2.0.") and "Vi kan bruke" not in stated
+
+
+def test_the_plain_pages_give_the_ground_in_the_portals_own_words():
+    core = (ROOT / "site/portal/src/core.js").read_text(encoding="utf-8")
+    for basis, words in plainpages.REUSE_GROUNDS.items():
+        assert f'"{basis}": "{words}"' in core
+    assert f'"{plainpages.OUR_READING}"' in core
+
+
+def test_the_portal_and_the_plain_pages_agree_on_what_is_no_stated_licence():
+    core = (ROOT / "site/portal/src/core.js").read_text(encoding="utf-8")
+    assert f"const NOT_FOR_THESE = /{_NOT_FOR_THESE.pattern}/;" in core
+
+
+def test_text_to_be_followed_only_from_a_later_date_is_said_to_be_so(folder):
+    """In the words of the portal's own page (issue #544)."""
+    page = next(t for f in (folder / "les").rglob("*.html") if "►MZ Furan ◄MZ" in (t := f.read_text("utf-8")))
+    before = page[:page.index("►MZ Furan ◄MZ")]
+    dated = "<p>►MX viser tekst fra forordning (EU) 2026/1890. Den skal følges i EØS fra 1.1.2028, etter listen over rettsakter i forskriften.</p>"
+    undated = "<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.</p>"
+    assert before.count(dated) == 1 and before.count(undated) == 2 and before.rstrip().endswith(undated + "\n<p>")

@@ -15,7 +15,7 @@ from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
 from ogl_publish.steps import kommunebrief as step
-from ogl_publish.steps import modeltext
+from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
@@ -60,6 +60,7 @@ def with_briefs(folder: Path, *briefs: dict) -> Build:
     build.input_sha256[modeltext.INPUT] = sha256_of(path)
     modeltext.run(build, {})
     step.run(build, {})
+    serviceideas.run(build, {})
     modeltext.guard(build, {})
     return build
 
@@ -85,9 +86,40 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     exact = {f["id"]: [(p["label"], p["value"]) for p in f["exact"]] for f in row["facts"]}
     assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
     assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
-    assert {k: v for k, v in row["facts"][0].items() if k != "exact"} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
+
+
+def test_the_sources_own_words_go_through_and_a_shortened_quote_does_not(figures: Figures):   # issue #583
+    brief = held()
+    brief["facts"]["bygg"]["passages"] = ["Bygget er berekna å koste 12,5 millionar kroner."]   # the source's figure, in its own words
+    row, reasons = check(brief, figures)
+    assert reasons == [] and {f["id"]: f["passages"] for f in row["facts"] if f["passages"]} == {"bygg": brief["facts"]["bygg"]["passages"]}
+    assert judged(figures, lambda b: b["facts"]["bygg"].update(passages=["Bygget er berekna å koste … kroner."])) == ["passage_not_whole: bygg"]
+
+
+def test_a_chapter_is_a_better_address_and_not_another_source(figures: Figures):
+    chapter = "https://example.no/budsjett#/kapittel-3"
+    row, reasons = check((lambda b: b["facts"]["bygg"].update(url=chapter, read_on="2026-12-24") or b)(held()), figures)
+    (fact,) = [f for f in row["facts"] if f["id"] == "bygg"]
+    assert reasons == [] and (fact["url"], fact["read_on"]) == (chapter, "2026-12-24")
+    # a pattern that rests on two chapters of one document still rests on one source
+    def two_chapters(b):
+        b["facts"]["bygg2"] = {**b["facts"]["bygg"], "url": chapter}
+        b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
+    assert "pattern_from_one_source" in judged(figures, two_chapters)
+    assert "source_not_named: bygg" in judged(figures, lambda b: b["facts"]["bygg"].update(url="http://example.no/x"))
+    # QA on #622: nor do two names for one document, or a chapter that leads to another site or has no day
+    def two_names(b):
+        plan = next(k for k, v in b["sources"].items() if v["url"] == b["sources"][b["facts"]["bygg"]["source"]]["url"])
+        b["sources"]["plan2"] = {**b["sources"][plan], "url": b["sources"][plan]["url"] + "#/kapittel-7"}
+        b["facts"]["bygg2"] = {"statement": "Bygget er dyrt.", "source": "plan2"}
+        b["patterns"][0].update(facts=["bygg", "bygg2"], text="Bygget er dyrt.")
+    assert "pattern_from_one_source" in judged(figures, two_names)
+    for wrong in ({"url": "https://annet.example/side"}, {"read_on": "ikke en dag"}):
+        assert "source_not_named: bygg" in judged(figures, lambda b, w=wrong: b["facts"]["bygg"].update(w))
 
 
 @pytest.mark.parametrize("change, reason", [

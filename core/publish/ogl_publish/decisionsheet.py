@@ -6,7 +6,7 @@ file of drafts (``--model-drafts``). No model is called here or on the portal. T
 **Two kinds of fault, and they end differently.**
 
 - *The sheet itself is wrong* (``form_faults``): an option lacks a point the others have, a claim names no fact, no fact is
-  a section of a law, a figure is typed in, a field is there that the format does not know, such as a score. That does not
+  a section of a law, a figure is typed in, a field is there that the format does not know, such as a score, or a text proposes to take money from one group for another. That does not
   change from night to night, so it is a hard check: the build stops.
 - *The sheet no longer fits tonight's data* (``check``): a cited section is gone, repealed or worded in another way, a
   figure has changed. Then the analysis may no longer follow. The sheet is left out whole, the build's notes say why, and
@@ -28,7 +28,7 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
-from .modeltext import REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
+from .modeltext import MOVES_MONEY, REVIEW_STATUS, Sources, check_claim, mark, marking_faults, text_faults
 
 KIND = "decision_sheet"
 KINDS = ("fakta", "analyse", "forslag")
@@ -36,7 +36,7 @@ KINDS = ("fakta", "analyse", "forslag")
 POINTS = ("law", "cost", "staff", "who_gains_who_loses", "risk", "can_be_undone")
 FEWEST_OPTIONS = 2  # besides "as today"
 FIELDS = {"id", "kind", "region_code", "service_area_id", "written_on", "generated_by", "review_status", "question", "headline", "who_decides", "decide_by", "why_now",
-          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256"}
+          "as_today", "options", "unknowns", "facts", "sections_sha256", "figures_sha256", "instead_of"}
 STATEMENT, OPTION = {"kind", "text", "facts"}, {"title", "field", "what", "points", "weakest_point", "against"}
 FACTS = {
     "section": {"from", "statement", "citations"},
@@ -226,7 +226,7 @@ def _option_faults(where: str, option: Any, facts: Mapping[str, Any], today: boo
         yield "weakest_point", f"{where}: {weakest['point']} is assessed, and why it is the weakest is not said"
 
 
-def _are_passages(value: Any) -> bool:
+def are_passages(value: Any) -> bool:
     """Whether the words fit the form. Whether the source has them is not seen here: ``scripts/source_passages.mjs`` opens the source and looks."""
     return isinstance(value, list) and len(value) <= PASSAGES and all(
         _text(p) and SHORTEST_PASSAGE <= len(p) <= LONGEST_PASSAGE and p == " ".join(p.split()) and "…" not in p and "..." not in p for p in value)
@@ -247,7 +247,7 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "cites_nothing", f"{where}: a source has a publisher, a title and an address"
     if kind == "source" and not _is_day(fact["read_on"]):
         yield "form", f"{where}: read_on is not a day"
-    if kind == "source" and not _are_passages(fact["passages"]):
+    if kind == "source" and not are_passages(fact["passages"]):
         yield "form", f"{where}: passages is a list of at most {PASSAGES} texts, each the source's own words, {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and unshortened; empty when we have none"
     if kind == "build" and (not _text(fact["table"]) or not _text(fact["column"]) or not isinstance(fact["key"], Mapping) or not fact["key"]):
         yield "form", f"{where}: a figure of the build is named by table, key and column"
@@ -279,6 +279,8 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
     if not (sheet["region_code"] is None or isinstance(sheet["region_code"], str) and re.fullmatch(r"\d{4}", sheet["region_code"])) \
             or not (sheet["service_area_id"] is None or _text(sheet["service_area_id"])):
         out.append(("form", "region_code is a kommune's four digits, and service_area_id the id of a service area, or null"))
+    if sheet["instead_of"] is not None and not _text(sheet["instead_of"]):
+        out.append(("form", "instead_of is the title of the matter in the kommune's summary that this sheet is about too, or null"))
     for name, fact in facts.items():
         out += _fact_faults(name, fact)
     out += _statement_faults("headline", sheet["headline"], facts)
@@ -308,6 +310,8 @@ def form_faults(sheet: Any) -> list[tuple[str, str]]:
         return out
     out += [("figure_typed_in", where) for where, text in _loose_texts(sheet) if typed_figures(text) or _PLACE.search(text)]
     out += [("form", f"{where}: sets one option above the others") for where, text in _loose_texts(sheet) if _RANKS.search(text)]
+    # What an outside source says may be told in a fact. The sheet's own words propose no such thing: that is a political question.
+    out += [("moves_money", where) for where, text in [*((w, s["text"]) for w, s in statements(sheet)), *_loose_texts(sheet)] if MOVES_MONEY.search(text)]
     if not _text(sheet["sections_sha256"]):
         out.append(("form", "sections_sha256: the checksum of the cited sections' text"))
     if not any(facts[f]["from"] == "section" for f in _used(sheet)):
@@ -383,6 +387,22 @@ def _figure(fact: Mapping[str, Any], tables: Mapping[str, Any]) -> tuple[dict[st
             "exact": ssbexact.parts_of(fact["table"], fact["column"], row, line, today)}, None
 
 
+def grounds_now(sheet: Mapping[str, Any], tables: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The figures a sheet rests on as this build has them, also when the sheet itself no longer fits and is left out (issue #470).
+
+    Whoever kept a decision made on the sheet can then see which figure has moved. Only the figures and the sentence each stands
+    in, with the table, the column and the key that say which figure it is; nothing the sheet concludes from them."""
+    rows = []
+    for name in _used(sheet):
+        fact = sheet["facts"][name]
+        found = _figure(fact, tables)[0] if fact["from"] == "build" else None
+        if found:
+            value, unit = found["figure"]["value"], found["figure"]["unit"]
+            rows.append({"id": name, "statement": fact["statement"].replace("{value}", written(value, unit)), "value": value,
+                         **{k: found["figure"][k] for k in ("table", "column", "key", "period")}, "title": found["title"], "url": found["url"]})
+    return rows
+
+
 def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any], service_areas: set[str]) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a sheet that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
@@ -443,7 +463,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
     made_by = {k: sheet["generated_by"][k] for k in ("model", "version")}
     by = sheet["decide_by"]
     return {"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "written_on": sheet["written_on"],
-            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"],
+            "generated_by": made_by, "review_status": REVIEW_STATUS, "mark": mark("proposal", made_by, sheet["written_on"]), "question": sheet["question"], "instead_of": sheet["instead_of"],
             "headline": said(sheet["headline"]),
             "who_decides": said(sheet["who_decides"]), "decide_by": None if by is None else {"date": by["date"], "statement": said(by["statement"])},
             "why_now": [said(s) for s in sheet["why_now"]], "as_today": option(sheet["as_today"]), "options": [option(o) for o in sheet["options"]],

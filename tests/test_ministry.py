@@ -220,6 +220,7 @@ def test_a_summary_is_left_out_when_a_figure_has_changed_and_stops_the_build_wit
     (lambda b: b["ideas"][0].update(facts=["finnes-ikke"]), "fact_not_held: finnes-ikke"),
     (lambda b: b["ideas"][0].update(facts=[]), "rests_on_nothing: ideas"),
     (lambda b: b.pop("ideas"), "brief_not_read"),
+    (lambda b: b["ideas"][0].update(what="Flytt penger fra eldreomsorg til skole."), "moves_money_between_groups: Flytt penger fra eldreomsorg til skole."),
     (lambda b: b["summary"][0].update(kind="fakta"), "arithmetic_called_a_fact: summary: line:liggedoegn:percent:2035"),
 ])
 def test_an_idea_is_held_to_the_same_rules_as_the_rest(served, change, reason: str):
@@ -236,6 +237,23 @@ def test_our_own_arithmetic_has_our_name_and_a_projection_has_the_table_it_is_fr
     then, now = figures.of("line:alderspensjon:change:2035", AID), figures.of("line:alderspensjon:now", AID)
     assert not then.calculated and then.source["url"].endswith("/14740") and now.table == "07459"
     assert "50 prosent" in figures.of("line:oppklart:since:2024", "Justis- og beredskapsdepartementet").statement
+
+
+def test_only_a_figure_a_source_prints_is_shown_as_its_own_and_two_parts_of_one_budget_are_one_source(served):
+    budget = budget_rows(DFO, DECISIONS)[0]
+    lines = line_rows(ssb_rows(), budget)
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget, staff_rows(ssb_rows()), lines, AUDITS))}.get)
+    held = {r["id"]: r["summed"] for r in lines}
+    assert held["oppklart"] is False and held["liggedoegn"] is True and held["alderspensjon"] is True   # one figure of SSB's, a sum over ages in groups, a sum of single years
+    assert figures.of("line:oppklart:now", "Justis- og beredskapsdepartementet").given and not figures.of("line:liggedoegn:now", HOD).given
+    chapter = next(r["chapter"] for r in budget if r["ministry"] == HOD)
+    assert figures.of("budget:now", HOD).origin == figures.of(f"chapter:{chapter}:now", HOD).origin == "statsbudsjettet"
+    row = brief()
+    row["patterns"][0]["facts"] = ["budget:now", f"chapter:{chapter}:now"]
+    assert "pattern_from_one_source" in check(row, figures, "ministry", MORE)[1]
+    facts = {f["id"]: f for f in get(served[1], "/v1/ministries/" + quote(HOD))["data"]["brief"]["facts"]}
+    ahead = facts["line:liggedoegn:percent:2035"]
+    assert ahead["worked_out"] and ahead["calculated"] and not facts["rapport"]["worked_out"]
 
 
 def test_a_finding_without_the_address_it_was_read_at_stops_the_build(tmp_path: Path):

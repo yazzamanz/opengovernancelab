@@ -27,9 +27,20 @@ def test_a_law_that_is_passed_and_not_in_force_is_marked_in_the_list():
 def test_every_count_beside_the_draft_has_its_unit_and_the_two_units_are_not_called_the_same(kind: str):
     page = {"candidates": 12, "candidates_outside_kommuneloven": 11, "outside_counts": DUTY_OUTSIDE_COUNTS[kind]}
     node = render("dutyCounts", {"__args": [kind, page]})
-    rows = [[text(cell) for cell in find(row, "th") + find(row, "td")] for row in find(node, "tr")][1:]
+    rows = [[text(cell) for cell in find(row, "th") + find(row, "td")] for row in find(node, "tr") if row["attrs"].get("class") != "opened"][1:]
     assert [(count, unit) for _, count, unit in rows] == [("12", "paragrafer"), ("11", "paragrafer")] + [(f"minst {c['value']}", "oppgaver") for c in DUTY_OUTSIDE_COUNTS[kind]]
     assert "ikke validert" in rows[0][0] and "måler ikke det samme" in text(node) and "ikke at listen er fullstendig" in text(node)
+    assert all(c["url"].startswith("https://") and c["found_in"] and c["counter"] in ("students", "committee") for c in DUTY_OUTSIDE_COUNTS[kind])   # each count can be opened at its source
+
+
+@pytest.mark.parametrize("by_a_model, marked", [(9, True), (0, False)])
+def test_the_count_of_the_second_list_says_that_ai_found_most_of_it_only_when_it_did(by_a_model: int, marked: bool):
+    """The line is opened, as when a reader comes back to it: what is inside is made only then (QA on PR 633)."""
+    page = {"candidates": 12, "candidates_outside_kommuneloven": 11, "outside_counts": DUTY_OUTSIDE_COUNTS["law"]}
+    node = render("((...a) => { openedLines.add('law-telling-vi'); return dutyCounts(...a); })", {"__args": ["law", page, {"found": 10, "found_by_a_model": by_a_model}]})
+    said = next(text(p) for p in find(node, "p") if "10 paragrafer på andre måter" in text(p))
+    assert "Ingen er validert" in said and ("de fleste funnet av KI" in said) is marked
+    assert any("merke-ki" in s["attrs"].get("class", "").split() for s in find(node, "span")) is marked
 
 
 def test_a_build_without_the_outside_counts_says_so_and_shows_no_table():
@@ -78,21 +89,21 @@ SHOULD_ASSESS = "Kommunene skal vurdere mulighetene for å sette av tilstrekkeli
 def test_a_sentence_with_two_duty_verbs_is_listed_once():
     """Helse- og omsorgstjenesteloven § 11-1: both places are a task, and only one has a level."""
     row = section("11-1", (HOL_11_1, "Kommunen skal", "task", "service"), (HOL_11_1, "kommunen har ansvaret", "task", "unknown"))
-    assert lines(row) == [(HOL_11_1, ["Slag: sørge for, nivå: tjeneste"])]
+    assert lines(row) == [(HOL_11_1, ["Type: sørge for noe, styrer: tjeneste"])]
 
 
 def test_unknown_is_not_said_beside_a_known_kind():
     """Kommuneloven § 13-2. The row's own kinds, and the counts, leave out unknown in the same way."""
     row = section("13-2", (KOML_13_2, "kommunen eller fylkeskommunen skal", "unknown", "unknown"), (KOML_13_2, "skal kommunestyret eller fylkestinget", "organisation", "activity"))
-    assert lines(row) == [(KOML_13_2, ["Slag: organisering, nivå: aktivitet"])]
+    assert lines(row) == [(KOML_13_2, ["Type: organisering og samarbeid, styrer: gjennomføring"])]
     alone = section("13-2", (KOML_13_2, "kommunen eller fylkeskommunen skal", "unknown", "unknown"))
-    assert lines(alone) == [(KOML_13_2, ["Slag: ukjent"])]
+    assert lines(alone) == [(KOML_13_2, ["Type: ikke plassert"])]
 
 
 def test_two_known_kinds_of_one_sentence_are_both_shown():
     """Barnevernsloven § 8-3. Lovdata's "§ 5-7 ." with a space keeps the reader from ending the sentence there, so it holds two duties."""
     row = section("8-3", (BVL_8_3, "skal barnevernstjenesten", "task", "service"), (BVL_8_3, "Barnevernstjenesten skal", "process", "activity"))
-    assert lines(row) == [(BVL_8_3, ["Slag: sørge for, nivå: tjeneste", "Slag: prosess, nivå: aktivitet"])]
+    assert lines(row) == [(BVL_8_3, ["Type: sørge for noe, styrer: tjeneste", "Type: saksgang og arbeidsmåte, styrer: gjennomføring"])]
 
 
 def test_different_sentences_keep_their_order_and_their_own_lines():

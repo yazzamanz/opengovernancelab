@@ -104,14 +104,14 @@ function absent(name, m) {
   const words = !m.own_page ? [name + NO_PAGE] : [m.brief ? null : NO_BRIEF, [m.budget, m.staff, m.lines, m.audits].some(Boolean) ? null : NOTHING].filter(Boolean);
   return words.length ? el("div", {}, words.map(w => el("p", { class: "note" }, w))) : null;
 }
-async function open(...args) {
+async function openMinistry(...args) {
   const place = args.length > 1 && PLACES.includes(args.at(-1)) ? args.pop() : null, name = args.join("/");
   const body = await api("/ministries/" + enc(name)), m = body.data, held = [m.budget, m.staff, m.lines, m.audits].some(Boolean);
   visit(short(name, 30));
   const parts = !held ? [] : [["riksrevisjonen", "Riksrevisjonen"], !m.lines || m.lines.length ? ["brukere", "Brukere og framtid"] : null, ["budsjett", "Budsjett"], ["ansatte", "Ansatte"], ["lover", "Lover og forskrifter"]].filter(Boolean);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, m.own_page ? "Departement" : "Lover og forskrifter"), el("h1", { class: "small" }, name),
     held ? glance(name, m) : null,
-    m.brief ? brief.draw(m.brief, name, null, null, { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m),
+    m.brief ? brief.draw(m.brief, name, null, null, [], { build: "tall fra denne siden eller SSB", figures: "Tall uten lenke til denne siden eller SSB er fortalt med ord her og står hos kilden." }) : null, absent(name, m),
     parts.length ? el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link(at(name, id), words))))) : null,
     held ? [auditsPart(name, m.audits), linesPart(m.lines), budgetPart(m.budget), staffPart(m.staff)] : null,
     el("section", {}, heading("lover", "Lover og forskrifter"), ministryLaws(m, name)), held ? unknown(m) : null, caveats(body), el("p", {}, link("departementer", "Se alle departementene")), reviewIt()));
@@ -135,5 +135,5 @@ function waiting(rows) {
   return !rows || !rows.length ? null : el("section", {}, el("h2", {}, "Rapporter Stortinget ikke er ferdig med"), el("p", {}, "Riksrevisjonen har levert disse. Vi viser funnene på siden til departementet når komiteen har behandlet dem."),
     el("ul", {}, rows.map(a => el("li", {}, outside(a.document_url, a.title), " ", el("span", { class: "soft" }, auditName(a) + ". "), outside(a.case_url, "Se saken")))));
 }
-return { open, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
+return { open: openMinistry, cards, waiting, glance, auditsPart, linesPart, budgetPart, staffPart, absent, NOTHING };
 })();

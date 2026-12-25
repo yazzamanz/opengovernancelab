@@ -43,6 +43,7 @@ MINISTRY_LINE = Table(
         Column("id", nullable=False), Column("position", "integer", nullable=False), Column("ministry", nullable=False), Column("title", nullable=False), Column("means", nullable=False, description="what the counted ones are or did, in this project's words"),
         Column("kind", nullable=False, description="right (people of the age the service is for), use (those who used it) or other (another count)"), Column("unit", nullable=False),
         Column("year", nullable=False), Column("value", "real", nullable=False), Column("years", "json", nullable=False, description="year: figure"),
+        Column("summed", "boolean", nullable=False, description="whether the figures are added up by this project from several of SSB's (ages, groups or quarters); else SSB gives them itself"),
         Column("bands", "json", description="the age groups, with users and residents where users are counted by age"),
         Column("ahead", "json", description="year, alternative (MMM main, LLL low, HHH high national growth) and value: today's share of each age group times SSB's projected residents. Arithmetic, no forecast"),
         Column("cost", "json", description="the chapter of the budget that pays for this line, the amount, kroner per person, and the change the ages alone give with the same amount per person"),

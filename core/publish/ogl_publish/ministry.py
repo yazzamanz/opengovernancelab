@@ -181,7 +181,7 @@ def line_rows(ssb: Iterable[Mapping[str, Any]], budget: Iterable[Mapping[str, An
         if "ages" in line:
             low, high = line["ages"]
             years: dict[str, float] = {y: people.now(low, high, y) for y in people.years}
-            bands = [{"from": low, "to": high, "users": None}]
+            bands, summed = [{"from": low, "to": high, "users": None}], True   # SSB gives one row for each year of age
             ahead = [{"year": y, "alternative": a, "value": people.ahead(low, high, y, a)} for a in (MAIN, LOW, HIGH) for y in AHEAD]
             table, provenance = "07459", age_source
         else:
@@ -193,6 +193,7 @@ def line_rows(ssb: Iterable[Mapping[str, Any]], budget: Iterable[Mapping[str, An
             years = {y: line["factor"] * sum(p[y] for p in by_part) for y in common}
             table, provenance, last = parts[0]["table"], parts[0]["provenance"], common[-1]
             bands, ahead = None, None
+            summed = len(parts) > 1 or any("K" in y for y in parts[0]["years"])
             if all(p["age_from"] is not None for p in parts):
                 # A year's users beside the people there were on 1 January after it, the day the projection starts from.
                 on = str(int(last) + 1) if str(int(last) + 1) in people.years else last
@@ -206,7 +207,7 @@ def line_rows(ssb: Iterable[Mapping[str, Any]], budget: Iterable[Mapping[str, An
             cost = {"chapter": line["chapter"], "year": of, "amount": amounts[of], "each": round(each),
                     "ahead": [{"year": a["year"], "alternative": a["alternative"], "change": round(each * (a["value"] - years[latest]))} for a in ahead or ()]}
         rows.append({"id": line["id"], "position": order, "ministry": line["ministry"], "title": line["title"], "means": line["means"], "kind": line["kind"], "unit": line["unit"], "year": latest, "value": years[latest],
-                     "years": years, "bands": bands, "ahead": ahead, "cost": cost, "basis": line["basis"] or None, "table": table, "url": STATBANK + table, "data_url": provenance["source_url"]})
+                     "years": years, "summed": summed, "bands": bands, "ahead": ahead, "cost": cost, "basis": line["basis"] or None, "table": table, "url": STATBANK + table, "data_url": provenance["source_url"]})
     return rows
 
 

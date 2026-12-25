@@ -5,7 +5,8 @@
 // (ogl_publish.modeltext, MARKS), and two more: the reasoning behind a draft, which has its own table (issue #455), and what AI reads out of a section, on a workbench. Inside, a statement is one of three things, told apart by its words and by the line round
 // them (whole, dashed, dotted), so that nothing rests on colour: what a source says, what KI reads out of it, what KI suggests.
 const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI", analysis: "Analyse fra KI", description: "Skrevet av KI", reasoning: "Begrunnelse skrevet av KI" };
-const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
+// A sentence that retells a source is still AI's, so it is "Gjengitt av KI" and never "Fakta": a fact is the source's own words or figure (QA's reading of AGENTS.md, 24 Dec 2026).
+const KI_STATEMENTS = { fakta: "Gjengitt av KI", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).
 const onPortal = address => /^#[a-z]/.test(address || "");   // a count of our own: the rows behind it stand on a page of the portal
@@ -21,11 +22,11 @@ const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, 
 // The quote shows what the source says, not that KI read it right, and the page says that too. No tick and no per cent.
 const PROOF = { law: "Står i loven", source: "Står i kilden", ours: "Regnet ut av oss", told: "Gjengitt av KI" };
 const FROM_SSB = ["net", "gross", "own_production", "purchased_production", "transfers", "user_fees", "operating_income", "residents", "users", "value"];   // columns that hold SSB's own figure; the others are worked out from it, and so is a sum of several of SSB's rows
-const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || (f.exact || []).some(p => p.rows > 1) || !FROM_SSB.includes(f.figure && f.figure.column) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
+const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from === "build" ? ((f.exact || []).length > 1 || (f.exact || []).some(p => p.rows > 1) || (f.worked_out === undefined ? !FROM_SSB.includes(f.figure && f.figure.column) : f.worked_out) ? "ours" : "source") : (f.passages || []).length ? "source" : "told";
 const partValue = p => /\/12367\//.test(p.url) ? kroner(p.value) : /\/12143\//.test(p.url) ? p.value.toLocaleString("nb-NO") + " %" : number(p.value);
 const quoted = words => el("span", { class: "proof-words" }, "«" + words + "»");
 function kiProof(f, href) {
-  const kind = proofKind(f), mark = el("strong", { class: "proof-mark proof-" + kind }, PROOF[kind]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : outside(f.url, f.publisher + ", " + f.title);
+  const kind = proofKind(f), mark = el("strong", { class: "proof-mark proof-" + kind }, PROOF[kind]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : onPortal(f.url) ? link(f.url.slice(1), f.title) : outside(f.url, f.publisher + ", " + f.title);
   const lead = /^\p{Lu}/u, whole = q => (lead.test(q) ? "" : "… ") + q + (/[.!?]$/.test(q) ? "" : " …");
   return el("li", {}, mark, ": ",
     kind === "law" ? f.sections.filter(s => s.quote).map((s, i) => [i ? " " : "", quoted(whole(s.quote))])
@@ -33,6 +34,11 @@ function kiProof(f, href) {
     : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
     : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : [f.statement, " Vi mangler avsnittet fra kilden her. Åpne kilden og se selv."],
     f.from === "build" && kind === "source" ? "." : [" ", open, f.read_on ? " (lest " + day(f.read_on) + ")" : "", "."]);
+}
+// The grounds under one claim, as [fact, the address here or null]: open, or one press away.
+function kiProofs(rows, open) {
+  const list = el("ul", { class: "proof" }, rows.map(([f, href]) => kiProof(f, href)));
+  return !rows.length ? null : open ? list : el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se grunnlaget (" + number(rows.length) + ")"), list);
 }
 function kiMarked(row) {
   const made = row && row.generated_by, filled = v => typeof v === "string" && v.trim() !== "";

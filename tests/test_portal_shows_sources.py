@@ -18,7 +18,6 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
-    "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
 }
@@ -29,6 +28,7 @@ _VERSION = "which version of this project's reader made the row; the build is st
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
     ("kor_link", "duty_id"): _ID,
+    ("rule_power", "method_version"): _VERSION,
     ("service_type_description", "model_text_id"): _ID,
     **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
     ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
@@ -45,7 +45,6 @@ NOT_NAMED = {
     ("form", "legal_bases_in_the_packs"): _ANOTHER, ("kor_duty", "legal_bases_in_the_packs"): _ANOTHER,
     ("service_type", "legal_bases_in_build"): _ANOTHER, ("storting_case", "first_event"): _ANOTHER,
     ("section_change", "stands_under"): _ANOTHER, ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
-    ("eu_act_mention", "relation"): _ANOTHER,
     ("section_change_marking", "source_file"): _ID, ("section_change_marking", "in_note"): _ANOTHER,
     ("section_change_marking", "paths"): "the act's own path to each marked part, for machines; the page names the section",
     ("section", "lovdata_url_built_by"): "says who put the address together, for machines",

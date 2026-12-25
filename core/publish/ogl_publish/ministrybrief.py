@@ -10,13 +10,14 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
-from .kommunebrief import NBSP, Figure, amount, number
+from .kommunebrief import NBSP, STATBANK, Figure, amount, number
 from .ministry import MAIN, RIGHT, landing_of
 
 KIND = "ministry_brief"
 MORE = ("ideas",)
 FEWEST_IDEAS = 2
 OWN = "Lovgraf Norge"
+BUDGET = "statsbudsjettet"   # a chapter and the sum of them all are one source
 AHEAD = "14740"   # SSB's projection of the residents by age
 
 
@@ -72,18 +73,18 @@ class MinistryFigures:
             old, new, last = row["before"], row["now"], parts[-1]
             value, text = {"now": (new, kroner(new)), "before": (old, kroner(old)), "change": (new - old, kroner(new - old)),
                            "percent": (round(100 * (new - old) / old, 1), number(abs(100 * (new - old) / old), 1))}[last]
-            return Figure(value, text, f"{what}: {kroner(old)} i vedtatt budsjett for {before} og {kroner(new)} for {year}, en endring på {signed(new - old)}.", source[0], source[1], publisher=source[2], url=source[3])
+            return Figure(value, text, f"{what}: {kroner(old)} i vedtatt budsjett for {before} og {kroner(new)} for {year}, en endring på {signed(new - old)}.", source[0], source[1], publisher=source[2], url=source[3], given=False, origin=BUDGET)
         if kind == "staff":
             staff = page["staff"]
             years = staff["fte"]   # staff:now, or staff:change:2016
             before, last = parts[2] if parts[1] == "change" else min(years), max(years)
             value = {"now": years[last], "change": years[last] - years[before]}[parts[1]]
-            return Figure(value, number(abs(value)), f"Avtalte årsverk i {ministry} med underliggende virksomheter: {number(years[before])} i {before} og {number(years[last])} i {last}.", staff["table"], "Ansatte i staten, etter enhet")
+            return Figure(value, number(abs(value)), f"Avtalte årsverk i {ministry} med underliggende virksomheter: {number(years[before])} i {before} og {number(years[last])} i {last}.", staff["table"], "Ansatte i staten, etter enhet", given=parts[1] == "now")
         if kind == "line":
             line = next(r for r in page["lines"] if r["id"] == parts[1])
             now, unit, year = line["value"], line["unit"], line["year"]
             if parts[2] == "now":
-                return self._line(line, now, in_words(now, unit), f"{line['title']}: {whole(now, unit)} i {year}.")
+                return self._line(line, now, in_words(now, unit), f"{line['title']}: {whole(now, unit)} i {year}.", given=not line["summed"])
             if parts[2] == "since":
                 old = line["years"][parts[3]]
                 return self._line(line, now - old, in_words(abs(now - old), unit), f"{line['title']}: {whole(old, unit)} i {parts[3]} og {whole(now, unit)} i {year}.")
@@ -91,7 +92,7 @@ class MinistryFigures:
             value, text = {"ahead": (then, in_words(then, unit)), "change": (then - now, in_words(abs(then - now), unit)), "percent": (round(100 * (then - now) / now), number(abs(100 * (then - now) / now)))}[parts[2]]
             said = f"{line['title']}: {whole(now, unit)} i {year} og {whole(then, unit)} i {parts[3]}"
             if line["kind"] == RIGHT:   # everyone of the age, so the figure ahead is SSB's own
-                return Figure(value, text, f"{said}, etter SSBs hovedalternativ.", AHEAD, "Framskrevet folkemengde etter alder")
+                return Figure(value, text, f"{said}, etter SSBs hovedalternativ.", AHEAD, "Framskrevet folkemengde etter alder", given=False)
             return self._ours(line, ministry, value, text, f"{said}, hvis like stor del av hver aldersgruppe bruker tjenesten som i dag. Regnet ut av prosjektet, ikke en prognose.")
         if kind == "cost":
             line = next(r for r in page["lines"] if r["id"] == parts[1])
@@ -102,12 +103,13 @@ class MinistryFigures:
             return self._ours(line, ministry, change, kroner(change), f"{line['title']}: med samme beløp for hver som i budsjettet for {cost['year']}, gir alder alene en endring på {signed(change)} fram til {parts[2]}. Regnet ut av prosjektet, ikke en prognose.")
         return None
 
-    def _line(self, line: Mapping[str, Any], value: float, text: str, statement: str) -> Figure:
-        return Figure(value, text, statement, line["table"], line["title"])
+    def _line(self, line: Mapping[str, Any], value: float, text: str, statement: str, given: bool = False) -> Figure:
+        return Figure(value, text, statement, line["table"], line["title"], given=given)
 
     def _ours(self, line: Mapping[str, Any], ministry: str, value: float, text: str, statement: str) -> Figure:
         """A figure no source gives: our arithmetic, named as ours and shown on the ministry's own page with what it is made of."""
-        return Figure(value, text, statement, line["table"], f"Regnestykke: {line['title']}", publisher=OWN, url=f"#departementer/{ministry}/brukere", calculated=True)
+        return Figure(value, text, statement, line["table"], f"Regnestykke: {line['title']}", publisher=OWN, url=f"#departementer/{ministry}/brukere", calculated=True, given=False,
+                      origin=STATBANK + line["table"])   # arithmetic on a table is no second source
 
 
 GROUP_WORDS = {"operations": "drift", "investment": "investeringer", "transfers_within_state": "overføringer til andre statlige regnskaper", "transfers_to_kommuner": "overføringer til kommuner og fylkeskommuner",

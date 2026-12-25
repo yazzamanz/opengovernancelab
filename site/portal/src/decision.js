@@ -11,8 +11,8 @@ const LEGAL_ROOM = [["must", "Må", "Dette krever loven"], ["may", "Kan", "Her k
 const DECISION_OLD_DAYS = 90;
 const coursesOf = sheet => [sheet.as_today, ...sheet.options];
 const nobodyAssessed = sheet => POINTS.filter(([key]) => coursesOf(sheet).every(o => !o.points[key])).map(([, , words]) => words);
-function decisionSheet(sheet, today) {
-  if (!kiMarked(sheet)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+// How a claim of a sheet is said, with its numbers and its ground: the same on this page and on the one before the meeting (meeting.js).
+function sheetWords(sheet) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), fact = id => sheet.facts[at[id] - 1];
   const named = f => f.publisher + ", " + f.title;
   // A section opens on its own page here, where the whole text stands; anything else opens at the publisher.
@@ -20,8 +20,12 @@ function decisionSheet(sheet, today) {
   const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", here(fact(id)) ? el("a", { href: here(fact(id)), title: fact(id).statement, "aria-label": "Kilde " + at[id] + ": " + named(fact(id)) }, "[" + at[id] + "]") : kiSource(fact(id), at[id])]));
   const say = (s, tag = "p") => el(tag, {}, kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts, true));
   // The ground under a claim. Open under what the decision hangs on (who, when, why now); one press away in the table and under the headline.
-  const proofs = (ids, open) => { const list = el("ul", { class: "proof" }, ids.map(id => kiProof(fact(id), here(fact(id)))));
-    return open ? list : el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se grunnlaget (" + number(ids.length) + ")"), list); };
+  const proofs = (ids, open) => kiProofs(ids.map(id => [fact(id), here(fact(id))]), open);
+  return { at, fact, named, here, refs, say, proofs };
+}
+function decisionSheet(sheet, today) {
+  if (!kiMarked(sheet)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+  const { named, here, refs, say, proofs } = sheetWords(sheet);
   const courses = coursesOf(sheet), blank = () => el("span", { class: "notassessed" }, NOT_ASSESSED);
   // Where every cell of a row is of one kind, the kind stands once, by the row's name; else in each cell.
   const row = (name, cells) => { const kinds = [...new Set(cells.filter(Boolean).map(s => s.kind))], one = kinds.length === 1;
@@ -50,8 +54,8 @@ function decisionSheet(sheet, today) {
       el("div", { class: "legalroom" }, room.map(g => el("section", {}, el("h3", {}, g.name), el("p", { class: "soft" }, g.under), el("ul", { class: "list" }, g.rows.map(s => el("li", {}, link("section/" + enc(s.section_id), s.fact.title),
         el("div", {}, s.fact.statement), s.in_force_note ? el("div", { class: "soft" }, s.in_force_note) : null, s.quote ? el("blockquote", { class: "quote soft" }, "Fra loven: «" + (/^\p{Lu}/u.test(s.quote) ? "" : "… ") + s.quote + (/[.!?]$/.test(s.quote) ? "" : " …") + "»") : null))))))] : null,
     el("h2", {}, "Det vi ikke vet"), el("p", { class: "ki-under" }, kiTag("analyse"), " Dette mener KI mangler, og hva svaret kan endre."), el("ul", { class: "list" }, sheet.unknowns.map(u => el("li", {}, u.unknown, el("div", { class: "soft" }, "Kan endre: " + u.would_change)))),
-    el("details", { class: "more" }, el("summary", {}, "Fakta og kilder (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", here(f) ? el("a", { href: here(f) }, named(f)) : outside(f.url, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "", kiExact(f))))),
-    el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Et sitat viser hva kilden sier, ikke at KI har forstått den riktig. Dere vurderer og bestemmer."), reviewIt());
+    el("details", { class: "more" }, el("summary", {}, "Kildene (" + number(sheet.facts.length) + ")"), el("ol", { class: "ki-facts" }, sheet.facts.map(f => el("li", {}, f.statement, " ", here(f) ? el("a", { href: here(f) }, named(f)) : outside(f.url, named(f)), f.read_on ? " (lest " + day(f.read_on) + ")" : "", kiExact(f))))),
+    el("p", { class: "soft" }, "«Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Et sitat viser hva kilden sier, ikke at KI har forstått den riktig. Dere vurderer og bestemmer."), reviewIt());
 }
 // The note, in the order KS advises for a case paper: background, courses, consequences, what is not known, sources, and the
 // proposed decision, which stays empty for the person who writes it. Every line says whether it is a fact or KI's.
@@ -77,26 +81,35 @@ async function decisionView(id) {
   const gone = sheet ? null : leftOutOf(body).find(x => x.id === id);
   if (gone) { visit("Forslag tatt bort");
     show(trailBar(), el("h1", { class: "small" }, "Dette forslaget er tatt bort"), el("p", {}, "KI skrev et forslag her. Vi har tatt det bort fordi " + takenOut(gone) + ". Det må skrives på nytt før det kan brukes."),
+      gone.question ? el("p", {}, "Spørsmålet var: " + gone.question, " ", el("span", { class: "soft" }, gone.mark)) : null, keptOf(id) ? keptBlock(id, null, gone.now) : null,
       gone.region_code ? el("p", {}, link("kommune/" + enc(gone.region_code), "Gå til kommunen")) : null);
     foot(body); return; }
   if (!sheet) {   // none has been written, or not this one: said as that, and nothing stands in its place
     show(trailBar(), el("h1", { class: "small" }, body && body.data.length ? "Vi fant ikke dette forslaget" : "Ingen forslag er skrevet ennå"),
       el("p", {}, body && body.data.length ? "Adressen kan være feil, eller forslaget kan være tatt bort." : "Her kommer valg satt opp mot hverandre for beslutninger en kommune må ta. Vi viser ingenting før et forslag er skrevet og har gått gjennom kontrollen vår."),
-      el("p", {}, link("kommune", "Finn kommunen din")));
+      keptOf(id) ? keptBlock(id, null, null) : null, el("p", {}, link("kommune", "Finn kommunen din")));
     foot(body); return; }
   const drawn = decisionSheet(sheet);
   if (!drawn) throw new Error("Beslutningen mangler merkingen den skal ha, og vises derfor ikke");
   visit(short(sheet.question, 30));
   show(trailBar(), el("p", {}, el("span", { class: "tag" }, KI_KINDS.proposal), notReviewed()), el("p", { class: "overline" }, "En beslutning å ta"), el("h1", { class: "small" }, sheet.question),
     sheet.region_code ? el("p", {}, link("kommune/" + enc(sheet.region_code), "Tilbake til kommunen"), sheet.service_area_id ? [" · ", link("service-area-kommune/" + enc(sheet.service_area_id) + "/" + enc(sheet.region_code), "Tallene bak, år for år")] : null) : null,
-    el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), caveats(body));
+    sheet.region_code ? el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken"), " ", el("span", { class: "soft" }, "Du får en tekst med de samme valgene, som du kan skrive videre på.")) : null,
+    sheet.region_code ? el("p", { class: "not-in-note" }, link(meetingAddress(sheet), "Før møtet"), " ", el("span", { class: "soft" }, "For deg som skal stemme: spørsmål å ta med, og hva du kan gjøre.")) : null,
+    el("div", { "data-short": decisionNote(sheet), "data-short-end": sheet.mark }, drawn), keptBlock(id, sheet, groundsOf(sheet)), caveats(body));
   foot(body);
 }
+// The matters of a kommune, each once (issue #584): those with a comparison first, then those of the summary that no comparison is about.
+const sheetsOf = (body, code) => body && body.data ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
+const mattersOf = (decisions, sheets) => [...sheets.map(sheet => ({ sheet, title: sheet.question })), ...decisions.filter(d => !sheets.some(s => s.instead_of === d.title)).map(d => ({ decision: d, title: d.title }))];
+// One matter with a comparison, as it stands in the list: what is going on, whose words it is, and the two ways on.
+const sheetMatterIn = s => [el("div", { class: "ki-say" }, kiTag(s.headline.kind), " ", s.headline.text), el("p", { class: "soft" }, s.mark),
+  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet")), keptLine(s.id)];
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
-function decisionsFor(body, code) {
+function decisionsFor(body, code, listed) {   // listed: the summary above has them in its list already
   if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];
-  const mine = body ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
-  const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + "."));
+  const mine = listed ? [] : sheetsOf(body, code);
+  const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + ".", keptOf(x.id) ? [" ", link("decision/" + enc(x.id), "Se valget dere lagret")] : null));
   return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
     el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")))), ...gone];
 }

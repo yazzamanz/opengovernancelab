@@ -40,7 +40,7 @@ def sheet(**more) -> dict:
     return {
         "id": "care-4032", "kind": "decision_sheet", "region_code": "4032", "service_area_id": None, "written_on": "2026-12-22",
         "generated_by": {"model": "testmodell", "version": "1"}, "review_status": "unreviewed",
-        "question": "Hvordan skal kommunen prøve leker?", "headline": say("Prøvingen koster {net} i dag.", "net"),
+        "question": "Hvordan skal kommunen prøve leker?", "instead_of": None, "headline": say("Prøvingen koster {net} i dag.", "net"),
         "who_decides": say("Kommunen avgjør.", kind="fakta"), "decide_by": {"date": None, "statement": say("Før neste budsjett.", "plan", kind="fakta")},
         "why_now": [say("Etter prøveloven § 1 skal kommunen sikre prøving.", kind="fakta"), say("Planen sier «vi går tom for folk».", "plan", kind="fakta")],
         "as_today": option("Som i dag", None), "options": [option("Del med naboen", "Samarbeid"), option("Lær opp egne", "Arbeid")],
@@ -158,6 +158,8 @@ def _lacks_a_point(s):
     ("figure_typed_in", lambda s: s["why_now"][0].update(text="Det koster 12 millioner.")),
     ("figure_typed_in", lambda s: s["facts"]["plan"].update(statement="Kommunen mangler 40 prosent.")),
     ("figure_typed_in", lambda s: s.update(question="Skal vi kutte 5 prosent?")),
+    ("moves_money", lambda s: s["options"][0]["what"].update(text="Flytt pengene fra skolen til omsorgen.")),
+    ("moves_money", lambda s: s["options"][0].update(title="Flytt penger til eldreomsorgen")),
     ("marking", lambda s: s.pop("generated_by")),
     ("marking", lambda s: s.update(review_status="reviewed")),
 ])
@@ -313,7 +315,7 @@ def test_the_route_and_the_file_give_the_same_sheets(served):
     assert body["statements"]["review_status"] == "unreviewed" and all(c in NORWEGIAN for c in body["caveats"]) and body["provenance"]
     assert [s["id"] for s in body["data"]] == ["care-4032"] and body["data"][0]["facts"][0]["figure"]["value"] == 12345
     assert json.loads((folder / "data" / "decision_sheets.json").read_text("utf-8")) == {"sheets": body["data"], "left_out": body["page"]["left_out"]}
-    assert body["page"]["left_out"] == [{"id": "old", "region_code": "4032", "service_area_id": None, "reasons": ["figures_changed"]}]
+    assert body["page"]["left_out"] == [{"id": "old", "region_code": "4032", "service_area_id": None, "reasons": ["figures_changed"], "question": None, "mark": None, "now": []}]
     about = json.loads((folder / "data" / "build.json").read_text("utf-8"))
     assert about["has_decision_sheets"] is True and about["caveats_nb"]["decision_sheets"]
     if NODE is not None:
@@ -358,3 +360,14 @@ def test_the_stored_sheets_reach_a_build_only_through_the_option():
     """Decided on PR #427: a build that is not given --model-drafts has no text of a model's."""
     named = [p for folder in ("core", "site") for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".toml") and "drafts/model_drafts.jsonl" in p.read_text("utf-8")]
     assert named == [] and "drafts/" not in (ROOT / "pyproject.toml").read_text("utf-8")
+
+
+def test_a_sheet_that_is_left_out_gives_the_figures_as_they_are_now_and_nothing_it_concluded(tmp_path: Path):
+    """Issue #470: whoever kept a decision made on the sheet sees which figure has moved."""
+    draft = sheet()
+    [gone] = build_with(tmp_path, draft, net=12346).notes["decision_sheet"]["refused"]
+    assert gone["question"] == draft["question"] and gone["mark"].endswith("Ikke validert.")
+    assert [(g["id"], g["value"]) for g in gone["now"] if g["id"] == "net"] == [("net", 12346)]
+    assert next((g["table"], g["column"], g["key"]) for g in gone["now"] if g["id"] == "net") == tuple(draft["facts"]["net"][k] for k in ("table", "column", "key"))
+    assert all(set(g) == {"id", "statement", "value", "table", "column", "key", "period", "title", "url"} and "{value}" not in g["statement"] for g in gone["now"])
+    assert not set(gone) & {"headline", "options", "as_today", "why_now"}

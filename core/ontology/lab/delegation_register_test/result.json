@@ -14,6 +14,7 @@
     "read_and_left_out": {"sections": 6, "duty": 0, "borderline_duty": 3, "no_duty": 3},
     "never_read": {"sections": 70, "duty": 31, "borderline_duty": 15, "no_duty": 24}
   },
+  "real_misses_in_laws_found_in_the_first_batch_of_issue_606": 65,
   "no_duty_in_laws_falls_on": {"everyone in a role": 69, "somebody else": 50, "nobody": 50},
   "on_our_lists_and_not_a_duty_in_the_notes": {"drawn": 100, "duty": 48, "borderline_duty": 48, "no_duty": 4},
   "second_reader": {"model": "Claude Opus", "version": "5.6", "drawn": 80, "agree": 68, "kappa": 0.69, "only_first_says_duty": 10, "only_second_says_duty": 2}

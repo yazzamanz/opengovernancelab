@@ -94,6 +94,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
+    *(("/duty-candidates", {"limit": 200, **asked}) for asked in ({}, {"kind_of_duty": "task"}, {"chain_level": "unknown"}, {"kind": "forskrift", "kind_of_duty": "documentation"})),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/ministries", {}), ("/ministries/Kunnskapsdepartementet", {}), ("/ministries/Kommunal- og distriktsdepartementet", {}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
@@ -105,7 +106,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/sections/{S2}/services", {}), (f"/sections/{S1}/services", {}), (f"/sections/{R1}/services", {}),
     ("/build-basis", {}), ("/service-types/service_type:proving/build-basis", {}), ("/service-types/service_type:gammel-proving/build-basis", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
-    ("/explore", {}),
+    ("/explore", {}), ("/pyramid", {}),
     ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 1, "after": "1"}), ("/catalogue-services", {"authority": "Prøvingsetaten", "limit": 200}),
     ("/regelide-services", {}), (f"/sections/{S1}/regelide-services", {}), (f"/sections/{R1}/regelide-services", {}), (f"/sections/{S2}/regelide-services", {}),
     ("/service-areas", {}), ("/service-areas/service_area:proving", {}), ("/service-areas/service_area:proving/kommuner", {"limit": 200}),
@@ -136,9 +137,11 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert len(mine["caveats_nb_short"]) == len(mine["caveats_nb"]) and all(s and len(s.split()) <= 20 for s in mine["caveats_nb_short"]), route
         if mine["caveats"] == theirs["caveats"]:
             assert mine["caveats_nb_short"] == theirs["caveats_nb_short"], route
-        if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
+        if route.endswith("duties") or route == "/duty-candidates":   # candidates: the rows, and that each answer says they are unreviewed and what was measured
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
+            if route == "/duty-candidates":
+                assert mine["page"]["candidates"] == theirs["page"]["candidates"] == len(mine["data"])
             if route == "/duties":
                 totals = {"kinds", "chain_levels", "outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
                 assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
@@ -157,7 +160,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert all(mine["page"][k] == theirs["page"][k] for k in ("links", "forms", "hours_per_year"))
             continue
-        if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
+        if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/pyramid", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner
@@ -327,7 +330,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
     assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
     # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
-    assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
+    assert 'utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ' in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
@@ -376,7 +379,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     assert '"aria-pressed"' in page and 'role: "status"' in page
     assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
     assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
-    assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
+    assert "part: true" not in page and '"Delvis lagt ut"' in page   # read from the issues now (issue #645)
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
@@ -433,7 +436,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
     assert "Lovkravene er et utkast, ikke validert." in page and "tjenestene loven krever" not in page   # QA on PR 168
     used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
-    assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
+    assert used == {"kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
     for claim in ("Digitaliseringsdirektoratet", "KI-innovatør", "agent-presisjon", "AI-spor"):
         assert claim not in page

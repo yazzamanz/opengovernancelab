@@ -1,0 +1,332 @@
+// ---- the pyramid in Utforsk (issue #497) ---------------------------------------------------------------------------------
+// Every law and central regulation of the build on a pyramid that can be turned: laws at the top, then regulations, then
+// guidance, then services and forms, with one side per ministry. Read from /v1/pyramid (data/pyramid.json in a static
+// folder) the first time a reader opens it. Drawn on a canvas by this file alone, with no library. The panel beside it
+// holds the same items as lists, and is the way in for the keyboard and a screen reader. Nothing is scored or ranked.
+// It lives inside #xp (explore.js), at #utforsk; its ids begin with "xp-p".
+const pyramidView = (() => {
+  const LAYERS = [{ many: "Lover", column: "Lover", colour: "--law" }, { many: "Forskrifter", column: "Forskr.", colour: "--reg" }, { many: "Veiledning", column: "Veil.", colour: "--ok" }, { many: "Tjenester og skjemaer", column: "Tj. og skj.", colour: "--svc" }];
+  const LAYER_OF = { law: 0, forskrift: 1, guidance: 2, service: 3, form: 3 };
+  const KIND = { law: "Lov", forskrift: "Forskrift", guidance: "Veiledning", service: "Tjeneste", form: "Skjema" };
+  // The order round the pyramid is this view's own: ministries whose work meets often stand beside each other. One that is not here comes last.
+  const ORDER = ["Helse", "Barne", "Kunnskap", "Kultur", "Arbeids", "Kommunal", "Digital", "Statsminister", "Stortinget", "Utenriks", "Forsvar", "Justis", "Finans", "Nærings", "Landbruk", "Klima", "Energi", "Samferdsel"];
+  const BANDS = [[0.07, 0.36], [0.4, 0.76], [0.8, 0.88], [0.92, 1.1]], TOP = "law:1814-05-17-0", TURN = Math.PI * 2, SIDE = 0.42, ABOVE = Math.PI / 2;
+  const $ = id => document.getElementById("xp-" + id), count = n => n.toLocaleString("nb-NO"), cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let box = null, ready = null, body = null, nodes = [], sides = [], up = [], down = [], top = -1, named = [];
+  let cam = { turn: 0, tilt: SIDE, zoom: 1 }, goal = null, frame = 0, chosen = -1, side = -1, crossing = false;
+  let W = 0, H = 0, colour = {}, drawn = [], facing = new Set(), names = [];
+
+  // ---- the data, and each point's place on the pyramid ---------------------------------------------------------------------
+  const shortName = m => m.replace("departementet", "").replace(/(omsorg|beredskap|distrikt|Kunnskap|Forsvar|Samferdsel|inkludering|likestilling|forvaltning)s$/, "$1");
+  const shares = (a, b) => a.m.some(m => b.m.includes(m));
+  function read(answer) {
+    body = answer;
+    const { ministries, nodes: found, links } = answer.data;
+    nodes = found.map((n, i) => ({ ...n, i, layer: LAYER_OF[n.t], side: n.m.length ? n.m[0] : ministries.length }));
+    up = nodes.map(() => []); down = nodes.map(() => []);
+    for (const [a, b] of links) { up[a].push(b); down[b].push(a); }
+    for (const list of up) list.sort((a, b) => nodes[a].layer - nodes[b].layer || a - b);
+    for (const list of down) list.sort((a, b) => down[b].length - down[a].length || a - b);
+    // A regulation whose every law belongs to ministries that are not its own.
+    for (const n of nodes) { const laws = n.layer === 1 ? up[n.i].filter(j => nodes[j].layer === 0) : []; n.onLaw = laws.length > 0; n.crosses = n.onLaw && !laws.some(j => shares(n, nodes[j])); }
+    top = nodes.findIndex(n => n.id === TOP);
+    const all = [...ministries, ...(nodes.some(n => !n.m.length) ? ["Uten departement i kilden"] : [])];
+    sides = all.map((name, i) => ({ i, whole: name, name: shortName(name), n: LAYERS.map((_, layer) => nodes.filter(n => n.side === i && n.layer === layer).length) }));
+    place();
+  }
+  function set(n, s, r, angle) {  // a side is flat, so a point's distance from the middle grows towards the edges of its side
+    const d = r * Math.cos(s.half) / Math.cos(angle - s.mid);
+    n.angle = angle; n.x = d * Math.sin(angle); n.z = d * Math.cos(angle); n.y = 0.78 - 1.3 * r;
+  }
+  const corner = (s, r, angle) => { const p = {}; set(p, s, r, angle); return p; };
+  function place() {
+    const rank = s => { const at = ORDER.findIndex(o => s.whole.startsWith(o)); return at < 0 ? ORDER.length : at; };
+    const width = s => Math.sqrt(s.n.reduce((a, b) => a + b)) + 6, total = sides.reduce((sum, s) => sum + width(s), 0);
+    let angle = 0;
+    for (const s of [...sides].sort((a, b) => rank(a) - rank(b) || a.i - b.i)) { s.from = angle; angle += width(s) / total * TURN; s.to = angle; s.mid = (s.from + s.to) / 2; s.half = (s.to - s.from) / 2; }
+    named = [];
+    for (const s of sides) for (let layer = 0; layer < LAYERS.length; layer++) {
+      const list = nodes.filter(n => n.side === s.i && n.layer === layer && n.i !== top), [inner, outer] = BANDS[layer], span = s.half * 1.8;
+      if (!list.length) continue;
+      const rows = Math.max(1, Math.round((outer - inner) / Math.sqrt((outer ** 2 - inner ** 2) / 2 * span / list.length)));
+      const put = (n, row, part) => set(n, s, inner + (outer - inner) * (row + 0.5) / rows, s.from + s.half * 0.1 + part * span);
+      if (layer === 0) {  // the laws with most under them stand highest
+        list.sort((a, b) => down[b.i].length - down[a.i].length || a.i - b.i);
+        list.slice(0, 9).forEach((n, k) => { n.rank = k; named.push(n); });
+        const room = [...Array(rows)].map((_, j) => inner + (outer - inner) * (j + 0.5) / rows), whole = room.reduce((a, b) => a + b);
+        let used = 0, k = 0;
+        room.forEach((r, j) => { used += r; const end = j === rows - 1 ? list.length : Math.round(list.length * used / whole), many = end - k; for (let q = 0; k < end; k++, q++) put(list[k], j, (q + 0.5) / many); });
+      } else {  // the rest stand below what they rest on, as far as there is room
+        for (const n of list) { const over = up[n.i].map(j => nodes[j]).filter(o => o.side === s.i && o.angle !== undefined).map(o => o.angle); n.near = over.length ? over.reduce((a, b) => a + b) / over.length : s.mid; }
+        list.sort((a, b) => a.near - b.near || a.i - b.i);
+        const columns = Math.ceil(list.length / rows);
+        list.forEach((n, k) => put(n, k % rows, (Math.floor(k / rows) + 0.5) / columns));
+      }
+    }
+    named.sort((a, b) => a.rank - b.rank);
+    if (top >= 0) Object.assign(nodes[top], { x: 0, z: 0, y: 0.78, angle: sides[nodes[top].side].mid });
+  }
+
+  // ---- the picture ---------------------------------------------------------------------------------------------------------
+  function colours() {  // a canvas takes no token, so the page's day or night is read out as colours
+    const probe = el("i"); box.append(probe);
+    for (const [key, token] of [...LAYERS.map((l, i) => [i, l.colour]), ["ink", "--ink"], ["line", "--line"], ["ground", "--bg2"], ["face", "--solid"], ["lit", "--tint"], ["accent", "--accent"], ["cross", "--chg"]]) {
+      probe.style.color = `var(${token})`; colour[key] = getComputedStyle(probe).color;
+    }
+    probe.remove();
+  }
+  function lens() {
+    const ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt), ca = Math.cos(cam.turn), sa = Math.sin(cam.turn);
+    const over = W < 600 ? $("players").offsetHeight : 0, room = H - $("ptools").offsetHeight - 22 - over, unit = Math.min(W / 2.75, room / 2.5) * cam.zoom;
+    return p => {
+      const x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, near = 4 / (4 - (p.y * st + z * ct)) * unit;
+      return [W / 2 + x * near, over + room / 2 + 4 + (z * st - p.y * ct - 0.17 * ct * ct) * near];
+    };
+  }
+  const turned = q => q.reduce((sum, a, i) => { const b = q[(i + 1) % q.length]; return sum + a[0] * b[1] - b[0] * a[1]; }, 0) < 0;
+  const radius = n => Math.min(6.5, 1.1 + Math.sqrt(down[n.i].length) * 0.38 + (n.layer === 0 ? 0.9 : 0)) * Math.min(2.2, Math.sqrt(cam.zoom)) * (W < 500 ? 0.62 : 1);
+  function draw() {
+    const canvas = $("pcanvas"), g = canvas.getContext("2d"), dots = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * dots) || canvas.height !== Math.round(H * dots)) { canvas.width = Math.round(W * dots); canvas.height = Math.round(H * dots); }
+    g.setTransform(dots, 0, 0, dots, 0, 0); g.clearRect(0, 0, W, H);
+    const see = lens(), related = chosen < 0 ? null : new Set([chosen, ...up[chosen], ...down[chosen]]);
+    const faces = sides.map(s => { const q = BANDS.map(([a, b]) => [corner(s, a, s.from), corner(s, b, s.from), corner(s, b, s.to), corner(s, a, s.to)].map(see)); return { s, q, front: turned(q[1]) }; });
+    facing = new Set(faces.filter(f => f.front).map(f => f.s.i));
+    drawn = nodes.map(see);
+    const isFront = n => n.i === top || facing.has(n.side), dim = n => side >= 0 && n.side !== side && n.i !== top;
+    const seen = p => p[0] > -9 && p[0] < W + 9 && p[1] > -9 && p[1] < H + 9;
+    for (const front of [false, true]) {  // what is behind first, faint
+      for (const f of faces) if (f.front === front) for (const q of f.q) {
+        g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+        g.globalAlpha = front ? (side < 0 || side === f.s.i ? 0.88 : 0.6) : 0.35; g.fillStyle = side === f.s.i ? colour.lit : colour.face; g.fill();
+        g.globalAlpha = front ? 1 : 0.4; g.strokeStyle = colour.line; g.lineWidth = 1; g.stroke();
+      }
+      for (let layer = LAYERS.length - 1; layer >= 0; layer--) for (const red of [false, true]) for (const faded of [false, true]) {
+        g.fillStyle = red ? colour.cross : colour[layer]; g.beginPath();
+        for (const n of nodes) {
+          if (n.layer !== layer || isFront(n) !== front || (crossing && n.crosses) !== red || dim(n) !== faded || (related && related.has(n.i))) continue;
+          const p = drawn[n.i], r = radius(n) + (red ? 0.8 : 0);
+          if (!seen(p)) continue;
+          if (r < 1.6) g.rect(p[0] - r, p[1] - r, 2 * r, 2 * r); else { g.moveTo(p[0] + r, p[1]); g.arc(p[0], p[1], r, 0, TURN); }
+        }
+        g.globalAlpha = (front ? 0.95 : 0.13) * (faded ? 0.17 : 1) * (related ? 0.28 : crossing && !red ? 0.3 : 1); g.fill();
+      }
+    }
+    g.globalAlpha = 1; names = [];
+    const taken = [];
+    function label(text, x, y, o = {}) {  // o: size, bold, middle, colour, always
+      const size = o.size || 13; g.font = (o.bold ? "600 " : "") + size + "px Inter, system-ui, sans-serif";
+      const w = g.measureText(text).width, at = o.middle ? x - w / 2 : x, b = [at - 3, y - size, at + w + 3, y + 5];
+      if (o.always) { const shift = b[0] < 2 ? 2 - b[0] : b[2] > W - 2 ? W - 2 - b[2] : 0; b[0] += shift; b[2] += shift; }
+      else if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return null;
+      taken.push(b); g.globalAlpha = 0.86; g.fillStyle = colour.ground; g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+      g.globalAlpha = 1; g.fillStyle = o.colour || colour.ink; g.fillText(text, b[0] + 3, y); return b;
+    }
+    if (related) {
+      const from = drawn[chosen];
+      for (const j of [...up[chosen], ...down[chosen]]) {
+        const cross = !shares(nodes[j], nodes[chosen]);
+        g.strokeStyle = cross ? colour.cross : colour[Math.max(nodes[j].layer, nodes[chosen].layer)]; g.lineWidth = cross ? 1.4 : 1; g.setLineDash(cross ? [5, 3] : []);
+        g.globalAlpha = (down[chosen].length > 150 ? 0.3 : 0.65) * (isFront(nodes[j]) ? 1 : 0.25);
+        g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(drawn[j][0], drawn[j][1]); g.stroke();
+      }
+      g.setLineDash([]);
+      for (const j of [...related].reverse()) { g.globalAlpha = isFront(nodes[j]) || j === chosen ? 1 : 0.25; g.fillStyle = colour[nodes[j].layer]; g.beginPath(); g.arc(drawn[j][0], drawn[j][1], Math.max(2.6, radius(nodes[j])) + (j === chosen ? 3 : 0), 0, TURN); g.fill();
+        if (j === chosen) { g.strokeStyle = colour.ink; g.lineWidth = 2.5; g.stroke(); } }
+      label(cut(nodes[chosen].name, 44) + (nodes[chosen].unreviewed ? " · ikke validert" : ""), from[0] + 12, from[1] - 10, { bold: true, size: 15, always: true });
+    }
+    const feet = faces.filter(f => f.front).map(f => [f, see(corner(f.s, 1.14, f.s.mid))]).sort((a, b) => b[1][1] - a[1][1]);  // the nearest side gets its name first
+    for (const [f, p] of feet) {
+      const low = f.q[3];
+      if (side !== f.s.i && Math.hypot(low[1][0] - low[2][0], low[1][1] - low[2][1]) < 26) continue;
+      const b = label(f.s.name, p[0], p[1] + 4, { middle: true, bold: side === f.s.i, size: W < 500 ? 12 : 14, colour: side === f.s.i ? colour.accent : colour.ink });
+      if (b) names.push([b, f.s.i]);
+    }
+    if (related) { for (const j of up[chosen].slice(0, 8)) label(cut(nodes[j].name, 30), drawn[j][0] + 8, drawn[j][1] + 4); return; }
+    if (top >= 0) label("Grunnloven", drawn[top][0] + 10, drawn[top][1] + 2, { bold: true });
+    for (const n of named) if (isFront(n) && !dim(n) && (cam.zoom >= 1.5 || side >= 0 || n.rank <= 5)) label(cut(n.name, 28), drawn[n.i][0] + radius(n) + 4, drawn[n.i][1] + 4, { size: 12 });
+  }
+  const ask = () => { frame = frame || requestAnimationFrame(tick); };
+  function tick() {
+    frame = 0;
+    if (goal) { let left = false; for (const key in goal) { const d = goal[key] - cam[key]; if (Math.abs(d) > 0.002 && !still()) { cam[key] += d * 0.14; left = true; } else cam[key] = goal[key]; } if (!left) goal = null; }
+    draw(); if (goal) ask();
+  }
+  function move(to) { if (to.turn !== undefined) to.turn = cam.turn + Math.atan2(Math.sin(to.turn - cam.turn), Math.cos(to.turn - cam.turn)); goal = { ...goal, ...to }; pressed(); ask(); }
+  function pressed() { const above = (goal && goal.tilt !== undefined ? goal.tilt : cam.tilt) > 1.2; $("pside").setAttribute("aria-pressed", String(!above)); $("pabove").setAttribute("aria-pressed", String(above)); $("pcross").setAttribute("aria-pressed", String(crossing)); }
+  const zoom = by => { cam.zoom = Math.max(0.7, Math.min(9, cam.zoom * by)); if (goal) delete goal.zoom; ask(); };
+  const turn = by => move({ turn: (goal && goal.turn !== undefined ? goal.turn : cam.turn) + by });
+  const tilt = to => move({ tilt: Math.max(0, Math.min(ABOVE, to)) });
+
+  // ---- the panel beside it: the same items as lists -------------------------------------------------------------------------
+  const waits = n => n.in_force_state ? inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree) : null;
+  const ministriesOf = n => n.m.map(m => sides[m].name).join(", ");
+  const about = n => [n.t === "guidance" ? (n.kind ? n.kind[0].toUpperCase() + n.kind.slice(1) : KIND.guidance) + " · " + n.issuer : KIND[n.t] + (n.t === "form" && n.owner_name ? " · " + n.owner_name : ""),
+    n.layer < 2 && n.m.length ? " · " + ministriesOf(n) : "", n.tied_by_ai ? " · koblet av KI" : n.tied_by_program ? " · koblet av et program" : "", n.t === "service" && n.unreviewed ? " · skrevet av KI" : ""].join("");
+  const marks = n => [n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null, waits(n) ? [" ", el("span", { class: "badge" }, waits(n))] : null];
+  function item(j, from) {
+    const n = nodes[j], cross = from !== undefined && !shares(n, nodes[from]);
+    return el("li", {}, el("button", { type: "button", "data-pn": j }, n.name, marks(n), el("small", {}, about(n), cross ? el("span", { class: "pcross" }, " · annet departement" + (n.layer > 1 && n.m.length ? " (" + ministriesOf(n) + ")" : "")) : null)));
+  }
+  function list(all, from, most = 8) {
+    const ul = el("ul", { class: "plist" }, all.slice(0, most).map(j => item(j, from)));
+    if (all.length <= most) return ul;
+    const more = el("button", { type: "button", class: "btn" }, "Vis alle " + count(all.length));
+    more.addEventListener("click", () => { ul.append(...all.slice(most).map(j => item(j, from))); more.remove(); const next = ul.children[most].querySelector("button"); next.focus(); });
+    return [ul, more];
+  }
+  function show(...parts) { $("ppanel").replaceChildren(...parts.flat(9).filter(Boolean)); $("ppanel").scrollTop = 0; }
+  const back = () => el("button", { type: "button", class: "btn", id: "xp-pback" }, "← Hele pyramiden");
+  const PAGE_OF = n => n.t === "service" ? ["service-type/", "tjenestetypen"] : n.t === "form" ? ["form/", "skjemaet"] : ["document/", "dokumentet"];
+  function sourceOf(n) {
+    const page = PAGE_OF(n);
+    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null;
+    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i Lovgraf")]);
+  }
+  // The sections a service rests on, each with its role. The pyramid draws whole documents only, so they stand here.
+  function sectionsOf(n) {
+    const on = exploreView.basisOf(n.id);
+    return on === null ? el("p", { class: "xnote" }, "Vi fikk ikke hentet paragrafene tjenesten bygger på. De står på siden til tjenestetypen.")
+      : on.length ? [el("h2", {}, `Bygger på paragrafene (${on.length})`), el("ul", { class: "psections" }, on.map(s => el("li", {}, el("a", { href: "#section/" + enc(s.id) }, s.name), s.role ? el("span", { class: "kind" }, " · " + s.role) : null)))] : null;
+  }
+  function choose(i, turnTo) {
+    const n = nodes[i], under = down[i], places = new Set([n, ...under.map(j => nodes[j])].flatMap(o => o.m));
+    chosen = i; if (side >= 0 && side !== n.side) side = -1;
+    if (turnTo) move({ turn: sides[n.side].mid, zoom: 1 });
+    show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, n.name), el("p", { class: "kind" }, about(n), marks(n)), sourceOf(n),
+      n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
+      n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
+      n.tied_by_program ? el("p", { class: "xnote" }, "Et program har funnet henvisningene til lover og forskrifter i teksten. Ingen har kontrollert dem.") : null,
+      n.layer > 1 ? el("p", { class: "xnote" }, "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.") : null,
+      n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
+      n.t === "service" ? sectionsOf(n) : null,
+      up[i].length ? [el("h2", {}, n.layer === 1 ? `Gitt med hjemmel i (${up[i].length})` : `Viser til (${up[i].length})`), list(up[i], i, 12)] : n.layer === 1 ? el("p", { class: "xnote" }, "Lovdata oppgir ingen hjemmel for forskriften som finnes i dataene.") : null,
+      LAYERS.map((l, layer) => { const some = under.filter(j => nodes[j].layer === layer); return some.length ? [el("h2", {}, `${l.many} under (${count(some.length)})`), list(some, i)] : null; }));
+    ask();
+  }
+  const byUse = (a, b) => down[b.i].length - down[a.i].length || a.i - b.i;
+  function face(i) {
+    const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse);
+    side = i; chosen = -1; move({ turn: s.mid, zoom: 1.06 });
+    show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, s.whole),
+      el("p", { class: "kind" }, `${count(s.n[0])} lover, ${count(s.n[1])} forskrifter, ${count(s.n[2])} veiledninger og ${count(s.n[3])} tjenester og skjemaer`),
+      s.n[2] ? null : el("p", {}, "Vi har ikke hentet veiledning på dette området ennå. Det betyr ikke at den ikke finnes."),
+      laws.length ? [el("h2", {}, "Lover, de med mest under seg først"), list(laws.map(n => n.i), undefined, 12)] : el("p", {}, "Ingen lover ligger her."),
+      cross.length ? [el("h2", {}, `Forskrifter som bare bygger på andres lover (${count(cross.length)})`), list(cross.map(n => n.i), undefined, 6)] : null);
+    ask();
+  }
+  function crossingWords() {
+    const on = nodes.filter(n => n.onLaw).length, cross = nodes.filter(n => n.crosses).length;
+    return el("p", { class: crossing ? "pcross" : null }, `${count(cross)} av ${count(on)} forskrifter med hjemmel i lov bygger bare på lover som andre departementer har ansvar for.`, crossing ? " De er røde i pyramiden." : ["  ", el("button", { type: "button", class: "lnk", "data-pcross": "1" }, "Vis dem")]);
+  }
+  function overview() {
+    chosen = side = -1;
+    const left = body.data.left_out, sources = [...new Set((body.provenance || []).map(p => p.attribution).filter(Boolean))];
+    show(el("h3", { id: "xp-pname", tabindex: "-1" }, "Én side per departement, med lovene øverst"),
+      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under."), openableSources(body.provenance || []), crossingWords(),
+      el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Departement"), LAYERS.map(l => el("th", { scope: "col", class: "num" }, l.column)))),
+        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name)), s.n.map(n => el("td", { class: "num" }, count(n))))))),
+      el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
+      el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
+      el("p", { class: "xnote" }, "Regnet ut av oss: Veiledning, tjenester og skjemaer ligger hos departementet for det de viser mest til. Koblingene fra veiledning og tjenester er ikke validert."),
+      el("p", { class: "xnote" }, `Mangler: ${count(left.forms)} skjemaer uten hjemmel i dataene er ikke tegnet, og veiledning er hentet fra bare noen få organer.`),
+      el("details", { class: "fine" }, el("summary", {}, "Mer om dataene og kildene"), (body.caveats_nb || []).map(c => el("p", { class: "xnote" }, c)), el("ul", {}, sources.map(s => el("li", { class: "xnote" }, s)))),
+      el("p", { class: "xnote" }, el("a", { href: "#feedback" }, "Si fra om noe er feil")));
+    ask();
+  }
+  function find() {
+    const words = $("pq").value.trim(), q = words.toLowerCase();
+    if (q.length < 2) { if (!q) overview(); return; }
+    const starts = n => n.name.toLowerCase().startsWith(q), hits = nodes.filter(n => (n.name + " " + (n.number || "")).toLowerCase().includes(q)).sort((a, b) => a.layer - b.layer || starts(b) - starts(a) || byUse(a, b)).map(n => n.i);
+    show(el("h3", { id: "xp-pname", tabindex: "-1" }, hits.length ? `${count(hits.length)} treff på «${words}»` : `Ingen treff på «${words}»`), hits.length ? list(hits, undefined, 20) : null,
+      el("p", {}, el("a", { href: "#search/section/" + enc(words) }, "Søk etter «" + words + "» i teksten i paragrafene")));
+  }
+  const heading = () => { const h = $("pname"); if (h) h.focus({ preventScroll: true }); };  // the button that was pressed is gone, so the focus goes to what it opened
+
+  // ---- the view's own elements, and what the reader does --------------------------------------------------------------------
+  function shell() {
+    const button = (id, words, name) => el("button", { type: "button", class: "btn", id: "xp-" + id, "aria-label": name || null }, words);
+    $("pbody").replaceChildren(
+      el("div", { id: "xp-pstage" }, el("canvas", { id: "xp-pcanvas", tabindex: "0", role: "application", "aria-label": "Pyramiden. Pil til venstre og høyre snur den, pil opp og ned vipper den, pluss og minus zoomer, Escape viser hele. Listene ved siden av har det samme innholdet." }),
+        el("ul", { id: "xp-players", "aria-label": "Lagene ovenfra og ned" }, LAYERS.map((l, layer) => el("li", {}, el("span", { class: "xdot", style: `background:var(${l.colour})` }), l.many + " " + count(nodes.filter(n => n.layer === layer).length)))),
+        el("div", { id: "xp-ptools" }, button("pside", "Fra siden"), button("pabove", "Ovenfra"), button("pleft", "←", "Snu mot venstre"), button("pright", "→", "Snu mot høyre"), button("pout", "−", "Zoom ut"), button("pin", "+", "Zoom inn"), button("pcross", "Krysser departement"))),
+      el("aside", { class: "xcard", id: "xp-pside-panel", "aria-label": "Innholdet i pyramiden" }, el("label", { for: "xp-pq", class: "xnote" }, "Søk i lover, forskrifter, veiledning, tjenester og skjemaer"),
+        el("input", { id: "xp-pq", type: "search", autocomplete: "off", placeholder: "F.eks. barnehage" }), el("div", { id: "xp-ppanel" })));
+  }
+  function nearest(x, y) {
+    let best = -1, least = (matchMedia("(pointer: coarse)").matches ? 22 : 12) ** 2;
+    for (const n of nodes) {
+      if (n.i !== top && (!facing.has(n.side) || (side >= 0 && chosen < 0 && n.side !== side))) continue;
+      let d = (drawn[n.i][0] - x) ** 2 + (drawn[n.i][1] - y) ** 2;
+      if (chosen >= 0 && (up[chosen].includes(n.i) || down[chosen].includes(n.i))) d *= 0.3;  // what is lit is easier to hit than what is faded
+      if (d < least) { least = d; best = n.i; }
+    }
+    return best;
+  }
+  function all() { overview(); $("pq").value = ""; move({ zoom: 1 }); }
+  function bind() {
+    const canvas = $("pcanvas"), fingers = new Map();
+    let went = 0, apart = 0;
+    $("pbody").addEventListener("click", e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.pn) { choose(+t.dataset.pn, true); heading(); }
+      else if (t.dataset.ps) { face(+t.dataset.ps); heading(); }
+      else if (t.id === "xp-pback") { all(); heading(); }
+      else if (t.id === "xp-pcross" || t.dataset.pcross) { crossing = !crossing; pressed(); if (chosen < 0 && side < 0 && !$("pq").value.trim()) { overview(); if (t.dataset.pcross) heading(); } ask(); }
+    });
+    for (const [id, act] of [["pside", () => tilt(SIDE)], ["pabove", () => tilt(ABOVE)], ["pleft", () => turn(-0.35)], ["pright", () => turn(0.35)], ["pin", () => zoom(1.35)], ["pout", () => zoom(1 / 1.35)]]) $(id).addEventListener("click", act);
+    $("pq").addEventListener("input", find);
+    canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.offsetX, e.offsetY]); if (fingers.size === 1) went = 0; apart = 0; });
+    canvas.addEventListener("pointermove", e => {
+      const was = fingers.get(e.pointerId); if (!was) return;
+      const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; fingers.set(e.pointerId, [e.offsetX, e.offsetY]); went += Math.abs(dx) + Math.abs(dy);
+      if (went < 5) return;
+      goal = null;
+      if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (apart) zoom(d / apart); apart = d; return; }
+      cam.turn -= dx * 0.007 / Math.sqrt(cam.zoom); cam.tilt = Math.max(0, Math.min(ABOVE, cam.tilt + dy * 0.006 / Math.sqrt(cam.zoom))); pressed(); ask();
+    });
+    const lift = e => {
+      if (!fingers.delete(e.pointerId) || went >= 5 || e.type !== "pointerup") return;
+      const x = e.offsetX, y = e.offsetY, hit = names.find(([b]) => x > b[0] - 4 && x < b[2] + 4 && y > b[1] - 8 && y < b[3] + 8);
+      if (hit) { face(hit[1]); return; }
+      const i = nearest(x, y);
+      if (i >= 0) choose(i); else if (chosen >= 0) { if (side >= 0) face(side); else overview(); }
+    };
+    canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
+    canvas.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+    canvas.addEventListener("keydown", e => {
+      const act = { ArrowLeft: () => turn(-0.25), ArrowRight: () => turn(0.25), ArrowUp: () => tilt(cam.tilt - 0.15), ArrowDown: () => tilt(cam.tilt + 0.15), "+": () => zoom(1.25), "=": () => zoom(1.25), "-": () => zoom(0.8), Escape: all }[e.key];
+      if (act) { e.preventDefault(); act(); }
+    });
+    new ResizeObserver(() => { W = $("pstage").clientWidth; H = $("pstage").clientHeight; if (W && H) draw(); }).observe($("pstage"));
+    const recolour = () => { colours(); ask(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
+    new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+  // Shown in `into`, the element explore.js keeps for it. The first time it is seen from above, every side at once, and then tips up into the pyramid.
+  function open(into, also) {
+    box = into;
+    if (!ready) {
+      $("pbody").replaceChildren(el("p", { class: "xnote", role: "status" }, "Henter …"));
+      ready = Promise.all([api("/pyramid"), also]).then(([answer]) => {
+        read(answer); shell(); colours(); bind();
+        cam.turn = (sides.find(s => s.whole.startsWith("Helse")) || sides[0]).mid; cam.tilt = still() ? SIDE : ABOVE;
+        overview(); tilt(SIDE); return true;
+      }).catch(error => { ready = null; $("pbody").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente pyramiden: " + error.message, " ", el("a", { href: "#" }, "Tilbake til forsiden"))); return false; });
+    }
+    return ready;
+  }
+  // One item, chosen from outside: false when it is not in the pyramid.
+  function pick(id) { const i = nodes.findIndex(n => n.id === id); if (i < 0) return false; $("pq").value = ""; choose(i, true); heading(); return true; }
+  // What the table beside the pyramid shows of each item, with the same marks.
+  const madeBy = n => !n.unreviewed ? null : n.t === "service" ? "utkast skrevet av KI (" + aiWrote([n]) + ")" : n.tied_by_ai ? "koblet av KI" : "koblet av et program";
+  const remarks = n => [n.unreviewed ? "Ikke validert: " + madeBy(n) : null, waits(n)].filter(Boolean).join("; ");
+  const items = () => nodes.map(n => {
+    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Lovgraf"];
+    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Lovgraf" };
+  });
+  const sources = () => openableSources(body.provenance || []);
+  return { open, show: pick, items, sources };
+})();

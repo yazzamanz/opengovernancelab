@@ -1,0 +1,32 @@
+name: nightly-build
+
+# Asks Netlify to build the portal once a night, so that it has Lovdata's newest packs also when nothing is merged
+# (issue #611). Lovdata's packs carry times around 02:30 UTC. The secret NETLIFY_BUILD_HOOK holds the address of a build
+# hook the owner has made on Netlify; whoever has it can start a build, and nothing else.
+# GitHub stops scheduled workflows in a public repository after 60 days without activity in it.
+
+on:
+  schedule:
+    - cron: "11 3 * * *"  # every night, 03:11 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Start the build, and wait until it is published
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: python3 scripts/nightly_build.py

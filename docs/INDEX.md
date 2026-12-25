@@ -20,6 +20,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
 | [docs/research/2026-12-22-personas-and-high-quality-decisions.md](research/2026-12-22-personas-and-high-quality-decisions.md) | research | proposed | 2026-12-22 | issues #460, #461, #462, #463, #464, #465, #466, #467, #468, #469, #470, #307, #409; PRs #413, #444, #451 |
 | [docs/research/2026-12-24-decision-space-kommune-and-storting.md](research/2026-12-24-decision-space-kommune-and-storting.md) | research | proposed | 2026-12-24 | issues #582, #583, #584, #585, #465, #467, #468, #469, #470, #473, #163, #166; PRs #413, #475, #552, #566, #567 |
+| [docs/research/2026-12-24-who-can-change-a-rule.md](research/2026-12-24-who-can-change-a-rule.md) | research | proposed | 2026-12-24 | issues #593; PRs #661 |
 | [docs/research/2026-12-24-decision-space/issue-drafts.md](research/2026-12-24-decision-space/issue-drafts.md) | research | proposed | 2026-12-24 | issues #582, #583, #584, #585, #465, #466, #468, #470, #163, #166; PRs #475, #552, #566, #567 |
 | [docs/research/2026-12-21-regel-ide-lessons-for-precision-and-services.md](research/2026-12-21-regel-ide-lessons-for-precision-and-services.md) | research | proposed | 2026-12-21 | issues #23, #116, #198, #201, #202 |
 | [docs/research/2026-12-21-building-permit-checklists.md](research/2026-12-21-building-permit-checklists.md) | research | proposed | 2026-12-21 | issues #116, #198, #215; PR #330 |
@@ -46,6 +47,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
 | [docs/lab/2026-12-22-circular-requirements.md](lab/2026-12-22-circular-requirements.md) | lab | proposed | 2026-12-22 | issues #152, #232 |
 | [docs/lab/2026-12-22-legal-sources.md](lab/2026-12-22-legal-sources.md) | lab | proposed | 2026-12-22 | issues #151, #152, #153 |
+| [docs/lab/2026-12-24-bills-from-kudos.md](lab/2026-12-24-bills-from-kudos.md) | lab | proposed | 2026-12-24 | issues #151, #574 |
 | [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |

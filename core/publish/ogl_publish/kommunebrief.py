@@ -18,6 +18,8 @@ bodies have published, so what is checked is another thing.
 4. The figures of the build are the ones the model read: the brief carries a fingerprint of them. When SSB's figures change,
    an analysis may no longer follow, so the brief goes out until it is read and written again.
 5. A pattern rests on at least two sources, and a decision has at least two alternatives, from different fields.
+6. No pattern, decision or alternative is about taking money from one group and giving it to another (``MOVES_MONEY``). That is a
+   political question (the owner, 24 December 2026). The brief says what will happen, and proposes how the work can be done in another way.
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
 facts, whether a word ("dobles") fits the figures, and whether a proposal is wise. Text that passes is still unreviewed,
@@ -34,9 +36,11 @@ from datetime import date
 from typing import Any
 
 from . import ssbexact
-from .modeltext import REVIEW_STATUS, mark
+from .decisionsheet import _is_day, are_passages
+from .modeltext import MOVES_MONEY, REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
+GIVEN_BY_SSB = ("pop", "key", "land")  # the first word of the ids of figures SSB prints; every other figure of a brief is worked out from them
 KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
@@ -56,6 +60,12 @@ _ALLOWED = re.compile(rf"\b\d{{1,2}}\. (?:{_MONTH})\b|\bNOU (?:19|20)\d\d: \d+\b
                       rf"|(?<![\d,.{NBSP}])(?:19|20)\d\d(?![\d%{NBSP}]|,\d| ?%| (?:{_UNIT})\b)")
 
 
+
+def document_of(url: str) -> str:
+    """The document an address leads to, without the place in it. Two chapters of one budget are one source, whatever they are called."""
+    return url.split("#")[0].rstrip("/")
+
+
 @dataclass(frozen=True)
 class Figure:
     """A figure of the build: its value, how it is written inside a text, the sentence this project's code writes of it, and SSB's table."""
@@ -69,6 +79,8 @@ class Figure:
     publisher: str = "SSB"
     url: str | None = None   # the address of what is not a table of SSB's (ogl_publish.countrybrief)
     calculated: bool = False   # this project's own arithmetic on the years ahead: no source says it, so no statement may call it a fact (ogl_publish.ministrybrief)
+    given: bool | None = None  # whether the source prints this very figure; None where the id says it (GIVEN_BY_SSB)
+    origin: str | None = None  # the document the figure comes from, where the address is another: two figures of one budget are one source
 
     @property
     def source(self) -> dict[str, str]:
@@ -242,7 +254,8 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
 def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
-    ``key`` is the field that says whom the brief is of, and ``more`` the parts this kind has beside the common ones."""
+    ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
+    ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
     if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
@@ -268,15 +281,22 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
                 reasons.append(f"figure_typed_in: {name}: {', '.join(loose)}")
             if _PLACE.search(fact["statement"]):
                 reasons.append(f"figure_not_among_its_facts: {name}")
-            comes_from[name] = fact["source"]
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, "exact": []})
+            # A fact may lead to its own chapter, but only of the document its source names, and says itself which day it was read.
+            if document_of(str(fact.get("url", source["url"]))) != document_of(source["url"]) or not _is_day(fact.get("read_on", source["read_on"])):
+                reasons.append(f"source_not_named: {name}")
+            if not are_passages(fact.get("passages", [])):
+                reasons.append(f"passage_not_whole: {name}")
+            comes_from[name] = document_of(source["url"])
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, f"{'ssb' if figure.calculated else figure.publisher}-{figure.table}".lower()   # arithmetic on a table is no second source
-        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), **({"calculated": True} if figure.calculated else {})})
+        read[name], comes_from[name] = figure, figure.origin or (figure.source["url"] if not figure.url else f"{figure.publisher}-{figure.table}".lower())
+        facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [],
+                      "worked_out": not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact),
+                      **({"calculated": True} if figure.calculated else {})})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
@@ -296,6 +316,10 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
+    said = [brief["headline"]["text"], *(t for p in brief["patterns"] for t in (p["title"], p["text"])),
+            *(t for d in brief["decisions"] for t in (d["title"], d["why"]["text"], *(o[k] for o in d["options"] for k in ("title", "gives", "costs")))),
+            *(i[k] for part in more for i in brief[part] for k in ("title", "what", "gives", "needs"))]
+    reasons += [f"moves_money_between_groups: {t[:60]}" for t in said if MOVES_MONEY.search(t)]
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:

@@ -27,7 +27,7 @@ def test_the_mark_names_each_model_and_day_once(rows, words):
     ("services.js", "async function serviceTypesView(", "\n}"), ("services.js", "async function serviceTypeView(", "\n}"), ("services.js", "function serviceDescription(", "\n}"),
     ("services.js", "function kommuneReading(", "\n}"), ("services.js", "async function serviceAreasView(", "\n}"), ("kostra.js", "function kostraItem(", "\n}"),
     ("find.js", "function besideBlock(", "\n}"), ("history.js", "function sinceBlock(", "\n}"), ("lab.js", "async function labView(", "\n}"), ("buildbasis.js", "async function buildBasisView(", "\n}"),
-    ("services.js", "function sectionServicesBlock(", "\n}"), ("explore.js", 'if (n.t === "service") {', "\n    }"),
+    ("services.js", "function sectionServicesBlock(", "\n}"), ("pyramid.js", "function choose(", "\n  }"), ("pyramid.js", "const madeBy = ", "\n"),
 ])
 def test_each_part_of_the_page_that_uses_a_service_type_says_who_wrote_it(file, start, end):
     page = (SRC / file).read_text("utf-8")

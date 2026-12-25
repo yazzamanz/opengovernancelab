@@ -53,7 +53,7 @@ def test_a_kommunes_summary_without_its_marks_is_not_drawn_either():
 @needs_node
 def test_fact_analysis_and_proposal_differ_in_words_and_in_the_line_round_them():
     tags = render('(() => el("p", {}, ["fakta", "analyse", "forslag"].map(kiTag)))', {})
-    assert [text(t) for t in find(tags, "span")] == ["Fakta", "Analyse fra KI", "Forslag fra KI"]
+    assert [text(t) for t in find(tags, "span")] == ["Gjengitt av KI", "Analyse fra KI", "Forslag fra KI"]
     css = (SRC / "styles.css").read_text("utf-8")
     assert re.search(r"\.ki \.ki-analyse\s*\{\s*border-style:\s*dashed", css) and re.search(r"\.ki \.ki-forslag\s*\{\s*border-style:\s*dotted", css)
 
