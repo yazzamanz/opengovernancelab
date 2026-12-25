@@ -27,6 +27,8 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+from kudos import bills
+
 from .. import citedin
 from ..build import PUBLIC_STATEMENTS, Build
 from ..tables import Column, Table
@@ -237,6 +239,8 @@ def _rows(build: Build, records: list[dict[str, Any]], linker: citedin.Linker) -
             wanted.add(key)
             if (record := by_key.get(key)) is None:
                 continue
+            if key not in used:  # today's rule for names holds in every build, also before the stored copy is written again
+                record = by_key[key] = bills.cleaned(record)
             used.add(key)
             titles_of: dict[str, _Titles] = {}
             for place, remark in enumerate(record["passages"], start=1):

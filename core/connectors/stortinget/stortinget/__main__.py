@@ -35,6 +35,7 @@ written, with ``ok: false``); 2 the source could not be read (nothing is written
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import sys
@@ -370,10 +371,19 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     for row in rows:
         if found := recommendations.listed(row, laws):
             listed.setdefault(found["publication_id"], found)
+
+    @functools.cache
+    def members_of(period: str) -> recommendations.Members:
+        rows = api.read(fetch(api.url("representanter", stortingsperiodeid=period, vararepresentanter="true")), "representanter_liste")
+        try:
+            return recommendations.members(rows)
+        except (recommendations.NotRead, KeyError) as error:  # without the list the run stops, and the copy from before stands
+            raise api.SourceError(f"the representatives of {period} were not read: {type(error).__name__}: {error}") from error
+
     records, not_read, left, asked = [], [], 0, 0
     for key, found in listed.items():
         if key in had:
-            records.append(dict(had[key]))
+            records.append(recommendations.marked(had[key], members_of))
             continue
         if asked >= most:
             left += 1
@@ -387,8 +397,8 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
             not_read.append({"publication_id": key, "reason": " ".join(str(error).split())[:200]})
             continue
         page = recommendations.address(key, found["kind"], found["session"])
-        records.append({**found, "id": f"storting:publication:{key}", "document_url": page, "page_url": page, "passages": passages,
-                        "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(body).hexdigest()}})
+        records.append(recommendations.marked({**found, "id": f"storting:publication:{key}", "document_url": page, "page_url": page, "passages": passages,
+                        "provenance": {"page_url": address, "retrieved_at": retrieved_at, "page_sha256": hashlib.sha256(body).hexdigest()}}, members_of))
     failures = []
     if len(listed) < FEWEST_RECOMMENDATIONS:
         failures.append(f"too_few_recommendations_listed: {len(listed)}")
@@ -398,7 +408,8 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     manifest = {
         "connector": "stortinget", "connector_version": __version__, "retrieved_at": retrieved_at, "attribution": LICENCE["attribution"], "licence": LICENCE,
         "calls": fetch.calls, "listed": len(listed), "records": len(records), "asked_for": asked, "left_for_the_next_run": left, "not_read": not_read,
-        "passages": sum(len(r["passages"]) for r in records), "outputs": {RECOMMENDATIONS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "passages": sum(len(r["passages"]) for r in records), "passages_that_name_members_only": sum("names_members_only" in p for r in records for p in r["passages"]),
+        "outputs": {RECOMMENDATIONS_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)
