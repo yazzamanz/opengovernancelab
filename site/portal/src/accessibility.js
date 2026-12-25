@@ -10,6 +10,8 @@ const ACCESSIBILITY_RUN = { day: "2026-12-25", routes: 67, widths: [1920, 2560, 
 //   { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
+  { route: "arbeidsbenk-bakgrunn", what: "arbeidsbenken for Stortinget, med én paragraf", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 259, left: 0 },
+  { route: "arbeidsbenk-stortinget", what: "siden der arbeidsbenken for Stortinget finner paragrafen", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 11, left: 0 },
   { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
   { route: "mulige-feil", what: "siden om mulige feil i regelverket", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
   { route: "mulige-feil-hos", what: "de mulige feilene hos én ansvarlig", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
