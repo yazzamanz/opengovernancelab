@@ -17,6 +17,11 @@ the publisher's own words, and where on the page the section is named. ``comment
 passage that names the section, as the publisher wrote it (issue #456; ``quoting.quotable`` says what can be quoted); the row links to the page. ``ogl_publish.citedin`` says how a page is tied
 to a section, and what is not tied. ``DOCUMENTS`` has one entry for each publisher whose documents are read this way.
 
+**A ministry's circular about one section.** Some circulars from the ministries are issued under one paragraph of the law, such as the yearly guidelines
+on social assistance (sosialtjenesteloven § 18). regjeringen.no does not answer programs from where the build runs, so their text is kept in the
+repository, ``core/publish/sources/ministry_circulars.jsonl``, word for word without the names of those who signed. The circular itself names the
+section (``names_the_section_as``), and its number is held against the section's in the build.
+
 **Licence.** Helsedirektoratet states NLOD for the content of its open data APIs (om-oss/apne-data-api). The rundskriv
 pages are ordinary web pages, not API content, so the licence is not marked as verified (rule 6). The other publishers state
 none. Their words are quoted on the ground ``reuse_basis`` names: they are a public authority's statements on how the law is applied (åndsverkloven § 14).
@@ -44,7 +49,11 @@ ADDRESS_START = "https://www.helsedirektoratet.no/rundskriv/"
 # On 21 Dec 2026 the pages held 232 commented sections over five rundskriv; far fewer means the pages were not read whole.
 FEWEST_ROWS = 100
 
-LINK_BASES = {"publisher_link": ("asserted", None), "cited_in_text": ("suggested", "unreviewed")}
+MINISTRY = "ministry_circulars"
+MINISTRY_FILE = Path(__file__).resolve().parents[2] / "sources" / "ministry_circulars.jsonl"
+MINISTRY_ADDRESS = "https://www.regjeringen.no/no/dokumenter/"
+
+LINK_BASES = {"publisher_link": ("asserted", None), "names_the_section": ("asserted", None), "cited_in_text": ("suggested", "unreviewed")}
 
 
 @dataclass(frozen=True)
@@ -118,9 +127,9 @@ RUNDSKRIV_COMMENT = Table(
         Column("last_changed", description="the date the directorate gives for the last change of the page's content; a month (2026-11) when the publisher gives no day"),
         Column("page_url", nullable=False, description="the publisher's page the comment is on, or that names the section"),
         Column("section_url", nullable=False, description="the address of the section on the page, or of the heading it is first named under"),
-        Column("link_basis", nullable=False, description="how the row is tied to the section: publisher_link (the publisher's own link to the section at Lovdata) or "
+        Column("link_basis", nullable=False, description="how the row is tied to the section: publisher_link (the publisher's own link to the section at Lovdata), names_the_section (a ministry's circular that says itself which section it is issued under) or "
                                                          "cited_in_text (a citation in the page's text, found by a program)"),
-        Column("link_class", nullable=False, description="asserted for publisher_link, suggested for cited_in_text"),
+        Column("link_class", nullable=False, description="suggested for cited_in_text, asserted for the others"),
         Column("review_status", description="unreviewed on every row a program tied; a hard check holds it there"),
         Column("cited_as", description="the citation or the link's text as the page writes it; empty for a comment set under the section itself"),
         Column("document_url", description="the front page of the document, when the page is one of its chapters or that page itself; empty for a comment"),
@@ -191,6 +200,25 @@ def _comments(build: Build, options: Mapping[str, Any]) -> list[dict[str, Any]]:
         "what_is_not_here": "the directorate's veiledere and letters; other directorates' rundskriv; any judgement of what a comment means",
     }
     return rows
+
+
+def ministries() -> str:
+    """The attribution of the circulars in the repository: the ministries that wrote them."""
+    return "Kilde: " + " og ".join(dict.fromkeys(r["issuer"] for r in _lines(MINISTRY_FILE)))
+
+
+def _circulars(build: Build) -> list[dict[str, Any]]:
+    """The ministries' circulars that are issued under one section, each whole and under that section."""
+    records = _lines(build.input(MINISTRY).path)
+    sections = {row["id"]: row["number"] for row in build.rows("section")}
+    here = [r for r in records if r["section_id"] in sections]
+    build.check_none("ministry circulars: each has its text, its day and the ministry's own address, and names the section it stands under by the number the section has",
+                     [r["id"] for r in here if not (r["comment"].strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["last_changed"]) and r["page_url"].startswith(MINISTRY_ADDRESS)
+                                                    and r["names_the_section_as"] in r["comment"] and re.search(rf"§ {re.escape(sections[r['section_id']])}(?!\w| [a-z]\b)", r["names_the_section_as"]))])
+    build.notes["ministry_circulars"] = {"circulars": len({r["rundskriv"] for r in here}), "sections_not_in_the_graph": sorted(r["id"] for r in records if r["section_id"] not in sections)}
+    empty = dict.fromkeys(c.name for c in RUNDSKRIV_COMMENT.columns)
+    return [{**empty, **{k: r[k] for k in ("id", "issuer", "rundskriv", "rundskriv_title", "document_id", "section_id", "heading", "comment", "last_changed", "page_url", "section_url")},
+             "input": MINISTRY, "comment_characters": len(r["comment"]), "cited_as": r["names_the_section_as"], "link_basis": "names_the_section", **_class("names_the_section")} for r in here]
 
 
 def _class(basis: str) -> dict[str, str | None]:
@@ -276,12 +304,13 @@ def words_that_may_not_be_shown(rows: list[dict[str, Any]]) -> list[str]:
 def run(build: Build, options: Mapping[str, Any]) -> None:
     given = {i.name for i in build.inputs}
     rows = _comments(build, options) if INPUT in given else []
+    rows += _circulars(build) if MINISTRY in given else []
     publishers = [p for p in DOCUMENTS if p.input in given]
     if publishers:
         linker = citedin.Linker(build.rows("document"), build.rows("section"), build.rows("section_change"))
         for publisher in publishers:
             rows += _pages(build, publisher, linker, options)
-    build.add(replace(RUNDSKRIV_COMMENT, sources=tuple(n for n in (INPUT, *(p.input for p in DOCUMENTS)) if n in given)), rows)
+    build.add(replace(RUNDSKRIV_COMMENT, sources=tuple(n for n in (INPUT, MINISTRY, *(p.input for p in DOCUMENTS)) if n in given)), rows)
 
     build.check_none("rundskriv comments: no comment is there twice", [k for k, n in Counter(r["id"] for r in rows).items() if n > 1])
     build.check_none("rundskriv comments: the length is the comment's own", [r["id"] for r in rows if r["comment_characters"] != len(r["comment"] or "")])
