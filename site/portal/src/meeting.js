@@ -3,8 +3,6 @@
 // and the kommunedirektør read the same. The questions are what the sheet itself says is not known, and what its table has not assessed. What a
 // member can do is a language model's text from the Local Government Act (/v1/meeting-steps), with the law's own sentence beside each step.
 const MOST_QUESTIONS = 5;
-// Every sentence of the sheet is AI's, also where it retells a source, so none is called "Fakta" here (QA's review of #630).
-const toldAs = kind => kind === "fakta" ? PROOF.told : KI_STATEMENTS[kind];
 const STEPS_FOR = "Dette gjelder deg som sitter i kommunestyret. Kommunen kan ha egne regler i tillegg.";
 const MEETING_WHEN = { before: "Før møtet", during: "I møtet", after: "Etter møtet" };
 const meetingAddress = sheet => "formotet/" + enc(sheet.id);
@@ -22,7 +20,7 @@ const sourcesOf = sheet => [...sheet.facts.reduce((by, f) => { const key = [f.pu
 const withRole = (sheet, ...roles) => sheet.facts.filter(f => f.sections.some(s => roles.includes(s.role)));
 function meetingSheet(sheet, name) {
   if (!kiMarked(sheet)) return null;
-  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [el("span", { class: "tag ki-kind ki-" + s.kind }, toldAs(s.kind)), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
+  const { at, here, refs, proofs } = sheetWords(sheet), say = s => [kiTag(s.kind), " ", s.text, refs(s.facts), proofs(s.facts)], courses = coursesOf(sheet), { asked, gaps } = questionsOf(sheet), when = sheet.decide_by;
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), said = saidInKommune(sheet, name);
   const rows = facts => el("ul", { class: "ki-points" }, facts.map(f => el("li", {}, f.statement, refs([f.id]), proofs([f.id]))));
   return kiBlock("proposal", sheet, { id: "saken", about: "om " + sheet.question },
@@ -51,7 +49,7 @@ function meetingSteps(rows) {
 // The note to copy, in the order of the page. Every line says whether it is a fact or AI's.
 function meetingNote(sheet, name, steps) {
   const at = Object.fromEntries(sheet.facts.map((f, i) => [f.id, i + 1])), { asked, gaps } = questionsOf(sheet), marks = f => " [" + at[f.id] + "]";
-  const say = s => "[" + toldAs(s.kind) + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
+  const say = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + s.facts.map(id => " [" + at[id] + "]").join(""), rows = facts => facts.map(f => "[" + PROOF.told + "] " + f.statement + marks(f));
   const bound = withRole(sheet, "must", "how"), open = withRole(sheet, "may").filter(f => !bound.includes(f)), can = (steps || []).filter(kiMarked);
   return ["## Dette skal avgjøres", "[" + KI_STATEMENTS.forslag + "] " + sheet.question, say(sheet.headline), sheet.who_decides ? say(sheet.who_decides) : "Vi vet ikke hvem som avgjør.", sheet.decide_by ? (sheet.decide_by.date ? "Innen " + day(sheet.decide_by.date) + ". " : "") + say(sheet.decide_by.statement) : "Ingen av kildene oppgir en frist.", "[" + KI_STATEMENTS.forslag + "] Valgene: " + coursesOf(sheet).map(o => o.title).join("; ") + ".",
     "## Spørsmål å ta med", ...asked.map(u => "[" + KI_STATEMENTS.analyse + "] " + u.unknown + " Kan endre: " + u.would_change), ...gaps,

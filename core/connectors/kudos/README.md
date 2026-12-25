@@ -28,7 +28,7 @@ It reads Kudos' open list of documents and then the PDF of each bill, one at a t
 
 ## What it does not do
 
-- **It names no private person.** A paragraph with a given name followed by another name is left out and counted, and so is a remark whose heading has one. The test is a list of given names, so it cannot promise to catch every name.
+- **It names no private person.** A paragraph with a given name followed by another name is left out and counted, and so are one that names a party in a case against a state ("Testesen mot Norge") and a remark whose heading has a name. What an earlier run kept is held to the same rule in every run. The test rests on a list of given names, so it cannot promise to catch every name.
 - **It does not decide which law or section a remark belongs to.** The build does (`ogl_publish.steps.billremarks`).
 - **It leaves out what is set in small type**: footnotes, and a table where its letters are small.
 - **It does not take an odd answer for a bill.** A file that is cut short or is no PDF is asked for again in the next run.

@@ -253,7 +253,7 @@ def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: 
     lines = [line for line in used["shortNote"].split("\n") if line.startswith("- ")]
     assert lines[0].startswith("- Oppsummert av KI, Prøvemodell 1, 22.12.2026. [Ikke validert]")
     said, decisions = [line for line in lines if "(Kilde: " in line], [line for line in lines if "Dette må dere ta stilling til" in line]
-    assert len(said) == 3 and all(re.match(r"- \[(Fakta|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
+    assert len(said) == 3 and all(re.match(r"- \[(Gjengitt av KI|Analyse fra KI|Forslag fra KI)\] ", line) for line in said + decisions)
     assert decisions == ["- [Forslag fra KI] Dette må dere ta stilling til: Skal bygget bygges nå? (2027)"] and not re.search(r"\[\d+\]", used["shortNote"])
 
 
@@ -261,15 +261,15 @@ def test_the_short_note_keeps_who_wrote_it_what_kind_it_is_and_the_source(used: 
 def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict):
     ki = used["ki"]
     assert ki["head"] == "Oppsummert av KI Prøvemodell 1, 22.12.2026 Ikke validert" and ki["foot"].endswith("Ikke validert.") and ki["first"]
-    assert ki["kinds"] == ["Fakta", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
+    assert ki["kinds"] == ["Gjengitt av KI", "Analyse fra KI"] and ki["options"] == ["Forslag fra KI Økonomi: Vent [2]", "Forslag fra KI Omsorg: Bygg [1]"]
     figure = ki["links"][0]   # opens on the one figure at SSB, not on the front of its table (issue #582)
     assert figure.startswith("https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?") and "=0301&" in figure and figure.endswith("=2040")
     assert ki["links"][1] == "https://example.no/budsjett" and not ki["unlinked"] and ki["buttons"] == 0
-    assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Fakta og kilder (6)"]
+    assert ki["folds"] == ["Skal bygget bygges nå?2027", "Nytt kommunestyre13. september 2027 · vedtatt", "Bygget kommer før de eldre", "Dette er KI usikker på", "Kildene (6)"]
     # what each claim rests on: one press away in the summary, open inside a part the reader has unfolded (issue #583)
     assert ki["grounds"][0].startswith("Se grunnlaget (2)") and "Står i kilden: Innbyggere 80 år og eldre i 2026: 90. Se tallet hos SSB." in ki["grounds"][0] and not ki["firstOpen"]
     assert re.match("Gjengitt av KI|Står i kilden|Regnet ut av oss", ki["inside"])
-    assert "[Fakta] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
+    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead
 
 

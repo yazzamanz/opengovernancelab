@@ -157,6 +157,15 @@ KOMMUNE_POPULATION = Table(
     ))
 
 TABLES = (SERVICE_AREA_LINK, SERVICE_AREA_COST, SERVICE_AREA_COST_KOMMUNE, SERVICE_AREA_FORECAST_KOMMUNE, KOMMUNE_KEY_FIGURE, KOMMUNE_POPULATION)
+KOMMUNE_FUNCTION_SPENDING = Table(
+    name="kommune_function_spending", sources=(COSTS,),
+    description="What one kommune spent on one KOSTRA function in the accounting year (SSB table 12367, the kommune with its own enterprises). SSB's groups of functions are not here.",
+    key=("region_code", "function"), indexes=(("function", "region_code"),),
+    columns=(
+        Column("region_code", nullable=False), Column("function", nullable=False, description="SSB's three-digit code; its name is in kostra_function"),
+        Column("year", nullable=False, description="the accounting year"),
+        Column("net", "integer", description="net operating expenditure, 1000 kr (AGD2)"), Column("gross", "integer", description="gross operating expenditure, 1000 kr (AGD10)"),
+    ))
 KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt")
 WHOLE = "group:age:all"
 
@@ -192,6 +201,10 @@ def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
             people += [{**who, "group_id": group["group_id"], "series": alternative, "year": year, "residents": residents}
                        for alternative, years in sorted(group["projected"].items()) for year, residents in sorted(years.items()) if residents is not None]
     build.add(KOMMUNE_KEY_FIGURE, figures)
+    spending = [{"region_code": kommune["region_code"], "function": code, "year": kommune["year"], "net": v.get("net"), "gross": v.get("gross")}
+                for kommune in kommuner for code, v in sorted((kommune.get("functions") or {}).items())]
+    if spending:   # accounts kept from a run before the connector read every function have none, and the build then has no such table
+        build.add(KOMMUNE_FUNCTION_SPENDING, spending)
     build.add(KOMMUNE_POPULATION, people)
     build.check_none("kommune: every key figure is one the step knows", sorted({r["figure"] for r in figures} - set(KEY_FIGURES)))
     build.check_none("kommune: every projection is one of SSB's alternatives the step knows", sorted({r["series"] for r in people} - set(ALTERNATIVES) - {"registered"}))

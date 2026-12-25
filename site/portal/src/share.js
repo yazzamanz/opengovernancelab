@@ -114,6 +114,7 @@ const ASSISTANT_TASKS = {
   lab: ["Skriv et utkast til avsnittet om konsekvenser, lag for lag, og si tydelig hva utdraget ikke sier noe om.", "Lag en liste over hvem som bør få vite om endringen, og hvorfor, ut fra utdraget.", "Still meg spørsmålene jeg må ha svar på før konsekvensene kan vurderes, ordnet etter utredningsinstruksens seks spørsmål."],
   decision: ["Skriv et utkast til saksframlegg: bakgrunn, alternativer og konsekvenser. La forslaget til vedtak stå tomt, og si hva som ikke er vurdert.", "Still meg spørsmålene et kommunestyre vil stille til hvert av valgene.", "Hva taler mot hvert av valgene som ikke står i utdraget? Si tydelig at det er ditt eget."],
   kommune: ["Skriv et utkast til et notat til kommunestyret om tjenestene kommunen yter etter loven og hva de kostet, med forbeholdene.", "Lag en tabell over tjenestene med paragraf, hvem tjenesten gjelder, og kostnad der den står.", "Hvilke spørsmål bør jeg stille fagleder for hvert tjenesteområde?"],
+  landet: ["Skriv et utkast til et notat til en stortingskomité om kravene til kommunene og økonomien deres, med forbeholdene.", "Lag fem spørsmål til statsråden ut fra tallene, og si hva utdraget ikke gir svar på.", "Hvilke av alternativene i oppsummeringen kan virke sammen, og hva taler mot hvert av dem?"],
   "service-area-kommune": ["Forklar regnskapstallene og framskrivingen i klart språk til et saksframlegg, med forutsetningene.", "Lag tre spørsmål økonomiplanen bør svare på ut fra tallene."],
   "service-type": ["Hvilke deler av tjenesten kan automatiseres, og hvilke må en saksbehandler ta?", "Skriv et notat til ledelsen: hva tjenesten er, hva vi må avklare, og hvilke løsninger som finnes."],
   "service-area": ["Forklar hva tjenesteområdet er, og hva tallene viser og ikke viser, i klart språk.", "Lag en tabell jeg kan lime inn i et notat."],
@@ -133,7 +134,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -266,6 +267,7 @@ const MENU_OF = {
   document: "lover",
   duties: "kommune",
   "duties-doc": "kommune",
+  "duty-services": "kommune",
   "eu-act": "lover",
   form: "skjemaer",
   formotet: "kommune",
@@ -277,12 +279,14 @@ const MENU_OF = {
   "kostra-functions": "tjenester",
   krav: "kommune",
   lab: "lovlab",
+  landet: "stortinget",
   "law-decision": "stortinget",
   "law-decisions": "stortinget",
   lover: "lover",
   "more-duties": "kommune",
   "om-dataene": "om",
   "outdated-references": "lover",
+  personvern: "om",
   regelide: "tjenester",
   reporting: "kommune",
   screening: "lover",
@@ -378,6 +382,7 @@ function route() {
     : name === "document" ? documentView(args.join("/"))
     : name === "duties" ? dutiesView(args[0])
     : name === "duties-doc" ? dutiesDocument(args[0])
+    : name === "duty-services" ? dutyServicesView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/"))
     : name === "for" ? (shown = ROLES[args[0]] ? name : "", home(ROLES[args[0]] ? args[0] : undefined))
     : name === "form" ? formView(args.join("/"))
@@ -390,12 +395,14 @@ function route() {
     : name === "kostra-functions" ? kostraFunctionsView(args[0])
     : name === "krav" ? demandsView(args[0], args[1], args[2])
     : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome())
+    : name === "landet" ? country.open(args[0])
     : name === "law-decision" ? lawDecisionView(args[0])
     : name === "law-decisions" ? lawDecisionsView()
     : name === "lover" ? lawsView()
     : name === "more-duties" ? moreDutiesView(args[0])
     : name === "om-dataene" ? aboutView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
+    : name === "personvern" ? privacyView()
     : name === "regelide" ? regelideView()
     : name === "reporting" ? reportingView()
     : name === "screening" ? screeningView(args[0], null)
@@ -436,6 +443,7 @@ const AREA_OF = {
   document: "paragraf",
   duties: "kommune",
   "duties-doc": "kommune",
+  "duty-services": "kommune",
   "eu-act": "eu",
   for: "roller",
   form: "skjema",
@@ -447,6 +455,7 @@ const AREA_OF = {
   "kostra-functions": "kostnad",
   krav: "kommune",
   lab: "lab",
+  landet: "kommune",
   "law-decision": "historikk",
   "law-decisions": "historikk",
   "more-duties": "kommune",

@@ -5,11 +5,14 @@
 // (ogl_publish.modeltext, MARKS), and two more: the reasoning behind a draft, which has its own table (issue #455), and what AI reads out of a section, on a workbench. Inside, a statement is one of three things, told apart by its words and by the line round
 // them (whole, dashed, dotted), so that nothing rests on colour: what a source says, what KI reads out of it, what KI suggests.
 const KI_KINDS = { answer: "Svar fra KI", proposal: "Forslag fra KI", summary: "Oppsummert av KI", analysis: "Analyse fra KI", description: "Skrevet av KI", reasoning: "Begrunnelse skrevet av KI" };
-const KI_STATEMENTS = { fakta: "Fakta", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
+// A sentence that retells a source is still AI's, so it is "Gjengitt av KI" and never "Fakta": a fact is the source's own words or figure (QA's reading of AGENTS.md, 24 Dec 2026).
+const KI_STATEMENTS = { fakta: "Gjengitt av KI", analyse: "Analyse fra KI", forslag: "Forslag fra KI" };
 const kiTag = kind => el("span", { class: "tag ki-kind ki-" + kind }, KI_STATEMENTS[kind]);
 // The number in brackets after a statement: a link to the source, or, when a check found the address dead, the number alone with the words for it (issue #424).
+const onPortal = address => /^#[a-z]/.test(address || "");   // a count of our own: the rows behind it stand on a page of the portal
 // A figure of SSB's opens on exactly that figure (`exact`, issue #582). A sum of ours has several parts, so its number leads to the table and the parts stand in the list of sources.
 function kiSource(f, at) {
+  if (onPortal(f.url)) { const to = link(f.url.slice(1), "[" + at + "]"); to.setAttribute("title", f.statement); to.setAttribute("aria-label", "Kilde " + at + ": " + f.publisher + ", " + f.title); return to; }
   const one = (f.exact || []).length === 1 ? f.exact[0].url : f.url;
   const note = linkNote(one), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
   return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(one), rel: "noopener", title: f.statement, "aria-label": names }, mark);
@@ -23,7 +26,7 @@ const proofKind = f => (f.sections || []).some(s => s.quote) ? "law" : f.from ==
 const partValue = p => /\/12367\//.test(p.url) ? kroner(p.value) : /\/12143\//.test(p.url) ? p.value.toLocaleString("nb-NO") + " %" : number(p.value);
 const quoted = words => el("span", { class: "proof-words" }, "«" + words + "»");
 function kiProof(f, href) {
-  const kind = proofKind(f), mark = el("strong", { class: "proof-mark proof-" + kind }, PROOF[kind]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : outside(f.url, f.publisher + ", " + f.title);
+  const kind = proofKind(f), mark = el("strong", { class: "proof-mark proof-" + kind }, PROOF[kind]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : onPortal(f.url) ? link(f.url.slice(1), f.title) : outside(f.url, f.publisher + ", " + f.title);
   const lead = /^\p{Lu}/u, whole = q => (lead.test(q) ? "" : "… ") + q + (/[.!?]$/.test(q) ? "" : " …");
   return el("li", {}, mark, ": ",
     kind === "law" ? f.sections.filter(s => s.quote).map((s, i) => [i ? " " : "", quoted(whole(s.quote))])

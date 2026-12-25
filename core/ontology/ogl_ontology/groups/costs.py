@@ -26,6 +26,9 @@ years, each beside the figure for the whole country. ``population`` is the
 kommune's residents today and in SSB's projection, whole and per age group.
 Neither is worked out here, apart from adding ages together.
 
+``functions`` is the kommune's net and gross expenditure on every KOSTRA function,
+carried along as SSB gives it. A function without a figure is not there.
+
 Amounts are in 1000 kroner, as SSB publishes them. Per resident and per user
 are in kroner. These are accounts for one year, not budgets.
 """
@@ -40,6 +43,7 @@ from . import _rows, load_service_areas, source_details
 RECORD_TYPE = "kommune_service_costs"
 ACCOUNTS_TABLE = "ssb:table:12367"
 FINANCING_TABLE = "ssb:table:12364"
+FUNCTION_SPENDING = "kommune_function_spending"   # the connector's record with a kommune's net and gross expenditure on every function
 KEY_FIGURES_TABLE = "ssb:table:12143"
 KEY_FIGURES = {  # name -> code in table 12143, in per cent of gross operating income
     "net_operating_result": "AGD23", "free_reserve": "56", "net_loan_debt": "KG31",
@@ -120,9 +124,14 @@ def kommune_costs(
     regions: dict[str, Mapping[str, Any]] = {}
     years: set[str] = set()
     key_figures: dict[str, dict[str, Any]] = {}
+    functions: dict[str, dict[str, Any]] = {}
     for record in accounts:
         code = record["region_code"]
         regions.setdefault(code, record)
+        if record.get("type") == FUNCTION_SPENDING:
+            years.add(record["year"])
+            functions[code] = record["functions"]
+            continue
         if record["table"] == KEY_FIGURES_TABLE:   # several years, so apart from the accounts of the latest one
             key_figures.setdefault(code, {})[record["dimensions"]["KOKartkap0000"]] = record
             continue
@@ -206,6 +215,7 @@ def kommune_costs(
                 {"figure": name, "years": {year: {"value": value, "country": (found.get("country_years") or {}).get(year)} for year, value in sorted(found["years"].items())}}
                 for name, art in KEY_FIGURES.items() if (found := key_figures.get(code, {}).get(art))],
             "population": populations.get(code),
+            "functions": functions.get(code, {}),
             "lines": out_lines,
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
             "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
