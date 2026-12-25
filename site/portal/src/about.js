@@ -27,7 +27,7 @@ async function projectView() {
         when("Juni 2026", "Han la den fram for flere deler av det offentlige."),
         when("Gjennom 2026", "Han forklarte ideen i foredrag og i artikler på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
         when("Desember 2026", "Han brukte en uke på å bygge portalen, med sin private Claude Max-konto og åpne data."),
-        when("Andre halvår 2027", "Første ferdige versjon er planlagt.")])),
+        when("Andre halvår 2027", "Ferdig versjon er planlagt.")])),
     part("Hvem står bak?",
       el("p", {}, "Jan Eivind Raa Danielsen fikk ideen og driver prosjektet. Han er Senior Principal Advisor i Cognite, der han arbeider med industrielle digitale tvillinger og KI."),
       el("p", {}, "Etter mange år med digitale tvillinger i industrien vil han nå bygge en for demokratiet, forvaltningen og de offentlige tjenestene. Den skal ha åpen kildekode, slik at det offentlige lettere kan ta i bruk KI og annen ny teknologi."),
