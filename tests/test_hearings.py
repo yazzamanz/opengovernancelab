@@ -13,7 +13,7 @@ from ogl_publish.steps.hearings import DUTY_SECTIONS, SUBJECTS, Reader
 from regjeringen import feed, report
 from regjeringen.__main__ import NAMES_A_PERSON
 from regjeringen.__main__ import main as regjeringen_main
-from regjeringen.__main__ import run_feed
+from regjeringen.__main__ import run_feed, run_fetch_list
 from stortinget.__main__ import run_hearing_list
 from test_portal_start import STAND_IN
 from test_stortinget_hearings import SESSION, Source
@@ -332,3 +332,17 @@ def test_the_role_page_says_the_day_the_list_was_saved_and_when_none_is_open(tmp
     assert done.returncode == 0, done.stderr[-3000:]
     said = json.loads(done.stdout)
     assert has in said and lacks not in said and "lagret 25.12.2026" in said
+
+
+def test_the_list_is_asked_for_only_when_robots_txt_allows_it(tmp_path: Path):
+    asked = []
+    get = lambda address: asked.append(address) or LIST   # noqa: E731
+    for closed in ((403, b""), (200, b"User-agent: *\nDisallow: /no/dokument/hoyringar/\n"), (200, b"<!DOCTYPE html>")):
+        with pytest.raises(report.SourceError, match="not asked for"):
+            run_fetch_list(tmp_path / "out", get=get, robots=lambda address, closed=closed: closed)
+    assert asked == [] and not (tmp_path / "out").exists()
+    with pytest.raises(report.SourceError, match="not the list"):
+        run_fetch_list(tmp_path / "out", get=lambda address: b"<!DOCTYPE html>", robots=lambda address: OPEN)
+    assert not (tmp_path / "out").exists()
+    found = run_fetch_list(tmp_path / "out", get=get, robots=lambda address: OPEN)
+    assert Path(found["file"]).read_bytes() == LIST and len(asked) == 1 and found["rows"] == 5
