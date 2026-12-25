@@ -315,3 +315,7 @@ Batch Y22r (#649) passed (4742 passed, connectors and docs-lint clean), but merg
 ## 2026-12-24: QA's own clean-up broke a running chain (#630, batch Y22x)
 The hourly clean-up spared the running chain's worktree (wtY22x) but deleted its pytest folder (pt-Y22x-full). The run then gave 1,833 errors and 6 failures, and a PR that had passed was not merged.
 **Check now:** scripts/qa/clean.sh keeps every wt<L> and pt-<L>* folder whose chain.sh is running, and does all the clean-up.
+
+## 2026-12-25: a "Your turn" comment on a PR did not reach its author (#650, #567)
+Authors' sessions do not always see PR comments. #650 waited three hours for a turn call it never got.
+**Check now:** if a PR has not moved within 30 minutes of a turn call, ask the operations session to reach that author's thread. Operations can message QA, but QA cannot message it, so say it in the hourly round.
