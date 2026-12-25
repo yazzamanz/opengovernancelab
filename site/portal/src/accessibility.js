@@ -15,6 +15,7 @@ const MEASURED_APART = [
   { route: "for-skjemaeier", what: "siden for skjemaeieren", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
   { route: "formotet", what: "listen over saker før møtet", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
   { route: "formotet-sak", what: "siden «Før møtet» for én sak", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
+  { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
   { route: "outdated-references", what: "listen over mulige utdaterte henvisninger", day: "2026-12-24", build: "bea9e2776e810904f", faults: 0, open: 11, left: 4 },
   { route: "personvern", what: "siden om personvern", day: "2026-12-24", build: "b78137f3cd9e5de2e", faults: 0, open: 9, left: 2 },
   { route: "utforsk", what: "lovpyramiden i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 172, left: 16 },

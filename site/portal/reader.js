@@ -573,6 +573,7 @@ async function staticApi(path, params) {
     return withDecrees(await envelope(page, "duties" + dutyMark(kind), { ...cursor, ...steers, candidates: rows.length, [kind === "law" ? "laws" : "regulations"]: laws.size,
       candidates_outside_kommuneloven: rows.filter(r => !r.under_kommuneloven).length, outside_counts: ((await file("build.json")).duty_outside_counts || {})[kind] || [] }), page.some(r => r.in_force_decree));   // a build from before the field has none
   }
+  if (parts[0] === "country") return envelope(await file("country.json").catch(missing("Dette bygget har ikke samletallene for landet")), "country");
   if (parts[0] === "ministries") {  // the ministries Lovdata's headers name, with counts; a ministry's own documents are found in documents.json
     const all = await file("ministries.json").catch(missing("Dette bygget har ikke departementene"));
     if (parts.length === 1) return envelope(all.rows, "ministries", all.page);

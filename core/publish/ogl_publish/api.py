@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, unquote
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
-from . import VERSION, citedin, ssbexact
+from . import VERSION, citedin, country, countrybrief, ssbexact
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -1145,6 +1145,44 @@ def kommune(request: Request) -> Answer:
     if code not in found:
         raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
     return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
+
+
+COUNTRY_RULES_ARE = ("The counts are of sections, each counted once however many readers found it: both lists of possible duties (/v1/duties and /v1/more-duties) are added together, so they are higher "
+                     "than those of /v1/ministries, which has the first list only. They bind kommuner, fylkeskommuner or both. A program or an AI model found the sections, nobody has reviewed them, and "
+                     "duties are missing. Requirements in circulars are counted apart and only for the few circulars that are read. A count says how many there are, not how heavy they are or what they cost. "
+                     "The changes per year are read from the notes under the sections that stand today, so a section that is gone is not there: the older the year, the more is missing.")
+COUNTRY_ECONOMY_IS = ("The key figures and the figure for the whole country are SSB's own (KOSTRA table 12143). How many kommuner are below zero, the medians, the groups of size and the sums over kommuner are this "
+                      "project's arithmetic on SSB's figures, over the kommuner that have a figure; how many they are is beside each. A single year says little about a kommune. Nothing here is a ranking, and no "
+                      "limit is set for what is good or bad.")
+COUNTRY_SERVICES_ARE = ("What the kommuner spent on the services that a law or regulation says they must have, added from each kommune's accounts (SSB table 12367). It is the cost of the whole service and not what the rules cause: "
+                        "the law requires the service and does not set what it is to cost. Each KOSTRA function is counted once, and whole. A model wrote which sections a service rests on and which functions pay for it, and nobody has "
+                        "reviewed it. A function that is not tied to a section can be required by law too. Gross amounts can count a service twice when one kommune buys it from another. Fylkeskommuner, interest and the settlement of pension costs between years are not in it.")
+COUNTRY_BRIEF_IS = ("The summary is written by a language model from these figures and from named public sources, and nobody has reviewed it: each statement says whether it is a fact, an analysis or a "
+                    "proposal, and names what it rests on.")
+COUNTRY_STATEMENTS = {"link_class": "derived", "review_status": None,
+                      "meaning": "counts and sums this project makes of the build's own rows; the sections counted are unreviewed candidates, and the brief is a language model's and carries its own mark"}
+
+
+def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return tuple(t for t in (*country.TABLES, countrybrief.KIND) if _has_table(db, t))
+
+
+def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
+            (COUNTRY_BRIEF_IS, countrybrief.KIND))
+    return tuple(words for words, table in said if _has_table(db, table))
+
+
+def country_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The whole country: what ``ogl_publish.country`` adds up, and the summary a model wrote of it, or None."""
+    row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
+    brief = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF} if row else None
+    return {"brief": brief, **country.country_of(country.rows_of(db))}
+
+
+def whole_country(request: Request) -> Answer:
+    """The rules on kommuner and the economy of all of them, added up."""
+    return Answer(country_of(request.db), country_tables(request.db), statements=COUNTRY_STATEMENTS, caveats=country_caveats(request.db))
 
 
 SIDE_BY_SIDE_IS = ("One row per kommune in the order of its number, never by its figures. The residents are SSB's: registered in the first year, and SSB's main "
@@ -3090,6 +3128,16 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    COUNTRY_RULES_ARE: ("Tallene er paragrafer, og hver paragraf er telt én gang. Begge listene over mulige plikter er lagt sammen. Tallene er derfor høyere enn på siden om departementene, som bare har den første listen. "
+                        "Paragrafene gjelder kommuner, fylkeskommuner eller begge. Et program eller KI har funnet dem, ingen har validert dem, og det mangler plikter. Krav i rundskriv er telt for seg, og bare for "
+                        "de få rundskrivene vi har med. Et antall sier hvor mange det er, ikke hvor tunge de er eller hva de koster. Endringene per år er hentet fra notene under paragrafene som gjelder i dag. "
+                        "Paragrafer som er borte, er ikke med, så det mangler mest for de eldste årene."),
+    COUNTRY_SERVICES_ARE: ("Det kommunene brukte på tjenester som lov eller forskrift sier at de må ha, lagt sammen fra regnskapet til hver kommune (SSB, tabell 12367). Det er kostnaden for hele tjenesten, ikke det reglene koster: "
+                           "loven krever tjenesten, men fastsetter ikke hva den skal koste. Hvert område i regnskapet er telt én gang, og helt. KI har koblet paragrafene til tjenestene og tjenestene til regnskapet, og ingen har kontrollert det. "
+                           "Et område uten kobling kan også være krevd i lov. Kjøper en kommune en tjeneste av en annen, kan bruttoutgiften være med hos begge. Fylkeskommunene, renter og pensjon som bare flytter utgifter mellom år, er ikke med."),
+    COUNTRY_ECONOMY_IS: ("Nøkkeltallene og tallet for hele landet er SSBs egne (KOSTRA, tabell 12143). Hvor mange kommuner som er under null, medianene, gruppene etter størrelse og summene over kommunene har vi regnet "
+                         "ut av SSBs tall, for de kommunene som har tall. Hvor mange det er, står ved siden av. Ett enkelt år sier lite om en kommune. Ingenting her er en rangering, og vi setter ingen grense for hva som er godt eller dårlig."),
+    COUNTRY_BRIEF_IS: ("Oppsummeringen er skrevet av KI ut fra disse tallene og navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er et faktum, en analyse eller et forslag, og viser hva den bygger på."),
     SIDE_BY_SIDE_IS: ("Én rad per kommune etter kommunenummer, aldri etter tallene. Innbyggerne er SSBs: registrert det første året, og SSBs hovedalternativ det siste. "
                       "Utgiften er SSBs netto tall (tabell 12367) for hver linje, og beløpet per innbygger er det tallet delt på innbyggerne i aldersgruppen, regnet ut av "
                       "prosjektet. Hvilke kommuner en side sier ligner, følger av grenser som står på siden og som leseren kan flytte. Det er ikke en inndeling fra SSB. "
@@ -3289,6 +3337,10 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
+    COUNTRY_RULES_ARE: "Paragrafene er funnet av program eller KI, ikke validert, og antallet sier ikke hvor tunge kravene er.",
+    COUNTRY_SERVICES_ARE: "Tallet viser hva tjenestene loven krever koster, ikke hva reglene koster; KI har laget koblingene, og de er ikke kontrollert.",
+    COUNTRY_ECONOMY_IS: "Nøkkeltallene er SSBs; antall, medianer og summer har vi regnet ut, og ingenting her er en rangering.",
+    COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
@@ -3416,6 +3468,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
     Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
+    Route("/v1/country", "The whole country: what the rules hold that falls on kommuner, by ministry, and the economy and residents of all kommuner added up",
+          whole_country, (), (*country.TABLES, countrybrief.KIND)),
     Route("/v1/kommuner", "Every kommune beside the others: residents today and in 2040 in SSB's main alternative, and what each line of cost came to (issue #592)",
           kommuner, (), SIDE_BY_SIDE_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",

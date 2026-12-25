@@ -4,8 +4,9 @@
 // leads straight to the source. Nothing in the box changes data: people read, check and decide.
 const brief = (() => {
   const OLD_DAYS = 90;
-  function draw(b, name, today, wayOn, sheets = []) {   // wayOn(decision) gives the way from a decision to its workbench; sheets are the comparisons there are for this kommune
+  function draw(b, name, today, wayOn, sheets = [], words) {   // wayOn(decision) gives the way from a decision to its workbench; sheets are the comparisons there are for this kommune; words, what the page says of where its figures are from
     if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
+    const w = words || { build: "tall siden henter fra SSB", figures: "Andre tall enn SSBs er fortalt med ord her og står hos kilden." };
     const at = Object.fromEntries(b.facts.map((f, i) => [f.id, i + 1])), now = today || new Date().toLocaleDateString("sv-SE");
     const refs = ids => el("span", { class: "ki-refs" }, ids.map(id => [" ", kiSource(b.facts[at[id] - 1], at[id])]));
     // What each claim rests on (issue #583): open inside the parts the reader has unfolded, one press away in the short summary.
@@ -24,14 +25,14 @@ const brief = (() => {
       el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)), proofs(b.headline.facts, false),
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
-        el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. Andre tall enn SSBs er fortalt med ord her og står hos kilden. Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
+        el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
         part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
         part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
-          fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", outside(f.url, f.publisher + ": " + f.title),
-            (f.sections || []).length ? [" · ", link("section/" + enc(f.sections[0].section_id), "se paragrafen her")] : null, f.from === "build" ? " (tall siden henter fra SSB)." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
+          fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", onPortal(f.url) ? link(f.url.slice(1), f.publisher + ": " + f.title) : outside(f.url, f.publisher + ": " + f.title),
+            (f.sections || []).length ? [" · ", link("section/" + enc(f.sections[0].section_id), "se paragrafen her")] : null, f.from === "build" ? " (" + w.build + ")." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
   }
   return { draw };
 })();
