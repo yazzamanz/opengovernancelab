@@ -82,6 +82,13 @@ def test_the_nearest_list_says_which_act_and_from_which_date(tmp_path: Path):
     assert get(Api(database), f"/v1/sections/{article['id']}")["data"]["later_acts"] == [mz]
     assert get(Api(database), f"/v1/outside-texts/{start}kapittel-2-kapittel-1-kapittel-1")["data"]["later_acts"] == [mx]
     assert get(Api(database), f"/v1/sections/{S1}")["data"]["later_acts"] is None
+    # The plain page of a document with sections (issue #628): the words above the article link to where the last page names the texts
+    # outside the sections, the list among them. The export stops on a link that leads nowhere, so the address is there.
+    export(database, tmp_path / "plain", Path(__file__).resolve().parents[1] / "site" / "portal")
+    plain = (tmp_path / "plain" / "les" / "dokument" / "forskrift-2011-06-06-668.html").read_text("utf-8")
+    assert ('<p>►MZ viser tekst fra forordning (EU) 2026/196. Den skal følges i EØS fra 18.8.2026, etter listen over rettsakter i forskriften. '
+            '<a href="../dokument/forskrift-2011-06-06-668.html#utenfor-paragrafene">Listen står blant tekstene utenfor paragrafene</a>.</p>') in plain
+    assert '<h2 id="utenfor-paragrafene">Vedlegg og annen tekst utenfor paragrafene</h2>' in plain and "Konsolidert forordning (EF) nr. 1333/2008" in plain.split('id="utenfor-paragrafene"')[1]
 
 
 @pytest.mark.parametrize("line", ["►MX Forordning (EU) 2026/1 (skal gjelde fra en dag)", "►MX Ord (EU) 2026/1", "MX Forordning (EU) 2026/1",

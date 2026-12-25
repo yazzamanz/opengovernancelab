@@ -30,7 +30,7 @@ import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 from urllib.parse import quote, urldefrag
 
 from .api import section_head, section_own_title
@@ -296,11 +296,18 @@ def _picture_line(pages: Any, document: dict[str, Any], row: dict[str, Any]) -> 
               pages.web(address, see) if address else see + ".")]
 
 
-def _later_lines(row: dict[str, Any]) -> list[str]:
-    """Text from an EU act that is to be followed only from a later date: which act and which date, as the regulation's own list says (issue #544)."""
+OUTSIDE_AT = "utenfor-paragrafene"  # where the last page of a document names what stands outside its sections
+
+
+def _later_lines(row: dict[str, Any], to_list: Callable[[str], str]) -> list[str]:
+    """Text from an EU act that is to be followed only from a later date: which act and which date, as the regulation's own list says (issue #544).
+
+    ``to_list`` gives the link to the list with that id, as markup, as the portal's own page links to it. The list itself has no such
+    line above it: there the mark stands before the entry for the act, not before text from it, and the list says the same itself (issue #628)."""
     return [p(f"►{a['mark']} viser tekst fra {escape(a['act'][0].lower() + a['act'][1:])}. "
               + (f"Den skal følges i EØS fra {day(a['followed_from'])}, etter listen over rettsakter i forskriften." if a["followed_from"]
-                 else "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.")) for a in row.get("later_acts") or []]
+                 else "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS."), " ", to_list(a["list_id"]), ".")
+            for a in row.get("later_acts") or [] if a["list_id"] != row["id"]]
 
 
 def _without_sections(year: str) -> str:
@@ -392,8 +399,16 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 words = [p("Vi har bare tittelen, ingen tekst.")]
             elif outside_file and sum(o["characters"] or 0 for o in outside) <= SHORT_CHARACTERS:
                 said = pages.data(outside_file[0])["texts"]
-                words = [x for o in outside for x in ([f"<h3>{escape(o['title'])}</h3>"] if o["title"] else [])
-                         + _picture_line(pages, whole["document"], o) + _later_lines(o)
+                # A list of acts with a heading has an address of its own on the page, so that the words about a later date can link to it (issue #628);
+                # a list without a heading is linked by the document's own entry.
+                lists = {a["list_id"] for o in outside for a in o.get("later_acts") or []}
+                spot = {o["id"]: f"{key.replace(':', '-')}-tekst-{o['ordinal']}" for o in outside if o["title"] and o["id"] in lists}
+                at = {list_id: f' id="{anchor}"' for list_id, anchor in spot.items()}
+
+                def to_list(list_id: str, here: str = here, spot: dict[str, str] = spot, entry: str = key.replace(":", "-")) -> str:
+                    return pages.to(here, f"{here}#{spot.get(list_id, entry)}", "Se listen")
+                words = [x for o in outside for x in ([f"<h3{at.get(o['id'], '')}>{escape(o['title'])}</h3>"] if o["title"] else [])
+                         + _picture_line(pages, whole["document"], o) + _later_lines(o, to_list)
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
@@ -410,7 +425,8 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body.append(f'<h3 id="{anchors[s["id"]]}">{escape(_section_name(s))}</h3>')
                 if s["status"] != "in_force":
                     body.append(p("<strong>Paragrafen er merket som opphevet i kilden.</strong>"))
-                body += _picture_line(pages, whole["document"], s) + _later_lines(s)
+                # The list is a text outside the sections. Those are named at the foot of the document's last page, with the data file that has their words.
+                body += _picture_line(pages, whole["document"], s) + _later_lines(s, lambda _: pages.to(name, f"{names[-1]}#{OUTSIDE_AT}", "Listen står blant tekstene utenfor paragrafene"))
                 body += [p(escape(line)) for line in (s["text"] or "Vi har ingen tekst for denne paragrafen.").splitlines() if line.strip()]
                 rows = incoming.get(s["id"], [])
                 under = sorted({r[1] for r in rows if r[0] == "HJEMLER"})
@@ -433,7 +449,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
             if n < len(parts):
                 body.append(p(pages.to(name, names[n], "Neste side")))
             elif outside:
-                body.append("<h2>Vedlegg og annen tekst utenfor paragrafene</h2>")
+                body.append(f'<h2 id="{OUTSIDE_AT}">Vedlegg og annen tekst utenfor paragrafene</h2>')
                 body.append(p(_headings(outside), "."))
             pages.write(name, titles[key] + (f", side {n} av {len(parts)}" if len(parts) > 1 else ""), body,
                         ["section"] + (["document_duties" if kind == "law" else "document_duties_in_regulations"] if any(s["id"] in with_duty for s in part) else []),

@@ -307,9 +307,25 @@ def test_the_portal_and_the_plain_pages_agree_on_what_is_no_stated_licence():
 
 
 def test_text_to_be_followed_only_from_a_later_date_is_said_to_be_so(folder):
-    """In the words of the portal's own page (issue #544)."""
+    """In the words of the portal's own page (issue #544), with a link to the list; the list itself has no such words above it (issue #628)."""
     page = next(t for f in (folder / "les").rglob("*.html") if "►MZ Furan ◄MZ" in (t := f.read_text("utf-8")))
     before = page[:page.index("►MZ Furan ◄MZ")]
-    dated = "<p>►MX viser tekst fra forordning (EU) 2026/1890. Den skal følges i EØS fra 1.1.2028, etter listen over rettsakter i forskriften.</p>"
-    undated = "<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.</p>"
-    assert before.count(dated) == 1 and before.count(undated) == 2 and before.rstrip().endswith(undated + "\n<p>")
+    at = re.search(r'<h3 id="([^"]+)">Konsolidert forordning</h3>', before).group(1)
+    assert at == LETTER.replace(":", "-") + "-tekst-3"
+    undated = ("<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS. "
+               f'<a href="../dokument/uten-paragrafer-2003.html#{at}">Se listen</a>.</p>')
+    assert before.count("viser tekst fra") == 1 and before.rstrip().endswith(undated + "\n<p>")   # once, above the text under the list
+    own = before[before.index(f'<h3 id="{at}">'):before.index("<h3", before.index(f'<h3 id="{at}">') + 1)]
+    assert "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)" in own and "viser tekst fra" not in own   # the list says it itself
+
+
+def test_a_section_under_a_list_links_to_where_the_documents_last_page_names_the_list():
+    """A document with sections has the list among its texts outside the sections, named at the foot of its last page (issue #628)."""
+    pages = plainpages._Pages.__new__(plainpages._Pages)
+    pages.links = []
+    row = {"id": "section:x", "later_acts": [{"mark": "MZ", "act": "Forordning (EU) 2026/196", "followed_from": "2026-08-18", "list_id": "outside_text:x:kapittel-1"}]}
+    [line] = plainpages._later_lines(row, lambda _: pages.to("dokument/x.html", f"dokument/x-3.html#{plainpages.OUTSIDE_AT}", "Listen står blant tekstene utenfor paragrafene"))
+    assert line == ("<p>►MZ viser tekst fra forordning (EU) 2026/196. Den skal følges i EØS fra 18.8.2026, etter listen over rettsakter i forskriften. "
+                    '<a href="../dokument/x-3.html#utenfor-paragrafene">Listen står blant tekstene utenfor paragrafene</a>.</p>')
+    assert pages.links == [("dokument/x.html", "dokument/x-3.html#utenfor-paragrafene")]   # the export checks that the address is there
+    assert plainpages._later_lines({**row, "id": "outside_text:x:kapittel-1"}, lambda _: "never asked") == []
