@@ -98,6 +98,8 @@ def main(argv: list[str]) -> int:
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
     whole += [("/country", {}), ("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'ministry_budget'").fetchone():   # one with a page of its own
+        whole += [(f"/ministries/{name}", {}) for name, in db.execute('SELECT ministry FROM "ministry_budget" ORDER BY ministry LIMIT 1')]
     for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("bill_remark", "bill-remarks"), ("circular_requirement", "circular-requirements")):
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()

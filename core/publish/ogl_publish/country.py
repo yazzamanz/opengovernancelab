@@ -30,7 +30,8 @@ CODE = "EAK"   # SSB's own code for all kommuner together
 Rows = Callable[[str], list[Mapping[str, Any]] | None]
 TABLES = ("document", "duty_candidate", "more_duty", "reporting_duty", "circular_requirement", "kor_duty", "section_change",
           "kommune_key_figure", "kommune_population", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune",
-          "service_type", "service_type_basis", "kostra_function", "kommune_function_spending")
+          "service_type", "service_type_basis", "kostra_function", "kommune_function_spending",
+          "robek_register", "robek_kommune")
 RULE_COUNTS = ("laws", "regulations", "duty_sections_law", "duty_sections_regulation", "reporting_sections", "circular_requirements", "circular_beyond_law")
 NEEDS = {"duty_sections_law": "duty_candidate", "duty_sections_regulation": "duty_candidate",
          "reporting_sections": "reporting_duty", "circular_requirements": "circular_requirement", "circular_beyond_law": "circular_requirement"}
@@ -167,8 +168,8 @@ def economy_of(rows: Rows) -> dict[str, Any] | None:
         if whole is None:
             continue
         kommuner.append({"region_code": code, "region_name": names[code], "size": size_of(whole), "residents": whole,
-                         **{f: by_figure.get((f, latest), {}).get(code) for f in ("net_operating_result", "free_reserve", "net_loan_debt")},
-                         "working_now": found.get((WORKING, "registered", now)), "working_2040": found.get((WORKING, "MMMM", "2040")),
+                         **{f: by_figure.get((f, latest), {}).get(code) for f in ("net_operating_result", "free_reserve", "net_loan_debt", "uncovered_overspending", "net_interest")},
+                         "whole_2040": found.get((WHOLE, "MMMM", "2040")), "working_now": found.get((WORKING, "registered", now)), "working_2040": found.get((WORKING, "MMMM", "2040")),
                          "oldest_now": found.get((OLDEST, "registered", now)), "oldest_2040": found.get((OLDEST, "MMMM", "2040"))})
     sizes = []
     for i, (_, words) in enumerate(SIZES):
@@ -289,6 +290,14 @@ def services_of(rows: Rows) -> dict[str, Any] | None:
             "kommuner": [{"region_code": code, **{f: k[f] for f in ("net", "gross", "all_net", "all_gross")}} for code, k in sorted(kommuner.items())]}
 
 
+def robek_of(rows: Rows) -> dict[str, Any] | None:
+    """The state's register of kommuner whose budget and loans it controls (ROBEK): the edition that was read, and the kommuner in it, by number."""
+    register, kommuner = rows("robek_register"), rows("robek_kommune")
+    if not register or kommuner is None:
+        return None
+    return {**{k: v for k, v in register[0].items() if k != "id"}, "kommuner": sorted(r["region_code"] for r in kommuner)}
+
+
 def country_of(rows: Rows) -> dict[str, Any]:
     kept: dict[str, Any] = {}
 
@@ -296,4 +305,4 @@ def country_of(rows: Rows) -> dict[str, Any]:
         if name not in kept:
             kept[name] = rows(name)
         return kept[name]
-    return {"rules": rules_of(once), "economy": economy_of(once), "services": services_of(once)}
+    return {"rules": rules_of(once), "economy": economy_of(once), "services": services_of(once), "robek": robek_of(once)}

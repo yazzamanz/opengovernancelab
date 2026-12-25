@@ -7,6 +7,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/documents.json        every law and regulation: id, kind, titles, counts
     data/country.json         the whole country: rules on kommuner by ministry, the economy of all of them, and an AI summary
     data/ministries.json       each ministry Lovdata's headers name, with counts, and the duty candidates by document
+    data/ministry/*.json       one file per ministry: budget, staff, whom the services are for, Riksrevisjonen's findings, and an AI summary
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
@@ -232,7 +233,12 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                                            d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"],
                                            api.brief_decree(decrees, d["id"]), json.loads(d["ministries"]) if d["ministries"] else None] for d in documents])
     # Each ministry with its counts, and the duty candidates by document; the reader joins the titles from documents.json.
-    writer.write("data/ministries.json", api.ministries_of(db))
+    # What stands on a ministry's own page beside its laws is in a file for each (issue #634).
+    pages = {m: page for m, page in api.ministry_pages(db).items() if any(page[part] is not None for part in api.MINISTRY_PARTS)}
+    files = {m: "ministry/" + re.sub(r"[^a-z]+", "-", m.lower().translate(str.maketrans({"æ": "ae", "ø": "o", "å": "a"}))) + ".json" for m in pages}
+    for m, page in pages.items():
+        writer.write(f"data/{files[m]}", page)
+    writer.write("data/ministries.json", {**api.ministries_of(db), "files": [{"ministry": m, "file": f} for m, f in files.items()]})   # not by name: the privacy check reads "helse" in a field as a trait
     writer.write("data/country.json", api.country_of(db))
 
     # --- sections by number, for search results --------------------------------------------------------------
@@ -617,7 +623,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
-        "kommune": [api.KOMMUNE_IS] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
+        "kommune": [api.KOMMUNE_IS, *([api.ROBEK_IS] if api._has_table(db, "robek_register") else [])] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.DUTIES_ARE] if has_duties else []),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},

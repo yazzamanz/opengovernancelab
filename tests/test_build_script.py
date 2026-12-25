@@ -83,6 +83,8 @@ def test_the_build_script_passes_every_input_the_build_takes():
     call += " ".join(re.findall(r"links\+=\((--[a-z-]+) ", script))   # passed only when there is a stored check (issue #424)
     assert '${guides[@]+"${guides[@]}"}' in call
     call += " ".join(re.findall(r"guides\+=\((--[a-z-]+) ", script))   # passed only when a guide page could be read (issue #454)
+    assert '${ministries[@]+"${ministries[@]}"}' in call
+    call += " ".join(re.findall(r"ministries\+=\((--[a-z-]+) ", script))   # each passed only when its source could be read (issue #634)
     missing = sorted(option for option in options if option not in call)
     assert missing == sorted(NOT_PASSED_YET), f"the build script does not pass {missing}; waiting: {sorted(NOT_PASSED_YET)}"
 
@@ -160,7 +162,7 @@ echo "start $what" >> "$CALLS"
 if [ "$what" = "build_corpus_graph.py" ]; then sleep "${GRAPH_TAKES:-0.1}"; if [ "$what" = "$FAILS" ]; then exit 2; fi; fi
 if [ "$what" = "ogl_publish build" ]; then echo "$*" > "$CALLS.build"; fi
 case "$2" in
-  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet)
+  stortinget|regjeringen|oppgaveregisteret|kor|public_services|ssb_pxweb|helsedirektoratet|dfo_statsregnskap)
     if [ "$what" = "$FAILS" ]; then echo "a stand-in failure of $what"; exit 2; fi
     sleep "${SOURCE_TAKES:-0.2}" ;;
   ogl_publish) exit 7 ;;
@@ -169,6 +171,10 @@ while [ $# -gt 0 ]; do if [ "$1" = "--out" ]; then out="$2"; fi; shift; done
 case "$what" in
   "stortinget hearings") echo "{}" > "$out/stortinget_hearing_list_2026-2027.jsonl" ;;
   "regjeringen consultation-feed") echo "{}" > "$out/consultation_feed.jsonl" ;;
+  "dfo_statsregnskap appropriations") echo "{}" > "$out/state_budget_lines.jsonl" ;;
+  "stortinget session") echo "{}" > "$out/stortinget_decisions_2026-2027.jsonl" ;;
+  "stortinget audits") echo "{}" > "$out/storting_audits.jsonl" ;;
+  "ssb_pxweb state-services") echo "{}" > "$out/ssb_state_services.jsonl" ;;
   "stortinget law-cases") echo "{}" > "$out/stortinget_law_cases_2026-2027.jsonl" ;;
   "oppgaveregisteret forms") echo "{}" > "$out/oppgaveregisteret_forms.jsonl" ;;
   "kor duties") echo "{}" > "$out/kor_duties.jsonl" ;;
@@ -236,7 +242,7 @@ def test_the_sources_are_asked_while_the_law_graph_is_made_and_all_are_there_bef
 def test_no_publisher_is_asked_for_two_things_at_once(tmp_path):
     _, calls = _recorded(tmp_path)
     # KOR reads its licence in Felles datakatalog, and Oppgaveregisteret and KOR are both Brønnøysundregistrene's.
-    for group in (("oppgaveregisteret", "kor", "public_services"), ("ssb_pxweb",), ("stortinget",), ("regjeringen",), ("helsedirektoratet",)):
+    for group in (("dfo_statsregnskap",), ("oppgaveregisteret", "kor", "public_services"), ("ssb_pxweb",), ("stortinget",), ("regjeringen",), ("helsedirektoratet",)):
         open_now = 0
         for call in calls:
             when, what = call.split(" ", 1)
@@ -288,6 +294,23 @@ def test_a_build_that_stops_for_another_reason_blames_no_source(tmp_path):
     assert run.stderr.splitlines()[-1].startswith('build stopped: step "law graph", exit code 2, most memory used ') and "because of a source" not in run.stderr
 
 
+MINISTRY_SOURCES = {"dfo_statsregnskap appropriations": ("state-budget", ("--state-budget", "--storting-budget")), "stortinget session": ("storting-budget", ("--storting-budget",)),
+                    "stortinget audits": ("storting-audits", ("--storting-audits",)), "ssb_pxweb state-services": ("state-services", ("--state-services",))}
+
+
+@needs_bash
+@pytest.mark.parametrize("what", ["", *MINISTRY_SOURCES])
+def test_a_night_when_a_source_of_the_ministries_pages_fails_goes_on_without_that_part_and_says_so(tmp_path, what):
+    """What the page then says is held by test_ministry.py: that the part was not fetched, with the way to the source (issue #634)."""
+    run, calls = _recorded(tmp_path, fails=what)
+    assert run.returncode == 7 and "start ogl_publish build" in calls, run.stderr
+    name, left_out = MINISTRY_SOURCES.get(what, ("", ()))
+    call = (tmp_path / "calls.build").read_text("utf-8")
+    options = {o for _, some in MINISTRY_SOURCES.values() for o in some}
+    assert {o for o in options if o + " " in call} == options - set(left_out)
+    assert ("could not be read: the ministries' pages say" in run.stderr) is bool(what) and (not what or f"[ministries] {name} could not be read" in run.stderr)
+
+
 @needs_bash
 def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_and_says_so(tmp_path):
     """The one source the build can do without: regjeringen.no may refuse, and the page then says that it could not be read (issue #121)."""
@@ -295,6 +318,26 @@ def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_a
     assert run.returncode == 7 and "start ogl_publish build" in calls, run.stderr
     assert "page goes out without the ministries' consultations" in run.stderr and "a stand-in failure of regjeringen" in run.stderr
     assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == ""
+
+
+@needs_bash
+def test_the_newest_list_a_person_saved_is_used_and_the_feed_is_then_not_asked_for(tmp_path):
+    lists = tmp_path / "lists"
+    lists.mkdir()
+    for day in ("2026-12-25", "2027-01-20"):
+        (lists / f"{day}.csv").write_text(day, "utf-8")
+    stand_in = RECORDING_PYTHON.replace('case "$what" in\n', 'case "$what" in\n  "regjeringen saved-list") echo "$given" > "$out/consultation_list.jsonl" ;;\n')
+    stand_in = stand_in.replace("while [ $# -gt 0 ]; do if", 'given="$4 $6"\nwhile [ $# -gt 0 ]; do if')
+    run, calls = _recorded(tmp_path, python_code=stand_in, OGL_MINISTRY_LISTS_DIR=str(lists))
+    assert run.returncode == 7 and "start regjeringen consultation-feed" not in calls, run.stderr
+    assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == f"{lists}/2027-01-20.csv 2027-01-20\n"
+
+
+@needs_bash
+def test_a_saved_list_that_cannot_be_read_leaves_the_feed_to_be_asked_for(tmp_path):
+    (tmp_path / "2026-12-25.csv").write_text("not the list", "utf-8")
+    run, calls = _recorded(tmp_path, fails="regjeringen saved-list", OGL_MINISTRY_LISTS_DIR=str(tmp_path))
+    assert run.returncode == 7 and "end regjeringen consultation-feed" in calls, run.stderr
 
 
 @needs_bash

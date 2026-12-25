@@ -1,0 +1,345 @@
+"""A ministry's own page (issue #634): the arithmetic, the gate for the AI summary, the answer, the export, the plain page and the view. No network.
+
+The figures here are made up and small, in the shape the connectors write, so that every sum can be done in the head.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+import pytest
+
+from ogl_publish import ministry, plainpages
+from ogl_publish.api import Api
+from ogl_publish.build import Build, Input, sha256_of
+from ogl_publish.export import export
+from ogl_publish.kommunebrief import Figure, check, fact_ids, marking_faults
+from ogl_publish.ministry import APART, LINES, MINISTRIES, budget_of, budget_rows, landing_of, line_rows, staff_rows
+from ogl_publish.ministrybrief import MORE, MinistryFigures
+from ogl_publish.steps import ministries, ministrybrief, modeltext
+from ogl_publish.store import load
+
+from test_kommune_brief import a
+from test_portal_reader import run_reader
+from test_publish import AI_DRAFT, REASONS, get, make_build, small_graph
+from test_rundskriv_comments_portal import find, needs_node, render, text
+
+ROOT = Path(__file__).resolve().parents[1]
+DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
+AID, HOD, FIN = MINISTRIES[0], "Helse- og omsorgsdepartementet", "Finansdepartementet"
+NAMES = {m: f"{n:02}10" for n, m in enumerate(MINISTRIES, 1)}   # one chapter each
+SSB_FROM = {"source_url": "https://data.ssb.no/api/prove"}
+
+
+def dfo(year: int, chapter: str, of: str, adopted: int, group: str = "operations", side: str = "expenditure") -> dict:
+    return {"year": year, "kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "fagdepartement": {"name": of}, "post_group": group, "adopted": adopted, "adopted_rows": 1, "side": side}
+
+
+def decided(chapter: str, post: str, amount: int) -> dict:
+    return {"kapittel": chapter, "kapittel_name": f"Kapittel {chapter}", "post": post, "amount": amount}
+
+
+DFO = [*(dfo(y, c, m, 1000) for m, c in NAMES.items() for y in (2025, 2026)), dfo(2026, "2670", AID, 9000, "transfers_to_others"), dfo(2026, "0712", HOD, 50), dfo(2026, "0714", HOD, 50),
+       dfo(2026, "2800", FIN, 7000), dfo(2026, "2650", FIN, 300, APART), dfo(2026, "3010", FIN, 99, side="income")]
+DECISIONS = [{"kind": "budget", "session": "2026-2027", "provenance": {"source_page": "https://www.stortinget.no/vedtak"},
+              "appropriations": [*(decided(c, "01", 1100) for c in NAMES.values()), decided("2670", "70", 12000), decided("0713", "70", 40), decided("0799", "01", 5), decided("2950", "01", 5), decided("3010", "01", 99)]},
+             {"kind": "request_to_government", "session": "2026-2027", "provenance": {}, "appropriations": []}]
+
+
+def ages() -> list[dict]:
+    """Ten people of every age today, and twenty of every age from 67 in the years ahead."""
+    rows = [{"type": "national_age", "status": "registered", "alternative": None, "age": n, "years": {"2025": 10, "2026": 10}, "provenance": SSB_FROM} for n in range(106)]
+    return rows + [{"type": "national_age", "status": "projected", "alternative": alt, "age": n, "years": dict.fromkeys(("2026", "2027", "2030", "2035", "2040"), 20 if n >= 67 else 10), "provenance": SSB_FROM}
+                   for alt in ("MMM", "LLL", "HHH") for n in range(106)]
+
+
+def ssb_rows() -> list[dict]:
+    lines = {line["line"] for line in LINES if "line" in line}
+    rows = []
+    for name in sorted(lines - {"sykehus-liggedoegn"}):
+        quarters = name == "togpassasjerer"
+        rows.append({"type": "state_observation", "line": name, "table": "00001", "age_from": None, "age_to": None, "provenance": SSB_FROM,
+                     "years": {**{f"2024K{q}": 5 for q in range(1, 5)}, "2025K1": 5} if quarters else {"2024": 50, "2025": 60}})
+    for low, high, n in ((0, 66, 670), (67, None, 390)):
+        rows.append({"type": "state_observation", "line": "sykehus-liggedoegn", "table": "14825", "age_from": low, "age_to": high, "years": {"2024": n, "2025": n}, "provenance": SSB_FROM})
+    staff = [{"type": "state_staff", "unit_name": f"{m} med underliggende enheter", "table": "12623", "fte": {"2016": 0, "2024": 90, "2025": 100}, "employees": {"2025": 110}, "provenance": SSB_FROM} for m in MINISTRIES]
+    return rows + ages() + staff + [{**staff[0], "unit_name": "Staten i alt"}]
+
+
+def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None) -> dict:
+    """``own`` gives a ministry other grades than the audit as a whole has."""
+    return {"id": f"storting:audit:{number}", "number": number, "session": "2025-2026", "title": f"Prøve {number}", "yearly": yearly, "read": read, "ministries": list(of), "ministries_from": "findings" if of else None,
+            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades))} for m in of] if read else [],
+            "graded_sentences": ["Det er slik det er sagt."] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
+            "document_url": f"https://www.stortinget.no/dok3-{number}.pdf", "case_url": f"https://www.stortinget.no/sak/{number}", "recommendation_url": f"https://data.stortinget.no/{number}" if read or yearly else None}
+
+
+AUDITS = [audit(7, HOD), audit(8, HOD, AID, grades=("sterkt kritikkverdig",), own={AID: []}), audit(9, read=False), audit(2, read=False, yearly=True)]
+
+
+# --- the arithmetic ----------------------------------------------------------------------------------------------
+
+def test_the_new_budget_is_stortingets_and_a_new_chapter_gets_the_ministry_on_both_sides_or_none():
+    rows, said = budget_rows(DFO, DECISIONS)
+    assert said["years"] == [2026, 2027] and {r["year"] for r in rows} == {2026, 2027}
+    new = next(r for r in rows if r["chapter"] == "0713")
+    assert (new["ministry"], new["ministry_from"], new["post_group"], new["source"]) == (HOD, "neighbours", "transfers_to_others", "stortinget")
+    assert said["chapters_without_a_ministry"] == ["2950"] and not any(r["chapter"] == "3010" for r in rows), "a chapter of income is not an expense"
+
+
+def test_without_the_decisions_the_budget_is_dfos_two_newest():
+    rows, said = budget_rows(DFO)
+    assert said["years"] == [2025, 2026] and {r["source"] for r in rows} == {"dfo"}
+
+
+def test_loans_and_the_oil_fund_stand_apart_from_the_total():
+    budget = budget_of(r for r in budget_rows(DFO)[0] if r["ministry"] == FIN)
+    assert (budget["before"], budget["now"]) == (1000, 1000) and [c["chapter"] for c in budget["chapters"]] == [NAMES[FIN]]
+    assert budget["apart"] == {"loans_and_capital": {"before": 0, "now": 300}, "oil_fund": {"before": 0, "now": 7000}}
+
+
+def test_what_the_ages_bring_is_the_same_share_of_each_group_times_the_projection():
+    lines = {r["id"]: r for r in line_rows(ssb_rows(), budget_rows(DFO, DECISIONS)[0])}
+    assert set(lines) == {line["id"] for line in LINES}
+    # 670 days for 670 people under 67 and 390 for 390 over: one each. The older double, so 670 + 780.
+    assert lines["liggedoegn"]["value"] == 1060 and {a["value"] for a in lines["liggedoegn"]["ahead"]} == {1450}
+    pension = lines["alderspensjon"]
+    assert (pension["value"], pension["kind"]) == (390, "right") and pension["cost"]["amount"] == 12000 and pension["cost"]["each"] == round(12000 / 390)
+    assert next(a["change"] for a in pension["cost"]["ahead"] if (a["alternative"], a["year"]) == ("MMM", "2035")) == 12000
+    assert lines["stroem"]["ahead"] is None and lines["tog"]["years"] == {"2024": 20}, "a count without ages is not carried forward, and a year without all its quarters is no year"
+
+
+def test_the_staff_of_a_ministry_leaves_out_the_years_before_it_was_there():
+    rows = staff_rows(ssb_rows())
+    assert len(rows) == 16 and rows[0]["fte"] == {"2024": 90, "2025": 100} and rows[0]["ministry"] == AID
+
+
+# --- the build, the answer, the export and the plain page ---------------------------------------------------------
+
+def brief(ministry_figures: MinistryFigures | None = None) -> dict:
+    option = {"gives": "Mer tid.", "costs": "Mer arbeid.", "facts": ["rapport"]}
+    row = {"id": f"ministry_brief-{HOD}", "kind": "ministry_brief", "ministry": HOD, "written_on": "2026-12-24", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
+           "headline": a("Flere eldre på sykehus", "line:liggedoegn:percent:2035"), "summary": [a("Det blir {line:liggedoegn:percent:2035} prosent flere døgn.", "line:liggedoegn:percent:2035")], "changes": [],
+           "patterns": [{"title": "Alder og ventetid", **a("Flere eldre og lang ventetid.", "line:liggedoegn:percent:2035", "rapport")}],
+           "decisions": [{"title": "Hva skal gjøres hjemme?", "when": "2027", "why": a("Ventetiden er lang.", "rapport"),
+                          "options": [{"field": "Teknologi", "title": "Følg opp hjemme", **option}, {"field": "Regler", "title": "Enklere henvisning", **option}]}],
+           "ideas": [{"title": f"Idé {n}", "what": "KI lager utkast.", "gives": "Mer tid.", "needs": "En som kontrollerer.", "facts": ["rapport"]} for n in ("en", "to")],
+           "unsure": ["Tallene sier ikke noe om helse."], "facts": {"rapport": {"source": "rr", "statement": "Ventetiden er for lang."}},
+           "sources": {"rr": {"publisher": "Riksrevisjonen", "title": "Prøve", "url": "https://example.no/rapport", "read_on": "2026-12-24"}}, "figures_sha256": "0" * 64}
+    if ministry_figures:
+        row["figures_sha256"] = next(r for r in check(row, ministry_figures, "ministry", MORE)[1] if r.startswith("figures_changed")).split(": ")[1]
+    return row
+
+
+def figures_of(build: Build) -> MinistryFigures:
+    return MinistryFigures(lambda name: build.rows(name) if name in build.tables else None)
+
+
+def built(folder: Path, audits: list[dict] = AUDITS, **changed) -> Build:
+    build = make_build(folder, json.loads(json.dumps(small_graph()).replace('"Kunnskapsdepartementet"', f'"{HOD}", "Stortinget"')))   # a law of the ministry the summary is of
+
+    def put(name: str, rows: list[dict]) -> None:
+        path = folder / ("drafts.jsonl" if name == modeltext.INPUT else f"{name}.jsonl")   # the drafts the small build has are written over
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+        if not any(i.name == name for i in build.inputs):
+            build.inputs.append(Input(name=name, path=str(path), source="prøve", licence="NLOD", licence_verified=False, attribution="Prøve"))
+        build.input_sha256[name] = sha256_of(path)
+    for name, rows in ((ministries.BUDGET, DFO), (ministries.DECISIONS, DECISIONS), (ministries.SSB, ssb_rows()), (ministries.AUDITS, audits)):
+        put(name, rows)
+    ministries.run(build, {})
+    put(modeltext.INPUT, [AI_DRAFT, *REASONS, {**brief(figures_of(build)), **changed}])
+    modeltext.run(build, {})
+    ministrybrief.run(build, {})
+    modeltext.guard(build, {})
+    return build
+
+
+def failed(build: Build) -> list[str]:
+    return [c["check"] for c in build.checks if not c["passed"]]
+
+
+@pytest.fixture(scope="module")
+def served(tmp_path_factory) -> tuple[Path, Api]:
+    folder = tmp_path_factory.mktemp("ministries")
+    build = built(folder)
+    assert failed(build) == [] and build.notes["ministry_brief"]["shown"] == 1, (failed(build), build.notes["ministry_brief"])
+    database = load(build.write(folder / "builds"), folder / "served")
+    export(database, folder / "dist", ROOT / "site" / "portal")
+    return folder / "dist", Api(database)
+
+
+def test_a_ministrys_answer_has_everything_its_page_shows(served):
+    body = get(served[1], "/v1/ministries/" + quote(HOD))
+    data = body["data"]
+    assert (data["budget"]["now"], data["staff"]["fte"]["2025"], [x["number"] for x in data["audits"]]) == (1100 + 40 + 5, 100, [8, 7])
+    assert data["brief"]["review_status"] == "unreviewed" and data["brief"]["summary"][0]["text"] == "Det blir 37 prosent flere døgn." and len(data["brief"]["ideas"]) == 2
+    assert len(body["caveats"]) == len(body["caveats_nb"]) == len(body["caveats_nb_short"]) and {"state_budget", "ssb_state_services", "storting_audits"} <= {p["input"] for p in body["provenance"]}
+
+
+def test_the_list_has_each_in_short_and_the_audits_that_wait_without_findings(served):
+    body = get(served[1], "/v1/ministries")
+    assert [r["number"] for r in body["page"]["audits_waiting"]] == [9]
+    assert {r["ministry"]: r["own_page"] for r in body["data"]} == {r["ministry"]: r["ministry"] != "Stortinget" for r in body["data"]} and len(body["data"]) > 1 and any("short" in r for r in body["data"])
+
+
+def test_each_ministry_has_one_file_and_the_static_portal_answers_as_the_service_does(served):
+    dist, api = served
+    files = json.loads((dist / "data" / "ministries.json").read_text("utf-8"))["files"]
+    files = {f["ministry"]: f["file"] for f in files}
+    assert set(files) == set(MINISTRIES) and files["Klima- og miljødepartementet"] == "ministry/klima-og-miljodepartementet.json"
+    assert all((dist / "data" / f).is_file() for f in files.values())
+
+
+@needs_node
+def test_the_reader_gives_the_same_answer_from_the_files(served):
+    dist, api = served
+    answers, outside = run_reader(dist, [("/ministries", {}), (f"/ministries/{HOD}", {}), ("/ministries/Stortinget", {})])
+    assert outside == [] and [x["body"]["data"] for x in answers] == [get(api, "/v1/ministries")["data"], get(api, "/v1/ministries/" + quote(HOD))["data"], get(api, "/v1/ministries/Stortinget")["data"]]
+
+
+def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai_wrote(served):
+    page = (served[0] / "les" / plainpages.ministry_file(HOD)).read_text("utf-8")
+    own = page[page.index('<h2 id="ki">'):page.index('<h2 id="riksrevisjonen">')]
+    assert own.count("[Ikke validert]") == 2 and "[Forslag fra KI] Idé en. KI lager utkast. Gir: Mer tid. Krever: En som kontrollerer. (Kilde: " in own and "Dette må departementet ta stilling til" in own
+    assert "Ventetiden er for lang." in page and "Kritikk: sterkt kritikkverdig." in page and "SSBs framskriving" in page and 'id="budsjett"' in page and 'id="ansatte"' in page
+    listing = (served[0] / "les" / "departementer.html").read_text("utf-8")
+    assert "[Analyse fra KI] Flere eldre på sykehus (Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert.)" in listing
+
+
+def test_a_summary_is_left_out_when_a_figure_has_changed_and_stops_the_build_without_its_mark(tmp_path: Path):
+    build = built(tmp_path / "a", figures_sha256="1" * 64)
+    assert failed(build) == [] and build.rows("ministry_brief") == [] and build.notes["ministry_brief"]["refused"][0]["reasons"][0].startswith("figures_changed")
+    assert failed(built(tmp_path / "b", review_status="reviewed")) == ["ministry brief: every brief names its model and version, its day and review_status unreviewed"]
+    assert "ministry brief: it is of a ministry that is there today, and has at least two ideas" in failed(built(tmp_path / "c", ideas=brief()["ideas"][:1]))
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda b: b["ideas"][0].update(gives="Sparer 40 prosent."), "figure_typed_in: 40: Sparer 40 prosent."),
+    (lambda b: b["ideas"][0].update(facts=["finnes-ikke"]), "fact_not_held: finnes-ikke"),
+    (lambda b: b["ideas"][0].update(facts=[]), "rests_on_nothing: ideas"),
+    (lambda b: b.pop("ideas"), "brief_not_read"),
+    (lambda b: b["summary"][0].update(kind="fakta"), "arithmetic_called_a_fact: summary: line:liggedoegn:percent:2035"),
+])
+def test_an_idea_is_held_to_the_same_rules_as_the_rest(served, change, reason: str):
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows()), AUDITS))}.get)
+    row = brief()
+    change(row)
+    assert reason in check(row, figures, "ministry", MORE)[1]
+
+
+def test_an_idea_may_propose_to_move_money_between_budgets():
+    """The owner allowed it on 25 December 2026 (pull request 672)."""
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows()), AUDITS))}.get)
+    row = brief(figures)
+    row["ideas"][0].update(what="Flytt penger fra eldreomsorg til skole.")
+    shown, reasons = check(row, figures, "ministry", MORE)
+    assert reasons == [] and shown["ideas"][0]["what"].startswith("Flytt penger")
+
+
+def test_our_own_arithmetic_has_our_name_and_a_projection_has_the_table_it_is_from():
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows(), budget_rows(DFO, DECISIONS)[0]), AUDITS))}.get)
+    ours = [figures.of("line:liggedoegn:ahead:2035", HOD), figures.of("cost:alderspensjon:2035", AID), figures.of("cost:alderspensjon:each", AID)]
+    assert all(f.calculated and f.source["publisher"] == "Lovgraf Norge" and f.source["url"].endswith("/brukere") for f in ours)
+    then, now = figures.of("line:alderspensjon:change:2035", AID), figures.of("line:alderspensjon:now", AID)
+    assert not then.calculated and then.source["url"].endswith("/14740") and now.table == "07459"
+    assert "50 prosent" in figures.of("line:oppklart:since:2024", "Justis- og beredskapsdepartementet").statement
+
+
+def test_only_a_figure_a_source_prints_is_shown_as_its_own_and_two_parts_of_one_budget_are_one_source(served):
+    budget = budget_rows(DFO, DECISIONS)[0]
+    lines = line_rows(ssb_rows(), budget)
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget, staff_rows(ssb_rows()), lines, AUDITS))}.get)
+    held = {r["id"]: r["summed"] for r in lines}
+    assert held["oppklart"] is False and held["liggedoegn"] is True and held["alderspensjon"] is True   # one figure of SSB's, a sum over ages in groups, a sum of single years
+    assert figures.of("line:oppklart:now", "Justis- og beredskapsdepartementet").given and not figures.of("line:liggedoegn:now", HOD).given
+    chapter = next(r["chapter"] for r in budget if r["ministry"] == HOD)
+    assert figures.of("budget:now", HOD).origin == figures.of(f"chapter:{chapter}:now", HOD).origin == "statsbudsjettet"
+    row = brief()
+    row["patterns"][0]["facts"] = ["budget:now", f"chapter:{chapter}:now"]
+    assert "pattern_from_one_source" in check(row, figures, "ministry", MORE)[1]
+    facts = {f["id"]: f for f in get(served[1], "/v1/ministries/" + quote(HOD))["data"]["brief"]["facts"]}
+    ahead = facts["line:liggedoegn:percent:2035"]
+    assert ahead["worked_out"] and ahead["calculated"] and not facts["rapport"]["worked_out"]
+
+
+def test_a_finding_without_the_address_it_was_read_at_stops_the_build(tmp_path: Path):
+    assert any(c.startswith("ministry audits: findings only where") for c in failed(built(tmp_path, audits=[{**audit(7, HOD), "recommendation_url": None}])))
+
+
+def test_a_part_the_build_lacks_is_none_and_a_part_with_nothing_is_empty():
+    assert landing_of(lambda name: None, HOD) == {"budget": None, "staff": None, "lines": None, "audits": None}
+    assert landing_of(lambda name: [], HOD) == {"budget": None, "staff": None, "lines": [], "audits": []}
+
+
+def test_the_summaries_in_the_repository_keep_to_the_rules_that_need_no_figures():
+    class Every:
+        def of(self, name: str, of: str) -> Figure:
+            return Figure(0, "0", "", ":".join(name.split(":")[:2]), "")
+
+    briefs = [d for d in map(json.loads, DRAFTS.read_text("utf-8").splitlines()) if d["kind"] == "ministry_brief"]
+    assert sorted(b["ministry"] for b in briefs) == sorted(MINISTRIES)
+    for b in briefs:
+        assert marking_faults(b) == [] and len(b["ideas"]) >= 2 and b["decisions"]
+        assert [r for r in check(b, Every(), "ministry", MORE)[1] if not r.startswith("figures_changed")] == [], b["ministry"]
+        assert set(b["facts"]) <= set(fact_ids(b)) and {f["source"] for f in b["facts"].values()} == set(b["sources"]), b["ministry"]
+
+
+# --- the view ----------------------------------------------------------------------------------------------------
+
+@needs_node
+def test_the_strongest_criticism_stands_first_and_an_audit_says_which_others_it_is_of(served):
+    data = get(served[1], "/v1/ministries/" + quote(HOD))["data"]
+    node = render("ministry.auditsPart", {"__args": [HOD, data["audits"][::-1]]})
+    assert [text(s).split("Dokument")[0] for s in find(node, "summary")] == ["Prøve 8", "Prøve 7"] and "Rapporten gjelder også " + AID in text(node)
+    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt.»" in text(node)
+    others = render("ministry.auditsPart", {"__args": [AID, landing_of({"ministry_audit": AUDITS}.get, AID)["audits"]]})
+    assert "karakteren navngir ikke dette departementet" in text(others) and "sterkt kritikkverdig" not in text(others)
+    assert "https://data.stortinget.no/8" in [x["attrs"]["href"] for x in find(node, "a")]
+    assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]}))
+
+
+@needs_node
+@pytest.mark.parametrize("part, args, source", [("auditsPart", [HOD, None], "riksrevisjonen.no"), ("linesPart", [None], "ssb.no"), ("budgetPart", [None], "dfo.no"), ("staffPart", [None], "ssb.no")])
+def test_a_part_that_was_not_fetched_is_said_in_words_with_the_way_to_the_source(part: str, args: list, source: str):
+    """A night when one source does not answer (issue #634): never zero, and never "none"."""
+    node = render(f"ministry.{part}", {"__args": args})
+    assert "Vi fikk ikke hentet" in text(node) and "Det betyr ikke at det ikke finnes." in text(node) and source in find(node, "a")[0]["attrs"]["href"]
+    glance = text(render("ministry.glance", {"__args": [HOD, {"budget": None, "staff": None, "lines": None, "audits": None}]}))
+    assert glance.count("Ikke hentet denne gangen") == 4 and "0" not in glance
+    row = {"ministry": HOD, "own_page": True, "short": {"budget": None, "fte": 100, "audits": None, "headline": None}}
+    card = text(render("ministry.cards", {"__args": [[row]]}))
+    assert "Budsjettet er ikke hentet denne gangen" in card and "rapportene fra Riksrevisjonen er ikke hentet" in card
+
+
+@needs_node
+def test_a_name_that_is_no_ministry_is_said_to_have_no_figures_and_not_that_they_were_not_fetched(served):
+    """Lovdata names Stortinget and Statsministerens kontor in some headers. The build fetched every source, so nothing may say that it did not."""
+    api = served[1]
+    data = get(api, "/v1/ministries/Stortinget")["data"]
+    assert data["own_page"] is False and data["documents"] and data["budget"] is data["brief"] is None
+    said = text(render("ministry.absent", {"__args": ["Stortinget", data]}))
+    assert "Stortinget er ikke et departement" in said and "ikke hentet" not in said and "KI-oppsummeringen" not in said
+    listed = text(render("ministry.cards", {"__args": [get(api, "/v1/ministries")["data"]]}))
+    assert HOD in listed and "Stortinget" not in listed and "ikke hentet" not in listed
+    empty = {"own_page": True, "budget": None, "staff": None, "lines": None, "audits": None, "brief": None}
+    assert "Vi fikk ikke hentet" in text(render("ministry.absent", {"__args": [HOD, empty]})) and render("ministry.absent", {"__args": [HOD, get(api, "/v1/ministries/" + quote(HOD))["data"]]}) is None
+
+
+def test_the_plain_page_says_what_was_not_fetched(served):
+    pages = plainpages._Pages.__new__(plainpages._Pages)
+    pages.noted = {}
+    words = "".join(plainpages._ministry(pages, "departement/x.html", HOD, {"budget": None, "staff": None, "lines": None, "audits": None, "brief": None}))
+    assert words.count("Vi fikk ikke hentet") == 4 and "KI-oppsummeringen er ikke med denne gangen." in words
+
+
+@needs_node
+def test_figures_ahead_are_called_arithmetic_and_a_summary_on_the_list_carries_its_mark(served):
+    api = served[1]
+    said = text(render("ministry.linesPart", {"__args": [get(api, "/v1/ministries/" + quote(HOD))["data"]["lines"]]}))
+    assert "Dette er et regnestykke, ikke en prognose." in said and "tabell 14825" in said
+    row = {"ministry": HOD, "own_page": True, "short": {"budget": {"year_before": 2026, "year": 2027, "before": 100, "now": 140}, "fte": 100, "audits": {"read": 2, "sharpest": 1},
+                                      "headline": {"kind": "analyse", "text": "Flere eldre", "facts": ["x"], "mark": "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert."}}}
+    card = text(render("ministry.cards", {"__args": [[row]]}))
+    assert "Analyse fra KI" in card and "Ikke validert." in card and "2 rapporter fra Riksrevisjonen, 1 med strengeste kritikk" in card

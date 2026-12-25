@@ -17,6 +17,7 @@ from ogl_publish.tables import Column, Table
 
 from test_kostra_indicators import number_of, records, tie, with_indicators
 from test_publish import S1, make_build
+from test_robek import with_register
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,7 +147,7 @@ def database(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("privacy")
     fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
     try:
-        build = with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records())
+        build = with_register(with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records()), folder)
     finally:
         kostraindicators.FEWEST_KOMMUNER = fewest
     return load(build.write(folder / "builds"), folder / "served")
