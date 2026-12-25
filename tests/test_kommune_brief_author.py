@@ -36,6 +36,10 @@ def test_every_kommune_is_in_one_batch_or_done_or_left_to_another_session():
     assert set(planned) | set(listed["left_to_others"]) | brief.done() == set(listed["kommuner"]) and len(listed["kommuner"]) == 357
 
 
+def test_no_national_fact_rests_on_a_site_that_refuses_programs():
+    assert not [s for s in brief.listed()["sources"].values() if "regjeringen.no" in s["url"] or "lovdata.no" in s["url"]]
+
+
 def test_the_drafts_are_of_known_kommuner_say_how_far_they_are_checked_and_are_not_in_the_build_yet():
     codes = {p.stem for p in DRAFTS}
     assert codes <= set(brief.listed()["kommuner"]) and not codes & brief.done()
@@ -73,7 +77,7 @@ def test_a_quote_is_found_as_the_source_writes_it_and_a_changed_word_is_not():
     assert brief.find("Meirforbruket skal dekkjast inn innan 2027", [page]) is None
 
 
-@pytest.mark.parametrize("url", ["https://lovdata.no/lov/2018-06-22-83", "https://innsynpluss.onacos.no/x/moter", "https://prod01.elementscloud.no/x"])
+@pytest.mark.parametrize("url", ["https://lovdata.no/lov/2018-06-22-83", "https://www.regjeringen.no/no/id4/", "https://innsynpluss.onacos.no/x/moter", "https://prod01.elementscloud.no/x"])
 def test_sites_that_refuse_programs_are_never_asked(url, monkeypatch):
     monkeypatch.setattr(brief.urllib.request, "urlopen", lambda *a, **k: pytest.fail("asked"))
     assert brief.fetch("1151", url).startswith("NOT READ")

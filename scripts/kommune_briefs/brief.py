@@ -235,6 +235,8 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
     host = parts.hostname or ""
     if host.endswith("lovdata.no"):
         return "NOT READ: no program asks for lovdata.no's pages"
+    if host.endswith("regjeringen.no"):
+        return "NOT READ: regjeringen.no refuses programs on some networks, so it is asked on none. Use another publisher, and say in the summary what was not read"
     if re.search(r"elementscloud|onacos|360online|einnsyn", host):
         return "NOT READ: case papers in a meeting portal can name private persons, and these sites refuse programs"
     robots = urllib.robotparser.RobotFileParser()

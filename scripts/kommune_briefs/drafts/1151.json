@@ -103,27 +103,6 @@
      "u-kutt"
     ]
    }
-  },
-  {
-   "title": "Skal små kommuner slås sammen?",
-   "when": "Høringsfrist 2. februar 2027",
-   "status": "på høring",
-   "until": "2027-02-02",
-   "fact": {
-    "kind": "fakta",
-    "text": "Et statlig utvalg anbefaler at små kommuner slås sammen, og at staten tar over legevakt. Høringsfristen er 2. februar 2027.",
-    "facts": [
-     "nou12"
-    ]
-   },
-   "here": {
-    "kind": "analyse",
-    "text": "Det meste av pengene fra utgiftsutjevningen er et fast beløp dere får for å være egen kommune. Vis i høringen hva en sammenslåing betyr på en øy.",
-    "facts": [
-     "u-basis",
-     "nou12"
-    ]
-   }
   }
  ],
  "patterns": [
@@ -338,13 +317,6 @@
    "statement": "Kommunen taper penger i statens utgiftsutjevning i 2027 fordi den har få barn fra 1 til 5 år.",
    "quotes": [
     "Disse kostnadsnøklene gir stort sett småbeløp i utslag for oss, men i 2027 merker vi at vi har lite 1-5 åringer. På dette kriteriet taper vi faktisk hele kr 2,093 millioner."
-   ]
-  },
-  "u-basis": {
-   "source": "u-plan",
-   "statement": "Et fast beløp Utsira får for å være kommune, utgjør mesteparten av utgiftsutjevningen.",
-   "quotes": [
-    "Basisbeløpet som vi får for å være kommune utgjør mesteparten av regnestykket, i praksis nesten alt."
    ]
   },
   "u-dam": {

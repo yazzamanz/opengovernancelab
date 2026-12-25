@@ -14,7 +14,8 @@
   "4020",
   "5026",
   "1826",
-  "4216"
+  "4216",
+  "4613"
  ],
  "batches": [
   [
@@ -413,21 +414,13 @@
   ]
  ],
  "for_all": {
-  "nou12": {
-   "source": "nou12",
-   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027. Utvalget anbefaler at staten ved spesialisthelsetjenesten tar over legevakt og legevaktsentraler, og at små kommuner slås sammen."
-  },
   "sfo": {
-   "source": "rundskriv",
+   "source": "innst",
    "statement": "Fra 1. august 2027 blir deler av SFO-uka gratis også på fjerde trinn i de minst sentrale kommunene."
   },
   "sfo-sone": {
    "source": "innst",
    "statement": "Pengene til gratis SFO på fjerde trinn gjelder de tre minst sentrale av seks sentralitetssoner."
-  },
-  "budsjett27": {
-   "source": "rundskriv",
-   "statement": "De frie inntektene til kommunene vokser i 2027. En stor del av veksten er knyttet til kommunenes kostnader ved at befolkningen endrer seg."
   },
   "valg": {
    "source": "valg",
@@ -443,23 +436,11 @@
   }
  },
  "sources": {
-  "nou12": {
-   "publisher": "Helse- og omsorgsdepartementet",
-   "title": "Høring: NOU 2026: 12 Én helsetjeneste",
-   "url": "https://www.regjeringen.no/no/dokumenter/horing-nou-202612-en-helsetjeneste/id3190689/",
-   "read_on": "2026-12-22"
-  },
-  "rundskriv": {
-   "publisher": "Kommunal- og distriktsdepartementet",
-   "title": "Rundskriv H-3/26: Statsbudsjettet for 2027",
-   "url": "https://www.regjeringen.no/no/dokumenter/rundskriv-h-326-statsbudsjettet-for-2027-det-okonomiske-opplegget-for-kommuner-og-fylkeskommuner/id3198347/",
-   "read_on": "2026-12-22"
-  },
   "esa": {
-   "publisher": "Kommunal- og distriktsdepartementet",
-   "title": "ESA godkjenner ordningen med differensiert arbeidsgiveravgift",
-   "url": "https://www.regjeringen.no/no/aktuelt/esa-godkjenner-ordningen-med-differensiert-arbeidsgiveravgift/id2892483/",
-   "read_on": "2026-12-22"
+   "publisher": "EFTAs overvåkingsorgan (ESA)",
+   "title": "Decision No 300/21/COL om regionalt differensiert arbeidsgiveravgift",
+   "url": "https://www.eftasurv.int/cms/sites/default/files/documents/gopro/College%20Decision%20300%2021%20COL%20-%20State%20Aid%20-%20Norway%20-%20Regionally%20differentiated%20social%20se17.12.202118-08-01.pdf",
+   "read_on": "2026-12-25"
   },
   "soner": {
    "publisher": "Skatteetaten",
@@ -475,15 +456,15 @@
   },
   "tf": {
    "publisher": "Telemarksforsking",
-   "title": "Rapport 924 om mangel på arbeidskraft",
-   "url": "https://www.regjeringen.no/contentassets/fccb277ad8e04fe497c561b69b53e830/mangel-arbeidskraft-rnr-924.pdf",
-   "read_on": "2026-12-24"
+   "title": "Rapport 924 om mangel på arbeidskraft (kopi hos NRK)",
+   "url": "https://fido.nrk.no/7b7f75ae4a0e2e85451d75b568cb4dd69ea608d3a437f348dab406bd6c2ab310/Mangel%2520arbeidskraft%2520Rnr%2520924.pdf",
+   "read_on": "2026-12-25"
   },
   "valg": {
-   "publisher": "Statsministerens kontor",
-   "title": "Offisielt fra statsråd 7. mai 2026",
-   "url": "https://www.regjeringen.no/no/aktuelt/offisielt-fra-statsrad-7.-mai-2026/id3158738/",
-   "read_on": "2026-12-22"
+   "publisher": "Valgdirektoratet",
+   "title": "Valgdagen blir 13. september 2027",
+   "url": "https://valgmedarbeiderportalen.valg.no/aktuelt/valgdagen-blir-13-september-2027/",
+   "read_on": "2026-12-25"
   },
   "avlop": {
    "publisher": "Miljødirektoratet",

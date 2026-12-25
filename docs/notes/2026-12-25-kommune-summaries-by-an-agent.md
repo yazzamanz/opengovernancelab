@@ -59,7 +59,7 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 
 ### Sites that refuse programs
 
-`fetch` asks robots.txt and stops at a refusal. **Never go around one**: no other browser name, no cache, no copy made for the purpose. Note it in `unsure` ("Kommunens nettsider er stengt for programmer") and go on with what is open: SSB, the auditors, the state, a neighbour's joint plans. No program asks for lovdata.no's pages, nor for case papers in meeting portals (Elements, Acos, 360, eInnsyn), which can name private persons. regjeringen.no answers some networks and refuses others; read only what its robots.txt allows. A site whose certificate cannot be verified is not read either: never turn the check off (komrevnord.no, 25 December; Vadsø's draft rests on a report there and does not name ROBEK yet, so it needs other sources). As of 24 December baerum.kommune.no, vadso.kommune.no and statsforvalteren.no refused.
+`fetch` asks robots.txt and stops at a refusal. **Never go around one**: no other browser name, no cache, no copy made for the purpose. Note it in `unsure` ("Kommunens nettsider er stengt for programmer") and go on with what is open: SSB, the auditors, the state, a neighbour's joint plans. No program asks for lovdata.no's pages, nor for case papers in meeting portals (Elements, Acos, 360, eInnsyn), which can name private persons. **regjeringen.no is not asked at all, also where it answers:** it refuses programs on some networks, and reading it from another counts as getting around that. Use another publisher (Stortinget, the directorates, Kudos), or a copy published elsewhere, and name the copy. A site whose certificate cannot be verified is not read either: never turn the check off (komrevnord.no, 25 December; Vadsø's draft rests on a report there and does not name ROBEK yet, so it needs other sources). As of 24 December baerum.kommune.no, vadso.kommune.no and statsforvalteren.no refused.
 
 ### Hard rules
 
@@ -76,7 +76,7 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 
 ### Words
 
-Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4613 are the examples to follow.
+Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Netto driftsresultat" is explained the first time ("det som er igjen når drift, renter og avdrag er betalt"). The headline is true of this kommune and hardly of any other. The finished summaries in `core/publish/drafts/model_drafts.jsonl` for 5001 and 4647 are the examples to follow.
 
 ## 4. The faults that were found, so look for these
 
