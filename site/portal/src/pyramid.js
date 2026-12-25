@@ -198,6 +198,7 @@ const pyramidView = (() => {
       : on.length ? [el("h2", {}, `Bygger på paragrafene (${on.length})`), el("ul", { class: "psections" }, on.map(s => el("li", {}, el("a", { href: "#section/" + enc(s.id) }, s.name), s.role ? el("span", { class: "kind" }, " · " + s.role) : null)))] : null;
   }
   const placedText = n => n.placed_by === "issuer" ? "Plassert hos " + ministriesOf(n) + " fordi det er departementet som har utgitt dokumentet."
+    : n.placed_by === "stortinget" ? "Plassert hos Stortinget fordi Stortinget velger Sivilombudet."
     : n.placed_by === "budget" ? "Plassert hos " + ministriesOf(n) + " fordi utgiveren står der i statsbudsjettet for 2026. Det har vi slått opp."
     : "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.";
   function choose(i, turnTo) {

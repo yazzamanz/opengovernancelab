@@ -35,7 +35,7 @@ from kudos.people import names_a_person  # noqa: E402
 OUT = ROOT / "core" / "publish" / "sources"
 FILES = {"regjeringen.no": "published_circulars.jsonl", "Kudos": "published_guides.jsonl"}
 FIRST_YEAR = 2016
-AI, BF, DF, ED, FI, FD, HO, JB, KM, KD, KL, KU, LM, NF, SD, UD = MINISTRIES = (
+AI, BF, DF, ED, FI, FD, HO, JB, KL, KM, KU, KD, LM, NF, SD, UD = MINISTRIES = (
     "Arbeids- og inkluderingsdepartementet", "Barne- og familiedepartementet", "Digitaliserings- og forvaltningsdepartementet", "Energidepartementet", "Finansdepartementet", "Forsvarsdepartementet",
     "Helse- og omsorgsdepartementet", "Justis- og beredskapsdepartementet", "Klima- og miljødepartementet", "Kommunal- og distriktsdepartementet", "Kultur- og likestillingsdepartementet", "Kunnskapsdepartementet",
     "Landbruks- og matdepartementet", "Nærings- og fiskeridepartementet", "Samferdselsdepartementet", "Utenriksdepartementet")
@@ -54,7 +54,7 @@ BODIES = {
     "Likestillings- og diskrimineringsombudet": KU, "Utdanningsdirektoratet": KD, "Direktoratet for høyere utdanning og kompetanse": KD, "De nasjonale forskningsetiske komiteene (FEK)": KD, "Statped": KD,
     "Statens lånekasse for utdanning": KD, "Mattilsynet": LM, "Landbruksdirektoratet": LM, "Sjøfartsdirektoratet": NF, "Fiskeridirektoratet": NF, "Kystverket": NF,
     "Statens vegvesen": SD, "Jernbanedirektoratet": SD, "Luftfartstilsynet": SD, "Norad": UD,
-    "Sivilombudet": "Stortinget",   # chosen by Stortinget, and under no ministry
+    "Sivilombudet": "Stortinget",   # chosen by Stortinget, and under no ministry: placed_by says so, and not that the budget does
 }
 OWNERS = {**{m: m for m in (*MINISTRIES, "Statsministerens kontor", "Stortinget")}, **BODIES}
 KINDS = {"Veileder": "veileder", "Retningslinjer": "retningslinjer"}
@@ -101,16 +101,22 @@ def guides(rows: Iterable[Mapping[str, str]], read_on: str) -> list[dict[str, An
             continue
         own = [o for o in known if o not in BODIES]   # a ministry among the owners is the one it stands with
         out.append({"id": f"kudos:{r['uuid']}", "title": _said(r["title"]), "kind": KINDS[r["type"]], "issuers": issuers, "published": r["publish_date"], "ministries": list(dict.fromkeys(OWNERS[o] for o in (own or known))),
-                    "placed_by": "issuer" if own else "budget", "url": KUDOS + r["uuid"], "publisher_url": r["external_public_url"] or None, "listed_in": "Kudos", "read_on": read_on})
+                    "placed_by": "issuer" if own else "stortinget" if known == ["Sivilombudet"] else "budget", "url": KUDOS + r["uuid"], "publisher_url": r["external_public_url"] or None, "listed_in": "Kudos", "read_on": read_on})
     return out
 
 
 def chosen(rows: Iterable[dict[str, Any]]) -> tuple[list[dict[str, Any]], Counter[str]]:
-    """The newest first, each document once. The counter says how many were left out, and why."""
+    """The newest first, each document once. The counter says how many were left out, and why.
+
+    Kudos often gives a page that lists many documents as a document's address at its publisher. So a shared address says that two rows are
+    one document only when their titles are the same too, or when it is the address of a circular in regjeringen.no's own list."""
+    rows = list(rows)
+    listed = {_key(r["publisher_url"]) for r in rows if r["listed_in"] == "regjeringen.no"}
     left: Counter[str] = Counter()
     out, seen = [], set()
     for r in sorted(rows, key=lambda r: (r["listed_in"] == "regjeringen.no", r["published"], r["publisher_url"] is not None, r["id"]), reverse=True):
-        same = {k for k in (_key(r["publisher_url"]), (tuple(r["issuers"]), r["title"].casefold()) if r["listed_in"] == "Kudos" else None) if k}
+        at, title = _key(r["publisher_url"]), re.sub(r"\W+", " ", r["title"]).strip().casefold()
+        same = {at} if at in listed else {(at, title), (tuple(r["issuers"]), title)} if at else {(tuple(r["issuers"]), title)}
         if r["published"] < str(FIRST_YEAR):
             left["older"] += 1
         elif same & seen:

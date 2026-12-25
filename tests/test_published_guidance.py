@@ -29,6 +29,32 @@ def test_the_lists_in_the_repository_hold_and_name_no_person():
     assert {r["listed_in"] for r in step.rows_of(step.INPUTS[step.CIRCULARS][0])} == {"regjeringen.no"} and {r["listed_in"] for r in step.rows_of(step.INPUTS[step.GUIDES][0])} == {"Kudos"}
 
 
+# As DFØ's open file of the state budget for 2026 has them (statsregnskapet.no).
+@pytest.mark.parametrize("body, ministry", [
+    ("Miljødirektoratet", "Klima- og miljødepartementet"), ("Riksantikvaren", "Klima- og miljødepartementet"), ("Husbanken", "Kommunal- og distriktsdepartementet"), ("Kartverket", "Kommunal- og distriktsdepartementet"),
+    ("Direktoratet for byggkvalitet", "Kommunal- og distriktsdepartementet"), ("Utdanningsdirektoratet", "Kunnskapsdepartementet"), ("Statped", "Kunnskapsdepartementet"),
+    ("Likestillings- og diskrimineringsombudet", "Kultur- og likestillingsdepartementet"), ("Helsedirektoratet", "Helse- og omsorgsdepartementet"), ("Politiet", "Justis- og beredskapsdepartementet")])
+def test_a_body_stands_with_the_ministry_whose_budget_it_is_in(body, ministry):
+    assert script.BODIES[body] == ministry
+    assert all(ministry in r["ministries"] for r in ROWS if r["placed_by"] == "budget" and body in r["issuers"])
+
+
+def test_sivilombudet_stands_with_stortinget_and_not_because_of_the_budget():
+    own = [r for r in ROWS if r["issuers"] == ["Sivilombudet"]]
+    assert own and all(r["ministries"] == ["Stortinget"] and r["placed_by"] == "stortinget" for r in own)
+
+
+def test_two_guides_on_one_list_page_are_two_and_the_same_guide_twice_is_one():
+    guide = {**ROW, "id": "kudos:a", "listed_in": "Kudos", "publisher_url": "https://etat.example/dokumenter", "issuers": ["Etaten"], "title": "Veileder om snøskred"}
+    rows = [guide, {**guide, "id": "kudos:b", "title": "Veileder om flom"}, {**guide, "id": "kudos:c", "title": "Veileder om  snøskred."}]
+    kept, left = script.chosen(rows)
+    assert {r["title"] for r in kept} >= {"Veileder om flom"} and len(kept) == 2 and left == {"twice": 1}
+    # a circular in regjeringen.no's own list is known by its number there, whatever Kudos calls it
+    circular = {**ROW, "publisher_url": ROW["url"]}
+    kept, left = script.chosen([{**guide, "publisher_url": "https://www.regjeringen.no/no/id1/"}, circular])
+    assert [r["id"] for r in kept] == ["regjeringen:id1"] and left == {"twice": 1}
+
+
 @pytest.mark.parametrize("change", [{"title": ""}, {"ministries": []}, {"placed_by": "guess"}, {"published": "2020"}, {"url": "https://example.org/id1/"}, {"listed_in": "elsewhere"}])
 def test_a_row_that_lacks_something_is_a_fault(change):
     assert step.faults([ROW]) == [] and step.faults([{**ROW, **change}])

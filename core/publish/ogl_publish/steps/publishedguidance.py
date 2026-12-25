@@ -23,7 +23,7 @@ _SOURCES = Path(__file__).resolve().parents[2] / "sources"
 # input -> (file, source, attribution)
 INPUTS = {CIRCULARS: (_SOURCES / "published_circulars.jsonl", "ministry-circulars", "Kilde: regjeringen.no, listen over departementenes rundskriv."),
           GUIDES: (_SOURCES / "published_guides.jsonl", "kudos", "Kilde: Kudos (DFØ), listen over veiledere og retningslinjer fra staten.")}
-PLACED = ("issuer", "budget")
+PLACED = ("issuer", "budget", "stortinget")
 LISTS = {"regjeringen.no": "https://www.regjeringen.no/no/dokumenter/", "Kudos": "https://kudos.dfo.no/dokument/"}
 
 PUBLISHED_GUIDANCE = Table(
@@ -34,7 +34,7 @@ PUBLISHED_GUIDANCE = Table(
         Column("id", nullable=False), Column("title", nullable=False, description="as the list gives it"), Column("kind", nullable=False, description="rundskriv, veileder or retningslinjer, by the list"),
         Column("issuers", "json", nullable=False, description="who published or owns it, by the list"), Column("published", nullable=False, description="the day the list gives (YYYY-MM-DD); in Kudos often 1 January, when only the year is known"),
         Column("ministries", "json", nullable=False, description="the ministry or ministries it stands with; Stortinget for a body Stortinget has chosen"),
-        Column("placed_by", nullable=False, description="issuer: a ministry published it; budget: a body did, and the ministry is the one whose part of the state budget for 2026 the body stands in"),
+        Column("placed_by", nullable=False, description="issuer: a ministry published it; budget: a body did, and the ministry is the one whose part of the state budget for 2026 the body stands in; stortinget: Sivilombudet did, which Stortinget chooses"),
         Column("url", nullable=False, description="the document's page at regjeringen.no or in Kudos"), Column("publisher_url", description="its address at the publisher, when the list has one"),
         Column("listed_in", nullable=False, description="regjeringen.no or Kudos"), Column("read_on", nullable=False, description="the day the list was read"),
         Column("laws", "json", nullable=False, description="ids of the laws of the build that the title names, found by a program"),
