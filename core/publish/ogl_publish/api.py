@@ -1171,13 +1171,14 @@ def service_area_kommune(request: Request) -> Answer:
 
 KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune with its enterprises), in per cent of gross operating income, for up to five "
               "years, each beside SSB's figure for the kommuner of the whole country. A year without a figure is one SSB gives none for: a kommune that "
-              "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
+              "got a new number has none for the years before. The buildings are those the kommune owns: SSB's figure for maintenance per square metre in the operating "
+              "accounts (table 12051), beside the country without Oslo, and the area (table 11906). It does not say what state the buildings are in. The residents are SSB's: registered today, and projected in three alternatives. The "
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
               "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
 ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
             "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief", "robek_register", "robek_kommune")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "robek_register", "robek_kommune")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1190,8 +1191,15 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
+    if _has_table(db, "kommune_buildings"):
+        for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
+            if row["region_code"] in found:
+                exact = {"maintenance_per_m2": ssbexact.maintenance, "owned_m2": ssbexact.owned_area}
+                found[row["region_code"]]["buildings"].append({
+                    **{f: row[f] for f in ("year", "maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2")},
+                    "exact": {f: of(row["region_code"], row["year"], row[f])["url"] if row[f] is not None else None for f, of in exact.items()}})
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:

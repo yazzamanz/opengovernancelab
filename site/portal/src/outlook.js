@@ -40,7 +40,7 @@ function modelOf(whole, lines, name) {
   const share = (id, alt, y, lever) => costOf(id, alt, y, lever) / total(alt, now) / (residents("19-66", alt, y) / residents("19-66", alt, now));
   const change = (g, alt, y) => { const today = residents(g, alt, now), then = residents(g, alt, y); return today && then !== null ? then / today - 1 : null; };
   const ok = complete && total("MMMM", now) > 0 && Object.keys(ALTS).every(a => years.every(y => AGES.every(([g]) => residents(g, a, y) !== null) && residents("19-66", a, y) > 0 && residents("80+", a, y) > 0));
-  return { name, now, years, figures: whole.key_figures, robek: whole.robek || null, residents, costOf, total, press, share, change, ok };
+  return { name, now, years, figures: whole.key_figures, robek: whole.robek || null, buildings: whole.buildings || [], residents, costOf, total, press, share, change, ok };
 }
 
 // What the head says: which way the load goes, and nothing about how bad that is. There are no steps such as "a little" or "much": a word
@@ -78,7 +78,10 @@ function watchOf(m) {
   const over = last("uncovered_overspending").at(-1), used = over ? Math.max(0, -over.value) : 0, limit = m.robek ? m.robek.limit_pct : null;   // no picture against the limit: SSB counts the foretak too, the law does not
   if (m.robek && m.robek.listed) add(m.now, 100, { title: `Kommunen sto i ROBEK ${day(m.robek.as_of)}`, text: `Staten må godkjenne nye lån og kontrollerer budsjettet. Kommunestyret må vedta en tiltaksplan.`, to: ["k-robek", "Se hva det betyr"] });
   else if (m.robek && limit !== null && used >= ROBEK_NEAR) add(m.now, 50, { title: `Merforbruk på ${nf(used, 1)} prosent som ikke er dekket inn`, text: `Tallet er regnet av inntektene i ${over.year}. En kommune skal i ROBEK når det er større enn ${nf(limit)} prosent, men loven teller bare kommunekassen. SSBs tall har med kommunens foretak, så det avgjør ikke om kommunen skal inn.`, source: KEY_TABLE, to: ["k-robek", "Se hva det betyr"] });
-  if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
+  let low = null;   // the buildings take a place only when there is room: they must not push out a warning about people or the economy
+  const b = m.buildings.filter(r => r.maintenance_per_m2 !== null).sort((x, y) => x.year.localeCompare(y.year)).at(-1);
+  if (b && b.maintenance_per_m2_without_oslo && b.maintenance_per_m2 < b.maintenance_per_m2_without_oslo / 2) low = { order: m.now, weight: .5, title: `Vedlikehold av bygg: ${nf(b.maintenance_per_m2)} kroner per kvadratmeter her, ${nf(b.maintenance_per_m2_without_oslo)} i landet uten Oslo`, text: `Gjelder byggene kommunen eide i ${b.year}. Vi har satt grensen for å varsle på halvparten av tallet for landet uten Oslo.`, source: ["https://www.ssb.no/statbank/table/12051", "SSB, tabell 12051"], mini: { a: b.maintenance_per_m2_without_oslo, b: b.maintenance_per_m2, la: "uten Oslo", lb: "her" }, to: ["k-bygg", "Se byggene"] };
+  if (!m.ok) return [...out, ...(low ? [low] : [])].sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
   if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
@@ -94,7 +97,8 @@ function watchOf(m) {
   if (steep && steep.i > 0 && easy === undefined && out.length < 5) add(m.years[steep.i], 8, { title: `Brattest fra ${m.years[steep.i]} til ${m.years[steep.i + 1]}`, text: `Fram til ${m.years[steep.i]} stiger det saktere. Stolpene viser hvor fort det stiger.`, mini: { bars: [0, 1, 2].map(i => [(ys[i + 1] - ys[i]) / (m.years[i + 1] - m.years[i]), String(m.years[i + 1])]) }, to: ["k-veien", "Se veien"] });
   const signs = new Set(Object.keys(ALTS).map(a => m.press(a, 2040) > 0));
   if (signs.size > 1) add(2040, 9, { title: "Retningen er usikker", text: "SSBs lave og høye alternativ peker hver sin vei for 2040. Prøv alle tre før dere planlegger for ett.", mini: { bars: [[1, "nå"], [1 + Math.min(...Object.keys(ALTS).map(a => m.press(a, 2040))), "lavest"], [1 + Math.max(...Object.keys(ALTS).map(a => m.press(a, 2040))), "høyest"]] }, to: ["k-veien", "Prøv alternativene"] });
-  return out.sort((x, y) => x.order - y.order || y.weight - x.weight).slice(0, 5);
+  const nearest = (x, y) => x.order - y.order || y.weight - x.weight, kept = out.sort(nearest).slice(0, 5);
+  return low && kept.length < 5 ? [...kept, low].sort(nearest) : kept;
 }
 
 // ---- PICTURES ---------------------------------------------------------------------------------------------------------------
@@ -208,7 +212,7 @@ function riseBar(before, after) {
 const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scrollIntoView(); to.focus({ preventScroll: true }); } };
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
-  return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere, noen få økonomitall og ROBEK."),
+  return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere, noen få økonomitall, ROBEK og vedlikehold av bygg."),
     el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))), items.length ? ssbTables("12367", "07459", "14746", "12143") : null);
 }
 

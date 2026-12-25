@@ -32,6 +32,30 @@ function economyOf(whole, name) {
       empty.length ? el("p", { class: "soft" }, "SSB har ikke tall for " + name + " i " + empty.join(", ") + " i denne tabellen. Det er slik når en kommune har fått nytt nummer.") : null), ssbTables("12143"));
 }
 
+// The buildings the kommune owns: what it spends on maintenance per square metre, year by year, beside the country without Oslo. What others
+// say of the whole country stands apart and names who says it. Nothing is scored: a low figure can be a new building or a year without works.
+const RIF_2025 = "https://rif.no/utgave/norges_tilstand.pdf#page=14";
+function buildingsOf(whole, name) {
+  const years = (whole.buildings || []).slice().sort((x, y) => x.year.localeCompare(y.year)), spent = years.filter(y => y.maintenance_per_m2 !== null).pop(), owned = years.filter(y => y.owned_m2).pop();
+  if (!spent) return null;
+  const kr = n => n === null || n === undefined ? "–" : number(n), rows = [["maintenance_per_m2", name], ["maintenance_per_m2_without_oslo", "Landet uten Oslo"]];
+  return el("section", { class: "group", id: "k-bygg", tabindex: "-1" }, el("h2", { class: "small" }, "Holder dere byggene i stand?"),
+    el("p", {}, "I " + spent.year + " brukte " + name + " ", outside(spent.exact.maintenance_per_m2, number(spent.maintenance_per_m2) + " kroner"), " på vedlikehold for hver kvadratmeter bygg kommunen eier.",
+      spent.maintenance_per_m2_without_oslo === null ? null : " I landet uten Oslo var det " + number(spent.maintenance_per_m2_without_oslo) + " kroner."),
+    owned ? el("p", {}, "Kommunen eide ", outside(owned.exact.owned_m2, number(owned.owned_m2) + " kvadratmeter"), " i " + owned.year + ": kontorer, barnehager, skoler, institusjoner, idrettsbygg og kulturbygg. Ti kroner mer per kvadratmeter er " + (owned.owned_m2 < 100000 ? number(owned.owned_m2 * 10) : millions(owned.owned_m2 / 100) + " millioner") + " kroner i året. Det siste har vi regnet ut.") : null,
+    el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Vedlikehold år for år" }, el("table", { class: "figures" },
+      el("caption", {}, "Vedlikehold, kroner per kvadratmeter, i det enkelte årets kroner (SSB, ", outside("https://www.ssb.no/statbank/table/12051", "tabell 12051"), ")"),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "År"), rows.map(([, words]) => el("th", { scope: "col" }, words)))),
+      el("tbody", {}, years.map(y => el("tr", {}, el("th", { scope: "row" }, y.year), rows.map(([field]) => el("td", {}, kr(y[field])))))))),
+    el("h3", { class: "small" }, "Hva fagfolk sier om hele landet"),
+    el("ul", {},
+      el("li", {}, "Det trengs minst 250 til 300 kroner per kvadratmeter i året til vedlikehold og utskiftinger for at byggene ikke skal forfalle mer, anslår RIF, foreningen for rådgivende ingeniører, i 2025."),
+      el("li", {}, "RIF gir kommunale og fylkeskommunale bygg tilstanden 3 på en skala fra 1 til 5. Å løfte dem til 4 anslår RIF til 168 milliarder kroner.")),
+    el("p", {}, outside(RIF_2025, "Les RIFs rapport «Norges tilstand 2025», side 26 (PDF)"), ". RIFs medlemmer tar selv slike oppdrag. Anslaget og tallet fra SSB måler ikke helt det samme: Utskiftinger kan være ført som investering, og da er de ikke med hos SSB."),
+    el("p", {}, el("strong", {}, "Spørsmål før neste budsjett: "), "Hvilke bygg trenger dere om ti år, når tallet på barn og eldre endrer seg, og er det satt av nok til å holde dem i stand?"),
+    el("p", { class: "soft" }, "Tallet sier ikke hvordan det står til med byggene i " + name + ". Ett stort arbeid kan gi et høyt tall ett år, særlig i små kommuner. Kommunen rapporterer selv arealet og utgiften til SSB. Ser arealet galt ut, er tallet per kvadratmeter også galt. En strek betyr at SSB mangler tall."));
+}
+
 // ROBEK, the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28): whether this kommune was in the edition
 // the build has, what that asks of kommunestyret, and three figures that press the economy. A kommune is never said to be in or out without the day.
 const oneDecimal = n => n.toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
