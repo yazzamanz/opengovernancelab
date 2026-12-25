@@ -2343,7 +2343,8 @@ DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s
 
 COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its own words, from its rundskriv 'med kommentarer'. It is "
                "tied to the section by the Lovdata link the directorate gives. It is not the law and not this project's reading. A section "
-               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
+               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv. "
+               "Where link_basis is names_the_section, the text is a ministry's circular that says itself which section it is issued under.")
 
 
 # A build whose rows are not all tied by the publisher itself (issue #152).
@@ -3180,7 +3181,8 @@ NORWEGIAN: dict[str, str] = {
                   "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
-                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
+                   "Der link_basis er names_the_section, er teksten et rundskriv fra et departement, og rundskrivet sier selv hvilken paragraf det gjelder."),
     GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
                   "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
