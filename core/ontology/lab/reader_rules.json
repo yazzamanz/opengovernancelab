@@ -158,6 +158,10 @@
       {
        "rules": "0cb43bd012757c789cfa22cf9d5d1cd6aaafaf7428f555f7f6f466f9261ed6a0",
        "checked": "Issue #456 lets tie() remember every place a page names a section; what it answers is untouched. The answers and the counts of places not tied were compared with those of the version on main, for all 595 documents of Udir, Nav and Bufdir read on 22 Dec 2026, on Lovdata's packs of that day: 2,334 of 2,334 rows equal."
+      },
+      {
+       "rules": "2167c3ae185a70546a16bc41b3a22f418e1876b93e185dd0e6667297791740be",
+       "checked": "Issue #384 lets the words of a citation go on past a letter after a space ('§ 14 a', '§ 2 A-1'); where the reading stops is untouched. Every passage of the release publisher-documents as it stood on 25 Dec 2026 (7,102 records of Udir, Nav, Bufdir, the courts, Stortinget's recommendations and the bills' remarks) was tied against the pinned packs (2668bc57, 621e94d7) with the reader on main and with this one, without the publishers' own names: 14,994 of 14,994 rows are equal in every column but cited_as, and the counts of places not tied are equal. In 17 rows cited_as now has the letter, as in 'arbeidsmiljøloven § 2 A-1'."
       }
      ]
     }
