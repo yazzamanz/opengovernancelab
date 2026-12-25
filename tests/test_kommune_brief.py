@@ -248,7 +248,7 @@ def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
     """A figure of the years ahead is what SSB expects, and the sentence that holds it says so (issue #635)."""
     drafts = Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl"
     briefs = [d for d in map(json.loads, drafts.read_text("utf-8").splitlines()) if d["kind"] == "kommune_brief"]
-    assert len(briefs) >= 9
+    assert len(briefs) >= 17
 
     def sentences(part):
         if isinstance(part, str):
