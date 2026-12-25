@@ -4,7 +4,7 @@
 const givenOf = m => m.figures[m.figures.length - 1];
 const speaksTo = m => givenOf(m).text === null ? null : m.ties.find(t => t.answers.includes(givenOf(m).text)) || null;
 const sentenceOf = t => t.kind === "law"
-  ? [link("section/" + enc(t.section_id), "§ " + t.section_number + " i " + docName(t.document_title, t.document_short_title)), " sier: «" + t.quote + "»"]
+  ? [link("section/" + enc(t.section_id), sectionHead(t.section_number) + " i " + docName(t.document_title, t.document_short_title)), " sier: «" + t.quote + "»"]
   : [outside(t.url, "DSB"), " skriver: «" + t.quote + "»"];
 // How many kommuner gave the same answer, of those that answered. A count, not a place in a row.
 function sameAnswer(m) {
@@ -16,7 +16,8 @@ function preparednessOf(outlook, name) {
   if (!asked.length) return null;
   const answered = asked.filter(m => givenOf(m).text !== null), look = asked.filter(speaksTo).sort((a, b) => (speaksTo(a).kind === "advice") - (speaksTo(b).kind === "advice"));   // what the law asks for first
   const byLaw = look.filter(m => speaksTo(m).kind === "law").length, byAdvice = look.length - byLaw, [first] = asked, year = givenOf(first).period, survey = outside(first.page, "Kommuneundersøkelsen " + year + " fra DSB");
-  const counted = look.length === 1 ? (byLaw ? "Det gjelder noe loven ber om" : "Det gjelder et råd fra DSB") : [byLaw ? (byLaw === 1 ? "Ett svar" : number(byLaw) + " svar") + " gjelder noe loven ber om" : null, byAdvice ? (byAdvice === 1 ? "ett" : number(byAdvice)) + " gjelder råd fra DSB" : null].filter(Boolean).join(", og ");
+  const counted = look.length === 1 ? (byLaw ? "Det gjelder noe loven ber om" : "Det gjelder et råd fra DSB") : !byLaw || !byAdvice ? (look.length === 2 ? "Begge" : "Alle") + (byLaw ? " gjelder noe loven ber om" : " gjelder råd fra DSB")
+    : (byLaw === 1 ? "Ett svar" : number(byLaw) + " svar") + " gjelder noe loven ber om, og " + (byAdvice === 1 ? "ett" : number(byAdvice)) + " gjelder råd fra DSB";
   const lead = !answered.length ? [el("strong", {}, name + " svarte ikke på DSBs undersøkelse om beredskap i " + year + "."), " Derfor kan ikke siden si hvor dere står. Bruk spørsmålene under som en sjekkliste."]
     : look.length ? [el("strong", {}, look.length === 1 ? "Ett svar bør dere se nærmere på." : number(look.length) + " svar bør dere se nærmere på."), " " + counted[0].toUpperCase() + counted.slice(1) + ". Finn ut om noe er endret siden tidlig i " + year + ", og hvem som følger det opp."]
     : [el("strong", {}, "Ingen av svarene fra " + name + " peker på noe loven eller DSB ber om, og som mangler."), " Det sier ikke hvor godt dere ville klart en krise."];

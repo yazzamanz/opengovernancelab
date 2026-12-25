@@ -93,7 +93,7 @@ def test_every_source_has_a_page_a_reader_can_open():
 
 SHOWN = """
 const el = (tag, attrs, ...children) => ({ tag, attrs, children }), link = (to, words) => words, outside = (to, words) => words + "<" + to + ">", enc = x => x, number = n => String(n);
-const docName = (title, short) => short || title, notReviewed = () => "[Ikke validert]";
+const docName = (title, short) => short || title, sectionHead = n => "§ " + n, notReviewed = () => "[Ikke validert]";
 const flat = n => n === null || n === undefined ? "" : Array.isArray(n) ? n.map(flat).join("") : typeof n === "object" ? flat(n.children) + "\\n" : String(n);
 const said = (outlook, name) => { const n = preparednessOf(outlook, name); return n && flat(n); };
 """
@@ -105,10 +105,13 @@ def test_the_page_says_first_what_to_look_at_and_never_that_the_law_is_broken(se
     part = (ROOT / "site/portal/src/prepared.js").read_text("utf-8")
     given = json.dumps({code: k["outlook"] for code, k in kommuner.items()})
     silent = json.dumps([{**m, "figures": [{**m["figures"][0], "text": None, "mark": "Svarte ikke"}]} for m in kommuner["0301"]["outlook"]])
-    code = (SHOWN + part + f"\nconst k = {given}; console.log(JSON.stringify([said(k['0301'], 'Oslo'), said(k['1820'], 'Alstahaug'), said({silent}, 'Oslo'), said([], 'Oslo')]));")
+    advised = [m for m in kommuner["0301"]["outlook"] if any(t["kind"] == "advice" and m["figures"][-1]["text"] in t["answers"] for t in m["ties"])]
+    twice = json.dumps(advised[:1] * 2)
+    code = (SHOWN + part + f"\nconst k = {given}; console.log(JSON.stringify([said(k['0301'], 'Oslo'), said(k['1820'], 'Alstahaug'), said({silent}, 'Oslo'), said([], 'Oslo'), said({twice}, 'Oslo')]));")
     out = subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout
-    oslo, alstahaug, no_answer, nothing = json.loads(out)
+    oslo, alstahaug, no_answer, nothing, only_advice = json.loads(out)
     assert "2 svar bør dere se nærmere på." in oslo and "Ett svar gjelder noe loven ber om, og ett gjelder råd fra DSB" in oslo
     assert re.search(r"§ 1 i .* sier: «Loven skal sikre prøving.»", oslo) and "1 av 2 kommuner svarte det samme" in oslo and "[Ikke validert]" in oslo
     assert "Ingen av svarene fra Alstahaug" in alstahaug and "ikke bevis på at loven er brutt" in alstahaug and "Svarte ikke" in alstahaug
     assert "Oslo svarte ikke på" in no_answer and "Ingen av svarene" not in no_answer and nothing is None
+    assert "Begge gjelder råd fra DSB." in only_advice

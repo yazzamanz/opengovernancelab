@@ -594,7 +594,7 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
     for m in asked:
         given = m["figures"][-1]
         beside = next((t for t in m["ties"] if given["text"] in t["answers"]), None)
-        said = "" if beside is None else (f" {escape(beside['document_short_title'] or beside['document_title'])} § {escape(beside['section_number'])} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
+        said = "" if beside is None else (f" {escape(beside['document_short_title'] or beside['document_title'])} {escape(section_head(beside['section_number']))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
                                           else f' <a href="{escape(beside["url"])}">DSB</a> skriver: «{escape(beside["quote"])}»')
         lines.append(f"{escape(m['label'])}: <strong>{escape(given['text'] or given['mark'])}</strong>." + said)
     return ["<h2>Beredskap</h2>", p(f"Dette svarte {escape(name)} i ", f'<a href="{escape(asked[0]["page"])}">Kommuneundersøkelsen {asked[0]["figures"][-1]["period"]} fra DSB</a>. Svarene er kommunens egne, ikke funn fra tilsyn, og de er ikke bevis på at loven er brutt. '
