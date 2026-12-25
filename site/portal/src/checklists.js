@@ -38,7 +38,7 @@ function partOfPlace(words, number) {
 function checklistDoubt(p, d) {   // the publisher's words, the law's words, KI's analysis and KI's proposal, each under its own name
   const at = s => link("section/" + enc(s.section_id), sectionLabel(s.section_number, s.section_title) + " i " + lawOf(s));
   return el("li", {}, el("strong", {}, p.number + " " + p.name),
-    el("p", {}, "Punktet og hjemmelen er skrevet av " + p.owner_name + ". Hjemmelen er: " + d.basis_as_written + "."),
+    el("p", {}, "Punktet og hjemmelen er skrevet av " + p.owner_name + (p.basis.length > 1 ? ". En av hjemlene er: " : ". Hjemmelen er: ") + d.basis_as_written + "."),
     el("p", {}, kiTag("analyse"), "KI mener: " + d.why_nb),
     d.section ? el("p", {}, el("strong", { class: "proof-mark proof-law" }, PROOF.law), ": ", quoted(d.quote), " ", at(d.section), ".") : null,   // the section's own words, which the build looked up
     el("p", {}, kiTag("forslag"), d.should_be ? ["KI foreslår: ", d.should_be_section ? [at(d.should_be_section), partOfPlace(d.should_be, d.should_be_section.section_number)] : d.should_be, "."] : "KI har ikke funnet et sted som passer bedre."));
