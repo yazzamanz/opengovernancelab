@@ -43,7 +43,8 @@ KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
+UNREAD = "council_unread"   # only on a kommune's brief, and only when the council's own decision on the budget could not be read (issue #635)
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", UNREAD}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -127,6 +128,10 @@ class Figures:
     def _residents(self, code: str, group: str, year: str) -> int:
         return self.people[(code, group, year)]
 
+    def _expected(self, code: str, group: str, year: str) -> str:
+        """The words that tell a figure of the years ahead from one that is counted: a projection is not what will happen."""
+        return "" if self.series[(code, group, year)] == "registered" else ", etter SSBs framskriving"
+
     def _at_ssb(self, code: str, group: str, *years: str) -> tuple[Mapping[str, Any], ...]:
         found = (ssbexact.residents(code, group, year, self.people[(code, group, year)], None if self.series[(code, group, year)] == "registered" else "MMMM") for year in years)
         return tuple(p for p in found if p)
@@ -155,18 +160,18 @@ class Figures:
         kind = parts[0]
         if kind == "pop":
             value = self._residents(code, parts[1], parts[2])
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}: {number(value)}.", *people, self._at_ssb(code, parts[1], parts[2]))
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}{self._expected(code, parts[1], parts[2])}: {number(value)}.", *people, self._at_ssb(code, parts[1], parts[2]))
         if kind == "diff":
             first, then = self._residents(code, parts[1], parts[2]), self._residents(code, parts[1], parts[3])
-            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}, en endring på {number(then - first)}.", *people, self._at_ssb(code, parts[1], parts[2], parts[3]))
+            return Figure(then - first, number(abs(then - first)), f"{who(parts[1])}: {number(first)} i {parts[2]} og {number(then)} i {parts[3]}{self._expected(code, parts[1], parts[3])}, en endring på {number(then - first)}.", *people, self._at_ssb(code, parts[1], parts[2], parts[3]))
         if kind == "per80":
             working, old = self._residents(code, "19-66", parts[1]), self._residents(code, "80+", parts[1])
-            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people, self._at_ssb(code, "19-66", parts[1]) + self._at_ssb(code, "80+", parts[1]))
+            return Figure(round(working / old, 1), number(working / old, 1), f"Innbyggere 19–66 år for hver innbygger 80 år og eldre i {parts[1]}{self._expected(code, '80+', parts[1])}: {number(working / old, 1)} ({number(working)} delt på {number(old)}).", *people, self._at_ssb(code, "19-66", parts[1]) + self._at_ssb(code, "80+", parts[1]))
         if kind == "sum":
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
             names = [self.names[k] for k in codes]   # which kommuner, so that a reader can add them up from the source
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people,
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen{self._expected(codes[0], parts[1], parts[2])}: {number(value)}.", *people,
                           tuple({**p, "label": f"{self.names[k]}: {p['label'][0].lower()}{p['label'][1:]}"} for k in codes for p in self._at_ssb(k, parts[1], parts[2])))
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
@@ -191,6 +196,14 @@ def loose_digits(text: str) -> list[str]:
 def fingerprint(values: Mapping[str, float]) -> str:
     """One hash of the figures a brief rests on, so the file can say which ones were read without holding any of them."""
     return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
+
+
+def _is_basis(told: Any) -> bool:
+    """What was read in the place of the council's decision: a document in words and its day, or ``read`` null when no budget could be read at all."""
+    if not isinstance(told, Mapping) or set(told) != {"read", "dated"}:
+        return False
+    read, dated = told["read"], told["dated"]
+    return dated is None if read is None else isinstance(read, str) and 10 <= len(read.strip()) <= 160 and not loose_digits(read) and (dated is None or _is_day(dated))
 
 
 def _texts(part: Any) -> Iterator[str]:
@@ -255,7 +268,7 @@ def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more
 
     ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
     ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
-    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
+    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
         return _check(brief, figures, key, more)
@@ -318,6 +331,8 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
+    if brief.get(UNREAD) is not None and not _is_basis(brief[UNREAD]):
+        reasons.append("council_unread_not_told")
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
@@ -334,4 +349,4 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
     return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
-            "facts": facts}, []
+            "facts": facts, **({UNREAD: brief.get(UNREAD)} if brief["kind"] == KIND else {})}, []

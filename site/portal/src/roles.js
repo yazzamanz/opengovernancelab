@@ -5,8 +5,8 @@
 const rolePage = (() => {
   const SHOWN = 5;
   // Where each role takes a decision further: the workbench where there is one, otherwise the list the work starts from.
-  const ON = { departement: ["departementer", "Åpne siden til departementet ditt"],
-    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["law-decisions", "Se hva Stortinget har vedtatt"],
+  const ON = { folkevalgt: ["formotet", "Gjør deg klar til møtet"], departement: ["departementer", "Åpne siden til departementet ditt"],
+    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat om en paragraf"],
     naering: ["changed-sections/forms", "Se endrede paragrafer med skjemaer"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
   const law = r => docName(r.title, r.short_title), changed = r => "Loven sist endret" + (r.in_force ? " med virkning fra " + day(r.in_force) : "");
   const row = (to, words, under, ...more) => el("li", {}, to ? link(to, words) : words, under ? el("div", { class: "soft" }, under) : null, more);
@@ -16,6 +16,9 @@ const rolePage = (() => {
   const several = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
   // Each gives the heading, one line on what the list is, the rows, and the way to all of them.
   const READY = {
+    folkevalgt: async get => { const [body, all] = await Promise.all([get("/decision-sheets"), get("/kommuner")]), names = new Map(all.data.map(k => [k.region_code, k.region_name])), home = mineKommune();
+      const cases = body.data.filter(s => s.region_code && kiMarked(s)).sort((a, b) => (home ? (b.region_code === home.code) - (a.region_code === home.code) : 0));
+      return { title: "Saker å gjøre seg klar til", lead: "Sakene er skrevet av KI. Ikke validert. Vi har saker for bare noen få kommuner ennå.", all: ["formotet", "Se alle sakene"], rows: cases.slice(0, SHOWN).map(s => row(meetingAddress(s), s.question, names.get(s.region_code) || "")) }; },
     departement: async get => { const all = (await get("/ministries")).data.filter(m => /departementet$|^Statsministerens kontor$/.test(m.ministry));   // Lovdata names Stortinget here too
       return { title: "Siden til hvert departement", lead: "Velg departementet ditt. Lovene og forskriftene er dem Lovdata oppgir at departementet har ansvar for.", all: ["departementer", "Se departementene side om side"],
         rows: all.sort((a, b) => a.ministry.localeCompare(b.ministry, "nb")).map(m => row("departementer/" + enc(m.ministry), m.ministry, several(m.laws, "lov", "lover") + " · " + several(m.regulations, "sentral forskrift", "sentrale forskrifter"))) }; },
@@ -30,7 +33,7 @@ const rolePage = (() => {
           ...(dated ? [] : undated(d).slice(0, SHOWN)).map(c => row("arbeidsbenk/horing/" + enc(c.id), c.title, "Lagt ut " + day(c.published)))] }; },
     storting: async get => { const body = await get("/law-decisions", { limit: SHOWN });
       return { title: "Siste lovvedtak", lead: "Forslaget, innstillingen, behandlingen og voteringene for hver sak.", all: ["law-decisions", "Se alle lovvedtakene"],
-        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)) }; },
+        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)), more: el("p", {}, link("landet", "Se kravene til kommunene og økonomien deres for hele landet")) }; },
     naering: get => changedList(get, "forms", "Endrede paragrafer som skjemaer bygger på", "Hvert skjema oppgir paragrafen som hjemmel. Vi vet ikke om endringen betyr noe for skjemaet.", r => " · " + several(r.forms, "skjema", "skjemaer"), "changed-sections/forms", "Se alle med skjemaer"),
     jurist: get => changedList(get, "duties", "Endrede paragrafer som kan legge en plikt på kommunen", "Et program har funnet ord som kan bety en plikt. Ingen har validert treffene.", () => "", "changed-sections/duties", "Se alle med mulige plikter"),
     skjemaeier: async get => { const [forms, links] = await Promise.all([get("/forms", null, everyRow), get("/forms-not-in-packs", null, everyRow)]), owner = new Map(forms.data.map(f => [f.id, f])), by = new Map();
@@ -51,7 +54,7 @@ const rolePage = (() => {
     try { all = await api("/role-briefs"); } catch (error) { if (error && error.failed) { box.replaceChildren(notFetched("oppsummeringen", () => said(role, box))); return; } }
     const b = all && all.data.find(x => x.role === role);
     box.replaceChildren(b ? brief.draw(b, ROLES[role].name.toLowerCase(), null, () => el("p", { class: "go" }, link(...ON[role]))) : el("p", { class: "note" }, "Dette bygget har ingen oppsummering for denne rollen."));
-    const first = box.querySelector(".ki-top details");   // the first decision stands open, so that a reader sees at once that there are alternatives with something for and against each
+    const first = box.querySelector(".ki-top > :last-child details");   // the first decision stands open, so that a reader sees at once that there are alternatives with something for and against each. The column before it holds the claims, with the ground under each
     if (first) first.open = true;
   }
   // The two parts of the page, filled when the answers are there. The kommuneleder has none: the kommune's page does the same with the kommune's own figures.

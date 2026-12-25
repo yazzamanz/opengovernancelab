@@ -34,7 +34,9 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
     data/building_checklists.json  DiBK's checklists for building permits, with the places in the law each point names (read by a language model, unreviewed)
     data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
+    data/rule_faults.json      possible faults in laws, regulations, circulars and registers, each with its proof and a proposed correction (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
+    data/background_texts.json  what a language model says for and against each thing Stortinget can do about a section, and questions to the minister (unreviewed)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
     data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
@@ -49,6 +51,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/s-*.json       the sections by number: id, document, number, title
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
+    _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
@@ -69,7 +72,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from . import api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
+from . import address, api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -487,6 +490,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_alternatives = api.has_change_alternatives(db)
     if has_alternatives:
         writer.write("data/change_alternatives.json", api.change_alternatives_of(db))
+    has_background = api.has_background_texts(db)
+    if has_background:
+        writer.write("data/background_texts.json", api.background_texts_of(db))
 
     # --- what is going on for each role, by a language model (only when the build was given it) ---
     has_role_briefs = api._has_table(db, "role_brief")
@@ -557,6 +563,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         checks = api.outdated_checks(db)
         writer.write("data/outdated_references.json", [api.outdated_reference(dict(r), checks) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)])
 
+    # --- possible faults in the rules, each with its proof and a proposed correction, by a language model (only when the build was given them) ---
+    has_rule_faults = api._has_table(db, "rule_fault")
+    if has_rule_faults:
+        writer.write("data/rule_faults.json", [api.rule_fault(dict(r)) for r in db.execute('SELECT * FROM "rule_fault"' + api.RULE_FAULT_ORDER)])
+
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
         writer.write("data/screening.json", [dict(r) for r in db.execute(
@@ -623,6 +634,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({name: [api.CHECKLIST_POINTS_ARE, api.CHECKLIST_READINGS_ARE, api.CHECKLIST_DOUBTS_ARE] for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
         **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
         "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
+        "background_texts": ([api.BACKGROUND_TEXTS_ARE] if has_background else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
@@ -641,6 +653,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
         "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
+        "rule_faults": (list(api.RULE_FAULT_CAVEATS) if has_rule_faults else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
         "link_status": ([api.LINKS_ARE] if has_links else []),
         "forms": [api.FORMS_ARE, api.FORMS_HOURS],
@@ -674,9 +687,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
                        **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
+                       **({"rule_faults": provenance(*api.RULE_FAULT_TABLES)} if has_rule_faults else {}),
                        **({name: provenance(*api.CHECKLIST_TABLES) for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
                        **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
+                       **({"background_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_background else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
                        **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
@@ -722,6 +737,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
         "has_outdated_references": has_outdated,
+        "has_rule_faults": has_rule_faults,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
         "has_hearings": has_hearings,
@@ -738,6 +754,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "checklist_documents": api.checklist_documents_of(db) if has_checklists else None,  # only sections of these can have checklist points, so the page asks for the file only there
         "has_service_prototypes": has_prototypes,
         "has_change_alternatives": has_alternatives,
+        "has_background_texts": has_background,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
         "has_accuracy": has_accuracy,
@@ -754,13 +771,14 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,
+                       "rule_faults": api.RULE_FAULTS_SAY,
                        "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "duty_services": api.DUTY_SERVICES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
@@ -781,6 +799,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if writer.files + plain > MAX_FILES:
         raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
+    if forward := address.redirects(site_url):
+        (out / "_redirects").write_text(forward, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):

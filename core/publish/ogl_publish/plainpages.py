@@ -15,6 +15,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/stortinget.html            law decisions                         les/lovvedtak/<id>.html
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
+    les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
     les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
@@ -56,6 +57,10 @@ OUTDATED_NOT_FOUND = {
     "document_not_in_packs": "Det betyr ikke at den er opphevet. Det kan være en lokal forskrift, en endringslov eller noe som ble opphevet før 2001.",
     "section_not_found": "Loven finnes, men programmet fant ingen paragraf med dette nummeret.", "ledd_not_found": "Paragrafen finnes, men programmet talte færre ledd i den."}
 OUTDATED_ANSWER = {"outdated": "utdatert", "right": "riktig som den står", "unsure": "usikker"}  # outdated.js CHECKED
+FAULT_TYPE = {"instruks": "Instruks", "logikk": "Logikk", "tall": "Tall", "henvisning": "Henvisning", "ordlyd": "Ordlyd", "navn": "Navn på organ"}  # faults.js FAULT_TYPES; a test holds the four alike
+FAULT_WEIGHT = {1: "Kan gi feil svar", 2: "Sender leseren feil", 3: "Bør ryddes"}  # faults.js FAULT_WEIGHTS
+FAULT_BASIS = {"source_says": "Kilden sier det selv", "text_shows": "Teksten viser det", "models_agree": "KI mener det"}  # faults.js FAULT_BASES
+FAULT_STATE = {"open": "Står der fortsatt", "text_changed": "Teksten er endret", "fixed": "Rettet", "not_a_fault": "Ikke en feil likevel"}  # faults.js FAULT_STATES
 MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
 LEVEL = {"kommune": "kommunen", "fylkeskommune": "fylkeskommunen"}
 # Why the content may be used where the publisher states no licence: the same words as REUSE_GROUNDS and OUR_READING in the
@@ -94,7 +99,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "om-dataene", "outdated-references", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -540,6 +545,14 @@ NO_SOURCE = "(Ingen kilde: dette har KI ikke funnet ut)"
 WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
 
 
+def _council_unread(told: dict[str, Any]) -> str:
+    """The same words as brief.js councilUnread: the text rests on a proposal, or on no budget, since the council's own decision could not be read."""
+    dated = f", datert {day(told['dated'])}" if told["dated"] else ""
+    rest = (f"KI har i stedet lest {escape(told['read'])}{dated}. Det som står om budsjettet her, er forslag, og kan være endret." if told["read"]
+            else "KI har heller ikke lest noe forslag til budsjett for 2027.")
+    return "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. " + rest
+
+
 def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen", figures: str = "tall siden henter fra SSB") -> list[str]:
     """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
     may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
@@ -562,6 +575,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
             p(f"Skrevet av KI ({by}). Ingen har validert teksten. «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
+            *([p(_council_unread(brief["council_unread"]))] if brief.get("council_unread") else []),
             p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), f"<h3>Dette må {who} ta stilling til</h3>"]
     for d in brief["decisions"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
@@ -705,7 +719,12 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
 
 def ministry_file(name: str) -> str:
     """The page of a ministry. share.js plainAddress makes the same name."""
-    return "departement/" + re.sub(r"[^a-z]+", "-", name.lower().translate(str.maketrans({"æ": "ae", "ø": "o", "å": "a"}))) + ".html"
+    return f"departement/{body_slug(name)}.html"
+
+
+def body_slug(name: str) -> str:
+    """The name of a public body as part of an address. share.js faultSlug makes the same."""
+    return re.sub(r"[^a-z]+", "-", name.lower().translate(str.maketrans({"æ": "ae", "ø": "o", "å": "a"})))
 
 
 def _money(value: int) -> str:
@@ -1042,6 +1061,53 @@ def _outdated(pages: _Pages) -> None:
             ul(_outdated_row(pages, name, r) for r in part)], says, "outdated-references", files)
 
 
+def _fault(pages: _Pages, here: str, r: dict[str, Any]) -> str:
+    """One finding: what the sources say, then what KI reads out of it, then what KI proposes, each named in words."""
+    def cited(x: dict[str, Any], words: str) -> str:
+        there = pages.section_page.get(x["section_id"] or "")
+        return (pages.to(here, there, words) + ", " + pages.web(x["url"], "hos Lovdata")) if there else pages.web(x["url"], words)
+
+    where = f"{r['title']}, {r['place']}" if r["source_kind"] == "other" else f"{r['place']} i {r['title']}"
+    against = "".join(f"<br>Passer ikke med {cited(a, (a['place'] + ' i ' if a['place'] else '') + a['title'])}" + (f": «{escape(a['quote'])}»" if a["quote"] else "")
+                      + ("" if a["stands"] else " (ordene er endret siden feilen ble funnet)") + "." for a in r["against"])
+    note = " " + escape(r["against_note_nb"]) if r["against_note_nb"] else ""
+    if r["state"] == "fixed":
+        state = f"Rettet. Kilden sa dette {day(r['closed']['on'])}: «{escape(r['closed']['now'])}» " + pages.web(r["closed"]["source"], "Se kilden") + "."
+    elif r["state"] == "not_a_fault":
+        state = f"Ikke en feil likevel. {escape(r['closed']['why_nb'])} ({day(r['closed']['on'])}) " + pages.web(r["closed"]["source"], "Se kilden") + "."
+    elif r["state"] == "text_changed":
+        state = f"Ordene står ikke lenger i teksten fra {day(r['held_on'])}. Ingen har lest den nye teksten ennå, så vi vet ikke om feilen er rettet."
+    else:
+        state = ("Sto i kilden da den sist ble lest, " if r["source_kind"] == "other" else "Står i Lovdatas tekst fra ") + day(r["held_on"]) + "."
+    by = f"{r['generated_by']['model']} {r['generated_by']['version']}" + (f", kontrollert av {r['checked_by']['model']} {r['checked_by']['version']}" if r["checked_by"] else "")
+    return (f"<strong>{cited(r, where)}</strong> {DRAFT} {FAULT_TYPE[r['type']]}. {FAULT_WEIGHT[r['weight']]}. {FAULT_BASIS[r['basis']]}.<br>Fra kilden: «{escape(r['quote'])}»{against}"
+            f"<br>Analyse fra KI: {escape(r['wrong_nb'])}{note} {escape(r['why_nb'])}<br>Forslag fra KI: {escape(r['fix_nb'])}" + (f"<br>Forslag til endringstekst: {escape(r['amendment_nb'])}" if r["amendment_nb"] else "")
+            + (f"<br>{escape(r['coming_nb'])}" if r["coming_nb"] else "") + f"<br>{state} Kan rettes av {escape(', '.join(r['responsible']))}. Skrevet av {escape(by)}, {day(r['written_on'])}. "
+            + pages.portal(here, "mulige-feil/" + r["id"].removeprefix("rule-fault-"), "Åpne i portalen") + ".")
+
+
+def _rule_faults(pages: _Pages) -> None:
+    """The possible faults in the rules: those that matter most on the first page, and one page for each body that can see to a correction."""
+    here, title, rows = "mulige-feil.html", "Mulige feil i regelverket", pages.data("rule_faults.json", [])
+    if not rows:
+        pages.write(here, title, [p("Dette bygget har ingen slik liste.")], ["section"])
+        return
+    says, files, still = ["rule_faults"], ["rule_faults.json"], [r for r in rows if r["state"] == "open"]
+    first, names = [r for r in still if r["weight"] == 1], sorted({name for r in rows for name in r["responsible"]})
+    of = {name: [r for r in rows if name in r["responsible"]] for name in names}
+    pages.write(here, title, [
+        p(f"KI har funnet {number(len(still))} steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. {number(len(first))} av dem kan gi feil svar til den som følger teksten. "
+          "Ingen jurist og ingen av de ansvarlige har kontrollert listen. Det er de som avgjør om noe er feil."),
+        "<h2>Hvem kan rette dem</h2>\n" + ul(pages.to(here, f"mulige-feil-{body_slug(name)}.html", name) + f" ({number(len(of[name]))})" for name in names),
+        "<h2>De som kan gi feil svar</h2>\n" + ul(_fault(pages, here, r) for r in first) if first else "",
+        "<h2>Rettet</h2>\n" + ul(_fault(pages, here, r) for r in rows if r["state"] == "fixed") if any(r["state"] == "fixed" for r in rows) else ""], says, "mulige-feil", files)
+    for name in names:
+        page = f"mulige-feil-{body_slug(name)}.html"
+        pages.write(page, f"Mulige feil i regelverket: {name}", [
+            p(f"{number(len(of[name]))} funnet av KI i regler og veiledning som {escape(name)} kan se på. En lov må endres av Stortinget, og departementet lager forslaget. ", pages.to(page, here, "Hva listen er, og alle de andre"), "."),
+            ul(_fault(pages, page, r) for r in of[name])], says, "mulige-feil/hos/" + quote(name, safe=""), files)
+
+
 # The way in: the page under les/, what it is called, and what it holds. The front page and les/index.html give the same list.
 WAYS_IN = [
     ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, økonomi, innbyggere og SSBs framskriving, og for noen en oppsummering fra KI"),
@@ -1056,6 +1122,7 @@ WAYS_IN = [
     ("rapportering.html", "Rapportering", "hva kommuner skal rapportere til staten"),
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
+    ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
 ]
@@ -1117,6 +1184,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _duties_and_reporting(pages)
     _changes(pages)
     _outdated(pages)
+    _rule_faults(pages)
     _index(pages)
     pages.check()
     (pages.root / "portal.js").write_text(TO_THE_PORTAL, "utf-8")

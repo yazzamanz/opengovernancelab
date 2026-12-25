@@ -32,6 +32,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
 from . import ministrybrief
+from .rulefaults import STATES as RULE_FAULT_STATES
 from .rulepower import passes_on
 from .steps import stategrants
 from .store import manifest_of, open_readonly
@@ -1207,7 +1208,8 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
-                found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+                found[row["region_code"]]["brief"] = {**{f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF},
+                                                      "council_unread": json.loads(row["council_unread"]) if row["council_unread"] else None}
     if _has_table(db, "robek_register") and _has_table(db, "robek_kommune"):
         register = {k: v for k, v in dict(db.execute('SELECT * FROM "robek_register"').fetchone()).items() if k != "id"}
         listed = {row["region_code"]: row for row in db.execute('SELECT * FROM "robek_kommune"')}
@@ -1802,9 +1804,11 @@ def explore(request: Request) -> Answer:
 
 
 PYRAMID_IS = ("The pyramid is every law and central regulation in the build, with the guidance, services and forms tied to them, in four layers with one side per ministry. The ministry of a law or "
-              "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Guidance, services and forms stand with the "
-              "ministry of the documents they name most, which this project works out. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
-              "and an AI model found some of them. Guidance is read from only a few bodies, so an empty place does not mean that there is none. A form or service that names no document in the build is "
+              "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Services and forms stand with the "
+              "ministry of the documents they name most, which this project works out; guidance stands with the ministry that published it or that its publisher belongs to in the state budget for 2026, "
+              "and where neither is known, with the ministry of the documents it names most. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
+              "and an AI model found some of them. Most of the guidance is known by title, day and address only, from regjeringen.no's list of circulars and DFØ's list "
+              "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. regjeringen.no turns our program away, so the ministries' circulars could not be read there by the build, and new ones are not fetched. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
               "counted in left_out and not drawn. Nothing is scored or ranked.")
 PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                       "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
@@ -1983,24 +1987,29 @@ def has_change_alternatives(db: sqlite3.Connection) -> bool:
     return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)).fetchone() is not None
 
 
-def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
-    """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
-    texts = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)))}
+def _drafts_named(db: sqlite3.Connection, start: str) -> dict[str, dict[str, Any]]:
+    """The drafts of ``model_text`` whose id begins with ``start``, by the rest of the id: every claim with the sections it cites, and the mark."""
+    texts = {r["id"].removeprefix(start): r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (start + "%",)))}
     claims = {k: [(c["text"], list(dict.fromkeys(x["section_id"] for x in c["citations"]))) for c in json.loads(r["claims"])] for k, r in texts.items()}
     named = _named_sections(db, {s for rows in claims.values() for _, ids in rows for s in ids})
     # A point of an instruction has no address of its own at Lovdata: the document's stands in its place.
     for section_id, row in named.items():
         row["url"] = db.execute('SELECT COALESCE(s.lovdata_url, d.eli) FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id = ?', (section_id,)).fetchone()[0]
+    return {k: {"claims": [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[k]],
+                "marked": {"generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "review_status": r["review_status"], "mark": r["mark"]}} for k, r in texts.items()}
 
-    rows = []
-    for kind in CHANGE_ALTERNATIVES:
-        sides = {side: f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for side in ("for", "against")}
-        if not all(name in texts for name in sides.values()):
-            continue
-        one = texts[sides["for"]]   # both sides have the same mark: steps/modeltext.py holds it
-        rows.append({"id": kind, **{side: [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[name]] for side, name in sides.items()},
-                     "generated_by": json.loads(one["generated_by"]), "written_on": one["written_on"], "review_status": one["review_status"], "mark": one["mark"]})
-    return rows
+
+def _two_sided(db: sqlite3.Connection, start: str, kinds: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Each kind with what speaks for and against it, in the order given, which is no ranking. One that lacks a side is left out."""
+    texts = _drafts_named(db, start)
+    # both sides have the same mark: steps/modeltext.py holds it
+    return [{"id": kind, "for": texts[kind + "-for"]["claims"], "against": texts[kind + "-against"]["claims"], **texts[kind + "-for"]["marked"]}
+            for kind in kinds if kind + "-for" in texts and kind + "-against" in texts]
+
+
+def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
+    return _two_sided(db, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES)
 
 
 # What a member of a kommunestyre can do with a matter before, in and after the meeting (issue #585). Drafts of kind answer in model_text; the id says when.
@@ -2160,6 +2169,35 @@ def service_prototypes(request: Request) -> Answer:
     if not _has_table(request.db, "service_prototype"):
         raise ApiError(404, "this build has no demos of services")
     return Answer(service_prototypes_of(request.db), PROTOTYPE_TABLES, statements=PROTOTYPE_STATEMENTS, caveats=(PROTOTYPES_ARE,))
+
+
+# What an adviser at Stortinget can do about a section, and what they can ask the minister (issue #163). Drafts of kind proposal in model_text, as above:
+# background-way-<kind>-<for|against> and background-question-<kind>.
+BACKGROUND_WAY_ID, BACKGROUND_QUESTION_ID = "background-way-", "background-question-"
+BACKGROUND_WAYS = ("ask", "assess", "propose", "keep")
+BACKGROUND_QUESTIONS = ("effect", "cost", "spread", "load", "rules", "guidance")
+BACKGROUND_TEXTS_ARE = ("The questions to the minister, and what speaks for and against each way forward, are written by a language model before the build, on the sections they cite, and are not "
+                        "reviewed by anyone. They are the same for every section of the law. The page puts a question forward only beside the thing the data does not say about the section. No way is ranked or "
+                        "called the best, and no party is advised. People decide.")
+BACKGROUND_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
+
+
+def has_background_texts(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', ("background-%",)).fetchone() is not None
+
+
+def background_texts_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The ways forward with both their sides, and the questions, each in a fixed order that is no ranking."""
+    questions = _drafts_named(db, BACKGROUND_QUESTION_ID)
+    return {"ways": _two_sided(db, BACKGROUND_WAY_ID, BACKGROUND_WAYS),
+            "questions": [{"id": kind, **questions[kind]["claims"][0], **questions[kind]["marked"]} for kind in BACKGROUND_QUESTIONS if kind in questions]}
+
+
+def background_texts(request: Request) -> Answer:
+    """What a language model says for and against each thing Stortinget can do about a section, and questions to the minister (issue #163)."""
+    if not has_background_texts(request.db):
+        raise ApiError(404, "this build has no text for a background note")
+    return Answer(background_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=BACKGROUND_TEXTS_SAY, caveats=(BACKGROUND_TEXTS_ARE,))
 
 
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
@@ -3058,6 +3096,44 @@ def outdated_references(request: Request) -> Answer:
                   page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, "rows": len(ids), "checked": sum(i in checks for i in ids)})
 
 
+RULE_FAULT_TABLES = ("rule_fault",)
+RULE_FAULTS_ARE = ("A row is a possible fault in a law, a regulation, a circular or another public source: the words, what they do not fit with, why it matters and a proposed correction. A language model found "
+                   "and wrote it, and another model went through it. No lawyer and none of the bodies responsible has checked it, so it is a proposal for the body to look at and not a proven fault. "
+                   "basis says how sure it is: source_says (the publisher or the body itself says it), text_shows (seen by reading the two texts) or models_agree (a judgement two models share). weight is the "
+                   "model's judgement of what matters most and not a measured figure.")
+RULE_FAULTS_REACH = ("The list is what was found and not every fault there is, so a law or a body with few rows is not shown to have fewer faults. All laws and central regulations were searched by a program and the hits read by a model; "
+                     "of circulars only the ones this project has read are here. A body with many rows also has many rules.")
+RULE_FAULTS_STATE = ("For laws and regulations the words are looked up in Lovdata's text each time the portal is built. When they are gone the row says text_changed. It says fixed only when somebody has read the new text, "
+                     "with the day and the new words. Circulars and registers were last read on the day in held_on.")
+RULE_FAULTS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "found and written by a language model and gone through by another; a possible fault for the body responsible to judge, never a statement that a rule is invalid"}
+RULE_FAULT_JSON = ("responsible", "against", "fix", "closed", "generated_by", "checked_by")
+RULE_FAULT_CAVEATS = (RULE_FAULTS_ARE, RULE_FAULTS_REACH, RULE_FAULTS_STATE)
+RULE_FAULT_ORDER = (" ORDER BY CASE state WHEN 'open' THEN 0 WHEN 'text_changed' THEN 1 WHEN 'fixed' THEN 2 ELSE 3 END, weight, CASE basis WHEN 'source_says' THEN 0 WHEN 'text_shows' THEN 1 ELSE 2 END, "
+                    "COALESCE(document_id, ''), title, place, id")
+
+
+def rule_fault(row: Mapping[str, Any]) -> dict[str, Any]:
+    return dict(row, **{k: json.loads(row[k]) if row[k] else None for k in RULE_FAULT_JSON}, mentions_kommune=bool(row["mentions_kommune"]))
+
+
+def rule_faults(request: Request) -> Answer:
+    """Possible faults in the rules, open ones first and what matters most before the rest."""
+    if not _has_table(request.db, "rule_fault"):
+        raise ApiError(404, "this build has no list of possible faults in the rules")
+    start, where, values = _offset(request), [], []
+    if body := request.get("responsible"):
+        where, values = ["EXISTS (SELECT 1 FROM json_each(responsible) WHERE value = ?)"], [body]
+    if state := request.get("state"):
+        if state not in RULE_FAULT_STATES:
+            raise ApiError(400, "state must be one of " + ", ".join(RULE_FAULT_STATES))
+        where, values = [*where, "state = ?"], [*values, state]
+    asked = ' FROM "rule_fault"' + (" WHERE " + " AND ".join(where) if where else "")
+    rows = request.rows("SELECT *" + asked + RULE_FAULT_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
+    total = request.rows("SELECT COUNT(*) AS n" + asked, tuple(values))[0]["n"]
+    return Answer([rule_fault(r) for r in rows[: request.limit]], RULE_FAULT_TABLES, statements=RULE_FAULTS_SAY, caveats=RULE_FAULT_CAVEATS,
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, "rows": total})
+
+
 KOR_IS = ("A row is a reporting duty the state has put on kommuner or fylkeskommuner, as Kommunalt rapporteringsregister (KOR) states it. Brønnøysundregistrene keeps the register, "
           "and the state bodies report to it. A row is a form or a data delivery, not a section of law. Its legal basis is what the register states, looked up in Lovdata's packs; "
           "nothing is inferred from a name or a purpose. Many rows state only a general duty to give data to Statistisk sentralbyrå, or a law with no section. Whether the register "
@@ -3222,6 +3298,9 @@ NORWEGIAN: dict[str, str] = {
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                               "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
+    BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
+                           "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
+                           "Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
                           "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
@@ -3273,9 +3352,13 @@ NORWEGIAN: dict[str, str] = {
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     PYRAMID_IS: ("Pyramiden viser alle lover og sentrale forskrifter i bygget, med veiledningen, tjenestene og skjemaene som er knyttet til dem, i lag og med én side per departement. "
-                 "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Veiledning, tjenester og skjemaer er lagt "
-                 "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
-                 "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. Veiledning er hentet fra bare noen få organer, så et tomt felt betyr ikke at den ikke finnes. Skjemaer "
+                 "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Tjenester og skjemaer er lagt "
+                 "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Veiledning er lagt hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet for 2026. "
+                 "Er ingen av delene kjent, er den lagt hos departementet for dokumentene den viser mest til. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
+                 "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. For det meste av veiledningen har vi bare tittel, dato og lenke, fra "
+                 "listen over rundskriv på regjeringen.no og listen i Kudos hos DFØ, fra 2016 og senere. Dokumentene er ikke lest, og ingen har kontrollert at de fortsatt gjelder. "
+                 "Regjeringen.no slipper ikke inn programmet vårt, så bygget kan ikke lese departementenes rundskriv der, og nye rundskriv blir ikke hentet. Listene er ikke "
+                 "komplette, så et tomt felt betyr ikke at veiledning ikke finnes. Skjemaer "
                  "og tjenester som ikke viser til noe dokument i bygget, er ikke tegnet. Ingenting er vurdert eller rangert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
     CURRENT_LAW_ONLY: ("Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med, slik de var på datoen som står nederst på siden. "
@@ -3378,6 +3461,13 @@ NORWEGIAN: dict[str, str] = {
                       "radene i det tilfeldige utvalget, når alle er lest."),
     OUTDATED_MISSES: ("Listen mangler henvisninger Lovdata ikke har lenket, henvisninger til en paragraf som finnes, men i dag handler om noe annet, og paragrafnumre som ikke ble funnet når det er en forskrift "
                       "som viser til dem. Norsk Lovtidend er lest fra 2001, så en lov eller forskrift som ble opphevet før det, står som ikke funnet og ikke som opphevet."),
+    RULE_FAULTS_ARE: ("En rad er en mulig feil i en lov, en forskrift, et rundskriv eller en annen offentlig kilde: ordene som står der, hva de ikke passer med, hvorfor det betyr noe, og et forslag til retting. KI har funnet og "
+                      "skrevet den, og en annen KI-modell har gått gjennom den. Ingen jurist og ingen av de ansvarlige har kontrollert den, så den er et forslag til den ansvarlige og ikke en påvist feil. Raden sier hvor "
+                      "sikker den er: kilden sier det selv, teksten viser det, eller to KI-modeller mener det. Hva som er viktigst, er også KI sin vurdering og ikke et målt tall."),
+    RULE_FAULTS_REACH: ("Listen er det vi har funnet, og ikke alle feil som finnes. Få rader hos en lov eller et departement betyr derfor ikke at det er færre feil der. Et program har søkt gjennom alle lover og sentrale "
+                        "forskrifter, og KI har lest treffene. Av rundskriv er bare de vi har lest, med. Den som har mange rader, har også mange regler."),
+    RULE_FAULTS_STATE: ("For lover og forskrifter slår vi opp ordene i Lovdatas tekst hver gang portalen bygges. Er ordene borte, sier raden at teksten er endret. Den sier rettet bare når noen har lest den nye teksten, med "
+                        "datoen og de nye ordene. Rundskriv og registre er sist lest den dagen som står på raden."),
     MINISTRIES_ARE: ("Departementet er navnet Lovdata oppgir under «Departement» øverst i loven eller forskriften, den dagen filene er fra. En gammel lov står derfor med dagens departement, og "
                      "noen forskrifter står med Stortinget eller Statsministerens kontor. Det sier hvor i staten regelverket hører til, ikke hvem det gjelder for. Et dokument med flere navn er "
                      "talt under hvert av dem, så radene blir til sammen mer enn totalen."),
@@ -3585,7 +3675,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
-    PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; for resten har prosjektet regnet det ut.",
+    PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; resten har prosjektet plassert, og ingen har kontrollert om veiledningen fortsatt gjelder.",
     NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
     CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",
     REFERENCES_COVER: "Bare henvisningene dokumentene selv oppgir er med, ikke rundskriv, rettsavgjørelser eller forarbeider.",
@@ -3654,6 +3744,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    RULE_FAULTS_ARE: "Dette er mulige feil funnet av KI, og verken en jurist eller de ansvarlige har kontrollert dem.",
+    RULE_FAULTS_REACH: "Listen er det vi har funnet, ikke alle feil som finnes.",
+    RULE_FAULTS_STATE: "En feil står som rettet bare når noen har lest den nye teksten i kilden.",
     CHECKLIST_POINTS_ARE: "Punktene er DiBKs egne ord, og en skrivefeil i kilden vises og rettes ikke.",
     CHECKLIST_READINGS_ARE: "KI har lest hvilket sted i loven hvert punkt nevner, og ingen har kontrollert det.",
     CHECKLIST_DOUBTS_ARE: "Der KI stiller spørsmål ved en hjemmel, er det en analyse fra KI som ingen har validert.",
@@ -3663,6 +3756,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     MEETING_STEPS_ARE: "Hva du kan gjøre rundt møtet, er skrevet av KI og ikke validert, og kommunen kan ha egne regler.",
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
+    BACKGROUND_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
@@ -3745,6 +3839,8 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/outdated-references", "References in current law to a provision that is gone: possible faults for a person to check, unreviewed, each with the checks made of it (issue #559)",
           outdated_references, (Param("kind", "law or forskrift: the kind of document that cites; both when not given"), *PAGING), ("outdated_reference", "outdated_reference_check")),
+    Route("/v1/rule-faults", "Possible faults in laws, regulations, circulars and registers, each with the words, what they do not fit with and a proposed correction, by a language model, unreviewed",
+          rule_faults, (Param("responsible", "the body that can see to a correction, as the rows name it"), Param("state", "open, text_changed, fixed or not_a_fault; all when not given"), *PAGING), RULE_FAULT_TABLES),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
                                Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power", "in_force_decree")),
@@ -3788,6 +3884,8 @@ ROUTES: tuple[Route, ...] = (
           service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
+    Route("/v1/background-texts", "What a language model says for and against each thing Stortinget can do about a section, and questions to the minister, unreviewed, each with the "
+          "sections it cites (issue #163)", background_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "
@@ -3797,7 +3895,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/explore", "The slice Utforsk reads its latest changes and the sections of a service from: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/pyramid", "Every law and central regulation with the guidance, services and forms tied to it, in layers and by ministry, for the pyramid in Utforsk (issue #497)", pyramid, (),
-          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
+          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",

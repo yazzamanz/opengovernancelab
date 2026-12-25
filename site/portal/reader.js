@@ -541,6 +541,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return withDecrees(await envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
+  // Possible faults in the rules, open ones first: one file holds every row, in the API's order.
+  if (parts[0] === "rule-faults") {
+    if (params.state && !["open", "text_changed", "fixed", "not_a_fault"].includes(params.state)) throw new Error("state må være open, text_changed, fixed eller not_a_fault");
+    const rows = (await file("rule_faults.json").catch(missing("Dette bygget har ingen liste over mulige feil i regelverket"))).filter(r => (!params.responsible || r.responsible.includes(params.responsible)) && (!params.state || r.state === params.state));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "rule_faults", { ...page, rows: rows.length });
+  }
   // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
   if (parts[0] === "outdated-references") {
     if (params.kind && !["law", "forskrift"].includes(params.kind)) throw new Error("kind må være law eller forskrift");
@@ -641,6 +648,7 @@ async function staticApi(path, params) {
   if (parts[0] === "building-checklists") return envelope(await file("building_checklists.json").catch(missing("Dette bygget har ingen sjekklister")), "building_checklists");  // DiBK's checklists for building permits
   if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
+  if (parts[0] === "background-texts") return envelope(await file("background_texts.json").catch(missing("Dette bygget har ingen tekst til et bakgrunnsnotat")), "background_texts");  // for and against each thing Stortinget can do, and questions to the minister, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
     return envelope(sheets, "decision_sheets", { left_out });

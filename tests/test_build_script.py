@@ -100,7 +100,7 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl", "core/publish/drafts/duty_services.jsonl"]   # the last by the owner's yes of 24 December 2026 (issue #641)
+    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl", "core/publish/drafts/duty_services.jsonl", "core/publish/drafts/rule_faults.jsonl"]   # the last two by the owner's yes of 24 December (issue #641) and 25 December 2026 (issue #697)
     assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', *own]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)

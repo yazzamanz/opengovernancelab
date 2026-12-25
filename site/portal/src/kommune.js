@@ -186,7 +186,10 @@ function aheadOf(whole, name, areas, own) {
     people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money, money ? ssbTables("07459", "14746", "12367") : ssbTables("07459", "14746"));
 }
 // Most kommuner have no summary from AI (issue #635). The page says so first, in one line, and leads to what it does have.
-const noSummary = (name, code) => el("p", { class: "soft not-in-note", id: "k-uten-ki" }, "Siden har ikke en oppsummering fra KI for " + name + " nå. Du kan ",
+// Where a text was written but is held back: the council's own decision on the budget for 2027 could not be read, so the text rested on a proposal (tried 25 December 2026).
+const COUNCIL_UNREAD = ["1826", "4216", "5026"];
+const noSummary = (name, code) => el("p", { class: "soft not-in-note", id: "k-uten-ki" }, "Siden har ikke en oppsummering fra KI for " + name + " nå. ",
+  COUNCIL_UNREAD.includes(code) ? "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. " : null, "Du kan ",
   link("landet", "se hvordan det står til i alle kommuner"), " eller ", link(workbench.address(code), "lage en sak med tallene for kommunen"), ".");
 const notKnown = (name, said) => el("section", { class: "group", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
   el("ul", {}, ["Om " + name + " oppfyller kravene i lovene.", "Hva statlige tilsyn har funnet i " + name + ".", said ? "Kommunens budsjett og økonomiplan som tall år for år. Det oppsummeringen fra KI sier om dem, er lest i kommunens egne dokumenter." : "Kommunens budsjett og økonomiplan. Oppsummeringen fra KI, som leser slike dokumenter, er foreløpig bare skrevet for noen få kommuner.", "Hvordan " + name + " ligger an mot sin KOSTRA-gruppe.", "Hva det koster å gjøre det loven krever som et minimum."].map(t => el("li", {}, t))),

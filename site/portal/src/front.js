@@ -143,7 +143,7 @@ const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), nam
 const ROLES = {
   kommuneleder: { letter: "K", name: "Kommuneleder", issue: "Budsjettet skal legges uten ett sted som viser hva loven krever, hva det koster, og hva som er på vei.", choice: "Hva dere gjør når behovene endrer seg raskere enn budsjettet", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
     text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
-  folkevalgt: { letter: "F", name: "Folkevalgt", title: "Hva skal avgjøres, og hva bør jeg spørre om?", start: () => ["formotet", "Gjør deg klar til møtet"],
+  folkevalgt: { letter: "F", name: "Folkevalgt", issue: "Administrasjonen styrer budsjettarbeidet i de fleste kommuner, men kommunestyret skal selv vedta budsjettet.", choice: "Hva du skal spørre om, foreslå og stemme for", title: "Hva skal avgjøres, og hva bør jeg spørre om?", start: () => ["formotet", "Gjør deg klar til møtet"],
     text: "For deg som sitter i kommunestyret: saken kort, spørsmål å ta med, hva som er åpent, og hva loven lar deg gjøre før, i og etter møtet." },
   departement: { letter: "D", name: "Departementsleder", issue: "Etatene skal gi mer for pengene, men departementet mangler oversikt over hva pengene gir.", choice: "Hva etatene skal prioritere og vise, og hvilke regler og krav som kan bli enklere", title: "Hva skal etatene prioritere, og hva kan bli enklere?", start: () => ["departementer", "Velg departementet ditt"],
     text: "For den som leder et departement eller en avdeling i det: lovene departementet har ansvar for, hva de krever av kommunene, og hva Stortinget og Riksrevisjonen venter av styringen." },
@@ -151,7 +151,7 @@ const ROLES = {
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
   horingsinstans: { letter: "H", name: "Høringsinstans", issue: "Fristene kan være korte, og bare et mindretall av innbyggerne tror at innspill blir tatt hensyn til.", choice: "Hvilke høringer som er verdt et svar, og hva dere skal foreslå", title: "Hvilke høringer er verdt et svar, og hva skal dere foreslå?", start: () => ["horinger", "Se høringene du kan svare på"],
     text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },
-  storting: { letter: "S", name: "Stortingsrådgiver", issue: "Et forslag skal skrives på kort tid, uten utredningen som følger regjeringens forslag.", choice: "Hva dere skal spørre om, foreslå eller støtte", title: "Hva bør dere spørre om, foreslå eller støtte?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
+  storting: { letter: "S", name: "Stortingsrådgiver", issue: "Et forslag skal skrives på kort tid, uten utredningen som følger regjeringens forslag.", choice: "Hva dere skal spørre om, foreslå eller støtte", title: "Hva bør dere spørre om, foreslå eller støtte?", start: () => ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat"],
     text: "For rådgivere og representanter: hva som har endret en paragraf, proposisjonen, innstillingen og vedtaket, saken og voteringene med tall for de to nyeste sesjonene, og hvor mye som henger på en lov." },
   naering: { letter: "N", name: "Næringsrådgiver", issue: "En ny plikt må oppdages i tide for mange kunder samtidig.", choice: "Hvem som skal varsles, om hva, og når", title: "Hvem må varsles, om hva, og når?", start: () => ["forms", "Se skjemaene og lovhjemlene"],
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
@@ -183,7 +183,7 @@ function roleChoice(now) {
   return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
     el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult. ", ISSUES_BY),
     el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
-    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), r.issue ? [el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")] : [el("p", {}, r.title), el("p", {}, link(...r.start()))]))),
+    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
     el("p", { class: "soft" }, "Kildene til utfordringene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
@@ -273,6 +273,8 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Mulige feil i regelverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
+      limits: "KI har funnet steder der lover, forskrifter og rundskriv ikke passer sammen, viser til noe som er borte, eller er skrevet feil. Ingen jurist har kontrollert dem." }));
     if (rows.outdated_reference !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Hjelp til med å finne utdaterte henvisninger", draft: true, go: ["outdated-references", "Se listen og si hva som er riktig"],
       limits: "Et program har funnet henvisninger som kan vise til opphevede regler. Det er mulige feil, ikke påviste. Du trenger ingen konto, men en lenke til kilden." }));
     counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }

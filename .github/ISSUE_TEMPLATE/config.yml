@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Meld fra uten konto
-    url: https://forvaltningstvilling.netlify.app/#feedback
+    url: https://forvaltningstvilling.no/#feedback
     about: Skjemaet på portalen lager en sak her uten at du trenger en GitHub-konto. Er noe i innholdet feil, trenger du en lenke til kilden. Filer og bilder kan ikke legges ved der.

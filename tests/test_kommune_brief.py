@@ -6,11 +6,13 @@ Every rule is tried on one small brief changed a thing at a time. No network and
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
+from ogl_publish import plainpages
 from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
@@ -19,6 +21,7 @@ from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -87,7 +90,7 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
     assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
     assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
-    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040, etter SSBs framskriving: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
 
@@ -148,6 +151,11 @@ def test_a_chapter_is_a_better_address_and_not_another_source(figures: Figures):
 ])
 def test_one_fault_keeps_the_whole_brief_out_and_says_why(figures: Figures, change, reason: str):
     assert reason in judged(figures, change)
+
+
+def test_a_brief_may_propose_to_move_money_between_budgets(figures: Figures):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    assert judged(figures, lambda b: b["decisions"][0]["options"][0].update(title="Flytt penger fra skolen til omsorgen")) == []
 
 
 @pytest.mark.parametrize("text, loose", [
@@ -225,7 +233,7 @@ def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_ag
     """QA's review of PR #475: "6 kommuner lagt sammen" did not say which six, and a proposal called them something they are not."""
     both = figures.of("sum:80+:2040:0301,1820", "0301")
     assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
-    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")
+    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen, etter SSBs framskriving: ")
 
 
 def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_fact_leads_to(figures: Figures):   # issue #668
@@ -236,3 +244,57 @@ def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_f
         return change
     assert "figures_not_named: bygg" in judged(figures, told("9999"))
     assert "figures_not_named: bygg" not in judged(figures, told(held()["region_code"]))
+
+
+def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
+    """A figure of the years ahead is what SSB expects, and the sentence that holds it says so (issue #635)."""
+    drafts = Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl"
+    briefs = [d for d in map(json.loads, drafts.read_text("utf-8").splitlines()) if d["kind"] == "kommune_brief"]
+    assert len(briefs) >= 9
+
+    def sentences(part):
+        if isinstance(part, str):
+            yield from re.split(r"(?<=[.?!])\s+(?=[A-ZÆØÅ])", part)
+        elif isinstance(part, dict):
+            for key, value in part.items():
+                if key not in ("facts", "sources"):
+                    yield from sentences(value)
+        elif isinstance(part, list):
+            for value in part:
+                yield from sentences(value)
+
+    ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff|sum|omsorg|skole):[^}]*20[345]0", s)]
+    expected = re.compile("SSB|vente|framskriv")   # also a sum of money: how many it is for is a projection
+    told = [row for row in ahead if not expected.search(row[1])]
+    # A claim about the years ahead without a figure in braces. The words are few, so a person still has to read the titles.
+    unsaid = [(b["region_code"], s) for b in briefs for s in sentences(b)
+              if re.search(r"\b(blir|vil|kommer til å|dobles|faller|vokser)\b", s) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", s)) and not expected.search(s)]
+    assert ahead and not told and not unsaid
+
+
+PROPOSAL = {"read": "formannskapets forslag til budsjett", "dated": "2026-12-03"}
+
+
+def test_a_brief_can_say_that_the_councils_own_decision_could_not_be_read(figures: Figures):   # issue #635
+    assert check(held(), figures)[0]["council_unread"] is None
+    for told in (PROPOSAL, {**PROPOSAL, "dated": None}, {"read": None, "dated": None}):
+        row, reasons = check({**held(), "council_unread": told}, figures)
+        assert reasons == [] and row["council_unread"] == told
+
+
+@pytest.mark.parametrize("told", [True, {}, {"read": "et forslag til budsjett"}, {"read": "", "dated": None}, {**PROPOSAL, "dated": "3. desember"}, {"read": None, "dated": "2026-12-03"},
+                                  {**PROPOSAL, "read": "et forslag med et kutt på 12 millioner"}, {**PROPOSAL, "more": 1}])
+def test_a_brief_that_tells_it_in_another_form_is_refused(figures: Figures, told):
+    assert check({**held(), "council_unread": told}, figures) == (None, ["council_unread_not_told"])
+
+
+@needs_node
+@pytest.mark.parametrize("told, words", [
+    (PROPOSAL, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har i stedet lest formannskapets forslag til budsjett, datert 3.12.2026. Det som står om budsjettet her, er forslag, og kan være endret."),
+    ({"read": None, "dated": None}, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har heller ikke lest noe forslag til budsjett for 2027.")])
+def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figures: Figures, told, words):
+    row = check({**held(), "council_unread": told}, figures)[0]
+    drawn = render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [row]})
+    assert [" ".join(text(p).split()) for p in find(drawn, "p") if p["attrs"].get("id") == "k-ki-vedtak"] == [words] and words in drawn["attrs"]["data-short"]
+    assert plainpages._council_unread(told) == words
+    assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))

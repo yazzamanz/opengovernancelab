@@ -424,7 +424,7 @@
    "id": "stortingsradgiver",
    "name": "Stortingsrådgiver",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Little time and thin background when a bill, a question or a proposal must be written.",
    "evidence": [
     {
@@ -443,10 +443,10 @@
    "paste_into": "A word processor, or the form for written questions",
    "text_kind": "Bakgrunnsnotat with questions to the minister",
    "steps": {
-    "issue": "One section or law decision: what is at stake and where in Stortinget it stands.",
-    "analysis": "The changes to the section by date with the decision behind each, the vote as Stortinget gives it, what refers to it, and services and cost.",
-    "alternatives": "Ask the minister, ask for an assessment, propose a change, or support as it stands, each with for and against. Never which party should do what.",
-    "text": "Background with sources, open questions, and the reader's own proposal."
+    "issue": "One section: what it is, which ministry it belongs to, what changed it last, and where the case behind that stands in Stortinget. Why it is taken up is the reader's own to write.",
+    "analysis": "The changes to the section by date, newest first, with the proposal, the recommendation and the decision behind each; the votes as Stortinget gives them, for the sessions that are read; what refers to it, services and cost, as counts that can be taken in whole.",
+    "alternatives": "Ask the minister, ask for an assessment, propose a change, or keep the rule, each with for and against; and questions to the minister, each beside what the data does not say of the section. Never which party should do what.",
+    "text": "A short note with sources, the questions the reader has picked, and the reader's own proposal. The page tells how many words it has."
    },
    "cases": [
     {
@@ -491,27 +491,37 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
+     "route": "arbeidsbenk/stortinget",
+     "needs": "spørsmål til statsråden",
+     "says": "the workbench opens from the section; AI has written the questions and what speaks for and against each way forward, the same for every section",
+     "state": "in the build",
      "issue": null
     }
    ],
    "missing": [
     {
      "what": "Votes per party",
-     "today": "not in the build; the page says so",
+     "today": "not in the build; the note says so",
      "issue": null
     },
     {
-     "what": "Preparatory works",
-     "today": "not in the build",
+     "what": "What each change did, and the whole text of the propositions",
+     "today": "not in the build; only what the ministry wrote of the section in its bill, and the recommendations that name the section, are",
      "issue": 151
     },
     {
-     "what": "AI text for the alternatives",
-     "today": "not written",
+     "what": "Whether a proposal about the section lies in Stortinget now",
+     "today": "not in the build; the note says so",
+     "issue": null
+    },
+    {
+     "what": "Cases and votes from other sessions than those that are read",
+     "today": "not in the build; the note names the sessions",
+     "issue": null
+    },
+    {
+     "what": "Questions and reasons written for the section at hand, or reviewed",
+     "today": "written by AI, not reviewed, and the same for every section",
      "issue": null
     }
    ]

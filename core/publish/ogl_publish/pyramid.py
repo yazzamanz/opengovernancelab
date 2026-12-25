@@ -2,13 +2,15 @@
 
 Laws are at the top, then regulations, then what the state has published to guide the reader, then services and forms. A
 law or a regulation stands with the ministry or ministries Lovdata's header names. Guidance, services and forms name no
-ministry of law: each stands with the ministry of the documents it names most, which is worked out here and said so.
+ministry of law: each stands with the ministry of the documents it names most, which is worked out here and said so. Guidance
+that is known by its title only stands with the ministry that published it, or that the publisher belongs to in the state budget.
 Every link is one the build holds. Nothing is scored or ranked.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import Counter
 from collections.abc import Mapping
@@ -22,11 +24,19 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
+    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
 
 
 def _json(value: Any) -> Any:
     return json.loads(value) if isinstance(value, str) else value
+
+
+def _address(url: str | None) -> str | None:
+    """What two addresses to one document have in common: at regjeringen.no the id, elsewhere the address itself."""
+    if not url:
+        return None
+    found = re.search(r"/(id\d+)(?:[/?#]|$)", url) if "regjeringen.no/" in url else None
+    return found[1] if found else re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
 
 
 def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
@@ -53,6 +63,16 @@ def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
                 continue
             tie(f"guidance:{r['issuer']}:{r['circular_id']}", r["section_document_id"], r["times"], t="guidance", name=r["circular_title"], url=r["publisher_url"], kind=r["circular_kind"],
                 issuer=r["issuer"], tied_by_ai=True, unreviewed=bool(r["unreviewed"]), generated_by=_json(r["generated_by"]), checked_by=_json(r["checked_by"]), read_on=r["read_on"])
+    if _has(db, "published_guidance"):
+        # Known by title and address only. A document that is there already, with the sections it names, is not drawn twice.
+        there = {_address(g["node"]["url"]) for g in found.values()} | {(g["node"]["issuer"], g["node"]["name"].casefold()) for g in found.values()}
+        for r in db.execute('SELECT * FROM "published_guidance" ORDER BY id'):
+            issuers, laws = _json(r["issuers"]), _json(r["laws"])
+            if {_address(r["url"]), _address(r["publisher_url"]) or "", *((i, r["title"].casefold()) for i in issuers)} & there:
+                continue
+            found[f"guidance:{r['id']}"] = {"names": Counter(laws), "ministries": _json(r["ministries"]), "node": {
+                "t": "guidance", "name": r["title"], "url": r["url"], "kind": r["kind"], "issuer": ", ".join(issuers), "published": r["published"], "listed_in": r["listed_in"], "placed_by": r["placed_by"],
+                "tied_by_program": True if laws else None, "unreviewed": True if laws else None}}
     return found
 
 
@@ -76,9 +96,14 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
                                                      "AND from_document_id <> to_document_id") if r[0] in at and r[1] in at}
     left_out = Counter()
 
-    def under(key: str, names: Mapping[str, int], **node: Any) -> None:
-        """A node that stands with the ministry named by most of its ties; on a tie, the first by name. With no document in the build it has no place."""
+    def under(key: str, names: Mapping[str, int], stands: list[str] | None = None, **node: Any) -> None:
+        """A node that stands with the ministry named by most of its ties; on a tie, the first by name. With no document in the build it has no place.
+        One whose ministry is known (``stands``) has its place without a tie."""
         here = {d: n for d, n in names.items() if d in at}
+        if stands:
+            add(key, stands, **node)
+            links.update((at[key], at[d]) for d in here)
+            return
         if not here:
             left_out[node["t"]] += 1
             return
@@ -89,7 +114,7 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
         links.update((at[key], at[d]) for d in here)
 
     for key, g in sorted(_guidance(db).items()):
-        under(key, g["names"], **g["node"])
+        under(key, g["names"], g.get("ministries"), **g["node"])
     if _has(db, "service_type"):
         for st in api.service_types_of(db):
             under(st["id"], Counter(b["document_id"] for b in st["legal_basis"] if b["in_build"] and b["document_id"]), t="service", name=st["label"],
