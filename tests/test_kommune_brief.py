@@ -226,7 +226,7 @@ def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_ag
     """QA's review of PR #475: "6 kommuner lagt sammen" did not say which six, and a proposal called them something they are not."""
     both = figures.of("sum:80+:2040:0301,1820", "0301")
     assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
-    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")
+    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen, etter SSBs framskriving: ")
 
 
 def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_fact_leads_to(figures: Figures):   # issue #668
@@ -256,6 +256,6 @@ def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
             for value in part:
                 yield from sentences(value)
 
-    ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff)[^}]*:20[345]0", s)]
-    told = [row for row in ahead if not re.search("SSB|vente|framskriv|Med samme beløp", row[1])]
+    ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff|sum|omsorg|skole):[^}]*20[345]0", s)]
+    told = [row for row in ahead if not re.search("SSB|vente|framskriv|[Mm]ed samme (beløp|kostnad)|[Mm]ed dagens måte", row[1])]   # a sum of money says what it is worked out from
     assert ahead and not told

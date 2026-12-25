@@ -170,7 +170,7 @@ class Figures:
             codes = parts[3].split(",")
             value = sum(self._residents(k, parts[1], parts[2]) for k in codes)
             names = [self.names[k] for k in codes]   # which kommuner, so that a reader can add them up from the source
-            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen: {number(value)}.", *people,
+            return Figure(value, number(value), f"{who(parts[1])} i {parts[2]}, {', '.join(names[:-1])} og {names[-1]} lagt sammen{self._expected(codes[0], parts[1], parts[2])}: {number(value)}.", *people,
                           tuple({**p, "label": f"{self.names[k]}: {p['label'][0].lower()}{p['label'][1:]}"} for k in codes for p in self._at_ssb(k, parts[1], parts[2])))
         if kind in ("key", "land"):
             row = self.key[(code, parts[1], parts[2])]
