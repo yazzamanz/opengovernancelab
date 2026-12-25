@@ -46,3 +46,7 @@ None of the four gives a resident a right. The limit was badly written: it made 
 ## What was not read
 
 The rules on children, on specialist health services, on use of force against persons with a developmental disability, on substance users, on payment for help at home, and the regulation on nursing homes' medicines. The sections were picked by hand by the AI session that wrote the question.
+
+**A correction to the file of limits.** It says that the rows from pasient- og brukerrettighetsloven come from chapters 2, 3, 4, 5, 6, 8 and 9. Those are the numbers in Lovdata's file. In the law they are chapters 2, 3, 4, 4 A, 5, 7 and 8. The file is left as it was written before the reading; the rows themselves carry the law's own section numbers.
+
+**Three of the 250 rows are not rules in force:** row 135 is not in force yet, row 188 says that a section is repealed, and row 212 says when a regulation took effect. Rows 188 and 212 are among the 37 left off.
