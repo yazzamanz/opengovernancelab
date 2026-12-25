@@ -26,7 +26,7 @@ const brief = (() => {
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
         el("p", { class: "soft" }, "«Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
-        part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
+        part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? el("div", { class: "ki-matter" }, fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)), sheetWays(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),

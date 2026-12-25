@@ -103,13 +103,14 @@ async function decisionView(id) {
 const sheetsOf = (body, code) => body && body.data ? body.data.filter(s => s.region_code === code && kiMarked(s)) : [];
 const mattersOf = (decisions, sheets) => [...sheets.map(sheet => ({ sheet, title: sheet.question })), ...decisions.filter(d => !sheets.some(s => s.instead_of === d.title)).map(d => ({ decision: d, title: d.title }))];
 // One matter with a comparison, as it stands in the list: what is going on, whose words it is, and the two ways on.
-const sheetMatterIn = s => [el("div", { class: "ki-say" }, kiTag(s.headline.kind), " ", s.headline.text), el("p", { class: "soft" }, s.mark),
-  el("p", { class: "not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet")), keptLine(s.id)];
+const sheetMatterIn = s => [el("div", { class: "ki-say" }, kiTag(s.headline.kind), " ", s.headline.text), el("p", { class: "soft" }, s.mark)];
+// Where it leads stands outside the fold, so that a reader sees there is a comparison without opening anything (issue #667).
+const sheetWays = s => [el("p", { class: "ki-ways not-in-note" }, el("a", { class: "open", href: "#decision/" + enc(s.id) }, "Sammenlign " + number(coursesOf(s).length) + " valg"), " ", link(workbench.address(s.region_code, s.id), "Lag saken"), " · ", link(meetingAddress(s), "Før møtet")), keptLine(s.id)];
 // On a kommune's page: the decisions there are sheets for, each with what is going on and the way to the courses.
 function decisionsFor(body, code, listed) {   // listed: the summary above has them in its list already
   if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];
   const mine = listed ? [] : sheetsOf(body, code);
   const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + ".", keptOf(x.id) ? [" ", link("decision/" + enc(x.id), "Se valget dere lagret")] : null));
   return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
-    el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")))), ...gone];
+    el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")), keptLine(s.id))), ...gone];
 }
