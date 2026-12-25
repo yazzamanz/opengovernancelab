@@ -21,6 +21,7 @@ from ogl_publish.ministrybrief import MORE, MinistryFigures
 from ogl_publish.steps import ministries, ministrybrief, modeltext
 from ogl_publish.store import load
 
+from test_hearings import TODAY, consultation, open_hearing, view
 from test_kommune_brief import a
 from test_portal_reader import run_reader
 from test_publish import AI_DRAFT, REASONS, get, make_build, small_graph
@@ -343,3 +344,40 @@ def test_figures_ahead_are_called_arithmetic_and_a_summary_on_the_list_carries_i
                                       "headline": {"kind": "analyse", "text": "Flere eldre", "facts": ["x"], "mark": "Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert."}}}
     card = text(render("ministry.cards", {"__args": [[row]]}))
     assert "Analyse fra KI" in card and "Ikke validert." in card and "2 rapporter fra Riksrevisjonen, 1 med strengeste kritikk" in card
+
+
+# --- the hearings a ministry's page shows ------------------------------------------------------------------------
+
+HEARD = "(function (name, documents, body, now) { return ministry.hearingsPart(name, documents, body, now); })"
+OPENING, BY_LAW = consultation(11, "Ny ordning for refusjon", "2027-01-08", ministry=HOD), {"document_id": "law:1", "as_written": "loven", "duty_sections": None}
+BY_HOD = [OPENING, consultation(12, "Endret avgift", "2027-01-05", ministry=HOD), consultation(13, "Utløpt sak", "2027-01-02", ministry=HOD), consultation(14, "Skattesaken", "2027-01-06", ministry=FIN),
+          consultation(15, "Fra naboen om loven", "2027-01-07", ministry=FIN, laws=[BY_LAW])]
+IN_STORTINGET = [open_hearing(1, "Representantforslag om loven", "2027-01-04T23:59:00+01:00", laws=[BY_LAW]), open_hearing(2, "En annen sak", "2027-01-04T23:59:00+01:00")]
+
+
+@needs_node
+def test_a_ministrys_page_shows_its_own_open_hearings_and_apart_from_them_those_that_name_its_laws(tmp_path):
+    def said(sent, storting=IN_STORTINGET):
+        return view(tmp_path, HEARD, HOD, [{"id": "law:1"}], {"data": {"storting_hearings": storting, "ministry_consultations": sent}}, TODAY)
+    words = said(BY_HOD)
+    own, others = words.split("Andre høringer som nevner en lov under departementet")
+    assert "Departementet har 2 høringer som er åpne for svar. Den første fristen er 5.1.2027 (om 2 dager)." in own and own.index("Endret avgift") < own.index("Ny ordning")
+    assert "Utløpt sak" not in words and "Skattesaken" not in words and "En annen sak" not in words
+    assert others.index("Representantforslag om loven") < others.index("Fra naboen om loven") and "Det kan ta feil. Ikke validert" in others and "lagret 25.12.2026" in others
+    none = said([BY_HOD[3]], [])
+    assert "Vi fant ingen høringer fra dette departementet med åpen frist." in none and "Vi fant ingen åpne høringer fra Stortinget eller andre departementer som nevner en lov" in none
+    assert "Vi fikk ikke hentet høringene fra departementene" in said(None) and "fra dette departementet" not in said(None)
+    assert "Vi fikk ikke hentet høringene da siden ble bygget" in view(tmp_path, HEARD, HOD, [], None, TODAY)
+
+
+def test_the_plain_page_of_a_ministry_has_the_hearings_with_a_deadline_from_the_day_of_the_law_data_on():
+    pages = plainpages._Pages.__new__(plainpages._Pages)
+    pages.noted, pages.build = {}, {"build": {"law_data_as_of": {"laws": "2027-01-03T02:00:00Z"}}}
+    held = {"documents.json": [["law:1", *[None] * 11, [HOD]], ["law:2", *[None] * 12]], "hearings.json": {"storting_hearings": IN_STORTINGET, "ministry_consultations": BY_HOD}}
+    pages.data = lambda name, default=None: held.get(name, default)
+    words = "".join(plainpages._ministry_hearings(pages, HOD))
+    own, others = words.split("Høringer som nevner en lov")
+    assert "med frist 3.1.2027 eller senere" in own and own.index("Endret avgift") < own.index("Ny ordning") and "Utløpt sak" not in words and "Skattesaken" not in words
+    assert "Representantforslag om loven" in others and "Fra naboen om loven" in others and "En annen sak" not in words and "[Ikke validert]" in others and "lagret 25.12.2026" in others
+    held.pop("hearings.json")
+    assert "Vi fikk ikke hentet høringene" in "".join(plainpages._ministry_hearings(pages, HOD))
