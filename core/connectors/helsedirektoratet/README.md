@@ -57,7 +57,7 @@ Helse- og omsorgstjenesteloven med kommentarer: 13 pages, 90 section blocks, 89 
 
 ## A comment goes on under its own headings
 
-A heading inside a comment ("Første ledd", "Personer som ikke har lovlig opphold") used to end it. Until 25 December 2026, 34 of 232 comments were therefore cut short, 11 of them to nothing. The comment now goes on under the heading, and ends where the page's own block ends.
+A heading inside a comment ("Første ledd", "10.1.1 Virkeområde") used to end it. Until 25 December 2026, 34 of 232 comments were therefore cut short, 11 of them to nothing. The comment now goes on under the heading, and ends where the page's own block ends.
 
 ## Licence and limits
 
