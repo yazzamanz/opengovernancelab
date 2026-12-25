@@ -1,14 +1,18 @@
 """The program an agent writes the kommuner's summaries with (scripts/kommune_briefs/brief.py, issue #635). Nothing here asks the network."""
 
+import io
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "kommune_briefs"))
+import asking  # noqa: E402
 import brief  # noqa: E402
+import national_facts  # noqa: E402
 
 DRAFTS = sorted((ROOT / "scripts" / "kommune_briefs" / "drafts").glob("*.json"))
 
@@ -25,7 +29,7 @@ def a_draft(**changed):
 
 
 def said_of(text):
-    faults, look = brief.author_faults(a_draft(summary=[{"kind": "fakta", "text": text, "facts": ["x"]}] * 2), robek=False)
+    faults, look = brief.author_faults(a_draft(summary=[{"kind": "fakta", "text": text, "facts": ["x"]}] * 2), robek={})
     return " ".join(faults), " ".join(look)
 
 
@@ -60,15 +64,35 @@ def test_the_reader_is_shown_words_that_often_go_further_than_the_source():
     assert "money from the state" in said_of("Rammetilskuddet er lavere enn ventet.")[1]
 
 
-@pytest.mark.parametrize(("rests", "unsure", "fault"), [("council", "Tallene er små.", False), ("proposal", "Tallene er små.", True),
-                                                        ("proposal", "Vi har ikke lest kommunestyrets vedtak om budsjettet.", False), (None, "Tallene er små.", True)])
-def test_a_text_that_does_not_rest_on_the_councils_decision_says_so(rests, unsure, fault):
-    faults, _ = brief.author_faults(a_draft(rests_on=rests, unsure=[unsure]), robek=False)
-    assert any("unsure must say" in f or "rests_on" in f for f in faults) is fault
+READ = {"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}
+
+
+@pytest.mark.parametrize(("rests", "unread", "fault"), [("council", None, False), ("council", READ, True), ("proposal", None, True), ("proposal", READ, False),
+                                                        ("proposal", {"read": None, "dated": None}, True), ("none", {"read": None, "dated": None}, False), (None, None, True)])
+def test_a_text_that_does_not_rest_on_the_councils_decision_says_what_was_read(rests, unread, fault):
+    faults, _ = brief.author_faults(a_draft(rests_on=rests, council_unread=unread), robek={})
+    assert any("council_unread" in f or "rests_on" in f for f in faults) is fault
+
+
+@pytest.mark.parametrize("unread", [READ, None])
+def test_what_was_read_in_place_of_the_councils_decision_goes_into_the_line(monkeypatch, unread):
+    monkeypatch.setattr(brief, "national", lambda *a: ({}, {}, {}))
+    monkeypatch.setattr(brief, "pages", lambda code: {})
+    line, faults = brief.line_of(a_draft(council_unread=unread), "1151", brief.Figures([], [], [], [], []), {"generated_by": {"model": "m", "version": "1"}})
+    assert line.get("council_unread") == unread and not any("not known" in f for f in faults)
+
+
+def test_every_draft_that_has_been_judged_says_what_it_rests_on():
+    for path in DRAFTS:
+        draft = json.loads(path.read_text("utf-8"))
+        if draft["state"] != "unread":
+            assert (draft["rests_on"] == "council") is (draft.get("council_unread") is None), path.stem
 
 
 def test_a_kommune_in_robek_is_told_so():
-    assert any("ROBEK" in f for f in brief.author_faults(a_draft(), robek=True)[0])
+    assert any("ROBEK" in f for f in brief.author_faults(a_draft(), robek={"listed": True, "as_of": "2026-10-09"})[0])
+    named = a_draft(summary=[{"kind": "fakta", "text": "Dere står i ROBEK.", "facts": ["x"]}] * 2)
+    assert any("9 October" not in x and "2027-03-01" in x for x in brief.author_faults(named, robek={"listed": False, "as_of": "2027-03-01"})[1])
 
 
 def test_a_quote_is_found_as_the_source_writes_it_and_a_changed_word_is_not():
@@ -77,21 +101,57 @@ def test_a_quote_is_found_as_the_source_writes_it_and_a_changed_word_is_not():
     assert brief.find("Meirforbruket skal dekkjast inn innan 2027", [page]) is None
 
 
+class Answer(io.BytesIO):
+    """What a site sends."""
+
+
+def site(monkeypatch, robots, asked):
+    """A site whose robots.txt is these bytes, or an error with this code."""
+    def answer(address, timeout, is_page):
+        asked.append(address)
+        if address.endswith("/robots.txt"):
+            if isinstance(robots, int):
+                raise urllib.error.HTTPError(address, robots, "no", {}, None)
+            return Answer(robots)
+        return Answer(b"<p>Budsjettet</p>")
+    asking._rules.cache_clear()
+    monkeypatch.setattr(asking, "_open", answer)
+
+
 @pytest.mark.parametrize("url", ["https://lovdata.no/lov/2018-06-22-83", "https://www.regjeringen.no/no/id4/", "https://innsynpluss.onacos.no/x/moter", "https://prod01.elementscloud.no/x"])
 def test_sites_that_refuse_programs_are_never_asked(url, monkeypatch):
-    monkeypatch.setattr(brief.urllib.request, "urlopen", lambda *a, **k: pytest.fail("asked"))
-    assert brief.fetch("1151", url).startswith("NOT READ")
-
-
-def test_a_site_that_answers_a_program_with_no_is_left_alone(monkeypatch):
     asked = []
+    site(monkeypatch, b"", asked)
+    assert brief.fetch("1151", url).startswith("NOT READ") and asked == []
 
-    def no(request, timeout):
-        asked.append(request.full_url)
-        raise brief.urllib.error.HTTPError(request.full_url, 403, "no", {}, None)
 
-    monkeypatch.setattr(brief.urllib.request, "urlopen", no)
+@pytest.mark.parametrize("robots", [403, 503, b"User-agent: *\nDisallow: /", b"\xef\xbb\xbfUser-agent: *\nDisallow: /", b"User-agent: ClaudeBot\nDisallow: /budsjett"])
+def test_a_site_that_closes_an_address_is_not_asked_for_it(robots, monkeypatch):
+    asked = []
+    site(monkeypatch, robots, asked)
     assert "Do not go around it" in brief.fetch("1151", "https://www.x.kommune.no/budsjett") and asked == ["https://www.x.kommune.no/robots.txt"]
+
+
+@pytest.mark.parametrize("robots", [404, b"", b"User-agent: *\nDisallow: /innsyn"])
+def test_an_open_address_is_read(robots, monkeypatch):
+    site(monkeypatch, robots, [])
+    assert asking.get("https://www.x.kommune.no/budsjett") == b"<p>Budsjettet</p>"
+
+
+@pytest.mark.parametrize("to", ["https://www.regjeringen.no/no/id4/", "https://innsynpluss.onacos.no/x", "https://closed.no/a"])
+def test_a_redirect_to_a_closed_site_is_not_followed(to, monkeypatch):
+    site(monkeypatch, b"User-agent: *\nDisallow: /", [])
+    with pytest.raises(asking.Refused):
+        asking._Redirects(True).redirect_request(asking.urllib.request.Request("https://www.x.kommune.no/a"), None, 302, "", {}, to)
+
+
+def test_the_facts_per_kommune_say_what_the_sources_numbers_say():
+    assert national_facts.report("  1822  Leirfjord     6    -20,5 %    12,0 %   -3 %") == {"1822": (6, -20.5, 12.0)}
+    assert "er ventet å vokse" in national_facts.tf("X", 6, -20.5, 12.0) and "mye mer enn" in national_facts.tf("X", 6, -20.5, -5.0)
+    assert national_facts.sone("X", {"5"}) == "X er i sonen uten arbeidsgiveravgift i 2027." and national_facts.sone("X", {"1"}) is None
+    assert national_facts.sone("X", {"1", "2"}).startswith("Deler av X")
+    assert national_facts.dsb("X", "2024", "Nei", "Ja") == ("X svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var ikke holdt. "
+                                                             "Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Ja.")
 
 
 def test_a_summary_no_third_reader_has_seen_is_not_added(monkeypatch, capsys):

@@ -1,6 +1,10 @@
 {
  "state": "judged",
  "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-26"
+ },
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",

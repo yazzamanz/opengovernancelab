@@ -17,7 +17,6 @@ this program adds the ones that only an author needs.
 """
 from __future__ import annotations
 
-import gzip
 import hashlib
 import html
 import io
@@ -28,10 +27,8 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 import zipfile
 from collections.abc import Iterator, Mapping
 from datetime import date
@@ -42,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "core" / "publish"), str(ROOT / "core" / "ontology"), str(HERE)]
 
+import asking  # noqa: E402
 import framsikt  # noqa: E402
 from ogl_publish.decisionsheet import LONGEST_PASSAGE, PASSAGES, SHORTEST_PASSAGE, are_passages  # noqa: E402
 from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # noqa: E402
@@ -49,7 +47,6 @@ from ogl_publish.kommunebrief import Figures, check, fact_ids, fingerprint  # no
 SITE = os.environ.get("OGL_SITE", "https://forvaltningstvilling.no")
 WORK = Path(os.environ.get("OGL_WORK") or Path(tempfile.gettempdir()) / "kommune-briefs")
 DRAFTS, LINES = HERE / "drafts", ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
-AGENT = os.environ.get("OGL_AGENT", framsikt.AGENT)
 PARTS = ("headline", "summary", "changes", "patterns", "decisions", "unsure")
 RESTS = {"council": "the kommunestyre's own decision on the budget for 2027", "proposal": "a proposal or a recommendation for 2027", "older": "an older plan", "none": "no budget could be read"}
 WORDS = (330, 820)
@@ -63,8 +60,8 @@ KOSTRA = {
     "lekk": ("11791", "KOSVREGLekkVann0000", "Andelen vann som lekker ut fra ledningene"),
     "vannror": ("11791", "KOSVREGfornyetle0001", "Andelen av vannledningene som fornyes per år"),
     "vanngebyr": ("11791", "KOSaarsgebyrvann0000", "Årsgebyr for vann uten mva."),
-    "inst": ("12209", "KOSsykhjand80aar0000", "Andelen over 80 år på institusjon"),
-    "hjemme": ("12209", "KOShjtj80aarover0001", "Andelen over 80 år som bruker hjemmetjenester"),
+    "inst": ("12209", "KOSsykhjand80aar0000", "Andelen på 80 år og eldre på institusjon"),
+    "hjemme": ("12209", "KOShjtj80aarover0001", "Andelen på 80 år og eldre som bruker hjemmetjenester"),
     "under67": ("12209", "KOShjtj066aarand0000", "Andelen brukere av hjemmetjenester som er under 67 år"),
     "dogn": ("12209", "KOSBDU253261oppd0000", "Utgifter per oppholdsdøgn i institusjon"),
     "fag": ("12209", "KOSandelmhelseut0000", "Andelen årsverk i omsorgstjenesten med helsefaglig utdanning"),
@@ -97,7 +94,7 @@ def kept(name: str, address: str) -> Any:
     """A file of data, asked for once a day and kept in the work folder."""
     path = WORK / "data" / f"{date.today().isoformat()}-{name}.json"
     if not path.exists():
-        with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": AGENT}), timeout=90) as answer:
+        with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": asking.AGENT}), timeout=90) as answer:
             body = answer.read()
         json.loads(body)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -167,7 +164,7 @@ def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[s
     for name, statement in own["facts"].items():
         facts[name] = {"source": {"tf": "tf", "sone": "soner", "dsb": "dsb"}[name], "statement": statement}
     for name, fact in everything["for_all"].items():
-        if (name == "esa" and "sone" not in facts) or (name in ("sfo", "sfo-sone") and not own["least_central"]):
+        if (name == "esa" and "sone" not in facts) or (name == "sfo" and not own["least_central"]):
             continue
         facts[name] = dict(fact)
     if (live(code).get("robek") or {}).get("listed"):
@@ -233,26 +230,8 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
     """One public address read as text. robots.txt is asked first and obeyed, and a site that refuses programs is left alone."""
     parts = urllib.parse.urlsplit(url)
     host = parts.hostname or ""
-    if host.endswith("lovdata.no"):
-        return "NOT READ: no program asks for lovdata.no's pages"
-    if host.endswith("regjeringen.no"):
-        return "NOT READ: regjeringen.no refuses programs on some networks, so it is asked on none. Use another publisher, and say in the summary what was not read"
-    if re.search(r"elementscloud|onacos|360online|einnsyn", host):
-        return "NOT READ: case papers in a meeting portal can name private persons, and these sites refuse programs"
-    robots = urllib.robotparser.RobotFileParser()
-    try:
-        with urllib.request.urlopen(urllib.request.Request(f"{parts.scheme}://{parts.netloc}/robots.txt", headers={"User-Agent": AGENT}), timeout=30) as answer:
-            said = answer.read().decode("utf-8", "replace")
-        robots.parse([] if "<html" in said[:500].lower() else said.splitlines())
-    except urllib.error.HTTPError as error:
-        if error.code in (401, 403, 429) or error.code >= 500:
-            return f"NOT READ: {host} refuses programs ({error.code}). Do not go around it. Use another source, and say so in the summary."
-        robots.parse([])
-    except OSError as error:
-        return f"NOT READ: {host} gave no answer ({error})"
-    asked = urllib.parse.quote(url, safe=":/?=&%#()+,;@")
-    if not all(robots.can_fetch(agent, asked) for agent in (AGENT, "ClaudeBot")):
-        return f"NOT READ: robots.txt at {host} closes this address. Do not go around it. Use another source, and say so in the summary."
+    if why := asking.refusal(url):
+        return f"NOT READ: {why}"
     out = folder(code)
     out.mkdir(parents=True, exist_ok=True)
     if "framsikt.net" in host and re.search(r"/(bm|ps|mr)-", url):
@@ -261,19 +240,17 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
         chapters = framsikt.dump(base, out / name)
         return f"{chapters} chapters in {out / name} (see INDEX.txt)" if chapters else "NOT READ: no chapters there. A guessed Framsikt address answers also when it is wrong."
     time.sleep(1)
+    try:
+        body = asking.get(url)   # also before a browser draws the page: a redirect to a closed site ends here
+    except OSError as error:
+        return f"NOT READ: {error}"
     if drawn:
         text = subprocess.run(["node", "-e", "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({userAgent:process.argv[2]});const r=await p.goto(process.argv[1],"
-                               "{timeout:40000});if(r&&!r.ok()){console.error('HTTP '+r.status());process.exit(1)}await p.waitForTimeout(4000);console.log(await p.innerText('body'));await b.close()})()", url, AGENT],
+                               "{timeout:40000});if(r&&!r.ok()){console.error('HTTP '+r.status());process.exit(1)}await p.waitForTimeout(4000);console.log(await p.innerText('body'));await b.close()})()", url, asking.AGENT],
                               capture_output=True, text=True, check=False).stdout
         if not text.strip():
             return "NOT READ: the page gave no text"
     else:
-        try:
-            with urllib.request.urlopen(urllib.request.Request(asked, headers={"User-Agent": AGENT, "Accept-Encoding": "gzip"}), timeout=90) as answer:
-                body = answer.read(80_000_000)
-        except OSError as error:
-            return f"NOT READ: {error}"
-        body = gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body
         if body[:5] == b"%PDF-":
             text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=body, capture_output=True, check=False).stdout.decode("utf-8", "replace")
         elif body[:2] == b"PK":
@@ -338,10 +315,12 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     faults: list[str] = []
     given, sources, _ = national(code, everything)
     own, own_sources = draft.get("own_facts", {}), draft.get("own_sources", {})
-    if extra := set(draft) - {*PARTS, "own_facts", "own_sources", "rests_on", "state", "written_on", "generated_by"}:
+    if extra := set(draft) - {*PARTS, "own_facts", "own_sources", "rests_on", "council_unread", "state", "written_on", "generated_by"}:
         faults.append(f"fields that are not known: {sorted(extra)}")
     line: dict[str, Any] = {"id": f"kommune_brief-{code}", "kind": "kommune_brief", "region_code": code, "written_on": draft.get("written_on") or date.today().isoformat(),
                             "generated_by": draft.get("generated_by", everything["generated_by"]), "review_status": "unreviewed", **{k: draft[k] for k in PARTS}, "facts": {}, "sources": {}, "figures_sha256": ""}
+    if draft.get("council_unread") is not None:
+        line["council_unread"] = draft["council_unread"]   # the page says it in a box beside the text (#739)
     texts, ids = pages(code), fact_ids(line)
     for name in ids:
         if name in own:
@@ -357,7 +336,7 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
                 found = find(quote, texts.get(address(source["url"]), []))
                 if not found and address(source["url"]) in texts:
                     faults.append(f"{name}: QUOTE NOT FOUND at {source['url']}: {quote[:90]}")
-                passages.append(found[0] if found else " ".join(quote.split()))
+                passages.append(re.sub(r"\s*\|\s*", " ", found[0]).strip() if found else " ".join(quote.split()))
             if not passages or not are_passages(passages):
                 faults.append(f"{name}: needs 1 to {PASSAGES} quotes, each {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and not shortened; now {[len(p) for p in passages]}")
             line["facts"][name] = {"source": fact["source"], "statement": fact["statement"], "passages": passages}
@@ -373,7 +352,7 @@ def line_of(draft: Mapping[str, Any], code: str, figures: Figures, everything: M
     return line, faults
 
 
-def author_faults(draft: Mapping[str, Any], robek: bool) -> tuple[list[str], list[str]]:
+def author_faults(draft: Mapping[str, Any], robek: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     """What an author must mend, and what a reader must look at."""
     faults, look = [], []
     words = 0
@@ -388,6 +367,8 @@ def author_faults(draft: Mapping[str, Any], robek: bool) -> tuple[list[str], lis
             look.append(f"{where}: does the source carry «{m[0]}»? {text[:110]}")
         if _GRANT.search(text):
             look.append(f"{where}: money from the state. Does it hold after Stortinget's vote? See sheet: {text[:110]}")
+        if "over 80 år" in text and re.search(r"\{(pop:80\+|per80|sum:80\+|diff:80\+)", text):
+            look.append(f"{where}: SSB counts those who are 80 as well. Say «80 år og eldre»: {text[:110]}")
         if where.endswith("gives") and not re.search(r"\bkan\b", text, re.IGNORECASE):
             look.append(f"{where}: a possible effect told as certain? {text[:110]}")
     if not WORDS[0] <= words <= WORDS[1]:
@@ -402,20 +383,24 @@ def author_faults(draft: Mapping[str, Any], robek: bool) -> tuple[list[str], lis
     rests = draft.get("rests_on")
     if rests not in RESTS:
         faults.append(f"rests_on must say what the text rests on: {', '.join(f'{k} ({v})' for k, v in RESTS.items())}")
-    elif rests != "council" and not re.search(r"kommunestyre|bystyre|budsjett", " ".join(draft["unsure"]), re.IGNORECASE):
-        faults.append("unsure must say that the kommunestyre's own decision on the budget for 2027 could not be read, and what the text rests on instead")
+    elif rests == "council" and draft.get("council_unread") is not None:
+        faults.append("council_unread is only for a text that does not rest on the kommunestyre's own decision")
+    elif rests != "council" and not isinstance(draft.get("council_unread"), dict):
+        faults.append('council_unread is missing: {"read": "what was read in its place, in words", "dated": "2026-11-24" or null}, or read and dated both null when no budget was read')
+    elif rests != "council" and (draft["council_unread"].get("read") is None) != (rests == "none"):
+        faults.append('council_unread: read is null when, and only when, rests_on is "none"')
     everything = " ".join(t for _, _, t, _ in said)
-    if robek and "ROBEK" not in everything:
+    if robek.get("listed") and "ROBEK" not in everything:
         faults.append("the kommune is in ROBEK and the text does not say so: name the fact robek")
-    if not robek and "ROBEK" in everything:
-        look.append("the text names ROBEK, and the kommune is not on the list of 9 October 2026")
+    if not robek.get("listed") and "ROBEK" in everything:
+        look.append(f"the text names ROBEK, and the kommune is not on the list of {robek.get('as_of')}")
     return faults, look
 
 
 def judge(code: str, figures: Figures, everything: Mapping[str, Any]) -> tuple[dict[str, Any], list[str], list[str]]:
     draft = draft_of(code)
     line, faults = line_of(draft, code, figures, everything)
-    more, look = author_faults(draft, bool((live(code).get("robek") or {}).get("listed")))
+    more, look = author_faults(draft, live(code).get("robek") or {})
     _, reasons = check(line, figures)
     return line, faults + more + reasons, look
 

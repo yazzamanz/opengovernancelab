@@ -1,6 +1,10 @@
 {
  "state": "judged",
  "rests_on": "older",
+ "council_unread": {
+  "read": "budsjettet for 2026 og planen kommunestyret vedtok sammen med det",
+  "dated": "2025-12-16"
+ },
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",

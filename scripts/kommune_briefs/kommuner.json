@@ -1,9 +1,10 @@
 {
- "about": "What scripts/kommune_briefs/brief.py knows of each kommune before anyone has read its own pages: facts in words from the national sources named here, and links to its budget that a program found on 24 December 2026. Not checked one by one.",
+ "about": "What scripts/kommune_briefs/brief.py knows of each kommune before anyone has read its own pages. The facts per kommune are made from the sources named here by national_facts.py, which can be run again at any time to compare. The facts for all kommuner are sentences a model wrote (unreviewed), and the same program looks up the words they rest on. The links to budgets were found by a program on 24 December 2026 and are only a place to start.",
  "generated_by": {
   "model": "Claude Opus",
   "version": "5.6"
  },
+ "review_status": "unreviewed",
  "left_to_others": [
   "1514",
   "1515",
@@ -416,11 +417,7 @@
  "for_all": {
   "sfo": {
    "source": "innst",
-   "statement": "Fra 1. august 2027 blir deler av SFO-uka gratis også på fjerde trinn i de minst sentrale kommunene."
-  },
-  "sfo-sone": {
-   "source": "innst",
-   "statement": "Pengene til gratis SFO på fjerde trinn gjelder de tre minst sentrale av seks sentralitetssoner."
+   "statement": "Et flertall i kommunalkomiteen på Stortinget foreslo i budsjettet for 2027 penger til noen timer gratis SFO også på fjerde trinn fra 1. august, i kommuner i de tre minst sentrale av seks klasser."
   },
   "valg": {
    "source": "valg",
@@ -445,8 +442,8 @@
   "soner": {
    "publisher": "Skatteetaten",
    "title": "Arbeidsgiveravgift: soneinndeling",
-   "url": "https://www.skatteetaten.no/satser/arbeidsgiveravgift---soneinndeling/",
-   "read_on": "2026-12-24"
+   "url": "https://www.skatteetaten.no/satser/arbeidsgiveravgift-soneinndeling/",
+   "read_on": "2026-12-25"
   },
   "dsb": {
    "publisher": "DSB",
@@ -474,9 +471,9 @@
   },
   "innst": {
    "publisher": "Stortinget",
-   "title": "Innst. 2 S (2026–2027), finanskomiteens innstilling om statsbudsjettet for 2027",
-   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-002s/?all=true",
-   "read_on": "2026-12-23"
+   "title": "Innst. 16 S (2026–2027), kommunal- og forvaltningskomiteens innstilling om statsbudsjettet for 2027",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-016s/?all=true",
+   "read_on": "2026-12-25"
   }
  },
  "kommuner": {
@@ -529,7 +526,7 @@
    "least_central": false,
    "facts": {
     "tf": "Haugesund er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Haugesund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Haugesund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud"
@@ -553,7 +550,7 @@
    "least_central": true,
    "facts": {
     "tf": "Sokndal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Sokndal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sokndal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -599,7 +596,7 @@
    "least_central": false,
    "facts": {
     "tf": "Klepp er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Klepp svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Klepp svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -624,7 +621,7 @@
    "least_central": false,
    "facts": {
     "tf": "Gjesdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Gjesdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gjesdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp_2027-2030"
@@ -637,7 +634,7 @@
    "least_central": false,
    "facts": {
     "tf": "Sola er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Sola svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sola svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.sola.kommune.no/_f/p1/i7933a891-4467-4358-9e79-f2c0d8cf0e14/hop-2027-2030-forslag-frp.pdf",
@@ -653,7 +650,7 @@
    "least_central": false,
    "facts": {
     "tf": "Randaberg er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Randaberg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Randaberg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -678,7 +675,7 @@
    "facts": {
     "tf": "Hjelmeland er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Hjelmeland er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hjelmeland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hjelmeland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak"
@@ -692,7 +689,7 @@
    "facts": {
     "tf": "Suldal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Suldal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Suldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Suldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak",
@@ -708,7 +705,7 @@
    "facts": {
     "tf": "Sauda er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Sauda er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sauda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sauda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -720,7 +717,7 @@
    "facts": {
     "tf": "Kvitsøy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
     "sone": "Kvitsøy er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Kvitsøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvitsøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -731,7 +728,7 @@
    "least_central": true,
    "facts": {
     "tf": "Bokn er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Bokn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bokn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -742,7 +739,7 @@
    "least_central": true,
    "facts": {
     "tf": "Tysvær er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Tysvær svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Tysvær svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/home",
@@ -756,7 +753,7 @@
    "least_central": true,
    "facts": {
     "tf": "Karmøy er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Karmøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Karmøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030",
@@ -790,7 +787,7 @@
    "least_central": true,
    "facts": {
     "tf": "Vindafjord er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Vindafjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vindafjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/vindafjord/bm-2026-budsjett26op2629ks#/",
@@ -804,7 +801,7 @@
    "least_central": true,
    "facts": {
     "tf": "Kristiansund er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Kristiansund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kristiansund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -816,7 +813,7 @@
    "facts": {
     "tf": "Molde er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Deler av Molde er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Molde svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Molde svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/",
@@ -843,7 +840,7 @@
    "facts": {
     "tf": "Vanylven er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Vanylven er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Vanylven svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vanylven svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/vanylven/bm-2026-okplan_2026#/"
@@ -857,7 +854,7 @@
    "facts": {
     "tf": "Sande er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Sande er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sande svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sande svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/sande/bm-2026-okonomiplan_2026-2029_kstvedtak_#/"
@@ -884,7 +881,7 @@
    "least_central": true,
    "facts": {
     "tf": "Ulstein er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Ulstein svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ulstein svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/ulstein/bm-2026-vedtekenokonomiplan2026-2029",
@@ -898,7 +895,7 @@
    "least_central": true,
    "facts": {
     "tf": "Hareid er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Hareid svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hareid svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027"
@@ -911,7 +908,7 @@
    "least_central": true,
    "facts": {
     "tf": "Ørsta er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Ørsta svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ørsta svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/orsta/bm-2027-budsjett_2027#/"
@@ -925,7 +922,7 @@
    "facts": {
     "tf": "Stranda er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Stranda er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Stranda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Stranda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir"
@@ -939,7 +936,7 @@
    "facts": {
     "tf": "Sykkylven er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Sykkylven er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sykkylven svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sykkylven svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -950,7 +947,7 @@
    "least_central": true,
    "facts": {
     "tf": "Sula er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Sula svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sula svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/"
@@ -975,13 +972,12 @@
    "facts": {
     "tf": "Vestnes er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Vestnes er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Vestnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vestnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730",
     "https://www.vestnes.kommune.no/_f/p1/i8a5b7c28-de6f-4e89-af66-6d3ff69aba1f/framsiktpdf-2027-2030-rev.pdf",
-    "https://www.vestnes.kommune.no/tenester/administrasjon-og-okonomi/planar-og-styringsdokument/kunngjeringar-og-hoyringar/offentleg-ettersyn-hoyring-budsjett-2027-okonomi-og-handlingsplan-2027-2030.14269.aspx",
-    "https://twitter.com/intent/tweet?url=https%3a%2f%2fwww.vestnes.kommune.no%2ftenester%2fadministrasjon-og-okonomi%2fplanar-og-styringsdokument%2fkunngjeringar-og-hoyringar%2foffentleg-ettersyn-hoyring-budsjett-2027-okonomi-og-handlingsplan-2027-2030.14269.aspx&amp;text=Kunngjeringar+og+høyringar"
+    "https://www.vestnes.kommune.no/tenester/administrasjon-og-okonomi/planar-og-styringsdokument/kunngjeringar-og-hoyringar/offentleg-ettersyn-hoyring-budsjett-2027-okonomi-og-handlingsplan-2027-2030.14269.aspx"
    ]
   },
   "1539": {
@@ -1006,7 +1002,7 @@
    "facts": {
     "tf": "Aukra er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
     "sone": "Aukra er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Aukra svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Aukra svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1017,7 +1013,7 @@
    "least_central": true,
    "facts": {
     "tf": "Averøy er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Averøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Averøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/aver%C3%B8y/bm-2026-vedtatt_budsjett_og_okonomiplan_2026-2029#/"
@@ -1045,7 +1041,7 @@
    "facts": {
     "tf": "Tingvoll er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Tingvoll er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Tingvoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Tingvoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/tingvoll/bm-2026-vedtatt_budsjett_og_okonomiplan_2026-29#/generic/summary/81c84903-5a3e-4db1-b197-c90b340ab2a8-cn?scrollTo=81c84903-5a3e-4db1-b197-c90b340ab2a8-customNode&returnScrollId=%23frontPageCentralChap3"
@@ -1085,7 +1081,7 @@
    "facts": {
     "tf": "Smøla er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Smøla er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Smøla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Smøla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/home",
@@ -1100,7 +1096,7 @@
    "facts": {
     "tf": "Aure er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Aure er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Aure svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Aure svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1112,7 +1108,7 @@
    "facts": {
     "tf": "Volda er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Deler av Volda er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Volda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Volda svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/",
@@ -1131,7 +1127,7 @@
    "facts": {
     "tf": "Fjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Fjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Fjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Fjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1246,7 +1242,7 @@
    },
    "links": [
     "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/",
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/vega/59fab02d-35b3-4f97-8475-acb407c4f833/bm-2027-hpvega2027#/home"
+    "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027"
    ]
   },
   "1816": {
@@ -1290,7 +1286,7 @@
    "facts": {
     "tf": "Alstahaug er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Alstahaug er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Alstahaug svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Alstahaug svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/alstahaug/bm-2027-budsjett_2027_forslag_kom_dir#/home?returnScrollId=%23frontPageGraphicalElement0",
@@ -1307,7 +1303,7 @@
    "facts": {
     "tf": "Leirfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Leirfjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Leirfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Leirfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027",
@@ -1323,7 +1319,7 @@
    "facts": {
     "tf": "Vefsn er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Vefsn er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Vefsn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vefsn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.vefsn.kommune.no/download/18.8b0af3e1a1a1a222c124ab/1793960277334/%C3%98konomiplan%202027-2030%20presentasjon%20K%20dir.pptx",
@@ -1351,7 +1347,7 @@
    "facts": {
     "tf": "Hattfjelldal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Hattfjelldal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hattfjelldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hattfjelldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://hattfjelldal.kommune.no/_f/p1/ic946f1d3-097f-4082-892b-fd372fb8ef2c/utskrift-sak-2826-forslag-til-budsjett-2027-med-okonomiplan-2027-2030-for-kontrollarbeidetpdf.PDF",
@@ -1400,7 +1396,7 @@
     "dsb": "Hemnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/hemnes/9f5f8f29-607d-4654-a861-de7ff0893141/bm-2027-hop2730#/"
+    "https://pub.framsikt.net/2027/hemnes/bm-2027-hop2730"
    ]
   },
   "1833": {
@@ -1411,7 +1407,7 @@
    "facts": {
     "tf": "Rana er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Rana er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Rana svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Rana svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/plan/rana/plan-95d0e693-5baf-4d70-897b-532d79ecd3d6-39640/#/",
@@ -1449,7 +1445,7 @@
    "facts": {
     "tf": "Træna er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Træna er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Træna svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Træna svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/traena/bm-2027-okplan27"
@@ -1463,7 +1459,7 @@
    "facts": {
     "tf": "Rødøy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Rødøy er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Rødøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Rødøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/rodoy/bm-2026-vedtatt#/home"
@@ -1477,7 +1473,7 @@
    "facts": {
     "tf": "Meløy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Meløy er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Meløy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Meløy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.meloy.kommune.no/globalassets/dokumentarkiv/politikk-og-administrasjon/budsjett/budsjett-2027/saksprotokoll-kst.pdf",
@@ -1493,7 +1489,7 @@
    "facts": {
     "tf": "Gildeskål er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Gildeskål er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gildeskål svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gildeskål svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.gildeskal.kommune.no/download/18.30f0a63f1a1f8c39f692a26/1795615377460/Saksprotokoll%20Budsjett%202027%20-%20Handlingsdel%20og%20%C3%B8konomiplan%202027%20-%202030.pdf"
@@ -1507,7 +1503,7 @@
    "facts": {
     "tf": "Beiarn er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Beiarn er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Beiarn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Beiarn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.beiarn.kommune.no/download/18.65ae73eb1a1ce5678b92edb/1795160506655/R%C3%A5dmannens%20budsjettforslag%202027-2030.pdf",
@@ -1535,7 +1531,7 @@
    "facts": {
     "tf": "Fauske er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Fauske er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Fauske svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Fauske svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/fauske/bm-2027-handlings-_og_okonomiplan_2027-2030",
@@ -1568,7 +1564,7 @@
    "facts": {
     "tf": "Steigen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Steigen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Steigen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Steigen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/steigen/bm-2027-vedtatt_handlings_og_okonomiplan",
@@ -1583,7 +1579,7 @@
    "facts": {
     "tf": "Lødingen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Lødingen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Lødingen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lødingen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/lodingen/bm-2026-plan_2026-2029/#/home"
@@ -1622,7 +1618,7 @@
    "facts": {
     "tf": "Værøy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Værøy er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Værøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Værøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1634,7 +1630,7 @@
    "facts": {
     "tf": "Flakstad er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Flakstad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Flakstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Flakstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1685,7 +1681,7 @@
    "facts": {
     "tf": "Bø er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Bø er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Bø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/bo/bm-2027-op27"
@@ -1753,7 +1749,7 @@
    "facts": {
     "tf": "Hamarøy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Hamarøy er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hamarøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hamarøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/hamaroy/bm-2027-forslag2027_2030",
@@ -1779,7 +1775,7 @@
    "least_central": false,
    "facts": {
     "tf": "Moss er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Moss svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Moss svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/moss/bm-2027-plan#/",
@@ -1797,7 +1793,7 @@
    "least_central": false,
    "facts": {
     "tf": "Sarpsborg er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Sarpsborg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sarpsborg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sarpsborg/bm-2027-hp_2027-2030#/"
@@ -1848,7 +1844,7 @@
    "least_central": false,
    "facts": {
     "tf": "Våler er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Våler svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Våler svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/vaaler/bm-2027-vedtaket27#/",
@@ -1862,7 +1858,7 @@
    "least_central": false,
    "facts": {
     "tf": "Skiptvet er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Skiptvet svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Skiptvet svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/skiptvet/bm-2026-budsjett_2026"
@@ -1952,7 +1948,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lillestrøm er blant de mest sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Lillestrøm svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lillestrøm svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1963,7 +1959,7 @@
    "least_central": false,
    "facts": {
     "tf": "Nordre Follo er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Nordre Follo svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nordre Follo svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -1974,11 +1970,11 @@
    "least_central": false,
    "facts": {
     "tf": "Ullensaker er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Ullensaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ullensaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/ullensaker/bm-2027-budsjett_27-30_etter_statsbudsjett#/",
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/ullensaker/dc464431-4e6f-4c24-9698-54b813944626/bm-2027-spm_og_svar#/",
+    "https://pub.framsikt.net/2027/ullensaker/bm-2027-spm_og_svar",
     "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/rodgront-budsjettforslag-2027---ferdig.pdf",
     "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/budsjett--og-okonomiplan-2027-2030-versjon-etter-statsbudsjettet.pdf",
     "https://www.ullensaker.kommune.no/contentassets/2e9071b838a445258b792f9dadca0da4/24-11-2026-borgerlig-budsjett-2027---okonomiplanperioden-2027-2030.pdf"
@@ -2004,7 +2000,7 @@
    "least_central": false,
    "facts": {
     "tf": "Frogn er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Frogn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Frogn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2029,7 +2025,7 @@
    "least_central": false,
    "facts": {
     "tf": "Ås er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Ås svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ås svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/aas/bm-2027-hp27-30#/",
@@ -2056,7 +2052,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lørenskog er blant de mest sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Lørenskog svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lørenskog svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/lorenskog/bm-2027-bu_2027#/",
@@ -2070,7 +2066,7 @@
    "least_central": false,
    "facts": {
     "tf": "Rælingen er blant de mest sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Rælingen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Rælingen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2081,7 +2077,7 @@
    "least_central": false,
    "facts": {
     "tf": "Aurskog-Høland er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Aurskog-Høland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Aurskog-Høland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak",
@@ -2095,7 +2091,7 @@
    "least_central": false,
    "facts": {
     "tf": "Nes er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Nes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027#/",
@@ -2126,7 +2122,7 @@
    "least_central": false,
    "facts": {
     "tf": "Nittedal er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Nittedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nittedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2137,7 +2133,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lunner er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Lunner svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lunner svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2148,7 +2144,7 @@
    "least_central": false,
    "facts": {
     "tf": "Jevnaker er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Jevnaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Jevnaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/jevnaker/bm-2027-okonomiplan26-30#/",
@@ -2163,7 +2159,7 @@
    "least_central": false,
    "facts": {
     "tf": "Nannestad er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Nannestad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nannestad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nannestad/bm-2027-okonomiplan_2027-2030#/",
@@ -2177,7 +2173,7 @@
    "least_central": false,
    "facts": {
     "tf": "Eidsvoll er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Eidsvoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Eidsvoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/eidsvoll/bm-2027-hop27-30#/generic/summary/psqaquestionrounds/243",
@@ -2194,7 +2190,7 @@
    "least_central": true,
    "facts": {
     "tf": "Hurdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Hurdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hurdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/hurdal/bm-2027-okplan-27-30-forslag#/",
@@ -2209,7 +2205,7 @@
    "least_central": false,
    "facts": {
     "tf": "Drammen er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Drammen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Drammen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2248,7 +2244,7 @@
     "dsb": "Hole svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/hole/e98985b9-c295-4976-b49b-744a78f126b8/bm-2027-budsjett_hole_kommune_2027#/home?pid=graphs",
+    "https://pub.framsikt.net/2027/hole/bm-2027-budsjett_hole_kommune_2027",
     "https://www.hole.kommune.no/download/18.65ae73eb1a1ce5678b92ab3/1795086421976/%C3%85rsbudsjett_2027__konomiplan_2027_2030_16764_1_A_2799908.pdf",
     "https://www.hole.kommune.no/download/18.8a840121a27429f017148/1797261379709/Sv%20Budsjett%202027%20per%2014-12-26.pdf",
     "https://www.hole.kommune.no/download/18.580f3e481a23a662a9b1776/1796763887178/Sp%20og%20Frp%20-%20Justert%20forslag%20til%20budsjett%202027.pdf",
@@ -2263,7 +2259,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lier er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Lier svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lier svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/lier/bm-2027-kp2730kd#/",
@@ -2281,7 +2277,7 @@
    "least_central": false,
    "facts": {
     "tf": "Øvre Eiker er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Øvre Eiker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Øvre Eiker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/ovreeiker/bm-2027-khd-27-30",
@@ -2296,7 +2292,7 @@
    "least_central": false,
    "facts": {
     "tf": "Modum er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Modum svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Modum svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/modum/bm-2027-kst2027#/",
@@ -2326,7 +2322,7 @@
    "facts": {
     "tf": "Flå er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
     "sone": "Flå er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Flå svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Flå svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2354,7 +2350,7 @@
    "facts": {
     "tf": "Gol er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Gol er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gol svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gol svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2366,7 +2362,7 @@
    "facts": {
     "tf": "Hemsedal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Hemsedal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hemsedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hemsedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27",
@@ -2418,7 +2414,7 @@
    "facts": {
     "tf": "Sigdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Sigdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sigdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sigdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2429,7 +2425,7 @@
    "least_central": true,
    "facts": {
     "tf": "Flesberg er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Flesberg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Flesberg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2493,7 +2489,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lillehammer er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Lillehammer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lillehammer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2504,7 +2500,7 @@
    "least_central": false,
    "facts": {
     "tf": "Gjøvik er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Gjøvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gjøvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/gjovik/bm-2027-styringsdokument_2027-2030_ny"
@@ -2517,7 +2513,7 @@
    "least_central": false,
    "facts": {
     "tf": "Ringsaker er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Ringsaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ringsaker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/ringsaker/bm-2027-budsjett_2027#/",
@@ -2532,7 +2528,7 @@
    "least_central": false,
    "facts": {
     "tf": "Løten er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Løten svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Løten svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2567,7 +2563,7 @@
    "facts": {
     "tf": "Sør-Odal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Sør-Odal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sør-Odal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sør-Odal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2579,10 +2575,10 @@
    "facts": {
     "tf": "Eidskog er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Eidskog er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Eidskog svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Eidskog svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/eidskog/05f4b2f9-b110-41cc-b9e4-385d50642619/bm-2027-okonomiplan_2027-2023#/"
+    "https://pub.framsikt.net/2027/eidskog/bm-2027-okonomiplan_2027-2023"
    ]
   },
   "3417": {
@@ -2604,7 +2600,7 @@
    "facts": {
     "tf": "Åsnes er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Åsnes er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Åsnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Åsnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2627,7 +2623,7 @@
    "least_central": false,
    "facts": {
     "tf": "Elverum er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Elverum svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Elverum svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2639,7 +2635,7 @@
    "facts": {
     "tf": "Trysil er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Trysil er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Trysil svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Trysil svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/trysil/bm-2027-2027-2030-kommunestyrets-vedtak#/"
@@ -2653,7 +2649,7 @@
    "facts": {
     "tf": "Åmot er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Åmot er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Åmot svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Åmot svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2024/amot/bm-2024-%C3%A5rsbudsjett_2024_-_%C3%B8konomiplan_2025-2027#/",
@@ -2668,7 +2664,7 @@
    "facts": {
     "tf": "Stor-Elvdal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Stor-Elvdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Stor-Elvdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Stor-Elvdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/stor-elvdal/bm-2026-2026-2029",
@@ -2697,7 +2693,7 @@
    "facts": {
     "tf": "Engerdal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Engerdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Engerdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Engerdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2712,7 +2708,7 @@
     "dsb": "Tolga svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/tolga/c844074e-fe60-49e1-8d3e-9cae621eaf61/bm-2027-tolga_kommune"
+    "https://pub.framsikt.net/2027/tolga/bm-2027-tolga_kommune"
    ]
   },
   "3427": {
@@ -2752,7 +2748,7 @@
    "facts": {
     "tf": "Folldal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Folldal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Folldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Folldal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/folldal/bm-2027-budsjett2027_okonomiplan2027-2030#/",
@@ -2767,7 +2763,7 @@
    "facts": {
     "tf": "Os er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Os er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Os svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Os svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.os.kommune.no/_f/p2/i4e562d4c-d73d-4418-8a79-9f6252910516/formannskapets-forslag-til-okonomiplan-2027.pdf"
@@ -2807,7 +2803,7 @@
    "facts": {
     "tf": "Skjåk er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Skjåk er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Skjåk svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Skjåk svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/skjaak/bm-2027-testdokument#/"
@@ -2835,7 +2831,7 @@
    "facts": {
     "tf": "Vågå er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Vågå er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Vågå svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vågå svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/",
@@ -2877,7 +2873,7 @@
    "facts": {
     "tf": "Sør-Fron er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Sør-Fron er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sør-Fron svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sør-Fron svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sor-fron/bm-2027-bud_okplan_2027_2030_fsk_instilling#/"
@@ -2905,7 +2901,7 @@
    "least_central": true,
    "facts": {
     "tf": "Øyer er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Øyer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Øyer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://oyer.kommune.no/_f/p3/i5537ccab-54ac-4f01-8c40-9daf040d76fd/okonomiplan-2027-2030-budsjett-2027-formannskapets-innstilling-01122026.pdf",
@@ -2921,7 +2917,7 @@
    "facts": {
     "tf": "Gausdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Gausdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gausdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gausdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2024/gausdal/bm-2024-gk_ha_oek_24-27_vedtatt"
@@ -2945,7 +2941,7 @@
    "least_central": false,
    "facts": {
     "tf": "Vestre Toten er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Vestre Toten svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vestre Toten svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -2972,7 +2968,7 @@
    "facts": {
     "tf": "Søndre Land er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Søndre Land er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Søndre Land svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Søndre Land svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sondreland/bm-2027-bud_forslag27-30",
@@ -3016,7 +3012,7 @@
    "facts": {
     "tf": "Etnedal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Etnedal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Etnedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Etnedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3070,7 +3066,7 @@
    },
    "links": [
     "https://pub.framsikt.net/2026/vang/bm-2026-okonomiplan_2026-2029#/",
-    "https://apppublishframsikt-staging.azurewebsites.net/2025/vang/5f47c40e-36f0-4328-a5d3-82a90656d865/bm-2025-okonomiplan_2025-2028/#/"
+    "https://pub.framsikt.net/2025/vang/bm-2025-okonomiplan_2025-2028"
    ]
   },
   "3901": {
@@ -3158,7 +3154,7 @@
    "least_central": false,
    "facts": {
     "tf": "Porsgrunn er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Porsgrunn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Porsgrunn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/porsgrunn/bm-2027-hp2027_2030_kd_forslag",
@@ -3172,7 +3168,7 @@
    "least_central": false,
    "facts": {
     "tf": "Skien er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Skien svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Skien svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/plan/skien/plan-8084aab9-b3c5-45b4-90e6-18ea1825e998-45237/#/",
@@ -3186,7 +3182,7 @@
    "least_central": true,
    "facts": {
     "tf": "Notodden er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Notodden svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Notodden svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/notodden/bm-2027-hop27",
@@ -3215,7 +3211,7 @@
    "least_central": false,
    "facts": {
     "tf": "Bamble er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Bamble svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bamble svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/bamble/bm-2027-forslag_27-30#/home"
@@ -3228,7 +3224,7 @@
    "least_central": true,
    "facts": {
     "tf": "Kragerø er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
-    "dsb": "Kragerø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kragerø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/plan/kragero/plan-f7052802-1aae-474c-bd52-97eec3278b0b-53952/#/generic/summary/52da7dcb-fd86-46bd-ba3f-9687f949e8cd",
@@ -3244,7 +3240,7 @@
    "facts": {
     "tf": "Drangedal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Drangedal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Drangedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Drangedal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.drangedal.kommune.no/globalassets/kommunedirektoren/budsjett/budsjett-og-okonomiplan--2027-30---drangedal-kommune.pdf",
@@ -3263,7 +3259,7 @@
    "facts": {
     "tf": "Nome er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Nome er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Nome svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nome svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nome/bm-2027-okplan2027til2030#/",
@@ -3305,7 +3301,7 @@
    "facts": {
     "tf": "Hjartdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Hjartdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hjartdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hjartdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3364,7 +3360,7 @@
    "facts": {
     "tf": "Fyresdal er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Fyresdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Fyresdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Fyresdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3393,7 +3389,7 @@
     "dsb": "Vinje svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/vinje_gmltenant/d9d10bd1-19b7-4d51-88ca-00ec9035a69c/bm-2027-vedtak_k#/home"
+    "https://pub.framsikt.net/2027/vinje_gmltenant/bm-2027-vedtak_k"
    ]
   },
   "4201": {
@@ -3404,7 +3400,7 @@
    "facts": {
     "tf": "Risør er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Risør er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Risør svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Risør svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.risor.kommune.no/_f/p1/ie31d2afe-f43b-4266-960c-0a2693746947/handlingsprogram-og-okonomiplan-2027-30-med-budsjett-2027.pdf",
@@ -3418,7 +3414,7 @@
    "least_central": false,
    "facts": {
     "tf": "Grimstad er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Grimstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Grimstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/grimstad/bm-2027-budsjettest_27#/",
@@ -3432,7 +3428,7 @@
    "least_central": false,
    "facts": {
     "tf": "Arendal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Arendal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Arendal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/arendal/bm-2027-m#/",
@@ -3477,7 +3473,7 @@
    "least_central": true,
    "facts": {
     "tf": "Farsund er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Farsund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Farsund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3488,7 +3484,7 @@
    "least_central": true,
    "facts": {
     "tf": "Flekkefjord er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Flekkefjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Flekkefjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/flekkefjord/bm-2027-budsjett_2027-2030_bystyrets_vedtak"
@@ -3502,7 +3498,7 @@
    "facts": {
     "tf": "Gjerstad er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Gjerstad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gjerstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gjerstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.gjerstad.kommune.no/_f/p1/icc237d74-7bc8-4e52-9928-d3d4d7632d78/26_691-16-sarutskrift-formannskapets-innstilling-til-handlingsprogram-2027-2030-arsplan-for-2027.pdf",
@@ -3530,7 +3526,7 @@
    "least_central": true,
    "facts": {
     "tf": "Tvedestrand er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Tvedestrand svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Tvedestrand svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.tvedestrand.kommune.no/_f/p1/i6b432212-ab53-4e0c-88f2-25850ef422eb/budsjett-2027-og-okonomiplan-2027-2030_tvedestrand-kommune.pdf",
@@ -3548,7 +3544,7 @@
    "least_central": true,
    "facts": {
     "tf": "Froland er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Froland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Froland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3559,7 +3555,7 @@
    "least_central": false,
    "facts": {
     "tf": "Lillesand er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Lillesand svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lillesand svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/lillesand/bm-2027-op27-30",
@@ -3573,7 +3569,7 @@
    "least_central": true,
    "facts": {
     "tf": "Birkenes er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Birkenes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Birkenes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/",
@@ -3588,7 +3584,7 @@
    "facts": {
     "tf": "Åmli er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Åmli er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Åmli svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Åmli svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.amli.kommune.no/om-oss/styringsdokument/handlingsprogram-og-okonomiplan/"
@@ -3602,10 +3598,10 @@
    "facts": {
     "tf": "Iveland er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Iveland er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Iveland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Iveland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/iveland/692c192d-677c-43c0-af24-f6017d92b66d/bm-2027-vb2027#/"
+    "https://pub.framsikt.net/2027/iveland/bm-2027-vb2027"
    ]
   },
   "4219": {
@@ -3616,7 +3612,7 @@
    "facts": {
     "tf": "Evje og Hornnes er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Evje og Hornnes er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Evje og Hornnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Evje og Hornnes svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/evjeoghornnes/bm-2026-vedtatt#/"
@@ -3644,7 +3640,7 @@
    "facts": {
     "tf": "Valle er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Valle er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Valle svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Valle svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/valle/bm-2027-budsjettvedtak2027#/"
@@ -3672,7 +3668,7 @@
    "least_central": false,
    "facts": {
     "tf": "Vennesla er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Vennesla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vennesla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/vennesla/bm-2027-budsjett2027-2030#/"
@@ -3701,7 +3697,7 @@
    "facts": {
     "tf": "Lyngdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Deler av Lyngdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Lyngdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lyngdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/lyngdal/bm-2027-kst_27#/"
@@ -3715,7 +3711,7 @@
    "facts": {
     "tf": "Hægebostad er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Hægebostad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hægebostad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hægebostad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/h%C3%A6gebostad/bm-2027-op27#/",
@@ -3730,10 +3726,10 @@
    "least_central": true,
    "facts": {
     "tf": "Kvinesdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Kvinesdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvinesdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/kvinesdal/9867bfb6-ca3b-4eaa-8915-41058a063ddb/bm-2027-2027-2030#/"
+    "https://pub.framsikt.net/2027/kvinesdal/bm-2027-2027-2030"
    ]
   },
   "4228": {
@@ -3744,7 +3740,7 @@
    "facts": {
     "tf": "Sirdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Sirdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sirdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sirdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sirdal/bm-2027-hop27-30k-st#/home",
@@ -3759,7 +3755,7 @@
    "least_central": false,
    "facts": {
     "tf": "Bergen er i den nest mest sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Bergen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bergen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/bergen/bm-2027-kortversjon__hop27-20#/",
@@ -3804,7 +3800,7 @@
    "least_central": true,
    "facts": {
     "tf": "Sveio er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Sveio svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sveio svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3816,7 +3812,7 @@
    "facts": {
     "tf": "Bømlo er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Bømlo er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Bømlo svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bømlo svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak",
@@ -3845,10 +3841,10 @@
    "least_central": true,
    "facts": {
     "tf": "Fitjar er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Fitjar svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Fitjar svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/fitjar/ac8535a8-9349-4d8e-b68e-d57311b735bd/bm-2027-b27#/",
+    "https://pub.framsikt.net/2027/fitjar/bm-2027-b27",
     "https://www.fitjar.kommune.no/download/18.101a85621a1ce6889b530fc/1795170243615/Uttale%20til%20budsjett%20for%202027%20-%20fr%C3%A5%20klubben%20v-Rimbareid%20skule.pdf",
     "https://www.fitjar.kommune.no/download/18.2068c53e1a1f8913a6fe5/1795179197492/Uttale%20til%20budsjett%202027%20og%20%C3%B8konomiplan%202027-2030%20fr%C3%A5%20Ungdomsr%C3%A5det.pdf",
     "https://www.fitjar.kommune.no/download/18.12ad6f031a12f89cf393585/1792574741354/statsbudsjettet%202027%20kommuneopplegget.pdf",
@@ -3876,7 +3872,7 @@
    "facts": {
     "tf": "Kvinnherad er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Kvinnherad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Kvinnherad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvinnherad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/kvinnherad/bm-2027-okonomiplan_-_2027_-_2030#/"
@@ -3904,7 +3900,7 @@
    "facts": {
     "tf": "Eidfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Eidfjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Eidfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Eidfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3916,7 +3912,7 @@
    "facts": {
     "tf": "Ulvik er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Ulvik er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Ulvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ulvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -3945,7 +3941,7 @@
    "facts": {
     "tf": "Kvam er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Kvam er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Kvam svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvam svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/kvam/bm-2027-budsjett_2027_politisk_vedtak#/",
@@ -3988,7 +3984,7 @@
    "least_central": true,
    "facts": {
     "tf": "Austevoll er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Austevoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Austevoll svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4002,7 +3998,7 @@
     "dsb": "Øygarden svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/oygarden/6638c05c-a6cc-4450-8c89-f8b5f2a34450/bm-2027-okonomiplan_2027#/"
+    "https://pub.framsikt.net/2027/oygarden/bm-2027-okonomiplan_2027"
    ]
   },
   "4627": {
@@ -4026,7 +4022,7 @@
    "least_central": true,
    "facts": {
     "tf": "Vaksdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
-    "dsb": "Vaksdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vaksdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4049,7 +4045,7 @@
    "least_central": true,
    "facts": {
     "tf": "Osterøy er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Osterøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Osterøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4071,7 +4067,7 @@
    "least_central": true,
    "facts": {
     "tf": "Austrheim er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Austrheim svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Austrheim svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4107,7 +4103,7 @@
    "facts": {
     "tf": "Gulen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Gulen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gulen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gulen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/gulen/bm-2026-budsjett_2026",
@@ -4148,7 +4144,7 @@
    "facts": {
     "tf": "Høyanger er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Høyanger er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Høyanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Høyanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/h%C3%B8yanger/bm-2027-okplan2730#/"
@@ -4162,7 +4158,7 @@
    "facts": {
     "tf": "Vik er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Vik er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Vik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/vik/bm-2027-opvik2027",
@@ -4177,7 +4173,7 @@
    "facts": {
     "tf": "Sogndal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Sogndal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Sogndal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sogndal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4201,7 +4197,7 @@
    "facts": {
     "tf": "Lærdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Lærdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Lærdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lærdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/l%C3%A6rdal/bm-2027-okonomiplan_2027_2030_formannskapets_forslag#/"
@@ -4258,7 +4254,7 @@
    "facts": {
     "tf": "Fjaler er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Fjaler er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Fjaler svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Fjaler svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/fjaler/bm-2027-budsjett_og_handlingsprogram_2027-2030"
@@ -4332,7 +4328,7 @@
    "facts": {
     "tf": "Stryn er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Stryn er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Stryn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Stryn svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2025/stryn/bm-2025-kommunestyret_sitt_vedtak_2025#/"
@@ -4364,7 +4360,7 @@
    "facts": {
     "tf": "Steinkjer er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Deler av Steinkjer er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Steinkjer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Steinkjer svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/steinkjerny/bm-2027-steinkjer_kommune_budsjett_2027-2030",
@@ -4410,7 +4406,7 @@
    "facts": {
     "tf": "Osen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Osen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Osen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Osen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4422,7 +4418,7 @@
    "facts": {
     "tf": "Oppdal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Oppdal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Oppdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Oppdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/oppdal/bm-2027-oplan27-30kommunestyretsvedtak#/",
@@ -4467,7 +4463,7 @@
    "facts": {
     "tf": "Holtålen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Holtålen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Holtålen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Holtålen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/"
@@ -4492,7 +4488,7 @@
    "least_central": false,
    "facts": {
     "tf": "Melhus er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Melhus svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Melhus svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/melhus/bm-2027-hop#/"
@@ -4518,7 +4514,7 @@
    "least_central": false,
    "facts": {
     "tf": "Malvik er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Malvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Malvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4558,7 +4554,7 @@
    "facts": {
     "tf": "Meråker er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Meråker er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Meråker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Meråker svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4569,10 +4565,10 @@
    "least_central": false,
    "facts": {
     "tf": "Stjørdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
-    "dsb": "Stjørdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Stjørdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/stj%C3%B8rdal/92b98fb9-5b6f-43a0-81d0-e9aad5ea82f2/bm-2027-budsjett_2027#/",
+    "https://pub.framsikt.net/2027/stj%C3%B8rdal/bm-2027-budsjett_2027",
     "https://www.stjordal.kommune.no/_f/p3/ia40a83a5-d198-48d7-a8cd-1a3028e5469b/tiltaksliste-budsjett-2027_2030v2-1.pdf",
     "https://www.stjordal.kommune.no/_f/p3/i1791f3cc-5503-4137-b718-e36dbe624401/notat-budsjettforlik-07112026.pdf",
     "https://www.stjordal.kommune.no/_f/p3/i1f7a1c09-f1c5-4df8-b7ac-b2b1abbb9dd5/budsjettdokument-vr-2027.pdf",
@@ -4592,7 +4588,7 @@
    },
    "links": [
     "https://pub.framsikt.net/2026/frosta/bm-2026-kvedtakokplan20262029#/home",
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/frosta/06db536e-fcce-4282-830e-27739033f0a8/bm-2027-strategidokument2026#/home"
+    "https://pub.framsikt.net/2027/frosta/bm-2027-strategidokument2026"
    ]
   },
   "5037": {
@@ -4602,7 +4598,7 @@
    "least_central": true,
    "facts": {
     "tf": "Levanger er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Levanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Levanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4613,7 +4609,7 @@
    "least_central": true,
    "facts": {
     "tf": "Verdal er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
-    "dsb": "Verdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Verdal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nyeverdal/bm-2027-okonomiplan_2027-2030_og_budsjett_2027#/home",
@@ -4631,7 +4627,7 @@
    "facts": {
     "tf": "Snåsa er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Snåsa er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Snåsa svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Snåsa svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/snasa/bm-2026-forslag_26-29#/home"
@@ -4645,7 +4641,7 @@
    "facts": {
     "tf": "Lierne er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Lierne er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Lierne svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lierne svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.lierne.kommune.no/_f/p3/i65a6ea1e-333b-4d51-9871-827d0ac6ac77/vedtatt-budsjett-2027-10122026.pdf"
@@ -4682,7 +4678,7 @@
    "facts": {
     "tf": "Grong er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Grong er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Grong svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Grong svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4694,10 +4690,10 @@
    "facts": {
     "tf": "Høylandet er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Høylandet er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Høylandet svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Høylandet svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/hoylandet/de5a9909-92c5-4b69-a73a-88bfd7b15420/bm-2027-okplan_27_vedtak#/home"
+    "https://pub.framsikt.net/2027/hoylandet/bm-2027-okplan_27_vedtak"
    ]
   },
   "5047": {
@@ -4708,7 +4704,7 @@
    "facts": {
     "tf": "Overhalla er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Overhalla er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Overhalla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Overhalla svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/overhalla/bm-2027-revhop20272030#/",
@@ -4723,7 +4719,7 @@
    "facts": {
     "tf": "Flatanger er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Flatanger er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Flatanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Flatanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.flatanger.kommune.no/download/18.d65bddb1a1f878508230fe/1795680322848/Saksprotokoll%20Budsjett%20og%20%C3%A5rsplan%202027%20og%20%C3%B8konomiplan%20for%20perioden%202027%20-%202030%20-%20Formannskapet.pdf",
@@ -4740,7 +4736,7 @@
    "facts": {
     "tf": "Leka er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Leka er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Leka svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Leka svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/leka/bm-2027-budsjett_2027#/",
@@ -4759,7 +4755,7 @@
     "dsb": "Inderøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2023 eller tidligere."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2023/inderoy/5f5d8a5d-833d-4c97-8281-008cc38a2ba7/bm-2023-budsjett_og_%C3%B8konomiplan_2023/#/"
+    "https://pub.framsikt.net/2023/inderoy/bm-2023-budsjett_og_%C3%B8konomiplan_2023"
    ]
   },
   "5054": {
@@ -4770,7 +4766,7 @@
    "facts": {
     "tf": "Indre Fosen er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Indre Fosen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Indre Fosen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Indre Fosen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/indrefosen/bm-2027-hop_fks#/",
@@ -4799,7 +4795,7 @@
    "facts": {
     "tf": "Hitra er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Hitra er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Hitra svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hitra svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4811,7 +4807,7 @@
    "facts": {
     "tf": "Ørland er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å være omtrent uendret, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Ørland er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Ørland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ørland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.orland.kommune.no/_f/p4/i5481133c-414e-4a50-8e2b-e59cc866a141/budsjett-2026-og-okonomi-og-handlingsplan-2027-2035.pdf"
@@ -4825,7 +4821,7 @@
    "facts": {
     "tf": "Åfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Åfjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Åfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Åfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4837,7 +4833,7 @@
    "facts": {
     "tf": "Orkland er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Deler av Orkland er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Orkland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Orkland svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/orkland/bm-2027-k-dir_forslag_hp27-30_med_sporsmal_og_svar",
@@ -4856,7 +4852,7 @@
    "facts": {
     "tf": "Nærøysund er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Nærøysund er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Nærøysund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nærøysund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.naroysund.kommune.no/_f/p5/i42a8c178-e8fc-4d88-8945-e0e3ba8a939b/budsjett-og-okonomiplan-2027-2030-med-vedtak.pdf"
@@ -4870,7 +4866,7 @@
    "facts": {
     "tf": "Rindal er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Rindal er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Rindal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Rindal svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2026/rindal/bm-2026-rodt_hefte#/home",
@@ -4885,7 +4881,7 @@
    "facts": {
     "tf": "Tromsø er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å vokse mye mindre enn kommunens eget behov for ansatte.",
     "sone": "Tromsø er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Tromsø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Tromsø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4897,10 +4893,10 @@
    "facts": {
     "tf": "Harstad er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Harstad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Harstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Harstad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
-    "https://apppublishframsikt-staging.azurewebsites.net/2027/harstad/5dd4acf3-ef64-4f33-bccd-fc64a33aca6b/bm-2027-hop27#/"
+    "https://pub.framsikt.net/2027/harstad/bm-2027-hop27"
    ]
   },
   "5510": {
@@ -4911,7 +4907,7 @@
    "facts": {
     "tf": "Kvæfjord er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Kvæfjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Kvæfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvæfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4923,7 +4919,7 @@
    "facts": {
     "tf": "Tjeldsund er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Tjeldsund er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Tjeldsund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Tjeldsund svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -4935,7 +4931,7 @@
    "facts": {
     "tf": "Ibestad er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Ibestad er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Ibestad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Ibestad svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/ibestad/bm-2027-okplan27-30#/",
@@ -4953,7 +4949,7 @@
    "facts": {
     "tf": "Gratangen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Gratangen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Gratangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gratangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.gratangen.kommune.no/download/18.1c5cb3ee1a217d9f0a36f4/1795771773372/Vedtak%20For%2023-27,%2024112026,%20Sak%2051_26,%20BUDSJETT_HP%202027%20-%202030.pdf",
@@ -4969,7 +4965,7 @@
    "facts": {
     "tf": "Lavangen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Lavangen er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Lavangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lavangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/lavangen/bm-2027-okonomi_og_handlingsplan_27-30#/",
@@ -4984,7 +4980,7 @@
    "facts": {
     "tf": "Bardu er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Bardu er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Bardu svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Bardu svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/bardu/bm-2027-hop2730#/home"
@@ -5061,7 +5057,7 @@
    "facts": {
     "tf": "Balsfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Balsfjord er i en sone med redusert arbeidsgiveravgift i 2027.",
-    "dsb": "Balsfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Balsfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2026, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5073,7 +5069,7 @@
    "facts": {
     "tf": "Karlsøy er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Karlsøy er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Karlsøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Karlsøy svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5085,7 +5081,7 @@
    "facts": {
     "tf": "Lyngen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Lyngen er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Lyngen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lyngen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5097,7 +5093,7 @@
    "facts": {
     "tf": "Storfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Storfjord er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Storfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Storfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.storfjord.kommune.no/download/18.29ef42b21a217e18a051bc1/1796043326001/Budsjett%20og%20%C3%B8konomiplan%202027%20-%202030%20Formannskapets%20innstilling.pdf"
@@ -5111,7 +5107,7 @@
    "facts": {
     "tf": "Kåfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Kåfjord er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Kåfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kåfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.kafjord.kommune.no/download/18.29ef42b21a217e18a052af8/1796221351465/H%C3%98P_2027-2030_formannskapets_innstilling%20(1).pdf"
@@ -5154,7 +5150,7 @@
    "facts": {
     "tf": "Kvænangen er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Kvænangen er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Kvænangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kvænangen svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.kvanangen.kommune.no/download/18.29ef42b21a217e18a05943/1795764493779/Formannskapets%20innstilling%20-%20Handlingsdel%20av%20kommuneplan%20budsjett%20og%20%C3%B8konomiplan%202027-2030.docx",
@@ -5188,7 +5184,7 @@
    "facts": {
     "tf": "Hammerfest er midt på skalaen for hvor sentral en kommune er. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å vokse.",
     "sone": "Hammerfest er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Hammerfest svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hammerfest svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5200,7 +5196,7 @@
    "facts": {
     "tf": "Sør-Varanger er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, mens kommunens eget behov for ansatte er ventet å være omtrent uendret.",
     "sone": "Sør-Varanger er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Sør-Varanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Sør-Varanger svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2023, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/sorvaranger/bm-2027-okonomiplan2027-2030",
@@ -5217,7 +5213,7 @@
    "facts": {
     "tf": "Vadsø er i den nest minst sentrale av seks klasser. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Vadsø er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Vadsø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vadsø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5229,7 +5225,7 @@
    "facts": {
     "tf": "Karasjok er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Karasjok er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Karasjok svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Karasjok svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/karasjok/bm-2027-budsjett_2027_1"
@@ -5243,7 +5239,7 @@
    "facts": {
     "tf": "Kautokeino er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Kautokeino er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Kautokeino svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Kautokeino svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5255,7 +5251,7 @@
    "facts": {
     "tf": "Loppa er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Loppa er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Loppa svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Loppa svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2023/loppa/bm-2023-hpv/#/",
@@ -5270,7 +5266,7 @@
    "facts": {
     "tf": "Hasvik er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Hasvik er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Hasvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Hasvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5296,7 +5292,7 @@
    "facts": {
     "tf": "Nordkapp er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Nordkapp er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Nordkapp svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Nordkapp svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2025, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/nordkapp/bm-2027-okonomiplan",
@@ -5327,7 +5323,7 @@
    "facts": {
     "tf": "Lebesby er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Lebesby er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Lebesby svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Lebesby svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.lebesby.kommune.no/download/18.6e7f13b81a217f30a601c5f/1796132905783/%C3%98konomiplan%202027-2030.pdf"
@@ -5341,7 +5337,7 @@
    "facts": {
     "tf": "Gamvik er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Gamvik er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Gamvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2024. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Gamvik svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2024. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://www.gamvik.kommune.no/_f/p1/if542712c-b081-484c-9baa-cf3ce722da32/arsbudsjett-2024-okonomiplan-2025-2027.pdf"
@@ -5367,7 +5363,7 @@
    "facts": {
     "tf": "Berlevåg er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Berlevåg er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Berlevåg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Berlevåg svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5379,7 +5375,7 @@
    "facts": {
     "tf": "Båtsfjord er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mye mer enn kommunens eget behov for ansatte.",
     "sone": "Båtsfjord er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Båtsfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Båtsfjord svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2021 eller tidligere, siste øvelse var i 2023 eller tidligere. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": []
   },
@@ -5391,7 +5387,7 @@
    "facts": {
     "tf": "Vardø er blant de minst sentrale kommunene. Tallet på sysselsatte som bor i kommunen, er fra 2024 til 2050 ventet å falle, og mer enn kommunens eget behov for ansatte.",
     "sone": "Vardø er i sonen uten arbeidsgiveravgift i 2027.",
-    "dsb": "Vardø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å varsle uten vanlig telefon og nett? Nei."
+    "dsb": "Vardø svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2022, siste øvelse var i 2025. Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Nei."
    },
    "links": [
     "https://pub.framsikt.net/2027/vardo/bm-2027-budsjett_2027#/",

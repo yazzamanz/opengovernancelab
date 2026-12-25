@@ -1,6 +1,10 @@
 {
  "state": "judged",
  "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",

@@ -1,6 +1,10 @@
 {
  "state": "judged",
  "rests_on": "none",
+ "council_unread": {
+  "read": null,
+  "dated": null
+ },
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",
@@ -67,21 +71,20 @@
   {
    "title": "Mer gratis SFO",
    "when": "Fra 1. august 2027",
-   "status": "vedtatt",
+   "status": "foreslått",
    "until": null,
    "fact": {
     "kind": "fakta",
-    "text": "Deler av SFO-uka blir gratis også på fjerde trinn i de minst sentrale kommunene fra 1. august 2027.",
+    "text": "Et flertall i en komité på Stortinget foreslo penger til noen timer gratis SFO også på fjerde trinn i de minst sentrale kommunene.",
     "facts": [
      "sfo"
     ]
    },
    "here": {
     "kind": "analyse",
-    "text": "Dere er i en av sonene som får ordningen. Plass og folk må være klare til skolestart. SSB venter flere barn fra 6 til 15 år fram til 2030.",
+    "text": "Dere er i en av klassene forslaget gjelder. Vi har ikke lest hva Stortinget vedtok om dette. SSB venter flere barn fra 6 til 15 år fram til 2030.",
     "facts": [
      "tf",
-     "sfo-sone",
      "sfo",
      "pop:6-15:2026",
      "pop:6-15:2030"

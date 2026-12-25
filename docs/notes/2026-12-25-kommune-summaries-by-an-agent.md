@@ -6,7 +6,7 @@ status: draft
 source: "the owner's requests of 24 and 25 Dec 2026 (summaries for all kommuner, and to make it a job for the external computer); written by an AI session from 74 drafts and the faults found when 1,100 of their sentences were judged one by one"
 related:
   issues: [160, 582, 583, 635, 668, 669, 691]
-  prs: [413, 672, 714, 722, 726]
+  prs: [413, 672, 714, 722, 726, 739]
 ---
 
 # AI summaries of the kommuner: how an agent writes, checks and hands them in
@@ -28,6 +28,7 @@ python scripts/kommune_briefs/brief.py check 1151         # the faults a program
 python scripts/kommune_briefs/brief.py show 1151          # for the second reader
 python scripts/kommune_briefs/brief.py changed 1151       # for the third reader
 python scripts/kommune_briefs/brief.py add 1151           # into model_drafts.jsonl
+python scripts/kommune_briefs/national_facts.py           # do the national facts still say what their sources say?
 ```
 
 It needs `pdftotext` (poppler) for PDFs, and Node with Playwright for `--js`. SSB's figures come from the build that is live, so the fingerprint (`figures_sha256`) is the build's own; never make it in another way. Fetched pages go to a work folder outside the repository and are not committed.
@@ -51,7 +52,13 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 
 ### What the text rests on
 
-`rests_on` is `council`, `proposal`, `older` or `none`. The owner's answer on 25 December was not to wait, so a kommune whose council decision cannot be read gets its summary all the same. The text then says in `unsure` that the kommunestyre's own decision on the budget for 2027 could not be read, and what it rests on instead, and tells no proposal as decided.
+`rests_on` is `council`, `proposal`, `older` or `none`. The owner's answer on 25 December was not to wait, so a kommune whose council decision cannot be read gets its summary all the same. The draft then has `council_unread`, and the page says it in a box right under the headline (#739):
+
+- `{"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}`: what was read instead, in 10 to 160 letters without a figure, and its day or null. The page writes it after "KI har i stedet lest".
+- `{"read": null, "dated": null}`: no budget was read (`rests_on` is `none`).
+- Left out when the text rests on the council's decision. `add` refuses any other text without it.
+
+No proposal is told as decided.
 
 - A Framsikt chapter named "Budsjettvedtak" is written as if decided also when the publication is only a recommendation. The front page, the introduction and the kommune's own page tell the truth.
 - An edition after the vote keeps the kommunedirektør's old text in most chapters. What was changed stands in the decision and in rows named "Politisk vedtak".
@@ -59,7 +66,7 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 
 ### Sites that refuse programs
 
-`fetch` asks robots.txt and stops at a refusal. **Never go around one**: no other browser name, no cache, no copy made for the purpose. Note it in `unsure` ("Kommunens nettsider er stengt for programmer") and go on with what is open: SSB, the auditors, the state, a neighbour's joint plans. No program asks for lovdata.no's pages, nor for case papers in meeting portals (Elements, Acos, 360, eInnsyn), which can name private persons. **regjeringen.no is not asked at all, also where it answers:** it refuses programs on some networks, and reading it from another counts as getting around that. Use another publisher (Stortinget, the directorates, Kudos), or a copy published elsewhere, and name the copy. A site whose certificate cannot be verified is not read either: never turn the check off (komrevnord.no, 25 December; Vadsø's draft rests on a report there and does not name ROBEK yet, so it needs other sources). As of 24 December baerum.kommune.no, vadso.kommune.no and statsforvalteren.no refused.
+`fetch` asks robots.txt and stops at a refusal. It uses the project's own name, and it judges the new address when a page sends it on. **Never go around a refusal**: no browser's name, no cache, no copy made for the purpose. Note it in `unsure` ("Kommunens nettsider er stengt for programmer") and go on with what is open: SSB, the auditors, the state, a neighbour's joint plans. No program asks for lovdata.no's pages, nor for case papers in meeting portals (Elements, Acos, 360, eInnsyn), which can name private persons. **regjeringen.no is not asked at all, also where it answers:** it refuses programs on some networks, and reading it from another counts as getting around that. Use another publisher (Stortinget, the directorates, Kudos), or a copy published elsewhere, and name the copy. A site whose certificate cannot be verified is not read either: never turn the check off (komrevnord.no, 25 December; Vadsø's draft rests on a report there and does not name ROBEK yet, so it needs other sources). As of 24 December baerum.kommune.no, vadso.kommune.no and statsforvalteren.no refused.
 
 ### Hard rules
 
@@ -89,6 +96,7 @@ Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Nett
 | Two things of the same name taken as one | The fund as SSB counts it, and as the kommune does. Debt before and after deductions, held against one limit. |
 | A share told as a number, or a small share told as few | "Få ansatte har helsefag", when more than half have |
 | Right for one year, said of another | Loans cost more than care in 2028, told of 2027 |
+| "Over 80 år" for SSB's 80+ | Those who are 80 are counted. Say "80 år og eldre" |
 | Out of date | "Eieren har ikke bestemt seg", from a text of October. Say when. |
 | A proposal or a trial told as a fixed arrangement | |
 | Half a table | Money also set aside; a tax cut partly made up for |
@@ -102,7 +110,7 @@ Plain bokmål, "dere", short sentences, no jargon, no dash as punctuation. "Nett
 
 ```json
 {
- "state": "unread", "rests_on": "council", "written_on": "2026-12-27",
+ "state": "unread", "rests_on": "proposal", "council_unread": {"read": "…", "dated": "2026-11-24"}, "written_on": "2026-12-27",
  "headline": {"kind": "analyse", "text": "…", "facts": ["x-gjeld", "pop:80+:2040"]},
  "summary": [{"kind": "fakta", "text": "…", "facts": ["…"]}],
  "changes": [{"title": "…", "when": "Fra 1. august 2027", "status": "vedtatt", "until": null,

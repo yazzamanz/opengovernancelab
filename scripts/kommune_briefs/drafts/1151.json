@@ -1,6 +1,10 @@
 {
  "state": "judged",
  "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets forslag til økonomiplan, slik det var på høring",
+  "dated": "2026-12-03"
+ },
  "written_on": "2026-12-25",
  "headline": {
   "kind": "analyse",

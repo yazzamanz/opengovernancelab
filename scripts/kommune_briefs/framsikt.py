@@ -5,25 +5,22 @@ Many kommuner publish their budget there. The page is drawn by a script, and the
 from __future__ import annotations
 
 import concurrent.futures
-import gzip
 import html
 import json
 import re
 import urllib.parse
-import urllib.request
 from pathlib import Path
 from typing import Any
 
-AGENT = "Mozilla/5.0 (compatible; research-fetch/1.0)"
+import asking
+
 
 
 def _get(url: str) -> str:
     try:
-        with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&%#"), headers={"User-Agent": AGENT, "Accept-Encoding": "gzip"}), timeout=40) as answer:
-            body = answer.read()
+        return asking.get(url, 40).decode("utf-8-sig", "replace")
     except OSError:
         return ""
-    return (gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body).decode("utf-8-sig", "replace")
 
 
 def _json(url: str) -> Any:
