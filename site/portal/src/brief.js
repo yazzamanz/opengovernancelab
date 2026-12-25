@@ -19,19 +19,19 @@ const brief = (() => {
     const made = b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
     // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
     const from = ids => " (Kilde: " + [...new Set(ids.map(id => b.facts[at[id] - 1].publisher))].join(", ") + ")", line = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + from(s.facts);
-    const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] Fakta er det kilden sier. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
+    const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
       ...mattersOf(b.decisions, sheets).map(m => "[" + KI_STATEMENTS.forslag + "] Dette må dere ta stilling til: " + m.title + (m.decision ? " (" + m.decision.when + ")" : "")), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
     return kiBlock("summary", b, { id: "k-ki", about: "for " + name, short: inShort },
       el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)), proofs(b.headline.facts, false),
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
-        el("p", { class: "soft" }, "Fakta er det kilden sier. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
+        el("p", { class: "soft" }, "«Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
         part("Dette må dere ta stilling til", mattersOf(b.decisions, sheets).map(m => m.sheet ? fold(m.title, "Valgene er satt opp side om side", sheetMatterIn(m.sheet)) : (d => fold(d.title, d.when, say(d.why), el("p", {}, el("strong", {}, "Alternativer fra ulike fag")), el("ul", { class: "ki-options" }, d.options.map(option)), wayOn ? wayOn(d) : null))(m.decision)))),
       el("div", { class: "ki-parts" },
         part("Dette endrer seg", b.changes.map(c => fold(c.title, c.when + " · " + (c.until && c.until < now ? "datoen er passert" : c.status), say(c.fact), say(c.here)))),
         part("Dette henger sammen", b.patterns.map(p => fold(p.title, null, say(p)))),
         part("Sjekk selv", fold("Dette er KI usikker på", null, el("ul", {}, b.unsure.map(t => el("li", {}, t)))),
-          fold("Fakta og kilder (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", onPortal(f.url) ? link(f.url.slice(1), f.publisher + ": " + f.title) : outside(f.url, f.publisher + ": " + f.title),
+          fold("Kildene (" + number(b.facts.length) + ")", null, el("ol", { class: "ki-facts" }, b.facts.map(f => el("li", {}, f.statement, " ", onPortal(f.url) ? link(f.url.slice(1), f.publisher + ": " + f.title) : outside(f.url, f.publisher + ": " + f.title),
             (f.sections || []).length ? [" · ", link("section/" + enc(f.sections[0].section_id), "se paragrafen her")] : null, f.from === "build" ? " (" + w.build + ")." : " (lest " + day(f.read_on) + ")", kiExact(f))))), reviewIt())));
   }
   return { draw };
