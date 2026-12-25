@@ -22,7 +22,7 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
+    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
 
 
 def _json(value: Any) -> Any:
@@ -68,9 +68,10 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
         nodes.append({"id": key, **{k: v for k, v in node.items() if v is not None}})
 
     documents = db.execute('SELECT id, kind, title, short_title, ministries, eli, in_force_state, in_force_next FROM "document" ORDER BY kind != \'law\', id').fetchall()
+    changed = dict(db.execute('SELECT document_id, MAX(in_force) FROM "document_change" GROUP BY document_id')) if _has(db, "document_change") else {}
     for d in documents:
         waits = {} if d["in_force_state"] == "in_force" else {"in_force_state": d["in_force_state"], "in_force_next": d["in_force_next"], "in_force_decree": api.brief_decree(decrees, d["id"])}
-        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], **waits)
+        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits)
     links = {(at[r[0]], at[r[1]]) for r in db.execute('SELECT DISTINCT from_document_id, to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND to_document_id IS NOT NULL '
                                                      "AND from_document_id <> to_document_id") if r[0] in at and r[1] in at}
     left_out = Counter()

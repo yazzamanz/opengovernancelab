@@ -74,6 +74,9 @@ export const ROUTES = [
   { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
   { name: "arbeidsbenk-paragrafer", at: "arbeidsbenk/paragraf" },
   { name: "arbeidsbenk-utredning", from: "arbeidsbenk-paragrafer", address: "arbeidsbenk", kind: "arbeidsbenk/paragraf" },
+  { name: "for", at: "for/utreder" },
+  { name: "for-skjemaeier", at: "for/skjemaeier" },
+  { name: "for-departement", at: "for/departement" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
@@ -94,7 +97,7 @@ export const ROUTES = [
   { name: "lab", at: "lab" },
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
-  { name: "pyramide", at: "utforsk/pyramide", over: true },
+  { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
   { name: "accuracy", at: "accuracy" },

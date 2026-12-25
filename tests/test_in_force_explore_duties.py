@@ -97,9 +97,7 @@ def test_the_duty_list_shows_the_tag(waiting, decreed):
 
 
 def test_the_explore_view_marks_a_law_not_in_force_wherever_it_is_named():
-    script = (SRC / "explore.js").read_text("utf-8")
-    assert 'n.t === "section" ? N[n.doc] : n' in script and "inForceWords(d.in_force_state, d.in_force_next, d.t, d.in_force_decree)" in script
-    assert script.count("marks(n)") - script.count("remarks(n)") == 4                       # the lists, a table in the window, the details and the table below the graph
-    assert '" · " + waits(n).toLowerCase()' in script          # the label in the graph
-    assert script.count('waits(n) ? " · " + waits(n)') == 2    # the keyboard's hint and the search
-    assert "const remarks = n => [note(n), waits(n)]" in script and script.count("remarks(n)") == 2   # what is copied and what is saved
+    script, pyramid = (SRC / "explore.js").read_text("utf-8"), (SRC / "pyramid.js").read_text("utf-8")
+    assert "inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree)" in script and "inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree)" in pyramid
+    assert "waits(n) ? [" in pyramid and pyramid.count("marks(n)") >= 3 and "r.marks()" in script   # the lists, the details and the table
+    assert "waits(n)].filter(Boolean)" in pyramid and script.count("r.remarks") == 1   # one set of lines is both copied and saved

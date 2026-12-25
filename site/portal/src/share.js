@@ -270,7 +270,7 @@ const MENU_OF = {
   formotet: "kommune",
   forms: "skjemaer",
   "forms-outside": "skjemaer",
-  horinger: "stortinget",
+  horinger: "horinger",
   kommune: "kommune",
   "kor-duty": "kommune",
   "kostra-functions": "tjenester",
@@ -345,6 +345,7 @@ function route() {
     : name === "duties" ? dutiesView(args[0])
     : name === "duties-doc" ? dutiesDocument(args[0])
     : name === "eu-act" ? euAct(args.join("/"))
+    : name === "for" ? (shown = ROLES[args[0]] ? name : "", home(ROLES[args[0]] ? args[0] : undefined))
     : name === "form" ? formView(args.join("/"))
     : name === "formotet" ? meetingView(args[0])
     : name === "forms" ? formsView(false, args.join("/"))
@@ -402,6 +403,7 @@ const AREA_OF = {
   duties: "kommune",
   "duties-doc": "kommune",
   "eu-act": "eu",
+  for: "roller",
   form: "skjema",
   formotet: "kommune",
   forms: "skjema",
