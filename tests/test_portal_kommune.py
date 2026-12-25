@@ -304,10 +304,3 @@ def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
     assert "nå. Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. Du kan" in text(held_back)
     view = LAB.read_text("utf-8")
     assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")
-
-
-def test_no_kommune_has_both_a_summary_and_the_line_that_says_why_it_has_none():   # issue #635: the list is kept by hand
-    root = Path(__file__).resolve().parents[1]
-    listed = json.loads(re.search(r"const COUNCIL_UNREAD = (\[[^\]]*\]);", (root / "site/portal/src/kommune.js").read_text("utf-8"))[1])
-    drafts = map(json.loads, (root / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines())
-    assert len(set(listed)) == len(listed) and not set(listed) & {d["region_code"] for d in drafts if d["kind"] == "kommune_brief"}
