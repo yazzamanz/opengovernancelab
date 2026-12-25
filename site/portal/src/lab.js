@@ -326,7 +326,7 @@ async function kommuneView(asked) {
   drawAreas();
   drawChanged();
   const services = el("section", { class: "group", id: "k-tjenester", tabindex: "-1" }, el("h2", { class: "small" }, "Tjenestene og paragrafene bak dem"),
-      el("p", {}, number(mine.length) + " tjenester prosjektet har funnet i lovene. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
+      el("p", {}, number(mine.length) + " tjenester prosjektet har funnet i lovene. Listen er skrevet av KI" + (aiWrote(mine) ? " (" + aiWrote(mine) + ")" : "") + " ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
       el("p", { class: "finn" }, el("label", { for: "tjeneste-finn" }, "Finn en tjeneste eller en paragraf"), find), findSays, findNone,
       groups.map(g => g.box),
       el("details", { class: "servicegroup" }, el("summary", {}, "Slik er listen laget"),
@@ -363,7 +363,7 @@ async function kommuneView(asked) {
       heardTab,
       touchedTab,
       overview ? jump("k-krav", "Krav") : null,
-      jump("ta-med", "Kopier notat"));
+      jump("ta-med", "Ta med videre"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
