@@ -197,3 +197,13 @@ def test_a_page_in_the_cache_with_no_day_that_can_be_believed_is_read_again(tmp_
     (path,) = (tmp_path / "cache").glob("*.read")
     path.unlink() if stamp is None else path.write_text(stamp, "utf-8")
     assert _read(tmp_path, 2, monkeypatch) == ({"2026-12-02"}, "2026-12-02", [commentaries.SITEMAP, COVER, PAGE])
+
+
+def test_a_comment_goes_on_under_a_heading_of_its_own():
+    said = "Paragrafen gjelder alle.</p><h3>Første ledd</h3><p>Kommunen skal prøve.</p><h3>Andre ledd</h3><p>Kommunen kan la være."
+    first = "</p><h3>Rett til prøving</h3><p>Alle har rett til det."
+    page = MARKUP.replace("Kommunen skal prøve.", said, 1).replace("Forskriften sier mer.", first, 1)
+    law, _, regulation = commentaries.read_page(page, PAGE)["records"][:3]
+    lines = [line for line in law["comment"].splitlines() if line]
+    assert lines == ["Paragrafen gjelder alle.", "Første ledd", "Kommunen skal prøve.", "Andre ledd", "Kommunen kan la være.", "Andre avsnitt."] and law["last_changed"] == "2024-05-31"
+    assert regulation["comment"].startswith("Rett til prøving") and "Alle har rett til det." in regulation["comment"] and "Lovtekst" not in regulation["comment"]
