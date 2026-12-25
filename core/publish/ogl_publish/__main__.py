@@ -52,6 +52,7 @@ def _build(args: argparse.Namespace) -> int:
         outdatedreferences,
         regelide,
         reporting,
+        robek,
         rolebrief,
         rulepower,
         rundskrivcomments,
@@ -126,6 +127,9 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
+        inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))
+        steps.append(robek.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
         return 2

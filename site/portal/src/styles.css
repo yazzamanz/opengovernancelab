@@ -468,7 +468,7 @@
   @media (min-width:80rem){.wb{grid-template-columns:minmax(0,1fr) minmax(0,min(44%,44rem));align-items:start}}
   @media (min-width:80rem) and (min-height:40rem){.wb-text{position:sticky;top:8rem;max-height:calc(100vh - 9rem);display:flex;flex-direction:column} .wb-text>*{flex:none} .wb-text .wb-preview{flex:1 1 auto;overflow:auto;min-height:10rem}}
   @media print{.wb-work,.wb-steps,.wb-copy,.wb-missing{display:none} .wb-text{position:static;max-height:none}.wb-text .wb-preview{overflow:visible}}
-  .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
+  .o-sec{padding-top:52px} #k-robek h3{margin:22px 0 8px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 
   /* sekken */

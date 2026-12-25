@@ -51,7 +51,8 @@ STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
 SCHOOL = ("cost:grunnskole", "cost:skolefritidsordning")
 LINES = {"omsorg": ("Omsorgstjenestene", CARE), "skole": ("Grunnskole og SFO", SCHOOL)}
-KEY = {"net_operating_result": "Netto driftsresultat", "free_reserve": "Disposisjonsfond", "net_loan_debt": "Netto lånegjeld"}
+KEY = {"net_operating_result": "Netto driftsresultat", "free_reserve": "Disposisjonsfond", "net_loan_debt": "Netto lånegjeld",
+       "uncovered_overspending": "Merforbruk som ikke er dekket inn (under null når det finnes)", "net_interest": "Netto renter"}
 _PLACE = re.compile(r"\{([^{}]*)\}")
 _MONTH = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember"
 _UNIT = "kr|kroner|millioner|milliarder|prosent|promille|innbyggere|personer|ansatte|barn|plasser"
