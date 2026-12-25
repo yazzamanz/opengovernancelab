@@ -15,6 +15,10 @@ from stortinget.recommendations import NotRead
 HOD, OED = "Helse- og omsorgsdepartementet", "Olje- og energidepartementet"
 
 
+def said(words: str, *items: str) -> dict:
+    return {"text": words, "items": list(items)}
+
+
 def text(*, assessment: str = f"Det er kritikkverdig at {HOD} ikke har fulgt opp.", title: str = "Riksrevisjonens undersøkelse av prøver, Dokument 3:7 (2025–2026)", more: str = "") -> bytes:
     return f"""<Innstilling><Kapittel><Tittel>{title}</Tittel>
       <Seksjon><Tittel>Innledning</Tittel><A>Bakgrunnen er lang.</A></Seksjon>
@@ -27,8 +31,8 @@ def text(*, assessment: str = f"Det er kritikkverdig at {HOD} ikke har fulgt opp
 def test_only_the_audits_own_words_are_kept_and_not_the_committees():
     found = audits.read(text(), 7, "2025-2026")
     assert found["conclusions"] == ["Prøvene tar for lang tid.", "Ingen har oversikt."]
-    assert found["graded_sentences"] == [f"Det er kritikkverdig at {HOD} ikke har fulgt opp."] and found["grades"] == ["kritikkverdig"]
-    assert found["grades_of"] == [{"ministry": HOD, "grades": ["kritikkverdig"]}]
+    assert found["graded_sentences"] == [said(f"Det er kritikkverdig at {HOD} ikke har fulgt opp.")] and found["grades"] == ["kritikkverdig"]
+    assert found["grades_of"] == [{"ministry": HOD, "grades": ["kritikkverdig"], "sentences": [0]}]
     assert found["advice"] == [{"kind": "paragraph", "text": "Riksrevisjonen anbefaler departementet å:"}, {"kind": "item", "text": "følge med på ventetiden"}]
     assert (found["ministries"], found["ministries_from"]) == ([HOD], "findings")
 
@@ -80,12 +84,73 @@ def test_too_few_audits_is_a_failed_run(tmp_path: Path):
 def test_a_grade_is_given_only_to_the_ministries_the_graded_sentence_names():
     """An audit of three can be sharp on two of them (Dokument 3:5 (2024-2025)); the third is not given their grade."""
     three = [HOD, "Arbeids- og inkluderingsdepartementet", "Kommunal- og distriktsdepartementet"]
-    said = [f"Det er sterkt kritikkverdig at {three[0]} og Arbeids- og sosialdepartementet ikke har gjort nok.", f"Det er ikke tilfredsstillende at {HOD} mangler tall.", "Dette er kritikkverdig."]
-    given = {g["ministry"]: g["grades"] for g in audits.grades_of(three, ["sterkt kritikkverdig", "kritikkverdig", "ikke tilfredsstillende"], said)}
+    kept = [said(s) for s in (f"Det er sterkt kritikkverdig at {three[0]} og Arbeids- og sosialdepartementet ikke har gjort nok.", f"Det er ikke tilfredsstillende at {HOD} mangler tall.", "Det er kritikkverdig at køen er lang.")]
+    given = {g["ministry"]: g["grades"] for g in audits.grades_of(three, ["sterkt kritikkverdig", "kritikkverdig", "ikke tilfredsstillende"], kept)}
     assert given == {three[0]: ["sterkt kritikkverdig", "ikke tilfredsstillende"], three[1]: ["sterkt kritikkverdig"], three[2]: []}, "a former name counts, and a sentence that names nobody gives nobody a grade"
-    assert audits.grades_of([HOD], ["kritikkverdig"], ["Dette er kritikkverdig."]) == [{"ministry": HOD, "grades": ["kritikkverdig"]}], "an audit of one ministry is about that one"
+    assert audits.grades_of([HOD], ["kritikkverdig"], [said("Det er kritikkverdig at køen er lang.")]) == [{"ministry": HOD, "grades": ["kritikkverdig"], "sentences": [0]}], "an audit of one ministry is about that one"
 
 
 def test_stortingets_line_on_where_the_papers_are_is_not_riksrevisjonens_advice():
     body = text().replace("<Liste><Pkt><A>følge med".encode(), "<A>Sakens dokumenter er tilgjengelige på sakssiden på stortinget.no.</A><Liste><Pkt><A>følge med".encode())
     assert b"sakssiden" in body and [a["text"] for a in audits.read(body, 7, "2025-2026")["advice"]] == ["Riksrevisjonen anbefaler departementet å:", "følge med på ventetiden"]
+
+
+# --- issue #702: whose verdict it is, of whom, and what it is about. The sentences are Stortinget's; the documents around them are not. ---
+
+FD, FIN, DFD = "Forsvarsdepartementet", "Finansdepartementet", "Digitaliserings- og forvaltningsdepartementet"
+
+
+def assessed(*blocks: str, advice: str = "følge med på ventetiden") -> dict:
+    """``blocks`` are the assessment's paragraphs, and with "- " in front the items of a list."""
+    inside = "".join(f"<Liste><Pkt><A>{b[2:]}</A></Pkt></Liste>" if b.startswith("- ") else f"<A>{b}</A>" for b in blocks)
+    body = text().decode()
+    start, end = body.index("<A>Mye er gjort."), body.index("Resten går bra.</A>") + len("Resten går bra.</A>")
+    return audits.read((body[:start] + inside + body[end:]).replace("følge med på ventetiden", advice).encode(), 7, "2025-2026")
+
+
+def test_the_ministrys_or_the_committees_words_give_no_grade():
+    speaks = "Departementet understreker at flere av de kritikkverdige forholdene som Riksrevisjonen har pekt på, er avhengig av større moderniseringsprosjekter som det vil ta år å gjennomføre."
+    found = assessed(f"Riksrevisjonen merker seg at {FD} samlet sett fortsatt vurderer situasjonen som alvorlig. {speaks}")
+    assert (found["grades"], found["graded_sentences"], found["grades_of"]) == ([], [], [{"ministry": FD, "grades": [], "sentences": []}])
+    for other in ("Departementet mener at det ikke er kritikkverdig at køen er lang.", f"{FD} viser til at dette er kritikkverdig.", "Komiteen mener det er sterkt kritikkverdig at køen er lang.",
+                  "Etter statsrådens syn er køen ikke tilfredsstillende.", "Riksrevisjonen viser til de kritikkverdige forholdene i 2022."):
+        assert audits.given(other) == [], other
+    assert audits.given("Riksrevisjonen vurderer forholdene som sterkt kritikkverdige.") == ["sterkt kritikkverdig"]
+    assert audits.given(f"Det er kritikkverdig at {FD} mener at alt er bra.") == ["kritikkverdig"], "the ministry is what the criticism is of"
+
+
+def test_a_sentence_that_points_back_stands_with_what_it_points_to():
+    before = [f"DIO har hatt krevende rammebetingelser, blant annet fordi {DFD} og {FD} ikke sikret at viktige etableringsaktiviteter ble ferdigstilt til oppstart.", "Dette har medført at viktige oppgaver har blitt nedprioritert."]
+    found = assessed("Etter Riksrevisjonens vurdering har ikke sikkerhet vært tilstrekkelig håndtert i programmet. Dette er kritikkverdig.", " ".join([*before, "Riksrevisjonen mener dette er ikke tilfredsstillende."]))
+    assert [p["text"] for p in found["graded_sentences"]] == ["Etter Riksrevisjonens vurdering har ikke sikkerhet vært tilstrekkelig håndtert i programmet. Dette er kritikkverdig.", " ".join([*before, "Riksrevisjonen mener dette er ikke tilfredsstillende."])]
+    assert found["grades_of"] == [{"ministry": m, "grades": ["ikke tilfredsstillende"], "sentences": [1]} for m in (DFD, FD)], "the first names neither of them"
+    alone = assessed("Noe annet.", f"{HOD} har ikke sørget for hjelpen.", "Dette er kritikkverdig.")
+    assert alone["graded_sentences"] == [said(f"{HOD} har ikke sørget for hjelpen. Dette er kritikkverdig.")], "the paragraph before it, when it is a paragraph of its own"
+    assert assessed("Dette er kritikkverdig.")["graded_sentences"] == [], "nothing to stand with: not used"
+
+
+def test_a_sentence_takes_the_ministry_its_paragraph_has_named():
+    found = assessed(f"{DFD} og {FIN} har et særlig ansvar.", "Riksrevisjonen finner mangler i virkemidlene. Samlet sett vurderer Riksrevisjonen dette som ikke tilfredsstillende.",
+                     "Kommunal- og distriktsdepartementet skal bidra til at styringen er samordnet. Det er ikke tilfredsstillende at det mangler en mekanisme.")
+    assert {g["ministry"]: g["sentences"] for g in found["grades_of"]} == {DFD: [], FIN: [], "Kommunal- og distriktsdepartementet": [1]}, "a name in another paragraph is not enough"
+    assert found["graded_sentences"][1]["text"].startswith("Kommunal- og distriktsdepartementet skal")
+
+
+def test_a_sentence_that_leads_a_list_has_the_list_and_a_bare_grade_is_no_sentence():
+    found = assessed("Kritikkverdig", "Det er kritikkverdig at", f"- {HOD} ikke har planlagt", "- ingen har oversikt", "Resten går bra.")
+    assert found["graded_sentences"] == [said("Det er kritikkverdig at", f"{HOD} ikke har planlagt", "ingen har oversikt")] and found["grades"] == ["kritikkverdig"]
+    assert assessed(f"{HOD} har mye å gjøre.", "Det er kritikkverdig at")["graded_sentences"] == [], "a list that is not there"
+    heading = audits.read(text(assessment=f"{HOD} har mye å gjøre.").replace(b"Overordnet vurdering", "Overordnet vurdering: Ikke tilfredsstillende".encode()), 7, "2025-2026")
+    assert heading["graded_sentences"] == [said("Overordnet vurdering: Ikke tilfredsstillende")] and heading["grades"] == ["ikke tilfredsstillende"]
+
+
+def test_criticism_of_the_ministries_is_not_given_to_the_one_the_advice_names():
+    found = assessed("Det er kritikkverdig at departementene ikke har hatt tilstrekkelig styring.", "Riksrevisjonen mener det er kritikkverdig at Medietilsynet har inngått en låneavtale i strid med regelverket.",
+                     advice=f"{FIN} klargjør hva som kan dekkes over husleie")
+    assert found["ministries"] == [FIN] and found["grades"] == ["kritikkverdig"] and found["grades_of"] == [{"ministry": FIN, "grades": [], "sentences": []}]
+
+
+def test_what_a_follow_up_retells_of_the_first_audit_is_not_what_it_found():
+    earlier = "<Seksjon><Tittel>Opprinnelig undersøkelse om prøver</Tittel><Seksjon><Tittel>Riksrevisjonens konklusjoner og anbefalinger</Tittel><Liste><Pkt><A>Funnet i 2022.</A></Pkt></Liste></Seksjon></Seksjon>"
+    body = text().decode().replace("<Seksjon><Tittel>Anbefalinger", earlier + "<Seksjon><Tittel>Anbefalinger", 1).encode()
+    assert audits.read(body, 7, "2025-2026")["conclusions"] == ["Prøvene tar for lang tid.", "Ingen har oversikt."]

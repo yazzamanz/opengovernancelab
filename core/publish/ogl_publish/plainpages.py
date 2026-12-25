@@ -658,6 +658,10 @@ def _money(value: int) -> str:
     return number(round(value / 1e6))
 
 
+def _quoted(passage: dict[str, Any]) -> str:
+    return escape(passage["text"]) + (ul(map(escape, passage["items"])) if passage["items"] else "")
+
+
 def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[str]:
     """One ministry as ministry.js shows it: the AI summary, Riksrevisjonen's findings, whom the services are for, the budget and the staff."""
     body = _brief(pages, m["brief"], name, "departementet", "tall fra denne siden") if m["brief"] else [p("KI-oppsummeringen er ikke med denne gangen. Den vises bare når alle tallene den bygger på, er hentet og uendret.")]
@@ -669,14 +673,15 @@ def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[st
         body += missing("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre", "rapportene fra Riksrevisjonen", "https://www.riksrevisjonen.no/rapporter/", "Se rapportene hos Riksrevisjonen")
     else:
         body += ['<h2 id="riksrevisjonen">Hva Riksrevisjonen mener bør bli bedre</h2>',
-                 p("Ordene er Riksrevisjonens egne, gjengitt i innstillingene fra Stortingets kontroll- og konstitusjonskomité. Hva departementet har gjort etterpå, står ikke her.") if m["audits"]
+                 p("Sitatene er hentet ordrett fra innstillingene, der Stortingets kontroll- og konstitusjonskomité gjengir rapportene. Hva departementet har gjort etterpå, står ikke her.") if m["audits"]
                  else p("Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet, blant dem Stortinget har behandlet siden høsten 2023.")]
         for r in m["audits"]:
             body += [f"<h3>{escape(r['title'])}</h3>",
                      p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", f"Kritikk: {escape(', '.join(r['own_grades']))}. " if r["own_grades"] else "Karakteren i rapporten navngir ikke dette departementet. " if r["grades"] else "Ingen karakter. ",
                        pages.web(r["recommendation_url"], "Stortingets behandling"), ", ", pages.web(r["document_url"], "hele rapporten"), "."),
                      (p("Dette fant Riksrevisjonen:") + ul(map(escape, r["conclusions"]))) if r["conclusions"] else "",
-                     (p("Slik ordlegger Riksrevisjonen kritikken:") + ul(map(escape, r["graded_sentences"]))) if r["graded_sentences"] else "",
+                     (p("Slik ordlegger Riksrevisjonen kritikken:") + ul(map(_quoted, r["graded_sentences"]))) if r["graded_sentences"] else "",
+                     (p("Kritikk i rapporten som ikke navngir dette departementet:") + ul(map(_quoted, r["other_graded_sentences"]))) if r["other_graded_sentences"] else "",
                      (p("Dette anbefaler Riksrevisjonen:") + ul(escape(x["text"]) for x in r["advice"])) if r["advice"] else ""]
     if m["lines"] is None:
         body += missing("brukere", "Hvem tjenestene er for, og hva som kommer", "tallene på brukere og innbyggere", "https://www.ssb.no/", "Se tallene hos SSB")
