@@ -9,7 +9,6 @@ import pytest
 
 from ogl_publish.api import NORWEGIAN, NORWEGIAN_SHORT, SERVICE_IDEAS_ARE, Api
 from ogl_publish.export import export
-from ogl_publish.kommunebrief import MOVES_MONEY
 from ogl_publish.serviceideas import KIND, WAYS
 from ogl_publish.steps.serviceideas import MARKING
 from ogl_publish.store import load
@@ -64,7 +63,6 @@ def test_a_build_without_ideas_says_so(tmp_path: Path):
     ({"areas": ["service_area:finnes-ikke"]}, "area_not_in_build"),
     ({"law": [{"text": "Kommunen kan prøve.", "citations": [{"citation": "Prøveloven § 99"}]}]}, "section_not_in_build"),
     ({"law": [], "examples": []}, "rests_on_nothing"),
-    ({"title": "Flytt penger fra skolen til omsorgen"}, "moves_money_between_groups"),
     ({"extra": "Et felt ingen leser."}, "idea_not_read"),
 ])
 def test_an_idea_that_breaks_a_rule_is_left_out_with_the_reason(tmp_path: Path, change: dict, reason: str):
@@ -82,19 +80,12 @@ def test_an_idea_that_is_not_marked_as_ai_stops_the_build(tmp_path: Path):
     assert any(not c["passed"] and c["check"].startswith("service ideas: every idea names its model") for c in build.checks)
 
 
-@pytest.mark.parametrize("text", ["Færre elever betaler ikke for flere eldre", "Hvor skal pengene til barna komme fra?", "Flytt midler fra skole til eldreomsorg", "Overfør ressurser til omsorgen når elevtallet faller"])
-def test_the_words_the_owner_met_are_found(text: str):
-    assert MOVES_MONEY.search(text)
+def test_an_idea_may_move_money_between_budgets(tmp_path: Path):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    assert [r["title"] for r in with_briefs(tmp_path, idea(title="Flytt penger fra skolen til omsorgen")).rows(KIND)] == ["Flytt penger fra skolen til omsorgen"]
 
 
-@pytest.mark.parametrize("text", ["Bruk ledige rom i skolene til dagtilbud og møteplasser", "Dere har brukt av fondet for å dekke barnehagen.", "Ta i bruk nattilsyn og hjelp på skjerm", "De ansatte får mer tid til elever og beboere"])
-def test_words_about_how_the_work_is_done_are_left_alone(text: str):
-    assert not MOVES_MONEY.search(text)
-
-
-def test_no_draft_of_the_repository_takes_from_one_group_to_give_to_another():
+def test_every_kommunes_brief_offers_a_way_with_technology():
     for brief in (d for d in DRAFTS if d["kind"] == "kommune_brief"):
-        said = [brief["headline"]["text"], *(t for p in brief["patterns"] for t in (p["title"], p["text"])), *(t for d in brief["decisions"] for t in (d["title"], d["why"]["text"], *(o[k] for o in d["options"] for k in ("title", "gives", "costs"))))]
-        assert not [t for t in said if MOVES_MONEY.search(t)], brief["region_code"]
         assert any(o["field"] == "Teknologi" for d in brief["decisions"] for o in d["options"]), brief["region_code"]
     assert {d["way"] for d in DRAFTS if d["kind"] == KIND} <= set(WAYS)

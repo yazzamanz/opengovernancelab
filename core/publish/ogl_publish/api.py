@@ -1976,7 +1976,7 @@ def role_briefs(request: Request) -> Answer:
 SERVICE_IDEA_TABLES = ("service_idea", "section", "document")
 SERVICE_IDEAS_ARE = ("Each idea for giving a service to more people is written by a language model before the build, from the law and from named pages about what others have done, and is not reviewed by "
                      "anyone. The model read the pages, and nobody has checked that they say what is told here. What worked in one kommune need not work in another. The ideas are not ranked. "
-                     "They are about how the work is done, and not about how money is shared between groups. People decide.")
+                     "People decide.")
 SERVICE_IDEAS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections and pages it names; a draft for people to judge"}
 
 
@@ -2975,7 +2975,7 @@ NORWEGIAN: dict[str, str] = {
                         "Det er ikke alt loven sier, og kommunen kan ha egne regler i tillegg."),
     SERVICE_IDEAS_ARE: ("Hver idé til å gi en tjeneste til flere er skrevet av KI før siden ble bygd, ut fra loven og navngitte sider om hva andre har gjort. Ingen har validert den. "
                         "KI har lest sidene, og ingen har kontrollert at de sier det som gjengis her. Det som virket i én kommune, trenger ikke å virke i en annen. Ideene er ikke rangert. "
-                        "De handler om hvordan arbeidet gjøres, og ikke om hvordan penger fordeles mellom grupper. Det er mennesker som bestemmer."),
+                        "Det er mennesker som bestemmer."),
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                               "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
