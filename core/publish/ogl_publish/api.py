@@ -29,7 +29,8 @@ from urllib.parse import parse_qs, unquote
 from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
-from . import VERSION, citedin, ssbexact
+from . import VERSION, citedin, country, countrybrief, ssbexact
+from .rulepower import passes_on
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -1147,6 +1148,44 @@ def kommune(request: Request) -> Answer:
     return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
 
 
+COUNTRY_RULES_ARE = ("The counts are of sections, each counted once however many readers found it: both lists of possible duties (/v1/duties and /v1/more-duties) are added together, so they are higher "
+                     "than those of /v1/ministries, which has the first list only. They bind kommuner, fylkeskommuner or both. A program or an AI model found the sections, nobody has reviewed them, and "
+                     "duties are missing. Requirements in circulars are counted apart and only for the few circulars that are read. A count says how many there are, not how heavy they are or what they cost. "
+                     "The changes per year are read from the notes under the sections that stand today, so a section that is gone is not there: the older the year, the more is missing.")
+COUNTRY_ECONOMY_IS = ("The key figures and the figure for the whole country are SSB's own (KOSTRA table 12143). How many kommuner are below zero, the medians, the groups of size and the sums over kommuner are this "
+                      "project's arithmetic on SSB's figures, over the kommuner that have a figure; how many they are is beside each. A single year says little about a kommune. Nothing here is a ranking, and no "
+                      "limit is set for what is good or bad.")
+COUNTRY_SERVICES_ARE = ("What the kommuner spent on the services that a law or regulation says they must have, added from each kommune's accounts (SSB table 12367). It is the cost of the whole service and not what the rules cause: "
+                        "the law requires the service and does not set what it is to cost. Each KOSTRA function is counted once, and whole. A model wrote which sections a service rests on and which functions pay for it, and nobody has "
+                        "reviewed it. A function that is not tied to a section can be required by law too. Gross amounts can count a service twice when one kommune buys it from another. Fylkeskommuner, interest and the settlement of pension costs between years are not in it.")
+COUNTRY_BRIEF_IS = ("The summary is written by a language model from these figures and from named public sources, and nobody has reviewed it: each statement says whether it is a fact, an analysis or a "
+                    "proposal, and names what it rests on.")
+COUNTRY_STATEMENTS = {"link_class": "derived", "review_status": None,
+                      "meaning": "counts and sums this project makes of the build's own rows; the sections counted are unreviewed candidates, and the brief is a language model's and carries its own mark"}
+
+
+def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return tuple(t for t in (*country.TABLES, countrybrief.KIND) if _has_table(db, t))
+
+
+def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
+            (COUNTRY_BRIEF_IS, countrybrief.KIND))
+    return tuple(words for words, table in said if _has_table(db, table))
+
+
+def country_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The whole country: what ``ogl_publish.country`` adds up, and the summary a model wrote of it, or None."""
+    row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
+    brief = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF} if row else None
+    return {"brief": brief, **country.country_of(country.rows_of(db))}
+
+
+def whole_country(request: Request) -> Answer:
+    """The rules on kommuner and the economy of all of them, added up."""
+    return Answer(country_of(request.db), country_tables(request.db), statements=COUNTRY_STATEMENTS, caveats=country_caveats(request.db))
+
+
 SIDE_BY_SIDE_IS = ("One row per kommune in the order of its number, never by its figures. The residents are SSB's: registered in the first year, and SSB's main "
                    "alternative in the last. The spending is SSB's net figure (table 12367) for each line of cost, and the amount per resident is that figure divided "
                    "by the residents of the line's age group, by this project. Which kommuner a page calls alike follows from limits the page states and the reader "
@@ -1584,7 +1623,7 @@ def section_label(number: str | None, title: str | None) -> str:
 
 
 def explore_graph(db: sqlite3.Connection) -> dict[str, Any]:
-    """The slice the Explore view draws: nodes, edges, and the latest changes (issue #185). Read only from the build's tables."""
+    """The slice Utforsk reads its latest changes and the sections of a service from: nodes, edges, and the latest changes (issue #185). Read only from the build's tables."""
     _has_services(db)
     nodes: dict[str, dict[str, Any]] = {}
     edges: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -1670,7 +1709,7 @@ def docName(title: str | None, short: str | None) -> str:
 
 
 def explore(request: Request) -> Answer:
-    """The slice the full-screen Explore view draws (issue #185)."""
+    """The slice Utforsk reads its latest changes and the sections of a service from (issue #185)."""
     graph = explore_graph(request.db)
     tables, said = _decrees_said(any(n.get("in_force_decree") for n in graph["nodes"]))
     return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
@@ -1913,6 +1952,25 @@ def change_alternatives(request: Request) -> Answer:
     if not has_change_alternatives(request.db):
         raise ApiError(404, "this build has no text on alternatives")
     return Answer(change_alternatives_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=CHANGE_ALTERNATIVES_SAY, caveats=(CHANGE_ALTERNATIVES_ARE,))
+
+
+ROLE_BRIEF_TABLES = ("role_brief", "section", "document")
+ROLE_BRIEFS_ARE = ("Each brief is written by a language model before the build, for one kind of reader: what is going on, what changes, and what has to be decided, with alternatives from more than one field. "
+                   "It rests on law in this build and on named public sources, and nobody has reviewed it. Each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. "
+                   "What the law is quoted as saying was looked up in the build; nobody has checked that the other sources say what is told here. No one in any of the roles was interviewed. People decide.")
+ROLE_BRIEFS_SAY = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "written by a language model from the sections and pages it names; a draft for people to judge"}
+
+
+def role_briefs_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The brief of each role, by the role's name."""
+    return [{"role": r["role"], **{f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in _BRIEF}} for r in db.execute('SELECT * FROM "role_brief" ORDER BY role')]
+
+
+def role_briefs(request: Request) -> Answer:
+    """What is going on for each role, by a language model (issue #159)."""
+    if not _has_table(request.db, "role_brief"):
+        raise ApiError(404, "this build has no briefs for roles")
+    return Answer(role_briefs_of(request.db), ROLE_BRIEF_TABLES, statements=ROLE_BRIEFS_SAY, caveats=(ROLE_BRIEFS_ARE,))
 
 
 SERVICE_IDEA_TABLES = ("service_idea", "section", "document")
@@ -2269,12 +2327,19 @@ RULINGS_ARE = ("A row is a decision of Høyesterett from 1 November 2021 or late
                "court has read the section. Whether a decision still states the law is for a lawyer to say.")
 REMARKS_ARE = ("A row is one paragraph, word for word, of the recommendation Stortinget's committee gave on an act that made or changed the section, where that paragraph names it. A paragraph may give "
                "the ministry's proposal, the committee's view or a minority's; the heading over it often says which. The number is the one the recommendation uses, so where the numbering was changed before the act was passed, the paragraph may be about another section. A program tied it to the section, and no person has reviewed it. The remarks to each "
-               "section in the government's proposition are not here, since regjeringen.no does not let programs read them. Laws from before 2001, and changes the note under the section does not name, "
+               "section in the government's bill are not here; a build that has read them gives them at /v1/sections/{id}/bill-remarks. Laws from before 2001, and changes the note under the section does not name, "
                "are not here either.")
+BILLS_ARE = ("A row is what the ministry wrote of a section in the government's bill, word for word, as read at Kudos, DFØ's open collection of public documents. It is the government's proposal and not the law: "
+             "Stortinget may have changed the wording or the numbers before the act was passed, and later acts may have changed the section since. A program tied the remark to the section by the act the bill led to, "
+             "the law the headings name and the section's number, and no person has reviewed it. number_in_the_bill is set where the section's title shows that it got another number in the act. Paragraphs that seem to "
+             "name a private person are left out and counted. Footnotes and tables in small type are left out too. Bills behind acts from before 2001, bills without a heading for each section, and the general chapters of a bill are not here; so no row does "
+             "not mean that the bill says nothing of the section.")
 FOUND_BY_CITATION = {"link_class": "suggested", "review_status": "unreviewed", "method": f"{citedin.METHOD}, version {citedin.METHOD_VERSION}",
                      "meaning": "the text is the court's own; this project's program tied it to the section by the citation in it, and no person has reviewed the tie"}
 FOUND_BY_ACT = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_that_changed_the_section_and_number_in_the_paragraph, version 1",
                 "meaning": "the text is the committee's own; this project's program tied it to the section by the act that changed it and the number in the paragraph, and no person has reviewed the tie"}
+FOUND_BY_HEADING = {"link_class": "suggested", "review_status": "unreviewed", "method": "act_of_the_bill_law_named_in_the_headings_and_number, version 1",
+                    "meaning": "the text is the ministry's own; this project's program tied it to the section by the act the bill led to, the law the headings name and the number, and no person has reviewed the tie"}
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
                     "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
@@ -2287,6 +2352,16 @@ REQUIREMENT_ROWS = ('SELECT * FROM "circular_requirement" WHERE {} = ? ORDER BY 
                     "WHEN 'elsewhere' THEN 3 ELSE 4 END, raised_by_ks IS NULL, place")
 RULING_ROWS = 'SELECT * FROM "court_decision_section" WHERE {} = ? ORDER BY section_id, decided DESC, number DESC'
 REMARK_ROWS = 'SELECT * FROM "preparatory_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, recommendation, place'
+
+BILL_ROWS = 'SELECT * FROM "bill_remark" WHERE {} = ? ORDER BY section_id, act_date DESC, act_id DESC, bill, place'
+
+
+def section_bill_remarks(request: Request) -> Answer:
+    """What the ministry wrote of a section in the bills behind the acts that made or changed it, the newest act first."""
+    if not _has_table(request.db, "bill_remark"):
+        raise ApiError(404, "this build has no bills")
+    request.one("section", request.path_args["id"])
+    return Answer(request.rows(BILL_ROWS.format("section_id"), (request.path_args["id"],)), ("bill_remark",), statements=FOUND_BY_HEADING, caveats=(BILLS_ARE,))
 
 
 def section_court_decisions(request: Request) -> Answer:
@@ -2455,21 +2530,21 @@ def section_duties(request: Request) -> Answer:
 MORE_DUTIES_ARE = (
     "A row is a section of a law or a central regulation that may put a duty on a kommune or fylkeskommune and that is not on the first list of candidates. found_by says who found it: words "
     "is a second set of written rules, for forms the first program does not know (\"Kommunen gir tillatelse\", \"er ansvarlig for\", \"kan ikke\"). "
-    "Sections that name a kommune or a body of one were read. Of the sections that do not, only those in four laws are read: valgloven, barnevernsloven, opplæringslova and barnehageloven. "
+    "Sections that name a kommune or a body of one were read. Of the sections that do not, only those in the 60 laws and 142 regulations that already had at least three sections on the lists are read, and none in the rest. "
     "There levels is often empty: the words are for instance about the school, or a pupil's right, and that the kommune is the one who must act is the models' reading. No row is reviewed, and no lawyer has judged a section: this is a draft for a person to go through.")
 MORE_DUTIES_BY_AI = (
     "Where found_by says model, a language model read the section on the day written_on, and a second model read it again without being told the answer and agreed. The model's answer is stored; no "
     "model is called when the data is made or read. borderline is true when a model says that the duty is only a limit on something the kommune may choose, or holds only when "
-    "it has chosen something, or that lawyers could differ. How often these finds are right is not measured. The project's QA, another AI session, read 15 finds drawn at random "
+    "it has chosen something, or that lawyers could differ; it is also true when the section names an election board that is not the kommune's, listed in other_boards. How often these finds are right is not measured. The project's QA, another AI session, read 15 finds drawn at random "
     "against the text of the law: 10 were clear duties, 2 say who has authority, and 3 were not duties; those 3 were marked as borderline. No person has checked the sample.")
 MORE_DUTIES_MEASURED = (
     "Measured on 22 December 2026 on 400 sections drawn from those that name a kommune, none read before. The key was made by four AI models and, where they differed, by one of them; no "
     "lawyer has checked it, and the two models that found the rows are among the four, so the figures are probably too good. Of the sections with a duty, the first list has 52 per cent in laws and "
     "45 per cent in regulations; with the second set of rules 65 and 59. The project's QA, another AI session, read 10 finds by the second set of rules drawn at random, and all 10 were duties. A duty in a section "
-    "that never names a kommune is found only in the four laws that are read whole: of 100 such sections in all laws and regulations, 7 had one, and the range is wide. "
+    "that never names a kommune is found only in the 60 laws and 142 regulations that are read whole: of 100 such sections in all laws and regulations, 7 had one, and the range is wide. "
     "Checked on 24 December 2026 against the editors' notes in KF Delegeringsreglement, as the public page of Kongsvinger kommune showed them that day. Claude Fable 5.2 read the sections the notes call a duty and our lists lacked, "
     "without seeing the notes, and called some of them a duty. Counting those as missing, the lists had about 79 per cent of the duties in laws, and about 65 per cent in the six regulations the register covers. "
-    "After that, 112 sections from the four laws were added, and the share in laws became about 89 per cent. That is probably too good, since Claude Fable 5.2 also read those sections.")
+    "After that, 672 sections that name no kommune were added. With the first 105 of them, from four laws, the share in laws became about 89 per cent. That is probably too good, since Claude Fable 5.2 also read those sections. It was not counted again with the other 567.")
 MORE_DUTIES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "kommune_duty_in_other_words, version 1; or a language model, named in generated_by",
                          "meaning": "found by this project's program or by a language model from the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
 MORE_DUTY_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, s.ordinal, d.title AS document_title, d.short_title AS document_short_title '
@@ -2489,7 +2564,7 @@ def _has_more_duties(request: Request) -> None:
 
 def _more_duty(row: dict[str, Any]) -> dict[str, Any]:
     read = lambda value: json.loads(value) if isinstance(value, str) else value  # noqa: E731
-    return dict(row, **{name: read(row[name]) for name in ("found_by", "statements", "generated_by", "confirmed_by")}, only_a_ban=bool(row["only_a_ban"]),
+    return dict(row, **{name: read(row[name]) for name in ("found_by", "statements", "other_boards", "generated_by", "confirmed_by")}, only_a_ban=bool(row["only_a_ban"]),
                 borderline=None if row["borderline"] is None else bool(row["borderline"]), under_kommuneloven=bool(row["under_kommuneloven"]))
 
 
@@ -2657,30 +2732,37 @@ def section_reporting_duties(request: Request) -> Answer:
 
 
 WHO_CAN_CHANGE_IS = ("For a law the answer is Stortinget, with the words of the Constitution. For a regulation the answer is what the sections it names as its basis say themselves: a program finds the sentences that let "
-                     "a body make regulations, and gives them word for word. It does not know which of the sentences the regulation was made under, or whether the body has passed the power on to another. Where no "
+                     "a body make regulations, and gives them word for word. It does not know which of the sentences the regulation was made under. The power can have been passed on to another body; where the header names an act whose title says so, that act is shown. Where no "
                      "such sentence is found, none is given. The ministry is the one Lovdata's header names; it is not said to hold the power. Nobody has reviewed this.")
-WHO_CAN_CHANGE_SAY = {"link_class": "suggested", "review_status": "unreviewed", "method": "words_that_let_a_body_make_regulations, version 1",
+WHO_CAN_CHANGE_SAY = {"link_class": "suggested", "review_status": "unreviewed", "method": "words_that_let_a_body_make_regulations, version 2",
                       "meaning": "the law's own sentences, found by this project's program; a person must judge what they mean for this regulation"}
 WHO_CAN_CHANGE_TABLES = ("rule_power", "reference", "section", "document")
 CONSTITUTION, LAW_POWER = "law:1814-05-17-0", ("75", "Det tilkommer Stortinget", "å gi og oppheve lover")
 
 
+def law_power(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """What the Constitution says of who makes laws: the basis of every law but the Constitution itself. Empty when its words are not in the build."""
+    found = db.execute('SELECT id, text FROM "section" WHERE document_id = ? AND number = ?', (CONSTITUTION, LAW_POWER[0])).fetchone()
+    if not found or not all(words in (found[1] or "") for words in LAW_POWER[1:]):
+        return []
+    return [{**_named_sections(db, {found[0]})[found[0]], "powers": [{"quote": " … ".join(LAW_POWER[1:]), "bodies": ["Stortinget"]}], "passes_on": False}]
+
+
 def who_can_change_of(db: sqlite3.Connection, document: Mapping[str, Any]) -> dict[str, Any]:
     """Who can change a law or a regulation, by the words of the law (issue #593). ``basis`` has the sections and whole acts it rests on, in the order of the header."""
     ministries = json.loads(document["ministries"]) if isinstance(document["ministries"], str) else document["ministries"]
+    head = {"document_id": document["id"], "kind": document["kind"], "constitution": document["id"] == CONSTITUTION, "ministries": ministries or []}
     if document["kind"] == "law":
-        found = None if document["id"] == CONSTITUTION else db.execute('SELECT id, text FROM "section" WHERE document_id = ? AND number = ?', (CONSTITUTION, LAW_POWER[0])).fetchone()
-        ids, quotes = ([found[0]], {found[0]: [{"quote": " … ".join(LAW_POWER[1:]), "bodies": ["Stortinget"]}]}) if found and all(words in (found[1] or "") for words in LAW_POWER[1:]) else ([], {})
-        wholes: list[str] = []
-    else:
-        targets = [(r[0], r[1]) for r in db.execute('SELECT to_id, to_kind FROM "reference" WHERE type = \'HJEMLER\' AND from_document_id = ? AND to_id IS NOT NULL ORDER BY id', (document["id"],))]
-        ids = list(dict.fromkeys(t for t, kind in targets if kind == "section"))
-        wholes = list(dict.fromkeys(t for t, kind in targets if kind in ("law", "forskrift")))
-        quotes = {i: [{"quote": r[0], "bodies": json.loads(r[1])} for r in db.execute('SELECT quote, bodies FROM "rule_power" WHERE section_id = ? ORDER BY ordinal', (i,))] for i in ids}
+        return {**head, "basis": [] if head["constitution"] else law_power(db)}
+    targets = [(r[0], r[1]) for r in db.execute('SELECT to_id, to_kind FROM "reference" WHERE type = \'HJEMLER\' AND from_document_id = ? AND to_id IS NOT NULL ORDER BY id', (document["id"],))]
+    ids = list(dict.fromkeys(t for t, kind in targets if kind == "section"))
+    wholes = list(dict.fromkeys(t for t, kind in targets if kind in ("law", "forskrift")))
+    quotes = {i: [{"quote": r[0], "bodies": json.loads(r[1])} for r in db.execute('SELECT quote, bodies FROM "rule_power" WHERE section_id = ? ORDER BY ordinal', (i,))] for i in ids}
     named = _named_sections(db, set(ids))
     acts = {i: dict(db.execute('SELECT id AS document_id, title AS document_title, short_title AS document_short_title FROM "document" WHERE id = ?', (i,)).fetchone() or {"document_id": i, "document_title": None, "document_short_title": None}) for i in wholes}
-    return {"document_id": document["id"], "kind": document["kind"], "constitution": document["id"] == CONSTITUTION, "ministries": ministries or [],
-            "basis": [{**named[i], "powers": quotes[i]} for i in ids if i in named] + [{"section_id": None, "section_number": None, "section_title": None, **acts[i], "powers": []} for i in wholes]}
+    return {**head,
+            "basis": [{**named[i], "powers": quotes[i], "passes_on": passes_on(named[i]["document_title"])} for i in ids if i in named]
+                     + [{"section_id": None, "section_number": None, "section_title": None, **acts[i], "powers": [], "passes_on": passes_on(acts[i]["document_title"])} for i in wholes]}
 
 
 def who_can_change(request: Request) -> Answer:
@@ -2885,7 +2967,10 @@ NORWEGIAN: dict[str, str] = {
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
     WHO_CAN_CHANGE_IS: ("For en lov er svaret Stortinget, med Grunnlovens egne ord. For en forskrift er svaret det paragrafene den bygger på, selv sier: Et program finner setningene som lar noen gi forskrift, og gjengir dem ord for ord. "
-                        "Vi vet ikke hvilken av setningene forskriften er gitt etter, eller om makten er gitt videre til andre. Der vi ikke fant en slik setning, sier vi det. Departementet er det Lovdata oppgir; vi sier ikke at det har makten. Ingen har validert dette."),
+                        "Vi vet ikke hvilken av setningene forskriften er gitt etter, og makten kan være gitt videre til et annet organ. Der lovgrunnlaget nevner et vedtak som etter tittelen gir makt videre, vises det. Der vi ikke fant en slik setning, sier vi det. Departementet er det Lovdata oppgir; vi sier ikke at det har makten. Ingen har validert dette."),
+    ROLE_BRIEFS_ARE: ("Hver oppsummering er skrevet av KI før siden ble bygd, for én type leser: hva som skjer, hva som endrer seg, og hva som må avgjøres, med alternativer fra flere fag. "
+                      "Den bygger på lover i dataene våre og på navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er fakta, analyse eller forslag, og hva den bygger på. "
+                      "Sitatene fra loven er slått opp i dataene. Ingen har kontrollert at de andre kildene sier det som gjengis her. Ingen i rollene er intervjuet. Det er mennesker som bestemmer."),
     MEETING_STEPS_ARE: ("Hva et medlem av kommunestyret kan gjøre før, i og etter møtet, er skrevet av KI før siden ble bygd, ut fra paragrafene i kommuneloven som er sitert. Ingen har validert det. "
                         "Det er ikke alt loven sier, og kommunen kan ha egne regler i tillegg."),
     SERVICE_IDEAS_ARE: ("Hver idé til å gi en tjeneste til flere er skrevet av KI før siden ble bygd, ut fra loven og navngitte sider om hva andre har gjort. Ingen har validert den. "
@@ -2920,9 +3005,14 @@ NORWEGIAN: dict[str, str] = {
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
                        "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
                        "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
+    BILLS_ARE: ("En rad er det departementet skrev om en paragraf i regjeringens lovforslag, ord for ord, lest i Kudos, DFØs åpne samling av offentlige dokumenter. Det er regjeringens forslag og ikke loven: "
+                "Stortinget kan ha endret ordlyden eller nummeret før loven ble vedtatt, og senere lover kan ha endret paragrafen. Et program har koblet merknaden til paragrafen ut fra hvilken lov forslaget ble til, "
+                "hvilken lov overskriftene nevner, og nummeret. Ingen har kontrollert det. Der tittelen viser at paragrafen fikk et annet nummer i loven, står nummeret fra forslaget. Avsnitt som ser ut til å "
+                "navngi en privatperson, er utelatt og telt. Fotnoter og tabeller med liten skrift er også utelatt. Lover fra før 2001, forslag uten egen overskrift for hver paragraf og de generelle kapitlene i forslaget er ikke med. At ingen rad står her, betyr "
+                "derfor ikke at forslaget ikke sier noe om paragrafen."),
     REMARKS_ARE: ("En rad er ett avsnitt, ord for ord, fra innstillingen Stortingets komité ga om en lov som laget eller endret paragrafen, der avsnittet nevner den. Et avsnitt kan gjengi "
                   "departementets forslag, komiteens syn eller et mindretalls syn; overskriften over det sier ofte hvilket. Nummeret er det innstillingen bruker, så hvis nummereringen ble endret før loven ble vedtatt, kan avsnittet gjelde en annen paragraf. Et program har koblet det til paragrafen, og ingen har kontrollert det. "
-                  "Merknadene til hver paragraf i regjeringens proposisjon er ikke med, for regjeringen.no lar ikke programmer lese dem. Lover fra før 2001, og endringer som ikke står i noten under "
+                  "Departementets merknader til hver paragraf i regjeringens lovforslag er ikke med her; der de er lest, står de for seg. Lover fra før 2001, og endringer som ikke står i noten under "
                   "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
@@ -2982,21 +3072,21 @@ NORWEGIAN: dict[str, str] = {
     MORE_DUTIES_ARE: (
         "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. «Funnet av et program som leter etter bestemte ord» "
         "betyr et nytt program, som også kjenner former det første programmet ikke finner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). "
-        "Paragrafer som nevner en kommune eller et organ i den, er lest. Av paragrafene som ikke gjør det, er bare de i fire lover lest: valgloven, barnevernsloven, opplæringslova og barnehageloven. "
+        "Paragrafer som nevner en kommune eller et organ i den, er lest. Av paragrafene som ikke gjør det, er bare de i 60 lover og 142 forskrifter lest, de som alt hadde minst tre paragrafer på listene. "
         "Der handler ordene for eksempel om skolen eller om en rett eleven har, og det er KI som mener at kommunen er den som må gjøre det. Ingen rad er validert, og ingen jurist har vurdert en eneste paragraf: dette er et utkast en person må gå gjennom."),
     MORE_DUTIES_BY_AI: (
         "«Funnet av KI» betyr at en språkmodell leste paragrafen den dagen som står ved funnet, og at en annen modell leste den på nytt uten å få vite svaret, og var enig. Svaret er "
         "lagret; ingen modell blir spurt når dataene lages eller leses. «Grensetilfelle» betyr at en av modellene sier at plikten bare er en grense for noe kommunen kan velge, at den bare gjelder når "
-        "kommunen har valgt noe, eller at jurister kan være uenige. Hvor ofte KI-funnene er riktige, er ikke målt. Prosjektets QA, som også er KI, leste 15 funn trukket tilfeldig "
+        "kommunen har valgt noe, eller at jurister kan være uenige. Paragrafer som også nevner et valgstyre som ikke hører til kommunen, er merket likt. Hvor ofte KI-funnene er riktige, er ikke målt. Prosjektets QA, som også er KI, leste 15 funn trukket tilfeldig "
         "mot lovteksten: 10 var klare plikter, 2 sier hvem som har myndighet, og 3 var ikke plikter. De 3 var merket som grensetilfeller. Ingen person har kontrollert utvalget."),
     MORE_DUTIES_MEASURED: (
         "Målt 22. desember 2026 på 400 paragrafer trukket blant dem som nevner en kommune, og som ingen hadde lest før. Fasiten er laget av fire KI-modeller, og av én av dem der de var uenige. Ingen "
         "jurist har kontrollert den, og de to modellene som fant radene, er blant de fire, så tallene er trolig for gode. Av paragrafene med en plikt har den første listen 52 prosent i lov og 45 prosent "
         "i forskrift. Med det nye programmet er det 65 og 59. Prosjektets QA, som også er KI, leste 10 trukne funn av det nye programmet, og alle 10 var plikter. En plikt i en paragraf som aldri nevner en "
-        "kommune, blir bare funnet i de fire lovene som er lest helt: Av 100 slike paragrafer i alle lover og forskrifter hadde 7 en plikt, og usikkerheten er stor. "
+        "kommune, blir bare funnet i de 60 lovene og 142 forskriftene som er lest helt: Av 100 slike paragrafer i alle lover og forskrifter hadde 7 en plikt, og usikkerheten er stor. "
         "Kontrollert 24. desember 2026 mot merknadene i KF Delegeringsreglement, slik den åpne siden til Kongsvinger kommune viste dem den dagen. Claude Fable 5.2 leste paragrafene som merknadene kaller en plikt, og som manglet i listene våre, "
         "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
-        "Etterpå er 112 paragrafer fra de fire lovene lagt til, og andelen i lov ble omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene."),
+        "Etterpå er 672 paragrafer som ikke nevner en kommune, lagt til. Med de første 105, fra fire lover, ble andelen i lov omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene. Det er ikke regnet på nytt med de andre 567."),
     DUTY_KINDS_ARE: (
         "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
@@ -3085,6 +3175,16 @@ NORWEGIAN: dict[str, str] = {
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
                         "mange bestemmelser. Koblet er paragrafen aldersgruppen er satt mot, og paragrafene prosjektets utkast til tjenestetyper i "
                         "området bygger på, hver med sin rolle; tallene gjelder området og står derfor ved hver av dem."),
+    COUNTRY_RULES_ARE: ("Tallene er paragrafer, og hver paragraf er telt én gang. Begge listene over mulige plikter er lagt sammen. Tallene er derfor høyere enn på siden om departementene, som bare har den første listen. "
+                        "Paragrafene gjelder kommuner, fylkeskommuner eller begge. Et program eller KI har funnet dem, ingen har validert dem, og det mangler plikter. Krav i rundskriv er telt for seg, og bare for "
+                        "de få rundskrivene vi har med. Et antall sier hvor mange det er, ikke hvor tunge de er eller hva de koster. Endringene per år er hentet fra notene under paragrafene som gjelder i dag. "
+                        "Paragrafer som er borte, er ikke med, så det mangler mest for de eldste årene."),
+    COUNTRY_SERVICES_ARE: ("Det kommunene brukte på tjenester som lov eller forskrift sier at de må ha, lagt sammen fra regnskapet til hver kommune (SSB, tabell 12367). Det er kostnaden for hele tjenesten, ikke det reglene koster: "
+                           "loven krever tjenesten, men fastsetter ikke hva den skal koste. Hvert område i regnskapet er telt én gang, og helt. KI har koblet paragrafene til tjenestene og tjenestene til regnskapet, og ingen har kontrollert det. "
+                           "Et område uten kobling kan også være krevd i lov. Kjøper en kommune en tjeneste av en annen, kan bruttoutgiften være med hos begge. Fylkeskommunene, renter og pensjon som bare flytter utgifter mellom år, er ikke med."),
+    COUNTRY_ECONOMY_IS: ("Nøkkeltallene og tallet for hele landet er SSBs egne (KOSTRA, tabell 12143). Hvor mange kommuner som er under null, medianene, gruppene etter størrelse og summene over kommunene har vi regnet "
+                         "ut av SSBs tall, for de kommunene som har tall. Hvor mange det er, står ved siden av. Ett enkelt år sier lite om en kommune. Ingenting her er en rangering, og vi setter ingen grense for hva som er godt eller dårlig."),
+    COUNTRY_BRIEF_IS: ("Oppsummeringen er skrevet av KI ut fra disse tallene og navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er et faktum, en analyse eller et forslag, og viser hva den bygger på."),
     SIDE_BY_SIDE_IS: ("Én rad per kommune etter kommunenummer, aldri etter tallene. Innbyggerne er SSBs: registrert det første året, og SSBs hovedalternativ det siste. "
                       "Utgiften er SSBs netto tall (tabell 12367) for hver linje, og beløpet per innbygger er det tallet delt på innbyggerne i aldersgruppen, regnet ut av "
                       "prosjektet. Hvilke kommuner en side sier ligner, følger av grenser som står på siden og som leseren kan flytte. Det er ikke en inndeling fra SSB. "
@@ -3208,7 +3308,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
-    REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader er ikke med.",
+    REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader står for seg.",
+    BILLS_ARE: "Dette er regjeringens forslag, ikke loven; Stortinget kan ha endret det, og ingen har kontrollert koblingen til paragrafen.",
     REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare fire dokumenter er lest.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
@@ -3275,6 +3376,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
     WHO_CAN_CHANGE_IS: "Setningene er lovens egne, funnet av et program og ikke validert, og makten kan være gitt videre til andre.",
+    ROLE_BRIEFS_ARE: "Oppsummeringen er skrevet av KI og ikke validert, og ingen i rollen er intervjuet.",
     MEETING_STEPS_ARE: "Hva du kan gjøre rundt møtet, er skrevet av KI og ikke validert, og kommunen kan ha egne regler.",
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
@@ -3283,6 +3385,10 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
     SECTION_SERVICES_READ: "KI har koblet tjenestene til ut fra teksten i paragrafen, og ingen person har validert det.",
     SECTION_SERVICE_FIGURES: "Tallene gjelder hele landet: kostnad for en hel funksjon, brukere for en tjeneste eller et tjenesteområde, aldri for paragrafen alene.",
+    COUNTRY_RULES_ARE: "Paragrafene er funnet av program eller KI, ikke validert, og antallet sier ikke hvor tunge kravene er.",
+    COUNTRY_SERVICES_ARE: "Tallet viser hva tjenestene loven krever koster, ikke hva reglene koster; KI har laget koblingene, og de er ikke kontrollert.",
+    COUNTRY_ECONOMY_IS: "Nøkkeltallene er SSBs; antall, medianer og summer har vi regnet ut, og ingenting her er en rangering.",
+    COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
@@ -3326,6 +3432,8 @@ ROUTES: tuple[Route, ...] = (
           section_comments, (), ("rundskriv_comment",)),
     Route("/v1/sections/{id}/court-decisions", "The decisions of Høyesterett from 1 November 2021 on that name a section, as the court presents them (issue #153)",
           section_court_decisions, (), ("court_decision_section",)),
+    Route("/v1/sections/{id}/bill-remarks", "What the ministry wrote of a section in the government's bills behind the acts that made or changed it, as read at Kudos (issue #574)",
+          section_bill_remarks, (), ("bill_remark",)),
     Route("/v1/sections/{id}/preparatory-works", "Paragraphs of the committees' recommendations that name a section, from the acts that made or changed it (issue #151)",
           section_preparatory_works, (), ("preparatory_remark",)),
     Route("/v1/sections/{id}/circular-requirements", "What the circulars that are read ask of a kommune under a section, and whether the law asks for the same (issue #152)",
@@ -3379,6 +3487,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/service-types", "The service types the project reads from a section", section_service_types, (), SERVICE_TYPE_TABLES),
     Route("/v1/decision-sheets", "Decision sheets written by a language model, unreviewed: one decision each, as today and at least two other courses set against the "
           "same points, with no score (issue #464)", decision_sheets, (), DECISION_SHEET_TABLES),
+    Route("/v1/role-briefs", "What is going on for each role the portal is made for, what changes and what has to be decided, by a language model, unreviewed (issue #159)", role_briefs, (), ROLE_BRIEF_TABLES),
     Route("/v1/meeting-steps", "What a member of a kommunestyre can do before, in and after the meeting, by a language model, unreviewed, each step with the sentences of the "
           "Local Government Act it rests on (issue #585)", meeting_steps, (), MEETING_STEP_TABLES),
     Route("/v1/service-ideas", "Ways to give a service to more people with the same people at work, by a language model, unreviewed, with the law and what others have done (issue #160)",
@@ -3391,10 +3500,10 @@ ROUTES: tuple[Route, ...] = (
           "(issue #198)", accuracy, (), ACCURACY_TABLES),
     Route("/v1/sections/{id}/kostra-indicators", "What SSB's KOSTRA counts for the duty in a section, with table number, year and the figure of each kommune; the tie to "
           "the section is an unreviewed draft (issue #233)", section_kostra_indicators, (), KOSTRA_INDICATOR_TABLES),
-    Route("/v1/explore", "The slice the full-screen Explore view draws: draft service types, their sections and laws, the regulations issued under "
+    Route("/v1/explore", "The slice Utforsk reads its latest changes and the sections of a service from: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/pyramid", "Every law and central regulation with the guidance, services and forms tied to it, in layers and by ministry, for the pyramid in Utforsk (issue #497)", pyramid, (),
-          ("document", "reference", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
+          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",
@@ -3407,6 +3516,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("line", "the line of cost, for example cost:barnehage; the first when not given"), *PAGING), ("service_area_cost_kommune",)),
     Route("/v1/service-areas/{id}/kommuner/{code}", "One kommune's lines of cost in a service area, with SSB's projection of the age group and the cost carried forward at "
           "unchanged net expenditure per resident (an arithmetic, not a forecast of a budget)", service_area_kommune, (), FORECAST_TABLES),
+    Route("/v1/country", "The whole country: what the rules hold that falls on kommuner, by ministry, and the economy and residents of all kommuner added up",
+          whole_country, (), (*country.TABLES, countrybrief.KIND)),
     Route("/v1/kommuner", "Every kommune beside the others: residents today and in 2040 in SSB's main alternative, and what each line of cost came to (issue #592)",
           kommuner, (), SIDE_BY_SIDE_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",

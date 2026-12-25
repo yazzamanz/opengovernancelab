@@ -1,9 +1,9 @@
 // ---- the decision kept (issue #470): what was chosen, why, what it rested on, and a day to look at it again ----
 // A good choice can go badly and a poor one well; whoever is to learn from it must know what they knew. So the figures are kept as they were, and
 // set beside the figures of today when the reader comes back. Kept in this browser alone: nothing is sent, and the page says what clearing it does.
-const KEPT = "beslutning.";
+const DECISION_KEPT = "beslutning.";
 const groundsOf = sheet => sheet.facts.filter(f => f.from === "build" && f.figure).map(f => ({ id: f.id, statement: f.statement, value: f.figure.value, title: f.title, url: f.url }));
-function keptOf(id) { try { const k = JSON.parse(keep.get(KEPT + id) || "null"); return k && k.id === id && Array.isArray(k.grounds) && typeof k.choice === "string" ? k : null; } catch (error) { return null; } }
+function keptOf(id) { try { const k = JSON.parse(keep.get(DECISION_KEPT + id) || "null"); return k && k.id === id && Array.isArray(k.grounds) && typeof k.choice === "string" ? k : null; } catch (error) { return null; } }
 // What has moved since: the figure with another value, and the one that is no longer there. `now` is null when the proposal is gone and nothing can be compared.
 function movedSince(kept, now) {
   if (!now) return null;
@@ -33,7 +33,7 @@ function keptBlock(id, sheet, now) {
   const root = el("section", { class: "group not-in-note", id: "ta-vare-pa", "aria-label": "Ta vare på beslutningen" }), says = el("p", { role: "status", class: "soft" });
   let editing = false;
   const field = (name, words, value) => { const box = el("textarea", { id: name, rows: "3" }); box.value = value; return { box, node: el("p", {}, el("label", { for: name }, words), el("br"), box) }; };
-  const store = kept => { const value = JSON.stringify(kept); keep.set(KEPT + id, value); let there = false; try { there = localStorage.getItem("lovgraf." + KEPT + id) === value; } catch (error) { /* told below */ } return there; };
+  const store = kept => { const value = JSON.stringify(kept); keep.set(DECISION_KEPT + id, value); let there = false; try { there = localStorage.getItem("lovgraf." + DECISION_KEPT + id) === value; } catch (error) { /* told below */ } return there; };
   function form(kept) {
     const names = coursesOf(sheet).map(o => o.title), radio = names.map((title, i) => el("input", { type: "radio", name: "valgt", id: "valgt-" + i, value: title, checked: kept && kept.choice === title ? "" : null }));
     const other = kept && kept.choice && !names.includes(kept.choice) ? kept.choice : "", own = el("input", { type: "text", id: "valgt-eget", value: other });
@@ -49,7 +49,7 @@ function keptBlock(id, sheet, now) {
   function shown(kept) {
     const since = movedSince(kept, now), due = isDue(kept, todayIs()), good = field("gikk-grunnlag", "Var grunnlaget for valget godt?", kept.good || ""), went = field("gikk-resultat", "Hvordan gikk det?", kept.went || "");
     const down = () => { const a = el("a", { href: URL.createObjectURL(new Blob([keptText(kept, since)], { type: "text/plain;charset=utf-8" })), download: "beslutning-" + id + ".txt" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-    const remove = el("button", { type: "button", onclick: () => { if (remove.dataset.sure) { keep.set(KEPT + id, null); draw(); says.textContent = "Slettet."; } else { remove.dataset.sure = "1"; remove.textContent = "Trykk en gang til for å slette"; } } }, "Slett");
+    const remove = el("button", { type: "button", onclick: () => { if (remove.dataset.sure) { keep.set(DECISION_KEPT + id, null); draw(); says.textContent = "Slettet."; } else { remove.dataset.sure = "1"; remove.textContent = "Trykk en gang til for å slette"; } } }, "Slett");
     return [el("p", {}, "Dere valgte ", el("strong", {}, kept.choice), ", lagret " + day(kept.saved) + "."), kept.why ? el("p", {}, "Hvorfor: " + kept.why) : null,
       kept.again ? el("p", {}, due ? el("strong", {}, "Dere ville se på dette igjen " + day(kept.again) + ".") : "Dere vil se på det igjen " + day(kept.again) + ".") : null, el("h3", {}, "Da og nå"), thenAndNow(since), kept.mark && since && since.moved.length ? el("p", { class: "soft" }, "Tallene er SSBs eller regnet ut av dem. Setningene rundt dem: " + kept.mark) : null,
       due ? [el("h3", {}, "Se tilbake"), el("p", { class: "soft" }, "Et godt valg kan gå dårlig, og et dårlig valg kan gå bra. Svar på hvert spørsmål for seg."), good.node, went.node, el("p", {}, el("button", { type: "button", onclick: () => { const there = store({ ...kept, good: good.box.value.trim(), went: went.box.value.trim() }); draw(); says.textContent = there ? "Lagret i denne nettleseren." : "Nettleseren lot oss ikke lagre."; } }, "Lagre svarene"))] : null,

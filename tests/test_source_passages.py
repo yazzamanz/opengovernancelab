@@ -37,7 +37,7 @@ def test_robots_txt_is_obeyed(robots, path, may):
 def test_every_outside_fact_of_the_sheets_is_looked_up_or_has_no_quote():
     drafts = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
     sheets = [d for d in drafts if d["kind"] == "decision_sheet"]
-    summaries = [f for d in drafts if d["kind"] == "kommune_brief" for f in d["facts"].values()]
+    summaries = [f for d in drafts if d["kind"] in ("kommune_brief", "role_brief") for f in d["facts"].values() if f.get("source")]
     facts = [f for s in sheets for f in s["facts"].values() if f["from"] == "source"]
     listed = ask(f"[...m.quotedIn((await import('node:fs')).readFileSync({json.dumps(str(DRAFTS))}, 'utf8').split('\\n')).values()].flat().length")
     assert listed == sum(len(f.get("passages", [])) for f in [*facts, *summaries]) > sum(len(f["passages"]) for f in facts) > 0

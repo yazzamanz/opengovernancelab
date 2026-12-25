@@ -50,4 +50,4 @@ def test_what_the_api_says_is_what_the_counts_say():
     said = api.MORE_DUTIES_MEASURED
     assert f"had about {share['laws']} per cent" in said and f"about {share['regulations']} per cent in the six" in said and f"became about {after} per cent" in said
     norwegian = api.NORWEGIAN[said]
-    assert f"omtrent {share['laws']} prosent" in norwegian and f"omtrent {share['regulations']} prosent i de seks" in norwegian and f"ble omtrent {after} prosent" in norwegian
+    assert f"omtrent {share['laws']} prosent" in norwegian and f"omtrent {share['regulations']} prosent i de seks" in norwegian and f"ble andelen i lov omtrent {after} prosent" in norwegian
