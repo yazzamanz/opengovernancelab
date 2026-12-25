@@ -123,7 +123,9 @@ def test_a_paragraph_that_names_a_person_is_left_out_and_counted_and_the_ministr
 
 @pytest.mark.parametrize("text, person", [
     ("Se Kari Testesen sin artikkel.", True), ("Etter en dom mot Ola N. Testesen ble regelen endret.", True), ("Statens vegvesen og Oslo kommune støtter forslaget.", False),
-    ("Loven gjelder på Jan Mayen og Svalbard.", False), ("Hans Majestet Kongen gir forskrift.", False), ("Bergen Tingrett har sagt det samme.", False)])
+    ("Loven gjelder på Jan Mayen og Svalbard.", False), ("Hans Majestet Kongen gir forskrift.", False), ("Bergen Tingrett har sagt det samme.", False),
+    ("Det følger av Testesen mot Norge, 1. mai 2001.", True), ("I klagen Zzara Testesen i 1997 fremmet mot Norge ble det sagt.", True), ("Se sak C-1/02, Kommisjonen mot Tyskland.", False),
+    ("Etterretningsaktivitet mot Norge er straffbar.", False), ("Avtalen går ikke mot Norge.", False)])
 def test_who_is_a_person(text, person):
     assert people.names_a_person(text) is person
 
@@ -312,6 +314,16 @@ def test_the_files_are_fetched_over_one_connection_and_a_reset_makes_a_new_one(m
     assert site(f"{bills.SITE}/c") == (200, b"22") and there.made == 2 and there.asked == ["/a", "/b", "/c", "/c"]
     with pytest.raises(SourceError, match="is not at"):
         site("https://example.org/a")
+
+
+def test_what_an_earlier_run_kept_is_held_to_the_rule_for_names_of_today(tmp_path):
+    _, records = run(tmp_path / "a", server(ROWS[:1])[0])
+    first = records[0]["passages"][0]
+    first["text"] += "\n\nDet følger av Testesen mot Norge."
+    records[0]["passages"].append({**first, "heading": "Til § 9 (Testesen mot Norge)", "text": "Om dette."})
+    manifest, after = run(tmp_path / "b", server(ROWS[:1])[0], before=records)
+    assert "Testesen" not in json.dumps(after, ensure_ascii=False) and manifest["requests"] == 1 and manifest["headings_that_name_a_person"] == 1
+    assert after[0]["passages"][0]["paragraphs_left_out"] == first["paragraphs_left_out"] + 1 and len(after[0]["passages"]) == len(records[0]["passages"]) - 1
 
 
 def test_a_file_that_is_cut_short_is_not_taken_for_whole(monkeypatch):
