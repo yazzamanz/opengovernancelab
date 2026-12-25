@@ -118,7 +118,7 @@ def test_the_routes_give_the_newest_first_and_say_what_is_not_here(site):
     assert body["provenance"][0]["source"] == "domstol" and body["provenance"][0]["licence_verified"] is False
     assert "courts of appeal" in body["caveats"][0] and "lagmannsrettene" in body["caveats_nb"][0]
     body = get(api, f"/v1/sections/{S1}/preparatory-works")
-    assert [r["place"] for r in body["data"]] == [1, 2] and "regjeringen.no" in body["caveats"][0] and "proposisjon" in body["caveats_nb"][0]
+    assert [r["place"] for r in body["data"]] == [1, 2] and "bill-remarks" in body["caveats"][0] and "lovforslag" in body["caveats_nb"][0]
     assert get(api, f"/v1/sections/{S2}/preparatory-works")["data"] == []
 
 
@@ -179,11 +179,11 @@ def test_the_page_shows_the_committees_paragraphs_under_their_act(site):
 
 def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     page = portal_page(ROOT / "site" / "portal")
-    assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
+    assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks, bills)")
     assert '["domstol", "Høyesterett"' in page
-    assert '"circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
+    assert '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
     # Both are named in the overview at the top of the page, which leads down to them, and the page no longer says that they are not there.
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     for target in ("liste-dommer", "liste-forarbeider"):
         assert 'target: "' + target + '", mark: notReviewed' in around and page.count('id: "' + target + '", tabindex: "-1"') == 1
-    assert 'rulings && remarks ? "" : ' in page
+    assert 'rulings && (remarks || bills) ? "" : ' in page

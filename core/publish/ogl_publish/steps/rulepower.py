@@ -13,7 +13,7 @@ from ..build import Build
 from ..rulepower import powers
 from ..tables import Column, Table
 
-METHOD, METHOD_VERSION = "words_that_let_a_body_make_regulations", 1
+METHOD, METHOD_VERSION = "words_that_let_a_body_make_regulations", 2
 RULE_POWER = Table(
     name="rule_power", sources=("laws_pack", "regulations_pack"),
     description="A sentence of a section that a regulation names as its basis, and the bodies the sentence lets make regulations. Found by a program, not reviewed by anyone.",

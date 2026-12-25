@@ -31,6 +31,7 @@ def _build(args: argparse.Namespace) -> int:
         buildbasis,
         changedsections,
         changes,
+        countrybrief,
         decisionsheet,
         duties,
         euacts,
@@ -51,6 +52,7 @@ def _build(args: argparse.Namespace) -> int:
         outdatedreferences,
         regelide,
         reporting,
+        rolebrief,
         rulepower,
         rundskrivcomments,
         screening,
@@ -214,6 +216,17 @@ def _build(args: argparse.Namespace) -> int:
                 inputs.append(Input(name=name, path=str(path), source=source, licence=licence, licence_verified=verified, reuse_basis=legalsources.REUSE_BASIS[name], attribution=credit,
                                     retrieved_at=legalsources.fetched_on(path), content_sha256=legalsources.records_sha256(path), sha256_covers=legalsources.COVERS))
         steps.append(legalsources.run)  # after changes and origin: which act changed a section, and which recommendation it came from
+    if args.bill_remarks:
+        from .steps import billremarks, legalsources
+
+        if not args.law_origin:
+            print("--bill-remarks needs --law-origin: Lovtidend says which act a bill led to", file=sys.stderr)
+            return 2
+        # The ministries' remarks in the government's bills, read at Kudos (issue #574). The service states no licence.
+        inputs.append(Input(name=billremarks.BILLS, path=str(args.bill_remarks), source="kudos", licence=None, licence_verified=False, reuse_basis=billremarks.REUSE_BASIS,
+                            attribution="Kilde: regjeringens lovproposisjoner, lest i Kudos (DFØ).", retrieved_at=legalsources.fetched_on(args.bill_remarks),
+                            content_sha256=legalsources.records_sha256(args.bill_remarks), sha256_covers=billremarks.COVERS))
+        steps.append(billremarks.run)
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.storting_hearings:
@@ -240,6 +253,7 @@ def _build(args: argparse.Namespace) -> int:
                                 licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution=DRAFTS))
         steps.append(modeltext.run)
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
+        steps.append(rolebrief.run)  # after the law graph, which its quotes are looked up in
         steps.append(serviceideas.run)  # after the service areas, which an idea names
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
         from .steps import circularrequirements
@@ -253,6 +267,8 @@ def _build(args: argparse.Namespace) -> int:
             steps.append(circularrequirements.run)
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
+    if args.model_drafts:
+        steps.append(countrybrief.run)  # after every step that finds a duty, a reporting duty or a circular's requirement: it adds them up
     if args.service_types:
         steps.append(buildbasis.run)  # after services, KOSTRA functions and rundskriv: it counts what each service has
     if args.graph_accuracy:
@@ -370,6 +386,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")
     build.add_argument("--court-decisions", type=Path, help="court_decisions.jsonl from python -m domstol decisions")
+    build.add_argument("--bill-remarks", type=Path, help="bill_remarks.jsonl from python -m kudos bills")
     build.add_argument("--recommendations", type=Path, help="storting_recommendations.jsonl from python -m stortinget recommendations")
     build.add_argument("--law-changes", type=Path, help="law_changes.jsonl from python -m lovtidend changes, run on the same packs; its manifest is read from beside it")
     build.add_argument("--in-force-decrees", type=Path, help="in_force_decrees.jsonl from python -m lovtidend in-force, run on the same packs")
@@ -395,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
-                       "ogl_publish.decisionsheet, a kommune's brief by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
+                       "ogl_publish.decisionsheet, a brief of a kommune or of the country by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, and a section a model found a duty in by ogl_publish.steps.moreduties. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

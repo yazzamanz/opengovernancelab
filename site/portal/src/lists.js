@@ -311,10 +311,12 @@ const whoFound = (ai, program) => [ai ? "KI" : null, program ? PROGRAM : null].f
 const foundIn = rows => whoFound(rows.some(byModel), rows.some(byWords));
 const foundByTag = r => [byModel(r) ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, byWords(r) ? el("span", { class: "tag" }, "Funnet av " + PROGRAM) : null];
 const foundByWords = r => whoFound(byModel(r), byWords(r));
+// An election board the section also names and that is not the kommune's: the reason such a row is always "grensetilfelle" (issue #632).
+const otherBoards = r => (r.other_boards || []).length ? "nevner også " + r.other_boards.join(" og ") + ", som ikke hører til kommunen" : null;
 const moreRemarks = r => [r.borderline ? "grensetilfelle" : null, r.only_a_ban ? "bare en grense for hva kommunen kan gjøre" : null].filter(Boolean).join("; ");
 const moreWords = r => r.statements.length ? [...new Set(r.statements.map(st => st.sentence))] : [r.quote];
 // Where the section names no kommune, only for instance the school, the page says so: that the duty is the kommune's is what AI makes of it.
-const UNNAMED = "paragrafen nevner ikke kommunen; KI mener at kommunen har plikten";
+const UNNAMED = "paragrafen nevner verken kommunen eller fylkeskommunen; KI mener at en av dem har plikten";
 const moreLevel = r => LEVELS[r.levels] || r.levels || UNNAMED;
 function moreDutyTable(rows, name) {
   const ai = rows.some(byModel);
@@ -324,12 +326,12 @@ function moreDutyTable(rows, name) {
     { head: "Gjelder", value: moreLevel },
     { head: "Ordene i paragrafen", value: r => moreWords(r).join(" "), cell: r => moreWords(r).map(w => el("div", {}, "«" + w + "»")) },
     { head: "Funnet av", value: foundByWords, cell: r => el("div", {}, foundByTag(r), r.generated_by ? el("div", { class: "soft" }, modelsOf(r)) : null) },
-    { head: "Merk", value: moreRemarks },
+    { head: "Merk", value: r => [moreRemarks(r), otherBoards(r)].filter(Boolean).join("; ") },
     { head: "Status", value: () => "Ikke validert", cell: notReviewed },
   ], rows, { id: "plikt-flere", label: ai ? "Avgrens på ord i paragrafen, eller på KI eller program" : "Avgrens på ord i paragrafen", hint: ai ? "f.eks. KI" : "f.eks. et ord i setningen", empty: "Ingen paragrafer passer med det du har skrevet." });
 }
 function moreDutyItem(r) {
-  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null,
+  return el("li", {}, foundByTag(r), " ", r.levels ? el("span", { class: "tag" }, "gjelder " + moreLevel(r)) : el("span", { class: "soft" }, UNNAMED), " ", moreRemarks(r) ? el("span", { class: "tag warn" }, moreRemarks(r)) : null, otherBoards(r) ? el("span", { class: "soft" }, " " + otherBoards(r)) : null,
     el("ul", {}, moreWords(r).map(w => el("li", { class: "soft" }, "«" + w + "»"))), r.mark ? el("p", { class: "soft" }, r.mark) : null);
 }
 // The models and the day, in the words of a table: the tag beside it says "Funnet av KI", and the row "Ikke validert". On the section page r.mark says it whole.
@@ -671,7 +673,7 @@ async function screeningDocument(id, by) {
 const LONG_COMMENT = 1500;
 const fetchedOn = p => p.retrieved_at ? " Hentet fra utgiveren " + day(p.retrieved_at) + "." : "";
 // Whether a row has the publisher's own words: a comment, a quote or a court's summary.
-const showsWords = r => r.comment || r.quote || r.summary;
+const showsWords = r => r.comment || r.quote || r.summary || r.remark;
 // The sources of a block, each with its licence. Where the block shows their words, the ground for that comes after them, once.
 function commentLicence(body, withDay = true) {
   const grounds = body.data.some(showsWords) ? [...new Set(body.provenance.map(p => REUSE_GROUNDS[p.reuse_basis]).filter(Boolean))] : [];
@@ -684,7 +686,8 @@ function commentLicence(body, withDay = true) {
 // not folded: a copy can be weeks old, and the date by each quote is the publisher's own and not that day.
 function fetchedDays(body) {
   const from = body.provenance.filter(p => p.retrieved_at), days = [...new Set(from.map(p => day(p.retrieved_at)))];
-  return days.length < 2 ? days.map(d => "Hentet fra utgiveren " + d + ".").join("")
+  const at = from.every(p => p.source === "kudos") ? "Kudos" : "utgiveren";   // Kudos is where the bills were read, and not who publishes them
+  return days.length < 2 ? days.map(d => "Hentet fra " + at + " " + d + ".").join("")
     : "Hentet fra utgiveren: " + [...new Set(from.map(p => p.attribution.replace(/^Kilde: /, "") + " " + day(p.retrieved_at)))].join(", ") + ".";
 }
 function introOf(body, ...words) {
@@ -853,12 +856,34 @@ function rulingsBlock(body) {
 // What the committees at Stortinget wrote of the section when it was made or changed: by act, the newest first, each paragraph
 // word for word under its own heading (issue #151).
 const REMARKS_OPEN = 3;
-function remarksBlock(body) {
+// What the ministry wrote of the section in the government's bill (issue #574): by act, the newest first, each remark word for word with
+// the way to the page of the file it stands on. It is a proposal, and the block says so before the first word of it.
+const BILLS_SHOWN = 3;
+function billsBlock(body) {
+  const byAct = new Map();
+  for (const r of body.data) { const key = r.act_id + " " + r.bill; if (!byAct.has(key)) byAct.set(key, []); byAct.get(key).push(r); }
+  const one = (rows, open) => { const r = rows[0]; return el("article", { class: "comment" },
+    el("p", {}, el("strong", {}, r.act_title || actWords("lov/" + r.act_id.slice(4))), " · " + (r.made_the_law ? "loven paragrafen står i" : "endret paragrafen") + " · " + day(r.act_date)),
+    el("p", {}, "Foreslått i " + r.bill + (r.ministry ? " fra " + r.ministry : "") + ". ", outside(r.url, "Se forslaget i Kudos"), r.publisher_url ? [" · ", outside(r.publisher_url, "Se forslaget på regjeringen.no")] : null),
+    r.section_changed_since ? el("p", { class: "soft" }, "Paragrafen er endret etter dette, sist ved en lov av " + day(r.section_changed_since) + ". Merknaden kan gjelde den gamle ordlyden.") : null,
+    rows.map(m => el("details", { class: "lawtext", open: open && rows.length === 1 && m.remark.length < 1500 ? "" : null }, el("summary", {}, m.heading),
+      m.number_in_the_bill ? el("p", { class: "soft" }, "Paragrafen hadde nummer " + m.number_in_the_bill + " i forslaget. Tittelen viser at det er den samme.") : null,
+      el("div", { class: "text" }, m.remark),
+      m.paragraphs_left_out ? el("p", { class: "soft" }, (m.paragraphs_left_out === 1 ? "Ett avsnitt er utelatt" : number(m.paragraphs_left_out) + " avsnitt er utelatt") + ", fordi det kan navngi en person.") : null,
+      el("p", {}, outside(m.file_url + "#page=" + m.page, "Les det i forslaget, side " + m.page + " i PDF-en"))))); };
+  const acts = [...byAct.values()], older = acts.slice(BILLS_SHOWN);
+  return el("section", { class: "group", id: "liste-lovforslag", tabindex: "-1", "aria-label": "Hva regjeringen skrev om paragrafen" },
+    el("h3", {}, "Hva regjeringen skrev om paragrafen i lovforslaget (" + number(body.data.length) + ") ", notReviewed()),
+    introOf({ ...body, provenance: body.provenance.filter(p => p.input === "bill_remarks") }, "Dette er departementets egne ord om hva paragrafen skal bety. Det er et forslag og ikke loven: Stortinget kan ha endret ordlyden eller nummeret før loven ble vedtatt. Et program har koblet merknaden til paragrafen; ingen har kontrollert koblingen. "),
+    acts.slice(0, BILLS_SHOWN).map((rows, i) => one(rows, i === 0)),
+    older.length ? el("details", {}, el("summary", {}, "Vis " + number(older.length) + " eldre lovforslag"), older.map(rows => one(rows, false))) : null, caveats(body));
+}
+function remarksBlock(body, bills) {
   const byAct = new Map();
   for (const r of body.data) { const key = r.act_id + " " + r.recommendation; if (!byAct.has(key)) byAct.set(key, []); byAct.get(key).push(r); }
   return el("section", { class: "group", id: "liste-forarbeider", tabindex: "-1", "aria-label": "Forarbeider som nevner paragrafen" },
     el("h3", {}, "Forarbeider: avsnitt i innstillinger fra Stortinget som nevner paragrafen (" + number(body.data.length) + ") ", notReviewed()),
-    el("p", { class: "soft" }, "Avsnittene er tatt ordrett fra innstillingene. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. Regjeringens egne merknader i proposisjonen er ikke med, fordi regjeringen.no ikke lar programmer lese dem. ", commentLicence({ ...body, provenance: body.provenance.filter(p => p.input === "storting_recommendations") })),
+    el("p", { class: "soft" }, "Avsnittene er tatt ordrett fra innstillingene. Et program har koblet dem til paragrafen; ingen har kontrollert koblingen. " + (bills ? "" : "Regjeringens egne merknader i lovforslaget er ikke med. "), commentLicence({ ...body, provenance: body.provenance.filter(p => p.input === "storting_recommendations") })),
     [...byAct.values()].map((rows, i) => { const r = rows[0], n = rows.length; return el("article", { class: "comment" },
       el("p", {}, el("strong", {}, r.act_title || actWords("lov/" + r.act_id.slice(4))), " · " + (r.made_the_law ? "loven paragrafen står i" : "endret paragrafen") + " · " + day(r.act_date)),
       el("p", {}, outside(r.url, "Åpne " + r.recommendation), r.proposal ? " · bygger på " + r.proposal : null),

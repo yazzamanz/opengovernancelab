@@ -38,7 +38,7 @@ STEPS = {"issue", "analysis", "alternatives", "text"}
 
 
 def test_every_persona_has_an_issue_a_decision_an_outcome_the_four_steps_and_its_cases():
-    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163]
+    assert [p["issue_number"] for p in PERSONAS] == [160, 161, 162, 163, 163, 163, 163, 647]
     needs = [r["id"] for r in LIST["requirements"]]
     assert needs == [f"W-{n:02}" for n in range(1, len(needs) + 1)] and {r["step"] for r in LIST["requirements"]} >= STEPS
     for p in PERSONAS:
@@ -180,7 +180,7 @@ def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict)
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
     assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHF"} == {"not built"}
-    assert "12 of 18 cases pass, 0 fail, 0 not judged, 6 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert "12 of 20 cases pass, 0 fail, 0 not judged, 8 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
