@@ -65,6 +65,33 @@ def test_a_recommendation_read_before_is_not_asked_for_again(tmp_path, monkeypat
     assert second["records"] == 2 and [a for a in asked if "publikasjonid" in a] == [a for a in asked if a.endswith("=inns-2")]
 
 
+NAMED = """<Innstilling><Kapittel><Tittel>Sammendrag</Tittel><A>Departementet viser til artikkel 6 nr. 1, jf. saken Testesen mot Frankrike (1/98), og til § 1.</A>
+<A>Lovbestemmelsen i § 1 var tema i dom 1. juni 2012 i saken Testesen og andre mot Norge.</A><A>Forslaget om midlertidig lov i § 1 følger dommen i saken Testesen og andre mot Norge.</A>
+<A>Etter § 2 gjelder loven også i saken A mot Norge, slik departementet ser det.</A></Kapittel>
+<Kapittel><Tittel>Avgjørelsen i Rt. 2007 s. 1 (Testesen-saken)</Tittel><A>Etter § 3 kan vedtaket prøves av domstolene på vanlig måte.</A></Kapittel></Innstilling>""".encode()
+
+
+def test_a_paragraph_that_names_a_private_party_is_left_out_when_it_is_read_and_when_it_was_stored(tmp_path, monkeypatch):
+    """The forms of the three places QA found in Stortinget's recommendations, with made-up names, and a heading."""
+    monkeypatch.setattr("stortinget.__main__.FEWEST_RECOMMENDATIONS", 1)
+    monkeypatch.setattr("stortinget.__main__.FIRST_RECOMMENDATIONS", 2019)
+
+    def get(address, *_, **__):
+        return NAMED if "publikasjonid" in address else json.dumps({"publikasjoner_liste": [{"id": "inns-1", "tittel": "Innst. 1 L (2019–2020)"}]}).encode()
+
+    def run(folder, before=()):
+        manifest = run_recommendations(tmp_path / folder, newest=2019, get=get, pause=0, before=before)
+        text = (tmp_path / folder / "storting_recommendations.jsonl").read_text("utf-8")
+        assert "Testesen" not in text and manifest["passages"] == 1 and manifest["passages_that_name_a_person"] == 4
+        return json.loads(text)
+
+    read = run("read")
+    assert [p["text"][:9] for p in read["passages"]] == ["Etter § 2"] and read["page_url"].endswith("/inns-1/")
+    stored = {**{k: v for k, v in read.items() if k != "passages_that_name_a_person"}, "passages": step.passages(NAMED)}  # as a run before this rule left it
+    assert len(stored["passages"]) == 5
+    assert run("stored", [stored]) == read == run("again", [read]), "and the count stands when nothing more is taken"
+
+
 def test_a_recommendation_listed_without_its_letter_is_known_from_the_list_of_cases(tmp_path, monkeypatch):
     """From 2009-2010 to 2015-2016 Stortinget's list of publications says "Innst. 302 (2012-2013)" of every recommendation."""
     monkeypatch.setattr("stortinget.__main__.FEWEST_RECOMMENDATIONS", 1)

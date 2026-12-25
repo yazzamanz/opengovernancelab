@@ -6,7 +6,9 @@ from about 2009 has ``Kapittel``/``Tittel``/``A``, the older ``kapittel``/``tit`
 
 **Kept are the paragraphs with a "§", word for word, each with the headings it stands under.** The text of the law that
 is proposed or adopted, and the proposals to vote over, are left out: they are the law's words and not a reason for them.
-Members of Stortinget are named only where the paragraph itself names them; no field holds a name.
+No field holds a name, and a paragraph that seems to name a person, or stands under a heading that does, is left out and
+counted, by the same rule as for the government's bills (``kudos.people``; AGENTS.md, rule 3). That takes paragraphs that name
+members of Stortinget too.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import re
 from collections.abc import Collection, Iterable, Iterator, Mapping
 from typing import Any
 
+from kudos import people
 from lxml import etree
 
 LISTED = re.compile(r"^Innst\.?\s*(?:(?P<old>O)\.?\s*nr\.?\s*(?P<old_number>\d+)|(?P<number>\d+)\s*L)\s*\((?P<session>\d{4}\s*[-–]\s*\d{4})\)", re.IGNORECASE)
@@ -103,3 +106,9 @@ def passages(body: bytes) -> list[dict[str, Any]]:
         seen.add(text)
         out.append({"heading": " › ".join(h for h in headings[-2:] if h) or None, "anchor": None, "text": text})
     return out
+
+
+def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
+    """A record, new or of an earlier run, without the paragraphs that seem to name a person by today's rule."""
+    kept = [p for p in record["passages"] if not people.names_a_person(p["text"]) and not people.names_a_person(p["heading"] or "")]
+    return {**record, "passages": kept, "passages_that_name_a_person": record.get("passages_that_name_a_person", 0) + len(record["passages"]) - len(kept)}

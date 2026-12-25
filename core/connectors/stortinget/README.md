@@ -57,7 +57,7 @@ It lists the committees' recommendations of every session from 2000-2001 on (`pu
 
 - **Kept are the paragraphs that name a section**, word for word, with the headings over them. A paragraph sums up the ministry's proposal, or gives the view of the committee or a part of it; the heading often says which.
 - **The text of the law, and the proposals to vote over, are left out.** They are the law's words and not a reason for them.
-- **No field names a person.** Members are named only where a paragraph itself names them.
+- **It names no private person.** No field holds a name. A paragraph that seems to name a person, or stands under a heading that does, is left out and counted (`passages_that_name_a_person`), by the same rule as for the bills ([`kudos`](../kudos/README.md)). What an earlier run kept is held to the rule in every run. The rule knows names and not offices, so it also takes paragraphs that list the committee's members.
 - **The proposition's own remarks to each section are not here.** Stortinget's data does not hold the proposition, and regjeringen.no does not let programs read it.
 
 ## Committee hearings (issue #74)
