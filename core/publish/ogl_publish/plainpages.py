@@ -35,6 +35,7 @@ from urllib.parse import quote, urldefrag
 
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, licence_stated
+from .steps.stategrants import CHANGES as GRANT_CHANGES
 
 FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
@@ -545,6 +546,22 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
     return body
 
 
+_MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
+
+
+def _state_grants(pages: _Pages, grants: dict[str, Any], name: str) -> list[str]:
+    """The state's general grant to the kommune after the vote, and how it came from the government's proposal."""
+    year, more = grants["year"], grants["change"]
+    free = grants["per_resident"] + grants["schools"]
+    return [f'<h2 id="staten">Pengene fra staten i {year}</h2>',
+            p(f"{escape(name)} får {number(round(grants['rammetilskudd'] / 1000, 1))} millioner kroner i rammetilskudd i {year}. Det er {number(round(abs(more) / 1000, 1))} millioner kroner {'mer' if more >= 0 else 'mindre'} enn i regjeringens forslag fra oktober. "
+              f"Stortinget vedtok budsjettet {day(grants['voted_on'])}. Rammetilskudd er penger kommunen selv bestemmer over. Skatten kommer i tillegg."),
+            p(f"Av endringene er {number(round(free / 1000, 1))} millioner kroner det departementet kaller styrking av frie inntekter. Resten er rettelsen av en feil i forslaget, og penger som følger av endringer i skatt, SFO og barnehage."),
+            table(f"Fra forslaget til vedtatt rammetilskudd for {name} i {year}, 1 000 kroner", ["", str(year)],
+                  [["Regjeringens forslag i oktober", number(grants["proposed"])], *([words, number(grants[key])] for key, words in GRANT_CHANGES.items() if grants[key]), ["Rammetilskudd etter vedtaket", number(grants["rammetilskudd"])]]),
+            p("Kilde: ", pages.web(grants["annex_url"], f"vedlegg 1 til rundskriv {grants['circular']}"), " fra Kommunal- og distriktsdepartementet, og ", pages.web(grants["page_url"], "selve rundskrivet"), f", {day(grants['dated'])}.")]
+
+
 def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> list[str]:
     """SSB's key figures of the kommune's economy, and all its residents today and projected."""
     body, figures = [], {(f["figure"], f["year"]): f for f in whole["key_figures"]}
@@ -570,6 +587,8 @@ def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> l
                    "Kommuner kan ha kommet til eller gått ut siden."),
                  p(f"Merforbruk som ikke var dekket inn i {used[0]}: {number(max(0, used[1]))} prosent av brutto driftsinntekter (SSB, tabell 12143, kommunen med foretakene sine).") if used else "",
                  p("Kilde: ", pages.web(robek["register_url"], "Kommunal- og distriktsdepartementets liste"), ", lest fra ", pages.web(robek["read_from_url"], f"kopien hos {robek['read_from']}"), f" {day(robek['read_on'])}.")]
+    if grants := whole.get("state_grants"):
+        body += _state_grants(pages, grants, name)
     residents = {(r["group_id"], r["series"], r["year"]): r["residents"] for r in whole["population"]}
     groups = sorted({g for g, _, _ in residents}, key=lambda g: (g != "group:age:all", int((re.search(r"\d+", g) or [0])[0])))
     today, ahead = sorted({y for _, s, y in residents if s == "registered"}), sorted({y for _, s, y in residents if s == "MMMM"})

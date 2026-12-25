@@ -91,6 +91,30 @@ function robekPart(whole, name) {
     robekSource(r));
 }
 
+// The state's general grant next year, after Stortinget has voted, and the ministry's own way from the proposal of October to it.
+const GRANT_CHANGES = [["correction", "Rettelse av feil i regjeringens forslag"], ["per_resident", "Mer penger, likt per innbygger"], ["schools", "Høyere tilskudd per grunnskole"], ["tax_changes", "Mer tilskudd fordi skatten blir lavere"],
+  ["sfo_fourth_grade", "Gratis SFO 12 timer på 4. trinn"], ["kindergarten", "Lavere foreldrebetaling i barnehagen"], ["sfo_private_schools", "Trekk for SFO ved private skoler"]];
+const million = thousands => (Math.abs(thousands) < 1e5 ? oneDecimal(thousands / 1000) : number(Math.round(thousands / 1000))) + " millioner kroner";
+function statePart(whole, name) {
+  const g = whole.state_grants;
+  if (!g) return null;
+  const more = g.change >= 0, wrong = g.correction;
+  const row = (words, value, head) => el("tr", {}, el("th", { scope: "row" }, head ? el("strong", {}, words) : words), el("td", {}, head ? el("strong", {}, value) : value));
+  return el("section", { class: "o-sec", id: "k-stat", tabindex: "-1" }, el("h2", {}, "Pengene fra staten i " + g.year),
+    el("p", {}, el("strong", {}, name + " får " + million(g.rammetilskudd) + " i rammetilskudd. "), "Det er " + million(Math.abs(g.change)) + " " + (more ? "mer" : "mindre") + " enn regjeringen foreslo i oktober. Stortinget vedtok budsjettet " + day(g.voted_on) + "."),
+    el("p", {}, el("strong", {}, "Sjekk dette: "), "Er kommunens budsjett for " + g.year + " laget med tallet fra oktober (Grønt hefte)? Da er rammetilskuddet " + (more ? "for lavt" : "for høyt") + " i budsjettet."),
+    wrong ? el("p", {}, "Departementet fant også en feil i forslaget. Rettelsen gir " + name + " " + number(Math.abs(wrong) * 1000) + " kroner " + (wrong > 0 ? "mer" : "mindre") + ".") : null,
+    el("p", {}, "Av endringene er " + million(g.per_resident + g.schools) + " det departementet kaller styrking av frie inntekter. Resten er rettelsen og penger som følger av endringer i skatt, SFO og barnehage."),
+    el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Fra forslaget til vedtatt rammetilskudd" }, el("table", { class: "figures" },
+      el("caption", {}, "Fra forslaget til vedtatt rammetilskudd for " + name + ", i 1 000 kroner"),
+      el("tbody", {}, row("Forslaget i oktober", number(g.proposed)), GRANT_CHANGES.filter(([key]) => g[key]).map(([key, words]) => row(words, signed(g[key], number))), row("Rammetilskudd i " + g.year, number(g.rammetilskudd), true)))),
+    el("details", {}, el("summary", {}, "Hva tallet er, og hvordan det går for alle kommunene"),
+      el("p", {}, "Rammetilskudd er penger kommunen selv bestemmer over. Skatten kommer i tillegg. Penger staten deler ut i løpet av året, er ikke med."),
+      wrong ? el("p", {}, "Om feilen skriver departementet: ", el("q", {}, g.correction_quote)) : null,
+      el("p", {}, "For alle kommunene samlet vokser skatt og rammetilskudd med " + oneDecimal(g.growth_billion) + " milliarder kroner når prisveksten er trukket fra. Departementet regner med at " + oneDecimal(g.demography_billion) + " milliarder av det går med fordi befolkningen endrer seg. Da er " + oneDecimal(g.room_billion) + " milliarder igjen.")),
+    el("p", { class: "soft source" }, "Kilde: ", outside(g.annex_url, "Vedlegg 1 til rundskriv " + g.circular), " fra Kommunal- og distriktsdepartementet, og ", outside(g.page_url, "selve rundskrivet"), ", " + day(g.dated) + "."));
+}
+
 // What the laws behind an area hold, added over the laws. Null when the build has no such marks: that is not the same as none found.
 const inLaws = (area, field) => (area.laws || []).some(l => l[field] !== null && l[field] !== undefined) ? area.laws.reduce((n, l) => n + (l[field] || 0), 0) : null;
 const PARTS = { duties: "plikter", reporting: "rapportering", supervision: "tilsyn" };   // the place on the page of demands each count leads to

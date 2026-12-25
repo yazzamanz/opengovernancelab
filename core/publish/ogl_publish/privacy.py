@@ -90,6 +90,7 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kommune_population", "region_name"): _KOMMUNE,
     ("table kommune_buildings", "region_name"): _KOMMUNE,
     ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/country.json", "region_name"): _KOMMUNE,
     ("data/kommuner.json", "region_name"): _KOMMUNE,
