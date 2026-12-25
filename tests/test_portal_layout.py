@@ -129,3 +129,27 @@ def test_a_long_label_stays_inside_its_box(measured):
     labels = measured["pictures", 0]["labels"]
     assert labels["texts"] == 8 and labels["past"] == []
     assert labels["whole"] == ["i" * 30, "kort"], "a label that fits its box is not cut"
+
+
+def test_no_picture_has_words_too_small_to_read_on_a_phone(measured):
+    """A picture shrank to the phone's width and its words with it, to 5 px (issue #398). A chart of a projection is another
+    kind of drawing and is not held here: its words are 10.8 px at 375 px, and larger words run into each other."""
+    pictures = [row for view in VIEWS for row in measured[view, 375]["drawings"] if row["kind"] == "graph"]
+    assert pictures, "no picture was measured"
+    assert [round(row["smallest"], 1) for row in pictures if row["shown"] and row["smallest"] < 12] == []
+
+
+def test_a_picture_is_drawn_only_where_its_words_can_be_read(measured):
+    widths = measured["pictures", 0]["widths"]
+    assert {width: row["shown"] for width, row in widths.items()} == {"320": False, "375": False, "906": False, "907": True, "1440": True}
+    assert widths["907"]["smallest"] >= 12
+    assert round(widths["1440"]["smallest"], 1) == 16.2, "the picture on an office screen is not as it was"   # 1070 px wide, as before
+
+
+def test_a_page_without_its_picture_keeps_its_lists_and_says_nothing_of_a_picture(measured):
+    """The lists hold what the picture shows. Words that only explain the picture go with it, so nothing points at what is not there."""
+    phone, office = measured[SECTION, 375], measured[SECTION, 1440]
+    graphs = lambda row: [d["shown"] for d in row["drawings"] if d["kind"] == "graph"]
+    assert (graphs(phone), phone["pointing"]) == ([False], 0)
+    assert (graphs(office), office["pointing"]) == ([True], 1)
+    assert phone["lists"] == office["lists"] > 0

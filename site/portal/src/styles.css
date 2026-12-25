@@ -107,6 +107,17 @@
     .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 14px; }
     #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
+  /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
+     search asks for 35rem, which is the field's 320 pixels and the choice and the button in a wide font. The links and the
+     day of the data ask only for the room of the wider of the two, and then stand as two short lines within the height of
+     the row; the search takes the room that is left first, and when it is full the links and the day get one line again.
+     Where the second row has no room for them they take a third row of their own, as before, in one slim line. */
+  @media (min-width: 72rem) and (max-width: 109.99rem) {
+    #search { flex: 1000 0 35rem; }
+    .about-row { flex: 1 1 0; flex-wrap: wrap; row-gap: 0; } .about-row ul { flex-wrap: nowrap; } .about-row li { display: flex; }   /* a link is as tall as its own line, 24 pixels */
+    .about-row nav.second a { padding-top: 0; padding-bottom: 0; white-space: nowrap; }
+    .about-row .status { white-space: nowrap; line-height: 1.2; padding-top: 1px; padding-bottom: 1px; }
+  }
   /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
   @media (min-width: 110rem) {
@@ -340,6 +351,12 @@
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
   svg.graph { width: 100%; height: auto; display:block; }
+  /* The picture is 760 units wide and takes the width it is given, so its words shrink with it: the smallest are 11.5 px
+     (.n2), and are 12 px on the screen only when the picture is 794 px wide (760 * 12 / 11.5). Around it stand up to 96 px
+     (the page's margins, and on a section's page the box it is folded in), and a scrollbar can take 17 px: 907 px in all.
+     On a narrower screen the words cannot be read, on a phone they are 5 px high, so the picture is not shown there. The
+     lists on the page hold the same content. On paper it is drawn as before. (Issue #398.) */
+  @media screen and (max-width: 906px) { .graphbox, .with-graph { display: none; } }
   svg.graph .edge { stroke-width: 2; fill: none; }
   svg.graph .dashed, .swatch.dashed { stroke-dasharray: 7 5; }
   svg.graph .dotted, .swatch.dotted { stroke-dasharray: 2 5; }
