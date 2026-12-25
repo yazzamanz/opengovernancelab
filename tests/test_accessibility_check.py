@@ -154,6 +154,24 @@ def test_every_planted_fault_is_found(tmp_path: Path):
 
 
 @needs_browser
+def test_a_page_that_fits_at_375_px_and_not_at_320_px_is_a_fault(tmp_path: Path):
+    """WCAG 1.4.10 asks for 320 px (issue #705): the page's width is measured there too, in the narrowest way of looking, and the battery is no larger for it."""
+    held = CLEAN.replace("<h1>Prøve</h1>", '<h1>Prøve</h1><div style="min-width:340px">som gruppene på forsiden var</div>')
+    done, out = _run(tmp_path / "held", held, "--only", "front")
+    assert done.returncode == 1 and len(out["results"]) == 6
+    for r in out["results"]:
+        said = [f["check"] + ": " + f["text"] for f in r["faults"]]
+        assert said == (["width: at 320 px the page is 28 px wider than the window"] if r["width"] == 375 else []), (r["width"], said)
+
+
+def test_the_grids_of_the_front_page_and_the_role_pages_never_hold_a_column_wider_than_the_page():
+    """Issue #705: `minmax(20rem, 1fr)` kept a column at 320 px, and the page's margins came on top, so the page was 340 px wide at 320 px."""
+    css = (SRC / "styles.css").read_text("utf-8")
+    for rule in (".groups {", "ul.tasks {"):
+        assert "grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr))" in css[css.index("  " + rule):].split("}")[0], rule
+
+
+@needs_browser
 def test_a_view_that_could_not_be_made_and_a_route_that_was_not_found_are_never_a_pass(tmp_path: Path):
     done, out = _run(tmp_path / "failed", FAILED, "--only", "front,form")
     assert done.returncode == 1

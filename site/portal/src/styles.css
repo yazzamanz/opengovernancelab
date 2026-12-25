@@ -161,7 +161,8 @@
   button.primary:hover, #search button:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   button[disabled] { opacity: .6; cursor: default; }
 
-  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
+  /* break-word: a word longer than its line ("merverdiavgiftskompensasjonsloven" in a list at 320 px) is broken and does not widen the page (issue #705) */
+  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; overflow-wrap: break-word; }
   .hero { padding: 12px 0 8px; }
   .lens { font-size: .92rem; color: var(--soft); display:inline-flex; align-items:center; gap: 8px; }
   .lens select { min-height: 44px; padding: 6px 10px; max-width: 12rem; }
@@ -232,7 +233,8 @@
   .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   .examples { margin: 0 0 8px; }
-  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
+  /* min(100%, …): a column is never wider than the page, so nothing scrolls sideways at 320 px (WCAG 1.4.10, issue #705) */
+  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
   @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
   /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
   .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
@@ -240,7 +242,7 @@
   .groups .group h3 { margin: 0 0 4px; font-size: 1.25rem; } .groups .group h3 a { color: var(--ink); }
   .groups + p { margin-top: 20px; }
   .groups .group ul, ul.tasks { list-style: none; margin: 0; padding: 0; }
-  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 32px; margin-top: 8px; }
+  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 32px; margin-top: 8px; }
   .task { padding: 12px 0; border-top: 1px solid var(--line); } .groups .group .task:first-child { border-top: 0; }
   .task h4 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 500; } .task h4 .tag { margin: 0 0 0 4px; vertical-align: 1px; }
   .task p { margin: 0; max-width: none; } .task .go { font-weight: 500; } .task .limits { font-size: .86rem; color: var(--soft); margin-top: 4px; }
