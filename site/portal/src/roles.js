@@ -54,7 +54,7 @@ const rolePage = (() => {
     try { all = await api("/role-briefs"); } catch (error) { if (error && error.failed) { box.replaceChildren(notFetched("oppsummeringen", () => said(role, box))); return; } }
     const b = all && all.data.find(x => x.role === role);
     box.replaceChildren(b ? brief.draw(b, ROLES[role].name.toLowerCase(), null, () => el("p", { class: "go" }, link(...ON[role]))) : el("p", { class: "note" }, "Dette bygget har ingen oppsummering for denne rollen."));
-    const first = box.querySelector(".ki-top details");   // the first decision stands open, so that a reader sees at once that there are alternatives with something for and against each
+    const first = box.querySelector(".ki-top > :last-child details");   // the first decision stands open, so that a reader sees at once that there are alternatives with something for and against each. The column before it holds the claims, with the ground under each
     if (first) first.open = true;
   }
   // The two parts of the page, filled when the answers are there. The kommuneleder has none: the kommune's page does the same with the kommune's own figures.

@@ -127,3 +127,10 @@ def test_the_page_draws_the_brief_with_its_mark_and_a_lost_request_is_not_told_a
     for words in ("Prøvemodell", "Ikke validert", "Hva nå?", "Gjør noe", "Bra.", "Tar tid.", "Loven sier noe.", "Etaten"):
         assert words in drawn, words
     assert out["other"][0] == "Dette bygget har ingen oppsummering for denne rollen."
+
+
+def test_the_first_decision_stands_open_and_not_the_ground_under_a_claim():
+    """The claims and the ground under each are the first column of the box, and the decisions the last (#583 put folds in the first)."""
+    drawn = (ROOT / "site/portal/src/brief.js").read_text("utf-8").split('class: "ki-top"', 1)[1]
+    assert drawn.index("b.summary.map") < drawn.index("Dette må dere ta stilling til")
+    assert 'box.querySelector(".ki-top > :last-child details")' in (ROOT / "site/portal/src/roles.js").read_text("utf-8")
