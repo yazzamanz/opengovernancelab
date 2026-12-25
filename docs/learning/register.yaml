@@ -249,7 +249,7 @@ learnings:
   rule: licence_verified is true only when the publisher itself states the licence for the data.
   origin: AGENTS.md
   quote: "**`licence_verified` is true only when the publisher itself states the licence for the data.**"
-  mechanism: tests/test_publish.py::test_the_licence_mark_cannot_be_lifted_by_the_build
+  mechanism: tests/test_publish.py::test_the_build_cannot_say_that_the_register_has_stated_a_licence
   status: running
   measure: Builds that pass with the register of forms marked verified (0).
   note: Holds the register of forms only. No check reads a publisher's statement for any source.

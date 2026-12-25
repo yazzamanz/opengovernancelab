@@ -9,16 +9,19 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
-| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536; PR #130 |
+| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536, #559; PR #130 |
 | [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
+| [docs/design/2026-12-24-first-principles-until-the-beta.md](design/2026-12-24-first-principles-until-the-beta.md) | design | proposed | 2026-12-24 | issues #160, #161, #464, #470, #583, #584, #585, #590; PRs #552, #586, #589 |
+| [docs/design/2026-12-25-faults-in-the-rules.md](design/2026-12-25-faults-in-the-rules.md) | design | proposed | 2026-12-25 | issues #554, #559, #697 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
 | [docs/research/2026-12-21-personas-and-interaction-ideas.md](research/2026-12-21-personas-and-interaction-ideas.md) | research | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #165, #166 |
 | [docs/research/2026-12-22-personas-and-high-quality-decisions.md](research/2026-12-22-personas-and-high-quality-decisions.md) | research | proposed | 2026-12-22 | issues #460, #461, #462, #463, #464, #465, #466, #467, #468, #469, #470, #307, #409; PRs #413, #444, #451 |
 | [docs/research/2026-12-24-decision-space-kommune-and-storting.md](research/2026-12-24-decision-space-kommune-and-storting.md) | research | proposed | 2026-12-24 | issues #582, #583, #584, #585, #465, #467, #468, #469, #470, #473, #163, #166; PRs #413, #475, #552, #566, #567 |
+| [docs/research/2026-12-24-who-can-change-a-rule.md](research/2026-12-24-who-can-change-a-rule.md) | research | proposed | 2026-12-24 | issues #593; PRs #661 |
 | [docs/research/2026-12-24-decision-space/issue-drafts.md](research/2026-12-24-decision-space/issue-drafts.md) | research | proposed | 2026-12-24 | issues #582, #583, #584, #585, #465, #466, #468, #470, #163, #166; PRs #475, #552, #566, #567 |
 | [docs/research/2026-12-21-regel-ide-lessons-for-precision-and-services.md](research/2026-12-21-regel-ide-lessons-for-precision-and-services.md) | research | proposed | 2026-12-21 | issues #23, #116, #198, #201, #202 |
 | [docs/research/2026-12-21-building-permit-checklists.md](research/2026-12-21-building-permit-checklists.md) | research | proposed | 2026-12-21 | issues #116, #198, #215; PR #330 |
@@ -39,11 +42,16 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
 | [docs/lab/2026-12-21-building-permit-checklists.md](lab/2026-12-21-building-permit-checklists.md) | lab | proposed | 2026-12-21 | issues #116, #122, #198, #215, #253, #254, #319, #339; PRs #288, #315, #324, #328, #351 |
 | [docs/lab/2026-12-21-passive-duties-hand-reading.md](lab/2026-12-21-passive-duties-hand-reading.md) | lab | proposed | 2026-12-21 | issues #254, #122, #214; PRs #239, #260 |
-| [docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md](lab/2026-12-22-more-kommune-duties-rules-and-ai.md) | lab | proposed | 2026-12-22 | issues #122, #327, #375; PRs #353, #476 |
+| [docs/lab/2026-12-25-must-get-nursing-home.md](lab/2026-12-25-must-get-nursing-home.md) | lab | proposed | 2026-12-25 | issue #691 |
+| [docs/lab/2026-12-25-goal-or-way-kindergarten.md](lab/2026-12-25-goal-or-way-kindergarten.md) | lab | proposed | 2026-12-25 | issue #691 |
+| [docs/lab/2026-12-24-duties-and-the-services-that-meet-them.md](lab/2026-12-24-duties-and-the-services-that-meet-them.md) | lab | proposed | 2026-12-24 | issues #641, #603, #606, #233 |
+| [docs/lab/2026-12-24-kommune-duties-against-a-delegation-register.md](lab/2026-12-24-kommune-duties-against-a-delegation-register.md) | lab | proposed | 2026-12-24 | issues #122, #327, #374, #375, #594, #606; PR #481 |
+| [docs/lab/2026-12-22-more-kommune-duties-rules-and-ai.md](lab/2026-12-22-more-kommune-duties-rules-and-ai.md) | lab | proposed | 2026-12-22 | issues #122, #327, #375, #594; PRs #353, #476 |
 | [docs/lab/2026-12-22-kommune-duties-in-regulations.md](lab/2026-12-22-kommune-duties-in-regulations.md) | lab | proposed | 2026-12-22 | issues #122, #214, #254, #255, #114, #267; PRs #140, #288, #353 |
 | [docs/lab/2026-12-21-ks-menon-40-requirements.md](lab/2026-12-21-ks-menon-40-requirements.md) | lab | proposed | 2026-12-21 | issues #116, #122, #152, #198, #214, #216, #232, #253, #254, #255, #319; PRs #239, #282, #285 |
 | [docs/lab/2026-12-22-circular-requirements.md](lab/2026-12-22-circular-requirements.md) | lab | proposed | 2026-12-22 | issues #152, #232 |
 | [docs/lab/2026-12-22-legal-sources.md](lab/2026-12-22-legal-sources.md) | lab | proposed | 2026-12-22 | issues #151, #152, #153 |
+| [docs/lab/2026-12-24-bills-from-kudos.md](lab/2026-12-24-bills-from-kudos.md) | lab | proposed | 2026-12-24 | issues #151, #574 |
 | [docs/lab/2026-12-22-bufdir-guidance.md](lab/2026-12-22-bufdir-guidance.md) | lab | proposed | 2026-12-22 | issues #152, #191 |
 | [docs/lab/2026-12-22-stored-publisher-documents.md](lab/2026-12-22-stored-publisher-documents.md) | lab | proposed | 2026-12-22 | issues #152, #456 |
 | [docs/lab/2026-12-22-guidance-links.md](lab/2026-12-22-guidance-links.md) | lab | proposed | 2026-12-22 | issues #152, #191 |

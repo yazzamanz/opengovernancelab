@@ -15,8 +15,11 @@ from ogl_publish.steps import kostraindicators
 from ogl_publish.store import load
 from ogl_publish.tables import Column, Table
 
+from test_checklists_portal import READINGS, with_points
 from test_kostra_indicators import number_of, records, tie, with_indicators
 from test_publish import S1, make_build
+from test_robek import with_register
+from test_state_grants import with_grants
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,9 +149,13 @@ def database(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("privacy")
     fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
     try:
-        build = with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records())
+        build = with_register(with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records()), folder)
+        with_grants(build, folder)
     finally:
         kostraindicators.FEWEST_KOMMUNER = fewest
+    with (folder / "drafts.jsonl").open("a", encoding="utf-8") as drafts:
+        drafts.writelines(json.dumps(line) + "\n" for line in READINGS)
+    with_points(build, folder)   # the checklists, whose points and owners are in the list of names
     return load(build.write(folder / "builds"), folder / "served")
 
 
@@ -219,4 +226,7 @@ def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: 
         if path.is_file():
             place, text = privacy.place_of(path.relative_to(folder).as_posix()), path.read_text("utf-8")
             there |= {(place, field) for (where, field) in privacy.NAMED if where == place and re.search(f'"{field}":|<{field}>', text)}
+    for path in (Path(__file__).resolve().parents[1] / "site/portal/demo").glob("*/tests.json"):   # an export with a site copies these
+        place, text = privacy.place_of(f"demo/{path.parent.name}/tests.json"), path.read_text("utf-8")
+        there |= {(place, field) for (where, field) in privacy.NAMED if where == place and f'"{field}":' in text}
     assert set(privacy.NAMED) <= there

@@ -53,9 +53,14 @@ const coming = (() => {
       mine.length ? el("p", {}, el("strong", {}, "Berører paragrafer som kan gi " + (scope === "fylkeskommune" ? "fylkeskommunen" : "kommunen") + " en plikt "), notReviewed()) : null,
       el("ul", { class: "coming-parts" }, first.map(p => partLine(p))),
       more.length ? el("details", {}, el("summary", {}, (mine.length ? "Andre deler som endres (" : "Vis flere deler (") + number(more.length) + ")"), el("ul", { class: "coming-parts" }, more.map(p => partLine(p)))) : null,
-      t ? kiBlock("summary", t, { about: "om endringen i " + nameOf(e) }, el("h4", {}, t.title), el("p", {}, kiTag("analyse"), " ", t.what), clarify(t),
+      t ? kiBlock("summary", t, { about: "om endringen i " + nameOf(e) }, el("h4", {}, t.title), el("p", {}, kiTag("analyse"), " ", t.what), el("p", { class: "ki-refs" }, "Bygger på: ", groundsOf(e, 4)), clarify(t),
         chosen.includes(e) ? el("p", {}, jumpTo("ke-valg-" + idOf(e), "Se ulike veier KI foreslår")) : null) : null,
       own ? null : words(e, scope));
+  }
+  // What a text rests on, where the reader can check it: the sections that change, and the act that changes them or the document's own page at Lovdata.
+  function groundsOf(e, most) {
+    const parts = e.parts.filter(p => p.section_id), first = parts.filter(p => p.duty).concat(parts.filter(p => !p.duty)).slice(0, most);
+    return [first.map(p => [link("section/" + enc(p.section_id), titled(p)), " · "]), e.act_id && e.act_id !== e.document_id ? act(e) : e.eli ? outside(e.eli, "teksten hos Lovdata") : link("document/" + enc(e.document_id), "teksten")];
   }
   const jumpTo = (id, words) => { const b = el("button", { type: "button", class: "not-in-note" }, words);
     b.addEventListener("click", () => { const to = document.getElementById(id); if (to) { to.open = true; to.scrollIntoView(); to.querySelector("summary").focus({ preventScroll: true }); } }); return b; };
@@ -77,10 +82,10 @@ const coming = (() => {
       el("div", { class: "ki-top" },
         chosen.length ? el("section", {}, el("h3", {}, "Valg kommunen står foran"), chosen.map(e => el("details", { id: "ke-valg-" + idOf(e) },
           el("summary", {}, el("span", {}, el("strong", {}, e.text.choice.question), " ", el("span", { class: "ki-when" }, e.text.title + ". " + (e.date ? "Dato: " + inWords(e.date) : "Ingen dato ennå") + "."))),
-          el("div", { class: "ki-in" }, el("p", {}, kiTag("analyse"), " ", e.text.what), el("p", { class: "ki-refs" }, "Bygger på: ", toCard(e)),
+          el("div", { class: "ki-in" }, el("p", {}, kiTag("analyse"), " ", e.text.what), el("p", { class: "ki-refs" }, "Bygger på: ", toCard(e), " (", groundsOf(e, 1), ")"),
             el("ul", { class: "ki-options" }, e.text.choice.ways.map(w => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("strong", {}, w.way)), el("p", {}, el("strong", {}, "For: "), w.for), el("p", {}, el("strong", {}, "Mot: "), w.against)))))))) : null,
         seen.length ? el("section", {}, el("h3", {}, "Se disse i sammenheng"), el("ul", { class: "ki-points" }, seen.map(p => el("li", {}, el("p", {}, kiTag("analyse"), " ", el("strong", {}, p.title + ". "), p.what),
-          el("p", { class: "ki-refs" }, "Bygger på: ", p.briefs.map((b, i) => [i ? " " : "", toCard(byText.get(b), p.briefs.map(x => byText.get(x)))])), clarify(p))))) : null));
+          el("p", { class: "ki-refs" }, "Bygger på: ", p.briefs.map((b, i) => [i ? " " : "", toCard(byText.get(b), p.briefs.map(x => byText.get(x))), " (", groundsOf(byText.get(b), 1), ")"])), clarify(p))))) : null));
     return { node, chosen };
   }
   async function view(asked, focusId, focusDate) {
@@ -118,6 +123,7 @@ const coming = (() => {
     foot(body);
     if (focusId) { const e = rows.find(x => x.document_id === focusId && (x.date || "") === (focusDate || "")) || rows.find(x => x.document_id === focusId), to = e && document.getElementById(idOf(e)); if (to) setTimeout(() => { to.scrollIntoView(); to.focus({ preventScroll: true }); }, 0); }
   }
+  // The list is the same for every kommune, so the short note leaves it out and keeps what is the kommune's, as it does with the hearings.
   // On a kommune leader's own page: the next dates and the laws and regulations that change then. Facts only; the texts by AI stand on the page it leads to.
   function onKommune(body) {
     const ahead = body ? byWeight(body.data, "kommune").filter(e => !e.date || e.date > today()) : [], dated = ahead.filter(e => e.date), dates = [...new Set(dated.map(e => e.date))], undated = ahead.length - dated.length;
@@ -126,7 +132,7 @@ const coming = (() => {
     const line = e => link(ADDRESS + "/kommune/" + enc(e.document_id) + "/" + enc(e.date), nameOf(e));
     // a header with several days does not say which part each day is for, so the name alone would say too much
     const unsaid = e => e.parts.every(p => p.change === "starts_in_part") ? " (Lovdata sier ikke hvilke deler det gjelder)" : "";
-    return el("section", { class: "group", id: "k-kommende", tabindex: "-1" }, el("h2", { class: "small" }, "Regelendringer på vei"),
+    return el("section", { class: "group", id: "k-kommende", tabindex: "-1", "data-in-full": "" }, el("h2", { class: "small" }, "Regelendringer på vei"),
       el("p", {}, number(ahead.length) + " vedtatte endringer berører paragrafer som kan gi kommunen en plikt. De er like for alle kommuner. ", notReviewed()),
       el("ul", { class: "list" }, dates.slice(0, 2).map(date => { const at = names(date), shown = at.slice(0, 6);
         return el("li", {}, el("strong", {}, inWords(date) + ": "), shown.map((e, i) => [i ? ", " : "", line(e), unsaid(e)]), at.length > shown.length ? " og " + number(at.length - shown.length) + " til." : "."); }),

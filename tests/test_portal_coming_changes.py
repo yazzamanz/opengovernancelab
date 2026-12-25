@@ -79,3 +79,13 @@ def test_a_day_the_header_does_not_explain_is_said_so_on_a_kommunes_page():
 def test_the_question_and_the_title_of_a_choice_stand_apart_in_copied_text():
     said = text(render("(a => coming.overview(a.rows, a.patterns).node)", {"rows": [entry()], "patterns": []}))
     assert "Hvordan prøver kommunen? Prøving hvert år." in said
+
+
+def test_what_a_text_rests_on_is_linked_beside_it():
+    """A text that leads to no source is not drawn at all (issue #472), so the section and the act stand in the frame itself."""
+    (box,) = [s for s in find(card(entry()), "section") if s["attrs"].get("class") == "ki"]
+    hrefs = [a["attrs"]["href"] for a in find(box, "a")]
+    assert "Bygger på: " in text(box) and "#section/section%3A2001-01-01-1%3Aparagraf-1" in hrefs and any(h.startswith("https://lovdata.no/") for h in hrefs)
+    own = entry(act_id=None, parts=[part(section_id=None, number=None, stands_under="header", change="starts", duty="within")])
+    (box,) = [s for s in find(card(own), "section") if s["attrs"].get("class") == "ki"]
+    assert [a["attrs"]["href"] for a in find(box, "a")] == ["https://lovdata.no/eli/lov/2001/01/01/1"]

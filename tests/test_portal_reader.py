@@ -26,7 +26,7 @@ from test_publish import FORM, LAW, R1, REG, S1, S2, make_build, small_graph
 ROOT = Path(__file__).resolve().parents[1]
 # Text outside the sections (issue #515): before the first section of the law, after its first, a heading with nothing under it, and a list held back.
 OUTSIDE = [{"id": f"outside_text:{document}:{anchor}", "type": "outside_text", "law_id": document, "ordinal": n, "after_sections": after, "title": title, "headings_above": above,
-            "part": 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
+            "part": 1, "pictures": n - 1, "text": words, "tables": int(bool(words and "|" in words)), "source_anchor": anchor, **more}
            for document, n, anchor, after, title, above, words, more in (
                (LAW, 1, "dokument", 0, None, [], "Kunngjort i dag.", {}), (LAW, 2, "vedlegg-1", 1, "Vedlegg 1", [], "Satser:\nVare | Kroner",
                 {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/KAPITTEL_9", "lovdata_url_built_by": "connector"}),
@@ -72,6 +72,10 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:2")["own_section_number"] = "1"   # a marked link (issue #313)
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     graph["nodes"] = [n for n in graph["nodes"] if n["type"] != "outside_text"] + OUTSIDE
+    next(n for n in graph["nodes"] if n["id"] == S1)["pictures"] = 2   # issue #516
+    for node in graph["nodes"]:   # the two paragraphs of the first section are ledd, as the pack marks them (issue #414)
+        if node["type"] == "paragraph" and node["section_id"] == S1:
+            node["kind"] = "ledd"
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -93,6 +97,7 @@ REQUESTS: list[tuple[str, dict]] = [
     ("/forms-not-in-packs", {"limit": 200}), ("/form-links", {"limit": 200}),
     ("/duties", {"limit": 200}), (f"/documents/{LAW}/duties", {"limit": 200}), (f"/sections/{S2}/duties", {}),
     ("/duties", {"limit": 200, "kind": "forskrift"}), (f"/documents/{REG}/duties", {"limit": 200}), (f"/sections/{R1}/duties", {}),
+    *(("/duty-candidates", {"limit": 200, **asked}) for asked in ({}, {"kind_of_duty": "task"}, {"chain_level": "unknown"}, {"kind": "forskrift", "kind_of_duty": "documentation"})),
     ("/screening", {"by": "duty_candidates", "limit": 200}),
     ("/ministries", {}), ("/ministries/Kunnskapsdepartementet", {}), ("/ministries/Kommunal- og distriktsdepartementet", {}),
     ("/screening", {"limit": 200}), ("/screening", {"by": "forms", "limit": 200}), ("/screening", {"by": "references_from_others", "kind": "law", "limit": 200}),
@@ -104,7 +109,7 @@ REQUESTS: list[tuple[str, dict]] = [
     (f"/sections/{S2}/services", {}), (f"/sections/{S1}/services", {}), (f"/sections/{R1}/services", {}),
     ("/build-basis", {}), ("/service-types/service_type:proving/build-basis", {}), ("/service-types/service_type:gammel-proving/build-basis", {}),
     (f"/sections/{S2}/service-types", {}), (f"/sections/{R1}/service-types", {}),
-    ("/explore", {}),
+    ("/explore", {}), ("/pyramid", {}),
     ("/catalogue-services", {"limit": 200}), ("/catalogue-services", {"limit": 1, "after": "1"}), ("/catalogue-services", {"authority": "Prøvingsetaten", "limit": 200}),
     ("/regelide-services", {}), (f"/sections/{S1}/regelide-services", {}), (f"/sections/{R1}/regelide-services", {}), (f"/sections/{S2}/regelide-services", {}),
     ("/service-areas", {}), ("/service-areas/service_area:proving", {}), ("/service-areas/service_area:proving/kommuner", {"limit": 200}),
@@ -135,9 +140,11 @@ def test_the_reader_gives_what_the_api_gives(both):
         assert len(mine["caveats_nb_short"]) == len(mine["caveats_nb"]) and all(s and len(s.split()) <= 20 for s in mine["caveats_nb_short"]), route
         if mine["caveats"] == theirs["caveats"]:
             assert mine["caveats_nb_short"] == theirs["caveats_nb_short"], route
-        if route.endswith("duties"):   # candidates: the rows, and that each answer says they are unreviewed and what was measured
+        if route.endswith("duties") or route == "/duty-candidates":   # candidates: the rows, and that each answer says they are unreviewed and what was measured
             assert mine["data"] == theirs["data"] and mine["data"], route
             assert (mine["caveats"], mine["caveats_nb"], mine["provenance"], mine["statements"]) == (theirs["caveats"], theirs["caveats_nb"], theirs["provenance"], theirs["statements"]), route
+            if route == "/duty-candidates":
+                assert mine["page"]["candidates"] == theirs["page"]["candidates"] == len(mine["data"])
             if route == "/duties":
                 totals = {"kinds", "chain_levels", "outside_counts", "candidates", "candidates_outside_kommuneloven", "regulations" if params.get("kind") == "forskrift" else "laws"}
                 assert {k: mine["page"][k] for k in totals} == {k: theirs["page"][k] for k in totals}
@@ -156,7 +163,7 @@ def test_the_reader_gives_what_the_api_gives(both):
             if route.endswith(f"{LAW}/forms"):
                 assert all(mine["page"][k] == theirs["page"][k] for k in ("links", "forms", "hours_per_year"))
             continue
-        if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/build-basis"):   # the whole answer, with the catalogue's totals
+        if "service-types" in route or route.endswith("/services") or "regelide" in route or route in ("/catalogue-services", "/explore", "/pyramid", "/build-basis"):   # the whole answer, with the catalogue's totals
             assert all(mine.get(k) == theirs.get(k) for k in ("data", "caveats", "caveats_nb", "provenance", "statements", "page")), (route, params)
             continue
         if "service-areas" in route:   # the whole answer: the links, the figures, what the answer says of itself, and the page of a line's kommuner
@@ -326,7 +333,7 @@ def test_the_explorer_shows_a_section_among_its_relations_with_no_example_figure
     assert "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet." in page
     assert '<span class="beta">Beta</span>' in page and "Dette er en betaversjon. " in page
     # the owner asked on 20 Dec 2026 to be named as the private person behind it, and to thank Aker ASA
-    assert "utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ" in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
+    assert 'utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ' in page and "Takk til Aker ASA for tokens til å bygge løsningen." in page
     assert "ikke en offentlig tjeneste" in page and "fra andre dokumenter lander i sin tur" in page and "Hva henger sammen med " in page
     assert 'body.data.tables.some(t => t.table === "form")' in page and "foot(body, register)" in page   # the front page's footer names the register
     assert "function focusGraph(" in page and 'role: "group"' in page and "Det samme står som lister på siden" in page
@@ -375,7 +382,7 @@ def test_the_lab_and_the_page_for_a_kommune_say_what_they_are_and_work_nothing_o
     assert '"aria-pressed"' in page and 'role: "status"' in page
     assert "Hva må en kommune levere, hvordan og hvorfor?" in page and '"Hva: "' in page and '"Hvorfor: "' in page and '"Hvordan: "' in page
     assert "Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning." in page
-    assert page.count("part: true") == 4 and '"Delvis lagt ut"' in page
+    assert "part: true" not in page and '"Delvis lagt ut"' in page   # read from the issues now (issue #645)
     lab = page[page.index("async function labHome()"):page.index("// ---- for a kommune")]
     for word in ("innsparing du", "sparer", "besparelse", "anbefal", "forslag til"):
         assert word not in lab.lower()
@@ -432,7 +439,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     assert 'localStorage.getItem("lovgraf." + key)' in page and "catch (error) { return kept[key] || null; }" in page     # a browser that keeps nothing holds the choice for the visit
     assert "Lovkravene er et utkast, ikke validert." in page and "tjenestene loven krever" not in page   # QA on PR 168
     used = set(re.findall(r'roles: \[([^\]]*)\]', page) and re.findall(r'"([a-z]+)"', " ".join(re.findall(r'roles: \[([^\]]*)\]', page))))
-    assert used == {"kommuneleder", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
+    assert used == {"kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"}   # every role has a task, and no task names a role that is not there
     assert "Kommuneleder · arbeidsflate" in page and "Det erstatter ikke kommunens egne systemer eller en juridisk vurdering." in page
     for claim in ("Digitaliseringsdirektoratet", "KI-innovatør", "agent-presisjon", "AI-spor"):
         assert claim not in page
@@ -579,3 +586,41 @@ def test_the_laws_page_lists_the_texts_between_the_sections_where_the_source_has
     assert [n for n, _ in shown([], True)] == ["Tekst uten overskrift", "Vedlegg 1", "Del A"]   # a document with no sections
     assert shown([], True)[1][1] == "#section/outside_text%3Alaw%3A2001-01-01-1%3Avedlegg-1"
     assert "Under: Vedlegg 1" in text(render(IN_ORDER, {"__args": [[], OUTSIDE[:3], True]}))
+
+
+def test_a_section_is_the_same_whole_in_both_ways_of_reading(both):
+    """The files give every column the API gives, ledd among them, and each heading above names its document (issue #414)."""
+    folder, api = both
+    routes = [f"/sections/{key}" for key in (S1, S2, R1)]
+    answers, _ = run_reader(folder, [(route, {}) for route in routes])
+    theirs = [from_api(api, route, {})["data"] for route in routes]
+    assert [a["body"]["data"] for a in answers] == theirs
+    assert [t["ledd"] for t in theirs] == [2, 0, 0] and all(t["chapters"] for t in theirs)  # a count and a heading are there to compare
+
+
+def test_the_pictures_are_counted_in_both_ways_of_reading(both):
+    folder, api = both
+    for route in (f"/sections/{S1}", f"/sections/{S2}", *(f"/outside-texts/{t['id']}" for t in OUTSIDE)):
+        answers, _ = run_reader(folder, [(route, {})])
+        assert answers[0]["body"]["data"]["pictures"] == from_api(api, route, {})["data"]["pictures"], route
+    assert from_api(api, f"/sections/{S1}", {})["data"]["pictures"] == 2 and from_api(api, f"/sections/{S2}", {})["data"]["pictures"] == 0
+
+
+def test_the_page_says_that_a_picture_is_not_shown_and_where_to_see_it():
+    from test_rundskriv_comments_portal import find, render, text
+
+    document = {"kind": "forskrift", "eli": "https://lovdata.no/eli/forskrift/2002/02/02/2"}
+
+    def note(**row):
+        return render("pictureNote", {"__args": [document, row]})
+
+    one = note(pictures=1, lovdata_url="https://lovdata.no/forskrift/2002-02-02-2/§1")
+    assert text(one).startswith("Her har forskriften et bilde eller en figur som ikke vises her. Se det hos Lovdata")
+    assert [a["attrs"]["href"] for a in find(one, "a")] == ["https://lovdata.no/forskrift/2002-02-02-2/§1"]
+    more = note(pictures=3)
+    assert text(more).startswith("Her har forskriften 3 bilder eller figurer som ikke vises her. Se dem hos Lovdata") and find(more, "a")[0]["attrs"]["href"] == document["eli"]
+    assert note(pictures=0) is None
+    source = (ROOT / "site" / "portal" / "src" / "explorer.js").read_text("utf-8")
+    assert source.count("pictureNote(d, s)") == 1 and source.count("pictureNote(d, t)") == 1
+    for part, call in (("lab.js", "pictureNote(d, s)"), ("services.js", "pictureNote(r.section.document, r.section)")):   # the other views that show a section's text
+        assert call in (ROOT / "site" / "portal" / "src" / part).read_text("utf-8"), part

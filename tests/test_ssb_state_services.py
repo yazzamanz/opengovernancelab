@@ -1,0 +1,54 @@
+"""Whom the state's own services reach, its staff and the residents by age, from SSB (issue #634). No network: SSB is a fake that answers what it is asked."""
+
+from __future__ import annotations
+
+import json
+from itertools import product
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+
+from public_services.http import SourceError
+from ssb_pxweb import state_services
+from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
+
+UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
+AGES = [f"{n:03}" for n in range(105)] + ["105+"]
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES}
+YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], "top(41)": [f"2025K{q}" for q in range(1, 5)]}
+
+
+def ssb(url: str, missing: str | None = None) -> dict:
+    parsed = urlparse(url)
+    table = parsed.path.split("/tables/")[1].split("/")[0]
+    asked = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
+    dims = {n: EVERY[n] if v == "*" else YEARS.get(v) or v.split(",") for n, v in asked.items()}
+    cells = list(product(*dims.values()))
+    values = [None if table == missing else 1 if table in ("07459", "14740") else 100 + n for n, _ in enumerate(cells)]
+    return {"class": "dataset", "label": f"{table}: prøve", "updated": "2026-06-15T06:00:00Z", "id": list(dims), "size": [len(c) for c in dims.values()], "value": values,
+            "status": {str(n): ":" for n, v in enumerate(values) if v is None},
+            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}, "label": {c: UNITS.get(c, c) if n == "StatligEnhet" else f"navn {c}" for c in codes}}} for n, codes in dims.items()}}
+
+
+def test_the_run_writes_every_line_every_ministry_and_every_age(tmp_path: Path):
+    manifest = run_state_services(tmp_path, "2026-12-24T12:00:00Z", ssb)
+    assert manifest["failures"] == [] and manifest["lines"] == len(state_services.SERIES) and manifest["staff_units"] == MINISTRIES + 1
+    records = {r["id"]: r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines())}
+    assert (records["ssb:state:sykehus-pasienter:90+"]["age_from"], records["ssb:state:sykehus-pasienter:90+"]["age_to"]) == (90, None)
+    assert "ssb:state-staff:01.01.01" not in records and records["ssb:state-staff:01.01.00"]["unit_name"].startswith("Prøve1departementet")
+    assert records["ssb:national-age:registered:000"]["years"] == {"2025": 2, "2026": 2}, "women and men are added"
+    assert records["ssb:national-age:MMM:105+"]["and_older"] and records["ssb:national-age:MMM:105+"]["age"] == 105
+    assert all(r["provenance"]["source_url"].startswith("https://data.ssb.no/") for r in records.values())
+
+
+def test_a_year_without_a_figure_stays_empty_with_ssbs_mark_and_a_line_with_none_at_all_fails_the_run(tmp_path: Path):
+    manifest = run_state_services(tmp_path, "2026-12-24T12:00:00Z", lambda url: ssb(url, missing="10535"))
+    assert manifest["failures"] == ["line_without_a_figure"] and manifest["lines_without_a_figure"] == ["ssb:state:nyinnsettelser:all"]
+    row = next(r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines()) if r["line"] == "nyinnsettelser")
+    assert set(row["years"].values()) == {None} and set(row["status"].values()) == {":"}
+
+
+def test_a_missing_number_of_residents_stops_the_run():
+    with pytest.raises(SourceError, match="residents is missing"):
+        state_services.ages("2026-12-24T12:00:00Z", lambda url: ssb(url, missing="14740"))

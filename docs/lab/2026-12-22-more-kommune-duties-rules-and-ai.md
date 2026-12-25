@@ -5,13 +5,15 @@ date: 2026-12-22
 status: proposed
 source: "Lovdata's open packs gjeldende-lover (sha256 2668bc57…) and gjeldende-sentrale-forskrifter (sha256 621e94d7…), fetched 22 December 2026, NLOD 2.0"
 related:
-  issues: [122, 327, 375]
+  issues: [122, 327, 375, 594]
   prs: [353, 476]
 ---
 
 # More kommune duties: further rules, and a reading by AI
 
-**Of the sections that name a kommune and put a duty on one, the lists now have about 97 per cent in laws and 99 in regulations. The first reader alone has 52 and 45.** The figures rest on a key made by AI models. No lawyer has judged a section, and every row is unreviewed.
+**The lists have most of the duties in sections that name a kommune, and almost none in sections that do not. Against an outside register, about 8 in 10 of the duties in laws are on the lists, and about 65 per cent of those in six regulations.** The figures rest on readings by AI models. No lawyer has judged a section, and every row is unreviewed.
+
+*Corrected 24 December 2026 (issue #594).* This note first opened with "about 97 per cent in laws and 99 in regulations". That holds only for sections that name a kommune, against a key made by the same kind of model that found the rows. It was too easy to read as the share of all duties. See [the check against a delegation register](2026-12-24-kommune-duties-against-a-delegation-register.md).
 
 ## What was done
 
@@ -31,7 +33,7 @@ The models and the question were chosen by the benchmark in [How well four AI mo
 
 ## What was measured
 
-On the 400 sections of the shared sample, 200 of laws and 200 of regulations, drawn by hash and never read before. Each group is weighted to its size.
+Only for sections that name a kommune, on the 400 sections of the shared sample, 200 of laws and 200 of regulations, drawn by hash and never read before. Each group is weighted to its size.
 
 | | Laws: found | Laws: right | Regulations: found | Regulations: right |
 | --- | --- | --- | --- | --- |
@@ -50,7 +52,7 @@ On the 400 sections of the shared sample, 200 of laws and 200 of regulations, dr
 
 - **QA got a lower share of right AI finds.** QA, another AI session, read 15 of the AI finds, drawn with a fixed seed (PR #481): 10 are clear duties, 2 say who has authority, and 3 are not duties. That is about 67 %, or 80 % if rules on authority count, against the 97 and 94 % above, which are for all that is marked. The 3 are among the 5 marked as borderline. Of 10 finds by the further rules, all 10 were duties. The samples are small, and no lawyer has read them. The page gives these counts for the finds. It does not repeat the "right" figures from the table above, since a key made by the same kind of model does not measure how often they are right.
 - **The figures are probably too good.** The two models that found the sections are among the four that made the key, and Opus settled the 39 where the four differed. An error they share is not seen. A lawyer's reading of a drawn sample is the test that is missing.
-- **Sections that never name a kommune are not read.** Of 100 such sections, in documents with other kommune duties, 7 had a duty (PR #476). That would be some 670 sections, most of them in regulations, and the range is wide. Counted in, the lists would have roughly nine in ten of the duties in laws and seven in ten of those in regulations.
+- **Sections that never name a kommune are not read.** Of 100 such sections, in documents with other kommune duties, 7 had a duty (PR #476). That would be some 670 sections, most of them in regulations, and the range is wide. *Corrected 24 December 2026:* this note went on to say that the lists would then have roughly nine in ten of the duties in laws and seven in ten of those in regulations. Both were too high: the check against a register gives 79 and 65 per cent.
 - **Nearly half of the AI finds are borderline:** mostly limits on something the kommune may choose, or duties that hold only when it has chosen something. The page marks them. Whether they count is a question for a lawyer, and the answer moves the totals a lot.
 - A section is counted once however many duties it has. These are not the units of the outside counts (420/564 and 450/550), which are tasks.
 - Local regulations, delegations and instructions are not read.

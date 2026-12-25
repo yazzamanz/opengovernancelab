@@ -307,6 +307,10 @@ def build_corpus_graph(laws_pack: Path, forskrift_pack: Path, workers: int = 1) 
             # Documents where a word outside the sections is in no outside_text node (issue #515). check_graph.py stops a build on one.
             "documents_with_outside_text_left_out": [str(next(n["id"] for n in g["nodes"] if n["type"] in {"law", "forskrift"}))
                                                      for _, g in parsed if g["meta"]["outside_text_left_out"]],
+            "pictures": sum(g["meta"]["pictures"] for _, g in parsed),
+            # Documents with a picture that no node tells of (issue #516). check_graph.py stops a build on one.
+            "documents_with_pictures_not_told_of": [str(next(n["id"] for n in g["nodes"] if n["type"] in {"law", "forskrift"}))
+                                                    for _, g in parsed if g["meta"]["pictures_not_told_of"]],
             "files_left_out_count": len(left_out),
             "same_document_id": same_id,
             "files_left_out_for_same_document_id": len(dropped),

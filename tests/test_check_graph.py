@@ -64,6 +64,8 @@ def test_each_fault_is_found_and_named(graph):
     assert any("does not say whether" in f for f in broken(graph, lambda g: g["meta"].pop("sections_with_words_left_out")))
     assert any("words outside their sections that are not in the text" in f for f in broken(graph, lambda g: g["meta"].update(documents_with_outside_text_left_out=["law:2001-01-01-1"])))
     assert any("text outside the sections was compared" in f for f in broken(graph, lambda g: g["meta"].pop("documents_with_outside_text_left_out")))
+    assert any("pictures that no section and no text tells of" in f for f in broken(graph, lambda g: g["meta"].update(documents_with_pictures_not_told_of=["law:2001-01-01-1"])))
+    assert any("whether every picture was counted" in f for f in broken(graph, lambda g: g["meta"].pop("documents_with_pictures_not_told_of")))
     listed = {"id": "outside_text:law:2001-01-01-1:vedlegg-1", "type": "outside_text", "law_id": "law:2001-01-01-1", "ordinal": 1, "after_sections": 2, "text": "N.N. | Date of birth: 1 January 1900"}
     assert broken(graph, lambda g: g["nodes"].append(listed)) == [f"1 texts outside the sections are about private persons and are not held back; first: ['{listed['id']}']"]
     assert broken(graph, lambda g: g["nodes"].append({**listed, "text": None, "withheld": "private_persons"})) == []

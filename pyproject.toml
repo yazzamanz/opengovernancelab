@@ -12,6 +12,9 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "Open Governance Lab" }]
 dependencies = [
   "beautifulsoup4>=4.12",
+  # Only for core/connectors/kudos (issue #574): it reads the PDFs of the government's bills in the order the text was set, which Kudos'
+  # plain text does not keep. The extra crypto is for the files that are encrypted with an empty password and allow copying.
+  "pypdf[crypto]>=7.4,<8",
   "lxml>=5.0",
   "PyYAML>=6.0",
 ]
@@ -20,6 +23,7 @@ dependencies = [
 # law_graph_agent pytest + SHACL gate (tests.yml installs .[dev]).
 dev = [
   "pytest>=8.0",
+  "pytest-xdist>=3.6",
   "pyshacl>=0.26",
   "rdflib>=7.0",
 ]
@@ -46,17 +50,17 @@ ogl-lovtidend = "lovtidend.__main__:main"
 ogl-publish = "ogl_publish.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
-include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "udir*", "bufdir*", "domstol*", "altinn_resources*", "kor*", "kartverket*", "ogl_ontology*", "ogl_publish*"]
+where = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/kudos", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
+include = ["law_graph_agent*", "public_services*", "ssb_pxweb*", "dfo_statsregnskap*", "stortinget*", "regjeringen*", "lovtidend*", "oppgaveregisteret*", "helsedirektoratet*", "nav_no*", "udir*", "bufdir*", "domstol*", "kudos*", "altinn_resources*", "kor*", "kartverket*", "ogl_ontology*", "ogl_publish*"]
 
 [tool.setuptools.package-data]
 law_graph_agent = ["schema.yaml", "shapes/*.ttl"]
 public_services = ["reference/*.json", "reference/*.ttl"]
-ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "services/data/build_basis/*.json", "duties/data/*.json"]
+ogl_ontology = ["groups/data/*.csv", "budget/data/*.csv", "storting/data/*.json", "services/data/*.json", "duties/data/*.json", "checklists/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["core/agents/law_graph_agent/tests", "tests"]
-pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
+pythonpath = ["core/agents/law_graph_agent", "core/connectors/public_services", "core/connectors/ssb_pxweb", "core/connectors/dfo_statsregnskap", "core/connectors/stortinget", "core/connectors/regjeringen", "core/connectors/lovtidend", "core/connectors/oppgaveregisteret", "core/connectors/helsedirektoratet", "core/connectors/nav_no", "core/connectors/udir", "core/connectors/bufdir", "core/connectors/domstol", "core/connectors/kudos", "core/connectors/altinn_resources", "core/connectors/kor", "core/connectors/kartverket", "core/ontology", "core/publish"]
 markers = [
   "pack_smoke: full NLOD pack smoke (--pack-report); requires NLOD pack",
 ]
