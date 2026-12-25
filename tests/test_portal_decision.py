@@ -161,6 +161,17 @@ def test_each_ground_says_in_words_which_of_four_things_it_is():
 
 
 @needs_node
+def test_words_from_a_table_have_the_plain_sentence_first_and_the_figures_a_press_away():   # issue #727: a run of figures without columns cannot be read
+    rows = ["Beløp i 1000 2027 2028", "Renter 26 032 31 026 50 271 60 550"]
+    drawn = render("(f => kiProof(f))", {"__args": [{**TOLD, "passages": rows}]})
+    assert text(drawn).startswith("Gjengitt av KI: Kommunen mangler folk.") and "Står i kilden" not in text(drawn) and "Prøveby, Plan" in text(drawn)
+    fold, = find(drawn, "details")
+    assert [text(p) for p in find(fold, "p")] == ["«" + r + "»" for r in rows]   # every word quoted is still there to check
+    prose = "Gjeldsgraden synker fra 110,6% i 2026 til 105,6% ved utgangen av 2030."
+    assert proof({**TOLD, "passages": [prose]}) == "Står i kilden: «" + prose + "» Prøveby, Plan (lest 24.12.2026)."
+
+
+@needs_node
 def test_a_sum_of_ours_is_never_said_to_stand_in_the_source_and_shows_its_parts():
     worked = {**SHEET["facts"][0], "statement": "Trenger 212 mill. kr mer.", "figure": {"value": 212, "column": "net_change"}, "exact": EXACT}
     assert proof(worked).startswith("Regnet ut av oss: Trenger 212 mill. kr mer. Bygger på: Innbyggere i alt, 2026: 2 925 · Netto utgift, 2025: 998,5 mill. kr.")
