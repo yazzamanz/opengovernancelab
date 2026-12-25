@@ -77,11 +77,9 @@ SOURCE_PAGES = [
     ("udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"),
     ("nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"),
     ("bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"),
-    ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
-DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
 # The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -627,30 +625,6 @@ def _service_areas(pages: _Pages, areas: list[dict[str, Any]]) -> None:
         pages.write(here, area["label"], body, ["service_area"], f"service-area/{quote(area['id'], safe='')}", ["service_areas.json"])
 
 
-CHECKLIST_SERVICES = ("service_type:byggesaksbehandling", "service_type:forhaandskonferanse-i-byggesak")  # the same two as in checklists.js
-
-
-def _checklists(pages: _Pages, here: str) -> list[str]:
-    """DiBK's checklists for building permits, briefly: each point by theme with its legal basis, and what a language model asks about it."""
-    points = pages.data("building_checklists.json", {"points": []})["points"]
-    if not points:
-        return []
-    themes: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for x in points:
-        themes[x["theme"] or "Uten tema"].append(x)
-    asked = [(x, d) for x in points for d in x["doubts"]]
-    where = lambda s: pages.section(here, s["section_id"], _basis_name(s))  # noqa: E731
-    body = ["<h2>Sjekklister for byggesak</h2>", p(f"{number(len(points))} punkter fra ", pages.web(DIBK_LISTS, "DiBKs nasjonale sjekklister"), ", ord for ord. Der en annen enn DiBK eier punktet, står det ved punktet.")]
-    if asked:
-        body += ["<h3>Hjemler KI stiller spørsmål ved</h3>", p(f"Analyse fra KI ({ai_wrote([dict(d, drafted=d['written_on']) for _, d in asked])}). {DRAFT} KI mener at stedet ser ut til å handle om noe annet enn det punktet spør om."),
-                 ul(f"{escape(x['number'])} {escape(x['name'])} Hjemmelen er: {escape(d['basis_as_written'])}. KI mener: {escape(d['why_nb'])} I {where(d['section'])} står det: «{escape(d['quote'])}» "
-                    + (f"KI foreslår: {escape(d['should_be'])}." if d["should_be"] else "KI har ikke funnet et sted som passer bedre.") for x, d in asked)]
-    for theme, own in themes.items():
-        body += [f"<h3>{escape(theme)}</h3>", ul(f"{escape(x['number'])} {escape(x['name'])}" + (f" (punkt fra {escape(x['owner_name'])})" if x["owner_name"] != "DiBK" else "")
-                 + (f" Hjemmel: {escape('; '.join(b['as_written'] for b in x['basis']))}." if x["basis"] else "") for x in own)]
-    return body
-
-
 def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
     types, listing, area_label = pages.data("service_types.json", []), "tjenester.html", {x["id"]: x["label"] for x in areas}
     texts: dict[str, dict[str, Any]] = {}
@@ -675,12 +649,10 @@ def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
             body.append(p(f"KI mener at paragrafen sier noe om dette: {escape(ROLE.get(b['role'], b['role']))}. {DRAFT}"))
             if b["section_id"] in texts:
                 body.append("<blockquote>" + "".join(p(escape(x)) for x in (texts[b["section_id"]]["text"] or "").splitlines() if x.strip()) + "</blockquote>")
-        if t["id"] in CHECKLIST_SERVICES:
-            body += _checklists(pages, here)
         if t["registered_services"]:
             body += ["<h2>Registrert av kommuner i Felles datakatalog</h2>", p(f"At de hører til denne tjenesten, er vårt forslag. {DRAFT}"),
                      ul(pages.web(r["catalogue_page"], r["title"]) + f", {escape(r['authority_name'] or 'uten navn på organet')}" for r in t["registered_services"])]
-        pages.write(here, t["label"], body, ["service_type", "section", *(["building_checklists"] if t["id"] in CHECKLIST_SERVICES else [])], f"service-type/{quote(t['id'], safe='')}", ["service_types.json"])
+        pages.write(here, t["label"], body, ["service_type", "section"], f"service-type/{quote(t['id'], safe='')}", ["service_types.json"])
 
 
 def _lovlab(pages: _Pages, areas: list[dict[str, Any]], counted: dict[str, dict[str, int]]) -> None:

@@ -6,15 +6,13 @@ import importlib.util
 import json
 from pathlib import Path
 
-from ogl_ontology.checklists import POINTS_FILE
-
 LAB = Path(__file__).parents[1] / "core/ontology/lab"
 _spec = importlib.util.spec_from_file_location("run_building_checklists", LAB / "run_building_checklists.py")
 runner = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(runner)
 
-KEY = json.loads(POINTS_FILE.read_text("utf-8"))
-READINGS = runner.readings()
+KEY = json.loads((runner.HOME / "points.json").read_text("utf-8"))
+READINGS = json.loads((runner.HOME / "readings.json").read_text("utf-8"))
 CONTROL = json.loads((runner.HOME / "control.json").read_text("utf-8"))
 POINTS = KEY["points"]
 BY_KEY = runner.readings_by_key(READINGS)

@@ -42,18 +42,17 @@ A second AI session, which is not given the first one's reading, reads the legal
 
 | File | What it holds |
 | --- | --- |
-| [`ogl_ontology/checklists/data/building_permits.json`](../../ogl_ontology/checklists/data/building_permits.json) | The key: 441 points with owner, id, name, theme, categories, last update and legal basis, word for word and with the publisher's link |
-| Lines of kind `checklist_reading` in [`model_drafts.jsonl`](../../../publish/drafts/model_drafts.jsonl) | What each wording names: document, section or chapter, ledd. Read by an AI session, `unreviewed`. A pattern outside the project's own citation reader made the first draft, and the session then read every row. `ogl_ontology.checklists.readings_of` puts them together |
+| `points.json` | The key: 441 points with owner, id, name, theme, categories, last update and legal basis, word for word and with the publisher's link |
+| `readings.json` | What each wording names: document, section or chapter, ledd. Read by an AI session, `unreviewed` |
 | `control.json` | The answers of the two control readers. AI, not lawyers |
 
-`../run_building_checklists.py copy DIR` makes the file of points from the publisher's eight JSON files. `check GRAPH.json --out DIR` makes the figures. The results are in [docs/lab/2026-12-21-building-permit-checklists.md](../../../../docs/lab/2026-12-21-building-permit-checklists.md).
+`../run_building_checklists.py copy DIR` makes `points.json` from the publisher's eight JSON files. `check GRAPH.json --out DIR` makes the figures. The results are in [docs/lab/2026-12-21-building-permit-checklists.md](../../../../docs/lab/2026-12-21-building-permit-checklists.md).
 
 **Requirement K-5 is met:** all eight categories were read. **The licence is not known (K-6).** The guidance texts, outcome texts and rules in the source are therefore left out. The owner decided on 21 Dec 2026 that the lists can be reused and published. They may be shown on the portal, with DiBK named as the source. `verified` stays false until DiBK itself states a licence (AGENTS.md rule 6).
 
 ## Changes after the first commit
 
 - The readings hold section and ledd. Letters, sentences and numbers in a list stay in `as_written` and are not checked by the script.
-- On 24 December 2026 (issue #637) the points moved into the package `ogl_ontology.checklists`, byte for byte, and the readings into the file of drafts, since AI text reaches a build only through `--model-drafts`.
 - The control became two readers. The second was asked whether the cited text fits the point. Both were asked which of the cited law sections put a duty on a kommune, so that the duty reader has something to be compared with.
 - "Reach" is counted as a link between the section, or its document, and plan- og bygningsloven. The count in two steps was dropped: almost every document is reached in one.
 - One reading is known to be doubtful and was not changed: "TEK17 § 7-2-1" is kept as a section of that number. The first control reader took it as § 7-2.
