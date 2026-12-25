@@ -51,6 +51,17 @@ def seen(text: str) -> str:
     return re.sub(r"(?s)<(script|style)\b.*?</\1>", "", text)
 
 
+def ki_lines_without_a_source(text: str) -> list[str]:
+    """The lines marked as KI's own that neither name a source with a link nor say that KI has not found this out (issue #701)."""
+    lines = re.findall(r"<(?:p|li)>(?:<strong>)?(\[(?:Gjengitt av KI|Analyse fra KI|Forslag fra KI)\] .*?)(?:</strong>)?</(?:p|li)>", text, re.S)
+    return [line for line in lines if not re.search(r'\(Kilde: <a href="[^"]+">', line) and not line.endswith(plainpages.NO_SOURCE)]
+
+
+def ssb_tables_without_a_link(text: str) -> list[str]:
+    """The SSB tables a page names by number outside a link (issue #701)."""
+    return re.findall(r"tabell\s+\d{5}", re.sub(r"(?s)<a\b.*?</a>", "", seen(text)))
+
+
 def data(folder: Path, name: str):
     return json.loads((folder / "data" / name).read_text("utf-8"))
 
@@ -75,7 +86,7 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert {p.relative_to(folder).as_posix() for p in (folder / "les").rglob("*.html")} <= found
     listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
     assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
-    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n"
+    assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
 def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
@@ -107,12 +118,20 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
         assert f"[Forslag fra KI] {option['field']}: {option['title']}. For: {option['gives']} Mot: {option['costs']} (Kilde: " in own
     for x in brief["patterns"]:
         assert f"[{plainpages.KI_STATEMENTS[x['kind']]}] {html.escape(x['title'])}. {html.escape(x['text'])} (Kilde: " in own
-    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)}</li>" in own for words in brief["unsure"])
-    assert all(f"<li>[Fakta] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
-    # A tool may quote one line alone, so every line but the page's own three (who wrote it, "Alternativer", the end) has its mark in front.
+    # Issue #701: what KI is unsure of has no facts in the drafts. The page says so above the lines, and each line says it too.
+    assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own
+    assert brief["unsure"] and all(f"<li>[Analyse fra KI] {html.escape(words)} {plainpages.NO_SOURCE}</li>" in own for words in brief["unsure"])
+    assert ki_lines_without_a_source(own) == []
+    # The check fails on the line as it stood before, and on a statement whose link is taken away.
+    before = own.replace(" " + plainpages.NO_SOURCE, "")
+    assert ki_lines_without_a_source(before) == [f"[Analyse fra KI] {html.escape(words)}" for words in brief["unsure"]]
+    bare = re.sub(r"\(Kilde: .*?\)</strong>", "(Kilde: SSB)</strong>", own, count=1)
+    assert [line.split("]")[0] for line in ki_lines_without_a_source(bare)] == [f"[{plainpages.KI_STATEMENTS[brief['headline']['kind']]}"]
+    assert all(f"<li>[{'Fakta' if f['from'] == 'build' else 'Gjengitt av KI'}] {html.escape(f['statement'])} (Kilde: {links[f['id']]}" in own for f in brief["facts"])
+    # A tool may quote one line alone, so every line but the page's own four (who wrote it, "Alternativer", what KI has not found out, the end) has its mark in front.
     lines = re.findall(r"<(?:p|li|h4)>(.*?)</(?:p|li|h4)>", own, re.S)
-    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
-    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Slutt"} and len(unmarked) == 2 + len(brief["decisions"])
+    unmarked = [line for line in lines if not re.match(r"(?:<strong>)?\[(?:Fakta|Gjengitt av KI|Analyse fra KI|Forslag fra KI|Skrevet av KI)\] ", line)]
+    assert {line.split(" ")[0] for line in unmarked} == {"Skrevet", "Alternativer", "Dette", "Slutt"} and len(unmarked) == 3 + len(brief["decisions"])
     assert ", med oppsummering fra KI" in (tmp_path / "dist" / "les" / "kommuner.html").read_text("utf-8")
 
 
@@ -122,12 +141,19 @@ def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
     assert whole["brief"] is None and 'id="ki"' not in text
     economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
     assert whole["key_figures"] and whole["population"]
-    assert "(SSB, tabell 12143)" in economy and "(SSB, tabell 14746)" in residents
+    # Issue #701: each SSB table named is a link to that table.
+    table = lambda n: f'(<a href="https://www.ssb.no/statbank/table/{n}">SSB, tabell {n}</a>'
+    assert table("12143") + ")</caption>" in economy and table("14746") + ")</caption>" in residents
+    assert table("12051") + ")</caption>" in text and table("11906") + ")." in text
+    assert ssb_tables_without_a_link(text) == []
+    assert ssb_tables_without_a_link(text.replace(table("12143"), "(SSB, tabell 12143", 1)) == ["tabell 12143"]   # the check fails on the caption as it stood before
     for figure in whole["key_figures"]:
         if figure["value"] is not None:
             assert f"<th scope=\"col\">{figure['year']}</th>" in economy and f"<td>{plainpages.number(figure['value'])}</td>" in economy and f"<td>{plainpages.number(figure['country'])}</td>" in economy
     for row in whole["population"]:
         assert re.search(rf"[>( ]{plainpages.number(row['residents'])}[<) ]", residents), row
+    houses = text[text.index('<h2 id="bygg">'):text.index('<h2 id="innbyggere">')]
+    assert [h["year"] for h in whole["buildings"]] == ["2024", "2025"] and "<td>40</td>" in houses and "<td>112</td>" in houses and "931 822 kvadratmeter i 2025" in houses
     own, marks = (SITE / "src" / "kommune.js").read_text("utf-8"), (SITE / "src" / "ki.js").read_text("utf-8")
     assert all(f'{key}: ["{name}", "{means}"]' in own for key, (name, means) in plainpages.ECONOMY.items())
     assert "const KI_STATEMENTS = { " + ", ".join(f'{k}: "{v}"' for k, v in plainpages.KI_STATEMENTS.items()) + " };" in marks
@@ -178,6 +204,32 @@ def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
     assert "vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer" in left_out and "annen tekst utenfor paragrafene" not in left_out
 
 
+def test_a_section_names_what_refers_to_it_and_what_a_regulations_basis_covers(folder):
+    """A reader that has only this page asked which provisions refer to a section, and which part of a regulation rests on it."""
+    text = (folder / "les" / "dokument" / "law-2001-01-01-1.html").read_text("utf-8")
+    own = text[text.index('<h3 id="paragraf-1">'):].split("<h3 ")[1]
+    rows = [r for r in data(folder, "doc/law-2001-01-01-1.json")["referred_by"] if r[4] == S1]
+    assert {r[0] for r in rows} >= {"HENVISER_TIL"}
+    line = own[own.index("som viser hit ("):].split("</li>")[0]
+    assert line.startswith("som viser hit (2): samme dokument § 2; <a href=") and line.endswith("§ 1")
+    assert "Hjemmelen er oppgitt for hele forskriften, ikke for hver paragraf i den: <a href=" in text
+
+
+def test_references_to_a_section_are_named_by_document_and_the_long_lists_counted():
+    class Pages:
+        document_page = {f"{k}:{n}": f"{k}-{n}.html" for k in ("law", "forskrift") for n in range(9)}
+
+        def to(self, here, there, words):
+            return f"[{words}]"
+
+    titles = {d: d.replace(":", " ") for d in Pages.document_page}
+    row = lambda d, at, *more: ["HENVISER_TIL", d, at and f"section:{d}:{at}", at, "x", "", *more]
+    said = plainpages._who_refers(Pages(), "x", "law:1", [row("forskrift:2", "10"), row("forskrift:2", "2"), row("law:3", None, None, "remarks"), row("law:1", "4", "7"), row("law:3", None, None, "outside_sections")], 5, titles)
+    assert said == ("Steder som viser hit (5): samme dokument § 4 (merket lenke: den kan gå til feil dokument); [law 3] i merknadene, utenfor paragrafene; [forskrift 2] § 2, § 10")
+    many = plainpages._who_refers(Pages(), "x", "law:1", [row(d, "1") for d in sorted(titles)][:plainpages.REFERRING + 1], 11, titles)
+    assert many.startswith("Bestemmelser som viser hit (11): ") and many.count("§ 1") == plainpages.REFERRING and many.endswith("; og 1 dokument til i datafilen")
+
+
 def test_documents_without_sections_stand_on_one_page_a_year(folder):
     """Their own pages would take a tenth of the files a host lets the folder have."""
     page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")
@@ -200,6 +252,24 @@ console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift
     assert (folder / whole.lstrip("/")).is_file()
     file, anchor = bare.lstrip("/").split("#")
     assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
+
+
+@needs_node
+def test_an_address_copied_from_the_portal_opens_the_view_in_a_browser(folder):
+    """The page before the # is for an assistant; les/portal.js sends a browser on, and leaves the pages' own anchors alone."""
+    share = (SITE / "src" / "share.js").read_text("utf-8")
+    lists = share[share.index("const PLAIN_LISTS = {"):share.index("};", share.index("const PLAIN_LISTS = {"))]
+    assert sorted(plainpages.VIEWS) == sorted(n for n in re.findall(r'^  "?([a-z-]*)"?: "', lists, re.M) if n)
+    anchors = {i for path in (folder / "les").rglob("*.html") for i in re.findall(r' id="([^"]+)"', path.read_text("utf-8"))}
+    assert anchors and not anchors & set(plainpages.VIEWS) and not any("/" in i for i in anchors)
+    for path in (folder / "les").rglob("*.html"):
+        script = re.search(r'<script src="([^"]+)"></script>', path.read_text("utf-8"))
+        assert (path.parent / script[1]).resolve() == (folder / "les" / "portal.js").resolve()
+    hashes = ["", "#document/law%3A2001-01-01-1", "#lover", *(f"#{i}" for i in sorted(anchors)[:20])]
+    run = """const at = []; for (const hash of %s) { let to = null; const location = { hash, replace: x => { to = x; } }, document = { currentScript: { src: "https://x.no/les/portal.js" } };
+new Function("location", "document", %s)(location, document); at.push(to); } console.log(JSON.stringify(at));""" % (json.dumps(hashes), json.dumps((folder / "les" / "portal.js").read_text("utf-8")))
+    sent = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert sent[:3] == [None, "https://x.no/#document/law%3A2001-01-01-1", "https://x.no/#lover"] and set(sent[3:]) == {None}
 
 
 def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
@@ -261,9 +331,25 @@ def test_the_portal_and_the_plain_pages_agree_on_what_is_no_stated_licence():
 
 
 def test_text_to_be_followed_only_from_a_later_date_is_said_to_be_so(folder):
-    """In the words of the portal's own page (issue #544)."""
+    """In the words of the portal's own page (issue #544), with a link to the list; the list itself has no such words above it (issue #628)."""
     page = next(t for f in (folder / "les").rglob("*.html") if "►MZ Furan ◄MZ" in (t := f.read_text("utf-8")))
     before = page[:page.index("►MZ Furan ◄MZ")]
-    dated = "<p>►MX viser tekst fra forordning (EU) 2026/1890. Den skal følges i EØS fra 1.1.2028, etter listen over rettsakter i forskriften.</p>"
-    undated = "<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.</p>"
-    assert before.count(dated) == 1 and before.count(undated) == 2 and before.rstrip().endswith(undated + "\n<p>")
+    at = re.search(r'<h3 id="([^"]+)">Konsolidert forordning</h3>', before).group(1)
+    assert at == LETTER.replace(":", "-") + "-tekst-3"
+    undated = ("<p>►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS. "
+               f'<a href="../dokument/uten-paragrafer-2003.html#{at}">Se listen</a>.</p>')
+    assert before.count("viser tekst fra") == 1 and before.rstrip().endswith(undated + "\n<p>")   # once, above the text under the list
+    own = before[before.index(f'<h3 id="{at}">'):before.index("<h3", before.index(f'<h3 id="{at}">') + 1)]
+    assert "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)" in own and "viser tekst fra" not in own   # the list says it itself
+
+
+def test_a_section_under_a_list_links_to_where_the_documents_last_page_names_the_list():
+    """A document with sections has the list among its texts outside the sections, named at the foot of its last page (issue #628)."""
+    pages = plainpages._Pages.__new__(plainpages._Pages)
+    pages.links = []
+    row = {"id": "section:x", "later_acts": [{"mark": "MZ", "act": "Forordning (EU) 2026/196", "followed_from": "2026-08-18", "list_id": "outside_text:x:kapittel-1"}]}
+    [line] = plainpages._later_lines(row, lambda _: pages.to("dokument/x.html", f"dokument/x-3.html#{plainpages.OUTSIDE_AT}", "Listen står blant tekstene utenfor paragrafene"))
+    assert line == ("<p>►MZ viser tekst fra forordning (EU) 2026/196. Den skal følges i EØS fra 18.8.2026, etter listen over rettsakter i forskriften. "
+                    '<a href="../dokument/x-3.html#utenfor-paragrafene">Listen står blant tekstene utenfor paragrafene</a>.</p>')
+    assert pages.links == [("dokument/x.html", "dokument/x-3.html#utenfor-paragrafene")]   # the export checks that the address is there
+    assert plainpages._later_lines({**row, "id": "outside_text:x:kapittel-1"}, lambda _: "never asked") == []

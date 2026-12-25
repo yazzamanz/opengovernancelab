@@ -193,10 +193,7 @@ def test_the_static_reader_answers_as_the_api_does(which, request):
     assert outside == [] and all(a["ok"] for a in answers), answers
     for (route, params), answer in zip(requests, answers):
         theirs = get(api, route, **params)
-        mine, theirs_data = answer["body"]["data"], theirs["data"]
-        if route.startswith("/sections"):  # what a section answers beside its law is compared elsewhere; the decree stands on the law
-            mine, theirs_data = mine["document"], theirs_data["document"]
-        assert mine == theirs_data and answer["body"]["provenance"] == theirs["provenance"], route
+        assert answer["body"]["data"] == theirs["data"] and answer["body"]["provenance"] == theirs["provenance"], route  # a section whole, with ledd and its headings (issue #414)
         assert (DECREES_ARE in answer["body"]["caveats"]) == (DECREES_ARE in theirs["caveats"]) == (len(theirs["provenance"]) > 1), route
         if not route.startswith("/documents"):  # the folder's reader has one caveat more on a document than the API, with or without decrees
             assert answer["body"]["caveats"] == theirs["caveats"] and answer["body"]["caveats_nb"] == theirs["caveats_nb"], route

@@ -33,12 +33,15 @@ export function allowed(robots, path, agent = AGENT) {
   const hit = rules.filter(([, rule]) => fits(rule)).sort((a, b) => b[1].length - a[1].length || b[0] - a[0])[0];
   return hit ? hit[0] : true;
 }
-// Address -> the passages quoted from it, with the sheet and the fact each stands in.
+// Address -> the passages quoted from it, with the text and the fact each stands in. A summary for a role or a kommune names its pages apart, in `sources`.
+// A fact from the law has no address here: the build looks its words up in the law's own text.
 export function quotedIn(lines, only) {
-  const sources = new Map();
-  for (const sheet of lines.filter(l => l.trim()).map(l => JSON.parse(l)).filter(d => d.kind === "decision_sheet"))
-    for (const [name, f] of Object.entries(sheet.facts)) if (f.from === "source" && f.passages.length && (!only || f.url.includes(only)))
-      sources.set(f.url, [...(sources.get(f.url) || []), ...f.passages.map(passage => ({ where: sheet.id + " " + name, passage }))]);
+  const sources = new Map(), KINDS = ["decision_sheet", "kommune_brief", "country_brief", "role_brief"];
+  for (const sheet of lines.filter(l => l.trim()).map(l => JSON.parse(l)).filter(d => KINDS.includes(d.kind)))
+    for (const [name, f] of Object.entries(sheet.facts)) {
+      const url = f.url || ((sheet.sources || {})[f.source] || {}).url;
+      if (url && (f.passages || []).length && (!only || url.includes(only))) sources.set(url, [...(sources.get(url) || []), ...f.passages.map(passage => ({ where: sheet.id + " " + name, passage }))]);
+    }
   return sources;
 }
 

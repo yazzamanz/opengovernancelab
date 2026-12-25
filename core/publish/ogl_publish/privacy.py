@@ -65,8 +65,12 @@ _REPORTS_AT = "the web address where a reporting duty is met"
 _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
+_MADE_UP = "a figure for a made-up person, whose id says so"
 _PROJECT = "the project itself, as the feed's author"
 _AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
+_POINT = "a point of the checklists for building permits, in the publisher's words"
+_OWNS_POINT = "the public body that owns a checklist point: DiBK, KOSTRA or a kommune"
+_INVENTED = "a figure or a yes or no in an invented test case of a demo, about nobody"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
@@ -84,7 +88,11 @@ NAMED: dict[tuple[str, str], str] = {
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("table kommune_key_figure", "region_name"): _KOMMUNE,
     ("table kommune_population", "region_name"): _KOMMUNE,
+    ("table kommune_buildings", "region_name"): _KOMMUNE,
+    ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
+    ("data/country.json", "region_name"): _KOMMUNE,
     ("data/kommuner.json", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
     ("table section_kostra_indicator_kommune", "region_name"): _KOMMUNE,
@@ -92,9 +100,19 @@ NAMED: dict[tuple[str, str], str] = {
     ("table rundskriv_comment", "comment"): _COMMENT,
     ("data/doc/*.json", "comment"): _COMMENT,
     ("data/build.json", "section_comments"): "the caveats and the class of statement for a directorate's comments",
+    **{(place, field): what for place in ("table service_build_basis", "data/build_basis/*.json") for field, what in
+       {"born": _MADE_UP + ", so that siblings can be put in order", "personal_income": _MADE_UP + ", in a test case"}.items()},
     ("data/explore.json", "name"): "a law, a regulation or a service type",
+    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type or a form",
+    ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
+    ("table checklist_point", "name"): _POINT,
+    ("data/building_checklists.json", "name"): _POINT,
+    ("table checklist_point", "owner_name"): _OWNS_POINT,
+    ("data/building_checklists.json", "owner_name"): _OWNS_POINT,
+    ("demo/*/tests.json", "personal_income"): _INVENTED,
+    ("demo/*/tests.json", "named_by_person"): _INVENTED,
     ("feed/changes.xml", "author"): _PROJECT,
     ("feed/changes.xml", "name"): _PROJECT,
     ("feed/changes-with-forms.xml", "author"): _PROJECT,
@@ -122,6 +140,8 @@ ADDRESSES: dict[str, str] = {
     "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table duty_service": _LAW,
+    "data/duty_services.json": _LAW,
     "table more_duty": _LAW,
     "data/more_duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
@@ -130,8 +150,11 @@ ADDRESSES: dict[str, str] = {
     "data/reporting_duties.json": _LAW,
     "table supervision_power": _LAW,
     "data/supervision_powers.json": _LAW,
+    "table rule_power": _LAW,
     "table outdated_reference": _LAW,
     "data/outdated_references.json": _LAW,
+    "table rule_fault": _LAW + " or a circular, and the names of public bodies in it",
+    "data/rule_faults.json": _LAW + " or a circular, and the names of public bodies in it",
     "table rundskriv_comment": "a directorate's published comments to a law",
     "table form": _FORM,
     "data/forms.json": _FORM,
@@ -140,6 +163,7 @@ ADDRESSES: dict[str, str] = {
     "les/tjeneste/*.html": _LAW,
     "les/skjemaer/*.html": _FORM,
     "les/utdaterte-henvisninger*.html": _LAW,
+    "les/mulige-feil*.html": _LAW + " or a circular, and the names of public bodies in it",
     "les/rapportering.html": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",
 }
 
@@ -259,6 +283,8 @@ def place_of(relative: str) -> str:
             return f"{folder}*.html"
     if relative.startswith("les/utdaterte-henvisninger") and relative.endswith(".html"):
         return "les/utdaterte-henvisninger*.html"
+    if relative.startswith("demo/") and relative.endswith("/tests.json"):
+        return "demo/*/tests.json"
     if relative.startswith("data/build_basis/"):
         return "data/build_basis/*" + Path(relative).suffix
     return relative

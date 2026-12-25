@@ -1316,7 +1316,7 @@ def _article_section_id(article: Tag, lov_id: str) -> str:
 
 
 def _section_addresses(soup: BeautifulSoup, articles: Iterable[Tag]) -> dict[int, str]:
-    """The address of each article at Lovdata, by ``id()`` of its element (issue #411).
+    """The address of each article, chapter or part at Lovdata, by ``id()`` of its element (issue #411).
 
     Built from three things the file itself states: its ``<base href>``, its RefID (``lov/2011-06-24-30``) and the
     article's own path (``data-lovdata-URL``, ``NL/lov/2011-06-24-30/§3-2a``: the DokumentID and the article's place in
@@ -3116,6 +3116,9 @@ def _parse_nlod(
     # sections from Roman-numeral / heading parts that wrap legalP blocks.
     if not articles:
         root = main or soup
+        # The pack states a path for a chapter or a part too (issue #580). Every part of the document is counted, also
+        # one that becomes no section, so an address two of them share is given to neither.
+        addresses = _section_addresses(soup, root.find_all("section"))
         for section in root.find_all("section"):
             if not isinstance(section, Tag):
                 continue
@@ -3168,6 +3171,9 @@ def _parse_nlod(
                     "source_anchor": section.get("id"),
                 }
             )
+            if id(section) in addresses:
+                builder.nodes[-1]["lovdata_url"] = addresses[id(section)]
+                builder.nodes[-1]["lovdata_url_built_by"] = "connector"
             builder.in_sections.add(id(section))
             builder.count_pictures(section)
             builder.say_where_the_ledd_stand(section)

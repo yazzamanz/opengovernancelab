@@ -5,7 +5,7 @@
 ## Rules for an assistant that uses this content
 
 1. Build on what the files say. When something is not there, say that it is not there; do not guess.
-2. Content marked `review_status: unreviewed` (shown as "Ikke validert" on the pages) is a draft that no person who knows the field has gone through. Keep that mark when you repeat it. This covers the service types, the duty candidates, the reporting duties, the supervision powers, the possible outdated references and the links from a section to a service area.
+2. Content marked `review_status: unreviewed` (shown as "Ikke validert" on the pages) is a draft that no person who knows the field has gone through. Keep that mark when you repeat it. This covers the service types, the duty candidates, the reporting duties, the supervision powers, the possible outdated references, the possible faults in the rules and the links from a section to a service area.
 3. Figures belong to what the file says they belong to, often a whole service area and never a single section. A lower figure is not a saving.
 4. The data says what is linked to a provision. It does not say what a change in the law would mean, and it is not legal advice.
 5. A document or section that is not in the data is not thereby repealed. The data holds laws in force and central regulations as Lovdata's open files had them on the dates in `data/build.json`.
@@ -13,7 +13,7 @@
 
 ## How to read the site
 
-The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. The main content is also written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
+The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#kommune/0301`), which a fetching tool cannot open. An address copied from a view that has an ordinary page names that page before the `#` (`les/kommune/0301.html#kommune/0301`) and can be fetched as it is. An address with nothing before the `#` can be made into one: `#document/law%3A1982-12-17-84` is `les/dokument/law-1982-12-17-84.html`. The main content is written as ordinary HTML pages that need no script, each linked from the one before, so that no address has to be guessed:
 
 - [les/index.html](les/index.html): where to begin, and where an address with `#` is found.
 - [les/kommuner.html](les/kommuner.html): every kommune, each with a page of spending, users, key figures, residents and SSB's projection. Some open with a summary a language model wrote, marked "Ikke validert", where every line has its own mark: each statement says whether it is a fact, an analysis or a proposal and links to its sources, a heading says that AI wrote it, and what AI is unsure of stands as its analysis, without a source.
@@ -21,7 +21,7 @@ The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#
 - [les/tjenesteomrader.html](les/tjenesteomrader.html): cost and users per service area, for the country and kommune by kommune.
 - [les/lovlab.html](les/lovlab.html): what Lovlab shows for a section, and the sum it does.
 - [les/lover.html](les/lover.html) and [les/forskrifter.html](les/forskrifter.html): laws and regulations with their text; a long one goes on over several pages.
-- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/utdaterte-henvisninger.html](les/utdaterte-henvisninger.html) (possible outdated references, for anyone to check with proof), [les/om-dataene.html](les/om-dataene.html).
+- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/mulige-feil.html](les/mulige-feil.html) (possible faults in laws, regulations and circulars, with a page for each body that can correct them), [les/utdaterte-henvisninger.html](les/utdaterte-henvisninger.html) (possible outdated references, for anyone to check with proof), [les/om-dataene.html](les/om-dataene.html).
 
 For whole tables, fetch the data files below; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier alt på siden" or "Til KI-assistenten din".
 
@@ -45,6 +45,7 @@ For whole tables, fetch the data files below; they are plain JSON, served with o
 - [data/reporting_duties.json](data/reporting_duties.json): sections of laws and central regulations where a program found wording that may make a kommune report, document or keep a register. Unreviewed candidates; the list lacks about as many as it has, or more.
 - [data/supervision_powers.json](data/supervision_powers.json): sections where a program found wording that may give a state body supervision, or a sanction, a kommune can meet. Unreviewed candidates; those with `over: law` often concern no kommune.
 - [data/outdated_references.json](data/outdated_references.json): references in current laws and central regulations to a provision a program could not find in current law, each with the words that say it is repealed when there are any, and what a check against a source came to. Possible faults, not faults: many are right as they stand, and the number of rows is not a number of faults.
+- [data/rule_faults.json](data/rule_faults.json): possible faults in laws, regulations, circulars, registers and checklists: the words, what they do not fit with, who can see to a correction and a proposed one, sometimes as a sentence ready to copy (`amendment_nb`). Found and written by a language model and gone through by another, unreviewed; `basis` says whether the source itself says it, the texts show it or it is the models' judgement, and `state` whether the words still stand. Never call a row a proven fault, and call one fixed only where `state` says so.
 - [data/service_areas.json](data/service_areas.json): service areas linked to a section, with users and cost from SSB's KOSTRA, per kommune.
 - [data/service_area_forecasts.json](data/service_area_forecasts.json): SSB's population projection per kommune and age group, and the cost carried forward at the same amount per resident (the project's arithmetic, not a budget forecast).
 - [data/kostra_functions.json](data/kostra_functions.json): SSB's sum for the whole country of what the kommuner spent on each KOSTRA function (table 12367, 1000 kr), each function with the draft service types that name it; SSB's own groups apart and never added to the functions. A count in kroner, not a score.
