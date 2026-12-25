@@ -265,3 +265,43 @@ def test_a_law_and_a_service_show_the_open_hearings_that_lead_to_them_and_nothin
 def test_the_front_page_and_the_page_of_the_stortings_decisions_ask_for_them():
     source = ROOT / "site" / "portal" / "src"
     assert 'hearingsNow(answer, FIRST_THING[role] === "kommune")' in (source / "front.js").read_text("utf-8") and "hearingsNow(answer, false)" in (source / "storting.js").read_text("utf-8")
+
+
+def consultation(number: int, title: str, deadline: str | None, **more) -> dict:
+    return {"id": f"regjeringen:consultation:{number}", "title": title, "summary": None, "published": "2026-12-01", "url": f"https://www.regjeringen.no/id{number}/", "ministry": "Finansdepartementet",
+            "deadline": deadline, "status_as_written": "På høring", "list_saved": "2026-12-25", **READER.read(title), **more}
+
+
+LISTED = {"data": {"storting_hearings": [open_hearing(1, "Endringer i straffeloven", "2027-01-04T23:59:00+01:00"), open_hearing(2, "La kommunene bestemme", "2027-01-08T12:00:00+01:00")],
+                   "ministry_consultations": [consultation(1, "Endringer i tolloven", "2027-01-08"), consultation(2, "Rett til barnehageplass", "2027-01-05"), consultation(3, "Ny skattelov", "2027-01-02"),
+                                              consultation(4, "Siste dag", "2027-01-03")], "sessions_read": ["2026-2027"]}}
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_ministrys_consultation_with_a_deadline_stands_among_the_hearings_by_its_deadline(tmp_path: Path):
+    front = view(tmp_path, NOW, LISTED, False, TODAY)
+    assert "Stortinget har 2 og departementene 3 høringer med åpen frist. Her er de 3 med kortest frist." in front
+    assert front.index("Siste dag") < front.index("straffeloven") < front.index("barnehageplass") and "tolloven" not in front and "skattelov" not in front   # the last day counts; the day before does not
+    assert "Frist 3.1.2027" in front and "i dag" in front and "Finansdepartementet · sendt ut 1.12.2026" in front
+    assert "lagret 25.12.2026. Nye høringer og endrede frister etter den dagen er ikke med." in front and "Vi fikk ikke hentet" not in front
+    kommune = view(tmp_path, ON_KOMMUNE, LISTED, {"code": "0301", "name": "Oslo"}, {}, TODAY)
+    assert "Stortinget har 1 og departementene 1 høring med åpen frist som kan angå kommuner. Den første fristen er 5.1.2027 (om 2 dager)." in kommune
+    about = "(function (kind, id, body, now) { return hearingsAbout(body, kind, id, now) || el('p', {}, 'INGEN'); })"
+    service = view(tmp_path, about, "service", KINDERGARTEN, LISTED, TODAY)
+    assert "Rett til barnehageplass" in service and "lagret 25.12.2026" in service and "Kilden oppgir ikke fristen" not in service
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_a_consultation_from_the_feed_has_no_deadline_and_the_page_says_so(tmp_path: Path):
+    fed = consultation(5, "La kommunene velge", None, ministry=None, status_as_written=None, list_saved=None)
+    said = view(tmp_path, ON_KOMMUNE, {"data": {"storting_hearings": [], "ministry_consultations": [fed]}}, None, {}, TODAY)
+    assert "Vi fant ingen høringer i Stortinget med åpen frist" in said and "uten oppgitt frist" in said and "Kilden oppgir ikke fristen" in said and "Lagt ut 1.12.2026" in said
+    assert "lagret" not in said
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+def test_the_workbench_for_an_answer_has_the_ministrys_deadline(tmp_path: Path):
+    matter = "(function (h, now) { const m = hearingAnswer.matterOf(h, now); return el('p', {}, m.whenIs + '|' + m.facts[0].text + '|' + (m.end ? m.end.text : '') + '|' + m.late + '|' + m.facts[0].refs[0].date); })"
+    said = view(tmp_path, matter, LISTED["data"]["ministry_consultations"][1], TODAY)
+    assert said.startswith("Frist|Finansdepartementet har sendt ut høringen «Rett til barnehageplass».|Fristen for innspill er 5.1.2027.|false|") and "lagret 25.12.2026" in said
+    assert "|Fristen for innspill var 2.1.2027.|true|" in view(tmp_path, matter, LISTED["data"]["ministry_consultations"][2], TODAY)
