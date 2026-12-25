@@ -64,15 +64,20 @@ async function main(argv) {
         if (!asked || asked.status() >= 500) throw new Error("robots.txt gave no answer");
         if (!allowed(robots, url.pathname + url.search)) throw new Error(CLOSED);
         await new Promise(r => setTimeout(r, PAUSE));
-        let text;
-        if (/\.pdf$/i.test(url.pathname)) {
+        const readPdf = async () => {
           const got = await context.request.get(address); if (!got.ok()) throw new Error("HTTP " + got.status());
-          const pdf = await got.body(), read = (...how) => execFileSync("pdftotext", [...how, "-", "-"], { input: pdf, maxBuffer: 1 << 28 }).toString("utf8");
-          text = read("-layout") + "\n" + read();   // as it lies on the page, and column by column with words joined over a line break
-        } else {
-          const page = await context.newPage(), got = await page.goto(address, { timeout: 30000 });
+          const pdf = await got.body(); if (pdf.subarray(0, 5).toString("latin1") !== "%PDF-") throw new Error("a download that is no PDF");
+          const read = (...how) => execFileSync("pdftotext", [...how, "-", "-"], { input: pdf, maxBuffer: 1 << 28 }).toString("utf8");
+          return read("-layout") + "\n" + read();   // as it lies on the page, and column by column with words joined over a line break
+        };
+        let text;
+        if (/\.pdf$/i.test(url.pathname)) text = await readPdf();
+        else {
+          const page = await context.newPage(), got = await page.goto(address, { timeout: 30000 }).catch(error => { if (/Download is starting/.test(error.message)) return null; throw error; });
           if (got && !got.ok()) throw new Error("HTTP " + got.status());
-          await page.waitForTimeout(SETTLE); text = await page.evaluate(() => document.body.textContent + "\n" + document.body.innerText); await page.close();
+          if (got) { await page.waitForTimeout(SETTLE); text = await page.evaluate(() => document.body.textContent + "\n" + document.body.innerText); }
+          else text = await readPdf();   // council minutes often come as a download, with an address that does not say it is a PDF
+          await page.close();
         }
         const gone = missing(text, wanted.map(w => w.passage)); found += wanted.length - wanted.filter(w => gone.includes(w.passage)).length;
         lost.push(...wanted.filter(w => gone.includes(w.passage)).map(w => `${w.where}: «${w.passage}»\n    ${address}`));
