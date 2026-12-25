@@ -57,7 +57,7 @@ It lists the committees' recommendations of every session from 2000-2001 on (`pu
 
 - **Kept are the paragraphs that name a section**, word for word, with the headings over them. A paragraph sums up the ministry's proposal, or gives the view of the committee or a part of it; the heading often says which.
 - **The text of the law, and the proposals to vote over, are left out.** They are the law's words and not a reason for them.
-- **No field names a person.** Members are named only where a paragraph itself names them.
+- **The text is stored as Stortinget gives it, and what is published names no private person.** No field holds a name. The build gives no row to a paragraph that seems to name a person, or stands under a heading that does, by the same rule as for the bills ([`kudos`](../kudos/README.md)). Members of Stortinget may be named, as its own text names them: a paragraph that names no one else gets `names_members_only`, anew in every run, and the build lets it through. A member is a whole name on Stortinget's list of representatives for that period (`representanter?stortingsperiodeid=`, one call per period), and a deputy counts where the paragraph lists the committee's members. The list is not stored. A name in the place of a party in a case is always held back, and so are a member whose name is written otherwise than on the list and a minister who was not elected.
 - **The proposition's own remarks to each section are not here.** Stortinget's data does not hold the proposition, and regjeringen.no does not let programs read it.
 
 ## Committee hearings (issue #74)
@@ -94,3 +94,20 @@ Not read yet: votes per party and representative, questions. For law cases, vote
 It links nothing. The laws a request names, and the check of budget amounts against DFØ, are in [`ogl_ontology.storting`](../../ontology/README.md).
 
 Licence: Stortinget's terms say NLOD, without a version number. Attribution: "Kilde: Stortinget, data.stortinget.no".
+
+## Riksrevisjonen's audits (issue #634)
+
+```bash
+python -m stortinget audits --out data/derived/stortinget
+```
+
+It lists every audit Riksrevisjonen has sent Stortinget as `Dokument 3:N` since the session 2023-2024, and reads the control committee's recommendation on each as XML (`publikasjon?publikasjonid=inns-…s`). The recommendation opens with Riksrevisjonen's own conclusions, assessment and advice. It writes `storting_audits.jsonl` and `storting_audits.manifest.json`.
+
+- **Kept, word for word:** the conclusions, the sentences of the assessment that hold one of Riksrevisjonen's grades, and the advice. The committee's remarks, the minister's answer and the background are left out.
+- **Ministries** are the ones the assessment or the advice names, else the conclusions, else the ones the audit says it is of; `ministries_from` says which. Two that have changed their name get today's.
+- **Listed only:** an audit the committee has not finished, and the yearly collections (Dokument 3:1 and 3:2). `read` is false, and nothing is said of what they found.
+- riksrevisjonen.no refuses programs, and is not asked.
+
+`grades_of` gives each ministry its own grades: those of the graded sentences that name it, or all when the audit is of it alone.
+
+The run fails when there are too few audits, when more than a tenth cannot be read, or when a ministry is not one of today's.

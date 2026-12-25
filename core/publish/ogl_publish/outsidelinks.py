@@ -95,10 +95,10 @@ def collect(dist: Path) -> dict[str, Link]:
             link = add(url, file, name or None, row, page)
             if link and file == "data/forms.json" and name == "web_address" and owner:
                 link.forms.append((owner.get("number"), owner.get("title")))
-    for path in sorted(p for p in dist.iterdir() if p.suffix in (".html", ".js", ".txt")):
+    for path in sorted(p for p in (*dist.iterdir(), *dist.glob("demo/*/*")) if p.suffix in (".html", ".js", ".txt")):  # the portal's own files, and the demos beside it
         for url in _IN_PAGE.findall(path.read_text("utf-8")):
             if "${" not in url and not url.startswith(_NAMES_ONLY):
-                add(html.unescape(url), path.name, None, None, None)
+                add(html.unescape(url), path.relative_to(dist).as_posix(), None, None, None)
     return links
 
 

@@ -47,6 +47,7 @@ FUNCTION_SPENDING = "kommune_function_spending"   # the connector's record with 
 KEY_FIGURES_TABLE = "ssb:table:12143"
 KEY_FIGURES = {  # name -> code in table 12143, in per cent of gross operating income
     "net_operating_result": "AGD23", "free_reserve": "56", "net_loan_debt": "KG31",
+    "uncovered_overspending": "5900", "net_interest": "AGD97",
 }
 WHOLE = "group:age:all"
 # The groups shown for a kommune as a whole. Children under one year are in the whole and have no row of their own.

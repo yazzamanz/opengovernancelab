@@ -93,8 +93,8 @@
   {
    "id": "W-14",
    "step": "alternatives",
-   "need": "The page says what will happen, and the alternatives are about how the work can be done in another way. It never proposes to take money from one group for another; that is a political question.",
-   "passes": "No proposal moves money between groups. An idea from others names who did it, what they did, and what was measured or that nothing was found, with the page that says so."
+   "need": "The page says what will happen, and offers ways to do the work in another way beside other alternatives.",
+   "passes": "An idea from others names who did it, what they did, and what was measured or that nothing was found, with the page that says so."
   }
  ],
  "personas": [

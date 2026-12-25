@@ -12,7 +12,7 @@ import pytest
 
 from ogl_publish.api import NORWEGIAN, NORWEGIAN_SHORT, ROLE_BRIEFS_ARE, Api
 from ogl_publish.export import export
-from ogl_publish.kommunebrief import MOVES_MONEY, fingerprint
+from ogl_publish.kommunebrief import fingerprint
 from ogl_publish.rolebrief import KIND, ROLES
 from ogl_publish.steps import rolebrief as step
 from ogl_publish.steps.modeltext import MARKS_HELD_BY
@@ -90,11 +90,10 @@ def test_every_role_without_a_page_of_its_own_has_one_brief_and_a_page():
         assert re.search(rf'\b{role}: \["', page) and re.search(rf"^    {role}: ", page, re.M), role
 
 
-def test_the_briefs_offer_ways_across_fields_and_move_no_money():
+def test_the_briefs_offer_ways_across_fields():
     for b in BRIEFS:
         assert len(b["decisions"]) >= 2 and all(len({o["field"] for o in d["options"]}) >= 3 for d in b["decisions"]), b["role"]
         assert any(re.search("intelligens|Digital|Data", o["field"]) for d in b["decisions"] for o in d["options"]), b["role"]   # the owner, 24 Dec 2026: show how AI and digital tools can help
-        assert not MOVES_MONEY.search(json.dumps(b, ensure_ascii=False)), b["role"]
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")

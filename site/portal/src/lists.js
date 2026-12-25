@@ -440,7 +440,7 @@ async function dutiesDocument(id) {
 }
 
 // ---- the ministries (the owner's question, 23 Dec 2026): which one each law belongs to, and where the duties of a kommune come from ----
-// The name is Lovdata's; the duties are unreviewed candidates. A build from before the field has neither, and shows nothing.
+// Each has a page of its own (ministry.js). The name is Lovdata's; the duties are unreviewed candidates. A build from before the field has neither, and shows nothing.
 const ministryLinks = names => names.map((m, i) => [i ? ", " : "", link("departementer/" + enc(m), m)]);
 const ministryLine = d => d.ministries && d.ministries.length ? el("p", { class: "departement" }, d.ministries.length > 1 ? "Departementer: " : "Departement: ", ministryLinks(d.ministries), el("span", { class: "soft" }, " (oppgitt av Lovdata)")) : null;
 const KOMMUNE_MINISTRY = "Kommunal- og distriktsdepartementet";
@@ -460,7 +460,10 @@ async function ministriesView() {
   const others = duties ? await api("/more-duties", { limit: 1, kind: "law" }).catch(notThere) : null;   // the second list is not counted by ministry
   const withShare = (part, whole) => r => number(r[part]) + (r[whole] ? " (" + share(r[part], r[whole]) + ")" : "");
   visit("Departementer");
-  show(trailBar(), el("p", { class: "overline" }, "Lover og forskrifter etter departement"), el("h1", { class: "small" }, "Hvilke departementer kommer kommunens plikter fra?"),
+  const pages = ministry.cards(body.data);
+  show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "Departementene"), el("h1", { class: "small" }, pages ? "Hva står på spill i hvert departement?" : "Hvilke departementer kommer kommunens plikter fra?"),
+    pages ? el("p", { class: "lead" }, "Hvert departement har en side med budsjettet, hvem tjenestene er for, hva Riksrevisjonen fant og ideer til bedre tjenester.") : el("p", { class: "note" }, ministry.NOTHING), pages, ministry.waiting(page.audits_waiting),
+    pages ? el("h2", { class: "small" }, "Hvilke departementer kommer kommunens plikter fra?") : null,
     ministryFinding(body.data, page), caveats(body), duties ? el("p", {}, link("duties", "Se paragrafene, lov for lov")) : null,
     others && others.page.found ? el("p", {}, others.page.found_by_a_model ? el("span", { class: "tag draft merke-ki" }, "Funnet av KI") : null, link(moreAddress("law"), "Se " + number(others.page.found) + " paragrafer i lov til"), " som er funnet senere" + (others.page.found_by_a_model ? ", de fleste av KI" : "") + ". De er ikke validert, og de er ikke med i tallene her.") : null,
     dataTable("Departementene Lovdata oppgir for lover og sentrale forskrifter. «Kan gi plikt» er dokumenter med minst én paragraf der et program har funnet ord som kan legge en plikt på kommunen eller fylkeskommunen. Ingen av dem er validert av en person.", [
@@ -471,25 +474,23 @@ async function ministriesView() {
       { head: "Forskrifter", number: true, value: r => r.regulations },
       duties ? { head: "Forskrifter som kan gi plikt", number: true, value: r => r.regulations_with_duty_candidates, cell: withShare("regulations_with_duty_candidates", "regulations") } : null,
       duties ? { head: "Paragrafer i forskrift", number: true, value: r => r.regulation_duty_candidates } : null,
-    ].filter(Boolean), body.data, { id: "departement", label: "Avgrens på navn", hint: "f.eks. helse", empty: "Ingen departementer passer med det du har skrevet." }), duties ? reviewIt() : null);
+    ].filter(Boolean), body.data, { id: "departement", label: "Avgrens på navn", hint: "f.eks. helse", empty: "Ingen departementer passer med det du har skrevet." }), duties || pages ? reviewIt() : null));
   foot(body);
 }
-async function ministryView(name) {
-  const body = await api("/ministries/" + enc(name)), m = body.data, duties = m.law_duty_candidates !== null;
+// The laws and regulations of one ministry, under everything else on its page (ministry.js).
+function ministryLaws(m, name) {
+  const duties = m.law_duty_candidates !== null;
   const table = (kind, head, id) => {
     const rows = m.documents.filter(d => d.kind === kind);
-    return rows.length ? [el("h2", { class: "small" }, (kind === "law" ? "Lover" : "Sentrale forskrifter") + " (" + number(rows.length) + ")"),
+    return rows.length ? el("details", {}, el("summary", {}, (kind === "law" ? "Lover" : "Sentrale forskrifter") + " (" + number(rows.length) + ")"),
       dataTable((kind === "law" ? "Lover" : "Sentrale forskrifter") + " der Lovdata oppgir " + name + "." + (duties ? " De med flest paragrafer som kan legge en plikt på kommunen eller fylkeskommunen, står først. Paragrafene er ikke validert." : ""), [
         { head, value: d => docName(d.title, d.short_title), cell: d => [link("document/" + enc(d.id), docName(d.title, d.short_title)), " ", inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decree)] },
         duties ? { head: "Kan gi plikt", number: true, value: d => d.duty_candidates, cell: d => d.duty_candidates ? link("duties-doc/" + enc(d.id), number(d.duty_candidates) + (d.duty_candidates === 1 ? " paragraf" : " paragrafer")) : "ingen funnet" } : null,
         rows.some(d => d.ministries.length > 1) ? { head: "Også under", value: d => d.ministries.filter(x => x !== name).join(", ") } : null,
-      ].filter(Boolean), rows, { id, label: "Avgrens på navn", hint: "et ord i navnet", empty: "Ingen passer med det du har skrevet." })] : null; };
-  visit(short(name, 30));
-  show(trailBar(), el("p", { class: "overline" }, "Lover og forskrifter etter departement"), el("h1", { class: "small" }, name),
-    el("p", { class: "lead" }, number(m.laws) + (m.laws === 1 ? " lov" : " lover") + " og " + number(m.regulations) + (m.regulations === 1 ? " sentral forskrift" : " sentrale forskrifter") + ".",
-      duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer som kan legge en plikt på kommunen eller fylkeskommunen. ", notReviewed()] : null),
-    el("p", {}, link("departementer", "Se alle departementene")), caveats(body), table("law", "Lov", "lover"), table("forskrift", "Forskrift", "forskrifter"));
-  foot(body);
+      ].filter(Boolean), rows, { id, label: "Avgrens på navn", hint: "et ord i navnet", empty: "Ingen passer med det du har skrevet." })) : null; };
+  return [el("p", {}, number(m.laws) + (m.laws === 1 ? " lov" : " lover") + " og " + number(m.regulations) + (m.regulations === 1 ? " sentral forskrift" : " sentrale forskrifter") + ".",
+    duties ? [" " + number(m.laws_with_duty_candidates) + " av lovene og " + number(m.regulations_with_duty_candidates) + " av forskriftene har paragrafer som kan legge en plikt på kommunen eller fylkeskommunen. ", notReviewed()] : null),
+    table("law", "Lov", "lover"), table("forskrift", "Forskrift", "forskrifter")];
 }
 
 // ---- the state's supervision of a kommune (issue #234): sections whose words name a kommune. A draft; no row is reviewed ----
