@@ -64,6 +64,7 @@ def _build(args: argparse.Namespace) -> int:
         servicecosts,
         serviceideas,
         services,
+        stategrants,
         supervision,
     )
 
@@ -134,6 +135,9 @@ def _build(args: argparse.Namespace) -> int:
         # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
         inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))
         steps.append(robek.run)
+        # What each kommune gets from the state next year, from the ministry's circular after the vote, kept in the repository in the same way.
+        inputs.append(Input(name=stategrants.INPUT, path=str(stategrants.FILE), source=stategrants.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=stategrants.ATTRIBUTION))
+        steps.append(stategrants.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
         return 2
