@@ -303,7 +303,7 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=circularrequirements.INPUT, path=str(read[0]), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                                 attribution=circularrequirements.ATTRIBUTION, retrieved_at=circularrequirements.READ_ON, sha256_covers=circularrequirements.COVERS))
             steps.append(circularrequirements.run)
-        from .steps import buildingchecklists, prototypes
+        from .steps import buildingchecklists, prototypes, rulefaults
 
         if any(buildingchecklists.holds(path) for path in args.model_drafts):
             # DiBK's national checklists for building permits (issue #637). The points are DiBK's words and travel with the code; what each wording names comes
@@ -312,6 +312,7 @@ def _build(args: argparse.Namespace) -> int:
                                 attribution=buildingchecklists.ATTRIBUTION, retrieved_at=buildingchecklists.read_on(POINTS_FILE)))
         steps.append(buildingchecklists.run)
         steps.append(prototypes.run)  # after services: a demo is of a service type
+        steps.append(rulefaults.run)  # after the law graph, which the words of every finding are looked up in
     if args.duties:
         steps.append(moreduties.run)  # the word rules read the law graph; the sections a model found come with the drafts
     if args.duties and args.service_types:
