@@ -73,6 +73,9 @@ def both(tmp_path_factory) -> tuple[Path, Api]:
     next(e for e in graph["edges"] if e["id"] == "edge:HENVISER_TIL:4").update({"from": REG, "to": S2, "place": "remarks"})   # issue #312
     graph["nodes"] = [n for n in graph["nodes"] if n["type"] != "outside_text"] + OUTSIDE
     next(n for n in graph["nodes"] if n["id"] == S1)["pictures"] = 2   # issue #516
+    for node in graph["nodes"]:   # the two paragraphs of the first section are ledd, as the pack marks them (issue #414)
+        if node["type"] == "paragraph" and node["section_id"] == S1:
+            node["kind"] = "ledd"
     database = load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served")
     export(database, tmp / "dist")
     return tmp / "dist", Api(database)
@@ -583,6 +586,16 @@ def test_the_laws_page_lists_the_texts_between_the_sections_where_the_source_has
     assert [n for n, _ in shown([], True)] == ["Tekst uten overskrift", "Vedlegg 1", "Del A"]   # a document with no sections
     assert shown([], True)[1][1] == "#section/outside_text%3Alaw%3A2001-01-01-1%3Avedlegg-1"
     assert "Under: Vedlegg 1" in text(render(IN_ORDER, {"__args": [[], OUTSIDE[:3], True]}))
+
+
+def test_a_section_is_the_same_whole_in_both_ways_of_reading(both):
+    """The files give every column the API gives, ledd among them, and each heading above names its document (issue #414)."""
+    folder, api = both
+    routes = [f"/sections/{key}" for key in (S1, S2, R1)]
+    answers, _ = run_reader(folder, [(route, {}) for route in routes])
+    theirs = [from_api(api, route, {})["data"] for route in routes]
+    assert [a["body"]["data"] for a in answers] == theirs
+    assert [t["ledd"] for t in theirs] == [2, 0, 0] and all(t["chapters"] for t in theirs)  # a count and a heading are there to compare
 
 
 def test_the_pictures_are_counted_in_both_ways_of_reading(both):
