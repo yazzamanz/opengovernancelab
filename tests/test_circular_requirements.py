@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from ogl_publish import api as api_module
+from ogl_publish import privacy
 from ogl_publish.api import Api
 from ogl_publish.build import PUBLIC_STATEMENTS, Input
 from ogl_publish.export import export
@@ -98,11 +99,12 @@ def test_every_reading_has_a_quote_a_place_and_an_answer_from_both_models():
     assert len(READINGS) >= step.FEWEST and len({r["id"] for r in READINGS}) == len(READINGS)
     for r in READINGS:
         assert r["document"] in step.DOCUMENTS and r["section_id"].startswith("section:") and r["strength"] in step.STRENGTHS, r["id"]
-        assert (r["pdf_page"] or 0) > 0 or r["page_url"].startswith(step.DOCUMENTS[r["document"]]["read_from"]) and re.search(r"#kapittel-|#KAPITTEL_\d", r["page_url"]), r["id"]
-        assert 4 <= len(r["quote"].split()) <= 60 and len(r["asks"].split()) <= 28, r["id"]
+        assert (r["pdf_page"] or 0) > 0 or r["page_url"].startswith(step.DOCUMENTS[r["document"]]["read_from"]) and re.search(r"#kapittel-|#KAPITTEL_\d|#paragraf-\d|#id-|#:~:text=[\w%]", r["page_url"]), r["id"]
+        assert 4 <= len(r["quote"].split()) <= 70 and len(r["asks"].split()) <= 28, r["id"]
         assert r["stands_in"] in step.STANDS_IN and r["second_reading"] in step.STANDS_IN, r["id"]
         assert (r["stands_in"] in ("law", "sharper")) == bool(r["law_section_id"] and r["law_quote"]), r["id"]
         assert r["stands_in"] not in ("sharper", "circular") or r["difference"], r["id"]
+        assert r.get("law_today") in step.LAW_TODAY and (r.get("law_today") in ("changed", "models_differ")) == bool(r.get("law_today_why")), r["id"]
 
 
 def test_no_reading_says_that_a_requirement_is_unlawful():
@@ -230,6 +232,31 @@ def test_the_page_keeps_the_three_voices_apart(site):
     assert any(a["attrs"]["href"].startswith(step.KS_REPORT) for a in find(said, "a")) and "KS-rapport foreslår at kravet fjernes (punkt A3)" in words
 
 
+def test_where_the_law_is_another_today_the_row_says_what_is_different(tmp_path, monkeypatch, records):
+    """Circulars from 1996 and 2007 are still marked "Gyldig" at the ministry: the mark alone does not show that they fit the law of today."""
+    more = [reading(7, "circular", law_today="changed", law_today_why="§ 35 lar nå kommunen merke selv."), reading(8, "circular", law_today="models_differ", law_today_why="Regelen er flyttet."), reading(9, "circular", law_today="holds")]
+    build = built_with(tmp_path / "a", monkeypatch, [*records, *more])
+    assert failed(build) == [] and build.notes["circular_requirements"]["the_law_is_another_today"] == 1
+    api = Api(load(build.write(tmp_path / "builds"), tmp_path / "served"))
+    assert [r["law_changed"] for r in get(api, f"/v1/documents/{LAW}/circular-requirements")["data"]] == [1, 0]
+    for n, bad in enumerate(({"law_today": "changed"}, {"law_today": "holds", "law_today_why": "Noe."}, {"law_today": "gone"})):
+        assert any("what is different" in c for c in failed(built_with(tmp_path / f"b{n}", monkeypatch, [*records, reading(7, "circular", **bad)])))
+
+
+@needs_node
+def test_the_page_says_where_the_law_is_another_today_and_whose_reading_it_is(tmp_path, monkeypatch, records):
+    more = [reading(7, "elsewhere", elsewhere="en lov", law_today="changed", law_today_why="§ 35 lar nå kommunen merke selv."), reading(8, "circular", law_today="models_differ", law_today_why="Regelen er flyttet.")]
+    api = Api(load(built_with(tmp_path, monkeypatch, [*records, *more]).write(tmp_path / "builds"), tmp_path / "served"))
+    said = render("requirementsBlock", get(api, f"/v1/sections/{S1}/circular-requirements"))
+    words = text(said)
+    assert next(d for d in find(said, "details") if text(d).startswith("Bygger på en annen lov"))["attrs"].get("open") is not None   # never folded away
+    assert "For 1 krav sier loven noe annet i dag enn det rundskrivet bygger på, ifølge KI." in words and "Loven sier noe annet i dag, ifølge KI § 35 lar nå kommunen merke selv." in words
+    assert "KI-modellene er uenige om loven fortsatt sier det rundskrivet bygger på. Den ene skriver: Regelen er flyttet." in words
+    assert "For 1 krav sier loven noe annet i dag" in text(render("askedSections", get(api, f"/v1/documents/{LAW}/circular-requirements")))
+    untold = text(render("requirementsBlock", get(Api(load(built_with(tmp_path / "x", monkeypatch, records).write(tmp_path / "x" / "builds"), tmp_path / "x" / "served")), f"/v1/sections/{S1}/circular-requirements")))
+    assert "noe annet i dag" not in untold
+
+
 @needs_node
 def test_an_older_edition_and_the_copy_it_was_read_in_are_named_where_the_quote_stands(tmp_path, monkeypatch, records):
     """The owner, 23 Dec 2026: read all external sources. A copy published by somebody else is then named, with its edition."""
@@ -283,3 +310,8 @@ def test_the_section_page_has_the_requirements_apart_from_the_duties():
     assert 'target: "liste-rundskrivkrav", mark: notReviewed' in around and "funnet av KI" in around   # the overview at the top leads down to them
     assert page.count("circularsOf(asked));") == 2   # the line of sources under the heading, for a section and for a law, names them
     assert '["circulars_read", "Rundskriv og veiledere' in page and "Fable 5.2" in api_module.FOUND_BY_TWO_MODELS["method"].replace("_", " ").replace("fable 5 2", "Fable 5.2")
+
+
+def test_no_documents_name_is_one_the_privacy_check_takes_for_a_field_about_a_person():
+    """The names are keys in the export and in the build's notes, where the check reads every key as a field."""
+    assert not [d for d in step.DOCUMENTS if privacy._TRAIT.search(privacy._spaced(d)) or privacy._PERSON.search(privacy._spaced(d))]

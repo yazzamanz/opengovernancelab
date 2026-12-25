@@ -96,3 +96,55 @@ The [first count](2026-12-21-ks-menon-40-requirements.md) looked in laws and reg
 - What stands in laws the models were not given. `held_against` names the ones they had.
 - All other circulars: about 1,770 from the ministries. A request for access to them was sent on 22 December 2026.
 - Circulars on yearly grants. IMDi's 04/2026 and 05/2026 and Helsedirektoratet's IS-4/2026 are open, but they set conditions for money a kommune applies for, not requirements on every kommune, so they were left out.
+
+## Two more circulars, 25 December 2026
+
+The counts above are of the four documents read by 23 December and stand as they are. Two circulars from Helsedirektoratet were read on 25 December, in the same way: Claude Fable 5.2 read each whole beside the laws, a program held every quote to the text, and Claude Opus 5.6 judged each requirement without seeing the first answer. No person has checked them.
+
+| | [Persons without permanent residence](https://www.helsedirektoratet.no/rundskriv/personer-uten-fast-opphold-i-riket--rett-til-helse-og-omsorgstjenester-og-dekning-av-utgifter) | [Child welfare and health services](https://www.helsedirektoratet.no/rundskriv/barnevern-og-helse-og-omsorgstjenester--samarbeid-til-barnets-beste), with Bufdir |
+|---|---|---|
+| Edition | 8 June 2026 | 19 May 2026 on the first page, 17 March 2025 on the chapters |
+| Requirements | 45 | 112 |
+| goes further than the law's words | 25 | 40 |
+| not found in the laws they looked in | 1 | 1 |
+| the law says the same | 16 | 51 |
+| the document names another law | 1 | 5 |
+| the two models do not agree | 2 | 15 |
+
+- With these the file has 1,162 requirements from six documents.
+- Two of the first 114 from the second circular were left out: one falls on foster parents, and one names no party and is in part the state's task.
+- After the second reading, sentences that said more or less than the quote were put right (`settled_by`).
+- Left out in the first reading: what falls only on hospitals, the state or the patient, and sentences that say something is "important" without asking for it.
+- The circulars' rules on hospital bills (spesialisthelsetjenesteloven chapter 5) do not fall on a kommune and are not here.
+
+## Sixteen circulars of the ministries, 25 December 2026
+
+The owner gave the project 21 pages from regjeringen.no with their attachments and the site's robots.txt, fetched that day by a program that gave its own name. Seventeen of them ask something of a kommune and were read; sixteen are in the file. All are marked "Gyldig" by the ministry. Some are from 1996 and 2007, so that mark does not show that they fit the law of today, and both models were asked that too (`law_today`).
+
+The method is the same: Claude Fable 5.2 read each circular whole beside the laws, a program held every quote to the circular's text and every quote from the law to the section, and Claude Opus 5.6 judged each sentence without seeing the first answer. No person has checked them. 76 requirements rested on laws the readers did not have at first (above all the regulation of 1988 on motor vehicles in utmark). Both models judged those again with the right texts; the second round is the one in the file.
+
+| Circular | Requirements | sharper | not found | same as the law | another law | models differ | the law is another today |
+|---|---|---|---|---|---|---|---|
+| [I-4/2015](https://www.regjeringen.no/no/dokumenter/rundskriv-i-42015/id2409022/) | 10 | 7 | 0 | 3 | 0 | 0 | 2 |
+| [I-5/2017](https://www.regjeringen.no/no/dokumenter/rundskriv-i-52017-om-a-utrede-potensialet-for-rehabilitering/id2564942/) | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [I-4/2017](https://www.regjeringen.no/no/dokumenter/rundskriv-i-42017-om-helse--og-omsorgstjenestelovgivningens-anvendelse-ved-lavterskeltilbud--sarlig-om-krav-til-dokumentasjon-og-diagnostisering/id2563593/) | 20 | 11 | 0 | 7 | 1 | 1 | 0 |
+| [I-2/2016](https://www.regjeringen.no/no/dokumenter/rundskriv-i-22016-om-forebyggende-hjemmebesok-i-kommunene/id2503186/) | 4 | 1 | 0 | 2 | 1 | 0 | 0 |
+| [I-4/2021](https://www.regjeringen.no/no/dokumenter/rundskriv-I-4-2021/id2873861/) | 7 | 4 | 0 | 3 | 0 | 0 | 0 |
+| [I-4/2024](https://www.regjeringen.no/no/dokumenter/om-brukerstyrt-personlig-assistanse/id3069797/) | 5 | 3 | 0 | 2 | 0 | 0 | 0 |
+| [I-6/2015](https://www.regjeringen.no/no/dokumenter/rundskriv-i-62015/id2410457/) | 6 | 4 | 0 | 2 | 0 | 0 | 0 |
+| [H-5/18](https://www.regjeringen.no/no/dokumenter/samfunnssikkerhet-i-planlegging-og-byggesaksbehandling/id2616041/) | 74 | 41 | 0 | 21 | 2 | 10 | 1 |
+| [H-8/15](https://www.regjeringen.no/no/dokumenter/rundskriv-til-plan--og-bygningsloven--29-4.-byggverks-plassering-hoyde-og-avstand-fra-nabogrense/id2425382/) | 41 | 26 | 1 | 7 | 2 | 5 | 1 |
+| [H-4/21](https://www.regjeringen.no/no/dokumenter/h-421-etablering-av-ladepunkter-og-ladestasjoner-for-elektrisk-drevne-kjoretoy-elbiler-og-fartoy-med-batterielektrisk-fremdrift-forholdet-til-plan-og-bygningsloven-mv/id2871435/) | 13 | 6 | 0 | 4 | 0 | 3 | 0 |
+| [T-2/16](https://www.regjeringen.no/no/dokumenter/miljoforvaltningens-innsigelsespraksis/id2504971/) | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
+| [H-6/18](https://www.regjeringen.no/no/dokumenter/lover-og-retningslinjer-for-planlegging-og-ressursutnytting-i-kystnare-sjoomrader/id2616581/) | 111 | 57 | 1 | 50 | 0 | 3 | 5 |
+| [M-2/2021](https://www.regjeringen.no/no/dokumenter/m-22021-driveplikt-omdisponering-og-deling-etter/id2849409/) | 118 | 67 | 10 | 14 | 14 | 13 | 0 |
+| [M-1/2021](https://www.regjeringen.no/no/dokumenter/rundskriv/id3166053/) | 123 | 76 | 11 | 12 | 13 | 11 | 5 |
+| [T-1/96](https://www.regjeringen.no/no/dokumenter/t-196-motorferdsel-i-utmark/id278801/) | 88 | 57 | 12 | 9 | 0 | 10 | 15 |
+| [T-3/07](https://www.regjeringen.no/no/dokumenter/t-307-/id475481/) | 64 | 32 | 8 | 15 | 3 | 6 | 5 |
+
+- "The law is another today" means that both models say so. For 19 more, one of them does.
+- The models read the law of today and the circular, not the law as it was. That a sentence does not fit does not say when the law changed, or that it ever fitted.
+- Examples: friluftsloven § 35 lets a kommune mark routes itself, where the circular says it must apply; plan- og bygningsloven § 19-2 has no rule about negative statements from other authorities; snowmobile trails are fixed by the kommune itself under motorferdselloven § 4a.
+- Left out: a circular on a refund for child welfare costs up to 2016, one sentence that falls on the state, one that falls on the owner of a beach, and one that a page break cuts in two. The other four of the 21 pages are H-2/14, which was here already, A-1/2026 (rates), H-3/26 (the state grant) and one with no requirement on a kommune.
+- 65 sentences by the first model said more or less than the quote; they were put right (`settled_by`).
+- A new motorferdsellov of 19 June 2026 is passed but not in force. T-1/96 was not held against it.
