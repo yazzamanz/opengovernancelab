@@ -512,6 +512,17 @@ async function staticApi(path, params) {
     return envelope(shown, "more_duties", { ...page, found: rows.length, [kind === "law" ? "laws" : "regulations"]: byDocument.size, found_by_words: rows.filter(r => r.method).length,
       found_by_a_model: rows.filter(r => r.generated_by).length, borderline: rows.filter(r => r.borderline).length });
   }
+  // What each duty asks for and which services meet it (issue #641): one file, in the order of the laws.
+  const dutyServices = () => file("duty_services.json").catch(missing("Dette bygget har ikke koblet plikter til tjenester"));
+  if (parts[0] === "duty-services") {
+    const { sort, found, document: of } = params, sorts = ["service", "how", "own", "not_a_duty"];
+    if (sort && !sorts.includes(sort)) throw new Error("sort må være service, how, own eller not_a_duty");
+    if (found && !["yes", "no"].includes(found)) throw new Error("found må være yes eller no");
+    const rows = (await dutyServices()).filter(r => !of || r.document_id === of);
+    const [shown, page] = paged(rows.filter(r => (!sort || r.sort === sort) && (!found || (found === "yes") === r.services.length > 0)), params);
+    return envelope(shown, "duty_services", { ...page, duties: rows.length, laws: new Set(rows.map(r => r.document_id)).size, ...Object.fromEntries(sorts.map(s => [s, rows.filter(r => r.sort === s).length])),
+      service_not_found: rows.filter(r => r.sort === "service" && !r.services.length).length });
+  }
   // The reporting duties in Kommunalt rapporteringsregister, each with the legal bases it states: one file, by name.
   const korDuties = async (on = () => true) => {
     const all = await file("kor_duties.json").catch(missing("Dette bygget har ingen plikter fra Kommunalt rapporteringsregister"));
@@ -707,6 +718,7 @@ async function staticApi(path, params) {
     const [doc, section] = await documentOfSection(parts[1]);
     if (parts[2] === "forms") { const [rows, page] = paged((await formLinks()).filter(l => l.to_id === section.id), params); return envelope(rows, "forms", page); }
     if (parts[2] === "duties") return envelope((await duties()).filter(r => r.section_id === section.id), "document_duties" + dutyMark(doc.document.kind));
+    if (parts[2] === "duty-service") return envelope((await dutyServices()).filter(r => r.section_id === section.id), "duty_services");
     if (parts[2] === "more-duties") return envelope((await moreDuties()).filter(r => r.section_id === section.id), "document_more_duties");
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_id === section.id));
     if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");

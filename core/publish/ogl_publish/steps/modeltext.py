@@ -31,12 +31,12 @@ from ..api import CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, M
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
-from . import accuracy, circularrequirements, moreduties
+from . import accuracy, circularrequirements, dutyservices, moreduties
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
 OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND,
-               moreduties.KIND: "more_duty", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
+               moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
                circularrequirements.KIND: "circular_requirement"}
@@ -74,6 +74,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                         "steps/decisionsheet.py holds every row unreviewed, with model, version and the AI mark.",
     "more_duty": "sections a model found a duty in (issues #327, #375): the section's own words and no sentence by the model. steps/moreduties.py holds every row "
                  "unreviewed, and a find by a model with both models, the day and the AI mark.",
+    "duty_service": "what a duty asks for and which services meet it (issue #641): ids, the section's own words and a short name for what the user receives, no claim. "
+                    "steps/dutyservices.py holds every row unreviewed, with both models, the day and the AI mark.",
     kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
                        "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
     countrybrief.KIND: "the summary of the whole country for Stortinget: figures of the build and named sources, as a kommune's brief, and through the same gate "
@@ -109,6 +111,7 @@ MARKS_HELD_BY: dict[str, str] = {
     rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
+    "duty_service": dutyservices.MARKING,
     "circular_requirement": circularrequirements.MARKING,
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
     "section_service_tie": "services: every tie from a section through its chapter or document is a draft, and says which model wrote it",
