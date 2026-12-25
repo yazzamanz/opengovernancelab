@@ -39,7 +39,7 @@ Once a week a scheduled AI session does this:
 
 1. Fetch Lovdata's two open packs and run `python scripts/rule_faults.py check --packs FOLDER`. A program compares; the session reads only what has changed.
 2. For each finding whose words have changed: read the new text. If it is put right, `close ID --how fixed` with the new words and their address. If the text only moved or changed in another way, correct the line or leave it.
-3. For a source outside the packs: open it where it can be opened, and run `read-again ID` when the words still stand. If it cannot be opened, change nothing. The page shows the day it was last read.
+3. For a source outside the packs: open it where it can be opened, and run `read-again ID` when the words still stand. If it cannot be opened, change nothing. The page shows the day it was last read. The building checklists are read from the directorate's own open service, `https://sjekkliste-bygg-api.ft.dibk.no/api/sjekkliste/{category}`, and each finding links to the point itself on the directorate's page.
 4. Open a pull request only when something has changed.
 
 A finding that has been put right stays on the page, with the date and the new words. Until somebody has read a changed text the page says "Teksten er endret", and that we do not know whether it is right now. `close ID --how not_a_fault` is for a finding that was wrong, and the page then says why.

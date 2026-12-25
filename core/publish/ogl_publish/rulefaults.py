@@ -120,7 +120,7 @@ def amendment(line: Mapping[str, Any], title: str | None) -> str | None:
         return None
     at = f"I {act(where['document_id'], title)} {where['place']}" if "document_id" in where else f"I «{where['title']}», {where['place']},"
     words = " ".join(line["quote"].split())
-    context = f", der det står «{words}»," if len(words) > len(fix["from"]) + 1 else ""
+    context = f"{'' if at.endswith(',') else ','} der det står «{words}»," if len(words) > len(fix["from"]) + 1 else ""
     change = f"skal «{fix['from']}» endres til «{fix['to']}»" if fix["to"].strip() else f"skal «{fix['from']}» tas ut"
     return f"{at}{context} {change}."
 

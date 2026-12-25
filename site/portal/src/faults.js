@@ -13,10 +13,11 @@ const FAULT_ORDER = { viktigst: "Det viktigste først", lov: "Etter lov og forsk
 const FAULTS_AT_A_TIME = 25, FAULTS_FIRST = 6;
 const faultAt = r => "mulige-feil/" + enc(r.id.replace("rule-fault-", "")), faultBody = name => "mulige-feil/hos/" + enc(name);
 const faultPlace = r => r.source_kind === "other" ? r.title : r.place + " i " + r.title;
+const FAULT_HOMES = { "Nasjonale sjekklister for byggesak": "https://sjekkliste-bygg.ft.dibk.no/" };   // a source with an address for each point also has one for the whole
 // Every source the findings rest on, each with the way to it: Lovdata, and each circular, register or checklist by its short name.
 function faultSources(rows) {
   const read = new Map(rows.some(r => r.source_kind !== "other" || r.against.length) ? [["Lovdata", sourcePage("lovdata")[2]]] : []), name = r => r.title.split(/: | \(/)[0];
-  for (const r of rows) if (r.source_kind === "other" && !read.has(name(r))) read.set(name(r), rows.length === 1 ? r.url : r.url.split("#")[0]);
+  for (const r of rows) if (r.source_kind === "other" && !read.has(name(r))) read.set(name(r), rows.length === 1 ? r.url : FAULT_HOMES[name(r)] || r.url.split("#")[0]);
   return el("p", { class: "soft sources" }, read.size === 1 ? "Kilde: " : "Kilder: ", [...read].map(([words, href], i) => [i ? " · " : "", outside(href, words)]));
 }
 const faultCount = n => number(n) + (n === 1 ? " mulig feil" : " mulige feil");
@@ -27,6 +28,9 @@ function faultQuote(r) {
 }
 const faultLinks = x => [x.section_id ? link("section/" + enc(x.section_id), "Vis i portalen") : x.document_id ? link("document/" + enc(x.document_id), "Vis i portalen") : null, x.document_id ? [" · ", outside(x.url, "Åpne hos Lovdata")] : outside(x.url, "Åpne kilden")];
 const faultWrote = r => "Skrevet av " + r.generated_by.model + " " + r.generated_by.version + (r.checked_by ? " og kontrollert av " + r.checked_by.model + " " + r.checked_by.version : "") + ", " + day(r.written_on) + ".";
+// What leaves the page by a copy button says who wrote it, as the page does where the words stand: on every piece, since one may be pasted without the rest.
+const faultAmend = r => r.amendment_nb + " (Forslag fra KI, " + r.generated_by.model + " " + r.generated_by.version + ", " + day(r.written_on) + ". Ikke validert.)";
+const faultAmends = (rows, name) => ["Forslag fra KI til endringstekster, " + name + ". Ikke validert, og ikke kontrollert av jurist.", "", ...rows.map((r, i) => (i + 1) + ". " + faultAmend(r))].join("\n");
 function copyButton(words, text, about) {
   const said = el("span", { class: "soft", role: "status" }), button = el("button", { type: "button", "aria-label": about ? words + ": " + about : null }, words);
   button.addEventListener("click", async () => { const all = text(); said.replaceChildren(await toClipboard(all) ? " Kopiert." : " Nettleseren ville ikke kopiere. Merk teksten og kopier selv."); });
@@ -47,7 +51,7 @@ function faultCard(r) {
       r.against.length ? [el("p", {}, "Det passer ikke med:"), r.against.map(a => el("div", {}, el("p", {}, el("strong", {}, a.place ? a.place + " i " + a.title : a.title), " ", faultLinks(a)),
         a.quote ? el("blockquote", {}, "«" + a.quote + "»") : null, a.quote && !a.stands ? el("p", { class: "soft" }, "Disse ordene er endret siden feilen ble funnet.") : null))] : null),
     say("analyse", el("p", {}, r.wrong_nb), r.against_note_nb ? el("p", {}, r.against_note_nb) : null, el("p", {}, r.why_nb)),
-    say("forslag", el("p", {}, r.fix_nb), r.amendment_nb ? [el("p", { class: "soft" }, "Forslag til endringstekst:"), el("blockquote", { class: "fault-amend" }, r.amendment_nb), el("p", { class: "not-in-note" }, copyButton("Kopier endringsteksten", () => r.amendment_nb, faultPlace(r)))]
+    say("forslag", el("p", {}, r.fix_nb), r.amendment_nb ? [el("p", { class: "soft" }, "Forslag til endringstekst:"), el("blockquote", { class: "fault-amend" }, r.amendment_nb), el("p", { class: "not-in-note" }, copyButton("Kopier endringsteksten", () => faultAmend(r), faultPlace(r)))]
       : el("p", { class: "soft" }, "Her må den ansvarlige ta et valg først, så vi har ikke skrevet noen endringstekst.")),
     r.coming_nb ? el("p", { class: "note" }, r.coming_nb) : null,
     el("dl", { class: "facts" }, el("dt", {}, "Hvem kan rette det"), el("dd", {}, r.responsible.map((name, i) => [i ? ", " : "", link(faultBody(name), name)])),
@@ -58,13 +62,13 @@ function faultCard(r) {
 function faultLine(r, open) {
   const inside = el("div"), node = el("details", { class: "fault", open: open ? "" : null },
     el("summary", {}, el("span", {}, el("strong", {}, faultPlace(r)), r.source_kind === "other" ? el("span", { class: "soft" }, ", " + r.place) : null, " ", el("span", { class: "tag" }, FAULT_TYPES[r.type][0]), r.weight === 1 ? el("span", { class: "tag strong" }, FAULT_WEIGHTS[1]) : null,
-      r.state === "open" ? null : el("span", { class: "tag " + (r.state === "fixed" ? "ok" : "warn") }, FAULT_STATES[r.state]), el("span", { class: "fault-what" }, r.wrong_nb))), inside);
+      r.state === "open" ? null : el("span", { class: "tag " + (r.state === "fixed" ? "ok" : "warn") }, FAULT_STATES[r.state]), el("span", { class: "fault-what" }, "Analyse fra KI: " + r.wrong_nb))), inside);
   const fill = () => { if (!inside.childNodes.length) inside.append(faultCard(r)); };
   if (open) fill(); else node.addEventListener("toggle", fill);
   return node;
 }
-const faultsText = (rows, name) => ["Mulige feil i regelverket" + (name ? ", " + name : ""), "Funnet av KI. Ikke kontrollert av jurist. Kilde: Lovgraf Norge.", "",
-  ...rows.map((r, i) => [(i + 1) + ". " + (r.source_kind === "other" ? r.title + ", " + r.place : r.title + " " + r.place), "Det står: «" + r.quote + "»", "Hva som er galt: " + r.wrong_nb, "Forslag: " + (r.amendment_nb || r.fix_nb), "Kilde: " + r.url, ""].join("\n"))].join("\n");
+const faultsText = (rows, name) => ["Mulige feil i regelverket" + (name ? ", " + name : ""), "Funnet av KI. Ikke validert, og ikke kontrollert av jurist. Kilde: Lovgraf Norge.", "",
+  ...rows.map((r, i) => [(i + 1) + ". " + (r.source_kind === "other" ? r.title + ", " + r.place : r.title + " " + r.place), "Det står: «" + r.quote + "»", "Analyse fra KI: " + r.wrong_nb, "Forslag fra KI: " + (r.amendment_nb || r.fix_nb), faultWrote(r) + " Ikke validert.", "Kilde: " + r.url, ""].join("\n"))].join("\n");
 // The same rows for a spreadsheet. A cell that begins as a formula would is kept as words.
 function faultsCsv(rows) {
   const cell = v => { const text = String(v === null || v === undefined ? "" : v).replace(/\s+/g, " "); return '"' + (/^[=+\-@]/.test(text) ? "'" : "") + text.replace(/"/g, '""') + '"'; };
@@ -150,7 +154,7 @@ function faultsOf(name, body, rows) {
     !own.length ? el("p", {}, "Vi har ikke funnet noen feil her. Det betyr ikke at det ikke er noen.")
       : [el("p", { class: "lead" }, "KI har funnet " + faultCount(open.length) + " i regler og veiledning som " + name + " kan se på. " + (top ? number(top) + " av dem kan gi feil svar til den som følger teksten. " : "") + (ready.length ? "For " + number(ready.length) + " er endringsteksten skrevet ferdig." : "")),
         el("p", {}, "Listen er et forslag. Ingen jurist har kontrollert den. Alt kan åpnes i kilden, og dere avgjør hva som er riktig."), faultsWhoAmends(),
-        ready.length ? el("p", { class: "not-in-note" }, copyButton("Kopier alle endringstekstene (" + number(ready.length) + ")", () => ready.map((r, i) => (i + 1) + ". " + r.amendment_nb).join("\n"))) : null, faultList(own, name)],
+        ready.length ? el("p", { class: "not-in-note" }, copyButton("Kopier alle endringstekstene (" + number(ready.length) + ")", () => faultAmends(ready, name))) : null, faultList(own, name)],
     el("p", {}, link("mulige-feil", "Se hele listen")), caveats(body));
   foot(body);
 }
@@ -158,7 +162,7 @@ function faultAlone(id, body, rows) {
   const r = rows.find(x => x.id === "rule-fault-" + id);
   visit(r ? short(faultPlace(r), 30) : "Mulig feil");
   show(trailBar(), faultMarks(), el("p", { class: "overline" }, "Mulig feil i regelverket"), el("h1", { class: "small" }, r ? faultPlace(r) : "Vi fant ikke denne feilen"), r ? faultSources([r]) : null,
-    r ? [el("p", { class: "lead" }, r.wrong_nb), el("p", {}, el("span", { class: "tag" }, FAULT_TYPES[r.type][0]), el("span", { class: "tag" + (r.weight === 1 ? " strong" : "") }, FAULT_WEIGHTS[r.weight]), el("span", { class: "tag" }, FAULT_STATES[r.state])), faultCard(r)] : el("p", {}, "Den er ikke på listen. Adressen kan være skrevet feil."),
+    r ? [el("p", { class: "lead" }, "Analyse fra KI: " + r.wrong_nb), el("p", {}, el("span", { class: "tag" }, FAULT_TYPES[r.type][0]), el("span", { class: "tag" + (r.weight === 1 ? " strong" : "") }, FAULT_WEIGHTS[r.weight]), el("span", { class: "tag" }, FAULT_STATES[r.state])), faultCard(r)] : el("p", {}, "Den er ikke på listen. Adressen kan være skrevet feil."),
     el("p", {}, link("mulige-feil", "Se hele listen")), caveats(body));
   foot(body);
 }

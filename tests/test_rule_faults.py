@@ -77,6 +77,8 @@ def test_what_is_known_of_a_finding_follows_the_words_and_never_a_guess(tmp_path
 def test_the_correction_can_be_copied_as_one_sentence(words):
     said = rulefaults.amendment(finding(words), "Lov om prøving (prøveloven)")
     assert said.startswith("I lov ") and " om prøving (prøveloven) § " in said and f"«{words['quote']}»" in said and said.endswith("til «Nye».")
+    circular = finding(words, where={"title": "Rundskriv X-1/20", "publisher": "P", "responsible": "P", "url": "https://www.example.no/x-1", "place": "side 4", "read_on": "2026-12-20"})
+    assert rulefaults.amendment(circular, None).startswith("I «Rundskriv X-1/20», side 4, der det står «")
     assert rulefaults.act("law:2008-06-27-71", "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)") == "lov 27. juni 2008 nr. 71 om planlegging og byggesaksbehandling (plan- og bygningsloven)"
     assert rulefaults.act("law:1967-02-10-0", "Lov om behandlingsmåten i forvaltningssaker") == "lov 10. februar 1967 om behandlingsmåten i forvaltningssaker"
     assert rulefaults.act("forskrift:2010-03-26-488", "Byggesaksforskriften") == "forskrift 26. mars 2010 nr. 488 «Byggesaksforskriften»"
@@ -143,6 +145,20 @@ def test_a_finding_on_the_portal_shows_the_words_the_analysis_the_proposal_and_w
     assert "Rettet. Kilden sa dette 4.1.2027: «De nye ordene.»" in text(render("faultCard", {"__args": [rows[2]]}))
     changed = text(render("faultCard", {"__args": [{**rows[0], "state": "text_changed"}]}))
     assert "vi vet ikke om feilen er rettet" in changed
+
+
+@needs_node
+def test_every_text_a_button_copies_says_that_ai_wrote_it_and_that_nobody_has_validated_it(served):
+    row = next(r for r in json.loads((served[1] / "data/rule_faults.json").read_text("utf-8")) if r["amendment_nb"])
+    copied = lambda made, *args: text(render(f"((...given) => el('p', {{}}, {made}(...given)))", {"__args": list(args)}))  # noqa: E731
+    mark = "(Forslag fra KI, Prøvemodell 1, 25.12.2026. Ikke validert.)"
+    assert copied("faultAmend", row) == f"{row['amendment_nb']} {mark}"
+    whole = copied("faultAmends", [row, row], "Prøvedepartementet")
+    assert whole.count(mark) == 2 and whole.startswith("Forslag fra KI til endringstekster, Prøvedepartementet. Ikke validert")
+    listed = copied("faultsText", [row, row], "")
+    assert listed.count("Analyse fra KI: ") == listed.count("Forslag fra KI: ") == listed.count("Skrevet av Prøvemodell 1 og kontrollert av Annenleser 2, 25.12.2026. Ikke validert.") == 2 and row["url"] in listed
+    script = (ROOT / "site/portal/src/faults.js").read_text("utf-8")
+    assert re.findall(r'copyButton\("[^"]*"(?: \+ [^,]*)?, \(\) => (\w+)\(', script) == ["faultAmend", "faultsText", "faultAmends"] and script.count("copyButton(") == 4   # the three buttons and the function itself
 
 
 @needs_node
