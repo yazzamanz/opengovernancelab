@@ -75,6 +75,13 @@ NOT_NAMED = {
     ("outdated_reference", "method_version"): _VERSION, ("outdated_reference_check", "reference_id"): _ID,
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
+    ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
+    ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
+    ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
+    ("ministry_line", "position"): "the order the page shows the lines in",
+    ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
+    ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
+    ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
 }
 

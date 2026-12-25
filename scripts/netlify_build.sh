@@ -136,7 +136,30 @@ SSBDIR="${OGL_SSB_DIR:-$WORK/ssb}"
 HDDIR="${OGL_HELSEDIR_DIR:-$WORK/helsedirektoratet}"
 HEARDIR="${OGL_HEARINGS_DIR:-$WORK/hearings}"
 RIDIR="${OGL_REGELIDE_DIR:-$WORK/regelide}"
-mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$HEARDIR" "$RIDIR"
+MINDIR="${OGL_MINISTRY_DIR:-$WORK/ministry}"
+mkdir -p "$CASES" "$FORMS" "$KORDIR" "$FDKDIR" "$SSBDIR" "$HDDIR" "$HEARDIR" "$RIDIR" "$MINDIR"
+
+# What the ministries' pages show (issue #634) comes from four files: the state budget from DFØ's open file, the newest budget as Stortinget
+# adopted it, Riksrevisjonen's findings from Stortinget's open data, and SSB's figures on the state's services. Each is asked for in the
+# job of its publisher, once a day in UTC: a build by day takes what an earlier build got the same day (scripts/same_day.py), and only the
+# nightly build always asks. None of them stops the build. When one cannot be read, the page says in words that the part was not fetched.
+# Set OGL_MINISTRY_DIR (and OGL_SSB_DIR for SSB's) to a folder that already holds the files to build without asking.
+once_a_day() {  # once_a_day WHAT FILE FOLDER SESSION COMMAND...: SESSION is empty for what has none
+  local what="$1" file="$2" folder="$3" session="$4"
+  shift 4
+  if [ -s "$folder/$file" ]; then return 0; fi
+  if [ -n "$STORE" ] && [ -z "${INCOMING_HOOK_TITLE:-}${INCOMING_HOOK_URL:-}" ]; then
+    if "$PYTHON" scripts/same_day.py take --what "$what" --store "$STORE/today" --out "$folder" ${session:+"$session"}; then return 0; fi
+  fi
+  if ! "$@"; then
+    rm -f "$folder/$file"
+    echo "[ministries] $what could not be read: the ministries' pages say that this part was not fetched"
+    return 0
+  fi
+  if [ -n "$STORE" ]; then "$PYTHON" scripts/same_day.py keep --what "$what" --store "$STORE/today" --out "$folder" ${session:+"$session"}; fi
+}
+ask_dfo() { once_a_day state-budget state_budget_lines.jsonl "$MINDIR" "" "$PYTHON" -m dfo_statsregnskap appropriations --out "$MINDIR"; }
+beside dfo ask_dfo
 
 # Stortinget's law cases for the two newest sessions, with the events of each case and its vote counts (NLOD, by the
 # terms of Stortinget's data service). It is a few hundred requests and takes some minutes at the pace the service
@@ -164,7 +187,11 @@ ask_stortinget_all() {
     sessions=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
     for session in $sessions; do from_source "Stortinget" "$PYTHON" -m stortinget hearings "$session" --list-only --out "$HEARDIR" || return 1; done
   fi
-  if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then ask_stortinget; fi
+  if ! ls "$CASES"/stortinget_law_cases_*.jsonl > /dev/null 2>&1; then ask_stortinget || return 1; fi
+  session=$("$PYTHON" -c "import datetime; d = datetime.date.today(); y = d.year if d.month >= 10 else d.year - 1; print(f'{y - 1}-{y} {y}-{y + 1}')") || return 1
+  session="${session##* }"
+  once_a_day storting-budget "stortinget_decisions_$session.jsonl" "$MINDIR" "$session" "$PYTHON" -m stortinget session "$session" --out "$MINDIR"
+  once_a_day storting-audits storting_audits.jsonl "$MINDIR" "" "$PYTHON" -m stortinget audits --out "$MINDIR"
 }
 beside stortinget ask_stortinget_all
 
@@ -227,6 +254,7 @@ ask_ssb() {
   # What KOSTRA counts for a duty, per kommune (issue #233): five small queries. The build sets the figures beside the section
   # each bears on; the ties are unreviewed and the build holds them there.
   if [ ! -s "$SSBDIR/ssb_duty_indicators.jsonl" ]; then from_source "SSB" "$PYTHON" -m ssb_pxweb duty-indicators --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"} || return 1; fi
+  once_a_day state-services ssb_state_services.jsonl "$SSBDIR" "" "$PYTHON" -m ssb_pxweb state-services --out "$SSBDIR" ${STORE:+--last-good "$STORE/ssb"}
 }
 beside ssb ask_ssb
 
@@ -411,6 +439,16 @@ if [ ! -s "$HEARDIR/consultation_feed.jsonl" ]; then
   tail -n 5 "$WORK/ministries.log" >&2
   echo "The feed of regjeringen.no was not read (the lines above say why): the page goes out without the ministries' consultations" >&2
 fi
+wait_for dfo "The state budget (DFØ)"
+ministries=()
+if [ -s "$MINDIR/state_budget_lines.jsonl" ]; then
+  ministries+=(--state-budget "$MINDIR/state_budget_lines.jsonl")
+  # Stortinget's decisions name no ministry, so the build takes them only beside DFØ's file.
+  for file in "$MINDIR"/stortinget_decisions_*.jsonl; do [ ! -s "$file" ] || ministries+=(--storting-budget "$file"); done
+fi
+[ ! -s "$MINDIR/storting_audits.jsonl" ] || ministries+=(--storting-audits "$MINDIR/storting_audits.jsonl")
+[ ! -s "$SSBDIR/ssb_state_services.jsonl" ] || ministries+=(--state-services "$SSBDIR/ssb_state_services.jsonl")
+for log in dfo stortinget ssb; do if [ -f "$WORK/$log.log" ]; then grep '^\[ministries\]' "$WORK/$log.log" >&2 || true; fi; done
 cat "$HEARDIR"/stortinget_hearing_list_*.jsonl > "$WORK/storting_hearings.jsonl"
 wc -l "$WORK/storting_hearings.jsonl" "$HEARDIR/consultation_feed.jsonl"
 cat "$CASES"/stortinget_law_cases_*.jsonl > "$WORK/storting_law_cases.jsonl"
@@ -441,7 +479,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --repeals "$WORK/repeals/repeals.jsonl" --reference-checks core/publish/checks/outdated_references.jsonl \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
-  ${guides[@]+"${guides[@]}"} \
+  ${guides[@]+"${guides[@]}"} ${ministries[@]+"${ministries[@]}"} \
   --kostra-functions "$SSBDIR/ssb_kostra_function_totals.jsonl" --kostra-indicators "$SSBDIR/ssb_duty_indicators.jsonl" \
   --rundskriv-comments "$HDDIR/helsedirektoratet_commentaries.jsonl" \
   --regelide "$RIDIR/regelide_services.manifest.json" \

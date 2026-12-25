@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="demo" content="invented cases, rules not checked by a professional">
+<title>Demo: Skjenkebevilling, fra søknad til kontroll</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1e2b3c; --soft: #4f5562; --line: #d2d5d8; --edge: #6b7280; --bg: #f4f5f6; --card: #ffffff;
+  --accent: #0062ba; --accent-strong: #004e95; --tint: #e9f1fa;
+  --ok: #0a6b1d; --okbg: #e6f3e8; --warn: #5c3d00; --warnbg: #fff6e0; --stop: #a3211b; --stopbg: #fdeceb;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1.0625rem; }
+p { margin: 0 0 .75rem; }
+ul, ol { margin: 0 0 .75rem; padding-left: 1.4rem; }
+.hint { color: var(--soft); font-size: .95rem; }
+
+.demo-band { position: sticky; top: 0; z-index: 10; background: #ffe08a; color: #1e2b3c; border-bottom: 1px solid #b88a00; }
+.demo-band p { max-width: 68rem; margin: 0 auto; padding: .4rem 1rem; font-size: .875rem; line-height: 1.4; }
+.demo-band a { color: #1e2b3c; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; z-index: 11; background: var(--card); padding: .5rem 1rem; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+header.wrap { padding-top: 1.25rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1rem auto 3rem; }
+main { min-width: 0; }
+main > section { scroll-margin-top: 6rem; margin-bottom: 2.5rem; }
+main h2:focus { outline: none; }
+
+nav details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+nav summary { cursor: pointer; padding: .65rem 1rem; font-weight: 600; min-height: 44px; }
+nav ol { list-style: none; margin: 0; padding: 0 .5rem .5rem; }
+nav li a { display: flex; align-items: center; min-height: 44px; padding: .4rem .6rem; border-radius: 4px; color: var(--ink); text-decoration: none; }
+nav li a:hover { background: var(--tint); text-decoration: underline; }
+nav li a[aria-current] { background: var(--accent-strong); color: #fff; font-weight: 600; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0 0 1rem; }
+.columns { display: grid; gap: 0 1.5rem; }
+.field { margin-bottom: 1rem; }
+label, legend { font-weight: 600; }
+.field > label { display: block; margin-bottom: .25rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .35rem; }
+input[type="number"], input[type="date"], select { width: 100%; max-width: 24rem; min-height: 44px; padding: .4rem .6rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--edge); border-radius: 4px; }
+input[aria-invalid="true"] { border: 2px solid var(--stop); }
+.error { color: var(--stop); font-weight: 600; margin: .25rem 0 0; }
+.option { display: flex; gap: .7rem; align-items: flex-start; min-height: 44px; padding: .55rem 0; font-weight: 400; cursor: pointer; }
+.option input { flex: none; width: 1.35rem; height: 1.35rem; margin: .1rem 0 0; accent-color: var(--accent); }
+.case { border: 1px solid var(--edge); border-radius: 8px; padding: .75rem; margin-bottom: .6rem; }
+.case:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+.clock { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 24rem; }
+.clock label { display: block; font-weight: 400; }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1.1rem; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:hover { background: var(--accent-strong); }
+button.quiet { background: #fff; color: var(--accent); }
+button.quiet:hover { background: var(--tint); }
+.steps { display: flex; flex-wrap: wrap; gap: .75rem; }
+.steps a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border-radius: 4px; border: 1px solid var(--accent); font-weight: 600; text-decoration: none; background: #fff; }
+.steps a.next { background: var(--accent); color: #fff; }
+
+.box { border-left: 4px solid var(--accent); background: var(--tint); padding: .75rem 1rem; margin: 0 0 .75rem; }
+.box > :last-child { margin-bottom: 0; }
+.box.ok { border-color: var(--ok); background: var(--okbg); }
+.box.wait { border-color: #b88a00; background: var(--warnbg); }
+.box.stop { border-color: var(--stop); background: var(--stopbg); }
+.rule { border-top: 1px solid var(--line); margin-top: .75rem; font-size: .95rem; }
+.rule summary, .more summary { cursor: pointer; padding: .6rem 0; min-height: 44px; color: var(--accent); font-weight: 600; }
+.source { color: var(--soft); }
+.own { display: inline-block; background: var(--warnbg); color: var(--warn); border: 1px solid #b88a00; border-radius: 4px; padding: 0 .4rem; font-size: .9rem; font-weight: 600; }
+
+table { border-collapse: collapse; width: 100%; margin: 0 0 .75rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; margin-bottom: .25rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); }
+td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem; }
+.letter { background: #fff; border: 1px solid var(--edge); padding: 1.25rem; margin-bottom: 1rem; max-width: 44rem; }
+.letter .stamp { font-weight: 700; border: 2px solid var(--ink); display: inline-block; padding: .1rem .6rem; }
+.letter h4 { margin-top: 1.1rem; }
+.breaches { border-bottom: 1px solid var(--line); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
+  nav { position: sticky; top: 3.5rem; align-self: start; }
+  nav summary { display: none; }
+  nav ol { padding-top: .5rem; }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .columns.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print {
+  nav, .steps, button { display: none; }
+  .layout { display: block; }
+  body { background: #fff; }
+  .demo-band { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="demo-band" role="note" aria-label="Dette er en demo"><p><strong>Demo med oppdiktede saker.</strong> Ingen fagperson har kontrollert reglene. Ikke bruk den i en ekte sak. <a href="../../#service-type/service_type:skjenkebevilling">Tilbake til tjenesten</a></p></div>
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+
+<header class="wrap">
+  <h1>Skjenkebevilling, fra søknad til kontroll</h1>
+  <p>Et sted som vil servere alkohol, må ha bevilling fra kommunen. Her kan du følge en oppdiktet sak hele veien.</p>
+  <noscript><p class="box wait">Utregningene trenger JavaScript. Uten det ser du bare skjemaene og reglene.</p></noscript>
+</header>
+
+<div class="wrap layout">
+<nav aria-label="Deler av demoen">
+  <details id="menu" open>
+    <summary id="menu-label">Deler av demoen</summary>
+    <ol>
+      <li><a href="#start">1. Velg en sak</a></li>
+      <li><a href="#soknad">2. Søknaden</a></li>
+      <li><a href="#tider">3. Skjenketidene</a></li>
+      <li><a href="#uttalelser">4. Uttalelser</a></li>
+      <li><a href="#vedtak">5. Vurdering og vedtak</a></li>
+      <li><a href="#brev">6. Brevet og klage</a></li>
+      <li><a href="#gebyr">7. Gebyr og oppgjør</a></li>
+      <li><a href="#kontroll">8. Kontroll og prikker</a></li>
+      <li><a href="#endringer">9. Fornyelse og endringer</a></li>
+      <li><a href="#om">10. Om demoen</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main id="innhold" tabindex="-1">
+<p id="status" role="status" class="visually-hidden"></p>
+
+<section id="start" aria-labelledby="start-title">
+  <h2 id="start-title" tabindex="-1">1. Velg en sak</h2>
+  <div class="card">
+    <fieldset>
+      <legend>Hvilken oppdiktet sak vil du følge?</legend>
+      <p class="hint">Når du bytter sak, settes alle felt tilbake.</p>
+      <label class="option case"><input type="radio" name="case" value="restaurant" checked><span><strong>Serveringssted 1, et spisested.</strong> Alt er på plass, og ingen har merknader.</span></label>
+      <label class="option case"><input type="radio" name="case" value="bar"><span><strong>Serveringssted 2, en bar.</strong> Noe mangler i søknaden, politiet har merknader, og stedet har fått prikker.</span></label>
+      <label class="option case"><input type="radio" name="case" value="festival"><span><strong>Arrangør 1, en festival.</strong> Bevilling for én anledning, med enklere regler.</span></label>
+    </fieldset>
+    <p>Du kan endre valg, tall og datoer underveis og se hva som skjer.</p>
+  </div>
+  <div class="card">
+    <h3>Hva demoen gjør, og hva den ikke gjør</h3>
+    <ul>
+      <li>Den sjekker, regner og viser reglene bak hvert svar.</li>
+      <li>Den foreslår aldri ja eller nei til en søknad. Det avgjør mennesker i kommunen.</li>
+      <li>Den lagrer ingenting og sender ingenting. Lukker du siden, er alt borte.</li>
+    </ul>
+    <p>Demoen er laget av KI (Claude Opus 5.6). Reglene er et utkast fra KI, og de er <strong>ikke validert</strong>. <a href="#om">Les mer om demoen og spørsmålene som står åpne.</a></p>
+  </div>
+  <p class="steps"><a class="next" href="#soknad">Neste: søknaden</a></p>
+</section>
+
+<section id="soknad" aria-labelledby="soknad-title" data-decides>
+  <h2 id="soknad-title" tabindex="-1">2. Søknaden</h2>
+  <p>Søknaden gjelder <strong data-text="place"></strong> (<span data-text="kind"></span>) i Eksempel kommune.</p>
+
+  <div class="card">
+    <h3>Hva søker stedet om?</h3>
+    <div class="columns">
+      <div class="field"><label for="licence">Type bevilling</label>
+        <select id="licence">
+          <option value="ordinary">Vanlig bevilling</option>
+          <option value="season">En del av året</option>
+          <option value="single_event">Én anledning</option>
+          <option value="ambulatory">Ambulerende bevilling</option>
+        </select></div>
+      <div class="field"><label for="groups">Hvilke drikker?</label>
+        <select id="groups">
+          <option value="1">Gruppe 1: øl opp til 4,7 prosent</option>
+          <option value="1,2">Gruppe 1 og 2: også vin</option>
+          <option value="1,2,3" selected>Alle tre: også brennevin</option>
+          <option value="3">Bare gruppe 3: brennevin</option>
+        </select></div>
+      <div class="field"><label for="first-day">Første dag stedet vil skjenke</label>
+        <input id="first-day" type="date" min="2026-01-01" max="2035-12-31" value="2027-03-01"></div>
+    </div>
+    <label class="option"><input id="own-risk" type="checkbox" checked><span>Firmaet som søker, driver stedet for egen regning</span></label>
+    <p class="box" data-show="ambulatory">En ambulerende bevilling låner kommunen ut til et lukket selskap, for én gang. Den kan ikke brukes i et lokale som alt har bevilling på samme tid.</p>
+    <div id="request-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Bevillingen gis til den som driver stedet for egen regning. Den kan gjelde gruppe 1, gruppe 1 og 2 eller alle tre. Den varer i høyst fire år, og ikke lenger enn til 30. september året etter at et nytt kommunestyre har startet.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-4b">alkoholloven § 1-4b</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5">alkoholloven § 4-5</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a>.</p></details>
+  </div>
+
+  <div class="card" data-show="lasting">
+    <h3>Vedlegg og opplysninger</h3>
+    <label class="option"><input type="checkbox" data-has="area_drawing" checked><span>Plantegning med skjenkeområdet merket</span></label>
+    <label class="option"><input type="checkbox" data-has="right_to_premises" checked><span>Leiekontrakt eller skjøte</span></label>
+    <label class="option"><input type="checkbox" data-has="owners" checked><span>Eierliste: Eier A har 60 prosent, og Eier B har 40 prosent</span></label>
+    <label class="option"><input id="outdoor" type="checkbox"><span>Stedet skal også skjenke ute</span></label>
+    <label class="option" data-show="outdoor"><input id="outdoor-permission" type="checkbox" data-has="outdoor_permission"><span>Tillatelse fra den som eier grunnen ute</span></label>
+    <label class="option"><input id="needs-serving-licence" type="checkbox"><span>Stedet mangler serveringsbevilling og søker om den samtidig</span></label>
+    <div data-show="serving-licence">
+      <label class="option"><input type="checkbox" data-has="general_manager"><span>Daglig leder er ført opp</span></label>
+      <label class="option"><input type="checkbox" data-has="establisher_test"><span>Daglig leder har bestått etablererprøven</span></label>
+    </div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Bevillingen gjelder bare det lokalet og den driften som står i den. Stedet må også ha serveringsbevilling, og eierne må ha uklanderlig vandel. Det siste vurderer et menneske.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b">alkoholloven § 1-7b</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A73">serveringsloven § 3</a> og <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A75">serveringsloven § 5</a>.</p></details>
+  </div>
+
+  <div class="card" data-show="one-time">
+    <h3>Anledningen</h3>
+    <label class="option"><input type="checkbox" data-has="event" checked><span>Anledningen er beskrevet: <span data-text="event"></span></span></label>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>For én anledning og ambulerende bevilling holder det med hvem, hvor, hva, når og en ansvarlig person.</p>
+      <p><span class="own">Vårt valg</span> Hvilke opplysninger som trengs, er satt sammen av KI. Loven har ingen liste.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5">alkoholloven § 4-5</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger">Helsedirektoratets rundskriv, kapittel 4</a>.</p></details>
+  </div>
+
+  <div class="card">
+    <h3>Styrer og stedfortreder</h3>
+    <div class="columns">
+      <fieldset>
+        <legend>Styrer 1</legend>
+        <label class="option"><input id="manager-named" type="checkbox" data-has="manager" checked><span>Er ført opp i søknaden</span></label>
+        <div class="field"><label for="manager-age">Alder</label><input id="manager-age" type="number" min="0" max="120" step="1" inputmode="numeric" value="34"></div>
+        <label class="option"><input id="manager-works" type="checkbox" checked><span>Er ansatt på stedet eller eier det</span></label>
+        <label class="option"><input id="manager-directs" type="checkbox" checked><span>Bestemmer over skjenkingen</span></label>
+        <label class="option" data-show="lasting"><input id="manager-test" type="checkbox" data-has="knowledge_test_manager" checked><span>Har bestått kunnskapsprøven</span></label>
+      </fieldset>
+      <div data-show="lasting">
+        <fieldset data-show="deputy-needed">
+          <legend>Stedfortreder 1</legend>
+          <label class="option"><input id="deputy-named" type="checkbox" data-has="deputy" checked><span>Er ført opp i søknaden</span></label>
+          <div class="field"><label for="deputy-age">Alder</label><input id="deputy-age" type="number" min="0" max="120" step="1" inputmode="numeric" value="41"></div>
+          <label class="option"><input id="deputy-works" type="checkbox" checked><span>Er ansatt på stedet eller eier det</span></label>
+          <label class="option"><input id="deputy-test" type="checkbox" data-has="knowledge_test_deputy" checked><span>Har bestått kunnskapsprøven</span></label>
+        </fieldset>
+        <label class="option"><input id="deputy-exemption" type="checkbox"><span>Stedet søker om å slippe stedfortreder, fordi det bare har to ansatte og ti plasser</span></label>
+      </div>
+    </div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Begge må være over 20 år, jobbe på stedet og ha bestått kunnskapsprøven. Styreren må bestemme over skjenkingen. Prøven kreves ikke for én anledning og ambulerende bevilling. Den koster 400 kroner per forsøk. Et menneske avgjør om stedet kan slippe stedfortreder.</p>
+      <p><span class="own">Vårt valg</span> «Over 20 år» regnes som fylt 20 år den dagen de skal begynne.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1">alkoholforskriften § 5-1</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-6">alkoholforskriften § 5-6</a>.</p></details>
+  </div>
+
+  <div class="card" data-show="not-ambulatory">
+    <h3>Hvor mye regner stedet med å skjenke i år?</h3>
+    <div class="columns three">
+      <div class="field" data-show="group-1"><label for="litres-1">Gruppe 1, liter</label><input id="litres-1" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="5000"></div>
+      <div class="field" data-show="group-2"><label for="litres-2">Gruppe 2, liter</label><input id="litres-2" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="3000"></div>
+      <div class="field" data-show="group-3"><label for="litres-3">Gruppe 3, liter</label><input id="litres-3" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="800"></div>
+    </div>
+    <p class="hint">Tallene brukes til gebyret, som du finner under <a href="#gebyr">Gebyr og oppgjør</a>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Er alt med?</h3>
+    <div id="application-result" class="result" aria-live="polite"></div>
+    <div class="field" data-show="complete"><label for="complete-on">Dagen søknaden var komplett</label>
+      <input id="complete-on" type="date" min="2026-01-01" max="2035-12-31" value="2026-12-22"></div>
+    <div id="application-deadlines"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Kommunen har fire måneder på seg, regnet fra søknaden er komplett. Går fristen ut, har stedet likevel ikke fått bevilling. Serveringsbevillingen har sin egen frist på 60 dager.</p>
+      <p><span class="own">Vårt valg</span> Listen over hva som må være med, er KI-ens sammenstilling av det <a href="https://www.oslo.kommune.no/skatt-og-naring/salg-servering-og-skjenking/soke-bevilling-eller-gjore-endringer/skjenkebevilling/">Oslo kommune</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/naring-og-skatt/naring/bevilling-og-tillatelser/skjenkebevilling-for-alkohol">Bergen kommune</a> ber om. Måneder regnes til samme dato i måneden der fristen ender.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-11">alkoholloven § 1-11</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A710">serveringsloven § 10</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A711">forvaltningsloven § 11</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#start">Forrige</a><a class="next" href="#tider">Neste: skjenketidene</a></p>
+</section>
+
+<section id="tider" aria-labelledby="tider-title">
+  <h2 id="tider-title" tabindex="-1">3. Skjenketidene</h2>
+  <p>Kommunen kan gi stedet andre tider enn de vanlige, men bare innenfor lovens grenser.</p>
+  <div class="card" data-decides>
+    <h3>Tidene for <span data-text="place"></span></h3>
+    <div class="columns three" id="hours"></div>
+    <div id="hours-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>De vanlige tidene er 08 til 01 for gruppe 1 og 2, og 13 til 24 for gruppe 3. Kommunen kan endre dem, men aldri tillate gruppe 1 og 2 mellom 03 og 06, eller gruppe 3 mellom 03 og 13. Gruppe 3 kan ikke skjenkes lenger enn gruppe 1 og 2. Glassene må være tomme 30 minutter etter at tiden er ute.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4">alkoholloven § 4-4</a>.</p></details>
+    <p class="hint">En kommune kan ha ulike tider inne og ute og for hver ukedag. Demoen har ett sett tider.</p>
+  </div>
+  <div class="card">
+    <h3>Er det lov å skjenke nå?</h3>
+    <div class="columns">
+      <div class="field"><label for="ask-group">Drikk</label>
+        <select id="ask-group"><option value="1">Gruppe 1, som øl</option><option value="2">Gruppe 2, som vin</option><option value="3">Gruppe 3, som brennevin</option></select></div>
+      <div class="field"><label for="ask-time">Klokkeslett</label><select id="ask-time" data-clock="00:30"></select></div>
+    </div>
+    <label class="option"><input id="ask-guest" type="checkbox"><span>Gjesten overnatter på stedet</span></label>
+    <div id="ask-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Gjester som overnatter, kan få gruppe 1 og 2 hele døgnet, men ikke gruppe 3.</p>
+      <p><span class="own">Vårt valg</span> Skjenking er lov fra og med åpningstiden, og ikke lov fra det klokkeslettet tiden er ute.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4">alkoholloven § 4-4</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Natten klokka stilles</h3>
+    <div class="columns">
+      <div class="field"><label for="clocks-go">Hva skjer med klokka?</label>
+        <select id="clocks-go"><option value="forward">Den stilles fram fra 02 til 03</option><option value="back">Den stilles tilbake fra 03 til 02</option></select></div>
+      <div class="field"><label for="clocks-end">Skjenketiden er ute</label><select id="clocks-end" data-clock="02:30"></select></div>
+    </div>
+    <div id="clocks-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Når klokka stilles fram, må stedet slutte klokka 02. Når den stilles tilbake, får stedet ikke en ekstra time.</p>
+      <p class="source">Kilde: <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger">Helsedirektoratets rundskriv, kapittel 4</a>, avsnitt 4.4.3.</p></details>
+  </div>
+  <p class="steps"><a href="#soknad">Forrige</a><a class="next" href="#uttalelser">Neste: uttalelsene</a></p>
+</section>
+
+<section id="uttalelser" aria-labelledby="uttalelser-title" data-decides>
+  <h2 id="uttalelser-title" tabindex="-1">4. Uttalelser</h2>
+  <p>Kommunen må spørre politiet og sosialtjenesten før den bestemmer noe. Alle spørres samtidig.</p>
+  <div class="card">
+    <h3>Har alle svart?</h3>
+    <div id="statements-result" class="result" aria-live="polite"></div>
+    <label class="option"><input id="military-area" type="checkbox"><span>Kommunen har en militær øvingsplass</span></label>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Politiet og sosialtjenesten skal uttale seg. Har kommunen en militær øvingsplass, skal den militære avdelingen også gjøre det. Skattemyndighetene kan spørres. Ambulerende bevilling krever ingen uttalelser.</p>
+      <p><span class="own">Vårt valg</span> Alle får fire uker, og en påminnelse etter tre. Mangler et svar som må være der, går saken til en leder. Den avgjøres ikke uten.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Svarene</h3>
+    <p class="hint">Merknadene er faste, oppdiktede tekster.</p>
+    <div id="bodies"></div>
+  </div>
+  <div class="card" data-show="remarks">
+    <h3>Søkeren får se merknadene</h3>
+    <div class="field"><label for="reply">Hva svarte søkeren?</label>
+      <select id="reply">
+        <option value="">Søkeren har ikke fått se merknadene ennå</option>
+        <option value="routines">Vi har byttet rutiner siden da</option>
+        <option value="disagree">Vi er ikke enige i beskrivelsen</option>
+        <option value="none">Søkeren vil ikke svare</option>
+      </select></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Når noen skriver noe om søkeren som kan få betydning, skal søkeren få se det og svare før vedtaket.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A717">forvaltningsloven § 17</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-15">alkoholloven § 1-15</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Styrer og stedfortreder</h3>
+    <div id="people-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Systemet sjekker alder, stilling og prøve. Har politiet merknader, eller har det ikke svart, må et menneske se på det.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1">alkoholforskriften § 5-1</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#tider">Forrige</a><a class="next" href="#vedtak">Neste: vurdering og vedtak</a></p>
+</section>
+
+<section id="vedtak" aria-labelledby="vedtak-title" data-decides>
+  <h2 id="vedtak-title" tabindex="-1">5. Vurdering og vedtak</h2>
+  <p>Systemet viser fakta. Det foreslår ikke ja eller nei. Her er det du som er kommunen.</p>
+  <div class="card">
+    <h3>Fakta i saken</h3>
+    <div id="facts"></div>
+    <div class="field"><label for="ceiling">Hvor mange bevillinger er i bruk?</label>
+      <select id="ceiling">
+        <option value="none">Kommunen har ikke noe tak</option>
+        <option value="free" selected>38 av 40</option>
+        <option value="full">40 av 40</option>
+      </select></div>
+    <p id="ceiling-result" class="result" aria-live="polite"></p>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Kommunen kan bestemme hvor mange bevillinger det skal være. Er det flere søkere enn plasser, må den velge og skrive hvorfor. Den kan ikke trekke lodd.</p>
+      <p><span class="own">Vårt valg</span> At et tak ikke fritar kommunen for å se på den enkelte saken, er KI-ens lesning.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a">alkoholloven § 1-7a</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+  </div>
+  <div class="card" data-show="remarks">
+    <h3>Et menneske vurderer merknadene</h3>
+    <div class="field"><label for="conduct">Hva mener kommunen om merknadene og svaret?</label>
+      <select id="conduct">
+        <option value="">Ikke vurdert ennå</option>
+        <option value="acceptable">De er ikke alvorlige nok til å stoppe søknaden</option>
+        <option value="serious">De er alvorlige og teller mot søkeren</option>
+      </select></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Et brudd gir ikke avslag av seg selv, for vandel er en samlet vurdering. Forhold som er eldre enn ti år, kan ikke brukes.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b">alkoholloven § 1-7b</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+  </div>
+  <div class="card" data-show="exemption">
+    <h3>Kan stedet slippe stedfortreder?</h3>
+    <div class="field"><label for="exemption-answer">Stedet sier at det bare har to ansatte og ti plasser</label>
+      <select id="exemption-answer"><option value="">Ikke vurdert ennå</option><option value="yes">Ja, et krav om to er urimelig</option><option value="no">Nei, stedet må ha en stedfortreder</option></select></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Kommunen kan gjøre unntak når det er urimelig å kreve en stedfortreder.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Vedtaket</h3>
+    <fieldset>
+      <legend>Hva bestemmer kommunen?</legend>
+      <label class="option"><input type="radio" name="outcome" value="yes"><span>Gi bevilling</span></label>
+      <label class="option"><input type="radio" name="outcome" value="no"><span>Avslå søknaden</span></label>
+    </fieldset>
+    <fieldset data-show="grant">
+      <legend>Hvorfor? Velg minst én grunn</legend>
+      <label class="option"><input type="checkbox" name="reason-yes"><span>Stedet passer godt i området, og det er få naboer</span></label>
+      <label class="option"><input type="checkbox" name="reason-yes"><span>Mat er hoveddelen av driften</span></label>
+      <label class="option"><input type="checkbox" name="reason-yes"><span>Stedet er viktig for næringslivet i sentrum</span></label>
+      <label class="option"><input type="checkbox" name="reason-yes"><span>Søkeren har vist at skjenkingen blir forsvarlig</span></label>
+    </fieldset>
+    <fieldset data-show="grant">
+      <legend>Vilkår kommunen kan sette</legend>
+      <label class="option"><input type="checkbox" name="condition"><span>Dørvakt fredag og lørdag fra klokka 22</span></label>
+      <label class="option"><input type="checkbox" name="condition"><span>Musikk ute slås av klokka 22</span></label>
+    </fieldset>
+    <fieldset data-show="refuse">
+      <legend>Hvorfor? Velg minst én grunn</legend>
+      <label class="option"><input type="checkbox" name="reason-no"><span>Området har mange skjenkesteder fra før</span></label>
+      <label class="option"><input type="checkbox" name="reason-no"><span>Stedet ligger tett på boliger, og støy om natten vil plage naboene</span></label>
+      <label class="option"><input type="checkbox" name="reason-no"><span>Mange unge bruker området</span></label>
+      <label class="option"><input type="checkbox" name="reason-no"><span>Kommunen mener at søkeren ikke er egnet</span></label>
+    </fieldset>
+    <div class="columns">
+      <div class="field"><label for="decided-on">Dato for vedtaket</label><input id="decided-on" type="date" min="2026-01-01" max="2035-12-31" value="2027-02-10"></div>
+      <div class="field" data-show="grant-lasting"><label for="last-day">Siste dag for bevillingen</label><input id="last-day" type="date" min="2026-01-01" max="2039-12-31" value="2028-09-30"></div>
+    </div>
+    <div id="decision-result" class="result" aria-live="polite"></div>
+    <button type="button" id="decide">Fatt vedtaket</button>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Ingen har krav på skjenkebevilling. Kommunen kan legge vekt på hvor mange steder som finnes, hva slags sted det er, hvor det ligger, hvem det er for, trafikk og ro, næringsliv og nærmiljø. Vilkår må henge sammen med lovens formål. Vedtaket skal ha en begrunnelse.</p>
+      <p><span class="own">Vårt valg</span> Systemet viser ikke hvor sannsynlig et ja er, og rangerer ikke søkere.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a">alkoholloven § 1-7a</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-3">alkoholloven § 4-3</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A724">forvaltningsloven § 24</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#uttalelser">Forrige</a><a class="next" href="#brev">Neste: brevet</a></p>
+</section>
+
+<section id="brev" aria-labelledby="brev-title">
+  <h2 id="brev-title" tabindex="-1">6. Brevet og klage</h2>
+  <div id="letter"></div>
+  <div class="card">
+    <h3>Når går klagefristen ut?</h3>
+    <div class="field"><label for="arrived-on">Dagen brevet kom fram</label><input id="arrived-on" type="date" min="2026-01-01" max="2035-12-31" value="2027-02-12"></div>
+    <div id="complaint-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Fristen er tre uker fra beskjeden kom fram. Klagen sendes til kommunen. Endrer ikke kommunen vedtaket, avgjør statsforvalteren. Statsforvalteren ser på om vedtaket er lovlig, ikke på om det var klokt.</p>
+      <p><span class="own">Vårt valg</span> Bare klagefristen flyttes til neste virkedag når den ender i en helg eller på en helligdag. Kommunens egne frister flyttes ikke.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A729">forvaltningsloven § 29</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-16">alkoholloven § 1-16</a>, <a href="https://lovdata.no/lov/1915-08-13-5/%C2%A7149">domstolloven § 149</a>, <a href="https://lovdata.no/lov/1995-02-24-12/%C2%A72">helligdagsloven § 2</a> og <a href="https://lovdata.no/lov/1947-04-26-1/%C2%A71">lov om 1. og 17. mai § 1</a>.</p></details>
+  </div>
+  <div class="card" data-show="granted">
+    <h3>Hvem får beskjed?</h3>
+    <p id="register-result"></p>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Politiet og skattemyndighetene får melding om bevillingen. Vanlige bevillinger føres i det nasjonale registeret, uten navn på styrer og eiere. Bevilling for én anledning og ambulerende bevilling føres ikke der.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-3">alkoholforskriften § 13-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-4">alkoholforskriften § 13-4</a> og <a href="https://www.helsedirektoratet.no/tema/alkohol/bevillingsregisteret">Bevillingsregisteret</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#vedtak">Forrige</a><a class="next" href="#gebyr">Neste: gebyret</a></p>
+</section>
+
+<section id="gebyr" aria-labelledby="gebyr-title">
+  <h2 id="gebyr-title" tabindex="-1">7. Gebyr og oppgjør</h2>
+  <p>Stedet betaler etter hvor mange liter det regner med å skjenke. Literne henter demoen fra <a href="#soknad">søknaden</a>.</p>
+  <div class="card">
+    <h3>Årets gebyr</h3>
+    <div class="columns">
+      <div class="field"><label for="fee-year">År</label><select id="fee-year"><option>2026</option><option selected>2027</option><option>2028</option></select></div>
+      <div class="field" data-show="ambulatory"><label for="local-fee">Kommunens pris per gang, i kroner</label><input id="local-fee" type="number" min="0" max="100000" step="1" inputmode="numeric" value="500"></div>
+    </div>
+    <label class="option" data-show="not-ambulatory"><input id="report-missing" type="checkbox"><span>Stedet har ikke sendt inn oppgaven over antall liter</span></label>
+    <label class="option"><input id="asks-lower" type="checkbox"><span>Stedet ber om lavere gebyr</span></label>
+    <div id="fee-table"></div>
+    <div id="fee-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Gebyret er antall liter i hver gruppe ganger satsen, og aldri lavere enn minstegebyret. Kommunen kan sette det lavere i særlige tilfeller, men har ikke plikt til det. Ambulerende bevilling har en fast pris per gang, opp til en grense.</p>
+      <p><span class="own">Vårt valg</span> Regn uten avrunding, og rund ned til hele kroner til slutt. Hele minstegebyret gjelder også når bevillingen bare varer en del av året. Mangler oppgaven, anslår et menneske antall liter. Er kommunens pris for høy, brukes grensen i forskriften.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-1">alkoholforskriften § 6-1</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2">alkoholforskriften § 6-2</a>, <a href="https://lovdata.no/dokument/LTI/forskrift/2026-12-09-2725">endringen fra 1. januar 2027</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>.</p></details>
+  </div>
+  <div class="card" data-show="not-ambulatory">
+    <h3>Oppgjør når året er slutt</h3>
+    <p>Så mye solgte stedet i løpet av året:</p>
+    <div class="columns three">
+      <div class="field" data-show="group-1"><label for="sold-1">Gruppe 1, liter</label><input id="sold-1" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="7000"></div>
+      <div class="field" data-show="group-2"><label for="sold-2">Gruppe 2, liter</label><input id="sold-2" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="3000"></div>
+      <div class="field" data-show="group-3"><label for="sold-3">Gruppe 3, liter</label><input id="sold-3" type="number" min="0" max="9999999" step="1" inputmode="numeric" value="900"></div>
+    </div>
+    <label class="option"><input id="settles" type="checkbox" checked><span>Kommunen gjør opp etter det stedene faktisk solgte</span></label>
+    <div id="settlement-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Kommunen kan regne gebyret på nytt når den vet hva som ble solgt. Gjør den det, må det gjelde alle, både de som skylder og de som skal ha penger igjen.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-3">alkoholforskriften § 6-3</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#brev">Forrige</a><a class="next" href="#kontroll">Neste: kontroll og prikker</a></p>
+</section>
+
+<section id="kontroll" aria-labelledby="kontroll-title">
+  <h2 id="kontroll-title" tabindex="-1">8. Kontroll og prikker</h2>
+  <p>Her later vi som om stedet er i drift. Systemet regner ut hva forskriften gir. Kommunen avgjør.</p>
+  <p class="box" data-show="one-time">Prikker gjelder ikke for én anledning og ambulerende bevilling. Brudd kan likevel få betydning neste gang noen søker.</p>
+  <div class="card" data-show="lasting">
+    <h3>Ny kontroll</h3>
+    <div class="field"><label for="breach-on">Dagen bruddet skjedde</label><input id="breach-on" type="date" min="2024-01-01" max="2035-12-31" value="2027-11-13">
+      <p class="hint">For en oppgave eller betaling som kommer for sent, er det dagen etter fristen.</p></div>
+    <fieldset id="breaches"><legend>Hva fant kontrollørene?</legend></fieldset>
+    <details class="more" data-show="unsound"><summary>Brudd som alt er regnet med i uforsvarlig drift</summary>
+      <fieldset id="absorbed"><legend>Disse gir ikke egne prikker</legend></fieldset></details>
+    <div id="new-control-result" class="result" aria-live="polite"></div>
+    <button type="button" id="add-control">Legg til kontrollen</button>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Hvert brudd gir åtte, fire, to eller én prikk. Flere like brudd i samme kontroll teller som ett. Stedet skal ha rapporten innen en uke, og har to uker på å svare.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-3">alkoholforskriften § 10-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-6">alkoholforskriften § 9-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>.</p></details>
+  </div>
+  <div class="card" data-show="lasting">
+    <h3>Kontroller av <span data-text="place"></span></h3>
+    <div id="control-list"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Stedet skal varsles og få svare før det får prikker. Et menneske avgjør om bruddet er bevist. Det kan gi flere eller færre prikker når noe er svært skjerpende eller svært formildende, med egen begrunnelse. Demoen regner bare det vanlige antallet.</p>
+      <p><span class="own">Vårt valg</span> Fristen for å svare på et varsel er to uker, som for kontrollrapporten.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-4">alkoholforskriften § 10-4</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-5">alkoholforskriften § 10-5</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716">forvaltningsloven § 16</a>.</p></details>
+  </div>
+  <div class="card" data-show="lasting">
+    <h3>Prikkene de siste to årene</h3>
+    <div id="points-result" class="result" aria-live="polite"></div>
+    <details class="more"><summary>Har noe startet tellingen på nytt?</summary>
+      <div class="columns">
+        <div class="field"><label for="transferred-on">Stedet fikk ny eier</label><input id="transferred-on" type="date" min="2024-01-01" max="2035-12-31"></div>
+        <div class="field"><label for="earlier-withdrawal">Siste brudd i en tidligere sak om inndragning</label><input id="earlier-withdrawal" type="date" min="2024-01-01" max="2035-12-31"></div>
+      </div>
+      <p class="hint">La feltene stå tomme når det ikke gjelder.</p>
+    </details>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Tolv prikker på to år gir en uke uten bevilling. Flere prikker gir flere dager. Det er datoen for bruddet som teller, ikke datoen for vedtaket. Bare prikker som er vedtatt, teller. Tellingen starter på nytt når stedet får ny eier, og etter en sak om inndragning.</p>
+      <p><span class="own">Vårt valg</span> Et brudd på samme dato to år tidligere er ikke med. Over 24 prikker begynner tabellen på nytt for hver tolvte prikk.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>.</p></details>
+  </div>
+  <div class="card" data-show="withdrawal">
+    <h3>Inndragning</h3>
+    <p>Kommunen må sende et eget varsel før den tar bevillingen for en periode. Stedet må få svare.</p>
+    <div class="columns">
+      <div class="field"><label for="withdrawal-decided">Dagen kommunen vedtar inndragningen</label><input id="withdrawal-decided" type="date" min="2024-01-01" max="2035-12-31" value="2028-01-10"></div>
+      <div class="field"><label for="withdrawal-starts">Første dag uten bevilling</label><input id="withdrawal-starts" type="date" min="2024-01-01" max="2035-12-31" value="2028-01-24"></div>
+    </div>
+    <div id="withdrawal-result" class="result" aria-live="polite"></div>
+    <details class="more"><summary>Se varselet om inndragning</summary><div id="withdrawal-letter"></div></details>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Kommunestyret, eller den som har fullmakt, vedtar inndragningen. Den bør settes i verk innen fire uker.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-6">alkoholforskriften § 10-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716">forvaltningsloven § 16</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Er det gjort nok kontroller i kommunen?</h3>
+    <p>En oppdiktet kommune med fem steder. Hvor mange ganger er hvert sted kontrollert i år?</p>
+    <div class="columns three">
+      <div class="field"><label for="place-1">Sted 1</label><input id="place-1" class="control-count" type="number" min="0" max="999" step="1" inputmode="numeric" value="3"></div>
+      <div class="field"><label for="place-2">Sted 2</label><input id="place-2" class="control-count" type="number" min="0" max="999" step="1" inputmode="numeric" value="2"></div>
+      <div class="field"><label for="place-3">Sted 3</label><input id="place-3" class="control-count" type="number" min="0" max="999" step="1" inputmode="numeric" value="1"></div>
+      <div class="field"><label for="place-4">Sted 4</label><input id="place-4" class="control-count" type="number" min="0" max="999" step="1" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="place-5">Sted 5</label><input id="place-5" class="control-count" type="number" min="0" max="999" step="1" inputmode="numeric" value="4"></div>
+    </div>
+    <div id="controls-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Hvert sted skal kontrolleres minst én gang i året. Til sammen skal kommunen gjøre minst tre ganger så mange kontroller som den har steder. Butikker som selger alkohol, teller også. To kontrollører går sammen.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-7">alkoholforskriften § 9-7</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-5">alkoholforskriften § 9-5</a>.</p></details>
+  </div>
+  <p class="steps"><a href="#gebyr">Forrige</a><a class="next" href="#endringer">Neste: fornyelse og endringer</a></p>
+</section>
+
+<section id="endringer" aria-labelledby="endringer-title">
+  <h2 id="endringer-title" tabindex="-1">9. Fornyelse og endringer</h2>
+  <p class="box" data-show="one-time">Saken din gjelder én anledning. Den fornyes ikke. Reglene her gjelder steder med vanlig bevilling, men du kan prøve dem likevel.</p>
+  <div class="card">
+    <h3>Stedet søker på nytt</h3>
+    <p>Bevillingen går ut 30. september 2028.</p>
+    <div class="columns">
+      <div class="field"><label for="renewal-applied">Stedet søkte</label><input id="renewal-applied" type="date" min="2027-01-01" max="2029-12-31" value="2028-05-15"></div>
+      <div class="field"><label for="renewal-decided">Kommunen vedtok</label><input id="renewal-decided" type="date" min="2027-01-01" max="2029-12-31" value="2028-11-14">
+        <p class="hint">La feltet stå tomt når kommunen ikke er ferdig.</p></div>
+    </div>
+    <div id="renewal-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Har stedet søkt i tide, gjelder den gamle bevillingen ut måneden vedtaket kommer, enten svaret er ja eller nei. Den gjelder ikke lenger enn 30. desember. Søker stedet for sent, stopper den 30. september.</p>
+      <p><span class="own">Vårt valg</span> Loven sier tre måneder. Vi bruker 30. desember, slik Helsedirektoratet skriver. Loven kan også leses som 31. desember.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Kommunen vil la bevillingen løpe videre uten søknad</h3>
+    <label class="option"><input id="policy-reviewed" type="checkbox" checked><span>Det nye kommunestyret har gått gjennom alkoholpolitikken</span></label>
+    <label class="option"><input id="criteria-written" type="checkbox"><span>Kommunen har skrevne kriterier for hvem dette gjelder</span></label>
+    <label class="option"><input id="decided-in-time" type="checkbox" checked><span>Stedet fikk sitt eget vedtak før den gamle perioden var ute</span></label>
+    <div id="continuation-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>Alle tre må være på plass. Den nye perioden varer i høyst fire år.</p>
+      <p><span class="own">Vårt valg</span> Skrevne kriterier kreves her alltid. Kilden krever dem bare når noen av stedene må søke og andre slipper.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Stedet får ny eier</h3>
+    <div class="columns">
+      <div class="field"><label for="transfer-event">Hva skjedde?</label>
+        <select id="transfer-event"><option value="sale">Stedet ble solgt</option><option value="death">Innehaveren døde</option><option value="bankruptcy">Stedet gikk konkurs</option></select></div>
+      <div class="field"><label for="transfer-on">Når skjedde det?</label><input id="transfer-on" type="date" min="2026-01-01" max="2035-12-31" value="2027-08-02"></div>
+      <div class="field" data-show="sale"><label for="transfer-applied">Den nye eieren søkte</label><input id="transfer-applied" type="date" min="2026-01-01" max="2035-12-31" value="2027-08-12"></div>
+    </div>
+    <label class="option" data-show="not-bankruptcy"><input id="transfer-told" type="checkbox" checked><span>Kommunen har fått beskjed</span></label>
+    <label class="option" data-show="sale"><input id="transfer-extra" type="checkbox"><span>Kommunen har gitt én måned til</span></label>
+    <div id="transfer-result" class="result" aria-live="polite"></div>
+    <details class="rule"><summary>Regelen og kilden</summary>
+      <p>En ny eier kan fortsette i tre måneder når kommunen har fått beskjed og søknaden kommer raskt, senest etter 30 dager. Kommunen kan gi én måned til. Dør innehaveren, kan boet fortsette i tre måneder. Ved konkurs stopper skjenkingen.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-10">alkoholloven § 1-10</a>.</p></details>
+  </div>
+  <div class="card">
+    <h3>Noe annet skjer</h3>
+    <div class="field"><label for="event-what">Hva skjer?</label>
+      <select id="event-what">
+        <option value="new_manager">Styreren slutter</option>
+        <option value="larger_premises">Lokalet blir større</option>
+        <option value="new_outdoor_area">Stedet vil skjenke ute</option>
+        <option value="new_type_of_business">Stedet bytter type drift</option>
+        <option value="second_company_same_premises">Et annet firma vil skjenke i samme lokale</option>
+        <option value="asks_to_make_or_import">Stedet vil lage eller importere alkohol selv</option>
+        <option value="unused_for_a_year">Bevillingen er ikke brukt på et år</option>
+        <option value="owner_breaks_conduct_rules">Eieren oppfyller ikke lenger kravene</option>
+        <option value="many_applicants_few_places">Det er flere søkere enn plasser</option>
+      </select></div>
+    <label class="option" data-show="second-company"><input id="hours-overlap" type="checkbox" checked><span>De to vil skjenke på samme tid</span></label>
+    <div class="columns" data-show="own-production">
+      <div class="field"><label for="production-licence">Stedets bevilling</label>
+        <select id="production-licence"><option value="ordinary">Vanlig bevilling</option><option value="season">En del av året</option><option value="single_event">Én anledning</option><option value="ambulatory">Ambulerende bevilling</option></select></div>
+      <div class="field"><label for="production-groups">Hva vil stedet lage eller importere?</label>
+        <select id="production-groups"><option value="1">Gruppe 1</option><option value="2">Bare gruppe 2</option><option value="1,2">Gruppe 1 og 2</option><option value="1,2,3">Alle tre</option></select></div>
+    </div>
+    <div id="event-result" class="result" aria-live="polite"></div>
+  </div>
+  <p class="steps"><a href="#kontroll">Forrige</a><a class="next" href="#om">Neste: om demoen</a></p>
+</section>
+
+<section id="om" aria-labelledby="om-title">
+  <h2 id="om-title" tabindex="-1">10. Om demoen</h2>
+  <div class="card">
+    <h3>Slik er den laget</h3>
+    <p>Demoen er laget av KI (Claude Opus 5.6), første gang 22. desember 2026 og oppdatert 24. desember 2026. Den er bygget fra byggegrunnlaget for <a href="../../#service-type/service_type:skjenkebevilling">skjenkebevilling i portalen</a>.</p>
+    <p>Reglene er et utkast fra KI. De er <strong>ikke validert</strong>: ingen fagperson, jurist eller saksbehandler har lest dem.</p>
+    <p>Demoen gir rett svar i 125 av 125 <a href="tests.json">testtilfeller</a>, telt 24. desember 2026. KI har skrevet både reglene og testene. Tallet viser at de stemmer med hverandre, ikke at de stemmer med loven.</p>
+    <p>Der det står <span class="own">Vårt valg</span>, sier kildene ikke hva som gjelder. Da har KI-en foreslått en løsning.</p>
+    <p>Demoen er ikke en offentlig tjeneste. Ingenting du velger, lagres eller sendes. Alle steder, personer, tall for salg og uttalelser er oppdiktet.</p>
+  </div>
+  <div class="card">
+    <h3>Dette må en fagperson avklare</h3>
+    <ol>
+      <li><strong>Når er en styrer gammel nok?</strong> Loven sier «over 20 år». Demoen godtar den som har fylt 20. Det kan også bety fylt 21. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>)</li>
+      <li><strong>Er siste dag 30. eller 31. desember</strong> når fornyelsen ikke er ferdig? Helsedirektoratet skriver 30. desember. Loven kan leses begge veier, og nyttårsaften er en dag det betyr noe. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>)</li>
+      <li><strong>Hva skal skje når politiet ikke svarer?</strong> Loven krever uttalelsen, men sier ikke hvor lenge kommunen må vente. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>)</li>
+      <li><strong>Teller et brudd som skjedde på samme dato for to år siden?</strong> Demoen sier nei. Det kan avgjøre om et sted når tolv prikker. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a>)</li>
+      <li><strong>Hvor mange dager gir mer enn 24 prikker?</strong> Tabellen til Helsedirektoratet stopper der. (<a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>)</li>
+      <li><strong>Skal et sted betale hele minstegebyret</strong> når en vanlig bevilling starter midt i året? Demoen sier ja. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2">alkoholforskriften § 6-2</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>)</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Dette er ikke med</h3>
+    <ul>
+      <li>Salg i butikk, Vinmonopolet, og bevillinger for tog, skip og Forsvaret</li>
+      <li>Ulike skjenketider inne, ute og for hver ukedag, og egne tider for prøvesmaking i bransjen</li>
+      <li>Flere eller færre prikker enn det vanlige, og inndragning for resten av perioden</li>
+      <li>Behandling av en klage hos kommunen og statsforvalteren</li>
+      <li>Om samme person kan være styrer flere steder. Bergen sier nei, og Helsedirektoratet åpner for snevre unntak.</li>
+      <li>Gebyr for 2028. Satsene finnes ikke ennå, så utregningen stopper.</li>
+    </ul>
+  </div>
+  <p class="steps"><a href="#endringer">Forrige</a><a class="next" href="#start">Til starten</a></p>
+</section>
+</main>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -43,7 +43,7 @@ KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until"}   # ids, dates and marks
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -77,6 +77,9 @@ class Figure:
     exact: tuple[Mapping[str, Any], ...] = ()  # the addresses of exactly these figures at SSB (ssbexact)
     publisher: str = "SSB"
     url: str | None = None   # the address of what is not a table of SSB's (ogl_publish.countrybrief)
+    calculated: bool = False   # this project's own arithmetic on the years ahead: no source says it, so no statement may call it a fact (ogl_publish.ministrybrief)
+    given: bool | None = None  # whether the source prints this very figure; None where the id says it (GIVEN_BY_SSB)
+    origin: str | None = None  # the document the figure comes from, where the address is another: two figures of one budget are one source
 
     @property
     def source(self) -> dict[str, str]:
@@ -224,6 +227,8 @@ def _statements(brief: Mapping[str, Any]) -> Iterator[tuple[str, str, list[str],
         yield "decisions", "forslag", shared, f"{d['title']} {d['when']}"
         for o in d["options"]:
             yield "decisions", "forslag", o["facts"], " ".join((o["field"], o["title"], o["gives"], o["costs"]))
+    for i in brief.get("ideas", ()):   # only a ministry's brief has them (ogl_publish.ministrybrief)
+        yield "ideas", "forslag", i["facts"], " ".join((i["title"], i["what"], i["gives"], i["needs"]))
 
 
 def fact_ids(brief: Mapping[str, Any]) -> list[str]:
@@ -245,19 +250,20 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code") -> tuple[dict[str, Any] | None, list[str]]:
+def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
-    ``key`` is the field that says whom the brief is for: a kommune here, a role in ``ogl_publish.rolebrief``."""
-    if set(brief) != FIELDS - {"region_code"} | {key} or not isinstance(brief["facts"], Mapping):
+    ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
+    ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
+    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
-        return _check(brief, figures, key)
+        return _check(brief, figures, key, more)
     except (AttributeError, KeyError, TypeError):
         return None, ["brief_not_read"]
 
 
-def _check(brief: Mapping[str, Any], figures: Any, key: str) -> tuple[dict[str, Any] | None, list[str]]:
+def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ...]) -> tuple[dict[str, Any] | None, list[str]]:
     outside, sources, code = brief["facts"], brief["sources"], brief[key]
     statements = list(_statements(brief))
     reasons: list[str] = []
@@ -286,14 +292,17 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str) -> tuple[dict[str, 
         if figure is None:
             reasons.append(f"fact_not_held: {name}")
             continue
-        read[name], comes_from[name] = figure, figure.source["url"] if not figure.url else f"{figure.publisher}-{figure.table}".lower()
+        read[name], comes_from[name] = figure, figure.origin or (figure.source["url"] if not figure.url else f"{figure.publisher}-{figure.table}".lower())
         facts.append({"id": name, "statement": figure.statement, "from": "build", **figure.source, "read_on": None, "exact": list(figure.exact), "passages": [],
-                      "worked_out": name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact)})
+                      "worked_out": not figure.given if figure.given is not None else name.split(":")[0] not in GIVEN_BY_SSB or any(p["rows"] > 1 for p in figure.exact),
+                      **({"calculated": True} if figure.calculated else {})})
     for where, kind, names, text in statements:
         if kind not in KINDS:
             reasons.append(f"kind_not_known: {where}")
         if not names:
             reasons.append(f"rests_on_nothing: {where}")
+        if kind == "fakta" and (ours := [n for n in names if n in read and read[n].calculated]):
+            reasons.append(f"arithmetic_called_a_fact: {where}: {', '.join(ours)}")
         if strange := [n for n in _PLACE.findall(text) if n not in names or n in outside]:
             reasons.append(f"figure_not_among_its_facts: {where}: {', '.join(strange)}")
     reasons += [f"figure_not_among_its_facts: unsure: {n}" for text in brief["unsure"] for n in _PLACE.findall(text)]
@@ -321,5 +330,5 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str) -> tuple[dict[str, 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
     return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
-            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure")},
+            **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
             "facts": facts}, []
