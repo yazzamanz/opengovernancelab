@@ -552,6 +552,14 @@ def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> l
         body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter (SSB, tabell 12143)", ["Nøkkeltall", *years], rows),
                  ul(f"{words}: {means}" for words, means in ECONOMY.values()),
                  p("Dette er regnskap, ikke en prognose. Vi har ikke kommunens budsjetter for årene framover. Tallene sier ikke om økonomien er god eller dårlig.")]
+    houses = [h for h in whole.get("buildings", ()) if h["maintenance_per_m2"] is not None]
+    if houses:
+        owned = [h for h in houses if h["owned_m2"]]
+        body += ['<h2 id="bygg">Byggene kommunen eier</h2>',
+                 table("Vedlikehold, kroner per kvadratmeter (SSB, tabell 12051)", ["", *(h["year"] for h in houses)],
+                       [[escape(who), *("ikke oppgitt" if h[field] is None else number(h[field]) for h in houses)] for who, field in ((name, "maintenance_per_m2"), ("Landet uten Oslo", "maintenance_per_m2_without_oslo"))]),
+                 p(f"Kommunen eide {number(owned[-1]['owned_m2'])} kvadratmeter i {owned[-1]['year']} (SSB, tabell 11906).") if owned else "",
+                 p("Tallet er fra driftsregnskapet, så oppussing som er ført som investering, er ikke med. Det sier ikke hvordan det står til med byggene.")]
     if robek := whole.get("robek"):
         used = max(((y, -f["value"]) for (key, y), f in figures.items() if key == "uncovered_overspending" and f["value"] is not None), default=None)
         body += ['<h2 id="robek">ROBEK</h2>',

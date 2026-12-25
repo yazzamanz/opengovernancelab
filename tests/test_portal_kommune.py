@@ -90,7 +90,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:8] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:9] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Holder dere byggene i stand?", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -229,7 +229,7 @@ def test_any_official_name_finds_a_kommune_and_a_shared_name_gives_a_choice(tmp_
 def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
     source = (LAB.parent / "kommune.js").read_text("utf-8")
     assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
-    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no"}   # links to the dataset and to SSB's tables; nothing is asked there
+    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no", "https://rif.no"}   # links to the dataset, the tables and a report; nothing is asked there
     assert set(re.findall(r'fetch\("([^"]+)"', source)) == {"data/kommunegrenser.json"}
     assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
 

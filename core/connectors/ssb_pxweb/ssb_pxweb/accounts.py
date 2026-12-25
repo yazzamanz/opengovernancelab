@@ -15,6 +15,12 @@ And one table over the last five years, each cell beside SSB's figure for the wh
   when there is any) and net interest. A kommune that got a new number has no figure
   for the years before; SSB's mark for that is kept and it is never read as zero.
 
+Two tables say how the kommune looks after its own buildings (offices, barnehager, schools, institutions, sports and culture), also over five years:
+
+* **12051**: what was spent on maintenance per square metre of the buildings the kommune owns, beside SSB's figure for the
+  country without Oslo. Oslo is a tenth of the area and spends about four times as much per square metre as the rest, so the figure with Oslo describes neither.
+* **11906**: how many square metres the kommune owns.
+
 And what each kommune spends on **every** function of 12367, net and gross, in one record per kommune (``function_spending``),
 so that a sum over services can be made for a kommune and for the country in the same way.
 
@@ -66,6 +72,8 @@ KEY_FIGURES = {
     "AGD97": "net interest (renter, netto)",
 }
 KEY_FIGURE_YEARS = 5
+MAINTENANCE, OWNED_AREA = "KOSvedlikeholdpe0000", "KOSareal0000"  # kroner per square metre; square metres
+WITHOUT_OSLO = "EAKUO"  # "Landet uten Oslo" in the KOSTRA tables
 
 TABLES: dict[str, dict[str, Any]] = {
     "12367": {"contents": ["KOSbelop0000"],
@@ -73,6 +81,8 @@ TABLES: dict[str, dict[str, Any]] = {
     "12364": {"contents": ["KOSbelop0000"], "select": {"KOKartkap0000": list(FINANCING)}},
     "12143": {"contents": ["KOSbelopbrinv0000"], "select": {"KOKartkap0000": list(KEY_FIGURES)},
               "tid": f"top({KEY_FIGURE_YEARS})", "country_beside": True},
+    "12051": {"contents": [MAINTENANCE], "select": {}, "tid": f"top({KEY_FIGURE_YEARS})", "country_beside": WITHOUT_OSLO},
+    "11906": {"contents": [OWNED_AREA], "select": {"KOKeieform0000": ["eid"], "KOKfunksjon0000": ["FGK6"]}, "tid": f"top({KEY_FIGURE_YEARS})"},
 }
 
 
