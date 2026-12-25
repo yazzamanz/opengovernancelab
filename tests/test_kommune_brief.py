@@ -226,3 +226,13 @@ def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_ag
     both = figures.of("sum:80+:2040:0301,1820", "0301")
     assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
     assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")
+
+
+def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_fact_leads_to(figures: Figures):   # issue #668
+    def told(region: str):
+        def change(brief: dict) -> None:
+            brief["sources"][brief["facts"]["bygg"]["source"]]["url"] = "https://www.ssb.no/statbank/table/11789"
+            brief["facts"]["bygg"]["ssb"] = {"contents": ["KOSaarsgebyravlo0000"], "regions": [region, "EAK"], "years": ["2025"]}
+        return change
+    assert "figures_not_named: bygg" in judged(figures, told("9999"))
+    assert "figures_not_named: bygg" not in judged(figures, told(held()["region_code"]))
