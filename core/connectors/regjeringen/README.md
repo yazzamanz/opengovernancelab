@@ -164,3 +164,23 @@ The site refuses programs the list of all consultations, but anyone can open it 
 - **How it reaches the portal.** The file is kept as it was saved, but for one row whose title names a private person, in `core/connectors/regjeringen/saved/`, named by the day (`2026-12-25.csv`). It is a source for the build, not made by it. The build script reads the newest; the feed is asked for only when there is none or it cannot be read. To renew it: save the list again, take out the rows of `NAMES_A_PERSON` in `__main__.py` (and look for new titles that name a private person), add it under the new day's name and remove the old one. The command leaves those rows out in any case.
 - **On 25 December 2026:** 5,088 rows as saved, 335 kept, 75 of them with a deadline that day or later, from 16 ministries.
 - **When the site opens, nobody has to save it.** `python -m regjeringen fetch-list --out FOLDER` asks for the same file, only when `robots.txt` answers 200 and closes nothing that matches. The build tries it first and uses the saved copy until then. On 25 December 2026 `robots.txt` answered 403, so the list was not asked for.
+
+## The ministries' circulars (rundskriv), on a machine where the site answers
+
+```bash
+pip install -e .
+python -m regjeringen circulars --out ~/rundskriv --id id3198347 --id id3197990
+python -m regjeringen circulars --out ~/rundskriv --most 50
+```
+
+On 25 December 2026 the owner's own agent reported that regjeringen.no answers a program that gives its name (`OpenGovernanceLab/0.1`) from the owner's machine, robots.txt included. That file closes no address this command asks for. From this project's cloud the same name gets 403. So a person runs this command where the site answers; it is part of no build and no workflow.
+
+- **The first refusal ends the run.** robots.txt that is not given, or that closes the address for every program, for this one or for AI agents by name (`AI_AGENTS`); any answer but 200; a robot check; a redirect to anything but the same document. No address is asked again and no other name is tried. What was read before is kept, and the exit code is 2.
+- **One request at a time**, three seconds apart, or longer when robots.txt has a `Crawl-delay`.
+- **Only what is new or changed** since the last run in the same folder: a document is due when its row in the list is new or not the same. The list must hold as many rows as it states, and at least four fifths of the last one.
+- **Only the document's own files.** The site keeps a document's files in one folder under `/contentassets/`. When a page links to several folders, only the folder with more than half of the files is taken as the document's own; the rest are listed in `files_not_fetched`. Tried on 21 saved pages on 25 December 2026: right for all but A-1/2026, whose one file is another document's guide. So the files' names are for a person to read too.
+- **The folder** has `circulars_list.jsonl`, `circulars.jsonl` (one record per document: title, number, date, ministry, files with checksums, `look_at`) and `documents/<id>/`. Keep it outside the repository.
+- **A fetched page is outside data.** `look_at` names what a person must see to before it is used: a title that is not the list's, no date, no number, files left out, or a text that may name a private person. A list of given names cannot find every name.
+- **What the list does not say:** whether a circular still applies.
+
+How it comes into the project: the chosen documents, looked through, as a pull request from the machine that fetched them. Its robots.txt comes with it.
