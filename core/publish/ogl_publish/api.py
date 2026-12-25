@@ -1866,9 +1866,12 @@ def decision_sheets_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
 
 
 def decision_sheets_left_out(db: sqlite3.Connection) -> list[dict[str, Any]]:
-    """The sheets that no longer fit the law or the figures of this build: which decision, and why, by code. Never their words."""
+    """The sheets that no longer fit the law or the figures of this build: which decision, why, by code, and the figures it rests on as they are now (issue #470).
+
+    Never what the sheet concluded: that may no longer follow."""
     refused = (manifest_of(db)["notes"].get("decision_sheet") or {}).get("refused") or []
-    return [{**{k: r[k] for k in ("id", "region_code", "service_area_id")}, "reasons": list(dict.fromkeys(why.split(":")[0] for why in r["reasons"]))} for r in refused]
+    return [{**{k: r[k] for k in ("id", "region_code", "service_area_id")}, "reasons": list(dict.fromkeys(why.split(":")[0] for why in r["reasons"])),
+             "question": r.get("question"), "mark": r.get("mark"), "now": r.get("now") or []} for r in refused]
 
 
 def decision_sheets(request: Request) -> Answer:

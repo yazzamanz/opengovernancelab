@@ -13,7 +13,7 @@ from dataclasses import replace
 from typing import Any
 
 from ..build import Build
-from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, statements
+from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, grounds_now, statements
 from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..tables import Column, Table
 from .modeltext import INPUT, drafts_of, sources_of
@@ -73,7 +73,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         row, reasons = check(sheet, sources, tables, areas)
         if row is None:
-            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons})
+            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons,
+                            "question": sheet["question"], "mark": mark("proposal", sheet["generated_by"], sheet["written_on"]), "now": grounds_now(sheet, tables)})
         else:
             rows.append(row)
     for rule, words in RULES.items():

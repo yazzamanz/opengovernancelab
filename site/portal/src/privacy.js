@@ -2,7 +2,7 @@
 // What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
 // storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
 // is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
-const PRIVACY = { written: "2026-12-24", model: "Claude Opus 5.6" };
+const PRIVACY = { written: "2026-12-25", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
   [["rolle"], "rollen du har valgt under «Vis som»"],
@@ -11,6 +11,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
   [["endringer-vindu", "siste-lovdag"], "hvor langt tilbake du vil se endringer, og hvor nye lovdataene var sist du så på dem"],
   [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
+  [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
 ];
 const SENT = [   // [the field; what the reader is told]
   ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["message", "teksten du skrev"],
@@ -26,7 +27,7 @@ function forgetAll() {
 }
 function forgetButton() {   // asked twice, since a draft in a workbench is gone for good
   const says = el("p", { role: "status" }), first = el("button", { type: "button" }, "Slett alt som er lagret i denne nettleseren");
-  const sure = el("button", { type: "button", class: "primary" }, "Ja, slett"), no = el("button", { type: "button" }, "Avbryt"), ask = el("p", { hidden: "" }, "Utkast du har skrevet, blir også borte og kan ikke hentes tilbake. ", sure, " ", no);
+  const sure = el("button", { type: "button", class: "primary" }, "Ja, slett"), no = el("button", { type: "button" }, "Avbryt"), ask = el("p", { hidden: "" }, "Utkast og beslutninger du har lagret, blir også borte og kan ikke hentes tilbake. ", sure, " ", no);
   const open = on => { ask.hidden = !on; first.hidden = on; (on ? sure : first).focus(); };
   first.addEventListener("click", () => { says.textContent = ""; open(true); });
   no.addEventListener("click", () => open(false));

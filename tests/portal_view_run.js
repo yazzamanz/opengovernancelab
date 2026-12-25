@@ -47,6 +47,7 @@ const code = [
   "brief.js",
   "decision.js",
   "country.js",
+  "kept.js",
   "meeting.js",
 ].map(part => fs.readFileSync(path.join(src, part), "utf8")).join("\n;\n");
 const argument = JSON.parse(fs.readFileSync(argumentFile, "utf8"));
