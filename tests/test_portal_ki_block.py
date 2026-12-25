@@ -13,7 +13,7 @@ from test_rundskriv_comments_portal import find, needs_node, render, text
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 ROW = {"generated_by": {"model": "Prøvemodell", "version": "1.0"}, "written_on": "2026-12-22", "review_status": "unreviewed"}
-BLOCK = '((k, row, o) => kiBlock(k, row, o, el("p", {}, "En setning.")) || document.createElement("nothing"))'
+BLOCK = '((k, row, o) => kiBlock(k, row, o, el("p", {}, "En setning.", el("a", { href: "#section/s" }, "§ 1"))) || document.createElement("nothing"))'
 
 
 def block(row=ROW, kind="summary", options=None):
@@ -27,7 +27,7 @@ def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_
     assert drawn["tag"] == "section" and drawn["attrs"]["aria-label"] == words + " for Prøvestad, ikke validert"
     head, body = drawn["children"]
     assert head["attrs"]["class"] == "ki-head" and re.fullmatch(words + r" Prøvemodell 1\.0, .*2026 Ikke validert", text(head))
-    assert text(body).startswith("En setning.") and re.search(words + r" \(Prøvemodell 1\.0, .*2026\)\. Ikke validert\.$", text(body))
+    assert text(body).startswith("En setning.§ 1") and re.search(words + r" \(Prøvemodell 1\.0, .*2026\)\. Ikke validert\.$", text(body))
 
 
 @needs_node
@@ -37,6 +37,23 @@ def test_the_box_says_before_and_after_the_text_that_ki_wrote_it_with_model_day_
 def test_a_text_that_does_not_say_how_it_was_made_is_not_drawn(change):
     drawn = block({**ROW, **change})
     assert drawn["tag"] == "nothing" and text(drawn) == ""
+
+
+@needs_node
+@pytest.mark.parametrize("inside, drawn", [
+    ('el("p", {}, "En setning.")', False), ('el("p", {}, el("a", {}, "§ 1"))', False), ('el("p", {}, el("a", { href: "#" }, "§ 1"))', False), ('[null, "En setning."]', False),
+    ('el("ul", {}, el("li", {}, el("a", { href: "https://eksempel.test/side" }, "Side")))', True), ('el("p", {}, link("section/s", "§ 1"))', True)])
+def test_a_text_that_links_to_nothing_it_rests_on_is_not_drawn(inside, drawn):
+    """AGENTS.md rule 4: every claim links to the section, document or figure it rests on (issue #472)."""
+    box = render('(row => kiBlock("summary", row, {}, ' + inside + ') || document.createElement("nothing"))', ROW)
+    assert box["tag"] == ("section" if drawn else "nothing")
+
+
+@needs_node
+def test_ssbs_tables_are_named_and_linked_under_the_figures():
+    line = render('(() => ssbTables("12367", "07459", "14746"))', {})
+    assert text(line) == "Kilde: SSB, tabell 12367 (regnskap), tabell 07459 (innbyggere i dag) og tabell 14746 (framskriving)."
+    assert [a["attrs"]["href"] for a in find(line, "a")] == ["https://www.ssb.no/statbank/table/" + n for n in ("12367", "07459", "14746")]
 
 
 @needs_node

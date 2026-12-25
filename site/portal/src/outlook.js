@@ -209,7 +209,7 @@ const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scro
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
   return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere, noen få økonomitall og ROBEK."),
-    el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))));
+    el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))), items.length ? ssbTables("12367", "07459", "14746", "12143") : null);
 }
 
 const word = (r, more, less, same) => r.country === null ? "SSB har ikke landets tall" : Math.abs(r.value - r.country) <= Math.abs(r.country) * .1 ? same + " landet" : (r.value > r.country ? more : less) + " enn landet";
@@ -268,13 +268,13 @@ function draw(root, { whole, lines, name, code, robek, economy, jumps }) {
   root.replaceChildren(
     el("section", { id: "k-veien", tabindex: "-1", "aria-label": "Veien videre" }, el("div", { class: "o-scene" }, el("div", { class: "o-verdict" }, head, watch.length ? el("button", { type: "button", class: "o-link", onclick: () => jumpTo("k-varsel") }, `${watch.length} ting å være oppmerksom på`) : null), land, years),
       el("div", { class: "o-under" }, radios("k-alt", "Befolkningsvekst", Object.entries(ALTS).map(([a, w]) => [a, w[0]]), st.alt, a => { st.alt = a; update(); }),
-        el("p", { class: "o-honest" }, "Bratt bakke og stor sekk betyr mer å bære for hver på 19–66 år, i dagens priser. Det lyse feltet viser hvor usikkert det er. ", el("strong", {}, "Dette er ikke en budsjettprognose: "), "inntektene framover er ikke med.")),
+        el("p", { class: "o-honest" }, "Bratt bakke og stor sekk betyr mer å bære for hver på 19–66 år, i dagens priser. Det lyse feltet viser hvor usikkert det er. ", el("strong", {}, "Dette er ikke en budsjettprognose: "), "inntektene framover er ikke med."), ssbTables("12367", "07459", "14746")),
       el("details", {}, el("summary", {}, "Tallene og regelen bak"),
         el("p", { class: "soft" }, `Prosjektets regnestykke: det ${lineCount} tjenester koster per innbygger i dag, ganget med SSBs antall innbyggere i aldersgruppen, delt på dem som er 19–66 år. Overskriften sier bare om det blir mer eller mindre enn i dag, ikke om det er bra eller dårlig. Brattest er perioden som stiger mest per år. SSB har tall for 2030, 2040 og 2050; kurven mellom dem er tegnet.`),
         el("p", { class: "soft" }, "Det svakeste punktet: all eldreomsorg følger tallet på dem som er 80 år og eldre. Mange som får omsorgstjenester, er yngre. Friskere eldre, nye måter å jobbe på og høyere lønn er heller ikke med. Bakken kan ikke sammenlignes med bakken i en annen kommune."), table)),
     jumps, watchPart(m, watch, code), robek || "",
-    el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack)),
-    el("section", { class: "o-sec not-in-note", id: "k-folk", tabindex: "-1" }, folkTitle, el("div", { class: "o-two" }, carry, el("div", {}, el("h3", {}, "Hvem blir det flere og færre av?"), people))),
+    el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack), ssbTables("12367", "07459", "14746")),
+    el("section", { class: "o-sec not-in-note", id: "k-folk", tabindex: "-1" }, folkTitle, el("div", { class: "o-two" }, carry, el("div", {}, el("h3", {}, "Hvem blir det flere og færre av?"), people)), ssbTables("07459", "14746")),
     economy || "", tip);
   result.append(said, rise, reset); update();
   let w = innerWidth; addEventListener("resize", () => { if (!root.isConnected) { off.abort(); return; } if (innerWidth === w) return; w = innerWidth; height = 0; paint({ ...shown, step: .9 }); measure(); }, { signal: off.signal });
