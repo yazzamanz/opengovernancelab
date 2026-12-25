@@ -102,11 +102,13 @@ def users(region: str, cost_id: str, year: str, value: float) -> dict[str, Any] 
     return {"label": f"{words[0].upper()}{words[1:]}, {year}", "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *((f"valueCodes[{k}]", v) for k, v in choice.items()), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", year)]), "value": value, "rows": 1}
 
 
-def is_look(look: Any, url: str) -> bool:
-    """Whether ``look`` says which figures of the KOSTRA table at ``url`` a sentence was read from: which figures, whose, and for which years. It holds no figure itself."""
+def is_look(look: Any, url: str, region: str) -> bool:
+    """Whether ``look`` says which figures of the KOSTRA table at ``url`` a sentence was read from: which figures, whose, and for which years. It holds no figure itself.
+
+    The kommune is the one the text is about (``region``), alone or beside the country."""
     return bool(_STATBANK.fullmatch(url)) and isinstance(look, Mapping) and set(look) == {"contents", "regions", "years"} and all(
         isinstance(look[k], list) and look[k] and all(isinstance(v, str) and re.fullmatch(form, v) for v in look[k])
-        for k, form in (("contents", r"KOS\w+"), ("regions", rf"\d{{4}}|{COUNTRY_OF_KOMMUNER}"), ("years", r"\d{4}")))
+        for k, form in (("contents", r"KOS\w+"), ("regions", rf"\d{{4}}|{COUNTRY_OF_KOMMUNER}"), ("years", r"\d{4}"))) and set(look["regions"]) <= {region, COUNTRY_OF_KOMMUNER}
 
 
 def looked_at(look: Mapping[str, Any], url: str) -> dict[str, Any]:
