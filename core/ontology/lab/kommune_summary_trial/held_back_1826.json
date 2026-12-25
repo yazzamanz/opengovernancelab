@@ -1,0 +1,645 @@
+{
+ "id": "kommune_brief-1826",
+ "kind": "kommune_brief",
+ "region_code": "1826",
+ "written_on": "2026-12-25",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "review_status": "unreviewed",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraftsalget løfter budsjettet i 2027. Boliger til personer med demens er ikke med i planen.",
+  "facts": [
+   "ha-kraft",
+   "ha-pris",
+   "ha-bolig2",
+   "pop:80+:2040"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet sa i november enstemmig ja til budsjettet for 2027, med noen tillegg. I forslaget er netto driftsresultat lavere enn kommunestyrets eget krav både i 2027 og 2028.",
+   "facts": [
+    "ha-fs",
+    "ha-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Salg av konsesjonskraft gir et klart pluss i 2027, mot null i budsjettet for 2026. Kraften er solgt for 2027, men planen regner med samme inntekt helt til 2030.",
+   "facts": [
+    "ha-kraft",
+    "ha-kraft30",
+    "ha-pris"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter flere innbyggere over 80 år og færre i arbeidsfør alder. Boliger for personer med demens er under planlegging, men kostnaden står utenfor økonomiplanen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "pop:19-66:2026",
+    "pop:19-66:2040",
+    "ha-bolig",
+    "ha-bolig2"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Mer penger til samisk språk",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektørens forslag setter av mer til samisk språkforvaltning i 2027 enn i budsjettet for 2026. Grunnskole og førskole får mest av økningen.",
+    "facts": [
+     "ha-sam",
+     "ha-sam2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpet er like stort som tilskuddet dere får fra Sametinget i 2026. Det tyder på at tilbudet følger tilskuddet. Avklar hva dere gjør hvis tilskuddet blir et annet.",
+    "facts": [
+     "ha-sam",
+     "sm-26"
+    ]
+   }
+  },
+  {
+   "title": "Formannskapet vil ha kortere dag i barnehagen og stengt SFO i feriene",
+   "when": "Fra 1. januar og 16. august 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet vil stenge SFO i skoleferiene fra 1. januar 2027. Hattfjelldal barnehage får kortere åpningstid fra 16. august 2027.",
+    "facts": [
+     "ha-tid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Få familier ser ut til å bli berørt, men de som blir det, kan ha jobber som starter tidlig. Gjør det kjent at foresatte kan søke om utvidet tid.",
+    "facts": [
+     "ha-foreldre",
+     "ha-tid"
+    ]
+   }
+  },
+  {
+   "title": "Vindkraft på Vågfjellet er stanset, ifølge Naturvernforbundet",
+   "when": "Desember 2026",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Naturvernforbundet skriver at Statkraft stanser Vågfjellet vindkraftverk, blant annet fordi det er usikkert om anlegget kan kobles til nettet.",
+    "facts": [
+     "vaag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Usikkert nett kan også ramme andre som vil etablere seg. Budsjettforslaget sier selv at nett og kraft er en forutsetning for nye arbeidsplasser.",
+    "facts": [
+     "vaag",
+     "ha-nett"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for helse og omsorg?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et statlig utvalg anbefaler at spesialisthelsetjenesten tar over legevakt, og at små kommuner slås sammen. Høringsfristen er 2. februar 2027.",
+    "facts": [
+     "nou12"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er {pop:all:2026} innbyggere, så forslaget om sammenslåing kan gjelde dere. Et høringssvar kan si hva lange avstander og samisk språk betyr for tjenestene her.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "sm-rett"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omtrent halvparten av konsesjonsavgiften går til avdrag i 2027",
+   "kind": "analyse",
+   "text": "Gjelden er lav: {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Men omtrent halvparten av konsesjonsavgiften går til avdrag i 2027. Nye lån kan derfor gi mindre til næringsutvikling, selv om gjelden er lav.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "ha-avgift"
+   ]
+  },
+  {
+   "title": "Pengene til samisk øker, men det trengs også folk",
+   "kind": "analyse",
+   "text": "Skole og barnehage får mer til samisk i 2027. Årsmeldingen sier at kompetansen må utvikles, og at det tar tid. Sametinget sier at retten til å bli betjent på samisk også gjelder i helse- og omsorgsinstitusjoner. Folk med språket trengs altså flere steder samtidig.",
+   "facts": [
+    "ha-sam2",
+    "ha-komp",
+    "sm-rett"
+   ]
+  },
+  {
+   "title": "Lønnsløftet står bare i ett av årene",
+   "kind": "analyse",
+   "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år. I 2040 er det {per80:2040}. Høyere garantilønn skal hjelpe dere å få helsefagarbeidere, men tiltaket har penger bare i 2027. Spør hvor kostnaden er lagt inn fra 2028.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "ha-garanti"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere boliger til personer med demens?",
+   "when": "Når Husbankens regler er avklart",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere over 80 år er ventet å gå fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Boligene er ikke lagt inn i planen, så kostnaden kommer eventuelt i tillegg.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "ha-bolig",
+     "ha-bolig2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Lag en plan i to trinn og bygg det første når reglene er klare",
+     "gives": "Kan gi plasser tidlig uten å binde dere til hele bygget.",
+     "costs": "To byggetrinn kan bli dyrere enn ett, og avdragene kan ta mer av kraftpengene.",
+     "facts": [
+      "ha-bolig2",
+      "ha-avgift"
+     ]
+    },
+    {
+     "field": "Hjemmetjeneste",
+     "title": "Styrk hjelpen hjemme og dagtilbudet mens dere venter",
+     "gives": "Kan la flere bo hjemme lenger og gi pårørende avlastning.",
+     "costs": "Krever ansatte som også trengs på sykehjemmet. Noen trenger fortsatt plass med døgnhjelp.",
+     "facts": [
+      "ha-vikar",
+      "per80:2030"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om å planlegge plasser sammen",
+     "gives": "Kan dele kostnader og fagfolk på flere.",
+     "costs": "Lang vei for beboere og pårørende.",
+     "facts": [
+      "ha-ikt",
+      "sm-rett",
+      "ha-bolig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skje med Harrvassdalsveien?",
+   "when": "Senest andre kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallene i forslaget har alt med lavere utgift til veien fra 2027. Formannskapet vil samtidig holde på støtten til saken er ferdig. Sier dere nei til å gjøre veien privat, må pengene finnes et annet sted.",
+    "facts": [
+     "ha-vei",
+     "ha-veikr",
+     "ha-veifs"
+    ]
+   },
+   "options": [
+    {
+     "field": "Avtale",
+     "title": "Gjør veien privat, med en avtale mellom fastboende, hytteeiere og reindrift",
+     "gives": "Kan gi lavere utgift for kommunen og klare regler for hvem som betaler.",
+     "costs": "Få fastboende kan sitte igjen med mye ansvar. Alle må bli enige.",
+     "facts": [
+      "ha-vei",
+      "ha-veikr"
+     ]
+    },
+    {
+     "field": "Drift",
+     "title": "Behold veien, men brøyt etter behov",
+     "gives": "Fastboende og reindrift har fortsatt en kommunal vei.",
+     "costs": "Gir trolig mindre lettelse enn budsjettet regner med, og folk kan måtte vente på brøyting.",
+     "facts": [
+      "ha-vei",
+      "ha-veikr"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Behold veien som i dag og dekk den inn i budsjettet",
+     "gives": "Fastboende, hytteeiere og reindrift beholder det de har.",
+     "costs": "Pengene må tas fra noe annet mens resultatet er under deres eget krav i 2027 og 2028.",
+     "facts": [
+      "ha-veikr",
+      "ha-res"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva vil dere med sørsamisk språk?",
+   "when": "Når planstrategien og kommuneplanen skal fornyes",
+   "why": {
+    "kind": "analyse",
+    "text": "Hattfjelldal er språkvitaliseringskommune. Sametinget skriver at slike kommuner skal drøfte samiske språk i planstrategien og sette overordnede mål. Budsjettforslaget sier at målene i kommuneplanen skal bli tydeligere. Da kan dere gjøre begge deler i samme arbeid.",
+    "facts": [
+     "sm-plikt",
+     "ha-mal",
+     "sm-status"
+    ]
+   },
+   "options": [
+    {
+     "field": "Utdanning",
+     "title": "Bruk mer av pengene på å gi egne ansatte opplæring i sørsamisk",
+     "gives": "Kan gi varig kompetanse i barnehage, skole og omsorg.",
+     "costs": "Tar tid, og noen må gjøre jobben mens de ansatte lærer.",
+     "facts": [
+      "ha-komp",
+      "ha-sam"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Lag en fast avtale med kunnskapsparken og Sijti Jarnge",
+     "gives": "Bygger på fagfolk dere alt samarbeider med.",
+     "costs": "Gjør dere avhengige av andre, og de har også elever fra andre steder.",
+     "facts": [
+      "ha-samarb",
+      "ha-park"
+     ]
+    },
+    {
+     "field": "Planlegging",
+     "title": "Sett få mål som kan telles, og følg dem opp i årsmeldingen",
+     "gives": "Gjør det lettere å se om tilskuddet virker.",
+     "costs": "Mål alene gir ikke flere timer med språk. Oppfølging tar tid i en liten administrasjon.",
+     "facts": [
+      "sm-plikt",
+      "ha-mal",
+      "sm-26"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027. Møteportalen tillater ikke at programmer leser den. Teksten bygger på kommunedirektørens forslag og formannskapets vedtak 18. november 2026.",
+  "Vi har ikke funnet hva Hattfjelldal får fra Sametinget i 2027, og vi har ikke lest kommunens planstrategi. Mål for samisk språk kan stå der.",
+  "At Statkraft stanser Vågfjellet, har vi bare fra Naturvernforbundet, som var imot prosjektet. Vi har ikke funnet en melding fra Statkraft selv."
+ ],
+ "facts": {
+  "ha-fs": {
+   "source": "ha-prot",
+   "statement": "Formannskapet sa 18. november 2026 enstemmig ja til kommunedirektørens forslag til budsjett for 2027 og økonomiplan til 2030, med tillegg fra Ap og Sp.",
+   "passages": [
+    "Det stemmes over kommunedirektørens forslag , enstemmig vedtatt Tilleggsforslag fra AP , enstemming vedtatt. Tilleggsforslag fra SP enstemmig vedtatt."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-tid": {
+   "source": "ha-prot",
+   "statement": "Formannskapets vedtak: SFO stenges i skoleferiene fra 1. januar 2027. Hattfjelldal barnehage får kortere åpningstid fra 16. august 2027.",
+   "passages": [
+    "Sfo stenges i skoleferier fra og med 01.01.2027.",
+    "Hattfjelldal barnehage får redusert åpningstid til kl 07.00. – 16.00. Dette gjelder fra 16.08.2027."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-foreldre": {
+   "source": "ha-bud",
+   "statement": "Budsjettforslaget sier at få barn leveres og hentes i ytterkantene av dagen, og at foresatte kan søke om utvidet tid. SFO i feriene var ikke brukt det siste året.",
+   "passages": [
+    "Foresatte kan evt. søke om utvidet med en begrunnelse for hvorfor.",
+    "Tilbudet har siste året blitt brukt 0 dager."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-res": {
+   "source": "ha-sak",
+   "statement": "I forslaget til økonomiplan er netto driftsresultat lavere enn kommunestyrets eget krav i 2027 og 2028. I resten av perioden er kravet nådd.",
+   "passages": [
+    "er den ikke innenfor kravet som kommunestyret har vedtatt i 2027 og 2028. I resten av økonomiplanen er den innenfor kravet."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-kraft": {
+   "source": "ha-bud",
+   "statement": "Budsjettet for 2026 regnet med null i netto inntekt av å selge konsesjonskraft. For 2027 er det et klart pluss, og hele mengden er solgt.",
+   "passages": [
+    "Netto inntekter fra salg av konsesjonskraft er budsjettert med kr 4,1 mill i 2027. I 2026 var det budsjettert netto inntekt på kr 0 mill.",
+    "Hele mengden med konsesjonskraft for 2027 ble solgt tidlig på året til god pris."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-kraft30": {
+   "source": "ha-det",
+   "statement": "Kommunedirektørens forslag regner med samme netto inntekt av konsesjonskraft hvert år fra 2027 til 2030. Beløpet er lavere enn i regnskapet for 2025.",
+   "passages": [
+    "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Netto Konsesjonskraft, kraftrettigheter og -7 643 0 -4 050 -4 050 -4 050 -4 050"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-pris": {
+   "source": "ha-bud",
+   "statement": "Kommunen har de siste årene for det meste solgt kraften for ett år om gangen. Markedsprisen på salgstidspunktet avgjør inntekten.",
+   "passages": [
+    "De siste årene har kommunen for det meste solgt kraften på ettårs fastpriskontrakter. Det er markedsprisen på salgstidspunktet som avgjør hvor stor inntekten blir."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-avgift": {
+   "source": "ha-bud",
+   "statement": "Konsesjonsavgiften går til næringsfondet. I 2027 skal omtrent halvparten av et års avgift gå til avdrag på lån. Det er mer enn det som er satt av til næringstiltak.",
+   "passages": [
+    "Konsesjonsavgiften avsettes til næringsfondet, Dette benyttes til å dekke avdrag på lån, næringstilskudd og til å delfinansiere drift av næringsarbeidet i kommunen.",
+    "Konsesjonsavgift 12 650 000 Renter 850 000 Avdrag på lån -6 300 000 Dekning av næringstiltak -3 260 000"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-bolig": {
+   "source": "ha-sak",
+   "statement": "Boliger for personer med demens og for personer med utviklingshemming venter på at Husbankens regler blir avklart.",
+   "passages": [
+    "Når det gjelder investering på PU og dementboliger, og administrasjonsbygg for helse og omsorg avventes dette til tolkingen av regelverket for Husbanken er presisert."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-bolig2": {
+   "source": "ha-bud",
+   "statement": "Boligene er under planlegging. Kostnaden er ikke med i økonomiplanen for 2027 til 2030.",
+   "passages": [
+    "Investeringer i forhold til PU-boliger og dementboliger er i planleggingsfasen, og kommer eventuelt i tillegg til det som er tatt med i økonomiplanen."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-garanti": {
+   "source": "ha-tiltak",
+   "statement": "Kommunedirektøren foreslår en ny garantilønn for fast ansatte helsefagarbeidere. Tiltaket omtales som en varig lønnskostnad, men tabellen har penger bare i 2027.",
+   "passages": [
+    "Det foreslås å innføre en ny garantilønn for fast ansatte helsefagarbeidere i kommunen.",
+    "om tiltaket medfører økte og varige lønnskostnader, kan redusert turnover, mindre bruk av vikarer og økt stabilitet i tjenestene bidra til å redusere deler av merkostnaden over tid.",
+    "SUM NETTO TILTAK 370 000 0 0 0 370 000"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-vikar": {
+   "source": "ha-bud",
+   "statement": "Budsjettet for helse og omsorg i 2027 bygger på at kommunen beholder de ansatte og fyller ledige stillinger, uten innleie fra vikarbyrå.",
+   "passages": [
+    "Budsjettet for 2027 bygger på en forutsetning om at tjenesten klarer å beholde dagens ansatte og rekruttere fast personell til ledige stillinger innenfor eksisterende bemanningsrammer, uten behov for innleie fra vikarbyrå."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-vei": {
+   "source": "ha-tiltak",
+   "statement": "Kommunedirektøren vil at Harrvassdalsveien skal bli privat. Langs veien er det to bosetninger og flere fritidsboliger, og reindriften bruker den til å frakte rein. En ny sak skal komme senest i andre kvartal 2027.",
+   "passages": [
+    "Langs veien er det to bosetninger, den ene bosetningen er ved veiens slutt. Avstand fra fylkesveiens slutt i Kroken til Harrvssdalsveiens endepunkt er 10 km. Det er ca. 25-30 fritidsboliger tilknyttet veien, fritidsboligene brukes også flittig vinterstid.",
+    "Området benyttes også mye av reindriften, denne næringen benytter veien for å frakte rein inn og ut av de beiteområdene de benytter i Børgefjell.",
+    "Ny sak angående dette legges frem senest 2 kvartal 2027 slik at dette kan innarbeides i budsjett for 2028."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-veikr": {
+   "source": "ha-tiltak",
+   "statement": "Tallene i forslaget har allerede med lavere utgift til vintervedlikehold av Harrvassdalsveien fra 2027, og et større beløp fra 2028.",
+   "passages": [
+    "Tiltak 028: 681 - Privatisering av Harrvassdalsveien 2027",
+    "2027 2028 2029 2030 Totalt",
+    "1.12402.332.0 -300 000 -900 000 -900 000 -900 000 -3 000 000"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-veifs": {
+   "source": "ha-prot",
+   "statement": "Formannskapet vil videreføre tilskudd til private veier til saken er ferdig, for begge veiene som er foreslått kuttet.",
+   "passages": [
+    "Tilskudd til private veier videreføres til saken er ferdig. Dette gjelder begge veiene som er foreslått kuttet."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-sam": {
+   "source": "ha-det",
+   "statement": "Kommunedirektørens forslag setter av mer til samisk språkforvaltning i 2027 enn i budsjettet for 2026.",
+   "passages": [
+    "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Netto Samisk språkforvaltningsområde 2 928 2 723 3 323 3 323 3 323 3 323"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-sam2": {
+   "source": "ha-det",
+   "statement": "Under samisk språkforvaltning øker beløpene til grunnskole og førskole mest fra 2026 til 2027.",
+   "passages": [
+    "Beskrivelse Regnskap 2025 Budsjett 2026 Budsjett 2027 Budsjett 2028 Budsjett 2029 Budsjett 2030",
+    "Netto Førskole 320 158 380 380 380 380",
+    "Netto Grunnskole 674 889 1 262 1 262 1 262 1 262"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-komp": {
+   "source": "ha-aars",
+   "statement": "Årsmeldingen for 2025 sier at kommunen har noen egne ressurser til samisk undervisning i barnehage og skole, men at kompetansen må utvikles, og at det tar tid.",
+   "passages": [
+    "Kommunen har også noe egne ressurser for å tilby noe språkundervisning i barnehage og skole.",
+    "Dette er imidlertid en kompetanse som må utvikles og dette er noe som tar tid."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-samarb": {
+   "source": "ha-aars",
+   "statement": "I 2025 samarbeidet kommunen tett med Sijti Jarnge og Sørsamisk kunnskapspark.",
+   "passages": [
+    "I 2025 samarbeidet kommunen tett med Sijti Jarnge/Samisk Kultursenter og Åarjelsaemien Vierhtiesåafoe/Sør-samisk Kunnskapspark."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-park": {
+   "source": "park",
+   "statement": "Sørsamisk kunnskapspark tilbyr fjernundervisning, samlinger og kurs i samisk språk og kultur.",
+   "passages": [
+    "Åarjelsaemien Vierhtiesåafoe er et nasjonalt kompetansemiljø for sørsamisk språk, kultur og identitet.",
+    "Fjernundervisning: Et fleksibelt tilbud for elever som ikke har tilgang til samisk språkopplæring lokalt."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-mal": {
+   "source": "ha-bud",
+   "statement": "Budsjettforslaget sier at målene i kommuneplanens samfunnsdel er vage, og at de skal bli tydeligere neste gang planen revideres.",
+   "passages": [
+    "Målene i samfunnsdelen var ganske vage. Målene vil bli spisset ved neste rullering."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "sm-plikt": {
+   "source": "sm-side",
+   "statement": "Sametinget skriver at språkvitaliseringskommuner skal drøfte utfordringene for samiske språk i planstrategien og sette overordnede mål.",
+   "passages": [
+    "Kommunen skal drøfte utfordringene for samiske språk i kommunens planstrategi. Kommunen skal sette overordnede mål for å styrke samisk språk i kommunene"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "sm-rett": {
+   "source": "sm-side",
+   "statement": "Sametinget sier at innbyggerne i språkvitaliseringskommuner blant annet har rett til skriftlig svar på samisk og til å bli betjent på samisk i offentlige helse- og omsorgsinstitusjoner.",
+   "passages": [
+    "Rett til skriftlig svar på samisk",
+    "Rett til å bli betjent på samisk i offentlige helse- og omsorgsinstitusjoner og barnevernsinstitusjoner"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "sm-26": {
+   "source": "sm-bud",
+   "statement": "Sametingets reviderte budsjett for 2026 viser hvor mye Hattfjelldal får i tospråklighetstilskudd det året.",
+   "passages": [
+    "Sametingets reviderte budsjett juni 2026",
+    "10011 Hattfjelldal kommune 3 323 000 0 3 323 000 0,0 %"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "vaag": {
+   "source": "ntb",
+   "statement": "Naturvernforbundet skrev 11. desember 2026 at Statkraft stanser Vågfjellet vindkraftverk. Grunnen er lavere ventet kraftproduksjon og usikkerhet om nettilknytning, ifølge forbundet.",
+   "passages": [
+    "Statkraft stanser den videre utviklingen av Vågfjellet vindkraftverk i Hattfjelldal.",
+    "Lavere forventet kraftproduksjon og usikkerhet rundt nettilknytning gjør at selskapet ikke ser grunnlag for å gå videre med prosjektet."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-nett": {
+   "source": "ha-bud",
+   "statement": "Budsjettforslaget, som er datert 4. november 2026, sier at nok nett og kraft er en forutsetning for nye arbeidsplasser i kommunen.",
+   "passages": [
+    "For Hattfjelldal kommune blir det viktig å arbeide aktivt overfor energiselskaper, nettselskaper og regionale myndigheter for å sikre nødvendig nettutbygging og framtidig krafttilgang.",
+    "Dette er en forutsetning for næringsutvikling, etablering av nye arbeidsplasser og videre vekst i kommunen."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ha-ikt": {
+   "source": "ha-bud",
+   "statement": "Kommunens IKT-ansatte drifter IKT for både Hattfjelldal og Grane.",
+   "passages": [
+    "IKT består av 3 årsverk. De drifter Hattfjelldal og Grane kommuner."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "source": "nou12",
+   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027. Utvalget anbefaler at staten ved spesialisthelsetjenesten tar over legevakt og legevaktsentraler, og at små kommuner slås sammen.",
+   "passages": [
+    "Fristen for å sende inn høringssvar er 2. februar 2027"
+   ]
+  },
+  "sm-status": {
+   "source": "spraakforskrift",
+   "statement": "Hattfjelldal er en av språkvitaliseringskommunene i forvaltningsområdet for samiske språk.",
+   "passages": [
+    "Porsanger, Kåfjord, Lavangen, Tjeldsund, Hattfjelldal, Hamarøy, Røyrvik, Røros og Snåsa er språkvitaliseringskommuner."
+   ],
+   "read_on": "2026-12-25"
+  }
+ },
+ "sources": {
+  "ha-prot": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Saksprotokoll fra formannskapet 18. november 2026, sak 45/2026: Budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i145fa37e-ec9d-4a36-922f-928261aca1e6/saksprotokoll-fs.PDF",
+   "read_on": "2026-12-25"
+  },
+  "ha-sak": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Saksframlegg: Budsjett 2027 – økonomiplan 2027–2030, kommunedirektørens innstilling",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i33a140dc-c8a3-4d97-8a69-a991f6e8659e/budsjett-2027-okonomiplan-2027-2030.PDF",
+   "read_on": "2026-12-25"
+  },
+  "ha-bud": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i9b3d3156-4823-47c2-9486-11eb6749e8c4/budsjett-2027-okonomiplan-2027-2030-hattfjelldal-kommune.PDF",
+   "read_on": "2026-12-25"
+  },
+  "ha-det": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Detaljert budsjettrapport drift 2027, kommunedirektørens forslag",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i26b88818-3d09-45df-9ff8-0e0007b6da65/detaljert-budsjettrapport-drift-2027.PDF",
+   "read_on": "2026-12-25"
+  },
+  "ha-tiltak": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Beskrivelse av valgte driftstiltak 2027, kommunedirektørens forslag",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/iaff12893-6f01-453b-9c45-36fce2f5579f/beskrivelse-av-valgte-drifttiltak-2027.PDF",
+   "read_on": "2026-12-25"
+  },
+  "ha-aars": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Årsmelding 2025 (vedlegg til sak i kontrollutvalget)",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/12/0004-Vedlegg-Arsmelding-2025.pdf",
+   "read_on": "2026-12-25"
+  },
+  "park": {
+   "publisher": "Åarjelsaemien Vierhtiesåafoe – Sørsamisk kunnskapspark",
+   "title": "Om kunnskapsparken",
+   "url": "https://samisk365.org/",
+   "read_on": "2026-12-25"
+  },
+  "sm-side": {
+   "publisher": "Sametinget",
+   "title": "Forvaltningsområdet for samiske språk",
+   "url": "https://sametinget.no/sprak/forvaltningsomradet-for-samiske-sprak/",
+   "read_on": "2026-12-25"
+  },
+  "sm-bud": {
+   "publisher": "Sametinget",
+   "title": "Sametingets reviderte budsjett juni 2026, sak 024/26",
+   "url": "https://sametinget.no/_f/p1/ibfc217ce-fae8-4624-99a3-a0d92a3a9cfb/sametingets-reviderte-budsjett-juni-2026-sak-024_26-vedtatt-17062026.pdf",
+   "read_on": "2026-12-25"
+  },
+  "ntb": {
+   "publisher": "Naturvernforbundet",
+   "title": "Pressemelding 11. desember 2026: Seier for natur og reindrift i Hattfjelldal",
+   "url": "https://kommunikasjon.ntb.no/pressemelding/19173380/seier-for-natur-og-reindrift-i-hattfjelldal?lang=no",
+   "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "publisher": "Helse- og omsorgsdepartementet",
+   "title": "Høring: NOU 2026: 12 Én helsetjeneste",
+   "url": "https://www.regjeringen.no/no/dokumenter/horing-nou-202612-en-helsetjeneste/id3190689/",
+   "read_on": "2026-12-22"
+  },
+  "spraakforskrift": {
+   "publisher": "Lovdata",
+   "title": "Forskrift om forvaltningsområdet for samiske språk § 1",
+   "url": "https://lovdata.no/forskrift/2005-06-17-657/§1",
+   "read_on": "2026-12-25"
+  }
+ },
+ "figures_sha256": "c09476f672f42bd916cbd098602c6d5ca58a4cca796f8e26c0b06f91dafbfc95"
+}

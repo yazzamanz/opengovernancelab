@@ -1,0 +1,363 @@
+[
+ {
+  "n": 1,
+  "verdict": "ok"
+ },
+ {
+  "n": 2,
+  "verdict": "ok"
+ },
+ {
+  "n": 3,
+  "verdict": "ok"
+ },
+ {
+  "n": 4,
+  "verdict": "ok"
+ },
+ {
+  "n": 5,
+  "verdict": "ok"
+ },
+ {
+  "n": 6,
+  "verdict": "too_far",
+  "why": "Bare fristen 2030 er vedtatt. At det meste dekkes i 2028, er planforslagets fordeling; «skal dere» gjør forslaget til vedtak."
+ },
+ {
+  "n": 7,
+  "verdict": "too_far",
+  "why": "237 i 2040 er SSBs framskriving, men står som sikkert («går fra … til»). Forbeholdet «ventes» mangler."
+ },
+ {
+  "n": 8,
+  "verdict": "ok"
+ },
+ {
+  "n": 9,
+  "verdict": "ok"
+ },
+ {
+  "n": 10,
+  "verdict": "ok"
+ },
+ {
+  "n": 11,
+  "verdict": "ok"
+ },
+ {
+  "n": 12,
+  "verdict": "ok"
+ },
+ {
+  "n": 13,
+  "verdict": "ok"
+ },
+ {
+  "n": 14,
+  "verdict": "ok"
+ },
+ {
+  "n": 15,
+  "verdict": "ok"
+ },
+ {
+  "n": 16,
+  "verdict": "ok"
+ },
+ {
+  "n": 17,
+  "verdict": "ok"
+ },
+ {
+  "n": 18,
+  "verdict": "ok"
+ },
+ {
+  "n": 19,
+  "verdict": "too_far",
+  "why": "Faktaene viser ikke at de ansatte må rekke flere hjem; beboere kan alt få hjemmetjenester. «Forutsetter» er en sikkerhet uten grunnlag."
+ },
+ {
+  "n": 20,
+  "verdict": "ok"
+ },
+ {
+  "n": 21,
+  "verdict": "ok"
+ },
+ {
+  "n": 22,
+  "verdict": "ok"
+ },
+ {
+  "n": 23,
+  "verdict": "ok"
+ },
+ {
+  "n": 24,
+  "verdict": "ok"
+ },
+ {
+  "n": 25,
+  "verdict": "ok"
+ },
+ {
+  "n": 26,
+  "verdict": "ok"
+ },
+ {
+  "n": 27,
+  "verdict": "ok"
+ },
+ {
+  "n": 28,
+  "verdict": "ok"
+ },
+ {
+  "n": 29,
+  "verdict": "ok"
+ },
+ {
+  "n": 30,
+  "verdict": "ok"
+ },
+ {
+  "n": 31,
+  "verdict": "ok"
+ },
+ {
+  "n": 32,
+  "verdict": "ok"
+ },
+ {
+  "n": 33,
+  "verdict": "ok"
+ },
+ {
+  "n": 34,
+  "verdict": "ok"
+ },
+ {
+  "n": 35,
+  "verdict": "ok"
+ },
+ {
+  "n": 36,
+  "verdict": "ok"
+ },
+ {
+  "n": 37,
+  "verdict": "ok"
+ },
+ {
+  "n": 38,
+  "verdict": "ok"
+ },
+ {
+  "n": 39,
+  "verdict": "ok"
+ },
+ {
+  "n": 40,
+  "verdict": "ok"
+ },
+ {
+  "n": 41,
+  "verdict": "ok"
+ },
+ {
+  "n": 42,
+  "verdict": "too_far",
+  "why": "Vikarbudsjettet og færre timer på Hov er planforslag, men fortelles som vedtatt; ingen setning i mønsteret nevner forslaget."
+ },
+ {
+  "n": 43,
+  "verdict": "ok"
+ },
+ {
+  "n": 44,
+  "verdict": "ok"
+ },
+ {
+  "n": 45,
+  "verdict": "ok"
+ },
+ {
+  "n": 46,
+  "verdict": "ok"
+ },
+ {
+  "n": 47,
+  "verdict": "ok"
+ },
+ {
+  "n": 48,
+  "verdict": "against",
+  "why": "Kilden sier bygg kan avhendes på annen måte; er salg ikke mulig, kan andre tiltak vurderes. Kjøper er derfor ikke et krav."
+ },
+ {
+  "n": 49,
+  "verdict": "ok"
+ },
+ {
+  "n": 50,
+  "verdict": "too_far",
+  "why": "Gevinsten står som sikker. Kilden sier samarbeid «kan bidra», og mulighetsanalysen av videre utvikling pågår."
+ },
+ {
+  "n": 51,
+  "verdict": "too_far",
+  "why": "«Dere styrer mindre selv» står som sikkert; modellen er ikke valgt, og Holtålen er selv vertskommune for regnskap."
+ },
+ {
+  "n": 52,
+  "verdict": "ok"
+ },
+ {
+  "n": 53,
+  "verdict": "ok"
+ },
+ {
+  "n": 54,
+  "verdict": "ok"
+ },
+ {
+  "n": 55,
+  "verdict": "ok"
+ },
+ {
+  "n": 56,
+  "verdict": "ok"
+ },
+ {
+  "n": 57,
+  "verdict": "ok"
+ },
+ {
+  "n": 58,
+  "verdict": "ok"
+ },
+ {
+  "n": 59,
+  "verdict": "ok"
+ },
+ {
+  "n": 60,
+  "verdict": "ok"
+ },
+ {
+  "n": 61,
+  "verdict": "ok"
+ },
+ {
+  "n": 62,
+  "verdict": "ok"
+ },
+ {
+  "n": 63,
+  "verdict": "ok"
+ },
+ {
+  "n": 64,
+  "verdict": "ok"
+ },
+ {
+  "n": 65,
+  "verdict": "ok"
+ },
+ {
+  "n": 66,
+  "verdict": "ok"
+ },
+ {
+  "n": 67,
+  "verdict": "ok"
+ },
+ {
+  "n": 68,
+  "verdict": "ok"
+ },
+ {
+  "n": 69,
+  "verdict": "ok"
+ },
+ {
+  "n": 70,
+  "verdict": "too_far",
+  "why": "4,0 i 2040 er en framskriving, men står som sikkert tall («I 2040 er det»)."
+ },
+ {
+  "n": 71,
+  "verdict": "ok"
+ },
+ {
+  "n": 72,
+  "verdict": "ok"
+ },
+ {
+  "n": 73,
+  "verdict": "ok"
+ },
+ {
+  "n": 74,
+  "verdict": "ok"
+ },
+ {
+  "n": 75,
+  "verdict": "ok"
+ },
+ {
+  "n": 76,
+  "verdict": "ok"
+ },
+ {
+  "n": 77,
+  "verdict": "ok"
+ },
+ {
+  "n": 78,
+  "verdict": "ok"
+ },
+ {
+  "n": 79,
+  "verdict": "ok"
+ },
+ {
+  "n": 80,
+  "verdict": "ok"
+ },
+ {
+  "n": 81,
+  "verdict": "ok"
+ },
+ {
+  "n": 82,
+  "verdict": "ok"
+ },
+ {
+  "n": 83,
+  "verdict": "ok"
+ },
+ {
+  "n": 84,
+  "verdict": "ok"
+ },
+ {
+  "n": 85,
+  "verdict": "ok"
+ },
+ {
+  "n": 86,
+  "verdict": "ok"
+ },
+ {
+  "n": 87,
+  "verdict": "too_far",
+  "why": "Planforslaget sier det er oppnådd innsparinger, og teksten gjengir det selv (setning 12). Bare samlet, evaluert virkning er ukjent."
+ },
+ {
+  "n": 88,
+  "verdict": "ok"
+ }
+]

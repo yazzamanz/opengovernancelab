@@ -1,0 +1,624 @@
+{
+ "id": "kommune_brief-5026",
+ "kind": "kommune_brief",
+ "region_code": "5026",
+ "written_on": "2026-12-25",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "review_status": "unreviewed",
+ "headline": {
+  "kind": "analyse",
+  "text": "Fondet er tomt, og fra 2028 ventes lånene å koste mer.",
+  "facts": [
+   "ho-fond",
+   "ho-rente"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Disposisjonsfondet er tomt, og Holtålen står i ROBEK. Underskuddet fra tidligere skal være dekket inn i løpet av 2030. Planforslaget for 2027–2030 viser likevel et negativt netto driftsresultat i 2027.",
+   "facts": [
+    "ho-fond",
+    "ho-robek",
+    "ho-inndek",
+    "ho-res",
+    "ho-horing"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "2028 kan bli et trangt år. Da skal dere dekke inn mest av underskuddet, samtidig som flere gunstige renteavtaler er gått ut.",
+   "facts": [
+    "ho-inndek",
+    "ho-rente"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen ser flere barn enn SSB har ventet, og tallet på innbyggere som er 80 år og eldre, går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040.",
+   "facts": [
+    "ho-egen",
+    "ho-barn",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Gunstige renteavtaler går ut",
+   "when": "I løpet av 2027, merkes fra 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Flere av kommunens renteavtaler går ut i løpet av 2027. Netto finanskostnader er ventet å øke fra 2028.",
+    "facts": [
+     "ho-rente"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "En betydelig del av det dere har spart inn, blir motvirket av dette. Be om å få se virkningen år for år før dere vedtar nye lån.",
+    "facts": [
+     "ho-spist",
+     "ho-2028"
+    ]
+   }
+  },
+  {
+   "title": "Nye omsorgsboliger på Helsetunet",
+   "when": "Planlagt ferdig i februar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Nye omsorgsboliger og dagsenter skal etter planen stå ferdige i februar 2027. Planforslaget har ingen økning i grunnbemanningen i pleie og omsorg i 2027.",
+    "facts": [
+     "ho-bolig",
+     "ho-folk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Boligene kan lette presset på et fullt sykehjem. Det forutsetter at dagens ansatte rekker over flere hjem.",
+    "facts": [
+     "ho-bolig",
+     "ho-folk"
+    ]
+   }
+  },
+  {
+   "title": "Kortere SFO-dag og færre timer med to lærere",
+   "when": "SFO fra 1. januar 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planforslaget gir SFO kortere åpningstid fra 1. januar 2027. Hov skole får langt færre timer med to lærere.",
+    "facts": [
+     "ho-sfo",
+     "ho-hov"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De ekstra timene på Hov brukes også når noen er syke. Be om å få vite hvordan fravær skal dekkes, og hvilke foreldre som får problemer med kortere SFO-dag.",
+    "facts": [
+     "ho-hov",
+     "ho-sfo"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for helse og omsorg?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et statlig utvalg anbefaler at staten tar over legevakt, og at små kommuner slås sammen. Høringsfristen er 2. februar 2027.",
+    "facts": [
+     "nou12"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Med {pop:all:2026} innbyggere kan forslaget gjelde dere direkte. Dere bruker også plasser på Røros og stiller med lege der, så et svar sammen med naboene kan veie mer.",
+    "facts": [
+     "pop:all:2026",
+     "nou12",
+     "ho-ima",
+     "ho-roros"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Regningen kan komme før gevinsten",
+   "kind": "analyse",
+   "text": "Årsmeldingen sier at det kan ta tre til fire år før den nye strukturen gir større gevinster. Planforslaget legger den største nedbetalingen av underskuddet til 2028, og da øker også finanskostnadene. Evalueringen kontrollutvalget har bestilt, kan vise om dere er i rute.",
+   "facts": [
+    "ho-gevinst",
+    "ho-inndek",
+    "ho-rente",
+    "ho-eval"
+   ]
+  },
+  {
+   "title": "SSB og kommunen ser ulikt på barnetallet",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030. Kommunen regner med flere barn i barnehagene i 2027 og skriver at SSB har ventet for få før. Bygger dere etter feil tall, får dere enten tomme rom eller for lite plass.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "ho-barn",
+    "ho-egen"
+   ]
+  },
+  {
+   "title": "Lite å gå på når folk blir syke",
+   "kind": "analyse",
+   "text": "Sykefraværet på sykehjemmet økte i 2025. I 2027 er det bare satt av penger til en del av vikarene i omsorgen, og Hov skole mister timer som har vært brukt til å dekke fravær. Høyt fravær kan derfor fort bli et nytt underskudd.",
+   "facts": [
+    "ho-syk",
+    "ho-vikar",
+    "ho-hov"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan gjør dere 2028 lettere?",
+   "when": "Før budsjettet for 2028, høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Nedbetalingen av underskuddet er størst i 2028, finanskostnadene øker, og disposisjonsfondet er tomt.",
+    "facts": [
+     "ho-inndek",
+     "ho-rente",
+     "ho-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Bestem hvilke bygg dere skal kvitte dere med",
+     "gives": "Kan gi lavere utgifter til drift og vedlikehold hvert år.",
+     "costs": "Det må finnes en kjøper, og tilbud som skisenteret kan bli endret.",
+     "facts": [
+      "ho-eiendom",
+      "ho-ski"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Samle lønn og regnskap tettere med de andre kommunene",
+     "gives": "Flere deler på kompetansen, og arbeidet blir mindre sårbart.",
+     "costs": "Dere styrer mindre selv, og arbeidsplasser kan flytte.",
+     "facts": [
+      "ho-lonn"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Dekk inn mer av underskuddet i 2027 hvis året går bedre enn ventet",
+     "gives": "Mindre å dekke inn når finanskostnadene øker.",
+     "costs": "Pengene kan ikke brukes på tjenester i 2027.",
+     "facts": [
+      "ho-inndek",
+      "ho-res"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg for barn skal komme først?",
+   "when": "Før endelig beslutning om å bygge",
+   "why": {
+    "kind": "analyse",
+    "text": "Skole, avlastningsbolig og legekontor ligger tett i planen. Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet.",
+    "facts": [
+     "ho-2028",
+     "key:net_loan_debt:2025",
+     "land:net_loan_debt:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Ta Haltdalen først",
+     "gives": "Barnehagen kan komme ut av en slitt brakke.",
+     "costs": "Skolen får en ny brakke i stedet, og Hov må vente.",
+     "facts": [
+      "ho-brakke",
+      "ho-bygg"
+     ]
+    },
+    {
+     "field": "Kunnskap om befolkningen",
+     "title": "Avtal hvilket barnetall som skal utløse tilbygget på Hov",
+     "gives": "Dere bygger når behovet er sikrere.",
+     "costs": "Det kan bli trangt på skolen mens dere venter.",
+     "facts": [
+      "ho-bygg",
+      "ho-egen",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett skole, avlastningsbolig og legekontor i én samlet rekkefølge",
+     "gives": "Dere ser hva lånene koster til sammen før dere binder dere.",
+     "costs": "Noe må vente. Barn og familier som trenger avlastning, må få det uansett.",
+     "facts": [
+      "ho-2028",
+      "ho-rente"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal gjøre jobben når omsorgsboligene åpner?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver som er 80 år og eldre. I 2040 er det {per80:2040}. Det blir vanskeligere å løse alt med flere folk.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "ho-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Personal",
+     "title": "Ansett faste vikarer",
+     "gives": "Kan gi mer stabil bemanning når noen er borte.",
+     "costs": "Gir faste lønnsutgifter i et år med minus. Utredningen dere har bedt om, bør komme først.",
+     "facts": [
+      "ho-fast",
+      "ho-vikar",
+      "ho-res"
+     ]
+    },
+    {
+     "field": "Arbeidsdeling",
+     "title": "La flere avdelingsverter ta oppgaver som ikke krever helsefag",
+     "gives": "Kan gi helsepersonell mer tid til pasientene.",
+     "costs": "Vertene avlaster, men kan ikke erstatte fagfolk.",
+     "facts": [
+      "ho-vert"
+     ]
+    },
+    {
+     "field": "Samarbeid mellom tjenester",
+     "title": "Start prosjektet om felles kjøkken med barnehagen igjen",
+     "gives": "Kan gjøre et lite kjøkken mindre sårbart.",
+     "costs": "Tar tid å planlegge, og ledere og tillitsvalgte må ha rom for det.",
+     "facts": [
+      "ho-kjokken"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle planen 9. desember 2026. Vedtaket lot seg ikke lese her. Det som står om 2027–2030, bygger på forslaget som var på høring, og kan være endret.",
+  "SSBs tall for årene framover er en framskriving. I en liten kommune kan noen få familier endre bildet.",
+  "Hva omstillingen har gitt så langt, er ikke kjent. Evalueringen er bestilt, men ikke ferdig."
+ ],
+ "facts": {
+  "ho-horing": {
+   "source": "ho-akt",
+   "statement": "Formannskapet la forslaget til økonomi- og handlingsplan 2027–2030 ut på høring 24. november 2026. Kommunestyret skulle behandle det 9. desember.",
+   "passages": [
+    "Formannskapet vedtok den 24.11.2026 å legge forslag til økonomi- og handlingsplan 2027-2030 ut til offentlig høring.",
+    "Kommunestyret vil behandle forslaget i møte 9.desember."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ho-fond": {
+   "source": "ho-ars",
+   "statement": "Årsmeldingen for 2025 sier at disposisjonsfondet er tømt, og at kommunen har et underskudd som ikke er dekket inn.",
+   "passages": [
+    "Holtålen kommune har etter 2025 et udekket merforbruk på 2,8 millioner kroner. Disposisjonsfondet er tømt."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ho-inndek": {
+   "source": "ho-plan",
+   "statement": "Underskuddet fra tidligere skal etter vedtaket være hentet inn i løpet av 2030. I planforslaget er det største beløpet satt av i 2028.",
+   "passages": [
+    "Holtålen kommune har pr 31.12.2025 et udekket merforbruk på kr 2,8 millioner som er vedtatt skal hentes inn i løpet av 2030.",
+    "2026 2027 2028 2029 2030 Udekket merforbruk/IB disposisjonsfond (-/+) -2 826 411 -2 360 465 -1 863 798 -452 537 2 889 464 Avsetning til inndekning av tidligere års merforbruk 465 946 496 667 1 411 261 452 537 0"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/budsum"
+  },
+  "ho-rente": {
+   "source": "ho-plan",
+   "statement": "Netto finanskostnader er ventet å øke fra 2028. Hovedgrunnen er at flere av kommunens renteavtaler går ut i løpet av 2027.",
+   "passages": [
+    "Fra 2028 forventes netto finanskostnader å øke. Dette skyldes i hovedsak at flere av kommunens swap-renteavtaler utløper i løpet av 2027, slik at den positive effekten av disse avtalene reduseres eller faller bort."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/budsum"
+  },
+  "ho-spist": {
+   "source": "ho-plan",
+   "statement": "Planforslaget sier at en betydelig del av innsparingene fra omstillingen blir motvirket av økte finanskostnader fra 2028.",
+   "passages": [
+    "En betydelig del av de innsparinger som er oppnådd gjennom omstillingsarbeidet blir motvirket av økte finanskostnader fra 2028, som følge av at eksisterende renteavtaler (swapavtaler) utløper og erstattes av mindre gunstige betingelser."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/ceosum"
+  },
+  "ho-res": {
+   "source": "ho-plan",
+   "statement": "I planforslaget er netto resultat negativt i 2027 og positivt fra 2028 til 2030.",
+   "passages": [
+    "Økonomiplan Budsjett 2026 2027 2028 2029 2030",
+    "Netto resultat i prosent av sum inntekter 0,2 % -0,4 % 0,4 % 0,7 % 0,9 %"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/prfrev"
+  },
+  "ho-gevinst": {
+   "source": "ho-ars",
+   "statement": "Kommunens nye struktur gjelder fra 1. april 2026. Årsmeldingen sier at det trolig tar rundt to år før tydelige effekter, og tre til fire år før større gevinster.",
+   "passages": [
+    "Ny struktur ble vedtatt høsten 2025 og iverksatt fra 01.04.2026.",
+    "Dette kan gi enkelte synergier og effekter på kort sikt, men det vil trolig ta rundt to år før tydelige effekter oppnås, og tre til fire år før større gevinster kan realiseres."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ho-eval": {
+   "source": "ho-ku",
+   "statement": "Kontrollutvalget bestilte 19. november 2026 en evaluering av omstillingsprosjektet «Nye muligheter», etter vedtak i kommunestyret. Den skal blant annet se på økonomi, ansatte og kvalitet i tjenestene.",
+   "passages": [
+    "Kontrollutvalget bestiller et prosjekt knyttet til evaluering av omstillingsprosjektet «Nye muligheter».",
+    "Kommunestyrets vedtak legges til grunn for bestillingen: Det gjennomføres en uavhengig evaluering av omstillingsprosjektet «Nye muligheter»"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ho-bolig": {
+   "source": "ho-plan",
+   "statement": "På Helsetunet bygges nye omsorgsboliger og dagsenter, planlagt ferdig i februar 2027. Kommunen venter at det letter presset på sykehjemmet, der alle plassene er i bruk.",
+   "passages": [
+    "Det er under bygging 24 nye omsorgsboliger med fellesarealer og dagsenter på Helsetunet. Disse er planlagt ferdigstilt i februar 2027.",
+    "Det er fullt belegg, og det er stort press på plassene.",
+    "Det er forventet at presset på institusjonsplassene vil bli mindre når de nye omsorgsboligene står ferdige i 2027."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-folk": {
+   "source": "ho-plan",
+   "statement": "Planforslaget har ingen økning i grunnbemanningen i pleie og omsorg i 2027.",
+   "passages": [
+    "Det er ikke lagt inn noe årsverksøkning for økt grunnbemanning i avdelingene i budsjett 2027."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-vikar": {
+   "source": "ho-plan",
+   "statement": "Pleie og omsorg har bare delvis penger til vikarer ved langtidsfravær, og kommunen skriver at tilgangen på vikarer er dårlig.",
+   "passages": [
+    "Det er i pleie- og omsorgstjenesten kontinuerlig langtidsfravær for svangerskapspermisjoner og sykefravær. I budsjettet er det kun lagt inn delvis vikarinnleie for disse. Dette betyr at vi har lite å spille på ved høyt fravær og i ferier.",
+    "Tilgangen på vikarer er dårlig, noe som er et nasjonalt problem"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-fast": {
+   "source": "ho-plan",
+   "statement": "Kommunestyret har bedt om en utredning av å ansette to årsverk med faste vikarer. Den skal gjøres i første tertial 2027.",
+   "passages": [
+    "Kommunestyret har bedt om utredning av å ansette to årsverk med faste vikarer. Utredningen gjennomføres i løpet av 1.tertial 2027"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-vert": {
+   "source": "ho-plan",
+   "statement": "Avdelingsverter ble innført i 2025 for å avlaste helsepersonell. Kommunen skriver at det har gitt gode resultater.",
+   "passages": [
+    "Opprettelse av nye stillinger som avdelingsverter for å avlaste helsepersonell med oppgaver som ikke krever helsefaglig bakgrunn er et eksempel på tiltak som ble innført i 2025, og som vi ser gode kvalitetsmessige resultater av, både for ansatte, pasienter og pårørende."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-kjokken": {
+   "source": "ho-plan",
+   "statement": "Et prosjekt om felles drift av kjøkken for omsorgen og barnehagen er satt på vent til 2027–2028. Kjøkkenet er sårbart når mange er syke.",
+   "passages": [
+    "Det har vært startet et utviklingsprosjekt sammen med barnehagen for å se på mulighetene for mer samarbeid og felles drift. På grunn av utskifting av nøkkelpersonell og tillitsvalgt er prosjektet satt på vent til 2027–2028.",
+    "Det gjør avdelingen sårbar ved høyt sykefravær."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "ho-syk": {
+   "source": "ho-ars",
+   "statement": "Sykefraværet på sykehjemmet økte fra 2024 til 2025 og var i 2025 om lag dobbelt så høyt som i kommunen samlet.",
+   "passages": [
+    "Holtålen kommune hadde i 2025 et sykefravær på 11%, dette er en økning fra 10,3% fra året før.",
+    "Sykehjemmet 7,5 12,1 11,1 15,2 22,5",
+    "TOTALT for kommunen 7,0 10,9 7,4 10,4 11"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "ho-hov": {
+   "source": "ho-plan",
+   "statement": "Planforslaget sier at Hov skole får langt færre timer med to lærere, og at det blir færre timer å bruke når noen er syke.",
+   "passages": [
+    "Høsten 2026 har Hov skole 37 undervisningstimer der det er to lærere inn i timene, fordelt på 1.-10 trinn. Disse 37 ekstratimene blir også brukt som vikartimer når noen er syk/borte. Dette vil bli redusert til 10 undervisningstimer på 1.-10.trinn der det er to lærere i timene, og det blir færre timer som kan omdisponeres til vikartimer."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/5"
+  },
+  "ho-sfo": {
+   "source": "ho-plan",
+   "statement": "Planforslaget sier at SFO må få kortere åpningstid fra 1. januar 2027, slik at kommunen har folk nok til leksehjelpen den er pålagt å gi.",
+   "passages": [
+    "må vi fremover redusere åpningstiden på SFO fra kl 06.30-16.30 til kl 07.00-16.00 fra 1/1-27.",
+    "Vi må derfor redusere åpningstiden på SFO i årene fremover, for å kunne greie å drifte leksehjelpen som er lovpålagt."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/5"
+  },
+  "ho-barn": {
+   "source": "ho-plan",
+   "statement": "Kommunen regner med flere barn i barnehagene våren 2027 enn i 2026, og omtrent samme nivå høsten 2027.",
+   "passages": [
+    "Med utgangspunkt i fødselstallene for 2026 forventes barnetallet å holde seg på omtrent samme nivå høsten 2027. Dette innebærer en økning i barnetallet sammenlignet med 2026."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/4"
+  },
+  "ho-egen": {
+   "source": "ho-plan",
+   "statement": "Kommunen skriver at fødsels- og barnetallene har vært betydelig høyere enn SSB ventet. Egne beregninger sier at mindre kan flyttes fra barnehage til omsorg enn i mange andre kommuner.",
+   "passages": [
+    "Fødsels- og barnetall har vært betydelig høyere enn prognosene har lagt til grunn.",
+    "Disse beregningene indikerer at kommunen i mindre grad enn mange andre kommuner vil kunne omprioritere ressurser fra barnehageområdet til pleie- og omsorgssektoren."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/budsum"
+  },
+  "ho-brakke": {
+   "source": "ho-plan",
+   "statement": "Haltdalen barnehage har siden 2018 brukt en brakke i tillegg til egne lokaler. Kommunen skriver at brakken er slitt og lite egnet.",
+   "passages": [
+    "Siden 2018 har det derfor vært benyttet tilleggsareal i form av et eksternt brakkebygg bestående av ni moduler.",
+    "I tillegg er brakkebygget preget av slitasje etter mange års bruk."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/4"
+  },
+  "ho-bygg": {
+   "source": "ho-plan",
+   "statement": "For Haltdalen anbefales en ny brakke til skolen og ombygging av skolerom til barnehage. For Hov skole anbefales videre planlegging av et tilbygg. Endelig beslutning om å bygge er ikke tatt.",
+   "passages": [
+    "For Haltdalen anbefales ny brakkerigg for skoleformål og ombygging av eksisterende skolearealer til barnehageformål. For Hov skole anbefales videre planlegging av et tilbygg på om lag 100 m² og ombygging av «SFO-delen». Administrasjonen arbeider videre med detaljprosjektering og kostnadsberegning før endelig investeringsbeslutning fattes."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/investmentplan"
+  },
+  "ho-2028": {
+   "source": "ho-plan",
+   "statement": "Planforslaget har penger til avlastningsbolig og fornyelse av legekontoret i 2028, og til skolebygg i 2027 og 2028.",
+   "passages": [
+    "Investeringsprosjekter 2027 2028 2029 2030 2027-30 Finans Avlastningsbolig Lenke åpnes i Sprettoppvindu 0 14 000 0 0 14 000",
+    "Fornyelse legekontor Lenke åpnes i Sprettoppvindu 0 5 000 0 0 5 000",
+    "Oppgradering formålsbygg - skole Lenke åpnes i Sprettoppvindu 21 000 6 250 0 0 27 250"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/generic/summary/investmentplan"
+  },
+  "ho-eiendom": {
+   "source": "ho-plan",
+   "statement": "Planforslaget sier at kommunen bør selge eller på annen måte kvitte seg med bygg den ikke trenger, og at det må bli færre bygg.",
+   "passages": [
+    "Eiendommer eller bygninger som kommunen ikke har behov for bør avhendes.",
+    "En reduksjon i bygningsportefølge er nødvendig for at kommunen ikke skal bli nødt til å øke ressurser til drift."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/3"
+  },
+  "ho-ski": {
+   "source": "ho-plan",
+   "statement": "Planforslaget vil utrede andre eierformer for Ålen skisenter, også salg, og andre måter å eie Ålentorget på.",
+   "passages": [
+    "Dette omfatter blant annet en utredning av muligheten for salg av anlegget til eksterne aktører eller andre modeller som kan sikre fortsatt drift av anlegget med lavere økonomisk belastning for kommunen.",
+    "Kommunen eier et næringsbygg som i dag benyttes både til kommunale formål gjennom bibliotekdrift og til utleie til private næringsdrivende."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/8"
+  },
+  "ho-lonn": {
+   "source": "ho-plan",
+   "statement": "Holtålen er vertskommune for regnskap og Os for lønn i et samarbeid mellom kommuner. En analyse ser på hvordan de kan organisere arbeidet videre.",
+   "passages": [
+    "Lønn- og regnskapsfunksjonen er i dag organisert som interkommunale samarbeid hvor Holtålen er vertskommune for regnskap og Os for lønn.",
+    "Det pågår en mulighetsanalyse for å vurdere hvordan lønns- og regnskapsfunksjonen kan videreutvikles ytterligere, med mål om økt kvalitet, effektivitet og robusthet."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/2"
+  },
+  "ho-ima": {
+   "source": "ho-plan",
+   "statement": "Så lenge avtalen om IMA gjelder, må Holtålen stille med lege i en del av en stilling.",
+   "passages": [
+    "Så lenge avtale med IMA opprettholdes, plikter Holtålen kommune å stille med 20% IMA-lege."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/6"
+  },
+  "ho-roros": {
+   "source": "ho-plan",
+   "statement": "Når sykehjemmet er fullt, må pasienter i perioder vente på sykehuset eller ved IMA på Røros.",
+   "passages": [
+    "Dette fører til at pasienter i perioder må vente på sykehuset eller ved IMA på Røros før de kan få plass i kommunen."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/budsa/orgstructuremain/7"
+  },
+  "nou12": {
+   "source": "nou12",
+   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027. Utvalget anbefaler at staten ved spesialisthelsetjenesten tar over legevakt og legevaktsentraler, og at små kommuner slås sammen.",
+   "passages": [
+    "Fristen for å sende inn høringssvar er 2. februar 2027"
+   ]
+  },
+  "ho-robek": {
+   "source": "robek",
+   "statement": "Holtålen står i ROBEK, registeret over kommuner i økonomisk ubalanse. Registeret var sist oppdatert 9. oktober 2026."
+  }
+ },
+ "sources": {
+  "ho-plan": {
+   "publisher": "Holtålen kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, forslaget som var på høring",
+   "url": "https://pub.framsikt.net/2027/holtalen/bm-2027-okonomi-_og_handlingsplan_2027-2030#/",
+   "read_on": "2026-12-25"
+  },
+  "ho-akt": {
+   "publisher": "Holtålen kommune",
+   "title": "Økonomi og handlingsplan 2027–2030 er nå lagt ut til høring",
+   "url": "https://www.holtalen.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030-er-na-lagt-ut-til-horing.59950.aspx",
+   "read_on": "2026-12-25"
+  },
+  "ho-ars": {
+   "publisher": "Holtålen kommune",
+   "title": "Årsmelding 2025, vedlegg til kontrollutvalgets møte 4. juni 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/12/0004-Vedlegg-Arsregnskap-og-arsberetning-2025.pdf",
+   "read_on": "2026-12-25"
+  },
+  "ho-ku": {
+   "publisher": "Konsek Trøndelag IKS",
+   "title": "Møteprotokoll, kontrollutvalget i Holtålen kommune 19. november 2026",
+   "url": "https://www.konsek.no/wp-content/uploads/2025/12/Moteprotokoll-kontrollutvalgets-mote-19.11.2026.pdf",
+   "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "publisher": "Helse- og omsorgsdepartementet",
+   "title": "Høring: NOU 2026: 12 Én helsetjeneste",
+   "url": "https://www.regjeringen.no/no/dokumenter/horing-nou-202612-en-helsetjeneste/id3190689/",
+   "read_on": "2026-12-22"
+  },
+  "robek": {
+   "publisher": "Kommunal- og distriktsdepartementet",
+   "title": "Kommuner som er oppført i ROBEK",
+   "url": "https://www.regjeringen.no/no/tema/kommuner-og-regioner/kommuneokonomi/robek-2/kommuner-som-er-oppfort-i-registeret/id415422/",
+   "read_on": "2026-12-22"
+  }
+ },
+ "figures_sha256": "36dcd6dbcf225f21ffeaf212651fd95751b5d901671c05afdad2384dd7cda7e4"
+}

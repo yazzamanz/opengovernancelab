@@ -1,0 +1,585 @@
+{
+ "id": "kommune_brief-4216",
+ "kind": "kommune_brief",
+ "region_code": "4216",
+ "written_on": "2026-12-25",
+ "generated_by": {
+  "model": "Claude Opus",
+  "version": "5.6"
+ },
+ "review_status": "unreviewed",
+ "headline": {
+  "kind": "analyse",
+  "text": "Regnskapet for 2026 avgjør om dere havner i ROBEK. Samtidig må drikkevannet på Birkeland bli renere.",
+  "facts": [
+   "bi-robek",
+   "bi-prognose",
+   "bi-pfas",
+   "bi-pfas-ny"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Går regnskapet for 2026 i minus, blir kommunen meldt inn i ROBEK våren 2027, sier kommunedirektøren. Den siste prognosen viste merforbruk. Kommunedirektøren regner likevel med at året ender bedre, slik det har gjort før.",
+   "facts": [
+    "bi-robek",
+    "bi-prognose"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har lite å gå på hvis det går galt. Oppsparte midler var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} prosent i landet. Drikkevannet på Birkeland har for mye PFAS, og løsningen er ikke valgt.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "bi-pfas",
+    "bi-pfas-ny"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg haster: hva dere gjør hvis regnskapet går i minus, hvordan vannet skal bli rent, og om Herefoss oppvekstsenter skal legges ned.",
+   "facts": [
+    "bi-robek",
+    "bi-pfas-ny",
+    "bi-herefoss"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Mulig innmelding i ROBEK",
+   "when": "Våren 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren sier at et negativt resultat for 2026 fører til innmelding i ROBEK våren 2027. Prognosen etter andre tertial viste merforbruk.",
+    "facts": [
+     "bi-robek",
+     "bi-prognose"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Også forslaget til økonomiplan har udekkede beløp hvert år til og med 2030. Et godt resultat for 2026 løser derfor ikke alt.",
+    "facts": [
+     "bi-hull",
+     "bi-res"
+    ]
+   }
+  },
+  {
+   "title": "Avløp blir dyrere, vann blir billigere",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok nye satser 10. desember. Kommunens eksempelbolig betaler mer for vann og avløp samlet i 2027. Gebyrlisten viser at avløp øker med mer enn halvparten, mens vann går ned med rundt en tredel.",
+    "facts": [
+     "bi-gebyr",
+     "bi-satser",
+     "bi-prisliste"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gebyret for vann går ned samtidig som dere leter etter en løsning på PFAS.",
+    "facts": [
+     "bi-satser",
+     "bi-pfas-ny"
+    ]
+   }
+  },
+  {
+   "title": "Herefoss oppvekstsenter kan bli lagt ned",
+   "when": "Fra august 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren viser til lavere kostnader hvis Herefoss oppvekstsenter legges ned fra august 2028. Det krever høring og egen politisk sak tidlig i 2027.",
+    "facts": [
+     "bi-herefoss"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skolen er liten og ligger over to mil fra Birkeland. Be om å få se skolevei, barnehageplasser og hva bygget skal brukes til i samme sak.",
+    "facts": [
+     "bi-fadelt",
+     "bi-herefoss"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for legevakt?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et statlig utvalg anbefaler at spesialisthelsetjenesten tar over legevakt, og at små kommuner slås sammen. Høringsfristen er 2. februar 2027.",
+    "facts": [
+     "nou12"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fristen går ut dagen før formannskapets første møte i 2027.",
+    "facts": [
+     "nou12",
+     "bi-moter",
+     "bi-region"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Kommunedirektørens forslag regner med raskere vekst enn SSB",
+   "kind": "analyse",
+   "text": "Forslaget til økonomiplan regner med rundt én prosent flere innbyggere hvert år. SSB venter at tallet går fra {pop:all:2026} til {pop:all:2030} i 2030, og det er omtrent halvparten så raskt. Veksten har vært svakere enn ventet før. Blir den det igjen, kommer det inn mindre penger enn planen viser.",
+   "facts": [
+    "bi-vekst",
+    "bi-vekst-for",
+    "pop:all:2026",
+    "pop:all:2030"
+   ]
+  },
+  {
+   "title": "Lavere vanngebyr mens vannet må bli renere",
+   "kind": "analyse",
+   "text": "Satsene for vann går ned i 2027. Samtidig er PFAS over grensen på Birkeland, og en varig løsning er ikke valgt. Forslaget har penger til reservevann i 2027. Se de to sakene sammen, så dere ikke bygger noe som ikke løser PFAS-problemet.",
+   "facts": [
+    "bi-satser",
+    "bi-pfas-ny",
+    "bi-reserve"
+   ]
+  },
+  {
+   "title": "Færre elever og flere eldre",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Tallet på innbyggere som er 80 år og eldre, går fra {pop:80+:2026} til {pop:80+:2030}, og til {pop:80+:2040} i 2040. I forslaget er pengene til heldøgns omsorgsboliger bare til et forprosjekt.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "bi-sykehjem",
+    "bi-bolig",
+    "bi-forprosjekt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis regnskapet for 2026 går i minus?",
+   "when": "Før regnskapet er klart våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere har nesten ingen buffer. Lånegjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, og forslaget regner med høyere rente i 2027.",
+    "facts": [
+     "key:free_reserve:2025",
+     "key:net_loan_debt:2025",
+     "bi-rente",
+     "bi-robek"
+    ]
+   },
+   "options": [
+    {
+     "field": "Drift",
+     "title": "Bestem nå hvilke tiltak som starter hvis tallet blir negativt",
+     "gives": "Dere velger selv, i ro, og ansatte og innbyggere vet hva som kan komme.",
+     "costs": "Skaper uro om tjenester som kanskje ikke blir rørt.",
+     "facts": [
+      "bi-robek",
+      "bi-hull"
+     ]
+    },
+    {
+     "field": "Formue og gjeld",
+     "title": "Få utredet om noe av verdipapirene bør selges for å betale ned lån",
+     "gives": "Kan gi lavere renteutgifter og mindre risiko. Forslaget til budsjett bygger på høyere avkastning enn dere har hatt i snitt.",
+     "costs": "Dere mister avkastningen i gode år, og det dekker ikke i seg selv et hull i driften.",
+     "facts": [
+      "bi-portef",
+      "bi-rente"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Undersøk hvilke oppgaver dere kan dele med nabokommunene",
+     "gives": "Kan gi færre sårbare enkeltstillinger og lavere faste kostnader.",
+     "costs": "Tar tid, og dere styrer mindre selv.",
+     "facts": [
+      "bi-region",
+      "bi-hull"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal vannet på Birkeland bli rent, og hvem betaler?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Grenseverdien gjelder allerede, og nye prøver bekreftet funnet. Kommunen skriver at tiltak vurderes.",
+    "facts": [
+     "bi-pfas",
+     "bi-pfas-ny"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Få et forslag til rensing av PFAS i vannverket, med pris og tidsplan",
+     "gives": "Tar tak i problemet i det vannverket dere har.",
+     "costs": "Kan gi høyere gebyr og faste kostnader til drift.",
+     "facts": [
+      "bi-pfas-ny",
+      "bi-satser"
+     ]
+    },
+    {
+     "field": "Vannkilde",
+     "title": "Prøv om reservevannet kan gi renere vann til Birkeland",
+     "gives": "Ett prosjekt kan gi både reserve og bedre vann.",
+     "costs": "Reservevannet kan bli forsinket, og kilden må testes for PFAS først.",
+     "facts": [
+      "bi-reserve",
+      "bi-pfas-ny"
+     ]
+    },
+    {
+     "field": "Miljø",
+     "title": "Finn ut hvor forurensningen kommer fra før dere velger",
+     "gives": "Kan stanse problemet ved kilden og vise om andre bør betale.",
+     "costs": "Kan ta lang tid, og innbyggerne venter på rent vann.",
+     "facts": [
+      "bi-pfas-ny"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skje med Herefoss oppvekstsenter?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter færre barn i skolealder fram til 2040, også når tallet på små barn øker noe. Pengene er knappe, men avstanden er lang for dem som bor der.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2040",
+     "pop:1-5:2026",
+     "pop:1-5:2040",
+     "bi-hull",
+     "bi-fadelt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Legg ned fra august 2028, som skissert",
+     "gives": "Kan gi lavere utgifter til drift og et større miljø for elevene.",
+     "costs": "Lengre skolevei, og bygda mister et samlingssted.",
+     "facts": [
+      "bi-herefoss",
+      "bi-fadelt"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Behold skolen, men del ledelse og lærere med en annen skole",
+     "gives": "Kan gi lavere kostnader uten at de yngste må reise.",
+     "costs": "Sparer trolig mindre, og reisetid for lærerne koster også.",
+     "facts": [
+      "bi-herefoss",
+      "bi-fadelt"
+     ]
+    },
+    {
+     "field": "Bygdeutvikling",
+     "title": "Behold skolen i noen år, med et avtalt lavest tall på barn",
+     "gives": "Bygda får tid til å skaffe flere familier, og alle vet hva som gjelder.",
+     "costs": "Dere utsetter lavere utgifter mens økonomien er svak.",
+     "facts": [
+      "bi-herefoss",
+      "bi-hull",
+      "pop:6-15:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret vedtok budsjettet 10. desember 2026, men vi fikk ikke lest selve vedtaket. Der ikke annet står, bygger teksten på kommunedirektørens forslag fra november. Kommunestyret kan ha endret det, også om Herefoss.",
+  "Vi har ikke funnet hva tiltak mot PFAS vil koste, eller hvor forurensningen kommer fra.",
+  "Kommunens egne prosenter for resultat og oppsparte midler i 2025 er ikke helt like SSBs. Bildet er det samme: bufferen er svært liten."
+ ],
+ "facts": {
+  "bi-robek": {
+   "source": "bi-pres",
+   "statement": "Kommunedirektøren sa til kommunestyret 5. november 2026 at et negativt resultat for 2026 fører til at kommunen blir meldt inn i ROBEK våren 2027.",
+   "passages": [
+    "Dersom resultatet for 2026 blir negativt, vil dette medføre at kommunen blir meldt inn på ROBEK- registeret i løpet av våren 2027."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-prognose": {
+   "source": "bi-bud",
+   "statement": "Prognosen etter andre tertial viser merforbruk i 2026. Kommunedirektøren regner likevel med at resten av merforbruket fra 2024 dekkes inn i 2026, fordi årsresultatet tidligere har blitt bedre enn prognosen.",
+   "passages": [
+    "Årsprognose utarbeidet pr. 2. tertial viser et merforbruk på kr 12,2 mill. i 2026.",
+    "forutsetter kommunedirektøren at gjenstående udekket merforbruk fra 2024, kr 6,4 mill., dekkes inn i 2026. Dette med bakgrunn at historikk har vist at årsresultatet har blitt betydelig bedre enn årsprognoser utarbeidet pr. 2. tertial."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/budsum"
+  },
+  "bi-hull": {
+   "source": "bi-pres",
+   "statement": "Kommunedirektørens forslag til økonomiplan har et udekket beløp i hvert av årene 2027–2030. Det er størst i 2027 og minst i 2030.",
+   "passages": [
+    "Økonomiplanen viser udekket merforbruk i hvert av årene i planperioden med henholdsvis:",
+    "2027: 10,6 mill. (28,3) • 2028: 8,9 mill. (7,5) • 2029: 5,3 mill. (4,9) • 2030 : 1,5 mill."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-res": {
+   "source": "bi-bud",
+   "statement": "I kommunedirektørens forslag er netto driftsresultat negativt i 2027 og 2028 og svakt positivt i 2029 og 2030. Kommunestyrets eget mål er et overskudd over tid.",
+   "passages": [
+    "I forslag til økonomiplan for 2027 - 2030 er netto driftsresultat negativt i 2027 og 2028, mens det er et svakt positivt i 2029 og 2030.",
+    "Kommunestyret har vedtatt finansielle måltall. Herav at netto driftsresultat over tid skal utgjøre 2% av kommunens brutto driftsinntekter."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/prfrev"
+  },
+  "bi-vekst": {
+   "source": "bi-bud",
+   "statement": "Forslaget til økonomiplan regner med at innbyggertallet øker med omtrent én prosent hvert år. Lavere vekst gir lavere skatteinntekter.",
+   "passages": [
+    "Det er lagt inn forutsetning om at antall innbyggere i kommunen vil øke med 1% hvert år fra dagens nivå.",
+    "En eventuell befolkningsvekst vil være en økonomisk oppside, mens en lavere innbyggervekst vil medføre lavere skatteinntekter."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/budsum"
+  },
+  "bi-vekst-for": {
+   "source": "bi-helse",
+   "statement": "Kommunens helse- og omsorgsplan sier at befolkningsveksten ikke har vært så sterk som ventet i 2010.",
+   "passages": [
+    "Befolkningsveksten i Birkenes kommune har ikke vært så sterk som forespeilet. Det er i dag 600 færre innbyggere i Birkenes enn fremskrevet i 2010."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-portef": {
+   "source": "bi-bud",
+   "statement": "Kommunen har penger plassert langsiktig i verdipapirer. Forslaget til budsjett for 2027 regner med klart høyere avkastning enn snittet for de fem årene fram til september 2025. Det finnes ikke et eget fond som buffer mot svingninger.",
+   "passages": [
+    "Frem til og med september 2025 har kommunen hatt en gjennomsnittlig avkastning på 3,4 % de siste 5 årene. I forslag til budsjett for 2027 er det forutsatt en avkastning på 6,5 %, anslått til kr 7,0 mill., og det samme pr. år i planperioden frem til 2030 .",
+    "I dag har ikke kommunen et spesifikt fond hvor det er avsatt midler til dette formålet."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/budsum"
+  },
+  "bi-rente": {
+   "source": "bi-bud",
+   "statement": "Kommunedirektørens forslag regner med høyere rente på lånene i 2027 enn i det opprinnelige budsjettet for 2026.",
+   "passages": [
+    "er det beregnet en gjennomsnittlig lånerente på 5,1% i 2027 og 5,2 % i 2028, 5,1 % i 2029 og 5,0 % i 2030.",
+    "Til sammenligning var kommunens gjennomsnittsrente i opprinnelig budsjett 2026 4,4%."
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/budsum"
+  },
+  "bi-gebyr": {
+   "source": "bi-avg",
+   "statement": "Kommunestyret vedtok 10. desember nye satser for 2027. Kommunens eksempelbolig med offentlig vann og avløp betaler mer i 2027 enn i 2026 for vann og avløp samlet.",
+   "passages": [
+    "Kommunestyret i Birkenes vedtok 10. desember nye satser for kommunale avgifter og eiendomsskatt for 2027.",
+    "En bolig tilknyttet offentlig vann og avløp med vannforbruk på 120 m3, betalte i 2026 kr 14.458 i vann- og avløpsgebyrer.",
+    "Den samme boligen – med 120 m3 vannforbruk – vil i 2027 betale kr 17.167."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-satser": {
+   "source": "bi-bud",
+   "statement": "Gebyrlisten i budsjettforslaget viser at satsene for avløp øker med mer enn halvparten fra 2026 til 2027, mens satsene for vann går ned med rundt en tredel.",
+   "passages": [
+    "Gebyr Sats 2026 Sats 2027 Endring i kr Endring i % Trendpil Merknad Abn.gebyr avløp pr. boenhet 4 752 7 437 2 685 57% Abn.gebyr avløp pr. bruksenhet (næring) 4 752 7 437 2 685 57% Abn.gebyr vann pr. bruksenhet (næring) 3 762 2 445 -1 317 -35% Abn.gebyr vann pr.boenhet 3 761,65 2 445,00 -1 316,65 -35,00% Forbruksgebyr for avløp (pr. m3) 27,83 45,76 17,93 64,43% Forbruksgebyr for vann (pr. m3) 21,71 14,95 -6,76 -31,14%"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/feesmanagemant"
+  },
+  "bi-prisliste": {
+   "source": "bi-pris",
+   "statement": "Kommunens prisliste for 2027 har de samme satsene for vann og avløp som gebyrlisten i budsjettforslaget.",
+   "passages": [
+    "Kommunale gebyrer inkl. mva Budsjett 2027 Enhet Årsgebyr (= forbruksgebyr + abonnementsgebyr) Forbruksgebyr for vann 14,95 pr m³ Forbruksgebyr for avløp 45,76 pr m³ Abn. gebyr vann pr. boenhet 2 445 år",
+    "Abn. gebyr avløp pr. boenhet 7 437 år"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-pfas": {
+   "source": "bi-pfas1",
+   "statement": "Vannprøver fra Birkeland vannverk viste mer av miljøgiften PFAS enn grenseverdien tillater. Grenseverdien trådte i kraft 1. januar 2026. Kommunen sier at det ikke er akutt helsefare, og at risikoen er knyttet til høyt inntak over lang tid.",
+   "passages": [
+    "Rutinemessige vannprøver viser at drikkevannet fra Birkeland vannverk inneholder verdier av miljøgiften PFAS som ligger over den lovlige grenseverdien.",
+    "Dette overskrider den nye grenseverdien i drikkevannsforskriften på 4,0 ng/L, som trådte i kraft 1. januar 2026.",
+    "Helserisikoen er knyttet til et høyt inntak over lang tid."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-pfas-ny": {
+   "source": "bi-pfas2",
+   "statement": "Nye prøver i november 2026 bekreftet funnet. Kommunen kartlegger omfanget og vurderer tiltak som kan gi en varig løsning.",
+   "passages": [
+    "Oppdatering om PFAS i drikkevannet fra Birkeland vannverk - 17.11.2026",
+    "Analysene viser at nivåene av PFAS fortsatt ligger over grenseverdien i drikkevannsforskriften.",
+    "Samtidig vurderes ulike tiltak og løsninger for å kunne redusere PFAS-nivåene i drikkevannet og sikre en varig løsning."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-reserve": {
+   "source": "bi-pres",
+   "statement": "Kommunedirektøren foreslår penger til reservevann for Birkeland i 2027.",
+   "passages": [
+    "Investeringer i planperioden (mill.kr.) • Vann og avløp, 32,8 • Reservevann Birkeland, 10,5 (2027)"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-herefoss": {
+   "source": "bi-pres",
+   "statement": "Kommunedirektørens handlingsplan viser lavere kostnader ved å legge ned Herefoss oppvekstsenter fra august 2028. Det krever høring og en egen politisk sak tidlig i 2027.",
+   "passages": [
+    "Skolestruktur – Handlingsplanen synliggjør kostnadsreduksjon ved å legge ned Herefoss oppvekstsenter fra august 2028. Forutsetter høring med behandling i egen politisk sak tidlig i 2027"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-fadelt": {
+   "source": "bi-skole",
+   "statement": "Herefoss skole er en liten barneskole der flere trinn går sammen. Den ligger over to mil nord for Birkeland sentrum.",
+   "passages": [
+    "Herefoss barneskole er en fådelt grunnskole hvor undervisningen gis i 3 basisgrupper bestående av 1.-2. klasse, 3.-4. klasse og 5.-7. klasse. Skolen er plassert på tettstedet Herefoss, som ligger omtrent 23 km nord for Birkeland sentrum."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-sykehjem": {
+   "source": "bi-helse",
+   "statement": "Kommunen har redusert tallet på sykehjemsplasser til litt over halvparten av det det var, og styrket hjemmetjenestene.",
+   "passages": [
+    "Som en del av denne utviklingen har antall sykehjemsplasser blitt redusert fra 46 til 25, med én korttidsavdeling og to langtidsavdelinger.",
+    "kommunen har klart å balansere reduksjonen i sykehjemsplasser med en styrking av hjemmetjenestene."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-bolig": {
+   "source": "bi-bud",
+   "statement": "I forslaget til investeringer har posten for heldøgns omsorgsboliger små beløp i 2027 og 2028 og ingen penger i 2029 og 2030.",
+   "passages": [
+    "Investeringsprosjekter 2027 2028 2029 2030 2027-30 Blink kulturskole Lenke åpnes i Sprettoppvindu 0 0 400 0 400 Heldøgns omsorgsboliger Lenke åpnes i Sprettoppvindu 250 750 0 0 1 000"
+   ],
+   "read_on": "2026-12-25",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027#/generic/summary/investmentplan"
+  },
+  "bi-forprosjekt": {
+   "source": "bi-pres",
+   "statement": "Pengene til heldøgns omsorgsboliger i 2027 og 2028 er til et forprosjekt.",
+   "passages": [
+    "Heldøgns omsorgsboliger (forprosjekt), 1,0 (2027-2028)"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-region": {
+   "source": "bi-helse",
+   "statement": "Birkenes samarbeider om helse og omsorg med de andre kommunene i Region Kristiansand.",
+   "passages": [
+    "Birkenes kommune samarbeider med kommunene i Region Kristiansand, seks kommuner til sammen. Nettverket arbeider i tråd med sentrale nasjonale, regionale og kommunale strategier innen helse og omsorg."
+   ],
+   "read_on": "2026-12-25"
+  },
+  "bi-moter": {
+   "source": "bi-moter",
+   "statement": "Møteoversikten har 3. februar 2027 som første møte i formannskapet og 11. februar 2027 som første møte i kommunestyret i 2027.",
+   "passages": [
+    "3. februar 2027 Formannskapet Tid 09:30",
+    "11. februar 2027 Kommunestyret Tid 17:00"
+   ],
+   "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "source": "nou12",
+   "statement": "NOU 2026: 12 er på høring med frist 2. februar 2027. Utvalget anbefaler at staten ved spesialisthelsetjenesten tar over legevakt og legevaktsentraler, og at små kommuner slås sammen.",
+   "passages": [
+    "Fristen for å sende inn høringssvar er 2. februar 2027"
+   ]
+  }
+ },
+ "sources": {
+  "bi-bud": {
+   "publisher": "Birkenes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag",
+   "url": "https://pub.framsikt.net/2027/birkenes/bm-2027-okonomiplan_2027",
+   "read_on": "2026-12-25"
+  },
+  "bi-pres": {
+   "publisher": "Birkenes kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030, presentasjon for kommunestyret 5. november 2026",
+   "url": "https://www.birkenes.kommune.no/globalassets/arsrapporter/presentasjon-for-kommunestyret-05.11.26-av-kommunedirektorens-forslag-til-budsjett-2027-og-okonomiplan-2027---2030.pdf",
+   "read_on": "2026-12-25"
+  },
+  "bi-avg": {
+   "publisher": "Birkenes kommune",
+   "title": "Kommunale avgifter 2027",
+   "url": "https://www.birkenes.kommune.no/nyhetsarkiv/kommunale-avgifter-2027/",
+   "read_on": "2026-12-25"
+  },
+  "bi-pris": {
+   "publisher": "Birkenes kommune",
+   "title": "Kommunale gebyrer, prisliste for 2027",
+   "url": "https://www.birkenes.kommune.no/globalassets/prisliste-kommunale-gebyrer-2027.pdf",
+   "read_on": "2026-12-25"
+  },
+  "bi-pfas1": {
+   "publisher": "Birkenes kommune",
+   "title": "Påvist PFAS over grenseverdien i drikkevannet fra Birkeland vannverk",
+   "url": "https://www.birkenes.kommune.no/nyhetsarkiv/melding-fra-birkeland-vannverk/",
+   "read_on": "2026-12-25"
+  },
+  "bi-pfas2": {
+   "publisher": "Birkenes kommune",
+   "title": "Oppdatering om PFAS i drikkevannet fra Birkeland vannverk",
+   "url": "https://www.birkenes.kommune.no/nyhetsarkiv/oppdatering-om-pfas-i-drikkevannet-fra-birkeland-vannverk---17.11.2026/",
+   "read_on": "2026-12-25"
+  },
+  "bi-helse": {
+   "publisher": "Birkenes kommune",
+   "title": "Helse- og omsorgsplan 2026–2040, vedtatt av kommunestyret 26. mars 2026",
+   "url": "https://www.birkenes.kommune.no/globalassets/helse-og-omsorgsplan-2026-2040-vedtatt-kommunestyret-26.03.26.pdf",
+   "read_on": "2026-12-25"
+  },
+  "bi-skole": {
+   "publisher": "Birkenes kommune",
+   "title": "Herefoss skole",
+   "url": "https://www.birkenes.kommune.no/innhold/barnehage-og-skole/skole2/herefoss-skole/",
+   "read_on": "2026-12-25"
+  },
+  "bi-moter": {
+   "publisher": "Birkenes kommune",
+   "title": "Møteoversikt",
+   "url": "https://innsynpluss.onacos.no/birkenes/moteoversikt/",
+   "read_on": "2026-12-25"
+  },
+  "nou12": {
+   "publisher": "Helse- og omsorgsdepartementet",
+   "title": "Høring: NOU 2026: 12 Én helsetjeneste",
+   "url": "https://www.regjeringen.no/no/dokumenter/horing-nou-202612-en-helsetjeneste/id3190689/",
+   "read_on": "2026-12-22"
+  }
+ },
+ "figures_sha256": "4b862721e2de3564c743e4feb211f2cf52e0035ab382b2990e930cbf47fd46a1"
+}
