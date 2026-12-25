@@ -387,6 +387,22 @@ def _figure(fact: Mapping[str, Any], tables: Mapping[str, Any]) -> tuple[dict[st
             "exact": ssbexact.parts_of(fact["table"], fact["column"], row, line, today)}, None
 
 
+def grounds_now(sheet: Mapping[str, Any], tables: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The figures a sheet rests on as this build has them, also when the sheet itself no longer fits and is left out (issue #470).
+
+    Whoever kept a decision made on the sheet can then see which figure has moved. Only the figures and the sentence each stands
+    in, with the table, the column and the key that say which figure it is; nothing the sheet concludes from them."""
+    rows = []
+    for name in _used(sheet):
+        fact = sheet["facts"][name]
+        found = _figure(fact, tables)[0] if fact["from"] == "build" else None
+        if found:
+            value, unit = found["figure"]["value"], found["figure"]["unit"]
+            rows.append({"id": name, "statement": fact["statement"].replace("{value}", written(value, unit)), "value": value,
+                         **{k: found["figure"][k] for k in ("table", "column", "key", "period")}, "title": found["title"], "url": found["url"]})
+    return rows
+
+
 def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any], service_areas: set[str]) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a sheet that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 

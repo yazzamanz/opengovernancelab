@@ -38,7 +38,7 @@ class FakeSsb:
         query = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
         assert query["Tid"] == ("top(5)" if table == "12143" else "top(1)") and query[users.REGION] == "*"
         other_names = [n for n in query if n not in (users.REGION, "ContentsCode", "Tid")]
-        dims = {users.REGION: self.regions, **{n: query[n].split(",") for n in other_names},
+        dims = {users.REGION: self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
                 "ContentsCode": query["ContentsCode"].split(","), "Tid": ["2024", "2025"] if table == "12143" else ["2025"]}
         names = list(dims)
         values, status = [], {}

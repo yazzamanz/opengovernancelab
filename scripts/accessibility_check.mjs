@@ -86,6 +86,7 @@ export const ROUTES = [
   { name: "outdated-references", at: "outdated-references" },
   { name: "reporting", at: "reporting" },
   { name: "kor-duty", from: "reporting" },
+  { name: "landet", at: "landet" },
   { name: "departementer", at: "departementer" },
   { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
@@ -103,6 +104,7 @@ export const ROUTES = [
   { name: "om-dataene", at: "om-dataene" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
+  { name: "personvern", at: "personvern" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
 ];
