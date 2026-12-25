@@ -468,7 +468,7 @@
   @media (min-width:80rem){.wb{grid-template-columns:minmax(0,1fr) minmax(0,min(44%,44rem));align-items:start}}
   @media (min-width:80rem) and (min-height:40rem){.wb-text{position:sticky;top:8rem;max-height:calc(100vh - 9rem);display:flex;flex-direction:column} .wb-text>*{flex:none} .wb-text .wb-preview{flex:1 1 auto;overflow:auto;min-height:10rem}}
   @media print{.wb-work,.wb-steps,.wb-copy,.wb-missing{display:none} .wb-text{position:static;max-height:none}.wb-text .wb-preview{overflow:visible}}
-  .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
+  .o-sec{padding-top:52px} #k-robek h3{margin:22px 0 8px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 
   /* sekken */
@@ -483,7 +483,7 @@
 
   /* vær oppmerksom på */
   .o-watch{list-style:none;margin:20px 0 0;padding:0;position:relative}
-  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start} .o-watch li.plain{grid-template-columns:1fr}
   .o-watch .mini{width:108px;height:88px;overflow:visible} .o-watch .mini text{font-size:12px;fill:var(--soft)}
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
@@ -552,6 +552,12 @@
   .l-key{display:inline-block;box-sizing:border-box;width:16px;height:12px;border-radius:2px;flex:none} .landet .l-legend{display:flex;gap:6px 18px;border-top:0;padding:0;margin:6px 0;max-width:none} .l-legend li{max-width:none}
   .l-choices{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0} .l-choices>label{display:grid;gap:4px} .l-choices input[type=number]{min-height:44px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px} .l-choice{border:0;padding:0;margin:0} .l-choice legend{padding:0;font-weight:500} .l-choice label{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-right:16px}
   @media (max-width:46rem){.l-bars li{grid-template-columns:minmax(0,1fr);padding:9px 0} .landet>section{margin:32px 0}}
+  /* a ministry's page (issue #634) */
+  .d-glance{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px 28px;max-width:none} .d-glance li{display:flex;flex-direction:column;max-width:none;border-top:2px solid var(--accent);padding-top:8px} .d-glance strong{font-size:1.6rem;font-weight:650;line-height:1.25} .d-glance a{padding:4px 0}
+  .d-cards{list-style:none;padding:0;margin:0;display:grid;gap:0 48px;max-width:none} .d-cards li{max-width:none;border-top:1px solid var(--line);padding:12px 0} .landet .d-cards h3{margin:0 0 4px} .d-cards p{margin:0 0 6px} .d-facts{font-variant-numeric:tabular-nums}
+  @media (min-width:60rem){.d-cards{grid-template-columns:1fr 1fr}}
+  .d-line{margin:0 0 30px} .d-first{display:block;margin-top:4px;max-width:70ch} .d-audits>details,.d-audits>details details{border-top:1px solid var(--line)} .d-audits summary{min-height:44px;padding:10px 0;cursor:pointer} .d-audits summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .d-in{padding:0 0 12px 18px} .d-in h4{margin:12px 0 4px}
+  @media (min-width:60rem){.ki-ideas .ki-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:8px 36px}}
   @media (forced-colors:active){.l-bar,.l-key{forced-color-adjust:none}}
   .ki-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0;max-width:none;padding:10px 20px;background:var(--tint);border-bottom:2px dashed var(--accent)}
   .ki .ki-kind{margin:0 4px 0 0;background:none;color:var(--ink);border:1px solid var(--soft)} .ki .ki-analyse{border-style:dashed} .ki .ki-forslag{border-style:dotted;border-width:2px}

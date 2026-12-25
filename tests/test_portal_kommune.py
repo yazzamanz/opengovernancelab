@@ -229,7 +229,7 @@ def test_any_official_name_finds_a_kommune_and_a_shared_name_gives_a_choice(tmp_
 def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
     source = (LAB.parent / "kommune.js").read_text("utf-8")
     assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
-    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no"}   # the link to the dataset; nothing is asked there
+    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no"}   # links to the dataset and to SSB's tables; nothing is asked there
     assert set(re.findall(r'fetch\("([^"]+)"', source)) == {"data/kommunegrenser.json"}
     assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
 

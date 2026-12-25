@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
+from stortinget import api
 from stortinget import recommendations as step
 from stortinget.__main__ import run_recommendations
 
@@ -63,6 +64,42 @@ def test_a_recommendation_read_before_is_not_asked_for_again(tmp_path, monkeypat
     asked.clear()
     second = run_recommendations(tmp_path / "b", newest=2019, get=get, pause=0, before=before)
     assert second["records"] == 2 and [a for a in asked if "publikasjonid" in a] == [a for a in asked if a.endswith("=inns-2")]
+
+
+def test_a_paragraph_that_names_only_members_of_stortinget_is_marked_and_every_text_is_stored_as_it_is(tmp_path, monkeypatch):
+    """By Stortinget's own list for the period; a deputy only among the committee's members. The names are made up."""
+    monkeypatch.setattr("stortinget.__main__.FEWEST_RECOMMENDATIONS", 1)
+    monkeypatch.setattr("stortinget.__main__.FIRST_RECOMMENDATIONS", 2019)
+    said = {"member": "Komiteen, medlemmene fra Arbeiderpartiet, Kari Testesen og lederen Ola Vara Prøvesen, viser til § 1 i loven.", "proposer": "Representanten Kari Testesen har foreslått å endre § 1 i loven.",
+            "deputy elsewhere": "Et høringssvar fra Ola Vara Prøvesen gjelder § 1 i loven.", "someone else": "Komiteen, medlemmene fra Høyre, Kari Testesen, viser til brev fra Per Eksempelsen om § 1.",
+            "party": "Etter § 1 gjelder dommen i saken Testesen mot Norge, slik departementet ser det.", "party with a member's name": "Etter § 1 gjelder dommen i saken Kari Testesen mot Norge."}
+    body = f"<Innstilling><Kapittel><Tittel>Merknader</Tittel>{''.join(f'<A>{t}</A>' for t in said.values())}</Kapittel></Innstilling>".encode()
+    people = [{"fornavn": "Kari ", "etternavn": "Testesen", "vara_representant": False}, {"fornavn": "Ola Vara", "etternavn": "Prøvesen", "vara_representant": True}]
+    asked = []
+
+    def get(address, *_, **__):
+        asked.append(address)
+        if "/representanter?" in address:
+            return json.dumps({"representanter_liste": people}).encode()
+        return body if "publikasjonid" in address else json.dumps({"publikasjoner_liste": [{"id": f"inns-{n}", "tittel": f"Innst. {n} L (2019–2020)"} for n in (1, 2)]}).encode()
+
+    manifest = run_recommendations(tmp_path, newest=2019, get=get, pause=0)
+    records = [json.loads(line) for line in (tmp_path / "storting_recommendations.jsonl").read_text("utf-8").splitlines()]
+    assert [[p["text"] for p in r["passages"]] for r in records] == [list(said.values())] * 2, "the build holds the others back, not the stored copy"
+    assert [[p["text"] for p in r["passages"] if p.get("names_members_only")] for r in records] == [[said["member"], said["proposer"]]] * 2 and manifest["passages_that_name_members_only"] == 4
+    [lists] = [a for a in asked if "/representanter?" in a]
+    assert "stortingsperiodeid=2017-2021" in lists, "asked for once"
+    stored = [{**r, "passages": [{**p, "names_members_only": True} for p in r["passages"]]} for r in records]
+    run_recommendations(tmp_path / "again", newest=2019, get=get, pause=0, before=stored)
+    assert [json.loads(line) for line in (tmp_path / "again" / "storting_recommendations.jsonl").read_text("utf-8").splitlines()] == records, "an old mark does not stand"
+    people.clear()
+    with pytest.raises(api.SourceError, match="2017-2021"):
+        run_recommendations(tmp_path, newest=2019, get=get, pause=0)
+
+
+@pytest.mark.parametrize("session, found", [("2000-2001", "1997-2001"), ("2001-2002", "2001-2005"), ("2024-2025", "2021-2025"), ("2025-2026", "2025-2029")])
+def test_the_period_a_session_is_in(session, found):
+    assert step.period(session) == found
 
 
 def test_a_recommendation_listed_without_its_letter_is_known_from_the_list_of_cases(tmp_path, monkeypatch):

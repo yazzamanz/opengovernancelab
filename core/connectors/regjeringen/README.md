@@ -149,3 +149,17 @@ One request to `robots.txt`, and then at most one to the feed regjeringen.no off
 - **Today the feed is not read.** On 23 December 2026 `robots.txt` answered 403 with a challenge page from a cloud session. The portal then says that the ministries' consultations could not be fetched.
 - **Licence.** The feed states none, so `licence_verified` is false. The build names the ground on which the short texts are quoted (`reuse_basis`, issue #456).
 - **An answer that is not the feed stops the command** (`FeedError`). It is never read as "no consultations".
+
+## The list of consultations, saved by a person (issue #576)
+
+```bash
+python -m regjeringen saved-list ~/Downloads/list.csv --saved-on 2026-12-25 --out data/derived/regjeringen
+```
+
+The site refuses programs the list of all consultations, but anyone can open it in a browser and save it: `https://www.regjeringen.no/no/dokument/hoyringar/oversyn-over-hoyringssaker/id546535/ExportAll/`. This command reads such a file and asks for nothing. It writes `consultation_list.jsonl`, in the shape of the feed's rows, with four fields the feed lacks: `ministry`, `deadline`, `status_as_written` and `list_saved`. `summary` is null, since the list has no text about each.
+
+- **Kept:** consultations sent, or with a deadline, in the 365 days before the day the file was saved, or later. The manifest says how many rows the list had, and names those left out because they have no date sent.
+- **The list is as old as the day it was saved** (`list_saved`). A consultation sent later is not in it, and a deadline moved since is not seen. A page that shows the rows says which day.
+- **A file that is not the list stops the command** (exit code 2), a challenge page saved by mistake among them.
+- **How it reaches the portal.** The file is kept as it was saved, but for one row whose title names a private person, in `core/connectors/regjeringen/saved/`, named by the day (`2026-12-25.csv`). It is a source for the build, not made by it. The build script reads the newest; the feed is asked for only when there is none or it cannot be read. To renew it: save the list again, take out the rows of `NAMES_A_PERSON` in `__main__.py` (and look for new titles that name a private person), add it under the new day's name and remove the old one. The command leaves those rows out in any case.
+- **On 25 December 2026:** 5,088 rows as saved, 335 kept, 75 of them with a deadline that day or later, from 16 ministries.
