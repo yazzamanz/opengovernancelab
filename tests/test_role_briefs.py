@@ -77,15 +77,23 @@ def test_what_the_gate_stops(tmp_path: Path, section: dict):
         assert not build.rows(KIND) and build.notes[KIND]["refused"][0]["reasons"] == [reason]
 
 
+def test_a_brief_may_propose_to_move_money_between_budgets(tmp_path: Path, section: dict):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    made = brief(section)
+    made["decisions"][0]["options"][0]["title"] = "Flytt penger fra skolen til omsorgen"
+    build = held(tmp_path, made)
+    assert build.notes[KIND]["refused"] == [] and len(build.rows(KIND)) == 1
+
+
 def test_a_brief_without_its_mark_stops_the_build(tmp_path: Path, section: dict):
     build = held(tmp_path, brief(section, review_status="reviewed"))
     assert [c["check"] for c in build.checks if not c["passed"]] == ["role brief: every brief names its model and version, its day and review_status unreviewed"]
 
 
-def test_every_role_without_a_page_of_its_own_has_one_brief_and_a_page():
+def test_every_role_but_the_kommuneleder_has_one_brief_and_a_page():
     assert sorted(b["role"] for b in BRIEFS) == sorted(ROLES)
     front, page = (ROOT / "site/portal/src/front.js").read_text("utf-8"), (ROOT / "site/portal/src/roles.js").read_text("utf-8")
-    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder", "folkevalgt"}
+    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder"}
     for role in ROLES:
         assert re.search(rf'\b{role}: \["', page) and re.search(rf"^    {role}: ", page, re.M), role
 

@@ -99,9 +99,6 @@ def test_before_a_role_is_chosen_every_persona_stands_with_its_challenge_and_wha
     roles = re.findall(r'^  ([a-z]+): \{ letter: "[A-Z]", name: "([^"]+)"', FRONT[FRONT.index("const ROLES = {"):], re.M)
     assert len(roles) == 9 and len(pages["alle"]["cards"]) == 9
     for (_, name), card in zip(roles, pages["alle"]["cards"]):
-        if name == "Folkevalgt":   # no challenge is written yet: the card asks the role's question and leads to the page before the meeting
-            assert card == "FolkevalgtHva skal avgjøres, og hva bør jeg spørre om?Gjør deg klar til møtet"
-            continue
         challenge, choice = card[len(name):].split("Du må velge: ")
         assert card.startswith(name) and len(challenge.split()) > 6 and len(choice.split()) > 4, card
     assert pages["naering"]["cards"] == [] and pages["naering"]["change"] == 1   # a chosen role opens with its own page, the others one press away
