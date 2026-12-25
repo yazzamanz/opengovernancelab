@@ -1807,7 +1807,7 @@ PYRAMID_IS = ("The pyramid is every law and central regulation in the build, wit
               "ministry of the documents they name most, which this project works out; guidance stands with the ministry that published it or that its publisher belongs to in the state budget for 2026, "
               "and where neither is known, with the ministry of the documents it names most. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
               "and an AI model found some of them. Most of the guidance is known by title, day and address only, from regjeringen.no's list of circulars and DFØ's list "
-              "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
+              "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. regjeringen.no turns our program away, so the ministries' circulars could not be read there by the build, and new ones are not fetched. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
               "counted in left_out and not drawn. Nothing is scored or ranked.")
 PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                       "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
@@ -3318,7 +3318,8 @@ NORWEGIAN: dict[str, str] = {
                  "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Veiledning er lagt hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet for 2026. "
                  "Er ingen av delene kjent, er den lagt hos departementet for dokumentene den viser mest til. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
                  "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. For det meste av veiledningen har vi bare tittel, dato og lenke, fra "
-                 "listen over rundskriv på regjeringen.no og listen i Kudos hos DFØ, fra 2016 og senere. Dokumentene er ikke lest, og ingen har kontrollert at de fortsatt gjelder. Listene er ikke "
+                 "listen over rundskriv på regjeringen.no og listen i Kudos hos DFØ, fra 2016 og senere. Dokumentene er ikke lest, og ingen har kontrollert at de fortsatt gjelder. "
+                 "Regjeringen.no slipper ikke inn programmet vårt, så bygget kan ikke lese departementenes rundskriv der, og nye rundskriv blir ikke hentet. Listene er ikke "
                  "komplette, så et tomt felt betyr ikke at veiledning ikke finnes. Skjemaer "
                  "og tjenester som ikke viser til noe dokument i bygget, er ikke tegnet. Ingenting er vurdert eller rangert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",

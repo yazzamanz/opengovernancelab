@@ -40,8 +40,8 @@ the day it was saved, or later. Writes ``consultation_list.jsonl``, with ministr
 
     python -m regjeringen circulars --out FOLDER [--id id3198347 ...] [--most 50]
 
-Reads the ministries' circulars, on a machine where the site answers programs: robots.txt first, the list, then the documents that are
-new or changed since the last run in ``FOLDER``, with their own files. The first refusal ends the run (exit code 2; what was read is kept).
+Reads the ministries' circulars, only where regjeringen.no lets this client in, as it is. A refusal is the site's no, and the command is
+not moved to another machine or network to get past it. It reads robots.txt first, the list, then the documents that are new or changed since the last run in ``FOLDER``, with their own files. The first refusal ends the run (exit code 2; what was read is kept).
 Nothing it writes is for the portal before a person has looked (``look_at``).
 
     python -m regjeringen fetch-list --out FOLDER
@@ -733,7 +733,7 @@ def main(argv: list[str] | None = None) -> int:
     seven.add_argument("file", type=Path)
     seven.add_argument("--saved-on", required=True, help="the day the file was saved, YYYY-MM-DD")
     seven.add_argument("--out", type=Path, required=True)
-    nine = commands.add_parser("circulars", help="the ministries' circulars, on a machine where the site answers programs")
+    nine = commands.add_parser("circulars", help="the ministries' circulars, only where regjeringen.no lets this client in; it stops at the first refusal")
     nine.add_argument("--out", type=Path, required=True, help="a folder outside the repository; it keeps what earlier runs read")
     nine.add_argument("--id", action="append", default=[], help="only this document, as id3198347; can be given more than once")
     nine.add_argument("--most", type=int, default=50, help="at most this many documents in one run (50)")

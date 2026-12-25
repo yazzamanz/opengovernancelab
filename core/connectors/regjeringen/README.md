@@ -165,7 +165,7 @@ The site refuses programs the list of all consultations, but anyone can open it 
 - **On 25 December 2026:** 5,088 rows as saved, 335 kept, 75 of them with a deadline that day or later, from 16 ministries.
 - **When the site opens, nobody has to save it.** `python -m regjeringen fetch-list --out FOLDER` asks for the same file, only when `robots.txt` answers 200 and closes nothing that matches. The build tries it first and uses the saved copy until then. On 25 December 2026 `robots.txt` answered 403, so the list was not asked for.
 
-## The ministries' circulars (rundskriv), on a machine where the site answers
+## The ministries' circulars (rundskriv), when the site lets this client in
 
 ```bash
 pip install -e .
@@ -173,7 +173,7 @@ python -m regjeringen circulars --out ~/rundskriv --id id3198347 --id id3197990
 python -m regjeringen circulars --out ~/rundskriv --most 50
 ```
 
-On 25 December 2026 the owner's own agent reported that regjeringen.no answers a program that gives its name (`OpenGovernanceLab/0.1`) from the owner's machine, robots.txt included. That file closes no address this command asks for. From this project's cloud the same name gets 403. So a person runs this command where the site answers; it is part of no build and no workflow.
+It runs only where regjeringen.no lets this client in, as it is. On 25 December 2026 the site answered this project's cloud with 403. That is the site's no to this program. **Nobody runs it from another machine or network to get past that no**, even though robots.txt allows the addresses and the program is slow (rule 2 in AGENTS.md, as read by the builder and project manager session on [#731](https://github.com/yazzamanz/opengovernancelab/pull/731)). So today it stops at its first request. It is part of no build and no workflow. Until the site opens, the ways to a circular are an open source that has it, or access or an export from those who run the site, which the owner asks for.
 
 - **The first refusal ends the run.** robots.txt that is not given, or that closes the address for every program, for this one or for AI agents by name (`AI_AGENTS`); any answer but 200; a robot check; a redirect to anything but the same document; a document page with no title or no date where the reader looks for them, since its layout is then unknown. No address is asked again and no other name is tried. What was read before is kept, and the exit code is 2.
 - **One request at a time**, three seconds apart, or longer when robots.txt has a `Crawl-delay`.
@@ -183,4 +183,4 @@ On 25 December 2026 the owner's own agent reported that regjeringen.no answers a
 - **A fetched page is outside data.** `look_at` names what a person must see to before it is used: a title that is not the list's, no number, files left out, or a text that may name a private person. A list of given names cannot find every name.
 - **What the list does not say:** whether a circular still applies.
 
-How it comes into the project: the chosen documents, looked through, as a pull request from the machine that fetched them. Its robots.txt comes with it. Before that a person has looked for private persons' names, and each row says on what basis the text is reused (`reuse_basis`, #456).
+How it comes into the project: the chosen documents, looked through, as a pull request, with the robots.txt of the run. Nothing fetched past a refusal comes in. Before that a person has looked for private persons' names, and each row says on what basis the text is reused (`reuse_basis`, #456).

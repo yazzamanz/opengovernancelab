@@ -1,11 +1,11 @@
 """The ministries' circulars (rundskriv) at regjeringen.no: the list, and each document with its own files.
 
-regjeringen.no answers programs from some networks and turns them away with a robot check from others, this project's cloud among them. So this
-reader is run by a person on a machine where the site answers. It gives its own name, reads robots.txt first in every run, and asks for one address
-at a time. **The first refusal ends the run**: any answer but 200 to a page it needs, a robot check, a redirect to an address of another kind, or a
-robots.txt that is not given or closes the address, for every program, for this one or for AI agents by name. It never tries again under another name.
+It runs only where regjeringen.no lets this client in, as it is. The site turned the project's cloud away with 403 on 25 December 2026. That is the
+site's no to this program, and running it from another machine or network to get past that no is not allowed (rule 2 in AGENTS.md, as read by the
+builder and project manager session on pull request 731). It gives its own name, reads robots.txt first in every run, and asks for one address at a time. **The first refusal ends the run**: any answer but 200 to a page it needs, a robot check, a redirect to an address of another kind, or a
+robots.txt that is not given or closes the address, for every program, for this one or for AI agents by name. It never tries again, under another name or from another place.
 
-The first idea for it is a script from the owner's own agent (25 December 2026). The RSS feed is not asked for: robots.txt was reported to close it.
+The first idea for it is a script from the owner's own agent. The RSS feed is not asked for: robots.txt was reported to close it.
 
 A fetched page is outside data. Nothing here goes to the portal: ``look_at`` says what a person must look at first, private persons' names among them.
 """
