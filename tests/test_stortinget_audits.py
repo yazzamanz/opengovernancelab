@@ -113,7 +113,8 @@ def test_the_ministrys_or_the_committees_words_give_no_grade():
     found = assessed(f"Riksrevisjonen merker seg at {FD} samlet sett fortsatt vurderer situasjonen som alvorlig. {speaks}")
     assert (found["grades"], found["graded_sentences"], found["grades_of"]) == ([], [], [{"ministry": FD, "grades": [], "sentences": []}])
     for other in ("Departementet mener at det ikke er kritikkverdig at køen er lang.", f"{FD} viser til at dette er kritikkverdig.", "Komiteen mener det er sterkt kritikkverdig at køen er lang.",
-                  "Etter statsrådens syn er køen ikke tilfredsstillende.", "Riksrevisjonen viser til de kritikkverdige forholdene i 2022."):
+                  "Etter statsrådens syn er køen ikke tilfredsstillende.", "Riksrevisjonen viser til de kritikkverdige forholdene i 2022.",
+                  "Selv om Riksrevisjonen vurderer de nevnte forholdene i forvaltningen som ikke tilfredsstillende, er det positivt at Utenriksdepartementet har greid å gi støtte."):
         assert audits.given(other) == [], other
     assert audits.given("Riksrevisjonen vurderer forholdene som sterkt kritikkverdige.") == ["sterkt kritikkverdig"]
     assert audits.given(f"Det er kritikkverdig at {FD} mener at alt er bra.") == ["kritikkverdig"], "the ministry is what the criticism is of"

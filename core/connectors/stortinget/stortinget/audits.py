@@ -58,6 +58,7 @@ _SEVERAL = re.compile(r"\bdepartement(?:ene|er|a)\b", re.I)
 _OTHER_SPEAKER = re.compile(r"\b(?:\w*departementet|statsråden|ministeren|regjeringen|regjeringa|komit[eé]en|flertallet|fleirtalet|mindretallet|mindretalet|medlemmene|medlemene)\s+(?:\w+\s+){0,2}"
                             r"(?:understrek|men(?:er|te)\b|mein(?:er|te)\b|sier|seier|skriv|uttal|opplys|påpek|pek(?:er|te)\b|vis(?:er|te)\b|erkjenn|vurder(?:er|te)\b|svar(?:er|te)\b|fremhev|framhev)"
                             r"|\better (?:\w*departementets|statsrådens|komit[eé]ens)\b", re.I)
+_CONCEDED = re.compile(r"^(?:Selv|Sjølv) om\b[^,]*$", re.I)   # "Selv om Riksrevisjonen vurderer forholdene som ikke tilfredsstillende, er det positivt …": the criticism is given elsewhere
 _LEANS, _SAYS_WHAT = re.compile(r"\b(?:dette|disse|desse)\b", re.I), re.compile(r"^(?:\s+\w+){0,4}\s+at\b")
 _SENTENCE = re.compile(r"(?<=[.!?»])\s+(?=[A-ZÆØÅ«])")
 
@@ -121,9 +122,9 @@ def _ministries(texts: list[str]) -> list[str]:
 
 
 def given(sentence: str) -> list[str]:
-    """The grades Riksrevisjonen gives in this sentence, the strongest first; none when someone else is speaking in it."""
+    """The grades Riksrevisjonen gives in this sentence, the strongest first; none when someone else is speaking in it, or when it only concedes the grade."""
     found = [(name, m) for name, pattern in GRADES if (m := pattern.search(sentence))]
-    return [name for name, m in found if not _OTHER_SPEAKER.search(sentence[: m.start()])]
+    return [name for name, m in found if not _OTHER_SPEAKER.search(sentence[: m.start()]) and not _CONCEDED.search(sentence[: m.start()])]
 
 
 def _leans(sentence: str) -> bool:
