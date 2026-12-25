@@ -10,8 +10,9 @@ from test_portal_decision import SHEET, sheet
 from test_rundskriv_comments_portal import needs_node, render, text
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+MEASURE = {"table": "service_area_cost_kommune", "column": "tests", "key": {"cost_id": "cost:prove", "region_code": "0301"}, "period": "2025"}
 KEPT = {"id": "prove-0301", "question": SHEET["question"], "choice": "Flytt", "why": "Best for oss.", "saved": "2026-12-24", "again": "2027-06-01", "mark": SHEET["mark"],
-        "grounds": [{"id": "tall", "statement": "Prøver: 30.", "value": 30, "title": "Tabell 1", "url": "https://www.ssb.no/x"}, {"id": "to", "statement": "Rom: 2.", "value": 2, "title": "Tabell 2", "url": "https://www.ssb.no/y"}]}
+        "grounds": [{"id": "tall", "statement": "Prøver: 30.", "value": 30, **MEASURE, "title": "Tabell 1", "url": "https://www.ssb.no/x"}, {"id": "to", "statement": "Rom: 2.", "value": 2, **MEASURE, "column": "rooms", "title": "Tabell 2", "url": "https://www.ssb.no/y"}]}
 
 
 def since(now) -> dict:
@@ -35,6 +36,24 @@ def test_other_words_round_the_same_figure_are_no_change():
 
 
 @needs_node
+@pytest.mark.parametrize("other", [{"table": "service_area_forecast_kommune"}, {"column": "rooms_free"}, {"key": {"cost_id": "cost:prove", "region_code": "0302"}}, {"key": {**MEASURE["key"], "alternative": "LLML"}}])
+def test_another_figure_under_the_same_name_is_not_called_moved(other):
+    """A proposal that is written again can use a name for another figure (QA on pull request #664)."""
+    found = since([{**ground(0, 28, "Plasser: 28."), **other}, KEPT["grounds"][1]])
+    assert found["moved"] == [] and [g["id"] for g in found["lost"]] == ["tall"] and found["same"] == 1
+    words = text(render("((k, n) => thenAndNow(movedSince(k, n)))", {"__args": [KEPT, [{**ground(0, 28, "Plasser: 28."), **other}]]}))
+    assert "endret" not in words and "2 tall kan vi ikke sammenligne lenger." in words
+
+
+@needs_node
+def test_the_same_figure_under_another_name_is_found_and_a_new_year_is_said():
+    now = {**ground(0, 28, "Prøver: 28."), "id": "nytt", "period": "2026", "key": dict(reversed(MEASURE["key"].items()))}
+    assert [(m["then"]["id"], m["now"]["id"]) for m in since([now])["moved"]] == [("tall", "nytt")]
+    words = text(render("((k, n) => thenAndNow(movedSince(k, n)))", {"__args": [KEPT, [now]]}))
+    assert "Prøver: 30. (Tallet er for 2025.)" in words and "Prøver: 28. (Tallet er for 2026.)" in words
+
+
+@needs_node
 @pytest.mark.parametrize("now, says", [
     ([ground(0, 28, "Prøver: 28."), KEPT["grounds"][1]], "Grunnlaget er endret. Ett tall er endret."),
     (KEPT["grounds"], "Ingen av de 2 tallene dere bygget på, har endret seg."),
@@ -46,8 +65,8 @@ def test_the_page_says_what_has_moved_and_does_not_guess_when_the_proposal_is_go
 
 @needs_node
 def test_what_is_kept_of_a_sheet_is_its_figures_and_not_its_conclusions():
-    kept = json.loads(text(render("(s => el('p', {}, JSON.stringify(groundsOf(s))))", {"__args": [sheet()]})))
-    assert kept == [{"id": "tall", "statement": "Prøver: 30.", "value": 30, "title": "Tabell 1", "url": "https://www.ssb.no/statbank/table/1"}]
+    kept = json.loads(text(render("(s => el('p', {}, JSON.stringify(groundsOf(s))))", {"__args": [sheet(facts=[{**SHEET["facts"][0], "figure": {"value": 30, **MEASURE}}, SHEET["facts"][1]])]})))
+    assert kept == [{"id": "tall", "statement": "Prøver: 30.", "value": 30, **MEASURE, "title": "Tabell 1", "url": "https://www.ssb.no/statbank/table/1"}]
 
 
 @needs_node

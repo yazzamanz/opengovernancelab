@@ -368,5 +368,6 @@ def test_a_sheet_that_is_left_out_gives_the_figures_as_they_are_now_and_nothing_
     [gone] = build_with(tmp_path, draft, net=12346).notes["decision_sheet"]["refused"]
     assert gone["question"] == draft["question"] and gone["mark"].endswith("Ikke validert.")
     assert [(g["id"], g["value"]) for g in gone["now"] if g["id"] == "net"] == [("net", 12346)]
-    assert all(set(g) == {"id", "statement", "value", "title", "url"} and "{value}" not in g["statement"] for g in gone["now"])
+    assert next((g["table"], g["column"], g["key"]) for g in gone["now"] if g["id"] == "net") == tuple(draft["facts"]["net"][k] for k in ("table", "column", "key"))
+    assert all(set(g) == {"id", "statement", "value", "table", "column", "key", "period", "title", "url"} and "{value}" not in g["statement"] for g in gone["now"])
     assert not set(gone) & {"headline", "options", "as_today", "why_now"}
