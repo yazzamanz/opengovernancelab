@@ -35,7 +35,7 @@ pytestmark = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), rea
 # could not be made has a heading too.
 ROUTER = (SRC / "share.js").read_text("utf-8")
 NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "feedback"})
-ARGS = {"search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
+ARGS = {"for": "utreder", "search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
 WITH_DUTY = "section/" + S2   # a section the build has a duty candidate on: its page lists the candidate
@@ -68,6 +68,13 @@ def test_every_view_the_router_knows_is_walked(found):
 
 def test_every_view_has_exactly_one_h1_also_one_that_could_not_be_made(found):
     assert {view: found[view]["h1"] for view in VIEWS if len(found[view]["h1"]) != 1} == {}
+
+
+def test_a_roles_page_says_who_wrote_the_challenge_and_names_no_source_that_it_does_not_rest_on(found):
+    """QA on PR 651: "Kilde: Lovdata" stood between the heading and a challenge that AI wrote from Riksrevisjonen's report."""
+    page = found["for/utreder"]
+    assert "Kilde" not in page["after"] and page["listFrom"].startswith("Kilde") and "Lovdata" in page["listFrom"]   # the list of sections does come from there
+    assert "Kilde" not in found[""]["after"]   # nor over what the start page says of itself
 
 
 def test_the_tab_says_the_views_heading_and_the_front_page_keeps_the_sites_title(found):

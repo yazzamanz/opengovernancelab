@@ -106,6 +106,8 @@ No code in the address: use the reader's own kommune if one is remembered, else 
 
 ### 3.2 The workbench: `#arbeidsbenk/<kommune code>/<matter>`
 
+**A decision sheet as the matter** (issue #584). When `<matter>` is the id of a decision sheet for that kommune, the workbench takes the question, the facts, the alternatives and what nobody has assessed from the sheet, word for word, and links back to the comparison on `#decision/<id>`. That page has "Lag saken", which leads here. Every statement of the sheet is labelled as AI's, also where it retells a source or stands round a figure ("Tall fra SSB, gjengitt av KI", "Regnestykke fra Lovgraf Norge, gjengitt av KI"); on the page those figures stand in AI's own frame. The source's own words follow it where the sheet has them.
+
 DOM order is reading order at every width. The grid only places the last section to the right.
 
 ```text
@@ -336,14 +338,15 @@ Build order: høringsinstans second, skjemaeier third and utreder fourth (all bu
 
 **Open:** text for the alternatives that is written for the section at hand, or reviewed (#202); what a new rule adds to the sum of requirements (#216).
 
-### 5.6 Alternatives that change the work, not who gets the money (24 Dec 2026)
+### 5.6 Alternatives that change the work (24 Dec 2026)
 
-- **The owner's words:** "I wouldn't go into discussions on taking money from one group to the other. That's a political question. It's better to show the facts of what will happen and frame it in clear language to drive changes." And: "We need smarter, transformative ideas once the challenge is clear."
-- **The AI summaries** of the six kommuner state the challenge and propose ways to give the same service to more people. The build refuses a summary that proposes to move money between groups.
+- **The owner's words:** "It's better to show the facts of what will happen and frame it in clear language to drive changes." And: "We need smarter, transformative ideas once the challenge is clear."
+- **Moving money between budgets may be proposed.** On 24 December this was ruled out, and the build refused such a text. The owner took that back on 25 December: "I am not saying you cant propose moving money between budgets when that is logically and makes sense. Please remove my “no” to that." It is one alternative among several, with what speaks for and against, and people decide.
+- **The AI summaries** of the six kommuner state the challenge and propose ways to give the same service to more people.
 - **`Andre måter å gjøre det på`** stands under the alternatives in every kommune's case, also where there is no AI summary. An idea is digital help, AI in the service, a small tool the kommune makes itself, a simpler way to work, other tasks and skills, doing it with others, or prevention. Each has for and against, who has done it with the page that says so, whether it was measured, and what the law says.
 - **None is in the text beforehand.** There can be many, and the reader takes in those they want to look at. One that is taken in can also be recommended.
 - **Before a service is chosen** the page shows the ideas for the services the case's own figures are about, and says which. Those for the service stand before those every service can use.
-- **The decision sheets** follow the same rule: a sheet that proposes to move money between groups stops the build. Ålesund's sheet now asks how the people who give care can reach more, with four ways to do it.
+- **The decision sheets:** Ålesund's sheet now asks how the people who give care can reach more, with four ways to do it.
 
 ## 6. Testing the design
 

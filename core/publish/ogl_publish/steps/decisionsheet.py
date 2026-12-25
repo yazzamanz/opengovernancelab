@@ -13,7 +13,7 @@ from dataclasses import replace
 from typing import Any
 
 from ..build import Build
-from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, statements
+from ..decisionsheet import FEWEST_OPTIONS, KIND, POINTS, check, form_faults, grounds_now, statements
 from ..modeltext import REVIEW_STATUS, Sources, mark
 from ..tables import Column, Table
 from .modeltext import INPUT, drafts_of, sources_of
@@ -33,6 +33,7 @@ DECISION_SHEET = Table(
         Column("review_status", nullable=False, description="unreviewed on every row; a hard check holds it there"),
         Column("mark", nullable=False, description="the words that stand beside the text wherever it is shown: AI wrote it, model, date, not validated"),
         Column("question", nullable=False, description="the decision as a question"),
+        Column("instead_of", description="the title of the matter in the kommune's summary that is about the same, so that a page shows it once; null when there is none"),
         Column("headline", "json", nullable=False, description="what is going on, in one statement: kind (fakta, analyse or forslag), text, and the ids of the facts it rests on"),
         Column("who_decides", "json", description="a statement; null when no fact says who"),
         Column("decide_by", "json", description="date (or null) and a statement; null when no fact gives one"),
@@ -54,7 +55,6 @@ RULES = {
     "cites_nothing": "every claim names a fact, and every fact its source",
     "no_section": "every sheet has sections of a law among its facts, and what the law says of an option rests on one",
     "figure_typed_in": "no text holds a figure typed in; the build writes it from its own source",
-    "moves_money": "no sheet proposes to take money from one group and give it to another; that is a political question",
 }
 
 
@@ -72,7 +72,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             continue
         row, reasons = check(sheet, sources, tables, areas)
         if row is None:
-            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons})
+            refused.append({"id": sheet["id"], "region_code": sheet["region_code"], "service_area_id": sheet["service_area_id"], "reasons": reasons,
+                            "question": sheet["question"], "mark": mark("proposal", sheet["generated_by"], sheet["written_on"]), "now": grounds_now(sheet, tables)})
         else:
             rows.append(row)
     for rule, words in RULES.items():

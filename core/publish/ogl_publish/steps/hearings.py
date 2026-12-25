@@ -2,7 +2,8 @@
 
 Two sources, each its own table. Stortinget's data service lists the hearings of its committees, with the cases and the
 deadline. The RSS feed of regjeringen.no gives the 100 newest consultations of the ministries, with a short text and **no
-deadline**. Neither is asked who took part or answered, so no person and no organisation is in the tables.
+deadline**. In its place the build can be given the site's own list of consultations as a person saved it in a browser, with
+the ministry, the deadline and the status (issue #576). Neither is asked who took part or answered, so no person and no organisation is in the tables.
 
 **Open or closed is not in the build.** A build is read for days after it was made, so the page compares the deadline with
 the reader's own clock. Stortinget's word for the state is kept as written; it is not always kept up to date.
@@ -90,10 +91,14 @@ STORTING_HEARING = Table(
         Column("url", nullable=False, description="the hearing's page at stortinget.no"), *_READING))
 MINISTRY_CONSULTATION = Table(
     name="ministry_consultation", sources=(CONSULTATIONS,),
-    description="A consultation a ministry has sent out, among the 100 newest in the feed of regjeringen.no. The feed has no deadline.",
+    description="A consultation a ministry has sent out, from the feed of regjeringen.no (the 100 newest, without a deadline) or from the site's own list as a person saved it.",
     key=("id",), indexes=(("published", "id"),),
     columns=(Column("id", nullable=False), Column("title", nullable=False), Column("summary", description="the ministry's own short text"),
-             Column("published", nullable=False), Column("url", nullable=False, description="the consultation's page at regjeringen.no"), *_READING))
+             Column("published", nullable=False), Column("url", nullable=False, description="the consultation's page at regjeringen.no"),
+             Column("ministry", description="the ministry, by the name the source gives today; null from the feed"),
+             Column("deadline", description="the last day to answer, as the source gives it; null from the feed"),
+             Column("status_as_written", description="the source's own word for the state, kept by hand there; the deadline says more. Null from the feed"),
+             Column("list_saved", description="the day the list was saved; a later consultation, or a deadline moved since, is not in it. Null from the feed"), *_READING))
 TABLES = (STORTING_HEARING, MINISTRY_CONSULTATION)
 
 
@@ -174,7 +179,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.check("hearings: Stortinget's lists were read whole", len(newest) >= FEWEST_HEARINGS, f"{len(newest)} hearings; at least {FEWEST_HEARINGS}")
         build.check_none("hearings: every hearing is on a case with a title", [r["id"] for r in tables["storting_hearing"] if not r["cases"] or not all(c["title"] for c in r["cases"])])
     if CONSULTATIONS in given:
-        tables["ministry_consultation"] = [{**{k: r[k] for k in ("id", "title", "summary", "published", "url")}, **reader.read(r["title"], r["summary"])}
+        tables["ministry_consultation"] = [{**{k: r[k] for k in ("id", "title", "summary", "published", "url")},
+                                            **{k: r.get(k) for k in ("ministry", "deadline", "status_as_written", "list_saved")}, **reader.read(r["title"], r["summary"])}
                                            for r in _lines(build.input(CONSULTATIONS).path)]
         build.add(MINISTRY_CONSULTATION, tables["ministry_consultation"])
         build.check_none("consultations: every address is a page at regjeringen.no without a parameter",

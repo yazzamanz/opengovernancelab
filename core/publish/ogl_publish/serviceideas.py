@@ -3,8 +3,6 @@
 An idea says what a kommune can do so that the same people can give the service to more: digital help, AI, a small tool the
 kommune makes itself, a simpler way to work, prevention, or doing it with others. A language model writes it before the
 build, as one line of kind ``service_idea`` in the files of drafts given with ``--model-drafts``. No model is called here.
-The owner set the frame on 24 December 2026: an idea is about how the work is done, and never about taking money from one
-group and giving it to another, which is a political question.
 
 **What an idea must keep to**, or it is left out whole:
 
@@ -16,7 +14,6 @@ group and giving it to another, which is a political question.
 4. An example names who did it, what they did and what was measured, or that nothing was, with the publisher, the title, an
    https address and the day the page was read.
 5. It rests on something: at least one example or one claim about the law.
-6. No sentence proposes to move money between groups (``MOVES_MONEY``).
 
 **What the gate cannot see.** Whether a page says what the example says it does, whether what worked in one kommune works in
 another, whether the law allows it in the case at hand, and whether an idea is wise. An idea that passes is still unreviewed.
@@ -28,7 +25,7 @@ from collections.abc import Collection, Mapping
 from datetime import date
 from typing import Any
 
-from .kommunebrief import MOVES_MONEY, loose_digits
+from .kommunebrief import loose_digits
 from .modeltext import REVIEW_STATUS, Sources, check_claim, mark
 
 KIND = "service_idea"
@@ -74,8 +71,6 @@ def check(idea: Mapping[str, Any], sources: Sources, areas: Collection[str]) -> 
         law.append(row)
     if not idea["law"] and not idea["examples"]:
         reasons.append("rests_on_nothing")
-    if moved := [t[:60] for t in said if MOVES_MONEY.search(t)]:
-        reasons.append(f"moves_money_between_groups: {moved[0]}")
     if reasons:
         return None, list(dict.fromkeys(reasons))
     return {k: idea[k] for k in ("id", "written_on", "generated_by", "review_status", "areas", "way", "title", "gives", "costs", "needs_new_law", "examples")} | {

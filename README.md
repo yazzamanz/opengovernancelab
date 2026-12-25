@@ -2,7 +2,7 @@
 
 Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stack. It connects official data (stats & laws), runs transparent simulations, checks legal/equity constraints, and provides an open UI for proposals, evidence, and critique — closing the loop via Outcome Accounts and Decision Records. Deployable anywhere: inject laws and regulations, hook up your stats, and go governance.
 
-**See it running:** [forvaltningstvilling.netlify.app](https://forvaltningstvilling.netlify.app), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service.
+**See it running:** [forvaltningstvilling.netlify.app](https://forvaltningstvilling.netlify.app), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service, started and owned by [Jan Eivind Raa Danielsen](https://www.linkedin.com/in/danielsenconsulting).
 
 **Want to help?** You are welcome, by hand or with your own coding agent.
 
@@ -37,6 +37,8 @@ Agents also do what people have little time for: they read across sources and fi
 - Foundational agent (issue #1): [`core/agents/law_graph_agent/`](core/agents/law_graph_agent/)
 - Project knowledge base (consolidated notes from the OpenGovernance.ai project: legal framework, architecture, pilot plan, open questions): [`docs/notes/project-knowledge-base.md`](docs/notes/project-knowledge-base.md)
 - Report a vulnerability or a harmful error: [`SECURITY.md`](SECURITY.md)
+- How we treat each other: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- What the portal keeps about its readers: the [privacy statement](https://forvaltningstvilling.netlify.app/#personvern), in Norwegian
 - Charter reference: [`Lovgraf_Norge_Digdir_Strategi.pdf`](Lovgraf_Norge_Digdir_Strategi.pdf) — a **proposal to Digitaliseringsdirektoratet (Digdir)**, prepared as a basis for a pilot decision; **not** issued or endorsed by Digdir. See [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](Lovgraf_Norge_Digdir_Strategi.NOTE.md).
 
 ## Quick start

@@ -2,6 +2,7 @@
 // The top of a kommune's page. The height of the way is what the services in the sack take, for each person aged 19 to 66, against
 // today: SSB's people times today's amount per resident. No income ahead is in the data, so this is never a forecast of a budget, and
 // the page says so. MODEL is plain functions (tests/test_portal_outlook.py), PICTURES draw, PARTS are the sections, PAGE joins them.
+const ROBEK_NEAR = 1;   // per cent of the income: from here the page tells of overspending also when the kommune is not in the register. The project's choice, not the law's.
 const outlook = (() => {
 const s = (tag, attrs, ...children) => svg(tag, Object.fromEntries(Object.entries(attrs || {}).filter(a => a[1] !== null && a[1] !== undefined && a[1] !== false)), ...children);
 const nf = (n, d = 0) => n.toLocaleString("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -39,7 +40,7 @@ function modelOf(whole, lines, name) {
   const share = (id, alt, y, lever) => costOf(id, alt, y, lever) / total(alt, now) / (residents("19-66", alt, y) / residents("19-66", alt, now));
   const change = (g, alt, y) => { const today = residents(g, alt, now), then = residents(g, alt, y); return today && then !== null ? then / today - 1 : null; };
   const ok = complete && total("MMMM", now) > 0 && Object.keys(ALTS).every(a => years.every(y => AGES.every(([g]) => residents(g, a, y) !== null) && residents("19-66", a, y) > 0 && residents("80+", a, y) > 0));
-  return { name, now, years, figures: whole.key_figures, residents, costOf, total, press, share, change, ok };
+  return { name, now, years, figures: whole.key_figures, robek: whole.robek || null, buildings: whole.buildings || [], residents, costOf, total, press, share, change, ok };
 }
 
 // What the head says: which way the load goes, and nothing about how bad that is. There are no steps such as "a little" or "much": a word
@@ -74,7 +75,13 @@ function watchOf(m) {
   if (f && f.country !== null && f.value < f.country / 2) add(m.now, 2, { title: `Disposisjonsfond: ${nf(f.value, 1)} prosent her, ${nf(f.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${f.year}. Fondet er penger kommunen kan bruke fritt.`, source: KEY_TABLE, mini: { a: f.country, b: f.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
   const d = last("net_loan_debt").at(-1);
   if (d && d.country !== null && d.value > d.country * 1.25) add(m.now, 1, { title: `Netto lånegjeld: ${nf(d.value, 1)} prosent her, ${nf(d.country, 1)} i landet`, text: `Av brutto driftsinntekter i ${d.year}.`, source: KEY_TABLE, mini: { a: d.country, b: d.value, la: "landet", lb: "her" }, to: ["k-okonomi", "Se økonomien"] });
-  if (!m.ok) return out.sort((x, y) => y.weight - x.weight);
+  const over = last("uncovered_overspending").at(-1), used = over ? Math.max(0, -over.value) : 0, limit = m.robek ? m.robek.limit_pct : null;   // no picture against the limit: SSB counts the foretak too, the law does not
+  if (m.robek && m.robek.listed) add(m.now, 100, { title: `Kommunen sto i ROBEK ${day(m.robek.as_of)}`, text: `Staten må godkjenne nye lån og kontrollerer budsjettet. Kommunestyret må vedta en tiltaksplan.`, to: ["k-robek", "Se hva det betyr"] });
+  else if (m.robek && limit !== null && used >= ROBEK_NEAR) add(m.now, 50, { title: `Merforbruk på ${nf(used, 1)} prosent som ikke er dekket inn`, text: `Tallet er regnet av inntektene i ${over.year}. En kommune skal i ROBEK når det er større enn ${nf(limit)} prosent, men loven teller bare kommunekassen. SSBs tall har med kommunens foretak, så det avgjør ikke om kommunen skal inn.`, source: KEY_TABLE, to: ["k-robek", "Se hva det betyr"] });
+  let low = null;   // the buildings take a place only when there is room: they must not push out a warning about people or the economy
+  const b = m.buildings.filter(r => r.maintenance_per_m2 !== null).sort((x, y) => x.year.localeCompare(y.year)).at(-1);
+  if (b && b.maintenance_per_m2_without_oslo && b.maintenance_per_m2 < b.maintenance_per_m2_without_oslo / 2) low = { order: m.now, weight: .5, title: `Vedlikehold av bygg: ${nf(b.maintenance_per_m2)} kroner per kvadratmeter her, ${nf(b.maintenance_per_m2_without_oslo)} i landet uten Oslo`, text: `Gjelder byggene kommunen eide i ${b.year}. Vi har satt grensen for å varsle på halvparten av tallet for landet uten Oslo.`, source: ["https://www.ssb.no/statbank/table/12051", "SSB, tabell 12051"], mini: { a: b.maintenance_per_m2_without_oslo, b: b.maintenance_per_m2, la: "uten Oslo", lb: "her" }, to: ["k-bygg", "Se byggene"] };
+  if (!m.ok) return [...out, ...(low ? [low] : [])].sort((x, y) => y.weight - x.weight);
   const old = first("80+", [[2030, .2], [2040, .5]]);
   if (old) add(old.y, old.w, { title: "Mange flere over 80 år", text: fromTo("80+", old.y), mini: people("80+", old.y), to: ["service_area:omsorgstjenester", "Se eldreomsorgen"] });
   const fewer = first("19-66", [[2030, -.03], [2040, -.05]]);
@@ -90,7 +97,8 @@ function watchOf(m) {
   if (steep && steep.i > 0 && easy === undefined && out.length < 5) add(m.years[steep.i], 8, { title: `Brattest fra ${m.years[steep.i]} til ${m.years[steep.i + 1]}`, text: `Fram til ${m.years[steep.i]} stiger det saktere. Stolpene viser hvor fort det stiger.`, mini: { bars: [0, 1, 2].map(i => [(ys[i + 1] - ys[i]) / (m.years[i + 1] - m.years[i]), String(m.years[i + 1])]) }, to: ["k-veien", "Se veien"] });
   const signs = new Set(Object.keys(ALTS).map(a => m.press(a, 2040) > 0));
   if (signs.size > 1) add(2040, 9, { title: "Retningen er usikker", text: "SSBs lave og høye alternativ peker hver sin vei for 2040. Prøv alle tre før dere planlegger for ett.", mini: { bars: [[1, "nå"], [1 + Math.min(...Object.keys(ALTS).map(a => m.press(a, 2040))), "lavest"], [1 + Math.max(...Object.keys(ALTS).map(a => m.press(a, 2040))), "høyest"]] }, to: ["k-veien", "Prøv alternativene"] });
-  return out.sort((x, y) => x.order - y.order || y.weight - x.weight).slice(0, 5);
+  const nearest = (x, y) => x.order - y.order || y.weight - x.weight, kept = out.sort(nearest).slice(0, 5);
+  return low && kept.length < 5 ? [...kept, low].sort(nearest) : kept;
 }
 
 // ---- PICTURES ---------------------------------------------------------------------------------------------------------------
@@ -204,8 +212,8 @@ function riseBar(before, after) {
 const jumpTo = id => { const to = document.getElementById(id); if (to) { to.scrollIntoView(); to.focus({ preventScroll: true }); } };
 const lead = (code, [to, words]) => to.startsWith("service_area:") ? link("service-area-kommune/" + enc(to) + "/" + enc(code), words) : el("button", { type: "button", class: "o-link", onclick: () => jumpTo(to) }, words);
 function watchPart(m, items, code) {
-  return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere og tre økonomitall."),
-    el("ul", { class: "o-watch" }, items.map(w => el("li", {}, miniOf(w.mini), el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))));
+  return el("section", { class: "o-sec", id: "k-varsel", tabindex: "-1" }, el("h2", {}, "Vær oppmerksom på"), el("p", {}, items.length ? "Det som ligger nærmest i tid, står først." + (m.ok ? " Gjelder SSBs hovedalternativ og dagens tjenester." : "") : "Ingen av grensene siden ser etter, er passert her. Det betyr ikke at alt er avklart: siden ser bare på innbyggere, noen få økonomitall, ROBEK og vedlikehold av bygg."),
+    el("ul", { class: "o-watch" }, items.map(w => el("li", w.mini ? {} : { class: "plain" }, w.mini ? miniOf(w.mini) : null, el("div", {}, el("span", { class: "when" }, w.order === m.now ? "Nå" : "Innen " + w.order), el("h3", {}, w.title), el("p", {}, w.text, w.source ? [" ", outside(w.source[0], w.source[1])] : null), lead(code, w.to))))), items.length ? ssbTables("12367", "07459", "14746", "12143") : null);
 }
 
 const word = (r, more, less, same) => r.country === null ? "SSB har ikke landets tall" : Math.abs(r.value - r.country) <= Math.abs(r.country) * .1 ? same + " landet" : (r.value > r.country ? more : less) + " enn landet";
@@ -234,10 +242,10 @@ function tablePart(m, st) {
 // ---- PAGE -------------------------------------------------------------------------------------------------------------------
 let running = 0, off = null;
 // Draws into `root`, which must already be on the page: the pictures take their size from it. `economy` is the section of the accounts.
-function draw(root, { whole, lines, name, code, economy, jumps }) {
+function draw(root, { whole, lines, name, code, robek, state, economy, jumps }) {
   running++; const mine = running; off?.abort(); off = new AbortController(); tip.hidden = true;
   const m = modelOf(whole, lines, name), st = { year: 2040, alt: "MMMM", lever: {} }, watch = watchOf(m);
-  if (!m.ok) { root.replaceChildren(el("p", { id: "k-veien", tabindex: "-1" }, "SSB mangler tall for å tegne veien videre for " + name + "."), jumps, watchPart(m, watch, code), economy || "", tip); return; }
+  if (!m.ok) { root.replaceChildren(el("p", { id: "k-veien", tabindex: "-1" }, "SSB mangler tall for å tegne veien videre for " + name + "."), jumps, watchPart(m, watch, code), robek || "", state || "", economy || "", tip); return; }
   // One scale for every year and alternative, so that a steeper way always means more to carry. Only a choice that goes outside it widens it.
   const all = Object.keys(ALTS).flatMap(a => m.years.map(y => m.press(a, y))), top = Math.max(.6, Math.max(...all) + .08), tall = Math.max(...all) + 1;
   const goal = () => { const line = (a, lever) => m.years.map(y => m.press(a, y, lever)), three = Object.keys(ALTS).map(a => line(a, st.lever));
@@ -264,13 +272,13 @@ function draw(root, { whole, lines, name, code, economy, jumps }) {
   root.replaceChildren(
     el("section", { id: "k-veien", tabindex: "-1", "aria-label": "Veien videre" }, el("div", { class: "o-scene" }, el("div", { class: "o-verdict" }, head, watch.length ? el("button", { type: "button", class: "o-link", onclick: () => jumpTo("k-varsel") }, `${watch.length} ting å være oppmerksom på`) : null), land, years),
       el("div", { class: "o-under" }, radios("k-alt", "Befolkningsvekst", Object.entries(ALTS).map(([a, w]) => [a, w[0]]), st.alt, a => { st.alt = a; update(); }),
-        el("p", { class: "o-honest" }, "Bratt bakke og stor sekk betyr mer å bære for hver på 19–66 år, i dagens priser. Det lyse feltet viser hvor usikkert det er. ", el("strong", {}, "Dette er ikke en budsjettprognose: "), "inntektene framover er ikke med.")),
+        el("p", { class: "o-honest" }, "Bratt bakke og stor sekk betyr mer å bære for hver på 19–66 år, i dagens priser. Det lyse feltet viser hvor usikkert det er. ", el("strong", {}, "Dette er ikke en budsjettprognose: "), "inntektene framover er ikke med."), ssbTables("12367", "07459", "14746")),
       el("details", {}, el("summary", {}, "Tallene og regelen bak"),
         el("p", { class: "soft" }, `Prosjektets regnestykke: det ${lineCount} tjenester koster per innbygger i dag, ganget med SSBs antall innbyggere i aldersgruppen, delt på dem som er 19–66 år. Overskriften sier bare om det blir mer eller mindre enn i dag, ikke om det er bra eller dårlig. Brattest er perioden som stiger mest per år. SSB har tall for 2030, 2040 og 2050; kurven mellom dem er tegnet.`),
         el("p", { class: "soft" }, "Det svakeste punktet: all eldreomsorg følger tallet på dem som er 80 år og eldre. Mange som får omsorgstjenester, er yngre. Friskere eldre, nye måter å jobbe på og høyere lønn er heller ikke med. Bakken kan ikke sammenlignes med bakken i en annen kommune."), table)),
-    jumps, watchPart(m, watch, code),
-    el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack)),
-    el("section", { class: "o-sec not-in-note", id: "k-folk", tabindex: "-1" }, folkTitle, el("div", { class: "o-two" }, carry, el("div", {}, el("h3", {}, "Hvem blir det flere og færre av?"), people))),
+    jumps, watchPart(m, watch, code), robek || "", state || "",
+    el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack), ssbTables("12367", "07459", "14746")),
+    el("section", { class: "o-sec not-in-note", id: "k-folk", tabindex: "-1" }, folkTitle, el("div", { class: "o-two" }, carry, el("div", {}, el("h3", {}, "Hvem blir det flere og færre av?"), people)), ssbTables("07459", "14746")),
     economy || "", tip);
   result.append(said, rise, reset); update();
   let w = innerWidth; addEventListener("resize", () => { if (!root.isConnected) { off.abort(); return; } if (innerWidth === w) return; w = innerWidth; height = 0; paint({ ...shown, step: .9 }); measure(); }, { signal: off.signal });

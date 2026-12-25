@@ -57,22 +57,24 @@ def test_an_amending_act_leads_to_its_announcement_only_where_lovtidend_has_it(h
 
 def test_every_window_and_the_details_in_utforsk_begin_with_the_way_to_the_source():
     explore = (SRC / "explore.js").read_text("utf-8")
-    assert "titleOf(n)), sourceOf(n)," in explore and '(n.full || "")), sourceOf(n),' in explore and "[sourceOf(N[sel]), b.full()]" in explore
+    pyramid = (SRC / "pyramid.js").read_text("utf-8")
+    assert explore.index("const atHome = atLovdata(") < explore.index('el("div", { class: "xsrc" }, atHome') < explore.index('el("div", { class: "figs" }')
+    assert "about(n), marks(n)), sourceOf(n)," in pyramid and "made, pyramidView.sources()" in explore
 
 
 def test_the_battery_looks_at_every_route_and_asks_no_other_host():
     assert 'import { ROUTES } from "./accessibility_check.mjs"' in CODE and "r.abort()" in CODE
     inside = CODE[CODE.index("NO_SOURCE = {"):CODE.index("export const documentOf")]
-    assert set(re.findall(r"([\w-]+): \"", inside)) == {"assistant", "tilgjengelighet", "bidra"} <= set(ROUTES)
+    assert set(re.findall(r"([\w-]+): \"", inside)) == {"assistant", "tilgjengelighet", "personvern", "bidra"} <= set(ROUTES)
 
 
 VIEW = '<h1>Side</h1><p class="sources">Kilde: <a href="https://api.lovdata.no/">Lovdata</a></p>'
 LAW_LINK = f'<a href="{REG}">Les hele forskriften</a>'
 PAGE = """<!doctype html><html lang="nb"><body><main id="view"></main><footer id="foot"><a href="https://example.org/bunn">Åpne kilden</a></footer><div id="xp"></div><script>
 const VIEWS = %s, WINDOW = %s, DETAILS = %s;
-const show = () => { const at = decodeURIComponent(location.hash.slice(1)); if (at !== "utforsk") { view.innerHTML = VIEWS[at] || '<h1>Feil</h1><p class="error" role="alert">Ingen visning</p>'; return; }
-  document.getElementById("xp").innerHTML = '<div id="xp-app"><button data-news="0">Endring</button><table id="xp-table"><tbody><tr data-row="forskrift:2002-02-02-2"><td><button data-go="forskrift:2002-02-02-2">F</button></td></tr></tbody></table><div id="xp-det"></div><div id="xp-modal"><div class="dlg"></div><button id="xp-mclose"></button></div></div>';
-  document.querySelector("[data-news]").onclick = () => { document.querySelector(".dlg").innerHTML = WINDOW; }; document.querySelector("[data-go]").onclick = () => { document.getElementById("xp-det").innerHTML = DETAILS; }; };
+const show = () => { const at = decodeURIComponent(location.hash.slice(1)); if (at === "utforsk/tabell" && document.getElementById("xp-app")) return; if (at !== "utforsk") { view.innerHTML = VIEWS[at] || '<h1>Feil</h1><p class="error" role="alert">Ingen visning</p>'; return; }
+  document.getElementById("xp").innerHTML = '<div id="xp-app"><button data-news="0">Endring</button><div id="xp-pyramid"><p class="sources"><a href="https://api.lovdata.no/">Lovdata</a></p><select id="xp-ttype"><option value="Forskrift"></select><div id="xp-table"><button data-go="forskrift:2002-02-02-2">F</button></div><div id="xp-ppanel"></div></div><div id="xp-modal"><div class="dlg"></div><button id="xp-mclose"></button></div></div>';
+  document.querySelector("[data-news]").onclick = () => { document.querySelector(".dlg").innerHTML = WINDOW; }; document.querySelector("[data-go]").onclick = () => { document.getElementById("xp-ppanel").innerHTML = '<button id="xp-pback">Tilbake</button>' + DETAILS; }; };
 const view = document.getElementById("view"); addEventListener("hashchange", show); show();
 </script></body></html>"""
 HERE = '<a href="#document/forskrift:2002-02-02-2">Åpne</a>'

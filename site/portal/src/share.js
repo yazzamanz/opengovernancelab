@@ -7,7 +7,7 @@ const BLOCK = "p, li, h1, h2, h3, h4, tr, summary, figcaption, caption";
 const HOLDS_BLOCKS = BLOCK + ", div, section, ul, ol, table, tbody, thead, details, figure, dl";
 function plain(node) {   // the text of a node; a mark such as "Ikke validert" is kept in brackets, a block inside starts a new line
   if (node.nodeType === 3) return node.nodeValue;
-  if (node.nodeType === 1 && node.matches("thead th button")) return node.textContent;   // a heading that sorts is still the column's name
+  if (node.nodeType === 1 && node.matches("thead th button, .openline")) return node.textContent;   // a heading that sorts is still the column's name, and a line that opens the line's
   if (node.nodeType !== 1 || node.matches(LEFT_OUT)) return "";
   const inner = [...node.childNodes].map(plain).join("");
   if (node.matches("del, ins")) return node.closest(".difflegend") ? inner : " [" + inner.replace(/\s+/g, " ").trim().replace(/: ¶$/, ": linjeskift").replace(/ ?¶/g, "") + "] ";   // lines through and under words are lost in a note; the word for them stands first
@@ -39,23 +39,48 @@ function asText(root) {
   walk(root);
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
-const hereIs = () => location.origin + location.pathname + location.hash;
+const hereIs = () => PORTAL + location.hash;
 // The ordinary page that holds what the view shows (ogl_publish.plainpages), or the list nearest to it. What stands after # never reaches a server, so an assistant
 // that is given the portal's own address gets the front page; this one it can open. Null where the export wrote no such pages.
-const PLAIN_LISTS = { "": "index", kommune: "kommuner", "service-types": "tjenester", catalogue: "tjenester", "service-areas": "tjenesteomrader", "kostra-functions": "tjenesteomrader", lover: "lover", lab: "lovlab",
-  "law-decisions": "stortinget", forms: "skjemaer", form: "skjemaer", "forms-outside": "skjemaer", duties: "plikter", changes: "endringer", "changed-sections": "endringer", "outdated-references": "utdaterte-henvisninger", "om-dataene": "om-dataene" };
+const PLAIN_LISTS = {
+  "": "index",
+  catalogue: "tjenester",
+  "changed-sections": "endringer",
+  changes: "endringer",
+  departementer: "departementer",
+  duties: "plikter",
+  form: "skjemaer",
+  forms: "skjemaer",
+  "forms-outside": "skjemaer",
+  kommune: "kommuner",
+  "kostra-functions": "tjenesteomrader",
+  lab: "lovlab",
+  "law-decisions": "stortinget",
+  lover: "lover",
+  "mulige-feil": "mulige-feil",
+  "om-dataene": "om-dataene",
+  "outdated-references": "utdaterte-henvisninger",
+  "service-areas": "tjenesteomrader",
+  "service-types": "tjenester",
+};
+// The plain page of a ministry, named as plainpages.ministry_file names it. Stortinget and Statsministerens kontor have laws but no page of their own.
+const faultSlug = name => name.toLowerCase().replace(/[æøå]/g, c => ({ æ: "ae", ø: "o", å: "a" })[c]).replace(/[^a-z]+/g, "-");   // plainpages.body_slug
+const ministryPage = name => /departementet$/.test(name) ? "departement/" + faultSlug(name) : "departementer";
+const PORTAL = location.origin + location.pathname, FOLDER = PORTAL.replace(/[^/]*$/, "");   // read once: the address bar changes below
 function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
   const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
   const file = id => id.replace(/^[^:]*:/, "").replace(/[^A-Za-z0-9_-]+/g, "-"), whole = id => "dokument/" + id.replace(/:/g, "-");
   const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
   const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
+    : name === "departementer" && args[0] ? ministryPage(args[0])
+    : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
     : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
   // A document that shows no section of its own has none, and stands on one page with the others of its year.
   const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
-  return location.origin + location.pathname.replace(/[^/]*$/, "") + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
+  return FOLDER + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
 }
 // The document a section's page belongs to: the section's id holds its date and number, and the page links to the document itself.
 function documentHere() {
@@ -72,9 +97,9 @@ function noteText() { return asText(view) + "\n\n" + sourceLine() + "\n\nOm data
 function noteHtml() {
   const copy = view.cloneNode(true);
   for (const n of copy.querySelectorAll("[data-note]")) n.replaceWith(el("p", {}, n.dataset.note));
-  for (const n of copy.querySelectorAll("thead th button")) n.replaceWith(document.createTextNode(n.textContent));
+  for (const n of copy.querySelectorAll("thead th button, .openline")) n.replaceWith(document.createTextNode(n.textContent));
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
-  for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", location.origin + location.pathname + a.getAttribute("href"));
+  for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", PORTAL + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
   for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end", "data-in-full", "data-rows"]) n.removeAttribute(name);
   const source = document.createElement("p");
@@ -96,6 +121,7 @@ const ASSISTANT_TASKS = {
   lab: ["Skriv et utkast til avsnittet om konsekvenser, lag for lag, og si tydelig hva utdraget ikke sier noe om.", "Lag en liste over hvem som bør få vite om endringen, og hvorfor, ut fra utdraget.", "Still meg spørsmålene jeg må ha svar på før konsekvensene kan vurderes, ordnet etter utredningsinstruksens seks spørsmål."],
   decision: ["Skriv et utkast til saksframlegg: bakgrunn, alternativer og konsekvenser. La forslaget til vedtak stå tomt, og si hva som ikke er vurdert.", "Still meg spørsmålene et kommunestyre vil stille til hvert av valgene.", "Hva taler mot hvert av valgene som ikke står i utdraget? Si tydelig at det er ditt eget."],
   kommune: ["Skriv et utkast til et notat til kommunestyret om tjenestene kommunen yter etter loven og hva de kostet, med forbeholdene.", "Lag en tabell over tjenestene med paragraf, hvem tjenesten gjelder, og kostnad der den står.", "Hvilke spørsmål bør jeg stille fagleder for hvert tjenesteområde?"],
+  landet: ["Skriv et utkast til et notat til en stortingskomité om kravene til kommunene og økonomien deres, med forbeholdene.", "Lag fem spørsmål til statsråden ut fra tallene, og si hva utdraget ikke gir svar på.", "Hvilke av alternativene i oppsummeringen kan virke sammen, og hva taler mot hvert av dem?"],
   "service-area-kommune": ["Forklar regnskapstallene og framskrivingen i klart språk til et saksframlegg, med forutsetningene.", "Lag tre spørsmål økonomiplanen bør svare på ut fra tallene."],
   "service-type": ["Hvilke deler av tjenesten kan automatiseres, og hvilke må en saksbehandler ta?", "Skriv et notat til ledelsen: hva tjenesten er, hva vi må avklare, og hvilke løsninger som finnes."],
   "service-area": ["Forklar hva tjenesteområdet er, og hva tallene viser og ikke viser, i klart språk.", "Lag en tabell jeg kan lime inn i et notat."],
@@ -115,7 +141,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -147,7 +173,7 @@ function takeAway(name) {
 async function assistantView() {
   const body = await api("/build").catch(() => null);
   visit("KI-assistent");
-  const here = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const here = FOLDER;
   show(trailBar(), el("p", { class: "overline" }, "Ta med videre"), el("h1", { class: "small" }, "Bruk Lovgraf Norge sammen med KI-assistenten din"),
     el("p", { class: "lead" }, "Mange har en KI-assistent på jobben: Copilot, Gemini, ChatGPT eller en annen. Lovgraf Norge skriver ingen svar selv, men hver side kan kopieres som et utdrag assistenten kan bygge på, med kilde, forbehold og merkingen «Ikke validert» i behold."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Slik gjør du"),
@@ -233,12 +259,59 @@ function arrived(name) {
 const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // The menu names the five things the data holds and the two tools (issue #297). Every address the page knows belongs to
 // one item, and that item is marked as the current one, so a reader sees where they stand. The front page belongs to none.
-const MENU_OF = { lover: "lover", search: "lover", section: "lover", document: "lover", "eu-act": "lover", changes: "lover", "changed-sections": "lover", "changed-doc": "lover", "outdated-references": "lover",
-  screening: "lover", "screening-law": "lover", "screening-forskrift": "lover", "screening-doc": "lover",
-  "service-types": "tjenester", "service-type": "tjenester", "build-basis": "tjenester", catalogue: "tjenester", regelide: "tjenester", "kostra-functions": "tjenester", "service-areas": "tjenester", "service-area": "tjenester",
-  kommune: "kommune", arbeidsbenk: "kommune", decision: "kommune", krav: "kommune", "service-area-kommune": "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", reporting: "kommune", "kor-duty": "kommune", departementer: "kommune",
-  "law-decisions": "stortinget", "law-decision": "stortinget", horinger: "stortinget", forms: "skjemaer", "forms-outside": "skjemaer", form: "skjemaer",
-  utforsk: "utforsk", lab: "lovlab", "om-dataene": "om", accuracy: "om", tilgjengelighet: "om", assistant: "om", bidra: "bidra" };
+const MENU_OF = {
+  accuracy: "om",
+  arbeidsbenk: "kommune",
+  assistant: "om",
+  bidra: "bidra",
+  "build-basis": "tjenester",
+  catalogue: "tjenester",
+  "changed-doc": "lover",
+  "changed-sections": "lover",
+  changes: "lover",
+  decision: "kommune",
+  departementer: "stortinget",
+  document: "lover",
+  duties: "kommune",
+  "duties-doc": "kommune",
+  "duty-services": "kommune",
+  "eu-act": "lover",
+  form: "skjemaer",
+  formotet: "kommune",
+  forms: "skjemaer",
+  "forms-outside": "skjemaer",
+  horinger: "horinger",
+  kommune: "kommune",
+  "kor-duty": "kommune",
+  "kostra-functions": "tjenester",
+  krav: "kommune",
+  lab: "lovlab",
+  landet: "stortinget",
+  "law-decision": "stortinget",
+  "law-decisions": "stortinget",
+  lover: "lover",
+  "more-duties": "kommune",
+  "mulige-feil": "lover",
+  "om-dataene": "om",
+  "outdated-references": "lover",
+  personvern: "om",
+  regelide: "tjenester",
+  reporting: "kommune",
+  screening: "lover",
+  "screening-doc": "lover",
+  "screening-forskrift": "lover",
+  "screening-law": "lover",
+  search: "lover",
+  section: "lover",
+  "service-area": "tjenester",
+  "service-area-kommune": "kommune",
+  "service-areas": "tjenester",
+  "service-type": "tjenester",
+  "service-types": "tjenester",
+  supervision: "kommune",
+  tilgjengelighet: "om",
+  utforsk: "utforsk",
+};
 function markMenu(name) {
   for (const a of document.querySelectorAll("[data-menu]")) { if (a.getAttribute("data-menu") === MENU_OF[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
 }
@@ -248,12 +321,45 @@ function atForm() {
   document.getElementById("feedback").scrollIntoView();
   (about ? form.querySelector('input[name="answer"]') : document.getElementById("feedback-message")).focus({ preventScroll: true });
 }
+// A copied address must also work for an assistant, and what stands after # never reaches it. So when a view is drawn, the ordinary page
+// with the same content is put before the #: les/dokument/law-1982-12-17-84.html#document/law%3A1982-12-17-84. An assistant is given that page;
+// a browser that opens the address is sent on to the view by les/portal.js. Views without such a page keep the portal's own address.
+if (document.getElementById("plain-pages")) {
+  document.head.prepend(el("base", { href: PORTAL }));   // links and files are still found from the portal's own address
+  // A link to another view leads to the portal's own address. The browser stays on the page only when the address bar has it too.
+  document.addEventListener("click", event => {
+    const to = event.target.closest && event.target.closest("a[href^='#']");
+    if (!to || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const hash = location.hash;
+    ownAddress();
+    setTimeout(() => { if (location.hash === hash) plainInAddress(); }, 0);   // the link led to no other view
+  }, true);
+  // Back and forward between two views whose addresses differ before the # as well: a browser need not tell of the change after it.
+  let told = null;
+  window.addEventListener("hashchange", () => { told = location.href; }, true);
+  window.addEventListener("popstate", () => {
+    const at = location.href;
+    told = null;
+    if (location.pathname !== barPath) setTimeout(() => { if (told !== at && location.href === at) window.dispatchEvent(new HashChangeEvent("hashchange")); }, 0);
+  });
+}
+let barPath = location.pathname;   // what the page itself last put before the #
+function inBar(address) { history.replaceState(null, "", address); barPath = location.pathname; }
+function ownAddress() { if (location.origin + location.pathname !== PORTAL) inBar(PORTAL + location.hash); }
+async function plainInAddress() {
+  const hash = location.hash, page = hash.length > 1 && plainAddress(hash, documentHere());
+  if (!page || page === FOLDER + "les/index.html") return;
+  // Only a page that is there: an address that is opened again must never lead nowhere.
+  const there = await fetch(page.split("#")[0], { method: "HEAD" }).then(r => r.ok, () => false);
+  if (there && location.hash === hash) inBar(page.split("#")[0] + hash);
+}
 function route() {
+  ownAddress();
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
   if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", paragraf: "lab" }[args[0]] || name : name);
-  if (name === "utforsk") { exploreView.open(); return; }  // the full-screen view lies over the page; every other address closes it
+  if (name === "utforsk") { exploreView.open(args[0]); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {
     if (view.firstChild) { atForm(); return; }
@@ -269,10 +375,60 @@ function route() {
   if (ANCHORS.includes(name)) { home().then(() => { arrived(""); const target = document.getElementById(name); if (target) target.scrollIntoView(); }).catch(fail); return; }
   show(el("p", { class: "soft", role: "status" }, "Henter …"));
   let shown = name;
-  const go = name === "search" ? search(args[0], args.slice(1).join("/")) : name === "section" ? section(args.join("/")) : name === "document" ? documentView(args.join("/"))
-    : name === "eu-act" ? euAct(args.join("/")) : name === "regelide" ? regelideView() : name === "assistant" ? assistantView() : name === "bidra" ? contributeView() : name === "om-dataene" ? aboutView() : name === "lover" ? lawsView() : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome()) : name === "arbeidsbenk" ? workbench.open(args[0], args[1]) : name === "decision" ? decisionView(args[0]) : name === "kommune" ? kommuneView(args[0]) : name === "krav" ? demandsView(args[0], args[1], args[2]) : name === "changes" ? changesView() : name === "changed-sections" ? changedSectionsView(args[0]) : name === "changed-doc" ? changedDocumentView(args[0]) : name === "build-basis" ? buildBasisView() : name === "service-types" ? serviceTypesView() : name === "service-type" ? serviceTypeView(args[0]) : name === "catalogue" ? catalogueView() : name === "kostra-functions" ? kostraFunctionsView(args[0]) : name === "accuracy" ? accuracyView() : name === "service-areas" ? serviceAreasView() : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1]) : name === "service-area" ? serviceAreaView(args[0], args[1]) : name === "law-decisions" ? lawDecisionsView() : name === "law-decision" ? lawDecisionView(args[0]) : name === "horinger" ? hearingsView(args[0]) : name === "duties" ? dutiesView(args[0]) : name === "duties-doc" ? dutiesDocument(args[0]) : name === "screening" ? screeningView(args[0], null) : name === "screening-law" ? screeningView(args[0], "law") : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
-    : name === "departementer" ? (args.length ? ministryView(args.join("/")) : ministriesView()) : name === "more-duties" ? moreDutiesView(args[0]) : name === "outdated-references" ? outdatedView(args.join("/")) : name === "supervision" ? supervisionView() : name === "reporting" ? reportingView() : name === "kor-duty" ? korDutyView(args.join("/")) : name === "screening-doc" ? screeningDocument(args[0], args[1]) : name === "form" ? formView(args.join("/")) : name === "forms" ? formsView(false, args.join("/")) : name === "forms-outside" ? formsView(true, args.join("/")) : name === "tilgjengelighet" ? accessibilityView() : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
-  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
+  // One address to a line, in alphabetical order, here and in the lists above and below: two changes that each add a page then seldom meet (issue #620).
+  const go = name === "accuracy" ? accuracyView()
+    : name === "arbeidsbenk" ? workbench.open(args[0], args[1])
+    : name === "assistant" ? assistantView()
+    : name === "bidra" ? contributeView()
+    : name === "build-basis" ? buildBasisView()
+    : name === "catalogue" ? catalogueView()
+    : name === "changed-doc" ? changedDocumentView(args[0])
+    : name === "changed-sections" ? changedSectionsView(args[0])
+    : name === "changes" ? changesView()
+    : name === "decision" ? decisionView(args[0])
+    : name === "departementer" ? (args.length ? ministry.open(...args) : ministriesView())
+    : name === "document" ? documentView(args.join("/"))
+    : name === "duties" ? dutiesView(args[0])
+    : name === "duties-doc" ? dutiesDocument(args[0])
+    : name === "duty-services" ? dutyServicesView(args.join("/"))
+    : name === "eu-act" ? euAct(args.join("/"))
+    : name === "for" ? (shown = ROLES[args[0]] ? name : "", home(ROLES[args[0]] ? args[0] : undefined))
+    : name === "form" ? formView(args.join("/"))
+    : name === "formotet" ? meetingView(args[0])
+    : name === "forms" ? formsView(false, args.join("/"))
+    : name === "forms-outside" ? formsView(true, args.join("/"))
+    : name === "horinger" ? hearingsView(args[0])
+    : name === "kommune" ? kommuneView(args[0])
+    : name === "kor-duty" ? korDutyView(args.join("/"))
+    : name === "kostra-functions" ? kostraFunctionsView(args[0])
+    : name === "krav" ? demandsView(args[0], args[1], args[2])
+    : name === "lab" ? (args.length ? labView(args[0], args.slice(1)) : labHome())
+    : name === "landet" ? country.open(args[0])
+    : name === "law-decision" ? lawDecisionView(args[0])
+    : name === "law-decisions" ? lawDecisionsView()
+    : name === "lover" ? lawsView()
+    : name === "more-duties" ? moreDutiesView(args[0])
+    : name === "mulige-feil" ? faultsView(...args)
+    : name === "om-dataene" ? aboutView()
+    : name === "outdated-references" ? outdatedView(args.join("/"))
+    : name === "personvern" ? privacyView()
+    : name === "regelide" ? regelideView()
+    : name === "reporting" ? reportingView()
+    : name === "screening" ? screeningView(args[0], null)
+    : name === "screening-doc" ? screeningDocument(args[0], args[1])
+    : name === "screening-forskrift" ? screeningView(args[0], "forskrift")
+    : name === "screening-law" ? screeningView(args[0], "law")
+    : name === "search" ? search(args[0], args.slice(1).join("/"))
+    : name === "section" ? section(args.join("/"))
+    : name === "service-area" ? serviceAreaView(args[0], args[1])
+    : name === "service-area-kommune" ? serviceAreaKommuneView(args[0], args[1])
+    : name === "service-areas" ? serviceAreasView()
+    : name === "service-type" ? serviceTypeView(args[0])
+    : name === "service-types" ? serviceTypesView()
+    : name === "supervision" ? supervisionView()
+    : name === "tilgjengelighet" ? accessibilityView()
+    : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
+  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); plainInAddress(); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
@@ -282,9 +438,49 @@ document.getElementById("search").addEventListener("submit", event => {
 });
 let suggested = "";   // the text the form has put in for the reader (aboutReference below)
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
-const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law-decisions": "historikk", "law-decision": "historikk", horinger: "horing", "eu-act": "eu", forms: "skjema", "forms-outside": "skjema", form: "skjema",
-  arbeidsbenk: "kommune", decision: "kommune", kommune: "kommune", krav: "kommune", duties: "kommune", "duties-doc": "kommune", "more-duties": "kommune", supervision: "kommune", departementer: "kommune", "service-types": "kommune", "service-type": "kommune", "build-basis": "kommune", regelide: "kommune", "service-areas": "kostnad", "service-area": "kostnad", "service-area-kommune": "kostnad", "kostra-functions": "kostnad", accuracy: "data",
-  lab: "lab", changes: "endringer", "changed-sections": "endringer", "changed-doc": "endringer", assistant: "assistent", screening: "paragraf", "outdated-references": "paragraf", catalogue: "skjema" };
+const AREA_OF = {
+  accuracy: "data",
+  arbeidsbenk: "kommune",
+  assistant: "assistent",
+  "build-basis": "kommune",
+  catalogue: "skjema",
+  "changed-doc": "endringer",
+  "changed-sections": "endringer",
+  changes: "endringer",
+  decision: "kommune",
+  departementer: "stortinget",
+  document: "paragraf",
+  duties: "kommune",
+  "duties-doc": "kommune",
+  "duty-services": "kommune",
+  "eu-act": "eu",
+  for: "roller",
+  form: "skjema",
+  formotet: "kommune",
+  forms: "skjema",
+  "forms-outside": "skjema",
+  horinger: "horing",
+  kommune: "kommune",
+  "kostra-functions": "kostnad",
+  krav: "kommune",
+  lab: "lab",
+  landet: "kommune",
+  "law-decision": "historikk",
+  "law-decisions": "historikk",
+  "more-duties": "kommune",
+  "mulige-feil": "paragraf",
+  "outdated-references": "paragraf",
+  regelide: "kommune",
+  screening: "paragraf",
+  search: "sok",
+  section: "paragraf",
+  "service-area": "kostnad",
+  "service-area-kommune": "kostnad",
+  "service-areas": "kostnad",
+  "service-type": "kommune",
+  "service-types": "kommune",
+  supervision: "kommune",
+};
 {
   const area = document.getElementById("feedback-area");
   let chosen = false;
@@ -302,6 +498,10 @@ const AREA_OF = { section: "paragraf", document: "paragraf", search: "sok", "law
   document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
 }
+// What is folded on the screen stands open on paper, and folds again after.
+const unfolded = [];
+window.addEventListener("beforeprint", () => { for (const d of document.querySelectorAll("details.opens-in-print:not([open])")) { d.open = true; unfolded.push(d); } });
+window.addEventListener("afterprint", () => { for (const d of unfolded.splice(0)) d.open = false; });
 // A kommuneleder who comes back to the site's own address lands on their kommune. The logo still leads to the front page.
 if (!location.hash && lens() === "kommuneleder" && mineKommune()) history.replaceState(null, "", "#kommune/" + enc(mineKommune().code));
 // What the links answered is read before the first view is drawn, so that no dead one is offered as a link (issue #424).

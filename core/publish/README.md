@@ -92,6 +92,8 @@ What it is not: what a change said (the packs hold the law as it stands); notes 
 
 With `--law-origin` the build has `act_origin`: one row per law announced in Norsk Lovtidend from 2001 on, with the proposal, the committee's recommendation and Stortinget's law decision that Lovdata's header names for it. The connector `lovtidend` reads the line; `steps/origin.py` puts it in the table. The build script fetches Lovdata's packs of Lovtidend avd. I (the file names are read from Lovdata's own list) and runs the connector. On the packs of 20 December 2026: 3,103 acts. All 2,356 acts from 2001 on that a note under a section names have a row, and so have all 437 laws of the build from 2001 on; 823 acts named in notes are older and have none.
 
+With `--bill-remarks` the build has `bill_remark` (issue #574): what the ministry wrote of a section in the government's bill, tied by the act the bill led to, the law the headings name and the section's number (`steps/billremarks.py`). The connector `kudos` reads the bills. Measured numbers are in [the lab note](../../docs/lab/2026-12-24-bills-from-kudos.md).
+
 With `--in-force-decrees` (`python -m lovtidend in-force`, on the same packs) the build has `in_force_decree`: Lovtidend's decrees on entry into force, set beside each law that Lovdata's field does not say is wholly in force (issue #283). The field's own reading, `document.in_force_state`, is not changed by them.
 
 Each row of `/v1/sections/{id}/changes` and `/v1/documents/{id}/changes` now has `origin` (the row of the act it names, or null), and `/v1/documents/{id}/origin` says where a law itself came from. The page shows the line under each act in a section's history and on a law's own page, with the law decision as a link to its page at stortinget.no.
@@ -226,7 +228,7 @@ Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the
 
 ### One kommune's own page (issue #160)
 
-`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: three key figures of its economy (SSB's KOSTRA table 12143) and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
+`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: five key figures of its economy (SSB's KOSTRA table 12143), whether it stood in ROBEK on the date of the edition in `sources/robek.json`, and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
 
 The kommune the reader chooses, and the areas they follow, are kept in the reader's browser only. A link to another kommune never replaces the choice. The button that finds the kommune from the reader's place is shown only when `data/kommunegrenser.json` is beside the page; the place is compared in the browser and is not sent or kept.
 

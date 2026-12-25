@@ -35,14 +35,18 @@ def test_the_search_keeps_its_label_its_hint_and_its_role_for_a_screen_reader():
 RUN = """
 <!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function at(width, steps) {
+async function at(width, steps, font, date) {
   const frame = document.createElement("iframe"); frame.style.cssText = "width:" + width + "px;height:900px;border:0"; frame.src = "index.html"; document.body.append(frame);
   await new Promise(r => frame.addEventListener("load", r)); await wait(300);
   const d = frame.contentDocument, w = frame.contentWindow, box = id => d.getElementById(id).getBoundingClientRect(), shown = node => !!node.offsetParent;
+  // Issue #367: the header as a reader has it, with the day of the data shown (the widest the page writes it), and in a named font.
+  if (font) d.body.style.fontFamily = '"' + font + '"';
+  if (date) { const pill = d.getElementById("status"); pill.hidden = false; pill.textContent = "Lover per 22.12.2026 \u00b7 forskrifter per 22.12.2026"; }
+  if (font || date) await wait(100);
   const read = () => ({ header: Math.round(d.querySelector("header.top").getBoundingClientRect().height), button: shown(d.getElementById("meny-knapp")), expanded: d.getElementById("meny-knapp").getAttribute("aria-expanded"),
     menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
     searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search label").getBoundingClientRect().width),
-    hint: shown(d.getElementById("q-hint")), order: outOfOrder(), cut: cut(), words: d.getElementById("q").placeholder, skip: skipShows() });
+    hint: shown(d.getElementById("q-hint")), field: Math.round(box("q").width), order: outOfOrder(), cut: cut(), words: d.getElementById("q").placeholder, skip: skipShows() });
   // The skip link when the keyboard reaches it: what stands at its middle on the screen is the link itself, not the header over it.
   function skipShows() {
     const link = d.querySelector("a.skip"), before = d.activeElement; link.focus();
@@ -73,7 +77,12 @@ async function at(width, steps) {
   }
   frame.remove(); return out;
 }
-(async () => { document.getElementById("out").textContent = JSON.stringify({ phone: await at(375, true), mid: await at(1440, false), wide: await at(1920, false) }); })();
+// A font this machine has draws a word another width than the two fallbacks do.
+function has(font) { const c = document.createElement("canvas").getContext("2d"), wide = f => { c.font = "72px " + f; return c.measureText("Lovgraf mmmlli 0123").width; }; return wide('"' + font + '", monospace') !== wide("monospace") || wide('"' + font + '", serif') !== wide("serif"); }
+(async () => {
+  const dated = {}; for (const font of ["", "Inter", "DejaVu Sans", "Liberation Sans"]) if (!font || has(font)) { dated[font] = {}; for (const width of [1152, 1280, 1366, 1440, 1600, 1759]) dated[font][width] = (await at(width, false, font, true)).start; }
+  document.getElementById("out").textContent = JSON.stringify({ phone: await at(375, true), mid: await at(1440, false), wide: await at(1920, false), widest: await at(2016, false), dated });
+})();
 </script>
 """
 
@@ -117,11 +126,11 @@ def test_the_keyboard_goes_the_way_the_eye_does_at_every_width_also_with_the_men
 
 
 def test_the_search_controls_show_their_words_whole_at_every_width(seen: dict):
-    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == []
+    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == [] and seen["widest"]["start"]["cut"] == []
 
 
 def test_the_field_names_laws_and_regulations_in_the_words_that_fit(seen: dict):
-    assert seen["wide"]["start"]["words"] == "Søk i lover og forskrifter" and seen["mid"]["start"]["words"] == seen["phone"]["start"]["words"] == "Lov, forskrift"
+    assert seen["widest"]["start"]["words"] == "Søk i lover og forskrifter" and all(seen[size]["start"]["words"] == "Lov, forskrift" for size in ("phone", "mid", "wide"))
 
 
 def test_the_skip_link_shows_when_the_keyboard_reaches_it_also_over_the_header_that_stays_at_the_top(seen: dict):
@@ -147,3 +156,14 @@ def test_on_a_wide_screen_nothing_is_folded_and_the_header_is_short_and_stays_at
 
 def test_on_the_widest_screens_the_search_stands_in_the_first_row(seen: dict):
     assert abs(seen["wide"]["start"]["searchRow"]) <= 12 and seen["mid"]["start"]["searchRow"] > 30
+
+
+def test_between_the_two_wide_layouts_the_search_field_is_at_least_320_pixels_and_the_header_no_taller(seen: dict):
+    """Issue #367: with the day of the data shown, the field was 160 to 280 pixels at 1440. It is measured in the page's own
+    font here and in each of Inter, DejaVu Sans and Liberation Sans that this machine has."""
+    assert "" in seen["dated"]
+    for font, widths in seen["dated"].items():
+        for width, start in widths.items():
+            assert start["field"] >= 320 and start["sideways"] <= 0 and start["cut"] == [], (font, width, start["field"])
+        at_1440 = widths["1440"]
+        assert at_1440["header"] <= 117 and at_1440["order"] == [] and at_1440["searchRow"] > 30, (font, at_1440["header"], at_1440["order"])

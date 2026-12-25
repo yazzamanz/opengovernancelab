@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 SHEETS = "data/decision_sheets.json"
+COUNTRY = "data/country.json"
 PAUSE = 2.1
 
 
@@ -54,6 +55,8 @@ def differs(part: Mapping[str, Any], ask: Callable[[str], bytes]) -> str | None:
     if not part["url"].startswith("https://data.ssb.no/"):
         return "the address is not SSB's"
     found = total(ask(part["url"].replace("outputFormat=html&outputFormatParams=IncludeTitle", "outputFormat=csv")))
+    if part["value"] is None:   # told in words: the address must give figures, and there is none of ours to hold against them
+        return None if found is not None else "SSB gives no figure there"
     return None if found is not None and abs(found - part["value"]) < 1e-6 else f"SSB gives {found}, we show {part['value']}"
 
 
@@ -71,7 +74,8 @@ def main(argv: list[str] | None = None) -> int:
 
     sheets = read(SHEETS)
     codes = sorted({s["region_code"] for s in sheets["sheets"] if s.get("region_code")})   # the kommuner with a sheet have a brief too
-    for answer in (sheets, *(read(f"data/kommune/{code}.json") for code in codes)):
+    country = [] if folder and not (folder / COUNTRY).exists() else [read(COUNTRY)]
+    for answer in (sheets, *country, *(read(f"data/kommune/{code}.json") for code in codes)):
         parts |= {p["url"]: p for p in parts_in(answer)}
     chosen = random.Random(args.seed).sample(sorted(parts), min(args.sample, len(parts)))
     wrong = []

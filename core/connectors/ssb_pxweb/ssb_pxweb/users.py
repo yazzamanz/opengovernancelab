@@ -21,7 +21,8 @@ NATIONAL = "EAK"  # "Landet" in the KOSTRA tables
 LATEST = "top(1)"
 
 # table -> contents codes and the value codes of every other variable. A table may say which years (``tid``; the latest
-# when not given) and that each record also carries SSB's figure for the whole country (``country_beside``).
+# when not given) and that each record also carries SSB's figure for the whole country (``country_beside``: True, or the code
+# of another of SSB's regions to set beside it).
 TABLES: dict[str, dict[str, Any]] = {
     "14522": {"contents": ["KOSbhgbarn0000"],
               "select": {"KOKalder0000": ["F001-005"], "KOKeierforhold0000": ["0"], "KOKoppholdstid0000": ["0000"]}},
@@ -64,12 +65,15 @@ def build(
         found: dict[tuple, dict[str, Any]] = {}
         national: dict[str, Any] = {}
         country: dict[tuple, dict[str, Any]] = {}
+        beside = spec.get("country_beside")
+        beside = NATIONAL if beside is True else beside
         for position, (key, value) in enumerate(pxweb.cells(dataset)):
             cell = dict(zip(order, key))
             dims = {name: cell[name] for name in others}
             slot = (cell[REGION], cell["ContentsCode"], cell_key(dims))
             if cell[REGION] == NATIONAL:
                 national[f"{cell['ContentsCode']}:{cell_key(dims)}"] = value
+            if beside and cell[REGION] == beside:
                 country.setdefault(slot[1:], {})[cell["Tid"]] = value
             if cell[REGION] in wanted:
                 entry = found.setdefault(slot, {"dims": dims, "years": {}, "status": {}})
@@ -99,7 +103,7 @@ def build(
                 "region_valid_from": kommune["valid_from"],
                 "years": entry["years"],
                 "status": entry["status"],
-                **({"country_years": country.get((contents, cell_key(entry["dims"])), {})} if spec.get("country_beside") else {}),
+                **({"country_years": country.get((contents, cell_key(entry["dims"])), {})} if beside else {}),
                 "provenance": provenance,
             })
         new = records[before:]

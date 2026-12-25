@@ -13,14 +13,14 @@ SHOWN = SECTION[SECTION.index("  show(trailBar(),"):SECTION.index("  foot(body, 
 
 
 def test_the_parts_of_a_sections_page_stand_in_the_readers_order():
-    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "    impact,", "commentsBlock(commented)", "rulingsBlock(rulings)", "remarksBlock(remarks)", 'id: "liste-plikt"', "sectionServicesBlock(services, d)",
+    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "    impact,", "commentsBlock(commented)", "rulingsBlock(rulings)", "billsBlock(bills)", "remarksBlock(remarks, bills)", 'id: "liste-plikt"', "sectionServicesBlock(services, d)",
              'id: "liste-tjeneste"', "sectionCostBlock(figures)", "kostraIndicators(indicators,", 'list("hjemmel", hjemmel,', 'list("henviser", henviser,', 'id: "liste-endrer"', 'el("summary", {}, "Se sammenhengene som figur")']
     places = [SHOWN.index(part) for part in order]
     assert places == sorted(places), [order[i] for i in range(1, len(order)) if places[i] < places[i - 1]]
 
 
 def test_the_figure_is_folded_and_the_text_is_open_unless_it_is_very_long():
-    figure = SHOWN[SHOWN.index('el("details", { class: "lawtext not-in-note" }'):]
+    figure = SHOWN[SHOWN.index('el("details", { class: "lawtext not-in-note with-graph" }'):]
     assert "open" not in figure[:figure.index("focusGraph(")], "the figure stands open"
     assert 'open: s.text && s.text.length < 2500 ? "" : null' in SHOWN
     assert 'class: "explorer"' not in SHOWN, "the figure and the counts no longer share a box at the top"
