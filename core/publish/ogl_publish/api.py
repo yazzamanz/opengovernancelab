@@ -2056,6 +2056,25 @@ def service_ideas(request: Request) -> Answer:
     return Answer(service_ideas_of(request.db), SERVICE_IDEA_TABLES, statements=SERVICE_IDEAS_SAY, caveats=(SERVICE_IDEAS_ARE,))
 
 
+PROTOTYPE_TABLES = ("service_prototype",)
+PROTOTYPES_ARE = ("A demo is built by a language model from the build basis of a service or from the law and guides, to show what they are enough for. The cases in it are invented, no professional has checked the rules, "
+                  "and it is not a service anyone can use. That it passes its test cases says only that it gives the answers written down for them; a language model wrote most of those too.")
+PROTOTYPE_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed", "meaning": "built and described by a language model; a demo for people to judge, never a service"}
+
+
+def service_prototypes_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """The demos with the name of the service each is of, in the order of those names."""
+    return [dict(r, **{k: json.loads(r[k]) for k in ("first_run", "now", "gaps_nb", "open_nb", "generated_by")})
+            for r in map(dict, db.execute('SELECT p.*, t.label AS service_type_label FROM "service_prototype" AS p JOIN "service_type" AS t ON t.id = p.service_type_id ORDER BY t.label, p.id'))]
+
+
+def service_prototypes(request: Request) -> Answer:
+    """Demos of services built by AI agents, with how each did and what was missing (issue #638)."""
+    if not _has_table(request.db, "service_prototype"):
+        raise ApiError(404, "this build has no demos of services")
+    return Answer(service_prototypes_of(request.db), PROTOTYPE_TABLES, statements=PROTOTYPE_STATEMENTS, caveats=(PROTOTYPES_ARE,))
+
+
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
              "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
              "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
@@ -3084,6 +3103,8 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    PROTOTYPES_ARE: ("En demo er bygd av KI fra byggegrunnlaget for en tjeneste, eller fra lov og veiledere, for å vise hva de er nok til. Sakene i den er oppdiktet, ingen fagperson har kontrollert reglene, "
+                     "og ingen kan bruke den som en tjeneste. At den består testtilfellene, sier bare at den gir svarene som er skrevet ned for dem. De fleste av svarene har også KI skrevet."),
     WHO_CAN_CHANGE_IS: ("For en lov er svaret Stortinget, med Grunnlovens egne ord. For en forskrift er svaret det paragrafene den bygger på, selv sier: Et program finner setningene som lar noen gi forskrift, og gjengir dem ord for ord. "
                         "Vi vet ikke hvilken av setningene forskriften er gitt etter, og makten kan være gitt videre til et annet organ. Der lovgrunnlaget nevner et vedtak som etter tittelen gir makt videre, vises det. Der vi ikke fant en slik setning, sier vi det. Departementet er det Lovdata oppgir; vi sier ikke at det har makten. Ingen har validert dette."),
     ROLE_BRIEFS_ARE: ("Hver oppsummering er skrevet av KI før siden ble bygd, for én type leser: hva som skjer, hva som endrer seg, og hva som må avgjøres, med alternativer fra flere fag. "
@@ -3524,6 +3545,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     ACCURACY_IS: "KI har telt i et utvalg; ingen person har validert tallene, og de anslår ikke hele grafen.",
     ACCURACY_LIMITS: "Utvalget er lite og usikkerheten større enn intervallet viser; rundskriv, dommer og forarbeider er ikke talt.",
     ACCURACY_BASES: "At lenken går til paragrafen skjemaet nevner, sier ikke at den er riktig hjemmel.",
+    PROTOTYPES_ARE: "Demoene er bygd av KI, sakene er oppdiktet, og ingen fagperson har kontrollert reglene.",
     WHO_CAN_CHANGE_IS: "Setningene er lovens egne, funnet av et program og ikke validert, og makten kan være gitt videre til andre.",
     ROLE_BRIEFS_ARE: "Oppsummeringen er skrevet av KI og ikke validert, og ingen i rollen er intervjuet.",
     MEETING_STEPS_ARE: "Hva du kan gjøre rundt møtet, er skrevet av KI og ikke validert, og kommunen kan ha egne regler.",
@@ -3646,6 +3668,8 @@ ROUTES: tuple[Route, ...] = (
           "Local Government Act it rests on (issue #585)", meeting_steps, (), MEETING_STEP_TABLES),
     Route("/v1/service-ideas", "Ways to give a service to more people with the same people at work, by a language model, unreviewed, with the law and what others have done (issue #160)",
           service_ideas, (), SERVICE_IDEA_TABLES),
+    Route("/v1/service-prototypes", "Demos of services built by a language model, with invented cases: how many test cases each passes, what was missing and what a professional must settle (issue #638)",
+          service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "

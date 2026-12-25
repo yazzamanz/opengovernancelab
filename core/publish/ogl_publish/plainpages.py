@@ -996,7 +996,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _index(pages)
     pages.check()
     (pages.root / "portal.js").write_text(TO_THE_PORTAL, "utf-8")
-    robots = "User-agent: *\nAllow: /\n"
+    robots = "User-agent: *\nAllow: /\nDisallow: /demo/\n"  # the demos hold invented cases (issue #638)
     if site_url:
         base = site_url.rstrip("/")
         robots += f"\nSitemap: {base}/sitemap.xml\n"
