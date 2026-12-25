@@ -220,7 +220,6 @@ def test_a_summary_is_left_out_when_a_figure_has_changed_and_stops_the_build_wit
     (lambda b: b["ideas"][0].update(facts=["finnes-ikke"]), "fact_not_held: finnes-ikke"),
     (lambda b: b["ideas"][0].update(facts=[]), "rests_on_nothing: ideas"),
     (lambda b: b.pop("ideas"), "brief_not_read"),
-    (lambda b: b["ideas"][0].update(what="Flytt penger fra eldreomsorg til skole."), "moves_money_between_groups: Flytt penger fra eldreomsorg til skole."),
     (lambda b: b["summary"][0].update(kind="fakta"), "arithmetic_called_a_fact: summary: line:liggedoegn:percent:2035"),
 ])
 def test_an_idea_is_held_to_the_same_rules_as_the_rest(served, change, reason: str):
@@ -228,6 +227,15 @@ def test_an_idea_is_held_to_the_same_rules_as_the_rest(served, change, reason: s
     row = brief()
     change(row)
     assert reason in check(row, figures, "ministry", MORE)[1]
+
+
+def test_an_idea_may_propose_to_move_money_between_budgets():
+    """The owner allowed it on 25 December 2026 (pull request 672)."""
+    figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows()), AUDITS))}.get)
+    row = brief(figures)
+    row["ideas"][0].update(what="Flytt penger fra eldreomsorg til skole.")
+    shown, reasons = check(row, figures, "ministry", MORE)
+    assert reasons == [] and shown["ideas"][0]["what"].startswith("Flytt penger")
 
 
 def test_our_own_arithmetic_has_our_name_and_a_projection_has_the_table_it_is_from():

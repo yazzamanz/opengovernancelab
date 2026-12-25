@@ -18,8 +18,6 @@ bodies have published, so what is checked is another thing.
 4. The figures of the build are the ones the model read: the brief carries a fingerprint of them. When SSB's figures change,
    an analysis may no longer follow, so the brief goes out until it is read and written again.
 5. A pattern rests on at least two sources, and a decision has at least two alternatives, from different fields.
-6. No pattern, decision or alternative is about taking money from one group and giving it to another (``MOVES_MONEY``). That is a
-   political question (the owner, 24 December 2026). The brief says what will happen, and proposes how the work can be done in another way.
 
 **What the gate cannot see.** Whether an outside page says what the fact says it does, whether an analysis follows from its
 facts, whether a word ("dobles") fits the figures, and whether a proposal is wise. Text that passes is still unreviewed,
@@ -37,7 +35,7 @@ from typing import Any
 
 from . import ssbexact
 from .decisionsheet import _is_day, are_passages
-from .modeltext import MOVES_MONEY, REVIEW_STATUS, mark
+from .modeltext import REVIEW_STATUS, mark
 
 KIND = "kommune_brief"
 GIVEN_BY_SSB = ("pop", "key", "land")  # the first word of the ids of figures SSB prints; every other figure of a brief is worked out from them
@@ -316,10 +314,6 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
-    said = [brief["headline"]["text"], *(t for p in brief["patterns"] for t in (p["title"], p["text"])),
-            *(t for d in brief["decisions"] for t in (d["title"], d["why"]["text"], *(o[k] for o in d["options"] for k in ("title", "gives", "costs")))),
-            *(i[k] for part in more for i in brief[part] for k in ("title", "what", "gives", "needs"))]
-    reasons += [f"moves_money_between_groups: {t[:60]}" for t in said if MOVES_MONEY.search(t)]
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
