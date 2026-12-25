@@ -133,7 +133,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -283,6 +283,7 @@ const MENU_OF = {
   "more-duties": "kommune",
   "om-dataene": "om",
   "outdated-references": "lover",
+  personvern: "om",
   regelide: "tjenester",
   reporting: "kommune",
   screening: "lover",
@@ -396,6 +397,7 @@ function route() {
     : name === "more-duties" ? moreDutiesView(args[0])
     : name === "om-dataene" ? aboutView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
+    : name === "personvern" ? privacyView()
     : name === "regelide" ? regelideView()
     : name === "reporting" ? reportingView()
     : name === "screening" ? screeningView(args[0], null)
