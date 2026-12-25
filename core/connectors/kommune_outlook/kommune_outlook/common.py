@@ -20,10 +20,11 @@ from . import __version__
 
 AGENT = f"opengovernancelab-kommune-outlook/{__version__}"
 TRIES = 3
-TOPICS = ("preparedness", "climate", "hazard", "water", "work", "supply")
+TOPICS = ("preparedness", "climate", "hazard", "water", "work", "supply", "health")
 # How the figure came to be known. The page says it in words beside every figure.
 BASES = {
     "self_reported": "the kommune's own answer to a survey",
+    "survey": "what people answered in a survey, such as pupils",
     "registered": "counted from a register or reported to the statistics",
     "modelled": "computed by the publisher with a model, such as a climate projection or a mapped flood zone",
     "warnings": "warnings the publisher has sent out, not events that happened",
@@ -65,6 +66,8 @@ class Measure:
     note: str | None = None   # Norwegian: what the figure does not say, in one or two sentences
     covers: str | None = None  # Norwegian: why not every kommune has a row, when so
     ties: tuple[Tie, ...] = ()
+    country: tuple[tuple[str, float], ...] = ()  # the same figure for the whole country, per period, as the publisher gives it
+    attention: str | None = None  # "higher" or "lower": on which side of the country a kommune should look closer. This project's reading
 
 
 @dataclass(frozen=True)

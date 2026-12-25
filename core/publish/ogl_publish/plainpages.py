@@ -91,6 +91,7 @@ SOURCE_PAGES = [
     ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
+    ("folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
@@ -625,6 +626,18 @@ def _state_grants(pages: _Pages, grants: dict[str, Any], name: str) -> list[str]
             p("Kilde: ", pages.web(grants["annex_url"], f"vedlegg 1 til rundskriv {grants['circular']}"), " fra Kommunal- og distriktsdepartementet, og ", pages.web(grants["page_url"], "selve rundskrivet"), f", {day(grants['dated'])}.")]
 
 
+def _health(outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """How people in the kommune are doing, beside the country, from Helsedirektoratet's statistics."""
+    rows = []
+    for m in (m for m in outlook if m["topic"] == "health"):
+        now, country = m["figures"][-1], dict(m["country"])
+        beside = country.get(now["period"])
+        rows.append([f'<a href="{escape(m["page"])}">{escape(m["label"])}</a><br>{escape(m["asked"])}. {escape(m["note"] or "")}', escape(now["mark"]) if now["value"] is None else f'{number(now["value"])} {escape(m["unit"])}',
+                     "–" if beside is None or now["value"] is None else f'{number(beside)} {escape(m["unit"])}', escape(now["period"])])
+    return rows and ['<h2 id="folkehelse">Hvordan folk har det</h2>', table("Helsedirektoratets folkehelsestatistikk", ["Hva som er målt", name, "Landet", "Når"], rows),
+                     p("Et tall sier ikke hvorfor det er slik, og ikke om tjenestene er gode eller dårlige. I små kommuner kan tallene svinge mye. Kommunen skal ha en skriftlig oversikt over folkehelsen (folkehelseloven § 5).")]
+
+
 def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> list[str]:
     """SSB's key figures of the kommune's economy, and all its residents today and projected."""
     body, figures = [], {(f["figure"], f["year"]): f for f in whole["key_figures"]}
@@ -723,6 +736,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
+            *_health(whole.get("outlook") or [], names[code]),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))

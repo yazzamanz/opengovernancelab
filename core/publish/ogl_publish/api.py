@@ -1216,7 +1216,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         ties: dict[str, list[dict[str, Any]]] = {}
         for row in db.execute('SELECT t.*, d.title AS document_title, d.short_title AS document_short_title FROM "kommune_outlook_tie" AS t LEFT JOIN "document" AS d ON d.id = t.document_id ORDER BY t.ordinal'):
             ties.setdefault(row["measure_id"], []).append({**{f: row[f] for f in ("kind", "quote", "document_id", "document_title", "document_short_title", "section_id", "section_number", "url", "review_status")}, "answers": json.loads(row["answers"])})
-        measures = {row["id"]: {f: json.loads(row[f]) if f == "answers" else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "answers")}
+        measures = {row["id"]: {f: json.loads(row[f]) if f in ("answers", "country") else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "country", "attention", "answers")}
                     for row in db.execute('SELECT * FROM "kommune_outlook_measure" ORDER BY ordinal')}
         for row in db.execute(f'SELECT f.* FROM "kommune_outlook_figure" AS f JOIN "kommune_outlook_measure" AS m ON m.id = f.measure_id {where.replace("region_code", "f.region_code")} ORDER BY f.region_code, m.ordinal, f.period', args):
             if row["region_code"] not in found:

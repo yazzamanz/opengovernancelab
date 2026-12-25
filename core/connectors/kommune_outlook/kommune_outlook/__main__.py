@@ -20,7 +20,7 @@ from pathlib import Path
 from . import common
 
 # Each is a module here with read() -> common.Found.
-SOURCES = ("dsb",)
+SOURCES = ("dsb", "folkehelse")
 
 
 def run(source: str, out: Path, retrieved_at: str | None = None) -> dict:
