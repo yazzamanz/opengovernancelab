@@ -7,7 +7,7 @@ lets bodies, places and foreign words through, and cannot promise to catch a rar
 **A name in the place of a party is taken for a person's unless ``_NO_PRIVATE_PARTY`` has it.** That list holds states, bodies,
 companies, trade marks and places, so no private name has to stand in this file. A company it lacks is held back until someone
 has read it and added it. Letters alone ("A mot Norge", "I.M. mot Frankrike") name nobody. Authors of published works are not
-looked for here (issue #656). Committees' recommendations (the connector ``stortinget``) are held to the same rule.
+looked for here (issue #656). The official title of a statute stays whole (``_STATUTE_TITLE``). Committees' recommendations (the connector ``stortinget``) are held to the same rule.
 """
 
 from __future__ import annotations
@@ -39,16 +39,22 @@ _STATES = ("Australia|Belgia|Bosnia|Bulgaria|Danmark|Det forente|Estland|Finland
 _BODIES = (r"ESA|EFTAs?|Commission|Council|Parliament|Kommisjonen|Rådet|Staten|Statens|Rechnungshof|Verein|Riksrevisjonen|Høyesterett|Høgsterett|Høyre|Venstre|Rødt|Sosialistisk|"
            r"(?i:[^\W\d]*(?:departement(?:et)?|direktorat(?:et)?|domstol(?:en)?|forbund(?:et)?|forening(?:en)?|kommunen?|mannen|nemnda|ombud(?:et)?|organ(?:et)?|parti(?:et)?|retten|rådet|tilsynet|tinget|tjenesten|verket))")
 # Companies and trade marks in cases before the European courts and Høyesterett, and what a case is named after when it is a place, a ship or a rule.
-_COMPANIES = ("Actif|Adidas|Airtours|Allseas|Anheuser-Busch|Arthur et Félicie|Bernh. Larsen Holding|Bilka|Bio ID|Biomild|Den Blue Engel|Boehringer Ingelheim|Bristol Myers Squibb|Canal Digital|Canon|Celltech|Chevy|Céline|"
+_COMPANIES = ("Actif|Adidas|Airtours|Allseas|Anheuser-Busch|Arthur et Félicie|Bernh. Larsen Holding|Bilka|Bio ID|Biomild|Burhøns|Den Blue Engel|Boehringer Ingelheim|Bristol Myers Squibb|Canal Digital|Canon|Celltech|Chevy|Céline|"
               "ConocoPhillips|Cura-Anlagen|Danske Bank|Das Prinzip der Bequemlichkeit|Det Møller|Develey|Diesel|Dior|Doublemint|Dyson|Fastweb|Finance Credit|Fincas Tarragona|Gerolsteiner Brunnen|Gillette|Gjensidige|Gourmet|Groenveld|"
-              "Hartwall|Hauck|Heidelberger Bauchemie|Henkel|Impala|La Mer Technology|Le Chef DE CUISINE|Leidseplein Beheer|Levi Strauss|Libertel|Linde|Lindt|L‘Oréal|Malaysia Dairy|Matratzen Concord|Max Manus|Merck|Minimax|Paranova|Peak Holding|"
-              "Philips|Postkantoor|Rolex|Sabel|Safariland|Sebago|Selsøyvik Havbruk|Senior|Shell|Shield Mark|Tine|Tre Traktörer|Upjohn|Van Doren|Vitafruit|Windsurfing Chiemsee|Zino Davidoff")
-_PLACES = "Bremanger|Dublin|Eigersund|Elverum|Engebø|Fosen|Fusa|Kamskjell|Korssjøfjell|Kårstø|Mortensrud|Selbu|Storskog|Sunnfjord|Tampa|Torghatten|World Trade|Østmarka"
+              "Hartwall|Hauck|Heidelberger Bauchemie|Henkel|Impala|Jernbanebetenkningen|La Mer Technology|Le Chef DE CUISINE|Leidseplein Beheer|Levi Strauss|Libertel|Linde|Lindt|L‘Oréal|Malaysia Dairy|Matratzen Concord|Max Manus|Merck|Minimax|Paranova|Peak Holding|Pedagogisk-Psykologisk Distriktssenter|"
+              "Philips|Postkantoor|Rolex|Sabel|Safariland|Sebago|Selsøyvik Havbruk|Senior|Shell|Shield Mark|Søtt & Salt|Tine|Tre Traktörer|Upjohn|Van Doren|Vitafruit|Windsurfing Chiemsee|Zino Davidoff")
+_PLACES = "Bremanger|Dublin|Eigersund|Elverum|Engebø|Fosen|Fusa|Kamskjell|Korssjøfjell|Kårstø|Mortensrud|Selbu|Storskog|Sunnfjord|Tampa|Torghatten|Vangestadmyra|World Trade|Østmarka"
 _CASE_WORD = r"(?:saken|saka|sakene|dommen|dommene|kjennelsen|avgjørelsen)"
 _NO_PRIVATE_PARTY = re.compile(rf"(?<!\w)(?:{_STATES}|{_BODIES}|{_COMPANIES.replace('.', '[.]')}|{_PLACES})(?=\W|$|s?{_CASE_WORD}\b)")
 # What is done against someone, and words that open a sentence before a case: "Etterretningsaktivitet mot Norge", "Sak C-1/02".
 _NO_NAME = re.compile(r"(?:\w*(?:aktivitet|virksomhet|angrep|handling|trussel|trusler|truslene|avgjørelse|direktiv|dom|forbud|forordning|klage|krav|sak|saker|søksmål|tiltak)|kamp|krig|vern)(?:en|er|et|ene|a)?|Case|Cases|Court|Se|Rt|Rundskriv|Første",
                       re.IGNORECASE)
+
+# Allowed: the official title of a statute, law 2023-06-09-26, as Lovdata gives it. The title names a person, so the name's place is left open here and
+# the name is not repeated; the same name anywhere else is held back like any other.
+_STATUTE_TITLE = re.compile(
+    r"Lov om informasjonstilgang m\.m\. for det uavhengige utvalget som skal granske straffesaken mot [^\W\d_]+ [^\W\d_]+ i Baneheia-saken "
+    r"og foreta en gjennomgang av Kommisjonen for gjenopptakelse av straffesaker \(Baneheia-utvalget\)")
 
 _CAPITAL = "[A-ZÀ-ÖØ-ÞČĆŠŽ]"
 _NAME = rf"{_CAPITAL}[^\W\d_]+(?:-{_CAPITAL}[^\W\d_]+)*"
@@ -56,6 +62,7 @@ _OTHERS = r"(?: (?:m\. ?fl\.|med flere|og andre|and others|and Others))?"
 _NUMBER = r"\d{1,4} ?/ ?\d\d(?!\d)"
 _EU_NUMBER = rf"(?<![\w/])[CTEF] ?[-–‑]? ?{_NUMBER}(?: P\b)?"
 _AFTER_NUMBER = r"(?:,? \d{1,2}\. [a-z]+ \d{4})?[ ,(«\"–-]{1,4}"
+_DECISION = r"\b(?:Rt\.? ?\d{4},? (?:s\.?|side) ?\d+|Rt-\d{4}-\d+|HR-\d{4}-\d+-[A-Z]+)"
 _FORMS = tuple(re.compile(form) for form in (
     rf"\b(?P<x>{_NAME}){_OTHERS} (?:mot|v\.?|vs\.?|versus) (?:staten\b|(?:the )?(?P<y>{_NAME}))",  # "Testesen mot Norge", "Testesen mot Prøvesen", "Testesen v. Estonia"
     rf"{_EU_NUMBER}{_AFTER_NUMBER}(?P<x>{_NAME})",  # "C-1/02 Testesen"; companies are cited the same way
@@ -66,6 +73,7 @@ _FORMS = tuple(re.compile(form) for form in (
     rf"\b(?:[Ss]aken|[Ss]aka|[Ss]akene|[Dd]ommen|[Kk]lagen) [«\"(]?(?P<x>{_NAME})",  # "saken Testesen"
     rf"\b(?:[Ss]ak(?:en|a)?|[Dd]om(?:men)?|[Kk]lagen?) (?:mot|mellom|anlagt av) (?P<x>{_NAME})",  # "saken mot Testesen"
     rf"\b[Tt]he (?P<x>{_NAME})(?:[’']s)? (?:[Cc]ase|[Jj]udge?ment)\b|\b[Cc]ase of (?P<y>{_NAME})",  # "the Testesen case"
+    rf"{_DECISION},? \([«\"]?(?P<x>{_NAME})",  # "Rt. 2001 s. 1 (Testesen)", "HR-2020-1-A (Testesen)", "Rt-2001-1 (Testesen)"
 ))
 # "klagen Kari Testesen i 1997 fremmet mot Norge"
 _COMPLAINT = re.compile(r"\b(?:klagen|klager|klageren|saksøker|saksøkeren) [A-ZÆØÅ][a-zæøåéüö]+ [A-ZÆØÅ][a-zæøåéüö]+")
@@ -73,6 +81,7 @@ _COMPLAINT = re.compile(r"\b(?:klagen|klager|klageren|saksøker|saksøkeren) [A-
 
 def parties(text: str) -> frozenset[str]:
     """The names that stand in the place of a private party in a case."""
+    text = _STATUTE_TITLE.sub("…", text)
     others = [found.span() for found in _NO_PRIVATE_PARTY.finditer(text)]
     out = set()
     for form in _FORMS:
@@ -90,5 +99,6 @@ def names_a_person(text: str, allowed: re.Pattern[str] | None = None) -> bool:
     """Whether a text seems to name a private person. ``allowed`` matches whole names that may stand, but not in the place of a party in a case."""
     if _COMPLAINT.search(text) or parties(text):
         return True
-    rest = allowed.sub("…", text) if allowed else text
+    rest = _STATUTE_TITLE.sub("…", text)
+    rest = allowed.sub("…", rest) if allowed else rest
     return any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(rest, found.start()) for found in _PAIR.finditer(rest))
