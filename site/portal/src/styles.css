@@ -560,6 +560,7 @@
   /* what the brief of a kommune adds to it (issue #160) */
   .ki h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;max-width:26em;text-wrap:balance}
   .proof{list-style:none;padding:0 0 0 12px;margin:6px 0 4px;border-left:2px solid var(--line);font-size:.92rem;max-width:none} .proof li,.ki-points .proof li{padding:3px 0;border:0;margin:0;overflow-wrap:anywhere;max-width:70ch} .proof-mark{font-weight:600}
+  .power-list blockquote,.power-list li{overflow-wrap:anywhere} .power-text{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:12px} #makt-virkning{width:100%;max-width:70ch}
   .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
   /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
   @page meet{margin:10mm 11mm}

@@ -39,6 +39,7 @@ const code = [
   "outdated.js",
   "ki.js",
   "explorer.js",
+  "power.js",
   "services.js",
   "kommune.js",
   "storting.js",

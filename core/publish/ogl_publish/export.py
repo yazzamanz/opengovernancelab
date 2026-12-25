@@ -144,6 +144,11 @@ def _bill_remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {"bills": [json.loads(b) for b in bills], "remarks": [{k: v for k, v in json.loads(r).items() if k != "url"} for r in remarks], "sections": sections}
 
 
+def _law_power_once(answer: dict[str, Any], law_power: list[dict[str, Any]]) -> dict[str, Any]:
+    """Who can change a document, without the words that are the same for every law: those stand once, in ``build.json``."""
+    return {k: v for k, v in answer.items() if k != "basis"} if law_power and answer["basis"] == law_power else answer
+
+
 def file_name(document_id: str) -> str:
     """``law:2005-06-17-64`` -> ``law-2005-06-17-64``. Document ids hold only letters, digits, ``:`` and ``-``."""
     name = document_id.replace(":", "-")
@@ -278,6 +283,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
     has_markings = api.has_markings(db)
+    has_power = api._has_table(db, "rule_power")
+    law_power = api.law_power(db) if has_power else []
     marked_from = api.every_act_marked_from(db) if has_markings else None
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
@@ -373,6 +380,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
+            **({"who_can_change": _law_power_once(api.who_can_change_of(db, dict(document)), law_power)} if has_power else {}),  # the body that can change it, with the law's sentence (issue #593)
             **({"legal_sources": sorted(legal)} if legal_sources else {}),  # what data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
@@ -586,6 +594,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
         "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
         "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
+        "document_who_can_change": ([api.WHO_CAN_CHANGE_IS] if has_power else []),
         "meeting_steps": ([api.MEETING_STEPS_ARE] if has_meeting else []),
         "role_briefs": ([api.ROLE_BRIEFS_ARE] if has_role_briefs else []),
         "service_ideas": ([api.SERVICE_IDEAS_ARE] if has_ideas else []),
@@ -636,6 +645,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({name: provenance(*buildbasis.tables(db)) for name in ("build_basis", "service_build_basis")} if has_build_basis else {}),
                        **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
                        **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
+                       **({"document_who_can_change": provenance(*api.WHO_CAN_CHANGE_TABLES)} if has_power else {}),
                        **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
                        **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
                        **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
@@ -691,6 +701,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_build_basis": has_build_basis,
         "has_regelide": has_regelide,
         "has_decision_sheets": has_sheets,
+        "has_who_can_change": has_power,
+        **({"who_can_change_a_law": law_power} if has_power else {}),  # the same for every law, so it stands here once
         "has_meeting_steps": has_meeting,
         "has_role_briefs": has_role_briefs,
         "has_service_ideas": has_ideas,
@@ -711,7 +723,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS,
                        "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,

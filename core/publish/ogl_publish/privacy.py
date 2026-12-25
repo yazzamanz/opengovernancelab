@@ -136,6 +136,7 @@ ADDRESSES: dict[str, str] = {
     "data/reporting_duties.json": _LAW,
     "table supervision_power": _LAW,
     "data/supervision_powers.json": _LAW,
+    "table rule_power": _LAW,
     "table outdated_reference": _LAW,
     "data/outdated_references.json": _LAW,
     "table rundskriv_comment": "a directorate's published comments to a law",
