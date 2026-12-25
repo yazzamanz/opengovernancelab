@@ -16,7 +16,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
-    les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html
+    les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html, les/om-prosjektet.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. Nothing is summarised by a model, and the only sums are the counts a page names. Drafts keep the words "Ikke
@@ -99,7 +99,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "outdated-references", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -1125,6 +1125,7 @@ WAYS_IN = [
     ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
+    ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
 ]
 
 
@@ -1150,6 +1151,22 @@ def _index(pages: _Pages) -> None:
         p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
+    _project(pages)
+
+
+def _project(pages: _Pages) -> None:
+    """Who made the portal, why and how: a shorter form of about.js, which holds the whole text."""
+    repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
+    pages.write("om-prosjektet.html", "Om prosjektet", [
+        p("Forvaltningstvilling Norge (først kalt Lovgraf Norge) er et eksempel på hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere. Portalen er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+        p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. Den kan ikke forutsi hva en lovendring vil føre til."),
+        p("Analyser og forslag fra KI er merket. KI kan ta feil, og det er alltid mennesker som bestemmer. Portalen skal bli bedre av at folk bruker den: KI bruker innspillene fra dem til å forbedre den."),
+        p("Jan Eivind Raa Danielsen fikk ideen og driver prosjektet. Han er Senior Principal Advisor i Cognite, der han arbeider med industrielle digitale tvillinger og KI. "
+          "Han la fram ideen for Digdir i mars 2026 og for flere deler av det offentlige i juni. I desember brukte han en uke på å bygge portalen, med sin private Claude Max-konto og åpne data."),
+        p("Portalen er et privat initiativ. Verken Digdir eller andre myndigheter står bak innholdet."),
+        ul([a(repo, "Koden på GitHub") + ", med lisensen Apache 2.0", a(linkedin, "Jan Eivind på LinkedIn"),
+            a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"]),
+        p("Teksten på denne siden er skrevet av KI (Claude Opus 5.6) 26. desember 2026, ut fra det Jan Eivind har fortalt om prosjektet.")], (), "om-prosjektet")
 
 
 def front(page: str) -> str:

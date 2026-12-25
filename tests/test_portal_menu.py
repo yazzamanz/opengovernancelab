@@ -29,7 +29,7 @@ def test_the_menu_names_the_six_things_then_the_two_tools_and_the_project_stands
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
     assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Utforsk", "Lovlab"]
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
-    assert re.findall(r">([^<>]+)</a>", second) == ["Om dataene", "Si fra", "Bidra"]
+    assert re.findall(r">([^<>]+)</a>", second) == ["Om prosjektet", "Om dataene", "Si fra", "Bidra"]
     assert "Bruksområder" not in PAGE
 
 
@@ -54,6 +54,16 @@ def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
     assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE   # the front page still says whose it is, in the header
 
 
+
+def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_plain_page_says_the_same():
+    page, plain = (SRC / "about.js").read_text("utf-8"), (ROOT / "core" / "publish" / "ogl_publish" / "plainpages.py").read_text("utf-8")
+    assert 'name === "om-prosjektet" ? projectView()' in ROUTER
+    assert '<a href="#om-prosjektet">' in PAGE[PAGE.index("<footer>"):PAGE.index("</footer>")]
+    for words in ("Portalen er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind Raa Danielsen fikk ideen og driver prosjektet.", "erken Digdir eller andre myndigheter står bak innholdet",
+                  "Den kan ikke forutsi hva en lovendring vil føre til.", "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "er skrevet av KI ("):
+        assert words in page and words in plain, words
+
+
 RUN = """
 <!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:800px"; frame.src = "index.html"; document.body.append(frame);
@@ -73,7 +83,7 @@ frame.addEventListener("load", async () => {
 });
 </script>
 """
-WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-dataene", "bidra", "utforsk"]
+WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-prosjektet", "om-dataene", "bidra", "utforsk"]
 
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
@@ -87,6 +97,6 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     assert out["front"] == [] and out["back"] == []
     assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Høringer=page"], ["Skjemaer=page"],
-                                      ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
+                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
     assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen

@@ -106,6 +106,7 @@ export const ROUTES = [
   { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
+  { name: "om-prosjektet", at: "om-prosjektet" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
   { name: "personvern", at: "personvern" },
