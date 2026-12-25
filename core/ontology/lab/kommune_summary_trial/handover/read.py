@@ -1,12 +1,16 @@
 """read.py URL OUT.txt : saves the text a page (or PDF) shows. Asks robots.txt first and stops when it says no, or when the site refuses. Never go round that."""
 import sys,subprocess,urllib.request,urllib.robotparser,urllib.parse,os,ssl,time
+def rules(text):
+    """The lines of a robots.txt, without the invisible mark some files begin with: it hid the first rule, often the one that closes the site."""
+    return text.lstrip('\ufeff').splitlines()
+if __name__!='__main__': raise SystemExit   # test_read.py takes only what stands above
 u,out=sys.argv[1:3];p=urllib.parse.urlsplit(u)
 if p.hostname and (p.hostname.endswith('lovdata.no') or p.hostname.endswith('regjeringen.no')): sys.exit('NOT READ: this project does not ask this site here')
 rp=urllib.robotparser.RobotFileParser()
 try:
     r=subprocess.run(['curl','-sSL','-m','30','-w','\n%{http_code}',f'{p.scheme}://{p.netloc}/robots.txt'],capture_output=True,text=True).stdout.rsplit('\n',1)
     if r[1] in('401','403'): sys.exit('NOT READ: robots.txt answers '+r[1])
-    rp.parse(r[0].lstrip('\ufeff').splitlines() if r[1]=='200' and '<html' not in r[0].lower() else [])   # an invisible mark at the start hid the first rule
+    rp.parse(rules(r[0]) if r[1]=='200' and '<html' not in r[0].lower() else [])
 except OSError: pass
 if not rp.can_fetch('Mozilla/5.0',u) or not rp.can_fetch('*',u): sys.exit('NOT READ: robots.txt says no')
 time.sleep(1)
