@@ -42,6 +42,10 @@ def test_a_text_that_does_not_say_how_it_was_made_is_not_drawn(change):
 @needs_node
 @pytest.mark.parametrize("inside, drawn", [
     ('el("p", {}, "En setning.")', False), ('el("p", {}, el("a", {}, "§ 1"))', False), ('el("p", {}, el("a", { href: "#" }, "§ 1"))', False), ('[null, "En setning."]', False),
+    ('reviewIt()', False), ('[el("p", {}, "En setning."), reviewIt()]', False),   # the way to the form stands in many boxes and is no source
+    ('el("a", { href: "#k-varsel" }, "Se varselet")', False), ('el("a", { href: "https://" }, "Side")', False), ('el("a", { href: "https://eksempel.test/" }, "Forsiden")', False),
+    ('link("arbeidsbenk/3336", "Lag en sak")', False), ('link("decision/x", "Sammenlign")', False), ('link("sectionx", "Side")', False),
+    ('[reviewIt(), el("details", { class: "proof-fold not-in-note" }, link("section/s", "§ 1"))]', True), ('link("duties", "Tellingen")', True),
     ('el("ul", {}, el("li", {}, el("a", { href: "https://eksempel.test/side" }, "Side")))', True), ('el("p", {}, link("section/s", "§ 1"))', True)])
 def test_a_text_that_links_to_nothing_it_rests_on_is_not_drawn(inside, drawn):
     """AGENTS.md rule 4: every claim links to the section, document or figure it rests on (issue #472)."""
