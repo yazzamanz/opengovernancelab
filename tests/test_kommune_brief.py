@@ -6,6 +6,7 @@ Every rule is tried on one small brief changed a thing at a time. No network and
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -87,7 +88,7 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
     assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
     assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
-    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040, etter SSBs framskriving: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
 
@@ -236,3 +237,25 @@ def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_f
         return change
     assert "figures_not_named: bygg" in judged(figures, told("9999"))
     assert "figures_not_named: bygg" not in judged(figures, told(held()["region_code"]))
+
+
+def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
+    """A figure of the years ahead is what SSB expects, and the sentence that holds it says so (issue #635)."""
+    drafts = Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl"
+    briefs = [d for d in map(json.loads, drafts.read_text("utf-8").splitlines()) if d["kind"] == "kommune_brief"]
+    assert len(briefs) >= 9
+
+    def sentences(part):
+        if isinstance(part, str):
+            yield from re.split(r"(?<=[.?!])\s+(?=[A-ZÆØÅ])", part)
+        elif isinstance(part, dict):
+            for key, value in part.items():
+                if key not in ("facts", "sources"):
+                    yield from sentences(value)
+        elif isinstance(part, list):
+            for value in part:
+                yield from sentences(value)
+
+    ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff)[^}]*:20[345]0", s)]
+    told = [row for row in ahead if not re.search("SSB|vente|framskriv|Med samme beløp", row[1])]
+    assert ahead and not told
