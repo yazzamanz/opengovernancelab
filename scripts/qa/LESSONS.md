@@ -347,3 +347,8 @@ Run Y24a passed (6268 passed) with #679 and #686 from jedi-raa's fork. merge_bat
 
 The run with #714, #722 and #713 merged at 18:30 UTC, and its Netlify build ended in "error". That was the minute the new domain became the site's main `URL`. The build reads the live site at `URL`, so it most likely could not read it yet. The false headlines it fixed stayed live, and "main is the tested tree" did not mean "live is main".
 **Check:** after each deploying merge, compare the live `data/build.json` with what the merged build should hold (here `kommune_brief.briefs`), about 20 minutes after the merge. If it hasn't changed, ask the operator for the deploy state from Netlify's API. Merge nothing that changes the site's address while a fix is waiting to go live.
+
+## 25 Dec 2026: link checks asked regjeringen.no from networks it does not block
+
+regjeringen.no refuses programs from our cloud with a robot check. DayZero's live link check, run from another network, asked it several hundred addresses, and QA's testers asked it for robots.txt. The builder/PM's reading of rule 2 (#731) is that this gets around the block.
+**Check:** `link_check.py` skips regjeringen.no like lovdata.no and lists those links as "not asked". The tester brief says the same. A PR that adds content fetched from regjeringen.no is held until the owner has answered about it.

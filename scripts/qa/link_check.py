@@ -10,12 +10,13 @@ and a verdict:
   error       no answer, a timeout, or 5xx
   refused     401/403/429: the site would not let a program look; a person must check
   skipped     lovdata.no: AGENTS.md rule 2 forbids automated requests there
+  skipped     regjeringen.no: it blocks programs, and rule 2 does not allow getting around that (#731)
 One request at a time per host, with a pause between, so no site is loaded hard.
 Standard library only.
 """
 import argparse, concurrent.futures as cf, collections, html, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
-SKIP_HOSTS = {"lovdata.no", "www.lovdata.no"}
+SKIP_HOSTS = {"lovdata.no", "www.lovdata.no", "regjeringen.no", "www.regjeringen.no"}   # regjeringen.no: builder/PM reading of rule 2 on #731, 25 Dec 2026
 MISSING = re.compile(r"(page (you are looking for )?(does not|doesn.t) ex[i]?sist|page not found|siden (finnes|eksisterer) ikke|"
                      r"fant ikke siden|finner ikke siden|beklager,? (vi )?fant ikke|404 ?[-–|:] |\b404\b.{0,40}(ikke funnet|not found)|"
                      r"siden du (leter etter|ser etter|prøvde å nå) (finnes|eksisterer) ikke)", re.I)
