@@ -270,5 +270,12 @@ def landing_of(rows: Callable[[str], Iterable[Mapping[str, Any]] | None], minist
         "budget": None if budget is None else budget_of(r for r in budget if r["ministry"] == ministry),
         "staff": None if staff is None else next((dict(r) for r in staff if r["ministry"] == ministry), None),
         "lines": None if lines is None else [dict(r) for r in sorted(lines, key=lambda r: r["position"]) if r["ministry"] == ministry],
-        "audits": None if audits is None else sorted(({**{k: v for k, v in r.items() if k != "grades_of"}, "own_grades": next((g["grades"] for g in r["grades_of"] if g["ministry"] == ministry), [])} for r in audits if ministry in r["ministries"]), key=lambda r: (r["session"], r["number"]), reverse=True),
+        "audits": None if audits is None else sorted((_audit_of(r, ministry) for r in audits if ministry in r["ministries"]), key=lambda r: (r["session"], r["number"]), reverse=True),
     }
+
+
+def _audit_of(row: Mapping[str, Any], ministry: str) -> dict[str, Any]:
+    """An audit as one ministry's page has it: the grades and passages that are about this ministry, and apart from them the passages that do not name it."""
+    own = next((g for g in row["grades_of"] if g["ministry"] == ministry), {"grades": [], "sentences": []})
+    return {**{k: v for k, v in row.items() if k != "grades_of"}, "own_grades": own["grades"], "graded_sentences": [row["graded_sentences"][n] for n in own["sentences"]],
+            "other_graded_sentences": [s for n, s in enumerate(row["graded_sentences"]) if n not in own["sentences"]]}

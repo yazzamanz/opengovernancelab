@@ -6,6 +6,7 @@ The figures here are made up and small, in the shape the connectors write, so th
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -23,6 +24,7 @@ from ogl_publish.store import load
 
 from test_hearings import TODAY, consultation, open_hearing, view
 from test_kommune_brief import a
+from test_plain_pages import ki_lines_without_a_source, ssb_tables_without_a_link
 from test_portal_reader import run_reader
 from test_publish import AI_DRAFT, REASONS, get, make_build, small_graph
 from test_rundskriv_comments_portal import find, needs_node, render, text
@@ -72,8 +74,8 @@ def ssb_rows() -> list[dict]:
 def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None) -> dict:
     """``own`` gives a ministry other grades than the audit as a whole has."""
     return {"id": f"storting:audit:{number}", "number": number, "session": "2025-2026", "title": f"Prøve {number}", "yearly": yearly, "read": read, "ministries": list(of), "ministries_from": "findings" if of else None,
-            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades))} for m in of] if read else [],
-            "graded_sentences": ["Det er slik det er sagt."] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
+            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades)), "sentences": [0] if (own or {}).get(m, grades) else []} for m in of] if read else [],
+            "graded_sentences": [{"text": "Det er slik det er sagt at", "items": ["køen er lang", "ingen har oversikt."]}] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
             "document_url": f"https://www.stortinget.no/dok3-{number}.pdf", "case_url": f"https://www.stortinget.no/sak/{number}", "recommendation_url": f"https://data.stortinget.no/{number}" if read or yearly else None}
 
 
@@ -205,6 +207,11 @@ def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai
     own = page[page.index('<h2 id="ki">'):page.index('<h2 id="riksrevisjonen">')]
     assert own.count("[Ikke validert]") == 2 and "[Forslag fra KI] Idé en. KI lager utkast. Gir: Mer tid. Krever: En som kontrollerer. (Kilde: " in own and "Dette må departementet ta stilling til" in own
     assert "Ventetiden er for lang." in page and "Kritikk: sterkt kritikkverdig." in page and "SSBs framskriving" in page and 'id="budsjett"' in page and 'id="ansatte"' in page
+    # Issue #701: what KI is unsure of says that it has no source, every other line of KI's has one with a link, and the SSB table is a link.
+    assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own and own.count(plainpages.NO_SOURCE) >= 1
+    assert ki_lines_without_a_source(own) == [] and len(ki_lines_without_a_source(own.replace(" " + plainpages.NO_SOURCE, ""))) == own.count(plainpages.NO_SOURCE)
+    assert "ikke en hel nettadresse" not in own and '(Regnet ut av <a href="#brukere">Lovgraf Norge</a>)' in own   # the ministry's own sums: a link to them on this page
+    assert ssb_tables_without_a_link(page) == [] and re.search(r'\(<a href="https://www\.ssb\.no/statbank/table/(\d{5})">SSB, tabell \1</a>\)</caption>', page)
     listing = (served[0] / "les" / "departementer.html").read_text("utf-8")
     assert "[Analyse fra KI] Flere eldre på sykehus (Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert.)" in listing
 
@@ -294,9 +301,11 @@ def test_the_strongest_criticism_stands_first_and_an_audit_says_which_others_it_
     data = get(served[1], "/v1/ministries/" + quote(HOD))["data"]
     node = render("ministry.auditsPart", {"__args": [HOD, data["audits"][::-1]]})
     assert [text(s).split("Dokument")[0] for s in find(node, "summary")] == ["Prøve 8", "Prøve 7"] and "Rapporten gjelder også " + AID in text(node)
-    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt.»" in text(node)
+    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt at" in text(node) and "ingen har oversikt.»" in text(node) and "ikke navngir dette departementet" not in text(node)
+    assert "Sitatene er hentet ordrett fra innstillingene" in text(node) and "Riksrevisjonens egne" not in text(node)
     others = render("ministry.auditsPart", {"__args": [AID, landing_of({"ministry_audit": AUDITS}.get, AID)["audits"]]})
     assert "karakteren navngir ikke dette departementet" in text(others) and "sterkt kritikkverdig" not in text(others)
+    assert "Slik ordlegger" not in text(others) and "Kritikk i rapporten som ikke navngir dette departementet" in text(others) and "«Det er slik det er sagt at" in text(others)
     assert "https://data.stortinget.no/8" in [x["attrs"]["href"] for x in find(node, "a")]
     assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]}))
 

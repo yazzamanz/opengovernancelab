@@ -119,4 +119,7 @@ def test_the_note_names_the_act_and_the_date_the_list_gives_and_links_to_the_lis
     assert find(shown, "a")[0]["attrs"]["href"] == "#section/outside_text%3Aforskrift%3A2011-06-06-668%3Akapittel-2-kapittel-1"
     half = [text(p) for p in find(render(note, {"__args": [{**row, "later_acts": [dated]}]}), "p")]   # MZ is not in the list: the general words
     assert len(half) == 2 and half[1].startswith("►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato.")
-    assert find(render(note, {"__args": [{**row, "id": dated["list_id"], "later_acts": [dated]}]}), "a") == []   # on the list itself
+    # On the list itself the note is left out, since the list says the same (issue #628): a mark the list explains gives no words at all.
+    listed = {"id": dated["list_id"], "text": "►MX Forordning (EU) 2025/666 (skal gjelde / må følges i EØS fra 27. april 2027)", "later_acts": [dated]}
+    assert find(render(note, {"__args": [listed]}), "p") == []
+    assert [text(p)[:20] for p in find(render(note, {"__args": [{**listed, "text": listed["text"] + "\n►MZ Ukjent"}]}), "p")] == ["►MX og ►MZ viser tek"]   # a mark it does not explain: the general words

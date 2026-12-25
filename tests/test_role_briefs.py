@@ -77,15 +77,23 @@ def test_what_the_gate_stops(tmp_path: Path, section: dict):
         assert not build.rows(KIND) and build.notes[KIND]["refused"][0]["reasons"] == [reason]
 
 
+def test_a_brief_may_propose_to_move_money_between_budgets(tmp_path: Path, section: dict):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    made = brief(section)
+    made["decisions"][0]["options"][0]["title"] = "Flytt penger fra skolen til omsorgen"
+    build = held(tmp_path, made)
+    assert build.notes[KIND]["refused"] == [] and len(build.rows(KIND)) == 1
+
+
 def test_a_brief_without_its_mark_stops_the_build(tmp_path: Path, section: dict):
     build = held(tmp_path, brief(section, review_status="reviewed"))
     assert [c["check"] for c in build.checks if not c["passed"]] == ["role brief: every brief names its model and version, its day and review_status unreviewed"]
 
 
-def test_every_role_without_a_page_of_its_own_has_one_brief_and_a_page():
+def test_every_role_but_the_kommuneleder_has_one_brief_and_a_page():
     assert sorted(b["role"] for b in BRIEFS) == sorted(ROLES)
     front, page = (ROOT / "site/portal/src/front.js").read_text("utf-8"), (ROOT / "site/portal/src/roles.js").read_text("utf-8")
-    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder", "folkevalgt"}
+    assert set(re.findall(r'^  (\w+): \{ letter: "\w"', front, re.M)) == {*ROLES, "kommuneleder"}
     for role in ROLES:
         assert re.search(rf'\b{role}: \["', page) and re.search(rf"^    {role}: ", page, re.M), role
 
@@ -119,3 +127,10 @@ def test_the_page_draws_the_brief_with_its_mark_and_a_lost_request_is_not_told_a
     for words in ("Prøvemodell", "Ikke validert", "Hva nå?", "Gjør noe", "Bra.", "Tar tid.", "Loven sier noe.", "Etaten"):
         assert words in drawn, words
     assert out["other"][0] == "Dette bygget har ingen oppsummering for denne rollen."
+
+
+def test_the_first_decision_stands_open_and_not_the_ground_under_a_claim():
+    """The claims and the ground under each are the first column of the box, and the decisions the last (#583 put folds in the first)."""
+    drawn = (ROOT / "site/portal/src/brief.js").read_text("utf-8").split('class: "ki-top"', 1)[1]
+    assert drawn.index("b.summary.map") < drawn.index("Dette må dere ta stilling til")
+    assert 'box.querySelector(".ki-top > :last-child details")' in (ROOT / "site/portal/src/roles.js").read_text("utf-8")

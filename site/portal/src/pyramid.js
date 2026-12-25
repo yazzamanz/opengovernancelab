@@ -115,11 +115,15 @@ const pyramidView = (() => {
       }
     }
     g.globalAlpha = 1; names = [];
-    const taken = [];
+    // The list of the layers lies over the canvas. A name under it could not be read, so its place is taken from the start.
+    const layers = $("players"), key = [layers.offsetLeft, layers.offsetTop, layers.offsetLeft + layers.offsetWidth, layers.offsetTop + layers.offsetHeight], taken = [key];
     function label(text, x, y, o = {}) {  // o: size, bold, middle, colour, always
       const size = o.size || 13; g.font = (o.bold ? "600 " : "") + size + "px Inter, system-ui, sans-serif";
       const w = g.measureText(text).width, at = o.middle ? x - w / 2 : x, b = [at - 3, y - size, at + w + 3, y + 5];
-      if (o.always) { const shift = b[0] < 2 ? 2 - b[0] : b[2] > W - 2 ? W - 2 - b[2] : 0; b[0] += shift; b[2] += shift; }
+      if (o.always) {
+        const shift = b[0] < 2 ? 2 - b[0] : b[2] > W - 2 ? W - 2 - b[2] : 0; b[0] += shift; b[2] += shift;
+        if (b[0] < key[2] && b[2] > key[0] && b[1] < key[3] && b[3] > key[1]) { const by = key[3] + 2 - b[1]; y += by; b[1] += by; b[3] += by; }
+      }
       else if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return null;
       taken.push(b); g.globalAlpha = 0.86; g.fillStyle = colour.ground; g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
       g.globalAlpha = 1; g.fillStyle = o.colour || colour.ink; g.fillText(text, b[0] + 3, y); return b;
@@ -163,7 +167,9 @@ const pyramidView = (() => {
   // ---- the panel beside it: the same items as lists -------------------------------------------------------------------------
   const waits = n => n.in_force_state ? inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree) : null;
   const ministriesOf = n => n.m.map(m => sides[m].name).join(", ");
-  const about = n => [n.t === "guidance" ? (n.kind ? n.kind[0].toUpperCase() + n.kind.slice(1) : KIND.guidance) + " · " + n.issuer : KIND[n.t] + (n.t === "form" && n.owner_name ? " · " + n.owner_name : ""),
+  // Kudos often knows only the year, and gives it as 1 January.
+  const publishedOn = n => n.listed_in === "Kudos" && n.published.endsWith("-01-01") ? n.published.slice(0, 4) : day(n.published);
+  const about = n => [n.t === "guidance" ? (n.kind ? n.kind[0].toUpperCase() + n.kind.slice(1) : KIND.guidance) + " · " + n.issuer + (n.published ? " · " + n.published.slice(0, 4) : "") : KIND[n.t] + (n.t === "form" && n.owner_name ? " · " + n.owner_name : ""),
     n.layer < 2 && n.m.length ? " · " + ministriesOf(n) : "", n.tied_by_ai ? " · koblet av KI" : n.tied_by_program ? " · koblet av et program" : "", n.t === "service" && n.unreviewed ? " · skrevet av KI" : ""].join("");
   const marks = n => [n.unreviewed ? [" ", el("span", { class: "badge" }, "Ikke validert")] : null, waits(n) ? [" ", el("span", { class: "badge" }, waits(n))] : null];
   function item(j, from) {
@@ -183,7 +189,7 @@ const pyramidView = (() => {
   function sourceOf(n) {
     const page = PAGE_OF(n);
     const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null;
-    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i Lovgraf")]);
+    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, n.listed_in === "Kudos" ? "Åpne dokumentet i Kudos (DFØ)" : n.listed_in ? "Åpne dokumentet på " + n.listed_in : "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i Lovgraf")]);
   }
   // The sections a service rests on, each with its role. The pyramid draws whole documents only, so they stand here.
   function sectionsOf(n) {
@@ -191,15 +197,20 @@ const pyramidView = (() => {
     return on === null ? el("p", { class: "xnote" }, "Vi fikk ikke hentet paragrafene tjenesten bygger på. De står på siden til tjenestetypen.")
       : on.length ? [el("h2", {}, `Bygger på paragrafene (${on.length})`), el("ul", { class: "psections" }, on.map(s => el("li", {}, el("a", { href: "#section/" + enc(s.id) }, s.name), s.role ? el("span", { class: "kind" }, " · " + s.role) : null)))] : null;
   }
+  const placedText = n => n.placed_by === "issuer" ? "Plassert hos " + ministriesOf(n) + " fordi det er departementet som har utgitt dokumentet."
+    : n.placed_by === "stortinget" ? "Plassert hos Stortinget fordi Stortinget velger Sivilombudet."
+    : n.placed_by === "budget" ? "Plassert hos " + ministriesOf(n) + " fordi utgiveren står der i statsbudsjettet for 2026. Det har vi slått opp."
+    : "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.";
   function choose(i, turnTo) {
     const n = nodes[i], under = down[i], places = new Set([n, ...under.map(j => nodes[j])].flatMap(o => o.m));
     chosen = i; if (side >= 0 && side !== n.side) side = -1;
     if (turnTo) move({ turn: sides[n.side].mid, zoom: 1 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, n.name), el("p", { class: "kind" }, about(n), marks(n)), sourceOf(n),
+      n.listed_in ? el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`) : null,
       n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
       n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
-      n.tied_by_program ? el("p", { class: "xnote" }, "Et program har funnet henvisningene til lover og forskrifter i teksten. Ingen har kontrollert dem.") : null,
-      n.layer > 1 ? el("p", { class: "xnote" }, "Plassert hos " + ministriesOf(n) + " fordi det er departementet for det meste av det den viser til. Det har vi regnet ut.") : null,
+      n.tied_by_program ? el("p", { class: "xnote" }, `Et program har funnet henvisningene til lover og forskrifter i ${n.listed_in ? "tittelen" : "teksten"}. Ingen har kontrollert dem.`) : null,
+      n.layer > 1 ? el("p", { class: "xnote" }, placedText(n)) : null,
       n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
       n.t === "service" ? sectionsOf(n) : null,
       up[i].length ? [el("h2", {}, n.layer === 1 ? `Gitt med hjemmel i (${up[i].length})` : `Viser til (${up[i].length})`), list(up[i], i, 12)] : n.layer === 1 ? el("p", { class: "xnote" }, "Lovdata oppgir ingen hjemmel for forskriften som finnes i dataene.") : null,
@@ -208,12 +219,15 @@ const pyramidView = (() => {
   }
   const byUse = (a, b) => down[b.i].length - down[a.i].length || a.i - b.i;
   function face(i) {
-    const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse);
+    const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse),
+      guides = here.filter(n => n.layer === 2).sort((a, b) => (b.published || "").localeCompare(a.published || "") || a.i - b.i);
     side = i; chosen = -1; move({ turn: s.mid, zoom: 1.06 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, s.whole),
       el("p", { class: "kind" }, `${count(s.n[0])} lover, ${count(s.n[1])} forskrifter, ${count(s.n[2])} veiledninger og ${count(s.n[3])} tjenester og skjemaer`),
       s.n[2] ? null : el("p", {}, "Vi har ikke hentet veiledning på dette området ennå. Det betyr ikke at den ikke finnes."),
+      here.some(n => n.listed_in) ? el("p", { class: "xnote" }, "Veiledningen her er ikke komplett. " + OLDER) : null,
       laws.length ? [el("h2", {}, "Lover, de med mest under seg først"), list(laws.map(n => n.i), undefined, 12)] : el("p", {}, "Ingen lover ligger her."),
+      guides.length ? [el("h2", {}, `Veiledning, nyeste først (${count(guides.length)})`), list(guides.map(n => n.i), undefined, 6)] : null,
       cross.length ? [el("h2", {}, `Forskrifter som bare bygger på andres lover (${count(cross.length)})`), list(cross.map(n => n.i), undefined, 6)] : null);
     ask();
   }
@@ -221,6 +235,7 @@ const pyramidView = (() => {
     const on = nodes.filter(n => n.onLaw).length, cross = nodes.filter(n => n.crosses).length;
     return el("p", { class: crossing ? "pcross" : null }, `${count(cross)} av ${count(on)} forskrifter med hjemmel i lov bygger bare på lover som andre departementer har ansvar for.`, crossing ? " De er røde i pyramiden." : ["  ", el("button", { type: "button", class: "lnk", "data-pcross": "1" }, "Vis dem")]);
   }
+  const OLDER = "Rundskriv og veiledere fra før 2016 er stort sett ikke med, og vi har ikke kontrollert om de som er med, fortsatt gjelder.";
   function overview() {
     chosen = side = -1;
     const left = body.data.left_out, sources = [...new Set((body.provenance || []).map(p => p.attribution).filter(Boolean))];
@@ -230,8 +245,8 @@ const pyramidView = (() => {
         el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name)), s.n.map(n => el("td", { class: "num" }, count(n))))))),
       el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
       el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
-      el("p", { class: "xnote" }, "Regnet ut av oss: Veiledning, tjenester og skjemaer ligger hos departementet for det de viser mest til. Koblingene fra veiledning og tjenester er ikke validert."),
-      el("p", { class: "xnote" }, `Mangler: ${count(left.forms)} skjemaer uten hjemmel i dataene er ikke tegnet, og veiledning er hentet fra bare noen få organer.`),
+      el("p", { class: "xnote" }, "Regnet ut av oss: Tjenester og skjemaer ligger hos departementet for det de viser mest til. Veiledning ligger hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet. Vet vi ikke det, ligger den hos departementet for det den viser mest til. Koblingene fra veiledning og tjenester er ikke validert."),
+      el("p", { class: "xnote" }, `Mangler: ${count(left.forms)} skjemaer uten hjemmel i dataene er ikke tegnet. ${OLDER} `, (([, name, href]) => outside(href, "Se alle rundskrivene fra departementene (" + name + ")"))(sourcePage("ministry-circulars"))),
       el("details", { class: "fine" }, el("summary", {}, "Mer om dataene og kildene"), (body.caveats_nb || []).map(c => el("p", { class: "xnote" }, c)), el("ul", {}, sources.map(s => el("li", { class: "xnote" }, s)))),
       el("p", { class: "xnote" }, el("a", { href: "#feedback" }, "Si fra om noe er feil")));
     ask();
@@ -322,10 +337,11 @@ const pyramidView = (() => {
   function pick(id) { const i = nodes.findIndex(n => n.id === id); if (i < 0) return false; $("pq").value = ""; choose(i, true); heading(); return true; }
   // What the table beside the pyramid shows of each item, with the same marks.
   const madeBy = n => !n.unreviewed ? null : n.t === "service" ? "utkast skrevet av KI (" + aiWrote([n]) + ")" : n.tied_by_ai ? "koblet av KI" : "koblet av et program";
-  const remarks = n => [n.unreviewed ? "Ikke validert: " + madeBy(n) : null, waits(n)].filter(Boolean).join("; ");
+  const listed = n => n.listed_in ? `utgitt ${publishedOn(n)}, ikke kontrollert om det fortsatt gjelder` : null;
+  const remarks = n => [listed(n), n.unreviewed ? "Ikke validert: " + madeBy(n) : null, waits(n)].filter(Boolean).join("; ");
   const items = () => nodes.map(n => {
-    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Lovgraf"];
-    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Lovgraf" };
+    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.listed_in || n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Lovgraf"];
+    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Lovgraf" };
   });
   const sources = () => openableSources(body.provenance || []);
   return { open, show: pick, items, sources };

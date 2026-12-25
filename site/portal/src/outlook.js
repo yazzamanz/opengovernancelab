@@ -242,10 +242,10 @@ function tablePart(m, st) {
 // ---- PAGE -------------------------------------------------------------------------------------------------------------------
 let running = 0, off = null;
 // Draws into `root`, which must already be on the page: the pictures take their size from it. `economy` is the section of the accounts.
-function draw(root, { whole, lines, name, code, robek, economy, jumps }) {
+function draw(root, { whole, lines, name, code, robek, state, economy, jumps }) {
   running++; const mine = running; off?.abort(); off = new AbortController(); tip.hidden = true;
   const m = modelOf(whole, lines, name), st = { year: 2040, alt: "MMMM", lever: {} }, watch = watchOf(m);
-  if (!m.ok) { root.replaceChildren(el("p", { id: "k-veien", tabindex: "-1" }, "SSB mangler tall for å tegne veien videre for " + name + "."), jumps, watchPart(m, watch, code), robek || "", economy || "", tip); return; }
+  if (!m.ok) { root.replaceChildren(el("p", { id: "k-veien", tabindex: "-1" }, "SSB mangler tall for å tegne veien videre for " + name + "."), jumps, watchPart(m, watch, code), robek || "", state || "", economy || "", tip); return; }
   // One scale for every year and alternative, so that a steeper way always means more to carry. Only a choice that goes outside it widens it.
   const all = Object.keys(ALTS).flatMap(a => m.years.map(y => m.press(a, y))), top = Math.max(.6, Math.max(...all) + .08), tall = Math.max(...all) + 1;
   const goal = () => { const line = (a, lever) => m.years.map(y => m.press(a, y, lever)), three = Object.keys(ALTS).map(a => line(a, st.lever));
@@ -276,7 +276,7 @@ function draw(root, { whole, lines, name, code, robek, economy, jumps }) {
       el("details", {}, el("summary", {}, "Tallene og regelen bak"),
         el("p", { class: "soft" }, `Prosjektets regnestykke: det ${lineCount} tjenester koster per innbygger i dag, ganget med SSBs antall innbyggere i aldersgruppen, delt på dem som er 19–66 år. Overskriften sier bare om det blir mer eller mindre enn i dag, ikke om det er bra eller dårlig. Brattest er perioden som stiger mest per år. SSB har tall for 2030, 2040 og 2050; kurven mellom dem er tegnet.`),
         el("p", { class: "soft" }, "Det svakeste punktet: all eldreomsorg følger tallet på dem som er 80 år og eldre. Mange som får omsorgstjenester, er yngre. Friskere eldre, nye måter å jobbe på og høyere lønn er heller ikke med. Bakken kan ikke sammenlignes med bakken i en annen kommune."), table)),
-    jumps, watchPart(m, watch, code), robek || "",
+    jumps, watchPart(m, watch, code), robek || "", state || "",
     el("section", { class: "o-sec not-in-note", id: "k-sekken", tabindex: "-1" }, el("h2", {}, "Pakk om sekken"), packText, el("div", { class: "o-packing" }, el("div", { class: "o-stage" }, sacks, result), pack), ssbTables("12367", "07459", "14746")),
     el("section", { class: "o-sec not-in-note", id: "k-folk", tabindex: "-1" }, folkTitle, el("div", { class: "o-two" }, carry, el("div", {}, el("h3", {}, "Hvem blir det flere og færre av?"), people)), ssbTables("07459", "14746")),
     economy || "", tip);

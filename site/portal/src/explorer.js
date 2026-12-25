@@ -83,13 +83,14 @@ function marksTakenOut(d, s, what = "paragrafen") {
 }
 // Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: it can be one to be followed only from a later date. ``later_acts`` has
 // what the regulation's own list says of each mark (issue #544). A mark the list does not explain gets the general words, and no date is guessed.
+// The list itself has no such note: there the mark stands before the entry for the act, not before text from it, and the list says the same (issue #628).
 function laterTextNote(s) {
   const marks = [...new Set([...((s && s.text) || "").matchAll(/[►◄]\s*(M[XZ])(?![\p{L}\p{N}])/gu)].map(m => m[1]))].sort();
   if (!marks.length) return null;
   const said = (s.later_acts || []).filter(a => marks.includes(a.mark));
-  return [...said.map(a => el("p", { class: "soft" }, "►" + a.mark + " viser tekst fra " + a.act[0].toLowerCase() + a.act.slice(1) + ". ",
+  return [...said.filter(a => a.list_id !== s.id).map(a => el("p", { class: "soft" }, "►" + a.mark + " viser tekst fra " + a.act[0].toLowerCase() + a.act.slice(1) + ". ",
       a.followed_from ? "Den skal følges i EØS fra " + day(a.followed_from) + ", etter listen over rettsakter i forskriften." : "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.",
-      a.list_id === s.id ? null : [" ", link("section/" + enc(a.list_id), "Se listen")])),
+      " ", link("section/" + enc(a.list_id), "Se listen"))),
     said.length < marks.length ? el("p", { class: "soft" }, "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null];
 }
 // A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
