@@ -6,6 +6,7 @@ Every rule is tried on one small brief changed a thing at a time. No network and
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -87,7 +88,7 @@ def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_
     assert exact["pop:80+:2040"] == [("Innbyggere 80 år og eldre, 2040, hovedalternativet", 92)] and exact["bygg"] == exact["valg"] == []
     assert [v for _, v in exact["diff:80+:2026:2040"]] == [90, 92], "a difference of ours names both its parts"
     assert {f["id"]: f["worked_out"] for f in row["facts"]} == {"pop:80+:2040": False, "bygg": False, "pop:80+:2026": False, "key:free_reserve:2025": False, "valg": False, "diff:80+:2026:2040": True}
-    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040: 92.", "from": "build", "publisher": "SSB",
+    assert {k: v for k, v in row["facts"][0].items() if k not in ("exact", "passages", "worked_out")} == {"id": "pop:80+:2040", "statement": "Innbyggere 80 år og eldre i 2040, etter SSBs framskriving: 92.", "from": "build", "publisher": "SSB",
                                "title": "Tabell 14746: SSBs framskriving, hovedalternativet, og registrerte innbyggere", "url": "https://www.ssb.no/statbank/table/14746", "read_on": None}
     assert row["changes"][0]["title"] == "Nytt kommunestyre" and row["changes"][0]["fact"]["kind"] == "fakta"
 
@@ -225,7 +226,7 @@ def test_a_sum_names_the_kommuner_it_adds_together_so_that_a_reader_can_do_it_ag
     """QA's review of PR #475: "6 kommuner lagt sammen" did not say which six, and a proposal called them something they are not."""
     both = figures.of("sum:80+:2040:0301,1820", "0301")
     assert both.value == figures.of("pop:80+:2040", "0301").value + figures.of("pop:80+:2040", "1820").value
-    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen: ")
+    assert both.statement.startswith("Innbyggere 80 år og eldre i 2040, Oslo og Alstahaug lagt sammen, etter SSBs framskriving: ")
 
 
 def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_fact_leads_to(figures: Figures):   # issue #668
@@ -236,3 +237,29 @@ def test_figures_told_in_words_are_of_the_briefs_own_kommune_and_the_table_the_f
         return change
     assert "figures_not_named: bygg" in judged(figures, told("9999"))
     assert "figures_not_named: bygg" not in judged(figures, told(held()["region_code"]))
+
+
+def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
+    """A figure of the years ahead is what SSB expects, and the sentence that holds it says so (issue #635)."""
+    drafts = Path(__file__).resolve().parents[1] / "core/publish/drafts/model_drafts.jsonl"
+    briefs = [d for d in map(json.loads, drafts.read_text("utf-8").splitlines()) if d["kind"] == "kommune_brief"]
+    assert len(briefs) >= 9
+
+    def sentences(part):
+        if isinstance(part, str):
+            yield from re.split(r"(?<=[.?!])\s+(?=[A-ZÆØÅ])", part)
+        elif isinstance(part, dict):
+            for key, value in part.items():
+                if key not in ("facts", "sources"):
+                    yield from sentences(value)
+        elif isinstance(part, list):
+            for value in part:
+                yield from sentences(value)
+
+    ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff|sum|omsorg|skole):[^}]*20[345]0", s)]
+    expected = re.compile("SSB|vente|framskriv")   # also a sum of money: how many it is for is a projection
+    told = [row for row in ahead if not expected.search(row[1])]
+    # A claim about the years ahead without a figure in braces. The words are few, so a person still has to read the titles.
+    unsaid = [(b["region_code"], s) for b in briefs for s in sentences(b)
+              if re.search(r"\b(blir|vil|kommer til å|dobles|faller|vokser)\b", s) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", s)) and not expected.search(s)]
+    assert ahead and not told and not unsaid
