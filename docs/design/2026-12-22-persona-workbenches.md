@@ -311,7 +311,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 **The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
 
-Build order: høringsinstans second, skjemaeier third, utreder fourth and stortingsrådgiver fifth (all built), then næringsrådgiver, and the kommunejurist as a build of its own.
+Build order: høringsinstans second, skjemaeier third, utreder fourth, stortingsrådgiver fifth and næringsrådgiver sixth (all built), and the kommunejurist as a build of its own.
 
 ### 5.1 The skjemaeier's workbench, as built (23 Dec 2026)
 
