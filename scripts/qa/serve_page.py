@@ -2,7 +2,7 @@
 through to the live site (read-only GET). For a page-only PR. /api/feedback is refused here; scripts stub it."""
 import sys, re, urllib.request, http.server, pathlib
 PORT, SITE = int(sys.argv[1]), pathlib.Path(sys.argv[2])
-LIVE = "https://forvaltningstvilling.netlify.app"
+LIVE = "https://forvaltningstvilling.no"
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".txt": "text/plain; charset=utf-8"}
 INCLUDE = re.compile(r"^<!-- include: ([A-Za-z0-9_-]+\.(?:css|js)) -->\n", re.M)
 def joined_page():

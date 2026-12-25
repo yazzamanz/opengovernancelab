@@ -6,7 +6,7 @@ table row counts, compares them with a local static export of the same code,
 and requests a seeded random sample of the export's real file paths from
 BASE. Only BASE is ever requested.
 
-    live_check.py --base https://forvaltningstvilling.netlify.app --export DIR \
+    live_check.py --base https://forvaltningstvilling.no --export DIR \
         [--expect-flag has_x ...] [--sample 60] [--seed N] \
         [--wait-for-flag has_x --wait-minutes 80]
 

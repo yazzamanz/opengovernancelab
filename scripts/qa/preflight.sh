@@ -7,4 +7,4 @@ for p in gjeldende-lover:NLOD_PACK_SHA256 gjeldende-sentrale-forskrifter:NLOD_FO
   [ "$pin" = "$have" ] && echo "pack $f: matches pin" || echo "pack $f: DRIFT (pin ${pin:0:12}, local ${have:0:12})"
 done
 gh api repos/yazzamanz/opengovernancelab/commits/main/check-runs --jq '.check_runs[] | "main check \(.name): \(.conclusion // .status)"'
-curl -s -o /dev/null -w "live site: %{http_code}\n" -m 20 https://forvaltningstvilling.netlify.app/
+curl -s -o /dev/null -w "live site: %{http_code}\n" -m 20 https://forvaltningstvilling.no/

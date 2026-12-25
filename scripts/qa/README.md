@@ -48,7 +48,7 @@ Node 18+ and Playwright with Chromium (`require('playwright')`) for the browser 
 One command in place of hand-made curls (standard library only; requests only `--base`):
 
 ```bash
-python3 scripts/qa/live_check.py --base https://forvaltningstvilling.netlify.app --export DIST \
+python3 scripts/qa/live_check.py --base https://forvaltningstvilling.no --export DIST \
     [--expect-flag has_x ...] [--sample 60] [--seed N] [--wait-for-flag has_x --wait-minutes 80]
 ```
 
