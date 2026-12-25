@@ -27,7 +27,7 @@ _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
 NOT_NAMED = {
-    ("kor_link", "duty_id"): _ID,
+    ("kor_link", "duty_id"): _ID, ("checklist_reading", "point_id"): _ID, ("checklist_doubt", "point_id"): _ID, ("checklist_doubt", "should_be_section_id"): _ANOTHER,
     ("rule_power", "method_version"): _VERSION,
     ("service_type_description", "model_text_id"): _ID,
     **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
