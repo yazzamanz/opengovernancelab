@@ -29,7 +29,7 @@ function healthOf(outlook, name) {
   const [overview, strategy] = ["5", "6"].map(n => all.flatMap(m => m.ties).find(t => t.kind === "law" && t.section_number === n));
   const item = m => { const had = withValue(m), now = had[had.length - 1], [first] = had;
     return el("li", {}, el("h3", {}, m.label), el("p", {}, name + ": ", el("strong", {}, amount(m, now.value)), " (" + now.period + "). Landet: " + amount(m, inCountry(m, now.period)) + ".",
-      had.length > 2 ? " I " + first.period + " var tallet " + amount(m, first.value) + " hos dere." : null, " ", outside(m.page, "Se tallet hos kilden"), "."),
+      had.length > 2 ? " I " + first.period + " var tallet " + amount(m, first.value) + " hos dere." : null, " ", outside(m.page, "Åpne hos kilden"), " og velg kommunen der."),
       el("p", {}, el("strong", {}, "Spørsmål å ta med: "), ASK_HEALTH[m.id])); };
   const row = m => { const now = withValue(m).pop();
     return el("tr", {}, el("th", { scope: "row" }, outside(m.page, m.label), el("div", { class: "soft" }, m.asked + "."), el("div", { class: "soft" }, m.note)),
@@ -39,7 +39,7 @@ function healthOf(outlook, name) {
     : [el("strong", {}, "Det finnes for få tall om " + name + " her til å si noe."), " Bruk det kommunens egne tjenester vet."];
   return el("section", { class: "o-sec", id: "k-folkehelse", tabindex: "-1" }, el("h2", {}, "Hvordan har folk det?"), el("p", { class: "lead" }, lead),
     look.length ? el("ul", { class: "ready" }, look.map(item)) : null,
-    lighter.length ? el("p", {}, el("strong", {}, "Her ligger dere minst en femtedel på den lette siden: "), lighter.map(m => m.label.toLowerCase()).join(", ") + ". Finn ut hva som virker, før noe endres.") : null,
+    lighter.length ? el("p", {}, el("strong", {}, "Her ligger dere minst en femtedel på den andre siden: "), lighter.map(m => m.label.toLowerCase()).join(", ") + ". Det kan være godt nytt. For hjelp og tjenester kan et lavt tall også bety at noen ikke får det de trenger.") : null,
     overview && strategy ? [el("h3", { class: "small" }, "Hva dere må bestemme"),
       el("p", {}, "Kommunen skal ha en skriftlig oversikt over folkehelsen, og den skal ligge til grunn når kommunestyret vedtar planstrategien etter valget i 2027. Tallene her er en start. Årsakene og tiltakene må dere finne selv."),
       el("ul", {}, [overview, strategy].map(t => el("li", {}, sentenceOf(t)))), el("p", { class: "soft" }, "KI har koblet tallene til paragrafene. ", notReviewed())] : null,

@@ -80,7 +80,7 @@ def test_the_page_says_first_what_is_a_fifth_away_and_on_which_side():
     text = shown(measured("fh-neet", 12), measured("fh-flu-vaccine", 7, "lower"), measured("fh-bullying", 11.9), measured("fh-loneliness", 8), measured("fh-living-alone-75", None))
     assert "2 tall bør dere se nærmere på." in text
     assert text.index("fh-flu-vaccine") < text.index("fh-neet"), "the one furthest from the country first"
-    assert re.search(r"på den lette siden: \s*fh-loneliness\.", text)
+    assert re.search(r"på den andre siden: \s*fh-loneliness\.", text)
     assert "Skjult" in text and "Setning 5." in text and "Setning 6." in text and "[Ikke validert]" in text
 
 
