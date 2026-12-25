@@ -575,8 +575,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
             p(f"Skrevet av KI ({by}). Ingen har validert teksten. «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
-            *([p(_council_unread(brief["council_unread"]))] if brief.get("council_unread") else []),
-            p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), f"<h3>Dette må {who} ta stilling til</h3>"]
+            p(f"<strong>{statement(brief['headline'])}</strong>"), *([p(_council_unread(brief["council_unread"]))] if brief.get("council_unread") else []), ul(map(statement, brief["summary"])), f"<h3>Dette må {who} ta stilling til</h3>"]
     for d in brief["decisions"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
                  ul(said("forslag", f"{escape(o['field'])}: {escape(o['title'])}. For: {escape(o['gives'])} Mot: {escape(o['costs'])}", o["facts"]) for o in d["options"])]
