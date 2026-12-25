@@ -61,9 +61,9 @@ function robekPart(whole, name) {
       el("li", {}, el("strong", {}, "Få lån godkjent. "), "Et vedtak om lån gjelder ikke før staten har godkjent det. Det samme gjelder leieavtaler som kan gi utgifter ut over de fire neste budsjettårene. (", lawAt(r.control_section_id, "28-3"), ")"),
       el("li", {}, el("strong", {}, "Regn med kontroll av budsjettet. "), "Staten kontrollerer om vedtaket om årsbudsjett er lovlig. (", lawAt(r.control_section_id, "28-3"), ")"),
       el("li", {}, el("strong", {}, "Veien ut: "), "Når grunnen er merforbruk i regnskapet, må hele merforbruket være dekket inn. (", lawAt(r.exit_section_id, "28-5"), ")"))]
-      : used >= ROBEK_NEAR && r.limit_pct !== null ? el("p", {}, el("strong", {}, "Merforbruket var " + oneDecimal(used) + " prosent av inntektene i " + last.year + ". "), "En kommune skal inn i registeret når det er større enn " + number(r.limit_pct) + " prosent. (", lawAt(r.conditions_section_id, "28-1"), ") Loven har også andre grunner.") : null,
-    pressure.length && (r.listed || used >= ROBEK_NEAR) ? [el("h3", {}, "Tall som sier noe om presset på økonomien"), el("ul", { class: "list" }, pressure),
-      el("p", { class: "soft source" }, "Kilde: ", table, " og ", outside("https://www.ssb.no/statbank/table/14746", "tabell 14746"), " (hovedalternativet). SSBs tall for merforbruk har med kommunens foretak. Loven teller bare kommunekassen, så tallene kan være litt ulike.")] : null,
+      : used >= ROBEK_NEAR && r.limit_pct !== null ? el("p", {}, el("strong", {}, "Merforbruket var " + oneDecimal(used) + " prosent av inntektene i " + last.year + ". "), "En kommune skal inn i registeret når det er større enn " + number(r.limit_pct) + " prosent. (", lawAt(r.conditions_section_id, "28-1"), ") Loven teller bare kommunekassen, og SSBs tall har med kommunens foretak. Tallet avgjør derfor ikke om kommunen skal i registeret. Loven har også andre grunner.") : null,
+    pressure.length && (r.listed || used >= ROBEK_NEAR) ? [el("h3", {}, "Flere tall om økonomien"), el("ul", { class: "list" }, pressure),
+      el("p", { class: "soft source" }, "Kilde: ", table, " og ", outside("https://www.ssb.no/statbank/table/14746", "tabell 14746"), " (hovedalternativet). SSBs tall for merforbruk har med kommunens foretak.")] : null,
     robekSource(r));
 }
 

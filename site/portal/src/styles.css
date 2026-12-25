@@ -483,7 +483,7 @@
 
   /* vær oppmerksom på */
   .o-watch{list-style:none;margin:20px 0 0;padding:0;position:relative}
-  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start} .o-watch li.plain{grid-template-columns:1fr}
   .o-watch .mini{width:108px;height:88px;overflow:visible} .o-watch .mini text{font-size:12px;fill:var(--soft)}
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}

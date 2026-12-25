@@ -121,7 +121,20 @@ def test_the_page_warns_of_the_register_first_and_of_overspending_outside_it(tmp
         return made
     cases = [case(True, -8.0), case(True, 0), case(False, -2.8), case(False, -.9), case(False, None), case(False, -2.8, None)]
     script = ("const node = () => ({ append() {}, setAttribute() {}, addEventListener() {}, style: {} }), el = node, svg = node, enc = x => x, link = node, day = x => x;\n" + (SRC / "outlook.js").read_text("utf-8")
-              + f"\nprocess.stdout.write(JSON.stringify({json.dumps(cases)}.map(c => outlook.watchOf(outlook.modelOf(c.whole, c.lines, 'Prøve')).map(w => w.title))));")
+              + f"\nprocess.stdout.write(JSON.stringify({json.dumps(cases)}.map(c => outlook.watchOf(outlook.modelOf(c.whole, c.lines, 'Prøve')).map(w => [w.title, w.text, !!w.mini]))));")
     (tmp_path / "run.js").write_text(script, "utf-8")
     found = json.loads(subprocess.run([shutil.which("node"), str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60, check=True).stdout)
+    outside = found[2][0]   # SSB counts more than the law does: the card says so, and does not draw the figure against the law's limit
+    assert "loven teller bare kommunekassen" in outside[1] and "avgjør ikke" in outside[1] and outside[2] is False
+    found = [[title for title, *_ in cards] for cards in found]
     assert found == [["Kommunen sto i ROBEK 2026-10-09"], ["Kommunen sto i ROBEK 2026-10-09"], ["Merforbruk på 2,8 prosent som ikke er dekket inn"], [], [], []]
+
+
+def test_a_warning_without_a_picture_can_be_drawn():
+    source = (SRC / "outlook.js").read_text("utf-8")
+    assert source.count("miniOf(") == 2 and "w.mini ? miniOf(w.mini) : null" in source   # its definition, and the one place that calls it
+
+
+def test_the_country_page_describes_the_list_outside_the_register_and_predicts_nothing():
+    source = (SRC / "country.js").read_text("utf-8")
+    assert "Kommuner utenfor ROBEK med merforbruk i SSBs tall" in source and "de neste?" not in source and 'prosent er vår."' in source

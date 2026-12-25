@@ -1,7 +1,7 @@
 // ---- the whole country for a member of Stortinget: the rules on kommuner, their economy, and what comes, added up from the rows below ----
 // Riksrevisjonen (Dok. 3:15, 2025-2026, ch. 5.7 and 5.8) found that nobody holds an overview of what the state asks of kommuner, and that no
 // mechanism weighs the whole. This page does not weigh it. It adds up what the data has (ogl_publish.country) and leads from each sum to the
-// ministry, the law or the kommune behind it. It ranks no kommune and sets no limit for good or bad. An AI summary stands first, in its box.
+// ministry, the law or the kommune behind it. It ranks no kommune and sets no limit for good or bad. The one limit of ours, from what overspending a kommune is listed, is named as ours on the page. An AI summary stands first, in its box.
 const country = (() => {
 const PLACES = ["regler", "rundskriv", "okonomi", "robek", "tjenestene", "framover", "nytt-krav", "kommunene"];
 const GROUPS = [["Omsorgstjenester", ["cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon"], "80 år og eldre"], ["Barnehage", ["cost:barnehage"], "1–5 år"],
@@ -108,8 +108,8 @@ function robekOfCountry(e, r) {
       el("tbody", {}, [["Netto renter, kommunen i midten", rows => pct(middle(rows.map(k => k.net_interest)))], ["Netto lånegjeld, kommunen i midten", rows => pct(middle(rows.map(k => k.net_loan_debt)))], ["Disposisjonsfond, kommunen i midten", rows => pct(middle(rows.map(k => k.free_reserve)))],
         ["Kommuner som får færre innbyggere", rows => fewer(rows, "residents", "whole_2040")], ["Kommuner som får færre på 19–66 år", rows => fewer(rows, "working_now", "working_2040")]].map(([words, f]) => el("tr", {}, el("th", { scope: "row" }, words), el("td", {}, f(inside)), el("td", {}, f(others))))))),
     el("p", { class: "soft" }, "Renter, gjeld og fond er i prosent av brutto driftsinntekter. Tallene viser en forskjell. De viser ikke hva som er årsaken."),
-    close.length ? [el("h3", {}, "Hvem kan bli de neste?"), el("p", {}, number(close.length) + " kommuner utenfor ROBEK hadde et merforbruk på minst " + ROBEK_NEAR + " prosent av inntektene som ikke var dekket inn ved utgangen av " + e.year + "." + (r.limit_pct === null ? "" : " Loven sier at en kommune skal inn når det er større enn " + number(r.limit_pct) + " prosent.") + (over.length ? " Over det ligger " + over.map(k => k.region_name).join(" og ") + " i SSBs tall." : "")),
-      el("p", {}, "SSB teller med kommunens foretak. Loven teller bare kommunekassen. Tallet avgjør derfor ikke om en kommune skal i registeret. Grensen på " + ROBEK_NEAR + " prosent er vår."), table(close, "Kommuner utenfor ROBEK med merforbruk, " + e.year + ". Prosent av brutto driftsinntekter.", "land-robek-neste")] : null,
+    close.length ? [el("h3", {}, "Kommuner utenfor ROBEK med merforbruk i SSBs tall"), el("p", {}, number(close.length) + " kommuner utenfor ROBEK hadde et merforbruk på minst " + ROBEK_NEAR + " prosent av inntektene som ikke var dekket inn ved utgangen av " + e.year + "." + (r.limit_pct === null ? "" : " Loven sier at en kommune skal inn når det er større enn " + number(r.limit_pct) + " prosent.") + (over.length ? " Over det ligger " + over.map(k => k.region_name).join(" og ") + " i SSBs tall." : "")),
+      el("p", {}, "SSB teller med kommunens foretak. Loven teller bare kommunekassen. Tallet avgjør derfor ikke om en kommune skal i registeret. Grensen på " + ROBEK_NEAR + " prosent er vår."), table(close, "Kommuner utenfor ROBEK med merforbruk, " + e.year + ". Prosent av brutto driftsinntekter.", "land-robek-utenfor")] : null,
     folded("Se de " + number(inside.length) + " kommunene i ROBEK", table(inside, "Kommuner i ROBEK " + day(r.as_of) + ". Tall for " + e.year + " i prosent av brutto driftsinntekter.", "land-robek")),
     robekSource(r), source(outside(KEY_FIGURES, "SSB, tabell 12143"), " og ", outside(PEOPLE, "tabell 14746"), ". Antall, andeler og midtverdier har vi regnet ut."));
 }
