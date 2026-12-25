@@ -23,6 +23,16 @@ function longestLine(doc) {   // characters on the longest line of running text,
   }
   return longest;
 }
+// The drawings with words in them, as the reader sees them: whether each is shown, and how high its smallest words are on
+// the screen (the size of the font times how much the drawing is shrunk or grown to fit). A folded one is opened first.
+function drawings(win, root) {
+  root.querySelectorAll("details").forEach(d => { if (d.querySelector("svg text")) d.open = true; });
+  return [...root.querySelectorAll("svg")].filter(svg => svg.querySelector("text")).map(svg => {
+    const wide = svg.viewBox.baseVal.width, scale = wide ? svg.getBoundingClientRect().width / wide : 1;
+    return { kind: svg.getAttribute("class") || svg.parentNode.className, shown: svg.getClientRects().length > 0,
+      smallest: Math.min(...[...svg.querySelectorAll("text")].map(t => parseFloat(win.getComputedStyle(t).fontSize) * scale)) };
+  });
+}
 async function measure(width, hash) {
   const frame = document.createElement("iframe");
   frame.style.cssText = `width:${width}px;height:1080px;border:0`;
@@ -40,6 +50,9 @@ async function measure(width, hash) {
     gaps: [...view.querySelectorAll("a:not(.tag) + .tag")].filter(t => t.previousSibling === t.previousElementSibling).map(t => style(t).marginLeft) };
   const control = view.querySelector("a[href]:not(details a)");   // a link inside a closed box cannot take focus
   if (control) { control.focus(); if (control.matches(":focus-visible")) out.control = { style: style(control).outlineStyle, width: style(control).outlineWidth, colour: style(control).outlineColor }; }
+  out.drawings = drawings(win, view);
+  out.lists = [...view.querySelectorAll("[id^=liste-]")].filter(list => list.getClientRects().length).length;
+  out.pointing = [...view.querySelectorAll(".with-graph")].filter(words => words.getClientRects().length).length;   // words about a picture
   frame.remove();
   return out;
 }
@@ -89,6 +102,7 @@ function labels(win, doc) {
 }
 async function pictures() {
   const frame = document.createElement("iframe");
+  frame.style.width = "1440px";   // a picture is not drawn on a narrow screen (issue #398), and what is not drawn has no size
   frame.src = "index.html";
   document.body.append(frame);
   await new Promise(r => frame.addEventListener("load", r));
@@ -100,6 +114,15 @@ async function pictures() {
     // every group of the view full, and each group that can be cut short also with its "til" box
     section: picture(win, doc, view(["over", 1], ["hjemmel", 4, true], ["hjemmeltekst", 2, true], ["henviser", 4, true], ["endrer", 2, true], ["ut", 3, true], ["eu", 3, true], ["skjema", 3, true])),
     document: picture(win, doc, view(["paragraf", 4, true], ["hjemmel", 3, true], ["hjemmeltekst", 2, true], ["henviser", 3, true], ["eu", 3, true], ["sistendret", 1, true], ["skjema", 3, true])) };
+  // The same picture on screens of other widths: is it shown, and how high are its smallest words (issue #398)
+  out.widths = {};
+  for (const width of [320, 375, 906, 907, 1440]) {
+    frame.style.width = width + "px";
+    const figure = win.focusGraph({ label: "midten", sub: "lov" }, view(["henviser", 3, true]));
+    doc.getElementById("view").append(figure);
+    out.widths[width] = drawings(win, figure)[0];
+    figure.remove();
+  }
   frame.remove();
   return out;
 }

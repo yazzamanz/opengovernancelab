@@ -218,6 +218,15 @@ def _decrees_said(any_here: bool) -> tuple[tuple[str, ...], tuple[str, ...]]:
     return (("in_force_decree",), (DECREES_ARE,)) if any_here else ((), ())
 
 
+def with_law_decree(rows: Iterable[dict[str, Any]], found: Mapping[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rows of sections, each with what the decrees say of its law, or None (issue #425).
+
+    An answer of such rows names the decrees after its other caveats, not before as ``duties`` does: the first caveats are
+    those a page shows, and they should stay the ones about the rows themselves.
+    """
+    return [{**r, "in_force_decree": brief_decree(found, r["document_id"])} for r in rows]
+
+
 def documents(request: Request) -> Answer:
     sql, args = 'SELECT * FROM "document" WHERE 1 = 1', []
     if kind := request.get("kind"):
@@ -1162,13 +1171,14 @@ def service_area_kommune(request: Request) -> Answer:
 
 KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune with its enterprises), in per cent of gross operating income, for up to five "
               "years, each beside SSB's figure for the kommuner of the whole country. A year without a figure is one SSB gives none for: a kommune that "
-              "got a new number has none for the years before. The residents are SSB's: registered today, and projected in three alternatives. The "
+              "got a new number has none for the years before. The buildings are those the kommune owns: SSB's figure for maintenance per square metre in the operating "
+              "accounts (table 12051), beside the country without Oslo, and the area (table 11906). It does not say what state the buildings are in. The residents are SSB's: registered today, and projected in three alternatives. The "
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
               "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
 ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
             "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief", "robek_register", "robek_kommune")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "robek_register", "robek_kommune")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1181,8 +1191,15 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
+    if _has_table(db, "kommune_buildings"):
+        for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
+            if row["region_code"] in found:
+                exact = {"maintenance_per_m2": ssbexact.maintenance, "owned_m2": ssbexact.owned_area}
+                found[row["region_code"]]["buildings"].append({
+                    **{f: row[f] for f in ("year", "maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2")},
+                    "exact": {f: of(row["region_code"], row["year"], row[f])["url"] if row[f] is not None else None for f, of in exact.items()}})
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
@@ -2326,7 +2343,8 @@ DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s
 
 COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its own words, from its rundskriv 'med kommentarer'. It is "
                "tied to the section by the Lovdata link the directorate gives. It is not the law and not this project's reading. A section "
-               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
+               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv. "
+               "Where link_basis is names_the_section, the text is a ministry's circular that says itself which section it is issued under.")
 
 
 # A build whose rows are not all tied by the publisher itself (issue #152).
@@ -2799,8 +2817,10 @@ def supervision_powers(request: Request) -> Answer:
     only = " WHERE " + " AND ".join(where) if where else ""
     rows = request.rows(SUPERVISION_ROW + only + SUPERVISION_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
     total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS laws FROM "supervision_power" AS p' + only, tuple(values))[0]
-    return Answer([_supervision(r) for r in rows[: request.limit]], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
-                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY),
+    data = with_law_decree(map(_supervision, rows[: request.limit]), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("supervision_power", "section", *tables), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY, *said),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
 
 
@@ -2809,8 +2829,10 @@ def section_supervision_powers(request: Request) -> Answer:
     _has_supervision(request)
     request.one("section", request.path_args["id"])
     rows = request.rows(SUPERVISION_ROW + " WHERE p.section_id = ?" + SUPERVISION_ORDER, (request.path_args["id"],))
-    return Answer([_supervision(r) for r in rows], ("supervision_power", "section"), statements=SUPERVISION_SUGGESTED,
-                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY))
+    data = with_law_decree(map(_supervision, rows), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("supervision_power", "section", *tables), statements=SUPERVISION_SUGGESTED,
+                  caveats=(SUPERVISION_IS, SUPERVISION_MEASURED, CURRENT_LAW_ONLY, *said))
 
 
 REPORTING_IS = ("A row is a section of a law or a central regulation where a program found words that may make a kommune or fylkeskommune report (give a report, or give a state "
@@ -2854,8 +2876,10 @@ def reporting_duties(request: Request) -> Answer:
     rows = request.rows(REPORTING_ROW + only + REPORTING_ORDER + " LIMIT ? OFFSET ?", (*values, request.limit + 1, start))
     total = request.rows('SELECT COUNT(*) AS rows, COUNT(DISTINCT p.document_id) AS documents FROM "reporting_duty" AS p JOIN "document" AS d ON d.id = p.document_id' + only,
                          tuple(values))[0]
-    return Answer([_reporting(r) for r in rows[: request.limit]], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
-                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY),
+    data = with_law_decree(map(_reporting, rows[: request.limit]), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("reporting_duty", "section", *tables), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY, *said),
                   page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
 
 
@@ -2864,8 +2888,10 @@ def section_reporting_duties(request: Request) -> Answer:
     _has_reporting(request)
     request.one("section", request.path_args["id"])
     rows = request.rows(REPORTING_ROW + " WHERE p.section_id = ?" + REPORTING_ORDER, (request.path_args["id"],))
-    return Answer([_reporting(r) for r in rows], ("reporting_duty", "section"), statements=REPORTING_SUGGESTED,
-                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY))
+    data = with_law_decree(map(_reporting, rows), decrees_in_force(request.db))
+    tables, said = _decrees_said(any(r["in_force_decree"] for r in data))
+    return Answer(data, ("reporting_duty", "section", *tables), statements=REPORTING_SUGGESTED,
+                  caveats=(REPORTING_IS, REPORTING_MEASURED, CURRENT_LAW_ONLY, *said))
 
 
 WHO_CAN_CHANGE_IS = ("For a law the answer is Stortinget, with the words of the Constitution. For a regulation the answer is what the sections it names as its basis say themselves: a program finds the sentences that let "
@@ -3155,7 +3181,8 @@ NORWEGIAN: dict[str, str] = {
                   "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
-                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
+                   "Der link_basis er names_the_section, er teksten et rundskriv fra et departement, og rundskrivet sier selv hvilken paragraf det gjelder."),
     GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
                   "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
@@ -3624,9 +3651,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/sections/{id}/more-duties", "Whether a section is a further duty candidate, and who found it: one row or none", section_more_duties, (), ("more_duty",)),
     Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
           reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),
-                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty",)),
+                             Param("kind", "law or forskrift; both when not given"), *PAGING), ("reporting_duty", "in_force_decree")),
     Route("/v1/sections/{id}/reporting-duties", "Whether a section may make a kommune report, document or keep a register: one row or none",
-          section_reporting_duties, (), ("reporting_duty",)),
+          section_reporting_duties, (), ("reporting_duty", "in_force_decree")),
     Route("/v1/kor-duties", "The reporting duties on kommuner in Kommunalt rapporteringsregister (KOR), each with the legal bases it states (issue #235)", kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/sections/{id}/kor-duties", "The reporting duties in KOR that state a section as legal basis", section_kor_duties, PAGING, ("kor_duty", "kor_link")),
     Route("/v1/documents/{id}/kor-duties", "The reporting duties in KOR that state a document, or a section of it, as legal basis", document_kor_duties, PAGING, ("kor_duty", "kor_link")),
@@ -3634,9 +3661,9 @@ ROUTES: tuple[Route, ...] = (
           outdated_references, (Param("kind", "law or forskrift: the kind of document that cites; both when not given"), *PAGING), ("outdated_reference", "outdated_reference_check")),
     Route("/v1/supervision-powers", "Sections that may give a state body supervision, or a sanction, a kommune can meet: unreviewed candidates (issue #234)",
           supervision_powers, (Param("over", "kommune (the words name one) or law (general words); both when not given"),
-                               Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power",)),
+                               Param("power", "supervision or sanction; both when not given"), *PAGING), ("supervision_power", "in_force_decree")),
     Route("/v1/sections/{id}/supervision-powers", "The supervision and sanctions a section may give over a kommune: one row per power, or none",
-          section_supervision_powers, (), ("supervision_power",)),
+          section_supervision_powers, (), ("supervision_power", "in_force_decree")),
     Route("/v1/sections/{id}/duties", "Whether a section is a duty candidate: one row or none", section_duties, (), ("duty_candidate",)),
     Route("/v1/screening", "Documents by a count of what hangs on them, for a person to screen (value case 11)", screening,
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY) + "; regulations_under when not given"), Param("kind", "law or forskrift"), *PAGING),

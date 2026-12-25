@@ -23,7 +23,7 @@ from ogl_publish.store import load
 
 from test_kommune_brief import held, with_briefs
 from test_portal_layout import CHROME, Quiet
-from test_rundskriv_comments_portal import needs_node
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "site" / "portal" / "src" / "lab.js"
@@ -90,7 +90,7 @@ def test_the_accounts_are_one_table_with_a_row_for_each_line_and_a_dash_for_what
 @needs_chrome
 def test_a_kommunes_own_page_sets_cost_people_and_the_laws_marks_side_by_side(used: dict):
     oslo = used["oslo"]
-    assert oslo["sections"][1:8] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
+    assert oslo["sections"][1:9] == ["Vær oppmerksom på", "Hvor godt rustet er dere i dag?", "Tjenesteområdene", "Holder dere byggene i stand?", "Samme framtid", "Årene framover", "Høringer som kan angå alle kommuner", "Endringer i paragrafer som tjenestene bygger på"] and oslo["sections"][-1] == "Dette vet siden ikke"
     assert oslo["heads"] == ["Tjenesteområde", "Netto utgift", "Aldersgruppen", "Mulige plikter", "Rapportering", "Tilsyn og sanksjon", "Endret"]
     (row,) = oslo["rows"]   # the area's two lines of cost are one figure, and the link leads to the parts
     assert row[1] == "0,9 mill. kr29,4 % av kommunens netto" and row[2] == "1–5 år: 45 nå, 54 i 2030, 45 i 2040"
@@ -229,7 +229,7 @@ def test_any_official_name_finds_a_kommune_and_a_shared_name_gives_a_choice(tmp_
 def test_the_place_is_never_sent_kept_or_asked_for_when_the_page_opens():
     source = (LAB.parent / "kommune.js").read_text("utf-8")
     assert source.count("getCurrentPosition") == 1 and "watchPosition" not in source
-    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no"}   # links to the dataset and to SSB's tables; nothing is asked there
+    assert set(re.findall(r"https?://[^/\"]+", source)) == {"https://kartkatalog.geonorge.no", "https://www.ssb.no", "https://rif.no"}   # links to the dataset, the tables and a report; nothing is asked there
     assert set(re.findall(r'fetch\("([^"]+)"', source)) == {"data/kommunegrenser.json"}
     assert not re.search(r"keep\.set\([^)]*(coords|latitude|longitude)", source)
 
@@ -292,3 +292,13 @@ def test_nothing_about_the_hearings_stands_above_the_kommunes_own_picture(used: 
     day = used["openDay"]
     assert day["hearings"].startswith("Høringer som kan angå alle kommuner") and "1 høring med åpen frist" in day["hearings"] and day["button"] == "Høringer (1)"
     assert "Alstahaug" in day["above"] and not re.search(r"\d+ høring|Se høringene|kan angå", day["above"])   # the line of sources names the feed
+
+
+@needs_node
+def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
+    """Most kommuner have no summary from AI (issue #635). One line says so, and a request that failed is not told as that."""
+    line = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
+    assert text(line) == "Siden har ikke en oppsummering fra KI for Prøvestad nå. Du kan se hvordan det står til i alle kommuner eller lage en sak med tallene for kommunen."
+    assert [a["attrs"]["href"] for a in find(line, "a")] == ["#landet", "#arbeidsbenk/9999"]
+    view = LAB.read_text("utf-8")
+    assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")

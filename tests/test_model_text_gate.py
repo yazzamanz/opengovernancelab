@@ -178,6 +178,29 @@ def test_a_list_point_is_not_a_part_of_the_section_number(sources: Sources):
     assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven §§ 1 og 2 a).")] == [("1", "2a")]
 
 
+def test_the_words_of_a_citation_end_where_its_number_does(sources: Sources):
+    """"§ 1 a" was tied to § 1a and quoted as "§ 1": the words stopped at the space before the letter (issue #384)."""
+    def read(text: str) -> list[tuple[str, tuple[str, ...]]]:
+        return [(m.text, m.numbers) for m in sources.mentions(text)]
+
+    assert read("kravet i prøveloven § 1 a står omtalt") == [("prøveloven § 1 a", ("1a",))]
+    assert read("kravet i prøveloven § 1a står omtalt") == [("prøveloven § 1a", ("1a",))]
+    assert read("kravet i prøveloven §§ 2 og 2 a står omtalt") == [("prøveloven §§ 2 og 2 a", ("2", "2a"))]
+    assert read("kravet i § 1 a står omtalt") == [("§ 1 a", ("1a",))]
+    # A letter in the chapter's place, written after a space, is part of the number too.
+    assert read("kravet i prøveloven § 4 A-2 står omtalt") == [("prøveloven § 4 A-2", ("4a-2",))]
+    # A word, or a point in a list, after the number is not: the words end as before.
+    assert read("kravet i prøveloven § 1 i dag") == [("prøveloven § 1", ("1",))]
+    assert read("Etter prøveloven § 1 a) skal kommunen sikre prøving.") == [("prøveloven § 1", ("1",))]
+
+
+def test_only_the_words_of_a_citation_reach_past_the_letter(sources: Sources):
+    """The place a reader goes on from is where it was, so nothing is tied that was not tied before (issue #384)."""
+    text = "kravet i prøveloven § 1 a står omtalt"
+    [found] = sources.mentions(text)
+    assert text[found.start:found.end] == "prøveloven § 1" and found.text == "prøveloven § 1 a"
+
+
 def test_a_long_run_of_parts_is_read_in_a_moment():
     # Two ways to read one space made the reading of this double for each part (issue #326).
     assert not _LIST_GOES_ON_AFTER_PARTS.match(" nr. 3 (a)" * 500 + " x")

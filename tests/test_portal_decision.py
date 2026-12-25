@@ -282,8 +282,9 @@ def test_the_decisions_are_not_shown_a_second_time_under_the_summary():
 @needs_node
 def test_a_reader_sees_the_way_to_a_comparison_without_opening_anything():
     """Three presses from the front page: Kommune, which one, and the comparison (issue #667)."""
-    row = {"headline": {"kind": "fakta", "text": "Det blir flere.", "facts": []}, "summary": [], "decisions": [], "changes": [], "patterns": [], "unsure": [], "facts": [], "written_on": "2026-12-23",
-           "generated_by": SHEET["generated_by"], "review_status": "unreviewed", "mark": SHEET["mark"], "region_code": "0301"}
+    row = {"headline": {"kind": "fakta", "text": "Det blir flere.", "facts": ["kilde"]}, "summary": [], "decisions": [], "changes": [], "patterns": [], "unsure": [], "written_on": "2026-12-23",
+           "generated_by": SHEET["generated_by"], "review_status": "unreviewed", "mark": SHEET["mark"], "region_code": "0301",
+           "facts": [{"id": "kilde", "statement": "Det blir flere.", "from": "source", "publisher": "Prøveetaten", "title": "Side", "url": "https://eksempel.test/side", "read_on": "2026-12-23", "exact": [], "passages": []}]}   # a summary with no source is not drawn at all
     block = render(f"((b, s) => {{ {BENCH}\n globalThis.workbench = workbench; return brief.draw(b, 'Prøvestad', '2026-12-25', null, [s]); }})", {"__args": [row, sheet()]})
     folded = [text(a) for d in find(block, "details") for a in find(d, "a")]
     assert "Sammenlign 3 valg" in [text(a) for a in find(block, "a")] and "Sammenlign 3 valg" not in folded and "Lag saken" not in folded

@@ -195,6 +195,7 @@ const SOURCE_PAGES = [
   ["stortinget", "Stortinget", "https://data.stortinget.no/"],
   ["dfo", "DFØ, statsregnskapet", "https://statsregnskapet.dfo.no/"],
   ["regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"],
+  ["ministry-circulars", "Regjeringen.no, rundskriv", "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/"],
   ["fdk", "Felles datakatalog", "https://data.norge.no/nb/services"],
   ["helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"],
   ["udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"],
