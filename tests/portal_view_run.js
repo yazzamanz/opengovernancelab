@@ -45,6 +45,7 @@ const code = [
   "power.js",
   "services.js",
   "buildbasis.js",
+  "checklists.js",
   "prototypes.js",
   "kommune.js",
   "storting.js",
