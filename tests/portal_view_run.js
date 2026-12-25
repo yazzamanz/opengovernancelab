@@ -12,6 +12,8 @@ const [src, name, argumentFile] = process.argv.slice(2);
 class Element {
   constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.nodeType = 1; this.className = ""; }
   setAttribute(key, value) { this.attrs[key] = String(value); }
+  getAttribute(key) { return key in this.attrs ? this.attrs[key] : null; }
+  querySelectorAll(tag) { return this.children.flatMap(c => c.nodeType === 1 ? [...(c.tag === tag ? [c] : []), ...c.querySelectorAll(tag)] : []); }   // by tag name only
   append(...nodes) { this.children.push(...nodes); }
   get childNodes() { return this.children; }
   replaceChildren(...nodes) { this.children = nodes; }
