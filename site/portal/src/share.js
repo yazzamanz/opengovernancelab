@@ -39,7 +39,7 @@ function asText(root) {
   walk(root);
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
-const hereIs = () => location.origin + location.pathname + location.hash;
+const hereIs = () => PORTAL + location.hash;
 // The ordinary page that holds what the view shows (ogl_publish.plainpages), or the list nearest to it. What stands after # never reaches a server, so an assistant
 // that is given the portal's own address gets the front page; this one it can open. Null where the export wrote no such pages.
 const PLAIN_LISTS = {
@@ -61,6 +61,7 @@ const PLAIN_LISTS = {
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
 };
+const PORTAL = location.origin + location.pathname, FOLDER = PORTAL.replace(/[^/]*$/, "");   // read once: the address bar changes below
 function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
   const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
@@ -72,7 +73,7 @@ function plainAddress(hash, documentId) {
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
   // A document that shows no section of its own has none, and stands on one page with the others of its year.
   const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
-  return location.origin + location.pathname.replace(/[^/]*$/, "") + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
+  return FOLDER + "les/" + (bare ? "dokument/uten-paragrafer-" + date.slice(0, 4) + ".html#" + args[0].replace(/:/g, "-") : (page || "index") + ".html");
 }
 // The document a section's page belongs to: the section's id holds its date and number, and the page links to the document itself.
 function documentHere() {
@@ -91,7 +92,7 @@ function noteHtml() {
   for (const n of copy.querySelectorAll("[data-note]")) n.replaceWith(el("p", {}, n.dataset.note));
   for (const n of copy.querySelectorAll("thead th button, .openline")) n.replaceWith(document.createTextNode(n.textContent));
   for (const n of copy.querySelectorAll(LEFT_OUT)) n.remove();
-  for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", location.origin + location.pathname + a.getAttribute("href"));
+  for (const a of copy.querySelectorAll("a[href^='#']")) a.setAttribute("href", PORTAL + a.getAttribute("href"));
   for (const t of copy.querySelectorAll(".tag")) t.replaceWith(document.createTextNode(" [" + t.textContent.trim() + "] "));
   for (const n of copy.querySelectorAll("*")) for (const name of ["class", "style", "id", "tabindex", "role", "aria-label", "aria-labelledby", "data-short", "data-short-end", "data-in-full", "data-rows"]) n.removeAttribute(name);
   const source = document.createElement("p");
@@ -164,7 +165,7 @@ function takeAway(name) {
 async function assistantView() {
   const body = await api("/build").catch(() => null);
   visit("KI-assistent");
-  const here = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const here = FOLDER;
   show(trailBar(), el("p", { class: "overline" }, "Ta med videre"), el("h1", { class: "small" }, "Bruk Lovgraf Norge sammen med KI-assistenten din"),
     el("p", { class: "lead" }, "Mange har en KI-assistent på jobben: Copilot, Gemini, ChatGPT eller en annen. Lovgraf Norge skriver ingen svar selv, men hver side kan kopieres som et utdrag assistenten kan bygge på, med kilde, forbehold og merkingen «Ikke validert» i behold."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Slik gjør du"),
@@ -308,7 +309,40 @@ function atForm() {
   document.getElementById("feedback").scrollIntoView();
   (about ? form.querySelector('input[name="answer"]') : document.getElementById("feedback-message")).focus({ preventScroll: true });
 }
+// A copied address must also work for an assistant, and what stands after # never reaches it. So when a view is drawn, the ordinary page
+// with the same content is put before the #: les/dokument/law-1982-12-17-84.html#document/law%3A1982-12-17-84. An assistant is given that page;
+// a browser that opens the address is sent on to the view by les/portal.js. Views without such a page keep the portal's own address.
+if (document.getElementById("plain-pages")) {
+  document.head.prepend(el("base", { href: PORTAL }));   // links and files are still found from the portal's own address
+  // A link to another view leads to the portal's own address. The browser stays on the page only when the address bar has it too.
+  document.addEventListener("click", event => {
+    const to = event.target.closest && event.target.closest("a[href^='#']");
+    if (!to || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const hash = location.hash;
+    ownAddress();
+    setTimeout(() => { if (location.hash === hash) plainInAddress(); }, 0);   // the link led to no other view
+  }, true);
+  // Back and forward between two views whose addresses differ before the # as well: a browser need not tell of the change after it.
+  let told = null;
+  window.addEventListener("hashchange", () => { told = location.href; }, true);
+  window.addEventListener("popstate", () => {
+    const at = location.href;
+    told = null;
+    if (location.pathname !== barPath) setTimeout(() => { if (told !== at && location.href === at) window.dispatchEvent(new HashChangeEvent("hashchange")); }, 0);
+  });
+}
+let barPath = location.pathname;   // what the page itself last put before the #
+function inBar(address) { history.replaceState(null, "", address); barPath = location.pathname; }
+function ownAddress() { if (location.origin + location.pathname !== PORTAL) inBar(PORTAL + location.hash); }
+async function plainInAddress() {
+  const hash = location.hash, page = hash.length > 1 && plainAddress(hash, documentHere());
+  if (!page || page === FOLDER + "les/index.html") return;
+  // Only a page that is there: an address that is opened again must never lead nowhere.
+  const there = await fetch(page.split("#")[0], { method: "HEAD" }).then(r => r.ok, () => false);
+  if (there && location.hash === hash) inBar(page.split("#")[0] + hash);
+}
 function route() {
+  ownAddress();
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
@@ -378,7 +412,7 @@ function route() {
     : name === "supervision" ? supervisionView()
     : name === "tilgjengelighet" ? accessibilityView()
     : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
-  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); })
+  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); plainInAddress(); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }

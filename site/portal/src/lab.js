@@ -53,7 +53,7 @@ function labAssumption(lines, address, asked) {
     const told = Object.values(odd).filter(Boolean);
     if (told.length) { out.replaceChildren(...told.map(words => el("p", { class: "error" }, words))); return; }   // the address keeps what it said until the reader has chosen
     const l = lines[Number(line.value)], p = Number(percent.value), bare = percent.value === "" && !wanted && line.value === "0";
-    if (isHere(address)) history.replaceState(null, "", "#" + address + (bare ? "" : "/" + [l.id, percent.value || "-", wanted].filter(Boolean).map(enc).join("/")));
+    if (isHere(address)) history.replaceState(null, "", location.pathname + "#" + address + (bare ? "" : "/" + [l.id, percent.value || "-", wanted].filter(Boolean).map(enc).join("/")));
     if (percent.value === "" && !percent.validity.badInput) { out.replaceChildren(el("p", { class: "soft" }, "Skriv en prosent eller velg en av dem over, så regner laben den ut.")); return; }
     if (!Number.isFinite(p) || percent.value === "" || p < -100 || p > 100) { out.replaceChildren(el("p", { class: "error" }, "Skriv et tall mellom −100 og 100.")); return; }
     const k = rows.find(r => r.region_code === kommune.value);

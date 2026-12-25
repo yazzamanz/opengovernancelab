@@ -98,7 +98,7 @@ function testRow(t, basis) {
 }
 // The order a reader hands to an agent: what to do, and where the whole basis lies as files. The page itself calls no agent.
 function agentOrder(data) {
-  const here = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const here = FOLDER;
   return (data.basis ? "Lag en prototype av den kommunale tjenesten «" + data.label + "»." : "Skriv grunnlaget for å bygge den kommunale tjenesten «" + data.label + "». Ikke skriv kode ennå: reglene mangler.")
     + "\n\nLes hele grunnlaget først, og følg oppdraget øverst i det:\n" + here + basisFile(data.id, ".md") + "\n\nDet samme som data:\n" + here + basisFile(data.id, ".json")
     + (data.basis ? "\n\nGrunnlaget er et utkast fra KI og er ikke validert. Kjør testtilfellene før du lager skjermbilder, bruk bare syntetiske personer, send skjønn til en saksbehandler, og spør når kildene er uenige."
