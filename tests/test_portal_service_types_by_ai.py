@@ -35,3 +35,17 @@ def test_each_part_of_the_page_that_uses_a_service_type_says_who_wrote_it(file, 
     part = part[:part.index(end)]
     assert "aiWrote(" in part or "typesByAi(" in part
     assert "KI-økten som laget" not in part
+
+
+def test_a_list_ai_wrote_names_the_model_where_it_stands_and_no_page_says_only_a_session_wrote_it():
+    """Issue #472: "skrevet av en KI-økt" named neither model nor date."""
+    src = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+    pages = {p.name: p.read_text("utf-8") for p in src.glob("*.js")}
+    assert [name for name, page in pages.items() if "skrevet av en KI-økt" in page] == []
+    assert 'Listen er skrevet av KI" + (aiWrote(mine)' in pages["lab.js"]
+    assert pages["front.js"].count("Listen er skrevet av KI og er ikke validert") == pages["front.js"].count("Modell og dato står ved listen.") == 2
+
+
+def test_a_button_that_only_leads_to_the_copy_box_does_not_say_that_it_copies():
+    lab = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "lab.js").read_text("utf-8")
+    assert 'jump("ta-med", "Ta med videre")' in lab and 'jump("ta-med", "Kopier' not in lab
