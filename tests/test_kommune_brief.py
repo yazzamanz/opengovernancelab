@@ -257,5 +257,9 @@ def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
                 yield from sentences(value)
 
     ahead = [(b["region_code"], s) for b in briefs for s in sentences(b) if re.search(r"\{(pop|per80|diff|sum|omsorg|skole):[^}]*20[345]0", s)]
-    told = [row for row in ahead if not re.search("SSB|vente|framskriv|[Mm]ed samme (beløp|kostnad)|[Mm]ed dagens måte", row[1])]   # a sum of money says what it is worked out from
-    assert ahead and not told
+    expected = re.compile("SSB|vente|framskriv")   # also a sum of money: how many it is for is a projection
+    told = [row for row in ahead if not expected.search(row[1])]
+    # A claim about the years ahead without a figure in braces. The words are few, so a person still has to read the titles.
+    unsaid = [(b["region_code"], s) for b in briefs for s in sentences(b)
+              if re.search(r"\b(blir|vil|kommer til å|dobles|faller|vokser)\b", s) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", s)) and not expected.search(s)]
+    assert ahead and not told and not unsaid
