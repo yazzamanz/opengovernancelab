@@ -342,3 +342,8 @@ Run Y24a passed (6268 passed) with #679 and #686 from jedi-raa's fork. merge_bat
 
 `published_guidance.py` gave the four ministries whose names begin with K their codes in one order and used them in another. 63 guides stood under the wrong ministry, and the tests passed, because they used the same table.
 **Check:** when a PR ties bodies to ministries by hand, compare a sample with an outside list. DFØ's `bevilgninger_full_historikk.zip` gives the ministry of each budget chapter per year. Ask for a test that pins at least one body per ministry.
+
+## 25 Dec 2026: a production build failed while the main address changed
+
+The run with #714, #722 and #713 merged at 18:30 UTC, and its Netlify build ended in "error". That was the minute the new domain became the site's main `URL`. The build reads the live site at `URL`, so it most likely could not read it yet. The false headlines it fixed stayed live, and "main is the tested tree" did not mean "live is main".
+**Check:** after each deploying merge, compare the live `data/build.json` with what the merged build should hold (here `kommune_brief.briefs`), about 20 minutes after the merge. If it hasn't changed, ask the operator for the deploy state from Netlify's API. Merge nothing that changes the site's address while a fix is waiting to go live.
