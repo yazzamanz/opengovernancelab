@@ -72,8 +72,8 @@ def ssb_rows() -> list[dict]:
 def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None) -> dict:
     """``own`` gives a ministry other grades than the audit as a whole has."""
     return {"id": f"storting:audit:{number}", "number": number, "session": "2025-2026", "title": f"Prøve {number}", "yearly": yearly, "read": read, "ministries": list(of), "ministries_from": "findings" if of else None,
-            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades))} for m in of] if read else [],
-            "graded_sentences": ["Det er slik det er sagt."] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
+            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades)), "sentences": [0] if (own or {}).get(m, grades) else []} for m in of] if read else [],
+            "graded_sentences": [{"text": "Det er slik det er sagt at", "items": ["køen er lang", "ingen har oversikt."]}] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
             "document_url": f"https://www.stortinget.no/dok3-{number}.pdf", "case_url": f"https://www.stortinget.no/sak/{number}", "recommendation_url": f"https://data.stortinget.no/{number}" if read or yearly else None}
 
 
@@ -294,9 +294,11 @@ def test_the_strongest_criticism_stands_first_and_an_audit_says_which_others_it_
     data = get(served[1], "/v1/ministries/" + quote(HOD))["data"]
     node = render("ministry.auditsPart", {"__args": [HOD, data["audits"][::-1]]})
     assert [text(s).split("Dokument")[0] for s in find(node, "summary")] == ["Prøve 8", "Prøve 7"] and "Rapporten gjelder også " + AID in text(node)
-    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt.»" in text(node)
+    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt at" in text(node) and "ingen har oversikt.»" in text(node) and "ikke navngir dette departementet" not in text(node)
+    assert "Sitatene er hentet ordrett fra innstillingene" in text(node) and "Riksrevisjonens egne" not in text(node)
     others = render("ministry.auditsPart", {"__args": [AID, landing_of({"ministry_audit": AUDITS}.get, AID)["audits"]]})
     assert "karakteren navngir ikke dette departementet" in text(others) and "sterkt kritikkverdig" not in text(others)
+    assert "Slik ordlegger" not in text(others) and "Kritikk i rapporten som ikke navngir dette departementet" in text(others) and "«Det er slik det er sagt at" in text(others)
     assert "https://data.stortinget.no/8" in [x["attrs"]["href"] for x in find(node, "a")]
     assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]}))
 
