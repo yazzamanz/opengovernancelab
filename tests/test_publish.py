@@ -345,6 +345,7 @@ STORTING_HEARINGS = [hearing_record(2, "Endringer i lov om prøving", "2020-05-0
 MINISTRY = [{"id": f"regjeringen:consultation:{n}", "title": title, "summary": summary, "published": published, "url": f"https://www.regjeringen.no/no/dokumenter/horing/id{n}/",
              "provenance": {"retrieved_at": "2026-12-22T12:00:00Z"}} for n, title, summary, published in (
     (11, "Høring om noe annet", "Kommunal- og distriktsdepartementet sender på høring.", "2026-12-01"), (12, "Høring om prøveloven", None, "2026-12-02"))]
+MINISTRY[1] |= {"ministry": "Finansdepartementet", "deadline": "2021-02-01", "status_as_written": "På høring", "list_saved": "2020-12-24"}   # as from a saved list
 REGJERINGEN = dict(source="regjeringen.no", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: regjeringen.no")
 DECISION = "vedtak-201920-132"
 
@@ -2508,6 +2509,8 @@ def test_hearings_come_by_deadline_and_a_feed_that_was_not_read_is_not_an_empty_
     assert [h["may_concern_kommuner"] for h in data["storting_hearings"]] == [True, False]
     assert [c["id"] for c in data["ministry_consultations"]] == ["regjeringen:consultation:12", "regjeringen:consultation:11"]
     assert not any(c["may_concern_kommuner"] for c in data["ministry_consultations"])   # the ministry's own name is no sign
+    given = {"ministry": "Finansdepartementet", "deadline": "2021-02-01", "status_as_written": "På høring", "list_saved": "2020-12-24"}   # from a saved list
+    assert [{k: c[k] for k in given} for c in data["ministry_consultations"]] == [given, dict.fromkeys(given)]
     case = next(c for c in get(api, f"/v1/law-decisions/{DECISION}")["data"]["cases"] if c["id"] == "storting:case:900")
     assert [h["id"] for h in case["hearings"]] == ["storting:hearing:2"]
     build = make_build(tmp_path / "two")

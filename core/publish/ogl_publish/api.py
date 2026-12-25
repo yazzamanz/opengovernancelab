@@ -693,11 +693,13 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
                  "count for a vote, none is shown; that is not read as nobody and not as everybody. The consultation before the proposal is "
                  "not here, and neither is the text of any document.")
 HEARINGS_ARE = ("Titles, deadlines and short texts are the sources' own: Stortinget's data service for the hearings of its committees, in the sessions named, and the RSS "
-                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; otherwise the ministries' consultations are not here. The feed has no deadline: it is on the consultation's page. Consultations "
+                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; the feed has no deadline: it is on the consultation's page. In the feed's place a build can hold the site's own list of consultations as a person saved it, with ministry and deadline; "
+                "each row then names the day it was saved, and what came later is not here. With neither, the ministries' consultations are not here. Consultations "
                 "sent out by directorates and other bodies are not here. Who took part or answered is not read.")
 HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's own search for words in the title and the short text: words that name kommuner, words for a "
                     "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
-                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner.")
+                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner. "
+                    "The ministries' consultations from a saved list have no short text, so for them only the title was searched.")
 HEARINGS_STATEMENTS = {"link_class": "candidate", "review_status": "unreviewed"}
 HEARING_JSON = ("cases", "kommune_words", "service_words", "laws")
 
@@ -3290,11 +3292,13 @@ NORWEGIAN: dict[str, str] = {
                     "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
                     "teksten i noe dokument."),
     HEARINGS_ARE: ("Titler, frister og omtaler er kildenes egne: Stortingets datatjeneste for komiteenes høringer i sesjonene som er nevnt, og RSS-strømmen fra regjeringen.no "
-                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; ellers er departementenes høringer ikke med. Strømmen har ingen frist: den står på høringens egen side. Høringer fra direktorater og andre organer er "
+                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; strømmen har ingen frist: den står på høringens egen side. I stedet for strømmen kan nettstedets egen liste over høringer brukes, slik et menneske har lagret den, med departement og frist; "
+                   "da står det på hver rad hvilken dag den ble lagret, og det som kom senere, er ikke med. Uten noen av delene er departementenes høringer ikke med. Høringer fra direktorater og andre organer er "
                    "ikke med. Hvem som har deltatt eller svart, er ikke lest."),
     HEARINGS_READING: ("Om en høring kan angå kommuner, er prosjektets egen leting etter ord i tittelen og omtalen: ord som nevner kommuner, ord for en tjeneste i prosjektets utkast "
                        "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
-                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner."),
+                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner. "
+                       "Departementenes høringer fra en lagret liste har ingen omtale, så der er bare tittelen lest."),
     SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
@@ -3479,7 +3483,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SCREENING_OVERLAP: "Forskrifter med hjemmel inngår også i dokumentene som viser hit; tallene kan ikke legges sammen.",
     SCREENING_LIMITS: "Tellingene ser blant annet ikke rundskriv, rettsavgjørelser, lokale forskrifter eller hva pliktene koster.",
     ORIGIN_IS: "Opphavet er Lovdatas opplysning; at den mangler før 2001, betyr ikke at loven manglet vedtak.",
-    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister er ikke med.",
+    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister krever en liste lagret for hånd.",
     HEARINGS_READING: "Merket «kan angå kommuner» er prosjektets egen leting etter ord, ikke validert, og en høring uten merket kan også gjelde.",
     LAW_CASES_ARE: "Bare sesjonene som er lest, er med; voteringer er bare tall, uten hvem som stemte hva.",
     SERVICE_AREAS_ARE: "Koblingen fra paragraf til tjenesteområde er prosjektets utkast, som ingen fagkyndig har gått gjennom.",

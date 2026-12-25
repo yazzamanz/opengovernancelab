@@ -94,7 +94,8 @@ function staffPart(s) {
 const unknown = m => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul", {}, [
   "Hvor gode tjenestene er for dem som bruker dem. Tallene viser penger, folk og antall.", "Hva departementet har gjort etter kritikken fra Riksrevisjonen.",
   m.lines && m.lines.length ? "Hvor mange som har rett til hver tjeneste. Vi viser hvem som bruker den, eller hvem som har alderen for det." : null,
-  ["Fristene for det departementet selv har på høring. ", link("horinger", "Se de nyeste høringene fra departementene"), "."]].filter(Boolean).map(t => el("li", {}, t))));
+  ].filter(Boolean).map(t => el("li", {}, t))),
+  el("p", {}, "Det departementet selv har på høring, står på en egen side: ", link("horinger", "Se høringene fra departementene, med frister"), "."));
 
 const NO_BRIEF = "KI-oppsummeringen er ikke med denne gangen. Vi viser den bare når alle tallene den bygger på, er hentet og er de samme som da den ble skrevet.";
 const NO_PAGE = " er ikke et departement, men Lovdata oppgir navnet i noen lover eller forskrifter. Derfor har vi ikke laget en side med budsjett, tall og rapporter her. Under står lovene og forskriftene.";   // own_page false: nothing failed, there is nothing to fetch

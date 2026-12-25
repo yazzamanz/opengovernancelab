@@ -321,6 +321,26 @@ def test_a_night_without_the_feed_of_the_ministries_goes_on_with_an_empty_file_a
 
 
 @needs_bash
+def test_the_newest_list_a_person_saved_is_used_and_the_feed_is_then_not_asked_for(tmp_path):
+    lists = tmp_path / "lists"
+    lists.mkdir()
+    for day in ("2026-12-25", "2027-01-20"):
+        (lists / f"{day}.csv").write_text(day, "utf-8")
+    stand_in = RECORDING_PYTHON.replace('case "$what" in\n', 'case "$what" in\n  "regjeringen saved-list") echo "$given" > "$out/consultation_list.jsonl" ;;\n')
+    stand_in = stand_in.replace("while [ $# -gt 0 ]; do if", 'given="$4 $6"\nwhile [ $# -gt 0 ]; do if')
+    run, calls = _recorded(tmp_path, python_code=stand_in, OGL_MINISTRY_LISTS_DIR=str(lists))
+    assert run.returncode == 7 and "start regjeringen consultation-feed" not in calls, run.stderr
+    assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8") == f"{lists}/2027-01-20.csv 2027-01-20\n"
+
+
+@needs_bash
+def test_a_saved_list_that_cannot_be_read_leaves_the_feed_to_be_asked_for(tmp_path):
+    (tmp_path / "2026-12-25.csv").write_text("not the list", "utf-8")
+    run, calls = _recorded(tmp_path, fails="regjeringen saved-list", OGL_MINISTRY_LISTS_DIR=str(tmp_path))
+    assert run.returncode == 7 and "end regjeringen consultation-feed" in calls, run.stderr
+
+
+@needs_bash
 def test_a_guide_page_that_cannot_be_read_does_not_stop_the_build_and_the_log_says_so(tmp_path):
     """Issue #454: Helsedirektoratet's guides stand where the build has a text of its own to fall back on."""
     run, calls = _recorded(tmp_path / "read")

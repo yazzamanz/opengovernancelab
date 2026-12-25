@@ -198,8 +198,17 @@ beside stortinget ask_stortinget_all
 # The ministries' 100 newest consultations, from the RSS feed regjeringen.no offers, in one request (issue #121). The owner
 # said yes to the feed on 22 Dec 2026. The command reads the site's robots.txt first and asks for the feed only when that answers
 # and does not close it. When the feed is not asked for, or does not answer, the site is published without those consultations and the page says so: the file is then empty, and the job does not fail.
+# First comes the site's own list, with ministry and deadline, as a person saved it in a browser (issue #576): the newest file in
+# the folder below, named by the day it was saved. The feed is asked for only when there is no such file or it cannot be read.
+MINISTRY_LISTS="${OGL_MINISTRY_LISTS_DIR:-core/connectors/regjeringen/saved}"
 ask_ministries() {
   if [ -s "$HEARDIR/consultation_feed.jsonl" ]; then return 0; fi
+  local saved
+  saved=$(ls "$MINISTRY_LISTS"/????-??-??.csv 2> /dev/null | tail -n 1) || true
+  if [ -n "$saved" ] && "$PYTHON" -m regjeringen saved-list "$saved" --saved-on "$(basename "$saved" .csv)" --out "$HEARDIR"; then
+    mv "$HEARDIR/consultation_list.jsonl" "$HEARDIR/consultation_feed.jsonl"
+    return 0
+  fi
   if ! "$PYTHON" -m regjeringen consultation-feed --out "$HEARDIR"; then : > "$HEARDIR/consultation_feed.jsonl"; fi
 }
 beside ministries ask_ministries
