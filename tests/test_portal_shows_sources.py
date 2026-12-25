@@ -68,6 +68,7 @@ NOT_NAMED = {
     ("service_type", "reasoning_text_id"): _ID, ("outside_text", "source_anchor"): _ID, ("more_duty", "method_version"): _VERSION,
     ("outside_text", "lovdata_url_built_by"): "says who put the address together, for machines",
     ("storting_hearing", "state_as_written"): "Stortinget's own word for the state; the page says what the deadline shows",
+    ("ministry_consultation", "status_as_written"): "the site's own word for the state, kept by hand there; the deadline says more",
     ("circular_requirement", "circular_kind"): _ANOTHER,
     ("circular_requirement", "settled_by"): "the model that settled seven of the rows; the page names the two that read every row",
     ("outdated_reference", "set_aside"): "the page's answer leaves out the rows set aside and says so; the reason for each stands in the data (issue #559)",
