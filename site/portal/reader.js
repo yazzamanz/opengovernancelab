@@ -637,6 +637,7 @@ async function staticApi(path, params) {
   if (parts[0] === "role-briefs") return envelope(await file("role_briefs.json").catch(missing("Dette bygget har ingen oppsummeringer for rollene")), "role_briefs");  // what is going on for each role, by a language model
   if (parts[0] === "meeting-steps") return envelope(await file("meeting_steps.json").catch(missing("Dette bygget har ingen tekst om hva du kan gjøre rundt et møte")), "meeting_steps");  // before, in and after the meeting, by a language model
   if (parts[0] === "service-ideas") return envelope(await file("service_ideas.json").catch(missing("Dette bygget har ingen ideer til tjenester")), "service_ideas");  // ways to give a service to more people, by a language model
+  if (parts[0] === "building-checklists") return envelope(await file("building_checklists.json").catch(missing("Dette bygget har ingen sjekklister")), "building_checklists");  // DiBK's checklists for building permits
   if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
@@ -733,6 +734,11 @@ async function staticApi(path, params) {
     }
     if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
+    if (parts[2] === "checklist-points") {  // the file is asked for only at a section of a document the checklists name
+      const on = (await file("build.json")).checklist_documents;
+      if (!on) throw new Error("Dette bygget har ingen sjekklister");
+      return envelope(on.includes(doc.document.id) ? (await file("building_checklists.json")).points.filter(p => p.readings.some(r => r.section_id === section.id)) : [], "section_checklist_points");
+    }
     if (parts[2] === "kostra-indicators") {
       const all = await file("section_kostra_indicators.json").catch(missing("Dette bygget har ingen KOSTRA-tall for paragrafer"));
       return envelope(all.filter(r => r.section_id === section.id), "section_kostra_indicators");
