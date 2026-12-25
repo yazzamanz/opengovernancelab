@@ -80,6 +80,16 @@ def read(bill: Mapping[str, Any], body: bytes) -> dict[str, Any]:
             "headings_elsewhere": len(found) - len(kept), "file_sha256": hashlib.sha256(body).hexdigest()}
 
 
+def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
+    """A record of an earlier run by today's rule for names, so that a stricter rule takes effect in the next run and not when the file is read again."""
+    passages = []
+    for old in record["passages"]:
+        kept = _kept({**old, "text": old["text"].split("\n\n") if old["text"] else []})
+        passages.append({**kept, "paragraphs_left_out": kept["paragraphs_left_out"] + old["paragraphs_left_out"]})
+    named = [p for p in passages if people.names_a_person(p["heading"])]
+    return {**record, "passages": [p for p in passages if p not in named]} | ({"headings_that_name_a_person": record["headings_that_name_a_person"] + len(named)} if named else {})
+
+
 def same(old: Mapping[str, Any], bill: Mapping[str, Any]) -> bool:
     """Whether a record read before is of the same file."""
     return old["document_url"] == bill["document_url"]

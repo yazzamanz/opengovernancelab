@@ -63,3 +63,27 @@ def test_a_recommendation_read_before_is_not_asked_for_again(tmp_path, monkeypat
     asked.clear()
     second = run_recommendations(tmp_path / "b", newest=2019, get=get, pause=0, before=before)
     assert second["records"] == 2 and [a for a in asked if "publikasjonid" in a] == [a for a in asked if a.endswith("=inns-2")]
+
+
+def test_a_recommendation_listed_without_its_letter_is_known_from_the_list_of_cases(tmp_path, monkeypatch):
+    """From 2009-2010 to 2015-2016 Stortinget's list of publications says "Innst. 302 (2012-2013)" of every recommendation."""
+    monkeypatch.setattr("stortinget.__main__.FEWEST_RECOMMENDATIONS", 1)
+    monkeypatch.setattr("stortinget.__main__.FIRST_RECOMMENDATIONS", 2012)
+    asked = []
+    publications = {"2012-2013": [{"id": f"inns-201213-00{n}", "tittel": f"Innst. {n} (2012-2013)"} for n in (1, 2, 3)], "2013-2014": [{"id": "inns-201314-002", "tittel": "Innst. 2 (2013-2014)"}],
+                    "2014-2015": [{"id": "inns-201415-001l", "tittel": "Innst. 1 L (2014–2015)"}]}
+    cases = {"2012-2013": [{"henvisning": "Prop. 5 L (2011-2012), Innst. 1 L (2012-2013), Lovvedtak 3 (2012-2013)"}, {"henvisning": "Dokument 8:2 S (2012-2013), Innst. 2 S (2012-2013)"}, {"henvisning": None}],
+             "2013-2014": [{"henvisning": "Prop. 9 L (2012–2013), Innst. 3 L (2012–2013)"}]}   # a case can stand in the list of another session
+
+    def get(address, *_, **__):
+        asked.append(address)
+        query = {k: v[0] for k, v in parse_qs(urlparse(address).query).items()}
+        if "publikasjonid" in query:
+            return NEW
+        return json.dumps({"saker_liste": cases[query["sesjonid"]]} if "/saker?" in address else {"publikasjoner_liste": publications[query["sesjonid"]]}).encode()
+
+    run = run_recommendations(tmp_path, newest=2014, get=get, pause=0)
+    records = [json.loads(line) for line in (tmp_path / "storting_recommendations.jsonl").read_text("utf-8").splitlines()]
+    assert run["ok"] and [r["publication_id"] for r in records] == ["inns-201415-001l", "inns-201213-001", "inns-201213-003"]
+    assert (records[1]["kind"], records[1]["number"], records[1]["session"]) == ("innst", 1, "2012-2013")
+    assert sum("/saker?" in a for a in asked) == 2, "the cases are asked for only where the letter is missing"
