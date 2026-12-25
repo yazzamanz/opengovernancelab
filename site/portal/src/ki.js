@@ -17,7 +17,7 @@ function kiSource(f, at) {
   const note = linkNote(one), mark = "[" + at + "]", names = "Kilde " + at + ": " + f.publisher + ", " + f.title;
   return note && !note.link ? el("span", { title: names + ". " + note.words }, mark) : el("a", { href: whole(one), rel: "noopener", title: f.statement, "aria-label": names }, mark);
 }
-const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, " Se akkurat ", f.exact.length > 1 ? "disse tallene" : "dette tallet", " hos SSB: ", f.exact.map((p, i) => [i ? " · " : "", outside(p.url, p.label)]), ".") : null;
+const kiExact = f => (f.exact || []).length ? el("span", { class: "ki-exact" }, " Se akkurat ", f.exact.length > 1 || f.exact[0].value === null ? "disse tallene" : "dette tallet", " hos SSB: ", f.exact.map((p, i) => [i ? " · " : "", outside(p.url, p.label)]), ".") : null;
 // What a claim rests on, in the source's own words, beside the claim (issue #583). Each fact says in words which of four things it is.
 // The quote shows what the source says, not that KI read it right, and the page says that too. No tick and no per cent.
 const PROOF = { law: "Står i loven", source: "Står i kilden", ours: "Regnet ut av oss", told: "Gjengitt av KI" };
@@ -32,7 +32,7 @@ function kiProof(f, href) {
     kind === "law" ? f.sections.filter(s => s.quote).map((s, i) => [i ? " " : "", quoted(whole(s.quote))])
     : kind === "ours" ? [f.statement, parts.length ? [" Bygger på: ", parts.map((p, i) => [i ? " · " : "", outside(p.url, p.label), ": " + partValue(p)]), "."] : ""]
     : f.from === "build" ? [f.statement, " ", parts.length ? outside(parts[0].url, "Se tallet hos SSB") : outside(f.url, "Se tabellen hos SSB")]
-    : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : [f.statement, " Vi mangler avsnittet fra kilden her. Åpne kilden og se selv."],
+    : kind === "source" ? f.passages.map((p, i) => [i ? " " : "", quoted(p)]) : parts.length ? [f.statement, " ", outside(parts[0].url, "Se akkurat disse tallene hos SSB"), " (" + parts[0].label + "). Hele tabellen:"] : [f.statement, " Vi mangler avsnittet fra kilden her. Åpne kilden og se selv."],
     f.from === "build" && kind === "source" ? "." : [" ", open, f.read_on ? " (lest " + day(f.read_on) + ")" : "", "."]);
 }
 // The grounds under one claim, as [fact, the address here or null]: open, or one press away.

@@ -55,6 +55,8 @@ def differs(part: Mapping[str, Any], ask: Callable[[str], bytes]) -> str | None:
     if not part["url"].startswith("https://data.ssb.no/"):
         return "the address is not SSB's"
     found = total(ask(part["url"].replace("outputFormat=html&outputFormatParams=IncludeTitle", "outputFormat=csv")))
+    if part["value"] is None:   # told in words: the address must give figures, and there is none of ours to hold against them
+        return None if found is not None else "SSB gives no figure there"
     return None if found is not None and abs(found - part["value"]) < 1e-6 else f"SSB gives {found}, we show {part['value']}"
 
 
