@@ -2512,7 +2512,7 @@ FOUND_BY_HEADING = {"link_class": "suggested", "review_status": "unreviewed", "m
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
                     "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
-                    "reviewed it. It says where the words stand, never whether a requirement is lawful. Only four documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024 and chapters 1 to 4 of Helsedirektoratet's circular to helse- og omsorgstjenesteloven. R-35 is given as it was last changed on 8 December 2026. "
+                    "reviewed it. It says where the words stand, never whether a requirement is lawful. For the ministries' circulars both models also said whether the law of today still says what the circular presupposes (law_today). Only 22 documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024, three circulars from Helsedirektoratet (of its comments to helse- og omsorgstjenesteloven only chapters 1 to 4) and 16 from the ministries at regjeringen.no. R-35 is given as it was last changed on 8 December 2026. "
                     "Where models_read_edition is set, the models read the requirement in that older edition, and a program found the same words in today's.")
 FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
                        "meaning": "the quotes are the document's and the law's own words; two AI models found them and said how they compare, and no person has reviewed it"}
@@ -2568,12 +2568,13 @@ def requirements_by_section(rows: Iterable[Mapping[str, Any]], sections: Iterabl
     counts: dict[str, dict[str, Any]] = {}
     circulars: dict[str, dict[str, dict[str, Any]]] = {}
     for r in rows:
-        of = counts.setdefault(r["section_id"], {"requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "raised_by_ks": 0,
+        of = counts.setdefault(r["section_id"], {"requirements": 0, "law": 0, "sharper": 0, "circular": 0, "elsewhere": 0, "models_differ": 0, "law_changed": 0, "raised_by_ks": 0,
                                                **{k: r[k] for k in ("generated_by", "checked_by", "read_on")}})
         of["read_on"] = max(of["read_on"], r["read_on"])
         circulars.setdefault(r["section_id"], {})[r["circular_id"]] = {k: r[k] for k in ("circular_id", "circular_number", "publisher_url")}
         of["requirements"] += 1
         of[r["stands_in"]] += 1
+        of["law_changed"] += r["law_today"] == "changed"
         of["raised_by_ks"] += r["raised_by_ks"] is not None
     return [{"section_id": s["id"], "section_number": s["number"], "section_title": s["title"], **counts[s["id"]],
              "circulars": [of for _, of in sorted(circulars[s["id"]].items())]} for s in sections if s["id"] in counts]
@@ -3287,7 +3288,8 @@ NORWEGIAN: dict[str, str] = {
     REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
                        "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
-                       "Bare fire dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024 og kapittel 1 til 4 i Helsedirektoratets rundskriv til helse- og omsorgstjenesteloven. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
+                       "For departementenes rundskriv har begge også svart på om loven i dag sier det rundskrivet bygger på. Svaret er KIs lesning, og det sier ikke når loven ble endret. "
+                       "Bare 22 dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024, tre rundskriv fra Helsedirektoratet (av kommentarene til helse- og omsorgstjenesteloven bare kapittel 1 til 4) og 16 fra departementene på regjeringen.no. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
     BILLS_ARE: ("En rad er det departementet skrev om en paragraf i regjeringens lovforslag, ord for ord, lest i Kudos, DFØs åpne samling av offentlige dokumenter. Det er regjeringens forslag og ikke loven: "
                 "Stortinget kan ha endret ordlyden eller nummeret før loven ble vedtatt, og senere lover kan ha endret paragrafen. Et program har koblet merknaden til paragrafen ut fra hvilken lov forslaget ble til, "
                 "hvilken lov overskriftene nevner, og nummeret. Ingen har kontrollert det. Der tittelen viser at paragrafen fikk et annet nummer i loven, står nummeret fra forslaget. Avsnitt som ser ut til å "
@@ -3630,7 +3632,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     RULINGS_ARE: "Bare Høyesterett fra november 2021 er med; ingen har kontrollert koblingen eller om avgjørelsen fortsatt gjelder.",
     REMARKS_ARE: "Avsnittet kan gjengi departementets forslag eller et mindretalls syn, eller gjelde en annen paragraf; regjeringens egne merknader står for seg.",
     BILLS_ARE: "Dette er regjeringens forslag, ikke loven; Stortinget kan ha endret det, og ingen har kontrollert koblingen til paragrafen.",
-    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare fire dokumenter er lest.",
+    REQUIREMENTS_ARE: "Kravene er lest av KI og ikke kontrollert, de er ikke lovplikter, og bare 22 dokumenter er lest.",
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",

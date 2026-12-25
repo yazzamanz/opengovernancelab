@@ -804,10 +804,14 @@ function circularsOf(asked) {
   const read = new Map(asked.data.flatMap(r => r.circulars || [r]).map(c => [c.circular_id, c]));
   return { ...asked, provenance: asked.provenance.flatMap(p => p.source !== "circulars_read" ? [p] : [...read.values()].map(c => ({ ...p, page: ["circulars_read", c.circular_number, c.publisher_url] }))) };
 }
+// A circular can be older than the law it explains: whether the law of today still says what it builds on, as the models read the two.
+const lawToday = r => r.law_today === "changed" ? el("p", {}, el("span", { class: "tag strong" }, "Loven sier noe annet i dag, ifølge KI"), " " + r.law_today_why)
+  : r.law_today === "models_differ" ? el("p", { class: "soft" }, "KI-modellene er uenige om loven fortsatt sier det rundskrivet bygger på. Den ene skriver: " + r.law_today_why) : null;
 function requirementItem(r) {
   return el("article", { class: "comment" },
     el("p", {}, el("strong", {}, r.asks), " ", el("span", { class: "tag draft" }, "Skrevet av KI"), r.strength === "bør" ? el("span", { class: "tag" }, "anbefaling") : r.strength === "måles" ? el("span", { class: "tag" }, "måles i tilsyn") : null),
     el("p", {}, outside(r.read_from, r.circular_number + (r.edition_is === "older" ? " (utgaven fra " + r.edition.slice(0, 4) + ")" : "")), " sier: ", el("q", {}, r.quote), r.models_read_edition ? el("span", { class: "soft" }, " KI leste kravet i utgaven fra " + r.models_read_edition.slice(0, 4) + ".") : null),
+    lawToday(r),
     r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
     r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
     r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
@@ -827,17 +831,18 @@ const documentsRead = rows => el("ul", { class: "list" }, [...new Map(rows.map(r
   r.edition_is === "publishers_own" || r.edition_is === "saved_by_a_person" ? null : [" Vi leste ", outside(r.read_from.split("#")[0], "en kopi på " + hostOf(r.read_from)), "."],
   el("div", { class: "soft" }, "Sammenlignet med " + r.held_against + "."))));
 function requirementsBlock(body) {
-  const rows = body.data, of = key => rows.filter(r => r.stands_in === key), more = of("sharper").length, none = of("circular").length, disputed = rows.filter(r => r.raised_by_ks).length;
+  const rows = body.data, of = key => rows.filter(r => r.stands_in === key), more = of("sharper").length, none = of("circular").length, disputed = rows.filter(r => r.raised_by_ks).length, changed = rows.filter(r => r.law_today === "changed").length;
   return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
     el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(rows.length) + ") ", notReviewed()),
     el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " " + (more ? requirementsWords(more) + " går lenger enn lovens ord, ifølge KI. " : "") + (none ? requirementsWords(none) + " fant KI ikke i loven. " : "") +
       (of("law").length ? requirementsWords(of("law").length) + " står også i loven, ifølge KI. " : "") + (of("elsewhere").length ? requirementsWords(of("elsewhere").length) + " bygger ifølge KI på en annen lov eller forskrift. " : "") + (of("models_differ").length ? "Om " + requirementsWords(of("models_differ").length) + " er KI-modellene uenige. " : "") + (disputed ? "En KS-rapport ber om endring av " + requirementsWords(disputed) + "." : "")),
+    changed ? el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " " + (changed === 1 ? "For 1 krav" : "For " + requirementsWords(changed)) + " sier loven noe annet i dag enn det rundskrivet bygger på, ifølge KI. Det står ved hvert krav. Sjekk loven før dere følger rundskrivet.") : null,
     el("p", { class: "soft" }, "Et krav i et rundskriv er ikke en plikt i lov eller forskrift, og vi teller det ikke som en. " + readByModels(rows) + "Ingen jurist har kontrollert det. ",
       "Vi sier hvor ordene står, ikke om et krav er lovlig. "),
     el("p", {}, el("span", { class: "tag draft" }, "Forslag fra KI"), " La en jurist se på kravene som går lenger enn loven, før dere endrer en rutine."),
-    STANDS.map(([key, name, says]) => { const some = of(key); if (!some.length) return null;
+    STANDS.map(([key, name, says]) => { const some = [...of(key)].sort((a, b) => (b.law_today === "changed") - (a.law_today === "changed")); if (!some.length) return null;   // what no longer fits the law is never folded away
       const items = some.map(requirementItem), rest = items.slice(REQUIREMENTS_SHOWN);
-      return el("details", { class: "more", open: key === "circular" || (key === "sharper" && more) ? "" : null }, el("summary", {}, name + " (" + number(some.length) + ")"),
+      return el("details", { class: "more", open: some[0].law_today === "changed" || key === "circular" || (key === "sharper" && more) ? "" : null }, el("summary", {}, name + " (" + number(some.length) + ")"),
         el("p", { class: "soft" }, says), items.slice(0, REQUIREMENTS_SHOWN),
         rest.length ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rest.length) + " andre"), rest) : null); }),
     el("h4", {}, "Dokumentene som er lest"), documentsRead(rows), caveats(body));
@@ -845,12 +850,13 @@ function requirementsBlock(body) {
 // On a law's page: how many requirements circulars add, in all and under each section, the sections with most beyond the law first.
 function askedSections(body) {
   const rows = [...body.data].sort((a, b) => (b.sharper + b.circular) - (a.sharper + a.circular)), sum = key => rows.reduce((n, r) => n + r[key], 0);
-  const item = r => el("li", {}, link("section/" + enc(r.section_id), sectionNameWithTitle(r.section_number, r.section_title)), ": " + requirementsWords(r.requirements) + ", " + number(r.sharper + r.circular) + " ut over lovens ord ifølge KI",
+  const item = r => el("li", {}, link("section/" + enc(r.section_id), sectionNameWithTitle(r.section_number, r.section_title)), ": " + requirementsWords(r.requirements) + ", " + number(r.sharper + r.circular) + " ut over lovens ord ifølge KI", r.law_changed ? ". Om " + number(r.law_changed) + " sier loven noe annet i dag, ifølge KI" : null,
     r.raised_by_ks ? el("span", { class: "tag strong", style: "margin-left:8px" }, "KS-rapport foreslår endring") : null);
   return el("section", { class: "group", id: "liste-rundskrivkrav", tabindex: "-1", "aria-label": "Krav til kommunen som står i rundskriv" },
     el("h3", {}, "Krav til kommunen som står i rundskriv (" + number(sum("requirements")) + ") ", notReviewed()),
     el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " Rundskrivene som er lest, stiller " + requirementsWords(sum("requirements")) + " under " + number(rows.length) + (rows.length === 1 ? " paragraf" : " paragrafer") + " her. " +
       number(sum("sharper")) + " går lenger enn lovens ord ifølge KI, " + number(sum("circular")) + " fant KI ikke i loven, og " + number(sum("law")) + " står ifølge KI også i loven. " + number(sum("elsewhere")) + " bygger ifølge KI på en annen lov eller forskrift. Om " + number(sum("models_differ")) + " er KI-modellene uenige."),
+    sum("law_changed") ? el("p", {}, el("span", { class: "tag draft" }, "KI-analyse"), " For " + requirementsWords(sum("law_changed")) + " sier loven noe annet i dag enn det rundskrivet bygger på, ifølge KI.") : null,
     el("p", { class: "soft" }, "Dette er ikke plikter i lov eller forskrift. " + readByModels(rows) + "Ingen jurist har kontrollert det. Paragrafene med flest krav ut over lovens ord, slik KI leser dem, står først."),
     el("ul", { class: "list" }, rows.slice(0, 10).map(item)),
     rows.length > 10 ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rows.length - 10) + " andre"), el("ul", { class: "list" }, rows.slice(10).map(item))) : null, caveats(body));
