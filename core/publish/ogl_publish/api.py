@@ -30,6 +30,7 @@ from ogl_ontology.duties.kinds import CHAIN_LEVELS, KINDS, UNKNOWN
 from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, match_names, read_citations
 
 from . import VERSION, citedin, ssbexact
+from .rulepower import passes_on
 from .store import manifest_of, open_readonly
 
 MAX_LIMIT = 200
@@ -2690,30 +2691,37 @@ def section_reporting_duties(request: Request) -> Answer:
 
 
 WHO_CAN_CHANGE_IS = ("For a law the answer is Stortinget, with the words of the Constitution. For a regulation the answer is what the sections it names as its basis say themselves: a program finds the sentences that let "
-                     "a body make regulations, and gives them word for word. It does not know which of the sentences the regulation was made under, or whether the body has passed the power on to another. Where no "
+                     "a body make regulations, and gives them word for word. It does not know which of the sentences the regulation was made under. The power can have been passed on to another body; where the header names an act whose title says so, that act is shown. Where no "
                      "such sentence is found, none is given. The ministry is the one Lovdata's header names; it is not said to hold the power. Nobody has reviewed this.")
-WHO_CAN_CHANGE_SAY = {"link_class": "suggested", "review_status": "unreviewed", "method": "words_that_let_a_body_make_regulations, version 1",
+WHO_CAN_CHANGE_SAY = {"link_class": "suggested", "review_status": "unreviewed", "method": "words_that_let_a_body_make_regulations, version 2",
                       "meaning": "the law's own sentences, found by this project's program; a person must judge what they mean for this regulation"}
 WHO_CAN_CHANGE_TABLES = ("rule_power", "reference", "section", "document")
 CONSTITUTION, LAW_POWER = "law:1814-05-17-0", ("75", "Det tilkommer Stortinget", "å gi og oppheve lover")
 
 
+def law_power(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """What the Constitution says of who makes laws: the basis of every law but the Constitution itself. Empty when its words are not in the build."""
+    found = db.execute('SELECT id, text FROM "section" WHERE document_id = ? AND number = ?', (CONSTITUTION, LAW_POWER[0])).fetchone()
+    if not found or not all(words in (found[1] or "") for words in LAW_POWER[1:]):
+        return []
+    return [{**_named_sections(db, {found[0]})[found[0]], "powers": [{"quote": " … ".join(LAW_POWER[1:]), "bodies": ["Stortinget"]}], "passes_on": False}]
+
+
 def who_can_change_of(db: sqlite3.Connection, document: Mapping[str, Any]) -> dict[str, Any]:
     """Who can change a law or a regulation, by the words of the law (issue #593). ``basis`` has the sections and whole acts it rests on, in the order of the header."""
     ministries = json.loads(document["ministries"]) if isinstance(document["ministries"], str) else document["ministries"]
+    head = {"document_id": document["id"], "kind": document["kind"], "constitution": document["id"] == CONSTITUTION, "ministries": ministries or []}
     if document["kind"] == "law":
-        found = None if document["id"] == CONSTITUTION else db.execute('SELECT id, text FROM "section" WHERE document_id = ? AND number = ?', (CONSTITUTION, LAW_POWER[0])).fetchone()
-        ids, quotes = ([found[0]], {found[0]: [{"quote": " … ".join(LAW_POWER[1:]), "bodies": ["Stortinget"]}]}) if found and all(words in (found[1] or "") for words in LAW_POWER[1:]) else ([], {})
-        wholes: list[str] = []
-    else:
-        targets = [(r[0], r[1]) for r in db.execute('SELECT to_id, to_kind FROM "reference" WHERE type = \'HJEMLER\' AND from_document_id = ? AND to_id IS NOT NULL ORDER BY id', (document["id"],))]
-        ids = list(dict.fromkeys(t for t, kind in targets if kind == "section"))
-        wholes = list(dict.fromkeys(t for t, kind in targets if kind in ("law", "forskrift")))
-        quotes = {i: [{"quote": r[0], "bodies": json.loads(r[1])} for r in db.execute('SELECT quote, bodies FROM "rule_power" WHERE section_id = ? ORDER BY ordinal', (i,))] for i in ids}
+        return {**head, "basis": [] if head["constitution"] else law_power(db)}
+    targets = [(r[0], r[1]) for r in db.execute('SELECT to_id, to_kind FROM "reference" WHERE type = \'HJEMLER\' AND from_document_id = ? AND to_id IS NOT NULL ORDER BY id', (document["id"],))]
+    ids = list(dict.fromkeys(t for t, kind in targets if kind == "section"))
+    wholes = list(dict.fromkeys(t for t, kind in targets if kind in ("law", "forskrift")))
+    quotes = {i: [{"quote": r[0], "bodies": json.loads(r[1])} for r in db.execute('SELECT quote, bodies FROM "rule_power" WHERE section_id = ? ORDER BY ordinal', (i,))] for i in ids}
     named = _named_sections(db, set(ids))
     acts = {i: dict(db.execute('SELECT id AS document_id, title AS document_title, short_title AS document_short_title FROM "document" WHERE id = ?', (i,)).fetchone() or {"document_id": i, "document_title": None, "document_short_title": None}) for i in wholes}
-    return {"document_id": document["id"], "kind": document["kind"], "constitution": document["id"] == CONSTITUTION, "ministries": ministries or [],
-            "basis": [{**named[i], "powers": quotes[i]} for i in ids if i in named] + [{"section_id": None, "section_number": None, "section_title": None, **acts[i], "powers": []} for i in wholes]}
+    return {**head,
+            "basis": [{**named[i], "powers": quotes[i], "passes_on": passes_on(named[i]["document_title"])} for i in ids if i in named]
+                     + [{"section_id": None, "section_number": None, "section_title": None, **acts[i], "powers": [], "passes_on": passes_on(acts[i]["document_title"])} for i in wholes]}
 
 
 def who_can_change(request: Request) -> Answer:
@@ -2918,7 +2926,7 @@ NORWEGIAN: dict[str, str] = {
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
     WHO_CAN_CHANGE_IS: ("For en lov er svaret Stortinget, med Grunnlovens egne ord. For en forskrift er svaret det paragrafene den bygger på, selv sier: Et program finner setningene som lar noen gi forskrift, og gjengir dem ord for ord. "
-                        "Vi vet ikke hvilken av setningene forskriften er gitt etter, eller om makten er gitt videre til andre. Der vi ikke fant en slik setning, sier vi det. Departementet er det Lovdata oppgir; vi sier ikke at det har makten. Ingen har validert dette."),
+                        "Vi vet ikke hvilken av setningene forskriften er gitt etter, og makten kan være gitt videre til et annet organ. Der lovgrunnlaget nevner et vedtak som etter tittelen gir makt videre, vises det. Der vi ikke fant en slik setning, sier vi det. Departementet er det Lovdata oppgir; vi sier ikke at det har makten. Ingen har validert dette."),
     ROLE_BRIEFS_ARE: ("Hver oppsummering er skrevet av KI før siden ble bygd, for én type leser: hva som skjer, hva som endrer seg, og hva som må avgjøres, med alternativer fra flere fag. "
                       "Den bygger på lover i dataene våre og på navngitte offentlige kilder, og ingen har validert den. Hver påstand sier om den er fakta, analyse eller forslag, og hva den bygger på. "
                       "Sitatene fra loven er slått opp i dataene. Ingen har kontrollert at de andre kildene sier det som gjengis her. Ingen i rollene er intervjuet. Det er mennesker som bestemmer."),

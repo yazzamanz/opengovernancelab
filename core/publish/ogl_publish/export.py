@@ -143,6 +143,11 @@ def _bill_remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {"bills": [json.loads(b) for b in bills], "remarks": [{k: v for k, v in json.loads(r).items() if k != "url"} for r in remarks], "sections": sections}
 
 
+def _law_power_once(answer: dict[str, Any], law_power: list[dict[str, Any]]) -> dict[str, Any]:
+    """Who can change a document, without the words that are the same for every law: those stand once, in ``build.json``."""
+    return {k: v for k, v in answer.items() if k != "basis"} if law_power and answer["basis"] == law_power else answer
+
+
 def file_name(document_id: str) -> str:
     """``law:2005-06-17-64`` -> ``law-2005-06-17-64``. Document ids hold only letters, digits, ``:`` and ``-``."""
     name = document_id.replace(":", "-")
@@ -277,6 +282,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
     has_markings = api.has_markings(db)
     has_power = api._has_table(db, "rule_power")
+    law_power = api.law_power(db) if has_power else []
     marked_from = api.every_act_marked_from(db) if has_markings else None
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
@@ -372,7 +378,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
-            **({"who_can_change": api.who_can_change_of(db, dict(document))} if has_power else {}),  # the body that can change it, with the law's sentence (issue #593)
+            **({"who_can_change": _law_power_once(api.who_can_change_of(db, dict(document)), law_power)} if has_power else {}),  # the body that can change it, with the law's sentence (issue #593)
             **({"legal_sources": sorted(legal)} if legal_sources else {}),  # what data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
@@ -692,6 +698,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_regelide": has_regelide,
         "has_decision_sheets": has_sheets,
         "has_who_can_change": has_power,
+        **({"who_can_change_a_law": law_power} if has_power else {}),  # the same for every law, so it stands here once
         "has_meeting_steps": has_meeting,
         "has_role_briefs": has_role_briefs,
         "has_service_ideas": has_ideas,
