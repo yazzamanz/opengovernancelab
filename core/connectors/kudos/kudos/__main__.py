@@ -3,7 +3,7 @@
     python -m kudos bills --out data/derived/kudos [--before bill_remarks.jsonl] [--most 600] [--minutes 25]
 
 Reads Kudos' own list of documents, picks the bills with law text from the session 1999-2000 on, fetches the file of each, one
-at a time with a second between, and writes ``bill_remarks.jsonl`` and ``bill_remarks.manifest.json``. ``remarks`` says what is
+at a time over one connection with a second between, and writes ``bill_remarks.jsonl`` and ``bill_remarks.manifest.json``. ``remarks`` says what is
 kept. The API page (kudos.dfo.no/apne-data) allows 180 calls a minute and 5,000 an hour. Only the list and the files are asked
 for, never the search page, which robots.txt closes, and no redirect is followed. No file is kept.
 
@@ -23,7 +23,7 @@ import http.client
 import json
 import sys
 import time
-import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from collections.abc import Callable, Iterable, Mapping
@@ -39,7 +39,7 @@ RECORDS_FILE = "bill_remarks.jsonl"
 MANIFEST_FILE = "bill_remarks.manifest.json"
 PAUSE_SECONDS = 1.0
 LIST_TRIES, LIST_WAIT_SECONDS = 2, 60.0  # Kudos allows two calls a minute and ten an hour for the list; a run makes one, or two when the first fails
-TRIES = 5  # connections are reset now and then
+TRIES = 5  # new connections are often reset
 MOST_BYTES = 100_000_000  # a file; the largest of 1,980 fetched on 24 Dec 2026 was well under this
 MOST_BILLS = 600
 MOST_MINUTES = 25.0
@@ -51,25 +51,51 @@ class SourceError(RuntimeError):
     """The source could not be read, or answered with something that is not what was asked for."""
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
-        return None  # urllib then raises the 3xx answer as an HTTPError
+class Site:
+    """Kudos over one connection that is kept open. Half of all new connections were reset after twelve seconds (25 Dec 2026), so one for each file took a whole run for 84 files."""
 
+    def __init__(self, timeout: float = 60.0):
+        self.timeout = timeout
+        self.connection: http.client.HTTPSConnection | None = None
 
-def http_get(address: str, timeout: float = 60.0) -> tuple[int, bytes]:
-    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-kudos/{__version__}"})
-    try:
-        with urllib.request.build_opener(_NoRedirect).open(request, timeout=timeout) as response:
+    def _connect(self) -> http.client.HTTPSConnection:
+        host = urllib.parse.urlsplit(bills.SITE).netloc
+        proxy = None if urllib.request.proxy_bypass(host) else urllib.request.getproxies().get("https")
+        if not proxy:
+            return http.client.HTTPSConnection(host, timeout=self.timeout)
+        at = urllib.parse.urlsplit(proxy if "://" in proxy else f"http://{proxy}")
+        connection = http.client.HTTPSConnection(at.hostname or "", at.port, timeout=self.timeout)
+        connection.set_tunnel(host, 443)
+        return connection
+
+    def _close(self) -> None:
+        if self.connection:
+            self.connection.close()
+        self.connection = None
+
+    def __call__(self, address: str) -> tuple[int, bytes]:
+        """The status and the body. A redirect is an answer like any other, and is not followed."""
+        if not address.startswith(f"{bills.SITE}/"):
+            raise SourceError(f"{address} is not at {bills.SITE}")
+        self.connection = self.connection or self._connect()
+        try:
+            self.connection.request("GET", address[len(bills.SITE):], headers={"User-Agent": f"opengovernancelab-kudos/{__version__}"})
+            response = self.connection.getresponse()
             body = response.read(MOST_BYTES + 1)
-            if len(body) > MOST_BYTES:
-                raise SourceError(f"{address} answered with more than {MOST_BYTES} bytes")
-            if (length := response.headers.get("Content-Length")) and length.isdigit() and int(length) != len(body):
-                raise SourceError(f"{address} was cut short: {len(body)} of {length} bytes")
-            return response.status, body
-    except urllib.error.HTTPError as error:
-        return error.code, b""
-    except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as error:
-        raise SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
+        except (http.client.HTTPException, OSError) as error:
+            self._close()  # the next request makes a new one
+            raise SourceError(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
+        length = response.headers.get("Content-Length")
+        if len(body) > MOST_BYTES:
+            self._close()
+            raise SourceError(f"{address} answered with more than {MOST_BYTES} bytes")
+        if length and length.isdigit() and int(length) != len(body):
+            self._close()
+            raise SourceError(f"{address} was cut short: {len(body)} of {length} bytes")
+        return response.status, body
+
+
+http_get = Site()
 
 
 class Fetcher:

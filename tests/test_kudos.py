@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from kudos import bills, people, remarks
-from kudos.__main__ import Fetcher, SourceError, http_get, run_bills
+from kudos.__main__ import Fetcher, Site, SourceError, run_bills
 from kudos.pdf import NotRead, lines
 
 UUID = "00000000-0000-4000-8000-{:012d}"
@@ -278,9 +278,43 @@ def test_an_answer_that_is_no_pdf_is_asked_for_again_next_time(tmp_path):
     assert len(run(tmp_path / "b", server(ROWS[:1])[0], before=records)[1]) == 1
 
 
+class Answers:
+    """Stands for the connections to Kudos: how many were made, and the answers they give in turn. An error is raised."""
+
+    def __init__(self, monkeypatch, *answers):
+        self.made, self.asked, self.answers = 0, [], list(answers)
+        monkeypatch.setattr("kudos.__main__.Site._connect", self.connect)
+
+    def connect(self, *_):
+        self.made += 1
+        return self
+
+    def request(self, _method, path, headers):
+        self.asked.append(path)
+
+    def getresponse(self):
+        found = self.answers.pop(0)
+        if isinstance(found, Exception):
+            raise found
+        self.status, body, self.headers = found
+        self.read = io.BytesIO(body).read
+        return self
+
+    def close(self):
+        pass
+
+
+def test_the_files_are_fetched_over_one_connection_and_a_reset_makes_a_new_one(monkeypatch):
+    site, there = Site(), Answers(monkeypatch, (200, b"1", {}), (302, b"", {}), ConnectionResetError(104, "reset"), (200, b"22", {"Content-Length": "2"}))
+    assert site(f"{bills.SITE}/a") == (200, b"1") and site(f"{bills.SITE}/b") == (302, b"") and there.made == 1
+    with pytest.raises(SourceError, match="ConnectionResetError"):
+        site(f"{bills.SITE}/c")
+    assert site(f"{bills.SITE}/c") == (200, b"22") and there.made == 2 and there.asked == ["/a", "/b", "/c", "/c"]
+    with pytest.raises(SourceError, match="is not at"):
+        site("https://example.org/a")
+
+
 def test_a_file_that_is_cut_short_is_not_taken_for_whole(monkeypatch):
-    class Answer(io.BytesIO):
-        status, headers = 200, {"Content-Length": "500"}
-    monkeypatch.setattr("urllib.request.OpenerDirector.open", lambda *_, **__: Answer(b"%PDF-1.4 bare begynnelsen"))
+    Answers(monkeypatch, (200, b"%PDF-1.4 bare begynnelsen", {"Content-Length": "500"}))
     with pytest.raises(SourceError, match="cut short"):
-        http_get(f"{bills.SITE}/x")
+        Site()(f"{bills.SITE}/x")
