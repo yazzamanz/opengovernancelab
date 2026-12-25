@@ -1792,9 +1792,11 @@ def explore(request: Request) -> Answer:
 
 
 PYRAMID_IS = ("The pyramid is every law and central regulation in the build, with the guidance, services and forms tied to them, in four layers with one side per ministry. The ministry of a law or "
-              "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Guidance, services and forms stand with the "
-              "ministry of the documents they name most, which this project works out. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
-              "and an AI model found some of them. Guidance is read from only a few bodies, so an empty place does not mean that there is none. A form or service that names no document in the build is "
+              "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Services and forms stand with the "
+              "ministry of the documents they name most, which this project works out; guidance stands with the ministry that published it or that its publisher belongs to in the state budget for 2026, "
+              "and where neither is known, with the ministry of the documents it names most. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
+              "and an AI model found some of them. Most of the guidance is known by title, day and address only, from regjeringen.no's list of circulars and DFØ's list "
+              "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
               "counted in left_out and not drawn. Nothing is scored or ranked.")
 PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                       "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
@@ -3194,9 +3196,12 @@ NORWEGIAN: dict[str, str] = {
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     PYRAMID_IS: ("Pyramiden viser alle lover og sentrale forskrifter i bygget, med veiledningen, tjenestene og skjemaene som er knyttet til dem, i lag og med én side per departement. "
-                 "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Veiledning, tjenester og skjemaer er lagt "
-                 "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
-                 "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. Veiledning er hentet fra bare noen få organer, så et tomt felt betyr ikke at den ikke finnes. Skjemaer "
+                 "Departementet for en lov eller forskrift er det Lovdata oppgir; står det flere der, er dokumentet tegnet hos det første. Tjenester og skjemaer er lagt "
+                 "hos departementet for dokumentene de viser mest til. Det har prosjektet regnet ut. Veiledning er lagt hos departementet som har utgitt den, eller som utgiveren hører til i statsbudsjettet for 2026. "
+                 "Er ingen av delene kjent, er den lagt hos departementet for dokumentene den viser mest til. Koblingene fra en forskrift til loven den bygger på, er de Lovdata oppgir for forskriften. Koblingene fra "
+                 "veiledning og tjenester er ikke validert, og noen av dem er funnet av KI. For det meste av veiledningen har vi bare tittel, dato og lenke, fra "
+                 "listen over rundskriv på regjeringen.no og listen i Kudos hos DFØ, fra 2016 og senere. Dokumentene er ikke lest, og ingen har kontrollert at de fortsatt gjelder. Listene er ikke "
+                 "komplette, så et tomt felt betyr ikke at veiledning ikke finnes. Skjemaer "
                  "og tjenester som ikke viser til noe dokument i bygget, er ikke tegnet. Ingenting er vurdert eller rangert."),
     NOT_LEGAL_ADVICE: "Dette er data lest av et program fra åpne kilder. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett.",
     CURRENT_LAW_ONLY: ("Bare Lovdatas filer med gjeldende lover og sentrale forskrifter er med, slik de var på datoen som står nederst på siden. "
@@ -3503,7 +3508,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COMMENTS_ARE: "En kommentar er direktoratets egen lesning, ikke loven eller prosjektets; paragrafen kan være kommentert andre steder.",
     GUIDANCE_IS: "Noen koblinger er ukontrollerte, og bare henvisninger med lovens navn er lest, så dokumenter kan mangle.",
     EXPLORE_IS: "Dette er et utsnitt av bygget; ingenting er vurdert eller rangert, og tjenestetypene er uvaliderte utkast.",
-    PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; for resten har prosjektet regnet det ut.",
+    PYRAMID_IS: "Lovdata oppgir departementet for lover og forskrifter; resten har prosjektet plassert, og ingen har kontrollert om veiledningen fortsatt gjelder.",
     NOT_LEGAL_ADVICE: "Dette er lest av et program, og er ikke juridisk rådgivning eller en uttalelse om gjeldende rett.",
     CURRENT_LAW_ONLY: "Bare gjeldende lover, noen ikke i kraft ennå, og sentrale forskrifter er med; mangler noe, er det ikke dermed opphevet.",
     REFERENCES_COVER: "Bare henvisningene dokumentene selv oppgir er med, ikke rundskriv, rettsavgjørelser eller forarbeider.",
@@ -3708,7 +3713,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/explore", "The slice Utforsk reads its latest changes and the sections of a service from: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/pyramid", "Every law and central regulation with the guidance, services and forms tied to it, in layers and by ministry, for the pyramid in Utforsk (issue #497)", pyramid, (),
-          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
+          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",
