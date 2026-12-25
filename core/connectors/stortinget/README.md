@@ -53,7 +53,7 @@ The run fails (`ok: false`, exit code 1) when there are no cases, when an id occ
 python -m stortinget recommendations --out data/derived/stortinget [--before storting_recommendations.jsonl] [--most 900]
 ```
 
-It lists the committees' recommendations of every session from 2000-2001 on (`publikasjoner?publikasjontype=innstilling`), keeps those on laws ("Innst. 302 L", before 2009 "Innst. O. nr. 20"), and reads each as XML (`publikasjon?publikasjonid=`), the newest first. It writes `storting_recommendations.jsonl` and `storting_recommendations.manifest.json`. One read before (`--before`) is not asked for again.
+It lists the committees' recommendations of every session from 2000-2001 on (`publikasjoner?publikasjontype=innstilling`), keeps those on laws ("Innst. 302 L", before 2009 "Innst. O. nr. 20"), and reads each as XML (`publikasjon?publikasjonid=`), the newest first. From 2009-2010 to 2015-2016 the list leaves out the letter that says whether a recommendation is on a law, so for those sessions the connector also asks for the list of cases, which has it. It writes `storting_recommendations.jsonl` and `storting_recommendations.manifest.json`. One read before (`--before`) is not asked for again.
 
 - **Kept are the paragraphs that name a section**, word for word, with the headings over them. A paragraph sums up the ministry's proposal, or gives the view of the committee or a part of it; the heading often says which.
 - **The text of the law, and the proposals to vote over, are left out.** They are the law's words and not a reason for them.

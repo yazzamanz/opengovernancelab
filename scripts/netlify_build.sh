@@ -477,6 +477,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --model-drafts "$WORK/model_drafts.jsonl" \
   --model-drafts core/publish/drafts/duty_finds.jsonl \
   --model-drafts core/publish/drafts/circular_requirements.jsonl \
+  --model-drafts core/publish/drafts/duty_services.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \

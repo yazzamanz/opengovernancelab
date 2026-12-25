@@ -359,12 +359,17 @@ def run_recommendations(out: Path, newest: int | None = None, get: api.Get = api
     fetch = Paced(get, pause)
     newest = newest or datetime.now(timezone.utc).year
     had = {r["publication_id"]: r for r in before}
-    listed: dict[str, dict[str, Any]] = {}
+    rows, laws = [], set()
     for year in range(newest, FIRST_RECOMMENDATIONS - 1, -1):
-        address = api.url("publikasjoner", publikasjontype="innstilling", sesjonid=f"{year}-{year + 1}")
-        for row in api.read(fetch(address), "publikasjoner_liste"):
-            if found := recommendations.listed(row):
-                listed.setdefault(found["publication_id"], found)
+        session = f"{year}-{year + 1}"
+        of_session = api.read(fetch(api.url("publikasjoner", publikasjontype="innstilling", sesjonid=session)), "publikasjoner_liste")
+        if any(map(recommendations.without_letter, of_session)):
+            laws |= recommendations.on_laws(api.read(fetch(api.url("saker", sesjonid=session)), "saker_liste"))
+        rows += of_session
+    listed: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if found := recommendations.listed(row, laws):
+            listed.setdefault(found["publication_id"], found)
     records, not_read, left, asked = [], [], 0, 0
     for key, found in listed.items():
         if key in had:

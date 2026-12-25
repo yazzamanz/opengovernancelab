@@ -149,7 +149,7 @@ def run_bills(out: Path, fetcher: Fetcher | None = None, retrieved_at: str | Non
     for bill in listed:
         old = had.get(bill["id"])
         if old and bills.same(old, bill):
-            done[bill["id"]] = dict(old)
+            done[bill["id"]] = bills.cleaned(old)
         if not old or not bills.same(old, bill) or old["read_by"] != bills.READER:
             waiting.append((bool(old), bill))
     waiting.sort(key=lambda item: item[0])  # those never read come first; the sort keeps the newest first in each half

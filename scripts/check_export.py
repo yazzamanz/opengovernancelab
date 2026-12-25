@@ -32,6 +32,7 @@ PAGED = (
     "/catalogue-services",
     "/changed-sections",
     "/decision-sheets",
+    "/duty-services",
     "/kor-duties",
     "/ministries",
     "/more-duties",
@@ -168,6 +169,10 @@ def main(argv: list[str]) -> int:
         first = db.execute('SELECT section_id, document_id FROM "more_duty" ORDER BY generated_by IS NULL, id LIMIT 1').fetchone()
         more = [("/more-duties", {"limit": 200}), ("/more-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/more-duties", {})]
         whole += more + ([(f"/documents/{first[1]}/more-duties", {"limit": 5})] if first else [])
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_service'").fetchone():
+        first = db.execute('SELECT section_id, document_id FROM "duty_service" ORDER BY id LIMIT 1').fetchone() or (section, "")
+        whole += [("/duty-services", {"limit": 200}), ("/duty-services", {"sort": "service", "found": "no", "limit": 50, "after": "50"}), ("/duty-services", {"document": first[1], "limit": 50}),
+                  (f"/sections/{first[0]}/duty-service", {})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'reporting_duty'").fetchone():
         first = db.execute('SELECT section_id FROM "reporting_duty" ORDER BY id LIMIT 1').fetchone()
         reporting = [("/reporting-duties", {"limit": 200}), ("/reporting-duties", {"asks_for": "report", "recipient": "state", "limit": 200}),

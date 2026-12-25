@@ -100,13 +100,13 @@ def test_every_file_of_drafts_in_the_repository_reaches_the_build(tmp_path):
     import json
 
     script, root = SCRIPT.read_text("utf-8"), SCRIPT.parents[1]
-    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl"]
+    own = ["core/publish/drafts/duty_finds.jsonl", "core/publish/drafts/circular_requirements.jsonl", "core/publish/drafts/duty_services.jsonl"]   # the last by the owner's yes of 24 December 2026 (issue #641)
     assert re.findall(r"^\s*--model-drafts (\S+)", script, re.M) == ['"$WORK/model_drafts.jsonl"', *own]
     (join,) = [line for line in script.splitlines() if line.endswith('> "$WORK/model_drafts.jsonl"')]
     subprocess.run(["bash", "-c", join], cwd=root, env={**os.environ, "WORK": str(tmp_path)}, check=True)
     joined = [json.loads(line) for line in (tmp_path / "model_drafts.jsonl").read_text("utf-8").splitlines()]
     files = [f for f in _draft_files() if f not in [root / name for name in own]]
-    assert len(files) == len(_draft_files()) - 2
+    assert len(files) == len(_draft_files()) - len(own)
     assert len(files) >= 2 and sorted(d["id"] for d in joined) == sorted(json.loads(line)["id"] for f in files for line in f.read_text("utf-8").splitlines())
     assert {"description", "decision_sheet", "kommune_brief", "service_type", "service_type_description", "service_type_catalogue_service", "section_service_tie", "service_count_tie"} <= {d["kind"] for d in joined}
 
