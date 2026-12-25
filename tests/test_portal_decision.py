@@ -279,6 +279,16 @@ def test_the_decisions_are_not_shown_a_second_time_under_the_summary():
     assert SHEET["question"] in under(False) and under(True) == ""
 
 
+@needs_node
+def test_a_reader_sees_the_way_to_a_comparison_without_opening_anything():
+    """Three presses from the front page: Kommune, which one, and the comparison (issue #667)."""
+    row = {"headline": {"kind": "fakta", "text": "Det blir flere.", "facts": []}, "summary": [], "decisions": [], "changes": [], "patterns": [], "unsure": [], "facts": [], "written_on": "2026-12-23",
+           "generated_by": SHEET["generated_by"], "review_status": "unreviewed", "mark": SHEET["mark"], "region_code": "0301"}
+    block = render(f"((b, s) => {{ {BENCH}\n globalThis.workbench = workbench; return brief.draw(b, 'Prøvestad', '2026-12-25', null, [s]); }})", {"__args": [row, sheet()]})
+    folded = [text(a) for d in find(block, "details") for a in find(d, "a")]
+    assert "Sammenlign 3 valg" in [text(a) for a in find(block, "a")] and "Sammenlign 3 valg" not in folded and "Lag saken" not in folded
+
+
 def test_what_a_sheet_stands_instead_of_is_a_matter_in_its_own_kommunes_summary():
     briefs = {d["region_code"]: [x["title"] for x in d["decisions"]] for d in DRAFTS if d["kind"] == "kommune_brief"}
     named = {d["region_code"]: d["instead_of"] for d in DRAFTS if d["kind"] == "decision_sheet"}
@@ -288,7 +298,7 @@ def test_what_a_sheet_stands_instead_of_is_a_matter_in_its_own_kommunes_summary(
 @needs_node
 def test_the_way_goes_from_the_kommunes_list_by_its_own_links_to_a_finished_text():
     s = sheet(instead_of="Skal vi flytte?")
-    listed = render(f"((d, all) => {{ {BENCH}\n globalThis.workbench = workbench; return el('div', {{}}, mattersOf(d, sheetsOf(all, '0301')).map(m => m.sheet ? sheetMatterIn(m.sheet) : workbench.way('0301', m.decision))); }})",
+    listed = render(f"((d, all) => {{ {BENCH}\n globalThis.workbench = workbench; return el('div', {{}}, mattersOf(d, sheetsOf(all, '0301')).map(m => m.sheet ? [sheetMatterIn(m.sheet), sheetWays(m.sheet)] : workbench.way('0301', m.decision))); }})",
                     {"__args": [[{"title": "Skal vi flytte?", "when": "2027"}, {"title": "Skal vi låne?", "when": "2028"}], {"data": [s]}]})
     ways = [(text(a), a["attrs"]["href"]) for a in find(listed, "a")]
     assert [words for words, _ in ways] == ["Sammenlign 3 valg", "Lag saken", "Før møtet", "Lag en sak av dette"]
