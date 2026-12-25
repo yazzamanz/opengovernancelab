@@ -228,7 +228,7 @@ Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the
 
 ### One kommune's own page (issue #160)
 
-`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: three key figures of its economy (SSB's KOSTRA table 12143) and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
+`/v1/kommuner/{code}` and `data/kommune/<code>.json` give the kommune as a whole: five key figures of its economy (SSB's KOSTRA table 12143), whether it stood in ROBEK on the date of the edition in `sources/robek.json`, and its residents per age group, today and projected. The page `#kommune/<code>` sets them beside the accounts of each service area and the marks in the laws behind it (`laws` on a service area), and `#krav/<area id>` lists what those laws ask for. The page scores and ranks nothing, and says itself what it does not know: whether the kommune complies, what supervision has found, and its own budget.
 
 The kommune the reader chooses, and the areas they follow, are kept in the reader's browser only. A link to another kommune never replaces the choice. The button that finds the kommune from the reader's place is shown only when `data/kommunegrenser.json` is beside the page; the place is compared in the browser and is not sent or kept.
 

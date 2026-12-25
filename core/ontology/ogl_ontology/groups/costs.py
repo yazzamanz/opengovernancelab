@@ -51,6 +51,7 @@ FUNCTION_SPENDING = "kommune_function_spending"   # the connector's record with 
 KEY_FIGURES_TABLE = "ssb:table:12143"
 KEY_FIGURES = {  # name -> code in table 12143, in per cent of gross operating income
     "net_operating_result": "AGD23", "free_reserve": "56", "net_loan_debt": "KG31",
+    "uncovered_overspending": "5900", "net_interest": "AGD97",
 }
 BUILDINGS = {"ssb:table:12051": "maintenance_per_m2", "ssb:table:11906": "owned_m2"}  # table -> the field its figure is kept in
 WHOLE = "group:age:all"

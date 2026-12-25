@@ -646,11 +646,13 @@ LAW_CASES_ARE = ("A case is what Stortinget's data service gives for it: its doc
                  "count for a vote, none is shown; that is not read as nobody and not as everybody. The consultation before the proposal is "
                  "not here, and neither is the text of any document.")
 HEARINGS_ARE = ("Titles, deadlines and short texts are the sources' own: Stortinget's data service for the hearings of its committees, in the sessions named, and the RSS "
-                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; otherwise the ministries' consultations are not here. The feed has no deadline: it is on the consultation's page. Consultations "
+                "feed of regjeringen.no for the 100 newest consultations of the ministries. The feed is read only when the site's robots.txt answers and allows it; the feed has no deadline: it is on the consultation's page. In the feed's place a build can hold the site's own list of consultations as a person saved it, with ministry and deadline; "
+                "each row then names the day it was saved, and what came later is not here. With neither, the ministries' consultations are not here. Consultations "
                 "sent out by directorates and other bodies are not here. Who took part or answered is not read.")
 HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's own search for words in the title and the short text: words that name kommuner, words for a "
                     "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
-                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner.")
+                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner. "
+                    "The ministries' consultations from a saved list have no short text, so for them only the title was searched.")
 HEARINGS_STATEMENTS = {"link_class": "candidate", "review_status": "unreviewed"}
 HEARING_JSON = ("cases", "kommune_words", "service_words", "laws")
 
@@ -1118,7 +1120,9 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
               "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief")
+ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
+            "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "robek_register", "robek_kommune")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1131,7 +1135,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "key_figures": [], "population": [], "buildings": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_buildings"):
         for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
@@ -1144,6 +1148,13 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
                 found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+    if _has_table(db, "robek_register") and _has_table(db, "robek_kommune"):
+        register = {k: v for k, v in dict(db.execute('SELECT * FROM "robek_register"').fetchone()).items() if k != "id"}
+        listed = {row["region_code"]: row for row in db.execute('SELECT * FROM "robek_kommune"')}
+        for key, kommune in found.items():   # a kommune that is not in the register has listed false, with the same day
+            row = listed.get(key)
+            notice = {"grounds": json.loads(row["grounds"]), **{f: row[f] for f in ("notice_dated", "notice_publisher", "notice_url")}} if row is not None and row["notice_url"] else None
+            kommune["robek"] = {**register, "listed": row is not None, "notice": notice}
     return found
 
 
@@ -1153,7 +1164,8 @@ def kommune(request: Request) -> Answer:
     found = kommuner_of(request.db, code)
     if code not in found:
         raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
-    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
+    caveats = (KOMMUNE_IS, ROBEK_IS) if found[code]["robek"] else (KOMMUNE_IS,)
+    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=caveats)
 
 
 COUNTRY_RULES_ARE = ("The counts are of sections, each counted once however many readers found it: both lists of possible duties (/v1/duties and /v1/more-duties) are added together, so they are higher "
@@ -1177,7 +1189,7 @@ def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
 
 
 def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
+    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (ROBEK_IS, "robek_register"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
             (COUNTRY_BRIEF_IS, countrybrief.KIND))
     return tuple(words for words, table in said if _has_table(db, table))
 
@@ -3242,11 +3254,13 @@ NORWEGIAN: dict[str, str] = {
                     "votering, vises ingen; det leses verken som ingen eller som alle. Høringen før forslaget er ikke med, og heller ikke "
                     "teksten i noe dokument."),
     HEARINGS_ARE: ("Titler, frister og omtaler er kildenes egne: Stortingets datatjeneste for komiteenes høringer i sesjonene som er nevnt, og RSS-strømmen fra regjeringen.no "
-                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; ellers er departementenes høringer ikke med. Strømmen har ingen frist: den står på høringens egen side. Høringer fra direktorater og andre organer er "
+                   "for de 100 nyeste høringene fra departementene. Strømmen leses bare når nettstedets robots.txt svarer og tillater det; strømmen har ingen frist: den står på høringens egen side. I stedet for strømmen kan nettstedets egen liste over høringer brukes, slik et menneske har lagret den, med departement og frist; "
+                   "da står det på hver rad hvilken dag den ble lagret, og det som kom senere, er ikke med. Uten noen av delene er departementenes høringer ikke med. Høringer fra direktorater og andre organer er "
                    "ikke med. Hvem som har deltatt eller svart, er ikke lest."),
     HEARINGS_READING: ("Om en høring kan angå kommuner, er prosjektets egen leting etter ord i tittelen og omtalen: ord som nevner kommuner, ord for en tjeneste i prosjektets utkast "
                        "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
-                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner."),
+                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner. "
+                       "Departementenes høringer fra en lagret liste har ingen omtale, så der er bare tittelen lest."),
     SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
@@ -3266,6 +3280,8 @@ NORWEGIAN: dict[str, str] = {
                       "Utgiften er SSBs netto tall (tabell 12367) for hver linje, og beløpet per innbygger er det tallet delt på innbyggerne i aldersgruppen, regnet ut av "
                       "prosjektet. Hvilke kommuner en side sier ligner, følger av grenser som står på siden og som leseren kan flytte. Det er ikke en inndeling fra SSB. "
                       "Ulik utgift er verken sløsing eller kvalitet: behov, avstander, lønn og føring av regnskapet spiller også inn. Framskrivingen for en liten kommune er usikker."),
+    ROBEK_IS: ("ROBEK er statens register over kommuner der staten kontrollerer budsjettet og godkjenner lån (kommuneloven kapittel 28). Listen er én utgave av departementets side, med dato, lest fra en kopi som er navngitt. "
+               "Kommuner kan ha kommet til eller gått ut siden. SSBs tall for merforbruk teller kommunen med foretakene, og loven teller bare kommunekassen. Tallet avgjør derfor ikke om en kommune skal stå i registeret."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -3426,7 +3442,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SCREENING_OVERLAP: "Forskrifter med hjemmel inngår også i dokumentene som viser hit; tallene kan ikke legges sammen.",
     SCREENING_LIMITS: "Tellingene ser blant annet ikke rundskriv, rettsavgjørelser, lokale forskrifter eller hva pliktene koster.",
     ORIGIN_IS: "Opphavet er Lovdatas opplysning; at den mangler før 2001, betyr ikke at loven manglet vedtak.",
-    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister er ikke med.",
+    HEARINGS_ARE: "Høringene er fra Stortinget og, når nettstedet tillater det, regjeringen.no; departementenes frister krever en liste lagret for hånd.",
     HEARINGS_READING: "Merket «kan angå kommuner» er prosjektets egen leting etter ord, ikke validert, og en høring uten merket kan også gjelde.",
     LAW_CASES_ARE: "Bare sesjonene som er lest, er med; voteringer er bare tall, uten hvem som stemte hva.",
     SERVICE_AREAS_ARE: "Koblingen fra paragraf til tjenesteområde er prosjektets utkast, som ingen fagkyndig har gått gjennom.",
@@ -3470,6 +3486,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COUNTRY_ECONOMY_IS: "Nøkkeltallene er SSBs; antall, medianer og summer har vi regnet ut, og ingenting her er en rangering.",
     COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
+    ROBEK_IS: "ROBEK-listen er én datert utgave, og kommuner kan ha kommet til eller gått ut siden.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }

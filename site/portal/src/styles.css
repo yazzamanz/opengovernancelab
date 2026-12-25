@@ -468,7 +468,7 @@
   @media (min-width:80rem){.wb{grid-template-columns:minmax(0,1fr) minmax(0,min(44%,44rem));align-items:start}}
   @media (min-width:80rem) and (min-height:40rem){.wb-text{position:sticky;top:8rem;max-height:calc(100vh - 9rem);display:flex;flex-direction:column} .wb-text>*{flex:none} .wb-text .wb-preview{flex:1 1 auto;overflow:auto;min-height:10rem}}
   @media print{.wb-work,.wb-steps,.wb-copy,.wb-missing{display:none} .wb-text{position:static;max-height:none}.wb-text .wb-preview{overflow:visible}}
-  .o-sec{padding-top:52px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
+  .o-sec{padding-top:52px} #k-robek h3{margin:22px 0 8px} .o-sec>h2{font-size:clamp(1.5rem,3vw,1.9rem)} .o-sec>p{max-width:62ch;margin-top:6px;color:var(--soft)}
   .o-two{display:grid;gap:44px 56px;margin-top:14px}
 
   /* sekken */
@@ -483,7 +483,7 @@
 
   /* vær oppmerksom på */
   .o-watch{list-style:none;margin:20px 0 0;padding:0;position:relative}
-  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+  .o-watch li{display:grid;grid-template-columns:108px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:start} .o-watch li.plain{grid-template-columns:1fr}
   .o-watch .mini{width:108px;height:88px;overflow:visible} .o-watch .mini text{font-size:12px;fill:var(--soft)}
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}

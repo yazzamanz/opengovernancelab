@@ -538,7 +538,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
     return body
 
 
-def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
+def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> list[str]:
     """SSB's key figures of the kommune's economy, and all its residents today and projected."""
     body, figures = [], {(f["figure"], f["year"]): f for f in whole["key_figures"]}
     years = sorted({y for (_, y), f in figures.items() if f["value"] is not None})
@@ -556,6 +556,13 @@ def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
                        [[escape(who), *("ikke oppgitt" if h[field] is None else number(h[field]) for h in houses)] for who, field in ((name, "maintenance_per_m2"), ("Landet uten Oslo", "maintenance_per_m2_without_oslo"))]),
                  p(f"Kommunen eide {number(owned[-1]['owned_m2'])} kvadratmeter i {owned[-1]['year']} (SSB, tabell 11906).") if owned else "",
                  p("Tallet er fra driftsregnskapet, så oppussing som er ført som investering, er ikke med. Det sier ikke hvordan det står til med byggene.")]
+    if robek := whole.get("robek"):
+        used = max(((y, -f["value"]) for (key, y), f in figures.items() if key == "uncovered_overspending" and f["value"] is not None), default=None)
+        body += ['<h2 id="robek">ROBEK</h2>',
+                 p(f"{escape(name)} {'sto' if robek['listed'] else 'sto ikke'} i ROBEK {day(robek['as_of'])}. ROBEK er statens register over kommuner med økonomi i ubalanse. Staten kontrollerer budsjettet deres og må godkjenne nye lån (kommuneloven § 28-3). "
+                   "Kommuner kan ha kommet til eller gått ut siden."),
+                 p(f"Merforbruk som ikke var dekket inn i {used[0]}: {number(max(0, used[1]))} prosent av brutto driftsinntekter (SSB, tabell 12143, kommunen med foretakene sine).") if used else "",
+                 p("Kilde: ", pages.web(robek["register_url"], "Kommunal- og distriktsdepartementets liste"), ", lest fra ", pages.web(robek["read_from_url"], f"kopien hos {robek['read_from']}"), f" {day(robek['read_on'])}.")]
     residents = {(r["group_id"], r["series"], r["year"]): r["residents"] for r in whole["population"]}
     groups = sorted({g for g, _, _ in residents}, key=lambda g: (g != "group:age:all", int((re.search(r"\d+", g) or [0])[0])))
     today, ahead = sorted({y for _, s, y in residents if s == "registered"}), sorted({y for _, s, y in residents if s == "MMMM"})
@@ -625,7 +632,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             "<h2>Tjenestene kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
-            *(_economy_and_residents(whole, names[code]) if whole else []),
+            *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))

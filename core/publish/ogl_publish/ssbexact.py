@@ -25,7 +25,8 @@ _GROUPS = {("80", None): ("agg_Funksjonell5", "F6"), ("6", "15"): ("agg_Funksjon
 # A column of service_area_cost_kommune -> SSB's type of spending or income, and its name in words.
 ARTS = {"net": ("AGD2", "netto utgift"), "gross": ("AGD10", "brutto utgift"), "own_production": ("AGD4", "egen produksjon"), "purchased_production": ("AGD51", "kjøp fra andre"),
         "transfers": ("AG34", "overføringer"), "user_fees": ("A600", "brukerbetaling"), "operating_income": ("AGD14", "driftsinntekter")}
-KEYS = {"net_operating_result": ("AGD23", "netto driftsresultat"), "free_reserve": ("56", "disposisjonsfond"), "net_loan_debt": ("KG31", "netto lånegjeld")}
+KEYS = {"net_operating_result": ("AGD23", "netto driftsresultat"), "free_reserve": ("56", "disposisjonsfond"), "net_loan_debt": ("KG31", "netto lånegjeld"),
+        "uncovered_overspending": ("5900", "merforbruk i driftsregnskapet"), "net_interest": ("AGD97", "netto renter")}
 
 
 def _address(table: str, select: Sequence[tuple[str, str]]) -> str:

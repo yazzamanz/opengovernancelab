@@ -56,6 +56,41 @@ function buildingsOf(whole, name) {
     el("p", { class: "soft" }, "Tallet sier ikke hvordan det står til med byggene i " + name + ". Ett stort arbeid kan gi et høyt tall ett år, særlig i små kommuner. Kommunen rapporterer selv arealet og utgiften til SSB. Ser arealet galt ut, er tallet per kvadratmeter også galt. En strek betyr at SSB mangler tall."));
 }
 
+// ROBEK, the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28): whether this kommune was in the edition
+// the build has, what that asks of kommunestyret, and three figures that press the economy. A kommune is never said to be in or out without the day.
+const oneDecimal = n => n.toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const figuresOf = (rows, figure) => rows.filter(r => r.figure === figure && r.value !== null).sort((a, b) => a.year.localeCompare(b.year));
+const lawAt = (id, number) => id ? link("section/" + enc(id), "kommuneloven § " + number) : "kommuneloven § " + number;
+const robekSource = r => el("p", { class: "soft source" }, "Kilde: ", outside(r.register_url, "Kommunal- og distriktsdepartementets liste"), ", utgaven fra " + day(r.as_of) + ". Vi leste den " + day(r.read_on) + " fra ", outside(r.read_from_url, "kopien hos " + r.read_from), ". Kommuner kan ha kommet til eller gått ut siden. Listen hos departementet er alltid den riktige.");
+// When kommunestyret must have the plan: § 28-4 gives 31 December for the letters c, d and f, and 30 June for the others.
+function planDeadline(grounds) {
+  const late = (grounds || []).filter(g => "cdf".includes(g)).length;
+  return !grounds || !grounds.length ? "Fristen er 30. juni eller 31. desember, etter hva som er grunnen til at kommunen står der." : late === grounds.length ? "Fristen er 31. desember." : late ? "Fristen er 30. juni for noen av grunnene og 31. desember for andre." : "Fristen er 30. juni.";
+}
+function robekPart(whole, name) {
+  const r = whole.robek;
+  if (!r) return null;
+  const over = figuresOf(whole.key_figures, "uncovered_overspending"), last = over.at(-1), before = over.at(-2), interest = figuresOf(whole.key_figures, "net_interest").at(-1), used = last ? Math.max(0, -last.value) : null;
+  const people = (series, year) => (whole.population.find(p => p.group_id === "group:age:19-66" && p.series === series && (!year || p.year === year)) || {}), now = people("registered"), then = people("MMMM", "2040");
+  const notice = r.notice, table = outside("https://www.ssb.no/statbank/table/12143", "SSB, tabell 12143");
+  const pressure = [
+    last && before && (used || before.value < 0) ? el("li", {}, el("strong", {}, "Merforbruk som ikke er dekket inn: "), oneDecimal(used) + " prosent av inntektene i " + last.year + ". Året før var det " + oneDecimal(Math.max(0, -before.value)) + ".") : null,
+    interest ? el("li", {}, el("strong", {}, "Renter: "), oneDecimal(interest.value) + " prosent av inntektene i " + interest.year + ", når renteinntektene er trukket fra. Landet: " + (interest.country === null ? "–" : oneDecimal(interest.country)) + ".") : null,
+    now.residents && then.residents !== undefined ? el("li", {}, el("strong", {}, "Innbyggere 19–66 år: "), number(now.residents) + " i " + now.year + ". SSB venter " + number(then.residents) + " i 2040.") : null].filter(Boolean);
+  return el("section", { class: "o-sec", id: "k-robek", tabindex: "-1" }, el("h2", {}, name + (r.listed ? " sto" : " sto ikke") + " i ROBEK " + day(r.as_of)),
+    el("p", {}, "ROBEK er statens register over kommuner med økonomi i ubalanse. " + (r.listed ? name + " var blant de " + number(r.listed_kommuner) + " kommunene på listen." : name + " var ikke blant de " + number(r.listed_kommuner) + " kommunene på listen.")),
+    r.listed && notice ? el("p", {}, notice.notice_publisher + " meldte fra " + day(notice.notice_dated) + ". Grunnen er ", lawAt(r.conditions_section_id, "28-1"), ", bokstav " + notice.grounds.join(" og ") + ". ", outside(notice.notice_url, "Les meldingen")) : null,
+    r.listed ? [el("h3", {}, "Dette betyr det for kommunestyret"), el("ul", { class: "list" },
+      el("li", {}, el("strong", {}, "Vedta en tiltaksplan "), "som bringer økonomien i balanse. " + planDeadline(notice && notice.grounds) + " (", lawAt(r.plan_section_id, "28-4"), ")"),
+      el("li", {}, el("strong", {}, "Få lån godkjent. "), "Et vedtak om lån gjelder ikke før staten har godkjent det. Det samme gjelder leieavtaler som kan gi utgifter ut over de fire neste budsjettårene. (", lawAt(r.control_section_id, "28-3"), ")"),
+      el("li", {}, el("strong", {}, "Regn med kontroll av budsjettet. "), "Staten kontrollerer om vedtaket om årsbudsjett er lovlig. (", lawAt(r.control_section_id, "28-3"), ")"),
+      el("li", {}, el("strong", {}, "Veien ut: "), "Når grunnen er merforbruk i regnskapet, må hele merforbruket være dekket inn. (", lawAt(r.exit_section_id, "28-5"), ")"))]
+      : used >= ROBEK_NEAR && r.limit_pct !== null ? el("p", {}, el("strong", {}, "Merforbruket var " + oneDecimal(used) + " prosent av inntektene i " + last.year + ". "), "En kommune skal inn i registeret når det er større enn " + number(r.limit_pct) + " prosent. (", lawAt(r.conditions_section_id, "28-1"), ") Loven teller bare kommunekassen, og SSBs tall har med kommunens foretak. Tallet avgjør derfor ikke om kommunen skal i registeret. Loven har også andre grunner.") : null,
+    pressure.length && (r.listed || used >= ROBEK_NEAR) ? [el("h3", {}, "Flere tall om økonomien"), el("ul", { class: "list" }, pressure),
+      el("p", { class: "soft source" }, "Kilde: ", table, " og ", outside("https://www.ssb.no/statbank/table/14746", "tabell 14746"), " (hovedalternativet). SSBs tall for merforbruk har med kommunens foretak.")] : null,
+    robekSource(r));
+}
+
 // What the laws behind an area hold, added over the laws. Null when the build has no such marks: that is not the same as none found.
 const inLaws = (area, field) => (area.laws || []).some(l => l[field] !== null && l[field] !== undefined) ? area.laws.reduce((n, l) => n + (l[field] || 0), 0) : null;
 const PARTS = { duties: "plikter", reporting: "rapportering", supervision: "tilsyn" };   // the place on the page of demands each count leads to
