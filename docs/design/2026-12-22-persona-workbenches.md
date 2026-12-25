@@ -302,7 +302,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 |---|---|---|---|---|---|
 | **Utreder** (#161) | The section to change, and `Hva skal endringen føre til?` in the reader's words | Counts first: regulations under it, references, services, cost with spread, forms, EEA law. Each count opens its list; `Ta med` per list | Cards by type: ingen endring, veiledning, penger, avtale, smalere regel | `Konsekvenskapittel` with the six questions of utredningsinstruksen as headings {S12} | Many parts are open on purpose: `Må fylles ut av dere: {hva}`. The no-change card is the baseline the rest is measured against. Built, see 5.2 |
 | **Høringsinstans** (#162) | One consultation: who asks, and the deadline or `Kilden oppgir ikke fristen` | The sections the reader says it concerns, picked with the duty search, and their own kommune's figures | Two questions, not one: `Vil dere svare?` (alone, with others, no) and `Hva mener dere?` (support, support with changes, oppose) | `Høringssvar (utkast)`: own view first, then facts, then changes asked for | Choosing not to answer ends in a short note for the file, not an answer. AI never writes the view |
-| **Stortingsrådgiver** (#163) | One section or law decision and where in Stortinget it stands | A dated timeline, newest first, with the decision behind each change; votes as Stortinget gives them | Ask, ask for an assessment, propose a change, support | `Bakgrunnsnotat` on about one page, with questions | Length is the main limit, so facts are ticked in, not out. No party is named as the one who should act |
+| **Stortingsrådgiver** (#163) | One section or law decision and where in Stortinget it stands | A dated timeline, newest first, with the decision behind each change; votes as Stortinget gives them | Ask, ask for an assessment, propose a change, support | `Bakgrunnsnotat` on about one page, with questions | Length is the main limit, so facts are ticked in, not out. No party is named as the one who should act. Built, see 5.3 |
 | **Næringsrådgiver** (#163) | One changed section that a form rests on, with the date | Forms, who must report as the register says, how often, what changed | Warn now, wait for the date, ask the agency | `Kundevarsel (utkast)`: hva er endret, hvem gjelder det, hva bør du gjøre, kilder | The reader at the other end is a client: short sentences, AI label written out in full. No client list is asked for |
 | **Kommunejurist** (#163) | One law: `{n} av {m} er ikke sett på` | One duty at a time beside the law's own text | Per duty, four radios: `Er en plikt`, `Er ikke en plikt`, `Gjelder ikke oss`, `Må sees nærmere på`. None chosen | `Pliktoversikt` as a table: section, sentence, verdict, date, address; then what is left | **Bends most.** See below |
 | **Skjemaeier** (#163) | One form: `Oppgitt hjemmel finnes ikke i dataene` or `er endret {dato}` | The basis as stated beside what the data holds; other forms on the same section; hours as the source gives them | Correct the basis, ask once with another agency, simplify, end the form | `Endringsmelding` for one form | Built, see 5.1. One form at a time. Never say the form lacks a basis |
@@ -311,7 +311,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 **The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
 
-Build order: høringsinstans second, skjemaeier third and utreder fourth (all built), then stortingsrådgiver and næringsrådgiver, and the kommunejurist as a build of its own.
+Build order: høringsinstans second, skjemaeier third, utreder fourth and stortingsrådgiver fifth (all built), then næringsrådgiver, and the kommunejurist as a build of its own.
 
 ### 5.1 The skjemaeier's workbench, as built (23 Dec 2026)
 
@@ -347,6 +347,18 @@ Build order: høringsinstans second, skjemaeier third and utreder fourth (all bu
 - **None is in the text beforehand.** There can be many, and the reader takes in those they want to look at. One that is taken in can also be recommended.
 - **Before a service is chosen** the page shows the ideas for the services the case's own figures are about, and says which. Those for the service stand before those every service can use.
 - **The decision sheets:** Ålesund's sheet now asks how the people who give care can reach more, with four ways to do it.
+
+### 5.7 The stortingsrådgiver's workbench, as built (24 Dec 2026)
+
+- **Addresses.** `#arbeidsbenk/stortinget` finds a section by its citation, lists the drafts in the browser, and offers the sections with the newest changes. `#arbeidsbenk/stortinget/<section>` is one section. The role's start on the front page, the section's own page and a law decision's page lead here. The code is `site/portal/src/workbench_storting.js`; what it gathers about the section, and the cards, are those of 5.2.
+- **It starts from a section, not from a law decision.** A decision often changes many laws, and the data does not say what it did to each. The votes and the case behind a change are shown with the section.
+- **2. Analysen** opens with what has changed the section, newest first, each with the proposal, the recommendation and Stortinget's decision, as Lovdata gives them. An act the note names only as a reference or as setting a date is not told as a change. Then come the case and the votes with Stortinget's own counts, for the sessions that are read, and the lists of 5.2.
+- **Length.** The note has the three newest changes and the counts. The page tells how many words it has, about 460 to 640 in the sections we tried, which is a little over one page. `Ta med alt` takes a list in whole.
+- **3. Alternativene** are to ask the minister, ask for an assessment, propose a change, keep the rule, and the reader's own. No party is named.
+- **Spørsmål til statsråden** stand each beside what the data does not say of the section (`Dette sier ikke dataene`). A question about differences between kommuner, duties, regulations or guidance comes only where the section gives ground for it. AI has written the questions; none is picked beforehand, and one that is picked stands in the note with the reason for asking.
+- **4. Teksten** is a `BAKGRUNNSNOTAT (UTKAST)`. It ends with what is not in the data: the whole text of the propositions, votes per party, and whether a proposal lies in Stortinget now.
+
+**Open:** questions and reasons written for the section at hand, or reviewed; what each change did (#151).
 
 ## 6. Testing the design
 

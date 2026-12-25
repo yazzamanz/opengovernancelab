@@ -64,7 +64,7 @@ async function lawDecisionView(id) {
       : el("p", { class: "soft" }, "Stortinget oppgir ingen voteringer for saken."));
   show(trailBar(), el("p", {}, el("span", { class: "tag strong" }, "Lovvedtak"), el("span", { class: "tag" }, "sesjon " + sessionWords(d.session))),
     el("p", { class: "overline" }, "Fra forslag til vedtak"), el("h1", { class: "small" }, words),
-    el("p", {}, outside(d.law_decision_url, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest")),
+    el("p", {}, outside(d.law_decision_url, "Åpne lovvedtaket hos Stortinget"), " · ", link("law-decisions", "Alle lovvedtak i sesjonene som er lest"), " · ", link("arbeidsbenk/stortinget", "Lag et bakgrunnsnotat om en paragraf")),
     el("section", { class: "group" }, el("h2", { class: "small" }, d.acts.length > 1 ? "Lovene vedtaket ble til (" + number(d.acts.length) + ")" : "Loven vedtaket ble til"),
       d.acts.length ? [el("p", { class: "soft" }, "Slik Lovdata oppgir det i lovens hode i Norsk Lovtidend."), el("ul", { class: "list" }, d.acts.map(act))]
         : el("p", { class: "soft" }, "Ingen lov i Norsk Lovtidend oppgir dette vedtaket i dataene. Det sier ikke at vedtaket ikke ble til en lov: den kan være kunngjort etter at filene ble hentet.")),

@@ -1987,24 +1987,29 @@ def has_change_alternatives(db: sqlite3.Connection) -> bool:
     return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)).fetchone() is not None
 
 
-def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
-    """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
-    texts = {r["id"]: r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (CHANGE_ALTERNATIVE_ID + "%",)))}
+def _drafts_named(db: sqlite3.Connection, start: str) -> dict[str, dict[str, Any]]:
+    """The drafts of ``model_text`` whose id begins with ``start``, by the rest of the id: every claim with the sections it cites, and the mark."""
+    texts = {r["id"].removeprefix(start): r for r in map(dict, db.execute('SELECT * FROM "model_text" WHERE id LIKE ?', (start + "%",)))}
     claims = {k: [(c["text"], list(dict.fromkeys(x["section_id"] for x in c["citations"]))) for c in json.loads(r["claims"])] for k, r in texts.items()}
     named = _named_sections(db, {s for rows in claims.values() for _, ids in rows for s in ids})
     # A point of an instruction has no address of its own at Lovdata: the document's stands in its place.
     for section_id, row in named.items():
         row["url"] = db.execute('SELECT COALESCE(s.lovdata_url, d.eli) FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id = ?', (section_id,)).fetchone()[0]
+    return {k: {"claims": [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[k]],
+                "marked": {"generated_by": json.loads(r["generated_by"]), "written_on": r["written_on"], "review_status": r["review_status"], "mark": r["mark"]}} for k, r in texts.items()}
 
-    rows = []
-    for kind in CHANGE_ALTERNATIVES:
-        sides = {side: f"{CHANGE_ALTERNATIVE_ID}{kind}-{side}" for side in ("for", "against")}
-        if not all(name in texts for name in sides.values()):
-            continue
-        one = texts[sides["for"]]   # both sides have the same mark: steps/modeltext.py holds it
-        rows.append({"id": kind, **{side: [{"text": text, "sections": [named[s] for s in ids]} for text, ids in claims[name]] for side, name in sides.items()},
-                     "generated_by": json.loads(one["generated_by"]), "written_on": one["written_on"], "review_status": one["review_status"], "mark": one["mark"]})
-    return rows
+
+def _two_sided(db: sqlite3.Connection, start: str, kinds: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Each kind with what speaks for and against it, in the order given, which is no ranking. One that lacks a side is left out."""
+    texts = _drafts_named(db, start)
+    # both sides have the same mark: steps/modeltext.py holds it
+    return [{"id": kind, "for": texts[kind + "-for"]["claims"], "against": texts[kind + "-against"]["claims"], **texts[kind + "-for"]["marked"]}
+            for kind in kinds if kind + "-for" in texts and kind + "-against" in texts]
+
+
+def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
+    return _two_sided(db, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES)
 
 
 # What a member of a kommunestyre can do with a matter before, in and after the meeting (issue #585). Drafts of kind answer in model_text; the id says when.
@@ -2164,6 +2169,35 @@ def service_prototypes(request: Request) -> Answer:
     if not _has_table(request.db, "service_prototype"):
         raise ApiError(404, "this build has no demos of services")
     return Answer(service_prototypes_of(request.db), PROTOTYPE_TABLES, statements=PROTOTYPE_STATEMENTS, caveats=(PROTOTYPES_ARE,))
+
+
+# What an adviser at Stortinget can do about a section, and what they can ask the minister (issue #163). Drafts of kind proposal in model_text, as above:
+# background-way-<kind>-<for|against> and background-question-<kind>.
+BACKGROUND_WAY_ID, BACKGROUND_QUESTION_ID = "background-way-", "background-question-"
+BACKGROUND_WAYS = ("ask", "assess", "propose", "keep")
+BACKGROUND_QUESTIONS = ("effect", "cost", "spread", "load", "rules", "guidance")
+BACKGROUND_TEXTS_ARE = ("The questions to the minister, and what speaks for and against each way forward, are written by a language model before the build, on the sections they cite, and are not "
+                        "reviewed by anyone. They are the same for every section of the law. The page puts a question forward only beside the thing the data does not say about the section. No way is ranked or "
+                        "called the best, and no party is advised. People decide.")
+BACKGROUND_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
+
+
+def has_background_texts(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', ("background-%",)).fetchone() is not None
+
+
+def background_texts_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The ways forward with both their sides, and the questions, each in a fixed order that is no ranking."""
+    questions = _drafts_named(db, BACKGROUND_QUESTION_ID)
+    return {"ways": _two_sided(db, BACKGROUND_WAY_ID, BACKGROUND_WAYS),
+            "questions": [{"id": kind, **questions[kind]["claims"][0], **questions[kind]["marked"]} for kind in BACKGROUND_QUESTIONS if kind in questions]}
+
+
+def background_texts(request: Request) -> Answer:
+    """What a language model says for and against each thing Stortinget can do about a section, and questions to the minister (issue #163)."""
+    if not has_background_texts(request.db):
+        raise ApiError(404, "this build has no text for a background note")
+    return Answer(background_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=BACKGROUND_TEXTS_SAY, caveats=(BACKGROUND_TEXTS_ARE,))
 
 
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
@@ -3264,6 +3298,9 @@ NORWEGIAN: dict[str, str] = {
     CHANGE_ALTERNATIVES_ARE: ("Hva som taler for og mot hver type alternativ til en regelendring, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                               "Teksten er skrevet for regler som gjelder kommuner. Den er den samme for alle paragrafer og sier ingenting om paragrafen som skal endres. Rekkefølgen er ikke en rangering, og ingen er pekt ut som best. "
                               "Et alternativ som mangler en av de to sidene, er ikke med. Det er mennesker som bestemmer."),
+    BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
+                           "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
+                           "Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
                           "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
@@ -3718,6 +3755,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     MEETING_STEPS_ARE: "Hva du kan gjøre rundt møtet, er skrevet av KI og ikke validert, og kommunen kan ha egne regler.",
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
+    BACKGROUND_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
@@ -3845,6 +3883,8 @@ ROUTES: tuple[Route, ...] = (
           service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
+    Route("/v1/background-texts", "What a language model says for and against each thing Stortinget can do about a section, and questions to the minister, unreviewed, each with the "
+          "sections it cites (issue #163)", background_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "
