@@ -352,3 +352,8 @@ The run with #714, #722 and #713 merged at 18:30 UTC, and its Netlify build ende
 
 regjeringen.no refuses programs from our cloud with a robot check. DayZero's live link check, run from another network, asked it several hundred addresses, and QA's testers asked it for robots.txt. The builder/PM's reading of rule 2 (#731) is that this gets around the block.
 **Check:** `link_check.py` skips regjeringen.no like lovdata.no and lists those links as "not asked". The tester brief says the same. A PR that adds content fetched from regjeringen.no is held until the owner has answered about it.
+
+## 25 Dec 2026: a merge stopped at "disk low"
+
+78 old test folders (`pt-*`, about 1.1 GB each) and 40 batch worktrees filled the session's disk, and batch.sh stopped #725 before merging. Removing them freed 33 GB.
+**Check:** after each batch, the waiter removes that batch's `pt-*` folder. `git worktree list` is pruned at the start of each hourly round.
