@@ -1,0 +1,448 @@
+{
+ "state": "judged",
+ "rests_on": "none",
+ "written_on": "2026-12-25",
+ "headline": {
+  "kind": "analyse",
+  "text": "SSB venter mange flere eldre. Dere har færre omsorgsplasser, men overskuddet i 2025 gir tid",
+  "facts": [
+   "b-plass",
+   "pop:80+:2026",
+   "pop:80+:2040",
+   "b-res"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Det er over kommunens eget mål. Sparetiltakene virket raskere enn ventet, og penger til digitale prosjekter ble stående ubrukt.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "b-res",
+    "b-ehelse"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fra 2026 gir det nye inntektssystemet Bærum varig lavere inntekter enn før. Kommunen skriver at overskuddet gir mer tid, ikke færre oppgaver.",
+   "facts": [
+    "b-innt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2025 tok dere bort mange heldøgnsplasser i omsorgen. Fram til 2040 venter SSB {diff:80+:2026:2040} flere innbyggere over 80 år. Bruk tiden til å avgjøre hvor de skal få hjelp.",
+   "facts": [
+    "b-plass",
+    "diff:80+:2026:2040",
+    "b-innt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Varig lavere inntekter",
+   "when": "Full virkning fra 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skatt på utbytte er tatt ut av det kommunen får skatt av, kommunens formuesskatt er halvert mot mer inntektsskatt, og mer av skatten jevnes ut mellom kommunene.",
+    "facts": [
+     "b-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mange innbyggere har store formuer og utbytter, så dere merker det godt.",
+    "facts": [
+     "b-skatt",
+     "b-innt"
+    ]
+   }
+  },
+  {
+   "title": "Færre heldøgnsplasser i omsorgen",
+   "when": "Gjennomført i 2025",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har avviklet mange heldøgnsplasser, endret typen plasser på sykehjemmene og samlet korttidsplasser og opptrening i to nye helsehus.",
+    "facts": [
+     "b-plass",
+     "b-helsehus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen legger opp til at mer av hjelpen skal gis hjemme. Bestem på forhånd hva som skal utløse flere plasser igjen.",
+    "facts": [
+     "b-plass",
+     "b-hjemme"
+    ]
+   }
+  },
+  {
+   "title": "Fornebubanen mangler penger",
+   "when": "Rapport fra 17. november 2026",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "En ny analyse sier at det som er satt av, ikke er nok til å gjøre banen ferdig. Høsten 2025 ble det varslet forsinkelse. Oslo kommune og Akershus fylkeskommune har ansvaret for å betale.",
+    "facts": [
+     "b-bane",
+     "b-baneansvar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fornebu er et av de viktigste stedene dere skal bygge boliger. Åpner banen senere enn planlagt, må folk reise på andre måter så lenge.",
+    "facts": [
+     "b-bane",
+     "b-vekst"
+    ]
+   }
+  },
+  {
+   "title": "Strengere krav til avløp",
+   "when": "Norsk frist er ikke oppgitt",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Norge skal ta inn EUs reviderte avløpsdirektiv. Veas, som Bærum eier sammen med Oslo og Asker, ser et mulig behov for investeringer i Veas og i kommunene fra 2035 mot 2060.",
+    "facts": [
+     "avlop",
+     "b-veas"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avløpsgebyret er lavere enn i landet. Nye krav kan få det opp, så spør tidlig hva de vil koste.",
+    "facts": [
+     "b-veas",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Penger til digitale prosjekter ble ikke brukt som planlagt",
+   "kind": "analyse",
+   "text": "Kommunen skriver at det blir avgjørende å lykkes med teknologi som sparer personell. Likevel ble penger til blant annet sensorer og digital hjemmesykepleie ikke brukt som planlagt i 2025. Digitalt tilsyn skulle komme i 2026. Behovet for ansatte er ventet å vokse mye mer enn tallet på folk i arbeid.",
+   "facts": [
+    "b-ehelse",
+    "b-folk",
+    "tf",
+    "b-tilsyn"
+   ]
+  },
+  {
+   "title": "Færre barn i vente, mange kvadratmeter",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Samtidig eier kommunen klart mer bygg per innbygger enn andre storbykommuner. Politikerne vedtok ikke endringene som ble foreslått for skoler og barnehager.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "b-areal",
+    "b-skole"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de eldste få hjelp når plassene er færre?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Kommunen skriver at kapasiteten vil bli utfordret.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "b-kapasitet"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Sett en dato for digital hjemmesykepleie, og mål tiden teknologien frigjør",
+     "gives": "Kan gi mer tid til dem som trenger det mest.",
+     "costs": "Krever opplæring, og noen vil fortsatt trenge besøk.",
+     "facts": [
+      "b-ehelse",
+      "b-hjemme"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Still krav om boliger som passer for eldre når kommunen selger tomter",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Kan gi lavere pris for tomtene, og tar noen år.",
+     "facts": [
+      "b-salg"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Bruk seniorsentrene til å finne dem som er i ferd med å trenge hjelp",
+     "gives": "Hjelpen kan komme tidligere og være mindre.",
+     "costs": "Når ikke dem som aldri kommer dit.",
+     "facts": [
+      "b-senior"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med bygg som ikke er i full bruk?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen arbeider for å bruke mindre areal. For å spare energi vurderer den å stenge eller selge bygg.",
+    "facts": [
+     "b-areal",
+     "b-stenge",
+     "pop:6-15:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "La skole, kultur, eldre og lag dele de samme byggene",
+     "gives": "Kan gi bygg som brukes mer av dagen, og som blir i nærmiljøet.",
+     "costs": "Krever ombygging og klare avtaler om ansvar.",
+     "facts": [
+      "b-areal"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Selg bygg dere ikke trenger, men behold tomter dere kan få bruk for",
+     "gives": "Mindre å varme opp og holde ved like.",
+     "costs": "Vanskelig å gjøre om hvis behovet kommer tilbake.",
+     "facts": [
+      "b-stenge",
+      "b-salg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis Fornebubanen åpner senere enn planlagt?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Oslo og Akershus har ansvaret for å betale banen. Dere har lagt opp til vekst på Fornebu.",
+    "facts": [
+     "b-bane",
+     "b-baneansvar",
+     "b-vekst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Knytt nye byggetrinn på Fornebu til når banen er klar",
+     "gives": "Kan hindre at mange flytter inn før banen går.",
+     "costs": "Færre nye boliger i noen år.",
+     "facts": [
+      "b-bane",
+      "b-vekst"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Be Oslo og Akershus om en felles plan for busser i ventetiden",
+     "gives": "Innbyggerne vet hva de har å holde seg til.",
+     "costs": "Busser tar plass på veien, og noen må betale for dem.",
+     "facts": [
+      "b-baneansvar"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke lest budsjettet for 2027, fordi kommunens nettsider er stengt for programmer. Teksten bygger på årsrapporten for 2025, så noe kan være avgjort.",
+  "Tallene for 2030 og 2040 er framskrivinger. Hvor mye som bygges på Fornebu og i Sandvika, kan endre dem.",
+  "Analysen av Fornebubanen er laget for prosjektet selv, ikke som uavhengig kontroll. Vi har ikke funnet hva en forsinkelse vil bety for Bærum."
+ ],
+ "own_facts": {
+  "b-res": {
+   "source": "b-ar",
+   "statement": "Netto driftsresultat i 2025 var over kommunens mål. Omstillingstiltakene hadde raskere og større effekt enn planlagt.",
+   "quotes": [
+    "Netto driftsresultat ble 907 millioner kroner, 750 mill. høyere enn revidert budsjett. Dette gir en resultatgrad på 6,0 prosent, som er over målet på 4 prosent og minimumsmålet på 3 prosent.",
+    "For det første har omstillingstiltakene hatt raskere og større effekt enn planlagt."
+   ]
+  },
+  "b-innt": {
+   "source": "b-ar",
+   "statement": "Fra 2026 får Bærum full effekt av det nye inntektssystemet, som betyr et varig lavere inntektsnivå enn før. Kommunen skriver at resultatet i 2025 gir mer tid, men ikke færre oppgaver.",
+   "quotes": [
+    "Fra 2026\nfår Bærum full effekt av nytt inntektssystem, som innebærer et varig lavere inntektsnivå enn tidligere. Det gode resultatet i 2025 gir oss mer tid – men ikke\nfærre oppgaver."
+   ]
+  },
+  "b-skatt": {
+   "source": "b-ar",
+   "statement": "Skatt på eierinntekter som utbytte er tatt ut av kommunenes skattegrunnlag, kommunenes andel av formuesskatten er halvert og erstattet av en høyere andel av inntektsskatten, og utjevningen mellom kommuner er økt. Bærum påvirkes betydelig, fordi mange innbyggere har store formuer og høye utbytter.",
+   "quotes": [
+    "Skatt på eierinntekter, hvor utbytte er en av hovedpostene, tas ut av kommunenes skattegrunnlag fra 2025. Kommunenes andel av formueskatten halveres fra 0,7 til 0,35 prosent og erstattes av en høyere andel av inntektsskatten. Endringen fases inn over to år, med full effekt fra 2026. Inntektsutjevningen øker fra 60 til 64 prosent og fases inn over 2 år, også dette med full effekt fra 2026. Som en skattesterk kommune, med mange innbyggere med både store formuer og erfaringsmessig høye utbyttebetalinger, påvirkes Bærum betydelig av disse endringene."
+   ]
+  },
+  "b-plass": {
+   "source": "b-ar",
+   "statement": "I 2025 gjennomførte kommunen vedtaket om å avvikle et stort antall heldøgnsplasser i omsorgen. Omstillingen var ferdig høsten 2025. Alle ansatte ved sykehjem og helsehus ble berørt.",
+   "quotes": [
+    "Det har i 2025 vært gjennomført en omfattende omstilling i tjenesten som følge av BØP-vedtaket om å avvikle 150 heldøgnsplasser.",
+    "Det vesentligste tiltaket har vært omstillingsprosessen med å ta ned langtidsplasser. Omstillingsprosessen ble ferdigstilt høsten 2025 og har vært gjennomført innenfor budsjetterte ramme.",
+    "Alle ansatte ved sykehjem og helsehus har vært berørt av prosessen, og totalt er 120 årsverk omstilt inn i nye stillinger."
+   ]
+  },
+  "b-helsehus": {
+   "source": "b-ar",
+   "statement": "Kommunen har endret typen plasser ved sykehjemmene og etablert to helsehus. Spesialiserte korttidsplasser og rehabilitering er lagt inn i helsehusene.",
+   "quotes": [
+    "For å få en mer hensiktsmessig struktur har man endret type plasser ved sykehjemmene og etablert to rendyrkede helsehus.",
+    "Spesialiserte korttidsplasser innlemmes i helsehus",
+    "Det er etablert to nye helsehus ved å innlemme rehabiliteringsavdelingen i de nye helsehusene."
+   ]
+  },
+  "b-hjemme": {
+   "source": "b-ar",
+   "statement": "Kommunen legger til grunn at helsehjelp så langt det går skal gis hjemme hos brukeren. Den vil gi hjemmesykepleien en ny organisering, etablere digital hjemmesykepleie og bruke mer teknologi.",
+   "quotes": [
+    "Som følge av iverksatt dreining av tjenesten, der det legges til grunn at nødvendig helsehjelp så langt det lar seg gjøre skal gis i brukers eget hjem, vil bruken av kommunens omsorgsboliger endres.",
+    "Arbeidet vil også innebære en ny organisering av hjemmesykepleien som bedre møter fremtidens behov.",
+    "Etablere digital hjemmesykepleie og øke bruk av teknologi i tjenestene."
+   ]
+  },
+  "b-ehelse": {
+   "source": "b-ar",
+   "statement": "Penger satt av til digitale prosjekter, blant annet ny pasientjournal, sensorer og digital hjemmesykepleie, ble ikke brukt som planlagt i 2025. Kommunen skriver at det er hovedgrunnen til at tjenestene brukte mindre enn budsjettert. Den foreslår å sette pengene av til de samme prosjektene.",
+   "quotes": [
+    "Justert for avsetningen av øremerkede midler hadde tjenesteområdene et netto mindreforbruk på 275,7 mill. Dette tilsvarer et avvik på 2,6 prosent. Ubrukte øremerkede midler var på 217,5 mill. Disse overføres uavkortet til 2026. Mindreforbruket skyldes hovedsakelig at avsetning til digitaliseringsprosjekter, særlig innen e‑helse, inkludert arbeidet med ny elektronisk pasientjournal (EPJ) og oppstart av nye tiltak som sensorteknologi og digital hjemmesykepleie, ikke ble benyttet som planlagt.",
+    "Det foreslås å overføre ubrukte e‑helsemidler til bundet fond for å sikre videreføring av prosjektene."
+   ]
+  },
+  "b-folk": {
+   "source": "b-ar",
+   "statement": "Om sykehjem og helsehus skriver kommunen at mangel på kvalifisert personell vil utfordre den i årene som kommer, og at det blir avgjørende å beholde ansatte og å lykkes med oppgavedeling og teknologi som sparer personell.",
+   "quotes": [
+    "Mangel på kvalifisert personell vil utfordre oss i årene som kommer. Det vil bli avgjørende å beholde ansatte og å lykkes\n  med oppgavedeling og innføring av personellbesparende teknologi."
+   ]
+  },
+  "b-kapasitet": {
+   "source": "b-ar",
+   "statement": "Kommunen skriver at endringer i befolkningen vil gi et betydelig press på kapasitet, kompetanse og bemanning i sykehjem og helsehus.",
+   "quotes": [
+    "Demografiske endringer vil gi et betydelig press på kapasitet, kompetanse og bemanning i tjenesten.",
+    "Kapasitet vil utfordres."
+   ]
+  },
+  "b-senior": {
+   "source": "b-ar",
+   "statement": "Seniorsentrene hadde flere besøkende gjennom 2025 og er en del av kommunens forebyggende arbeid.",
+   "quotes": [
+    "Seniorsentrene hadde en økning av besøkende gjennom året, totalt 240 000 besøkende i 2025.",
+    "Seniorsentrene er videreutviklet og AtriX er innlemmet i den forebyggende aktiviteten."
+   ]
+  },
+  "b-skole": {
+   "source": "b-ar",
+   "statement": "Det ble foreslått endringer i barnehage- og skolestrukturen som politikerne ikke vedtok. Området måtte finne andre innsparinger.",
+   "quotes": [
+    "Det ble foreslått strukturelle tiltak i barnehage- og skolestruktur som ikke ble vedtatt av politisk nivå. Området måtte\n   dermed finne andre innsparingstiltak for de neste årene for å kompensere for dette."
+   ]
+  },
+  "b-areal": {
+   "source": "b-ar",
+   "statement": "Bærum har vesentlig høyere kommunalt eid areal per innbygger enn andre storbykommuner. Det gir langt høyere kostnader til drift, vedlikehold, leie og energi. Kommunen har satt i gang et arbeid for å bruke mindre areal.",
+   "quotes": [
+    "Bærum kommune har vesentlig høyere kommunalt eid areal per innbygger enn andre storbykommuner, noe som medfører langt høyere kostnader til drift, vedlikehold, leie og energi. For å møte det økonomiske presset er det igangsatt et bredt arbeid for å redusere arealbruken, leie færre lokaler samt vri innsatsen fra nybygg til ombruk, rehabilitering og systematisk livssyklusstyring."
+   ]
+  },
+  "b-stenge": {
+   "source": "b-ar",
+   "statement": "For å bruke mindre energi vurderer kommunen å stenge bygg helt eller delvis og å selge bygg som ikke lenger er i bruk eller ikke har strategisk verdi.",
+   "quotes": [
+    "I tillegg må kommunen redusere energibruken i bygningsmassen. For å oppnå dette vurderes det å stenge bygg helt eller delvis, selge bygg som ikke lenger er i bruk eller ikke har strategisk verdi, og i enkelte tilfeller å stenge ned energikrevende funksjoner."
+   ]
+  },
+  "b-salg": {
+   "source": "b-ar",
+   "statement": "Kommunen har en plan for salg av tomter og eiendommer. Den ønsker å bruke vilkår ved salg til å få fram blant annet aldersvennlige bomiljøer.",
+   "quotes": [
+    "Kommunen har også en plan for salg av tomter og eiendommer i årene fremover. Selv om salgene skal bidra til inntekter, skal de samtidig være et virkemiddel for å støtte opp om samfunns- og byutviklingen. Gjennom betingede salg ønsker kommunen blant annet å stimulere til aldersvennlige bomiljøer, boliger for unge og personer med særskilte behov, samt utvikling av inkluderende møteplasser."
+   ]
+  },
+  "b-vekst": {
+   "source": "b-ar",
+   "statement": "Fornebu er blant de viktigste utbyggingsområdene i Bærum. Nesten all vekst i boliger og arbeidsplasser skal skje i vekstområder og ved knutepunkter for kollektivtrafikk.",
+   "quotes": [
+    "Bærum kommune legger opp til at 95 prosent av bolig- og arbeidsplassveksten skal skje innenfor langsiktige vekstområder og prioriterte kollektivknutepunkter.",
+    "De viktigste utbyggingsområdene er Fornebu, Sandvika, Lysaker og Høvik, i tillegg til andre prioriterte stasjoner langs skinnegående kollektivtilbud."
+   ]
+  },
+  "b-bane": {
+   "source": "b-met",
+   "statement": "En usikkerhetsanalyse fra 17. november 2026 sier at Fornebubanen er underfinansiert, og at det er svært liten sjanse for å bli ferdig innenfor dagens kostnadsramme. Høsten 2025 varslet prosjektet en forsinkelse og mulig kostnadsøkning.",
+   "quotes": [
+    "Høsten 2025 varslet Fornebubanen en forsinkelse og mulig kostnadsøkning.",
+    "Analysen viser at prosjektet er underfinansiert",
+    "Resultatet fra usikkerhetsanalysen viser at det er ca. 2 % sannsynlighet for å gjennomføre prosjektet innenfor kostnadsrammen på 31,2 mrd. kroner. Med et forventet tillegg på 2,6 mrd. kroner viser analysen en forventet kostnad på 33,5 mrd. kroner."
+   ]
+  },
+  "b-baneansvar": {
+   "source": "b-oslo",
+   "statement": "Oslo kommune og Akershus fylkeskommune er ansvarlige for finansieringen av Fornebubanen.",
+   "quotes": [
+    "Det er Oslo kommune og Akershus fylkeskommune som er ansvarlige for finansieringen av Fornebubanen."
+   ]
+  },
+  "b-veas": {
+   "source": "b-veasar",
+   "statement": "Veas eies av Oslo, Bærum og Asker. Selskapet ser et mulig behov for investeringer, både i Veas og i kommunene, for å møte krav, klimaendringer og vekst fra 2035 mot 2060.",
+   "quotes": [
+    "Oslo eier 70,5 prosent, Bærum 21,5 prosent og Asker 8,0 prosent av aksjene i Veas AS.",
+    "Veas ser et mulig behov for investeringer, både i Veas og i kommunene, for å møte krav,\nklimaendringer og vekst fra 2035 mot 2060."
+   ]
+  },
+  "b-tilsyn": {
+   "source": "b-ar",
+   "statement": "Kommunen har vedtatt en plan for å ta i bruk digitalt tilsyn på sykehjem og helsehus i 2026, og skriver at prosjektet er i gang.",
+   "quotes": [
+    "Standardisert opplæringsmodul med bruk av VR-briller er tatt i bruk i samsvar med implementeringsplan, og det er vedtatt plan for utrulling av digitalt tilsyn i 2026. Prosjektet er allerede i gang."
+   ]
+  }
+ },
+ "own_sources": {
+  "b-ar": {
+   "publisher": "Bærum kommune",
+   "title": "Årsrapport 2025, slik kommunen har lagt den ut på Oslo Børs",
+   "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/06/30/677411_%C3%85rsrapport%20B%C3%A6rum%20kommune%202025.pdf",
+   "read_on": "2026-12-24"
+  },
+  "b-met": {
+   "publisher": "Oslo kommune, Fornebubanen",
+   "title": "Fornebubanen: Rapport usikkerhetsanalyse 7.0, 17. november 2026 (laget av Metier)",
+   "url": "https://www.oslo.kommune.no/get-file/2715185/ebc98fcc00e051c80d8b675363e349a978e50598b04647f170afc8e8d092b3db",
+   "read_on": "2026-12-24"
+  },
+  "b-oslo": {
+   "publisher": "Oslo kommune",
+   "title": "Fornebubanen",
+   "url": "https://www.oslo.kommune.no/slik-bygger-vi-oslo/fornebubanen/",
+   "read_on": "2026-12-24"
+  },
+  "b-veasar": {
+   "publisher": "Veas",
+   "title": "Årsrapport 2025",
+   "url": "https://www.veas.nu/uploads/2026/04/Veas-Aarsrapport-2025.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}
