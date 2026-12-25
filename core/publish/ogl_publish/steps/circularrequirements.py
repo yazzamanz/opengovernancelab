@@ -41,7 +41,7 @@ from ..tables import Column, Table
 KIND = "circular_requirement"
 INPUT = "circular_requirements"
 COVERS = "the file, as it is"
-READ_ON = "2026-12-22"
+READ_ON = "2026-12-25"
 STANDS_IN = ("law", "sharper", "circular", "elsewhere")
 LAW_TODAY = ("holds", "changed", "models_differ", None)
 STRENGTHS = ("skal", "må", "bør", "kan ikke", "kan bare", "måles")
