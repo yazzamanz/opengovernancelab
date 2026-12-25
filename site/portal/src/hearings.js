@@ -60,9 +60,11 @@ function openWords(open, sent, ending = "") {
 // What the reader must know of the ministries' list: that it is missing, or the day a person saved it.
 function ministriesNote(sent) {
   if (!sent) return ministriesMissing();
-  const saved = sent.map(c => c.list_saved).filter(Boolean).sort().pop();
-  return saved ? el("p", { class: "soft" }, "Høringene fra departementene er fra ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "listen hos regjeringen.no"), ", lagret " + day(saved) + ". Nye høringer og endrede frister etter den dagen er ikke med.") : null;
+  const saved = listSaved(sent);
+  return saved ? el("p", { class: "soft" }, "Høringene fra departementene er fra ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "listen hos regjeringen.no"), savedWords(saved) + " Listen har bare titler, så merket «kan angå kommuner» bygger bare på tittelen.") : null;
 }
+const listSaved = sent => (sent || []).map(c => c.list_saved).filter(Boolean).sort().pop();
+const savedWords = saved => ", lagret " + day(saved) + ". Nye høringer og endrede frister etter den dagen er ikke med.";
 const ministriesMissing = () => el("p", {}, "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det kan finnes åpne høringer som ikke står her. ", outside("https://www.regjeringen.no/no/dokument/hoyringar/id1763/", "Se dem hos regjeringen.no"), ".");
 const undatedFold = (rows, now, more = () => null, unfolded = false) => rows.length ? el("details", unfolded ? { open: "" } : {}, el("summary", {}, "Fra departementene uten oppgitt frist, nyeste først (" + number(rows.length) + ")"),
   el("p", { class: "soft" }, UNDATED), el("ul", { class: "list" }, rows.map(c => ministryItem(c, now, more(c))))) : null;
@@ -141,7 +143,7 @@ async function hearingsView(only) {
     el("p", { class: "lead" }, openWords(allOpen, sent), allOpen.length ? " " + (within.length ? number(within.length) + " av dem går ut innen to uker, den første " + dayAndHour(hearingEnd(within[0])) + ". " : "") + number(marked(allOpen)) + " kan angå kommuner." : null,
       noDate.length && !dated ? " Under står også de " + number(noDate.length) + " nyeste høringene fra departementene; " + number(marked(noDate)) + " av dem kan angå kommuner." : null),
     el("p", {}, el("strong", {}, "Vis: "), choice("horinger", !sent ? "åpne i Stortinget" : dated ? "alle åpne" : "åpne i Stortinget og nyeste fra departementene", total, !kommune), " · ", choice("horinger/kommune", "kan angå kommuner", forKommuner, kommune)),
-    dated ? el("p", { class: "tabs row" }, part("fra-stortinget", "Fra Stortinget (" + number(storting.length) + ")"), part("fra-departementene", "Fra departementene (" + number(ministries.length) + ")")) : null,
+    dated ? el("p", { class: "tabs" }, part("fra-stortinget", "Fra Stortinget (" + number(storting.length) + ")"), part("fra-departementene", "Fra departementene (" + number(ministries.length) + ")")) : null,
     el("p", { class: "soft" }, "Titler, frister og omtaler er kildenes egne. «Kan angå kommuner» er vår egen leting etter ord, ikke en vurdering. En høring uten merket kan også angå kommuner."),
     el("section", { class: "group", id: "fra-stortinget", tabindex: "-1" }, el("h2", { class: "small" }, "Stortinget: åpen frist, den nærmeste først (" + number(storting.length) + ")"),
       storting.length ? el("ul", { class: "list" }, storting.map(h => hearingItem(h, now))) : el("p", { class: "soft" }, "Ingen med åpen frist i dette utvalget.")),

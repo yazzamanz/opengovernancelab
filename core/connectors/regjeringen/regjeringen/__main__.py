@@ -617,6 +617,8 @@ def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | N
 
 
 LIST_DAYS_BACK = 365
+# Consultations whose title names a private person. They are left out whole (AGENTS.md, rule 3), by the number of their page.
+NAMES_A_PERSON = frozenset({"3164414"})
 
 
 def run_saved_list(out: Path, saved: Path, saved_on: str) -> dict:
@@ -633,7 +635,7 @@ def run_saved_list(out: Path, saved: Path, saved_on: str) -> dict:
         raise report.SourceError(f"{saved.name} is not the list from regjeringen.no: {error}") from error
     first = (day - timedelta(days=LIST_DAYS_BACK)).isoformat()
     without_a_date = [r["id"] for r in read if r["sent"] is None]
-    kept = [r for r in read if r["sent"] is not None and max(r["sent"], r["deadline"] or "") >= first]
+    kept = [r for r in read if r["page_id"] not in NAMES_A_PERSON and r["sent"] is not None and max(r["sent"], r["deadline"] or "") >= first]
     records = [{"type": "ministry_consultation", "id": r["id"], "page_id": r["page_id"], "url": r["url"], "title": r["title"], "summary": None,
                 "published": r["sent"], "ministry": r["ministry_as_named_today"] or None, "deadline": r["deadline"],
                 "status_as_written": r["status_as_written"] or None, "list_saved": day.isoformat(), "provenance": provenance}
@@ -648,7 +650,8 @@ def run_saved_list(out: Path, saved: Path, saved_on: str) -> dict:
         "connector": "regjeringen", "connector_version": __version__, "source_url": consultations.URL, "requests": 0, "saved_on": day.isoformat(),
         "source_sha256": provenance["source_sha256"], "rows_in_the_list": len(read), "kept_from": first, "consultations": len(records),
         "deadline_on_or_after_the_day_saved": sum((r["deadline"] or "") >= day.isoformat() for r in records),
-        "without_a_deadline": sum(r["deadline"] is None for r in records), "left_out_without_a_date_sent": without_a_date, "problems": problems,
+        "without_a_deadline": sum(r["deadline"] is None for r in records), "left_out_without_a_date_sent": without_a_date,
+        "left_out_because_the_title_names_a_private_person": sum(r["page_id"] in NAMES_A_PERSON for r in read), "problems": problems,
         "licence": LICENCE, "outputs": {"consultation_list.jsonl": {"sha256": hashlib.sha256(written).hexdigest(), "bytes": len(written)}},
         "failures": failures, "ok": not failures,
     }

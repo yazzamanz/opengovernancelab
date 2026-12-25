@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -10,9 +11,11 @@ from pathlib import Path
 import pytest
 from ogl_publish.steps.hearings import DUTY_SECTIONS, SUBJECTS, Reader
 from regjeringen import feed, report
+from regjeringen.__main__ import NAMES_A_PERSON
 from regjeringen.__main__ import main as regjeringen_main
 from regjeringen.__main__ import run_feed
 from stortinget.__main__ import run_hearing_list
+from test_portal_start import STAND_IN
 from test_stortinget_hearings import SESSION, Source
 
 ROOT = Path(__file__).parents[1]
@@ -196,6 +199,15 @@ def test_a_challenge_page_saved_by_mistake_writes_nothing_and_a_wrong_day_is_ref
 def test_the_saved_list_in_the_repository_reads_whole(tmp_path: Path):
     newest = sorted((ROOT / "core/connectors/regjeringen/saved").glob("*.csv"))[-1]
     assert regjeringen_main(["saved-list", str(newest), "--saved-on", newest.stem, "--out", str(tmp_path)]) == 0
+    ids = set(re.findall(r"/id(\d+)/", newest.read_text("utf-8")))
+    assert len(ids) > 5000 and not ids & NAMES_A_PERSON   # neither in the file kept here
+
+
+def test_a_consultation_whose_title_names_a_private_person_is_left_out_and_counted(tmp_path: Path):
+    body = LIST.replace(b"/id2/", f"/id{min(NAMES_A_PERSON)}/".encode())
+    assert saved_list(tmp_path, body) == 0
+    assert "Åpen" not in (tmp_path / "out" / "consultation_list.jsonl").read_text("utf-8")
+    assert json.loads((tmp_path / "out" / "consultation_list.manifest.json").read_text("utf-8"))["left_out_because_the_title_names_a_private_person"] == 1
 
 
 def open_hearing(number: int, title: str, deadline: str, **more) -> dict:
@@ -283,6 +295,7 @@ def test_a_ministrys_consultation_with_a_deadline_stands_among_the_hearings_by_i
     assert "Stortinget har 2 og departementene 3 høringer med åpen frist. Her er de 3 med kortest frist." in front
     assert front.index("Siste dag") < front.index("straffeloven") < front.index("barnehageplass") and "tolloven" not in front and "skattelov" not in front   # the last day counts; the day before does not
     assert "Frist 3.1.2027" in front and "i dag" in front and "Finansdepartementet · sendt ut 1.12.2026" in front
+    assert "Listen har bare titler, så merket «kan angå kommuner» bygger bare på tittelen." in front
     assert "lagret 25.12.2026. Nye høringer og endrede frister etter den dagen er ikke med." in front and "Vi fikk ikke hentet" not in front
     kommune = view(tmp_path, ON_KOMMUNE, LISTED, {"code": "0301", "name": "Oslo"}, {}, TODAY)
     assert "Stortinget har 1 og departementene 1 høring med åpen frist som kan angå kommuner. Den første fristen er 5.1.2027 (om 2 dager)." in kommune
@@ -296,7 +309,7 @@ def test_a_consultation_from_the_feed_has_no_deadline_and_the_page_says_so(tmp_p
     fed = consultation(5, "La kommunene velge", None, ministry=None, status_as_written=None, list_saved=None)
     said = view(tmp_path, ON_KOMMUNE, {"data": {"storting_hearings": [], "ministry_consultations": [fed]}}, None, {}, TODAY)
     assert "Vi fant ingen høringer i Stortinget med åpen frist" in said and "uten oppgitt frist" in said and "Kilden oppgir ikke fristen" in said and "Lagt ut 1.12.2026" in said
-    assert "lagret" not in said
+    assert "lagret" not in said and "bare titler" not in said
 
 
 @pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
@@ -305,3 +318,17 @@ def test_the_workbench_for_an_answer_has_the_ministrys_deadline(tmp_path: Path):
     said = view(tmp_path, matter, LISTED["data"]["ministry_consultations"][1], TODAY)
     assert said.startswith("Frist|Finansdepartementet har sendt ut høringen «Rett til barnehageplass».|Fristen for innspill er 5.1.2027.|false|") and "lagret 25.12.2026" in said
     assert "|Fristen for innspill var 2.1.2027.|true|" in view(tmp_path, matter, LISTED["data"]["ministry_consultations"][2], TODAY)
+
+
+@pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own functions")
+@pytest.mark.parametrize("now, has, lacks", [(TODAY, "Siste dag", "Vi fant ingen"), (TODAY + 200 * 864e5, "Vi fant ingen høringer i Stortinget eller fra departementene med åpen frist.", "Siste dag")])
+def test_the_role_page_says_the_day_the_list_was_saved_and_when_none_is_open(tmp_path: Path, now: float, has: str, lacks: str):
+    parts = "\n;\n".join((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("core.js", "lists.js", "brief.js", "roles.js", "front.js", "history.js", "hearings.js"))
+    api = "const api = async () => { throw"
+    assert api in STAND_IN
+    (tmp_path / "run.js").write_text(STAND_IN.replace(api, "const api = async path => { if (path === '/hearings') return " + json.dumps(LISTED) + "; throw") + parts + """
+;(async () => { Date.now = () => NOW; const p = rolePage.parts("horingsinstans"); await p.done; process.stdout.write(JSON.stringify(text(p.nodes[1]))); })();""".replace("NOW", str(int(now))), "utf-8")
+    done = subprocess.run([NODE, str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr[-3000:]
+    said = json.loads(done.stdout)
+    assert has in said and lacks not in said and "lagret 25.12.2026" in said

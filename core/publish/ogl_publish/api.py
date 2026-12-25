@@ -650,7 +650,8 @@ HEARINGS_ARE = ("Titles, deadlines and short texts are the sources' own: Stortin
                 "sent out by directorates and other bodies are not here. Who took part or answered is not read.")
 HEARINGS_READING = ("Whether a hearing may concern kommuner is this project's own search for words in the title and the short text: words that name kommuner, words for a "
                     "service in the project's draft list, and names of laws where its readers marked at least ten sections that may put a duty on a kommune. Nobody has "
-                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner.")
+                    "reviewed it and how often it is right is not measured. A title is short: a hearing without a sign can still concern kommuner. "
+                    "The ministries' consultations from a saved list have no short text, so for them only the title was searched.")
 HEARINGS_STATEMENTS = {"link_class": "candidate", "review_status": "unreviewed"}
 HEARING_JSON = ("cases", "kommune_words", "service_words", "laws")
 
@@ -3086,7 +3087,8 @@ NORWEGIAN: dict[str, str] = {
                    "ikke med. Hvem som har deltatt eller svart, er ikke lest."),
     HEARINGS_READING: ("Om en høring kan angå kommuner, er prosjektets egen leting etter ord i tittelen og omtalen: ord som nevner kommuner, ord for en tjeneste i prosjektets utkast "
                        "til liste, og navn på lover der prosjektets lesere har merket minst ti paragrafer som kan gi kommuner en plikt. Ingen har gått gjennom det, og det er ikke "
-                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner."),
+                       "målt hvor ofte det stemmer. Titler er korte: en høring uten treff kan likevel angå kommuner. "
+                       "Departementenes høringer fra en lagret liste har ingen omtale, så der er bare tittelen lest."),
     SERVICE_AREAS_ARE: ("Et tjenesteområde er en gruppe tjenester kommunen yter, som barnehage eller barnevern. Koblingen fra en paragraf til et "
                         "tjenesteområde er skrevet av dette prosjektet: paragrafen som setter opp tjenesten, og aldersgruppen den er for. Ingen som "
                         "kjenner fagfeltet, har gått gjennom koblingene; hver av dem er et utkast en person må vurdere. Et tjenesteområde hviler på "
