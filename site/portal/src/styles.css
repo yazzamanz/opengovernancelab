@@ -70,8 +70,11 @@
   .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
-  .brand .beta { display:inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-                 color: var(--warn); background: var(--warnbg); border: 1px solid var(--warnline); vertical-align: 2px; }
+  /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
+     band scrolls away, so the header that stays at the top is as low as before. */
+  .stage { background: var(--warnbg); color: var(--warn); border-bottom: 1px solid var(--warnline); }
+  .stage .wrap { display:flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-top: 7px; padding-bottom: 7px; line-height: 1.35; }
+  .stage strong { font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
   nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover { border-bottom-color: var(--line); }
@@ -136,10 +139,11 @@
      search. */
   @media (max-width: 40rem) {
     .top .wrap { gap: 6px 12px; padding-top: 8px; padding-bottom: 6px; }
-    /* The name and its mark stay on one line whatever font the reader's machine has: with a wider font the mark fell to a
-       second line and the header grew by a row. The button and the sign are a little smaller to leave the name room. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; } .brand strong { white-space: nowrap; }
-    .brand span span { font-size: .74rem; line-height: 1.25; } .brand .beta { margin-left: 4px; padding: 1px 6px; }
+    .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
+    /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
+       font, the name takes a second line; it never runs in under the button. */
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
@@ -587,7 +591,7 @@
   .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
   /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
   @page meet{margin:10mm 11mm}
-  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,.stage,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
     body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
     body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
     body:has(.meet-ask) #view .meet-sources{columns:3;column-gap:12pt} body:has(.meet-ask) #view .meet-courses{columns:2} body:has(.meet-ask) #view .note[role=note]{border:0;padding:0;margin:2pt 0;background:none} body:has(.meet-ask) #view .ki .ki-say{margin:0 0 2pt;max-width:none} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}

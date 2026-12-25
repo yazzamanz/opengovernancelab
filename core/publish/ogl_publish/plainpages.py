@@ -266,7 +266,7 @@ class _Pages:
         sources = dict.fromkeys(source_line(self, s) for kind in says for s in self.build["provenance"].get(kind, []))
         caveats = dict.fromkeys(c for kind in says for c in self.build["caveats_nb"].get(kind, []))
         top = "../" * (here.count("/") + 1)
-        foot = [p(escape(self.as_of), ". Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
+        foot = [p(escape(self.as_of), ". Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
         if see is not None:
             foot.append(p("I portalen, for en nettleser: ", self.portal(here, see, "åpne visningen"), "."))
         if files:
@@ -279,8 +279,8 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
-            "<nav>" + a(top, "Lovgraf Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
@@ -1135,7 +1135,7 @@ LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <c
 
 def _index(pages: _Pages) -> None:
     here = "index.html"
-    pages.write(here, "Lovgraf Norge som vanlige sider", [
+    pages.write(here, "Forvaltningstvilling Norge som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
@@ -1157,7 +1157,7 @@ def front(page: str) -> str:
     head = (f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n'
             # Hidden from the first moment where scripts run, so that a reader in a browser never sees it flash by; core.js takes it away.
             '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>')
-    main = "\n".join(['<div id="plain-front">', "<h1>Lovgraf Norge</h1>",
+    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>",
                       p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
                       p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),

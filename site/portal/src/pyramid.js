@@ -190,7 +190,7 @@ const pyramidView = (() => {
   function sourceOf(n) {
     const page = PAGE_OF(n);
     const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null;
-    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, n.listed_in === "Kudos" ? "Åpne dokumentet i Kudos (DFØ)" : n.listed_in ? "Åpne dokumentet på " + n.listed_in : "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i Lovgraf")]);
+    return el("div", { class: "xsrc" }, n.t === "guidance" ? outside(n.url, n.listed_in === "Kudos" ? "Åpne dokumentet i Kudos (DFØ)" : n.listed_in ? "Åpne dokumentet på " + n.listed_in : "Åpne dokumentet hos utgiveren") : [at ? at.children[0] : null, el("a", { href: "#" + page[0] + enc(n.id) }, "Åpne " + page[1] + " i portalen")]);
   }
   // The sections a service rests on, each with its role. The pyramid draws whole documents only, so they stand here.
   function sectionsOf(n) {
@@ -360,8 +360,8 @@ const pyramidView = (() => {
   const listed = n => n.listed_in ? `utgitt ${publishedOn(n)}, ikke kontrollert om det fortsatt gjelder` : null;
   const remarks = n => [listed(n), n.unreviewed ? "Ikke validert: " + madeBy(n) : null, waits(n)].filter(Boolean).join("; ");
   const items = () => nodes.map(n => {
-    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.listed_in || n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Lovgraf"];
-    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Lovgraf" };
+    const at = n.layer < 2 ? atLovdata({ kind: n.t, eli: n.eli }) : null, source = n.t === "guidance" ? [n.url, n.listed_in || n.issuer] : at ? [n.eli, "Lovdata"] : ["#" + PAGE_OF(n)[0] + enc(n.id), "Portalen"];
+    return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Portalen" };
   });
   const sources = () => openableSources(body.provenance || []);
   return { open, show: pick, items, sources };

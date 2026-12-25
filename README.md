@@ -2,7 +2,7 @@
 
 Open Governance Lab — an open-source, AI-driven, human-in-the-loop policy stack. It connects official data (stats & laws), runs transparent simulations, checks legal/equity constraints, and provides an open UI for proposals, evidence, and critique — closing the loop via Outcome Accounts and Decision Records. Deployable anywhere: inject laws and regulations, hook up your stats, and go governance.
 
-**See it running:** [forvaltningstvilling.no](https://forvaltningstvilling.no), the portal "Lovgraf Norge" (in Norwegian). It is a private initiative, not a public body's service, started and owned by [Jan Eivind Raa Danielsen](https://www.linkedin.com/in/danielsenconsulting).
+**See it running:** [forvaltningstvilling.no](https://forvaltningstvilling.no), the portal "Forvaltningstvilling Norge" (in Norwegian). It is a private initiative, not a public body's service, started and owned by [Jan Eivind Raa Danielsen](https://www.linkedin.com/in/danielsenconsulting).
 
 **Want to help?** You are welcome, by hand or with your own coding agent.
 

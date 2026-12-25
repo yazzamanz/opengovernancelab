@@ -130,7 +130,7 @@ def test_the_first_choice_is_said_to_be_kept_and_a_look_at_a_neighbour_is_only_a
 @needs_chrome
 def test_the_note_is_the_figures_with_their_limits_and_not_the_controls(used: dict):
     note = used["note"]
-    assert "Netto driftsresultat" in note and "[Ikke validert]" in note and "Dette vet siden ikke" in note and "Kilde: Lovgraf Norge" in note
+    assert "Netto driftsresultat" in note and "[Ikke validert]" in note and "Dette vet siden ikke" in note and "Kilde: Forvaltningstvilling Norge" in note
     for control in ("Bytt kommune", "Posisjonen brukes", "Alle kommuner samlet", "er lagret som din", "Se årene bak", "Alle tjenestene og paragrafene bak"):
         assert control not in note, control
 

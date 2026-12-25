@@ -4,7 +4,7 @@
 // one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
 // through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
 const workbench = (() => {
-  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", figureTold: "Tall fra SSB, gjengitt av KI", sumTold: "Regnestykke fra Lovgraf Norge, gjengitt av KI", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Forvaltningstvilling Norge", figureTold: "Tall fra SSB, gjengitt av KI", sumTold: "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
   const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", figureTold: "wb-retold", sumTold: "wb-retold", duty: "wb-maybe", found: "wb-sum", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
   const BY_AI = [LABEL.retold, LABEL.figureTold, LABEL.sumTold, LABEL.analysis, LABEL.proposal];
   const PROPOSED = " (forslag fra KI)";   // after a title AI has proposed, wherever it stands outside the KI block: in the text, among the choices, in the list of drafts
@@ -92,7 +92,7 @@ const workbench = (() => {
     const head = (text, at) => blocks.push({ kind: "part", text, at }), sub = (text, at) => blocks.push({ kind: "sub", text, at }), p = (text, at) => blocks.push({ kind: "p", text, at });
     const say = (st, at) => blocks.push({ kind: "p", label: st.label + (st.more || ""), text: st.text, refs: refs(st.refs), at });
     const mine = (more, text, at) => { const all = lines(text); if (!all.length) blocks.push({ kind: "p", label: LABEL.own + more, text: "ikke fylt ut.", at }); for (const l of all) blocks.push({ kind: "p", label: LABEL.own + more, text: l, at }); };
-    const made = today => p(m.name + ". Laget " + day(today) + " med Lovgraf Norge, et privat initiativ og ikke en offentlig tjeneste.");
+    const made = today => p(m.name + ". Laget " + day(today) + " med Forvaltningstvilling Norge, et privat initiativ og ikke en offentlig tjeneste.");
     // The possible duties the reader has ticked, how many were left out, and what the list is not. `none` is what is said without laws.
     function duties(s, laws, none) {
       if (!m.duties) { p(m.lost ? LOST : none, "plikter"); return; }

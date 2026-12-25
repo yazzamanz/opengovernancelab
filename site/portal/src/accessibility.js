@@ -26,7 +26,7 @@ async function accessibilityView() {
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Tilgjengelighetserklæring"),
-    el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Lovgraf Norge, hva målingen fant, og hva vi ikke har kontrollert."),
+    el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Forvaltningstvilling Norge, hva målingen fant, og hva vi ikke har kontrollert."),
     el("div", { class: "note", role: "note" }, el("strong", {}, "Dette er prosjektets egen erklæring, ikke en sertifisering. "),
       "Verken Uutilsynet eller andre utenforstående har kontrollert nettstedet. Et program finner bare en del av feilene, så målingen viser ikke at alle kravene er oppfylt."),
     part("Dette er målt",

@@ -54,7 +54,7 @@ async function privacyView() {
   // Shown only where the form offers it (issue #609): the form has the choice, and the host says that it can send mail.
   if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
-    el("p", { class: "lead" }, "Du kan bruke Lovgraf Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
+    el("p", { class: "lead" }, "Du kan bruke Forvaltningstvilling Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
     items(["Siden har ingen innlogging, ingen informasjonskapsler og ikke noe verktøy som måler hva du gjør.",
       "Valgene dine lagres bare i din egen nettleser.",
       "Det du sender med skjemaet «Si fra», blir offentlig."]),
@@ -80,7 +80,7 @@ async function privacyView() {
         ["En melding: skriv i ", el("a", { href: "#feedback" }, "«Si fra»"), " hvilket saksnummer det gjelder, og at du vil ha den slettet. Er den sendt med skjemaet her på siden, kan vi ikke se hvem som sendte den. Ikke gjenta det du vil ha bort, for den nye meldingen blir også offentlig."],
         "Vil du ikke skrive det offentlig, ta kontakt direkte. Se under."])),
     part("Hvem som har ansvaret, og rettighetene dine",
-      el("p", {}, "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste. Ta kontakt på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
+      el("p", {}, "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Forvaltningstvilling Norge er et privat initiativ og ikke en offentlig tjeneste. Ta kontakt på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
       el("p", {}, "Vi behandler meldinger og tekniske logger fordi vi trenger det for å rette feil og holde nettstedet trygt. Det kalles berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f)."),
       el("p", {}, "Du kan be om å få se, rette eller slette opplysninger om deg, og du kan protestere mot at vi bruker dem. Du kan også ", out("https://www.datatilsynet.no/om-datatilsynet/kontakt-oss/klage-til-datatilsynet/", "klage til Datatilsynet"), "."),
       el("p", {}, "Innholdet på portalen kommer fra åpne kilder. Noen personer er navngitt der i en offisiell rolle, for eksempel på Stortinget. Er du navngitt og mener det er feil, så si fra.")),

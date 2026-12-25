@@ -271,7 +271,7 @@ def test_the_time_a_form_takes_is_told_as_an_estimate_and_only_said_to_be_missin
         return [(b["label"], b["text"]) for b in blocks if b.get("label") and "innsending" in b["text"] or "til sammen" in b["text"]], " ".join(b["text"] for b in blocks)
     timed, text = said({"minutes_electronic": 90, "minutes_paper": 120, "submissions_per_year": 40, "hours_per_year": 60.4})
     assert timed == [("Fakta", "Etaten anslår i registeret at én innsending tar 1 time 30 min elektronisk og 2 timer på papir, og at det er 40 innsendinger i året."),
-                     ("Regnestykke fra Lovgraf Norge", "Det blir omtrent 60 timer i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.")]
+                     ("Regnestykke fra Forvaltningstvilling Norge", "Det blir omtrent 60 timer i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.")]
     assert "ikke tall for" not in text and "Om anslagene for tid i registeret stemmer i dag." in text
     assert said({"minutes_electronic": 2, "submissions_per_year": 1, "hours_per_year": 0.0})[0][1][1].startswith("Det blir under 1 time i året")   # rounded to 0 by the connector, but never no time
     timed, text = said({})
