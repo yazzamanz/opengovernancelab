@@ -327,3 +327,8 @@ Five PRs were merged from the owner's GitHub account between 08:16 and 09:57 UTC
 - Compare each merged head with the head QA passed, and read any extra commits with `--remerge-diff`.
 - Run the next chain on the new main, so the merged work is tested together.
 - Tell the owner about each merge QA did not make.
+
+## 25 Dec 2026: a fork PR cannot merge before GitHub's pytest has run
+
+Run Y24a passed (6268 passed) with #679 and #686 from jedi-raa's fork. merge_batch.sh merged #685 and #684, then GitHub refused #679 with *Required status check "pytest" is expected*. A fork's Actions run waits for approval from someone with write access, and QA does not give it (it acts in the owner's name). The refusal also stopped #678, the last of the batch, which carried the only deploy: the two merges before it carried `[skip netlify]`.
+**Check:** batch.sh already stops on a PR whose pytest is not green. Put no fork PR in a batch until its pytest run exists and is green. Ask the owner to approve the run first. When a batch stops partway, the next batch must deploy what came before it.
