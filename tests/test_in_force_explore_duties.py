@@ -29,8 +29,8 @@ SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 needs_node = pytest.mark.skipif(shutil.which("node") is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
 
 
-def served(tmp: Path, *decrees: dict) -> tuple[Path, Api]:
-    graph = small_graph()
+def served(tmp: Path, *decrees: dict, graph: dict | None = None) -> tuple[Path, Api]:
+    graph = graph or small_graph()
     graph["meta"]["pack_dates"] = {"laws": "2026-12-19T02:31:33Z", "regulations": "2026-12-19T02:31:47Z"}
     next(n for n in graph["nodes"] if n["id"] == LAW)["date_in_force_raw"] = "Kongen bestemmer"
     with pytest.MonkeyPatch.context() as patch:

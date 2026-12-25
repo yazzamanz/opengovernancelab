@@ -60,12 +60,13 @@ async function envelope(data, kind, page, extraCaveats) {
 }
 // An answer that holds a decree from Lovtidend on entry into force names that source and its caveat too (issue #283).
 const documentHasDecrees = d => !!(d.in_force_decrees || (d.will_be_repealed_by || []).some(r => r.in_force_decree));
-async function withDecrees(body, any) {
+// The caveat stands first, or last where the API puts it after the caveats on the rows themselves (issue #425).
+async function withDecrees(body, any, last) {
   if (!any) return body;
   const build = await file("build.json"), more = build.provenance.in_force_decrees || [];
+  const added = name => { const said = build[name].in_force_decrees || []; return last ? [...body[name], ...said] : [...said, ...body[name]]; };
   return { ...body, provenance: [...body.provenance, ...more].sort((x, y) => (x.input < y.input ? -1 : 1)),
-           caveats: [...(build.caveats.in_force_decrees || []), ...body.caveats], caveats_nb: [...(build.caveats_nb.in_force_decrees || []), ...body.caveats_nb],
-           caveats_nb_short: [...(build.caveats_nb_short.in_force_decrees || []), ...body.caveats_nb_short] };
+           caveats: added("caveats"), caveats_nb: added("caveats_nb"), caveats_nb_short: added("caveats_nb_short") };
 }
 function paged(rows, params) {
   const limit = Number(params.limit || 50), start = Number(params.after || 0);
@@ -538,7 +539,7 @@ async function staticApi(path, params) {
     const rows = (await reporting()).filter(r => (!params.asks_for || r.asks_for.includes(params.asks_for)) && (!params.recipient || r.recipients.includes(params.recipient))
       && (!params.kind || r.document_kind === params.kind));
     const [shown, page] = paged(rows, params);
-    return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
+    return withDecrees(await envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
   // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
   if (parts[0] === "outdated-references") {
@@ -554,7 +555,7 @@ async function staticApi(path, params) {
       if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
     const rows = (await powers()).filter(r => (!params.over || r.over === params.over) && (!params.power || r.power === params.power));
     const [shown, page] = paged(rows, params);
-    return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
+    return withDecrees(await envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
   if (parts[0] === "duty-candidates") {   // the rows behind the counts of kinds and levels below
     const kind = params.kind || "law";
@@ -594,7 +595,9 @@ async function staticApi(path, params) {
     const documents = docs.rows.filter(r => (r[12] || []).includes(row.ministry)).map(r => ({ id: r[0], kind: r[1], title: r[3], short_title: r[4], in_force_state: r[9] ?? null,
       in_force_next: r[10] ?? null, in_force_decree: r[11] ?? null, ministries: r[12], duty_candidates: on ? on[r[0]] || 0 : null }));
     documents.sort((x, y) => (x.kind !== "law") - (y.kind !== "law") || (y.duty_candidates || 0) - (x.duty_candidates || 0) || (x.id < y.id ? -1 : 1));
-    return withDecrees(await envelope({ ...row, documents }, "ministries"), documents.some(d => d.in_force_decree));
+    const own = ((all.files || []).find(f => f.ministry === row.ministry) || {}).file;   // budget, staff, services, audits and the AI summary; a build from before them has none
+    const page = own ? await file(own) : { budget: null, staff: null, lines: null, audits: null, brief: null };
+    return withDecrees(await envelope({ ...row, ...page, documents }, "ministries"), documents.some(d => d.in_force_decree));
   }
   const byOf = () => { const by = params.by || "regulations_under"; if (!BY.includes(by)) throw new Error("by må være en av " + BY.join(", ")); return by; };
   if (parts[0] === "screening") {
@@ -635,6 +638,8 @@ async function staticApi(path, params) {
   if (parts[0] === "role-briefs") return envelope(await file("role_briefs.json").catch(missing("Dette bygget har ingen oppsummeringer for rollene")), "role_briefs");  // what is going on for each role, by a language model
   if (parts[0] === "meeting-steps") return envelope(await file("meeting_steps.json").catch(missing("Dette bygget har ingen tekst om hva du kan gjøre rundt et møte")), "meeting_steps");  // before, in and after the meeting, by a language model
   if (parts[0] === "service-ideas") return envelope(await file("service_ideas.json").catch(missing("Dette bygget har ingen ideer til tjenester")), "service_ideas");  // ways to give a service to more people, by a language model
+  if (parts[0] === "building-checklists") return envelope(await file("building_checklists.json").catch(missing("Dette bygget har ingen sjekklister")), "building_checklists");  // DiBK's checklists for building permits
+  if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
@@ -721,8 +726,10 @@ async function staticApi(path, params) {
     if (parts[2] === "duty-service") return envelope((await dutyServices()).filter(r => r.section_id === section.id), "duty_services");
     if (parts[2] === "more-duties") return envelope((await moreDuties()).filter(r => r.section_id === section.id), "document_more_duties");
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_id === section.id));
-    if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
-    if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
+    if (["reporting-duties", "supervision-powers"].includes(parts[2])) {   // a row has what a decree says of its law (issue #425)
+      const rows = (await (parts[2] === "reporting-duties" ? reporting() : powers())).filter(r => r.section_id === section.id);
+      return withDecrees(await envelope(rows, parts[2].replace("-", "_")), rows.some(r => r.in_force_decree), true);
+    }
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "services") {
       const all = await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"));
@@ -730,6 +737,11 @@ async function staticApi(path, params) {
     }
     if (parts[2] === "regelide-services") return envelope((await file("regelide_services.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "regelide_section");
     if (parts[2] === "service-areas") return envelope((await file("service_areas.json")).areas.filter(a => a.sections.some(s => s.section_id === section.id)), "service_area");
+    if (parts[2] === "checklist-points") {  // the file is asked for only at a section of a document the checklists name
+      const on = (await file("build.json")).checklist_documents;
+      if (!on) throw new Error("Dette bygget har ingen sjekklister");
+      return envelope(on.includes(doc.document.id) ? (await file("building_checklists.json")).points.filter(p => p.readings.some(r => r.section_id === section.id)) : [], "section_checklist_points");
+    }
     if (parts[2] === "kostra-indicators") {
       const all = await file("section_kostra_indicators.json").catch(missing("Dette bygget har ingen KOSTRA-tall for paragrafer"));
       return envelope(all.filter(r => r.section_id === section.id), "section_kostra_indicators");
@@ -756,7 +768,7 @@ async function staticApi(path, params) {
     if (parts[2] === "refers-to") return staticReferences(doc, doc.refers_to.filter(r => r[1] === section.id), false, params);
     const byId = new Map(doc.chapters.map(c => [c[0], c]));
     const chain = [];
-    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], parent_chapter_id: c[1], number: c[2], title: c[3] });
+    for (let c = byId.get(section.chapter_id); c && chain.length < 12; c = byId.get(c[1])) chain.push({ id: c[0], document_id: doc.document.id, parent_chapter_id: c[1], number: c[2], title: c[3] });
     return withDecrees(await envelope({ ...section, document_id: doc.document.id, document: doc.document, chapters: chain }, "section"), documentHasDecrees(doc.document));
   }
   if (parts[0] === "outside-texts") {  // a text outside the sections (issue #515): its id holds the document's, and its words are in a file of their own

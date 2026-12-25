@@ -25,11 +25,12 @@ const rolePage = (() => {
     utreder: async get => { const body = await get("/changed-sections", { limit: SHOWN });
       return { title: "Paragrafer som nylig er endret", lead: "Velg en og se hva som bygger på den, hvem den berører, og alternativene.", all: ["changed-sections", "Se alle endrede paragrafer"],
         rows: body.data.map(r => row("arbeidsbenk/paragraf/" + enc(r.section_id), law(r) + " " + sectionHead(r.number), changed(r))) }; },
-    horingsinstans: async get => { const d = (await get("/hearings")).data, now = Date.now(), open = d.storting_hearings.filter(h => hearingOpen(h, now)).slice(0, SHOWN), sent = (d.ministry_consultations || []).slice(0, SHOWN);
-      return { title: "Høringer du kan svare på", lead: "Åpne høringer i Stortinget først, den nærmeste fristen øverst. Så de nyeste fra departementene. Der står fristen hos regjeringen.no, og den kan ha gått ut.", all: ["horinger", "Se alle høringene"],
-        without: d.ministry_consultations ? null : "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det kan finnes åpne høringer som ikke står her.",
-        rows: [...open.map(h => row("arbeidsbenk/horing/" + enc(h.id), h.cases[0].title, h.committee + " · frist " + dayAndHour(hearingEnd(h)) + ", " + daysLeft(hearingEnd(h), now))),
-          ...sent.map(c => row("arbeidsbenk/horing/" + enc(c.id), c.title, "Lagt ut " + day(c.published)))] }; },
+    horingsinstans: async get => { const d = (await get("/hearings")).data, now = Date.now(), sent = d.ministry_consultations, dated = (sent || []).some(c => c.deadline), saved = listSaved(sent);
+      return { title: "Høringer du kan svare på", lead: dated ? "Åpne høringer i Stortinget og fra departementene, den nærmeste fristen øverst." : "Åpne høringer i Stortinget først, den nærmeste fristen øverst. Så de nyeste fra departementene. Der står fristen hos regjeringen.no, og den kan ha gått ut.", all: ["horinger", "Se alle høringene"],
+        without: sent ? null : "Vi fikk ikke hentet høringene fra departementene da siden ble bygget. Det kan finnes åpne høringer som ikke står her.",
+        none: openWords([], sent), note: saved ? "Høringene fra departementene er fra listen hos regjeringen.no" + savedWords(saved) : null,
+        rows: [...openOnes(d, now).slice(0, SHOWN).map(h => row("arbeidsbenk/horing/" + enc(h.id), hearingTitle(h), (h.committee || h.ministry) + " · frist " + dayAndHour(hearingEnd(h)) + ", " + daysLeft(hearingEnd(h), now))),
+          ...(dated ? [] : undated(d).slice(0, SHOWN)).map(c => row("arbeidsbenk/horing/" + enc(c.id), c.title, "Lagt ut " + day(c.published)))] }; },
     storting: async get => { const body = await get("/law-decisions", { limit: SHOWN });
       return { title: "Siste lovvedtak", lead: "Forslaget, innstillingen, behandlingen og voteringene for hver sak.", all: ["law-decisions", "Se alle lovvedtakene"],
         rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)) }; },
@@ -46,7 +47,7 @@ const rolePage = (() => {
     const get = async (path, params, ask = api) => { const body = await (params ? ask(path, params) : ask(path)); from.push(...(body.provenance || [])); return body; };
     try { d = await READY[role](get); } catch (error) { box.replaceChildren(error && error.failed ? notFetched("listen over det som ligger klart", () => ready(role, box)) : ""); return; }
     box.replaceChildren(el("section", { class: "block ready", "aria-labelledby": "klart-tittel" }, el("p", { class: "overline" }, "Klart til å arbeide med"), el("h2", { id: "klart-tittel" }, d.title), el("p", { class: "soft" }, d.lead), openableSources(from),
-      d.rows.length ? el("ul", { class: "list" }, d.rows) : null, d.without ? el("p", { class: "note" }, d.without) : null, d.more, el("p", {}, link(...d.all))));
+      d.rows.length ? el("ul", { class: "list" }, d.rows) : d.none ? el("p", {}, d.none) : null, d.note ? el("p", { class: "soft" }, d.note) : null, d.without ? el("p", { class: "note" }, d.without) : null, d.more, el("p", {}, link(...d.all))));
   }
   async function said(role, box) {
     let all = null;

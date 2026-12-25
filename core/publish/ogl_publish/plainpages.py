@@ -30,11 +30,12 @@ import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 from urllib.parse import quote, urldefrag
 
 from .api import section_head, section_own_title
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, licence_stated
+from .steps.stategrants import CHANGES as GRANT_CHANGES
 
 FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
@@ -71,23 +72,28 @@ SOURCE_PAGES = [
     ("brreg-oppgaveregisteret", "Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/oppslag/"),
     ("brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"),
     ("ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"),
+    ("ssb", "SSB, Statistikkbanken", "https://www.ssb.no/statbank"),
     ("stortinget", "Stortinget", "https://data.stortinget.no/"),
+    ("dfo", "DFØ, statsregnskapet", "https://statsregnskapet.dfo.no/"),
     ("regjeringen.no", "Regjeringen.no, høringer", "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"),
+    ("ministry-circulars", "Regjeringen.no, rundskriv", "https://www.regjeringen.no/no/dokument/lover_regler/rundskriv/id1762/"),
     ("fdk", "Felles datakatalog", "https://data.norge.no/nb/services"),
     ("helsedirektoratet", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv"),
     ("udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"),
     ("nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"),
     ("bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"),
     ("kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"),
+    ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
+DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
 # The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
 # The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
-VIEWS = ("catalogue", "changed-sections", "changes", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
+VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
          "lover", "om-dataene", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
@@ -182,10 +188,10 @@ def ul(items: Iterable[str]) -> str:
     return "<ul>\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ul>"
 
 
-def table(caption: str, heads: list[str], rows: Iterable[list[str]]) -> str:
-    """A table of cells that are already markup."""
+def table(caption: str, heads: list[str], rows: Iterable[list[str]], source: str = "") -> str:
+    """A table of cells that are already markup. ``source`` is markup too, and ends the caption in brackets: the link to where the figures are from."""
     body = "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return (f'<div class="wide"><table><caption>{escape(caption)}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in heads)
+    return (f'<div class="wide"><table><caption>{escape(caption)}{f" ({source})" if source else ""}</caption><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in heads)
             + f"</tr></thead>\n<tbody>{body}</tbody></table></div>")
 
 
@@ -199,6 +205,11 @@ def source_line(pages: _Pages, source: dict[str, Any]) -> str:
     ground = REUSE_GROUNDS.get(source.get("reuse_basis") or "")
     place = next(((name, href) for key, name, href in SOURCE_PAGES if key in str(source["source"])), None)
     return said + (f" Lisens: {escape(licence)}." if licence else "") + (f" Vi kan bruke innholdet fordi {ground}. {OUR_READING}" if ground else "") + (" " + pages.web(place[1], f"Åpne kilden: {place[0]}") + "." if place else "")
+
+
+def ssb_table(pages: "_Pages", number: str, more: str = "") -> str:
+    """An SSB table named on a page, as a link to that table in Statistikkbanken (issue #701); ``source_line`` opens the same address."""
+    return pages.web(f"https://www.ssb.no/statbank/table/{number}", f"SSB, tabell {number}") + escape(more)
 
 
 class _Pages:
@@ -258,7 +269,8 @@ class _Pages:
         if sources:
             foot.append("<h2>Kilder</h2>\n" + ul(sources))
         if caveats:
-            foot.append("<h2>Forbehold</h2>\n" + ul(escape(c) for c in caveats))
+            # A caveat that names an SSB table by its number opens it there, as the page's own lines do (issue #701).
+            foot.append("<h2>Forbehold</h2>\n" + ul(re.sub(r"\btabell (\d{5})\b", lambda m: self.web(f"https://www.ssb.no/statbank/table/{m[1]}", m[0]), escape(c)) if "SSB" in c else escape(c) for c in caveats))
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -291,11 +303,18 @@ def _picture_line(pages: Any, document: dict[str, Any], row: dict[str, Any]) -> 
               pages.web(address, see) if address else see + ".")]
 
 
-def _later_lines(row: dict[str, Any]) -> list[str]:
-    """Text from an EU act that is to be followed only from a later date: which act and which date, as the regulation's own list says (issue #544)."""
+OUTSIDE_AT = "utenfor-paragrafene"  # where the last page of a document names what stands outside its sections
+
+
+def _later_lines(row: dict[str, Any], to_list: Callable[[str], str]) -> list[str]:
+    """Text from an EU act that is to be followed only from a later date: which act and which date, as the regulation's own list says (issue #544).
+
+    ``to_list`` gives the link to the list with that id, as markup, as the portal's own page links to it. The list itself has no such
+    line above it: there the mark stands before the entry for the act, not before text from it, and the list says the same itself (issue #628)."""
     return [p(f"►{a['mark']} viser tekst fra {escape(a['act'][0].lower() + a['act'][1:])}. "
               + (f"Den skal følges i EØS fra {day(a['followed_from'])}, etter listen over rettsakter i forskriften." if a["followed_from"]
-                 else "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.")) for a in row.get("later_acts") or []]
+                 else "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS."), " ", to_list(a["list_id"]), ".")
+            for a in row.get("later_acts") or [] if a["list_id"] != row["id"]]
 
 
 def _without_sections(year: str) -> str:
@@ -387,8 +406,16 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 words = [p("Vi har bare tittelen, ingen tekst.")]
             elif outside_file and sum(o["characters"] or 0 for o in outside) <= SHORT_CHARACTERS:
                 said = pages.data(outside_file[0])["texts"]
-                words = [x for o in outside for x in ([f"<h3>{escape(o['title'])}</h3>"] if o["title"] else [])
-                         + _picture_line(pages, whole["document"], o) + _later_lines(o)
+                # A list of acts with a heading has an address of its own on the page, so that the words about a later date can link to it (issue #628);
+                # a list without a heading is linked by the document's own entry.
+                lists = {a["list_id"] for o in outside for a in o.get("later_acts") or []}
+                spot = {o["id"]: f"{key.replace(':', '-')}-tekst-{o['ordinal']}" for o in outside if o["title"] and o["id"] in lists}
+                at = {list_id: f' id="{anchor}"' for list_id, anchor in spot.items()}
+
+                def to_list(list_id: str, here: str = here, spot: dict[str, str] = spot, entry: str = key.replace(":", "-")) -> str:
+                    return pages.to(here, f"{here}#{spot.get(list_id, entry)}", "Se listen")
+                words = [x for o in outside for x in ([f"<h3{at.get(o['id'], '')}>{escape(o['title'])}</h3>"] if o["title"] else [])
+                         + _picture_line(pages, whole["document"], o) + _later_lines(o, to_list)
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
@@ -405,7 +432,8 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body.append(f'<h3 id="{anchors[s["id"]]}">{escape(_section_name(s))}</h3>')
                 if s["status"] != "in_force":
                     body.append(p("<strong>Paragrafen er merket som opphevet i kilden.</strong>"))
-                body += _picture_line(pages, whole["document"], s) + _later_lines(s)
+                # The list is a text outside the sections. Those are named at the foot of the document's last page, with the data file that has their words.
+                body += _picture_line(pages, whole["document"], s) + _later_lines(s, lambda _: pages.to(name, f"{names[-1]}#{OUTSIDE_AT}", "Listen står blant tekstene utenfor paragrafene"))
                 body += [p(escape(line)) for line in (s["text"] or "Vi har ingen tekst for denne paragrafen.").splitlines() if line.strip()]
                 rows = incoming.get(s["id"], [])
                 under = sorted({r[1] for r in rows if r[0] == "HJEMLER"})
@@ -428,7 +456,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
             if n < len(parts):
                 body.append(p(pages.to(name, names[n], "Neste side")))
             elif outside:
-                body.append("<h2>Vedlegg og annen tekst utenfor paragrafene</h2>")
+                body.append(f'<h2 id="{OUTSIDE_AT}">Vedlegg og annen tekst utenfor paragrafene</h2>')
                 body.append(p(_headings(outside), "."))
             pages.write(name, titles[key] + (f", side {n} av {len(parts)}" if len(parts) > 1 else ""), body,
                         ["section"] + (["document_duties" if kind == "law" else "document_duties_in_regulations"] if any(s["id"] in with_duty for s in part) else []),
@@ -505,17 +533,28 @@ ECONOMY = {"net_operating_result": ("Netto driftsresultat", "Det som er igjen av
 KI_STATEMENTS = {"fakta": "Gjengitt av KI", "analyse": "Analyse fra KI", "forslag": "Forslag fra KI"}
 
 
+# The lines under "Dette er KI usikker på" are plain words in the drafts, with no facts of their own (issue #701). The page says so where they stand,
+# and each line says it again, since a tool may quote one line alone. Every other line marked as KI's has "(Kilde: …)" with a link.
+NOT_FOUND_OUT = "Dette har KI ikke funnet ut. Linjene under har derfor ingen egen kilde."
+NO_SOURCE = "(Ingen kilde: dette har KI ikke funnet ut)"
 WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
 
 
-def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
-    """What a language model has written about one kommune, as brief.js shows it. Every line of it has its mark in front, since a tool
-    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source."""
+def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen", figures: str = "tall siden henter fra SSB") -> list[str]:
+    """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
+    may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
     facts = {f["id"]: f for f in brief["facts"]}
     by = f"{escape(brief['generated_by']['model'])} {escape(brief['generated_by']['version'])}, {day(brief['written_on'])}"
 
+    def source(fact: dict[str, Any], words: str = "") -> str:
+        # A ministry's own sums give the portal's view of them as their address ("#departementer/<name>/budsjett"). On this page the same
+        # figures stand under that heading, so the source is a link to it (issue #701); as an address out it would be no link at all.
+        here = re.fullmatch(r"#departementer/[^/]+/([a-z]+)", fact["url"] or "")
+        words = words or f"{fact['publisher']}: {fact['title']}"
+        return a("#" + here[1], words) if here else pages.web(fact["url"], words)
+
     def said(kind: str, words: str, ids: Iterable[str]) -> str:
-        sources = dict.fromkeys(pages.web(facts[i]["url"], f"{facts[i]['publisher']}: {facts[i]['title']}") for i in ids)
+        sources = dict.fromkeys(source(facts[i]) for i in ids)
         return f"[{'Fakta' if kind == 'figure' else KI_STATEMENTS[kind]}] {words} (Kilde: {'; '.join(sources)})"
 
     def statement(s: dict[str, Any], title: str = "") -> str:
@@ -523,7 +562,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
             p(f"Skrevet av KI ({by}). Ingen har validert teksten. «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
-            p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), "<h3>Dette må kommunen ta stilling til</h3>"]
+            p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), f"<h3>Dette må {who} ta stilling til</h3>"]
     for d in brief["decisions"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
                  ul(said("forslag", f"{escape(o['field'])}: {escape(o['title'])}. For: {escape(o['gives'])} Mot: {escape(o['costs'])}", o["facts"]) for o in d["options"])]
@@ -531,23 +570,58 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str) -> list[str]:
     for c in brief["changes"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(c['title'])} ({escape(c['when'])}, {escape(c['status'])})</h4>", ul([statement(c["fact"]), statement(c["here"])])]
     body += ["<h3>Dette henger sammen</h3>", ul(statement(x, x["title"]) for x in brief["patterns"]),
-             "<h3>Dette er KI usikker på</h3>", ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)}" for words in brief["unsure"]),
-             "<h3>Kildene</h3>", ul(said("figure" if f["from"] == "build" else "fakta", escape(f["statement"]), [f["id"]]) + (" (tall siden henter fra SSB)" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
+             *(["<h3>Ideer: slik kan KI, digitalisering og enklere regler hjelpe</h3>",
+                ul(said("forslag", f"{escape(i['title'])}. {escape(i['what'])} Gir: {escape(i['gives'])} Krever: {escape(i['needs'])}", i["facts"]) for i in brief["ideas"])] if brief.get("ideas") else []),
+             "<h3>Dette er KI usikker på</h3>", p(NOT_FOUND_OUT), ul(f"[{KI_STATEMENTS['analyse']}] {escape(words)} {NO_SOURCE}" for words in brief["unsure"]),
+             "<h3>Kildene</h3>", ul((f"[Regnestykke] {escape(f['statement'])} (Regnet ut av {source(f, f['publisher'])})" if f.get("calculated") else said("figure" if f["from"] == "build" else "fakta", escape(f["statement"]), [f["id"]])) + (f" ({figures})" if f["from"] == "build" else f" (lest {day(f['read_on'])})")
                                             for f in brief["facts"]),
              p(f"Slutt på teksten fra KI ({by}). {DRAFT}")]
     return body
 
 
-def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
+_MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
+
+
+def _state_grants(pages: _Pages, grants: dict[str, Any], name: str) -> list[str]:
+    """The state's general grant to the kommune after the vote, and how it came from the government's proposal."""
+    year, more = grants["year"], grants["change"]
+    free = grants["per_resident"] + grants["schools"]
+    return [f'<h2 id="staten">Pengene fra staten i {year}</h2>',
+            p(f"{escape(name)} får {number(round(grants['rammetilskudd'] / 1000, 1))} millioner kroner i rammetilskudd i {year}. Det er {number(round(abs(more) / 1000, 1))} millioner kroner {'mer' if more >= 0 else 'mindre'} enn i regjeringens forslag fra oktober. "
+              f"Stortinget vedtok budsjettet {day(grants['voted_on'])}. Rammetilskudd er penger kommunen selv bestemmer over. Skatten kommer i tillegg."),
+            p(f"Av endringene er {number(round(free / 1000, 1))} millioner kroner det departementet kaller styrking av frie inntekter. Resten er rettelsen av en feil i forslaget, og penger som følger av endringer i skatt, SFO og barnehage."),
+            table(f"Fra forslaget til vedtatt rammetilskudd for {name} i {year}, 1 000 kroner", ["", str(year)],
+                  [["Regjeringens forslag i oktober", number(grants["proposed"])], *([words, number(grants[key])] for key, words in GRANT_CHANGES.items() if grants[key]), ["Rammetilskudd etter vedtaket", number(grants["rammetilskudd"])]]),
+            p("Kilde: ", pages.web(grants["annex_url"], f"vedlegg 1 til rundskriv {grants['circular']}"), " fra Kommunal- og distriktsdepartementet, og ", pages.web(grants["page_url"], "selve rundskrivet"), f", {day(grants['dated'])}.")]
+
+
+def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> list[str]:
     """SSB's key figures of the kommune's economy, and all its residents today and projected."""
     body, figures = [], {(f["figure"], f["year"]): f for f in whole["key_figures"]}
     years = sorted({y for (_, y), f in figures.items() if f["value"] is not None})
     if years:
         rows = [[escape(f"{words}, {who}"), *(number(figures[key, y][field]) if (key, y) in figures else "ikke oppgitt" for y in years)]
                 for key, (words, _) in ECONOMY.items() for field, who in (("value", name), ("country", "landet"))]
-        body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter (SSB, tabell 12143)", ["Nøkkeltall", *years], rows),
+        body += ['<h2 id="okonomi">Økonomien</h2>', table("Prosent av brutto driftsinntekter", ["Nøkkeltall", *years], rows, ssb_table(pages, "12143")),
                  ul(f"{words}: {means}" for words, means in ECONOMY.values()),
                  p("Dette er regnskap, ikke en prognose. Vi har ikke kommunens budsjetter for årene framover. Tallene sier ikke om økonomien er god eller dårlig.")]
+    houses = [h for h in whole.get("buildings", ()) if h["maintenance_per_m2"] is not None]
+    if houses:
+        owned = [h for h in houses if h["owned_m2"]]
+        body += ['<h2 id="bygg">Byggene kommunen eier</h2>',
+                 table("Vedlikehold, kroner per kvadratmeter", ["", *(h["year"] for h in houses)], source=ssb_table(pages, "12051"), rows=
+                       [[escape(who), *("ikke oppgitt" if h[field] is None else number(h[field]) for h in houses)] for who, field in ((name, "maintenance_per_m2"), ("Landet uten Oslo", "maintenance_per_m2_without_oslo"))]),
+                 p(f"Kommunen eide {number(owned[-1]['owned_m2'])} kvadratmeter i {owned[-1]['year']} (", ssb_table(pages, "11906"), ").") if owned else "",
+                 p("Tallet er fra driftsregnskapet, så oppussing som er ført som investering, er ikke med. Det sier ikke hvordan det står til med byggene.")]
+    if robek := whole.get("robek"):
+        used = max(((y, -f["value"]) for (key, y), f in figures.items() if key == "uncovered_overspending" and f["value"] is not None), default=None)
+        body += ['<h2 id="robek">ROBEK</h2>',
+                 p(f"{escape(name)} {'sto' if robek['listed'] else 'sto ikke'} i ROBEK {day(robek['as_of'])}. ROBEK er statens register over kommuner med økonomi i ubalanse. Staten kontrollerer budsjettet deres og må godkjenne nye lån (kommuneloven § 28-3). "
+                   "Kommuner kan ha kommet til eller gått ut siden."),
+                 p(f"Merforbruk som ikke var dekket inn i {used[0]}: {number(max(0, used[1]))} prosent av brutto driftsinntekter (", ssb_table(pages, "12143", ", kommunen med foretakene sine"), ").") if used else "",
+                 p("Kilde: ", pages.web(robek["register_url"], "Kommunal- og distriktsdepartementets liste"), ", lest fra ", pages.web(robek["read_from_url"], f"kopien hos {robek['read_from']}"), f" {day(robek['read_on'])}.")]
+    if grants := whole.get("state_grants"):
+        body += _state_grants(pages, grants, name)
     residents = {(r["group_id"], r["series"], r["year"]): r["residents"] for r in whole["population"]}
     groups = sorted({g for g, _, _ in residents}, key=lambda g: (g != "group:age:all", int((re.search(r"\d+", g) or [0])[0])))
     today, ahead = sorted({y for _, s, y in residents if s == "registered"}), sorted({y for _, s, y in residents if s == "MMMM"})
@@ -556,7 +630,7 @@ def _economy_and_residents(whole: dict[str, Any], name: str) -> list[str]:
             low, high = (residents.get((group, s, year)) for s in ("LLML", "HHMH"))
             return number(residents.get((group, "MMMM", year))) + (f" ({number(low)} til {number(high)})" if low is not None and high is not None else "")
         body += ['<h2 id="innbyggere">Innbyggerne</h2>',
-                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes (SSB, tabell 14746)", ["Alder", *(f"{y}, registrert" for y in today), *ahead],
+                 table("Innbyggere: registrert, og SSBs framskriving i hovedalternativet med lavt og høyt alternativ i parentes", ["Alder", *(f"{y}, registrert" for y in today), *ahead], source=ssb_table(pages, "14746"), rows=
                        [["Alle" if g == "group:age:all" else group_words(g), *(number(residents.get((g, "registered", y))) for y in today), *(cell(g, y) for y in ahead)] for g in groups])]
     return body
 
@@ -617,7 +691,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             "<h2>Tjenestene kort</h2>", ul(short),
             p("<strong>Tallene sier ikke hva loven krever.</strong> Regnskapet viser hva kommunen brukte, ikke det laveste nivået loven tillater. Et lavere tall er ikke en innsparing noen har funnet."),
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
-            *(_economy_and_residents(whole, names[code]) if whole else []),
+            *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
@@ -627,6 +701,116 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             table(f"Regnskap {line['year']} (SSB KOSTRA)", ["Kommune", "Netto, 1000 kr", "Andel av netto driftsutgifter, prosent", "Brukere", "Netto per bruker, kr", "Netto per innbygger i gruppen, kr"],
                   [[pages.to(here, f"kommune/{r['region_code']}.html", r["region_name"]), *(number(r[f]) for f in ("net", "net_share_of_kommune_net_pct", "users", "net_kroner_per_user", "net_kroner_per_resident"))] for r in rows])],
             ["service_area_kommuner"], f"service-area/{quote(area['id'], safe='')}", ["service_areas.json"])
+
+
+def ministry_file(name: str) -> str:
+    """The page of a ministry. share.js plainAddress makes the same name."""
+    return "departement/" + re.sub(r"[^a-z]+", "-", name.lower().translate(str.maketrans({"æ": "ae", "ø": "o", "å": "a"}))) + ".html"
+
+
+def _money(value: int) -> str:
+    return number(round(value / 1e6))
+
+
+def _quoted(passage: dict[str, Any]) -> str:
+    return escape(passage["text"]) + (ul(map(escape, passage["items"])) if passage["items"] else "")
+
+
+def _ministry(pages: _Pages, here: str, name: str, m: dict[str, Any]) -> list[str]:
+    """One ministry as ministry.js shows it: the AI summary, Riksrevisjonen's findings, whom the services are for, the budget and the staff."""
+    body = _brief(pages, m["brief"], name, "departementet", "tall fra denne siden") if m["brief"] else [p("KI-oppsummeringen er ikke med denne gangen. Den vises bare når alle tallene den bygger på, er hentet og uendret.")]
+
+    def missing(id_: str, title: str, what: str, href: str, words: str) -> list[str]:
+        """A part the build could not fetch, as ministry.js says it: never as zero or none."""
+        return [f'<h2 id="{id_}">{title}</h2>', p(f"Vi fikk ikke hentet {what} da siden ble bygget. Det betyr ikke at det ikke finnes. ", pages.web(href, words), ".")]
+    if m["audits"] is None:
+        body += missing("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre", "rapportene fra Riksrevisjonen", "https://www.riksrevisjonen.no/rapporter/", "Se rapportene hos Riksrevisjonen")
+    else:
+        body += ['<h2 id="riksrevisjonen">Hva Riksrevisjonen mener bør bli bedre</h2>',
+                 p("Sitatene er hentet ordrett fra innstillingene, der Stortingets kontroll- og konstitusjonskomité gjengir rapportene. Hva departementet har gjort etterpå, står ikke her.") if m["audits"]
+                 else p("Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet, blant dem Stortinget har behandlet siden høsten 2023.")]
+        for r in m["audits"]:
+            body += [f"<h3>{escape(r['title'])}</h3>",
+                     p(f"Dokument 3:{r['number']} ({escape(r['session'])}). ", f"Kritikk: {escape(', '.join(r['own_grades']))}. " if r["own_grades"] else "Karakteren i rapporten navngir ikke dette departementet. " if r["grades"] else "Ingen karakter. ",
+                       pages.web(r["recommendation_url"], "Stortingets behandling"), ", ", pages.web(r["document_url"], "hele rapporten"), "."),
+                     (p("Dette fant Riksrevisjonen:") + ul(map(escape, r["conclusions"]))) if r["conclusions"] else "",
+                     (p("Slik ordlegger Riksrevisjonen kritikken:") + ul(map(_quoted, r["graded_sentences"]))) if r["graded_sentences"] else "",
+                     (p("Kritikk i rapporten som ikke navngir dette departementet:") + ul(map(_quoted, r["other_graded_sentences"]))) if r["other_graded_sentences"] else "",
+                     (p("Dette anbefaler Riksrevisjonen:") + ul(escape(x["text"]) for x in r["advice"])) if r["advice"] else ""]
+    if m["lines"] is None:
+        body += missing("brukere", "Hvem tjenestene er for, og hva som kommer", "tallene på brukere og innbyggere", "https://www.ssb.no/", "Se tallene hos SSB")
+    elif m["lines"]:
+        body += ['<h2 id="brukere">Hvem tjenestene er for, og hva som kommer</h2>',
+                 p("Tallene er eksempler vi har valgt. Tallene framover er et regnestykke der like stor del av hver aldersgruppe bruker tjenesten som i dag. De er ikke en prognose.")]
+        for r in m["lines"]:
+            how, cost = "SSBs framskriving" if r["kind"] == "right" else "regnestykke", r["cost"]
+            unit, ahead = "" if r["unit"] == "personer" else f" {r['unit']}", {x["year"]: x["value"] for x in r["ahead"] or [] if x["alternative"] == "MMM"}
+            years = {**{y: number(v) for y, v in sorted(r["years"].items())[-5:]}, **{f"{y}, {how}": number(v) for y, v in sorted(ahead.items())}}
+            body += [f"<h3>{escape(r['title'])}</h3>", p(f"{number(r['value'])}{escape(unit)} {escape(r['means'])}, {escape(r['year'])}. Kilde: ", pages.web(r["url"], f"SSB, tabell {r['table']}"), "."),
+                     table(r["title"] + (f" ({r['unit']})" if unit else ""), ["År", "Tall"], [[escape(y), v] for y, v in years.items()]),
+                     p(f"Budsjettet for {cost['year']} har {_money(cost['amount'])} millioner kroner til dette (kapittel {int(cost['chapter'])}). Det er {number(cost['each'])} kroner for hver, i snitt.") if cost else ""]
+    if m["budget"]:
+        b = m["budget"]
+        body += [f'<h2 id="budsjett">Statsbudsjettet for {b["year"]}</h2>',
+                 p(f"{_money(b['now'])} millioner kroner er vedtatt for {b['year']}, mot {_money(b['before'])} millioner i budsjettet for {b['year_before']}. Lån, kapital og overføringen til oljefondet er ikke med."),
+                 table("Kapitlene i millioner kroner, ikke justert for prisvekst", ["Kapittel", str(b["year_before"]), str(b["year"])],
+                       [[pages.web(c["url"], f"{int(c['chapter'])} {c['chapter_title']}"), _money(c["before"]), _money(c["now"])] for c in b["chapters"]])]
+    else:
+        body += missing("budsjett", "Statsbudsjettet", "statsbudsjettet", "https://statsregnskapet.dfo.no/", "Se bevilgningene hos DFØ")
+    if not m["staff"]:
+        body += missing("ansatte", "Hvor mange som arbeider der", "tallet på årsverk", "https://www.ssb.no/statbank/table/12623", "Se tallene hos SSB")
+    else:
+        s = m["staff"]
+        body += ['<h2 id="ansatte">Hvor mange som arbeider der</h2>', table("Avtalte årsverk i departementet og virksomhetene under det", ["År", "Årsverk"], [[y, number(v)] for y, v in sorted(s["fte"].items())], ssb_table(pages, str(s["table"])))]
+    return body
+
+
+def _ministry_hearings(pages: _Pages, name: str) -> list[str]:
+    """The hearings ministry.js shows on the ministry's page. A plain page has no clock, so it lists the deadlines from the day of the law data on and says that day."""
+    title, held = '<h2 id="horinger">Høringer</h2>', pages.data("hearings.json", {})
+    source = "https://www.regjeringen.no/no/dokument/hoyringar/id1763/"
+    if not held:
+        return [title, p("Vi fikk ikke hentet høringene da siden ble bygget. Det betyr ikke at det ikke finnes. ", pages.web(source, "Se dem hos regjeringen.no"), ".")]
+    since, sent = str((pages.build["build"].get("law_data_as_of") or {}).get("laws") or "")[:10], held["ministry_consultations"]
+    mine = {d[0] for d in pages.data("documents.json") if name in (d[12] or [])}
+
+    def end(h: dict[str, Any]) -> str:
+        return h.get("deadline") or h.get("input_deadline") or h.get("start") or ""
+
+    def line(h: dict[str, Any]) -> str:
+        who = h["committee"] if "cases" in h else h["ministry"]
+        what = "Frist" if "cases" not in h or h["input_deadline"] else "Holdes"
+        return f"{what} {day(end(h))}: " + pages.web(h["url"], h["cases"][0]["title"] if "cases" in h else h["title"]) + (f" ({escape(who)})" if who else "")
+    coming = sorted((h for h in [*held["storting_hearings"], *(sent or [])] if end(h)[:10] >= since and end(h) and not h.get("cancelled")), key=end)
+    own = [h for h in coming if h.get("ministry") == name]
+    others = [h for h in coming if h.get("ministry") != name and any(law["document_id"] in mine for law in h["laws"])]
+    dated, saved = any(c["deadline"] for c in sent or []), max((c["list_saved"] for c in sent or [] if c["list_saved"]), default=None)
+    return [title, p(f"Her står høringer med frist {day(since)} eller senere. Noen av fristene kan ha gått ut når du leser dette."),
+            *([p("Sendt ut av departementet:") + ul(map(line, own)) if own else p("Vi fant ingen fra dette departementet.")] if dated else []),
+            p("Høringer som nevner en lov der Lovdata oppgir dette departementet. Et program har funnet lovens navn i tittelen eller omtalen, og det kan ta feil. [Ikke validert]") + ul(map(line, others)) if others
+            else p("Vi fant ingen " + ("andre " if dated else "") + "høringer som nevner en lov der Lovdata oppgir dette departementet."),
+            p("Høringene fra departementene er fra ", pages.web(source, "listen hos regjeringen.no"), f", lagret {day(saved)}. Nye høringer og endrede frister etter den dagen er ikke med.") if saved
+            else "" if dated else p("Fristene for høringene fra departementene er ikke i dataene våre. ", pages.web(source, "Se dem hos regjeringen.no"), ".")]
+
+
+def _ministries(pages: _Pages) -> None:
+    listing, held = "departementer.html", pages.data("ministries.json", {})
+    rows, files = sorted(held.get("rows", []), key=lambda r: r["ministry"].lower()), {f["ministry"]: f["file"] for f in held.get("files", [])}
+    if not rows:
+        pages.write(listing, "Departementer", [p("Dette bygget har ingen departementer.")], [])
+        return
+
+    def said(r: dict[str, Any]) -> str:
+        name, head = r["ministry"], (r.get("short") or {}).get("headline")
+        words = pages.to(listing, ministry_file(name), name) if name in files else escape(name)
+        return words + f": {number(r['laws'])} lover og {number(r['regulations'])} forskrifter" + (f". [{KI_STATEMENTS[head['kind']]}] {escape(head['text'])} ({escape(head['mark'])})" if head else "")
+    pages.write(listing, "Departementer", [
+        p("Hvert departement med statsbudsjettet, hvem tjenestene er for, hva Riksrevisjonen har funnet, og ideer til forbedring.") if files else p("Vi fikk ikke hentet budsjettet, brukertallene, årsverkene eller rapportene fra Riksrevisjonen da siden ble bygget."), ul(map(said, rows))], ["ministries"], "departementer", ["ministries.json"])
+    for name, file in files.items():
+        here = ministry_file(name)
+        heard = [f for f in ("hearings.json",) if (pages.out / "data" / f).is_file()]
+        pages.write(here, name, _ministry(pages, here, name, pages.data(file)) + _ministry_hearings(pages, name), ["ministries", *(["hearings"] if heard else [])],
+                    f"departementer/{quote(name, safe='')}", [file, *heard])
 
 
 def _service_areas(pages: _Pages, areas: list[dict[str, Any]]) -> None:
@@ -655,6 +839,30 @@ def _service_areas(pages: _Pages, areas: list[dict[str, Any]]) -> None:
         pages.write(here, area["label"], body, ["service_area"], f"service-area/{quote(area['id'], safe='')}", ["service_areas.json"])
 
 
+CHECKLIST_SERVICES = ("service_type:byggesaksbehandling", "service_type:forhaandskonferanse-i-byggesak")  # the same two as in checklists.js
+
+
+def _checklists(pages: _Pages, here: str) -> list[str]:
+    """DiBK's checklists for building permits, briefly: each point by theme with its legal basis, and what a language model asks about it."""
+    points = pages.data("building_checklists.json", {"points": []})["points"]
+    if not points:
+        return []
+    themes: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for x in points:
+        themes[x["theme"] or "Uten tema"].append(x)
+    asked = [(x, d) for x in points for d in x["doubts"]]
+    where = lambda s: pages.section(here, s["section_id"], _basis_name(s))  # noqa: E731
+    body = ["<h2>Sjekklister for byggesak</h2>", p(f"{number(len(points))} punkter fra ", pages.web(DIBK_LISTS, "DiBKs nasjonale sjekklister"), ", ord for ord. Der en annen enn DiBK eier punktet, står det ved punktet.")]
+    if asked:
+        body += ["<h3>Hjemler KI stiller spørsmål ved</h3>", p(f"Analyse fra KI ({ai_wrote([dict(d, drafted=d['written_on']) for _, d in asked])}). {DRAFT} KI mener at stedet ser ut til å handle om noe annet enn det punktet spør om."),
+                 ul(f"{escape(x['number'])} {escape(x['name'])} {'En av hjemlene' if len(x['basis']) > 1 else 'Hjemmelen'} er: {escape(d['basis_as_written'])}. KI mener: {escape(d['why_nb'])} I {where(d['section'])} står det: «{escape(d['quote'])}» "
+                    + (f"KI foreslår: {escape(d['should_be'])}." if d["should_be"] else "KI har ikke funnet et sted som passer bedre.") for x, d in asked)]
+    for theme, own in themes.items():
+        body += [f"<h3>{escape(theme)}</h3>", ul(f"{escape(x['number'])} {escape(x['name'])}" + (f" (punkt fra {escape(x['owner_name'])})" if x["owner_name"] != "DiBK" else "")
+                 + (f" Hjemmel: {escape('; '.join(b['as_written'] for b in x['basis']))}." if x["basis"] else "") for x in own)]
+    return body
+
+
 def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
     types, listing, area_label = pages.data("service_types.json", []), "tjenester.html", {x["id"]: x["label"] for x in areas}
     texts: dict[str, dict[str, Any]] = {}
@@ -679,10 +887,12 @@ def _service_types(pages: _Pages, areas: list[dict[str, Any]]) -> None:
             body.append(p(f"KI mener at paragrafen sier noe om dette: {escape(ROLE.get(b['role'], b['role']))}. {DRAFT}"))
             if b["section_id"] in texts:
                 body.append("<blockquote>" + "".join(p(escape(x)) for x in (texts[b["section_id"]]["text"] or "").splitlines() if x.strip()) + "</blockquote>")
+        if t["id"] in CHECKLIST_SERVICES:
+            body += _checklists(pages, here)
         if t["registered_services"]:
             body += ["<h2>Registrert av kommuner i Felles datakatalog</h2>", p(f"At de hører til denne tjenesten, er vårt forslag. {DRAFT}"),
                      ul(pages.web(r["catalogue_page"], r["title"]) + f", {escape(r['authority_name'] or 'uten navn på organet')}" for r in t["registered_services"])]
-        pages.write(here, t["label"], body, ["service_type", "section"], f"service-type/{quote(t['id'], safe='')}", ["service_types.json"])
+        pages.write(here, t["label"], body, ["service_type", "section", *(["building_checklists"] if t["id"] in CHECKLIST_SERVICES else [])], f"service-type/{quote(t['id'], safe='')}", ["service_types.json"])
 
 
 def _lovlab(pages: _Pages, areas: list[dict[str, Any]], counted: dict[str, dict[str, int]]) -> None:
@@ -835,6 +1045,7 @@ def _outdated(pages: _Pages) -> None:
 # The way in: the page under les/, what it is called, and what it holds. The front page and les/index.html give the same list.
 WAYS_IN = [
     ("kommuner.html", "Kommune", "hva hver kommune brukte på tjenestene, økonomi, innbyggere og SSBs framskriving, og for noen en oppsummering fra KI"),
+    ("departementer.html", "Departementer", "statsbudsjettet, hvem tjenestene er for, funn fra Riksrevisjonen og ideer til forbedring, departement for departement"),
     ("tjenester.html", "Tjenester", "tjenester kommunene yter, med lovteksten de bygger på"),
     ("tjenesteomrader.html", "Brukere og kostnad", "tjenesteområdene for hele landet og kommune for kommune"),
     ("lovlab.html", "Lovlab", "hva som er koblet til en paragraf, og regnestykket laben gjør"),
@@ -864,11 +1075,12 @@ def _index(pages: _Pages) -> None:
         p(LEADS_TO),
         p("Det som står etter #, lages i nettleseren og kan ikke hentes. Innholdet finnes igjen her:"),
         ul(["<code>#kommune/1103</code> og <code>#service-area-kommune/…/1103</code>: kommunen med nummer 1103 i " + pages.to(here, "kommuner.html", "listen over kommuner"),
+            "<code>#departementer/…</code>: departementet i " + pages.to(here, "departementer.html", "listen over departementer"),
             "<code>#service-type/…</code>: " + pages.to(here, "tjenester.html", "tjenester"), "<code>#service-area/…</code>: " + pages.to(here, "tjenesteomrader.html", "brukere og kostnad"),
             "<code>#document/law:2005-06-17-64</code>, <code>#section/…</code> og <code>#lab/…</code>: loven med den datoen og det nummeret i " + pages.to(here, "lover.html", "lover") + " eller " + pages.to(here, "forskrifter.html", "forskrifter"),
             "<code>#law-decision/…</code>: " + pages.to(here, "stortinget.html", "lovvedtak"), "<code>#form/…</code>: " + pages.to(here, "skjemaer.html", "skjemaer")]),
         "<h2>Ikke med på disse sidene</h2>",
-        p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, departementene, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
+        p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
 
@@ -897,6 +1109,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _lists_of_documents(pages, documents)
     _service_areas(pages, areas)
     _kommuner(pages, areas, services["kommuner"])
+    _ministries(pages)
     _service_types(pages, areas)
     _lovlab(pages, areas, counted)
     _storting(pages)
@@ -907,7 +1120,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _index(pages)
     pages.check()
     (pages.root / "portal.js").write_text(TO_THE_PORTAL, "utf-8")
-    robots = "User-agent: *\nAllow: /\n"
+    robots = "User-agent: *\nAllow: /\nDisallow: /demo/\n"  # the demos hold invented cases (issue #638)
     if site_url:
         base = site_url.rstrip("/")
         robots += f"\nSitemap: {base}/sitemap.xml\n"

@@ -305,7 +305,9 @@ def whole_kommune(residents: int, known_before: bool) -> dict:
 
     def people(count: int) -> dict:
         return {"registered": count, "projected": {"MMMM": {"2030": count + 1, "2040": count + 2}, "LLML": {"2030": count - 1, "2040": count - 2}, "HHMH": {"2030": count + 3, "2040": count + 4}}}
-    return {"key_figures": [{"figure": "net_operating_result", "years": years(-0.4, 3.2)}, {"figure": "free_reserve", "years": years(6.1, 7.9)}, {"figure": "net_loan_debt", "years": years(16.3, 17.5)}],
+    return {"buildings": {"2024": {"maintenance_per_m2": 90 if known_before else None, "maintenance_per_m2_without_oslo": 116, "owned_m2": 1000 if known_before else None},
+                          "2025": {"maintenance_per_m2": 40, "maintenance_per_m2_without_oslo": 112, "owned_m2": 931822}},
+            "key_figures": [{"figure": "net_operating_result", "years": years(-0.4, 3.2)}, {"figure": "free_reserve", "years": years(6.1, 7.9)}, {"figure": "net_loan_debt", "years": years(16.3, 17.5)}],
             "population": {"year": "2026", "groups": [{"group_id": "group:age:all", **people(residents * 20)}, {"group_id": "group:age:1-5", **people(residents)}, {"group_id": "group:age:80+", **people(residents * 2)}]}}
 
 
@@ -345,6 +347,7 @@ STORTING_HEARINGS = [hearing_record(2, "Endringer i lov om prøving", "2020-05-0
 MINISTRY = [{"id": f"regjeringen:consultation:{n}", "title": title, "summary": summary, "published": published, "url": f"https://www.regjeringen.no/no/dokumenter/horing/id{n}/",
              "provenance": {"retrieved_at": "2026-12-22T12:00:00Z"}} for n, title, summary, published in (
     (11, "Høring om noe annet", "Kommunal- og distriktsdepartementet sender på høring.", "2026-12-01"), (12, "Høring om prøveloven", None, "2026-12-02"))]
+MINISTRY[1] |= {"ministry": "Finansdepartementet", "deadline": "2021-02-01", "status_as_written": "På høring", "list_saved": "2020-12-24"}   # as from a saved list
 REGJERINGEN = dict(source="regjeringen.no", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: regjeringen.no")
 DECISION = "vedtak-201920-132"
 
@@ -646,7 +649,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
+        if route.path in ("/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/service-prototypes", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -1757,7 +1760,7 @@ def test_a_service_area_says_what_the_service_is_in_the_projects_unreviewed_word
 def test_parts_of_a_gross_figure_that_do_not_add_up_stop_the_build(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_buildings", "kommune_population"):
         build.tables.pop(name)
     wrong = json.loads(json.dumps(KOMMUNE_COSTS[1]))
     wrong["lines"][0]["transfers"] = 99
@@ -1792,7 +1795,7 @@ def test_the_projection_rows_are_checked_and_counted(tmp_path: Path):
 def test_a_link_or_an_account_that_does_not_fit_stops_the_build(tmp_path: Path, links: list, costs: list, check: str):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_buildings", "kommune_population"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in links), "utf-8")
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs), "utf-8")
@@ -1810,7 +1813,7 @@ def test_a_service_areas_linked_section_is_one_its_service_types_are_read_from_o
     """Issue #225: the hard check that holds the two curated files together."""
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_buildings", "kommune_population", "service_type", "service_type_basis", "service_type_description", "catalogue_service", "service_type_catalogue_service", "section_service_tie"):
         build.tables.pop(name)
     (tmp_path / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in [dict(AREA_LINKS[0], outside_service_types=reason), AREA_LINKS[1]]), "utf-8")
     write_types(tmp_path, [type_record(TYPE, "Prøving for barn", bases)])
@@ -1907,7 +1910,7 @@ def test_a_law_decision_that_became_two_laws_carries_both(tmp_path: Path):
 def test_a_kommune_with_no_users_is_a_count_of_zero_and_not_a_missing_count(tmp_path: Path):
     build = make_build(tmp_path)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_population"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_buildings", "kommune_population"):
         build.tables.pop(name)
     zero = kommune_costs("1820", "Alstahaug", 200, 150, None, 5)
     zero["lines"][0]["per_user"] = dict(zero["lines"][0]["per_user"], users=0)
@@ -2488,7 +2491,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
+        if route.path in ("/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/service-prototypes", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -2508,6 +2511,8 @@ def test_hearings_come_by_deadline_and_a_feed_that_was_not_read_is_not_an_empty_
     assert [h["may_concern_kommuner"] for h in data["storting_hearings"]] == [True, False]
     assert [c["id"] for c in data["ministry_consultations"]] == ["regjeringen:consultation:12", "regjeringen:consultation:11"]
     assert not any(c["may_concern_kommuner"] for c in data["ministry_consultations"])   # the ministry's own name is no sign
+    given = {"ministry": "Finansdepartementet", "deadline": "2021-02-01", "status_as_written": "På høring", "list_saved": "2020-12-24"}   # from a saved list
+    assert [{k: c[k] for k in given} for c in data["ministry_consultations"]] == [given, dict.fromkeys(given)]
     case = next(c for c in get(api, f"/v1/law-decisions/{DECISION}")["data"]["cases"] if c["id"] == "storting:case:900")
     assert [h["id"] for h in case["hearings"]] == ["storting:hearing:2"]
     build = make_build(tmp_path / "two")

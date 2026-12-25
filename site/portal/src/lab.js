@@ -326,7 +326,7 @@ async function kommuneView(asked) {
   drawAreas();
   drawChanged();
   const services = el("section", { class: "group", id: "k-tjenester", tabindex: "-1" }, el("h2", { class: "small" }, "Tjenestene og paragrafene bak dem"),
-      el("p", {}, number(mine.length) + " tjenester prosjektet har funnet i lovene. Listen er skrevet av en KI-økt ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
+      el("p", {}, number(mine.length) + " tjenester prosjektet har funnet i lovene. Listen er skrevet av KI" + (aiWrote(mine) ? " (" + aiWrote(mine) + ")" : "") + " ut fra lovteksten. Ingen som kjenner fagfeltet, har validert den, og den er ikke fullstendig. Rollen ved hver paragraf er prosjektets lesning."),
       el("p", { class: "finn" }, el("label", { for: "tjeneste-finn" }, "Finn en tjeneste eller en paragraf"), find), findSays, findNone,
       groups.map(g => g.box),
       el("details", { class: "servicegroup" }, el("summary", {}, "Slik er listen laget"),
@@ -349,29 +349,33 @@ async function kommuneView(asked) {
       el("ul", { class: "list" }, el("li", {}, link("duties", "Mulige plikter, lov for lov"), el("div", { class: "soft" }, number(duties.page.candidates) + " paragrafer i " + number(duties.page.laws) + " lover")),
         el("li", {}, link("duties/forskrift", "Mulige plikter i forskrifter")), el("li", {}, link("supervision", "Paragrafer som kan gi staten tilsyn med kommunen, eller en sanksjon mot den"))),
       el("p", { class: "soft" }, "Alt samlet for ett tjenesteområde får du ved å velge et av lovtallene i tabellen over.")) : null;
-    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null;
+    const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, robek = whole ? robekPart(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null, state = whole ? statePart(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
     const alike = side ? sameFuture(side, chosen) : null;
     const jumps = el("p", { class: "tabs row" },
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
+      robek ? jump("k-robek", "ROBEK") : null,
+      state ? jump("k-stat", "Pengene fra staten") : null,
       economy ? jump("k-okonomi", "Økonomi") : null,
       jump("k-omrader", "Tjenesteområder"),
+      houses ? jump("k-bygg", "Bygg") : null,
       alike ? jump("k-samme", "Samme framtid") : null,
       heardTab,
       touchedTab,
       overview ? jump("k-krav", "Krav") : null,
-      jump("ta-med", "Kopier notat"));
+      jump("ta-med", "Ta med videre"));
     const picture = whole ? el("div", { class: "outlook" }) : null;   // drawn when it stands on the page, since the pictures take their size from it
     show(trailBar(), el("div", { class: "kommunehode" }, el("div", {}, lens() === "kommuneleder" ? el("p", { class: "overline" }, "Kommuneleder" + (home && !other ? " · din kommune" : "")) : null,
         el("h1", { class: "small" }, chosen.name)), panel, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
       other ? el("p", { class: "note not-in-note" }, "Du ser på " + chosen.name + ". Din kommune er " + home.name + ". ", link("kommune/" + enc(home.code), "Gå til " + home.name), " ", mineNow) : !home ? el("p", { class: "not-in-note" }, mineNow) : null,
       foundHere || saved ? el("p", { role: "status", class: "not-in-note" }, foundHere ? "Du ser ut til å være i " + chosen.name + ". Feil kommune? Velg «Bytt kommune». " : null, saved ? chosen.name + " er lagret som din kommune i denne nettleseren." : null) : null,
-      said,
+      said || (whole ? noSummary(chosen.name, chosen.code) : null),   // a request that failed says nothing about the summary
       decisionsFor(sheets, chosen.code, !!said),
       picture || jumps,
       areaTable,
+      houses,
       alike,
       ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null,
       heard && heard.section,
@@ -380,7 +384,7 @@ async function kommuneView(asked) {
       folded,
       notKnown(chosen.name, !!said),
       caveats(types));
-    if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
+    if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, robek, state, economy, jumps });
     foot(...[types, areas, duties, whole, side, hearingsBody].filter(Boolean));
     return;
   }

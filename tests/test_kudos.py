@@ -130,6 +130,51 @@ def test_who_is_a_person(text, person):
     assert people.names_a_person(text) is person
 
 
+# The forms QA found on the portal after #670. The names are made up: a test names no private person either (AGENTS.md, rule 3).
+@pytest.mark.parametrize("text", [
+    "Jf. EU-domstolens sak 145/86 (Testesen mot Prøvesen) og Rt. 2010 side 134.", "Testesen mot staten ble avgjort i 2001.", "Kommisjonen mot Testesen.",
+    "Vitnet kunne spørres, jf. Testesen v. Estonia para 59 og 62.", "Se Testesen and others v. Belgium (1984).", "Se Testesen vs. the United Kingdom.",
+    "Jf. sak C 273/00 Testesen 12. desember 2002.", "EU-domstolens dom i sak C-533/11 Testesen, der det ble slått fast.", "Viste til sak C-20/12 Testesen m.fl., og skrev videre.",
+    "Se blant annet C-679/16 Finland, C-160/96 Testesen og C-1/02 Philips.", "Forente saker C-502/01 og C-31/02 Testesen-Prøvesen og Eksempelsen.", "Se for eksempel sak C-159/90 Testesen premiss 17.",
+    "Forutsetning i sak C -9/02 (Testesen) om omgåelse.", "Dommen 1. mai 2003 i sak C 1/02 2. juni 2003 Testesen.", "Forenede saker 286/82 og 26/83 Testesen and Carbone.", "Jf. Testesen 33/89 og Philips C-1/89.",
+    "Dette heter det i Testesen-dommen.", "I Testesen-saken uttales det (avsnitt 559).", "Den såkalte «Testesen»-saken.", "Den såkalte Testesen-paragrafen.", "Rettens dom i Testesensaken avsnitt 510.",
+    "7. NOU 1996: 15 Testesensaken", "Etter artikkel 6, jf. saken Testesen mot Frankrike (1/98).", "I saken mot Testesen m.fl. ble to dømt.", "Rwandadomstolens dom mot Testesen og andre.",
+    "That was held in the Testesen case.", "See, inter alia, the Testesen judgement of 24 April 1990.", "It was held in the case of Testesen.", "EMDs dom 12. juni 2012 i saken Testesen og andre mot Norge.",
+    "Jf. Rt. 2001 s. 1 (Testesen).", "Jf. Rt 2001 s 1 (Testesen).", "Jf. Rt. 2001 side 1 (Testesen), der retten sa det samme.", "Se HR-2020-1-A (Testesen) avsnitt 5.", "Se HR-2020-1-A («Testesen»).", "Se Rt-2001-1 (Testesen).",
+    "Se Rt. 2001 s. 1 (Testesen mot Prøvesen).", "Se Rt. 2001 s. 1 (Henkel) og Rt. 2002 s. 2 (Testesen)."])
+def test_a_private_party_in_a_case_is_a_person_in_each_form_a_case_is_cited_in(text):
+    assert people.names_a_person(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Jf. sak C 144/06 P Henkel v. OHIM og sak C 238/06 P Develey v. OHIM.", "Dom 8. april 2003 i forente saker C 53/01 og 55/01 Linde.", "Jf. EF-domstolens dom i sak 244/00 Van Doren 8. april 2003.",
+    "Jf. sak C 251/95 Sabel 11. november 1997 og C 39/97 Canon.", "Avgjørelse i sak C-19/13 (Fastweb).", "EU-domstolens avgjørelse i C-290/21 (AKM) er nærliggende.", "Sak C-131/01 Commission vs. Italy.",
+    "Jf. Shell-dommen og Canal Digital-saken.", "Dommen fra 2016 (Bremangerdommen) og Fusa-dommen.", "Saka Tre Traktörer mot Sverige.", "Sak E-9/00 EFTAs overvåkingsorgan mot Kongeriket Norge.",
+    "Jf. saken A mot Norge.", "I.M. mot Frankrike og M.S.S.-dommen.", "Sak C-20/12, Departementet mener.", "Dom C-49/11 av 5. juli 2012.", "Se sak C-215/01. I denne saken var det et foretak.",
+    "Direktiv 2005/36/EF og Rådsdirektiv 98/30/EF.", "Rådsforordning 384/96 av 22. desember 1995.", "Se retningslinjer 2002/C 165/03 Markedsanalyser.", "Rundskriv T-2/09 kapittel 2.3.", "Uttrykket «Eiendommen kan bare deles» er nytt.",
+    "Regler for Finnmarkseiendommen.", "Når saken er avgjort, og Voldgiftsdommen foreligger.", "I saken mot én aktør kan det komme frem.", "Søksmål i saken mellom Datatilsynet og Statens vegvesen.",
+    "Aarbakke m.fl.: Aksjeloven og allmennaksjeloven.", "In this case, the Court finds that it is so.",
+    "Jf. Rt. 2001 s. 1 (Skattedirektoratet).", "Jf. Rt. 2001 side 1 (Staten).", "Se HR-2020-1-A (Danske Bank).", "Se Rt-2001-1 (Henkel).", "Se Rt. 2001 s. 1 (Fusa-dommen).", "Se Rt. 2001 s. 1 (A).",
+    "Se Rt. 2001 s. 1 (dissens 3–2).", "Se Rt. 2001 s. 1 (se omtalen i kapittel 5)."])
+def test_a_body_a_company_a_mark_a_place_or_a_letter_in_a_case_is_no_person(text):
+    assert not people.names_a_person(text)
+
+
+def test_the_official_title_of_a_statute_stays_and_the_name_in_it_goes_anywhere_else():
+    """Law 2023-06-09-26. The title is read from the repository's list of laws, so that no name is written here."""
+    title = json.loads((Path(__file__).parents[1] / "core/connectors/public_services/public_services/reference/no_current_laws.json").read_text("utf-8"))
+    [title] = [found["2023-06-09-26"]["title"] for found in title.values() if isinstance(found, dict) and isinstance(found.get("2023-06-09-26"), dict)]
+    name = title.split("straffesaken mot ")[1].split(" i Baneheia-saken")[0]
+    assert not people.names_a_person(title) and not people.names_a_person(f"Endres ved {title}, i kraft straks.") and not people.parties(title)
+    assert people.names_a_person(f"{title} Se {name}.") and people.names_a_person(f"Saken mot {name}.") and people.names_a_person(f"{title} Se Kari Testesen.")
+
+
+def test_a_case_with_a_private_party_goes_from_a_bill_kept_from_before_too():
+    kept = {"heading": "Til § 4", "under": [], "page": 1, "text": "Første avsnitt.\n\nJf. sak C-1/02 Testesen.\n\nJf. sak C-2/02 Henkel.", "paragraphs_left_out": 1}
+    [only] = bills.cleaned({"id": "x", "passages": [kept], "headings_that_name_a_person": 0})["passages"]
+    assert only["text"] == "Første avsnitt.\n\nJf. sak C-2/02 Henkel." and only["paragraphs_left_out"] == 2
+
+
 def test_a_file_that_is_no_pdf_or_holds_no_text_is_not_read():
     for body in (b"<html>", pdf([])):
         with pytest.raises(NotRead):

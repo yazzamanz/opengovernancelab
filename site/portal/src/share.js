@@ -47,6 +47,7 @@ const PLAIN_LISTS = {
   catalogue: "tjenester",
   "changed-sections": "endringer",
   changes: "endringer",
+  departementer: "departementer",
   duties: "plikter",
   form: "skjemaer",
   forms: "skjemaer",
@@ -61,6 +62,8 @@ const PLAIN_LISTS = {
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
 };
+// The plain page of a ministry, named as plainpages.ministry_file names it. Stortinget and Statsministerens kontor have laws but no page of their own.
+const ministryPage = name => /departementet$/.test(name) ? "departement/" + name.toLowerCase().replace(/[æøå]/g, c => ({ æ: "ae", ø: "o", å: "a" })[c]).replace(/[^a-z]+/g, "-") : "departementer";
 const PORTAL = location.origin + location.pathname, FOLDER = PORTAL.replace(/[^/]*$/, "");   // read once: the address bar changes below
 function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
@@ -68,6 +71,7 @@ function plainAddress(hash, documentId) {
   const file = id => id.replace(/^[^:]*:/, "").replace(/[^A-Za-z0-9_-]+/g, "-"), whole = id => "dokument/" + id.replace(/:/g, "-");
   const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
   const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
+    : name === "departementer" && args[0] ? ministryPage(args[0])
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
     : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
@@ -263,7 +267,7 @@ const MENU_OF = {
   "changed-sections": "lover",
   changes: "lover",
   decision: "kommune",
-  departementer: "kommune",
+  departementer: "stortinget",
   document: "lover",
   duties: "kommune",
   "duties-doc": "kommune",
@@ -378,7 +382,7 @@ function route() {
     : name === "changed-sections" ? changedSectionsView(args[0])
     : name === "changes" ? changesView()
     : name === "decision" ? decisionView(args[0])
-    : name === "departementer" ? (args.length ? ministryView(args.join("/")) : ministriesView())
+    : name === "departementer" ? (args.length ? ministry.open(...args) : ministriesView())
     : name === "document" ? documentView(args.join("/"))
     : name === "duties" ? dutiesView(args[0])
     : name === "duties-doc" ? dutiesDocument(args[0])
@@ -439,7 +443,7 @@ const AREA_OF = {
   "changed-sections": "endringer",
   changes: "endringer",
   decision: "kommune",
-  departementer: "kommune",
+  departementer: "stortinget",
   document: "paragraf",
   duties: "kommune",
   "duties-doc": "kommune",

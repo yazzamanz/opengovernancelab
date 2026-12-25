@@ -117,3 +117,55 @@ def test_ssb_answers_with_our_figure(part):
         assert exact_figures.differs(part, exact_figures.fetch) is None
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         pytest.skip(f"SSB cannot be reached: {error}")
+
+
+# --- figures a sentence tells in words, and users (issue #668) -----------------------------------------------------------------
+
+LOOK, PAGE = {"contents": ["KOSaarsgebyravlo0000"], "regions": ["1508", "EAK"], "years": ["2024", "2025"]}, "https://www.ssb.no/statbank/table/11789"
+
+
+def test_the_users_of_a_line_have_the_row_the_connector_reads():
+    from ssb_pxweb.users import TABLES
+    [part] = ssbexact.parts_of("service_area_cost_kommune", "users", {"region_code": "3336", "cost_id": "cost:barnehage", "users": 56}, {**LINE, "users_year": "2025"}, {})
+    table, said = asked(part)
+    spec = TABLES[table]
+    assert part["value"] == 56 and part["label"] == "Barn i barnehage, 2025" and said["valueCodes[ContentsCode]"] in spec["contents"] and said["valueCodes[KOKkommuneregion0000]"] == "3336"
+    assert {k: [said[f"valueCodes[{k}]"]] for k in spec["select"]} == spec["select"]
+    assert ssbexact.parts_of("service_area_cost_kommune", "users", TODAY, {**LINE, "users_year": "2025"}, TODAY) == []   # a count we have no single row for keeps the whole table
+
+
+def test_figures_told_in_words_open_on_one_page_and_show_no_figure_of_ours():
+    part = ssbexact.looked_at(LOOK, PAGE)
+    table, said = asked(part)
+    assert (table, said["valueCodes[KOKkommuneregion0000]"], said["valueCodes[Tid]"]) == ("11789", "1508,EAK", "2024,2025")
+    assert part["value"] is None and part["rows"] == 4 and part["label"] == "kommunen og landet, 2024 og 2025"
+
+
+@pytest.mark.parametrize("look, url", [
+    ({**LOOK, "value": [6087]}, PAGE), ({k: v for k, v in LOOK.items() if k != "years"}, PAGE), ({**LOOK, "years": []}, PAGE), ({**LOOK, "years": ["6087 kr"]}, PAGE),
+    ({**LOOK, "regions": ["1508&x=1"]}, PAGE), ({**LOOK, "contents": ["Personer"]}, PAGE), ({**LOOK, "regions": ["1507", "EAK"]}, PAGE), ("KOS", PAGE), (LOOK, "https://example.org/11789")])
+def test_a_choice_that_is_not_of_the_form_is_refused(look, url):
+    assert ssbexact.is_look(LOOK, PAGE, "1508") and not ssbexact.is_look(look, url, "1508")
+
+
+def test_the_drafts_choices_are_of_the_kommune_they_are_about():
+    drafts = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()]
+    found = [(d, f, f.get("url") or d["sources"][f["source"]]["url"]) for d in drafts if d["kind"] in ("kommune_brief", "decision_sheet") for f in d["facts"].values() if "ssb" in f]
+    assert len(found) >= 15 and all(ssbexact.is_look(f["ssb"], url, d["region_code"]) and f["ssb"]["regions"] == [d["region_code"], "EAK"] for d, f, url in found)
+    left = [f["statement"] for d in drafts if d["kind"] in ("kommune_brief", "decision_sheet") for f in d["facts"].values()
+            if (f.get("url") or (d.get("sources") or {}).get(f.get("source"), {}).get("url") or "").startswith("https://www.ssb.no/statbank/") and "ssb" not in f and not f.get("passages")]
+    assert left == []   # every fact from a table of SSB's opens on its figures
+
+
+@needs_node
+def test_a_sentence_ai_wrote_from_a_table_is_called_that_and_leads_to_the_figures():
+    fact = {"id": "g", "from": "source", "statement": "Årsgebyr: lavere enn landet.", "publisher": "SSB", "title": "Tabell 11789", "url": PAGE, "read_on": "2026-12-24", "sections": [], "figure": None, "passages": [], "exact": [ssbexact.looked_at(LOOK, PAGE)]}
+    proof, note = render("(f => kiProof(f))", {"__args": [fact]}), text(render("(f => el('p', {}, kiExact(f)))", {"__args": [fact]}))
+    assert text(proof).startswith("Gjengitt av KI: Årsgebyr: lavere enn landet. Se akkurat disse tallene hos SSB") and "Vi mangler avsnittet" not in text(proof)
+    assert [a["attrs"]["href"] for a in find(proof, "a")] == [fact["exact"][0]["url"], PAGE] and "Se akkurat disse tallene hos SSB: kommunen og landet, 2024 og 2025" in note
+
+
+def test_the_check_of_a_sentence_told_in_words_asks_only_that_there_are_figures():
+    part = ssbexact.looked_at(LOOK, PAGE)
+    assert exact_figures.differs(part, lambda address: b'"region","2024","2025"\n"1508","5277","6087"\n') is None
+    assert exact_figures.differs(part, lambda address: b'"region","2024","2025"\n"1508","5277",".."\n') == "SSB gives no figure there"

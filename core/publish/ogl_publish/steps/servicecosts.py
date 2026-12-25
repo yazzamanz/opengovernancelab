@@ -139,7 +139,7 @@ KOMMUNE_KEY_FIGURE = Table(
     key=("region_code", "figure", "year"),
     columns=(
         Column("region_code", nullable=False), Column("region_name", nullable=False),
-        Column("figure", nullable=False, description="net_operating_result, free_reserve or net_loan_debt"),
+        Column("figure", nullable=False, description="net_operating_result, free_reserve, net_loan_debt, uncovered_overspending (below zero when the kommune has any, as SSB writes it) or net_interest"),
         Column("year", nullable=False, description="the accounting year"),
         Column("value", "real", description="per cent of the kommune's gross operating income; empty when SSB gives none, for example for the years before the kommune got its number"),
         Column("country", "real", description="the same figure for the kommuner of the whole country, as SSB gives it"),
@@ -166,7 +166,17 @@ KOMMUNE_FUNCTION_SPENDING = Table(
         Column("year", nullable=False, description="the accounting year"),
         Column("net", "integer", description="net operating expenditure, 1000 kr (AGD2)"), Column("gross", "integer", description="gross operating expenditure, 1000 kr (AGD10)"),
     ))
-KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt")
+KOMMUNE_BUILDINGS = Table(
+    name="kommune_buildings", sources=(COSTS,),
+    description="What a kommune spends on maintaining the buildings it owns, per year, as SSB gives it (KOSTRA tables 12051 and 11906): offices, barnehager, schools, institutions, sports and culture.",
+    key=("region_code", "year"),
+    columns=(
+        Column("region_code", nullable=False), Column("region_name", nullable=False), Column("year", nullable=False, description="the accounting year"),
+        Column("maintenance_per_m2", "integer", description="kroner per square metre the kommune owns, in the operating accounts; empty when SSB gives none"),
+        Column("maintenance_per_m2_without_oslo", "integer", description="the same figure for the kommuner of the country without Oslo, as SSB gives it"),
+        Column("owned_m2", "integer", description="square metres the kommune owns; what it rents is not in it"),
+    ))
+KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt", "uncovered_overspending", "net_interest")
 WHOLE = "group:age:all"
 
 
@@ -201,6 +211,13 @@ def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
             people += [{**who, "group_id": group["group_id"], "series": alternative, "year": year, "residents": residents}
                        for alternative, years in sorted(group["projected"].items()) for year, residents in sorted(years.items()) if residents is not None]
     build.add(KOMMUNE_KEY_FIGURE, figures)
+    houses = [{"region_code": kommune["region_code"], "region_name": kommune["region_name"], "year": year,
+               **{f: v.get(f) for f in ("maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2")}}
+              for kommune in kommuner for year, v in sorted((kommune.get("buildings") or {}).items())]
+    if houses:   # accounts kept from a run before the connector read the buildings have none, as with the functions below
+        build.add(KOMMUNE_BUILDINGS, houses)
+        build.check_none("kommune: no figure for the buildings is below zero",
+                         [f"{r['region_code']} {r['year']}" for r in houses if min(r["maintenance_per_m2"] or 0, r["owned_m2"] or 0) < 0])
     spending = [{"region_code": kommune["region_code"], "function": code, "year": kommune["year"], "net": v.get("net"), "gross": v.get("gross")}
                 for kommune in kommuner for code, v in sorted((kommune.get("functions") or {}).items())]
     if spending:   # accounts kept from a run before the connector read every function have none, and the build then has no such table

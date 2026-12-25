@@ -68,6 +68,9 @@ _COMMENT = "a directorate's own comment to a section, from its published rundskr
 _MADE_UP = "a figure for a made-up person, whose id says so"
 _PROJECT = "the project itself, as the feed's author"
 _AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
+_POINT = "a point of the checklists for building permits, in the publisher's words"
+_OWNS_POINT = "the public body that owns a checklist point: DiBK, KOSTRA or a kommune"
+_INVENTED = "a figure or a yes or no in an invented test case of a demo, about nobody"
 NAMED: dict[tuple[str, str], str] = {
     ("table catalogue_service", "authority_name"): _BODY,
     ("data/catalogue_services.json", "authority_name"): _BODY,
@@ -85,6 +88,9 @@ NAMED: dict[tuple[str, str], str] = {
     ("table service_area_cost_kommune", "region_name"): _KOMMUNE,
     ("table kommune_key_figure", "region_name"): _KOMMUNE,
     ("table kommune_population", "region_name"): _KOMMUNE,
+    ("table kommune_buildings", "region_name"): _KOMMUNE,
+    ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/country.json", "region_name"): _KOMMUNE,
     ("data/kommuner.json", "region_name"): _KOMMUNE,
@@ -101,6 +107,12 @@ NAMED: dict[tuple[str, str], str] = {
     ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
+    ("table checklist_point", "name"): _POINT,
+    ("data/building_checklists.json", "name"): _POINT,
+    ("table checklist_point", "owner_name"): _OWNS_POINT,
+    ("data/building_checklists.json", "owner_name"): _OWNS_POINT,
+    ("demo/*/tests.json", "personal_income"): _INVENTED,
+    ("demo/*/tests.json", "named_by_person"): _INVENTED,
     ("feed/changes.xml", "author"): _PROJECT,
     ("feed/changes.xml", "name"): _PROJECT,
     ("feed/changes-with-forms.xml", "author"): _PROJECT,
@@ -268,6 +280,8 @@ def place_of(relative: str) -> str:
             return f"{folder}*.html"
     if relative.startswith("les/utdaterte-henvisninger") and relative.endswith(".html"):
         return "les/utdaterte-henvisninger*.html"
+    if relative.startswith("demo/") and relative.endswith("/tests.json"):
+        return "demo/*/tests.json"
     if relative.startswith("data/build_basis/"):
         return "data/build_basis/*" + Path(relative).suffix
     return relative
