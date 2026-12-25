@@ -25,6 +25,7 @@ from test_rundskriv_comments_portal import find, needs_node, render, text
 
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "circular_requirements.jsonl"
 READINGS = step.readings(DRAFTS)
+DAY = "2026-12-22"
 FABLE, OPUS = {"model": "Claude", "version": "Fable 5.2"}, {"model": "Claude", "version": "Opus 5.6"}
 
 
@@ -32,14 +33,14 @@ def reading(number: int, stands: str, second: str | None = None, law: tuple[str,
     return {"id": f"h-2-14:{number}:1", "document": "h-2-14", "under": "2.1 Frister", "pdf_page": 3, "section_id": about, "quote": f"Kommunen skal gjøre ting nummer {number}.",
             "asks": f"Gjøre ting nummer {number}.", "strength": "skal", "stands_in": stands, "second_reading": second or stands, "law_section_id": law and law[0], "law_quote": law and law[1],
             "elsewhere": None, "difference": None if stands == "law" else "Rundskrivet setter en frist.", "settled_by": None, "raised_by_ks": None,
-            "kind": step.KIND, "written_on": step.READ_ON, "generated_by": FABLE, "checked_by": OPUS, "review_status": "unreviewed", **more}
+            "kind": step.KIND, "written_on": DAY, "generated_by": FABLE, "checked_by": OPUS, "review_status": "unreviewed", **more}
 
 
 def built_with(tmp_path: Path, monkeypatch, records) -> object:
     monkeypatch.setattr(step, "FEWEST", 1)
     build, path = make_build(tmp_path), tmp_path / "readings.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), "utf-8")
-    build.inputs.append(Input(name=step.INPUT, path=str(path), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: prøve", retrieved_at=step.READ_ON))
+    build.inputs.append(Input(name=step.INPUT, path=str(path), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: prøve", retrieved_at=DAY))
     build.input_sha256[step.INPUT] = "0" * 64
     step.run(build, {})
     modeltext.guard(build, {})
@@ -89,7 +90,7 @@ def test_the_pyramid_marks_guidance_that_ai_tied_as_unreviewed_and_names_the_mod
     dist, served = site
     for data in (get(served, "/v1/pyramid")["data"], json.loads((dist / "data" / "pyramid.json").read_text("utf-8"))):
         tied = [n for n in data["nodes"] if n.get("tied_by_ai")]
-        assert len(tied) == 1 and tied[0]["unreviewed"] is True and (tied[0]["generated_by"], tied[0]["checked_by"], tied[0]["read_on"]) == (FABLE, OPUS, step.READ_ON)
+        assert len(tied) == 1 and tied[0]["unreviewed"] is True and (tied[0]["generated_by"], tied[0]["checked_by"], tied[0]["read_on"]) == (FABLE, OPUS, DAY)
 
 
 # --- the readings in the repository ------------------------------------------------------------------------------
@@ -97,6 +98,7 @@ def test_the_pyramid_marks_guidance_that_ai_tied_as_unreviewed_and_names_the_mod
 
 def test_every_reading_has_a_quote_a_place_and_an_answer_from_both_models():
     assert len(READINGS) >= step.FEWEST and len({r["id"] for r in READINGS}) == len(READINGS)
+    assert step.READ_ON == max(r["written_on"] for r in READINGS)   # the day the provenance gives
     for r in READINGS:
         assert r["document"] in step.DOCUMENTS and r["section_id"].startswith("section:") and r["strength"] in step.STRENGTHS, r["id"]
         assert (r["pdf_page"] or 0) > 0 or r["page_url"].startswith(step.DOCUMENTS[r["document"]]["read_from"]) and re.search(r"#kapittel-|#KAPITTEL_\d|#paragraf-\d|#id-|#:~:text=[\w%]", r["page_url"]), r["id"]

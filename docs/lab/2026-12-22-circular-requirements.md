@@ -136,13 +136,14 @@ The method is the same: Claude Fable 5.2 read each circular whole beside the law
 | [H-8/15](https://www.regjeringen.no/no/dokumenter/rundskriv-til-plan--og-bygningsloven--29-4.-byggverks-plassering-hoyde-og-avstand-fra-nabogrense/id2425382/) | 41 | 26 | 1 | 7 | 2 | 5 | 1 |
 | [H-4/21](https://www.regjeringen.no/no/dokumenter/h-421-etablering-av-ladepunkter-og-ladestasjoner-for-elektrisk-drevne-kjoretoy-elbiler-og-fartoy-med-batterielektrisk-fremdrift-forholdet-til-plan-og-bygningsloven-mv/id2871435/) | 13 | 6 | 0 | 4 | 0 | 3 | 0 |
 | [T-2/16](https://www.regjeringen.no/no/dokumenter/miljoforvaltningens-innsigelsespraksis/id2504971/) | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
-| [H-6/18](https://www.regjeringen.no/no/dokumenter/lover-og-retningslinjer-for-planlegging-og-ressursutnytting-i-kystnare-sjoomrader/id2616581/) | 111 | 57 | 1 | 50 | 0 | 3 | 5 |
+| [H-6/18](https://www.regjeringen.no/no/dokumenter/lover-og-retningslinjer-for-planlegging-og-ressursutnytting-i-kystnare-sjoomrader/id2616581/) | 111 | 57 | 1 | 50 | 0 | 3 | 4 |
 | [M-2/2021](https://www.regjeringen.no/no/dokumenter/m-22021-driveplikt-omdisponering-og-deling-etter/id2849409/) | 118 | 67 | 10 | 14 | 14 | 13 | 0 |
 | [M-1/2021](https://www.regjeringen.no/no/dokumenter/rundskriv/id3166053/) | 123 | 76 | 11 | 12 | 13 | 11 | 5 |
 | [T-1/96](https://www.regjeringen.no/no/dokumenter/t-196-motorferdsel-i-utmark/id278801/) | 88 | 57 | 12 | 9 | 0 | 10 | 15 |
 | [T-3/07](https://www.regjeringen.no/no/dokumenter/t-307-/id475481/) | 64 | 32 | 8 | 15 | 3 | 6 | 5 |
 
 - "The law is another today" means that both models say so. For 19 more, one of them does.
+- One row in H-6/18 was first marked too: both models saw that the duty of ports to receive vessels stands in § 27 of havne- og farvannsloven and not in § 32, as the circular writes. The duty is the same and only the number is another, so it is marked as holding (QA on #723).
 - The models read the law of today and the circular, not the law as it was. That a sentence does not fit does not say when the law changed, or that it ever fitted.
 - Examples: friluftsloven § 35 lets a kommune mark routes itself, where the circular says it must apply; plan- og bygningsloven § 19-2 has no rule about negative statements from other authorities; snowmobile trails are fixed by the kommune itself under motorferdselloven § 4a.
 - Left out: a circular on a refund for child welfare costs up to 2016, one sentence that falls on the state, one that falls on the owner of a beach, and one that a page break cuts in two. The other four of the 21 pages are H-2/14, which was here already, A-1/2026 (rates), H-3/26 (the state grant) and one with no requirement on a kommune.
