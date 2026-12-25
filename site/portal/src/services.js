@@ -312,7 +312,8 @@ async function serviceAreaView(id, line) {
       ...(some("residents") ? [{ head: "Innbyggere i aldersgruppen", number: true, value: r => r.residents }, kr("Netto per innbygger i gruppen", "net_kroner_per_resident")] : []),
     ], rows, { id: "kommune", label: "Finn en kommune", hint: "Skriv navnet", sort: 0, empty: "Ingen kommune med tall passer." });
     table.append(...kommuneListHead(id, a, chosen, rows.length), list);
-    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."));
+    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."),
+      ssbTables("12367", ...(rows.some(r => r.residents) ? ["07459"] : []), ...(chosen.users_label && chosen.users_table ? [chosen.users_table.replace(/^ssb:table:/, "")] : [])));
   }
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
@@ -385,7 +386,7 @@ function forecastOfLine(l, name, links, told) {
     l.residents ? number(l.residents) + " innbyggere " + groupWords(l.group_id) + " i " + l.residents_year + ", " + number(l.net_kroner_per_resident) + " kr netto per innbygger i gruppen." : "");
   const note = l.group_id && planningGroup(links, l.group_id) ? planningNote(l.group_id) : null;
   if (!years.length || !l.residents) return el("section", { class: "group", "data-short": shortOfLine(l) }, head, today, note, costElements(l),
-    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Prosjektet har ikke satt en aldersgruppe for denne linjen, så den har ingen framskriving her."));
+    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Prosjektet har ikke satt en aldersgruppe for denne linjen, så den har ingen framskriving her."), l.residents ? ssbTables("12367", "07459") : ssbTables("12367"));
   const pick = (year, field) => ({ year, main: by[year].MMMM[field], low: (by[year].LLML || by[year].MMMM)[field], high: (by[year].HHMH || by[year].MMMM)[field] });
   const people = [{ year: l.residents_year, main: l.residents }, ...years.map(y => pick(y, "residents"))];
   const money = [{ year: l.year, main: l.net }, ...years.map(y => pick(y, "net_at_unchanged_cost_per_resident"))];
@@ -403,7 +404,7 @@ function forecastOfLine(l, name, links, told) {
       el("thead", {}, el("tr", {}, ["År", "Innbyggere i gruppen", "Lav–høy", "Netto ved uendret beløp", "Lav–høy", "Endring mot " + l.year].map(h => el("th", { scope: "col" }, h)))),
       el("tbody", {}, el("tr", {}, el("td", {}, "I dag (innbyggere " + l.residents_year + ", regnskap " + l.year + ")"), el("td", {}, number(l.residents)), el("td", {}, ""), el("td", {}, kroner(l.net)), el("td", {}, ""), el("td", {}, "")),
         years.map((yr, i) => el("tr", {}, el("td", {}, yr), el("td", {}, number(people[i + 1].main)), el("td", {}, number(people[i + 1].low) + "–" + number(people[i + 1].high)),
-          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))));
+          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))), ssbTables("12367", "07459", "14746"));
 }
 async function serviceAreaKommuneView(id, code) {
   const [area, body] = await Promise.all([api("/service-areas/" + enc(id)), api("/service-areas/" + enc(id) + "/kommuner/" + enc(code))]);
