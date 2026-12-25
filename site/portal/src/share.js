@@ -267,6 +267,7 @@ const MENU_OF = {
   document: "lover",
   duties: "kommune",
   "duties-doc": "kommune",
+  "duty-services": "kommune",
   "eu-act": "lover",
   form: "skjemaer",
   formotet: "kommune",
@@ -381,6 +382,7 @@ function route() {
     : name === "document" ? documentView(args.join("/"))
     : name === "duties" ? dutiesView(args[0])
     : name === "duties-doc" ? dutiesDocument(args[0])
+    : name === "duty-services" ? dutyServicesView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/"))
     : name === "for" ? (shown = ROLES[args[0]] ? name : "", home(ROLES[args[0]] ? args[0] : undefined))
     : name === "form" ? formView(args.join("/"))
@@ -441,6 +443,7 @@ const AREA_OF = {
   document: "paragraf",
   duties: "kommune",
   "duties-doc": "kommune",
+  "duty-services": "kommune",
   "eu-act": "eu",
   for: "roller",
   form: "skjema",

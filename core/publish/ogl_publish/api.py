@@ -2616,6 +2616,65 @@ def section_more_duties(request: Request) -> Answer:
     return Answer([_more_duty(r) for r in rows], ("more_duty", "section"), statements=MORE_DUTIES_SUGGESTED, caveats=more_duties_say(request.db))
 
 
+DUTY_SERVICES_ARE = (
+    "A row is a section of a law that may put a duty on a kommune, and what two language models, reading it apart, say it asks for: a service to a user (service), a rule for how a service or a case "
+    "is handled (how), or something the kommune must do for itself (own). not_a_duty means that they found no duty on a kommune in it. No person has checked a row.")
+DUTY_SERVICES_NONE = (
+    "An empty service_types on a row of sort service means that none of the services on this project's own list covers what the section asks for. The list is a draft and is not complete. It does not "
+    "say that kommuner do not give the service, and a row says nothing about any one kommune.")
+DUTY_SERVICES_READ = (
+    "Claude Opus 5.6 and Claude Fable 5.2 read 1,000 sections of laws on 24 December 2026, without seeing each other's answers. They sorted 914 of them the same way. In 113 they differed on the sort, or on "
+    "whether a service on the list covers the duty or which, and a third reading by Claude Opus 5.6 decided. That two models agree does not show that they are right; how often they are right is not measured. Regulations, "
+    "laws not in force, duties on the fylkeskommune alone and the sections of laws put on the lists of candidates later are not read.")
+DUTY_SERVICES_SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed", "method": "two language models, named in generated_by and also_read_by",
+                           "meaning": "what language models read out of the words of the section; a candidate for a person to judge, never a statement of what the law requires"}
+DUTY_SERVICE_ROW = ('SELECT m.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title '
+                    'FROM "duty_service" AS m JOIN "section" AS s ON s.id = m.section_id JOIN "document" AS d ON d.id = m.document_id')
+DUTY_SERVICE_ORDER = " ORDER BY m.document_id, s.ordinal"
+DUTY_SERVICE_CAVEATS = (DUTY_SERVICES_ARE, DUTY_SERVICES_NONE, DUTY_SERVICES_READ)
+DUTY_SERVICE_SORTS = ("service", "how", "own", "not_a_duty")
+
+
+def _duty_service(db: sqlite3.Connection, rows: Iterable[Any]) -> list[dict[str, Any]]:
+    """The rows with their lists read, and each service by id and name."""
+    names = dict(db.execute('SELECT id, label FROM "service_type"'))
+    read = lambda value: json.loads(value) if isinstance(value, str) else value  # noqa: E731
+    return [{**{k: v for k, v in dict(r).items() if k != "service_types"}, "services": [{"id": i, "label": names[i]} for i in read(r["service_types"])],
+             "generated_by": read(r["generated_by"]), "also_read_by": read(r["also_read_by"]), "agreed": bool(r["agreed"]), "unsure": bool(r["unsure"])} for r in rows]
+
+
+def _has_duty_services(request: Request) -> None:
+    if not _has_table(request.db, "duty_service"):
+        raise ApiError(404, "this build has no reading of which service meets a duty")
+
+
+def duty_services(request: Request) -> Answer:
+    """The duties with what they ask for and the services that meet them, in the order of the laws; ``page`` counts all of them, or those of one law."""
+    _has_duty_services(request)
+    sort, found, document = (request.get(name) for name in ("sort", "found", "document"))
+    if sort and sort not in DUTY_SERVICE_SORTS:
+        raise ApiError(400, "sort must be service, how, own or not_a_duty")
+    if found and found not in ("yes", "no"):
+        raise ApiError(400, "found must be yes or no")
+    of, args = (" WHERE m.document_id = ?", [document]) if document else (" WHERE 1 = 1", [])
+    empty = "m.service_types = '[]'"
+    total = request.rows(f'SELECT COUNT(*) AS duties, COUNT(DISTINCT m.document_id) AS laws, {", ".join(f"COALESCE(SUM(m.sort = {chr(39)}{s}{chr(39)}), 0) AS {s}" for s in DUTY_SERVICE_SORTS)}, '
+                         f'COALESCE(SUM(m.sort = \'service\' AND {empty}), 0) AS service_not_found FROM "duty_service" AS m{of}', tuple(args))[0]
+    where = of + (" AND m.sort = ?" if sort else "") + ("" if not found else f" AND {empty}" if found == "no" else f" AND NOT {empty}")
+    start = _offset(request)
+    rows = request.rows(DUTY_SERVICE_ROW + where + DUTY_SERVICE_ORDER + " LIMIT ? OFFSET ?", (*args, *([sort] if sort else []), request.limit + 1, start))
+    return Answer(_duty_service(request.db, rows[: request.limit]), ("duty_service", "section"), statements=DUTY_SERVICES_SUGGESTED, caveats=DUTY_SERVICE_CAVEATS,
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if len(rows) > request.limit else None, **total})
+
+
+def section_duty_service(request: Request) -> Answer:
+    """What the models read out of one section: one row or none."""
+    _has_duty_services(request)
+    request.one("section", request.path_args["id"])
+    rows = request.rows(DUTY_SERVICE_ROW + " WHERE m.section_id = ?", (request.path_args["id"],))
+    return Answer(_duty_service(request.db, rows), ("duty_service", "section"), statements=DUTY_SERVICES_SUGGESTED, caveats=DUTY_SERVICE_CAVEATS)
+
+
 def _screening(request: Request) -> tuple[str, bool, bool]:
     if not request.rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"):
         raise ApiError(404, "this build has no counts for screening")
@@ -3079,6 +3138,16 @@ NORWEGIAN: dict[str, str] = {
         "paragrafer la 72 og 73 en plikt på en kommune (usikkerheten i anslaget er 81 til 96 prosent). Av 80 trukne paragrafer som nevner en kommune og ikke er merket, gjorde 21 og 24 "
         "det likevel. Regnet opp finner programmet under halvparten av paragrafene med en slik plikt, omtrent 44 til 47 prosent (usikkerhet 37 til 57). Listen mangler altså omtrent like "
         "mange paragrafer som den har. Delegeringer, instrukser og forskrifter som bare endrer andre regler, er ikke lest, og heller ikke lokale forskrifter."),
+    DUTY_SERVICES_ARE: (
+        "En rad er en paragraf i en lov som kan legge en plikt på kommunen, og det to språkmodeller, som leste hver for seg, mener at den ber om: en tjeneste til en bruker, en regel for hvordan en tjeneste "
+        "eller sak skal behandles, eller noe kommunen må gjøre for sin egen del. Noen paragrafer mener de ikke legger noen plikt på kommunen. Ingen person har kontrollert en eneste rad."),
+    DUTY_SERVICES_NONE: (
+        "«Vi fant ingen tjeneste» betyr at ingen av tjenestene på vår egen liste dekker det paragrafen ber om. Listen er et utkast og er ikke fullstendig. Det betyr ikke at kommunene lar være å gi tjenesten, "
+        "og en rad sier ikke noe om en bestemt kommune."),
+    DUTY_SERVICES_READ: (
+        "Claude Opus 5.6 og Claude Fable 5.2 leste 1 000 paragrafer i lov 24. desember 2026, uten å se hverandres svar. De sorterte 914 av dem likt. I 113 var de uenige om hva plikten ber om, eller om en tjeneste på listen dekker "
+        "den eller hvilken, og en tredje lesning av Claude Opus 5.6 avgjorde. At to modeller er enige, viser ikke at de har rett, og hvor ofte de har rett, er ikke målt. Forskrifter, lover som ikke er i kraft, "
+        "plikter som bare gjelder fylkeskommunen, og paragrafer i lov som er kommet på listene over kandidater siden, er ikke lest."),
     MORE_DUTIES_ARE: (
         "En rad er en paragraf i en lov eller en sentral forskrift som kan legge en plikt på en kommune eller fylkeskommune, og som ikke står på den første listen over kandidater. «Funnet av et program som leter etter bestemte ord» "
         "betyr et nytt program, som også kjenner former det første programmet ikke finner («Kommunen gir tillatelse», «er ansvarlig for», «kan ikke»). "
@@ -3339,6 +3408,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     DUTIES_MEASURED: "KI-måling: omtrent 9 av 10 merkede lovparagrafer legger en plikt på en kommune, men paragrafer mangler.",
     DUTIES_MEASURED_IN_REGULATIONS: "KI-måling: programmet finner under halvparten av forskriftsparagrafene som legger en plikt på en kommune.",
     DUTY_KINDS_ARE: "Typen plikt er satt av faste regler og ikke validert; i KI-prøvene var omtrent to av tre riktige.",
+    DUTY_SERVICES_ARE: "Lest av KI, ikke validert: hva paragrafen ber kommunen om, og hvilken tjeneste som svarer på det.",
+    DUTY_SERVICES_NONE: "«Vi fant ingen tjeneste» gjelder vår egen liste, og betyr ikke at kommunene lar være å gi den.",
+    DUTY_SERVICES_READ: "To KI-modeller var enige om det meste, men treffsikkerheten er ikke målt; forskrifter og nye funn er ikke lest.",
     MORE_DUTIES_ARE: "Uvalidert utkast: paragrafene kan legge en plikt på en kommune, men ingen jurist har vurdert dem.",
     MORE_DUTIES_BY_AI: "Hvor ofte KI-funnene er riktige, er ikke målt; i en KI-prøve var 10 av 15 klare plikter.",
     MORE_DUTIES_MEASURED: "KI-måling: listene mangler trolig minst hver tiende plikt i lov og hver tredje i forskrift, særlig der kommunen ikke nevnes.",
@@ -3458,6 +3530,9 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/more-duties", "Laws, or central regulations, with sections that may put a duty on a kommune and are not among the duty candidates: found by further word rules or by a language model, unreviewed (issues #327, #375)",
           more_duties, (Param("kind", "law or forskrift; law when not given"), *PAGING), ("more_duty",)),
     Route("/v1/documents/{id}/more-duties", "The further duty candidates of one law or regulation, in the order of its text", document_more_duties, PAGING, ("more_duty",)),
+    Route("/v1/duty-services", "What each duty in a law asks for, and which services meet it or that none was found, as two language models read it, unreviewed (issue #641)", duty_services,
+          (Param("sort", "service, how, own or not_a_duty"), Param("found", "yes or no: whether a service on the list meets the duty"), Param("document", "the id of one law"), *PAGING), ("duty_service",)),
+    Route("/v1/sections/{id}/duty-service", "What a section asks a kommune for, and the services that meet it: one row or none", section_duty_service, (), ("duty_service",)),
     Route("/v1/sections/{id}/more-duties", "Whether a section is a further duty candidate, and who found it: one row or none", section_more_duties, (), ("more_duty",)),
     Route("/v1/reporting-duties", "Sections that may make a kommune report, document or keep a register: unreviewed candidates (issue #235)",
           reporting_duties, (Param("asks_for", "report, document or register; all when not given"), Param("recipient", "state or own_council: who the words name as the one who gets it"),

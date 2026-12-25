@@ -10,6 +10,7 @@ const ACCESSIBILITY_RUN = { day: "2026-12-25", routes: 67, widths: [1920, 2560, 
 //   { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
+  { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);
