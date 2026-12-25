@@ -1,0 +1,498 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Havbrukspengene svinger fra år til år, og sparepengene er mindre enn planen regnet med",
+  "facts": [
+   "sm-svinger",
+   "sm-fond20"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Sparepengene ved starten av 2027 er ventet å være om lag tjue millioner kroner lavere enn i budsjettforslaget. Formannskapet ba om en samlet omstillingsplan innen utgangen av februar.",
+   "facts": [
+    "sm-fond20",
+    "sm-februar"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Driften koster mer enn de faste inntektene. Havbrukspengene skal dekke resten, men de er usikre og kommer ujevnt. Planen har derfor underskudd i 2027 og 2029.",
+   "facts": [
+    "sm-ubalanse",
+    "sm-svinger",
+    "sm-underskudd"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hva som skal endres i driften, hvor stor den nye barnehagen skal være, og hva ny vindkraft skal gi tilbake.",
+   "facts": [
+    "sm-februar",
+    "sm-barnehage",
+    "sm-vind"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Plan for å få driften i balanse",
+   "when": "Innen utgangen av februar 2027",
+   "status": "ventet",
+   "until": "2027-02-28",
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet skrev at det har bedt om en slik plan i flere år. Det ba også om at investeringer vurderes ut fra hva kommunen har råd til å bygge og drifte.",
+    "facts": [
+     "sm-februar",
+     "sm-raad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ny kommunedirektør begynner 1. april 2027. Planen blir trolig lagd av én leder og gjennomført av en annen. Skriv ned hvem som har ansvar for hvert tiltak.",
+    "facts": [
+     "sm-ny",
+     "sm-februar"
+    ]
+   }
+  },
+  {
+   "title": "Ny legevakt sammen med Aure",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Aure skal være vertskommune og Smøla samarbeidskommune. I planen står arbeidet som ikke startet.",
+    "facts": [
+     "sm-legevakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et statlig utvalg vil la staten ta over legevakten. Avtalen med Aure bør kunne endres dersom det blir vedtatt.",
+    "facts": [
+     "nou12",
+     "sm-legevakt"
+    ]
+   }
+  },
+  {
+   "title": "Sykehjemmet skal klare seg uten vikarbyrå",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sykehjemmet har brukt mye mindre innleie i 2026 og tar budsjettkuttet i denne posten. Hjemmetjenesten har fortsatt store utfordringer med innleie.",
+    "facts": [
+     "sm-vikar",
+     "sm-hjemme"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lykkes ikke ansettelsene, kommer utgiften tilbake uten at det er satt av penger til den.",
+    "facts": [
+     "sm-vikar",
+     "sm-hjemme"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Driften over målet øker igjen",
+   "kind": "analyse",
+   "text": "Målet er å bruke høyst tjuefem millioner kroner av havbrukspengene til drift hvert år. Planen ligger over målet alle årene, og avstanden vokser fra 2027 til 2030. Gode år med mye havbrukspenger kan skjule det.",
+   "facts": [
+    "sm-maal",
+    "sm-svinger",
+    "sm-ubalanse"
+   ]
+  },
+  {
+   "title": "Flere barnehageplasser enn barn",
+   "kind": "analyse",
+   "text": "De fire barnehagene har til sammen minst hundre og tjue plasser, etter vår utregning. Øya har {pop:1-5:2026} barn fra ett til fem år, og {pop:1-5:2030} i 2030. De minste kan telle som mer enn én plass, så bildet må sjekkes før dere bygger.",
+   "facts": [
+    "sm-plasser",
+    "pop:1-5:2026",
+    "pop:1-5:2030"
+   ]
+  },
+  {
+   "title": "Ledige rom ved siden av et udekket behov",
+   "kind": "analyse",
+   "text": "Helsesenteret har sju ledige rom og kontorer som ikke er i bruk. Samtidig mangler dere en forsterket skjermet enhet. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040.",
+   "facts": [
+    "sm-rom",
+    "sm-skjermet",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal planen i februar inneholde?",
+   "when": "Februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rammene er alt kuttet med om lag to prosent, og kommunedirektøren skrev at mer må til. Da holder det neppe med like små kutt overalt.",
+    "facts": [
+     "sm-toprosent"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Slå sammen ledelse og vakter der enhetene er små",
+     "gives": "Færre hull ved sykdom. Felles sykepleierteam er alt planlagt.",
+     "costs": "Ansatte får flere arbeidssteder, og ledere får flere å følge opp.",
+     "facts": [
+      "sm-team",
+      "sm-enhet"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et fast tak for havbrukspenger i driften",
+     "gives": "Gode år bygger opp sparepengene igjen.",
+     "costs": "Driften må ned raskere enn planen viser nå.",
+     "facts": [
+      "sm-maal",
+      "sm-svinger"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv digitale verktøy for turnus i flere enheter",
+     "gives": "Kan gi færre tomme vakter og mindre innleie.",
+     "costs": "Koster innføring, og gir ikke flere fagfolk.",
+     "facts": [
+      "sm-turnus",
+      "sm-hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor stor skal nye Innsmøla barnehage være?",
+   "when": "Før bygging i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er satt av førti millioner kroner i 2027 og 2028. Gjelda er over kommunens eget mål fram til 2030.",
+    "facts": [
+     "sm-barnehage",
+     "sm-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg mindre, med rom som kan brukes til andre ting",
+     "gives": "Lavere lån og et bygg som tåler at barnetallet endrer seg.",
+     "costs": "Kan bli trangt hvis flere familier flytter til.",
+     "facts": [
+      "sm-barnehage",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Undersøk om bygget kan deles med skole, lag eller helse",
+     "gives": "Flere bruker de samme rommene hele dagen.",
+     "costs": "Krever mer planlegging og kan forsinke bygget.",
+     "facts": [
+      "sm-raad",
+      "sm-barnehage"
+     ]
+    },
+    {
+     "field": "Framdrift",
+     "title": "Vent til omstillingsplanen er behandlet",
+     "gives": "Dere vet hva dere har råd til å drifte.",
+     "costs": "Barn og ansatte må bruke dagens bygg lenger.",
+     "facts": [
+      "sm-februar",
+      "sm-raad"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal ny vindkraft gi øya?",
+   "when": "2027 til 2030",
+   "why": {
+    "kind": "analyse",
+    "text": "Statkraft vil fornye vindparken. Kommunen er planmyndighet og skal ha en egen avtale med selskapet.",
+    "facts": [
+     "sm-vind"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Be om faste, årlige ytelser i avtalen",
+     "gives": "Jevnere inntekter enn havbrukspengene.",
+     "costs": "Selskapet kan ville ha noe igjen, som lengre avtale.",
+     "facts": [
+      "sm-vind",
+      "sm-svinger"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Be om lærlingplasser og oppdrag til lokale bedrifter",
+     "gives": "Kompetansen blir igjen på øya.",
+     "costs": "Få bedrifter kan ha nok folk i byggetiden.",
+     "facts": [
+      "sm-vind",
+      "tf"
+     ]
+    },
+    {
+     "field": "Natur",
+     "title": "Få natur og landskap utredet uavhengig først",
+     "gives": "Innbyggerne vet hva de sier ja eller nei til.",
+     "costs": "Tar tid og krever fagfolk utenfra.",
+     "facts": [
+      "sm-vind"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen har publisert en plan for 2027 til 2030 med formannskapets tillegg, i en utgave merket vedtak. Vi har ikke funnet protokollen fra kommunestyret 16. desember 2026.",
+  "Tallene i planen er de samme som før de lavere sparepengene ble kjent. Vi vet ikke hvor mye som er igjen.",
+  "SSB viser framskrivinger, ikke fasit. På en liten øy kan noen få familier endre bildet."
+ ],
+ "own_facts": {
+  "sm-fond20": {
+   "source": "sm-stab",
+   "statement": "Formannskapet skrev 1. desember 2026 at fondsbeholdningen ved starten av 2027 er ventet å bli om lag tjue millioner kroner lavere enn i kommunedirektørens budsjettforslag.",
+   "quotes": [
+    "Fondsbeholdningen ved inngangen til 2027 ventes å bli om lag 20 millioner kroner lavere enn det kommunedirektøren la til grunn i budsjettforslaget."
+   ]
+  },
+  "sm-februar": {
+   "source": "sm-prot",
+   "statement": "Formannskapet ba 1. desember 2026 om en sak med konkrete omstillingstiltak innen utgangen av februar 2027, og skrev at det har bedt om en helhetlig plan i flere år.",
+   "quotes": [
+    "Vi ber om at kommunedirektøren innen utgangen av februar 2027 legger fram en sak til politisk",
+    "Vi har gjennom flere år bedt om en helhetlig plan for omstilling"
+   ]
+  },
+  "sm-raad": {
+   "source": "sm-prot",
+   "statement": "Formannskapet skrev at investeringer må vurderes ut fra hva kommunen har råd til å bygge og drifte.",
+   "quotes": [
+    "Investeringer må vurderes ut fra hva kommunen har råd til å bygge og drifte."
+   ]
+  },
+  "sm-ubalanse": {
+   "source": "sm-innl",
+   "statement": "Kommunedirektøren skrev at det er ubalanse mellom faste inntekter og utgifter, og at inntektene fra havbruk er usikre. De siste tre årene har en stor del av ekstrainntektene fått budsjettet til å gå opp og dekket merforbruk.",
+   "quotes": [
+    "en ubalanse mellom kommunenes faste inntekter og utgifter samlet sett",
+    "Spesielt havbrukfondsmidler, men også særavgift på vindkraft er usikre inntekter",
+    "Spesielt de siste tre årene har likevel en stor andel av ekstrainntektene/fondsmidlene balansert årsbudsjett og i tillegg finansiert merforbruk."
+   ]
+  },
+  "sm-svinger": {
+   "source": "sm-sak",
+   "statement": "Planen regner med lite penger fra Havbruksfondet i 2027 og 2029 og om lag tre ganger så mye i 2028 og 2030.",
+   "quotes": [
+    "Estimert inntekt Havbruksfond 51 400 22 100 61 200 25 800 80 100"
+   ]
+  },
+  "sm-maal": {
+   "source": "sm-sak",
+   "statement": "Målet er at tjuefem millioner kroner fra Havbruksfondet brukes til drift. Planen ligger over målet hvert år, med nesten seks millioner kroner i 2027 og ti millioner kroner i 2030.",
+   "quotes": [
+    "For 2027 og videre er målsettingen at det skal benyttes 25 mill kr fra Havbruksfond til drift.",
+    "Avvik - merforbruk drift 18 150 5 808 6 374 8 412 10 038"
+   ]
+  },
+  "sm-toprosent": {
+   "source": "sm-innl",
+   "statement": "Alle enheter er bedt om å vise tiltak som kutter driften med to prosent. Kommunedirektøren skrev at det trengs ytterligere kutt i planperioden.",
+   "quotes": [
+    "alle enheter utfordret på å synliggjøre tiltak med en reduksjon i drift tilsvarende 2 %",
+    "Det er behov for ytterligere reduksjon i drift i planperioden."
+   ]
+  },
+  "sm-ny": {
+   "source": "sm-nykd",
+   "statement": "Ny kommunedirektør begynner 1. april 2027. Kommunestyret behandlet ansettelsen 16. desember 2026.",
+   "quotes": [
+    "tiltrer stillingen 1. april 2027. Kommunestyret behandlet saken i møte 16.12.26."
+   ]
+  },
+  "sm-legevakt": {
+   "source": "sm-helse",
+   "statement": "Legevakten skal organiseres som et samarbeid i 2027, med Aure som vertskommune og Smøla som samarbeidskommune. Arbeidet står som ikke startet.",
+   "quotes": [
+    "Nytt legevakt organiseres som et vertskommunesamarbeid der Aure kommune er vertskommune og Smøla kommune er samarbeidskommune. | 2027 | 2027 | Ikke startet"
+   ]
+  },
+  "sm-vikar": {
+   "source": "sm-sykehjem",
+   "statement": "Sykehjemmet har redusert bruken av vikarbyrå betydelig i 2026. Målet er å klare seg uten i 2027, og kuttet på to prosent tas i denne posten.",
+   "quotes": [
+    "har vi i 2026 klart å redusere bruk av vikarbyrå betydelig",
+    "Målsetningen er å klare seg uten vikarbyrå i 2027, derfor benyttes denne posten til nedtrekk-kravet på 2%"
+   ]
+  },
+  "sm-hjemme": {
+   "source": "sm-hjem",
+   "statement": "Hjemmetjenesten har store utfordringer med bruk av vikarbyrå og har ledige stillinger.",
+   "quotes": [
+    "Hjemmebasterte tjenester har store utfordringer med bruk av vikarbyrå.",
+    "rekrutteringstiltak for å bemanne opp ledige stillingshjemler, for å ta ned bruk av vikarbyrå"
+   ]
+  },
+  "sm-team": {
+   "source": "sm-hjem",
+   "statement": "Hjemmetjenesten og sykehjemmet skal opprette et felles sykepleierteam i 2027.",
+   "quotes": [
+    "Opprette felles sykepleierteam HBO og sykehjem"
+   ]
+  },
+  "sm-enhet": {
+   "source": "sm-prot",
+   "statement": "Formannskapet vil at gjennomgangen skal vise hvor enhetene kan samarbeide bedre, og har tidligere foreslått å vurdere grunnskolen som én enhet.",
+   "quotes": [
+    "Gjennomgangen skal vise hvor enhetene kan samarbeide bedre",
+    "grunnskolen kan organiseres som én enhet"
+   ]
+  },
+  "sm-turnus": {
+   "source": "sm-akt",
+   "statement": "Enheten for aktivitet og boveiledning skal vurdere å bruke eller kjøpe et KI-verktøy for å lage turnus.",
+   "quotes": [
+    "Vurdere bruk/anskaffelse av KI-modul for utforming av turnuser"
+   ]
+  },
+  "sm-plasser": {
+   "source": "sm-bhg",
+   "statement": "Smøla barnehage består av fire barnehager med mellom tretti og trettiseks plasser hver.",
+   "quotes": [
+    "Smøla barnehage består av 4 barnehager fordelt rundt hele øya",
+    "Alle barnehager har 30-36 plasser."
+   ]
+  },
+  "sm-barnehage": {
+   "source": "sm-inv",
+   "statement": "Ny barnehage på Innsmøla er satt opp med ti millioner kroner i 2027 og tretti millioner kroner i 2028.",
+   "quotes": [
+    "Ny barnehage InnsmølaLenke åpnes i Sprettoppvindu | 10 000 | 30 000 | 0 | 0 | 40 000"
+   ]
+  },
+  "sm-gjeld": {
+   "source": "sm-utv",
+   "statement": "Gjelda er over kommunens eget mål i 2027, 2028 og 2029, og under målet i 2030.",
+   "quotes": [
+    "| 111,1 % | 102,9 % | 108,1 % | 87,1 %",
+    "Handlingsregel | 100,0 % | 100,0 %"
+   ]
+  },
+  "sm-underskudd": {
+   "source": "sm-utv",
+   "statement": "Planen viser negativt netto driftsresultat i 2027 og 2029 og positivt i 2028 og 2030. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "quotes": [
+    "| -2,6 % | 8,3 % | -2,6 % | 12,0 %"
+   ]
+  },
+  "sm-rom": {
+   "source": "sm-stab",
+   "statement": "Helsesenteret og sykehjemmet har mye ubrukt areal i kontorfløyen og sju ledige rom.",
+   "quotes": [
+    "Det er mye ubenyttet areal i kontorfløy, samt 7 ledige rom."
+   ]
+  },
+  "sm-skjermet": {
+   "source": "sm-sykehjem",
+   "statement": "Sykehjemmet skrev at det trengs en forsterket skjermet enhet.",
+   "quotes": [
+    "I tillegg er det behov for en forsterket skjermet enhet."
+   ]
+  },
+  "sm-vind": {
+   "source": "sm-stab",
+   "statement": "Statkraft planlegger å fornye Smøla vindpark. Kommunens oppgaver i planperioden er blant annet å være planmyndighet, lage kommuneavtale og legge til rette for lokalt næringsliv.",
+   "quotes": [
+    "Statkraft planlegger fornying av Smøla Vindpark.",
+    "Planmyndighet i områdereguleringssak og senere detaljreguleringsak",
+    "Kommuneavtale Leieavtale SHIP",
+    "Tilrettelegging for lokalt næringsliv i utbyggingsfase"
+   ]
+  }
+ },
+ "own_sources": {
+  "sm-stab": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Kommunedirektørens stab og støtte",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/10"
+  },
+  "sm-prot": {
+   "publisher": "Smøla kommune",
+   "title": "Saksprotokoll fra formannskapet 1. desember 2026, sak 91/26",
+   "url": "https://www.smola.kommune.no/_f/p1/i9f9e04de-7a3f-4ee8-9f7f-ff12cb2e6c3b/saksprotokoll-fs-01122026-sak-91_26-okonomi-og-handlingsplan-smola-kommune-2027.pdf"
+  },
+  "sm-sak": {
+   "publisher": "Smøla kommune",
+   "title": "Saksframlegg: Økonomi- og handlingsplan 2027–2030",
+   "url": "https://www.smola.kommune.no/_f/p1/i56dad63c-5a40-4498-8787-3eb78e30f277/saksfremlegg-okonomi-og-handlingsplan-smola-kommune-2027-2030.pdf"
+  },
+  "sm-innl": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/generic/summary/introduction/3f3d69db-fb10-4305-8458-8dbab6f41e0b-cn"
+  },
+  "sm-nykd": {
+   "publisher": "Smøla kommune",
+   "title": "Pressemelding: Ny kommunedirektør",
+   "url": "https://www.smola.kommune.no/aktuelt/ny-kommunedirektor-i-smola-kommune.18557.aspx"
+  },
+  "sm-helse": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Helse",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/31"
+  },
+  "sm-sykehjem": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Sykehjem",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/35"
+  },
+  "sm-hjem": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/37"
+  },
+  "sm-akt": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Aktivitet og boveiledning",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/32"
+  },
+  "sm-bhg": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Barnehager",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/21"
+  },
+  "sm-inv": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/generic/summary/investmentplan"
+  },
+  "sm-utv": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/generic/summary/prfrev"
+  }
+ }
+}

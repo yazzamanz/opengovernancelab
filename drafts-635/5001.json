@@ -1,0 +1,520 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Bystyret strøk nesten all ny sparing i den frie bufferen. Høyere rente kan gi kutt.",
+  "facts": [
+   "t-spar",
+   "t-avsatt",
+   "t-rente"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Bystyret har vedtatt budsjettet for 2027. Det gir mer til sykehjem, skole og sosiale tjenester enn byrådet foreslo, og lavere eiendomsskatt på boliger.",
+   "facts": [
+    "t-vedtatt",
+    "t-mer",
+    "t-skatt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "En del av pengene kommer fra sparing som var planlagt fram til 2030. Byrådet skrev at høyere rente enn ventet vil føre til kutt i tjenestene. Enhetene må også dekke økte strømutgifter selv.",
+   "facts": [
+    "t-spar",
+    "t-avsatt",
+    "t-rente",
+    "t-strom"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Selv med nye plasser på Heimdalstunet venter byrådet færre plasser per eldre enn i dag.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "t-heimdal"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Lavere eiendomsskatt, høyere gebyrer",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bystyret hevet bunnfradraget i eiendomsskatten for boliger. Gebyrene for vann og avløp øker klart mer enn den ventede lønns- og prisveksten.",
+    "facts": [
+     "t-skatt",
+     "t-gebyr",
+     "t-gebyrvedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mange får lavere skatt og høyere regning for vann samtidig. Forklar dem sammen.",
+    "facts": [
+     "t-skatt",
+     "t-gebyr",
+     "t-gebyrvedtak"
+    ]
+   }
+  },
+  {
+   "title": "Strengere rensing på Høvringen",
+   "when": "Innen 1. januar 2028",
+   "status": "pågår",
+   "until": "2028-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Høvringen må ha et ekstra rensetrinn og fjerne fosfor innen 1. januar 2028. Avløpsgebyret er ventet å øke på grunn av dette i 2028 og 2029.",
+    "facts": [
+     "t-hovring"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fristen er kort. Ombyggingen var ikke politisk behandlet da byrådet la fram budsjettet.",
+    "facts": [
+     "t-hovring",
+     "t-hovsak"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for skolene",
+   "when": "Våren 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bystyret skal behandle en ny skolebehovsplan våren 2027. Den ser også på skolestrukturen og gir rekkefølgen på nye tiltak.",
+    "facts": [
+     "t-skoleplan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Byrådet venter at elevtallet først går ned og så opp igjen, og noen skoler har allerede for mange elever.",
+    "facts": [
+     "t-skoleplan",
+     "t-elever"
+    ]
+   }
+  },
+  {
+   "title": "Klimamålet er knyttet til ett anlegg",
+   "when": "2030 til 2033",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Byrådet foreslo å flytte målet for utslippskutt fra 2030 til 2033, da et anlegg for karbonfangst tidligst kan være i full drift. Bystyret vedtok klimabudsjettet med mål.",
+    "facts": [
+     "t-klima",
+     "t-klimavedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Eieren hadde ikke bestemt seg for å søke om støtte da byrådet la fram budsjettet. Dere trenger en plan også for at anlegget ikke blir bygget.",
+    "facts": [
+     "t-lunera",
+     "t-klima"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Bare en del av sparepengene er en fri buffer",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene i 2025. Byrådet ventet at kommunens generelle fond ville være på noen få prosent ved utgangen av 2026. Fond til kraft og pensjon er holdt utenfor.",
+   "facts": [
+    "key:free_reserve:2025",
+    "t-fond"
+   ]
+  },
+  {
+   "title": "Budsjettet regner med at KI sparer tid",
+   "kind": "analyse",
+   "text": "Bystyret har kuttet litt i rammen for plan og byggesak fordi KI skal gjøre arbeidet raskere. SSB viser at tiden fra ferdig planutkast til vedtak økte i 2025 og er lengre enn i landet.",
+   "facts": [
+    "t-ki",
+    "plantid"
+   ]
+  },
+  {
+   "title": "Folk kan bli en strengere grense enn bygg",
+   "kind": "analyse",
+   "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år. SSB venter {per80:2040} i 2040. Byrådet skriver at det å få tak i helsepersonell blir den største utfordringen.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "t-folk",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stor skal bufferen være?",
+   "when": "Første økonomirapport 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Den planlagte sparingen i den frie bufferen er nesten borte, og noen prosjekter kan delvis betales av fondet. Kommunens egen regel setter en minstegrense for fondet.",
+    "facts": [
+     "t-spar",
+     "t-avsatt",
+     "t-pilot",
+     "t-regel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La en fast del av hvert overskudd gå til bufferen",
+     "gives": "Regelen er klar før noen vet hvor stort overskuddet blir.",
+     "costs": "Mindre til nye tiltak i gode år.",
+     "facts": [
+      "t-spar",
+      "t-fond"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en rekkefølge for hva som utsettes hvis renten stiger",
+     "gives": "Valget er gjort i ro, ikke midt i et budsjett som ikke går opp.",
+     "costs": "Utsatte bygg kan bli dyrere mens behovet vokser.",
+     "facts": [
+      "t-rente",
+      "t-sykehjem"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål tidsbruken før og etter hvert nytt KI-verktøy",
+     "gives": "Dere ser om innsparingen er virkelig.",
+     "costs": "Målingen tar tid.",
+     "facts": [
+      "t-ki"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal drive de nye sykehjemmene, og hvordan?",
+   "when": "Når sentrene vurderes",
+   "why": {
+    "kind": "analyse",
+    "text": "Bystyret vil at alle nye sentre i planen vurderes for kommersiell eller ideell drift. Byrådet venter at det blir vanskelig å få tak i helsepersonell.",
+    "facts": [
+     "t-drift",
+     "t-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Driv selv, med ny deling av oppgaver fra første dag",
+     "gives": "Sykepleiere kan få mer tid til det bare de kan gjøre.",
+     "costs": "Krever opplæring før åpning.",
+     "facts": [
+      "t-folk",
+      "t-heimdal"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "La andre drive ett senter, med kvalitetskrav dere setter",
+     "gives": "Dere kan sammenligne to måter å arbeide på.",
+     "costs": "Krever tett oppfølging, og det kan bli kamp om de samme ansatte.",
+     "facts": [
+      "t-drift"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Sett krav om varsling og digitalt tilsyn i alle nye bygg",
+     "gives": "Kan gi færre faste runder om natten.",
+     "costs": "Utstyr må fornyes, og ansatte må stole på det.",
+     "facts": [
+      "t-varsling",
+      "t-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skolebyggene tåle hvis elevtallet går ned og så opp?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030, og opp til {pop:6-15:2040} i 2040.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "pop:6-15:2040",
+     "t-skoleplan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Lag rom som kan brukes til noe annet i noen år",
+     "gives": "Bygget kan stå klart hvis elevtallet øker igjen.",
+     "costs": "Bygget kan bli dyrere.",
+     "facts": [
+      "t-elever",
+      "pop:6-15:2040"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Se på skolegrensene før dere bygger nytt",
+     "gives": "Kan lette trykket på fulle skoler.",
+     "costs": "Noen barn får ny skole eller lengre vei.",
+     "facts": [
+      "t-skoleplan",
+      "t-elever"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "La skoler dele lærere og fag i de nye oppvekstområdene",
+     "gives": "Små grupper kan få et bredere tilbud.",
+     "costs": "Krever felles timeplaner og noe reising.",
+     "facts": [
+      "t-omrade"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Dokumentet kommunen kaller vedtatt budsjett, har fortsatt tittelen «forslag». Vi har ikke lest møteprotokollen.",
+  "Rente og fond er byrådets beregninger fra før bystyrets endringer. At denne sparingen nesten blir borte, har vi regnet ut selv."
+ ],
+ "own_facts": {
+  "t-vedtatt": {
+   "source": "t-side",
+   "statement": "Kommunen har lagt ut dokumentet «Vedtatt budsjett 2027-2030» på siden sin. Budsjettet ble behandlet i bystyret 10. desember 2026.",
+   "quotes": [
+    "Se direktesending fra bysyremøtet 10.12.2026 hvor budsjettet for 2027 blir behandlet.",
+    "Vedtatt budsjett 2027-2030.pdf"
+   ]
+  },
+  "t-mer": {
+   "source": "t-vedtak",
+   "statement": "Bystyret la inn mer penger enn byrådet foreslo til bemanning på helse- og velferdssentrene, i sosiale tjenester og i skolen.",
+   "quotes": [
+    "Budsjettforslaget legger opp til å styrke bemanningen ved helse- og velferdssentrene ytterligere, utover det som følger av byrådets forslag til handlings- og økonomiplan.",
+    "Bystyret ønsker å styrke bemanningen både innenfor bo- og aktivitetstilbudet og helse- og avlastningstjenesten ytterligere utover hva byrådet har foreslått i sitt budsjettforslag.",
+    "Skole Styrket bemanning behovsprøvd 10,00 20,00 20,00 20,00"
+   ]
+  },
+  "t-spar": {
+   "source": "t-vedtak",
+   "statement": "Bystyret reduserte avsetningen til disposisjonsfondet hvert år i 2027–2030 og flyttet penger fra finansområdet til tjenestene.",
+   "quotes": [
+    "Bystyret omdisponerer totalt 274 millioner fra finansfeltet ut i brukernære tjenester gjennom planperioden.",
+    "Interne finanstransaksjoner Reduksjon avsetning dispfond −45,05 −36,50 −36,50 −37,50"
+   ]
+  },
+  "t-avsatt": {
+   "source": "t-byrad",
+   "statement": "Byrådet foreslo å sette av penger til disposisjonsfondet hvert år i 2027–2030.",
+   "quotes": [
+    "Avsetning 2027 Generell avsetning til disposisjonsfond 47,0 Avsetning 2028 Generell avsetning til disposisjonsfond 36,5 Avsetning 2029 Generell avsetning til disposisjonsfond 36,5 Avsetning 2030 Generell avsetning til disposisjonsfond 37,5"
+   ]
+  },
+  "t-pilot": {
+   "source": "t-vedtak",
+   "statement": "Bystyret lar noen midlertidige prosjekter bli delvis betalt med uttak fra disposisjonsfondet.",
+   "quotes": [
+    "De kan derfor delfinansieres gjennom uttak fra kommunens disposisjonsfond."
+   ]
+  },
+  "t-rente": {
+   "source": "t-byrad",
+   "statement": "Byrådet skriver at kommunen må kutte i tjenestene hvis renten blir høyere enn forutsatt.",
+   "quotes": [
+    "Det lave nivået på øvrige avdrag innebærer at bufferen mot renteoppgang er relativt liten. Det vil medføre at vi må kutte i tjenestetilbudet om rentenivået blir høyere enn forutsatt, og vil legge begrensninger på investeringene også fremover."
+   ]
+  },
+  "t-fond": {
+   "source": "t-byrad",
+   "statement": "Kommunens generelle disposisjonsfond er ventet å utgjøre noen få prosent av driftsinntektene ved utgangen av 2026. Fond til blant annet kraftfondet, næring og pensjon er holdt utenfor.",
+   "quotes": [
+    "Med disposisjonsfond mener byrådet her kommunens generelle disposisjonsfond. Dette er disposisjonsfond unntatt foretak, interkommunale selskaper, bufferfondet til Trondheim kommunes kraftfond, næringsfondet, og bufferfondet til styrking av solvenskapitalen i Trondheim kommunale pensjonskasse. Trondheim kommunes generelle disposisjonsfond forventes å utgjøre om lag 889 millioner kroner ved utgangen av 2026, eller 4,1 prosent av driftsinntektene."
+   ]
+  },
+  "t-skatt": {
+   "source": "t-vedtak",
+   "statement": "Bystyret hevet bunnfradraget i eiendomsskatten for boliger, og det gir lavere inntekter fra skatten hvert år.",
+   "quotes": [
+    "Eiendomsskatt, heving bunnfradrag 43,00 43,00 43,00 43,00",
+    "Alle godkjente boligenheter for eiendomsskatt gis et bunnfradrag på kroner 850 000."
+   ]
+  },
+  "t-gebyr": {
+   "source": "t-byrad",
+   "statement": "Byrådet foreslo at gebyrene for vann og avløp skal øke klart mer enn den ventede lønns- og prisveksten i 2027.",
+   "quotes": [
+    "Avløpsgebyr 10,5 6,7",
+    "Tilknytningsgebyr avløp 3,8 0,0 Vanngebyr 12,5 8,7",
+    "Byrådet har i sitt forslag til gebyrer og egenbetalinger lagt til grunn at den kommunale deflatoren blir på 3,8 prosent i 2027."
+   ]
+  },
+  "t-hovring": {
+   "source": "t-byrad",
+   "statement": "Høvringen avløpsrenseanlegg må ha sekundærrensing og fjerne fosfor innen 1. januar 2028. Byrådet skriver at fristen er kort, og at gebyret må øke i 2028 og 2029.",
+   "quotes": [
+    "Ny utslippstillatelse for Høvringen avløpsrenseanlegg stiller krav om sekundærrensing og fjerning av fosfor innen 1. januar 2028. Kort frist gjør at dette vil kreve stor innsats det nærmeste året.",
+    "Det er estimert at avløpsgebyret må økes med 4,6 prosent på grunn av dette. Økningen kommer i 2028 og 2029."
+   ]
+  },
+  "t-skoleplan": {
+   "source": "t-byrad",
+   "statement": "Skolebehovsplanen, med en utredning om skolestruktur, skal behandles av bystyret våren 2027. Bystyret skal da bestemme rekkefølgen på tiltakene.",
+   "quotes": [
+    "Byrådet vedtok i sak 287/24, Skolebehovsplan - prosjektbeskrivelse med mandat, føringene for arbeidet med å revidere skolebehovsplanen, inklusiv en utredning om skolestruktur. Planen skal behandles av bystyret våren 2027.",
+    "Bystyret vil gjennom behandlingen av skolebehovsplanen våren 2027 beslutte rekkefølgen på aktuelle tiltak."
+   ]
+  },
+  "t-elever": {
+   "source": "t-byrad",
+   "statement": "Byrådet venter at elevtallet går ned de nærmeste årene og øker igjen på barnetrinnet fra 2031 og på ungdomstrinnet fra 2038. Flere skoler har likevel for mange elever allerede.",
+   "quotes": [
+    "Likevel vil antallet barn i skolepliktig alder gå noe ned de nærmeste årene. Etter hvert som de større kullene når skolealderen, vil elevtallet øke igjen: På barnetrinnet fra 2031 og på ungdomstrinnet fra 2038. Flere skoler i områder med stor boligbygging utfordres likevel allerede av et økende elevtall.",
+    "Flere skoler utfordres av et vedvarende for høyt elevtall."
+   ]
+  },
+  "t-omrade": {
+   "source": "t-byrad",
+   "statement": "Kommunen ble fra august 2026 delt inn i oppvekstområder som skal styrke samarbeidet mellom skoler og barnehager.",
+   "quotes": [
+    "For å understøtte dette ble kommunen fra august 2026 inndelt i 13 oppvekstområder.",
+    "Strukturen skal styrke samarbeidet mellom kommunale skoler og barnehager, men omfatter også samarbeidende tjenester som PPT og barne- og familietjenesten."
+   ]
+  },
+  "t-klima": {
+   "source": "t-byrad",
+   "statement": "Byrådet foreslo å flytte målet om utslippskutt og klimanøytralitet fra 2030 til 2033. Hovedårsaken var at et anlegg for karbonfangst tidligst kan være i full drift i 2033.",
+   "quotes": [
+    "Basert på ny innsikt i fremdriftsplanene for et mulig CCS-anlegg ved Heimdal varmesentral, foreslår byrådet å forskyve målet om 80 prosent utslippsreduksjon og klimanøytralitet fra 2030 til 2033.",
+    "Hovedårsaken er at et eventuelt karbonfangstanlegg ved Lunera Energi (tidligere Statkraft Varme) vil tidligst kunne være i full drift i 2033."
+   ]
+  },
+  "t-klimavedtak": {
+   "source": "t-vedtak",
+   "statement": "Bystyret vedtok forslaget til klimabudsjett med tiltak og mål for å redusere utslippene.",
+   "quotes": [
+    "Bystyret vedtar forslag til klimabudsjett med tiltak, mål for reduksjon av klimagassutslipp og slutter seg til utslippsrammen for perioden 2027-2030 i tabell 2.3.1, jf. kapittel 2."
+   ]
+  },
+  "t-lunera": {
+   "source": "t-byrad",
+   "statement": "Da byrådet la fram budsjettet, hadde Lunera Energi, som eier anlegget for avfallsforbrenning, ikke tatt stilling til om selskapet ville søke om støtte til karbonfangst.",
+   "quotes": [
+    "Det må understrekes at Lunera per nå ikke har tatt stilling til om de vil søke på programmet, som sannsynligvis blir endelig lansert i 2027.",
+    "Legge til rette for at Lunera Energi AS, eier av restavfallsforbrenningsanlegget på Tiller, kan etablere et karbonfangstanlegg."
+   ]
+  },
+  "t-heimdal": {
+   "source": "t-byrad",
+   "statement": "Byrådet skriver at Heimdalstunet gir nye plasser, men at dekningsgraden fortsatt vil ligge under dagens nivå i kommunen.",
+   "quotes": [
+    "Prosjektet gir en økning på 72 nye plasser. Til tross for denne styrkingen, vil dekningsgraden fortsatt ligge under dagens nivå i kommunen - også under gjennomsnittet i ASSS-kommunene."
+   ]
+  },
+  "t-sykehjem": {
+   "source": "t-byrad",
+   "statement": "Flere sykehjem er i planen: Heimdalstunet, Smelteverket og Stokkbekken er nye, og Kystad skal utvides.",
+   "quotes": [
+    "03. Heimdalstunet HVS 910,9 54,7 867,6 350,0 320,0 122,2 5,0 04. Smelteverket HVS 1200,0 10,0 1190,0 42,5 26,5 128,3 437,5",
+    "05. Kystad HVS - utvidelse 250,0 0,0 250,0 10,0 10,0 70,0 100,0",
+    "08. Stokkbekken HVS 760,0 0,0 760,0 3,4 2,0 10,0 40,0"
+   ]
+  },
+  "t-folk": {
+   "source": "t-byrad",
+   "statement": "Byrådet skriver at tilgangen på helsepersonell blir kommunens største utfordring framover, og at fagfolk må brukes der de trengs mest.",
+   "quotes": [
+    "Tilgangen på helsepersonell vil være kommunens største utfordring fremover.",
+    "Vi må bruke fagkompetansen der det trengs mest."
+   ]
+  },
+  "t-drift": {
+   "source": "t-vedtak",
+   "statement": "Bystyret ber om at alle nye helse- og velferdssentre i investeringsplanen blir vurdert for kommersiell eller ideell drift, etter kvalitetskrav kommunen setter.",
+   "quotes": [
+    "Bystyret ber byrådet sørge for at alle nye helse- og velferdssenter som ligger i investeringsplanen blir vurdert for kommersiell eller ideell drift, på basis av kvalitetskriterier satt av kommunen."
+   ]
+  },
+  "t-varsling": {
+   "source": "t-byrad",
+   "statement": "Flere helse- og velferdssentre mangler anlegg for pasientvarsling eller har gamle anlegg.",
+   "quotes": [
+    "Flere helse- og velferdssenter og helsehus mangler eller har eldre pasientvarslingsanlegg."
+   ]
+  },
+  "t-ki": {
+   "source": "t-vedtak",
+   "statement": "Bystyret reduserte rammen for administrasjon og saksbehandling i plan- og bygningstjenester fordi det venter at KI gjør arbeidet enklere. Kuttet vokser fram til 2029.",
+   "quotes": [
+    "Bystyret reduserer rammen for administrasjon og saksbehandling fra og med 2027. Innføring av kunstig intelligens forenkler arbeidsprosessene i kommunen, og bystyret øker effektiviseringskravet for å ta ut gevinster av ny teknologi.",
+    "Plan- og Effektiv saksbehandling som følge av bygningstjenester KI −0,10 −2,00 −3,00 −3,00"
+   ]
+  },
+  "t-gebyrvedtak": {
+   "source": "t-vedtak",
+   "statement": "Bystyret vedtok gebyrene slik de står i budsjettforslaget.",
+   "quotes": [
+    "Gebyrer, avgifter, kontingenter og egenbetalinger vedtas slik det framgår av budsjettforslaget, jf. kapittel 5."
+   ]
+  },
+  "t-hovsak": {
+   "source": "t-byrad",
+   "statement": "Byrådet skriver at ombyggingen på Høvringen ikke er politisk behandlet, og at den først legges inn i investeringsplanen etter at bystyret har behandlet den.",
+   "quotes": [
+    "Prosjektet er enda ikke politisk behandlet , så byrådet venter med å legge inn prosjektet i investeringsplanen til etter bystyrebehandling."
+   ]
+  },
+  "t-regel": {
+   "source": "t-byrad",
+   "statement": "Kommunens egen regel er at disposisjonsfondet skal være minst tre prosent av de disponible inntektene. Byrådets plan lå over dette i snitt for 2027–2030.",
+   "quotes": [
+    "Handlingsregelen sier at disposisjonsfondet skal utgjøre minst tre prosent av kommunens disponible inntekter.",
+    "I byrådets forslag til handlings- og økonomiplan 2027-2030 vil disposisjonsfondet utgjøre 3,7 prosent i gjennomsnitt for hele perioden."
+   ]
+  },
+  "t-strom": {
+   "source": "t-vedtak",
+   "statement": "Bystyret vedtok at enhetene selv skal dekke økte strømutgifter hvert år i 2027–2030.",
+   "quotes": [
+    "Økte strømutgifter dekkes av enheter           −18,1       −20      −20            −20"
+   ]
+  }
+ },
+ "own_sources": {
+  "t-side": {
+   "publisher": "Trondheim kommune",
+   "title": "Budsjett, regnskap og årsrapporter",
+   "url": "https://www.trondheim.kommune.no/tema/politikk-og-planer/budsjett-regnskap-og-rapporter/handlings-og-okonomiplan-budsjett/"
+  },
+  "t-vedtak": {
+   "publisher": "Trondheim kommune",
+   "title": "Vedtatt budsjett 2027–2030",
+   "url": "https://www.trondheim.kommune.no/contentassets/eeb1e076e212418cbb95cbae32aba401/vedtatt-budsjett-2027-2030.pdf"
+  },
+  "t-byrad": {
+   "publisher": "Trondheim kommune",
+   "title": "Byrådets forslag til handlings- og økonomiplan 2027–2030, budsjett 2027",
+   "url": "https://www.trondheim.kommune.no/contentassets/eeb1e076e212418cbb95cbae32aba401/byradets-forslag-til-handlings--og-okonomiplan-2027-2030--budsjett-2027.pdf"
+  }
+ }
+}

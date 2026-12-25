@@ -1,0 +1,476 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Driften må ned med førtifem millioner. Likevel vokser gjelden langt over målet.",
+  "facts": [
+   "ha-omstill",
+   "ha-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å senke driftsutgiftene med førtifem millioner kroner fra 2027. Grunnene er tapt statstilskudd, færre flyktninger, dyrere lån og svak vekst i folketallet.",
+   "facts": [
+    "ha-omstill"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under halvparten av målet alle år til 2030. Gjelden stiger, og sparepengene, disposisjonsfondet, krymper.",
+   "facts": [
+    "ha-resultat",
+    "ha-gjeld",
+    "ha-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Foreslått ny struktur gjør seks kommunale barnehager til to nye. Før den nye barneskolen på Vigrestad bygges, skal behovet vurderes på nytt.",
+   "facts": [
+    "ha-barnehage",
+    "ha-skole"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har mer oppspart enn landet, så dere kan velge i ro. Det viktigste valget er hvilke bygg dere faktisk trenger.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "ha-barnehage",
+    "ha-skole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Vertskommunetilskuddet kan bli borte",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Regjeringen foreslo å fjerne tilskuddet for kommuner der få av beboerne fra den gamle ordningen er igjen. Hå taper da over femten millioner kroner i året.",
+    "facts": [
+     "ha-vert"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beboerne trenger fortsatt hjelp. Planen regner med at de gir noe høyere rammetilskudd fra 2028, men langt fra nok til å dekke tapet.",
+    "facts": [
+     "ha-vert",
+     "ha-vert2"
+    ]
+   }
+  },
+  {
+   "title": "Seks barnehager blir til to",
+   "when": "Utredes i 2027 og 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Fire barnehager på Nærbø og to på Varhaug er foreslått samlet i to større. I planen til 2030 er det bare satt av penger til å utrede byggene.",
+    "facts": [
+     "ha-barnehage",
+     "ha-utred"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Regningen for selve byggene kommer altså på toppen av gjelden dere ser i planen. Foreldre og ansatte vil vente på svar i flere år.",
+    "facts": [
+     "ha-utred",
+     "ha-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Plan for helsebygg",
+   "when": "Vedtatt oktober 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt planen. Omsorgsboliger med bemanning hele døgnet på Heimtun skal utredes i 2027 og flere plasser for personer med demens i 2028.",
+    "facts": [
+     "ha-helsebygg",
+     "ha-klokkar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Byggene står neppe klare til da.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "ha-helsebygg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Tomt og vei kjøpes før behovet er avklart",
+   "kind": "analyse",
+   "text": "Det meste av pengene til vei og tomt for skolen på Vigrestad ligger i 2027. Samme år skal skolens størrelse vurderes på nytt. Tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2040} i 2040.",
+   "facts": [
+    "ha-tomt",
+    "ha-skole",
+    "pop:6-15:2026",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "Boligplanene er større enn veksten SSB venter",
+   "kind": "analyse",
+   "text": "Kommunen vil gjøre plass til femten hundre nye innbyggere. SSB venter at folketallet vokser med {diff:all:2026:2030} til 2030 og {diff:all:2026:2040} til 2040. Regn ikke med inntektene før folk har flyttet inn.",
+   "facts": [
+    "ha-bolig",
+    "diff:all:2026:2030",
+    "diff:all:2026:2040"
+   ]
+  },
+  {
+   "title": "Flere eldre, men mindre fast hjelp ett sted",
+   "kind": "analyse",
+   "text": "Fast bemanning på Olsvoll er foreslått fjernet, og en planlagt stilling i hjemmetjenesten er tatt ut. Alt i dag får færre over 80 år hjemmetjenester enn i landet, og færre bor på institusjon.",
+   "facts": [
+    "ha-olsvoll",
+    "ha-hjemme",
+    "hjemme",
+    "inst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stor skal skolen på Vigrestad være, og når?",
+   "when": "Skolebruksplanen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen er det største enkeltprosjektet i planen. Mesteparten av byggekostnaden kommer i 2029 og 2030. Da er også gjelden på det høyeste.",
+    "facts": [
+     "ha-skolekost",
+     "ha-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Avklar behovet før dere binder dere til vei og tomt",
+     "gives": "Dere kjøper det dere trenger.",
+     "costs": "Byggestart og flomsikring kan bli forsinket.",
+     "facts": [
+      "ha-skole",
+      "ha-tomt"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg skolen i trinn med rom som kan deles",
+     "gives": "Mindre lån først og lett å utvide.",
+     "costs": "Flere byggeperioder tett på elevene.",
+     "facts": [
+      "ha-skolekost"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Tegn inn rom som lag og kulturskole kan bruke om kvelden",
+     "gives": "Bygget brukes mer, og bygda får et møtested.",
+     "costs": "Krever avtaler, tilsyn og mer renhold.",
+     "facts": [
+      "ha-skole"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor går grensen for ny gjeld?",
+   "when": "Før neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren kaller gjelden bekymringsfull. Med planen nås verken målet for gjeld eller for resultat.",
+    "facts": [
+     "ha-gjeld",
+     "ha-resultat"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta et tak for lån og en fast rekkefølge på byggene",
+     "gives": "Alle ser hva som må vente.",
+     "costs": "Noen lokalsamfunn får vente lenger.",
+     "facts": [
+      "ha-gjeld"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Se på samlet bruk av kommunens bygg før nye reises",
+     "gives": "Tomme rom kan tas i bruk eller selges.",
+     "costs": "Flytting koster, og folk er glade i byggene sine.",
+     "facts": [
+      "ha-barnehage",
+      "ha-helsebygg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg ut tomter i takt med salget",
+     "gives": "Mindre penger bundet i usolgte tomter.",
+     "costs": "Går salget fort, kan tomtene ta slutt.",
+     "facts": [
+      "ha-tomter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får flere eldre hjelp før nye boliger er klare?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år. I 2040 er det {per80:2040}. Det trengs løsninger som krever færre hender.",
+    "facts": [
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Gi trening hjemme til flere før de får fast hjelp",
+     "gives": "Teamet finnes alt, og flere klarer seg selv.",
+     "costs": "Virkningen må måles, og teamet må ha tid.",
+     "facts": [
+      "ha-trening"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Avtal tjenester og fellesrom med de nye seniorbofellesskapene",
+     "gives": "Eldre bor nær hverandre, og reisetiden blir kortere.",
+     "costs": "Prisen kan stenge noen ute.",
+     "facts": [
+      "ha-senior"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Koble alarmer og digital oppfølging til den nye journalen",
+     "gives": "Mindre skriving og mer tid hos folk.",
+     "costs": "Lisenser og opplæring koster hvert år.",
+     "facts": [
+      "ha-tekno"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag, ikke vedtaket. Kommunestyret skulle behandle budsjettet 17. desember 2026, men vi har ikke funnet utfallet.",
+  "Vi har ikke sett om Stortinget fjernet vertskommunetilskuddet slik regjeringen foreslo.",
+  "Vi har heller ikke funnet vedtak om barnehagene. Planen var på høring høsten 2026.",
+  "Kommunen kaller sitt eget anslag for flyktninger svært usikkert."
+ ],
+ "own_facts": {
+  "ha-omstill": {
+   "source": "ha-innl",
+   "statement": "Kommunedirektøren foreslo å omstille for førtifem millioner kroner fra 2027. Årsakene er tapt vertskommunetilskudd, færre flyktninger, renter og lav befolkningsvekst.",
+   "quotes": [
+    "Det betyr at kommunedirektøren føreslår å omstilla for 45 millionar kroner frå 2027 og framover.",
+    "Om lag ein tredel handlar om renter, lav befolkningsvekst og omstilling i oppvekst og kultur."
+   ]
+  },
+  "ha-resultat": {
+   "source": "ha-utf",
+   "statement": "Netto driftsresultat er godt under kommunens mål alle år i planen, og målet for gjeld nås heller ikke.",
+   "quotes": [
+    "at netto driftsresultat er godt under måltalet som reduserer handlingsrommet framover.",
+    "vil verken måltala for netto driftsresultat eller lånegjeld bli møtt og disposisjonsfonda minkar."
+   ]
+  },
+  "ha-gjeld": {
+   "source": "ha-innl",
+   "statement": "Kommunedirektøren kaller gjelden bekymringsfull og økende. Den er ventet å ligge langt over kommunens mål i 2030.",
+   "quotes": [
+    "Gjeldsgraden er bekymringsfull og aukande. Måltalet er på 60 prosent, medan me i slutten av planperioden ligg på 78 prosent."
+   ]
+  },
+  "ha-fond": {
+   "source": "ha-innl",
+   "statement": "Disposisjonsfondet synker i planperioden, men er fortsatt over kommunens mål.",
+   "quotes": [
+    "Disposisjonsfondet ligg over måltalet på 10 prosent, men synk til om lag 13,8 prosent mot slutten av planperioden."
+   ]
+  },
+  "ha-vert": {
+   "source": "ha-hoved",
+   "statement": "Regjeringen foreslo å fjerne vertskommunetilskuddet for kommuner der beboerne er svært få i forhold til folketallet. Det gjelder Hå, som taper over femten millioner kroner.",
+   "quotes": [
+    "Tilskottet føreslås fjerna for kommunar der desse bebuarane utgjer mindre enn 0,5 promille av befolkninga i kommunen, og det er tilfelle for Hå.",
+    "Inntektsprognosen er derfor redusert med 15,375 mill. kr."
+   ]
+  },
+  "ha-vert2": {
+   "source": "ha-hoved",
+   "statement": "Planen regner med noen millioner kroner mer i året fra 2028 når beboerne tas med i grunnlaget for rammetilskuddet.",
+   "quotes": [
+    "lagt inn 5,5 mill. kr årleg frå 2028 for å inkludera vertskommunebebuarane i grunnlaget for rammetilskottet"
+   ]
+  },
+  "ha-barnehage": {
+   "source": "ha-bhg",
+   "statement": "Kommunedirektøren tilrådde å samle fire barnehager i én ny på Nærbø og to i én ny på Varhaug.",
+   "quotes": [
+    "og samle barna og dei tilsette i ein ny barnehage på Nærbø med kapasitet til 150 barn.",
+    "Vidare blir det tilrådd å avvikle Trekløveren barnehage og Varhaug idrettsbarnehage og samle tilboda i ein ny barnehage på Varhaug"
+   ]
+  },
+  "ha-utred": {
+   "source": "ha-opp",
+   "statement": "For de to nye barnehagene har investeringsplanen bare penger til utredning, i 2027 for Nærbø og i 2029 for Varhaug.",
+   "quotes": [
+    "Moglegheitsstudie ny barnehage på NærbøLenke åpnes i sprettoppvindu | 2 000 | 2 000 | 0 | 0 | 0 | 2 000",
+    "Moglegheitsstudie ny barnehage på VarhaugLenke åpnes i sprettoppvindu | 1 500 | 0 | 0 | 1 500 | 0 | 1 500"
+   ]
+  },
+  "ha-skole": {
+   "source": "ha-opp",
+   "statement": "Før den nye barneskolen på Vigrestad går videre, skal behovet vurderes på nytt når skolebruksplanen revideres i 2027.",
+   "quotes": [
+    "vil det derfor bli gjennomført ei ny behovsvurdering og moglegheitsstudie som del av revisjonen av skulebruksplanen i 2027."
+   ]
+  },
+  "ha-skolekost": {
+   "source": "ha-opp",
+   "statement": "Ny barneskole på Vigrestad er det største prosjektet i planen. Det meste av pengene ligger i 2029 og 2030.",
+   "quotes": [
+    "Ny barneskule VigrestadLenke åpnes i sprettoppvindu | 378 000 | 1 400 | 6 500 | 105 000 | 210 000 | 322 900"
+   ]
+  },
+  "ha-tomt": {
+   "source": "ha-samf",
+   "statement": "Det meste av pengene til vei og tomt for skolen på Vigrestad er lagt til 2027.",
+   "quotes": [
+    "| 73 500 | 62 400 | 10 000 | 0 | 0 | 72 400",
+    "Prosjektering og bygging av adkomstveg til ny barneskule på Vigrestad og nytt framtidig bustadområde."
+   ]
+  },
+  "ha-helsebygg": {
+   "source": "ha-helse",
+   "statement": "Kommunestyret vedtok plan for helsebygg i oktober 2026. En studie i 2027 skal vurdere omsorgsboliger med bemanning hele døgnet på Heimtun.",
+   "quotes": [
+    "Basert på plan for helsebygg som blei vedtatt av kommuestyret i oktober 2026, anbefaler kommunedirektøren at det blir utarbeidd ein moglegheitsstudie i 2027",
+    "mellom anna omsorgsbustader med heildøgnsbemanning for eldre."
+   ]
+  },
+  "ha-klokkar": {
+   "source": "ha-helse",
+   "statement": "En studie i 2028 skal vurdere flere plasser for personer med demens og utfordrende atferd på Klokkartunet.",
+   "quotes": [
+    "skal vurdera behov for vidare utvikling av Klokkartunet for å leggja til rette for fleire plassar for personar med demens og utfordrande åtferd."
+   ]
+  },
+  "ha-bolig": {
+   "source": "ha-innl",
+   "statement": "Kommunen planlegger for rundt sju hundre boliger. Det kan gi rundt femten hundre nye innbyggere.",
+   "quotes": [
+    "Kommunen planlegg å utvikla for om lag 700 bueinigar i Hå kommune i tida framover.",
+    "Dette kan utgjere om lag nye 1500 innbyggarar."
+   ]
+  },
+  "ha-tomter": {
+   "source": "ha-samf",
+   "statement": "Med dagens salg er de ferdige tomtene ventet å være solgt i 2028. Kommunedirektøren foreslo å gjøre klar neste del av Stokkalandsmarka.",
+   "quotes": [
+    "vil dei opparbeida tomtene verta utselde i 2028.",
+    "for å gjera klar neste byggetrinn i Stokkalandsmarka med fysisk oppstart i 2027."
+   ]
+  },
+  "ha-olsvoll": {
+   "source": "ha-heim",
+   "statement": "Kommunedirektøren foreslo å fjerne den faste bemanningen ved ett av fire bo- og velferdssentre, Olsvoll. De som trenger mer hjelp, må få det et annet sted.",
+   "quotes": [
+    "Heimetjenesten - Bortfall av stedlig bemanning ved Olsvoll",
+    "korleis desse brukarane skal sikrast nødvendig omsorgsnivå andre stader i kommunen."
+   ]
+  },
+  "ha-hjemme": {
+   "source": "ha-heim",
+   "statement": "En stilling som var lagt inn i hjemmetjenesten for 2027, er foreslått tatt ut.",
+   "quotes": [
+    "Heimetjenesten - ta ut innlagt stilling i heimetenesten i 2027"
+   ]
+  },
+  "ha-trening": {
+   "source": "ha-heim",
+   "statement": "Et team med sykepleier, fysioterapeut og ergoterapeut gir trening hjemme til dem som begynner å trenge hjelp.",
+   "quotes": [
+    "eit rehabiliteringsteam beståande av sjukepleiar, fysioterapeut og ergoterapeut."
+   ]
+  },
+  "ha-senior": {
+   "source": "ha-innl",
+   "statement": "Nye bofellesskap for seniorer på Nærbø og Varhaug kommer for salg i 2027.",
+   "quotes": [
+    "Nye seniorbufellesskap på Nærbø og Varhaug kjem for salg i 2027"
+   ]
+  },
+  "ha-tekno": {
+   "source": "ha-helse",
+   "statement": "Ny elektronisk pasientjournal er planlagt i drift i februar 2027. Velferdsteknologi gir høyere driftskostnader gjennom lisenser og abonnement.",
+   "quotes": [
+    "med planlagt oppstart i drift i februar 2027.",
+    "Samtidig fører satsinga til auka driftskostnader gjennom lisensar, abonnement og vidare utvikling av løysingane."
+   ]
+  }
+ },
+ "own_sources": {
+  "ha-innl": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: innledning",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/generic/summary/b0e82e13-da29-411b-b089-fedb5ba29765-cn"
+  },
+  "ha-utf": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: utfordringer",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/generic/summary/23a4589c-aa16-4bfa-8f86-84f30d16f407-cn"
+  },
+  "ha-hoved": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: hovedtall",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/generic/summary/budsum"
+  },
+  "ha-opp": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/budsa/orgstructuremain/20"
+  },
+  "ha-helse": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: helse og velferd",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/budsa/orgstructuremain/30"
+  },
+  "ha-samf": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: samfunn",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/budsa/orgstructuremain/60"
+  },
+  "ha-bhg": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: barnehage",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/generic/orgstructuremain/20/2001"
+  },
+  "ha-heim": {
+   "publisher": "Hå kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: hjemmebaserte tjenester",
+   "url": "https://pub.framsikt.net/2027/hk/bm-2027-tittel_2027#/generic/orgstructuremain/30/3008"
+  }
+ }
+}

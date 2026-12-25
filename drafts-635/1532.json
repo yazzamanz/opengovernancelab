@@ -1,0 +1,510 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Skatten står stille i 2027. Planen fra 2028 regner likevel med at den går opp.",
+  "facts": [
+   "gi-skatt",
+   "gi-plan"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret sa nei til høyere eiendomsskatt i 2027. Noe av tapet dekkes ved å bruke av sparepengene.",
+   "facts": [
+    "gi-skatt",
+    "gi-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fra 2028 ligger skatteinntekten i planen igjen på nivået med høyere sats. Dere må altså enten øke satsen eller finne pengene et annet sted.",
+   "facts": [
+    "gi-plan",
+    "gi-skatt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren advarer om at veien tilbake til ROBEK, statens liste over kommuner i ubalanse, blir kort uten høyere inntekter eller store endringer i tjenestene.",
+   "facts": [
+    "gi-robek"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden er høyere enn ett års inntekter og vokser fram til 2030. Kommunen når ingen av sine egne mål for økonomien i perioden.",
+   "facts": [
+    "gi-gjeld"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatten holdes uendret",
+   "when": "I 2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret beholdt satsen for eiendomsskatt 26. november 2026. Kommunedirektøren hadde foreslått en økning.",
+    "facts": [
+     "gi-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flere av grepene som dekker tapet, gjelder bare ett år. Spørsmålet kommer derfor tilbake i budsjettet for 2028, like etter valget.",
+    "facts": [
+     "gi-fond",
+     "gi-adm",
+     "gi-plan",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "Mer penger til omsorg, i ett år",
+   "when": "I 2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret ga pleie og omsorg flere millioner kroner ekstra i 2027. Pengene er ikke med i planen fra 2028.",
+    "facts": [
+     "gi-oms"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen venter likevel at behovet er større enn rammen. Følg forbruket tett fra årets start, så dere ikke oppdager et underskudd om høsten.",
+    "facts": [
+     "gi-oms",
+     "gi-risiko"
+    ]
+   }
+  },
+  {
+   "title": "Ny skole på Vigra",
+   "when": "Ventet ferdig i 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Den nye skolen på Vigra er under bygging og ventes ferdig i 2027. Den er den største enkeltposten i investeringsbudsjettet for 2027.",
+    "facts": [
+     "gi-vigra",
+     "gi-vigra2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Når bygget står ferdig, blir renter og avdrag en fast utgift hvert år. Samtidig venter SSB færre skolebarn i 2040 enn i dag.",
+    "facts": [
+     "gi-vigra",
+     "gi-gjeld",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gjøsund hjelper, men rentene løper fortere",
+   "kind": "analyse",
+   "text": "Leie av kommunale arealer, mest på Gjøsund, gir over ti millioner kroner i 2027. Renteutgiftene øker med enda mer fra 2026 til 2027. SSB viser også at gjelden er klart høyere enn i landet.",
+   "facts": [
+    "gi-leie",
+    "gi-rente",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Færre plasser og flere eldre",
+   "kind": "analyse",
+   "text": "Dekningen av heldøgns plasser er gått kraftig ned siden 2022. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Da må hjelpen hjemme tåle mye mer enn i dag.",
+   "facts": [
+    "gi-dekning",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Statistikken kan gi feil bilde",
+   "kind": "analyse",
+   "text": "Alle omsorgssentrene drives som institusjon fra nyttår 2027. Da kan andelen eldre på institusjon stige i SSBs tall uten at dere har fått en eneste ny plass. Husk det når dere sammenligner dere med andre.",
+   "facts": [
+    "gi-inst",
+    "inst"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal dekke hullet fra 2028?",
+   "when": "Før sommeren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen er i balanse fordi den regner med mer skatt. Et nytt kommunestyre får kort tid til å finne noe annet.",
+    "facts": [
+     "gi-plan",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Lag to ferdige budsjetter, ett med og ett uten høyere skatt",
+     "gives": "Velgerne og det nye kommunestyret ser hva valget betyr.",
+     "costs": "Mer arbeid for en liten stab.",
+     "facts": [
+      "gi-plan",
+      "gi-skatt"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Gå gjennom leiepriser og ledige arealer på Gjøsund",
+     "gives": "Kan gi faste inntekter som øker.",
+     "costs": "Inntekten avhenger av få leietakere og av markedet.",
+     "facts": [
+      "gi-leie"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Selg kommunale bygg som står tomme",
+     "gives": "Mindre vedlikehold og mindre behov for lån.",
+     "costs": "Salg gir penger bare én gang og kan ta tid.",
+     "facts": [
+      "gi-salg",
+      "gi-usikker"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får omsorgen ressursene til å strekke til?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år nå, og {per80:2040} i 2040. Flere vakter alene løser ikke det.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "gi-risiko"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn og medisindispensere hos flere",
+     "gives": "Færre kjøreturer og mer ro om natten.",
+     "costs": "Krever opplæring og noen som svarer når det varsler.",
+     "facts": [
+      "gi-tekno"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Få fram flere omsorgsboliger sammen med innbyggere og utbyggere",
+     "gives": "Flere kan bo trygt før de trenger en plass.",
+     "costs": "Tar flere år, og kommunen har lite rom for nye lån.",
+     "facts": [
+      "gi-bolig",
+      "gi-gjeld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Avtal med nabokommunene hvem som gjør hva",
+     "gives": "Større fagmiljøer. Kommunen vurderer allerede slike samarbeid.",
+     "costs": "Gevinsten er usikker, og noen får lengre vei.",
+     "facts": [
+      "gi-samarb"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan vil dere snakke om skolene framover?",
+   "when": "I arbeidet med ny oppvekststrategi",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren ville utrede framtidens skoler. Formannskapet tok punktet ut. Elevtallet faller likevel litt, og byggene har stort etterslep på vedlikehold.",
+    "facts": [
+     "gi-skole",
+     "gi-elev",
+     "gi-vedl"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Bruk strategien til å si hva en god skole må ha, uansett størrelse",
+     "gives": "Dere får mål å styre etter før noen snakker om bygg.",
+     "costs": "Gir ingen rask innsparing.",
+     "facts": [
+      "gi-strategi"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en åpen oversikt over tilstand og ledige rom i alle skoler og barnehager",
+     "gives": "Alle diskuterer ut fra de samme fakta.",
+     "costs": "Kan skape uro i bygdene.",
+     "facts": [
+      "gi-vedl",
+      "gi-bhg"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La små skoler dele lærere, også på skjerm i noen fag",
+     "gives": "Elevene får flere faglærte uten å flytte.",
+     "costs": "Passer bare i deler av undervisningen.",
+     "facts": [
+      "gi-elev"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "At planen fra 2028 bygger på høyere skattesats, er vår lesning av tabellen. Få administrasjonen til å bekrefte det.",
+  "Flere kapitler er skrevet før vedtaket, og noen tall i dem er eldre enn de vedtatte.",
+  "Tallene for eldre og barn er framskrivinger."
+ ],
+ "own_facts": {
+  "gi-skatt": {
+   "source": "ved",
+   "statement": "Kommunestyret vedtok 26. november 2026 samme sats for eiendomsskatt som før. Kommunedirektøren hadde innstilt på en høyere sats.",
+   "quotes": [
+    "Kommunestyret sitt vedtak sak 89/26, 26.11.26",
+    "Eigedomsskattesatsen skal vere 3 ‰ for alle eigedomar",
+    "c. Eigedomsskattesatsen er 4‰.",
+    "Eigedomskattesatsen skal fortsatt vere 3 promille."
+   ]
+  },
+  "gi-plan": {
+   "source": "hov",
+   "statement": "Budsjettet anslo først eiendomsskatten for 2027 med høyere sats, med litt mer hvert år etterpå. Etter vedtaket er 2027 satt ned med mer enn fem millioner kroner, mens tallet for 2028 er som før: anslaget med høyere sats pluss det årlige tillegget.",
+   "quotes": [
+    "Eigedomsskatten vil i 2027 utgjere kr 35 550 000.",
+    "For perioden 2028 - 2030 er det lagt inn generell auke med 500 000 per år.",
+    "KS89/26: Reduskjon eigedomsskatt frå 4 til 3 promille. -kr 5 440 000",
+    "Eiendomsskatt | -24 667 | -23 400 | -30 070 | -36 010 | -36 510 | -36 510"
+   ]
+  },
+  "gi-fond": {
+   "source": "hov",
+   "statement": "Kommunestyret bruker mer enn fem millioner kroner av disposisjonsfondet i 2027 for å dekke noe av den reduserte inntekten fra eiendomsskatt.",
+   "quotes": [
+    "KS 89/26 Bruk av disposisjonsfond. Ytterlegare inndekning av redusert inntekt",
+    "frå eigedomsskatt - kr 5 500 000",
+    "Bruk av disposisjonsfond | 0 | 0 | -5 500 | 0 | 0 | -1 419"
+   ]
+  },
+  "gi-adm": {
+   "source": "opp",
+   "statement": "Kommunestyret kuttet to millioner kroner i oppvekst i 2027, tilsvarende to administrative årsverk. Kuttet er ikke ført videre fra 2028.",
+   "quotes": [
+    "Oppvekst, Reduksjon tilsvarande to administrative årsverk",
+    "OPPVEKST | -2 000 | 0 | 0 | 0"
+   ]
+  },
+  "gi-robek": {
+   "source": "inn",
+   "statement": "Kommunedirektøren skriver at veien tilbake til ROBEK vil være kort dersom kommunen ikke øker inntektene eller gjennomfører nødvendige strukturendringer.",
+   "quotes": [
+    "Dersom ein ikkje klarer å auke inntektene og/eller gjennomføre nødvendige strukturendringar, vil vegen tilbake til ROBEK vere kort."
+   ]
+  },
+  "gi-gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld er høyere enn ett års inntekter og øker fram til 2030. Kommunen når ikke målene for driftsresultat, sparepenger og gjeld i planperioden.",
+   "quotes": [
+    "Giske | 122,5 % | 131,8 % | 121,0 % | 124,6 % | 133,3 % | 134,0 % | 136,1 % | 140,1 % | 140,2 %",
+    "kommunen ikkje når dei vedtekne måltala for netto driftsresultat, disposisjonsfond og lånegjeld i planperioden"
+   ]
+  },
+  "gi-oms": {
+   "source": "oms",
+   "statement": "Kommunestyret styrket pleie og omsorg med fire millioner kroner i 2027. Beløpet er ikke med i 2028, 2029 og 2030.",
+   "quotes": [
+    "KS 89/26, Ramme 7 pleie og omsorg, - Generell styrking av ramma",
+    "PLEIE, OMSORG OG SOSIAL | 4 000 | 0 | 0 | 0"
+   ]
+  },
+  "gi-risiko": {
+   "source": "oms",
+   "statement": "Budsjettkapittelet sier at behovet i pleie og omsorg er større enn rammen, og at det er stor risiko for merforbruk i 2027.",
+   "quotes": [
+    "Dette betyr at behovet er større ein tildelt ramme. Budsjettet vil utfordre drifta og det er stor risiko for at ramme 7 vil styre mot eit meirforbruk i 2027."
+   ]
+  },
+  "gi-vigra": {
+   "source": "inv",
+   "statement": "Ny Vigra skole har mer penger i investeringsbudsjettet for 2027 enn noe annet prosjekt det året, og får ikke mer etterpå.",
+   "quotes": [
+    "| 76 500 | 0 | 0 | 0 | 76 500"
+   ]
+  },
+  "gi-vigra2": {
+   "source": "opp",
+   "statement": "Ny skole på Vigra er under bygging og ventes ferdig i 2027.",
+   "quotes": [
+    "Det er i igangsett bygging av ny skule på Vigra med forventa ferdigstilling i 2027."
+   ]
+  },
+  "gi-leie": {
+   "source": "sam",
+   "statement": "Kommunen venter over elleve millioner kroner i leie for kommunale arealer i 2027, i hovedsak på Gjøsund.",
+   "quotes": [
+    "Inntektene som er lagt inn på leige av kommunalt areal i 2027 er på 11.5 millionar kroner. Dette gjeld i hovudsak Gjøsund"
+   ]
+  },
+  "gi-rente": {
+   "source": "hov",
+   "statement": "Renteutgiftene øker med mer enn tretten millioner kroner fra budsjettet for 2026 til 2027.",
+   "quotes": [
+    "Renteutgifter | 51 621 | 57 447 | 71 196 | 73 886 | 69 858 | 76 014"
+   ]
+  },
+  "gi-dekning": {
+   "source": "oms",
+   "statement": "Andelen med heldøgns plass i institusjon og bokollektiv har gått ned med en tredel siden 2022, og kommunen venter at den må videre ned.",
+   "quotes": [
+    "Giske kommune har no ein dekningsgrad på heildøgn ved institusjon og bukollektiv på 14 %, ein nedgang frå 21% i 2022.",
+    "Kommunen ser at dekningsgraden må ytlegare ned i framtida"
+   ]
+  },
+  "gi-inst": {
+   "source": "oms",
+   "statement": "Fra 1. januar 2027 drives alle de tre omsorgssentrene som institusjon. Noe av driften var før bokollektiv.",
+   "quotes": [
+    "Frå 01.01.2027 vert alle omsorgsentra drifta som institusjon.",
+    "Omgjering frå bukollektiv til institusjon, Giske omsorgssenter og Godøy bukollektiv"
+   ]
+  },
+  "gi-salg": {
+   "source": "ved",
+   "statement": "Et forslag om å selge kommunale bygg som står ubrukt, er sendt over til formannskapet.",
+   "quotes": [
+    "Avhende kommunale eigedomar og formålsbygg som står ubrukt.",
+    "Verbalforslaga går som oversendingsforslag til formannskapet for realitetsbehandling."
+   ]
+  },
+  "gi-usikker": {
+   "source": "utv",
+   "statement": "Salg av grunn som var budsjettert i 2026, var ikke gjennomført da budsjettet ble skrevet. Uten salg må kommunen låne mer.",
+   "quotes": [
+    "Sal som var budsjettert i 2026 er enno ikkje gjennomført",
+    "Dersom sal ikkje blir realisert som føresett, vil kommunen få behov for auka lånefinansiering"
+   ]
+  },
+  "gi-tekno": {
+   "source": "inn",
+   "statement": "Kommunedirektøren vil bruke mer digitalt tilsyn, elektroniske medisindispensere og digital oppfølging hjemme.",
+   "quotes": [
+    "elektroniske medisindispensarar",
+    "digital heimeoppfølging"
+   ]
+  },
+  "gi-bolig": {
+   "source": "inn",
+   "statement": "Kommunedirektøren mener at økt kapasitet i størst mulig grad bør komme som omsorgsboliger og tilrettelagte boliger framfor tradisjonelle institusjonsplasser.",
+   "quotes": [
+    "Framtidig kapasitetsvekst bør i størst mogleg grad løysast gjennom omsorgsbustader og tilrettelagde bustader framfor tradisjonelle institusjonsplassar."
+   ]
+  },
+  "gi-samarb": {
+   "source": "oms",
+   "statement": "Kommunen vil vurdere samarbeid med de andre kommunene i regionen, og har lagt inn en gevinst av dette allerede i 2027.",
+   "quotes": [
+    "Kommunen vil i lag med dei andre kommunane i regionen vurdere eksisterande og nye samarbeidsformer. Det er allereie i 2027 lagt inn ein effekt av dette arbeidet"
+   ]
+  },
+  "gi-skole": {
+   "source": "ved",
+   "statement": "Kommunedirektøren ba om å få utrede framtidig skolestruktur. Formannskapet tilrådde å fjerne punktet, og det står ikke i kommunestyrets vedtak.",
+   "quotes": [
+    "9 Giske kommunestyre ber kommunedirektøren utgreie framtidig skulestruktur",
+    "Punktet fjernast i tråd med samrøystes tilråding frå Livsløpsutvalet."
+   ]
+  },
+  "gi-elev": {
+   "source": "opp",
+   "statement": "Kommunen har fem grunnskoler, og det samlede elevtallet har gått litt ned fra 2024 til 2026.",
+   "quotes": [
+    "Ramme 5 oppvekst omfattar 5 grunnskular",
+    "Samla elevtal | 1221 |"
+   ]
+  },
+  "gi-vedl": {
+   "source": "sam",
+   "statement": "Kommunen har et etterslep på vedlikehold som er svært vanskelig å håndtere, og ikke nok midler til å vedlikeholde alle byggene.",
+   "quotes": [
+    "eit vedlikehaldsetterslep som er svært vanskeleg å handtere. Det er ikkje nok midlar til å vedlikehalde alle formålsbygga."
+   ]
+  },
+  "gi-bhg": {
+   "source": "opp",
+   "statement": "Kommunen har flere barnehageplasser enn den trenger fram mot 2030.",
+   "quotes": [
+    "Vi har overkapasitet på barnehageområdet fram mot 2030"
+   ]
+  },
+  "gi-strategi": {
+   "source": "opp",
+   "statement": "En ny oppvekststrategi for 2027–2037 er under arbeid.",
+   "quotes": [
+    "Arbeid med ny oppvekstrategi for 2027-2037 er godt i gang."
+   ]
+  }
+ },
+ "own_sources": {
+  "ved": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Kommunestyrets vedtak i sak 89/26",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/generic/summary/budprp"
+  },
+  "hov": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/generic/summary/budsum"
+  },
+  "utv": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/generic/summary/prfrev"
+  },
+  "inn": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/generic/summary/introduction/d74b7ed0-7117-4221-904b-148910c246ae-cn"
+  },
+  "inv": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/generic/summary/investmentplan"
+  },
+  "opp": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/budsa/orgstructuremain/05"
+  },
+  "oms": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Pleie, omsorg og sosial",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/budsa/orgstructuremain/07"
+  },
+  "sam": {
+   "publisher": "Giske kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Samfunn",
+   "url": "https://pub.framsikt.net/2027/giske/bm-2027-hop_2027_2030_kommunestyret#/budsa/orgstructuremain/09"
+  }
+ }
+}

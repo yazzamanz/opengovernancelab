@@ -1,0 +1,449 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Skoler, veier og demensboliger står på vent. I 2027 trengs det svar.",
+  "facts": [
+   "ha-skole",
+   "ha-steng",
+   "ha-vei",
+   "ha-demens"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettforslaget for 2027 går i pluss, men setter bare av et lite beløp til sparepengene. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under kommunens eget mål i 2027 og 2028.",
+   "facts": [
+    "ha-lite"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Forslaget regner allerede med sparte penger på to veier, før saken er avgjort. Boligene for personer med demens er ikke med.",
+   "facts": [
+    "ha-vei",
+    "ha-utenfor"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Veksten i de eldste kommer tidlig hos dere: fra {pop:80+:2026} innbyggere over 80 år i dag til {pop:80+:2030} i 2030. Etter det er tallet ventet å være nokså stabilt til 2040.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Forslag: kommunen ut av to veier",
+   "when": "Sak senest i andre kvartal 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettforslaget sparer penger på Harrvassdalsveien og Vefsnmoveien alt fra 2027. Formannskapet gikk inn for at tilskuddet fortsetter til saken er ferdig.",
+    "facts": [
+     "ha-vei",
+     "ha-fsvei"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det forslaget regner med å spare på veiene i 2027, er etter vår utregning mer enn hele beløpet som skal til sparepengene det året. Blir saken utsatt igjen, må pengene finnes et annet sted.",
+    "facts": [
+     "ha-vei",
+     "ha-fsvei",
+     "ha-lite"
+    ]
+   }
+  },
+  {
+   "title": "Kraften er solgt for ett år",
+   "when": "Hele 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Konsesjonskraften er solgt for hele 2027 og gir flere millioner kroner mer enn i budsjettet for 2026. Prisen når kraften selges, avgjør inntekten.",
+    "facts": [
+     "ha-kraft",
+     "ha-pris"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen regner med like store salgs- og leieinntekter hvert år til 2030, men prisen er bare kjent for ett år.",
+    "facts": [
+     "ha-pris",
+     "ha-kraft"
+    ]
+   }
+  },
+  {
+   "title": "SFO blir gratis for flere, men kan bli stengt i feriene",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Staten gjør deler av SFO-uka gratis også på fjerde trinn fra 1. august 2027. Formannskapet gikk inn for å stenge SFO i skoleferiene fra 1. januar og korte åpningstiden i Hattfjelldal barnehage fra 16. august.",
+    "facts": [
+     "sfo",
+     "ha-sfo"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er i en av sonene som får ordningen. Ferietilbudet ble ikke brukt det siste året, men behovet kan endre seg når flere barn går på SFO.",
+    "facts": [
+     "sfo",
+     "sfo-sone",
+     "tf",
+     "ha-tom"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "De eldste blir flere mens boligene venter",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år øker mest fram mot 2030. I de samme årene er ikke boligene for personer med demens med i planen. En løsning som er klar først etter 2030, kommer etter den største økningen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "ha-utenfor",
+    "ha-demens"
+   ]
+  },
+  {
+   "title": "Dere trenger folk, og har folk som trenger jobb",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere fra 19 til 66 år er ventet å gå fra {pop:19-66:2026} til {pop:19-66:2030} i 2030. Omsorgen klarer seg uten byråfolk i dag, men må holde på alle. Samtidig melder Nav at flyktninger har vanskelig for å finne jobb hos dere.",
+   "facts": [
+    "pop:19-66:2026",
+    "pop:19-66:2030",
+    "ha-folk",
+    "ha-flykt"
+   ]
+  },
+  {
+   "title": "Mye skal avgjøres på et halvt år",
+   "kind": "analyse",
+   "text": "Kutt i skole og barnehage må være klare i første kvartal for å virke fra høsten. Veisaken kommer senest i andre. Dere får også ny kommunedirektør, og valget er 13. september.",
+   "facts": [
+    "ha-frist",
+    "ha-vei",
+    "ha-kd",
+    "valg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Når får Susendal og Varntresk et endelig svar om skolene?",
+   "when": "Første kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolene er midlertidig stengt, og byggene koster penger mens de står. Kommunen har varslet en egen sak. Tallet på barn fra 6 til 15 år er ventet å være nokså stabilt til 2030, men de er få.",
+    "facts": [
+     "ha-skole",
+     "ha-steng",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Avgjør saken nå, med elevtall for hver bygd",
+     "gives": "Familier og ansatte vet hva de kan regne med.",
+     "costs": "En varig stenging er vanskelig å gjøre om.",
+     "facts": [
+      "ha-steng",
+      "ha-frist"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Hold skolene stengt, men sett en dato og et elevtall for ny vurdering",
+     "gives": "Døra står åpen hvis flere barn flytter til.",
+     "costs": "Byggene må fortsatt varmes, og uvissheten varer.",
+     "facts": [
+      "ha-skole",
+      "ha-steng"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Spør bygdene hva skolelokalene kan brukes til ved siden av barnehagen",
+     "gives": "Byggene kan bli møtested og arbeidsplass.",
+     "costs": "Noen må ta ansvar for drift og utgifter.",
+     "facts": [
+      "ha-skole"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får personer med demens et godt sted å bo før 2030?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Boligene venter på en avklaring av reglene i Husbanken. De eldste blir flere uansett.",
+    "facts": [
+     "ha-demens",
+     "pop:80+:2026",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Regn ut nå hva boligene betyr for lån og drift",
+     "gives": "Dere kan bestemme raskt når reglene er klare.",
+     "costs": "Tallene må gjøres om hvis reglene blir annerledes.",
+     "facts": [
+      "ha-demens",
+      "ha-utenfor",
+      "ha-lite"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Gjør dagens boliger tryggere med sensorer og varsling",
+     "gives": "Flere kan bo hjemme lenger, og nattevakter kan slippe faste runder.",
+     "costs": "Krever opplæring, godt nett og folk som kan rykke ut.",
+     "facts": [
+      "pop:80+:2030",
+      "ha-folk"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lag en vei fra språkopplæring til fagbrev i omsorgen for flyktninger",
+     "gives": "Dere bygger opp egne folk før boligene åpner.",
+     "costs": "Tar flere år og krever veiledere på jobb.",
+     "facts": [
+      "ha-flykt",
+      "ha-folk",
+      "ha-lonn"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal holde de to veiene åpne om vinteren?",
+   "when": "Senest andre kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Sparingen er regnet inn, men saken er ikke avgjort. Harrvassdalsveien brukes også av reindriften.",
+    "facts": [
+     "ha-vei",
+     "ha-fsvei"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Lag en avtale der hytteeiere, reindrift og kommune deler på brøytingen",
+     "gives": "Veien holdes åpen, og kommunen betaler mindre.",
+     "costs": "Mange parter skal bli enige, og noen kan falle fra.",
+     "facts": [
+      "ha-vei"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Ta sparingen ut av planen til vedtaket er gjort",
+     "gives": "Budsjettet bygger bare på det dere har bestemt.",
+     "costs": "Dere må finne pengene et annet sted.",
+     "facts": [
+      "ha-vei",
+      "ha-lite"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag og formannskapets behandling 18. november 2026. Vi har ikke funnet kommunestyrets vedtak, så noe kan være endret. Den varslede skolesaken har vi heller ikke funnet.",
+  "Folketallene for 2030 og 2040 er framskrivinger. I en liten kommune kan noen få familier endre bildet."
+ ],
+ "own_facts": {
+  "ha-skole": {
+   "source": "sk",
+   "statement": "Skolene i Susendal og Varntresk er midlertidig stengt. Barnehagene der er åpne når det er tre barn eller flere.",
+   "quotes": [
+    "I Susendal og Varntresk er skolene midlertidig stengt, mens barnehage er åpen og i normal drift ved tre barn eller flere."
+   ]
+  },
+  "ha-steng": {
+   "source": "ti",
+   "statement": "Kommunen har beskrevet varig stenging av skoledelen i Susendal og Varntresk, og skriver at det vil bli laget en egen sak. Tiltaket er ikke blant dem som er valgt i budsjettforslaget. Kommunen betalte for strøm til skolelokalene i 2025.",
+   "quotes": [
+    "permanent stenging av Susendal og Varntresk oppvekstsenter , avd. skole",
+    "Vil bli laget egen sak til budsjett 2027.",
+    "betalt kr. 180.000,- bare i strømutgifter til skolelokalene",
+    "Elevtallsprognosen fremover tilsier at det vil ikke bli et"
+   ]
+  },
+  "ha-frist": {
+   "source": "b",
+   "statement": "Kutt i skole og barnehage må være gjennomført i løpet av første kvartal 2027 for å virke fra høsten 2027.",
+   "quotes": [
+    "må være gjennomført i løpet av første kvartal",
+    "2027, for å kunne effektueres fra høsten 2027."
+   ]
+  },
+  "ha-vei": {
+   "source": "tv",
+   "statement": "Budsjettforslaget regner med å spare på to veier fra 2027 og mer fra 2028: Harrvassdalsveien skal gjøres privat, og kommunen skal slutte å brøyte Vefsnmoveien. Saken om Harrvassdalsveien er utsatt før, og en ny skal legges fram senest i andre kvartal 2027. Reindriften bruker veien til å frakte rein.",
+   "quotes": [
+    "681 - Privatisering av Harrvassdalsveien 2027",
+    "sak utsatt. arbeidsgruppe nedsatt",
+    "Ny sak angående dette legges frem senest 2 kvartal 2027 slik at dette kan innarbeides i budsjett for 2028.",
+    "SUM NETTO TILTAK -61 000 -183 000 -183 000 -183 000 -610 000",
+    "SUM NETTO TILTAK -300 000 -900 000 -900 000 -900 000 -3 000 000",
+    "denne næringen benytter veien for å frakte rein inn og ut av"
+   ]
+  },
+  "ha-fsvei": {
+   "source": "fs",
+   "statement": "Formannskapet gikk inn for at tilskuddet til private veier fortsetter til saken er ferdig. Det gjelder begge veiene som er foreslått kuttet.",
+   "quotes": [
+    "Tilskudd til private veier videreføres til saken er ferdig.",
+    "Dette gjelder begge veiene som er foreslått kuttet."
+   ]
+  },
+  "ha-lite": {
+   "source": "b",
+   "statement": "Budsjettforslaget for 2027 setter bare av et lite beløp til disposisjonsfondet. Netto driftsresultat er positivt, men under kommunens eget mål i 2027 og 2028. I 2029 og 2030 er det over målet.",
+   "quotes": [
+    "Avsetning til disp.fond 6 530 118 67 2 053 3 333 4 283",
+    "NDR i % av driftsinntekter >1,75% 5,29 % 0,35 % 0,56 % 1,35 % 2,05 % 2,52 %"
+   ]
+  },
+  "ha-demens": {
+   "source": "sak",
+   "statement": "Investering i boliger for personer med demens og med utviklingshemming, og i et administrasjonsbygg for helse og omsorg, venter til reglene i Husbanken er avklart.",
+   "quotes": [
+    "Når det gjelder investering på PU og dementboliger, og administrasjonsbygg for helse og",
+    "omsorg avventes dette til tolkingen av regelverket for Husbanken er presisert."
+   ]
+  },
+  "ha-utenfor": {
+   "source": "b",
+   "statement": "Boligene for personer med demens og med utviklingshemming er under planlegging. De kommer eventuelt i tillegg til det som er med i økonomiplanen.",
+   "quotes": [
+    "Investeringer i forhold til PU-boliger og",
+    "dementboliger er i planleggingsfasen, og",
+    "kommer eventuelt i tillegg til det som er tatt",
+    "med i økonomiplanen."
+   ]
+  },
+  "ha-kraft": {
+   "source": "sak",
+   "statement": "Konsesjonskraften er allerede solgt for hele 2027, så inntekten er sikker. Netto inntekt øker med flere millioner fra budsjettet for 2026. Kostnaden er fortsatt usikker.",
+   "quotes": [
+    "økt med kr 4,1 mill i forhold til budsjett 2026. Konsesjonskraften er allerede solgt for hele",
+    "2027. Inntektssiden er derfor sikker. Kostnadssiden er fortsatt usikker, siden selvkost og"
+   ]
+  },
+  "ha-pris": {
+   "source": "b",
+   "statement": "Det er markedsprisen når kraften selges, som avgjør hvor stor inntekten blir. Planen regner med like store salgs- og leieinntekter hvert år til 2030.",
+   "quotes": [
+    "markedsprisen på salgstidspunktet som avgjør",
+    "Salgs- og leieinntekter -35 013 -27 742 -31 563 -31 563 -31 563 -31 563"
+   ]
+  },
+  "ha-sfo": {
+   "source": "fs",
+   "statement": "Formannskapet gikk inn for å stenge SFO i skoleferiene fra 1. januar 2027 og korte ned åpningstiden i Hattfjelldal barnehage fra 16. august 2027.",
+   "quotes": [
+    "Sfo stenges i skoleferier fra og med 01.01.2027.",
+    "Hattfjelldal barnehage får redusert åpningstid til kl 07.00. – 16.00. Dette gjelder fra"
+   ]
+  },
+  "ha-tom": {
+   "source": "b",
+   "statement": "Kommunen skriver at SFO-tilbudet i feriene ble brukt null dager det siste året.",
+   "quotes": [
+    "Tilbudet har siste året blitt",
+    "brukt 0 dager. Det var tre barn som søkte plass i"
+   ]
+  },
+  "ha-folk": {
+   "source": "b",
+   "statement": "Helse og omsorg har ikke leid inn sykepleiere eller helsefagarbeidere fra byrå siden 2024. Budsjettet for 2027 forutsetter at de ansatte blir, og at ledige stillinger fylles med faste folk.",
+   "quotes": [
+    "med vikarleger. Siden 2024 har det heller ikke",
+    "vært benyttet innleide sykepleiere eller",
+    "om at tjenesten klarer å beholde dagens ansatte"
+   ]
+  },
+  "ha-flykt": {
+   "source": "b",
+   "statement": "Kommunen har bosatt flyktninger, de aller fleste fra Ukraina, og ser at det er vanskelig å finne jobb til dem i kommunen.",
+   "quotes": [
+    "Hattfjelldal kommune. De aller fleste kommer",
+    "vanskelig å finne jobb i kommunen til"
+   ]
+  },
+  "ha-lonn": {
+   "source": "tv",
+   "statement": "Budsjettforslaget gir fast ansatte nyutdannede helsefagarbeidere samme lønn som dem med ti års ansiennitet.",
+   "quotes": [
+    "helsefagarbeidere ved 100 % stilling lønnes tilsvarende lønnsnivået for ansatte med 10 års ansiennitet."
+   ]
+  },
+  "ha-kd": {
+   "source": "kd",
+   "statement": "Kommunestyret vedtok 9. desember 2026 å ansette en ny kommunedirektør.",
+   "quotes": [
+    "I kommunestyremøte 9.desember ble det vedtatt å ansette"
+   ]
+  }
+ },
+ "own_sources": {
+  "b": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i9b3d3156-4823-47c2-9486-11eb6749e8c4/budsjett-2027-okonomiplan-2027-2030-hattfjelldal-kommune.PDF"
+  },
+  "sak": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Saksframlegg: Budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i33a140dc-c8a3-4d97-8a69-a991f6e8659e/budsjett-2027-okonomiplan-2027-2030.PDF"
+  },
+  "fs": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Formannskapets behandling 18. november 2026, sak 45/2026",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/i145fa37e-ec9d-4a36-922f-928261aca1e6/saksprotokoll-fs.PDF"
+  },
+  "tv": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Beskrivelse av valgte driftstiltak 2027",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/iaff12893-6f01-453b-9c45-36fce2f5579f/beskrivelse-av-valgte-drifttiltak-2027.PDF"
+  },
+  "ti": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Beskrivelse av ikke valgte driftstiltak 2027",
+   "url": "https://hattfjelldal.kommune.no/_f/p1/ic0c2d9ca-93e5-4b2e-89c3-24773b52033a/beskrivelse-av-ikke-valgte-driftstiltak-2027.PDF"
+  },
+  "kd": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Ny kommunedirektør",
+   "url": "https://hattfjelldal.kommune.no/aktuelt/ny-kommunedirektor.10922.aspx"
+  },
+  "sk": {
+   "publisher": "Hattfjelldal kommune",
+   "title": "Skoler i kommunen",
+   "url": "https://hattfjelldal.kommune.no/tjenester/oppvekst/skole/skoler-i-kommunen/"
+  }
+ }
+}

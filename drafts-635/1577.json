@@ -1,0 +1,484 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene tar slutt i 2027. Samme år skal dere avgjøre om Volda og Ørsta blir én kommune.",
+  "facts": [
+   "v-fond",
+   "v-slaa"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok 17. desember 2026 en økonomiplan som ikke går i balanse. Sparepengene brukes opp i 2027, og underskudd føres videre både i 2027, 2028 og 2029.",
+   "facts": [
+    "v-under",
+    "v-fond",
+    "v-dato"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Vedtaket omtrent halverte det samlede underskuddet i kommunedirektørens forslag. Men en del av kuttene er lagt som generelle kutt i sektorenes rammer.",
+   "facts": [
+    "v-under",
+    "v-forslag",
+    "v-ramme"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden er større enn ett års inntekter og over deres eget mål i 2027. Etter planen kommer den under målet i 2030, og det er satt av svært lite til nye investeringer.",
+   "facts": [
+    "v-gjeld",
+    "v-inv"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "På vei inn i ROBEK",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren skrev før vedtaket at et budsjett og en økonomiplan uten balanse fører kommunen inn i ROBEK, registeret over kommuner i økonomisk ubalanse. Den vedtatte planen er i ubalanse.",
+    "facts": [
+     "v-robek",
+     "v-under"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Når bufferen er tom, må hvert tiltak dere stanser, erstattes av et annet med samme virkning. Uventede utgifter har dere heller ikke noe å møte med.",
+    "facts": [
+     "v-robek",
+     "v-fond",
+     "v-erstatt"
+    ]
+   }
+  },
+  {
+   "title": "Volda og Ørsta: neste svar i april",
+   "when": "Innen 15. april 2027",
+   "status": "pågår",
+   "until": "2027-04-15",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyrene skal innen 15. april 2027 ta stilling til om de vil forhandle om en avtale. Innbyggerne skal høres i forbindelse med valget i september, og de nyvalgte kommunestyrene avgjør til slutt.",
+    "facts": [
+     "v-slaa"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere skal ta stilling til dette mens bufferen tømmes. Få samme oversikt over drift, gjeld og bygg i begge kommuner før svaret i april.",
+    "facts": [
+     "v-slaa",
+     "v-fond",
+     "v-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Færre steder med døgnomsorg",
+   "when": "2028 og 2029",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen regner med innsparing når omsorgssenteret i Hornindal blir bofellesskap med døgnbemanning fra 2028, og når Folkestadtun legges ned fra 2029. Kommunestyret vil ha en egen sak om andre måter å bruke Folkestadtun på.",
+    "facts": [
+     "v-horn",
+     "v-folk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Innsparingen fra 2029 er altså ikke avklart. Saken må vise hva det koster hjemmetjenesten hvis beboerne skal ha hjelp et annet sted.",
+    "facts": [
+     "v-folk",
+     "v-horn"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere barn, men én barnehage mindre?",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2040} i 2040. Samtidig vil kommunestyret vite hva som skal til for å ha én kommunal barnehage mindre i sentrum. Administrasjonen skriver at dagens barnetall og bygg ikke gir rom for å spare på strukturen.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2040",
+    "v-bhg",
+    "v-bhgnei"
+   ]
+  },
+  {
+   "title": "Kø i dag, mange flere eldre i morgen",
+   "kind": "analyse",
+   "text": "Ti personer står på venteliste for langtidsplass, og planen gir litt færre døgnplasser. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Mer av hjelpen må gis hjemme, også langt fra sentrum.",
+   "facts": [
+    "v-ko",
+    "v-plass",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Sammen om alt, eller hver for oss?",
+   "kind": "analyse",
+   "text": "Ørsta har vedtatt å trekke seg ut av Hamna dagsenter, som dere driver sammen. Samtidig utreder dere å slå kommunene sammen. Det bør avklares hva som skjer med senteret før lokalene er klare sommeren 2027.",
+   "facts": [
+    "v-hamna",
+    "v-slaa"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal de generelle kuttene bestå av?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret strøk blant annet flyttingen av ungdomstrinnene fra Dalsfjord og Folkestad, og kuttet i stedet i sektorenes rammer. Noen må nå si hva kuttene betyr.",
+    "facts": [
+     "v-strok",
+     "v-ramme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Bruk årsturnus og bedre nærvær til å leie inn færre",
+     "gives": "Kan gi roligere arbeidsdager og færre vikarer.",
+     "costs": "Kommunen skriver selv at innsparingen er vanskelig å måle.",
+     "facts": [
+      "v-turnus",
+      "v-syk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI lage utkast til notater, vaktlister og svar på post",
+     "gives": "Kan gi mer tid til folk uten flere ansatte.",
+     "costs": "Opplæring koster, og ansatte må kontrollere alt.",
+     "facts": [
+      "v-ramme"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Samle skole og barnehage under samme tak der det er plass",
+     "gives": "Færre bygg å varme og vedlikeholde.",
+     "costs": "Kan kreve ombygging, og reiseveien kan bli lengre for noen.",
+     "facts": [
+      "v-strok",
+      "v-inv"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere billigere barnehager når barna blir flere?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Barnehagene koster klart mer enn hos lignende kommuner. Kommunen peker på mange og små enheter, men barnetallet ventes å øke.",
+    "facts": [
+     "v-bhg",
+     "pop:1-5:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La små barnehager dele ledelse, vikarer og innkjøp",
+     "gives": "Kan spare uten at barn må bytte barnehage.",
+     "costs": "Lederen blir mindre til stede på hvert sted.",
+     "facts": [
+      "v-bhg"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Utred en større barnehage i sentrum, med plass til veksten",
+     "gives": "Kan gi lavere drift per barn på sikt.",
+     "costs": "Krever nye lån. Kommunestyret tok ikke med forprosjektet for dette.",
+     "facts": [
+      "v-gjeld",
+      "v-forpro",
+      "v-bhg",
+      "pop:1-5:2040"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Fyll ledige plasser først, og bruk ledige skolerom",
+     "gives": "Lite å bygge, og kan prøves raskt.",
+     "costs": "Plassene er ikke alltid der familiene bor.",
+     "facts": [
+      "v-bhg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vil dere forhandle med Ørsta?",
+   "when": "Innen 15. april 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dette er en av de største avgjørelsene før valget. Kommunestyret har også bedt om å få vurdert et sterkere samarbeid som alternativ.",
+    "facts": [
+     "v-slaa",
+     "v-samarb"
+    ]
+   },
+   "options": [
+    {
+     "field": "Kommunestruktur",
+     "title": "Gå videre til forhandlinger",
+     "gives": "Innbyggerne får en konkret avtale å ta stilling til.",
+     "costs": "Tar tid fra ledelsen i et år med store kutt.",
+     "facts": [
+      "v-slaa",
+      "v-under"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bli to kommuner, men del flere tjenester",
+     "gives": "Kan gi større fagmiljøer uten ny kommune.",
+     "costs": "Avtaler kan sies opp, slik dagsenteret viser.",
+     "facts": [
+      "v-samarb",
+      "v-hamna"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Noen kapitler i den vedtatte planen har fortsatt kommunedirektørens gamle tekst. Vi har brukt tallene i vedtaket der de er ulike.",
+  "Vi har ikke lest saken om oppvekstsenter i Dalsfjord. Planen sier at kommunestyret skal avgjøre den på nyåret 2027.",
+  "Om Volda faktisk er ført inn i ROBEK, har vi ikke sett. Folketallene er en framskriving."
+ ],
+ "own_facts": {
+  "v-under": {
+   "source": "v-ved",
+   "statement": "Den vedtatte økonomiplanen er i ubalanse. Underskudd føres videre i 2027, 2028 og 2029, og det samlede underskuddet er flere titalls millioner kroner ved utgangen av 2030.",
+   "quotes": [
+    "Volda kommune sin økonomiplan er i ubalanse med framført underskot pr år. Akkumulert underskot ved utgangen av 2030 er då kr. 32 227 246:",
+    "Framført underskot | 21 860 939\n | 10 955 933\n | 7 259 187\n | -7 847 813\n | 32 227 246"
+   ]
+  },
+  "v-dato": {
+   "source": "v-nytt",
+   "statement": "Kommunestyret vedtok økonomiplanen for 2027–2030 og årsbudsjettet for 2027 den 17. desember 2026.",
+   "quotes": [
+    "Kommunestyret vedtok økonomiplanen for 2027–2030 og årsbudsjettet for 2027 i møtet 17. desember 2026."
+   ]
+  },
+  "v-fond": {
+   "source": "v-ved",
+   "statement": "Resten av disposisjonsfondet, kommunens sparepenger, brukes i 2027. Ved utgangen av året er det tomt.",
+   "quotes": [
+    "Bruk frå fondet | -24 470 968\n | \nSaldo 31.12 | 0"
+   ]
+  },
+  "v-forslag": {
+   "source": "v-kd",
+   "statement": "I kommunedirektørens forslag var det samlede underskuddet ved utgangen av 2030 omtrent dobbelt så stort som i planen kommunestyret vedtok.",
+   "quotes": [
+    "Akkumulert underskot ved utgangen av 2030 er då kr. 65 036 246:"
+   ]
+  },
+  "v-ramme": {
+   "source": "v-opp",
+   "statement": "I oppvekst la det politiske vedtaket inn en reduksjon i rammen på noen millioner kroner i året som et generelt kutt.",
+   "quotes": [
+    "Reduksjon i rammeLenke åpnes i sprettoppvindu | Politisk vedtak | -2 781 | -3 281 | -3 531 | -3 781"
+   ]
+  },
+  "v-gjeld": {
+   "source": "v-mal",
+   "statement": "Netto lånegjeld er i 2027 høyere enn ett års driftsinntekter og over kommunens eget mål. I 2030 er den ventet å være under målet, men fortsatt høyere enn ett års inntekter.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 120,0 % | 132,1 % | 116,6 %"
+   ]
+  },
+  "v-inv": {
+   "source": "v-invest",
+   "statement": "Investeringene faller fra flere titalls millioner kroner i 2027 til svært lite i 2028 og 2029 og ingenting i 2030. Kommunen skriver at bare det som er helt nødvendig, får plass, for å få ned gjelden.",
+   "quotes": [
+    "Investeringer i varige driftsmidler | 56 295 | 1 000 | 1 000 | 0",
+    "Ein stram investeringsplan betyr at berre dei tinga som er absolutt naudsynte får plass. Prioriteringa må vere hard for å arbeide ned gjelda."
+   ]
+  },
+  "v-robek": {
+   "source": "v-innl",
+   "statement": "Kommunedirektøren skrev at Volda kommer i ROBEK hvis kommunestyret vedtar et budsjett og en økonomiplan som ikke er i balanse.",
+   "quotes": [
+    "Dersom kommunestyret vedtek eit budsjett og ein økonomiplan som ikkje er i balanse, vil Volda kommune kome i ROBEK-registeret."
+   ]
+  },
+  "v-erstatt": {
+   "source": "v-innl",
+   "statement": "Når reservene er brukt opp, må et tiltak som ikke gjennomføres, erstattes av et annet med tilsvarende økonomisk virkning, skrev kommunedirektøren.",
+   "quotes": [
+    "Men når reservane er brukte opp, må tiltaket erstattast av eit anna tiltak med tilsvarande økonomisk effekt."
+   ]
+  },
+  "v-slaa": {
+   "source": "v-str",
+   "statement": "Ørsta og Volda utreder sammenslåing. Innen 15. april 2027 tar kommunestyrene stilling til om de vil forhandle om en intensjonsavtale. Innbyggerhøring eller folkeavstemning er planlagt i forbindelse med valget i september 2027, og de nyvalgte kommunestyrene tar endelig stilling innen utgangen av året.",
+   "quotes": [
+    "Når vi kjem til 15. april 2027, skal kommunestyra ta stilling til om dei vil gå vidare til fase 3 og forhandlingar om ei intensjonsavtale.",
+    "Fase 4: Juli–desember 2027. Fasen omfattar innbyggjarhøyring/folkerøysting i samband med lokalvalet i september, og vert avslutta med at dei nyvalde kommunestyra tek endeleg stilling til om kommunane skal slå seg saman eller halde fram som sjølvstendige kommunar."
+   ]
+  },
+  "v-samarb": {
+   "source": "v-str",
+   "statement": "Kommunestyret har bedt om en ekstern vurdering av virkningen av et sterkere samarbeid mellom kommunene, og en økonomisk utredning av en mulig sammenslåing, i fasen fram til 15. april 2027.",
+   "quotes": [
+    "Kommunestyret ber om at det i fase 2 vert gjennomført ei ekstern vurdering av effekten av forsterka interkommunalt samarbeid, samt ei supplerande økonomisk utgreiing knytt til ei eventuell samanslåing."
+   ]
+  },
+  "v-horn": {
+   "source": "v-helse",
+   "statement": "Planen har innsparing fra 2028 ved å gjøre omsorgssenteret i Hornindal om fra institusjon til bofellesskap eller omsorgsboliger med døgnbemanning, og fra 2029 ved å legge ned Folkestadtun.",
+   "quotes": [
+    "Hornindal omsorgsenter, endring frå institusjon til bufellesskap/ omsorgsbustader med døgnbemannaLenke åpnes i sprettoppvindu | Innsparingstiltak | 0 | -2 000 | -2 000 | -2 000",
+    "Nedlegging av FolkestadtunLenke åpnes i sprettoppvindu | Innsparingstiltak | 0 | 0 | -3 000 | -3 000"
+   ]
+  },
+  "v-folk": {
+   "source": "v-ved",
+   "statement": "Kommunestyret har bedt om en egen sak om Folkestadtun kan bli ubemannet bofellesskap eller leies ut med hjemmetjenester og fortsatt dagsenter. Saken skal også vise hva en nedleggelse vil koste for hjemmetjenestene.",
+   "quotes": [
+    "ber Kommunestyret om å få ei eiga sak der det vert vurdert om Folkestadtun kan gjerast om til ubemanna bufellesskap, eller nyttast til utleige med tenestenivå heimetenester i kombinasjon med å oppretthalde dagsentertilbodet. Det skal også gjerast ei berekning av kostnadane ei eventuell nedlegging vil gje for heimetenestene."
+   ]
+  },
+  "v-bhg": {
+   "source": "v-ved",
+   "statement": "Barnehagedriften koster klart mer enn gjennomsnittet i lignende kommuner, og hovedårsaken er mange og små enheter, heter det i vedtaket. Kommunestyret vil fylle plassene i Bratteberg barnehage og få utredet hva som skal til for å ha én kommunal barnehage mindre i Volda sentrum.",
+   "quotes": [
+    "KOSTRA-tala viser at drifta av barnehagane i Volda kommune kostar om lag 22 millionar meir enn gjennomsnittskommunen i KOSTRA-gruppe 7. Hovudårsaka er mange og små einingar. Verbalpunkt 11 i budsjettvedtaket frå 2026 skal framleis vere gjeldande og Volda kommune skal utnytte plassane i Bratteberg barnehage fullt ut. Kommunestyret ber om at det vert utgreii kva som skal til for å redusere med 1 kommunal barnehage i Volda sentrum."
+   ]
+  },
+  "v-forpro": {
+   "source": "v-kd",
+   "statement": "Kommunedirektøren foreslo et forprosjekt for en ny barnehage i Volda sentrum, med mål om lavere kostnader.",
+   "quotes": [
+    "Kommunedirektøren vert beden om å setje i gong eit forprosjekt for etablering av ny barnehage i Volda sentrum med ei klar målsetting om å redusere kostnadene med den kommunale barnehagedrifta."
+   ]
+  },
+  "v-bhgnei": {
+   "source": "v-opp",
+   "statement": "Administrasjonen skriver at det med dagens barnetall, struktur og kapasitet i Volda sentrum ikke er mulig å endre barnehagestrukturen for å redusere kostnader.",
+   "quotes": [
+    "Med det barnetalet som er i Volda sentrum og den strukturen og kapasiteten som er i dag, er det ikkje mogeleg å kunne gjere noko med strukturen for å redusere kostnader."
+   ]
+  },
+  "v-ko": {
+   "source": "v-inst",
+   "statement": "Det er ingen ledige langtidsplasser ved omsorgssentrene i Volda og Hornindal, og ti personer står på venteliste.",
+   "quotes": [
+    "Status pr d.d så har vi ingen ledige langtidsplassar både på Volda Omsorgssenter og Hornindal Omsorgssenter, men 10 på venteliste for langtidsplass."
+   ]
+  },
+  "v-plass": {
+   "source": "v-helse",
+   "statement": "Planforslaget har en liten nedgang i tallet på døgnplasser. Terskelen for å få de tyngste tjenestene blir hevet.",
+   "quotes": [
+    "Terskelen for å innvilge tenester høgt oppe i innsatstrappa vil bli heva",
+    "I planforslaget ligg ein marginal nedgang med to døgnplassar."
+   ]
+  },
+  "v-hamna": {
+   "source": "v-helse",
+   "statement": "Hamna dagsenter er felles for Volda og Ørsta, med Volda som vertskommune. Ørsta har vedtatt å trekke seg ut. Lokalene pusses opp og ventes klare sommeren 2027.",
+   "quotes": [
+    "Hamna dagsenter er eit interkommunalt tilbod for Volda og Ørsta kommune, med Volda som vertskommune.",
+    "Ørsta kommune har nyleg fatta vedtak om å trekke seg ut frå samarbeidet.",
+    "er under renovering og er venta vere klare til innflytting igjen til sommaren -27."
+   ]
+  },
+  "v-strok": {
+   "source": "v-opp",
+   "statement": "Kommunedirektøren foreslo å flytte ungdomstrinnene ved Dalsfjord og Folkestad skoler til Volda ungdomsskole. Det politiske vedtaket la pengene tilbake, så innsparingen er tatt ut.",
+   "quotes": [
+    "Flytte ungdomssteget ved Dalsfjord skule til Volda ungdomsskuleLenke åpnes i sprettoppvindu | Politisk vedtak | 0 | 833 | 2 000 | 2 000\nFlytte ungdomssteget ved Folkestad skule til Volda ungdomsskuleLenke åpnes i sprettoppvindu | Politisk vedtak | 0 | 833 | 2 000 | 2 000"
+   ]
+  },
+  "v-turnus": {
+   "source": "v-helse",
+   "statement": "Helse og omsorg skal ta i bruk årsturnus i 2027. Kommunen venter bedre bruk av folkene, men skriver at det er vanskelig å tallfeste innsparingen.",
+   "quotes": [
+    "Det er all grunn til å tenke at ein gjennom dette vil utnytte ressursane betre enn tidlegare, men å talfeste innsparing er likevel vanskeleg."
+   ]
+  },
+  "v-syk": {
+   "source": "v-ved",
+   "statement": "Kommunestyret har satt av penger til arbeid for høyere nærvær og vil ha en plan innen utgangen av første tertial 2027.",
+   "quotes": [
+    "Det vert sett av 500.000 kroner til leiarutvikling, arbeidsmiljøarbeid og andre målretta tiltak som kan styrkje nærværet og redusere kostnadene knytte til fråvær og vikarbruk.",
+    "Kommunedirektøren skal innan utgangen av første tertial leggje fram ein plan for satsinga."
+   ]
+  }
+ },
+ "own_sources": {
+  "v-ved": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Kommunestyrets vedtak",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/generic/summary/budprp"
+  },
+  "v-nytt": {
+   "publisher": "Volda kommune",
+   "title": "Vedtatt økonomiplan 2027–2030 og årsbudsjett 2027",
+   "url": "https://www.volda.kommune.no/aktuelt/vedteken-okonomiplan-2027-2030-og-arsbudsjett-2027.207068.aspx"
+  },
+  "v-kd": {
+   "publisher": "Volda kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-vk27#/generic/summary/budprp"
+  },
+  "v-opp": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/budsa/orgstructuremain/2"
+  },
+  "v-helse": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/budsa/orgstructuremain/4"
+  },
+  "v-mal": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/generic/summary/prfrev"
+  },
+  "v-invest": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Investeringer",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/generic/summary/investmentplan"
+  },
+  "v-innl": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/generic/summary/c044d90d-4ef5-4cc8-b3c4-3885f27c300c-cn"
+  },
+  "v-inst": {
+   "publisher": "Volda kommune",
+   "title": "Økonomiplan 2027–2030 og årsbudsjett 2027: Institusjonstjenester",
+   "url": "https://pub.framsikt.net/2027/volda/bm-2027-2027-2030#/generic/orgstructuremain/4/43"
+  },
+  "v-str": {
+   "publisher": "Volda kommune",
+   "title": "Ny framdriftsplan for videre utredning av kommunestruktur",
+   "url": "https://www.volda.kommune.no/aktuelt/ny-framdriftsplan-for-vidare-utgreiing-av-kommunestruktur.207076.aspx"
+  }
+ }
+}

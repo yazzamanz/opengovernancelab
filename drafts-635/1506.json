@@ -1,0 +1,485 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere beholdt Kleive sykehjem. Nå må dere finne pengene et annet sted.",
+  "facts": [
+   "m-kleive",
+   "m-spar",
+   "m-over"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt budsjettet for 2027 og beholder Kleive sykehjem. Det betales blant annet ved å spare mindre, låne mer og ikke styrke hjemmetjenesten slik kommunedirektøren foreslo.",
+   "facts": [
+    "m-kleive",
+    "m-betal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene er små. De var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. De skal bygges opp, men saktere enn i forslaget.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "m-fond",
+    "m-betal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "De neste store valgene er om dere skal leie eller bygge nye omsorgsboliger, og hvor mange skoler dere skal ha.",
+   "facts": [
+    "m-leie",
+    "m-skoler"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye bygg for helse og omsorg",
+   "when": "Tyngst fra 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Hele prosjektet har fått en ramme på over fire milliarder kroner. Kommunestyret har vedtatt å forhandle om å leie bygg på Lundavang i stedet for å eie dem.",
+    "facts": [
+     "m-pros",
+     "m-leie"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bygger dere alt selv, vokser gjelden langt over kommunens egen grense. Leier dere, slipper dere lånet, men binder dere til husleie i mange år.",
+    "facts": [
+     "m-gjeld",
+     "m-binde"
+    ]
+   }
+  },
+  {
+   "title": "Færre lærere, men ikke avgjort hvordan",
+   "when": "2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rammen til skolene regner med færre lærerårsverk. Administrasjonen har svart at det ikke er bestemt hvordan dette skal løses.",
+    "facts": [
+     "m-laerer",
+     "m-regne"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil ha en sak om å gi penger tilbake hvis inntektene blir høyere enn ventet. Skolene trenger svaret før de planlegger neste skoleår.",
+    "facts": [
+     "m-tilbake"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til bosetting av flyktninger",
+   "when": "2027–2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Oppvekst, kultur og velferd får mindre av statens integreringstilskudd hvert år fram til 2030. Penger fra dette tilskuddet går i dag også til Nav, skoler og barnehager.",
+    "facts": [
+     "m-flykt",
+     "m-flykt2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Utgiftene faller senere enn inntektene. Mange får sosialhjelp i flere år etter bosetting, og Nav venter ikke mye lavere utgifter i 2027.",
+    "facts": [
+     "m-nav"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Overskuddet når ikke målet i noen av årene",
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I 2025 var det {key:net_operating_result:2025} prosent, mot {land:net_operating_result:2025} i landet. Det skal bli bedre, men ligger under kommunens eget mål i hele planen.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "m-mal"
+   ]
+  },
+  {
+   "title": "Flere eldre, uten flere plasser før 2030",
+   "kind": "analyse",
+   "text": "Innbyggere over 80 år går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Råkhaugen sykehjem får fire færre plasser i 2027, og nye bofellesskap er ventet først i 2030. Imens må mer av hjelpen gis hjemme, men hjemmetjenesten ble ikke styrket.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "m-bofelles",
+    "m-raak",
+    "m-betal"
+   ]
+  },
+  {
+   "title": "Kommunen låner for å betale løpende regninger",
+   "kind": "analyse",
+   "text": "Gjelden var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. I tillegg trenger kommunen et stort kortsiktig lån til lønn og regninger, trolig i flere år.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "m-likvid"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal dere leie eller eie byggene på Lundavang?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallene i planen forutsetter at kommunen bygger alt selv. En leieavtale gir et annet regnestykke.",
+    "facts": [
+     "m-leie",
+     "m-binde"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sammenlign leie og eie over hele byggets levetid",
+     "gives": "Dere ser hva som er billigst, ikke bare hva som gir lavest gjeld.",
+     "costs": "Svaret avhenger av renter og leiepris som ingen kjenner sikkert.",
+     "facts": [
+      "m-binde",
+      "m-gjeld"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del avtalen i trinn, med rett til å si nei til neste bygg",
+     "gives": "Dere kan stoppe hvis behovet eller økonomien endrer seg.",
+     "costs": "Utbyggeren kan kreve høyere pris for friheten.",
+     "facts": [
+      "m-pros",
+      "m-leie"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bestem hvilke digitale hjelpemidler byggene skal ha før avtalen skrives",
+     "gives": "Færre må gå faste runder om natten.",
+     "costs": "Krever kunnskap om drift tidlig i arbeidet.",
+     "facts": [
+      "m-pros"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal helse og omsorg holde budsjettet?",
+   "when": "Vinteren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Sektoren ventet et merforbruk på flere titalls millioner kroner i 2026. Innsparingen på Kleive falt bort, og andre tiltak må gjøre jobben.",
+    "facts": [
+     "m-over",
+     "m-kleive",
+     "m-kleive2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Start digital hjemmesykepleie sammen med Kristiansund og Ålesund",
+     "gives": "Kan spare kjøring og gi flere faste kontakter.",
+     "costs": "Midlene til å styrke hjemmetjenesten falt bort, så oppstarten må betales på nytt vis.",
+     "facts": [
+      "m-digi",
+      "m-betal"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lag vaktplaner etter behov, og finn årsakene til sykefraværet",
+     "gives": "Kan gi mindre overtid.",
+     "costs": "Tar tid, og de ansatte må være med.",
+     "facts": [
+      "m-syk"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bruk Kleive også som base for hjemmetjeneste og et større dagsenter",
+     "gives": "Mer nytte av et bygg dere uansett driver.",
+     "costs": "Gir ny utgift før den gir gevinst.",
+     "facts": [
+      "m-kleive",
+      "m-base"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler skal dere ha, og hvor?",
+   "when": "Når skolebruksplanen kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil se på skolegrenser, sammenslåing og antall skoler. Barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030.",
+    "facts": [
+     "m-skoler",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La skoler dele ledelse og lærere før noen bygg stenges",
+     "gives": "Dere beholder nærskoler og får prøvd om det virker.",
+     "costs": "Mer reising for ansatte og mindre innsparing.",
+     "facts": [
+      "m-skoler"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Vis foreldre og elever flere kart, med reisevei og pris for hvert",
+     "gives": "Uenigheten kommer fram før vedtaket.",
+     "costs": "Prosessen tar lengre tid.",
+     "facts": [
+      "m-skoler"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kapitlene i planen er delvis kommunedirektørens tekst fra før vedtaket. Der de er ulike, har vi brukt vedtaket og de oppdaterte tabellene.",
+  "Vi vet ikke hvor langt forhandlingene om leie på Lundavang er kommet.",
+  "Tallene for overskudd og sparepenger er planer. De holder bare hvis tiltakene blir gjennomført."
+ ],
+ "own_facts": {
+  "m-kleive": {
+   "source": "nytt",
+   "statement": "Kommunestyret har vedtatt budsjettet for 2027. Kleive sykehjem beholdes som i dag.",
+   "quotes": [
+    "Kommunestyret har vedtatt budsjettet for 2027 og handlings- og økonomiplanen for 2027–2030.",
+    "Kleive sykehjem beholdes som i dag"
+   ]
+  },
+  "m-betal": {
+   "source": "nytt",
+   "statement": "Politikernes endringer betales blant annet med lavere avsetning til disposisjonsfondet, økt låneopptak, økt utbytte og færre årsverk i stab. Ambulerende hjemmetjenester styrkes ikke.",
+   "quotes": [
+    "Ambulerende hjemmetjenester styrkes ikke.",
+    "Redusere antall årsverk i stab.",
+    "Redusert avsetning til disposisjonsfond.\nØkt utbytte fra Istad.\nØkt låneopptak."
+   ]
+  },
+  "m-spar": {
+   "source": "hel",
+   "statement": "Kommunedirektøren ventet at en nedlegging av Kleive sykehjem ville spare over tjue millioner kroner i året fra 2028.",
+   "quotes": [
+    "Nedlegging av Kleive sykehjem forventes å gi en innsparing på 12,2 mill. kroner i 2027, økenede til 24,6 mill. kroner fra år 2028 da en får helårseffekt av endringen."
+   ]
+  },
+  "m-kleive2": {
+   "source": "hel",
+   "statement": "Innsparingen på Kleive skulle dekke en del av reduksjonen i sektorens ramme.",
+   "quotes": [
+    "Reduserte utgifter benyttes til delvis inndekning av sektorens rammereduksjon."
+   ]
+  },
+  "m-over": {
+   "source": "hel",
+   "statement": "Helse og omsorg ventet et merforbruk på flere titalls millioner kroner i 2026, og har hatt merforbruk i flere år.",
+   "quotes": [
+    "Per andre tertial 2026 er årsprognosen et forventet merforbruk på 27,6 mill. kroner.",
+    "Sektoren har hatt merforbruk over flere år."
+   ]
+  },
+  "m-syk": {
+   "source": "hel",
+   "statement": "Høyt sykefravær og mangel på kvalifiserte vikarer gir høyere lønnsutgifter og mer overtid.",
+   "quotes": [
+    "høyt sykefravær og mangel på kvalifiserte vikarer gir høyere lønnsutgifter, blant annet gjennom økt bruk av overtid"
+   ]
+  },
+  "m-digi": {
+   "source": "hel",
+   "statement": "Digital hjemmesykepleie er et prosjekt som starter i 2027 i samarbeid med Kristiansund og Ålesund. Kommunedirektøren ville bruke midler fra styrkingen av hjemmetjenesten til oppstarten.",
+   "quotes": [
+    "Digital hjemmesykepleie er et prosjekt som starter opp i 2027 i samarbeid med kommunene Kristiansund og Ålesund.",
+    "I tillegg til oppretting av flere årsverk i ordinær hjemmetjeneste kan tiltaket finansiere oppstart av digital hjemmesykepleie."
+   ]
+  },
+  "m-base": {
+   "source": "hel",
+   "statement": "Kommunedirektøren hadde planer om å bruke lokalene på Kleive som base for hjemmetjenester og dagsenter hvis sykehjemmet ble lagt ned.",
+   "quotes": [
+    "Lokalene ved Kleive omsorgssenter vil etter endringen bli benyttet som personalbase for tjenester til hjemmeboende og til dagsenter-tjeneste."
+   ]
+  },
+  "m-bofelles": {
+   "source": "hel",
+   "statement": "Planen har penger til tre nye bofellesskap eller omsorgsboliger med døgnbemanning. De er ventet i bruk i 2030.",
+   "quotes": [
+    "I investeringsbudsjettet ligger det nå inne midler til tre nye heldøgns bofellesskap/omsorgsboliger med til sammen 120 boenheter. De forventes å kunne tas i bruk i 2030."
+   ]
+  },
+  "m-raak": {
+   "source": "hel",
+   "statement": "Den vedtatte rammen har en reduksjon på fire plasser ved Råkhaugen sykehjem. Endringen er planlagt fra 1. mars 2027.",
+   "quotes": [
+    "Oppretting av ny forsterket avdeling og reduksjon av fire plasser ved Råkhaugen sykehjem",
+    "Endringen planlegges gjennomført fra 1. mars 2027."
+   ]
+  },
+  "m-fond": {
+   "source": "utv",
+   "statement": "I den vedtatte planen skal disposisjonsfondet bygges opp hvert år fram til 2030.",
+   "quotes": [
+    "Molde kommune | 7,1 % | 4,2 % | 1,0 % | 0,8 % | 1,5 % | 2,9 % | 4,2 % | 5,3 % | 6,5 %"
+   ]
+  },
+  "m-mal": {
+   "source": "utv",
+   "statement": "Netto driftsresultat ligger under kommunens egen handlingsregel hvert år i planen.",
+   "quotes": [
+    "Molde kommune | 0,3 % | -2,2 % | -3,0 % | 0,2 % | 0,7 % | 1,5 % | 1,4 % | 1,1 % | 1,3 %\nHandlingsregel | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 %"
+   ]
+  },
+  "m-gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld øker fra 2027 til 2030 og ligger over kommunens egen grense hele tiden.",
+   "quotes": [
+    "Molde kommune | 129,7 % | 113,9 % | 113,8 % | 108,9 % | 110,7 % | 106,1 % | 119,2 % | 128,0 % | 130,2 %\nHandlingsregel | 100,0 %"
+   ]
+  },
+  "m-likvid": {
+   "source": "hov",
+   "statement": "Kommunen trenger et likviditetslån på flere hundre millioner kroner ved utgangen av 2027. Det vil trolig ta flere år før kommunen klarer seg uten.",
+   "quotes": [
+    "Ved utgangen av 2027 er behovet for likviditetslån anslått til 550,0 mill. kroner.",
+    "Likevel vil det trolig ta flere år før kommunen kan klare seg uten likviditetslån"
+   ]
+  },
+  "m-pros": {
+   "source": "inv",
+   "statement": "Prosjektet for institusjoner og botilbud har fått en totalramme på over fire milliarder kroner. Underprosjektene skal få egen bevilgning før de settes i gang.",
+   "quotes": [
+    "Prosjektet har fått økt totaltrammen til 4 100 mill. kroner. Prosjektet består av en hel rekke underprosjekter som vil få egen bevilgning før gjennomføring."
+   ]
+  },
+  "m-leie": {
+   "source": "inv",
+   "statement": "Kommunestyret vedtok høsten 2026 å forhandle med Lundavang Utvikling AS om en leieavtale. Blir det en avtale, bygger ikke kommunen disse byggene selv.",
+   "quotes": [
+    "å forhandle om leieavtale med Lundavang Utvikling AS. Dersom forhandlingene fører fram til en avtale vil ikke kommunen investere i disse byggene selv, men vil i stedet leie de."
+   ]
+  },
+  "m-binde": {
+   "source": "inv",
+   "statement": "Planen forutsetter at kommunen bygger alt selv. Ved leie blir renter og avdrag byttet ut med husleie, og gjeld med langsiktige forpliktelser.",
+   "quotes": [
+    "Da vil rente og avdrag bli erstattet med husleie og lånegjeld erstattet med langsiktige forpliktelser i leieavtaler.",
+    "har vi forutsatt at vi skal bygge alt selv."
+   ]
+  },
+  "m-laerer": {
+   "source": "opp",
+   "statement": "Rammen til oppvekst har to reduksjoner i antall pedagoger i skolen i 2027.",
+   "quotes": [
+    "Demografi skole - reduksjon av 9 årsverk pedagog i 2027",
+    "Redusere pedagoger i skolen med 4 årsverk i 2027"
+   ]
+  },
+  "m-regne": {
+   "source": "vedt",
+   "statement": "Administrasjonen svarte at reduksjonen i pedagoger ikke nødvendigvis blir reell, og at det ikke er fastslått hvordan dette skal løses.",
+   "quotes": [
+    "Administrasjonen svarte at det ikke nødvendigvis ville være reelt",
+    "men at det ikke var fastslått hvordan dette skulle løses i sektoren."
+   ]
+  },
+  "m-tilbake": {
+   "source": "vedt",
+   "statement": "Får kommunen høyere frie inntekter enn budsjettet regner med, vil kommunestyret ha en sak om å føre en del tilbake til oppvekst, kultur og velferd.",
+   "quotes": [
+    "ber kommunestyret om at administrasjonen legger frem en sak i forbindelse med budsjettrevisjonen som vurdere hvordan en forholdsmessig andel av de økte inntektene kan tilbakeføres til tjenesteområdet oppvekst, kultur og velferd"
+   ]
+  },
+  "m-flykt": {
+   "source": "opp",
+   "statement": "Integreringstilskuddet til oppvekst, kultur og velferd blir lavere hvert år fra 2027 til 2030.",
+   "quotes": [
+    "IntegreringstilskuddLenke åpnes i sprettoppvindu | -6 297 | -29 503 | -45 545 | -50 238"
+   ]
+  },
+  "m-flykt2": {
+   "source": "opp",
+   "statement": "I 2026 gikk en del av pengene videre fra flyktningtjenesten til blant annet Nav, skoler, barnehager og voksenopplæring.",
+   "quotes": [
+    "De største mottakerne er NAV med 27,3 mill. kroner, skoleområdet med 12,3 mill. kroner, barnehageområdet med 5,2 mill. kroner"
+   ]
+  },
+  "m-nav": {
+   "source": "opp",
+   "statement": "Nav venter ikke vesentlig lavere utgifter i 2027 selv om færre blir bosatt. Mange flyktninger får sosialhjelp flere år etter bosetting.",
+   "quotes": [
+    "NAV forventer ikke at redusert bosetting vil gi vesentlig lavere utgifter i 2027, da mange flyktninger mottar sosialhjelp flere år etter bosetting"
+   ]
+  },
+  "m-skoler": {
+   "source": "opp",
+   "statement": "Kommunedirektøren vil legge fram en ny skolebruksplan. Den skal se på skolegrenser i sentrum, sammenslåing av Bergmo ungdomsskole og Kviltorp barneskole, felles ledelse og personale, og antall skoler.",
+   "quotes": [
+    "Slå sammen Bergmo ungdomsskole og Kviltorp barneskole til en barne- og ungdomsskole.",
+    "Videre samordning av ledelse og personale mellom skoler",
+    "SkolebruksplanenSkolegrensene i sentrum"
+   ]
+  }
+ },
+ "own_sources": {
+  "nytt": {
+   "publisher": "Molde kommune",
+   "title": "Kommunebudsjettet for 2027 er vedtatt",
+   "url": "https://www.molde.kommune.no/aktuelt/kommunebudsjettet-for-2027-er-vedtatt.76809.aspx"
+  },
+  "utv": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/generic/summary/prfrev"
+  },
+  "hov": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/generic/summary/budsum"
+  },
+  "inv": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/generic/summary/investmentplan"
+  },
+  "opp": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Oppvekst, kultur og velferd",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/budsa/orgstructuremain/2"
+  },
+  "hel": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/budsa/orgstructuremain/3"
+  },
+  "vedt": {
+   "publisher": "Molde kommune",
+   "title": "Handlings- og økonomiplan 2027–2030: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/molde/bm-2027-handlingsogokonomiplan2027-2030#/generic/summary/budprp"
+  }
+ }
+}

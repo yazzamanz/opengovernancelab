@@ -1,0 +1,537 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere halverte inntekten fra eiendomsskatten, som skal hjelpe til å betale nytt omsorgssenter.",
+  "facts": [
+   "he-skatt",
+   "he-skattmal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Det vedtatte budsjettet for 2027 har halvparten så mye eiendomsskatt som budsjettet for 2026. Kommunedirektøren hadde foreslått en økning.",
+   "facts": [
+    "he-skatt",
+    "he-skattkd",
+    "he-vedtatt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Resultatet er at bufferen vokser mye saktere enn foreslått, like før kommunen skal bygge for flere hundre millioner kroner.",
+   "facts": [
+    "he-fond",
+    "he-fondkd",
+    "he-senter"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "11. februar 2027 skal dere også svare på om Herøy vil forhandle om en ny kommune med Sande og Ulstein. Svaret betyr noe for hvor stort omsorgssenteret bør være.",
+   "facts": [
+    "he-feb",
+    "he-robust"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Lavere eiendomsskatt",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok budsjettet 10. desember 2026. Inntekten fra eiendomsskatt er satt likt hvert år fram til 2030, langt under kommunedirektørens forslag.",
+    "facts": [
+     "he-vedtatt",
+     "he-skatt",
+     "he-skattkd"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk og bedrifter betaler mindre nå. Til gjengjeld får dere mindre å stå imot med når renter og avdrag på omsorgssenteret kommer.",
+    "facts": [
+     "he-skatt",
+     "he-skattmal"
+    ]
+   }
+  },
+  {
+   "title": "Omsorgssenteret bygges over tre år",
+   "when": "2028 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen fordeler byggingen på tre år fra 2028. Kommunedirektøren hadde foreslått to år. Kommunestyret vil også ha utredet videre drift i bygningene i Myrvåg.",
+    "facts": [
+     "he-senter",
+     "he-senterkd",
+     "he-myrvag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpet i planen er lavere enn anslaget i teksten om bygget. Få avklart om det er bygget eller bare fordelingen som er endret.",
+    "facts": [
+     "he-senter",
+     "he-pris"
+    ]
+   }
+  },
+  {
+   "title": "Ut av ROBEK",
+   "when": "Etter regnskapet for 2026",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren venter at Herøy meldes ut av ROBEK, statens register over kommuner i økonomisk ubalanse, når regnskapet for 2026 er levert.",
+    "facts": [
+     "he-robek"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Da slipper dere statens godkjenning av lån. Samtidig ligger netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, under eget mål i hele planen.",
+    "facts": [
+     "he-robekkrav",
+     "he-res"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Målet for sparepenger flyttet seg unna",
+   "kind": "analyse",
+   "text": "I kommunedirektørens forslag var kommunen nesten i mål med sparepengene i 2030. I det vedtatte budsjettet er den bare halvveis. Gjelden er lavere enn foreslått, men stiger likevel fram mot 2030.",
+   "facts": [
+    "he-fond",
+    "he-fondkd",
+    "he-gjeld",
+    "he-gjeldkd"
+   ]
+  },
+  {
+   "title": "Et skolebygg står rett bak omsorgssenteret",
+   "kind": "analyse",
+   "text": "En ny skoleløsning på Bergsøy er ført opp med store beløp i 2032 og 2033. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Størrelsen bør vurderes på nytt før dere binder dere.",
+   "facts": [
+    "he-bergsoy",
+    "pop:6-15:2026",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "Omsorgen er presset før veksten kommer",
+   "kind": "analyse",
+   "text": "Kommunen skriver at pleie og omsorg i flere år har hatt for små rammer. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040, og færre sysselsatte er ventet å bo hos dere.",
+   "facts": [
+    "he-ramme",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort skal omsorgssenteret være, og hvor?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "I september 2026 var tomten ikke valgt. Teksten i planen har nitti plasser døgnet rundt og bygger på mer hjemmetjeneste og flere omsorgsboliger.",
+    "facts": [
+     "he-tomt",
+     "he-plasser"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, med rom som kan endres",
+     "gives": "Dere kan stoppe eller utvide når behovet er klarere.",
+     "costs": "To byggeperioder kan bli dyrere enn én.",
+     "facts": [
+      "he-senter",
+      "he-robust"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Behold noe drift i Myrvåg",
+     "gives": "Nærhet for folk der, og et mindre nybygg.",
+     "costs": "Ansatte må fortsatt dele seg mellom flere steder.",
+     "facts": [
+      "he-myrvag",
+      "he-tomt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Regn på behovet sammen med Sande og Ulstein",
+     "gives": "Dere unngår at tre kommuner bygger hver for seg.",
+     "costs": "Tar tid, og naboene kan ha andre planer.",
+     "facts": [
+      "he-robust",
+      "he-feb"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere opp bufferen med lavere skatt?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Omsorgssenteret gir renter og avdrag i mange år. Kommunedirektøren ville bruke eiendomsskatten til det.",
+    "facts": [
+     "he-skattmal",
+     "he-senter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta at uventede inntekter går rett til sparepenger",
+     "gives": "Bufferen vokser uten nye kutt.",
+     "costs": "Dere kan ikke bruke dem på ønsker i løpet av året.",
+     "facts": [
+      "he-fond"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg eller riv bygg dere ikke bruker",
+     "gives": "Mindre etterslep på vedlikehold og lavere strømregning.",
+     "costs": "Salg gir penger én gang, og kan ta tid.",
+     "facts": [
+      "he-bygg"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI lage utkast til notater, svar og vaktplaner",
+     "gives": "Kan gi ansatte mer tid uten at tilbudet blir mindre.",
+     "costs": "Krever opplæring, og folk må sjekke alt.",
+     "facts": [
+      "he-ramme",
+      "he-ki"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vil dere forhandle om en ny kommune?",
+   "when": "11. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rapporten anbefaler ikke noe. En ny kommune får et eget tilskudd i mange år, men tar også over gjelden i alle tre.",
+    "facts": [
+     "he-kd",
+     "he-tilskudd",
+     "he-gjeldny"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Forhandle, og få omsorgssenter og skoler inn i avtalen",
+     "gives": "Folk får vite hva som skjer med tilbudet før de stemmer.",
+     "costs": "Tar mye tid fra ledelsen i et år med store byggesaker.",
+     "facts": [
+      "he-feb",
+      "he-senter"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bli egen kommune og rydd i avtalene med naboene",
+     "gives": "Herøy styrer selv, og ansvaret blir klarere.",
+     "costs": "Rapporten mener det er begrenset hva mer samarbeid kan gi.",
+     "facts": [
+      "he-samarb"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Teksten i den vedtatte planen er stort sett kommunedirektørens. Vi har brukt tabellene der tekst og tall ikke stemmer.",
+  "Vi har ikke funnet en begrunnelse for hvorfor eiendomsskatten ble satt ned. Satsen har vi heller ikke sett.",
+  "Kostnaden for omsorgssenteret er et tidlig anslag. Støtte fra Husbanken er regnet med."
+ ],
+ "own_facts": {
+  "he-vedtatt": {
+   "source": "he-ny",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen for 2027–2030 i møtet 10. desember 2026.",
+   "quotes": [
+    "Kommunestyret vedtok årsbudsjettet for 2027 og økonomiplanen for 2027–2030 i møtet 10. desember 2026."
+   ]
+  },
+  "he-skatt": {
+   "source": "he-hoved",
+   "statement": "I det vedtatte budsjettet er inntekten fra eiendomsskatt i 2027 halvparten av det opprinnelige budsjettet for 2026, og like stor hvert år til 2030.",
+   "quotes": [
+    "Eiendomsskatt | -10 470 | -18 000 | -19 290 | 14 400 | -20 588 | -9 000 | -9 000 | -9 000 | -9 000"
+   ]
+  },
+  "he-skattmal": {
+   "source": "he-hoved",
+   "statement": "Kommunedirektøren mente at renter og avdrag på det nye omsorgssenteret bør betales fra disposisjonsfondet, der eiendomsskatten settes av.",
+   "quotes": [
+    "Renter og avdrag knytt til blant anna nytt omsorgssenter bør finansierast frå disposisjonsfondet (eigedomsskatteinntektene)."
+   ]
+  },
+  "he-fond": {
+   "source": "he-utv",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, er ventet å nå rundt halvparten av målet i 2030 i det vedtatte budsjettet.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 2,7 % | 5,1 %"
+   ]
+  },
+  "he-skattkd": {
+   "source": "he-hovedkd",
+   "statement": "Kommunedirektøren foreslo høyere inntekt fra eiendomsskatt i 2027 enn i budsjettet for 2026, og mer igjen fra 2028.",
+   "quotes": [
+    "Eiendomsskatt | -10 470 | -18 000 | -18 000 | 0 | -18 974 | -23 400 | -26 250 | -26 250 | -26 250"
+   ]
+  },
+  "he-fondkd": {
+   "source": "he-utvkd",
+   "statement": "I kommunedirektørens forslag var disposisjonsfondet nesten i mål i 2030, og klart større i 2027 enn i det vedtatte budsjettet.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 10,0 % | 4,0 % | 9,3 %"
+   ]
+  },
+  "he-gjeldkd": {
+   "source": "he-utvkd",
+   "statement": "I kommunedirektørens forslag gikk netto lånegjeld litt over kommunens grense i 2029 og 2030.",
+   "quotes": [
+    "Herøy Kommune | 120,6 % | 110,0 % | 79,5 % | 78,2 % | 85,2 % | 84,6 % | 95,3 % | 102,9 % | 101,0 %"
+   ]
+  },
+  "he-res": {
+   "source": "he-utv",
+   "statement": "Netto driftsresultat er under kommunens eget mål i hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Herøy Kommune | -2,4 % | -7,1 % | -1,2 % | 2,3 % | 2,5 % | 1,0 % | 1,1 % | 1,0 % | 0,5 %",
+    "Handlingsregel | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 % | 1,8 %"
+   ]
+  },
+  "he-gjeld": {
+   "source": "he-utv",
+   "statement": "I det vedtatte budsjettet stiger netto lånegjeld målt mot inntektene fra 2027 til 2030, men holder seg under kommunens grense.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 100,0 % | 84,3 % | 93,0 %"
+   ]
+  },
+  "he-senter": {
+   "source": "he-inv",
+   "statement": "Det vedtatte budsjettet setter av like store beløp til nytt omsorgssenter i 2028, 2029 og 2030, til sammen flere hundre millioner kroner.",
+   "quotes": [
+    "Nytt samlokalisert omsorgssenter | 0 | 1 250 | 1 250 | 3 441 | 1 250 | 200 000 | 200 000 | 200 000 | 601 250"
+   ]
+  },
+  "he-senterkd": {
+   "source": "he-invkd",
+   "statement": "Kommunedirektøren foreslo å bygge omsorgssenteret i 2028 og 2029, med et høyere samlet beløp.",
+   "quotes": [
+    "Nytt samlokalisert omsorgssenter | 0 | 1 250 | 1 250 | 3 441 | 1 250 | 416 000 | 416 000 | 0 | 833 250"
+   ]
+  },
+  "he-pris": {
+   "source": "he-inv",
+   "statement": "Teksten om omsorgssenteret anslår kostnaden til over åtte hundre millioner kroner før støtte fra Husbanken.",
+   "quotes": [
+    "vil dette kunne koste i underkant av 840 million kroner (inkludert 55% tilskott frå Husbanken"
+   ]
+  },
+  "he-plasser": {
+   "source": "he-inv",
+   "statement": "Teksten i planen har nitti nye plasser med hjelp døgnet rundt og tjue boliger. Den forutsetter omsorgsboliger og sterkere hjemmetjeneste.",
+   "quotes": [
+    "I det nye omsorgssenteret legg vi til rette for 90 nye heildøgnsplassar, i tillegg til 20 bustadar utan bemanning",
+    "Ein premiss for dette er at det er bygt ut sentralt lokalisert omsorgsbustadar, samt styrking av heimetenesta."
+   ]
+  },
+  "he-bergsoy": {
+   "source": "he-inv",
+   "statement": "Ny skoleløsning for Bergsøy skule står med store beløp i 2032 og 2033.",
+   "quotes": [
+    "Bergsøy skuleLenke åpnes i Sprettoppvindu | 500 | 0 | 0 | 1 500 | 2 000 | 0 | 100 000 | 100 000 | 0 | 0 | 0 | 0 | 202 000",
+    "Sum 2027-30 | Inntekt 2027-30 | Sum andre år 2031 | Sum andre år 2032 | Sum andre år 2033"
+   ]
+  },
+  "he-myrvag": {
+   "source": "he-verbal",
+   "statement": "Kommunestyret ba om at videre drift av helse og omsorg i de eksisterende bygningene i Myrvåg utredes som et alternativ.",
+   "quotes": [
+    "greie ut eit alternativ med vidare drift innan helse og omsorg i Myrvåg i eksisterande bygningar."
+   ]
+  },
+  "he-robek": {
+   "source": "he-kdside",
+   "statement": "Kommunedirektøren skriver at Herøy blir meldt ut av ROBEK når regnskapet for 2026 er levert.",
+   "quotes": [
+    "Når rekneskapen for 2026 blir levert vil Herøy kommune bli meldt ut av ROBEK."
+   ]
+  },
+  "he-robekkrav": {
+   "source": "he-tf",
+   "statement": "Kommuner i ROBEK må ha statlig godkjenning av låneopptak.",
+   "quotes": [
+    "reringa inneber mellom anna at kommunen må ha statleg godkjenning av låneopptak"
+   ]
+  },
+  "he-kd": {
+   "source": "he-kdside",
+   "statement": "Herøy tok initiativ til å utrede en sammenslåing. Kunnskapsgrunnlaget ga ingen klar anbefaling.",
+   "quotes": [
+    "Herøy kommune har tatt initiativ til å utgreie mogleg kommuneamanslåing med Ulstein og Sande.",
+    "det kom ingen klar anbefaling på kva som er det beste valet for framtida"
+   ]
+  },
+  "he-ramme": {
+   "source": "he-helse",
+   "statement": "Kommunen skriver at pleie og omsorg over flere år har hatt rammer som ikke har stått i samsvar med behovet og kostnadene.",
+   "quotes": [
+    "Pleie og omsorg har over fleire år hatt budsjettrammer som ikkje har stått i tilstrekkeleg samsvar med det faktiske tenestebehovet"
+   ]
+  },
+  "he-bygg": {
+   "source": "he-samf",
+   "statement": "Kommunen har revet mange bygg i 2026, men har fortsatt et langt etterslep på vedlikehold.",
+   "quotes": [
+    "ein har fått sanert mange bygg i 2026 men det framleis er eit langt etterslep på vedlikehald"
+   ]
+  },
+  "he-ki": {
+   "source": "he-samf",
+   "statement": "Sektoren for samfunnsutvikling ser fram til å ta i bruk KI på en trygg måte.",
+   "quotes": [
+    "ein ser fram til å ta i bruk KI på ein konstruktiv og sikker måte"
+   ]
+  },
+  "he-feb": {
+   "source": "he-und",
+   "statement": "Kommunestyrene i Herøy, Sande og Ulstein avgjør 11. februar 2027 om de går videre til forhandlinger om en ny kommune.",
+   "quotes": [
+    "når dei skal avgjere om dei skal gå vidare til forhandlingar om ein intensjonsavtale for ein ny kommune",
+    "Kommunestyra skal avgjere om dei går vidare i prosessen 11. februar 2027."
+   ]
+  },
+  "he-tomt": {
+   "source": "he-folk",
+   "statement": "I september 2026 var det ikke avgjort hvor omsorgssenteret skal ligge eller hva som skal samles der. I dag går mye tid med til transport mellom bygg.",
+   "quotes": [
+    "Det er enno ikkje avgjort kor omsorgssenteret skal liggje, eller kva funksjonar som skal samlast i bygget.",
+    "der mykje tid går med til transport mellom ulike bygg og funksjonar"
+   ]
+  },
+  "he-robust": {
+   "source": "he-folk",
+   "statement": "Rådgiverne sa at omsorgssenteret må tåle endringer, og at en mulig sammenslåing blir vurdert i planleggingen.",
+   "quotes": [
+    "Ei mogleg framtidig kommunesamanslåing er også eit tema som blir vurdert i planlegginga."
+   ]
+  },
+  "he-tilskudd": {
+   "source": "he-tf",
+   "statement": "En ny kommune får et eget tilskudd som veier opp for tapte inntekter, fullt ut i femten år og så trappet ned over fem år.",
+   "quotes": [
+    "gitt fullt ut i 15 år og deretter trappa ned over fem år."
+   ]
+  },
+  "he-gjeldny": {
+   "source": "he-tf",
+   "statement": "En ny kommune overtar forpliktelsene, gjelden og investeringsbehovene i de tre kommunene.",
+   "quotes": [
+    "kommune overta dei økonomiske forpliktingane, gjelda og investeringsbehova i dei tre kommunane."
+   ]
+  },
+  "he-samarb": {
+   "source": "he-tf",
+   "statement": "Rapporten mener det er begrenset hva enda mer samarbeid kan gi, fordi mye alt er på plass, og at det kan bli vanskeligere å styre.",
+   "quotes": [
+    "etablert, er potensialet for ytterlegare gevinstar gjennom samarbeid avgrensa."
+   ]
+  }
+ },
+ "own_sources": {
+  "he-ny": {
+   "publisher": "Herøy kommune",
+   "title": "Vedteke: Årsbudsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.heroy.kommune.no/aktuelt/vedteke-arsbudsjett-2027-og-okonomiplan-2027-2030.207143.aspx"
+  },
+  "he-hoved": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/generic/summary/budsum"
+  },
+  "he-utv": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/generic/summary/prfrev"
+  },
+  "he-inv": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Investeringer",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/generic/summary/investmentplan"
+  },
+  "he-invkd": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2027/herøy/bm-2027-kommunedirektorens_framlegg#/generic/summary/investmentplan"
+  },
+  "he-hovedkd": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/herøy/bm-2027-kommunedirektorens_framlegg#/generic/summary/budsum"
+  },
+  "he-utvkd": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/herøy/bm-2027-kommunedirektorens_framlegg#/generic/summary/prfrev"
+  },
+  "he-verbal": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/generic/summary/finplanassignmentsummary"
+  },
+  "he-kdside": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Kommunedirektørens kommentar",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/generic/summary/introduction/7c29eb50-7909-4b32-873a-46dd2fef48d4-cn"
+  },
+  "he-helse": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/budsa/orgstructuremain/3"
+  },
+  "he-samf": {
+   "publisher": "Herøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, vedtatt: Samfunnsutvikling",
+   "url": "https://pub.framsikt.net/2027/her%C3%B8y/bm-2027-vedtatt_27#/budsa/orgstructuremain/5"
+  },
+  "he-und": {
+   "publisher": "Herøy kommune",
+   "title": "Sei di meining om framtida til Herøy, Sande og Ulstein",
+   "url": "https://www.heroy.kommune.no/aktuelt/sei-di-meining-om-framtida-til-heroy-sande-og-ulstein.206922.aspx"
+  },
+  "he-folk": {
+   "publisher": "Herøy kommune",
+   "title": "Stor interesse for framtidas omsorgssenter i Herøy",
+   "url": "https://www.heroy.kommune.no/aktuelt/stor-interesse-for-framtidas-omsorgssenter-i-heroy.203484.aspx"
+  },
+  "he-tf": {
+   "publisher": "Telemarksforsking",
+   "title": "Kunnskapsgrunnlag om kommunestruktur for Herøy, Sande og Ulstein",
+   "url": "https://www.sande.kommune.no/_f/p37/i5bddaa3b-b678-4808-9566-6aadbe5abee8/ferdig-rapport-sande-heroy-ulstein_tf.pdf"
+  }
+ }
+}

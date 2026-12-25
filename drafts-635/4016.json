@@ -1,0 +1,502 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "I 2027 skal Doktortunet stå ferdig, og skolen i Tørdal er foreslått lagt ned",
+  "facts": [
+   "dr-dokt",
+   "dr-tordal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett med negativt netto driftsresultat i 2027 og 2028. Det mangler altså penger når drift, renter og avdrag er betalt. Fra 2029 ventes det pluss. Alt dette bygger på statens tall fra oktober.",
+   "facts": [
+    "dr-ndr",
+    "dr-okt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden går over kommunens eget tak i 2026. Den ventes å vokse videre og holde seg over taket ut 2030.",
+   "facts": [
+    "dr-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Doktortunet skal etter avtalen være ferdig i 2027. Kommunen regner med at det blir vanskelig å få nok helsepersonell. SSB venter at tallet på innbyggere fra 19 til 66 år går fra {pop:19-66:2026} til {pop:19-66:2030} i 2030, og at tallet over 80 år går fra {pop:80+:2026} til {pop:80+:2030}.",
+   "facts": [
+    "pop:19-66:2026",
+    "pop:19-66:2030",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "dr-dokt",
+    "dr-folk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Doktortunet blir ferdig",
+   "when": "4. oktober 2027",
+   "status": "pågår",
+   "until": "2027-10-04",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skal overta bygget 4. oktober 2027. Det får heldøgns omsorgsboliger, dagsenter for hjemmeboende med demens og lokaler for hjemmetjenesten. Etter planen åpner døgnplassene i 2028.",
+    "facts": [
+     "dr-dokt",
+     "dr-leder"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bruk 2027 til å avklare hvem som skal jobbe der.",
+    "facts": [
+     "dr-dokt",
+     "dr-leder"
+    ]
+   }
+  },
+  {
+   "title": "Skolen i Tørdal",
+   "when": "1. august 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettforslaget bygger på at Tørdal skule legges ned fra 1. august 2027. Tørdal Montessoriskule AS vil søke om privatskole innen 1. februar 2027. Selskapet ba i juni 2026 kommunen drive første til fjerde trinn fram til høsten 2029.",
+    "facts": [
+     "dr-tordal",
+     "dr-montessori",
+     "dr-mont29"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Legges skolen ned i 2027, kan elevene måtte bytte skole før et privat tilbud er klart.",
+    "facts": [
+     "dr-tordal",
+     "dr-mont29"
+    ]
+   }
+  },
+  {
+   "title": "Datasenteret på Varpet vokser",
+   "when": "Byggetrinn to er i gang",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen ga 30. november 2026 ny tillatelse til byggetrinn to ved datasenteret i Tørdal.",
+    "facts": [
+     "dr-varpet"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Flertallet av dem som ble ansatt for å drifte senteret i første halvår 2025, kom fra Drangedal og nabokommunene.",
+    "facts": [
+     "dr-ansatte"
+    ]
+   }
+  },
+  {
+   "title": "Gautefall biathlon beholder støtten",
+   "when": "Gjennomgang første halvår 2027",
+   "status": "vedtatt",
+   "until": "2027-06-30",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret sa 10. desember 2026 nei til å kutte støtten. Det som skulle kuttes, betales nå fra kommunens buffer. En gjennomgang av drift og finansiering skal legges fram i første halvår 2027.",
+    "facts": [
+     "dr-gaute"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gjennomgangen bør vise hvem andre som kan bidra.",
+    "facts": [
+     "dr-gaute"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Et kutt som kan koste mer enn det sparer",
+   "kind": "analyse",
+   "text": "Budsjettforslaget regner med å spare på å trappe ned eller avvikle kommunens verksted. En senere gjennomgang fra administrasjonen kommer til at det blir dyrere å kjøpe tjenesten, og at beredskapen blir dårligere. Merkostnaden er langt høyere enn innsparingen.",
+   "facts": [
+    "dr-verkkutt",
+    "dr-verksted"
+   ]
+  },
+  {
+   "title": "Færre barn, men dager med for få på jobb",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. To dager høsten 2026 stengte en barnehage en avdeling. Kommunen knytter stenging til mangel på folk. Budsjettforslaget regner også med å spare på ny struktur i barnehagene fra 2028.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "dr-bhg",
+    "dr-bhgstruktur"
+   ]
+  },
+  {
+   "title": "Tørdal kan få arbeidsplasser og miste skolen samtidig",
+   "kind": "analyse",
+   "text": "Datasenteret vokser i samme bygd der skolen er foreslått lagt ned. Det er forventninger om både jobber og flere bosteder rundt Tørdal. Montessoriselskapet skriver at en skole styrker grunnlaget for bosetting.",
+   "facts": [
+    "dr-tordal",
+    "dr-varpet",
+    "dr-haap",
+    "dr-bosett"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal Doktortunet bemannes?",
+   "when": "Før høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Telemarksforsking venter færre innbyggere i arbeid fram til 2050, mens kommunen trenger flere ansatte.",
+    "facts": [
+     "tf"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La Doktortunet, Neslandstunet og hjemmetjenesten dele vaktlag",
+     "gives": "Kan gi færre hull i vaktplanen når noen er syke.",
+     "costs": "Ansatte må kjenne flere steder og flere beboere.",
+     "facts": [
+      "dr-org"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn og støtte til medisiner fra første dag",
+     "gives": "Kan frigjøre tid på natt og gi roligere netter.",
+     "costs": "Krever opplæring like etter at et nytt journalsystem er innført.",
+     "facts": [
+      "dr-tekno"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi voksne som lærer norsk eller står uten jobb, en praktisk vei til omsorgsfag",
+     "gives": "Kan gi flere lokale søkere om noen år.",
+     "costs": "Hjelper lite ved oppstarten og krever tid fra veiledere.",
+     "facts": [
+      "dr-kval"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skje med skolebygget i Tørdal?",
+   "when": "Før 1. august 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Montessoriselskapet ønsker å bruke bygget og vil snakke med kommunen tidlig.",
+    "facts": [
+     "dr-montebygg",
+     "dr-tordal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Lag en tidsbegrenset leieavtale som gjelder hvis den private skolen blir godkjent",
+     "gives": "Bygda kan beholde et skoletilbud.",
+     "costs": "Kommunen må avklare hvem som betaler for vedlikehold.",
+     "facts": [
+      "dr-montebygg"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Tilby rom til kurs, kontor og leverandører rundt datasenteret",
+     "gives": "Mer av aktiviteten på Varpet kan bli igjen i bygda.",
+     "costs": "Usikkert hvor mange som vil leie.",
+     "facts": [
+      "dr-varpet",
+      "dr-haap"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Få en uavhengig vurdering av hva bygget trenger",
+     "gives": "Dere og selskapet kan gå ut fra samme tall.",
+     "costs": "Koster penger og tar tid når fristene er korte.",
+     "facts": [
+      "dr-oppgrad"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med kommunens verksted?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget og gjennomgangen peker hver sin vei. Verkstedets arbeid er ikke alltid fakturert internt på en systematisk måte.",
+    "facts": [
+     "dr-verkkutt",
+     "dr-verksted",
+     "dr-timer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk de nye rutinene til å registrere alt arbeid i ett år, og avgjør saken etterpå",
+     "gives": "Dere velger ut fra registrerte tall.",
+     "costs": "En mulig innsparing kommer senere.",
+     "facts": [
+      "dr-timer"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om de vil kjøpe tjenester eller dele verksted",
+     "gives": "Flere kan dele de faste kostnadene.",
+     "costs": "Egne biler og brøyteutstyr kan måtte vente lenger.",
+     "facts": [
+      "dr-verksted"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Budsjettet ble vedtatt 10. desember 2026, men vi har bare lest vedtaket om Gautefall. Resten bygger på det kommunedirektøren foreslo. Kutt kan være strøket. Statens endelige tilskudd for 2027 er ikke regnet inn.",
+  "Vi har ikke funnet selve vedtaket om Tørdal skule.",
+  "Hva datasenteret betyr for innbyggertall og inntekter, er usikkert.",
+  "Få familier kan endre barnetallet merkbart."
+ ],
+ "own_facts": {
+  "dr-dokt": {
+   "source": "d-bud",
+   "statement": "Doktortunet får heldøgns omsorgsboliger, dagsenter for hjemmeboende med demens og lokaler for de hjemmebaserte tjenestene. Overtakelse er avtalt til 4. oktober 2027.",
+   "quotes": [
+    "Det bygges 14 heldøgns omsorgsboliger, dagsenter for hjemmeboende med demens og lokaler for de hjemmebaserte helsetjenestene. Prosjektet har en vedtatt kostnadsramme på 190,5 millioner og overtakelsesdato er avtalt til 4. oktober 2027."
+   ]
+  },
+  "dr-leder": {
+   "source": "d-bud",
+   "statement": "Forslaget har penger i 2027 til å ansette en leder som skal forberede oppstarten av døgnplassene i 2028.",
+   "quotes": [
+    "Det er lagt inn 500 000,- kroner i 2027, for ansettelse av leder ved Doktortunet HDO, som skal forberede oppstart av bofelleskapet, med 14 døgnplasser i 2028."
+   ]
+  },
+  "dr-org": {
+   "source": "d-bud",
+   "statement": "Kommunen planlegger at Neslandstunet og Doktortunet i første omgang blir avdelinger i hjemmetjenesten.",
+   "quotes": [
+    "I første omgang etableres både Neslandstunet og Doktortunet HDO, som underliggende avdelinger i hjemmetjenesten."
+   ]
+  },
+  "dr-tordal": {
+   "source": "d-bud",
+   "statement": "Oversikten over årsverk i kommunedirektørens budsjettforslag sier at Tørdal skule legges ned fra 1. august 2027.",
+   "quotes": [
+    "12271            Tørdal Skule                                                   2 609         5 626           -3 017",
+    "Tørdal skule legges ned fra 1.8. Tørdal skule                 4,4     4,4          0 Noe justering underveis"
+   ]
+  },
+  "dr-ndr": {
+   "source": "d-side",
+   "statement": "Etter at en feil om pensjon er rettet, har kommunedirektørens forslag negativt netto driftsresultat i 2027 og 2028 og positivt i 2029 og 2030.",
+   "quotes": [
+    "Kommunen budsjetterer etter korreksjon av feilen fortsatt med negative netto driftsresultater på hhv. 3,096 og 1,280 mill. kroner for årene 2027 og 2028, men slipper å bruke av disposisjonsfondet for å saldere budsjettet i 2028. For årene 2029 og 2030 blir netto driftsresultater positive med hhv. 5,266 og 8,659 mill. kroner."
+   ]
+  },
+  "dr-gjeld": {
+   "source": "d-bud",
+   "statement": "Samlet gjeld går i 2026 over kommunens eget tak, målt mot driftsinntektene. Andelen vokser videre før den flater ut på et nivå kommunen selv kaller høyt.",
+   "quotes": [
+    "2.  Total gjeld:  maksimalt 130 % av driftsinntektene",
+    "I løpet av 2026 brytes imidlertid handlingsregelen og forholdstallet forventes å være 143 % ved inngangen til budsjettåret 2027. Gjeldsandelen vokser ytterligere med 10 prosentpoeng i økonomiplanperioden før den stabiliserer seg i overkant av 150 %. Dette nivået er høyt og øker kommunens sårbarhet ift. mulige renteøkninger."
+   ]
+  },
+  "dr-montessori": {
+   "source": "d-mont",
+   "statement": "Tørdal Montessoriskule AS skriver at styret vil lage en søknad om privatskole til Utdanningsdirektoratet innen fristen 1. februar 2027.",
+   "quotes": [
+    "TM sitt styre vil fram til frist 1. februar 2027 utarbeide ein søknad til UDIR om å starte privatskule."
+   ]
+  },
+  "dr-montebygg": {
+   "source": "d-mont",
+   "statement": "Selskapet ønsker å bruke skolebygget og vil ha dialog med kommunen så tidlig som mulig.",
+   "quotes": [
+    "TM har ønskje om å nytte Steinslandsveien 14 til si verksemd og vil gjerne ha dialog med kommunen angåande skulebygget frå eit så tidleg tidspunkt som råd."
+   ]
+  },
+  "dr-oppgrad": {
+   "source": "d-mont",
+   "statement": "Selskapet skriver at anslaget for oppgradering av skolebygget har økt mye på ett år, og stiller spørsmål ved hvorfor.",
+   "quotes": [
+    "Til samanlikning var vedlagt estimat for oppgradering i kunnskapsgrunnlaget til saka i 2025 på 6,2 millionar + MVA og vi stiller spørsmål ved kvifor dette har endra seg så mykje på berre eitt år."
+   ]
+  },
+  "dr-varpet": {
+   "source": "d-var",
+   "statement": "Kommunen ga 30. november 2026 ny igangsettingstillatelse for byggetrinn to ved datasenteret på Varpet i Tørdal, og venter fortsatt stor aktivitet i området.",
+   "quotes": [
+    "Kommunen har den 30. november gitt ny igangsettingstillatelse for byggetrinn 2 ved datasenteret på Varpet i Tørdal.",
+    "Byggearbeidene på Varpet fortsetter, og det vil fortsatt være stor aktivitet i området fremover."
+   ]
+  },
+  "dr-ansatte": {
+   "source": "d-data",
+   "statement": "Flertallet av dem som ble ansatt for å drifte datasenteret i første halvår 2025, er fra Drangedal og nabokommuner.",
+   "quotes": [
+    "Utbygger Polar har engasjert CBRE til å drifte anlegget, og disse har ansatt omkring 20 personer i løpet av første halvår 2025. Majoriteten av disse er drangedøler og personer fra nabokommuner."
+   ]
+  },
+  "dr-haap": {
+   "source": "d-data",
+   "statement": "Det er forventninger til vekst i både arbeidsplasser og bosteder, særlig rundt Tørdal.",
+   "quotes": [
+    "Spesielt knytter det seg forventninger til både arbeidsplass- og bostedsvekst i lokalsamfunnet, særlig sentrert rundt Tørdal."
+   ]
+  },
+  "dr-gaute": {
+   "source": "d-gau",
+   "statement": "Kommunestyret vedtok 10. desember 2026 å ikke redusere støtten til Gautefall Biathlon i økonomiplanperioden. Beløpet kommunedirektøren ville kutte, dekkes fra disposisjonsfondet, kommunens buffer. En gjennomgang av drift, innsparinger og finansiering skal legges fram i løpet av første halvår 2027.",
+   "quotes": [
+    "Kommunestyret reduserer ikke støtta til Gautefall Biathlon i øknomiplanperioden, og posten økes dermed med 300.000 i forhold til kommunedirektørens innstilling i økonomiplanperioden. Tiltaket finansieres ved bruk av disposisjonsfond. Kommunestyret ber kommunedirektøren om en gjennomgang av drifta av Gautefall Biathlon, som vurderer ulike modeller for framtidig drift, innsparinger og finansiering. Dette bør inkludere samarbeid med Nissedal kommune, næringslivet på Gautefall og hytteeierne. Gjennomgangen presenteres for kommunestyret i løpet av første halvår 2027."
+   ]
+  },
+  "dr-verkkutt": {
+   "source": "d-bud",
+   "statement": "Kommunedirektørens forslag regner inn en innsparing på kommunens verksted hvert år fra 2027. Ett sted i forslaget heter det avvikling, et annet sted nedskalering.",
+   "quotes": [
+    "Avvikling av kommunalt verksted  300 000  500 000  500 000  500 000",
+    "Kommunalt verksted Nedskalering 300 000 500 000 500 000 500 000"
+   ]
+  },
+  "dr-verksted": {
+   "source": "d-verk",
+   "statement": "Administrasjonens gjennomgang kommer til at det blir over en million kroner dyrere i året å sette ut verkstedet, og at beredskapen blir betydelig redusert.",
+   "quotes": [
+    "Basert på våre beregninger vil det koste kommunen om lag kr 1 420 200 mer per år å drifte den kommunale maskin- og bilparken dersom verksteddriften settes ut.",
+    "Samtidig vil beredskapen bli betydelig redusert sammenlignet med dagens ordning."
+   ]
+  },
+  "dr-timer": {
+   "source": "d-verk",
+   "statement": "Verkstedtjenester har ikke alltid blitt fakturert internt på en systematisk måte. Det er nå innført nye rutiner for å registrere arbeidet.",
+   "quotes": [
+    "Vi erkjenner at verkstedtjenester ikke alltid har blitt internt fakturert systematisk. Det er nå innført nye rutiner for registrering, kartlegging og intern fakturering av verkstedarbeid."
+   ]
+  },
+  "dr-bhg": {
+   "source": "d-bhg",
+   "statement": "Heirekshaug barnehage stengte en avdeling 18. september 2026 og en annen 4. november 2026. Kommunen beskriver rutinene når en avdeling må stenge på grunn av bemanningsmangel.",
+   "quotes": [
+    "Heirekshaug barnehage stengte: • 18.09.2026 avdelingen Gullhår • 04.11.2026 avdelingen Rødhette",
+    "Hvilke rutiner følges når en avdeling må stenges på grunn av bemanningsmangel?"
+   ]
+  },
+  "dr-folk": {
+   "source": "d-bud",
+   "statement": "Kommunen skriver at tilgangen på kvalifisert helsepersonell vil være en av sektorens største begrensninger.",
+   "quotes": [
+    "Tilgangen på kvalifisert helsepersonell vil være en av sektorens største begrensninger."
+   ]
+  },
+  "dr-tekno": {
+   "source": "d-bud",
+   "statement": "Kommunen skriver at teknologi skal brukes når den gir trygghet, mestring eller kvalitet og kan frigjøre kapasitet, blant annet digitalt tilsyn og medisineringsstøtte. Et nytt journalsystem tas i bruk i første halvår 2027.",
+   "quotes": [
+    "Velferdsteknologi og digitale løsninger skal brukes når de gir økt trygghet, mestring eller kvalitet, og når de kan frigjøre kapasitet. Digitalt tilsyn, medisineringsstøtte, trygghetsteknologi, digital oppfølging og bedre bruk av fagsystemer kan bidra til at flere klarer seg med mindre omfattende tjenester.",
+    "Aidn, nytt journalsystem, innføres og tas i bruk første halvår i 2027."
+   ]
+  },
+  "dr-kval": {
+   "source": "d-bud",
+   "statement": "Kommunen skriver at opplæring, kvalifisering og integrering bør kobles til lokale og regionale behov for arbeidskraft.",
+   "quotes": [
+    "Opplæring, kvalifisering og integrering bør kobles til lokale og regionale behov for arbeidskraft, med arbeid, utdanning og varig deltakelse som mål."
+   ]
+  },
+  "dr-bhgstruktur": {
+   "source": "d-bud",
+   "statement": "Kommunedirektørens budsjettforslag regner inn en innsparing på endret struktur i barnehagene fra 2028, fordi behovet blir mindre. Innsparingen vokser fram til 2030.",
+   "quotes": [
+    "Strukturendr barnehager som følge av red behov                 0      800 000    2 125 000    4 250 000"
+   ]
+  },
+  "dr-okt": {
+   "source": "d-bud",
+   "statement": "Budsjettforslaget viser til regjeringens forslag til statsbudsjett fra 7. oktober. Det setter de frie inntektene litt lavere enn departementets anslag.",
+   "quotes": [
+    "Regjeringens forslag til statsbudsjett for 2027 ble lagt fram 7. oktober.",
+    "I kommunedirektørens budsjettforslag for 2027 er frie inntekter (ordinær skatt og rammetilskudd, inklusive inntektsutjevning) satt til 391,505 mill. kr, som er 1,921 mill. kr lavere enn KDDs anslag."
+   ]
+  },
+  "dr-mont29": {
+   "source": "d-mont",
+   "statement": "Selskapet foreslår at kommunen som et minimum driver Tørdal skule med første til fjerde trinn fram til høsten 2029, slik at selskapet får nok tid til å etablere seg.",
+   "quotes": [
+    "Vårt forslag er difor at Drangedal kommune som eit minimum driv Tørdal skule med 1. – 4. trinn fram til hausten 2029 slik at Tørdal Montessoriskule AS får tilstrekkeleg tid til etablering."
+   ]
+  },
+  "dr-bosett": {
+   "source": "d-mont",
+   "statement": "Selskapet skriver at en skole i vesentlig grad styrker grunnlaget for blant annet barnehage, næringsliv og bosetting.",
+   "quotes": [
+    "Med ein skule blir grunnlaget for barnehagen, næringsliv, møteplassar, frivillig aktivitet og busetnad vesentleg forsterka."
+   ]
+  }
+ },
+ "own_sources": {
+  "d-bud": {
+   "publisher": "Drangedal kommune",
+   "title": "Budsjett 2027 og handlings- og økonomiplan 2027–2030, kommunedirektørens forslag 5. november 2026",
+   "url": "https://www.drangedal.kommune.no/globalassets/horing-planer/okonomi/budsjett-2027-med-okonomiplan-2028-30.pdf"
+  },
+  "d-side": {
+   "publisher": "Drangedal kommune",
+   "title": "Budsjett og årsmelding: orientering om feil i budsjettgrunnlaget, 16. november 2026",
+   "url": "https://www.drangedal.kommune.no/navigasjon/politikk-og-innsyn/budsjett-og-arsmelding/"
+  },
+  "d-mont": {
+   "publisher": "Tørdal Montessoriskule AS",
+   "title": "Høringssvar om skolestrukturen, publisert av Drangedal kommune",
+   "url": "https://www.drangedal.kommune.no/globalassets/skole-og-barnehage/skole/horingssvar-kunnskapsgrunnlag-2026_tordal-montessoriskule-as.pdf"
+  },
+  "d-var": {
+   "publisher": "Drangedal kommune",
+   "title": "Ny igangsettingstillatelse for datasenteret på Varpet",
+   "url": "https://www.drangedal.kommune.no/aktuelt/ny-igangsettingstillatelse-for-datasenteret-pa-varpet/"
+  },
+  "d-data": {
+   "publisher": "Drangedal kommune",
+   "title": "Etablering av datasenter i Drangedal",
+   "url": "https://www.drangedal.kommune.no/navigasjon/naering-og-landbruk/etablering-av-datasenter-i-drangedal"
+  },
+  "d-gau": {
+   "publisher": "Drangedal kommune",
+   "title": "Om løypekjøring i Gautefall biathlon, med vedtaket fra budsjettmøtet 10. desember 2026",
+   "url": "https://www.drangedal.kommune.no/aktuelt/om-loypekjoring-i-gautefall-biathlon/"
+  },
+  "d-verk": {
+   "publisher": "Drangedal kommune",
+   "title": "Konsekvenser ved redusert drift av kommunalt verksted, desember 2026",
+   "url": "https://www.drangedal.kommune.no/globalassets/kommunedirektoren/sporsmal-til-budsjett-27/budsjett-2027-konsekvenser-redusert-verksteddrift.pdf"
+  },
+  "d-bhg": {
+   "publisher": "Drangedal kommune",
+   "title": "Informasjonsmøte om barnehagene i Drangedal, 2. desember 2026",
+   "url": "https://www.drangedal.kommune.no/globalassets/kommunedirektoren/sporsmal-til-budsjett-27/informasjonsmote-2.desember-2026.pdf"
+  }
+ }
+}

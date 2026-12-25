@@ -1,0 +1,439 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Reserven er tom, og våren 2027 må dere finne kutt som varer",
+  "facts": [
+   "av-tom",
+   "av-vaar"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Formannskapet la fram et budsjett for 2027 der inntekter og utgifter så vidt går opp. Renter og avdrag krever mer enn i 2026, og kommunen har ingen sparepenger å ta av hvis noe går galt.",
+   "facts": [
+    "av-inn",
+    "av-null",
+    "av-tom",
+    "av-rente"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I høst ventet kommunen et merforbruk i 2026 som ville føre den inn i ROBEK, statens register over kommuner i økonomisk ubalanse. Det ble arbeidet for å unngå det.",
+   "facts": [
+    "av-robek"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Innsparingen er ført opp i budsjettet før tiltakene er funnet. Våren 2027 blir derfor viktigere enn selve budsjettmøtet.",
+   "facts": [
+    "av-omst",
+    "av-vaar"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kutt som ennå ikke har innhold",
+   "when": "Tiltak legges fram våren 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "De fleste enhetene får i forslaget et ekstra krav om innsparing i 2027, og kravet er større fra 2028. Et omstillingsprosjekt skal finne tiltakene, som skal være varige.",
+    "facts": [
+     "av-omst",
+     "av-vaar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Alt kan vurderes, også hvilke bygg og steder dere driver tjenester fra. Kommunestyret bør si tidlig hva som ikke skal røres.",
+    "facts": [
+     "av-alt"
+    ]
+   }
+  },
+  {
+   "title": "Omsorgssenteret får ny bruk",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å avvikle døgnplassene for eldre på Ladevangen omsorgssenter. I stedet skal dere selv bruke sykehjemsplassene som nå selges til Kristiansund. Samlet blir det fem færre døgnplasser.",
+    "facts": [
+     "av-lade"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen sparer bemanning på sykehjemmets område. Men dere mister en salgsinntekt, og kommunedirektøren skriver selv at flere plasser enn dette krever nybygg.",
+    "facts": [
+     "av-lade",
+     "av-utbygg"
+    ]
+   }
+  },
+  {
+   "title": "Slutt på å bruke usikre inntekter i driften",
+   "when": "Fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Fra 2028 er penger fra havbruksfondet og utbytte tatt ut av driftsbudsjettet i forslaget. Begge svinger mye fra år til år.",
+    "facts": [
+     "av-usikre",
+     "av-sving"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det gir tryggere drift. Det betyr også at inntekter dere har brukt til drift i 2027, må erstattes året etter.",
+    "facts": [
+     "av-usikre"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Fem færre plasser når flere blir gamle",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} i 2030. Samtidig blir det færre døgnplasser. Da må mer av omsorgen skje hjemme hos folk.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "av-lade"
+   ]
+  },
+  {
+   "title": "Elevtallet faller, men sparetiltak stoppet",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} nå. To vedtatte sparetiltak i skolen ble likevel ikke gjennomført. Det sier noe om hvor vanskelig det er å nå mål på papir.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "av-skole"
+   ]
+  },
+  {
+   "title": "Færre skolebarn, men kø til barnehagen",
+   "kind": "analyse",
+   "text": "Flere vil ha plass i Bremsnes barnehage enn det er rom til, og en utvidelse er ført opp i 2028 og 2029. SSB venter at tallet på barn fra 1 til 5 år holder seg omtrent likt fram til 2030.",
+   "facts": [
+    "av-bhg",
+    "pop:1-5:2026",
+    "pop:1-5:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvilke rammer skal omstillingsprosjektet få?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Prosjektet har kort tid, og alt kan vurderes. Uten klare rammer kan dere få forslag som ikke blir gjennomført.",
+    "facts": [
+     "av-alt",
+     "av-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Bestem noen få områder og be om tall for hvert tiltak",
+     "gives": "Lettere å velge og følge opp.",
+     "costs": "Noen gode ideer kan falle utenfor.",
+     "facts": [
+      "av-vaar"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "La ansatte og innbyggere prøve forslagene før de legges fram",
+     "gives": "Svake punkter kommer fram tidlig.",
+     "costs": "Tar tid i en kort vår.",
+     "facts": [
+      "av-alt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Se på hvilke tjenester som kan deles med nabokommunene",
+     "gives": "Dere deler vakter og fagfolk.",
+     "costs": "Avtaler tar tid og gir lite innsparing i 2027.",
+     "facts": [
+      "av-anbud"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere få hjelp hjemme?",
+   "when": "Før endringen på Ladevangen",
+   "why": {
+    "kind": "analyse",
+    "text": "Per innbygger over 80 år er det {per80:2026} i alderen fra 19 til 66 år nå, og {per80:2030} i 2030. Det blir altså færre i arbeidsfør alder for hver eldre.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "av-lade"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk flere medisindispensere og digitalt tilsyn",
+     "gives": "Frigjør tid til dem som trenger besøk.",
+     "costs": "Passer ikke for alle, og noen må svare på varslene.",
+     "facts": [
+      "av-tekno"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tilby trening og hjelp til å klare seg selv tidlig",
+     "gives": "Folk kan holde på ferdigheter lenger.",
+     "costs": "Koster tid først, og virkningen på utgiftene er ikke sikker.",
+     "facts": [
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Planlegg egnede boliger nær sentrum sammen med private",
+     "gives": "Kortere kjøring for hjemmetjenesten.",
+     "costs": "Tar flere år, og kommunen har lite å bidra med.",
+     "facts": [
+      "av-bolig",
+      "av-tom"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere i år da havbruksfondet betaler ut mye?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Utbetalingene kommer fortsatt, men ujevnt. Avtaler dere bruken på forhånd, blir det lettere å bygge opp en reserve.",
+    "facts": [
+     "av-usikre",
+     "av-hav"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La pengene gå rett til sparepengene til målet er nådd",
+     "gives": "Dere tåler dårlige år bedre.",
+     "costs": "Lite synlig for innbyggerne.",
+     "facts": [
+      "av-tom",
+      "av-hav"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk dem på vedlikehold og utstyr i stedet for lån",
+     "gives": "Mindre renter senere.",
+     "costs": "Reserven bygges saktere.",
+     "facts": [
+      "av-hav",
+      "av-rente"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak fra 10. desember 2026. Teksten bygger på formannskapets innstilling, og kommunestyret kan ha endret den.",
+  "Meldingen om ROBEK er fra høsten 2026. Svaret kommer først når regnskapet for 2026 er klart.",
+  "SSBs tall for 2030 er en framskriving, ikke en fasit."
+ ],
+ "own_facts": {
+  "av-inn": {
+   "source": "av-side",
+   "statement": "Formannskapet la sitt forslag til budsjett 2027 ut til offentlig ettersyn. Kommunestyret skulle behandle det 10. desember 2026.",
+   "quotes": [
+    "Formannskapets forslag til budsjett 2027 og økonomiplan 2027 - 2030 legges ut til offentlig ettersyn fra 19. november til 3. desember. Saken behandles i kommunestyremøte 10. desember."
+   ]
+  },
+  "av-null": {
+   "source": "av-utv",
+   "statement": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er omtrent null i 2027. Kommunens mål er høyere, og planen når det ikke i noe år til og med 2030.",
+   "quotes": [
+    "Averøy | -1,5 % | -3,6 % | -4,7 % | 0,8 % | 0,9 % | 0,0 % | 1,2 % | 0,4 % | 1,5 %\nHandlingsregel | 1,8 % | 1,8 % | 1,8 %"
+   ]
+  },
+  "av-tom": {
+   "source": "av-innl",
+   "statement": "Kommunedirektøren skriver at disposisjonsfondet er tomt, og at kommunen går inn i planperioden uten reserver til uforutsette utgifter.",
+   "quotes": [
+    "Økonomien er likevel fortsatt krevende med et tomt disposisjonsfond",
+    "Dette medfører at kommunen går inn i økonomiplanperioden uten reserver til uforutsette utgifter og framtidige investeringer."
+   ]
+  },
+  "av-robek": {
+   "source": "av-tert",
+   "statement": "I rapporten for de første åtte månedene av 2026 ventet kommunen et merforbruk som ville føre den inn i ROBEK når regnskapet blir vedtatt. Kommunen arbeidet for å unngå det.",
+   "quotes": [
+    "Et samelet merforbruk på 6,1 mill., vil medføre at vi vil komme på ROBEK når regnskapet for 2026 blir vedtatt i kommunestyret på forsommeren. Det jobbes aktivt med å redusere det forventede merforbruket for å unngå dette."
+   ]
+  },
+  "av-omst": {
+   "source": "av-samm",
+   "statement": "Et ekstra krav om innsparing er fordelt på de fleste enhetene. Fire enheter er unntatt. Kravet er høyere fra 2028 enn i 2027.",
+   "quotes": [
+    "har kommunedirektøren fordelt et innsparingskrav på 9,5 mill. kroner ut på enhetene.",
+    "Det er kun 4 enheter som er unntatt fra innsparingskravet.",
+    "Totalsum | 9 500 \n | 15 000"
+   ]
+  },
+  "av-vaar": {
+   "source": "av-svar",
+   "statement": "Tiltakene i omstillingsprosjektet er ikke konkretisert. De skal være varige og legges fram for kommunestyret i løpet av våren.",
+   "quotes": [
+    "så er dette et tiltak der elementene ikke er konkretisert",
+    "Dette skal være varige endringer. De konkrete tiltakene som blir resultatet av omstillingsprosjektet, skal legges fram for kommunestyret i løpet av våren."
+   ]
+  },
+  "av-alt": {
+   "source": "av-innl",
+   "statement": "Omstillingsprosjektet kan vurdere struktur, organisering, kutt i utgifter og økte inntekter. Det skal ha en intensiv periode fram til sommeren 2027.",
+   "quotes": [
+    "Alle angrepsvinkler og forslag til endringer kan vurderes. Det gjelder for eksempel struktur, organisering, kutt i utgifter og økte inntekter.",
+    "Prosjektet skal i første omgang ha en intensiv periode frem til sommeren 2027"
+   ]
+  },
+  "av-lade": {
+   "source": "av-svar",
+   "statement": "Kommunedirektøren foreslo å ta bort de seksten døgnplassene for eldre på Ladevangen omsorgssenter og selv bruke de elleve sykehjemsplassene som selges til Kristiansund. Det gir fem færre døgnplasser totalt. Fra 2028 er boligene på Ladevangen tiltenkt andre brukere som trenger døgntjenester.",
+   "quotes": [
+    "Omleggingen vil gi oss 5 færre døgnplasser totalt. I omleggingen forutsettes det at vi reduserer med de 16 plassene vi i dag har ved Ladevangen omsorgssenter, og vi tar istedenfor i bruk de 11 plassene vi for øyeblikket selger til Kristiansund til egen befolkning",
+    "Fra 2028 er boligene tiltenkt å fylles med heldøgnstjenester til brukere vi allerede yter slike tjenester til spredt ute i kommunen."
+   ]
+  },
+  "av-utbygg": {
+   "source": "av-svar",
+   "statement": "Kommunedirektøren skriver at flere døgnplasser til egne innbyggere ut over dette må skje gjennom utbygging.",
+   "quotes": [
+    "Ytterligere behov for heldøgnsplasser til egen befolkning må skje gjennom utbygging."
+   ]
+  },
+  "av-usikre": {
+   "source": "av-innl",
+   "statement": "Fra 2028 budsjetterer kommunen ikke lenger med inntekter fra utbytte og havbruksfond i driften, for å bli mindre avhengig av uforutsette inntekter.",
+   "quotes": [
+    "Fra 2028 er det derfor innarbeidet at vi ikke lenger budsjetterer med inntekter fra utbytte og havbruksfond."
+   ]
+  },
+  "av-hav": {
+   "source": "av-hoved",
+   "statement": "Kommunen anslår at havbruksfondet betaler ut penger også i 2028, 2029 og 2030, med store forskjeller fra år til år.",
+   "quotes": [
+    "Det foreslås å ta ut havbruksfondet fra budsjettet fra 2028, da beløpet varierer som mye",
+    "2028: 14,9 mill.\n2029: 6,2 mill.\n2030: 19,4 mill."
+   ]
+  },
+  "av-rente": {
+   "source": "av-hoved",
+   "statement": "Både renteutgifter og avdrag på lån er høyere i planen for 2027 enn i budsjettet for 2026.",
+   "quotes": [
+    "Renteutgifter | 29 347 | 27 724 | 29 724 | 34 670",
+    "Avdrag på lån | 32 154 | 31 112 | 31 112 | 33 892"
+   ]
+  },
+  "av-sving": {
+   "source": "av-utv",
+   "statement": "Kommunen skriver at inntektene fra havbruksfond og aksjeutbytte varierer så mye at det gjør den sårbar.",
+   "quotes": [
+    "Konsekvensen at disse to postene vareierer så mye som f.eks. i 2026, der de samelt ble redusert med ca 8 mill. kroner, gjør oss sårbare."
+   ]
+  },
+  "av-skole": {
+   "source": "av-svar",
+   "statement": "Kommunestyret vedtok i fjor innsparinger i oppvekst for 2026 og 2027. To av tiltakene er tatt ut igjen.",
+   "quotes": [
+    "Når det gjelder innsparing på oppvekst, så ble det vedtatt en innsparing på ca. 9,0 mil.l for 2026",
+    "Så er ca. 5,2 mil av innsparingen for 2027 reversert ved at 2 tiltak under Felles skole og barnehage er reversert"
+   ]
+  },
+  "av-bhg": {
+   "source": "av-invest",
+   "statement": "Flere ønsker plass i Bremsnes barnehage enn den har rom til. Et tilbygg er ført opp i planen for 2028 og 2029.",
+   "quotes": [
+    "Bremsnes barnehage tilbygg/ombyggingLenke åpnes i Sprettoppvindu | 0 | 5 000 | 4 375 | 0 | 9 375",
+    "er større etterspørsel etter barnehageplasser enn det barnehagen har plass til i dagens bygning"
+   ]
+  },
+  "av-anbud": {
+   "source": "av-invest",
+   "statement": "Averøy velger ny elektronisk pasientjournal i et anbud sammen med fire andre kommuner.",
+   "quotes": [
+    "Vi velger derfor nå å gjennomføre en anbudsrunde sammen med 4 andre kommuner for å velge ny EPJ for Averøy"
+   ]
+  },
+  "av-tekno": {
+   "source": "av-invest",
+   "statement": "Averøy kjøper trygghetsalarmer, digitalt tilsyn og medisindispensere sammen med andre kommuner knyttet til responssenteret i Kristiansund.",
+   "quotes": [
+    "Anskaffelse av nye trygghetsalarmer, digitalt tilsyn, medisin-dispensere m.m. Averøy kommune er med i felles anskaffelse sammen med andre kommuner tilknyttet regionalt Responssenter i Kristiansund."
+   ]
+  },
+  "av-bolig": {
+   "source": "av-innl",
+   "statement": "Kommunedirektøren skriver at kommunen må utvikle attraktive boområder og legge til rette for flere boliger i sentrale områder.",
+   "quotes": [
+    "Vi må også utvikle attraktive boområder og legge til rette for fortetting i sentrale områder."
+   ]
+  }
+ },
+ "own_sources": {
+  "av-side": {
+   "publisher": "Averøy kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, formannskapets forslag til offentlig ettersyn",
+   "url": "https://www.averoy.kommune.no/aktuelt/budsjett-2027-og-okonomiplan-2027-2030-formannskapets-forslag-til-offentlig-ettersyn.4635.aspx"
+  },
+  "av-innl": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/introduction/0140a9fb-8fa1-47fd-b87b-6c0b042d3a70-cn"
+  },
+  "av-svar": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Politiske spørsmål og svar",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/introduction/1bfc6ad5-dedf-43b4-a72f-76b67059a41c-cn"
+  },
+  "av-samm": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/ceosum"
+  },
+  "av-utv": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/prfrev"
+  },
+  "av-hoved": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/budsum"
+  },
+  "av-invest": {
+   "publisher": "Averøy kommune",
+   "title": "Formannskapets innstilling, budsjett 2027 og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/aver%C3%B8y/bm-2027-formannskapets_innst_2027-30#/generic/summary/investmentplan"
+  },
+  "av-tert": {
+   "publisher": "Averøy kommune",
+   "title": "Tertialrapport 2/2026: Kommunedirektørens oppsummering",
+   "url": "https://pub.framsikt.net/2026/aver%C3%B8y/mr-202608-tertialrapport_2_2026_ny#/generic/summary/66c62791-a6fa-4d64-abe6-4262d235de76-cn"
+  }
+ }
+}

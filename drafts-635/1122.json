@@ -1,0 +1,438 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Nytt helsehus åpner midt i innsparingene, og gjelden er langt over målet",
+  "facts": [
+   "gj-hus",
+   "gj-folk",
+   "gj-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Gjesdal helsehus er det største bygget kommunen har reist. Flyttingen starter høsten 2027. Samme år kuttes det stillinger i helse, bo og hjemmetjenester.",
+   "facts": [
+    "gj-hus",
+    "gj-flytt",
+    "gj-folk"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen har senket sitt eget tak for gjelden, og ligger nå langt over det. Målet skal etter planen nås i 2035.",
+   "facts": [
+    "gj-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er litt under målet i 2027. Renter og avdrag tar en mye større del av inntektene enn før, så det er lite å gå på hvis noe blir dyrere.",
+   "facts": [
+    "gj-ndr",
+    "gj-rente"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Tre tilbud flytter inn i helsehuset",
+   "when": "Fra høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kleppetunet, Solås bo- og rehabiliteringssenter og bofellesskapet skal avvikles, og tjenestene flyttes til Gjesdal helsehus. Budsjettet regner med lavere driftsutgifter fra 2028.",
+    "facts": [
+     "gj-flytt",
+     "gj-gevinst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren advarte om at færre ansatte under flyttingen kan forsinke gevinsten. Sparer dere mindre enn ventet i 2028, må pengene finnes et annet sted.",
+    "facts": [
+     "gj-advarsel",
+     "gj-gevinst"
+    ]
+   }
+  },
+  {
+   "title": "Færre stillinger, uten oppsigelser om det går",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 14. desember 2026 at kuttene i helse, omsorg og barnehage skal tas når folk slutter eller bytter jobb i kommunen. Det skal få rapport tre ganger i året.",
+    "facts": [
+     "gj-avgang"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Da bestemmer tilfeldigheter hvor det blir hull. Bruk rapportene til å se om de samme tjenestene mister folk hver gang.",
+    "facts": [
+     "gj-avgang"
+    ]
+   }
+  },
+  {
+   "title": "Ålgård skole skal pusses opp",
+   "when": "Planlegging i 2028, bygging i 2029 og 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen trenger store oppgraderinger innvendig. Det blir den dyreste nye byggesaken i planen, og elevene må ha et annet sted å være mens arbeidet pågår.",
+    "facts": [
+     "gj-algard"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Oppussingen holder gjelden høy fram til 2030. Hvor elevene skal være, bør avklares før prosjekteringen starter.",
+    "facts": [
+     "gj-algard",
+     "gj-gjeld2"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre i arbeid når flere trenger hjelp",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år er ventet å gå fra {pop:80+:2026} til {pop:80+:2040} i 2040, mer enn en dobling. Tallet på folk i jobb er ventet å falle mot 2050, mens behovet for ansatte vokser. Et nytt bygg løser ikke det alene.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "tf",
+    "gj-hus"
+   ]
+  },
+  {
+   "title": "Ledige barnehagerom hos dere, press hos naboen",
+   "kind": "analyse",
+   "text": "Gjesdal har tomme avdelinger, og barnetallet i barnehagene går ned. Time venter flere barn, har satt av penger til plasser i andre kommuner og har utsatt en utvidelse. Det kan være grunnlag for en avtale.",
+   "facts": [
+    "gj-bhg",
+    "gj-time"
+   ]
+  },
+  {
+   "title": "Færre elever, men ikke like mye lavere utgifter",
+   "kind": "analyse",
+   "text": "Tallet på barn fra 6 til 15 år er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Kommunen skriver at nedgangen er spredt på flere skoler og trinn, så det blir ikke like mange færre klasser. Rammen senkes likevel fra 2028.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "gj-elev"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan blir flyttingen til helsehuset trygg?",
+   "when": "Før høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Ansatte skal lære nytt bygg, ny teknologi og nye måter å jobbe på, samtidig som de gamle stedene drives til flyttingen er ferdig.",
+    "facts": [
+     "gj-flytt",
+     "gj-advarsel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Flytt én avdeling om gangen, med klare krav før neste flytter",
+     "gives": "Feil oppdages mens få er berørt.",
+     "costs": "Dobbel drift varer lenger og koster mer.",
+     "facts": [
+      "gj-flytt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv varsling og sensorer på dagens steder først",
+     "gives": "De ansatte kan verktøyene når huset åpner.",
+     "costs": "Tar tid fra en presset vaktplan nå.",
+     "facts": [
+      "gj-advarsel"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Få hjelp av flere unge og andre uten helsefag til praktiske oppgaver",
+     "gives": "Avlaster fagfolk og kan gi søkere senere.",
+     "costs": "Unge trenger opplæring og kan ikke erstatte fagfolk.",
+     "facts": [
+      "gj-ungdom"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal gjelden ned til målet?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Gjelden holder seg høy i hele planperioden. Nye ønsker på toppen gjør 2035 vanskeligere å nå.",
+    "facts": [
+     "gj-gjeld",
+     "gj-gjeld2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån hvert år",
+     "gives": "Dere må velge tidlig, og målet blir synlig i hver sak.",
+     "costs": "Nødvendig vedlikehold kan bli skjøvet ut og bli dyrere.",
+     "facts": [
+      "gj-gjeld"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Undersøk om bygg som tømmes, kan huse elever mens Ålgård skole pusses opp",
+     "gives": "Dere kan slippe å leie midlertidige bygg.",
+     "costs": "Et salg av tomta på Solås må i så fall vente.",
+     "facts": [
+      "gj-flytt",
+      "gj-salg",
+      "gj-algard"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del oppussingen av skolen i trinn",
+     "gives": "Det viktigste blir gjort først, og lånene spres.",
+     "costs": "Elevene får byggearbeid rundt seg i flere år.",
+     "facts": [
+      "gj-algard"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal de ledige barnehagerommene brukes til?",
+   "when": "Høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen venter enda mer ledig plass fra høsten 2027.",
+    "facts": [
+     "gj-bhg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Spør Time om de vil kjøpe plasser hos dere",
+     "gives": "Rom og ansatte blir brukt, og Time får flere plasser.",
+     "costs": "Reiseveien kan bli lang, og plassene må kunne tas tilbake.",
+     "facts": [
+      "gj-bhg",
+      "gj-time"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Åpne rommene for helsestasjon, foreldretreff og lag",
+     "gives": "Familier får hjelp tidlig, der de bor.",
+     "costs": "Rommene må kanskje bygges om, og gir ikke store inntekter.",
+     "facts": [
+      "gj-bhg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Advarselen om forsinket gevinst og tallene for ledige barnehagerom står i kommunedirektørens forslag. Vi har ikke funnet dem gjentatt i den vedtatte utgaven.",
+  "Kommunen måler gjelden på en annen måte enn SSB. Tallene kan derfor ikke sammenlignes direkte.",
+  "Framskrivingene er usikre. I en kommune på denne størrelsen kan nye boligfelt endre barnetallet raskt."
+ ],
+ "own_facts": {
+  "gj-hus": {
+   "source": "inv",
+   "statement": "Gjesdal helsehus er det klart største investeringsprosjektet kommunen har gjennomført.",
+   "quotes": [
+    "Det nye helsekvartalet utgjør en total investeringskostnad på 640 mill, og vil være det desidert største investeringsprosjektet kommunen har gjennomført."
+   ]
+  },
+  "gj-gjeld": {
+   "source": "forord",
+   "statement": "Kommunen har nylig senket målet for høyeste lånegjeld fra åtti til seksti prosent av inntektene. Budsjettet for 2027 når ikke målet. Gjelden skal etter planen ned mot det innen 2035.",
+   "quotes": [
+    "kommunen nettopp har vedtatt å skjerpe målet fra 80 prosent til 60 prosent",
+    "I langtidsplanen legges det til rette for at lånegjelden skal ned mot 60 prosent innen 2035."
+   ]
+  },
+  "gj-gjeld2": {
+   "source": "inv",
+   "statement": "Lånegjelden ligger rundt tre firedeler av inntektene i 2027 og er litt høyere i 2030. Den holdes oppe blant annet av planlagt rehabilitering av Ålgård skole.",
+   "quotes": [
+    "Lånegjelden holdes opp frem til 2030, mye på grunn av planlagt omfattende rehabilitering av Ålgård skole til god over 100 mill.",
+    "| 75,6 % | 74,9 % | 76,9 % | 76,5 % | 77,4 %"
+   ]
+  },
+  "gj-ndr": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er budsjettert litt under kommunens mål i 2027 og om lag på målet fra 2028.",
+   "quotes": [
+    "Netto driftsresultat i % av brutto driftsinntekter | 2,0 % | 1,7 % | 2,1 %",
+    "Netto resultat i prosent av sum inntekter | 1,8 % | 1,7 % | 2,0 % | 2,0 % | 2,1 %"
+   ]
+  },
+  "gj-rente": {
+   "source": "utv",
+   "statement": "Netto finans og avdrag har tatt rundt tre prosent av inntektene fram til 2024. I planperioden blir det nær sju prosent.",
+   "quotes": [
+    "Denne har frem til 2024 vært på 3 %",
+    "For kommende planperiode vil andelen tett opp mot 7 %."
+   ]
+  },
+  "gj-folk": {
+   "source": "helse",
+   "statement": "Vedtatt plan kutter fire årsverk i helse, bo og hjemmetjenester fra 2027.",
+   "quotes": [
+    "Reduksjon 4 årsverk Helse, bo og hjemmetjenester Lenke åpnes i sprettoppvindu | -3 600"
+   ]
+  },
+  "gj-gevinst": {
+   "source": "helse",
+   "statement": "Planen regner med lavere driftsutgifter fra 2028 når helsehuset er i gang.",
+   "quotes": [
+    "Økt effektiv drift - oppstart Gjesdal helsehusLenke åpnes i sprettoppvindu | 0 | -5 000 | -8 000 | -8 000"
+   ]
+  },
+  "gj-flytt": {
+   "source": "hbh",
+   "statement": "Flyttingen til helsehuset starter høsten 2027. Kleppetunet, Solås bo- og rehabiliteringssenter og bofellesskapet avvikles. Fram til da må tjenestene drives flere steder.",
+   "quotes": [
+    "Selve flyttingen vil starte høsten 2027. Avvikling av Kleppetunet, Solås bo- og rehabiliteringssenter og bofellesskapet og overføring av tjenester til Gjesdal helsehus",
+    "Fram til samlokalisering i Gjesdal helsehus må tjenestene opprettholdes ved flere lokasjoner."
+   ]
+  },
+  "gj-advarsel": {
+   "source": "hbh",
+   "statement": "Kommunedirektørens forslag advarte om at lavere bemanning mens ansatte skal lære nye arbeidsformer og teknologi, kan forsinke gevinsten av omstillingen.",
+   "quotes": [
+    "Samtidig skal ansatte gjennomføre opplæring i nye arbeidsformer, teknologi, utstyr og organisering av tjenestene.",
+    "kan forsinke gevinstrealiseringen som er forutsatt i omstillingsarbeidet"
+   ]
+  },
+  "gj-avgang": {
+   "source": "vedtak",
+   "statement": "Kommunestyret vedtok 14. desember 2026 at bemanningskuttene i helse, omsorg og barnehage skal tas ved naturlig avgang og omplassering. Er det ikke mulig, skal det orienteres først. Kommunestyret får rapport hvert tertial.",
+   "quotes": [
+    "Møtebehandling i Kommunestyret 14.12.2026",
+    "Bemanningsreduksjonene i helse, omsorg og barnehage i budsjettet for 2027 skal gjennomføres ved naturlig avgang og omplassering.",
+    "Kommunedirektøren rapporterer hvert tertial til kommunestyret"
+   ]
+  },
+  "gj-algard": {
+   "source": "inv",
+   "statement": "Ålgård skole trenger omfattende oppgradering innvendig og er det største framtidige prosjektet etter helsehuset. Planlegging er satt til 2028 og bygging til 2029 og 2030. Skolen må ha et annet sted å være i prosjektperioden.",
+   "quotes": [
+    "anses Ålgård skole som det største fremtidige prosjektet",
+    "foreslår at det avsettes midler til planlegging og prosjektering i 2028, med videre estimert investeringsbehov i 2029 og 2030",
+    "Det vil bli behov for alternativ lokasjon og planleggingstid knyttet til drift av Ålgård skole i prosjektperioden."
+   ]
+  },
+  "gj-salg": {
+   "source": "inv",
+   "statement": "Kommunen skriver at det kan bli aktuelt å selge tomta der Solåsheimen står, i løpet av fire år.",
+   "quotes": [
+    "kan det også bli aktuelt å selge tomta der Solåsheimen står i løpet av kommende 4 års periode"
+   ]
+  },
+  "gj-ungdom": {
+   "source": "kvedtak",
+   "statement": "Kommunestyret har satt av penger så flere ungdommer kan jobbe i barnehage, SFO og helsetjenesten.",
+   "quotes": [
+    "Vi tilfører denne viktige satsingen 300 000 kroner slik at flere ungdommer får jobb, og vi kan ansette dem i barnehage, SFO og helsetjenesten."
+   ]
+  },
+  "gj-bhg": {
+   "source": "bhg",
+   "statement": "Barnetallet i barnehagene går ned. Kommunen har tomt areal tilsvarende to avdelinger i Flassabekken og noe ledig i Oltedal og Gilja. Den venter mer ledig plass høsten 2027.",
+   "quotes": [
+    "Barnetallet i barnehagene går ned.",
+    "Gjesdal har ledige arealer tilsvarende to ledige avdelinger i Flassabekken. I Oltedal og Gilja er det også noe ledig areal",
+    "vi høsten 2027 vil ha enda mer ledig kapasitet i våre barnehager"
+   ]
+  },
+  "gj-elev": {
+   "source": "skole",
+   "statement": "Kommunen skriver at nedgangen i elevtallet er fordelt på flere skoler og trinn, og bare i begrenset grad gir færre klasser og lavere lønnsutgifter. Fra 2028 senkes rammen gradvis.",
+   "quotes": [
+    "fordi elevtallsnedgangen er fordelt på flere skoler og trinn, kan den i begrenset grad tas ut gjennom færre klasser og grupper",
+    "Fra 2028 er det i tillegg lagt til grunn gradvise reduksjoner i rammen som følge av forventet nedgang i elevtallet."
+   ]
+  },
+  "gj-time": {
+   "source": "time",
+   "statement": "Time kommune venter flere barn i barnehagealder og har satt av penger hvert år til å kjøpe plasser i andre kommuner. Pengene til en utvidelse i 2028 og 2029 er tatt ut av planen.",
+   "quotes": [
+    "talet på barn i barnehagealder auker markant",
+    "272-07 Barnehagar, kjøp av plassar i andre kommunarLenke åpnes i sprettoppvindu | 1 000 | 1 000 | 1 000 | 1 000",
+    "Investeringsmidlane på 18,5 millionar kroner som låg inne for 2028–2029, er tekne ut av økonomiplanperioden."
+   ]
+  }
+ },
+ "own_sources": {
+  "inv": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Investeringer",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/generic/summary/investmentplan"
+  },
+  "forord": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Forord",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/generic/summary/introduction/36ef7aab-55ab-483b-9fb1-d5fb24f4f0e1-cn"
+  },
+  "utv": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/generic/summary/prfrev"
+  },
+  "helse": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/budsa/orgstructuremain/6"
+  },
+  "vedtak": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Politisk behandling",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/generic/summary/introduction/2c0bb83e-9495-4341-957d-ec19f7f16427-cn"
+  },
+  "kvedtak": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunestyrets vedtak: Kommunestyrets vedtak",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp-2027-2030-ksv#/generic/summary/introduction/8333bded-567f-45cd-bdfe-cfdde5703097-cn"
+  },
+  "hbh": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Helse, bo og hjemmetjenester",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp_2027-2030#/generic/orgstructuremain/6/61"
+  },
+  "bhg": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Barnehage",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp_2027-2030#/generic/orgstructuremain/2/25"
+  },
+  "skole": {
+   "publisher": "Gjesdal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Skole",
+   "url": "https://pub.framsikt.net/2027/gjesdal/bm-2027-hp_2027-2030#/generic/orgstructuremain/2/21"
+  },
+  "time": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/budsa/orgstructuremain/2"
+  }
+ }
+}

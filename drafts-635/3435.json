@@ -1,0 +1,483 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "I 2027 står flomsikring og ny fløy i planen samtidig, og SSB venter færre i arbeidsfør alder",
+  "facts": [
+   "v-flom",
+   "v-floy",
+   "pop:19-66:2026",
+   "pop:19-66:2040"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Planen kommunestyret vedtok i desember 2025, legger de tyngste byggeårene til 2026 og 2027. Gjelden er ventet å passere halvannet års inntekter i 2027.",
+   "facts": [
+    "v-gjeld",
+    "v-invest"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Våren 2026 lå kommunen an til å bruke mer enn budsjettet. Innleide vikarer i helse og omsorg og flere barn enn ventet var blant grunnene.",
+   "facts": [
+    "v-tertial",
+    "v-barn"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fram til 2040 venter SSB {diff:19-66:2026:2040} færre innbyggere fra 19 til 66 år og {diff:80+:2026:2040} flere over 80 år. Nye rom hjelper lite hvis dere ikke finner folk til å arbeide der.",
+   "facts": [
+    "diff:19-66:2026:2040",
+    "diff:80+:2026:2040",
+    "v-floy"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Områdeplanen bak flomsikringen skal sluttbehandles",
+   "when": "Februar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Områdeplanen skal etter framdriftsplanen i økonomiplanen sluttbehandles i februar 2027. Flomsikringen er den største investeringen i økonomiplanen, men både beløp og oppstart er usikre.",
+    "facts": [
+     "v-plan",
+     "v-flom"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om å få vite hva kommunens andel kan bli, før dere vedtar den.",
+    "facts": [
+     "v-plan",
+     "v-flom"
+    ]
+   }
+  },
+  {
+   "title": "Ny fløy på Vågåheimen kan bli dyrere",
+   "when": "2026 og 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har satt av penger til en ny fløy i 2026 og 2027. Våren 2026 var arbeidet på skissestadiet, og kommunen skrev at prisen fort kan bli noe høyere.",
+    "facts": [
+     "v-floy",
+     "v-dyrere"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere bør få pris og plan for bemanning på bordet samtidig, før byggingen starter.",
+    "facts": [
+     "v-dyrere",
+     "v-tertial"
+    ]
+   }
+  },
+  {
+   "title": "Lavere arbeidsgiveravgift må avklares på nytt",
+   "when": "Etter 31. desember 2027",
+   "status": "uavklart",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Vågå har redusert arbeidsgiveravgift. Godkjenningen av ordningen går ut 31. desember 2027.",
+    "facts": [
+     "sone",
+     "esa"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ta med i neste budsjett hva en endring vil bety.",
+    "facts": [
+     "sone",
+     "esa"
+    ]
+   }
+  },
+  {
+   "title": "Nasjonalt matkultursenter ved Vianvang",
+   "when": "Tidspunkt ikke oppgitt",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen melder at Innlandet fylkeskommune har bestemt å etablere Nasjonalt matkultursenter knyttet til Vianvang.",
+    "facts": [
+     "v-mat"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Senteret kan gi nye arbeidsplasser. Skal flere flytte dit, trengs boliger, og kommunen skrev i 2025 at få er ledige.",
+    "facts": [
+     "v-mat",
+     "v-bolig"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen sparer på barnehage og skole, mens SSB venter flere små barn",
+   "kind": "analyse",
+   "text": "Økonomiplanen regner med lavere utgifter til barnehage og skole. SSB venter at tallet på barn fra 1 til 5 år øker fra {pop:1-5:2026} i 2026 til {pop:1-5:2030} i 2030, mens tallet fra 6 til 15 år går ned. Barnehage og skole bør derfor vurderes hver for seg.",
+   "facts": [
+    "v-spar",
+    "v-barn",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  },
+  {
+   "title": "Færre i arbeid, og mange ansatte nærmer seg pensjon",
+   "kind": "analyse",
+   "text": "Telemarksforsking venter at tallet på folk i arbeid faller mye mer enn behovet for ansatte. I helse og mestring er flere titalls ansatte i sekstiårene eller eldre.",
+   "facts": [
+    "tf",
+    "v-alder"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "I hvilken rekkefølge skal dere bygge?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Flomsikring, ny fløy og omsorgsboliger på Smemoen har alle store beløp i 2027. Gjelden vokser, og kommunen hevet sin egen grense for gjeld fra 2026 på grunn av investeringene i planen.",
+    "facts": [
+     "v-flom",
+     "v-floy",
+     "v-gjeld",
+     "v-grense",
+     "v-smemoen"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for ny gjeld og et stoppunkt i hvert prosjekt",
+     "gives": "Dere kan si nei før regningen er låst.",
+     "costs": "Prosjekter som stoppes, kan bli dyrere senere.",
+     "facts": [
+      "v-gjeld"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Avklar flomsikringen først, og bygg annet i Vågåmo etterpå",
+     "gives": "Nye bygg kan legges der det er trygt.",
+     "costs": "Andre byggeplaner må vente, og tidsplanen for flom er usikker.",
+     "facts": [
+      "v-plan",
+      "v-flom"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal arbeide på den nye fløyen?",
+   "when": "Før byggestart",
+   "why": {
+    "kind": "analyse",
+    "text": "Vikarbyrå hadde alt våren 2026 kostet mer enn budsjettert. I 2026 er det {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år. SSB venter {per80:2040} i 2040.",
+    "facts": [
+     "v-tertial",
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Tilby større stillinger til dem som vil, og gi flere assistenter fagbrev",
+     "gives": "Kan gi flere timer fra folk som kjenner beboerne.",
+     "costs": "Svært få har ufrivillig deltid, skriver kommunen.",
+     "facts": [
+      "v-deltid"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer om natta og KI som lager utkast til notater",
+     "gives": "Kan gi mindre skriving og færre unødige runder.",
+     "costs": "Opplæring tar tid, og beboerne må være trygge på løsningen.",
+     "facts": [
+      "v-floy"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del nattvakt eller svartjeneste for alarmer med nabokommuner",
+     "gives": "Færre kan måtte være på vakt hver natt.",
+     "costs": "En stor avtale med Sel om helse ble utredet, men det var ikke grunnlag for den.",
+     "facts": [
+      "v-sel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal barneskole og ungdomsskole samles?",
+   "when": "Når utredningen er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "Våren 2026 utredet kommunen én skole for alle trinn. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030.",
+    "facts": [
+     "v-skole",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Tegn rom som også kan brukes av barnehage, kulturskole og lag",
+     "gives": "Bygget kan være nyttig også når barnetallet endrer seg.",
+     "costs": "Flere brukere gir flere hensyn og mer planlegging.",
+     "facts": [
+      "v-skole",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Behold byggene, men la lærere arbeide på begge skolene",
+     "gives": "Kan prøve ut noen av fordelene uten å bygge.",
+     "costs": "To bygg skal fortsatt vedlikeholdes, og etterslepet er stort.",
+     "facts": [
+      "v-skole",
+      "v-etterslep"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del lærere i små fag med nabokommuner, også på skjerm",
+     "gives": "Elevene kan få fag dere ellers ikke kan bemanne.",
+     "costs": "Passer bare for deler av undervisningen.",
+     "facts": [
+      "pop:6-15:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 på nett. Teksten bygger på planen fra desember 2025, rapporten fra våren 2026 og årsberetningen for 2025. Beløp og tidsplaner kan være endret.",
+  "Kommunens grense for gjeld måles etter at blant annet vann og avløp er trukket fra. Planens tall er uten fradraget, så vi vet ikke om grensen blir passert.",
+  "SSB venter færre innbyggere, men kommunen melder at folketallet økte fram til høsten 2026.",
+  "Vi vet ikke hvor mye staten vil betale av flomsikringen."
+ ],
+ "own_facts": {
+  "v-gjeld": {
+   "source": "v-utv",
+   "statement": "I økonomiplanen er gjelden over halvannet års inntekter i 2027, og klart over ett års inntekter i alle årene fra 2026 til 2029.",
+   "quotes": [
+    "Tabell | KOSTRA 2021 | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | Budsjett 2025 | Økplan 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 Vågå Kommune | 71,3 % | 74,8 % | 91,6 % | 103,8 % | 116,4 % | 130,7 % | 151,8 % | 146,8 % | 146,2 %"
+   ]
+  },
+  "v-grense": {
+   "source": "v-mal",
+   "statement": "Grensen for gjeld ble hevet fra 2026 på grunn av investeringene i økonomiplanen. Grensen gjelder gjeld der blant annet utlån og anlegg for vann og avløp er trukket fra. Målt slik var gjelden i 2025 klart under ett års inntekter.",
+   "quotes": [
+    "Langsiktig gjeld | 575 196 043 | 636 696 088 | -Utlån | -67 749 693 | -69 240 994 | -Ubrukte lån | -20 394 916 | -20 475 931 | -Bokført verdi på VAR-anlegg | -101 958 287 | -125 461 230 | -Berekningsgrunnlag for statleg rentekompensasjon | -6 406 994 | -5 697 162 | =Netto renteeksponert gjeld | 378 686 153 | 415 820 771",
+    "Lånegjeld med fråtrekk i % av brutto driftsinntekter | 80,8 % | 81,0 %",
+    "Med bakgrunn i investeringane som er lagt til grunn i økonomiplanen, så er handlingsregelen justert til 100 % frå 2026."
+   ]
+  },
+  "v-invest": {
+   "source": "v-vedtak",
+   "statement": "I den vedtatte planen er investeringene klart størst i 2026 og 2027.",
+   "quotes": [
+    "Løyvingsoversikt investering etter § 5-5 første ledd Beløp i 1000 | Rekneskap 2024 | Rev. budsjett 2025 | Øk.plan 2026 | Øk.plan 2027 | Øk.plan 2028 | Øk.plan 2029 Investeringar i varige driftsmidlar | 150 583 | 135 439 | 149 954 | 151 726 | 45 001 | 33 188"
+   ]
+  },
+  "v-flom": {
+   "source": "v-analyse",
+   "statement": "Flom- og rassikringen er den største investeringen i planen, med mest i 2027 og 2028. Kommunen skriver at både beløp og oppstart er usikre.",
+   "quotes": [
+    "Flaum og rassikring er den største investeringa i investeringsplanen, og er lagt inn med hovudtyngd i 2027 og 2028, med totalt kr 77 mill. i økonomiplanperioden. Det er framleis knytt usikkerheit kring både storleiken på investeringbehovet og oppstartstidspunkt."
+   ]
+  },
+  "v-plan": {
+   "source": "v-teknisk",
+   "statement": "Områdereguleringsplanen for Vågåmo skal legge grunnlaget for flomsikringen. Etter framdriftsplanen skulle den sluttbehandles i februar 2027.",
+   "quotes": [
+    "Arbeidet med områdereguleringsplanen for Vågåmo som skal reie grunn for det planlagde flaumsikringsprosjektet for Vågåmo vil halde fram.",
+    "Områdereguleringsplan vil etter gjeldande framdriftsplan bli sluttbehandla i februar 2027."
+   ]
+  },
+  "v-floy": {
+   "source": "v-vedtak",
+   "statement": "Den vedtatte planen har penger til en ny fløy på Vågåheimen i 2026 og 2027.",
+   "quotes": [
+    "Ny fløy på Vågåheimen | 0 | 0 | 31 250 | 31 250 | 0 | 0 | 62 500"
+   ]
+  },
+  "v-dyrere": {
+   "source": "v-tinv",
+   "statement": "Våren 2026 var kommunen i gang med skisser til den nye fløyen. Den skrev at det var for tidlig å si noe om økonomien, men at det fort kan bli noe dyrere enn anslått.",
+   "quotes": [
+    "Her er arbeid med skisseprosjekt i gang. For tidleg å si noko om økonomi. men kan fort bli noko dyrare enn estimert."
+   ]
+  },
+  "v-tertial": {
+   "source": "v-tert",
+   "statement": "Etter første tertial 2026 ventet kommunen et merforbruk for året hvis ingenting ble gjort. Problemer med å rekruttere til helse og omsorg førte til bruk av vikarbyrå og høyere utgifter enn budsjettert.",
+   "quotes": [
+    "Samla årsprognose peikar mot eit meirforbruk på om lag 8,6 mill. kroner, dersom det ikkje blir sett i verk korrigerande tiltak.",
+    "Kommunen opplev vedvarande rekrutteringsutfordringar, særleg innan helse- og omsorgstenestene. Dette har ført til behov for bruk av vikarbyrå, med påfølgjande høgare utgifter enn budsjettert."
+   ]
+  },
+  "v-barn": {
+   "source": "v-tert",
+   "statement": "Kommunen hadde våren 2026 flere barn enn budsjettet bygde på. Det ga høyere kostnader, særlig i Lalm barnehage.",
+   "quotes": [
+    "Kommunen har eit høgare barnetal enn det som vart lagt til grunn ved budsjetteringa, noko som medfører auka kostnadar innan barnehage og skule, særleg ved Lalm barnehage."
+   ]
+  },
+  "v-spar": {
+   "source": "v-oppvekst",
+   "statement": "Økonomiplanen har en innsparing for barnehage, utdanning og kultur fra 2027, begrunnet med utviklingen i befolkningen. Den øker hvert år til 2029.",
+   "quotes": [
+    "Innsparing som følgje av demografiutviklingLenke åpnes i sprettoppvindu | 0 | -2 000 | -3 000 | -4 000"
+   ]
+  },
+  "v-mat": {
+   "source": "v-brev",
+   "statement": "Innlandet fylkeskommune har besluttet å etablere Nasjonalt matkultursenter knyttet til Vianvang, skriver kommunen i desember 2026.",
+   "quotes": [
+    "Innlandet fylkeskommune har beslutta i etablere Nasjonalt matkultursenter knytt til Vianvang."
+   ]
+  },
+  "v-bolig": {
+   "source": "v-bustad",
+   "statement": "Kommunen skriver at det bygges lite og er få ledige boliger, og at det hindrer folk i å flytte til og gjør det vanskeligere å rekruttere.",
+   "quotes": [
+    "Det er låg byggjetakt og få ledige bustader, noko som hindrar tilflytting og rekruttering."
+   ]
+  },
+  "v-alder": {
+   "source": "v-om",
+   "statement": "Ved inngangen til 2026 var flere titalls ansatte i helse og mestring i sekstiårene eller eldre.",
+   "quotes": [
+    "Ved inngangen til 2026 er 63 (67 i 2024, 72 i 2023 og 67 i 2022) tilsette innan helse og meistring 55 år+ og 40 (38 i 2024, 41 i 2023 og 33 i 2022) personar av desse er 60 år+."
+   ]
+  },
+  "v-deltid": {
+   "source": "v-om",
+   "statement": "Nær halvparten av de ansatte i kommunen hadde deltidsstilling ved utgangen av 2025. Kommunen skriver at svært få har ufrivillig deltid. Assistenter får tilbud om å ta fagbrev i jobben.",
+   "quotes": [
+    "Vi har svært låg ufrivillig deltid i organisasjonen pr. d.d. Antal tilsette på timeløn har innverknad på gjennomsnittleg stillingsprosent, i tillegg påverkar antal deltidstilsette for å kome i møte behov for ekstra ressursar knytt til flyktningarbeid. Pr. 31.12.25 er 199 personar (211 i 2024) i deltidsstillingar og dei har ein gjennomsnittleg stillingsprosent på 63,15% (64,69 i 2024).",
+    "Av 406 tilsette er 78,6% kvinner.",
+    "I tillegg vil tilsette som arbeidar som assistentar få tilbod om å ta fagbrev gjennom jobb og det blir også sett krav til gjennomføring av enkelte nytilsette ved inngåing av arbeidsavtale."
+   ]
+  },
+  "v-sel": {
+   "source": "v-helse",
+   "statement": "Kommunen utredet en avtale med Sel på helseområdet. Utredningen viste ikke grunnlag for et slikt samarbeid.",
+   "quotes": [
+    "Helse og meistring arbeidde i 2024 og 2025 med kommunestyrevedtaket frå juni 2024 om å greie ut ein heilskapleg vertskommuneavtale med Sel på helseområdet. Målet var å identifisere både moglegheiter for auka rekruttering, oppretthalding av tilbod, fagutvikling og reduksjon av kostnader. Utgreiinga viste ikkje grunnlag for eit slikt samarbeid, og Helse og meistring må i 2026 finne andre tiltak for kostnadsreduksjon og tilpassing av tenestene i tråd med tilgjengeleg personell og økonomiske rammer."
+   ]
+  },
+  "v-skole": {
+   "source": "v-tinv",
+   "statement": "Kommunen har penger til et forprosjekt om en skole for alle trinn, fra første til tiende. Våren 2026 var en intern gruppe i gang, og neste steg var å hente inn en rådgiver.",
+   "quotes": [
+    "Forprosjekt utrede 1.-10.skule Lenke åpnes i sprettoppvindu | 1 250 | 0 | Intern gruppe i gang. Neste er å engasjere rådgiver"
+   ]
+  },
+  "v-etterslep": {
+   "source": "v-teknisk",
+   "statement": "Kommunen skriver at bygningene har et betydelig etterslep på vedlikehold.",
+   "quotes": [
+    "Vågå kommune sin bygningsmasse har eit betydeleg vedlikehaldsetterslep, noko som gjev eit stort behov for komande investeringar og rehabiliteringar."
+   ]
+  },
+  "v-smemoen": {
+   "source": "v-invplan",
+   "statement": "Den vedtatte planen har også et stort beløp til omsorgsboliger på Smemoen i 2027.",
+   "quotes": [
+    "Smemoen - omsorgsbustaderLenke åpnes i Sprettoppvindu | 0 | 34 975 | 0 | 0 | 34 975"
+   ]
+  }
+ },
+ "own_sources": {
+  "v-utv": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt 16. desember 2025: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/generic/summary/prfrev"
+  },
+  "v-vedtak": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, vedtatt 16. desember 2025: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/generic/summary/budprp"
+  },
+  "v-analyse": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Økonomisk analyse og budsjettprosessen",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/generic/summary/introduction/77ccd9b5-3ba7-4d04-b904-f918c78cbce5-cn"
+  },
+  "v-teknisk": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Teknisk og beredskap",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/budsa/orgstructuremain/4"
+  },
+  "v-oppvekst": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Barnehage, utdanning og kultur",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/budsa/orgstructuremain/2"
+  },
+  "v-helse": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Helse og mestring",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/budsa/orgstructuremain/3"
+  },
+  "v-bustad": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Bolig- og tjenesteutvikling",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/generic/summary/introduction/80b994d6-1105-44e5-b117-462848fcd07c-cn"
+  },
+  "v-tert": {
+   "publisher": "Vågå kommune",
+   "title": "Rapport for første tertial 2026: Sammendrag",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/mr-202604-april2026#/generic/summary/foreword-2"
+  },
+  "v-tinv": {
+   "publisher": "Vågå kommune",
+   "title": "Rapport for første tertial 2026: Investeringer",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/mr-202604-april2026#/generic/summary/invstmainchap"
+  },
+  "v-mal": {
+   "publisher": "Vågå kommune",
+   "title": "Årsberetning 2025: Finansielle måltall og politiske premisser",
+   "url": "https://pub.framsikt.net/2025/v%C3%A5g%C3%A5/mr-202512-aarsberetning2025#/generic/summary/d60800e1-d4b3-45d5-9fd2-15f50eec2bfd-cn"
+  },
+  "v-om": {
+   "publisher": "Vågå kommune",
+   "title": "Årsberetning 2025: Vågå kommune",
+   "url": "https://pub.framsikt.net/2025/v%C3%A5g%C3%A5/mr-202512-aarsberetning2025#/generic/summary/e58802aa-04ff-4f42-b507-503b962e5eb9-cn"
+  },
+  "v-brev": {
+   "publisher": "Vågå kommune",
+   "title": "Nyhetsbrev fra næringsavdelingen, desember 2026",
+   "url": "https://regionkontoret.mailmojo.no/m/581863"
+  },
+  "v-invplan": {
+   "publisher": "Vågå kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Investeringer i økonomiplanen",
+   "url": "https://pub.framsikt.net/2026/v%C3%A5g%C3%A5/bm-2026-bop20262029kstvedt#/generic/summary/investmentplan"
+  }
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraften gir dere gode år. Bruk dem før dere mangler folk til å gjøre jobben.",
+  "facts": [
+   "f-kraft",
+   "f-res",
+   "tf"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Forslaget til budsjett for 2027 har overskudd hvert år til 2030, og sparepengene bygges opp fra nesten ingenting til godt over kommunens eget mål.",
+   "facts": [
+    "f-res",
+    "f-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Men bedringen hviler på kraft og utbytte. Etter vår utregning ville 2027 gått i minus uten den økte inntekten fra konsesjonskraft.",
+   "facts": [
+    "f-kraft",
+    "f-utbytte",
+    "f-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Folk kan bli vanskeligere å finne enn penger. Tallet på folk i arbeid er ventet å falle fram mot 2050, og mye mer enn kommunens eget behov for ansatte.",
+   "facts": [
+    "tf"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunen har søkt om status som omstillingskommune, for å få et langsiktig program for næringsliv og bygder.",
+   "facts": [
+    "f-omst"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Liabygda blir en del av Fjord",
+   "when": "1. januar 2027",
+   "status": "vedtatt",
+   "until": "2027-03-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Liabygda går over til Fjord 1. januar 2027. Hjemmetjenesten skal komme fra Stordal og maten fra Valldal. Barna går allerede på skole og i barnehage i Valldal.",
+    "facts": [
+     "f-lia"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere får flere innbyggere, men også flere veier, bygg og besøk å dekke. Helse og omsorg får større ramme til dette. Avtal tidlig hvordan dere måler om det holder.",
+    "facts": [
+     "f-liaramme",
+     "f-lia"
+    ]
+   }
+  },
+  {
+   "title": "Ny organisering av omsorgen",
+   "when": "1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Omsorgstjenestene samles i to enheter: Stordal og Liabygda, og Valldal og Eidsdal. Et eget team skal arbeide med velferdsteknologi, og et annet med hukommelse og demens.",
+    "facts": [
+     "f-org"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Samtidig har hjemmetjenesten i Stordal brukt mye vikarbyrå. Den nye organiseringen bør måles på om det går ned.",
+    "facts": [
+     "f-vikar",
+     "f-org"
+    ]
+   }
+  },
+  {
+   "title": "Færre må evakuere ved fjellskred",
+   "when": "Nye kart i desember 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Nye beregninger viser at om lag halvparten så mange husstander rundt Storfjorden må evakueres ved et skred fra Åkneset eller Hegguraksla. Planene skal oppdateres, og Fjord samordner arbeidet.",
+    "facts": [
+     "f-skred"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk må få vite om de er inne eller ute av sonen. Dere svarer selv at dere ikke har øvd på å varsle uten vanlig telefon og nett.",
+    "facts": [
+     "f-skred",
+     "dsb"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Faste utgifter på inntekter som svinger",
+   "kind": "analyse",
+   "text": "Planen regner med samme høye kraftinntekt hvert år til 2030, enda prisen i markedet avgjør. Samtidig øker rammen til helse og omsorg varig. Kommunedirektøren advarer mot å la gode år gi varig høyere utgifter.",
+   "facts": [
+    "f-kraft",
+    "f-pris",
+    "f-helse",
+    "f-advarer"
+   ]
+  },
+  {
+   "title": "Barnehagene er fulle, og flere barn er ventet",
+   "kind": "analyse",
+   "text": "Kommunen skriver at barnehagene stort sett er fullt utnyttet med dagens bemanning. SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. Tre stillinger er alt besatt uten full godkjenning.",
+   "facts": [
+    "f-bhg",
+    "f-disp",
+    "pop:1-5:2026",
+    "pop:1-5:2030"
+   ]
+  },
+  {
+   "title": "Lange veier og flere eldre",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I hjemmetjenesten kan kjøringen mellom to brukere ta opp mot en time. Hver time i bil er en time mindre hos folk.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "f-kjor"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal kraftpengene gå til?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren vil lage en regel om at inntekter som svinger, i hovedsak går til sparing, investeringer og tiltak som gir lavere kostnader senere.",
+    "facts": [
+     "f-regel",
+     "f-kraft"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta regelen, med et fast tak for hva driften kan bruke",
+     "gives": "Gir ro i tjenestene når prisen faller.",
+     "costs": "Mindre til nye tiltak i gode år.",
+     "facts": [
+      "f-regel",
+      "f-pris"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Sett av en del til omstilling med sluttdato og mål",
+     "gives": "Kan betale verktøy som sparer arbeidstid.",
+     "costs": "Krever at dere stanser det som ikke virker.",
+     "facts": [
+      "f-regel",
+      "f-org"
+     ]
+    },
+    {
+     "field": "Gjeld",
+     "title": "Bruk en del i stedet for nye lån",
+     "gives": "Gjelden er ventet å ligge over eget mål.",
+     "costs": "Sparepengene vokser saktere.",
+     "facts": [
+      "f-gjeld",
+      "f-fond"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere hjelp ut til folk med færre ansatte?",
+   "when": "2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Tilgangen på folk blir trangere, og avstandene er store. Den nye organiseringen gir en sjanse til å arbeide annerledes.",
+    "facts": [
+     "tf",
+     "f-kjor",
+     "f-org"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer om natten og KI til å foreslå kjøreruter",
+     "gives": "Kan gi færre turer og mer tid hos folk.",
+     "costs": "Må virke når nettet er nede, og noen vil ha besøk.",
+     "facts": [
+      "f-kjor",
+      "dsb"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Legg til rette for flere tilpassede boliger nær sentrum",
+     "gives": "Kortere vei til hjelp og naboer.",
+     "costs": "Noen vil heller bo i egen bygd.",
+     "facts": [
+      "pop:80+:2040",
+      "f-kjor"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Del en stab av vikarer med nabokommuner",
+     "gives": "Kan gi mindre bruk av byrå.",
+     "costs": "Lang reisevei, og lønn og vakter må avtales.",
+     "facts": [
+      "f-vikar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal det nye habiliteringsbygget eies?",
+   "when": "Før bygging i 2029",
+   "why": {
+    "kind": "analyse",
+    "text": "Bygget er den største enkeltposten i investeringene, og planen regner med et stort tilskudd fra andre samme år. Samtidig ser en arbeidsgruppe på om brukerne kan kjøpe egen bolig.",
+    "facts": [
+     "f-hab",
+     "f-eie"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "La kommunen bygge og leie ut",
+     "gives": "Dere styrer hvem som får plass, og når.",
+     "costs": "Kan gi mer gjeld, og dere får vedlikeholdet.",
+     "facts": [
+      "f-hab",
+      "f-gjeld"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "La beboerne eie boligene sammen",
+     "gives": "Folk får eget hjem og eierskap.",
+     "costs": "Passer ikke for alle, og krever lån og hjelp til familiene.",
+     "facts": [
+      "f-eie"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 10. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på forslaget som lå ute på høring.",
+  "Vi vet ikke om SSBs framskriving har Liabygda med fullt ut. Tallene er små, så noen få familier kan endre bildet.",
+  "Kraftprisen er et anslag. Blir den lavere, blir overskuddet mindre."
+ ],
+ "own_facts": {
+  "f-res": {
+   "source": "f-utv",
+   "statement": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er positivt hvert år fra 2027 til 2030 i forslaget og over kommunens eget mål.",
+   "quotes": [
+    "Fjord | -4,0 % | 0,8 % | 3,1 % | -0,5 % | 0,3 % | 2,8 % | 5,1 % | 3,9 % | 6,1 %\nHandlingsregel | 1,8 %"
+   ]
+  },
+  "f-fond": {
+   "source": "f-utv",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, var nesten tomt i 2025. I forslaget vokser det hvert år og er i 2030 klart over kommunens eget mål.",
+   "quotes": [
+    "Fjord | 0,0 % | 0,1 % | 1,3 % | 1,0 % | 1,3 % | 4,1 % | 9,2 % | 13,4 % | 19,3 %\nHandlingsregel | 10,0 %"
+   ]
+  },
+  "f-gjeld": {
+   "source": "f-utv",
+   "statement": "Netto lånegjeld er i forslaget litt over kommunens eget mål i 2027 og ligger over målet til og med 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 85,0 % | 85,4 % | 89,2 %"
+   ]
+  },
+  "f-kraft": {
+   "source": "f-kon",
+   "statement": "Inntekten fra salg av konsesjonskraft er mer enn doblet i forslaget for 2027 sammenlignet med budsjettet for 2026, og holdes på samme nivå til 2030.",
+   "quotes": [
+    "Konsesjonskraft | -12 961 | -12 961 | -29 610 | -29 610 | -29 610 | -29 610"
+   ]
+  },
+  "f-pris": {
+   "source": "f-kon",
+   "statement": "Prisen i markedet avgjør hvert år hvor mye kommunen får for konsesjonskraften.",
+   "quotes": [
+    "Prisen ein får i markedet avgjer kvart år kor mykje Fjord kommune får i inntekter ved salg av konsesjonskraft."
+   ]
+  },
+  "f-utbytte": {
+   "source": "f-hov",
+   "statement": "Utbyttet er satt mer enn tre ganger så høyt i 2027 som i budsjettet for 2026.",
+   "quotes": [
+    "Utbyte | -5 481 | -4 700 | -15 185 | -15 185 | -15 185 | -15 185"
+   ]
+  },
+  "f-lia": {
+   "source": "f-lianytt",
+   "statement": "Liabygda blir en del av Fjord kommune fra 1. januar 2027. Hjemmetjenesten kommer fra Stordal og maten fra kjøkkenet i Valldal. Barna går allerede på skole og i barnehage i Valldal.",
+   "quotes": [
+    "Du som får helse- og omsorgstenester, vil få desse frå heimetenesta i Stordal. Maten kjem frå kjøkkenet i Valldal.",
+    "Barna i Liabygda går allereie på skule og i barnehage i Valldal."
+   ]
+  },
+  "f-liaramme": {
+   "source": "f-hov3",
+   "statement": "Helse, omsorg og velferd får større ramme i forslaget fordi Liabygda kommer inn. Det skal blant annet styrke grunnbemanningen i hjemmetjenesten.",
+   "quotes": [
+    "Liabygda inn i Fjord - auka ramme for HOVLenke åpnes i sprettoppvindu |  | Helse-omsorg-velferd | 3 000 | 3 000 | 3 000 | 3 000",
+    "I tillegg kjem Liabygda inn og ein har med det behov for å styrke grunnbemanninga i tenesta for å ta høgde for desse oppgåvene."
+   ]
+  },
+  "f-org": {
+   "source": "f-hov3",
+   "statement": "Det er vedtatt ny organisering av helse, omsorg og velferd fra 1. januar 2027, med to omsorgsenheter, et hukommelsesteam og et team for velferdsteknologi og digitale løsninger.",
+   "quotes": [
+    "For å møte desse utfordringane er det vedteke ei ny organisering frå 1. januar 2027.",
+    "Stordal–Liabygda omsorgstenester\nValldal–Eidsdal omsorgstenester",
+    "E-helseteam, som skal vidareutvikle bruk av velferdsteknologi og digitale løysingar i omsorgstenestene."
+   ]
+  },
+  "f-helse": {
+   "source": "f-hov3",
+   "statement": "Rammen til helse, omsorg og velferd er høyere i 2027 enn i budsjettet for 2026 og holdes omtrent på det nye nivået til 2030.",
+   "quotes": [
+    "Sum | 128 536 | 131 249 | 143 006 | 142 706 | 142 706 | 142 706"
+   ]
+  },
+  "f-advarer": {
+   "source": "f-innl",
+   "statement": "Kommunedirektøren skriver at inntekter fra blant annet konsesjonskraft kan variere mye fra år til år, og at gode år ikke må føre til et varig kostnadsnivå kommunen ikke kan bære.",
+   "quotes": [
+    "Desse inntektene gir kommunen moglegheiter som mange andre kommunar ikkje har, men dei kan variere betydeleg frå år til år. Gode år må ikkje føre til eit varig kostnadsnivå som ikkje er berekraftig."
+   ]
+  },
+  "f-regel": {
+   "source": "f-innl",
+   "statement": "Kommunedirektøren vil arbeide videre med en regel der inntekter som varierer, i hovedsak går til reserver, investeringer og tiltak som reduserer framtidige kostnader.",
+   "quotes": [
+    "Kommunedirektøren vil derfor arbeide vidare med ein økonomisk handlingsregel som sikrar at variable og ekstraordinære inntekter i hovudsak blir nytta til å byggje reservar, finansiere investeringar og gjennomføre tiltak som reduserer framtidige kostnader og ressursbehov."
+   ]
+  },
+  "f-vikar": {
+   "source": "f-stor",
+   "statement": "Hjemmetjenesten i Stordal har hatt ledige stillinger og sykefravær, og har måttet bruke mye vikarbyrå.",
+   "quotes": [
+    "For å oppretthalde forsvarleg drift og nødvendig kvalitet i tenestene har det vore nødvendig med omfattande bruk av vikarbyrå."
+   ]
+  },
+  "f-skred": {
+   "source": "f-sk",
+   "statement": "Nye farekart viser at om lag halvparten så mange husstander som før må evakueres ved et fjellskred fra Åkneset eller Hegguraksla. Kommunene rundt Storfjorden oppdaterer planene, og Fjord har en koordinerende rolle.",
+   "quotes": [
+    "Dei nye karta viser at om lag halvparten så mange husstandar som tidlegare må evakuerast ved eit eventuelt fjellskred frå Åkneset eller Hegguraksla.",
+    "Fjord kommune har ei koordinerande rolle i arbeidet."
+   ]
+  },
+  "f-bhg": {
+   "source": "f-bar",
+   "statement": "Kommunen skriver at barnetallet i barnehagene har økt, og at kapasiteten i stor grad er fullt utnyttet innenfor gjeldende bemanningsnorm.",
+   "quotes": [
+    "Kapasiteten i tenesta er no i stor grad fullt utnytta innanfor gjeldande bemanningsnorm."
+   ]
+  },
+  "f-disp": {
+   "source": "f-opp",
+   "statement": "Det er vanskelig å få tak i barnehagelærere og pedagogiske ledere. Tre stillinger er besatt på dispensasjon fordi det mangler søkere.",
+   "quotes": [
+    "Det er utfordrande å rekruttere kvalifiserte barnehagelærarar og pedagogiske leiarar. Per i dag er tre stillingar besette på dispensasjon grunna mangel på søkjarar."
+   ]
+  },
+  "f-kjor": {
+   "source": "f-nor",
+   "statement": "I hjemmetjenesten i Valldal og Eidsdal er avstandene store. Kjøretiden mellom brukere kan i enkelte tilfeller være opp mot en time.",
+   "quotes": [
+    "Store geografiske avstandar gjer tenesta særleg krevjande, med køyretid mellom brukarar som i enkelte tilfelle kan vere opp mot ein time."
+   ]
+  },
+  "f-hab": {
+   "source": "f-ved",
+   "statement": "Forslaget har et nytt bygg for habilitering og barneavlastning. Det meste av pengene ligger i 2029, og det er den største enkeltposten i investeringene fram til 2030. Samme år er det ført opp et stort tilskudd fra andre.",
+   "quotes": [
+    "Tilskot frå andre | -3 896 | -3 075 | -875 | -375 | -32 833 | 0",
+    "Habilitering/barneavlastning nytt bygg | 0 | 500 | 500 | 500 | 45 000 | 0 | 46 000",
+    "Investeringar i varige driftsmidlar | 18 840 | 20 670 | 34 083 | 42 132 | 73 050 | 27 700 | 176 965"
+   ]
+  },
+  "f-omst": {
+   "source": "f-sam",
+   "statement": "Kommunen har søkt fylkeskommunen og departementet om status som omstillingskommune. Målet er et langsiktig omstillingsprogram som gir næringsliv, arbeidsplasser og attraktive bygder.",
+   "quotes": [
+    "Kommunen har søkt Møre og Romsdal fylkeskommune og Kommunal- og distriktsdepartementet om status som omstillingskommune. Målet er å få på plass eit langsiktig omstillingsprogram.",
+    "Målet er eit meir robust næringsliv, fleire arbeidsplassar og attraktive bygder der folk ønskjer å bu."
+   ]
+  },
+  "f-eie": {
+   "source": "f-2027",
+   "statement": "En arbeidsgruppe ser på om det kan bygges et hus der brukere innen habilitering får mulighet til å kjøpe og eie sin egen bolig.",
+   "quotes": [
+    "Det er etablert arbeidsgruppe for om mogeleg realisere eit bygg der brukarar innanfor habiliteringsområdet får mulegheit til å kjøpe og eige sin eigen bustad."
+   ]
+  }
+ },
+ "own_sources": {
+  "f-utv": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/summary/prfrev"
+  },
+  "f-kon": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Konsesjonskraft",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/budsa/orgstructuremain/8"
+  },
+  "f-hov": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Hovedtall",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/summary/budsum"
+  },
+  "f-hov3": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Helse, omsorg og velferd",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/budsa/orgstructuremain/3"
+  },
+  "f-opp": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Oppvekst, kultur og flyktning",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/budsa/orgstructuremain/2"
+  },
+  "f-innl": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/summary/introduction/56f023f8-f22f-41e6-9588-65e1af42d876-cn"
+  },
+  "f-ved": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Forslag til vedtak",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/summary/budprp"
+  },
+  "f-stor": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Pleie og omsorg, Stordal",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/orgstructuremain/3/370"
+  },
+  "f-nor": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Pleie og omsorg, Norddal",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/orgstructuremain/3/380"
+  },
+  "f-bar": {
+   "publisher": "Fjord kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Barnehagene",
+   "url": "https://pub.framsikt.net/2027/fjord/bm-2027-okplan27#/generic/orgstructuremain/2/210"
+  },
+  "f-lianytt": {
+   "publisher": "Fjord kommune",
+   "title": "Liabygda blir en del av Fjord kommune fra 1. januar",
+   "url": "https://www.fjord.kommune.no/aktuelt/liabygda-blir-ein-del-av-fjord-kommune-fra-1-januar.73300.aspx"
+  },
+  "f-sam": {
+   "publisher": "Fjord kommune",
+   "title": "Sammen om framtiden i Fjord",
+   "url": "https://www.fjord.kommune.no/aktuelt/saman-om-framtida-i-fjord.73181.aspx"
+  },
+  "f-2027": {
+   "publisher": "Fjord kommune",
+   "title": "Hva skjer i 2027?",
+   "url": "https://www.fjord.kommune.no/aktuelt/kva-skjer-i-2027.73301.aspx"
+  },
+  "f-sk": {
+   "publisher": "Fjord kommune",
+   "title": "Færre må evakuere ved fjellskred fra Åkneset og Hegguraksla",
+   "url": "https://www.fjord.kommune.no/aktuelt/ny-kunnskap-farre-ma-evakuere-ved-fjellskred-fra-akneset-og-hegguraksla.73244.aspx"
+  }
+ }
+}

@@ -1,0 +1,495 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Plusset i 2027 hviler på et pensjonsfond, og nesten åtte årsverk i omsorg står tomme",
+  "facts": [
+   "gr-fond",
+   "gr-ledig"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettet for 2027 går i pluss med om lag to millioner kroner. Det bruker fem millioner fra kommunens premiefond i KLP til å betale pensjon.",
+   "facts": [
+    "gr-pluss",
+    "gr-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Uten de pengene ville året gått i minus, etter vår utregning. Planen viser omtrent null i 2028 og minus i 2029.",
+   "facts": [
+    "gr-pluss",
+    "gr-fond",
+    "gr-rekke"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Det vanskeligste er likevel folk. Nesten åtte årsverk i omsorg er ledige, selv om pengene til dem er satt av.",
+   "facts": [
+    "gr-ledig",
+    "gr-rekrutt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sykehjemmet går ned til færre plasser",
+   "when": "Vedtatt før 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt færre senger i sykehjemmet, fordi flere eldre får hjelp hjemme. Kommunen skriver at behovet kan snu fort.",
+    "facts": [
+     "gr-senger"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Samme budsjett nevner behov for flere institusjonsplasser. Følg ventelisten hver måned, og avtal når dere åpner en seng igjen.",
+    "facts": [
+     "gr-senger",
+     "gr-trykk"
+    ]
+   }
+  },
+  {
+   "title": "Skolefrokosten kan bli borte",
+   "when": "Fra høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I budsjettet er det foreslått å slutte med skolefrokost. Kommunen skriver at det får store konsekvenser for elever og ansatte.",
+    "facts": [
+     "gr-frokost"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Elever smører også matpakken sin der. Virkningen kan bli størst for dem som trenger tilbudet mest, og de sier kanskje ikke fra selv.",
+    "facts": [
+     "gr-frokost",
+     "gr-matpakke"
+    ]
+   }
+  },
+  {
+   "title": "Ny brannstasjon er største byggesak",
+   "when": "2027 og 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen setter av nesten tjuefem millioner kroner. Forprosjektet er ikke kommet så langt som planlagt. Kommunen låner mer, og gjelden blir over dens egen grense.",
+    "facts": [
+     "gr-brann",
+     "gr-brannsum",
+     "gr-gjeld"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Beløpet er satt av før stasjonen er ferdig utredet. Be om en ny pris før dere sier ja til å bygge.",
+    "facts": [
+     "gr-brann",
+     "gr-brannsum"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mindre til bolyst når dere trenger flere folk",
+   "kind": "analyse",
+   "text": "Posten til bolyst er tatt ut, avtalen med Vefsna Regionalpark er sagt opp, og støtten til Grane Næringsutvikling er slutt. Samtidig venter SSB {pop:19-66:2040} innbyggere fra 19 til 66 år i 2040, mot {pop:19-66:2026} nå. Den nye stillingen som næringskonsulent får mye å bære alene.",
+   "facts": [
+    "gr-bolyst",
+    "gr-park",
+    "gr-naring",
+    "pop:19-66:2026",
+    "pop:19-66:2040"
+   ]
+  },
+  {
+   "title": "Sykehuset er lenger unna, og hjemmetjenesten merker det",
+   "kind": "analyse",
+   "text": "Døgntilbudet på sykehuset i Mosjøen er lagt ned, og pasienter kommer tidligere hjem. SSB venter {pop:80+:2030} innbyggere over 80 år i 2030, mot {pop:80+:2026} nå. Med færre senger i sykehjemmet må mer av hjelpen gis hjemme.",
+   "facts": [
+    "gr-sykehus",
+    "gr-senger",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Bufferen er brukt i flere år",
+   "kind": "analyse",
+   "text": "Sparepengene falt fra {key:free_reserve:2023} til {key:free_reserve:2025} prosent av inntektene på to år. Landet ligger på {land:free_reserve:2025}. Kommunen skriver at det den setter av i 2027, er langt fra nok hvis noe akutt skjer.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "gr-buffer"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere folk til de tomme stillingene?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen kaller rekrutteringen alarmerende svak. Tomme stillinger må fylles med innleie, og slitasje kan gi mer sykefravær.",
+    "facts": [
+     "gr-rekrutt",
+     "gr-innleie"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Gjør presteboligen klar for helsepersonell først",
+     "gives": "Folk har et sted å bo fra første dag.",
+     "costs": "Hjelper bare noen få.",
+     "facts": [
+      "gr-prest"
+     ]
+    },
+    {
+     "field": "Arbeidstid",
+     "title": "Prøv vakter med lengre arbeidsperioder og lengre fri",
+     "gives": "Kan friste folk som bor et annet sted.",
+     "costs": "Passer ikke for alle som jobber der nå.",
+     "facts": [
+      "gr-turnus"
+     ]
+    },
+    {
+     "field": "Utdanning",
+     "title": "Lov jobb til egne ansatte som tar fagbrev eller sykepleie",
+     "gives": "De kjenner bygda og blir oftere.",
+     "costs": "Tar flere år, og de må ha fri til å lese.",
+     "facts": [
+      "gr-fagbrev"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva slags brannstasjon har dere råd til?",
+   "when": "Når forprosjektet er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "Renter og avdrag øker, og kommunen vil derfor holde andre investeringer nede etterpå. Valget binder dere lenge.",
+    "facts": [
+     "gr-gjeld",
+     "gr-lavt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om felles løsninger for øving, utstyr og vakt",
+     "gives": "Kan gi et mindre bygg og flere fagfolk.",
+     "costs": "Avtaler tar tid, og noe må ligge nær folk.",
+     "facts": [
+      "gr-brann"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg det viktigste først, og gjør klart for å utvide",
+     "gives": "Mindre lån i starten.",
+     "costs": "Kan bli dyrere til sammen.",
+     "facts": [
+      "gr-brannsum",
+      "gr-gjeld"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett en øverste pris før dere tegner ferdig",
+     "gives": "Alle vet hva dere må holde dere innenfor.",
+     "costs": "Noen ønsker må ut.",
+     "facts": [
+      "gr-brannsum"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Finnes det en billigere måte å beholde skolefrokosten på?",
+   "when": "Før sommeren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen anslår at gratis frokost til alle ville koste rundt sju hundre tusen kroner i 2028. Vi har ikke funnet mellomløsninger i budsjettet.",
+    "facts": [
+     "gr-gratis",
+     "gr-frokost"
+    ]
+   },
+   "options": [
+    {
+     "field": "Frivillighet",
+     "title": "Spør Frivilligsentralen om å drive frokosten sammen med skolen",
+     "gives": "Voksne og barn møtes, og tilbudet lever.",
+     "costs": "Sårbart når noen blir syke.",
+     "facts": [
+      "gr-frivillig"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Behold frokosten noen faste dager i uka",
+     "gives": "De som trenger det, mister ikke alt.",
+     "costs": "Mindre sparing enn planlagt.",
+     "facts": [
+      "gr-frokost",
+      "gr-matpakke"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "La elevene si hva de vil savne, før dere avgjør",
+     "gives": "Dere treffer bedre med det som blir igjen.",
+     "costs": "Kan skape forventninger dere ikke kan innfri.",
+     "facts": [
+      "gr-matpakke"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Selve vedtaket fra 9. desember 2026 ligger i et system vi ikke leser. Teksten i budsjettet er kommunedirektørens. Vi vet derfor ikke om kommunestyret beholdt skolefrokosten.",
+  "Vi vet ikke hvor mye som er igjen i premiefondet etter 2027.",
+  "Kommunens egen prognose viser færre innbyggere enn SSB gjør. Kommunen er liten, så noen få familier kan endre bildet."
+ ],
+ "own_facts": {
+  "gr-pluss": {
+   "source": "gr-tiltak",
+   "statement": "Budsjettet for 2027 har et positivt netto driftsresultat på om lag to millioner kroner. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "quotes": [
+    "Forslag til budsjett 2027 viser et positivt netto driftsresultat på 2,0 mill.kr"
+   ]
+  },
+  "gr-fond": {
+   "source": "gr-tiltak",
+   "statement": "Budsjettet bruker fem millioner kroner fra kommunens premiefond i KLP til å betale pensjonspremie i 2027.",
+   "quotes": [
+    "Bruke 5 mill.kr fra vårt premiefond i KLP til å trekke fra på premiefakturaene i 2027."
+   ]
+  },
+  "gr-buffer": {
+   "source": "gr-tiltak",
+   "statement": "Kommunen skriver at det den setter av til sparepenger i 2027, er langt fra nok hvis noe akutt skjer.",
+   "quotes": [
+    "Dette er langt fra nok for å gjøre kommunen bedre rustet i tilfelle akutte hendelser skjer"
+   ]
+  },
+  "gr-rekke": {
+   "source": "gr-vedtak",
+   "statement": "Tabellen viser pluss i 2027, omtrent null i 2028 og minus i 2029. I tabellen står pluss med minustegn.",
+   "quotes": [
+    "Netto driftsresultat | 1 476 | 2 443 | 200 | -2 047 | -15 | 1 590 | -764"
+   ]
+  },
+  "gr-ledig": {
+   "source": "gr-tiltak",
+   "statement": "Budsjettet har med alle ledige stillinger i omsorg, nesten åtte årsverk.",
+   "quotes": [
+    "Alle vakante stillinger i Omsorg er lagt inn i budsjettet og utgjør 7,8 årsverk"
+   ]
+  },
+  "gr-rekrutt": {
+   "source": "gr-helse",
+   "statement": "Kommunen skriver at mange stillinger i omsorg står tomme, og at rekrutteringen er alarmerende svak.",
+   "quotes": [
+    "er det mange vakante stillinger i omsorg - både små og store stillingshjemler",
+    "her er alarmerende svak rekruttering"
+   ]
+  },
+  "gr-innleie": {
+   "source": "gr-helse",
+   "statement": "Kommunen venter å måtte leie inn personell fra vikarbyrå i ulik grad hele året, og ser at belastning over tid kan gi sykefravær.",
+   "quotes": [
+    "løsningen blir å leie inn personell fra vikarbyrå i ulik grad gjennom hele året",
+    "den vedvarende belastningen som følge av dette, kan bli sykefravær"
+   ]
+  },
+  "gr-senger": {
+   "source": "gr-helse",
+   "statement": "Kommunestyret har vedtatt å ta ned tallet på senger i sykehjemmet, fordi flere eldre får hjelp hjemme. Kommunen skriver at behovet kan snu fort.",
+   "quotes": [
+    "er det gjort KS vedtak på å ta ned sengetallet i sykehjemmet til 20 plasser",
+    "behov for sykehjemsplasser kan snu fort",
+    "økning i antall eldre som mottar hjemmetjenester, mens antall langtidsplasser på institusjon går ned"
+   ]
+  },
+  "gr-trykk": {
+   "source": "gr-helse",
+   "statement": "Kommunen nevner behov for flere institusjonsplasser og flere brukere i hjemmetjenesten som utfordringer framover.",
+   "quotes": [
+    "økning av brukere i hjemmetjenesten, behov for flere instutisjonsplasser"
+   ]
+  },
+  "gr-sykehus": {
+   "source": "gr-helse",
+   "statement": "Akutt- og døgntilbudet ved sykehuset i Mosjøen er lagt ned. Kommunen skriver at pasienter kommer tidligere tilbake fra sykehus.",
+   "quotes": [
+    "Akutt- og døgntjenesten ved sykehuset Helgelandssykehuset Mosjøen er lagt ned",
+    "Pasienter tilbakeføres tidligere fra sykehuset"
+   ]
+  },
+  "gr-turnus": {
+   "source": "gr-helse",
+   "statement": "Kommunen vil være fleksibel med arbeidstid for å få flere ansatte, og nye utlysninger åpner for det.",
+   "quotes": [
+    "må være fleksible med arbeidstidsordninger som et forsøk på å få inn flere ansatte"
+   ]
+  },
+  "gr-frokost": {
+   "source": "gr-oppvekst",
+   "statement": "I budsjettet er det foreslått å slutte med skolefrokost fra høsten 2027. Kommunen skriver at det får store konsekvenser for elever og ansatte.",
+   "quotes": [
+    "Det er foreslått å kutte skolefrokost fra høsten 2027",
+    "dette vil ha store konsekvenser for elever og medarbeidere"
+   ]
+  },
+  "gr-matpakke": {
+   "source": "gr-oppvekst",
+   "statement": "Elever som spiser frokost på skolen, smører også matpakke der. Kommunen skriver at et kutt kan gå ut over kostholdet til sårbare elever.",
+   "quotes": [
+    "De smører seg matpakke til lunsj når de spiser frokost",
+    "For sårbare elever / heimer vil dette kunne gå ut over elevenes daglige kosthold"
+   ]
+  },
+  "gr-gratis": {
+   "source": "gr-oppvekst",
+   "statement": "Kommunen anslår at gratis skolefrokost til alle ville koste om lag sju hundre tusen kroner i 2028.",
+   "quotes": [
+    "dette vil gi en kostnadsramme på omtrent 700 000,- for 2028"
+   ]
+  },
+  "gr-frivillig": {
+   "source": "gr-oppvekst",
+   "statement": "Frivilligsentralen har tilbud til aktive seniorer nesten daglig.",
+   "quotes": [
+    "Frivilligsentralen har et allsidig tilbud til aktive seniorer nesten daglig"
+   ]
+  },
+  "gr-brann": {
+   "source": "gr-invest",
+   "statement": "Forprosjektet for ny brannstasjon er ikke kommet så langt som planlagt, og utredningen fortsetter i 2027.",
+   "quotes": [
+    "Har ikke i 2026 kommet så langt som planlagt i forprosjektet ny brannstasjon",
+    "Fortsetter utredningen og undersøkelsene rundt bygging av ny brannstasjon i 2027"
+   ]
+  },
+  "gr-brannsum": {
+   "source": "gr-invest",
+   "statement": "Planen setter av nesten tjuefem millioner kroner til brannstasjon i 2027 og 2028.",
+   "quotes": [
+    "| 5 800 | 19 000 | 0 | 0 | 24 800"
+   ]
+  },
+  "gr-gjeld": {
+   "source": "gr-lan",
+   "statement": "Låneopptakene i 2027 og 2028 gjør at gjelden blir over kommunens eget måltall.",
+   "quotes": [
+    "Høye låneopptak i 2027 og 2028 på grunn av bygging av brannstasjon vil gi en gjeldsgrad som er over måltallet"
+   ]
+  },
+  "gr-lavt": {
+   "source": "gr-lan",
+   "statement": "Lånene gir høyere renter og avdrag fram til 2029. Kommunen vil derfor holde andre investeringer på et lavt nivå.",
+   "quotes": [
+    "gir en økning i avdrag på 1,4 mill.kr fra 2026 til 2029 og en økning i renter på 1 mill.kr",
+    "holde andre investeringsprosjekter på et lavt nivå"
+   ]
+  },
+  "gr-prest": {
+   "source": "gr-invest",
+   "statement": "Kommunen vil bygge om presteboligen for å leie ut til helsepersonell.",
+   "quotes": [
+    "bygge om presteboligen slik at vi kan leie ut til helsepersonell"
+   ]
+  },
+  "gr-bolyst": {
+   "source": "gr-politisk",
+   "statement": "Posten til bolyst er tatt ut av budsjettet for 2027.",
+   "quotes": [
+    "Bolyst er tatt ut av budsjett år 2027"
+   ]
+  },
+  "gr-park": {
+   "source": "gr-politisk",
+   "statement": "Avtalen med Vefsna Regionalpark er sagt opp.",
+   "quotes": [
+    "I fjor ble avtalen med Vefsna Regionalpark sagt opp"
+   ]
+  },
+  "gr-naring": {
+   "source": "gr-politisk",
+   "statement": "Støtten til Grane Næringsutvikling ble avsluttet i 2026. Kommunestyret vedtok samtidig å lyse ut en stilling som næringskonsulent.",
+   "quotes": [
+    "Finansiering til Grane Næringsutvikling ble avsluttet pr. 01.08.26",
+    "det lyses ut en stilling som næringskonsulent"
+   ]
+  },
+  "gr-fagbrev": {
+   "source": "gr-org",
+   "statement": "Kommunen jobber for at flere ansatte tar fagbrev, og flere har tatt sykepleierutdanning som er ferdig i 2026.",
+   "quotes": [
+    "Vi har flere som har tatt bl.a sykepleierutdanning som er ferdig i 2026",
+    "Det jobbes tett med ansatte for å få ansatte til å ta fagbrev"
+   ]
+  }
+ },
+ "own_sources": {
+  "gr-tiltak": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: tiltak og innsparinger i 2027",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/generic/summary/57fa6dba-a301-4255-9c33-bb6bf38fcd93-cn"
+  },
+  "gr-vedtak": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/generic/summary/budprp"
+  },
+  "gr-helse": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/budsa/orgstructuremain/50"
+  },
+  "gr-oppvekst": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/budsa/orgstructuremain/30"
+  },
+  "gr-invest": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: investeringer",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/generic/summary/investmentplan"
+  },
+  "gr-lan": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: inntekter og lånekostnader",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/generic/summary/a680fafa-41f7-48fc-9eed-e12852c95567-cn"
+  },
+  "gr-politisk": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: politisk",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/budsa/orgstructuremain/10"
+  },
+  "gr-org": {
+   "publisher": "Grane kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets utgave: organisering og ressursbruk",
+   "url": "https://pub.framsikt.net/2027/grane/bm-2027-okonomiplan2027#/generic/summary/f4a298d6-c122-44cf-b871-b90fedf11818-cn"
+  }
+ }
+}

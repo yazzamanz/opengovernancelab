@@ -1,0 +1,440 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Planen når resultatmålet i 2028 og 2030, hjulpet av ventede havbrukspenger",
+  "facts": [
+   "bo-havbruk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Dere står i ROBEK, registeret over kommuner i økonomisk ubalanse. Gammelt underskudd fra 2023 må være dekket innen utgangen av 2027. Nye lån må godkjennes av Statsforvalteren.",
+   "facts": [
+    "bo-robek"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I planen når det kommunens eget mål i 2028 og 2030, i stor grad takket være ventede havbrukspenger. I 2029 er det omtrent null, og bufferen er nesten tom.",
+   "facts": [
+    "bo-havbruk",
+    "bo-ndr29",
+    "bo-buffer"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Nye boliger og strammere regler for hjelp må virke mens dere sparer.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "bo-pluss",
+    "bo-standard"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere eiendomsskatt",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 14. desember 2026 høyere eiendomsskatt på boliger, fritidsboliger og næringseiendom. Budsjettet bygger på samme sats i hele perioden.",
+    "facts": [
+     "bo-skatt",
+     "bo-skattv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningen er alt regnet inn i alle fire år. Den er ikke en reserve.",
+    "facts": [
+     "bo-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Ungdomstrinnet på Hillestveit blir",
+   "when": "Skoleåret 2027/2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å flytte ungdomstrinnet til Bremnes ungdomsskule. Kommunestyret sa nei. Det ba om en samlet plan for skolebyggene tidlig i neste valgperiode.",
+    "facts": [
+     "bo-hille",
+     "bo-plan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Spørsmålet om skolene er utsatt, ikke løst. De nyvalgte etter valget 13. september 2027 får det først på bordet.",
+    "facts": [
+     "bo-hille",
+     "bo-plan",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "Nye boliger med hjelp hele døgnet",
+   "when": "I løpet av 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "«Omsorg pluss» skal etter planen komme på plass i sokkelen på Bømlo bu- og helsesenter. Det er et tilbud mellom vanlig omsorgsbolig og sykehjem. Kommunen vil se antallet sykehjemsplasser opp mot de nye boligene.",
+    "facts": [
+     "bo-pluss"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det kan bli dyrt å drive begge tilbud fullt samtidig. I 2026 lå helse og omsorg an til å gå over budsjettet, mest på grunn av flere plasser på institusjon.",
+    "facts": [
+     "bo-pluss",
+     "bo-over"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Halvparten av pengene til flere eldre skal spares inn igjen",
+   "kind": "analyse",
+   "text": "Planen legger inn stadig mer penger til flere eldre. Fra 2028 skal en strammere standard for hjelp spare inn halvparten av beløpet. Samtidig venter SSB {diff:80+:2026:2030} flere innbyggere over 80 år fram til 2030.",
+   "facts": [
+    "bo-standard",
+    "diff:80+:2026:2030"
+   ]
+  },
+  {
+   "title": "Havbrukspengene ventes annethvert år, regningene kommer hvert år",
+   "kind": "analyse",
+   "text": "SSB viser negativt netto driftsresultat i 2023, 2024 og 2025. Planen når målet i 2028 og 2030, men lener seg på havbrukspenger de årene. Blir de mindre eller kommer senere, har dere nesten ingen buffer å ta av.",
+   "facts": [
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "bo-havbruk",
+    "bo-buffer",
+    "bo-ndr29"
+   ]
+  },
+  {
+   "title": "Barnehagene koster mer uten at flere barn er forklaringen",
+   "kind": "analyse",
+   "text": "Kommunen forklarer økningen i 2027 med ny sats fra staten, nye regler, lavere foreldrebetaling og spesialpedagogiske tiltak. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Alle barnehagene er private. Kommunestyret har bedt om å få undersøkt en kommunal barnehage.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "bo-bhg",
+    "bo-bhgvedtak"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere vikarbruken ned uten at vakter står tomme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil stramme inn på vikarer og innleie, og dekke mer med faste ansatte i større stillinger.",
+    "facts": [
+     "bo-vikar",
+     "bo-turnus"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Del oppgavene på nytt og prøv nye turnuser på noen avdelinger først",
+     "gives": "Kan gi fagfolk mer tid til det bare de kan gjøre.",
+     "costs": "Endrede helger og vakter kan bli krevende for de ansatte.",
+     "facts": [
+      "bo-turnus"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk det nye varslingsanlegget og ruteplanleggeren til å fordele tilsyn og kjøring",
+     "gives": "Kan gi færre unødige turer og roligere netter.",
+     "costs": "Krever opplæring og oppfølging.",
+     "facts": [
+      "bo-tekno"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lag en vei inn i omsorgsyrkene for verftsfolk som trenger ny jobb",
+     "gives": "Kan gi flere faste ansatte som allerede bor på Bømlo.",
+     "costs": "Tar tid, og passer ikke for alle.",
+     "facts": [
+      "bo-verft",
+      "tf"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med Våge skule mens nybygget venter?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil fortsatt prioritere skolen, men investeringen er tatt ut av planen på grunn av ROBEK. En sak om forsvarlige forhold fram til nybygg kommer våren 2027.",
+    "facts": [
+     "bo-vage",
+     "bo-vageprio"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Ta de viktigste utbedringene nå, valgt slik at de kan brukes i et nytt bygg",
+     "gives": "Elever og ansatte merker bedring tidligere.",
+     "costs": "Noe av arbeidet kan være bortkastet når det bygges nytt.",
+     "facts": [
+      "bo-vage"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Gjør prosjektet klart til dere er ute av ROBEK",
+     "gives": "Dere kan starte raskt når økonomien tillater det.",
+     "costs": "Planlegging koster penger før noen ser resultatet.",
+     "facts": [
+      "bo-vageprio",
+      "bo-robek"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal havbrukspengene gå til når de kommer?",
+   "when": "Før økonomiplanen for 2028–2031",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens langsiktige mål er å bruke pengene mer på investeringer og mindre på drift. I denne planen må de fortsatt holde driften oppe.",
+    "facts": [
+     "bo-havbruk",
+     "bo-havmal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta en fast regel for hvor mye som skal til bufferen",
+     "gives": "Bufferen kan vokse også når andre ønsker presser på.",
+     "costs": "Gir mindre å bruke i gode år, og gamle underskudd må også dekkes.",
+     "facts": [
+      "bo-buffer",
+      "bo-havbruk",
+      "bo-robek"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Lag et budsjett uten havbrukspenger, og vis hva som eventuelt mangler",
+     "gives": "Alle ser hva driften tåler uten disse pengene.",
+     "costs": "Kan gi krevende diskusjoner om tjenester tidligere.",
+     "facts": [
+      "bo-havbruk",
+      "bo-ndr29"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi bygger på kommunestyrets vedtak 14. desember 2026. Flere kapitler har fortsatt kommunedirektørens tekst fra før vedtaket.",
+  "Hvor store havbrukspengene blir, er usikkert. Vi vet ikke om hele det endelige tilskuddet fra staten for 2027 er regnet inn.",
+  "Vi har ikke sett den nye standarden for hjelp, så vi vet ikke hvem som får mindre.",
+  "Tallene på barn og eldre er framskrivinger. Kommunen har selv regnet med høyere vekst enn tallene vi viser."
+ ],
+ "own_facts": {
+  "bo-robek": {
+   "source": "b-status",
+   "statement": "Bømlo ble registrert i ROBEK i 2026. Statsforvalteren må godkjenne nye låneopptak. Merforbruket fra 2023 må dekkes inn senest innen utgangen av 2027, og deretter det fra 2024 og 2025.",
+   "quotes": [
+    "Som følgje av den økonomiske ubalansen vart Bømlo kommune registrert i ROBEK i 2026. Det inneber mellom anna statleg kontroll av årsbudsjettet, og at nye låneopptak og langsiktige leigeavtalar må godkjennast av Statsforvaltaren.",
+    "Meirforbruket frå 2023 på 12,2 mill. kr må dekkjast inn seinast innan utgangen av 2027, og vidare må meirforbruket frå 2024 og 2025 dekkjast inn dei påfølgjande åra."
+   ]
+  },
+  "bo-havbruk": {
+   "source": "b-utv",
+   "statement": "Kommunens mål for netto driftsresultat er nådd i 2028 og 2030, men ikke i 2027 og 2029. De høyere resultatene er i stor grad knyttet til ventede auksjonsinntekter fra Havbruksfondet.",
+   "quotes": [
+    "I økonomiplanen er måltalet nådd i 2028 og 2030, mens resultatet ligg under måltalet i 2027 og 2029. Dei høgare resultata i partalsåra er i stor grad knytte til venta auksjonsinntekter frå Havbruksfondet."
+   ]
+  },
+  "bo-ndr29": {
+   "source": "b-utv",
+   "statement": "Planen viser positivt netto driftsresultat i 2027, 2028 og 2030. I 2029 er det omtrent null, så vidt på minussiden.",
+   "quotes": [
+    "Netto resultat i prosent av sum inntekter | 1,9 % | 1,0 % | 2,7 % | -0,1 % | 2,1 %"
+   ]
+  },
+  "bo-havmal": {
+   "source": "b-utv",
+   "statement": "Kommunen har som langsiktig mål at havbruksinntektene i større grad skal finansiere investeringer. I planperioden må de brukes for å balansere driften.",
+   "quotes": [
+    "Kommunen har som langsiktig mål at inntektene frå Havbruksfondet i større grad skal kunne nyttast til eigenfinansiering av investeringar framfor å finansiere løpande drift. Den økonomiske situasjonen gjer at kommunen enno ikkje har komme dit, og Havbruksinntektene må i planperioden nyttast for å balansere drifta og byggje opp netto driftsresultat."
+   ]
+  },
+  "bo-buffer": {
+   "source": "b-utv",
+   "statement": "Disposisjonsfondet, kommunens buffer, ble brukt opp i 2023. Planen viser under én prosent av inntektene fram til 2029. Det skal bygges opp gradvis, men er fortsatt langt under kommunens eget mål i 2030.",
+   "quotes": [
+    "Disposisjonsfondet vart brukt opp i 2023, og kommunen har sidan hatt svært avgrensa økonomiske reservar til å møte uventa utgifter eller inntektssvikt.",
+    "Bømlo Kommune | 3,0 % | 0,0 % | 0,0 % | 0,0 % | 0,1 % | 0,1 % | 0,3 % | 0,2 % | 2,3 %",
+    "I 2030 er fondet føresett å utgjere 2,3 prosent av brutto driftsinntekter, vesentleg under kommunen sitt måltal på 10 prosent."
+   ]
+  },
+  "bo-skatt": {
+   "source": "b-ramme",
+   "statement": "Eiendomsskatten øker for boliger, fritidsboliger og næringseiendom, og budsjettet har lik sats i hele perioden.",
+   "quotes": [
+    "Eigendomsskatt Bustad og Fritidsbustad aukes frå 3,2 promille til 4,0 promille, og Næringeigendom aukes frå 5 promille til 6 promille. Det budsjettert med lik skattesats i heile perioden."
+   ]
+  },
+  "bo-hille": {
+   "source": "b-skule",
+   "statement": "Kommunedirektøren foreslo å flytte elevene på ungdomstrinnet ved Hillestveit skule til Bremnes ungdomsskule. Under politisk vedtak er pengene lagt tilbake med teksten «ikkje flytte ungdomstrinn».",
+   "quotes": [
+    "Kommunedirektøren føreslår ei strukturendring i tråd med det som vart lagt fram i plan for skulestruktur i 2024, om å flytta elevane på ungdomstrinnet ved Hillestveit skule til Bremnes ungdomsskule.",
+    "Hillestveit - ikkje flytte ungdomstrinn Lenke åpnes i sprettoppvindu | 1 400 | 3 300 | 3 300 | 3 300"
+   ]
+  },
+  "bo-plan": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret ba kommunedirektøren forberede en helhetlig skolebruksplan som legges fram i starten av neste valgperiode.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren førebu at det vert lagt fram ein heilskapleg skulebruksplan i starten av neste valperiode."
+   ]
+  },
+  "bo-pluss": {
+   "source": "b-hso",
+   "statement": "Omsorg pluss skal etableres i løpet av 2027, etter planen om våren, med heldøgnstilbud i sokkelen på Bømlo bu- og helsesenter. Målet i 2027 er å se antall institusjonsplasser opp mot de nye plassene, og om mulig redusere institusjonsplassene.",
+   "quotes": [
+    "Bømlo kommune har mange omsorgsbustadar, men manglar tilbod mellom «ordinære» omsorgsbustader og sjukeheim.",
+    "Omsorg Pluss blir no etablert i løpet av våren 2027 nede i sokkelen med 12- 13 plassar i heildøgnstilbod.",
+    "Desse midla må sjås opp mot etablering av omsorg pluss- tilbod i sokkelen på BBH og innføring av ny tenestestandard med strammare prioriteringar. I løpet av 2027 vil 12- 13 omsorg pluss bustadar bli etablert, der desse i første omgang blir finansiert av total ramma til HSO. Målet i 2027 er å sjå tal institusjonsplass opp mot tal omsorg pluss- plassar for å finne eit rett nivå av tal plassar høgast på omsorgstrappa. Om mogleg vil tal institusjonsplassar bli redusert i tråd med tidlegare vedtatt politisk sak."
+   ]
+  },
+  "bo-over": {
+   "source": "b-hso",
+   "statement": "Prognosen for helse, sosial og omsorg viste merforbruk i 2026, i hovedsak på grunn av drift av flere institusjonsplasser.",
+   "quotes": [
+    "Prognosen for HSO i 2026 synar eit meirforbruk på omlag 15 mill, i hovudsak grunna drift av fleire institusjonsplassar."
+   ]
+  },
+  "bo-standard": {
+   "source": "b-hso",
+   "statement": "Planen legger inn økende beløp til drift på grunn av flere eldre. Den legger også inn en innsparing med ny tjenestestandard, som fra 2028 til 2030 er halvparten så stor. Standarden har strammere prioriteringer.",
+   "quotes": [
+    "Auke i utgifter til drift på grunn av demografi - fleire eldre Lenke åpnes i sprettoppvindu | 2 000 | 10 000 | 20 000 | 30 000",
+    "Innsparing på grunn ny tenestestandard Lenke åpnes i sprettoppvindu | -2 000 | -5 000 | -10 000 | -15 000",
+    "Desse midla må sjås opp mot etablering av omsorg pluss- tilbod i sokkelen på BBH og innføring av ny tenestestandard med strammare prioriteringar."
+   ]
+  },
+  "bo-bhg": {
+   "source": "b-skule",
+   "statement": "Alle barnehagene i Bømlo er private. Kommunen forklarer kostnadsøkningen fra 2026 til 2027 med endringer i nasjonal tilskuddssats, ny forskrift om private barnehager, redusert foreldrebetaling og spesialpedagogiske tiltak.",
+   "quotes": [
+    "Sidan alle barnehagane i kommunen er private, må kommunen følgja nasjonal sats for tilskot til barnehagane.",
+    "Kostnadene på barnehageområdet aukar med 6,2 mill. kroner frå 2026 til 2027. Auken kjem av endringar i den nasjonale tilskotssatsen, ny forskrift om finansiering av private barnehagar, redusert foreldrebetaling og kostnader til spesialpedagogiske tiltak."
+   ]
+  },
+  "bo-bhgvedtak": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret ba om at det undersøkes om det er mulig med en kommunal barnehage.",
+   "quotes": [
+    "Det bes også om at det vert gjort greie for eventuell endring i den nasjonale forskrifta for tilskot til private barnehagar, og at det vert gjort sonderingar for moglegheit for kommunal barnehage."
+   ]
+  },
+  "bo-verft": {
+   "source": "b-ramme",
+   "statement": "Utsikter til lavere aktivitet i verftsindustrien i regionen kan få virkninger for arbeidsmarkedet og næringslivet på Bømlo.",
+   "quotes": [
+    "Utsikter til lågare aktivitet i verftsindustrien i regionen kan få ringverknader for arbeidsmarknaden og næringslivet på Bømlo."
+   ]
+  },
+  "bo-vikar": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret ba kommunedirektøren stramme inn på bruken av vikarer og ekstern innleie.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren stramma inn bruken av vikarar og ekstern innleige i organisasjonen."
+   ]
+  },
+  "bo-turnus": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret ba om en gjennomgang av turnus og bemanning i døgnåpne helse- og omsorgstjenester. Mer av behovet skal dekkes av faste ansatte i hele og større stillinger, og ny oppgavedeling skal vurderes.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren gjennomgå turnus- og bemanningsordningane i dei døgnbemanna helse- og omsorgstenestene, med mål om å redusera kostnadene til overtid, ekstravakter og vikarbruk, og dekkja meir av bemanningsbehovet gjennom faste tilsette i heile og større stillingar. Erfaringane frå TØRN skal nyttast, og alternative turnusordningar, betre helgedekning og oppgåvedeling skal vurderast."
+   ]
+  },
+  "bo-tekno": {
+   "source": "b-hso",
+   "statement": "Institusjonene får nytt sykesignalanlegg, og hjemmetjenesten tester en digital ruteplanlegger.",
+   "quotes": [
+    "Elles har me hatt stort fokus på å ta i bruk fleire digitale løysingar der me nå får nytt sjukesignalanlegg på institusjonane våre og der heimetenesta testar ut digital ruteplanleggar og M_Solution for å sikre ei best mogleg effektiv drift, rett bruk av kompetanse og minst mogleg køyring."
+   ]
+  },
+  "bo-vage": {
+   "source": "b-skule",
+   "statement": "Investeringen i nytt klasseromsbygg på Våge er tatt ut av planen på grunn av ROBEK. Våren 2027 kommer en sak om forsvarlige forhold fram til nybygg.",
+   "quotes": [
+    "Denne investeringa er blitt utsett fleire gonger og er teke ut av investeringsbudsjettet i økonomiplanperioden på grunn av Robek. Det kjem ei sak våren 2027 om konsekvensar og framlegg til korleis me kan sikra forsvarlege tilhøve i perioden fram til nybygg."
+   ]
+  },
+  "bo-vageprio": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret vedtok at Våge skule fortsatt skal være et prioritert framtidig investeringsprosjekt, selv om gjennomføringen kan bli utsatt.",
+   "quotes": [
+    "Kommunestyret legg til grunn at Våge skule framleis skal vere eit prioritert framtidig investeringsprosjekt. Prosjektet skal oppretthaldast i den langsiktige investeringsplanlegginga, sjølv om gjennomføring kan utsetjast av økonomiske omsyn."
+   ]
+  },
+  "bo-skattv": {
+   "source": "b-vedtak",
+   "statement": "Kommunestyret fastsatte satsene for eiendomsskatt for 2027 i vedtaket 14. desember 2026.",
+   "quotes": [
+    "Skattesatsen vert sett til 4,0 ‰ av takstverdet for bustader og fritidseigedomar. Skattesatsen vert sett til 6,0 ‰ av takstverdet for næringseigedom og ubebygd grunneigedom."
+   ]
+  }
+ },
+ "own_sources": {
+  "b-status": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Status og rammevilkår",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/generic/summary/intro"
+  },
+  "b-utv": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/generic/summary/prfrev"
+  },
+  "b-ramme": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Økonomiske rammeforutsetninger",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/generic/summary/budsum"
+  },
+  "b-skule": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Oppvekst, kultur og idrett",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/budsa/orgstructuremain/2"
+  },
+  "b-hso": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Helse, sosial og omsorg",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/budsa/orgstructuremain/3"
+  },
+  "b-vedtak": {
+   "publisher": "Bømlo kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak 14. desember 2026: Vedtaket",
+   "url": "https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak#/generic/summary/introduction/c3606265-df85-4140-a60a-60f269b6617c-cn"
+  }
+ }
+}

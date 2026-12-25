@@ -1,0 +1,529 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Pengene fra havbruket svinger. Regningene kommer hvert år.",
+  "facts": [
+   "gi-svinger",
+   "gi-drift"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, gikk fra {key:net_operating_result:2024} prosent av inntektene i 2024 til {key:net_operating_result:2025} prosent i 2025. Kommunen forklarer noe av fallet med mindre penger fra Havbruksfondet.",
+   "facts": [
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "gi-fall"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Ved utgangen av 2025 hadde dere en større buffer enn landet samlet. Men sparepengene brukes til vanlig drift, og kommunedirektøren har varslet at det ikke kan fortsette lenge.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "gi-drift",
+    "gi-varsel"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Formannskapet vil kutte fem årsverk. Samtidig er det å finne folk en større bekymring enn pengene, skrev kommunedirektøren høsten 2025.",
+   "facts": [
+    "gi-kutt",
+    "gi-folk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre stillinger i kommunen",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å ta bort tre årsverk. Formannskapet vil øke det til fem.",
+    "facts": [
+     "gi-kutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om å få se hvor årsverkene skal tas. Kuttet ble foreslått før Stortinget vedtok statsbudsjettet, så regn på nytt.",
+    "facts": [
+     "gi-kutt",
+     "gi-oktober"
+    ]
+   }
+  },
+  {
+   "title": "Forslag om slutt på gratis barnehage",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet vil avslutte forsøket med gratis barnehage tidligere enn planlagt, og la foreldrene betale halvparten av statens høyeste pris. Kommunedirektøren foreslo full betaling.",
+    "facts": [
+     "gi-betal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Finn ut hva forsøket har betydd.",
+    "facts": [
+     "gi-betal"
+    ]
+   }
+  },
+  {
+   "title": "Kai og skredsikring kan bli utsatt",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet vil utsette avgjørelsen om ny kai på Sørfugløy til det finnes en samlet plan for kaiene, og skyve arbeidet med skredsikring til 2028 og senere. Ny vei til Øya vil det prosjektere, men foreløpig ikke bygge.",
+    "facts": [
+     "gi-kai",
+     "gi-skred"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk på øyene trenger en dato for planen. Spør også hva utsatt skredsikring betyr for tryggheten.",
+    "facts": [
+     "gi-kai",
+     "gi-skred"
+    ]
+   }
+  },
+  {
+   "title": "Bredbåndet er forsinket",
+   "when": "Ingen bekreftet dato",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Utbyggingen på Sandhornøy og i Nordfjorden er forsinket. Årsaken er nye krav om å kartlegge kulturminner.",
+    "facts": [
+     "gi-bredb"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Uten bredbånd kan hjelp på skjerm hjemme bli vanskeligere.",
+    "facts": [
+     "gi-bredb",
+     "gi-dighjem"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Gode år skjuler dårlige år",
+   "kind": "analyse",
+   "text": "I 2024 kom det mye fra Havbruksfondet, i 2025 langt mindre. Planen fra høsten 2025 ventet et nytt svakt år i 2027. Et godt resultat i ett år sier derfor lite om dere har råd til driften.",
+   "facts": [
+    "gi-fall",
+    "gi-2027",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "title": "Flere eldre, men boligene er ute av lista",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I forslaget fra høsten 2025 sto omsorgsboliger ved Gibos med byggepenger i 2027. I den nye investeringslista finner vi dem ikke.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "gi-gibos",
+    "gi-liste"
+   ]
+  },
+  {
+   "title": "SSB ser flere små barn. Barnehagene ser færre.",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. Men i 2025 falt tallet i barnehagene.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "gi-barn"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mye av sparepengene kan driften bruke hvert år?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har tidligere vedtatt at pengene fra Havbruksfondet ikke skal gå til løpende drift. Likevel er driften blitt avhengig av oppsparte penger. Det store investeringsfondet kan bare brukes til investeringer.",
+    "facts": [
+     "gi-regel",
+     "gi-drift",
+     "gi-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et fast tak, ut fra et snitt av gode og dårlige år",
+     "gives": "Kan gjøre driften mindre utsatt for svingningene.",
+     "costs": "Taket kan kreve kutt også i år med mye penger.",
+     "facts": [
+      "gi-snitt",
+      "gi-svinger"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Bruk ledige stillinger til å endre oppgavene, ikke bare spare lønn",
+     "gives": "Kan gi færre oppsigelser, og noe arbeid kan falle bort.",
+     "costs": "Det er tilfeldig hvor det blir ledig.",
+     "facts": [
+      "gi-kutt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Kjøp og del flere tjenester med naboene",
+     "gives": "Dere kan lære av samarbeidet med Bodø om barnevern.",
+     "costs": "Mindre styring lokalt, og avstandene er lange.",
+     "facts": [
+      "gi-bodo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får de små skolene og barnehagene nok fagfolk?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Flere barnehager er svært små, og noen har måttet stenge enkelte dager. Administrasjonsutvalget vil utrede å legge ned Storvik barnehage. Formannskapet tok ikke det med. Ungdomsrådet advarer mot å slå sammen barneskolene.",
+    "facts": [
+     "gi-barn",
+     "gi-stengt",
+     "gi-ungdom",
+     "gi-storvik"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "La flere skoler dele lærer på skjerm i enkelte fag",
+     "gives": "Dere har prøvd det siden 2025 og kan bygge videre.",
+     "costs": "Passer bare for deler av undervisningen.",
+     "facts": [
+      "gi-digskole"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Utred hva som skal til for å beholde hver enhet",
+     "gives": "Kan gi foreldre og ansatte et klarere svar.",
+     "costs": "Kan skape uro mens arbeidet pågår.",
+     "facts": [
+      "gi-struktur",
+      "gi-barn"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk skolebyggene til flere tjenester",
+     "gives": "Kan gi flere voksne i samme hus.",
+     "costs": "Byggene må tilpasses, og det koster.",
+     "facts": [
+      "gi-skoler"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere over 80 år få hjelp?",
+   "when": "2027 til 2030",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger over 80 år er det {per80:2026} fra 19 til 66 år. SSB venter {per80:2040} i 2040. Dere kan ikke regne med å ansette dere ut av det.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "tf",
+     "pop:80+:2026",
+     "pop:80+:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Gjør prøven med oppfølging hjemme til vanlig drift hvis den virker",
+     "gives": "Kan gi færre reiser mellom øyer og bygder.",
+     "costs": "Krever godt nett og opplæring.",
+     "facts": [
+      "gi-dighjem",
+      "gi-bredb"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Avklar når omsorgsboligene ved Gibos skal bygges",
+     "gives": "Kan gjøre det lettere å planlegge omsorgen.",
+     "costs": "Mer lån når gjelden alt er over målet i planen fra 2025.",
+     "facts": [
+      "gi-gibos",
+      "gi-liste",
+      "gi-gjeld"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tren folk i å klare hverdagen selv",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Virkningen på utgiftene er usikker.",
+     "facts": [
+      "pop:67-79:2026"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest formannskapets innstilling fra 24. november 2026, ikke kommunestyrets vedtak. Den bygger på statsbudsjettet fra oktober. Stortingets endelige rammetilskudd er ikke regnet inn.",
+  "Vi har ikke lest hele budsjettforslaget for 2027. Forklaringene er fra forslaget høsten 2025 og årsberetningen for 2025.",
+  "SSB venter omtrent like mange i arbeidsfør alder i 2040 som nå. Telemarksforsking venter klart færre i arbeid.",
+  "Barnetallene er små. Noen få familier kan endre bildet."
+ ],
+ "own_facts": {
+  "gi-svinger": {
+   "source": "gi-b26",
+   "statement": "Inntektene fra havbruk svinger mellom høye og lave år.",
+   "quotes": [
+    "Kommunens havbruksinntekter fordeles normalt med 1/3 i år 1 og 2/3 i år to. Dette kommer av at vi får produksjonsavgifter årlig ut fra biomasse (oppdrettsvolum) som produseres på kommunens konsesjoner. Det andre elementet i havbruksinntektene er kommunens andeler av auksjons inntekter av nye tillatelser. Disse svinger ut fra investeringsviljen i havbruksnæringen (altså i forhold til den løpende lønnsomheten i næringen)."
+   ]
+  },
+  "gi-snitt": {
+   "source": "gi-b26",
+   "statement": "Kommunen regner selv med et årlig snitt av inntektene fra havbruk.",
+   "quotes": [
+    "Gildeskål kommune får årlig en gjennomsnitts inntekt på et sted mellom 30-35 MNOK per år."
+   ]
+  },
+  "gi-fall": {
+   "source": "gi-ab",
+   "statement": "Utbetalingen fra Havbruksfondet var mye lavere i 2025 enn i 2024. Det forklarer noe av fallet i netto driftsresultat.",
+   "quotes": [
+    "Noe av forklaringen til den store reduksjonen er at det i 2025 ble utbetalt 15,9 mnok fra\nHavbruksfondet, mens det i 2024 var utbetaling på 46,5 mnok."
+   ]
+  },
+  "gi-drift": {
+   "source": "gi-ab",
+   "statement": "Kommunen er avhengig av oppsparte penger for å dekke en drift som stadig øker, og skriver at det blir utfordrende framover. Disposisjonsfondet minket i 2025.",
+   "quotes": [
+    "Det er ingen tvil om at kommunens avhengighet av å saldere en stadig økende drift med frie midler er utfordrende fremover.",
+    "Disposisjonsfondet er i løpet av 2025 redusert med 21 mnok og har nå en saldo på 68,3 mnok."
+   ]
+  },
+  "gi-varsel": {
+   "source": "gi-b26",
+   "statement": "Høsten 2025 varslet kommunedirektøren at kommunen trolig senest fra 2028 må betale driften med inntektene som kommer samme år.",
+   "quotes": [
+    "Kommunedirektøren varsler at det er overhengende sannsynlig at vi,\nseneste i fra 2028 må vi finansiere driften til kommunen med de inntektene som kommer i\nsamme året."
+   ]
+  },
+  "gi-2027": {
+   "source": "gi-b26",
+   "statement": "Forslaget til økonomiplan fra høsten 2025 ventet negativt netto driftsresultat i 2027 og 2029, som er år med lave utbetalinger fra Havbruksfondet.",
+   "quotes": [
+    "Som tabellen over viser slår det negativt ut på netto driftsresultat de årene hvor utbetalingene fra havbruksfondet er lave, og måltall nås ikke.",
+    "Kommunen budsjetterer med negativ resultatgrad både i 2027 og 2029, mens netto driftsresultat er innenfor det vedtatte målet på 2% i 2026 og 2028."
+   ]
+  },
+  "gi-regel": {
+   "source": "gi-b26",
+   "statement": "Kommunestyret har vedtatt at penger fra Havbruksfondet skal brukes til næringsutvikling og engangsutgifter, ikke til løpende drift.",
+   "quotes": [
+    "I kommunestyrets sak 51/18 Disponering av mottatte midler fra Havbruksfondet ble det vedtatt at: 1. Penger fra havbruksfondet avsettes på disposisjonsfond i utbetalingsåret 2. Penger fra havbruksfondet kan bare disponeres i budsjettår senere enn utbetalingsåret 3. Penger fra Havbruksfondet brukes til næringsutvikling og driftsutgifter av engangskarakter, ikke løpende driftsutgifter."
+   ]
+  },
+  "gi-folk": {
+   "source": "gi-b26",
+   "statement": "Kommunedirektøren skrev høsten 2025 at tilgangen på arbeidskraft er en større bekymring enn økonomien.",
+   "quotes": [
+    "Både på kort og lang sikt er tilgangen på arbeidskraft isolert sett, en større bekymring enn de\nøkonomiske."
+   ]
+  },
+  "gi-gjeld": {
+   "source": "gi-b26",
+   "statement": "I forslaget fra høsten 2025 lå gjelden over anbefalt nivå i alle år i planen.",
+   "quotes": [
+    "Som tabellen over viser, ligger gjeldsgraden over anbefalt nivå på 75% for alle årene i perioden."
+   ]
+  },
+  "gi-gibos": {
+   "source": "gi-b26",
+   "statement": "I kommunedirektørens forslag fra høsten 2025 sto omsorgsboliger ved Gibos i investeringsplanen, med det største beløpet i 2027. Det meste skulle betales med lån.",
+   "quotes": [
+    "4063 Omsorgsboliger tilknyttet Gibos 2 500 000 40 000 000 - - Kompensasjon for merverdiavgift -500 000 -8 000 000 - - Bruk av lån -2 000 000 -32 000 000 - -"
+   ]
+  },
+  "gi-barn": {
+   "source": "gi-b26",
+   "statement": "Fire av de fem barnehagene hadde under ti barn hver i oktober 2025. Samlet falt tallet på barn i barnehagene fra oktober 2024 til oktober 2025.",
+   "quotes": [
+    "Barnehage/oppvekstsenter Antall barn, okt. 2025    Antall barn, okt. 2024 Inndyr barnehage, 3 avdelinger                      39                          44\n\n Storvik barnehage                                    4                           6\n\n Nygårdsjøen oppvekstsenter                           5                           5\n\n Sandhornøy barnehage                                 6                           9\n\n Sør-Arnøy barnehage                                  5                           8\n\n Totalt                                              59                          72"
+   ]
+  },
+  "gi-struktur": {
+   "source": "gi-b26",
+   "statement": "Administrasjonen mener kommunen enten må endre strukturen i skole og barnehage eller få til sterkere tiltak for å skaffe folk.",
+   "quotes": [
+    "Dersom Gildeskål skal kunne gi kommunens barn og unge et kvalitativt godt tilbud i fortsettelsen, fremstår det som nødvendig å enten redusere behovet for personell ved å gjøre endringer i strukturen, eller å iverksette nye og tilstrekkelig kraftfulle rekrutteringstiltak."
+   ]
+  },
+  "gi-skoler": {
+   "source": "gi-am",
+   "statement": "Kommunen har fire grunnskoler. Tre av dem har barnehage i samme bygg.",
+   "quotes": [
+    "Kommunen har fire grunnskoler med elever fra 1.-10. trinn. Inndyr skole har rektor i full stilling,\nmens rektorene på de øvrige tre skolene også har tillagt funksjon som styrere i barnehagene som er\nlokalisert i samme bygg."
+   ]
+  },
+  "gi-stengt": {
+   "source": "gi-am",
+   "statement": "Flere barnehager har måttet stenge enkelte dager eller korte ned åpningstiden.",
+   "quotes": [
+    "Flere barnehager har opplevd å måtte stenge enkelte\ndager eller redusere åpningstiden."
+   ]
+  },
+  "gi-digskole": {
+   "source": "gi-am",
+   "statement": "Fra august 2025 prøver kommunen undervisning på skjerm på tvers av skoler, i fag der det er vanskelig å finne lærere.",
+   "quotes": [
+    "Fra august 2025 gikk kommunen i gang med utprøving av digital fjernundervisning. Dette ved hjelp av skjønnsmidler. Alle nye 8.klasse-elever fikk tilbud om fremmedspråk og faglig fordypning digitalt på tvers av skoler.",
+    "Målsettingen med utprøvingen er å kunne gi et bedre og mer rettferdig tilbud i fag det er vanskelig å rekruttere lærere til."
+   ]
+  },
+  "gi-dighjem": {
+   "source": "gi-am",
+   "statement": "Kommunen har sagt ja til å prøve digital oppfølging av folk hjemme sammen med Bodø.",
+   "quotes": [
+    "Kommunen har sagt ja til et\n        prøveprosjekt på Digital hjemoppfølging med Bodø kommune som vertskommune."
+   ]
+  },
+  "gi-bodo": {
+   "source": "gi-am",
+   "statement": "Bodø kommune leverer barnevernet i Gildeskål i et samarbeid mellom kommunene.",
+   "quotes": [
+    "Barneverntjenesten i kommunen\nleveres av Bodø kommune og er organisert som et vertskommunesamarbeid."
+   ]
+  },
+  "gi-kutt": {
+   "source": "gi-inn",
+   "statement": "Kommunedirektøren foreslo å ta bort tre årsverk. Formannskapets innstilling øker det til fem, gjennom det som kalles stillingskontroll.",
+   "quotes": [
+    "Kommunedirektørens forslag innebærer generell nedbemanning av 3 årsverk, mens forslaget er at dette økes til 5 årsverk. Gjelder hvert år i planen.",
+    "Nedbemanning gjennom stillingskontroll kr. - 1.623.000"
+   ]
+  },
+  "gi-betal": {
+   "source": "gi-inn",
+   "statement": "Formannskapet foreslår å avslutte forsøket med gratis barnehageplass tidligere enn forutsatt og innføre halv betaling av statens høyeste sats. Kommunedirektøren foreslo full betaling.",
+   "quotes": [
+    "Kommunedirektørens forslag innebærer full gjeninnføring av foreldrebetaling.\n        Foreslår at forsøket med gratis barnehageplass avsluttes tidligere enn\n        forutsatt politisk og det innføres halv betaling av det som er satt av Staten\n        som maksimal sats for barnehageplass."
+   ]
+  },
+  "gi-kai": {
+   "source": "gi-inn",
+   "statement": "Formannskapet vil vente med ny kai på Sørfugløy til det finnes en samlet plan for kaiene. Ny vei til Øya skal prosjekteres, men det settes foreløpig ikke av penger til å bygge.",
+   "quotes": [
+    "Beslutning om evnt. ny kai Sørfugløy utsettes til etter at samlet plan for kommunens kaier er ferdigstilt og beslutninger om videre håndtering er behandlet.",
+    "Prosjektering og kostnadsberegning av ny vei til Øya, Inndyr, gjennomføres. Det settes foreløpig ikke av midler til å gjennomføre bygging av slik vei, men dette vurderes i budsjettregulering eller ordinær budsjettbehandling når beslutningsunderlag foreligger."
+   ]
+  },
+  "gi-liste": {
+   "source": "gi-inn",
+   "statement": "Investeringslista i kommunedirektørens forslag for 2027 til 2030 har blant annet legekontor, kommunehus, vei og kai. Omsorgsboliger ved Gibos står ikke der.",
+   "quotes": [
+    "Investeringsplan 2027 2028 2029 2030 3008 Digitalisering Helse og omsorg 625 000 625 000 625 000 - 3010 Carport Åpen omsorg - fastlandet - 562 500 - - 4042 Digitalisering av gårdsarkivet 507 500 450 000 - - 4701 Renovering kommunehuset 2 500 000 20 000 000 - - 4770 Legekontor og helsestasjon - ombygging 12 500 000 - - - 6032 Prosjektering ny vei Øya 625 000 7 500 000 7 500 000 -",
+    "6045 Parkeringsplass Horsdal - Sandhornøy 500 000 - - - 6046 Ny kai Sør-fugløy 7 500 000 - - - 6047 Prosjektering ny vei kirkestedet - 625 000 - - 5018 Kirkestedsprosjektet - AP 1 Prosjektledelse 1 558 750 - - - 7008 Egenkapitaltilskudd - KLP 1 000 000 1 000 000 1 000 000 1 000 000 Sum investeringsutgifter 27 316 250 30 762 500 9 125 000 1 000 000"
+   ]
+  },
+  "gi-ungdom": {
+   "source": "gi-inn",
+   "statement": "Ungdomsrådet mener det ikke er forsvarlig å slå sammen barneskolene.",
+   "quotes": [
+    "Det er ikke forsvarlig å slå sammen barneskolene, i så fall må kun ungdomsskolene vurderes."
+   ]
+  },
+  "gi-bredb": {
+   "source": "gi-bb",
+   "statement": "Utbyggingen av bredbånd er forsinket på grunn av nye krav om å kartlegge kulturminner. Det finnes ingen bekreftet plan for når det blir gjort.",
+   "quotes": [
+    "Nå er store deler av gravingen gjennomført, men arbeidet er forsinket og folk venter på tilkobling. Det skyldes nye krav fra kulturvernmynbdighetene til kartlegging av kulturminner, og det er ingen bekreftet plan for når registreringen blir gjennomført."
+   ]
+  },
+  "gi-skred": {
+   "source": "gi-inn",
+   "statement": "I formannskapets innstilling skyves arbeidet med skredsikring til 2028 og senere for å betale for reguleringsplanen for Vågsosen i 2027.",
+   "quotes": [
+    "Reguleringsplanen Vågsosen tas inn i budsjettet. Dette finansieres med å forskyve arbeidet med skred-sikringsarbeidet til 2028 og utover."
+   ]
+  },
+  "gi-storvik": {
+   "source": "gi-inn",
+   "statement": "Administrasjonsutvalget vil at en eventuell nedleggelse av Storvik barnehage utredes i første halvår 2027, og at saken kommer til kommunestyret i mai. Forslaget fikk ikke flertall i formannskapet.",
+   "quotes": [
+    "Eventuell nedleggelse av Storvik barnehage utredes i løpet av første halvår 2027.",
+    "Saken legges fram for politisk behandling i kommunestyret i mai 2027.",
+    "Kommunedirektørens forslag + forslag fra Nordgård: 1 stemme (Ap)"
+   ]
+  },
+  "gi-fond": {
+   "source": "gi-ab",
+   "statement": "Ved utgangen av 2025 var kommunens investeringsfond omtrent tre ganger så stort som disposisjonsfondet, kommunens sparepenger. Begge minket i 2025. Investeringsfondet kan bare brukes til investeringer.",
+   "quotes": [
+    "Disposisjonsfondet er i løpet av 2025 redusert med 21 mnok og har nå en saldo på 68,3 mnok.",
+    "Ubundet investeringsfond er redusert med 6,8 mnok og har en saldo på 214,7 mnok.",
+    "Ubundne investeringsfond: avsetning skjer i investeringsregnskapet og midlene må derfor brukes i investeringsregnskapet."
+   ]
+  },
+  "gi-oktober": {
+   "source": "gi-inn",
+   "statement": "Budsjettforslaget ble laget før Stortinget vedtok statsbudsjettet. Kommunen skriver at endringer må tas inn i kommunens budsjett.",
+   "quotes": [
+    "7. oktober 2026 la regjeringen frem sitt forslag til statsbudsjett for 2027. I forslaget ble det lagt føringer for kommunesektoren sin økonomiske ramme. Det kan komme endringer i statsbudsjettet før det vedtas i desember. Eventuelle endringer som påvirker kommunesektoren, må innarbeides i kommunens budsjett."
+   ]
+  }
+ },
+ "own_sources": {
+  "gi-inn": {
+   "publisher": "Gildeskål kommune",
+   "title": "Saksprotokoll: Budsjett 2027 og økonomiplan 2027–2030, formannskapets innstilling 24. november 2026",
+   "url": "https://www.gildeskal.kommune.no/download/18.30f0a63f1a1f8c39f692a26/1795615377460/Saksprotokoll%20Budsjett%202027%20-%20Handlingsdel%20og%20%C3%B8konomiplan%202027%20-%202030.pdf"
+  },
+  "gi-b26": {
+   "publisher": "Gildeskål kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029, kommunedirektørens forslag",
+   "url": "https://www.gildeskal.kommune.no/download/18.368d0ee119a0f52dd1618786/1762990023326/Budsjett%202026%20-%20Handlingsdel%20og%20%C3%B8konomiplan%202026%20-%202029.pdf"
+  },
+  "gi-ab": {
+   "publisher": "Gildeskål kommune",
+   "title": "Årsberetning 2025",
+   "url": "https://www.gildeskal.kommune.no/download/18.15ee55e19d9a6b715727bc/1776775294676/%C3%85rsberetning%202025%20%20-%20%20Gildesk%C3%A5l%20kommune.pdf"
+  },
+  "gi-am": {
+   "publisher": "Gildeskål kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://www.gildeskal.kommune.no/download/18.15ee55e19d9a6b715727ba/1776775294298/Gildesk%C3%A5l%20kommune%20-%20%C3%85rsmelding%202025.pdf"
+  },
+  "gi-bb": {
+   "publisher": "Gildeskål kommune",
+   "title": "Forsinket bredbåndsutbygging Sandhornøy og Nordfjorden, 15. desember 2026",
+   "url": "https://www.gildeskal.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-15-forsinket-bredbandsutbygging-sandhornoy-og-nordfjorden"
+  }
+ }
+}

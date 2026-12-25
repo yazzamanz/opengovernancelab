@@ -1,0 +1,487 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "11. februar velger dere om Sande skal forhandle om å bli del av en ny kommune.",
+  "facts": [
+   "sa-feb"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret skal 11. februar 2027 ta stilling til forhandlinger om en avtale med Herøy og Ulstein. En endelig avgjørelse kan komme før sommeren.",
+   "facts": [
+    "sa-feb",
+    "sa-faser"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Sande sto i ROBEK, statens register over kommuner i økonomisk ubalanse, i mai 2026. Kommunen har ikke sparepenger igjen, og gammelt underskudd er ennå ikke dekket.",
+   "facts": [
+    "sa-robek",
+    "sa-fond",
+    "sa-utsatt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Ny skolestruktur, høyere eiendomsskatt og to felles kontorer med naboene starter også i 2027. Mye skal på plass samtidig, med få folk.",
+   "facts": [
+    "sa-skole",
+    "sa-skatt",
+    "sa-okkontor",
+    "sa-forv",
+    "sa-stopp"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny skolestruktur",
+   "when": "Fra januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Gursken skule og Larsnes skule blir én barneskole. Elevene på ungdomstrinnet på Kvamsøy flytter til en felles ungdomsskole i Gursken.",
+    "facts": [
+     "sa-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fylkeskommunen regner med at over seksti elever får nytt behov for skyss. Følg med de første ukene på om bussene passer med skoledagen.",
+    "facts": [
+     "sa-skyss"
+    ]
+   }
+  },
+  {
+   "title": "Dobbel sats for eiendomsskatt",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 8. desember 2026 en sats som er dobbelt så høy som i 2026, det første året med skatten.",
+    "facts": [
+     "sa-skatt",
+     "sa-skatt26"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk vil spørre hva pengene går til. Et enkelt svar er at gammelt underskudd må dekkes før det blir rom for noe nytt.",
+    "facts": [
+     "sa-skatt",
+     "sa-utsatt"
+    ]
+   }
+  },
+  {
+   "title": "Felles kontorer med naboene",
+   "when": "1. januar og 1. mai 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Økonomiarbeidet samles hos Ulstein fra 1. januar 2027. Fra 1. mai går oppgaver og myndighet til et felles forvaltningskontor hos Herøy.",
+    "facts": [
+     "sa-okkontor",
+     "sa-forv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere får flere fagfolk å støtte dere på, men andre styrer det daglige. Avtal hvordan dere får tall og svar raskt nok.",
+    "facts": [
+     "sa-okkontor",
+     "sa-forv"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skatten øker, men hullet er flyttet fram",
+   "kind": "analyse",
+   "text": "Kommunedirektøren foreslo i høst å utsette å dekke gammelt underskudd, fordi 2026 også så ut til å gå i minus. Regningen kommer da i årene 2027 til 2030, samtidig som skatten går opp.",
+   "facts": [
+    "sa-utsatt",
+    "sa-skatt"
+   ]
+  },
+  {
+   "title": "Mye blir felles, også uten en ny kommune",
+   "kind": "analyse",
+   "text": "Økonomi, forvaltning og beredskap er alt lagt til samarbeid med naboene. Telemarksforsking mener det er begrenset hva enda mer samarbeid kan gi, og at styringen kan bli uoversiktlig.",
+   "facts": [
+    "sa-okkontor",
+    "sa-forv",
+    "sa-bered",
+    "sa-samarb"
+   ]
+  },
+  {
+   "title": "Dyrt vann som lekker bort",
+   "kind": "analyse",
+   "text": "Vanngebyret er høyere enn i landet, og det er også andelen vann som lekker ut. Rørene fornyes saktere. Planen fra i fjor setter av like mye til vannrør hvert år fram til 2029.",
+   "facts": [
+    "vanngebyr",
+    "lekk",
+    "vannror",
+    "sa-vann"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Vil dere gå videre til forhandlinger?",
+   "when": "11. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rapporten gir ingen anbefaling. En ny kommune får et eget tilskudd i mange år, men overtar også gjelden i alle tre kommunene.",
+    "facts": [
+     "sa-rapport",
+     "sa-tilskudd",
+     "sa-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Forhandle, og si først hva Sande ikke kan gi fra seg",
+     "gives": "Dere får se en konkret avtale før folk skal stemme.",
+     "costs": "Tar tid fra ledere som også skal få budsjettet i balanse.",
+     "facts": [
+      "sa-faser",
+      "sa-utsatt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bli egen kommune og del flere oppgaver med naboene",
+     "gives": "Sande beholder sitt eget kommunestyre.",
+     "costs": "Flere avtaler gir mindre direkte styring, og økonomien er fortsatt deres egen.",
+     "facts": [
+      "sa-samarb"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lag et regnestykke for Sande alene før dere svarer",
+     "gives": "Dere vet hva det koster å stå alene.",
+     "costs": "Det er kort tid til møtet.",
+     "facts": [
+      "sa-robek",
+      "sa-tilskudd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kommer dere ut av underskuddet?",
+   "when": "Vinteren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Stans i ansettelser og innkjøp gjaldt ut 2026. Det stopper utgifter for en stund, men endrer ikke måten arbeidet gjøres på.",
+    "facts": [
+     "sa-stopp"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La KI sortere post og sjekke små fakturaer i det felles økonomikontoret",
+     "gives": "Tre kommuner deler kostnaden og lærer samtidig.",
+     "costs": "Må prøves først, og feil må fanges av folk.",
+     "facts": [
+      "sa-okkontor"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gå gjennom hver ledig stilling før den lyses ut",
+     "gives": "Dere kan endre oppgaver uten å si opp noen.",
+     "costs": "Hull oppstår der folk slutter, ikke der det passer best.",
+     "facts": [
+      "sa-stopp"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Avklar hva hvert kommunale bygg skal brukes til",
+     "gives": "Kan gi lavere utgifter til strøm og vedlikehold.",
+     "costs": "Bygdene kan miste et møtested.",
+     "facts": [
+      "sa-bygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal gjøre jobben i omsorgen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I samme tid blir det {diff:19-66:2026:2040} færre fra 19 til 66 år.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2040",
+     "diff:19-66:2026:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer på natt og medisindispensere hjemme",
+     "gives": "Færre faste runder og mindre kjøring.",
+     "costs": "Noen må svare når alarmen går.",
+     "facts": [
+      "tf",
+      "pop:80+:2040"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bygg ett svarsenter for alarmer med de tre naboene",
+     "gives": "Flere å dele nattevaktene på.",
+     "costs": "Lange avstander gjør utrykning vanskelig å dele.",
+     "facts": [
+      "sa-forv",
+      "tf"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi trening hjemme før folk trenger fast hjelp",
+     "gives": "Kan gi flere gode år hjemme.",
+     "costs": "Det er ikke vist at det blir billigere.",
+     "facts": [
+      "pop:80+:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest vedtaket om budsjettet for 2027, men ikke funnet tabellene på nett. Tallene om drift bygger på planen for 2026 og rapporten for august 2026.",
+  "ROBEK-statusen er fra mai 2026. Vi har ikke kunnet lese det oppdaterte registeret.",
+  "Sande er liten. Noen få familier kan endre framskrivingene."
+ ],
+ "own_facts": {
+  "sa-feb": {
+   "source": "sa-undersok",
+   "statement": "Kommunestyrene i Herøy, Sande og Ulstein skal 11. februar 2027 avgjøre om de går videre til forhandlinger om en avtale for en ny kommune.",
+   "quotes": [
+    "når dei skal avgjere om dei skal gå vidare til forhandlingar om ein intensjonsavtale for ein ny kommune",
+    "Kommunestyra skal avgjere om dei går vidare i prosessen 11. februar 2027."
+   ]
+  },
+  "sa-faser": {
+   "source": "sa-fase2",
+   "statement": "Den foreløpige planen er forhandlinger i mars 2027 og folkeavstemning og endelig politisk behandling fra april til juni 2027.",
+   "quotes": [
+    "Fase 3: Forhandling av intensjonsavtale. Mars 2027.",
+    "Fase 4: Folkerøysting, innbyggarmedverknad og endeleg politisk handsaming. April – juni 2027."
+   ]
+  },
+  "sa-robek": {
+   "source": "sa-tf",
+   "statement": "Sande sto i ROBEK i mai 2026. Rapporten kaller den økonomiske situasjonen i Sande den mest pressede av de tre kommunene.",
+   "quotes": [
+    "Per mai 2026 var både Sande og Herøy registrerte i ROBEK",
+    "Sande har den mest pressa øko-"
+   ]
+  },
+  "sa-fond": {
+   "source": "sa-utv",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, er brukt opp på tidligere underskudd. Planen for 2026–2029 setter ikke av nye penger til det.",
+   "quotes": [
+    "Disposisjonfondet har dei siste åra blitt redusert til 0 etter inndekking av tidlegare års underskot.",
+    "vert det ikkje lagt opp til avsetningar til disposisjonfond"
+   ]
+  },
+  "sa-utsatt": {
+   "source": "sa-tert",
+   "statement": "I rapporten for august 2026 ventet kommunen merforbruk også i 2026. Kommunedirektøren foreslo å flytte dekningen av gammelt underskudd til planen for 2027–2030.",
+   "quotes": [
+    "Prognosane i denne tertialrapporten indikerer at kommunen også i 2026 vil få eit meirforbruk i drifta.",
+    "Inndekkinga vert innarbeidd i økonomiplanen for perioden 2027–2030 saman med ny tiltaksplan."
+   ]
+  },
+  "sa-stopp": {
+   "source": "sa-tert",
+   "statement": "Kommunedirektøren innførte stans i ansettelser fra 30. september og ut 2026. Enheter med merforbruk fikk også stans i innkjøp og innleie.",
+   "quotes": [
+    "strakstiltak gjeldande frå 30.09 og for resten av 2026",
+    "Det vert innført tilsettingsstopp i heile kommunen."
+   ]
+  },
+  "sa-skole": {
+   "source": "sa-bakgr",
+   "statement": "Kommunestyret vedtok 12. mai 2026 å slå sammen Gursken skule og Larsnes skule til én barneskole og flytte ungdomstrinnet på Kvamsøy til en felles ungdomsskole i Gursken fra januar 2027.",
+   "quotes": [
+    "Vedtaket inneber at Gursken skule og Larsnes skule vert slått saman til ein felles barneskule, og at ungdomsskuletrinna ved Kvamsøy skule vert flytta til ein felles ungdomsskule i Gursken frå januar 2027."
+   ]
+  },
+  "sa-skyss": {
+   "source": "sa-skyssk",
+   "statement": "Fylkeskommunen regner med at over seksti elever får nytt behov for skyss mellom Larsnes og Gursken.",
+   "quotes": [
+    "legg til grunn at over 60 elevar får nytt skyssbehov mellom Larsnes og Gursken etter skulesamanslåinga"
+   ]
+  },
+  "sa-skatt": {
+   "source": "sa-des",
+   "statement": "Kommunestyret vedtok 8. desember 2026 budsjettet for 2027 med eiendomsskatt på to promille i hele kommunen.",
+   "quotes": [
+    "Skattesats for 2027 vert sett til 2,0 promille",
+    "Sande kommune skal skrive ut eigedomsskatt på all fast eigedom i heile kommunen"
+   ]
+  },
+  "sa-skatt26": {
+   "source": "sa-esk",
+   "statement": "Eiendomsskatten kom i 2026 med en sats på én promille.",
+   "quotes": [
+    "å innføre eigedomsskatt på all fast eigedom frå 2026",
+    "Skattesatsen er i år på 1 promille av eigedomsverdien."
+   ]
+  },
+  "sa-okkontor": {
+   "source": "sa-des",
+   "statement": "Felles økonomiarbeid starter 1. januar 2027 med Herøy, Sande og Ulstein. Ulstein er vertskommune, og Hareid skal bli med fra 2028. Avtalen må godkjennes av alle fire kommunene.",
+   "quotes": [
+    "Samarbeidet startar 1. januar 2027 med Herøy, Sande og Ulstein som deltakarar",
+    "med Ulstein som vertskommune"
+   ]
+  },
+  "sa-forv": {
+   "source": "sa-des",
+   "statement": "Kommunestyret sluttet seg til et felles forvaltningskontor for Hareid, Herøy, Sande og Ulstein med Herøy som vertskommune. Oppgaver og myndighet flyttes 1. mai 2027.",
+   "quotes": [
+    "etableringa av eit felles forvaltningskontor for kommunane Hareid, Herøy, Sande og Ulstein",
+    "Oppgåver og mynde vert overførte frå Sande til Herøy den 1. mai 2027."
+   ]
+  },
+  "sa-bered": {
+   "source": "sa-ber",
+   "statement": "Hareid, Ulstein, Herøy og Sande har et felles beredskapsråd som møttes første gang i november 2026.",
+   "quotes": [
+    "det første møtet i Ytre Søre Sunnmøre beredskapsråd 25. november"
+   ]
+  },
+  "sa-samarb": {
+   "source": "sa-tf",
+   "statement": "Rapporten sier at det er begrenset hva mer samarbeid kan gi, fordi mye alt er på plass, og at flere ordninger gir mer sammensatt styring. Hver kommune har fortsatt ansvar for egen økonomi.",
+   "quotes": [
+    "etablert, er potensialet for ytterlegare gevinstar gjennom samarbeid avgrensa.",
+    "framleis ha sjølvstendig ansvar for eigen økonomi."
+   ]
+  },
+  "sa-rapport": {
+   "source": "sa-tfside",
+   "statement": "Telemarksforsking har vurdert tre veier: som i dag, mer samarbeid eller sammenslåing. Rapporten gir ingen anbefaling.",
+   "quotes": [
+    "Telemarksforsking gir inga tilråding i kunnskapsgrunnlaget og den vidare prosessen er open."
+   ]
+  },
+  "sa-tilskudd": {
+   "source": "sa-tf",
+   "statement": "En ny kommune får et eget tilskudd som veier opp for tapte inntekter. Det gis fullt ut i femten år og trappes så ned over fem år.",
+   "quotes": [
+    "gitt fullt ut i 15 år og deretter trappa ned over fem år."
+   ]
+  },
+  "sa-gjeld": {
+   "source": "sa-tf",
+   "statement": "En ny kommune overtar forpliktelsene, gjelden og investeringsbehovene i de tre kommunene.",
+   "quotes": [
+    "kommune overta dei økonomiske forpliktingane, gjelda og investeringsbehova i dei tre kommunane."
+   ]
+  },
+  "sa-vann": {
+   "source": "sa-vedt",
+   "statement": "Økonomiplanen for 2026–2029 setter av samme beløp hvert år til å bedre ledningsnettet for vann.",
+   "quotes": [
+    "Oppgradering vassleidningsnettet (vassplanen) | 6 000 | 6 000 | 6 000 | 6 000 | 6 000 | 6 000"
+   ]
+  },
+  "sa-bygg": {
+   "source": "sa-oppv",
+   "statement": "Eiendomsstrategien sier at skole- og barnehagebygg er utdaterte, og at kommunen har en del bygg som ikke er i bruk.",
+   "quotes": [
+    "eigedomsstrategi som viser at skule og barnehagebygg er utdaterte",
+    "kommunen har ein del bygningsmasse som ikkje er nytta"
+   ]
+  }
+ },
+ "own_sources": {
+  "sa-undersok": {
+   "publisher": "Sande kommune",
+   "title": "Sei di meining om framtida til Herøy, Sande og Ulstein",
+   "url": "https://www.sande.kommune.no/aktuelt/sei-di-meining-om-framtida-til-heroy-sande-og-ulstein.206922.aspx"
+  },
+  "sa-fase2": {
+   "publisher": "Sande kommune",
+   "title": "Vidare inn i fase 2",
+   "url": "https://www.sande.kommune.no/aktuelt/vidare-inn-i-fase-2.205876.aspx"
+  },
+  "sa-tf": {
+   "publisher": "Telemarksforsking",
+   "title": "Kunnskapsgrunnlag om kommunestruktur for Herøy, Sande og Ulstein",
+   "url": "https://www.sande.kommune.no/_f/p37/i5bddaa3b-b678-4808-9566-6aadbe5abee8/ferdig-rapport-sande-heroy-ulstein_tf.pdf"
+  },
+  "sa-tfside": {
+   "publisher": "Sande kommune",
+   "title": "No er rapporten frå Telemarksforsking klar",
+   "url": "https://www.sande.kommune.no/aktuelt/no-er-rapporten-fra-telemarksforsking-klar.204017.aspx"
+  },
+  "sa-utv": {
+   "publisher": "Sande kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2026/sande/bm-2026-okonomiplan_2026-2029_kstvedtak_#/generic/summary/prfrev"
+  },
+  "sa-vedt": {
+   "publisher": "Sande kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2026/sande/bm-2026-okonomiplan_2026-2029_kstvedtak_#/generic/summary/budprp"
+  },
+  "sa-oppv": {
+   "publisher": "Sande kommune",
+   "title": "Budsjett 2026 og økonomiplan 2026–2029: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2026/sande/bm-2026-okonomiplan_2026-2029_kstvedtak_#/budsa/orgstructuremain/20"
+  },
+  "sa-tert": {
+   "publisher": "Sande kommune",
+   "title": "Tertialrapport, 2. tertial 2026: Økonomisk oversikt",
+   "url": "https://pub.framsikt.net/2026/sande/mr-202608-2tertial26#/generic/summary/centralstatusandintroduction"
+  },
+  "sa-bakgr": {
+   "publisher": "Sande kommune",
+   "title": "Bakgrunn for omstruktureringa av Sandeskulen",
+   "url": "https://www.sande.kommune.no/tenester/oppvekst/grunnskule/omstrukturering-av-sandeskulen/bakgrunn-for-omstruktureringa/"
+  },
+  "sa-skyssk": {
+   "publisher": "Sande kommune",
+   "title": "Oppdatert skuleskyss",
+   "url": "https://www.sande.kommune.no/tenester/oppvekst/grunnskule/omstrukturering-av-sandeskulen/skuleskyss/"
+  },
+  "sa-des": {
+   "publisher": "Sande kommune",
+   "title": "Kva bestemte kommunestyret 8. desember 2026",
+   "url": "https://www.sande.kommune.no/aktuelt/kva-bestemte-kommunestyret-8-desember.206914.aspx"
+  },
+  "sa-esk": {
+   "publisher": "Sande kommune",
+   "title": "Innføring av eigedomsskatt i 2026",
+   "url": "https://www.sande.kommune.no/aktuelt/innforing-av-eigedomsskatt-i-2026.198997.aspx"
+  },
+  "sa-ber": {
+   "publisher": "Sande kommune",
+   "title": "Samla beredskapen på ytre Søre Sunnmøre",
+   "url": "https://www.sande.kommune.no/aktuelt/samla-beredskapen-pa-ytre-sore-sunnmore.206316.aspx"
+  }
+ }
+}

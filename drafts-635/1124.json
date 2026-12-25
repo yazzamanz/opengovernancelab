@@ -1,0 +1,434 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "I 2029 kommer helsebygget, nye ansatte og den høyeste gjelden på samme tid",
+  "facts": [
+   "so-bygg",
+   "so-folk",
+   "so-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen planlegger å kjøpe et bygg på Tjora i 2029 og bruke det som helsebygg. Fra samme år er det satt av flere titalls millioner kroner i året til bemanning.",
+   "facts": [
+    "so-bygg",
+    "so-tjora",
+    "so-folk"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren regnet med at gjelden ligger over kommunens eget mål i hele planen, og langt over i 2029. Flertallet i kommunestyret vil låne mindre enn foreslått.",
+   "facts": [
+    "so-gjeld",
+    "so-laan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Reserven som settes av til økte behov i 2027 og 2028, går med til drift av nye bygg i 2029. Da er det lite å gå på hvis noe blir dyrere.",
+   "facts": [
+    "so-reserve"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Helsebygget på Tjora",
+   "when": "2029",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kjøpet er lagt til 2029 og er det største enkeltbeløpet i planen for helse og omsorg. Flertallet har beholdt det og vil bruke av sparepengene for å låne mindre.",
+    "facts": [
+     "so-bygg",
+     "so-tjora",
+     "so-fast"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folkene må være på plass når bygget åpner. Rekruttering og opplæring må derfor begynne i god tid før 2029, men planen har nesten ikke penger til bemanning før da.",
+    "facts": [
+     "so-folk"
+    ]
+   }
+  },
+  {
+   "title": "Ny skole og ny barnehage",
+   "when": "Høsten 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Jåsund skole tas i bruk fra høsten 2028. Myklebust barnehage åpner samme høst, og barnehagene Snøde og Sømme blir en del av den.",
+    "facts": [
+     "so-skole",
+     "so-fast"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "To store åpninger på samme tid krever mye av de samme lederne og av dem som følger opp byggene. Foreldrene bør tidlig få vite hvor barna skal gå.",
+    "facts": [
+     "so-skole"
+    ]
+   }
+  },
+  {
+   "title": "Mer penger til skolene og billigere barnehage",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Flertallet gir skolene mer penger hvert år og gjennomfører ikke det foreslåtte kuttet i bemanning i barnehagene. Barnehageplassen blir billigere for foreldrene fra august 2027.",
+    "facts": [
+     "so-skolepenger",
+     "so-norm",
+     "so-pris"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skolene får mer ro til å planlegge. Samtidig skal andre deler av kommunen fortsatt spare, blant annet hjemmetjenesten.",
+    "facts": [
+     "so-skolepenger",
+     "so-spar"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Vil hjelpe flere hjemme, men sparer på hjemmetjenesten",
+   "kind": "analyse",
+   "text": "Sola vil være en hjemmetjeneste-kommune. Likevel får en mindre del av innbyggerne over 80 år hjemmetjenester enn i landet, og en større del bor på institusjon. Hjemmetjenesten har samtidig fått et sparekrav fra 2027.",
+   "facts": [
+    "hjemme",
+    "inst",
+    "so-hjem",
+    "so-spar"
+   ]
+  },
+  {
+   "title": "Et bygg kan kjøpes, men folkene må finnes",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Tallet på folk i jobb er ventet å vokse, men mindre enn kommunens behov for ansatte. Et nytt bygg hjelper bare hvis noen kan jobbe der.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "tf",
+    "so-folk"
+   ]
+  },
+  {
+   "title": "Ny skole mens elevtallet går litt ned",
+   "kind": "analyse",
+   "text": "Tallet på barn fra 6 til 15 år er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Jåsund skole gir økte driftsutgifter fra 2028. Veksten kan likevel være stor i ett område og svak i et annet.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "so-skole",
+    "so-skoledrift"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere folk til helsebygget?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret bør se en plan for bemanningen før kjøpet, ikke etterpå.",
+    "facts": [
+     "so-bygg",
+     "so-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Åpne bygget i trinn",
+     "gives": "Dere kan tilpasse åpningen til hvor mange ansatte dere får tak i.",
+     "costs": "Deler av et dyrt bygg står tomme en stund.",
+     "facts": [
+      "so-bygg",
+      "so-folk"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi ungdom små stillinger, slik Gjesdal gjør",
+     "gives": "Flere blir kjent med arbeidet og kan søke jobb senere.",
+     "costs": "Unge trenger opplæring og kan ikke erstatte fagfolk.",
+     "facts": [
+      "so-ungdom"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv digitalt tilsyn på dagens institusjon først",
+     "gives": "De ansatte kan verktøyene når de flytter.",
+     "costs": "Opplæringen tar tid fra dem som er på vakt nå.",
+     "facts": [
+      "so-tilsyn"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal gjelden ned til målet?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Flertallet har pekt på salg av tomter, sparepenger og enklere bygg. Det gjenstår å bestemme hvor raskt målet skal nås.",
+    "facts": [
+     "so-laan",
+     "so-bygglikt",
+     "so-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Eiendom",
+     "title": "Lag en liste med år for hver tomt og hvert tomme bygg som skal selges",
+     "gives": "Lånene blir mindre, og dere slipper å vedlikeholde tomme bygg.",
+     "costs": "Prisen er usikker, og tomta er borte hvis dere trenger den senere.",
+     "facts": [
+      "so-tomt",
+      "so-laan"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk samme tegninger når dere bygger flere av samme type",
+     "gives": "Kan gi lavere pris og færre feil.",
+     "costs": "Bygget passer kanskje dårligere til stedet og brukerne.",
+     "facts": [
+      "so-bygglikt"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Vedta en årlig grense for nye lån etter 2029",
+     "gives": "Målet blir synlig i hver sak.",
+     "costs": "Nødvendig vedlikehold kan bli skjøvet ut og bli dyrere.",
+     "facts": [
+      "so-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kan flere få hjelp hjemme?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at noen som bor fast på institusjon, ikke har store hjelpebehov. Det kan tyde på at de mangler et godt nok tilbud hjemme.",
+    "facts": [
+     "so-hjem2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Tilby trening og tilpasning av boligen tidlig",
+     "gives": "Flere kan klare seg selv lenger.",
+     "costs": "Virkningen kommer sent og er vanskelig å måle.",
+     "facts": [
+      "so-hjem",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Spør eldre hva som må til for å bo trygt hjemme eller i omsorgsbolig",
+     "gives": "Tilbudet treffer bedre det folk faktisk trenger.",
+     "costs": "Kan skape forventninger dere ikke har penger til å innfri.",
+     "facts": [
+      "so-hjem2"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen viser flertallets budsjett under «Kommunestyrets vedtak». Vi har lest budsjettet, men ikke møteprotokollen.",
+  "Tallene for gjelden er fra kommunedirektørens forslag. Vi har ikke funnet en ny beregning etter flertallets endringer. De kan heller ikke sammenlignes med SSBs tall.",
+  "Framskrivingen gjelder hele kommunen og sier ikke hvor i Sola elevtallet vokser."
+ ],
+ "own_facts": {
+  "so-bygg": {
+   "source": "lev",
+   "statement": "Forslaget til plan har kjøpet av helsebygget i 2029, som det klart største enkeltbeløpet i investeringene for levekår.",
+   "quotes": [
+    "HelsebyggLenke åpnes i sprettoppvindu | 641 307 | 2 000 | 2 000 | 616 500 | 0 | 620 500"
+   ]
+  },
+  "so-tjora": {
+   "source": "flertall",
+   "statement": "Flertallets budsjett bruker av disposisjonsfondet, kommunens sparepenger, i 2029 for å låne mindre til kjøpet av helsebygg på Tjora.",
+   "quotes": [
+    "det av 50 millioner fra disposisjonsfond til økt egenfinansering som følge av den historisk store",
+    "helsesatsningen kjøp av helsebygg på Tjora."
+   ]
+  },
+  "so-fast": {
+   "source": "pres",
+   "statement": "Flertallet skriver at alle store prosjekter ligger fast.",
+   "quotes": [
+    "Alle store prosjekter ligger fast"
+   ]
+  },
+  "so-folk": {
+   "source": "lev",
+   "statement": "Til bemanning av helsebygget er det satt av et lite beløp i 2028 og flere titalls millioner kroner i året fra 2029.",
+   "quotes": [
+    "Bemanning helsebygg Lenke åpnes i sprettoppvindu | Levekår fagstab | 0 | 1 000 | 40 000 | 40 000"
+   ]
+  },
+  "so-gjeld": {
+   "source": "hoved",
+   "statement": "Kommunedirektøren beregnet at gjelden uten startlån ligger over kommunens eget mål i alle år fra 2027 til 2030. Den er høyest i 2029, langt over målet, og litt lavere i 2030.",
+   "quotes": [
+    "Gjeldsgraden eksklusive startlån er beregnet til 75 prosent i 2027, 77 prosent i 2028, 93 prosent i 2029 og 89 prosent i 2030.",
+    "betydelig over kommunens målsetting på 70 prosent"
+   ]
+  },
+  "so-laan": {
+   "source": "flertall",
+   "statement": "Flertallet har redusert låneopptaket hvert år i planen gjennom salg av tomter og mer penger overført fra driften.",
+   "quotes": [
+    "For å sikre lavere gjeldsgrad og ansvarlig økonomisk handlingsrom også for fremtiden har låneopptaket",
+    "blitt redusert hvert år i økonomiplanen gjennom salg av tomter og økt overføring fra drift."
+   ]
+  },
+  "so-reserve": {
+   "source": "hoved",
+   "statement": "I 2029 er det ikke satt av en reserve til framtidige utgifter, slik det er i 2027 og 2028. Pengene går i hovedsak til bemanning og drift av nye bygg, blant annet helsebygget.",
+   "quotes": [
+    "Det er ikke avsatt tilsvarende reserve i 2029. Dette skyldes at handlingsrommet i hovedsak benyttes til bemanning og drift av nye bygg som tas i bruk i løpet av året, herunder helsebygget"
+   ]
+  },
+  "so-skole": {
+   "source": "opp",
+   "statement": "Jåsund skole tas i bruk fra skoleåret som starter høsten 2028. Myklebust barnehage åpner høsten 2028, og barnehagene Snøde og Sømme går inn i den.",
+   "quotes": [
+    "Jåsund skole ferdigstilles og tas i bruk fra skoleåret 2028/29.",
+    "Myklebust barnehage ferdigstilles og blir klar for oppstart fra høsten 2028. To av de eksisterende barnehagene, Snøde og Sømme, innlemmes i den nye barnehagen."
+   ]
+  },
+  "so-skoledrift": {
+   "source": "opp",
+   "statement": "Drift av Jåsund skole gir økte utgifter fra 2028, og mer fra 2029.",
+   "quotes": [
+    "Drift av Jåsund skole fra og med skoleåret 2028/29Lenke åpnes i sprettoppvindu | Skoler | 0 | 5 500 | 10 300 | 10 300"
+   ]
+  },
+  "so-skolepenger": {
+   "source": "flertall",
+   "statement": "Flertallet øker rammen for skolene med flere millioner kroner i året.",
+   "quotes": [
+    "Økning i rammen for skole                        0      5 000         5 000"
+   ]
+  },
+  "so-norm": {
+   "source": "flertall",
+   "statement": "Forslaget om å spare på bemanningen i barnehagene er tatt ut av budsjettet.",
+   "quotes": [
+    "Pedagognorm barnehage                      -1 000       1 000              0"
+   ]
+  },
+  "so-pris": {
+   "source": "flertall",
+   "statement": "Høyeste pris for en barnehageplass settes ned fra august 2027.",
+   "quotes": [
+    "Maksimal foreldrebetaling i barnehage reduseres fra 1 200 kroner til 1 000 kroner per måned fra august"
+   ]
+  },
+  "so-spar": {
+   "source": "lev",
+   "statement": "Hjemmetjenesten har et sparekrav i alle år fra 2027 til 2030.",
+   "quotes": [
+    "Omstilling hjemmetjenesteLenke åpnes i sprettoppvindu | Hjemmetjenester | -2 000 | -2 000 | -2 000 | -2 000"
+   ]
+  },
+  "so-hjem": {
+   "source": "lev",
+   "statement": "Sola har som mål å være en hjemmetjeneste-kommune, der dekningen av institusjonsplasser på sikt ikke bør øke.",
+   "quotes": [
+    "Sola har som mål å være en hjemmetjeneste-kommune, slik at dekningsgraden for institusjonsplasser på sikt ikke bør øke."
+   ]
+  },
+  "so-hjem2": {
+   "source": "lev",
+   "statement": "Kommunen skriver at en del av dem som har langtidsopphold, ikke har omfattende behov for hjelp, og at flere kanskje kan få oppfølging hjemme.",
+   "quotes": [
+    "Tallene peker på at en del av tjenestemottakere på langtidsopphold ikke har omfattende bistandsbehov.",
+    "kan indikere et potensial for å tilrettelegge for at flere med lavere bistandsbehov får oppfølging i hjemmet i stedet for institusjonsplass"
+   ]
+  },
+  "so-tilsyn": {
+   "source": "lev",
+   "statement": "Det er satt av penger til digitalt tilsyn på institusjon hvert år i planen.",
+   "quotes": [
+    "Digital tilsyn institusjon - driftskostnader Lenke åpnes i sprettoppvindu | Levekår fagstab | 100 | 100 | 100 | 100"
+   ]
+  },
+  "so-ungdom": {
+   "source": "flertall",
+   "statement": "Flertallet vil ha en sak våren 2027 om små stillinger for ungdomsskoleelever, slik Gjesdal har.",
+   "quotes": [
+    "Gjesdal kommune tilbyr 10%-stillinger til ungdomsskoleelever for jobb i barnehage, SFO og",
+    "Kommunestyret ber kommunedirektøren fremme en sak våren 2027 for å se på"
+   ]
+  },
+  "so-bygglikt": {
+   "source": "flertall",
+   "statement": "Flertallet ber om en ny strategi der bygg av samme type bygges likt.",
+   "quotes": [
+    "Bygg av samme type bør bygges likt, etter standard type bygg"
+   ]
+  },
+  "so-tomt": {
+   "source": "flertall",
+   "statement": "Flertallet skriver at kommunen må bli flinkere til å selge tomter, og at tomme bygg som venter på riving eller utvikling, fortsatt koster penger.",
+   "quotes": [
+    "Sola kommune må bli flinkere til å selge kommunale tomter som skal utvikles til bolig og næring.",
+    "bygg som står og venter på riving eller utvikling har fortsatt drift og vedlikeholdskostnader kommunen"
+   ]
+  }
+ },
+ "own_sources": {
+  "lev": {
+   "publisher": "Sola kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Levekår",
+   "url": "https://pub.framsikt.net/2027/sola/bm-2027-hptest#/budsa/orgstructuremain/3"
+  },
+  "opp": {
+   "publisher": "Sola kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/sola/bm-2027-hptest#/budsa/orgstructuremain/2"
+  },
+  "hoved": {
+   "publisher": "Sola kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtrekk",
+   "url": "https://pub.framsikt.net/2027/sola/bm-2027-hptest#/generic/summary/0feb1afc-8155-42fc-8239-20c24da7dcd3-cn"
+  },
+  "flertall": {
+   "publisher": "Sola kommune",
+   "title": "Budsjett og handlings- og økonomiplan 2027–2030 fra H, Ap, KrF, Sp, V og PS",
+   "url": "https://www.sola.kommune.no/_f/p1/ice2eeaf7-11a4-4345-aa43-c2512ab7d59f/hop-2027-2030-forslag-h-ap-krf-sp-v-ps.pdf"
+  },
+  "pres": {
+   "publisher": "Sola kommune",
+   "title": "Flertallets presentasjon av handlings- og økonomiplan 2027–2030",
+   "url": "https://www.sola.kommune.no/_f/p1/ib3f4003f-1257-4143-addb-cb8b7ddea912/posisjon-presentasjon-hop-2027-2030_kommunestyret2.pdf"
+  }
+ }
+}

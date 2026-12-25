@@ -1,0 +1,393 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "SSB venter at Nesna vokser. Planen må holde også om veksten uteblir.",
+  "facts": [
+   "pop:19-66:2026",
+   "pop:19-66:2030",
+   "ne-sprik",
+   "ne-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Gjelden går over kommunens eget tak fra 2028. Driften går i pluss, men netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, når ikke målet i noe år fram til 2030.",
+   "facts": [
+    "ne-gjeld",
+    "ne-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere bygger opp sparepenger fra nesten ingenting: {key:free_reserve:2025} prosent av inntektene i 2025. Det gjør at uventede utgifter fortsatt slår rett inn i driften.",
+   "facts": [
+    "key:free_reserve:2025",
+    "ne-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har noe mange små kommuner mangler: flere arbeidsplasser og folk som pendler inn. Spørsmålet er om de vil bo her.",
+   "facts": [
+    "ne-pendle"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Et stort investeringsår til vann, avløp og vei",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har store investeringer i vann og avløp, vei og driftsbygning. Kommunen skriver at den ikke renser avløpsvannet i dag, og må etablere rensing for å nå kravene.",
+    "facts": [
+     "ne-gjeld",
+     "ne-rens"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mye av dette kan vanskelig vente. Da er det andre byggeplaner som må tåle å bli flyttet når gjelden når taket.",
+    "facts": [
+     "ne-gjeld",
+     "ne-rens",
+     "ne-tiltross"
+    ]
+   }
+  },
+  {
+   "title": "Journalsystemet i helse må byttes",
+   "when": "Innen 1. juli 2027",
+   "status": "pågår",
+   "until": "2027-07-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Dagens system tar slutt 1. juli 2027. Et nytt er kjøpt sammen med Digitale Helgeland, og innføringen krever mye av de ansatte.",
+    "facts": [
+     "ne-epj"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det treffer de samme folkene som skal legge om turnuser og tjenester. Bestem hva som kan vente det første halvåret.",
+    "facts": [
+     "ne-epj"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt for næring",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet foreslo høyere sats for næring. Satsen for boliger og fritidsboliger er uendret.",
+    "facts": [
+     "ne-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningen kommer samme år som omstillingsprogrammet tar slutt. Fortell bedriftene hva de får igjen.",
+    "facts": [
+     "ne-skatt",
+     "ne-omst"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Veksten på papiret og veksten i bygda",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere fra 19 til 66 år går fra {pop:19-66:2026} til {pop:19-66:2030} på fire år. Men folketallet falt våren 2026, og kommunen skriver at prognosene spriker. Flere eldre venter alle.",
+   "facts": [
+    "pop:19-66:2026",
+    "pop:19-66:2030",
+    "ne-ned",
+    "ne-sprik"
+   ]
+  },
+  {
+   "title": "Helsehuset kommer etter at gjeldstaket er nådd",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Planen betaler for et forprosjekt, men ikke for selve bygget. Da er gjelden alt over taket.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "ne-hus",
+    "ne-gjeld"
+   ]
+  },
+  {
+   "title": "To ulike svar om avløpet",
+   "kind": "analyse",
+   "text": "SSB oppgir at andelen innbyggere på anlegg der rensekravet er oppfylt, er høyere enn i landet. Kommunen skriver at den ikke renser i dag. Finn ut hva som er riktig før dere låner.",
+   "facts": [
+    "rens",
+    "ne-rens"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får flere eldre plass når gjelden er over taket?",
+   "when": "Forprosjektet 2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er få omsorgsleiligheter, og de eldste blir flere. Et nytt byggetrinn vil komme på toppen av gjelden i planen.",
+    "facts": [
+     "ne-kap",
+     "ne-hus",
+     "ne-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Be forprosjektet vise en liten, en middels og ingen utbygging",
+     "gives": "Dere ser hva hver plass koster før dere velger.",
+     "costs": "Tar lengre tid enn å tegne én løsning.",
+     "facts": [
+      "ne-hus"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Få private eller et borettslag til å bygge leiligheter nær Havnetunet",
+     "gives": "Flere kan flytte tidlig, uten at alt lånes av kommunen.",
+     "costs": "Avhenger av at noen vil bygge og kjøpe.",
+     "facts": [
+      "ne-kap",
+      "ne-gjeld"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bygg ut varsling og tilsyn hjemme samtidig med ny journal",
+     "gives": "Flere kan bo hjemme mens dere planlegger.",
+     "costs": "Mye nytt på én gang for de ansatte.",
+     "facts": [
+      "ne-epj",
+      "ne-kap"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere dem som pendler inn, til å bli boende?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Omstillingsprogrammet er i siste år, og en ny næringsplan skal vedtas. Arbeidsplassene er her, men mange bor et annet sted.",
+    "facts": [
+     "ne-omst",
+     "ne-pendle"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Gå til bedriftene og spør de ansatte hva som skal til",
+     "gives": "Tiltakene treffer det folk faktisk mangler.",
+     "costs": "Bedriftene må sette av tid.",
+     "facts": [
+      "ne-pendle"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Gjør prøveboingen fast, og tilby kjøp etterpå",
+     "gives": "Bygger på noe som alt har virket.",
+     "costs": "Boligene kan ikke brukes til andre imens.",
+     "facts": [
+      "ne-prove"
+     ]
+    },
+    {
+     "field": "Kultur",
+     "title": "Gi hver ny familie en fadder og en fast møteplass",
+     "gives": "Koster lite og gjør det lettere å bli.",
+     "costs": "Hviler på frivillige som kan bli slitne.",
+     "facts": [
+      "ne-prove"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere sykepleiere til å komme og bli?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget har penger til å få tak i sykepleiere i 2027. Mangelen i kommunene rundt vil merkes her også.",
+    "facts": [
+     "ne-syk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Bruk pengene på å beholde dem dere har, ikke bare på nye",
+     "gives": "Den som blir, trenger ikke læres opp.",
+     "costs": "Andre yrker kan spørre hvorfor ikke de får.",
+     "facts": [
+      "ne-syk"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "La andre yrker ta oppgaver som ikke krever sykepleier",
+     "gives": "Dere trenger færre å lete etter.",
+     "costs": "Krever opplæring og klare grenser for ansvar.",
+     "facts": [
+      "ne-syk",
+      "ne-epj"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest formannskapets forslag fra 18. november 2026. Kommunestyret skulle behandle det 9. desember, men vi har ikke funnet vedtaket.",
+  "Folketallene er framskrivinger. For Nesna er de ekstra usikre, og noen få familier kan endre bildet.",
+  "Vi vet ikke hvorfor SSB og kommunen sier ulike ting om avløpet."
+ ],
+ "own_facts": {
+  "ne-gjeld": {
+   "source": "p",
+   "statement": "Netto lånegjeld er i planen under kommunens tak i 2027 og over taket fra 2028 til 2030. Det er lagt opp til store investeringer i vann og avløp, vei og driftsbygning i 2027.",
+   "quotes": [
+    "Netto lånegjeld 63,7% 77,9% 81,6% 81,1%",
+    "Med de planlagte investeringene vil dette nivået overstiges i",
+    "Tiltak Hovedplan V/A 60 000 40 000 10 000 10 000",
+    "Oppgradering vei 37 000 12 333 12 333 12 334",
+    "Brannstasjon / driftsbygning 11 200 11 200"
+   ]
+  },
+  "ne-tiltross": {
+   "source": "p",
+   "statement": "Kommunen skriver at gjeldsgraden må øke, også når virksomhetene omstiller så langt det er mulig, og at behovene fra flere eldre vil få den til å øke videre.",
+   "quotes": [
+    "virksomhetene omstiller så langt det er mulig, er det ikke mulig å unngå økning i gjeldsgraden.",
+    "fremtiden som igjen gjør at gjeldsgraden vil fortsette å øke."
+   ]
+  },
+  "ne-res": {
+   "source": "p",
+   "statement": "Netto driftsresultat er positivt hvert år i planen, men når ikke kommunens eget mål i noe år.",
+   "quotes": [
+    "driftsinntektene. Kommunens finansielle måltall er 2% av driftsinntektene. Dette nås ikke i",
+    "Netto driftsresultat 0,8% 0,9% 1,1% 1,5%"
+   ]
+  },
+  "ne-fond": {
+   "source": "p",
+   "statement": "Kommunen skriver at den har stått uten sparepenger etter mange år med dårlige resultater. Planen bygger opp disposisjonsfondet hvert år, til like under målet i 2030.",
+   "quotes": [
+    "Etter mange år med dårlige resultater står Nesna kommune uten reserver i form av",
+    "Disposisjonsfond 4,1% 5,1% 6,3% 7,8%",
+    "Disposisjonsfond 8% Netto lånegjeld 75 %"
+   ]
+  },
+  "ne-sprik": {
+   "source": "p",
+   "statement": "Kommunen skriver at prognosene for folketallet spriker mye. SSB viser stor vekst fram mot 2050, og Telemarksforsking har langt mer moderate tall.",
+   "quotes": [
+    "gjelder totalt folketall er det betydelige sprik i prognosene, der SSBs tall indikerer betydelig",
+    "folketallsvekst i Nesna fram mot 2050, mens Telemarksforskning har langt mer moderate tall"
+   ]
+  },
+  "ne-ned": {
+   "source": "p",
+   "statement": "Folketallet gikk ned i løpet av andre kvartal 2026.",
+   "quotes": [
+    "innbyggere. I begynnelsen av andre kvartal 2026 var det 1812 innbyggere i Nesna, men det",
+    "sank til 1780 ved utgangen av kvartalet."
+   ]
+  },
+  "ne-pendle": {
+   "source": "p",
+   "statement": "Langt flere pendler inn til Nesna enn ut. Arbeidsplassene blir flere, men tallet på folk i arbeid som bor i Nesna, vokser bare svakt.",
+   "quotes": [
+    "154 personer pendler ut av kommunen og 254 pendler inn i kommunen",
+    "Det er fortsatt vekst i antall arbeidsplasser på Nesna, men bare en svak vekst i sysselsatte"
+   ]
+  },
+  "ne-prove": {
+   "source": "p",
+   "statement": "Kommunen skriver at ordningen med å prøve å bo i Nesna har vært vellykket så langt, og at flere har flyttet dit.",
+   "quotes": [
+    "tiltaket har vært vellykket så langt, med god utleie av boliger og flere som har flyttet til Nesna."
+   ]
+  },
+  "ne-omst": {
+   "source": "p",
+   "statement": "Omstillingsprogrammet er inne i sitt siste år. I 2027 skal kommunen vedta en ny organisering av næringsarbeidet og en ny næringsplan.",
+   "quotes": [
+    "i Nesna skal inn i sitt siste år",
+    "på en god måte, vedta en ny organisering av næringsarbeidet i Nesna og vedta en ny"
+   ]
+  },
+  "ne-rens": {
+   "source": "p",
+   "statement": "Kommunen skriver at den ikke renser avløpsvannet i dag, og at den må etablere rensing for å nå kravene.",
+   "quotes": [
+    "Vi renser ikke avløpsvann i dag, og må",
+    "dermed etablere denne rensingen for å nå kravene."
+   ]
+  },
+  "ne-epj": {
+   "source": "p",
+   "statement": "Dagens journalsystem i helse tar slutt 1. juli 2027. Et nytt system er kjøpt sammen med Digitale Helgeland. Kommunen venter at innføringen krever mye penger og mange folk.",
+   "quotes": [
+    "Eksisterende journalsystem (EPJ) har sendt oppsigelse og har “end of life” 01.07.2027.",
+    "prosess som krever mye ressurser både i form av økonomiske og menneskelige"
+   ]
+  },
+  "ne-hus": {
+   "source": "p",
+   "statement": "Planen har penger til et forprosjekt for Nesna Helsehus i 2027 og 2028, særlig med tanke på demens. Selve utbyggingen er ikke blant investeringene i planen.",
+   "quotes": [
+    "Forprosjekt Nesna Helsehus 1 500 800 700",
+    "Helsehus til å imøtekomme nåværende og fremtidige behov, særlig innen demensomsorgen.",
+    "byggetrinn vil både kunne øke kapasiteten der det trengs"
+   ]
+  },
+  "ne-kap": {
+   "source": "p",
+   "statement": "Kommunen har få omsorgsleiligheter å tilby, og hjemmetjenesten merker alt at flere eldre bor hjemme.",
+   "quotes": [
+    "flere hjemmeboende eldre. Kapasiteten på omsorgsleiligheter er begrenset."
+   ]
+  },
+  "ne-syk": {
+   "source": "p",
+   "statement": "Forslaget setter av penger i 2027 til tiltak for å få tak i sykepleiere. Kommunen venter at mangelen på folk i kommunene rundt vil merkes i Nesna.",
+   "quotes": [
+    "budsjettet til spissede rekrutteringstiltak for sykepleiere.",
+    "rekrutteringsutfordringer smitte fra omkringliggende kommuner."
+   ]
+  },
+  "ne-skatt": {
+   "source": "p",
+   "statement": "Formannskapet foreslo høyere eiendomsskatt for næring i 2027. Satsen for boliger og fritidsboliger er uendret.",
+   "quotes": [
+    "3.3 Eiendomsskattesatsen for næring settes til 5,15 ‰, økning på 1 ‰ fra 2026.",
+    "3.2 Eiendomsskattesatsen for boliger/fritid settes til 1,65 ‰, samme nivå som"
+   ]
+  }
+ },
+ "own_sources": {
+  "p": {
+   "publisher": "Nesna kommune",
+   "title": "Formannskapets forslag til økonomiplan 2027–2030 og årsbudsjett 2027",
+   "url": "https://www.nesna.kommune.no/_f/p1/i1a6ffe2f-ddde-4f21-ba41-4619380c53e7/ok_plan_2027-2030_formannskap.pdf"
+  }
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere sa nei til høyere skatt. Regningen kommer fra 2028, samtidig med det store bygget.",
+  "facts": [
+   "su-skatt",
+   "su-spar",
+   "su-hus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret holdt eiendomsskatten uendret i 2027. Budsjettet går med underskudd før fond, og mer enn ti millioner kroner hentes fra sparepengene.",
+   "facts": [
+    "su-skatt",
+    "su-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kravet om innsparing øker i 2028 og igjen i 2029. Samtidig starter de store utgiftene til nytt tjenestehus, og gjelden vokser videre fram til 2029.",
+   "facts": [
+    "su-spar",
+    "su-spar2",
+    "su-spar3",
+    "su-hus",
+    "su-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere driver allerede billigere enn like kommuner. Derfor er det lite igjen av enkle kutt, og 2027 er året for å finne ut hva som skal gjøres annerledes.",
+   "facts": [
+    "su-lav",
+    "su-flate",
+    "su-spar"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Større krav til innsparing",
+   "when": "Fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret la mer innsparing på alle tre kommunalområder fra 2028, og enda mer fra 2029. I 2027 fikk oppvekst og helse litt mer enn kommunedirektøren foreslo.",
+    "facts": [
+     "su-spar",
+     "su-spar2",
+     "su-spar3"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Etter vår utregning er den ekstra innsparingen i 2029 omtrent like stor som inntekten dere sa nei til. Tiltakene må være klare før budsjettet for 2028.",
+    "facts": [
+     "su-spar",
+     "su-spar2",
+     "su-spar3",
+     "su-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Nytt tjenestehus",
+   "when": "Forprosjekt i 2027, bygging fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har flere hundre millioner kroner til et nytt tjenestehus fram til 2030. Tomt, parkering, inventar, utstyr og velferdsteknologi er ikke med i summen.",
+    "facts": [
+     "su-hus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den endelige prisen blir altså høyere enn tallet i planen. Be om hele regningen, også for driften, før dere sier ja til å bygge.",
+    "facts": [
+     "su-hus",
+     "su-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Nytt renseanlegg med Ålesund",
+   "when": "2027 og 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sula har satt av penger til sin del av et felles renseanlegg med Ålesund i 2027 og 2028. Rentene på lånene skal dekkes av høyere kommunale gebyrer.",
+    "facts": [
+     "su-rens",
+     "su-gebyr"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avløpsgebyret er alt høyere enn i landet. Innbyggerne bør få vite tidlig hvor mye det vil øke, og hvorfor.",
+    "facts": [
+     "su-gebyr",
+     "gebyr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Lite å gå på hvis renten stiger",
+   "kind": "analyse",
+   "text": "Kommunens egen plan viser gjeld langt over målet og sparepenger langt under. Også SSB viser høyere gjeld enn i landet. Da kan en dårlig nyhet om renter eller priser fort bli et nytt kutt.",
+   "facts": [
+    "su-gjeld",
+    "su-fond",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Få på institusjon, men mange heldøgnsplasser",
+   "kind": "analyse",
+   "text": "SSB viser en lav andel over 80 år på institusjon. Kommunen mener likevel at den har ganske mange heldøgns plasser. Det kan komme av hvordan plassene regnes. Bli enige om tallet før dere bestemmer hvor stort tjenestehuset skal være.",
+   "facts": [
+    "inst",
+    "su-dekning",
+    "su-hus"
+   ]
+  },
+  {
+   "title": "Færre elever, men ikke lettere skoler",
+   "kind": "analyse",
+   "text": "Tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Likevel melder skolene om press, fordi mer av ressursene bindes til enkeltelever. Flere velger også private skoler utenfor kommunen.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "su-elev",
+    "su-privat"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal innsparingen fra 2028 komme fra?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at flere flate kutt kan føre til lovbrudd og tjenester som ikke er forsvarlige. Da må selve måten å jobbe på endres.",
+    "facts": [
+     "su-flate",
+     "su-spar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La KI og enkle verktøy ta fakturaer, post og utkast til notater",
+     "gives": "Kan gi ansatte mer tid til innbyggerne.",
+     "costs": "Koster opplæring først. Gevinsten er usikker og må måles.",
+     "facts": [
+      "su-flate",
+      "su-spar"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bruk årsturnus og vakter som går mellom avdelinger flere steder",
+     "gives": "Bokollektivene har gode erfaringer med slike vakter.",
+     "costs": "Ansatte må være med fra start. Ikke alle vil ønske å bytte avdeling.",
+     "facts": [
+      "su-turnus"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del små fagmiljøer med nabokommunene",
+     "gives": "Mindre sårbart når noen slutter eller er syke.",
+     "costs": "Dere får mindre styring alene, og avtaler tar tid.",
+     "facts": [
+      "su-fag"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må være avklart før tjenestehuset bygges?",
+   "when": "I forprosjektet i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Behovet er reelt, men gjelden er høy.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2040",
+     "su-gjeld",
+     "su-hus"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Del bygget i trinn, med helsedelen først",
+     "gives": "Dere kan stoppe eller endre underveis.",
+     "costs": "Kan bli dyrere samlet, og andre må vente på nye lokaler.",
+     "facts": [
+      "su-hus",
+      "su-innhold"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bruk noe av investeringsfondet i stedet for lån",
+     "gives": "Lavere renteutgifter hvert år.",
+     "costs": "Dere mister avkastning og har mindre å ta av senere.",
+     "facts": [
+      "su-invfond",
+      "su-gjeld"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lag plan for bemanning og nattilsyn med sensorer før tegningene er ferdige",
+     "gives": "Bygget passer til de folkene dere faktisk kan få.",
+     "costs": "Forprosjektet kan ta lengre tid.",
+     "facts": [
+      "su-hus",
+      "per80:2040"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skole- og barnehagebygg trenger dere?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen for barnehage- og skolebygg er ventet til behandling våren 2027. Året etter er det satt av penger til å forberede en ny barnehage.",
+    "facts": [
+     "su-plan",
+     "su-bhg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Åpne ledige rom for kulturskole og grupper på ettermiddagen",
+     "gives": "Kulturskolen har lang venteliste og mangler egnede lokaler.",
+     "costs": "Krever tilsyn, lagring og avtaler om bruken.",
+     "facts": [
+      "su-kultur",
+      "pop:6-15:2030"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Spør familiene hvorfor noen velger skole utenfor kommunen",
+     "gives": "Dere får vite hva som må bli bedre.",
+     "costs": "Gir forventninger dere må følge opp.",
+     "facts": [
+      "su-privat"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Bestem behovet for ny barnehage først når skolebyggene er vurdert",
+     "gives": "Dere unngår å bygge mer enn dere trenger.",
+     "costs": "Slitte barnehager kan måtte vente lenger.",
+     "facts": [
+      "su-bhg",
+      "su-plan",
+      "pop:1-5:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet i vedtaket hvilke tilbud som skal endres for å nå innsparingen fra 2028.",
+  "Flere kapitler i budsjettet er skrevet før vedtaket. Der tallene er ulike, har vi brukt de vedtatte.",
+  "Tallene for eldre og barn er framskrivinger og kan endre seg."
+ ],
+ "own_facts": {
+  "su-skatt": {
+   "source": "ov",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten i 2027, noe som var ventet å gi litt over ti millioner kroner i året. Kommunestyret holdt satsen uendret.",
+   "quotes": [
+    "Auken er venta å gi om lag 12 millionar kroner i årlege inntekter.",
+    "Kommunestyret vedtok å halde eigedomsskatten uendra på 2 promille."
+   ]
+  },
+  "su-res": {
+   "source": "ov",
+   "statement": "I det vedtatte budsjettet er netto driftsresultat for 2027 negativt, og det skal brukes mer enn ti millioner kroner av disposisjonsfondet.",
+   "quotes": [
+    "I vedtatt budsjett for 2027 er det budsjettert med bruk av disposisjonsfond på 10,9 mill kr.",
+    "Netto drifstresultat i vedtatt budsjett for 2027 er minus 17,6 mill."
+   ]
+  },
+  "su-spar": {
+   "source": "opp",
+   "statement": "Kommunestyret økte innsparingskravet for oppvekst i 2028 og doblet økningen fra 2029. I 2027 fikk oppvekst en million kroner mer enn kommunedirektøren foreslo.",
+   "quotes": [
+    "| 0 | -2 750 | -5 500 | -5 500",
+    "| 1 000 | 1 000 | 1 000 | 1 000",
+    "Oppvekst. Auke i budsjettert innsparing for åra 2028-2030"
+   ]
+  },
+  "su-spar2": {
+   "source": "hel",
+   "statement": "Kommunestyret økte innsparingskravet for helse og meistring i 2028 og doblet økningen fra 2029. I 2027 fikk området en million kroner mer enn kommunedirektøren foreslo.",
+   "quotes": [
+    "| 0 | -2 500 | -5 000 | -5 000",
+    "Helse og meistring. Auke i budsjettert innsparing for åra 2028-2030",
+    "Helse og meistring. Auke i budsjettramme samanlikna med forslag kom.dir"
+   ]
+  },
+  "su-spar3": {
+   "source": "org",
+   "statement": "Kommunestyret økte innsparingskravet for organisasjon og samfunn i 2028 og doblet økningen fra 2029.",
+   "quotes": [
+    "| 0 | -750 | -1 500 | -1 500",
+    "Organisasjon og samfunn. Auke i budsjettert innsparing for åra 2028-2030"
+   ]
+  },
+  "su-gjeld": {
+   "source": "ov",
+   "statement": "Netto lånegjeld er i det vedtatte budsjettet høyere enn ett års inntekter i 2027, stiger til 2029 og går litt ned i 2030. Målet er å komme under ett års inntekter innen 2040.",
+   "quotes": [
+    "Netto lånegjeld i prosent av brutto driftsinntekter | 100% innan 2040 | 127,8% | 134% (2028), 140% (2029), 135% (2030)"
+   ]
+  },
+  "su-fond": {
+   "source": "ov",
+   "statement": "Disposisjonsfondet er i hele perioden 2027–2030 på halvparten av kommunens mål eller mindre.",
+   "quotes": [
+    "Disposisjonsfond i prosent av brutto driftsinntekter | 10% | 3,5% | 3,6% (2028), 4,2% (2029), 5,0% (2030)"
+   ]
+  },
+  "su-hus": {
+   "source": "inv",
+   "statement": "Økonomiplanen har penger til forprosjekt for nytt tjenestehus i 2027 og til selve bygget i 2028, 2029 og 2030, i alt nær fire hundre millioner kroner. Inventar, utstyr, velferdsteknologi, byggelånsrenter, tomt og parkering er ikke med.",
+   "quotes": [
+    "| 6 000 | 120 000 | 120 000 | 148 750 | 394 750",
+    "Kostnader til inventar, utstyr, velferdsteknologi, byggelånsrenter, tomt og parkeringsanlegg er ikkje inkludert.",
+    "Budsjett i 2027 gjeld arbeid med forprosjekt."
+   ]
+  },
+  "su-rens": {
+   "source": "inv",
+   "statement": "Sula har satt av penger i 2027 og 2028 til sin andel av et nytt avløpsrenseanlegg sammen med Ålesund.",
+   "quotes": [
+    "| 130 600 | 53 300 | 0 | 0 | 183 900",
+    "Totalt for Ålesund og Sula er budsjettet på 2.114 mill. kroner."
+   ]
+  },
+  "su-gebyr": {
+   "source": "dr",
+   "statement": "Nye låneopptak er i stor grad knyttet til renseanlegget, og rentene skal dekkes av økte kommunale gebyrer.",
+   "quotes": [
+    "Nye låneopptak er i stor grad knytt til investering i renseanlegg. Desse rentene blir dekt via auke i kommunale gebyrer."
+   ]
+  },
+  "su-lav": {
+   "source": "kos",
+   "statement": "Netto driftsutgift per innbygger i Sula var i 2025 lavere enn i kommunegruppen Sula hører til, i fylket og i landet.",
+   "quotes": [
+    "Netto driftsutgift pr innbygger i Sula kommune var 72.490kr i 2025. Til samanlikning var gjennomnittet i Kostragruppe 1 på 77.581kr, gjennomsnitt i Møre og Romsdal var 80.556kr og landsgjennomsnittet var 79.258kr."
+   ]
+  },
+  "su-flate": {
+   "source": "oms",
+   "statement": "Kommunens omstillingsstrategi sier at flere flate kutt kan føre til lovbrudd, uforsvarlige tjenester og økt arbeidspress. Teknologi og kunstig intelligens skal tas mer i bruk der det kan redusere manuelt arbeid.",
+   "quotes": [
+    "Ytterlegare flate kutt vil kunne føre til lovbrot, uforsvarlege tenester og eit auka arbeidspress",
+    "kunstig intelligens og annan ny teknologi skal takast meir systematisk i bruk der det kan redusere manuelt arbeid"
+   ]
+  },
+  "su-dekning": {
+   "source": "oms",
+   "statement": "Kommunen skriver at den har en relativt høy dekning av heldøgns omsorgsplasser.",
+   "quotes": [
+    "Sula har i dag ein relativt høg dekningsgrad av heildøgns omsorgsplassar."
+   ]
+  },
+  "su-turnus": {
+   "source": "hel",
+   "statement": "Bokollektivene planlegger årsturnus fra 2028. Vakter som går mellom avdelinger, har gitt gode resultater.",
+   "quotes": [
+    "Planlagt innføring av årsturnus frå 2028",
+    "Bruk av flytvakter i turnus har gitt gode resultat gjennom auka fleksibilitet"
+   ]
+  },
+  "su-fag": {
+   "source": "org",
+   "statement": "Noen fagområder i kommunen har få medarbeidere og er sårbare ved fravær. Kommunen ser samarbeid med andre kommuner som en vei til større fagmiljøer.",
+   "quotes": [
+    "enkelte fagområde få medarbeidarar, noko som kan gi auka sårbarheit ved fråvær",
+    "Samarbeid med andre kommunar gir også moglegheiter for tilgang til større fagmiljø"
+   ]
+  },
+  "su-elev": {
+   "source": "opp",
+   "statement": "Skolene melder om økende press fordi flere elever har sammensatte behov og mer av ressursene bindes til individuelle tiltak.",
+   "quotes": [
+    "Skulane opplever eit aukande press som følgje av fleire elevar med samansette behov",
+    "Når stadig meir av ressursane blir bundne opp i individuelle tiltak"
+   ]
+  },
+  "su-privat": {
+   "source": "opp",
+   "statement": "Flere barn fra Sula går på private grunnskoler i nabokommunen enn før.",
+   "quotes": [
+    "I 2025 var det i alt 62 elevar frå Sula i ulike private grunnskular mot 36 i 2022."
+   ]
+  },
+  "su-kultur": {
+   "source": "opp",
+   "statement": "Kulturskolen har mer enn hundre barn og unge på venteliste, og mangler både bemanning og egnede lokaler.",
+   "quotes": [
+    "Med 128 barn og unge på venteliste er kapasiteten avgrensa av både bemanning og tilgang på eigna lokale."
+   ]
+  },
+  "su-invfond": {
+   "source": "inv",
+   "statement": "Investeringsfondet er ventet å være på langt over femti millioner kroner ved utgangen av 2026. Kommunen skriver at det kan brukes i stedet for lån: det gir lavere renteutgift, men også lavere avkastning.",
+   "quotes": [
+    "Ved utgangen av 2026 estimerer vi at saldo vil vere på rundt 78 mill.",
+    "Det kan f.eks brukes i staden for bruk av lån til å finansiere investeringar.",
+    "Negativ effekt: Redusert avkastning / renteinntekt"
+   ]
+  },
+  "su-innhold": {
+   "source": "hus",
+   "statement": "Forstudien nevner blant annet korttidsavdeling, omsorgsleiligheter, legekontor, base for hjemmetjenestene, bibliotek, kulturscene og kommunestyresal som mulig innhold i tjenestehuset.",
+   "quotes": [
+    "Korttidsavdeling med institusjonsplassar",
+    "Bibliotek, kulturscene og kommunestyresal"
+   ]
+  },
+  "su-plan": {
+   "source": "pl",
+   "statement": "Barnehage- og skolebruksplanen er under arbeid og ventes sluttbehandlet våren 2027.",
+   "quotes": [
+    "Barnehage- og skulebruksplan | 2026 | 2027 | Under arbeid. Forventa sluttbehandling vår 2027"
+   ]
+  },
+  "su-bhg": {
+   "source": "inv",
+   "statement": "Penger til forprosjekt for en framtidig barnehage er flyttet fra 2027 til 2028.",
+   "quotes": [
+    "Midlane skal nyttast til forprosjekt for framtidig barnehage. Løyvinga er flytta frå 2027 til 2028"
+   ]
+  }
+ },
+ "own_sources": {
+  "ov": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027, vedtatt av kommunestyret: Oppsummering",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/ceosum"
+  },
+  "dr": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027, vedtatt av kommunestyret: Driftsbudsjett",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/budsum"
+  },
+  "inv": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027, vedtatt av kommunestyret: Investeringsbudsjett",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/investmentplan"
+  },
+  "kos": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Sammenligning med andre kommuner",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/6dbdd585-0b38-49a0-8432-da4f8eb6ede7-cn"
+  },
+  "oms": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Omstillingsstrategi",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/b0be1e96-7d93-403e-908a-474ce42b032a-cn"
+  },
+  "hel": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Helse og meistring",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/budsa/orgstructuremain/3"
+  },
+  "org": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Organisasjon og samfunn",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/budsa/orgstructuremain/1"
+  },
+  "opp": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/budsa/orgstructuremain/2"
+  },
+  "pl": {
+   "publisher": "Sula kommune",
+   "title": "Budsjett 2027: Status kommunale planer",
+   "url": "https://pub.framsikt.net/2027/sula/bm-2027-bud2027vedtak#/generic/summary/planstrcity"
+  },
+  "hus": {
+   "publisher": "Sula kommune",
+   "title": "Forstudie for nytt tjenestehus i Sula kommune",
+   "url": "https://www.sula.kommune.no/tenester/politikk-planar-og-dokumentinnsyn/storre-prosjekt-under-arbeid/forstudie-moglegheitsstudie-for-nytt-tenestehus-i-sula-kommune/"
+  }
+ }
+}

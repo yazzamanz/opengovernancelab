@@ -1,0 +1,459 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Tomme rom i helsehuset må fylles i 2027, ellers må dere betale tilbake tilskudd.",
+  "facts": [
+   "ra-hus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Husbanken krever at de tomme plassene i Rauma helsehus er i bruk innen utgangen av 2027. Kommunedirektøren vil bygge om en etasje til omsorgsboliger, men kostnad og gjennomføring utredes fortsatt.",
+   "facts": [
+    "ra-hus",
+    "ra-ombygg",
+    "ra-status"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Elevtallet faller. Etter forslaget får skolene mindre penger fram mot 2030, og en plan for skolebyggene skal lages i 2027.",
+   "facts": [
+    "ra-skole",
+    "ra-kutt",
+    "ra-plan"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Rauma kom ut av ROBEK, statens liste over kommuner i ubalanse, i 2024. Sparepengene er fortsatt små.",
+   "facts": [
+    "ra-robek",
+    "ra-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Høyere inntekter fra kraft gir litt luft fra 2027. De kan også falle igjen, så faste utgifter bør ikke hvile på dem.",
+   "facts": [
+    "ra-kraft",
+    "ra-usikker"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Helsehuset må tas i bruk",
+   "when": "Innen utgangen av 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Tredje etasje skal bygges om til omsorgsboliger. Plassene var bygd som institusjon, og Husbanken godtar dem ikke som boliger slik de er.",
+    "facts": [
+     "ra-ombygg",
+     "ra-hus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Noen av pengene er satt opp først i 2028, etter fristen. Be om en framdriftsplan måned for måned, så dere ser tidlig om det glipper.",
+    "facts": [
+     "ra-status",
+     "ra-hus"
+    ]
+   }
+  },
+  {
+   "title": "Mer inntekt fra kraften",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen er ute av den gamle avtalen om salg av konsesjonskraft. Det foreslåtte budsjettet venter ni millioner kroner mer i inntekt.",
+    "facts": [
+     "ra-kraft"
+    ]
+   },
+   "here": {
+    "kind": "fakta",
+    "text": "Prisen kan i perioder bli lavere enn det kommunen selv betaler for kraften. Høy strømpris gjør også driften av byggene dyrere.",
+    "facts": [
+     "ra-usikker",
+     "ra-strom"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til skolene",
+   "when": "Fra 2027, mest fra 2028",
+   "status": "foreslått",
+   "until": "2030-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kuttet i rammen til skolene mer enn tredobles fra 2027 til 2030. Kommunedirektøren skriver at det krever færre klasser eller endringer i strukturen.",
+    "facts": [
+     "ra-kutt",
+     "ra-struktur"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kuttene ligger i planen før skolebruksplanen er laget. Innbyggerne kan da oppleve at svaret er gitt på forhånd. Si tydelig hva som er åpent.",
+    "facts": [
+     "ra-kutt",
+     "ra-plan"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre skolebarn, men fullt i Isfjorden",
+   "kind": "analyse",
+   "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. I Isfjorden vokser likevel folketallet, og den private barnehagen er full. Ett tall for hele kommunen skjuler at bygdene går hver sin vei.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "ra-isf"
+   ]
+  },
+  {
+   "title": "Rom har dere, hender blir det færre av",
+   "kind": "analyse",
+   "text": "Kommunen regner med å trenge rundt førti flere årsverk i omsorgen i 2040 hvis alt drives som nå. Samtidig er tallet på sysselsatte ventet å falle. Boliger uten fast bemanning hjelper bare hvis noen kan rykke ut.",
+   "facts": [
+    "ra-hender",
+    "tf",
+    "ra-bolig"
+   ]
+  },
+  {
+   "title": "Liten reserve mot flere usikre inntekter",
+   "kind": "analyse",
+   "text": "Disposisjonsfondet, kommunens frie sparepenger, var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Både kraftpris og tilskudd til bosetting av flyktninger kan svinge. Skjer begge deler samtidig, er reserven fort brukt.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "ra-usikker",
+    "ra-flykt"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere fylt helsehuset i tide?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen berører også dem som bor i Snarvegen, for driften der skal flyttes over. De bør få vite tidlig hva som skjer.",
+    "facts": [
+     "ra-bolig",
+     "ra-snar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Gjennomfør hele ombyggingen til omsorgsboliger",
+     "gives": "Kan fri dere fra kravet og gir flere sentrale boliger.",
+     "costs": "Kort tid og lite rom for forsinkelser.",
+     "facts": [
+      "ra-ombygg",
+      "ra-status"
+     ]
+    },
+    {
+     "field": "Omsorg",
+     "title": "Åpne de nye sykehjemsplassene først",
+     "gives": "Noen rom kommer raskt i bruk uten stor ombygging.",
+     "costs": "Krever ansatte hele døgnet og løser bare en del.",
+     "facts": [
+      "ra-bolig"
+     ]
+    },
+    {
+     "field": "Avtale",
+     "title": "Avklar skriftlig med Husbanken hva som regnes som i bruk",
+     "gives": "Dere vet hva et delvis resultat koster.",
+     "costs": "Svaret kan bli at fristen står.",
+     "facts": [
+      "ra-hus",
+      "ra-ombygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skolebruksplanen svare på?",
+   "when": "Tidlig i 2027, før arbeidet starter",
+   "why": {
+    "kind": "analyse",
+    "text": "Skolen er det området der Rauma gjør det best i en landsdekkende rangering. Finn ut hva som gjør den god før dere endrer noe.",
+    "facts": [
+     "ra-god",
+     "ra-plan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Læring",
+     "title": "Sett krav til fagmiljø og klassestørrelse først",
+     "gives": "Elevenes behov styrer valget, ikke bare byggene.",
+     "costs": "Kan vise at noen skoler er for små.",
+     "facts": [
+      "ra-god",
+      "ra-struktur"
+     ]
+    },
+    {
+     "field": "Reisevei",
+     "title": "Regn ut skoleveien for hver elev i alle alternativer",
+     "gives": "Familiene ser hva en endring betyr for dem.",
+     "costs": "Mer arbeid, og svaret kan gjøre innsparingen mindre.",
+     "facts": [
+      "ra-vei"
+     ]
+    },
+    {
+     "field": "Lokalsamfunn",
+     "title": "Se etter annen bruk av ledige rom i skolene",
+     "gives": "Bygdene beholder et samlingssted.",
+     "costs": "Byggene må fortsatt varmes opp og holdes ved like.",
+     "facts": [
+      "ra-vedl"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal de ekstra kraftpengene gå til?",
+   "when": "Når regnskapet for 2027 begynner å vise seg",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen setter av mer til sparing. Presset for å bruke pengene kan likevel bli stort når de først kommer.",
+    "facts": [
+     "ra-spar",
+     "ra-kraft"
+    ]
+   },
+   "options": [
+    {
+     "field": "Sparing",
+     "title": "Legg alt over anslaget på fondet",
+     "gives": "Tåler et år med lav pris uten kutt.",
+     "costs": "Ønsker i tjenestene må vente.",
+     "facts": [
+      "ra-spar",
+      "ra-fond"
+     ]
+    },
+    {
+     "field": "Energi",
+     "title": "Bruk en del på tiltak som senker strømbruken i byggene",
+     "gives": "Lavere regning hvert år etterpå.",
+     "costs": "Reserven vokser saktere.",
+     "facts": [
+      "ra-strom",
+      "ra-vedl"
+     ]
+    },
+    {
+     "field": "Risiko",
+     "title": "Selg noe av kraften til fast pris",
+     "gives": "Lettere å planlegge.",
+     "costs": "Dere taper på det hvis prisen stiger.",
+     "facts": [
+      "ra-kraft",
+      "ra-usikker"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi leste kommunedirektørens forslag. Kommunestyret skulle behandle det 17. desember 2026, men vi fant ikke vedtaket.",
+  "Hvor mye som må betales tilbake til Husbanken, står ikke i det vi leste.",
+  "Tallene for barn og eldre er framskrivinger. Asylmottaket gjør dem mer usikre i Rauma."
+ ],
+ "own_facts": {
+  "ra-hus": {
+   "source": "inv",
+   "statement": "Husbanken krever at kommunen tar i bruk de tomme plassene på Rauma helsehus innen utgangen av 2027. Skjer ikke det, må kommunen betale tilbake tilskudd.",
+   "quotes": [
+    "Husbanken krev at kommunen tek i bruk dei tomme plassane på Rauma helsehus innan utgangen av 2027. Om kravet ikkje blir oppfylt, må kommunen betale tilbake tilskot."
+   ]
+  },
+  "ra-ombygg": {
+   "source": "inv",
+   "statement": "Tredje etasje i helsehuset skal bygges om fra institusjon til tjuetre omsorgsboliger. Rommene oppfyller ikke Husbankens krav til omsorgsboliger i dag.",
+   "quotes": [
+    "Romma i 3. etasje er bygde som institusjon og oppfyller ikkje Husbanken sine krav til omsorgsbustader.",
+    "3. etasje blir bygd om frå institusjon til 23 omsorgsbustader."
+   ]
+  },
+  "ra-status": {
+   "source": "inv",
+   "statement": "Kostnad og gjennomføring av ombyggingen utredes. Det er satt av to millioner kroner i 2027 og én million i 2028.",
+   "quotes": [
+    "Utgreiing av kostnad og gjennomføring pågår.",
+    "Det er sett av 2 mill. kr i 2027 og 1 mill. kr i 2028."
+   ]
+  },
+  "ra-bolig": {
+   "source": "hov",
+   "statement": "Kommunen planlegger noen få nye sykehjemsplasser i helsehuset og å gjøre resten om til omsorgsboliger uten fast bemanning, med tilsyn hele døgnet som kan rykke ut på kort varsel.",
+   "quotes": [
+    "Vi planlegg difor å opprette 7-8 sjukeheimsplassar, og å gjere om dei øvrige plassane til omsorgsbustader utan fast bemanning, men med heildøgns tilsyn som kan rykke ut på kort varsel."
+   ]
+  },
+  "ra-snar": {
+   "source": "hov",
+   "statement": "Ressursene i dagens drift av Snarvegen skal gå inn i helsehuset. De siste plassene med heldøgns omsorg i Snarvegen er planlagt tatt ned.",
+   "quotes": [
+    "Ressursane i dagens drift av Snarvegen går inn i dette tiltaket.",
+    "Vi planlegg no å ta ned dei siste tradisjonelle HDO-plassane"
+   ]
+  },
+  "ra-skole": {
+   "source": "hov",
+   "statement": "Kommunen venter rundt hundre færre barn i grunnskolealder i 2030 enn nå, og det gir trekk i rammetilskuddet.",
+   "quotes": [
+    "Fram mot 2030 er det venta 100 færre barn i grunnskulealder enn i dag. Redusert tal på barn og unge i åra framover gir trekk i rammetilskotet."
+   ]
+  },
+  "ra-kutt": {
+   "source": "hov",
+   "statement": "Rammen til skolene er redusert med nær fem millioner kroner i 2027. Trekket øker til over elleve millioner i 2028 og sytten millioner i 2030.",
+   "quotes": [
+    "Ramma er redusert med 4,7 millionar kroner i 2027, og trekket aukar til 11,2 millionar i 2028 og vidare til 17 millionar i 2030."
+   ]
+  },
+  "ra-struktur": {
+   "source": "hov",
+   "statement": "Kommunedirektøren skriver at videre reduksjoner i skolen vil kreve at klasser faller bort eller slås sammen, eller at strukturen endres.",
+   "quotes": [
+    "vil dette krevje bortfall av/samanslåing av klassar eller strukturelle endringar"
+   ]
+  },
+  "ra-plan": {
+   "source": "hov",
+   "statement": "Det skal lages en skolebruksplan i 2027.",
+   "quotes": [
+    "Det skal utarbeidast ein skolebruksplan i 2027 for å se nærare på rammane rundt undervisningstilbodet."
+   ]
+  },
+  "ra-vei": {
+   "source": "hov",
+   "statement": "Kommunen skriver at mange elever har lang skolevei.",
+   "quotes": [
+    "fordi mange elevar har lang skuleveg"
+   ]
+  },
+  "ra-god": {
+   "source": "sta",
+   "statement": "Grunnskolen er kommunens sterkeste område i Kommunebarometeret for 2026.",
+   "quotes": [
+    "Grunnskule er den sterkaste sektoren og er rangert som nummer 8 i landet."
+   ]
+  },
+  "ra-robek": {
+   "source": "inn",
+   "statement": "Rauma kom ut av ROBEK i 2024.",
+   "quotes": [
+    "Rauma kommune kom ut av ROBEK i 2024."
+   ]
+  },
+  "ra-fond": {
+   "source": "hov",
+   "statement": "Kommunen skriver at den fortsatt ikke har stor nok økonomisk buffer.",
+   "quotes": [
+    "Kommunen har stadig ikkje tilstrekkeleg økonomiske buffer."
+   ]
+  },
+  "ra-spar": {
+   "source": "hov",
+   "statement": "Avsetningen til disposisjonsfondet øker fra 2027 på grunn av høyere inntekter fra kraftsalg. Kommunedirektøren vil ikke bruke alle inntektene på varige utgifter.",
+   "quotes": [
+    "det er lagt inn ein auke frå 2027 som følgje av høgare inntekter frå kraftsal",
+    "ikkje fase alle inntektene inn til å dekke varige driftsutgifter"
+   ]
+  },
+  "ra-kraft": {
+   "source": "hov",
+   "statement": "Fra 2027 er kommunen ute av en avtale som ga moderate inntekter fra konsesjonskraft. Budsjettet venter ni millioner kroner mer i inntekt.",
+   "quotes": [
+    "Frå og med 2027 er vi ute av avtalen, og vi legg inn ein venta auke i inntektene på 9 millionar kroner"
+   ]
+  },
+  "ra-usikker": {
+   "source": "hov",
+   "statement": "Kraftinntektene er usikre. Prisen kan i perioder være lavere enn det kommunen selv betaler for kraften.",
+   "quotes": [
+    "Desse inntektene er usikre – prisen kan i periodar vere lågare enn det vi sjølve betaler for krafta."
+   ]
+  },
+  "ra-strom": {
+   "source": "hov",
+   "statement": "Høye strømpriser gjør at rammen til samfunn og kultur øker med et par millioner kroner. Kommunen venter også tiltak som sparer.",
+   "quotes": [
+    "Dei høge straumprisane gjer at vi auker ramma med 2,5 millionar kroner, men ventar også effektiviseringstiltak"
+   ]
+  },
+  "ra-flykt": {
+   "source": "hov",
+   "statement": "Integreringstilskuddet går ned i 2027 fordi flere går ut av programmet enn som kommer inn. Kommunen skriver at færre flyktninger vil gi vesentlig lavere inntekter.",
+   "quotes": [
+    "Årsaka er at fleire går ut av programmet enn som kjem inn",
+    "Færre flyktningar vil gi vesentleg reduserte inntekter."
+   ]
+  },
+  "ra-hender": {
+   "source": "hov",
+   "statement": "Med samme drift som i dag trenger omsorgen rundt førti flere årsverk i 2040.",
+   "quotes": [
+    "Dersom vi skal drifte som i dag treng vi omlag 40 fleire årsverk til tenesta i 2040"
+   ]
+  },
+  "ra-isf": {
+   "source": "inv",
+   "statement": "Folketallet i Isfjorden har økt de siste fem årene, og den private barnehagen har ikke plass til flere. Kommunen planlegger ny barnehage der.",
+   "quotes": [
+    "Den private barnehagen i Isfjorden har 76 barn og har ikkje meir kapasitet innanfor godkjenninga si.",
+    "Folketalet i Isfjorden har auka med 6,6 prosent dei siste fem åra"
+   ]
+  },
+  "ra-vedl": {
+   "source": "inv",
+   "statement": "Flere kommunale bygg har etterslep på vedlikehold og høy energibruk.",
+   "quotes": [
+    "Fleire bygg har eit vedlikehaldsetterslep",
+    "I tillegg er energibruken høg i fleire bygg"
+   ]
+  }
+ },
+ "own_sources": {
+  "hov": {
+   "publisher": "Rauma kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, forslag: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/rauma/bm-2027-okoplan2730#/generic/summary/budsum"
+  },
+  "inv": {
+   "publisher": "Rauma kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2027/rauma/bm-2027-okoplan2730#/generic/summary/investmentplan"
+  },
+  "sta": {
+   "publisher": "Rauma kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, forslag: Status og rammevilkår",
+   "url": "https://pub.framsikt.net/2027/rauma/bm-2027-okoplan2730#/generic/summary/intro"
+  },
+  "inn": {
+   "publisher": "Rauma kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, forslag: Innledning",
+   "url": "https://pub.framsikt.net/2027/rauma/bm-2027-okoplan2730#/generic/summary/745cc33e-fd32-4e22-a6ff-2af060db2fd2-cn"
+  }
+ }
+}

@@ -1,0 +1,492 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere er på vei ut av ROBEK, men har nesten ingen buffer mot et mye dyrere vannbasseng",
+  "facts": [
+   "le-robek",
+   "le-inn",
+   "le-fond",
+   "le-basseng"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettet for 2027 er i balanse, og gamle underskudd skal være dekket inn i 2028. Kommunen har stått i ROBEK, statens register over kommuner i økonomisk ubalanse, siden sommeren 2025.",
+   "facts": [
+    "le-balanse",
+    "le-inn",
+    "le-robek"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Men dere har nesten ingen sparepenger. Nytt høydebasseng for drikkevann kan bli mer enn tre ganger så dyrt som det beløpet budsjettet har satt av.",
+   "facts": [
+    "le-fond",
+    "le-basseng",
+    "le-bassbud"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år er ventet å nesten dobles til 2040. Samtidig skal helse og omsorg kutte to årsverk, og det er ikke avklart hvor.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "le-kutt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høydebassenget blir mye dyrere",
+   "when": "2027 og 2028",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet bygger på et grovt anslag. I oktober 2026 meldte kommunen at bassenget ligger an til å bli vesentlig dyrere. Den ser etter andre plasseringer og løsninger.",
+    "facts": [
+     "le-basseng",
+     "le-bassbud"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mattilsynet har varslet pålegg, så det er vanskelig å la være. Spør hva et dyrere basseng gjør med gjelden og vanngebyret.",
+    "facts": [
+     "le-palegg",
+     "le-basseng"
+    ]
+   }
+  },
+  {
+   "title": "To årsverk mindre i helse og omsorg",
+   "when": "Fra midten av 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet tar bort to årsverk med halv virkning i 2027. Det er ikke avklart hvilke tjenester som skal ha færre ansatte. Hjemmesykepleien får samtidig litt mer bemanning i helgene.",
+    "facts": [
+     "le-kutt",
+     "le-helg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kuttet står også i tiltakslisten dere har forpliktet dere til som ROBEK-kommune. Avklar hvor det tas før sommeren, så ansatte og pårørende slipper å gjette.",
+    "facts": [
+     "le-kutt",
+     "le-forplikt"
+    ]
+   }
+  },
+  {
+   "title": "Én barnehageavdeling blir borte",
+   "when": "Fra høsten 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet regner med én avdeling mindre fra andre halvår 2027. Kommunen venter nær seksti ledige plasser høsten 2027, før nytt opptak.",
+    "facts": [
+     "le-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skrev at avdelingen må være valgt før nyttår. Foreldre søker plass innen 1. mars 2027 og trenger å vite hva som er åpent.",
+    "facts": [
+     "le-bhg",
+     "le-bhgvalg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolen kutter samme år som elevtallet øker",
+   "kind": "analyse",
+   "text": "Kuttet i skolen er flyttet fram til 2027 og kan ramme voksenopplæringen. Samme høst begynner et stort kull i skolen, og elevtallet øker litt. Nedgangen kommer først fra 2030. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} nå.",
+   "facts": [
+    "le-skole",
+    "le-elever",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  },
+  {
+   "title": "Gjelden når grensen før sykehjemmet får sin tur",
+   "kind": "analyse",
+   "text": "Gjelden går over kommunens egen grense i 2027. Kommunen skriver at flere eldre trolig krever store investeringer, særlig i sykehjemmet. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Lån til vann og bruer nå gir mindre plass til det da.",
+   "facts": [
+    "le-gjeld",
+    "le-sykehjem",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Vedlikeholdet blir den skjulte gjelden",
+   "kind": "analyse",
+   "text": "Kommunen skriver at den bygger opp et etterslep på bygg og veier, og at den er svært sårbar for uforutsette utgifter. Uten sparepenger kan én skade gi nytt underskudd.",
+   "facts": [
+    "le-etterslep",
+    "le-fond",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere trygt vann uten å sprenge gjelden?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Anslaget for bassenget er mer enn tredoblet, og gjelden er alt over grensen deres i 2027. Kommunen sier risikoen er svært høy i 2027 og 2028.",
+    "facts": [
+     "le-basseng",
+     "le-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Få prøvd en enklere løsning av noen uavhengige før dere velger",
+     "gives": "Kan gi samme trygghet for mindre penger.",
+     "costs": "Tar tid, mens Mattilsynet venter på svar.",
+     "facts": [
+      "le-basseng",
+      "le-palegg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Undersøk om vannet kan sikres sammen med en nabokommune",
+     "gives": "Delt kostnad og flere fagfolk.",
+     "costs": "Lange ledninger kan bli like dyre.",
+     "facts": [
+      "le-basseng"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Bygg i to trinn, og vis på forhånd hva det gjør med gebyret",
+     "gives": "Folk vet hva som kommer, og lånet spres.",
+     "costs": "Full sikkerhet kommer senere.",
+     "facts": [
+      "le-basseng",
+      "le-bassbud"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de to årsverkene i helse og omsorg tas?",
+   "when": "Før sommeren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at kuttet gir lavere kapasitet og mer sårbare tjenester. Det er {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år nå, og {per80:2040} i 2040.",
+    "facts": [
+     "le-kutt",
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Finn oppgaver som kan slutte, før dere velger stillinger",
+     "gives": "De ansatte får ikke bare mer å gjøre på kortere tid.",
+     "costs": "Noen vil miste noe de er vant til.",
+     "facts": [
+      "le-kutt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv sensorer om natten, medisindispensere og hjelp til journalskriving",
+     "gives": "Kan spare turer og tid ved skjermen.",
+     "costs": "Koster i starten, og bufferen er nesten tom.",
+     "facts": [
+      "le-teknologi",
+      "le-fond"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "La frivillige instruktører trene flere eldre",
+     "gives": "Tilbudet finnes, koster lite og kan hindre fall.",
+     "costs": "Avhenger av at frivillige vil og orker.",
+     "facts": [
+      "le-sterk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vil dere åpne for vindkraft for å få nye inntekter?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet foreslo å legge til rette for at utbyggere kan sende inn planer i 2027. Det skrev selv at vindkraft er omstridt og krever store arealer.",
+    "facts": [
+     "le-vind"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Si først hvor det aldri er aktuelt å bygge",
+     "gives": "Folk vet tidlig hva som er trygt.",
+     "costs": "Kan stenge for de beste stedene.",
+     "facts": [
+      "le-vind"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Se vindkraft opp mot andre veier til arbeid og inntekt i omstillingsarbeidet",
+     "gives": "Dere blir ikke avhengige av én sak.",
+     "costs": "Andre inntekter kan bli mindre og komme senere.",
+     "facts": [
+      "le-vind",
+      "le-omst"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Spør innbyggerne før det kommer en konkret plan",
+     "gives": "Mindre strid senere.",
+     "costs": "Vanskelig å svare uten en plan å se på.",
+     "facts": [
+      "le-vind"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunestyrets utgave av budsjettet for 2027. Der står fortsatt formannskapets tekst, så vi vet ikke om forslaget om vindkraft ble vedtatt.",
+  "Prisen på høydebassenget er et foreløpig anslag.",
+  "Kommunen er liten. Noen få familier kan endre bildet mye."
+ ],
+ "own_facts": {
+  "le-robek": {
+   "source": "le-forord",
+   "statement": "Leirfjord ble meldt inn i ROBEK sommeren 2025 på grunn av underskuddene i 2023 og 2024.",
+   "quotes": [
+    "de akkumulerte underskuddene fra 2023 og 24 så store at kommunen ble innmeldt på ROBEK fra sommeren 2025."
+   ]
+  },
+  "le-balanse": {
+   "source": "le-samm",
+   "statement": "Budsjettet for 2027 er i balanse, med et lite positivt netto driftsresultat.",
+   "quotes": [
+    "Budsjettet for 2027 er i balanse. Netto driftsresultat er på 2,435 millioner kroner"
+   ]
+  },
+  "le-inn": {
+   "source": "le-samm",
+   "statement": "Etter planen er tidligere års underskudd dekket fullt inn i 2028.",
+   "quotes": [
+    "Basert på planens forutsetninger vil tidligere års merforbruk være fullt ut inndekket i 2028."
+   ]
+  },
+  "le-fond": {
+   "source": "le-utv",
+   "statement": "Kommunens disposisjonsfond, altså sparepengene, er budsjettert til nesten ingenting i 2027. Det er langt under kommunens eget mål, også i 2030.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 8,0 % | 0,1 % | 3,5 %"
+   ]
+  },
+  "le-basseng": {
+   "source": "le-rap",
+   "statement": "I oktober 2026 meldte kommunen at høydebassenget etter foreløpige anslag blir mer enn tre ganger så dyrt som først antatt. Den ser på andre plasseringer og løsninger. Risikoen er svært høy for 2027 og 2028.",
+   "quotes": [
+    "Foreløpige ansalg viser at byggeing av høtdebasseng vil bli vesentlig dyrere enn først antatt. 50 versus 15 millioner. Jobbes nå med alternative plasseringer og løsninger for å få ned kostnadene. Prosjektet må trolig spres over to år. Risiko er per nå lav for 2026, men svært høy for 2027 og 2028."
+   ]
+  },
+  "le-bassbud": {
+   "source": "le-inv",
+   "statement": "Budsjettet har høydebassenget i 2027 med det opprinnelige beløpet. Kommunen kaller det et grovt anslag.",
+   "quotes": [
+    "Prosjektering Høydebassen Leirfjord VannverkLenke åpnes i Sprettoppvindu | 15 000 | 0 | 0 | 0 | 15 000",
+    "Kostnad for utbygging i 27 er et grovt estimat"
+   ]
+  },
+  "le-palegg": {
+   "source": "le-inv",
+   "statement": "Høydebassenget er prioritert på grunn av et varslet pålegg fra Mattilsynet.",
+   "quotes": [
+    "Tiltaket er prioritet med bakgrunn i varslet pålegg fra mattilsynet."
+   ]
+  },
+  "le-gjeld": {
+   "source": "le-inv",
+   "statement": "Netto lånegjeld er i 2027 og 2028 litt over grensen i kommunens egen handlingsregel, og under den igjen fra 2029.",
+   "quotes": [
+    "Leirfjord | 71,3 % | 85,7 % | 70,7 % | 69,1 % | 72,2 % | 76,6 % | 76,1 % | 74,6 % | 71,3 %",
+    "Handlingsregel | 75,0 % | 75,0 %"
+   ]
+  },
+  "le-sykehjem": {
+   "source": "le-inv",
+   "statement": "Kommunen skriver at endringer i befolkningen etter all sannsynlighet gir behov for betydelige investeringer i årene som kommer, særlig i sykehjemmet.",
+   "quotes": [
+    "vil etter all sannsynlighet gi behov for betyrdelige investeringer de kommende 5-15 årene. Spesielt knyttet til rammeområde Helse, omsorg og intergrering, mer bestemt sykehjemskapasitet."
+   ]
+  },
+  "le-kutt": {
+   "source": "le-helse",
+   "statement": "Budsjettet tar bort to årsverk i helse, omsorg og integrering med halv virkning i 2027. Det er ikke avklart hvilke tjenester det gjelder. Kommunen skriver at det gir redusert kapasitet og økt sårbarhet.",
+   "quotes": [
+    "Det er per i dag ikke avklart hvilke virksomheter eller tjenester som skal redusere bemanningen.",
+    "Redusert kapasitet og økt sårbarhet i en sektor som allerede har behov for styrkede ressurser."
+   ]
+  },
+  "le-helg": {
+   "source": "le-helse",
+   "statement": "Hjemmesykepleien får en liten økning i bemanningen på ettermiddag og kveld i helgene.",
+   "quotes": [
+    "For å dekke det dokumenterte behovet for ekstra bemanning på ettermiddag- og kveldsvakter lørdag og søndag foreslås det å opprette en stillingsøkning på 34 %",
+    "Økt personalressurs helg i hjemmesykepleienLenke åpnes i sprettoppvindu | 273 | 273 | 273 | 273"
+   ]
+  },
+  "le-teknologi": {
+   "source": "le-helse",
+   "statement": "Kommunen vil bruke digitale løsninger og velferdsteknologi, fordi behovet ikke kan møtes med flere ansatte alene.",
+   "quotes": [
+    "Framtidens tjenestebehov kan ikke møtes gjennom økt bemanning alene.",
+    "Kommunen vil ta i bruk digitale løsninger, velferdsteknologi og nye arbeidsformer"
+   ]
+  },
+  "le-sterk": {
+   "source": "le-helse",
+   "statement": "Treningstilbudet Sterk og stødig for eldre får penger i budsjettet. Det drives mest av frivillige og skal blant annet forebygge fall.",
+   "quotes": [
+    "Sterk og stødig drives i hovedsak av frivillige instruktører",
+    "forebygge fall og bidra til at flere kan mestre hverdagen og bo trygt hjemme lengst mulig",
+    "Drift av Stek og stødigLenke åpnes i sprettoppvindu | 20 | 20 | 20 | 20"
+   ]
+  },
+  "le-forplikt": {
+   "source": "le-tiltak",
+   "statement": "Leirfjord har forpliktet seg til en tiltaksliste som ROBEK-kommune. Den har kutt i helse og omsorg, i oppvekst og kultur og hos kommunedirektøren.",
+   "quotes": [
+    "Leirfjord kommune må som ROBEK kommune vedta en forpliktende tiltaksliste innen 31.12. hvert år.",
+    "Leirfjord kommune forplikter seg til å gjennomføre de nevnte nøkkeltiltakene i 2027.",
+    "Varig kostnadsreduksjon Helse, Omsorg og Integrering"
+   ]
+  },
+  "le-bhg": {
+   "source": "le-opp",
+   "statement": "Budsjettet regner med én barnehageavdeling mindre fra andre halvår 2027. Kommunen venter nær seksti ledige plasser høsten 2027, før nytt opptak.",
+   "quotes": [
+    "Forventet status fra høst 2027 er 59 ledige plasser før søknadsfrist for barnehageopptak 1.3.2027.",
+    "Forslaget til nedtrekk av en barnehageavdeling effektueres fra andre halvår 2027."
+   ]
+  },
+  "le-bhgvalg": {
+   "source": "le-opp",
+   "statement": "Kommunen skrev at valget av avdeling må være tatt før utgangen av 2026. Fristen for å søke barnehageplass er 1. mars 2027.",
+   "quotes": [
+    "Endelig beslutning rundt hvilken enhet reduksjonen skal iverksettes hos må foreligge før utgangen av 2026",
+    "før søknadsfrist for barnehageopptak 1.3.2027."
+   ]
+  },
+  "le-skole": {
+   "source": "le-opp",
+   "statement": "Innsparing på to stillinger i skolen er flyttet fram fra 2028 til 2027. Voksenopplæringen skal vurderes som en del av dette. Kommunen skriver at kuttet kan skape utfordringer når elevtallet øker.",
+   "quotes": [
+    "Forslag til innsparinger 2027 (tiltak fremskyndes fra 2028)",
+    "Det gjennomføres en vurdering av framtidig organisering av voksenopplæringen",
+    "vil dette kunne skape utfordringer i møte med forventet økning i elevtall skoleåret 2027/2028."
+   ]
+  },
+  "le-elever": {
+   "source": "le-opp",
+   "statement": "Elevtallet er ventet å øke litt skoleåret 2027/2028. Nedgangen ventes først fra 2030.",
+   "quotes": [
+    "I skoleåret 2027/2028 forventes elevtallet å øke til 322 elever, sammenlignet med 315 elever inneværende skoleår og 314 elever året etter. Det er først i perioden 2030-2032 at det forventes en nedgang i elevtallet."
+   ]
+  },
+  "le-etterslep": {
+   "source": "le-tek",
+   "statement": "Kommunen skriver at vedlikeholdet av bygg og veier kommer på etterskudd, og at den er svært sårbar for uforutsette kostnader.",
+   "quotes": [
+    "Vi er inne i en situasjon nå hvor vi bygger etterslep på vedlikehold både på bygg og vei. Vi er ekstremt sårbar for uforutsette kostnader."
+   ]
+  },
+  "le-omst": {
+   "source": "le-tek",
+   "statement": "Leirfjord blir omstillingskommune, og en leder skal frikjøpes til å lede prosjektet.",
+   "quotes": [
+    "I forbindelse med at Leirfjord kommune blir omstillingskommune vil vi frikjøpe virksomhetsleder for å ivareta prosjektledelse."
+   ]
+  },
+  "le-vind": {
+   "source": "le-fsk",
+   "statement": "Formannskapets innstilling ber administrasjonen legge til rette for at utbyggere av vindkraft kan sende planinitiativ i 2027. Teksten sier at vindkraft er omstridt og krever store arealinngrep.",
+   "quotes": [
+    "Utbygging av vindkraft er omstridt, krever store arealinngrep",
+    "om å legge til rette for at mulige tiltakshavere innen vindkraft kan sende sine planinitiativ til kommunen i 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "le-forord": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Forord",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/introduction/8ed99e29-244c-45cb-a1c2-28a21a0e2b7b-cn"
+  },
+  "le-samm": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/ceosum"
+  },
+  "le-utv": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/prfrev"
+  },
+  "le-inv": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Investeringer",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/investmentplan"
+  },
+  "le-helse": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Helse, omsorg og integrering",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/budsa/orgstructuremain/30"
+  },
+  "le-opp": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/budsa/orgstructuremain/20"
+  },
+  "le-tek": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Teknikk og eiendom",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/budsa/orgstructuremain/40"
+  },
+  "le-tiltak": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Tiltaksliste",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/7ccc2eea-684c-49c7-806f-9154a5972b90-cn"
+  },
+  "le-fsk": {
+   "publisher": "Leirfjord kommune",
+   "title": "Budsjett 2027, kommunestyrets vedtak: Formannskapets innstilling",
+   "url": "https://pub.framsikt.net/2027/leirfjord/bm-2027-endelig_vedtak_2027#/generic/summary/introduction/107ea31d-4621-4980-ad66-daa45f449976-cn"
+  },
+  "le-rap": {
+   "publisher": "Leirfjord kommune",
+   "title": "Økonomirapport per 31. oktober 2026: Investeringer",
+   "url": "https://pub.framsikt.net/2026/leirfjord/mr-202610-rapportering#/generic/summary/invstmainchap"
+  }
+ }
+}

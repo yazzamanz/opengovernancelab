@@ -1,0 +1,459 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene er på vei under deres egen minstegrense i 2029",
+  "facts": [
+   "h-fond",
+   "h-maal"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet 8. desember 2026 med én stemmes overvekt. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er negativt i hele perioden 2027–2030. Sparepenger dekker det.",
+   "facts": [
+    "h-vedtak",
+    "h-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren viser at fondet går fra godt over hundre millioner kroner ved starten av 2026 til under førti millioner ved utgangen av 2030. Kommunestyret har satt femti millioner som laveste nivå.",
+   "facts": [
+    "h-fond",
+    "h-maal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har fortsatt mer spart enn de fleste. Derfor har dere tid til å legge om, men ikke til å vente i flere år.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "h-fond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Omstilling skal til politisk behandling",
+   "when": "Første halvår 2027",
+   "status": "vedtatt",
+   "until": "2027-06-30",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vil ha et prosjekt som skal beholde ansatte, tilpasse driften til inntektene og bruke mindre av fondet. Saken om mål, organisering og penger skal legges fram i første halvår 2027.",
+    "facts": [
+     "h-omst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Vedtaket sier ikke hvor mye som skal spares. Uten et tall og en dato blir det vanskelig å vite om prosjektet lykkes.",
+    "facts": [
+     "h-omst",
+     "h-res"
+    ]
+   }
+  },
+  {
+   "title": "Ny barnehage, og gamle bygg som blir ledige",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Den nye barnehagen er ventet ferdig i 2027 og er den klart største investeringen. Kommunestyret vil ha en plan for byggene som blir ledige, innen første halvår 2027.",
+    "facts": [
+     "h-bhg",
+     "h-bygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et tomt bygg koster også penger. Planen bør si hva som skal brukes, leies ut eller selges, og når.",
+    "facts": [
+     "h-bygg",
+     "h-fond"
+    ]
+   }
+  },
+  {
+   "title": "Kraftig hopp i avløpsgebyret i Silvalen",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Avløpsgebyret øker med mer enn halvparten for husene på hovedkloakken i Silvalen. Kommunestyret kaller økningen urimelig og har bedt om et forslag som jevner ut forskjellene.",
+    "facts": [
+     "h-avlop"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De som har slamavskiller, kan få høyere gebyr hvis forskjellen jevnes ut. Vis begge gruppene hva det betyr før dere bestemmer.",
+    "facts": [
+     "h-avlop"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere inntekter er usikre samtidig",
+   "kind": "analyse",
+   "text": "Pengene fra Havbruksfondet svinger, og tilskuddet for å bosette flyktninger går ned. Eiendomsskatten fra næring er satt til mer enn det dobbelte av budsjettet for 2026, men deler av den er omstridt. Samtidig øker rentene. Fondet må ta svingningene.",
+   "facts": [
+    "h-havbruk",
+    "h-integ",
+    "h-skatt",
+    "h-rente",
+    "h-res"
+   ]
+  },
+  {
+   "title": "Flere med demens, få tilpassede plasser",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Sykehjemmet melder allerede om få plasser for personer med demens. Forprosjektet for helse- og omsorgstunet står først i 2029.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "h-demens",
+    "h-tunet"
+   ]
+  },
+  {
+   "title": "Tilflytting holder folketallet oppe",
+   "kind": "analyse",
+   "text": "SSB venter et stabilt folketall til 2030, men {diff:19-66:2026:2030} færre fra 19 til 66 år. Kommunen skriver at innvandring og bosetting har betydd mye for folketallet. At nye innbyggere blir boende, er derfor også viktig for bemanningen.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2030",
+    "diff:19-66:2026:2030",
+    "h-innv"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal driften komme i balanse før fondet er for lite?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren advarer om at fondet kan være borte i løpet av kort tid hvis driften fortsetter å øke mer enn inntektene.",
+    "facts": [
+     "h-advarsel",
+     "h-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye fond driften får bruke hvert år",
+     "gives": "Gir en klar grense som alle kan følge.",
+     "costs": "Mindre rom for nye tiltak de nærmeste årene.",
+     "facts": [
+      "h-maal",
+      "h-res"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk det nye varslingssystemet til å endre nattarbeidet",
+     "gives": "Kan gi færre faste runder og mer ro for beboerne.",
+     "costs": "Krever opplæring, og systemet har årlige kostnader.",
+     "facts": [
+      "h-tekno"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagstillinger med nabokommunene",
+     "gives": "Lettere å dekke fravær og skaffe fagfolk.",
+     "costs": "Reisetid og mindre egen styring.",
+     "facts": [
+      "h-psyk",
+      "h-omst"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal de ledige byggene brukes til?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bedt om å få vurdert flerbruk, kultur og frivillighet. Samtidig trenger omsorgen bedre plass til personer med demens.",
+    "facts": [
+     "h-bygg",
+     "h-demens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Undersøk om et bygg kan bli dagtilbud for personer med demens",
+     "gives": "Kan gi pårørende avlastning tidligere enn et nytt bygg.",
+     "costs": "Ombygging kan bli dyr, og folk må skaffes.",
+     "facts": [
+      "h-demens",
+      "h-bygg"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La lag og foreninger dele et bygg med kommunen",
+     "gives": "Flere møteplasser og bygg i bruk hele dagen.",
+     "costs": "Kommunen sitter fortsatt med vedlikeholdet.",
+     "facts": [
+      "h-bygg"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Selg eller lei ut det dere ikke trenger",
+     "gives": "Lavere utgifter og penger inn.",
+     "costs": "Bygget er borte hvis behovet kommer tilbake.",
+     "facts": [
+      "h-bygg",
+      "h-fond"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal betale for kloakken i Silvalen?",
+   "when": "Når forslaget kommer",
+   "why": {
+    "kind": "analyse",
+    "text": "Få hus deler kostnaden, og kommunen skriver at det er et stort etterslep på avløpsnettet. Gebyret kan derfor øke mer.",
+    "facts": [
+     "h-avlop",
+     "h-etterslep"
+    ]
+   },
+   "options": [
+    {
+     "field": "Gebyr",
+     "title": "Fordel mer av kostnaden på alle med avløp",
+     "gives": "Jevnere regning for husene i Silvalen.",
+     "costs": "Andre må betale mer. Dere må først avklare om reglene tillater det.",
+     "facts": [
+      "h-avlop"
+     ]
+    },
+    {
+     "field": "Teknikk",
+     "title": "Ta de dårligste rørene først, og spre resten over flere år",
+     "gives": "Mindre hopp i gebyret.",
+     "costs": "Gamle rør kan svikte mens dere venter.",
+     "facts": [
+      "h-etterslep"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tabellen over fondet er kommunedirektørens. Vedtaket bruker litt mer av fondet, så nivået kan bli lavere enn tabellen viser.",
+  "Inntektene fra Havbruksfondet er vanskelige å anslå. Et godt år kan flytte grensen noen år fram.",
+  "Vi vet ikke når klagene og rettssakene om eiendomsskatten blir avgjort, eller om penger må betales tilbake."
+ ],
+ "own_facts": {
+  "h-vedtak": {
+   "source": "h-prot",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen 8. desember 2026. Forslaget som ble vedtatt, fikk én stemme mer enn motstemmene.",
+   "quotes": [
+    "Kommunestyrets behandling av sak 77/2026 i møte den 08.12.2026",
+    "Forslaget fra Arbeiderpartiet vedtatt med 10 stemmer (AP) mot 9 stemmer (HB og FRP)"
+   ]
+  },
+  "h-res": {
+   "source": "h-bv",
+   "statement": "Netto driftsresultat er negativt hvert år fra 2027 til 2030, og disposisjonsfondet brukes hvert år. I tabellen står underskudd uten minustegn.",
+   "quotes": [
+    "Netto driftsresultat | -1 361 | -13 290 | 16 469 | 5 308 | 18 307 | 3 644",
+    "Bruk av disposisjonsfond | 0 | -32 202 | -34 684 | -7 540 | -20 540 | -5 877"
+   ]
+  },
+  "h-maal": {
+   "source": "h-bv",
+   "statement": "Kommunestyret har vedtatt at disposisjonsfondet til enhver tid skal være på minst femti millioner kroner.",
+   "quotes": [
+    "Disposisjonsfondet til Herøy kommune skal til enhver tid være på minimum 50 millioner kroner."
+   ]
+  },
+  "h-fond": {
+   "source": "h-hoved",
+   "statement": "Etter kommunedirektørens tabell går disposisjonsfondet fra godt over hundre millioner kroner ved inngangen til 2026 til under femti millioner ved utgangen av 2029 og under førti millioner ved utgangen av 2030.",
+   "quotes": [
+    "Beholdning ved inngangen til året | 126 186 734 | 103 188 404 | 70 444 404 | 63 519 404 | 43 594 404",
+    "Beholdning ved utgangen av året | 103 188 404 | 70 444 404 | 63 519 404 | 43 594 404 | 38 332 404"
+   ]
+  },
+  "h-rente": {
+   "source": "h-hoved",
+   "statement": "Renteutgiftene er høyere hvert år i planen enn i budsjettet for 2026.",
+   "quotes": [
+    "Renteutgifter | 16 034 | 16 316 | 17 976 | 21 211 | 20 106 | 19 408"
+   ]
+  },
+  "h-havbruk": {
+   "source": "h-hoved",
+   "statement": "Utbetalingene fra Havbruksfondet varierer mye fra år til år, og kommunen skriver at de kan bli lavere enn ventet.",
+   "quotes": [
+    "Utbetalingene varierer betydelig fra år til år",
+    "Signalene tilsier at framtidige utbetalinger kan bli lavere enn tidligere forventet."
+   ]
+  },
+  "h-integ": {
+   "source": "h-innl",
+   "statement": "Tilskuddet for å bosette og integrere flyktninger går kraftig ned fra 2024 til 2027.",
+   "quotes": [
+    "Tilskuddene kommunen mottar for å bosette og integrere flyktninger går kraftig ned"
+   ]
+  },
+  "h-skatt": {
+   "source": "h-hoved",
+   "statement": "Eiendomsskatten er i 2027 satt til mer enn det dobbelte av budsjettet for 2026. Den gjelder næring og særskilte anlegg, ikke boliger. Deler av inntekten er usikker på grunn av klager og rettssaker.",
+   "quotes": [
+    "Eiendomsskatt | -1 559 | -2 955 | -7 055 | -7 055 | -7 055 | -7 055",
+    "Herøy kommune har eiendomsskatt på næringseiendommer og særskilte anlegg, mens boliger og fritidsboliger er unntatt.",
+    "Det er knyttet usikkerhet til deler av inntektsgrunnlaget som følge av pågående klage- og rettsprosesser knyttet til enkelte skatteobjekter."
+   ]
+  },
+  "h-advarsel": {
+   "source": "h-innl",
+   "statement": "Kommunedirektøren advarer om at disposisjonsfondet kan være borte i løpet av kort tid dersom kommunen ikke lykkes med å holde driften i balanse.",
+   "quotes": [
+    "Driftsbalansen forverres dersom driftsutgiftene øker mer enn driftsinntektene.",
+    "Dersom vi feiler på disse områdene, vil disposisjonsfondet være borte i løpet av kort tid."
+   ]
+  },
+  "h-omst": {
+   "source": "h-verb",
+   "statement": "Kommunestyret ba om et omstillingsprosjekt som skal rekruttere og beholde ansatte, tilpasse driften til inntektene og redusere bruken av fond. Saken skal legges fram i første halvår 2027.",
+   "quotes": [
+    "også med tanke på å tilpasse drift til inntektsnivå og redusere framtidig fondsbruk.",
+    "Sak om organisering, mål og finansiering legges fram for kommunestyret i løpet av første halvår 2027."
+   ]
+  },
+  "h-bygg": {
+   "source": "h-verb",
+   "statement": "Kommunestyret ba om en plan for bygg som blir ledige når den nye barnehagen er på plass og nye lokaler er kjøpt. Flerbruk, kultur og frivillighet skal vurderes. Fristen er første halvår 2027.",
+   "quotes": [
+    "Kommunedirektøren bes utarbeide en plan for framtidig bruk av kommunal bygningsmasse som blir tilgjengelig som følge av kjøp av nye lokaler og etablering av ny barnehage.",
+    "kan tilrettelegges for flerbruk, kultur- og frivillighetsaktiviteter",
+    "Frist: 1. halvår 2027"
+   ]
+  },
+  "h-avlop": {
+   "source": "h-verb",
+   "statement": "Avløpsgebyret øker med mer enn halvparten i 2027 for husstander på hovedkloakken i Silvalen. Kommunestyret kaller økningen urimelig og vil ha et forslag som jevner ut forskjellen til dem med slamavskiller.",
+   "quotes": [
+    "Kommunestyret har merket seg en betydelig økning i avløpsavgiften på hele 51,68 % i neste års budsjett. Dette gjelder kun de husstander som er tilknyttet hovedkloakken i Silvalen.",
+    "Da det er få innbyggere å fordele utgiftene på, blir økningen urimelig."
+   ]
+  },
+  "h-bhg": {
+   "source": "h-inv",
+   "statement": "Ny barnehage skal etter planen stå ferdig i 2027 og er den største investeringen i perioden.",
+   "quotes": [
+    "med ferdigstillelse i 2027",
+    "55 257 | 0 | 0 | 0 | 55 257"
+   ]
+  },
+  "h-tunet": {
+   "source": "h-inv",
+   "statement": "Forprosjektet for utviklingen av helse- og omsorgstunet har penger i 2029, ikke tidligere i planen.",
+   "quotes": [
+    "Forprosjekt helse og omsorgstunetLenke åpnes i Sprettoppvindu | 0 | 0 | 1 250 | 0 | 1 250"
+   ]
+  },
+  "h-tekno": {
+   "source": "h-inv",
+   "statement": "Kommunen skal kjøpe nytt pasientvarslingssystem med digitalt tilsyn. Det gir også årlige driftskostnader.",
+   "quotes": [
+    "samt digitale tilsyn som ivaretar pasientenes privatliv",
+    "I tillegg vil det være en årlig driftskostnader på systemene"
+   ]
+  },
+  "h-etterslep": {
+   "source": "h-inv",
+   "statement": "Kommunen har brukt lite på avløpsnettet og har et stort etterslep på fornyelse.",
+   "quotes": [
+    "Herøy kommune har brukt lite på oppgradering av avløpsnett siden dette har blitt lagt. Vi har et stort etterslep på renovering."
+   ]
+  },
+  "h-demens": {
+   "source": "h-syk",
+   "statement": "Herøy sykehjem har få plasser tilrettelagt for personer med demens, og kommunen skriver at antallet med demens øker og at pårørende trenger mer avlastning.",
+   "quotes": [
+    "Det er få plasser tilrettelagt for personer med demens, og ventelister kan tvinge pårørende til å ta på seg et tungt omsorgsansvar hjemme.",
+    "Pårørende har stort behov for avlastning"
+   ]
+  },
+  "h-psyk": {
+   "source": "h-helse",
+   "statement": "Herøy og Dønna deler psykologtjeneste, og Herøy er vertskommune.",
+   "quotes": [
+    "Det er inngått interkommunalt samarbeid med Dønna kommune om psykologtjeneste i kommune og Herøy kommune er vertskommune."
+   ]
+  },
+  "h-innv": {
+   "source": "h-flykt",
+   "statement": "Kommunen skriver at arbeidsinnvandring og bosetting av flyktninger har hatt stor betydning for befolkningsutviklingen.",
+   "quotes": [
+    "Arbeidsinnvandring og bosetting av flyktninger har hatt stor betydning for befolkningsutviklingen i Herøy."
+   ]
+  }
+ },
+ "own_sources": {
+  "h-prot": {
+   "publisher": "Herøy kommune",
+   "title": "Saksprotokoll, kommunestyret 8. desember 2026, sak 77/2026",
+   "url": "https://www.heroy-no.kommune.no/download/18.6c3247c31a27403f8c612df/1797593635646/Saksprotokoll%20Budsjett%202027%20%C3%98konomiplan%202027%20-%202030.pdf"
+  },
+  "h-bv": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/generic/summary/budprp"
+  },
+  "h-verb": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/generic/summary/finplanassignmentsummary"
+  },
+  "h-hoved": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/generic/summary/budsum"
+  },
+  "h-innl": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/generic/summary/451eb6b7-ad96-48e0-90f1-2e68b9866fde-cn"
+  },
+  "h-inv": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Investeringer",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/generic/summary/investmentplan"
+  },
+  "h-syk": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Herøy sykehjem",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/budsa/orgstructuremain/330"
+  },
+  "h-helse": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/budsa/orgstructuremain/300"
+  },
+  "h-flykt": {
+   "publisher": "Herøy kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Flyktning- og integreringstjeneste",
+   "url": "https://pub.framsikt.net/2027/heroy/bm-2027-vkst2027#/budsa/orgstructuremain/250"
+  }
+ }
+}

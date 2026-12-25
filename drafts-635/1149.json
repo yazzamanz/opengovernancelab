@@ -1,0 +1,484 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "2027 er satt av til å planlegge. Innsparingene fra 2029 mangler fortsatt innhold.",
+  "facts": [
+   "k-plan",
+   "k-uspes"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren la fram et forslag der dere må spare om lag en kvart milliard kroner i året innen 2030. En del av kuttene i 2029 og 2030 er ikke fordelt på tiltak ennå.",
+   "facts": [
+    "k-spar",
+    "k-uspes"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Det foreslåtte budsjettet for 2027 har et lite overskudd når drift, renter og avdrag er betalt. Det er under kommunens eget mål, som først nås i 2029.",
+   "facts": [
+    "k-res"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene er over kommunens eget mål, men krymper hvert år i planen. Utredninger om omsorg, skole og barnehage skal vise hva dere kan gjøre.",
+   "facts": [
+    "k-fond",
+    "k-utred",
+    "k-plan"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere eiendomsskatt på boliger",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skattesatsen for boliger og fritidsboliger øker i 2027. Formannskapet gikk 2. desember inn for et høyere bunnfradrag enn kommunedirektøren foreslo.",
+    "facts": [
+     "k-sats",
+     "k-bunn",
+     "k-form"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det høyere fradraget demper økningen, men fjerner den ikke for en vanlig bolig, etter vår utregning. Kommunedirektøren regnet også med et lavere fradrag fra 2028. Avklar om det fortsatt gjelder.",
+    "facts": [
+     "k-sats",
+     "k-bunn",
+     "k-hus",
+     "k-2028"
+    ]
+   }
+  },
+  {
+   "title": "Gratis SFO på fjerde trinn, betaling i feriene",
+   "when": "Fra høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Stortinget har vedtatt tolv timer gratis SFO i uka på fjerde trinn i kommuner som Karmøy fra 1. august 2027. Kommunedirektøren foreslo samtidig betaling for SFO i skoleferiene ut over de gratis timene.",
+    "facts": [
+     "k-sfo4",
+     "k-sfoferie"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Familier får én lettelse og én ny regning samme høst. Kommunen vet ennå ikke hvor mye staten dekker. Gi foreldrene samlet beskjed om begge deler.",
+    "facts": [
+     "k-sfo4",
+     "k-sfoferie"
+    ]
+   }
+  },
+  {
+   "title": "Ny Åkra skole blir utsatt",
+   "when": "Fra 2031 til 2034",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å utsette ferdig skole på Åkra fra 2031 til 2034. Formannskapet vil at salg av kommunale eiendommer skal betale planleggingen, og at kostnadene beregnes i 2027.",
+    "facts": [
+     "k-akra",
+     "k-akraform"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Utsettelsen gir tid til å bestemme størrelsen. SSB venter {pop:6-15:2030} innbyggere fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026.",
+    "facts": [
+     "k-akra",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere eldre, men like mange timer hjemme",
+   "kind": "analyse",
+   "text": "Innbyggere over 80 år går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Kommunen planlegger færre timer hjemmetjeneste i 2027 enn i 2026, og samme tall hvert år til 2030. Da må hver time rekke lenger.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "k-timer"
+   ]
+  },
+  {
+   "title": "Dere gir mye omsorg på institusjon",
+   "kind": "analyse",
+   "text": "Av dem over 80 år bor en større del på institusjon enn i landet, og en mindre del får hjemmetjenester. Døgnet på institusjon koster også mer. Samtidig skal omsorgsutgiftene ned til nivået i lignende kommuner, og nye plasser bygges på Norheim.",
+   "facts": [
+    "inst",
+    "hjemme",
+    "dogn",
+    "k-kostra",
+    "k-norheim"
+   ]
+  },
+  {
+   "title": "Færre elever i kommunen, trangere på Norheim",
+   "kind": "analyse",
+   "text": "Tallet på barn i skolealder faller i Karmøy samlet, men Norheim skole får flere elever og trenger mer plass. Ett tall for hele kommunen er for grovt når dere planlegger skoler.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "k-norskole"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal kuttene fra 2029 bestå av?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Målet for økonomien nås bare hvis innsparinger som ikke er bestemt, blir funnet og gjennomført. Valget 13. september 2027 kommer midt i arbeidet.",
+    "facts": [
+     "k-uspes",
+     "k-res",
+     "valg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Legg fram en liste med tiltak, virkning og dato før sommeren",
+     "gives": "Velgere og ansatte ser hva som står på spill.",
+     "costs": "Utredningene er kanskje ikke ferdige, så tallene kan endre seg.",
+     "facts": [
+      "k-uspes",
+      "k-utred"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Avtal en fast rekkefølge: først arbeidsmåter, så bygg, så tilbud",
+     "gives": "Det folk merker mest, kommer sist.",
+     "costs": "Nye arbeidsmåter gir sjelden full virkning første år.",
+     "facts": [
+      "k-plan"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag en plan for hvilke bygg som skal selges eller brukes av flere",
+     "gives": "Kan kutte faste utgifter til drift og vedlikehold.",
+     "costs": "Salg tar tid og kan møte motstand der folk bor.",
+     "facts": [
+      "k-salg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan hjelper dere flere hjemme med de samme timene?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på timer er planlagt likt til 2030, mens tallet på de eldste øker hvert år.",
+    "facts": [
+     "k-timer",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk KI til kjøreruter og vaktplaner først der det kjøres mest",
+     "gives": "Mer tid hos folk og mindre i bil. Formannskapet har alt bedt om slike verktøy.",
+     "costs": "Krever opplæring og at ansatte får rette på forslagene.",
+     "facts": [
+      "k-ki",
+      "k-timer"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tilby trening i å klare seg selv før dere gir faste timer",
+     "gives": "Flere kan mestre hverdagen lenger.",
+     "costs": "Krever innsats først, og virkningen på utgiftene er usikker.",
+     "facts": [
+      "k-timer"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Fordel oppgavene på nytt mellom sykepleiere, helsefagarbeidere og andre",
+     "gives": "Fagfolkene kan bruke tiden der de trengs mest.",
+     "costs": "Krever opplæring og gode avtaler med de tillitsvalgte.",
+     "facts": [
+      "fag",
+      "k-timer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal biblioteket på Norheim være?",
+   "when": "Før våren 2027 er over",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo å legge ned filialen. Formannskapet vil ha den videre i midlertidige lokaler og se på plass i det nye omsorgstunet.",
+    "facts": [
+     "k-norskole",
+     "k-bib"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Ta biblioteket med i tegningene for Norheim omsorgstun nå",
+     "gives": "Barn, unge og eldre får ett sted å møtes.",
+     "costs": "Kan gjøre et stort byggeprosjekt dyrere og mer innviklet.",
+     "facts": [
+      "k-bib",
+      "k-norheim"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del lokaler med lag, frivillige eller andre på Norheim",
+     "gives": "Kan gå raskt og koste mindre enn egne lokaler.",
+     "costs": "Åpningstider og plass må deles med andre.",
+     "facts": [
+      "k-bib"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle behandle budsjettet 16. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på kommunedirektørens forslag og det formannskapet gikk inn for 2. desember.",
+  "Formannskapets tabeller lå som bilder og kunne ikke leses. Vi vet derfor ikke hvordan endringene slår ut i kroner.",
+  "Timetallet for hjemmetjenesten gjelder brukere i alle aldre og er en plan. Det kan bli endret."
+ ],
+ "own_facts": {
+  "k-plan": {
+   "source": "utf",
+   "statement": "Kommunedirektøren vil bruke 2027 som et planleggingsår: få kontroll på merforbruket i tjenestene og hente inn mer kunnskap før videre tiltak.",
+   "quotes": [
+    "Kommunedirektøren ser det derfor som nødvendig å benytte 2027 som et planleggingsår. Prioriteringen er å få kontroll på merforbruket i tjenestene, og innhente ytterligere informasjonsgrunnlag til bruk i videre arbeid med tiltak."
+   ]
+  },
+  "k-spar": {
+   "source": "utf",
+   "statement": "Kommunedirektørens forslag viser et samlet innsparingsbehov på om lag en kvart milliard kroner i året i 2030. Det omfatter innsparingstiltak, tilpasning til befolkningen og lavere utgifter til bosetting av flyktninger.",
+   "quotes": [
+    "Samlet viser foreslått budsjett og økonomiplan et omstillingsbehov på over 240 millioner kroner de neste fire årene",
+    "Totalt | -96 188\n | -136 928\n | -32 693\n | -74 754\n | -244 375 |"
+   ]
+  },
+  "k-uspes": {
+   "source": "tillegg",
+   "statement": "For å nå målet for driftsresultatet i 2029 og 2030 ligger det inne innsparingskrav på flere titalls millioner kroner som foreløpig ikke er fordelt på tiltak, skrev kommunedirektøren 13. desember 2026.",
+   "quotes": [
+    "prosent nås i 2029 og 2030. For å oppnå dette ligger det til grunn foreløpig uspesifiserte",
+    "innsparingskrav for budsjettet i 2029 og 2030 på henholdsvis 47,9 millioner kroner og 67,3 millioner"
+   ]
+  },
+  "k-res": {
+   "source": "mal",
+   "statement": "I forslaget er netto driftsresultat positivt i 2027, men under kommunens eget mål. Målet nås først fra 2029, og det forutsetter flere innsparinger.",
+   "quotes": [
+    "Måltallet nås først fra 2029. Forutsetter gjennomføring av vedtatte og foreslåtte tiltak, samt ytterligere innsparinger mot slutten av planperioden.",
+    "I 2027 budsjetteres det med et netto driftsresultat på 1,29 prosent eksklusive bruk og avsetning til selvkostfond."
+   ]
+  },
+  "k-fond": {
+   "source": "mal",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, synker som andel av inntektene hvert år til 2030 i forslaget, men holder seg over kommunens eget mål.",
+   "quotes": [
+    "Måltall 3: Disposisjonsfond \n- i prosent av driftsinntektene | 9,6\n | 9,4\n | 8,4\n | 8,0\n | \nMåltallet oppnås gjennom hele planperioden. Fondet reduseres som følge av planlagt finansiering av investeringer."
+   ]
+  },
+  "k-utred": {
+   "source": "utf",
+   "statement": "Kommunen har startet eksterne utredninger om omsorgstjenestene, om barnehage og skole og om stab og støtte.",
+   "quotes": [
+    "Kommunedirektøren har på oppdrag fra kommunestyret startet arbeidet med flere eksterne utredninger som skal gi bedre informasjonsgrunnlag for slike diskusjoner. Innen omsorgstjenester arbeides det med en utredning",
+    "Mens det innen oppvekst er behov for ekstern bistand for å se på alternative strategier"
+   ]
+  },
+  "k-sats": {
+   "source": "hoved",
+   "statement": "Skattesatsen for boliger og fritidsboliger øker i 2027, slik det er vedtatt i handlingsprogrammet for 2026–2029. Forslaget holder bunnfradraget likt i 2027.",
+   "quotes": [
+    "Den største endringen i 2027 er imidlertid økningen i skattesatsen for boliger fra 2,8 til 3,8 promille, slik det er vedtatt i handlingsprogram 2026–2029."
+   ]
+  },
+  "k-hus": {
+   "source": "hoved",
+   "statement": "Kommunedirektørens eksempel er en bolig av gjennomsnittlig verdi i Karmøy. Vi har regnet ut skatten for den med formannskapets bunnfradrag. Den blir høyere enn i 2026, men lavere enn i kommunedirektørens forslag.",
+   "quotes": [
+    "reduseres formuesverdien til 2 240 280 kroner, og eiendomsskatten for 2026 blir 4 593 kroner."
+   ]
+  },
+  "k-2028": {
+   "source": "hoved",
+   "statement": "Kommunedirektøren la til grunn et lavere bunnfradrag for boliger og fritidsboliger fra 2028, som gir kommunen høyere inntekter.",
+   "quotes": [
+    "Fra og med 2028 reduseres bunnfradraget for eiendomsskatt på boliger og fritidseiendommer fra 600 000 kroner til 250 000 kroner."
+   ]
+  },
+  "k-bunn": {
+   "source": "sam",
+   "statement": "Endringsforslaget fra samarbeidspartiene setter bunnfradraget for 2027 høyere enn i kommunedirektørens forslag. Skattesatsen for boliger er den samme.",
+   "quotes": [
+    "Boliger og fritidsboliger tilordnes et bunnfradrag på 790 000 kroner per boenhet",
+    "settes til 3,8 promille, jamfør eiendomsskatteloven § 12 a og 13."
+   ]
+  },
+  "k-form": {
+   "source": "side",
+   "statement": "Formannskapet vedtok endringsforslaget fra åtte partier 2. desember 2026. Det er grunnlaget for kommunestyrets behandling 16. desember.",
+   "quotes": [
+    "Dette endringsforslaget ble vedtatt og er således det som legges til grunn for behandlingen i kommunestyret 16. desember."
+   ]
+  },
+  "k-sfo4": {
+   "source": "tillegg",
+   "statement": "Budsjettforliket på Stortinget gir tolv timer gratis SFO på fjerde trinn i de minst sentrale sonene, også Karmøy, fra 1. august 2027. Hva det betyr i kroner for Karmøy, var ikke kjent 13. desember 2026.",
+   "quotes": [
+    "Budsjettforliket legger til grunn innføring av 12 timer gratis skolefritidsordning (SFO) for elever på 4.",
+    "trinn i kommuner i sentralitetsklasse 4, 5 og 6 fra 1. august 2027.",
+    "kommune er i sentralitetsklasse 4.",
+    "konsekvenser av tiltaket foreligger derfor ikke på nåværende tidspunkt."
+   ]
+  },
+  "k-sfoferie": {
+   "source": "elev",
+   "statement": "Kommunedirektøren foreslo betaling for SFO i skoleferiene ut over de gratis timene fra høsten 2027.",
+   "quotes": [
+    "Fra skoleåret 2027/28 foreslås det å kreve betaling for opphold i skoleferiene utover retten til 12 timer gratis skolefritidsordning (SFO) per uke."
+   ]
+  },
+  "k-akra": {
+   "source": "skole",
+   "statement": "Kommunedirektøren foreslo å utsette ferdig Åkra skole fra 2031 til 2034 på grunn av kommunens økonomi.",
+   "quotes": [
+    "På grunn av kommunens utfordrende økonomiske situasjon foreslås det å utsette ferdigstillelsen av investeringsprosjektet Åkra skole fra 2031 til 2034."
+   ]
+  },
+  "k-akraform": {
+   "source": "sam",
+   "statement": "Forslaget formannskapet sluttet seg til, øremerker inntekter fra salg av kommunale eiendommer til planlegging av ny Åkra skole. Kostnadene skal beregnes i løpet av 2027.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren øremerke salgsinntekter fra kommunale eiendommer",
+    "til nødvendig konseptutvikling og prosjektering av ny Åkra skole. Kommunedirektøren",
+    "innhenter anbud på ulike bygg og beregner kostnadene for nytt skolebygg i løpet av 2027."
+   ]
+  },
+  "k-timer": {
+   "source": "oms",
+   "statement": "Kommunen planlegger færre vedtakstimer i hjemmetjenesten i 2027 enn anslaget for 2026, og det samme timetallet hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Hjemmetjeneste somatisk samlet antall vedtakstimer | 230 500 | 234 000 | 216 500 | 216 500 | 216 500 | 216 500 |"
+   ]
+  },
+  "k-kostra": {
+   "source": "sam",
+   "statement": "Forslaget formannskapet sluttet seg til, sier at netto utgifter til pleie og omsorg skal ned til nivået i en gruppe lignende kommuner i 2027–2030.",
+   "quotes": [
+    "Netto driftsutgifter i pleie- og omsorgstjenesten skal ned til nivået i KOSTRA-\ngruppe 10 i perioden 2027–2030."
+   ]
+  },
+  "k-norheim": {
+   "source": "oms",
+   "statement": "Kommunen planlegger nye institusjonsplasser og dagsenter for eldre på Norheim. De skal etter planen være ferdige i 2030.",
+   "quotes": [
+    "Prosjektet omfatter 64 nye institusjonsplasser og dagsenter for eldre",
+    "Institusjonsplasser, Norheim fase 1Lenke åpnes i sprettoppvindu | 2030 |"
+   ]
+  },
+  "k-norskole": {
+   "source": "skole",
+   "statement": "Elevtallet ved Norheim skole øker, og skolen trenger mer plass. Kommunedirektøren foreslo derfor å legge ned bibliotekfilialen i skolens underetasje.",
+   "quotes": [
+    "Norheim skole har hatt et stabilt elevtall, men er nå økende. Norheim skole har som følge av dette behov for mer areal, og bibliotekfilialen på Norheim som er lokalisert i underetasjen til Norheim skole er derfor foreslått lagt ned."
+   ]
+  },
+  "k-bib": {
+   "source": "sam",
+   "statement": "Forslaget formannskapet sluttet seg til, vil drive biblioteket på Norheim videre i midlertidige lokaler. Kommunedirektøren skal vurdere om et nytt bibliotek kan være i Norheim omsorgstun, før våren 2027 er over.",
+   "quotes": [
+    "Kommunedirektøren finner egnede midlertidige lokaler for biblioteket på Norheim og sørger",
+    "Kommunedirektøren vurderer om et nytt folkebibliotek kan inngå i Norheim omsorgstun, der",
+    "før omreguleringen ferdigstilles våren 2027"
+   ]
+  },
+  "k-salg": {
+   "source": "sam",
+   "statement": "Forslaget formannskapet sluttet seg til, vil øke tempoet i salget av bygg kommunen ikke lenger trenger, for å spare utgifter til drift og vedlikehold.",
+   "quotes": [
+    "Kommunestyret vil øke tempoet i salget av bygg kommunen ikke lenger trenger. Det sparer"
+   ]
+  },
+  "k-ki": {
+   "source": "sam",
+   "statement": "Forslaget formannskapet sluttet seg til, sier at kommunen tar i bruk program som gjør planlegging av kjøreruter og turnus lettere, og ber om en sak om bruk av KI.",
+   "quotes": [
+    "av KI. Kommunen tar i bruk program som effektiviserer planlegging av kjøreruter og turnus."
+   ]
+  }
+ },
+ "own_sources": {
+  "utf": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Utfordringer og hovedprioriteringer",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/generic/summary/ff725ca3-1501-4b92-9831-3ac7453f1d1d-cn"
+  },
+  "mal": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/generic/summary/prfrev"
+  },
+  "hoved": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/generic/summary/budsum"
+  },
+  "skole": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Skole",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/budsa/orgstructuremain/03"
+  },
+  "oms": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Omsorg",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/budsa/orgstructuremain/08"
+  },
+  "elev": {
+   "publisher": "Karmøy kommune",
+   "title": "Kommunedirektørens forslag til handlingsprogram 2027–2030: Tilpasset aktivitet og bemanning til elevtallsutviklingen",
+   "url": "https://pub.framsikt.net/2027/karmøy/bm-2027-handlingsprogram_2027-2030#/generic/summary/introduction/c01b8786-da82-42a3-b155-37d1393495f4-cn"
+  },
+  "tillegg": {
+   "publisher": "Karmøy kommune",
+   "title": "Tilleggsnotat til handlingsprogram 2027–2030, 13. desember 2026",
+   "url": "https://www.karmoy.kommune.no/demokratioginnflytelse/_f/p6/ib21e52bc-21fc-473b-a480-ec0af9dc06a4/tilleggsnotat-til-handlingsprogram-2027-2030-med-budsjett-og-okonomiplan.pdf"
+  },
+  "sam": {
+   "publisher": "Karmøy kommune",
+   "title": "Samarbeidspartienes endringsforslag til handlingsprogram 2027–2030, vedtatt av formannskapet 2. desember 2026",
+   "url": "https://www.karmoy.kommune.no/demokratioginnflytelse/_f/p6/iaeb6c30b-1e9c-43ed-a1d8-8db85f468bec/samarbeidspartienes-h-krf-ap-sv-sp-r-v-mdg-endringsforslag-til-kommunaldirektorens-forslag-til-handlingsprogram-med-budsjett-og-okonomiplan-for-arene-2027-2030.pdf"
+  },
+  "side": {
+   "publisher": "Karmøy kommune",
+   "title": "Handlingsprogram 2027–2030 med budsjett og økonomiplan",
+   "url": "https://www.karmoy.kommune.no/demokratioginnflytelse/demokrati-og-innflytelse/styringsdokumenter-planer/okonomiplan-budsjett-og-regnskap/handlingsprogram-2027-2030-med-budsjett-og-okonomiplan/"
+  }
+ }
+}

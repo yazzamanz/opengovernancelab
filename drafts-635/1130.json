@@ -1,0 +1,462 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Det store kuttet er satt til 2028. Året etter begynner pengene til omsorgsbygg å løpe.",
+  "facts": [
+   "s-kutt",
+   "s-bygg"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren la inn innsparinger på flere titalls millioner kroner i 2028. Uten dem blir netto driftsresultat negativt fra 2028 til 2030. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "facts": [
+    "s-kutt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fra 2029 er det satt av store summer hvert år til bygg for omsorg. Beløpene er ikke regnet ut ennå.",
+   "facts": [
+    "s-bygg"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Hvor sparingen skal komme, er ikke bestemt. Velg i 2027, så driften går rundt når omsorgsbyggene skal betales.",
+   "facts": [
+    "s-kutt",
+    "s-bygg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere eiendomsskatt på boliger",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo høyere eiendomsskatt på boliger og fritidsboliger i 2027. Flertallspartiene ville ha en lavere skatt enn i det forslaget.",
+    "facts": [
+     "s-skatt",
+     "s-skatt2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lavere skatt betyr at mer må hentes i driften. Det gjør planen for 2028 enda viktigere.",
+    "facts": [
+     "s-skatt2",
+     "s-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Barnevernet trenger mer penger",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Barnevernet meldte om et behov på flere millioner kroner som ikke var med i kommunedirektørens tall. Flertallspartiene foreslo å dekke det meste.",
+    "facts": [
+     "s-barnevern",
+     "s-flertall"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget trappes ned år for år. Det går bare opp hvis færre barn trenger de dyreste tiltakene, og det kan ingen love.",
+    "facts": [
+     "s-flertall",
+     "s-barnevern"
+    ]
+   }
+  },
+  {
+   "title": "Fem tjenester flytter sammen",
+   "when": "Sommeren 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Nav, barnevern, psykiatritjenesten, familieteam og PPT med styrket barnehage skal samles i Stålverksveien. Lokalene skal stå klare sommeren 2027.",
+    "facts": [
+     "s-samlev"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et felles hus gir ikke felles arbeid av seg selv. Avklar før innflytting hvem som følger opp familien når flere tjenester er inne.",
+    "facts": [
+     "s-samlev"
+    ]
+   }
+  },
+  {
+   "title": "Mer hjelp til lesing, og forslag mot mobbing",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 10. desember 2026 ressurspersoner i lesing og regning. Flertallspartiene foreslo også en kontaktperson utenfor skolen i saker om mobbing.",
+    "facts": [
+     "s-lesing",
+     "s-mobbing"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslaget om mobbing viser til at rundt dobbelt så mange på tiende trinn opplever mobbing som i fylket. Tallet gjelder ett trinn og kan svinge.",
+    "facts": [
+     "s-mobbing"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Overskuddet hviler på pensjonspenger, og bufferen er tynn",
+   "kind": "analyse",
+   "text": "Penger fra pensjonsfondet løfter resultatet i 2027. Sparepengene var {key:free_reserve:2025} prosent av inntektene i 2025, ifølge SSB, mot {land:free_reserve:2025} i landet. Kommunen regner selv enda lavere. En dårlig overraskelse blir fort et kutt.",
+   "facts": [
+    "s-premie",
+    "s-fond",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "title": "Få sykehjemsplasser gjør forebygging viktigere",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Dere har få sykehjemsplasser og tar bare inn de sykeste. Da må flere klare seg hjemme. Flertallspartiene foreslo å ta tilbake et kutt i forebyggingen.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "s-plasser",
+    "s-forebygg"
+   ]
+  },
+  {
+   "title": "Barnevernet leter lokalt mens regningen vokser",
+   "kind": "analyse",
+   "text": "Kjøp av statlige tiltak har gjort barnevernet mye dyrere. Samtidig søker kommunen flere fosterhjem i nærmiljøet, så barn kan beholde skole og venner. Lykkes det, kan det være bra for både barna og økonomien.",
+   "facts": [
+    "s-tiltak",
+    "s-foster"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal sparingen i 2028 komme fra?",
+   "when": "Før sommeren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Detaljene mangler, og nye måter å arbeide på tar tid å få på plass. Venter dere til høsten, er kutt over hele linjen det enkleste.",
+    "facts": [
+     "s-kutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Samle vei, park, vaktmestere og bygg",
+     "gives": "Folk og maskiner kan brukes der behovet er. Flertallspartiene vil ha dette utredet innen juni 2027.",
+     "costs": "Omstilling tar tid, og ansatte må få nye oppgaver.",
+     "facts": [
+      "s-teknisk"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Undersøk voksenopplæring sammen med naboer",
+     "gives": "Et lite fagmiljø blir mindre sårbart når det bosettes færre flyktninger.",
+     "costs": "Lengre reisevei for deltakerne og mindre styring lokalt.",
+     "facts": [
+      "s-laering"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI sortere post og sjekke små fakturaer",
+     "gives": "Kan frigjøre tid i administrasjonen uten å røre tjenestene.",
+     "costs": "Gir lite alene, og feil må fanges opp av folk.",
+     "facts": [
+      "s-kutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal omsorgsbyggene løse?",
+   "when": "Før forprosjektet i 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen mener at eldreomsorg samlet på ett sted gir klart lavere kostnader, særlig om natten. Da må arbeidsmåten velges før bygget tegnes.",
+    "facts": [
+     "s-natt",
+     "s-bygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Prøv først hvor mye Jonsokberget kan brukes bedre",
+     "gives": "Kan gi mindre lån og raskere resultat.",
+     "costs": "Gamle bygg kan sette grenser for driften.",
+     "facts": [
+      "s-bygg"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Start den felles nattjenesten i 2027 og lær av den",
+     "gives": "Dere vet hva bygget må tåle før dere bestiller det.",
+     "costs": "Mer kjøring mellom stedene så lenge driften er spredt.",
+     "facts": [
+      "s-natt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv varsling og digitalt tilsyn i dagens bygg",
+     "gives": "Utstyr og rutiner kan følge med til nye lokaler.",
+     "costs": "Koster penger mens bufferen er tynn.",
+     "facts": [
+      "s-natt",
+      "s-fond"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan hjelper dere familier før det blir en barnevernssak?",
+   "when": "Når tjenestene flytter sammen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utgiftene kommer når det alt har gått galt. Det nye huset gir en sjelden sjanse til å begynne tidligere.",
+    "facts": [
+     "s-tiltak",
+     "s-samlev"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Gi familien én fast kontakt på tvers av tjenestene",
+     "gives": "Færre må fortelle det samme flere ganger.",
+     "costs": "Krever tydelig ansvar og samtykke til å dele opplysninger.",
+     "facts": [
+      "s-samlev"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Gi lokale fosterhjem tettere støtte og avlastning",
+     "gives": "Flere kan si ja, og flere kan holde ut.",
+     "costs": "Det kan ta lang tid å finne riktig hjem for hvert barn.",
+     "facts": [
+      "s-foster"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret behandlet budsjettet 10. desember 2026. Vi har bare sett vedtaket om lesing og regning. Resten bygger på forslagene fra kommunedirektøren og flertallspartiene.",
+  "Pengene til omsorgsbygg er satt inn for å vise hva som skal gå foran. De kan bli både større og mindre.",
+  "Tallene for eldre er framskrivinger fra SSB."
+ ],
+ "own_facts": {
+  "s-skatt": {
+   "source": "kort",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten for bolig- og fritidseiendommer i 2027.",
+   "quotes": [
+    "Det foreslås en økning i eiendomsskatten for bolig/fritidseiendommer med 0,5 promille for 2027."
+   ]
+  },
+  "s-skatt2": {
+   "source": "fl",
+   "statement": "Flertallspartiene foreslo lavere eiendomsskatt enn kommunedirektøren.",
+   "quotes": [
+    "Eiendomsskatten er derfor redusert sammenlignet med kommunedirektørens forslag."
+   ]
+  },
+  "s-kutt": {
+   "source": "kort",
+   "statement": "Kommunedirektøren la inn innsparinger på flere titalls millioner kroner i 2028. Uten flere innsparinger blir driftsresultatet negativt i 2028–2030. Detaljene skal komme i senere budsjetter.",
+   "quotes": [
+    "Uten ytterligere kostnadsbesparelser vil kommunen ha negativt driftsresultat i årene 2028–2030. Det er derfor lagt inn innsparinger på 30 millioner kroner i 2028. Detaljer om disse tiltakene vil komme i de respektive budsjettene."
+   ]
+  },
+  "s-premie": {
+   "source": "kort",
+   "statement": "Bruk av premiefond fra pensjonsselskapene gjør resultatet for 2027 kunstig høyt, skriver kommunedirektøren. Uten premiefond og innsparinger ville det vært negativt.",
+   "quotes": [
+    "Resultatet er derfor kunstig høyt",
+    "Uten premiefond og innsparingstiltak ville kommunen hatt et negativt driftsresultat."
+   ]
+  },
+  "s-fond": {
+   "source": "mal",
+   "statement": "Kommunen regner disposisjonsfondet ved utgangen av 2025 til under én prosent av driftsinntektene, langt under eget mål. Etter forslaget når det målet i 2028.",
+   "quotes": [
+    "Ved utgangen av 2025 var disposisjonsfondene på ca. 12,4 mill. Det utgjorde 0,9 % av driftsinntektene.",
+    "Strand | 9,8 % | 5,9 % | 1,4 % | 0,9 % | 3,9 % | 4,9 % | 5,8 % | 6,7 % | 7,7 %",
+    "et ubundet disposisjonsfond på minimum 5 %"
+   ]
+  },
+  "s-bygg": {
+   "source": "inv",
+   "statement": "Det er satt av penger til et forprosjekt for omsorgsbygg i 2028 og store beløp hvert år fra 2029 til 2032. Beløpene er ikke kostnadsfestet. Prosjektet ser særlig på om Jonsokberget kan brukes bedre.",
+   "quotes": [
+    "I gjeldende økonomiplanperiode er det satt av ytterligere 4 millioner til et forprosjekt i 2028. Videre er det satt av 200 mill. årlig i 2029 til 2032 for å synliggjøre prioriteringen. Disse er ikke kostnadsfestet",
+    "helhetlig benyttelse av Jonsokberget slik at dagens drift utnyttes best mulig i eksisterende bygningsmasse"
+   ]
+  },
+  "s-barnevern": {
+   "source": "kort",
+   "statement": "Barnevernet meldte sent i arbeidet om et behov på flere millioner kroner som ikke er med i kommunedirektørens budsjettall.",
+   "quotes": [
+    "Behovet er på 7 mill.",
+    "Behovet hos barnevern er ikke inkludert i tallgrunnlaget"
+   ]
+  },
+  "s-flertall": {
+   "source": "fl",
+   "statement": "Flertallspartiene foreslo mer penger til barnevernet hvert år i planen, med et beløp som går ned fra 2027 til 2030.",
+   "quotes": [
+    "0 5 000 5 000 0 4 000 4 000 0 3 000 3 000 0 2 000 2 000"
+   ]
+  },
+  "s-tiltak": {
+   "source": "lev",
+   "statement": "Barnevernet har fått klart høyere utgifter til kjøp av statlige tiltak og plasseringer, etter flere omsorgsovertakelser i 2025 og 2026.",
+   "quotes": [
+    "Barneverntjenesten har hatt en betydelig kostnadsøkning knyttet til kjøp av statlige tiltak og plasseringer. Som følge av flere omsorgsovertakelser i siste halvår 2025 og første halvår 2026"
+   ]
+  },
+  "s-foster": {
+   "source": "foster",
+   "statement": "Strand kommune søker sammen med Bufetat flere fosterhjem i nærmiljøet, så flere barn kan fortsette på samme skole og treffe vennene sine.",
+   "quotes": [
+    "vil Strand kommune i samarbeid med Bufetat få flere til å vurdere å bli fosterhjem",
+    "skal kunne fortsette på samme skole, treffe vennene sine"
+   ]
+  },
+  "s-samlev": {
+   "source": "sam",
+   "statement": "Nav, psykiatritjenesten, PPT med styrket barnehage, familieteam og barnevernstjenesten skal samles i Stålverksveien. Arbeidet er i gang, og lokalene skal stå klare sommeren 2027.",
+   "quotes": [
+    "Her skal kommunen samle Nav, psykiatritjenesten, PPT/styrket barnehage, familieteam og barnevernstjenesten.",
+    "Lokalene skal stå klare sommeren 2027."
+   ]
+  },
+  "s-lesing": {
+   "source": "les",
+   "statement": "Kommunestyret vedtok 10. desember 2026 å etablere ressurspersoner innen lesing og regning og ga penger til det i 2027.",
+   "quotes": [
+    "Kommunestyret vedtok i møte 10. desember å styrke skolens kvalitets- og utviklingsarbeid gjennom etablering av ressurspersoner innen lesing og regning."
+   ]
+  },
+  "s-mobbing": {
+   "source": "fl",
+   "statement": "Flertallspartiene foreslo en kontaktperson utenfor skolen for elever og foresatte i saker om mobbing. De viser til at rundt dobbelt så mange på tiende trinn opplever mobbing i Strand som i Rogaland.",
+   "quotes": [
+    "Elevundersøkelsen viser at 17,1 prosent av elevene på 10. trinn i Strand opplever mobbing, mot 8,5 prosent i Rogaland.",
+    "etablere en kontaktperson utenfor den enkelte skole"
+   ]
+  },
+  "s-plasser": {
+   "source": "oms",
+   "statement": "Strand har forholdsvis færre sykehjemsplasser enn en god del andre kommuner og tar bare inn de sykeste på langtidsopphold.",
+   "quotes": [
+    "det er forholdsvis færre sykehjemsplasser enn i en god del andre kommuner",
+    "kommunen tar kun inn de som er sykest på langtidsopphold"
+   ]
+  },
+  "s-forebygg": {
+   "source": "fl",
+   "statement": "Flertallspartiene foreslo å ta tilbake kuttet i forebyggende tjenester for eldre.",
+   "quotes": [
+    "Planlagte kutt i forebyggende tjenester for eldre reverseres"
+   ]
+  },
+  "s-natt": {
+   "source": "oms",
+   "statement": "Kommunen skriver at det å samle eldreomsorgen vil gi betydelig lavere kostnader, særlig til nattevakter. En mer mobil nattjeneste i eldreomsorgen er planlagt i 2027.",
+   "quotes": [
+    "samlokalisering av hele eldreomsorg vil gi en betydelig reduksjon i kostnader, særlig i nattevaktkostnader",
+    "Det planlegges en nattjenesten innen eldreomsorg for 2027. Det vil medføre en effektivisering av nattjenesten som blir mer mobil mellom de enkelte avdelingene."
+   ]
+  },
+  "s-teknisk": {
+   "source": "fl",
+   "statement": "Flertallspartiene ba om en utredning av hvordan park, vei, grøntområder, vaktmestere og bygningsdrift kan samordnes, med sak innen juni 2027.",
+   "quotes": [
+    "herunder park, vei, grøntområder, vaktmestertjenester og bygningsdrift",
+    "Saken legges fram for politisk behandling innen juni 2027."
+   ]
+  },
+  "s-laering": {
+   "source": "fl",
+   "statement": "Flertallspartiene ba om en sak om Ryfylke læringssenter som også vurderer samarbeid med andre kommuner eller kjøp av tjenester.",
+   "quotes": [
+    "legge frem en sak om framtidig organisering av Ryfylke læringssenter",
+    "herunder interkommunalt samarbeid eller kjøp av tjenester fra Stavanger kommune"
+   ]
+  }
+ },
+ "own_sources": {
+  "kort": {
+   "publisher": "Strand kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Kort oppsummering",
+   "url": "https://pub.framsikt.net/2027/strand/bm-2027-2027-2030#/generic/summary/introduction/626845f2-5eec-441d-a2de-c7b1cd97d313-cn"
+  },
+  "mal": {
+   "publisher": "Strand kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Finansielle måltall",
+   "url": "https://pub.framsikt.net/2027/strand/bm-2027-2027-2030#/generic/summary/prfrev"
+  },
+  "inv": {
+   "publisher": "Strand kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/strand/bm-2027-2027-2030#/generic/summary/investmentplan"
+  },
+  "lev": {
+   "publisher": "Strand kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Levekår",
+   "url": "https://pub.framsikt.net/2027/strand/bm-2027-2027-2030#/budsa/orgstructuremain/30"
+  },
+  "oms": {
+   "publisher": "Strand kommune",
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Omsorg",
+   "url": "https://pub.framsikt.net/2027/strand/bm-2027-2027-2030#/budsa/orgstructuremain/32"
+  },
+  "fl": {
+   "publisher": "Strand kommune",
+   "title": "Flertallspartienes budsjettforslag 2027",
+   "url": "https://pub.framsikt.net/2027/strand/ps-2027-flertallspartienets_budsjettforslag_2027/#/polsim/politicalsimulation/"
+  },
+  "sam": {
+   "publisher": "Strand kommune",
+   "title": "SAMLEV sa du?",
+   "url": "https://www.strand.kommune.no/aktuelt/samlev-sa-du.198784.aspx"
+  },
+  "les": {
+   "publisher": "Strand kommune",
+   "title": "Strand kommune styrker satsingen på lesing og regning i Strandaskolen",
+   "url": "https://www.strand.kommune.no/aktuelt/strand-kommune-styrker-satsingen-pa-lesing-og-regning-i-strandaskolen.198780.aspx"
+  },
+  "foster": {
+   "publisher": "Strand kommune",
+   "title": "Strand kommune søker flere fosterhjem i nærmiljøet",
+   "url": "https://www.strand.kommune.no/aktuelt/strand-kommune-soker-flere-fosterhjem-i-narmiljoet.198771.aspx"
+  }
+ }
+}

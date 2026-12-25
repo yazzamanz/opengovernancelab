@@ -1,0 +1,514 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere må ut av ROBEK, men et sparetiltak som skulle virke fra 2027, venter fortsatt",
+  "facts": [
+   "ti-lan",
+   "ti-samle",
+   "ti-status"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Dere står i ROBEK, der Statsforvalteren må godkjenne nye lån. Sparepengene er nesten borte: disposisjonsfondet var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet.",
+   "facts": [
+    "ti-lan",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Etter august ventet kommunen et underskudd på mellom seks og sju millioner kroner i 2026. I rapporten for september er resten av pengene som skulle dekke gamle underskudd, foreslått tatt ut.",
+   "facts": [
+    "ti-prog",
+    "ti-dekning"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Da kan mer av regningen havne i 2027, samme år som renteutgiftene stiger. Dere trenger tiltak som virker raskt, og noen som varer.",
+   "facts": [
+    "ti-dekning",
+    "ti-rente"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Et stort lån med lav rente blir dyrere",
+   "when": "11. januar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Da slutter fastrenten på et lån på nær sekstisju millioner kroner. Kommunen venter at renteutgiftene øker med om lag to millioner kroner fra 2026 til 2027.",
+    "facts": [
+     "ti-rente"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningen kommer før nye sparetiltak rekker å virke. Den bør derfor inn i budsjettet først.",
+    "facts": [
+     "ti-rente",
+     "ti-samle"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for helse og omsorg fram til 2034",
+   "when": "Skulle behandles 14. desember 2026",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget vil gjøre Kveldheim om til omsorgsboliger med bemanning, i samarbeid med en privat aktør. Det vil også slå sammen sykehjemmet og Vonheim, som i dag ligger i to bygg.",
+    "facts": [
+     "ti-kveld",
+     "ti-tobygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Boligene kan fylle hullet mellom vanlig omsorgsbolig og sykehjem. Men begge grepene krever penger før de kan spare noe.",
+    "facts": [
+     "ti-hull",
+     "ti-kveld",
+     "ti-samle"
+    ]
+   }
+  },
+  {
+   "title": "Skolene blir der de er til etter valget",
+   "when": "Ut denne kommunestyreperioden",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok i juni 2026 å ikke endre skolestrukturen i denne perioden.",
+    "facts": [
+     "ti-skole"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} nå. Spørsmålet kan derfor komme tilbake til dem som velges 13. september 2027.",
+    "facts": [
+     "ti-skole",
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Innsparingen fra 2027 er ikke i gang",
+   "kind": "analyse",
+   "text": "Kommunen regnet med å spare fire millioner kroner i året fra 2027 ved å samle institusjonene. I august var ingenting av byggepengene brukt, og valg av løsning står som et vedtak for 2027.",
+   "facts": [
+    "ti-samle",
+    "ti-status",
+    "ti-valg"
+   ]
+  },
+  {
+   "title": "Seks plasser hos naboen er en sårbar løsning",
+   "kind": "analyse",
+   "text": "Dere stengte seks rom på Vonheim fordi dere manglet folk, og kjøper seks plasser i Gjemnes. Gjemnes selger fordi de har flere plasser enn de trenger i dag. Det kan endre seg når de får flere eldre selv.",
+   "facts": [
+    "ti-seks",
+    "ti-gjemnes"
+   ]
+  },
+  {
+   "title": "Flere eldre betyr ikke nødvendigvis flere sykehjemsplasser",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere over 80 år i 2030, mot {pop:80+:2026} nå. En større andel av dem bor på institusjon enn i landet. Rådgiverne kommunen leide inn, mener flere kan bo i bemannet omsorgsbolig.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "inst",
+    "ti-pwc"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de eldste bo de neste årene?",
+   "when": "Når planen for helse og omsorg skal følges opp i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere har tilbud hjemme og på sykehjem, men lite imellom. Rekkefølgen avgjør hvor lenge dere må drive to bygg og kjøpe plasser.",
+    "facts": [
+     "ti-hull",
+     "ti-tobygg",
+     "ti-seks"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle sykehjemmet og Vonheim i ett bygg først",
+     "gives": "Færre vakter å fylle og lavere drift.",
+     "costs": "Krever ombygging og trolig lån.",
+     "facts": [
+      "ti-samle",
+      "ti-tobygg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg om Kveldheim til bemannede omsorgsboliger først",
+     "gives": "Gir et tilbud til dem som ikke trenger sykehjem.",
+     "costs": "Leilighetene må bygges om, og boligene må bemannes.",
+     "facts": [
+      "ti-kveld"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Be om en lengre avtale om plassene i Gjemnes",
+     "gives": "Trygghet mens dere bygger om.",
+     "costs": "Dere binder penger, og familier får lengre vei.",
+     "facts": [
+      "ti-seks",
+      "ti-gjemnes"
+     ]
+    },
+    {
+     "field": "Møteplass",
+     "title": "Prøv en trygghetsperson noen dager i uka på Straumsnes",
+     "gives": "Mer trygghet i ytre del uten nytt bygg.",
+     "costs": "Hjelper ikke dem som trenger folk hele døgnet.",
+     "facts": [
+      "ti-vert"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke prosjekter skal først i køen?",
+   "when": "I arbeidet med investeringene for 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Ordføreren skriver at Statsforvalteren gir rom for investeringer som senker driftsutgiftene. Habiliteringsboliger og nytt renseanlegg venter også.",
+    "facts": [
+     "ti-ordf",
+     "ti-habil",
+     "ti-rens"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vis hva hvert prosjekt gjør med driften før dere velger",
+     "gives": "Lettere å få lån godkjent.",
+     "costs": "Nødvendige prosjekter uten innsparing kan se svake ut.",
+     "facts": [
+      "ti-ordf",
+      "ti-lan"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg bygg dere ikke trenger",
+     "gives": "Gir penger og mindre vedlikehold.",
+     "costs": "Inntekten kommer bare én gang.",
+     "facts": [
+      "ti-salg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Lån fagfolk til planleggingen fra nabokommuner",
+     "gives": "Prosjekter kan gå videre selv om stillinger er tomme.",
+     "costs": "Naboene trenger også folkene sine.",
+     "facts": [
+      "ti-nabo",
+      "ti-rens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere nok folk på jobb?",
+   "when": "Før turnusen for 2028 legges",
+   "why": {
+    "kind": "analyse",
+    "text": "Rom står stengt fordi folk mangler, og sykefraværet på institusjonene er høyt. Beregninger viser at færre av innbyggerne vil være i jobb fram mot 2050.",
+    "facts": [
+     "ti-seks",
+     "ti-syk",
+     "tf"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Gi lederne mer tid til de ansatte og til å følge opp fravær",
+     "gives": "Færre vikarer og tryggere vakter.",
+     "costs": "Tar tid før det synes.",
+     "facts": [
+      "ti-syk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI hjelpe med turnus, og prøv digitalt tilsyn",
+     "gives": "Mer av arbeidstiden går til folk.",
+     "costs": "Krever opplæring og nye måter å jobbe på.",
+     "facts": [
+      "ti-tekno"
+     ]
+    },
+    {
+     "field": "Stillinger",
+     "title": "Tilby større stillinger til dem som jobber deltid",
+     "gives": "Flere timer uten å lete etter nye folk.",
+     "costs": "Vaktene i helgene må løses på en annen måte.",
+     "facts": [
+      "ti-deltid"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027, verken forslaget eller vedtaket. Teksten bygger på arbeidet med budsjettet for 2026 og på rapporter og planforslag fra høsten 2026.",
+  "Vi vet ikke om kommunestyret vedtok planen for helse og omsorg 14. desember 2026, eller om noe ble endret.",
+  "Septemberrapporten sier ikke hvorfor dekningen av gamle underskudd er foreslått tatt ut, eller hvor mye som gjenstår."
+ ],
+ "own_facts": {
+  "ti-lan": {
+   "source": "ti-sept",
+   "statement": "Kommunen følges opp av Statsforvalteren fordi den står i ROBEK. Den må argumentere godt for å få godkjent nye lån.",
+   "quotes": [
+    "Robek-oppfølging med Statsforvalteren ble gjennomført for ei tid tilbake.",
+    "det må argumenteres godt for å få godkjenning til å ta opp lån"
+   ]
+  },
+  "ti-prog": {
+   "source": "ti-t2",
+   "statement": "Etter august ventet kommunen et negativt resultat på mellom seks og sju millioner kroner for hele 2026.",
+   "quotes": [
+    "viser et forventet negativt resultat på om lag 6,6 mill. kroner ved utgangen av året"
+   ]
+  },
+  "ti-dekning": {
+   "source": "ti-m9",
+   "statement": "I budsjettet for 2026 var det satt av penger til å dekke tidligere års underskudd. Beløpet er senere satt kraftig ned, og i rapporten for september er resten foreslått tatt ut.",
+   "quotes": [
+    "Dekning av tidligere års merforbruk i driftsregnskapet | 6 563\n | 1 016\n | -1 016"
+   ]
+  },
+  "ti-rente": {
+   "source": "ti-fin",
+   "statement": "Renteutgiftene er ventet å øke med om lag to millioner kroner fra 2026 til 2027. En viktig grunn er at fastrenten på et lån på nær sekstisju millioner kroner går ut 11. januar 2027.",
+   "quotes": [
+    "Det innebærer en forventet økning i renteutgiftene på om lag 2,1 mill. kroner fra 2026 til 2027.",
+    "et lån på 66,9 mill. kroner med 2,0 prosent fastrente får utløpt rentebindingen 11. januar 2027"
+   ]
+  },
+  "ti-samle": {
+   "source": "ti-mote",
+   "statement": "I arbeidet med budsjettet for 2026 regnet kommunen med å spare fire millioner kroner i året fra 2027 ved å samle institusjonstjenestene i ett bygg.",
+   "quotes": [
+    "Samling av institusjonstjenestene i ett bygg                    -     -4 000     -4 000     -4 000"
+   ]
+  },
+  "ti-status": {
+   "source": "ti-invest",
+   "statement": "Ved utgangen av august 2026 var ingenting av pengene til å samle institusjonstjenestene brukt.",
+   "quotes": [
+    "Samlokalisering av institusjonstjenestene Lenke åpnes i sprettoppvindu | 3 300 | 4K-2027 | 3 300 | 3 300 | 0 |"
+   ]
+  },
+  "ti-habil": {
+   "source": "ti-invest",
+   "statement": "Statsforvalteren har ikke godkjent byggingen av nye habiliteringsboliger. Det er satt av penger til å planlegge dem, og en reguleringsplan er i arbeid.",
+   "quotes": [
+    "Byggeprosjektet er ikke godkjent av Statsforvalteren, men har midler til prosjektering og planlegging.Reguleringsplan er under arbeid."
+   ]
+  },
+  "ti-rens": {
+   "source": "ti-invest",
+   "statement": "Arbeidet med nytt renseanlegg i Tingvollvågen ble satt til side sommeren 2026 fordi avdelingen manglet kapasitet.",
+   "quotes": [
+    "Pga av kapasitet på avdelingen ble dette prosjektet nedprioritert i sommer av ledelsen."
+   ]
+  },
+  "ti-skole": {
+   "source": "ti-oppf",
+   "statement": "Kommunestyret vedtok i juni 2026 å ikke endre skolestrukturen i denne kommunestyreperioden.",
+   "quotes": [
+    "Kommunestyret vedtok i juni 2026 å ikke endre skolestruktur inneværende kommunestyreperide"
+   ]
+  },
+  "ti-salg": {
+   "source": "ti-oppf",
+   "statement": "Kommunestyret har bedt om en sak om salg av kommunale bygg. Kommunen er i dialog om mulig salg av asylmottaket.",
+   "quotes": [
+    "Kommunestyret ber administrasjonen om ei sak som omhandler salg av kommunale bygninger.",
+    "Kommunen er i dialog med Velverd om mulig kjøp av asylmottaket."
+   ]
+  },
+  "ti-nabo": {
+   "source": "ti-aug",
+   "statement": "Kommunen har avtaler med Kristiansund og Sunndal om hjelp til byggesaker og vann og avløp.",
+   "quotes": [
+    "har kommunen inngått samarbeidsavtaler med Kristiansund og Sunndal kommuner om bistand innen byggesaksbehandling og vann- og avløpsområdet"
+   ]
+  },
+  "ti-ordf": {
+   "source": "ti-nov",
+   "statement": "Ordføreren skriver at Statsforvalteren gir rom for investeringer så lenge de fører til lavere driftsutgifter.",
+   "quotes": [
+    "Statsforvalteren har gitt oss en lovnad om rom for innvesteringer så lenge de fører til lavere driftsutgifter."
+   ]
+  },
+  "ti-kveld": {
+   "source": "ti-plan",
+   "statement": "Forslaget til helse- og omsorgsplan vil etablere bemannet omsorgsbolig med en privat aktør og peker på Kveldheim. Leilighetene der må bygges om.",
+   "quotes": [
+    "Etablere bemannet omsorgsbolig i samarbeid med privat aktør.",
+    "Leilighetene holder ikke dagens krav og standard, og de må av\n den grunn ombygges."
+   ]
+  },
+  "ti-tobygg": {
+   "source": "ti-plan",
+   "statement": "Forslaget til plan vil slå sammen institusjonstjenesten. Å drive i to bygg gir behov for flere ansatte og høyere driftskostnader.",
+   "quotes": [
+    "Sammenslåing av institusjonstjenesten. Det at kommunen drifter\n institusjonstjenesten på to bygg, medfører behov for økt bemanning"
+   ]
+  },
+  "ti-valg": {
+   "source": "ti-plan",
+   "statement": "I tiltaksplanen står valg av løsning for å slå sammen institusjonstjenesten som noe som skal vedtas i 2027. Kommunen trenger hjelp utenfra til å vurdere ombygging.",
+   "quotes": [
+    "Vedtak på valg av løsning. Behov for ekstern bistand til\n å vurdere mulighetene for ombygging/påbygg til"
+   ]
+  },
+  "ti-hull": {
+   "source": "ti-plan",
+   "statement": "Kommunen har ikke noe tilbud mellom ordinær omsorgsbolig og sykehjem. Det har gitt stort press på institusjonsplassene.",
+   "quotes": [
+    "I Tingvoll har vi ikke noe tilbud mellom ordinær omsorgsbolig og sykehjem. Dette har medført et stort\npress på institusjonsplassene våre"
+   ]
+  },
+  "ti-seks": {
+   "source": "ti-plan",
+   "statement": "Kommunen måtte stenge seks rom på Vonheim fordi den manglet ansatte, og kjøper seks plasser i Gjemnes.",
+   "quotes": [
+    "av mangel på bemanning måtte kommunen stenge 6 av pasientrommene på Vonheim, og kjøpe 6\nplasser i Gjemnes kommune"
+   ]
+  },
+  "ti-pwc": {
+   "source": "ti-plan",
+   "statement": "Rådgiverne fra PwC mener det ikke trengs flere sykehjemsplasser hvis flere kan få et tilbud i omsorgsboliger med bemanning hele døgnet.",
+   "quotes": [
+    "Det er ikke behov for økt kapasitet i sykehjemsplasser: Etablering av omsorgsboliger nært\nhjemmetjenesten kan sikre tilbudet"
+   ]
+  },
+  "ti-vert": {
+   "source": "ti-plan",
+   "statement": "Tiltaksplanen foreslår å vurdere en servicevert eller trygghetsperson på Straumsnes omsorgssenter noen dager.",
+   "quotes": [
+    "«Servicevert/trygghetsperson» til stede gitte dager og"
+   ]
+  },
+  "ti-tekno": {
+   "source": "ti-plan",
+   "statement": "Forslaget til plan vil bruke kunstig intelligens til turnus og gjøre velferdsteknologi til en vanlig del av tjenesten.",
+   "quotes": [
+    "Ta i bruk kunstig intelligens for å effektivisere turnus- og\n ressursplanleggingen"
+   ]
+  },
+  "ti-deltid": {
+   "source": "ti-plan",
+   "statement": "Forslaget til plan sier at større stillinger kan frigjøre kapasitet uten at kommunen må ansette flere.",
+   "quotes": [
+    "etablering av\nstørre stillinger frigjøre verdifull kapasitet uten økt behov for nyrekruttering"
+   ]
+  },
+  "ti-syk": {
+   "source": "ti-pers",
+   "statement": "Sykefraværet i institusjonstjenestene er høyt. Det påvirker driften og gir mer bruk av vikarer.",
+   "quotes": [
+    "Det høye sykefraværet påvirker driften og gir økt behov for bruk av vikarer"
+   ]
+  },
+  "ti-gjemnes": {
+   "source": "ti-gj",
+   "statement": "Gjemnes kommune skriver at den selger sykehjemsplasser til andre kommuner fordi den har flere enn den trenger i dag.",
+   "quotes": [
+    "Kommunen selger sykehjemsplasser til andre kommuner på grunn av at kommunen pr. i dag har flere sykehjemsplasser enn det er behov for."
+   ]
+  }
+ },
+ "own_sources": {
+  "ti-sept": {
+   "publisher": "Tingvoll kommune",
+   "title": "Månedsbrev fra ordføreren, september 2026",
+   "url": "https://www.tingvoll.kommune.no/politikk/planer-okonomi-og-styringsdokumenter/nyhetsbrev/manedsbrev-september-2026-fra-ordforer.10068.aspx"
+  },
+  "ti-nov": {
+   "publisher": "Tingvoll kommune",
+   "title": "Månedsbrev fra ordføreren, november 2026",
+   "url": "https://www.tingvoll.kommune.no/politikk/planer-okonomi-og-styringsdokumenter/nyhetsbrev/manedsbrev-november-2026-ordforer.10172.aspx"
+  },
+  "ti-aug": {
+   "publisher": "Tingvoll kommune",
+   "title": "Månedsbrev fra kommunedirektøren, august 2026",
+   "url": "https://www.tingvoll.kommune.no/politikk/planer-okonomi-og-styringsdokumenter/nyhetsbrev/manedsbrev-august-2026-fra-kommunedirektoren.10061.aspx"
+  },
+  "ti-t2": {
+   "publisher": "Tingvoll kommune",
+   "title": "Andre tertialrapport 2026: Oppsummering",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202608-tertilarapport_2_2026#/generic/summary/4235066f-23cd-4c43-8b00-7bf73e496e78-cn"
+  },
+  "ti-fin": {
+   "publisher": "Tingvoll kommune",
+   "title": "Andre tertialrapport 2026: Finansrapport",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202608-tertilarapport_2_2026#/generic/summary/fd7b601b-eaf5-4180-b8d5-6cfb716df0ab-cn"
+  },
+  "ti-pers": {
+   "publisher": "Tingvoll kommune",
+   "title": "Andre tertialrapport 2026: Personal og organisasjon",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202608-tertilarapport_2_2026#/generic/summary/personalandorg"
+  },
+  "ti-invest": {
+   "publisher": "Tingvoll kommune",
+   "title": "Andre tertialrapport 2026: Investeringer",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202608-tertilarapport_2_2026#/generic/summary/invstmainchap"
+  },
+  "ti-oppf": {
+   "publisher": "Tingvoll kommune",
+   "title": "Andre tertialrapport 2026: Oppfølging av vedtak",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202608-tertilarapport_2_2026#/generic/summary/assgnsmainchap"
+  },
+  "ti-m9": {
+   "publisher": "Tingvoll kommune",
+   "title": "Månedsrapport september 2026",
+   "url": "https://pub.framsikt.net/2026/tingvoll/mr-202609-mrsept#/generic/summary/c455dd86-4e72-4ff1-a8ee-801dd6752940-cn"
+  },
+  "ti-mote": {
+   "publisher": "Tingvoll kommune",
+   "title": "Presentasjon på innbyggermøte om budsjett og økonomiplan 2026–2029",
+   "url": "https://www.tingvoll.kommune.no/_f/p1/if584a63d-95c3-4b82-8973-ab5c701f41f6/presentasjon-1-desember-2026-innbyggermote.pdf"
+  },
+  "ti-plan": {
+   "publisher": "Tingvoll kommune",
+   "title": "Forslag til helse- og omsorgsplan 2026–2034 (høring)",
+   "url": "https://www.tingvoll.kommune.no/_f/p1/ia4abc811-9195-4944-8bf2-273b6c550075/horingsforslag-helse-og-omsorgsplan-for-tingvoll-kommune-for-perioden-2026-2034.pdf"
+  },
+  "ti-gj": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Gjemnes sykehjem",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/orgstructuremain/30/3100"
+  }
+ }
+}

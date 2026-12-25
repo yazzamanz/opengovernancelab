@@ -1,0 +1,435 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Helse får for 2027 en lavere ramme enn dere trolig bruker i år",
+  "facts": [
+   "b-prog",
+   "b-ramme"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen ventet i høst å bruke mer enn budsjettet i 2026. Det meste av overforbruket ligger i helse og velferd. Pengene som er foreslått til helse for 2027, er mindre enn det tjenesten ventet å bruke i 2026.",
+   "facts": [
+    "b-prog",
+    "b-ramme"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er negativt i forslaget for 2027. Kommunens buffer dekker det. Gjelden er over eget mål i hele perioden.",
+   "facts": [
+    "b-res",
+    "b-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen lover overskudd fra 2028. Det bygger på kutt som ikke er bestemt ennå, og på inntekter fra oppdrett som svinger mye.",
+   "facts": [
+    "b-kutt",
+    "b-uloest",
+    "b-havbruk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye omsorgsboliger på Hestvadet",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Hestvadet II gir nye omsorgsboliger. Folk skal flytte, og bemanning og turnus legges om. Kommunen sier at det kan koste ekstra i en periode, fordi gammelt og nytt må drives samtidig.",
+    "facts": [
+     "b-hest"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ekstrakostnaden kommer i et år der helse allerede har en stram ramme. Be om å få se hvor lenge gammelt og nytt skal gå side om side.",
+    "facts": [
+     "b-hest",
+     "b-ramme",
+     "b-prog"
+    ]
+   }
+  },
+  {
+   "title": "Kutt i alle tjenester",
+   "when": "Fra 2028, større fra 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo kutt i alle områder fra 2028, og dobbelt så store fra 2029. Helse og velferd får den største delen. Oppvekst får i tillegg lavere ramme fordi det blir færre elever.",
+    "facts": [
+     "b-kutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kuttet er fordelt på områder, men kommunedirektøren kaller det uløst. Dere vet altså hvor mye som skal bort, men ikke hva.",
+    "facts": [
+     "b-uloest",
+     "b-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Mye nytt i helse samme vår",
+   "when": "Våren 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Avtalen om legevaktsentral går ut i mars, og en ny med Namsos skal ta over. Tidlig i mai starter helse og omsorg med nytt journalsystem. Alarmer skal også kobles til et felles responssenter.",
+    "facts": [
+     "b-legevakt",
+     "b-epj",
+     "b-respons"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De samme lederne og ansatte skal flytte beboere, lære nytt system og ta imot nye rutiner for alarmer. Det kan bli for mye på en gang.",
+    "facts": [
+     "b-epj",
+     "b-hest",
+     "b-respons"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Overskuddet i 2030 hviler på oppdrett",
+   "kind": "analyse",
+   "text": "Inntekten fra Havbruksfondet i 2030 er satt nesten like høyt som hele overskuddet samme år. I 2026 ble den samme inntekten først satt ned og så litt opp igjen i løpet av året.",
+   "facts": [
+    "b-havbruk",
+    "b-res",
+    "b-havb26"
+   ]
+  },
+  {
+   "title": "Færre elever, men lite igjen å slå sammen",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Kommunen har alt lagt om skolene og sier at det er lite mer å hente der. Samtidig er en barnehage utvidet.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "b-skole",
+    "b-bhg"
+   ]
+  },
+  {
+   "title": "Flere trenger hjelp, færre kan gi den",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Samtidig blir det {diff:19-66:2026:2040} færre fra 19 til 66 år. Kommunen har alt høyt sykefravær og bruker vikarbyrå i helse.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "diff:19-66:2026:2040",
+    "b-syk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal kuttet i helse bestå av?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens egen plan sier at beløpet bør deles opp i konkrete tiltak innen våren 2027, og ikke bli et generelt kutt.",
+    "facts": [
+     "b-konkret"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La responssenter og digitalt tilsyn erstatte faste runder der det er trygt",
+     "gives": "Færre unødige turer, særlig om natten.",
+     "costs": "Sparer bare hvis rutinene endres samtidig. Noen vil fortsatt trenge besøk.",
+     "facts": [
+      "b-respons",
+      "b-konkret"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Planlegg vaktene for et helt år",
+     "gives": "Kan gi færre dyre ekstravakter og mer faste folk.",
+     "costs": "Krever enighet med de ansatte i et år med mange omlegginger.",
+     "facts": [
+      "b-syk",
+      "b-konkret"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Sett innsatsteamet først inn hos dem som kommer hjem fra sykehus",
+     "gives": "Flere kan klare seg hjemme lenger.",
+     "costs": "Gevinsten kommer sent og er vanskelig å måle.",
+     "facts": [
+      "b-team"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis oppdrettspengene uteblir?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at bedringen forutsetter både høyere inntekter fra fondet og at dere lykkes med å legge til rette for mer havbruk.",
+    "facts": [
+     "b-havbruk",
+     "b-forutsett"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Legg planen med et forsiktig anslag, og spar det som kommer utover",
+     "gives": "Driften tåler et dårlig år.",
+     "costs": "Mer må løses i driften allerede nå.",
+     "facts": [
+      "b-havbruk",
+      "b-res"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Avklar tidlig i arealplanen hvor det skal være plass til oppdrett",
+     "gives": "Næringen og naboene vet hva som gjelder.",
+     "costs": "Tar tid, og det kan bli strid om sjøarealene.",
+     "facts": [
+      "b-forutsett"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vil dere ta opp kommunestrukturen på Helgeland?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren mener temaet må drøftes i kommunestyrene, i det minste på Sør-Helgeland. Begrunnelsen er mangel på kompetanse, små fagmiljøer og lite penger.",
+    "facts": [
+     "b-struktur"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Samle dagens mange samarbeid i færre og tydeligere avtaler",
+     "gives": "Mindre tid til møter, og større fagmiljøer.",
+     "costs": "Hver kommune gir fra seg noe styring.",
+     "facts": [
+      "b-struktur"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Be om en felles utredning av sammenslåing",
+     "gives": "Alle får samme tall å diskutere ut fra.",
+     "costs": "Kan ta tid og krefter fra omleggingen dere står i.",
+     "facts": [
+      "b-struktur",
+      "b-hest"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har bare funnet kommunedirektørens forslag til budsjett for 2027, ikke kommunestyrets vedtak. Tall og kutt kan være endret.",
+  "Prognosen for 2026 er fra slutten av august. Kommunen skriver selv at den er usikker.",
+  "Lønnsveksten i 2027 er delvis lagt til en egen post. Rammen til helse kan derfor bli høyere gjennom året.",
+  "Kommunen vil se på målet for gjeld på nytt i 2027, fordi beregningen ikke tar hensyn til et lån til det distriktsmedisinske senteret."
+ ],
+ "own_facts": {
+  "b-prog": {
+   "source": "b-tert",
+   "statement": "Prognosen per 31. august viste et merforbruk i 2026. Det meste av det ligger i helse og velferd.",
+   "quotes": [
+    "Foreløpig prognose viser at Brønnøy kommune ligger an til et merforbruk i 2026 på kr 23,8 millioner.",
+    "Helse og velferd | 200 932 | 222 129 | -21 197 | 312 819 | 331 591 | -18 773"
+   ]
+  },
+  "b-ramme": {
+   "source": "b-helse",
+   "statement": "Kommunedirektørens foreslåtte ramme for helse og velferd i 2027 er høyere enn det opprinnelige budsjettet for 2026, men lavere enn årsprognosen for 2026.",
+   "quotes": [
+    "Opprinnelig budsjett |  | 312 819 | 312 819 | 312 819 | 312 819",
+    "Ramme 2027-2030 |  | 318 841 | 311 822 | 306 620 | 306 480"
+   ]
+  },
+  "b-res": {
+   "source": "b-utv",
+   "statement": "Netto driftsresultat er budsjettert negativt i 2027, og det brukes mer av disposisjonsfondet enn det settes av. Fra 2028 er det ventet overskudd, dersom omstillingen lykkes. Overskuddet er størst i 2030.",
+   "quotes": [
+    "I 2027 budsjetteres det fortsatt med et negativt netto driftsresultat på -7,0 millioner kroner.",
+    "Mens det i 2027 fortsatt budsjetteres med å bruke mer av disposisjonsfondet (28,5 mill.) enn man setter av (24,2 mill.), snur dette fra 2028.",
+    "Fra og med 2028 snur driften, dersom omstillingen lykkes, til solide overskudd på 19,9 millioner kroner (2028), 22,4 millioner kroner (2029) og 42,1 millioner kroner (2030)."
+   ]
+  },
+  "b-gjeld": {
+   "source": "b-utv",
+   "statement": "Netto gjeld er høyere enn kommunens eget mål i hele perioden 2027–2030, men går litt ned hvert år.",
+   "quotes": [
+    "Brønnøy | 94,7 % | 89,7 % | 87,8 % | 91,7 % | 101,3 % | 99,6 % | 98,2 % | 95,1 % | 91,8 %",
+    "Handlingsregel 2: Netto rentebærende gjeld i prosent av brutto driftsinntekter. Målet er maks 90 %"
+   ]
+  },
+  "b-havbruk": {
+   "source": "b-utv",
+   "statement": "Inntektene fra Havbruksfondet svinger mye i planen. Anslaget for 2030 er omtrent tre ganger så høyt som for 2027.",
+   "quotes": [
+    "Inntektene fra Havbruksfondet svinger mye i planen, fra 13,7 millioner kroner i 2027 til 41,5 millioner kroner i 2030, noe som utgjør en stor del av inntektsøkningen det siste året."
+   ]
+  },
+  "b-havb26": {
+   "source": "b-tert",
+   "statement": "Anslaget for inntekter fra Havbruksfondet i 2026 ble først satt ned, og deretter foreslått økt noe igjen.",
+   "quotes": [
+    "Inntekter fra havbruksfondet ble opprinnelig budsjettert med kr 25 279 000,-, men nedregulert til kr 18 384 000,- i 1. tertial.",
+    "Budsjettet foreslås derfor økt med kr 1 816 000,-."
+   ]
+  },
+  "b-kutt": {
+   "source": "b-helse",
+   "statement": "Kommunedirektøren har lagt inn kutt i alle områder i 2028 og dobbelt så mye i 2029. Helse har den største delen. Oppvekst har i tillegg et kutt knyttet til befolkningsutviklingen.",
+   "quotes": [
+    "Det er lagt inn kutt på tjenesteområdene i 2028 med kr 10 millioner og i 2029 med kr 20 millioner.",
+    "Helse | 5 mill\n | 10 mill",
+    "Oppvekst har i tillegg til dette tiltaket et kutt knyttet til demografi på kr 3 mill i 2027 og ytterligere kr 4,5 mill fra 2028"
+   ]
+  },
+  "b-uloest": {
+   "source": "b-innl",
+   "statement": "Kommunedirektøren skriver at planen inneholder et uløst, men fordelt kutt, og at det forutsetter at omstillingen lykkes.",
+   "quotes": [
+    "I tillegg ligger det i planperioden inne et uløst, men fordelt kutt på til sammen 27,5 millioner. Dette kuttet forutsetter altså at vi lykkes med omstilling"
+   ]
+  },
+  "b-forutsett": {
+   "source": "b-innl",
+   "statement": "Kommunedirektøren skriver at bedringen i økonomien forutsetter at inntektene fra Havbruksfondet øker, og at kommunen lykkes med å legge til rette for mer havbruk.",
+   "quotes": [
+    "Forbedringen forutsetter at anslåtte inntekter fra havbruksfondet øker i henhold til prognoser og at vi i Brønnøy lykkes med arbeidet for å tilrettelegge for økt aktivitet innenfor havbruk."
+   ]
+  },
+  "b-struktur": {
+   "source": "b-innl",
+   "statement": "Kommunedirektøren mener kommunestruktur må diskuteres i kommunestyrene på Helgeland, i det minste på Sør-Helgeland, og viser til mangel på kompetanse, sårbare fagmiljøer og for lite penger.",
+   "quotes": [
+    "Mangel på kompetanse, sårbare fagmiljøer og for lite penger medfører at det brukes mye tid og ressurser på interkommunale samarbeid.",
+    "dette er et tema som er nødt til å diskuteres i kommunestyrene på Helgeland, og da i det minste Sør-Helgeland."
+   ]
+  },
+  "b-hest": {
+   "source": "b-helse",
+   "statement": "Hestvadet II gir nye omsorgsboliger i 2027. Målgrupper, bemanning og turnus må tilpasses, og beboere skal flytte. Kommunen skriver at det kan gi midlertidige merkostnader fordi gamle og nye løsninger må drives samtidig.",
+   "quotes": [
+    "Etableringen av 30 nye omsorgsboliger ved Hestvadet II gir økt kapasitet, men innebærer samtidig behov for å tilpasse målgrupper, bemanning, turnus, ledelse og ressursfordeling på tvers av tjenestene.",
+    "Endringene kan gi en midlertidig økonomisk merbelastning fordi eksisterende og nye løsninger i en periode må driftes parallelt.",
+    "planlegging og gjennomføring av nødvendige flytteprosesser"
+   ]
+  },
+  "b-legevakt": {
+   "source": "b-helse",
+   "statement": "Avtalen om legevaktsentral med Helgelandssykehuset går ut i mars 2027. Da skal det inngås avtale med legevaktsentralen i Namsos.",
+   "quotes": [
+    "Gjeldende avtale med HSYK utløper i mars 2027. Fra samme tidspunkt inngås avtale med ny legevaktsentral i Namsos kommune."
+   ]
+  },
+  "b-epj": {
+   "source": "b-helse",
+   "statement": "Nytt journalsystem innføres i 2027. Helse starter tidlig i mai, og datoen for legene er ikke satt.",
+   "quotes": [
+    "Ny elektronisk pasientjournal for helse- og omsorgstjenestene og legetjenesten innføres i 2027. Helse har oppstart uke 18, EPJ lege er dato ikke satt."
+   ]
+  },
+  "b-respons": {
+   "source": "b-helse",
+   "statement": "Kommunen skal kobles til et responssenter som tar imot trygghetsalarmer og andre varsler. Digitalt tilsyn kan redusere unødvendige tilsyn, særlig på natt.",
+   "quotes": [
+    "Kommunen skal kobles til responssenter for håndtering av trygghetsalarmer og andre velferdsteknologiske varsler.",
+    "Tiltaket kan redusere unødvendige fysiske tilsyn, særlig på natt"
+   ]
+  },
+  "b-konkret": {
+   "source": "b-helse",
+   "statement": "Planen sier at kuttet i helse i 2028 ikke skal legges inn som et generelt kutt, og at det bør deles opp i konkrete tiltak innen våren 2027. Teknologi og langtidsplanlegging er blant det som nevnes.",
+   "quotes": [
+    "Det viktige er at de 5 millionene ikke legges inn som ett generelt kutt. Innen våren 2027 bør beløpet brytes ned i konkrete tiltak",
+    "Omstillingen skal i størst mulig grad skje gjennom teknologi, bedre langtidsplanlegging, endret organisering og riktig tjenestenivå"
+   ]
+  },
+  "b-syk": {
+   "source": "b-helse",
+   "statement": "Helse og velferd melder om høyt sykefravær og mangel på folk, og om at vikarbyråer er kostbare.",
+   "quotes": [
+    "Høyt sykefravær og bemanningsmangel gir færre ansatte til økende oppgaver. Bruk av vikarbyråer blir kostbart"
+   ]
+  },
+  "b-team": {
+   "source": "b-helse",
+   "statement": "Et innsatsteam skal følge opp tidlig, særlig når folk kommer hjem fra sykehus.",
+   "quotes": [
+    "Innsatsteamet skal bidra til tidlig og tverrfaglig oppfølging, særlig ved hjemkomst fra sykehus"
+   ]
+  },
+  "b-skole": {
+   "source": "b-bef",
+   "statement": "Kommunen har lagt om skolestrukturen og skriver at det er lite rom for mer av det.",
+   "quotes": [
+    "Vi i Brønnøy har gjennomført en skolestruktur og har i realiteten lite handlingsrom i videre struktur."
+   ]
+  },
+  "b-bhg": {
+   "source": "b-opp",
+   "statement": "Toftsundet barnehage er utvidet på grunn av flere barn og økt behov for plasser.",
+   "quotes": [
+    "Økte barnetall og økt behov for plasser, utvidelse gjennomført i Toftsundet."
+   ]
+  }
+ },
+ "own_sources": {
+  "b-tert": {
+   "publisher": "Brønnøy kommune",
+   "title": "Tertialrapport per 31. august 2026: Økonomirapportering drift",
+   "url": "https://pub.framsikt.net/2026/bronnoy/mr-202608-2_tertial#/generic/summary/centralstatusandintroduction"
+  },
+  "b-helse": {
+   "publisher": "Brønnøy kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/bronnoy/bm-2027-hp27bro#/budsa/orgstructuremain/30"
+  },
+  "b-opp": {
+   "publisher": "Brønnøy kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Oppvekst, familie og inkludering",
+   "url": "https://pub.framsikt.net/2027/bronnoy/bm-2027-hp27bro#/budsa/orgstructuremain/20"
+  },
+  "b-utv": {
+   "publisher": "Brønnøy kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/bronnoy/bm-2027-hp27bro#/generic/summary/prfrev"
+  },
+  "b-bef": {
+   "publisher": "Brønnøy kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Befolkningsutvikling",
+   "url": "https://pub.framsikt.net/2027/bronnoy/bm-2027-hp27bro#/generic/summary/popstat"
+  },
+  "b-innl": {
+   "publisher": "Brønnøy kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, kommunedirektørens forslag: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/bronnoy/bm-2027-hp27bro#/generic/summary/introduction/84274df3-9342-4476-96c9-588a906c0bf5-cn"
+  }
+ }
+}

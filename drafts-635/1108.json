@@ -1,0 +1,457 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Kommunedirektøren varslet lavere kvalitet for eldre, og planen lener seg på en ny skatt",
+  "facts": [
+   "s-kvalitet",
+   "s-skatt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren skrev i høst at pengene ikke holder til flere eldre med dagens kvalitet. Derfor blir det færre plasser med hjelp døgnet rundt for hver eldre.",
+   "facts": [
+    "s-kvalitet"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Forslaget har også eiendomsskatt på næring fra 2029 og langt mer lån. Lånene går over kommunens egne grenser i 2029.",
+   "facts": [
+    "s-skatt",
+    "s-laan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvor mye dere skal bygge før skatten er avgjort, hva eldre skal få hjemme, og hvilke skoler og barnehager dere skal ha.",
+   "facts": [
+    "s-skatt",
+    "s-kvalitet",
+    "s-struktur"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere eldre skal få hjelp hjemme, og færre på sykehjem",
+   "when": "2027–2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo litt mer penger til hjemmetjenesten hvert år, og et større løft mot slutten av planen.",
+    "facts": [
+     "s-hjemme"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {diff:80+:2026:2030} flere innbyggere over 80 år innen 2030. Løftet kommer sent, så de første årene kan bli trange både hjemme og på sykehjem.",
+    "facts": [
+     "s-hjemme",
+     "diff:80+:2026:2030"
+    ]
+   }
+  },
+  {
+   "title": "Eiendomsskatt på næring fra 2029",
+   "when": "Taksering i 2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren regnet med hundre og femti millioner kroner i året fra 2029. Anslaget er grovt, og eiendommene må takseres først.",
+    "facts": [
+     "s-skatt",
+     "s-takst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Butikker, kontorer og verksteder får en ny regning. Et nytt kommunestyre er valgt før skatten eventuelt starter.",
+    "facts": [
+     "s-skatt",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "Sandneskortet fortsetter for femte til tiende trinn",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren ville avvikle kortet. Kommunen skriver nå at det fortsetter for femte til tiende trinn. Alle fra 0 til 18 år får svømme gratis, betalt av en gave.",
+    "facts": [
+     "s-kortkd",
+     "s-kort"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kortet er berget, men pengene må finnes et sted. Gratis svømming henger på en gave, så dere trenger en plan for når den tar slutt.",
+    "facts": [
+     "s-kort",
+     "s-kortkd"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Uten den nye skatten går 2029 trolig i minus",
+   "kind": "analyse",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under målet i alle fire årene. Etter vår utregning er skatten større enn hele overskuddet i 2029. Uten den må dere kutte eller finne andre inntekter.",
+   "facts": [
+    "s-ndr",
+    "s-skatt",
+    "s-prognose"
+   ]
+  },
+  {
+   "title": "Færre elever, men skolene får det ikke lettere",
+   "kind": "analyse",
+   "text": "SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030. Samtidig har langt flere elever store hjelpebehov. Kommunedirektøren foreslo ekstra penger til dette bare for første halvår 2027. Kommunen skriver at det kan gi færre voksne i vanlige klasser.",
+   "facts": [
+    "diff:6-15:2026:2030",
+    "s-behov",
+    "s-halvaar"
+   ]
+  },
+  {
+   "title": "Det er folk som mangler, og mange er syke",
+   "kind": "analyse",
+   "text": "Sykefraværet er klart over kommunens mål. Telemarksforsking venter at behovet for ansatte vokser mer enn tallet på folk i arbeid. Lavere fravær kan gi flere hender uten at dere må finne nye folk.",
+   "facts": [
+    "s-fravaer",
+    "s-fravaermaal",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mye skal dere bygge før skatten er avgjort?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget har investeringer for rundt seks milliarder kroner på fire år. Størst er et parkeringshus med kontorer. Det skal starte i 2027 og gi lavere husleie.",
+    "facts": [
+     "s-bygg",
+     "s-park"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vent med parkeringshuset til dere vet om skatten kommer",
+     "gives": "Lånene vokser saktere.",
+     "costs": "Kommunen betaler husleie lenger, og sentrum må vente.",
+     "facts": [
+      "s-park",
+      "s-laan"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg kontorene mindre, og la flere dele plass",
+     "gives": "Lavere lån, og fortsatt mindre husleie.",
+     "costs": "Ansatte får ikke fast pult, og planen må tegnes på nytt.",
+     "facts": [
+      "s-park"
+     ]
+    },
+    {
+     "field": "Skatt",
+     "title": "Vedta en lavere skatt på næring enn det som er foreslått",
+     "gives": "Noe inntekt og mindre regning for bedriftene.",
+     "costs": "Dekker ikke hele hullet.",
+     "facts": [
+      "s-skatt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal eldre få hjemme når det blir færre sykehjemsplasser?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har fortsatt høy andel sykehjemsplasser og få boliger med hjelp døgnet rundt. Hjemmetjenesten må være klar før plassene blir færre.",
+    "facts": [
+     "s-plasser",
+     "s-hjemme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Bygg flere boliger med fellesrom og husvert sammen med utbyggere",
+     "gives": "Folk får selskap og trygghet før de trenger pleie.",
+     "costs": "De første er tidligst klare i 2028, og ikke alle har råd.",
+     "facts": [
+      "s-senior"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La ett nattlag dekke hele kommunen med sensorer og utrykning",
+     "gives": "Flere får trygg natt med de samme folkene.",
+     "costs": "Koster i starten og krever godt nett.",
+     "facts": [
+      "s-natt"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi alle nye søkere trening hjemme før de får fast hjelp",
+     "gives": "Flere klarer seg selv lenger.",
+     "costs": "Virkningen på kostnadene er ikke vist.",
+     "facts": [
+      "s-team"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler og barnehager skal dere ha?",
+   "when": "Når utredningen er klar",
+   "why": {
+    "kind": "analyse",
+    "text": "En utredning av skoler og barnehager pågår. Kommunedirektøren mener det er mye å spare på å legge ned noen. Kommunen venter flere barn i barnehagealder igjen fra 2030.",
+    "facts": [
+     "s-struktur",
+     "s-barn"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Slå sammen små skoler og barnehager som trenger dyr oppussing",
+     "gives": "Færre gamle bygg og større fagmiljø.",
+     "costs": "Lengre vei for noen, og nærmiljø mister et samlingssted.",
+     "facts": [
+      "s-struktur"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lei ut tomme rom i stedet for å selge",
+     "gives": "Dere har plass når barna blir flere.",
+     "costs": "Dere betaler for byggene imens.",
+     "facts": [
+      "s-barn"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet 14. desember 2026. Vi har ikke funnet vedtaket. Tallene er fra kommunedirektørens forslag i oktober, og noe kan være endret.",
+  "Hvor mye skatten på næring gir, vet ingen før eiendommene er taksert.",
+  "Vi har ikke funnet når utredningen om skoler og barnehager er ferdig."
+ ],
+ "own_facts": {
+  "s-kvalitet": {
+   "source": "helse",
+   "statement": "Kommunedirektøren skrev at inntektene ikke er høye nok til å følge veksten i pleie og omsorg. Kommunen må derfor møte flere eldre med lavere kvalitet enn i dag, blant annet med klart lavere dekning av plasser med heldøgns omsorg.",
+   "quotes": [
+    "Kommunen må derfor håndtere veksten i antall eldre med lavere kvalitet enn dagens tjenestetilbud. Blant annet gjennom en betydelig nedgang i dekningsgrad på plasser med heldøgnsomsorg."
+   ]
+  },
+  "s-hjemme": {
+   "source": "helse",
+   "statement": "Kommunedirektøren foreslo rundt åtte millioner kroner mer hvert år til hjemmetjenestene, og sytten millioner i tillegg mot slutten av planperioden fordi dekningen av sykehjem går ned.",
+   "quotes": [
+    "styrkes hjemmetjenestene med om lag 8,2 millioner kroner årlig i planperioden. I tillegg styrkes hjemmetjenestene med 17 millioner kroner mot slutten av planperioden for å kompensere for redusert dekningsgrad på sykehjem."
+   ]
+  },
+  "s-plasser": {
+   "source": "helse",
+   "statement": "Kommunen har fortsatt en høy andel institusjonsplasser og et begrenset antall boliger med heldøgns omsorg, selv om dekningen har gått ned de siste fem årene.",
+   "quotes": [
+    "har kommunen fortsatt en høy andel institusjonsplasser og begrenset antall boliger med heldøgns omsorg"
+   ]
+  },
+  "s-senior": {
+   "source": "helse",
+   "statement": "Kommunen planlegger flere leiligheter for eldre med fellesarealer og husvert. Det er inngått intensjonsavtale med tre aktører. Målet er at de første tas i bruk i 2028.",
+   "quotes": [
+    "Senior pluss-boliger er leiligheter i et bomiljø med fellesarealer og husvertfunksjon.",
+    "Det er inngått intensjonsavtale med tre aktører",
+    "Målet er at de første skal være bygget og bli tatt i bruk i 2028."
+   ]
+  },
+  "s-natt": {
+   "source": "helse",
+   "statement": "Kommunen arbeider med ett samlet tilsyn om natten, med folk på stedet, folk som rykker ut og digitalt tilsyn.",
+   "quotes": [
+    "Det pågår arbeid med å etablere en helhetlig tjeneste for tilsyn på natt, på tvers av virksomhetene."
+   ]
+  },
+  "s-team": {
+   "source": "helse",
+   "statement": "Kommunen lager team for avklaring og hverdagsmestring som skal møte nye søkere, med mål om å forebygge eller redusere behovet for flere tjenester.",
+   "quotes": [
+    "Som en del av arbeidet etableres avklarings- og hverdagsmestringsteam."
+   ]
+  },
+  "s-skatt": {
+   "source": "innl",
+   "statement": "Kommunedirektøren foreslo eiendomsskatt på næring fra 2029 og la inn et anslag på hundre og femti millioner kroner i året.",
+   "quotes": [
+    "foreslår kommunedirektøren å innføre eiendomsskatt på næring fra og med 2029",
+    "et anslag på 150 millioner kroner i inntekter fra eiendomsskatt på næringseiendommer fra og med 2029"
+   ]
+  },
+  "s-takst": {
+   "source": "innl",
+   "statement": "Anslaget på skatten er grovt. Eiendommene må takseres før kommunen vet hva den gir. Kommunedirektøren la inn penger til taksering i 2027 og 2028.",
+   "quotes": [
+    "Det er imidlertid helt nødvendig med en taksering av eiendommene for å vite konkret hvor mye eiendomsskatten blir. Kommunedirektøren har lagt inn midler til taksering i 2027 og 2028"
+   ]
+  },
+  "s-ndr": {
+   "source": "pres",
+   "statement": "I kommunedirektørens forslag er netto driftsresultat under kommunens mål på to prosent hvert år fra 2027 til 2030. Det er lavest i 2028.",
+   "quotes": [
+    "Netto driftsresultat i prosent av driftsinntektene           2,7 %    1,1 %    1,5 %    0,8 %    1,5 %    1,4 %   > 2,0 %"
+   ]
+  },
+  "s-laan": {
+   "source": "pres",
+   "statement": "Lån som betjenes av frie inntekter er under kommunens mål i 2027 og 2028, men over det i 2029 og 2030.",
+   "quotes": [
+    "Lån som betjenes av frie inntekter                      62,8 %   61,6 %   60,0 %   71,7 %   80,8 %   84,2 %   < 75 %"
+   ]
+  },
+  "s-prognose": {
+   "source": "rapp",
+   "statement": "Prognosen etter november 2026 var et overskudd (netto driftsresultat) på rundt åttifem millioner kroner. Det er litt over en prosent av driftsinntektene.",
+   "quotes": [
+    "ende på et positivt netto driftsresultat på 85,378 millioner kroner som utgjør 1,19 % av driftsinntektene"
+   ]
+  },
+  "s-bygg": {
+   "source": "innl",
+   "statement": "Kommunedirektøren foreslo investeringer på rundt seks milliarder kroner i 2027 til 2030. Det er mer enn i den forrige planen.",
+   "quotes": [
+    "Investeringer i varige driftsmidler i planperioden, utgjør om lag 6 milliarder kroner."
+   ]
+  },
+  "s-park": {
+   "source": "innl",
+   "statement": "Det største enkeltprosjektet er et parkeringshus med kontorlokaler, med mål om oppstart i 2027 og ferdig bygg i 2029. Det skal gi lavere leiekostnader.",
+   "quotes": [
+    "Det største enkeltprosjektet er nytt parkeringshus med kontorlokaler til 833 millioner kroner.",
+    "Det er et mål å starte opp i 2027, med ferdigstillelse i 2029.",
+    "Nytt parkeringshus med kontorlokaler medfører imidlertid reduserte leiekostnader"
+   ]
+  },
+  "s-struktur": {
+   "source": "innl",
+   "statement": "Kommunedirektøren mener det er betydelige ressurser å spare på en best mulig struktur og på å legge ned noen skoler og barnehager. Et prosjekt om dette pågår.",
+   "quotes": [
+    "Kommunedirektøren ser for seg at det vil være betydelige ressurser å spare ved å satse på en best mulig struktur og legge ned noen skoler og barnehager."
+   ]
+  },
+  "s-barn": {
+   "source": "oppv",
+   "statement": "Kommunen venter en kort nedgang i barn i barnehagealder, og at tallet øker igjen fra 2030. I skolealder varer nedgangen til slutten av 2030-tallet.",
+   "quotes": [
+    "vi er inne i en kortvarig nedgang i barn i barnehagealder, som vil øke igjen fra 2030. For barn i skolealder er nedgangen vare til slutten av 2030-tallet"
+   ]
+  },
+  "s-behov": {
+   "source": "oppv",
+   "statement": "Kommunen skriver at tallet på elever med omfattende hjelpebehov har økt markant, og at omstillingen kan gi redusert bemanning i vanlige klasser.",
+   "quotes": [
+    "skoler har store budsjettutfordringer knyttet til en markant økning av elever med omfattende hjelpebehov i den ordinære undervisningen",
+    "Konsekvensen av omstillingen kan derfor være redusert bemanning i vanlige klasser"
+   ]
+  },
+  "s-halvaar": {
+   "source": "innl",
+   "statement": "Kommunedirektøren foreslo ekstra penger til skolene for elever med store hjelpebehov i første halvår 2027. Deretter fases pengene ut.",
+   "quotes": [
+    "Skolene er også kompensert for første halvår 2027, med ekstra bevilgning til elever med store og omfattende hjelpebehov. Denne bevilgningen fases deretter ut"
+   ]
+  },
+  "s-kortkd": {
+   "source": "oppv",
+   "statement": "Kommunedirektøren foreslo å avvikle Sandneskortet fra 2027. Det ville spart tolv millioner kroner i året.",
+   "quotes": [
+    "Kultur - Avvikling Sandneskortet Lenke åpnes i sprettoppvindu | -12 000 | -12 000 | -12 000 | -12 000"
+   ]
+  },
+  "s-kort": {
+   "source": "svom",
+   "statement": "Kommunen skriver at Sandneskortet fra 1. januar 2027 gjelder for femte til tiende trinn. Alle fra 0 til 18 år får gratis adgang til kommunens svømmehaller, takket være en gave.",
+   "quotes": [
+    "Fra 1. januar 2027 gjelder Sandneskortet for elever på 5.–10. trinn.",
+    "får alle barn og unge fra 0 til og med 18 år gratis adgang til kommunens svømmehaller",
+    "gjennom en ny gave til kommunen"
+   ]
+  },
+  "s-fravaer": {
+   "source": "pers",
+   "statement": "Sykefraværet var over ni prosent i 2026, litt høyere enn året før.",
+   "quotes": [
+    "Årlig sykefravær 2025 | 2,84 % | 6,12 % | 8,96 %",
+    "Årlig sykefravær 2026 | 2,67 % | 6,54 % | 9,20 %"
+   ]
+  },
+  "s-fravaermaal": {
+   "source": "org",
+   "statement": "Kommunen skriver at sykefraværet er høyt sammenlignet med målet på seks og en halv prosent.",
+   "quotes": [
+    "Kommunens totale sykefravær er høyt i forhold til måltallet på 6,5 prosent."
+   ]
+  }
+ },
+ "own_sources": {
+  "helse": {
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Helse og velferd",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2027/sandnes/bm-2027-hop27#/budsa/orgstructuremain/2"
+  },
+  "innl": {
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Innledning",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2027/sandnes/bm-2027-hop27#/generic/summary/introduction/a5f5923b-dd74-4236-af44-7d5274cf9b94-cn"
+  },
+  "oppv": {
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Kultur og oppvekst",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2027/sandnes/bm-2027-hop27#/budsa/orgstructuremain/1"
+  },
+  "org": {
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: Organisasjon",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2027/sandnes/bm-2027-hop27#/budsa/orgstructuremain/5"
+  },
+  "pres": {
+   "title": "Kommunedirektørens forslag til handlings- og økonomiplan 2027–2030: presentasjon 26. oktober 2026",
+   "publisher": "Sandnes kommune",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/43646211-c3a4-4821-8284-c31e5172935b.pdf"
+  },
+  "rapp": {
+   "title": "Økonomirapport november 2026: Sammendrag",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2026/sandnes/mr-202611-okrapnov26#/generic/summary/foreword-2"
+  },
+  "pers": {
+   "title": "Økonomirapport november 2026: Personal og organisasjon",
+   "publisher": "Sandnes kommune",
+   "url": "https://pub.framsikt.net/2026/sandnes/mr-202611-okrapnov26#/generic/summary/personalandorg"
+  },
+  "svom": {
+   "title": "Alle barn og unge kan svømme gratis i 2027",
+   "publisher": "Sandnes kommune",
+   "url": "https://www.sandnes.kommune.no/nyhet/f619d20b-178f-403b-92e1-cc73dfa486c8"
+  }
+ }
+}

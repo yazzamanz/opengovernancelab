@@ -1,0 +1,424 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "I april gjelder det Volda, i juni skolene. Og sparepengene er allerede brukt opp.",
+  "facts": [
+   "or-volda",
+   "or-skoletid",
+   "or-robek"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Dere står i ROBEK, og fondet er tomt. Budsjettforslaget for 2027 hadde ikke rom for å dekke noe av det gamle merforbruket.",
+   "facts": [
+    "or-robek",
+    "or-null"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Derfor må det meste skje i årene 2028 til 2030. Da kan også skolene og kommunegrensen være endret. Kommunedirektøren ser selv en reell risiko for å bli lenger i ROBEK.",
+   "facts": [
+    "or-null",
+    "or-risiko",
+    "or-skoletid",
+    "or-volda2"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Tallet på innbyggere fra 19 til 66 år faller med {diff:19-66:2026:2040} i samme tid.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "diff:19-66:2026:2040"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skal Ørsta og Volda bli én kommune?",
+   "when": "Første valg 15. april 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyrene har vedtatt en plan. Innbyggerne skal spørres, og innen 15. april 2027 avgjør dere om dere vil forhandle om en avtale.",
+    "facts": [
+     "or-volda"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det endelige svaret kommer etter valget, fra et nytt kommunestyre. Det dere legger fram nå, må derfor kunne forstås av dem som overtar.",
+    "facts": [
+     "or-volda2",
+     "valg"
+    ]
+   }
+  },
+  {
+   "title": "To barneskoler kan bli lagt ned",
+   "when": "Endelig vedtak i juni 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren anbefalte å utrede nedleggelse av Dalane og Hovden skole, og å samle ungdomstrinnene i sentrum. Et forslag skal på høring etter mars.",
+    "facts": [
+     "or-skole",
+     "or-skoletid"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Høringen om skolene kommer samtidig med samtalene om Volda. De samme innbyggerne må få vite hvordan de to sakene henger sammen.",
+    "facts": [
+     "or-skoletid",
+     "or-volda",
+     "or-volda2"
+    ]
+   }
+  },
+  {
+   "title": "Færre sykehjemsplasser",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslaget regnet med å ta bort om lag ti sykehjemsplasser og styrke hjemmetjenesten. Innsparingen er lagt inn fullt ut fra 2027.",
+    "facts": [
+     "or-plass",
+     "or-plass2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hjemmetjenesten må være klar før plassene forsvinner. Blir dere forsinket, mangler innsparingen allerede første år.",
+    "facts": [
+     "or-plass",
+     "or-plass2",
+     "or-risiko"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Dere nærmer dere Volda og går fra dem samtidig",
+   "kind": "analyse",
+   "text": "Mens sammenslåing utredes, foreslo kommunedirektøren å si opp avtalen med Volda om Hamna dagsenter. Avtaler som avsluttes nå, kan måtte lages på nytt. Se dem i sammenheng.",
+   "facts": [
+    "or-volda",
+    "or-hamna"
+   ]
+  },
+  {
+   "title": "Færre plasser, og færre til å hjelpe hjemme",
+   "kind": "analyse",
+   "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år. I 2040 er det {per80:2040}. Dere gir alt hjemmetjenester til en større andel av de eldste enn landet. Færre læreplasser kan gjøre det enda vanskeligere å finne folk.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "hjemme",
+    "or-plass",
+    "or-kutt"
+   ]
+  },
+  {
+   "title": "Nytt kulturbygg kommer i de trange årene",
+   "kind": "analyse",
+   "text": "Bygget for videregående skole og kommunens kulturtilbud skal etter planen overtas våren 2029. Da skal dere fortsatt dekke inn gammelt merforbruk. Regn ut hva bygget koster å drive, i god tid.",
+   "facts": [
+    "or-kks",
+    "or-null"
+   ]
+  },
+  {
+   "title": "Næringslivet får en del av regningen",
+   "kind": "analyse",
+   "text": "Forslaget øker eiendomsskatten på andre eiendommer enn boliger og fritidsboliger hvert år til 2029. SSB venter færre i arbeidsfør alder. Bedriftene kan altså møte høyere skatt og færre å ansette samtidig.",
+   "facts": [
+    "or-skatt",
+    "pop:19-66:2026",
+    "pop:19-66:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva må dere vite før dere svarer om Volda?",
+   "when": "Innen 15. april 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et ja betyr forhandlinger, ikke sammenslåing. Dere trenger et svar som holder også hvis Volda sier nei.",
+    "facts": [
+     "or-volda",
+     "or-volda2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Få vist hva sterkere samarbeid kan gi uten å slå sammen",
+     "gives": "Et reelt alternativ å måle mot.",
+     "costs": "Flere felles ordninger kan gjøre det uklart hvem som styrer.",
+     "facts": [
+      "or-volda2"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Velg felles datasystemer og skjemaer med Volda allerede nå",
+     "gives": "Er nyttig både ved samarbeid og sammenslåing.",
+     "costs": "Bytte av system tar tid fra ansatte i et stramt år.",
+     "facts": [
+      "or-volda",
+      "or-robek"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Vis innbyggerne Volda-saken og skolesaken på samme tidslinje",
+     "gives": "Folk ser hva som avgjøres når.",
+     "costs": "Sakene kan bli blandet sammen i debatten.",
+     "facts": [
+      "or-volda",
+      "or-skoletid"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene drives når elevene blir færre?",
+   "when": "Mars og juni 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Dere har mer skoleareal per elev enn lignende kommuner.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2040",
+     "or-skolebygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle elevene i færre bygg og gi byggene ny bruk",
+     "gives": "Lavere utgifter til bygg og større fagmiljøer.",
+     "costs": "Lengre skolevei for noen, og bygder mister et møtested.",
+     "facts": [
+      "or-skole",
+      "or-skolebygg"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Behold flere skoler, og la dem dele lærere, også på skjerm",
+     "gives": "Barna får gå på skole nær hjemmet.",
+     "costs": "Byggene koster fortsatt, og skjerm passer bare til deler av undervisningen.",
+     "facts": [
+      "or-skolebygg",
+      "or-skole"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må være klart før sykehjemsplasser tas bort?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget peker selv på faren for ventetid og slitasje på ansatte og pårørende.",
+    "facts": [
+     "or-plass"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Start med trening hjemme for dem som nettopp har fått hjelp",
+     "gives": "Flere kan klare mer selv.",
+     "costs": "Krever fagfolk fra første dag, og effekten på utgiftene er ikke sikker.",
+     "facts": [
+      "or-plass",
+      "hjemme"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "La KI foreslå vaktplaner som lederne retter",
+     "gives": "Kan gi færre hull i helgene og mindre bruk av vikarer.",
+     "costs": "Må prøves i liten skala, sammen med de tillitsvalgte.",
+     "facts": [
+      "or-turnus"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har bare lest kommunedirektørens budsjettforslag, ikke kommunestyrets vedtak. Tiltak kan være endret eller strøket.",
+  "Vi har ikke funnet hva kommunestyret bestemte om skolene og Hamna dagsenter før jul.",
+  "Folketallene fram mot 2040 er framskrivinger fra SSB for dagens Ørsta."
+ ],
+ "own_facts": {
+  "or-robek": {
+   "source": "n",
+   "statement": "Ørsta står i ROBEK. Disposisjonsfondet er tomt, og merforbruket fra 2024 til 2026 må dekkes før kommunen kan meldes ut.",
+   "quotes": [
+    "Disposisjonsfondet er tomt, og samla meirforbruk for 2024–2026 er venta å bli 86,4 millionar kroner. Ørsta er i ROBEK og må dekkje meirforbruket før kommunen kan meldast ut."
+   ]
+  },
+  "or-null": {
+   "source": "f",
+   "statement": "Forslaget til budsjett for 2027 har ikke rom for å dekke inn gammelt merforbruk. Alt er lagt til resten av planperioden, fram til og med 2030.",
+   "quotes": [
+    "Det er ikkje funne rom for noko inndekning av tidlegare års meirforbruk i 2027, men det er budsjettert med inndekning av akkumulert meirforbruk for 2024–2026 på kr 86,4 mill. i løpet av økonomiplanperioden 2027–2030."
+   ]
+  },
+  "or-risiko": {
+   "source": "i",
+   "statement": "Kommunedirektøren mener balanse er mulig, men at det er reell risiko for lengre tid i ROBEK. Det er usikkert hvor raskt og hvor mye kommunen kan spare, særlig innen helse og omsorg.",
+   "quotes": [
+    "at det er reell risiko for lengre tid i ROBEK",
+    "Det er uvisst kor raskt og kor mykje vi kan spare, særleg innan helse, omsorg og velferd"
+   ]
+  },
+  "or-skatt": {
+   "source": "n",
+   "statement": "Kommunedirektøren foreslo høyere eiendomsskatt på andre eiendommer enn boliger og fritidsboliger, med en ny økning hvert år til og med 2029. Satsen for boliger og fritidsboliger er uendret.",
+   "quotes": [
+    "Framlegget omfattar òg auka eigedomsskatt for andre eigedomar enn bustader og fritidsbustader: frå 4 til 5 promille i 2027, vidare til 6 i 2028 og 7 i 2029. For bustader og fritidsbustader er satsen uendra på 4 promille."
+   ]
+  },
+  "or-kutt": {
+   "source": "n",
+   "statement": "Forslaget har blant annet færre læreplasser, slutt på ferie-SFO og mindre bemanning på biblioteket. Kommunedirektøren skriver at færre læreplasser kan svekke rekrutteringen.",
+   "quotes": [
+    "Framlegget inneber færre lærlingplassar, avvikling av ferie-SFO, redusert bibliotekbemanning og kulturtilbod",
+    "Færre lærlingplassar kan svekkje rekrutteringa"
+   ]
+  },
+  "or-skole": {
+   "source": "s",
+   "statement": "Kommunedirektøren anbefalte i november 2026 å utrede nedleggelse av Dalane skole og Hovden skole, og å samle alle ungdomsskoleelever på Ørsta ungdomsskole.",
+   "quotes": [
+    "å avvikle Dalane skule og Hovden skule, og å samle alle ungdomsskuleelevane i kommunen på Ørsta ungdomsskule"
+   ]
+  },
+  "or-skoletid": {
+   "source": "s",
+   "statement": "I mars 2027 skal kommunestyret vedta hva som skal på høring om skolene. Endelig vedtak er planlagt i juni 2027.",
+   "quotes": [
+    "I mars 2027 skal kommunestyret gjere vedtak som skal leggjast ut på ei brei offentleg høyring med to månaders frist.",
+    "før kommunestyret gjer endeleg vedtak i juni 2027"
+   ]
+  },
+  "or-skolebygg": {
+   "source": "s",
+   "statement": "Ørsta har mer skoleareal per elev enn snittet i sammenlignbare kommuner. Kommunedirektøren skriver at skolene alt drives rimelig, og at innsparing krever færre bygg og større enheter.",
+   "quotes": [
+    "Kommunen driftar 23,97 kvadratmeter per elev, noko som er 4 kvadratmeter meir enn snittet i samanliknbare kommunar.",
+    "Innsparingar krev færre skulebygg og større driftseiningar."
+   ]
+  },
+  "or-volda": {
+   "source": "v",
+   "statement": "Kommunestyrene i Ørsta og Volda har vedtatt en plan for å vurdere sammenslåing. Fram til 15. april 2027 skal innbyggerne spørres og mer utredes. Da avgjør kommunestyrene om de vil forhandle om en avtale.",
+   "quotes": [
+    "Begge kommunestyra har gjort likelydande vedtak og går no inn i fase 2 med ny framdriftsplan.",
+    "Når vi kjem til 15. april 2027, skal kommunestyra ta stilling til om dei vil gå vidare til fase 3 og forhandlingar om ei intensjonsavtale.",
+    "gjennomføre ei strukturert innbyggjarundersøking, innbyggjarmøte, tilleggsutgreiingar"
+   ]
+  },
+  "or-volda2": {
+   "source": "v",
+   "statement": "Går prosessen videre, tar de nyvalgte kommunestyrene endelig stilling mot slutten av 2027. Effekten av sterkere samarbeid mellom kommunene skal også vurderes av noen utenfra.",
+   "quotes": [
+    "vert avslutta med at dei nyvalde kommunestyra tek endeleg stilling til om kommunane skal slå seg saman",
+    "ei ekstern vurdering av effekten av forsterka interkommunalt samarbeid"
+   ]
+  },
+  "or-hamna": {
+   "source": "h",
+   "statement": "Kommunedirektøren foreslo å si opp avtalen med Volda om Hamna dagsenter og lage et eget tilbud. Det skulle behandles som egen sak 12. november.",
+   "quotes": [
+    "Oppseiing av samarbeidsavtalen med Volda kommune om Hamna dagsenter og etablering av eige arbeid- og aktivitetstilbod",
+    "Tiltaket blir lagt fram som eiga politisk sak 12 november."
+   ]
+  },
+  "or-plass": {
+   "source": "h",
+   "statement": "Kommunedirektøren regnet med å ta bort om lag ti sykehjemsplasser og styrke hjemmetjenesten for en del av pengene. Forslaget nevner fare for lengre ventetid og større belastning på ansatte og pårørende.",
+   "quotes": [
+    "Ein reduksjon på om lag 10 institusjonsplassar kan gi betydeleg innsparing",
+    "Kompenserande tiltak i heimetenesta | 3,2 mill. kr |",
+    "Samstundes inneber tiltaket auka risiko knytt til kapasitet i heimetenesta, ventetid på institusjonsplass og belastning på tilsette og pårørande."
+   ]
+  },
+  "or-plass2": {
+   "source": "h",
+   "statement": "Innsparingen ved å gå fra institusjon til hjemmetjenester er lagt inn med full virkning fra 2027.",
+   "quotes": [
+    "Institusjon til heimebaserte tenesterLenke åpnes i sprettoppvindu | Helse, omsorg og velferd | -8 381 | -8 381 | -8 381 | -8 381"
+   ]
+  },
+  "or-turnus": {
+   "source": "h",
+   "statement": "Kommunen vil bruke årsturnus og ser på digitale verktøy og kunstig intelligens i planlegging av vakter.",
+   "quotes": [
+    "Kommunen skal vidareføre arbeidet med årsplanlegging og årsturnus.",
+    "Digitale verktøy og kunstig intelligens kan gi nye moglegheiter innan turnusplanlegging"
+   ]
+  },
+  "or-kks": {
+   "source": "k",
+   "statement": "Kontrakten for nytt bygg til videregående skole og kommunens kulturtilbud er signert. Bygget skal etter planen overtas våren 2029.",
+   "quotes": [
+    "Møre og Romsdal fylkeskommune og Ørsta kommune har no signert kontrakt",
+    "med planlagd overtaking av bygget i løpet av våren 2029"
+   ]
+  }
+ },
+ "own_sources": {
+  "i": {
+   "publisher": "Ørsta kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Innledning",
+   "url": "https://pub.framsikt.net/2027/orsta/bm-2027-budsjett_2027#/generic/summary/introduction/a2315d63-9232-469b-b971-e3b975647107-cn"
+  },
+  "f": {
+   "publisher": "Ørsta kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Budsjettføresetnadar",
+   "url": "https://pub.framsikt.net/2027/orsta/bm-2027-budsjett_2027#/generic/summary/2be02ef2-7f1e-4ede-b767-94ec155c15e2-cn"
+  },
+  "h": {
+   "publisher": "Ørsta kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, kommunedirektørens forslag: Helse, omsorg og velferd",
+   "url": "https://pub.framsikt.net/2027/orsta/bm-2027-budsjett_2027#/budsa/orgstructuremain/4"
+  },
+  "n": {
+   "publisher": "Ørsta kommune",
+   "title": "Kommunedirektøren sitt budsjettframlegg for 2027, publisert 28. oktober 2026",
+   "url": "https://www.orsta.kommune.no/fokusnyhet/kommunedirektoren-sitt-budsjettframlegg-for-2027-krevjande-prioriteringar.205325.aspx"
+  },
+  "s": {
+   "publisher": "Ørsta kommune",
+   "title": "Framtidig skulestruktur i Ørsta, publisert 26. november 2026",
+   "url": "https://www.orsta.kommune.no/tenester/organisasjon-og-tilsette/nar-okonomien-krev-omstilling-status-og-vegen-vidare/framtidig-skulestruktur-i-orsta-kommunedirektoren-tilrar-a-samle-kreftene-i-tre-sentrum-og-fase-ut-to-barneskular.206224.aspx"
+  },
+  "v": {
+   "publisher": "Ørsta kommune",
+   "title": "Ny framdriftsplan for vidare utgreiing av kommunestruktur, publisert 21. desember 2026",
+   "url": "https://www.orsta.kommune.no/aktuelt/ny-framdriftsplan-for-vidare-utgreiing-av-kommunestruktur.207076.aspx"
+  },
+  "k": {
+   "publisher": "Ørsta kommune",
+   "title": "Kontrakt signert for realisering av Ørsta KKS, publisert 10. desember 2026",
+   "url": "https://www.orsta.kommune.no/aktuelt/kontrakt-signert-for-realisering-av-orsta-kks.206853.aspx"
+  }
+ }
+}

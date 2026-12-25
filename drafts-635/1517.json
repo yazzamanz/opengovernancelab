@@ -1,0 +1,454 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Fire år med overskudd skal dekke gammelt merforbruk. Imens har dere ingen buffer.",
+  "facts": [
+   "ha-dekke",
+   "ha-buffer"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Dere står i ROBEK og skal dekke inn merforbruk hvert år til og med 2030. Den største delen er lagt til 2027. Gjelden er klart over kommunens eget mål i hele perioden.",
+   "facts": [
+    "ha-dekke",
+    "ha-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Budsjettet for 2027 er i balanse, men sparepengene er brukt opp. En vanskelig vinter eller høyere rente må løses i løpet av året. I oktober ventet dere nytt merforbruk også i 2026.",
+   "facts": [
+    "ha-buffer",
+    "ha-2026"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig vokser behovet. Tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040. I 2027 skal dere få en egen sak om hvordan tjenestene skal bli da.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "ha-2040"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Siste frist for merforbruket fra 2023",
+   "when": "Innen utgangen av 2027",
+   "status": "vedtatt",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Merforbruket fra 2023 skal være dekket inn i 2027. For 2024 og 2025 har dere fått frist til 2030.",
+    "facts": [
+     "ha-2023"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Hele overskuddet i 2027 er alt bundet. Et nytt minus kan ikke dekkes av sparepenger, og må hentes inn i de samme årene.",
+    "facts": [
+     "ha-buffer",
+     "ha-2023",
+     "ha-dekke"
+    ]
+   }
+  },
+  {
+   "title": "Pålhaugen tas i bruk",
+   "when": "Årsskiftet 2026/2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Flyttingen til de nye omsorgsboligene er den største enkeltendringen i 2027. Budsjettet regner med billigere drift.",
+    "facts": [
+     "ha-pal",
+     "ha-pal2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gevinsten hviler på en enhet der én leder har alle ansatte, og der penger til oppstarten ikke ble prioritert. Følg med på bemanning og sykefravær fra første måned.",
+    "facts": [
+     "ha-pal",
+     "ha-pal2"
+    ]
+   }
+  },
+  {
+   "title": "Lånet til flere byggeprosjekter er strøket",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret tok ut lånene til Newton-rommet, styringsanlegg i tre bygg og ombyggingen av Hjellebakken. Prosjektene må betales uten nye lån.",
+    "facts": [
+     "ha-lan"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Styringsanleggene er kalt driftskritiske. Formannskapet må derfor vite tidlig hva som skjer hvis pengene ikke finnes.",
+    "facts": [
+     "ha-lan",
+     "ha-kritisk"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mange flere eldre, færre plasser og gammelt utstyr",
+   "kind": "analyse",
+   "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år. I 2040 er det {per80:2040}. Velferd har færre plasser enn for to år siden og har ikke investert i velferdsteknologi på flere år.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "ha-plasser",
+    "ha-tekn"
+   ]
+  },
+  {
+   "title": "SSB venter vekst, men folketallet falt i 2026",
+   "kind": "analyse",
+   "text": "SSB venter at dere går fra {pop:all:2026} til {pop:all:2030} innbyggere i 2030. Første halvår 2026 gikk det motsatt vei, mest på grunn av flytting. Integreringstilskuddet er også ventet å falle. Begge deler påvirker inntektene dere skal dekke merforbruket med.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2030",
+    "ha-ned",
+    "ha-integr"
+   ]
+  },
+  {
+   "title": "Byggingen havner på vanngebyrene",
+   "kind": "analyse",
+   "text": "Nesten alt dere skal bygge til 2030, er vann og avløp som betales med gebyr. Vanngebyret var høyere enn i landet i 2025, og lekkasjene fra ledningene større. Innbyggerne bør få vite hva de betaler for.",
+   "facts": [
+    "ha-va",
+    "vanngebyr",
+    "lekk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal saken om helse og omsorg fram mot 2040 gi svar på?",
+   "when": "I løpet av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret har bestilt saken. Det blir vanskeligere å få tak i fagfolk, så svaret kan ikke bare være flere ansatte.",
+    "facts": [
+     "ha-2040",
+     "ha-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Lag en samlet plan for utstyr, med nattsensorer og medisindispensere først",
+     "gives": "Kan gi færre faste runder og mer tid til dem som trenger folk.",
+     "costs": "Koster penger før det gir noe, og dere har ingen buffer.",
+     "facts": [
+      "ha-tekn",
+      "ha-buffer"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Få ferdig boligplanen for eldre sammen med private utbyggere",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Tar flere år, og dere styrer ikke hva private vil bygge.",
+     "facts": [
+      "ha-bolig"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Gå videre med felles tildelingskontor på Søre Sunnmøre",
+     "gives": "Likere tilbud og mindre konkurranse mellom kommunene.",
+     "costs": "Dere gir fra dere noe av styringen lokalt.",
+     "facts": [
+      "ha-felles",
+      "ha-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis 2027 ikke går som planlagt?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere ventet nytt merforbruk i 2026, og fondet er tomt. En plan bør ligge klar før det trengs.",
+    "facts": [
+     "ha-2026",
+     "ha-buffer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Avtal på forhånd hvilke tiltak som settes i gang ved avvik",
+     "gives": "Raskere svar og færre hastekutt.",
+     "costs": "Vanskelige valg må tas før dere vet om de trengs.",
+     "facts": [
+      "ha-buffer",
+      "ha-2023"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Gi lederne avlastning med vaktlister og bestilling av vikarer",
+     "gives": "Mer tid til å følge opp økonomi og ansatte.",
+     "costs": "Noen må gjøre arbeidet, også når verktøy hjelper til.",
+     "facts": [
+      "ha-pal2",
+      "ha-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene drives med færre elever?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Budsjettet endrer ikke skolestrukturen, og sektoren ser ingen andre store innsparinger.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2040",
+     "ha-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "La skolene dele lærere, noen timer på skjerm",
+     "gives": "Elevene kan få fagfolk skolen ikke har selv.",
+     "costs": "Passer bare til deler av undervisningen.",
+     "facts": [
+      "ha-skole",
+      "pop:6-15:2040"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk ledige rom til andre kommunale tjenester eller lag",
+     "gives": "Byggene blir brukt mer.",
+     "costs": "Krever ombygging og klare regler for elevenes trygghet.",
+     "facts": [
+      "ha-skole",
+      "pop:6-15:2040"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tallene for 2026 er en prognose fra oktober. Regnskapet kan bli bedre eller dårligere.",
+  "Vi har ikke funnet hvor pengene til prosjektene uten lån skal komme fra.",
+  "Folketallene fram mot 2040 er framskrivinger. Asylmottak og bosetting av flyktninger kan endre dem raskt."
+ ],
+ "own_facts": {
+  "ha-dekke": {
+   "source": "s",
+   "statement": "Hareid skal dekke inn et samlet merforbruk innen utgangen av 2030. Den største delen av de fire årene er lagt til 2027. Når alt er dekket, kan kommunen meldes ut av ROBEK.",
+   "quotes": [
+    "Kommunen skal dekke inn eit akkumulert meirforbruk på om lag 123,9 millionar kroner innan utgangen av 2030.",
+    "Når alt er dekt inn, kan kommunen meldast ut av ROBEK.",
+    "Inndekking av meirforbruk (mill. kr) | 36,1 | 30,0 | 35,0 | 22,9 | 123,9 |"
+   ]
+  },
+  "ha-2023": {
+   "source": "r",
+   "statement": "Merforbruket fra 2023 skal være dekket inn i 2027. Det er siste år for det. Merforbruket fra 2024 og 2025 har fått utvidet frist til 2030.",
+   "quotes": [
+    "Siste året for å dekke inn dette vert i 2027.",
+    "Hareid kommune fekk utvida inndekkingstid på meirforbruket som oppstod i 2024 og 2025 inntil 2030"
+   ]
+  },
+  "ha-2026": {
+   "source": "r",
+   "statement": "Kommunen ventet i oktober 2026 nytt merforbruk i 2026, og at årets planlagte inndekking ikke ble nådd.",
+   "quotes": [
+    "Så ser vi i prognosen pr oktober 2026, at vi forventer å ende på eit meirforbruk på 15 millionar i 2026.",
+    "Det inneber at vi ikkje klarer inndekkinga på 7,5 millionar som ligg inne for 2026."
+   ]
+  },
+  "ha-buffer": {
+   "source": "i",
+   "statement": "Budsjettet for 2027 har overskudd i netto driftsresultat, over kommunens eget mål. Hele resultatet går til å dekke inn merforbruk. Disposisjonsfondet er tomt og er det i hele planperioden. Mer brøyting eller høyere rente må tas innenfor de vedtatte rammene.",
+   "quotes": [
+    "Det er godt over måltalet på 1,75 prosent. Men heile resultatet går med til å dekke inn meirforbruk. Disposisjonsfondet er tomt, og det vil det vere i heile planperioden.",
+    "Ein vinter med meir brøyting, nokre fleire ressurskrevjande brukarar eller ei ny renteauke, vil måtte handterast innanfor rammene som er vedtekne."
+   ]
+  },
+  "ha-gjeld": {
+   "source": "s",
+   "statement": "Netto lånegjeld er klart høyere enn ett års driftsinntekter i hele planperioden. Kommunens eget mål er høyst ett års inntekter.",
+   "quotes": [
+    "Netto lånegjeld i % av driftsinntektene | 138,9 % | 143,4 % | 142,5 % | 143,6 % | høgst 100 % |"
+   ]
+  },
+  "ha-pal": {
+   "source": "i",
+   "statement": "Innflyttingen på Pålhaugen ved årsskiftet 2026/2027 er den største enkeltendringen i 2027. Budsjettet venter en gevinst av mer effektiv drift, og den må hentes ut gjennom tett oppfølging det første året.",
+   "quotes": [
+    "Innflyttinga på Pålhaugen ved årsskiftet 2026/2027 er den største enkeltendringa i 2027.",
+    "Gevinsten må realiserast gjennom tett oppfølging det første driftsåret."
+   ]
+  },
+  "ha-pal2": {
+   "source": "u",
+   "statement": "Pålhaugen er nye omsorgsboliger. Enheten som flytter dit, har én leder for alle ansatte og beskriver arbeidet som uoverkommelig. Penger til selve oppstarten står på listen over tiltak som ikke ble prioritert.",
+   "quotes": [
+    "I løpet av 2026 vil Pålhaugen omsorgsbustad stå ferdig",
+    "ein einingsleiar som skal i vareta alle tilsette. Dette er eit uoverkomeleg arbeid",
+    "Ikkje prioriterte driftstiltak",
+    "Oppstart PålhaugenLenke åpnes i Sprettoppvindu | Nytt tiltak | 250 | 50 | 0 | 0"
+   ]
+  },
+  "ha-lan": {
+   "source": "v",
+   "statement": "Kommunestyret tok ut lånene til Newton-rommet, nye styringsanlegg i tre bygg og ombyggingen av to bygg på Hjellebakken. Prosjektene står fortsatt som prioriterte, men må betales uten nye lån. Formannskapet kan godkjenne hvert prosjekt når pengene er sikret.",
+   "quotes": [
+    "Lånefinansieringa av Newtonrommet, dei tre SD-anlegga og ombygginga av Hjellebakken 6 og 8 vert teken ut av budsjettframlegget. Prosjekta vert vidareførte som prioriterte med «Anna finansiering», utan nye lån",
+    "Kommunestyret gir formannskapet fullmakt til å godkjenne gjennomføringa av kvart prosjekt etter anbodsprosessen, når finansiering utan lån er sikra"
+   ]
+  },
+  "ha-kritisk": {
+   "source": "i",
+   "statement": "Nye styringsanlegg ved sykehjemmet og skolene er omtalt som driftskritiske.",
+   "quotes": [
+    "Utanom sjølvkost er det berre lagt inn driftskritiske tiltak, som nye styringsanlegg (SD-anlegg) ved sjukeheimen og skulane"
+   ]
+  },
+  "ha-2040": {
+   "source": "v",
+   "statement": "Kommunestyret vil ha en egen sak i løpet av 2027 om størrelse og finansiering av helse- og omsorgstjenestene fram mot 2040. Den skal vurdere blant annet årsverk, boliger, institusjonsplasser og velferdsteknologi.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren leggje fram ei eiga sak i løpet av 2027 om dimensjonering og finansiering av helse- og omsorgstenestene fram mot 2040.",
+    "Vurdere behovet for omsorgsbustader, institusjonsplassar, velferdsteknologi og andre investeringar."
+   ]
+  },
+  "ha-tekn": {
+   "source": "w",
+   "statement": "Velferd har ikke investert i utstyr og velferdsteknologi på flere år. Mye av utstyret er gammelt, og faren for driftsstans er høy.",
+   "quotes": [
+    "Sektoren har ikkje investert i utstyr og velferdsteknologi på fleire år. Difor er mykje av utstyret gamalt, og risikoen for driftsstans er høg."
+   ]
+  },
+  "ha-bolig": {
+   "source": "w",
+   "statement": "Kommunen mangler ulike typer boliger for eldre og ønsker en boligplan. Uten flere boligtyper vil behovet for institusjonsplasser øke.",
+   "quotes": [
+    "Ei av dei største utfordringane er framleis mangelen på differensierte bustader for eldre.",
+    "Utan eit breiare bustadtilbod vil behovet for institusjonsplassar auke"
+   ]
+  },
+  "ha-folk": {
+   "source": "w",
+   "statement": "Det blir vanskeligere å rekruttere, særlig til turnus og helg, og Hareid konkurrerer med nabokommunene om de samme fagfolkene.",
+   "quotes": [
+    "Rekruttering av fagpersonell blir stadig vanskelegare, særleg til stillingar i turnus. Hareid konkurrerer med nabokommunane om dei same fagfolka"
+   ]
+  },
+  "ha-felles": {
+   "source": "w",
+   "statement": "En felles tjenestebeskrivelse for Søre Sunnmøre skal gjøre det mulig med et felles tildelingskontor.",
+   "quotes": [
+    "Tenesteskildringa er ein føresetnad for eit felles tildelingskontor"
+   ]
+  },
+  "ha-plasser": {
+   "source": "w",
+   "statement": "Velferd går inn i 2027 med færre enheter, færre ledere og færre institusjonsplasser enn for to år siden.",
+   "quotes": [
+    "Sektoren går inn i 2027 med færre einingar, færre leiarar og færre institusjonsplassar enn for to år sidan."
+   ]
+  },
+  "ha-ned": {
+   "source": "b",
+   "statement": "Folketallet i Hareid gikk ned i første halvår 2026, etter vekst fra 2022 til 2025. Hovedgrunnen var at flere flyttet ut enn inn.",
+   "quotes": [
+    "Hareid kommune har hatt ei positiv befolkningsutvikling frå 2022 til 2025.",
+    "Frå 01.01.26 til 30.06.26 har talet på innbyggarar gått ned med 52 personar.",
+    "den største grunnen er ei negativ netto innvandring og flytting på 42 personar"
+   ]
+  },
+  "ha-integr": {
+   "source": "h",
+   "statement": "Integreringstilskuddet er ventet å falle med nær en tredel fra 2027 til 2030.",
+   "quotes": [
+    "Andre statlege overføringar (Integreringstilskot) | -40 965 | -39 230 | -39 230 | -39 230 | -36 529 | -35 130 | -26 510"
+   ]
+  },
+  "ha-va": {
+   "source": "i",
+   "statement": "Nesten alle investeringer i planperioden gjelder vann og avløp og betales gjennom gebyr. Størst er sjøledning og renseanlegg på Raffelneset. På grunn av anlegget vil kommunen låne mer enn den betaler ned i 2028.",
+   "quotes": [
+    "Av om lag 190 millionar kroner i investeringar i varige driftsmiddel i planperioden gjeld 174 millionar vatn og avløp, som vert finansierte gjennom gebyr. Det største prosjektet er sjøleidning og reinseanlegg Raffelneset.",
+    "så vil vi måtte låne meir enn det vi har budsjettert med nedbetaling på lån i 2028"
+   ]
+  },
+  "ha-skole": {
+   "source": "l",
+   "statement": "Kommunedirektøren foreslo ikke endret skolestruktur, fordi de politiske føringene er klart negative. Sektoren skriver at den ikke har andre store innsparinger igjen.",
+   "quotes": [
+    "ettersom dei politiske føringane rundt dette temaet er tydeleg negative til eit slikt tiltak. Sektoren har ikkje andre, større inntekts- eller innsparingspotensial att"
+   ]
+  }
+ },
+ "own_sources": {
+  "v": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Kommunestyret sitt vedtak 10. desember 2026",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/a2f81672-43ef-4fed-8bcc-f4820fe3789d-cn"
+  },
+  "i": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Kommunedirektøren si innleiing",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/136d21e0-1355-49d1-a78c-cf119a4a696c-cn"
+  },
+  "s": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Samandrag",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/ceosum"
+  },
+  "r": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Tiltaksplan ROBEK",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/50512929-b5ae-49da-a5e0-9591e2bed535-cn"
+  },
+  "b": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Utvikling i befolkning",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/popstat"
+  },
+  "h": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Hovudtala i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/summary/budsum"
+  },
+  "w": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Velferd",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/budsa/orgstructuremain/40"
+  },
+  "l": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Læring og kultur",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/budsa/orgstructuremain/20"
+  },
+  "u": {
+   "publisher": "Hareid kommune",
+   "title": "Økonomiplan 2027–2030, kommunestyrets vedtak: Bu- og habilitering",
+   "url": "https://pub.framsikt.net/2027/hareid/bm-2027-kst2027#/generic/orgstructuremain/40/4050"
+  }
+ }
+}

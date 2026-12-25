@@ -1,0 +1,354 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "To år på rad med stort underskudd. Ved utgangen av 2025 var sparepengene nesten borte.",
+  "facts": [
+   "key:net_operating_result:2024",
+   "key:net_operating_result:2025",
+   "key:free_reserve:2025"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025. Sparepengene var nede i {key:free_reserve:2025} prosent. I landet var de {land:free_reserve:2025}. Gjelden var {key:net_loan_debt:2025} prosent, mot {land:net_loan_debt:2025} i landet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Revisjonen skrev i 2024 at helse og omsorg flere år på rad fikk mindre penger enn tjenesten hadde brukt årene før. Kommunedirektøren sa at ikke alle sparetiltak hadde vært realistiske.",
+   "facts": [
+    "v-merforbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "SSB venter både flere over 80 år og flere små barn fram til 2030. Dere møter dette nesten uten sparepenger.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "key:free_reserve:2025"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Anslaget for frie inntekter er fra oktober",
+   "when": "2027",
+   "status": "ventet",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et anslag fra oktober ga Vadsø høyere vekst i frie inntekter, altså skatt og rammetilskudd, enn landet og Finnmark samlet. Det bygger på forslaget til statsbudsjett, ikke på det endelige tilskuddet.",
+    "facts": [
+     "v-vekst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Veksten i anslaget er mindre i prosent enn underskuddet i 2025. Regn på nytt med det endelige tilskuddet.",
+    "facts": [
+     "v-vekst",
+     "key:net_operating_result:2025"
+    ]
+   }
+  },
+  {
+   "title": "Mer gratis SFO",
+   "when": "Fra 1. august 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Deler av SFO-uka blir gratis også på fjerde trinn i de minst sentrale kommunene fra 1. august 2027.",
+    "facts": [
+     "sfo"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er i en av sonene som får ordningen. Plass og folk må være klare til skolestart. SSB venter flere barn fra 6 til 15 år fram til 2030.",
+    "facts": [
+     "tf",
+     "sfo-sone",
+     "sfo",
+     "pop:6-15:2026",
+     "pop:6-15:2030"
+    ]
+   }
+  },
+  {
+   "title": "Godkjenningen av lavere arbeidsgiveravgift går ut",
+   "when": "31. desember 2027",
+   "status": "uavklart",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Vadsø er i sonen uten arbeidsgiveravgift i 2027. Godkjenningen av ordningen fra ESA, som kontrollerer støtteregler, gjelder ut 2027.",
+    "facts": [
+     "sone",
+     "esa"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nesten hele omsorgsbudsjettet var lønn i 2022. Vis i økonomiplanen hva dere regner med etter 2027.",
+    "facts": [
+     "sone",
+     "esa",
+     "v-lonn"
+    ]
+   }
+  },
+  {
+   "title": "Revisjonens råd om omsorgsbudsjettet",
+   "when": "Rapport fra mai 2024",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Revisjonen anbefalte grundige analyser av dagens situasjon og av hva endringer i befolkningen betyr på lang sikt, for å få et mer realistisk budsjett i helse og omsorg.",
+    "facts": [
+     "v-raad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om en kort status på rådene før neste budsjett.",
+    "facts": [
+     "v-raad",
+     "v-merforbruk"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere får hjelp hjemme, færre årsverk har helsefag",
+   "kind": "analyse",
+   "text": "En større andel over 80 år bruker hjemmetjenester enn i landet, og en mindre andel bor på institusjon. En mindre del av årsverkene har helsefaglig utdanning. Revisjonen fikk høre at mangel på sykepleiere ga mer overtid og dyr innleie.",
+   "facts": [
+    "hjemme",
+    "inst",
+    "fag",
+    "v-innleie"
+   ]
+  },
+  {
+   "title": "Flere eldre ventes, og bufferen er nesten tom",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Etter vår utregning blir omsorgen da {omsorg:add:2030} dyrere, hvis SSB får rett og hver eldre koster det samme som i dag.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "omsorg:add:2030",
+    "key:free_reserve:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere et omsorgsbudsjett som holder hele året?",
+   "when": "Budsjettet for 2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Med så liten buffer kan overskridelser bli vanskelige å dekke. Kommunedirektøren sa til revisjonen at det var en stor utfordring å kunne nok om vaktplaner.",
+    "facts": [
+     "key:free_reserve:2025",
+     "v-turnus",
+     "v-merforbruk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Start med det tjenesten faktisk brukte, og følg hvert tiltak måned for måned",
+     "gives": "Avvik kan bli synlige i tide.",
+     "costs": "Budsjettet kan se verre ut i starten.",
+     "facts": [
+      "v-merforbruk"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Samle ansvaret for vaktplaner hos noen få som kan det godt",
+     "gives": "Kan gi ledere mer tid til de ansatte og vakter som følger behovet bedre.",
+     "costs": "Krever opplæring, og ansatte kan få mindre å si over egne vakter.",
+     "facts": [
+      "v-turnus"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La et KI-verktøy foreslå vaktplaner, som en leder retter og godkjenner",
+     "gives": "Kan gi færre hull i planene og mindre overtid.",
+     "costs": "Hjelper lite hvis det mangler folk.",
+     "facts": [
+      "v-turnus",
+      "v-innleie"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får omsorgen nok folk med riktig kunnskap?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver over 80 år. SSB venter {per80:2030} i 2030 og {per80:2040} i 2040. Tallet på folk i arbeid ventes å falle mye mer enn kommunens behov for ansatte.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "per80:2040",
+     "v-innleie",
+     "tf"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Gi ansatte uten helsefag betalt vei til fagbrev",
+     "gives": "Bygger på folk som alt jobber i kommunen.",
+     "costs": "Tar år, og noen må dekke vaktene mens de lærer.",
+     "facts": [
+      "fag"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv sensorer om natten og medisindispensere",
+     "gives": "Kan spare turer og gi roligere netter.",
+     "costs": "Noen må følge med hele døgnet. Det var ikke løst da budsjettet for 2024 ble laget.",
+     "facts": [
+      "v-teknologi",
+      "hjemme"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del vakt for alarmer og teknisk hjelp med nabokommuner",
+     "gives": "Flere kan dele på en vakt som må gå hele døgnet.",
+     "costs": "Dere må bli enige om utstyr, svartid og hvem som rykker ut.",
+     "facts": [
+      "v-teknologi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med vannet som lekker ut?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "En større andel av vannet lekker ut enn i landet, og vanngebyret er høyere enn i landet.",
+    "facts": [
+     "lekk",
+     "vanngebyr"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Sett målere på ledningsnettet og finn de største lekkasjene først",
+     "gives": "Pengene kan gå dit de virker mest.",
+     "costs": "Målerne koster penger først.",
+     "facts": [
+      "lekk",
+      "vannror"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lag en plan for ledningene som viser gebyret år for år",
+     "gives": "Folk ser hva de betaler for.",
+     "costs": "Gebyret kan måtte øke videre.",
+     "facts": [
+      "vanngebyr",
+      "vannror"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 på nett. Teksten bygger på SSB, revisjonens rapport og et anslag fra oktober hos Karasjok kommune.",
+  "Revisjonens rapport er fra mai 2024 og gjelder årene 2021 til 2023. Kommunedirektøren mente da at budsjettet for 2024 var mer realistisk.",
+  "Statsforvalterens sider er stengt for programmer, så vi har ikke lest dem."
+ ],
+ "own_facts": {
+  "v-merforbruk": {
+   "source": "v-rev",
+   "statement": "I årene 2021–2023 var budsjettet til helse og omsorg lavere enn utgiftene i regnskapet for årene før, og merforbruket var betydelig. Kommunedirektøren viste til at ikke alle sparetiltak hadde vært realistiske.",
+   "quotes": [
+    "I årene 2021-2023 ble det budsjettert med en lavere ramme til helse- og omsorgssektoren enn\nde utgifter som går frem av regnskapet for årene før. Merforbruket har også vært betydelig\nhøyere enn regulert budsjett i disse årene. Revisor har i intervjuer fått opplyst at det i perioden\ner lagt inn kostnadsreduserende tiltak som ikke fullt ut har vært realistiske.",
+    "Kommunedirektøren viser til at ikke alle innsparingstiltak har vært realistiske."
+   ]
+  },
+  "v-raad": {
+   "source": "v-rev",
+   "statement": "Revisjonen anbefalte kommunen å gjøre grundige analyser av nåsituasjonen og av langsiktige følger av befolkningsutviklingen, for å styrke realismen i budsjettet for helse og omsorg.",
+   "quotes": [
+    "Gjennomføre grundige analyser av nåsituasjonen i kommunen, langsiktige\n        konsekvenser av befolkningsutvikling og behovet for tjenester som kommunen skal\n        levere til sine innbyggere for å styrke realismen i budsjettet for helse- og\n        omsorgssektoren"
+   ]
+  },
+  "v-innleie": {
+   "source": "v-rev",
+   "statement": "En leder opplyste til revisjonen at heldøgnstjenesten mangler sykepleiere, og at dette gir mer overtid, mer sykefravær og mer innleie fra vikarbyrå, som er dyrt.",
+   "quotes": [
+    "Seksjonsleder forsøker å rekruttere, og opplyser at det er vakanser, heldøgns tjenesten mangler\nsykepleiere og dette gir økt bruk av overtid, økt sykefravær og økt innleie fra vikarbyrå som er\ndyre løsninger."
+   ]
+  },
+  "v-turnus": {
+   "source": "v-rev",
+   "statement": "Kommunedirektøren oppga til revisjonen at kompetansen i å planlegge turnus er en stor utfordring i heldøgns omsorg. En ekstern gjennomgang viste noen mangler.",
+   "quotes": [
+    "Her oppgir kommunedirektøren at kompetansen innen turnusplanlegging er en stor utfordring innen heldøgns omsorg. Det ble bestilt en ekstern gjennomgang av turnusordningen, og denne viste noen mangler med forståelsen når det gjelder totaleffekten i det turnustekniske, og hva som måtte være grunnsteinen i dette arbeidet."
+   ]
+  },
+  "v-lonn": {
+   "source": "v-rev",
+   "statement": "I 2022 var nesten hele budsjettet i helse, rehabilitering og omsorg lønn, ifølge revisjonens rapport.",
+   "quotes": [
+    "Også i 2022 ble det rapportert om budsjettoverskridelser, og etter tertialrapporteringen for 2. tertial 2022 ble det iverksatt ulike tiltak for å bremse den økonomiske utviklingen. Tiltakene knyttet seg i stor grad opp mot lønnskostnader og turnus, da 90 % av budsjettet til HRO er lønnskostnader."
+   ]
+  },
+  "v-teknologi": {
+   "source": "v-rev",
+   "statement": "Velferdsteknologi krever at noen følger med på systemene hele døgnet, og at IT-avdelingen har folk til det. I forslaget til budsjett for 2024 var det ikke funnet en varig løsning på ressursene.",
+   "quotes": [
+    "Digitalisering av tjenester og\nverktøy krever også overvåking av systemer 24/7.",
+    "Implementering av velferdsteknologi i ordinær drift krever stabil tilgang på ressurser fra egen IT-avdeling i tillegg til avsatte ressurser innen HRO.",
+    "Kommunene har ikke nådd målet om å finne permanente løsninger på denne utfordringen, og arbeidet med dette må fortsette i 2024."
+   ]
+  },
+  "v-vekst": {
+   "source": "v-kar",
+   "statement": "Anslaget over frie inntekter i 2027, laget etter forslaget til statsbudsjett i oktober 2026, ga Vadsø høyere vekst i prosent enn landet og Finnmark samlet, både før og etter at prisveksten er trukket fra.",
+   "quotes": [
+    "7. oktober 2026 la regjeringen Støre frem sitt forslag til statsbudsjett og nasjonalbudsjett for 2027.",
+    "Tabellen nedenfor viser anslaget på frie inntekter i 2027 for kommunene i Finnmark, anslått nominell vekst og realvekst, målt fra anslaget på oppgavekorrigert regnskap 2026. Fra 2026 til 2027 er det på landsbasis anslått en nominell vekst på 4,9 prosent og en realvekst på 1,1 prosent i kommunenes frie inntekter (fra anslaget på oppgavekorrigert regnskap for 2026).For Finnmark anslås det samlet sett en nominell vekst på 4,3 prosent og en realvekst på 0,5 prosent.",
+    "Vadsø | 573 414 | 30 928 | 5,7 | 1,9 |"
+   ]
+  }
+ },
+ "own_sources": {
+  "v-rev": {
+   "publisher": "KomRev NORD IKS",
+   "title": "Forvaltningsrevisjon 2024: Økonomistyring og internkontroll i helse- og omsorgssektoren, Vadsø kommune",
+   "url": "https://komrevnord.no/media/2j3hwcmh/forvaltningsrevisjonsrapport-vadsoe-kommune-oekonomistyring-og-internkontroll-i-helse-og-omsorgssektoren-4.pdf"
+  },
+  "v-kar": {
+   "publisher": "Karasjok kommune",
+   "title": "Budsjett 2027: Status og rammebetingelser, med anslag for alle kommunene i Finnmark",
+   "url": "https://pub.framsikt.net/2027/karasjok/bm-2027-budsjett_2027_1#/generic/summary/intro"
+  }
+ }
+}

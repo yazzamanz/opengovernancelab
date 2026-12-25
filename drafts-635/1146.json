@@ -1,0 +1,470 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Formannskapet ville beholde skolene. Da må innsparingene finnes andre steder.",
+  "facts": [
+   "t-votering",
+   "t-skoleut",
+   "t-femti"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Flertallet i formannskapet tok skolesammenslåingene ut av planen. Samtidig ventet de et varig kutt på minst rundt femti millioner kroner innen 2030.",
+   "facts": [
+    "t-votering",
+    "t-skoleut",
+    "t-femti"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Helsekvartalet åpner i 2027. Fra 2028 er det beregnet å gi nær førti millioner kroner i nye driftsutgifter i året.",
+   "facts": [
+    "t-hk",
+    "t-hkdrift"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Renter og avdrag er økt med mer enn halvparten fra 2023 til budsjettforslaget for 2027. Gjelden er langt over deres eget tak.",
+   "facts": [
+    "t-renter",
+    "t-gjeld"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skolene ble foreslått beholdt",
+   "when": "Gjelder fra skoleåret 2028/2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren ville slå Førland sammen med Tysværvåg og Straumen sammen med Grinde. Flertallet i formannskapet sa nei.",
+    "facts": [
+     "t-skolekd",
+     "t-skoleut"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Spørsmålet kommer trolig tilbake. SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030 enn i 2026, og byggene koster like mye hvis ingenting endres.",
+    "facts": [
+     "diff:6-15:2026:2030",
+     "t-faste"
+    ]
+   }
+  },
+  {
+   "title": "Helsekvartalet åpner",
+   "when": "2027, innflytting i 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Dette er den største investeringen dere har gjort. Helse og mestring lå samtidig an til å bruke rundt førti millioner kroner for mye i 2026.",
+    "facts": [
+     "t-hk",
+     "t-merforbruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Får dere ikke ned merforbruket før innflyttingen, kommer nye driftsutgifter på toppen. Følg tallene hver måned i 2027.",
+    "facts": [
+     "t-merforbruk",
+     "t-hkdrift"
+    ]
+   }
+  },
+  {
+   "title": "Avløpsgebyret øker",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å øke avløpsgebyret med rundt en tidel i 2027. Vanngebyret skulle stå stille. Begge er ventet å øke senere.",
+    "facts": [
+     "t-avlop"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gebyret var alt høyere enn landet i 2025. Forklar innbyggerne hva de får igjen, og hva som kommer de neste årene.",
+    "facts": [
+     "gebyr",
+     "t-avlop"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen går i pluss fordi en utgift er tatt ut",
+   "kind": "analyse",
+   "text": "Flertallets forslag gir pluss i 2030, der kommunedirektøren hadde minus. Nesten hele forskjellen er at Helsekvartalet får mindre penger det året. Samtidig venter SSB {pop:80+:2030} innbyggere over 80 år i 2030, mot {pop:80+:2026} i 2026.",
+   "facts": [
+    "t-snu",
+    "t-niva",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Gode resultater har ikke gitt lav gjeld",
+   "kind": "analyse",
+   "text": "I 2025 satt dere igjen med {key:net_operating_result:2025} prosent av inntektene etter drift, renter og avdrag, mot {land:net_operating_result:2025} i landet. Likevel er gjelden høy, fordi mye av inntektene har gått til drift.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "t-hvorfor",
+    "t-gjeld"
+   ]
+  },
+  {
+   "title": "Mange vil bli boende i hus som ikke passer",
+   "kind": "analyse",
+   "text": "Nesten to av tre som svarte i kommunens undersøkelse, vil trolig ikke flytte. Under fire av ti sa at boligen passer godt til å bli eldre i. Tiltak i boligen kan bety like mye som nye plasser.",
+   "facts": [
+    "t-bo",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal innsparingen tas?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Flertallet i formannskapet foreslo en sum, men mye av innholdet mangler. Jo senere dere velger, desto større blir hvert kutt.",
+    "facts": [
+     "t-femti",
+     "t-aarsverk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Ansatte",
+     "title": "Gå gjennom alle årsverk og få ned sykefraværet",
+     "gives": "Mindre vikarbruk og færre oppsigelser.",
+     "costs": "Tar tid, og ansatte kan bli urolige.",
+     "facts": [
+      "t-aarsverk",
+      "t-syk"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del fagfolk og systemer med nabokommunene",
+     "gives": "Mindre sårbart når noen slutter.",
+     "costs": "Mindre styring selv, og oppstarten koster.",
+     "facts": [
+      "t-aarsverk"
+     ]
+    },
+    {
+     "field": "Investeringer",
+     "title": "Utsett bygg og veier som ikke haster",
+     "gives": "Mindre lån og lavere renter.",
+     "costs": "Slitasjen øker, og prisen kan bli høyere senere.",
+     "facts": [
+      "t-gjeld",
+      "t-renter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene drives når elevene blir færre?",
+   "when": "Før skoleåret 2028/2029",
+   "why": {
+    "kind": "analyse",
+    "text": "Beholder dere skolene, må dere også si hva som skal til for at de små skolene er gode nok, og når saken skal vurderes på nytt.",
+    "facts": [
+     "t-skoleut",
+     "t-faste",
+     "diff:6-15:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Oppvekst",
+     "title": "La lærere dele tiden mellom flere skoler",
+     "gives": "Elevene får flere fag med riktig lærer.",
+     "costs": "Mer reising og vanskeligere timeplaner.",
+     "facts": [
+      "t-faste"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lei ut eller bruk ledige rom til andre tjenester",
+     "gives": "Byggene brukes bedre, og bygda beholder et møtested.",
+     "costs": "Ombygging koster, og trygghet for elevene må ivaretas.",
+     "facts": [
+      "t-faste"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Avtal nå hvilket elevtall som gir ny vurdering",
+     "gives": "Foreldre og ansatte vet hva de kan regne med.",
+     "costs": "Et fast tall kan skape uro når det nærmer seg.",
+     "facts": [
+      "t-skoleut",
+      "t-skolekd"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp i 2030?",
+   "when": "Før økonomiplanen for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere over 80 år kan øke med {diff:80+:2026:2030} fra 2026 til 2030. Det må passe med hvor mange plasser dere har råd til å drive.",
+    "facts": [
+     "diff:80+:2026:2030",
+     "t-niva"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Finn ut om Aksdaltunet kan bli boliger for eldre",
+     "gives": "Flere kan bo nær hjelp uten sykehjemsplass.",
+     "costs": "Kostnaden er ikke regnet ut.",
+     "facts": [
+      "t-tomme"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og fallsensorer hos flere",
+     "gives": "Ansatte sparer kjøring, og flere er trygge hjemme.",
+     "costs": "Krever opplæring og noen som svarer på alarmene.",
+     "facts": [
+      "t-digi"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi råd om tilpasning av boligen tidlig",
+     "gives": "Flere kan bli boende der de vil.",
+     "costs": "Hjelper ikke dem som trenger pleie hele døgnet.",
+     "facts": [
+      "t-bo"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke sett hva kommunestyret vedtok 15. desember 2026. Teksten bygger på kommunedirektørens forslag og forslaget som fikk flertall i formannskapet.",
+  "Forslaget fra flertallet omtaler plassene i Helsekvartalet i 2030 på en måte som kan leses ulikt. Vi har fulgt tallene i tabellen.",
+  "Resultatet for 2027 hviler på at merforbruket i helse og mestring går ned."
+ ],
+ "own_facts": {
+  "t-votering": {
+   "source": "t-off",
+   "statement": "Formannskapet behandlet budsjettet 1. desember 2026. Ett av tre forslag fikk flertall. Kommunestyret skulle behandle budsjettet 15. desember 2026.",
+   "quotes": [
+    "fram til budsjettet skal behandles i kommunestyret 15. desember 2026.",
+    "H, FrP og Sp sitt budsjettforslag: 5 stemmer",
+    "Ap og KrF sitt budsjettforslag: 3 stemmer"
+   ]
+  },
+  "t-skoleut": {
+   "source": "t-flertall",
+   "statement": "Flertallet i formannskapet ville ta endringene i skolestrukturen ut av økonomiplanen.",
+   "quotes": [
+    "Foreslåtte endringer i skolestrukturen fra skoleåret 2028/2029 tas ut av økonomiplanen."
+   ]
+  },
+  "t-skolekd": {
+   "source": "t-forord",
+   "statement": "Kommunedirektøren ville slå sammen Førland skole med Tysværvåg og Straumen skole med Grinde fra skoleåret 2028/2029, og samle ungdomsskoleelevene fra Tysværvåg på Frakkagjerd.",
+   "quotes": [
+    "Kommunedirektøren anbefaler å slå sammen Førland skole med Tysværvåg barne- og ungdomsskole og Straumen skole med Grinde skole.",
+    "Sammenslåingene foreslås gjennomført fra skoleåret 2028/2029."
+   ]
+  },
+  "t-femti": {
+   "source": "t-flertall",
+   "statement": "Flertallet ventet at omstillingen skal kutte rammene varig med minst rundt femti millioner kroner innen 2030.",
+   "quotes": [
+    "Kommunestyret har en forventning om at arbeidet vil minst føre til en permanent rammereduksjon på 50 mill. ila budsjett og økonomiplan 2027-2030."
+   ]
+  },
+  "t-aarsverk": {
+   "source": "t-flertall",
+   "statement": "Alle årsverk skal gjennomgås samlet, foreslo flertallet i formannskapet. Samarbeid med nabokommuner skal vurderes for å få ned kostnadene.",
+   "quotes": [
+    "Som del av arbeidet skal det gjennomføres en samlet årsverksgjennomgang.",
+    "Samarbeid med nabokommuner om ulike virksomhetsområder skal vurderes som et tiltak for å redusere kostnader og effektivisere driften."
+   ]
+  },
+  "t-syk": {
+   "source": "t-flertall",
+   "statement": "Flertallet foreslo en satsing for å få ned sykefraværet fra 2027 til 2030.",
+   "quotes": [
+    "med mål om å styrke arbeidshelsen, redusere sykefraværet og gjøre Tysvær kommune til en enda mer attraktiv arbeidsgiver."
+   ]
+  },
+  "t-niva": {
+   "source": "t-flertall",
+   "statement": "Flertallet ville holde driften i Helsekvartalet på samme nivå i 2030 som i 2029. Det er over femti millioner kroner mindre i 2030 enn kommunedirektøren hadde satt av.",
+   "quotes": [
+    "Driftsnivå og kapasitet i 2030 videreføres på samme nivå som i 2029.",
+    "38 238\t0\t38 238\t38 238\t0\t38 238\t90 955\t-52 717\t38 238"
+   ]
+  },
+  "t-snu": {
+   "source": "t-flertall",
+   "statement": "Med flertallets forslag går driften i pluss i 2030. Med kommunedirektørens forslag gikk den i minus.",
+   "quotes": [
+    "Netto driftsresultat\t-38 580\t-78\t-38 658\t-8 133\t-2 526\t-10 659\t-19 089\t0\t-19 089\t33 758\t-54 212\t-20 454"
+   ]
+  },
+  "t-hk": {
+   "source": "t-sam",
+   "statement": "Helsekvartalet er den største investeringen kommunen har gjort. Bygget åpner i 2027, og brukerne flytter inn i 2028.",
+   "quotes": [
+    "Ferdigstillingen av kommunens største investering noensinne blir en viktig milepæl",
+    "Brukerne flytter først inn i Helsekvartalet i 2028"
+   ]
+  },
+  "t-hkdrift": {
+   "source": "t-helse",
+   "statement": "Helsekvartalet er beregnet å gi nær førti millioner kroner i nye driftsutgifter i året fra 2028.",
+   "quotes": [
+    "Helse og mestring | 0 | 38 238 | 38 238 | 90 955"
+   ]
+  },
+  "t-merforbruk": {
+   "source": "t-oko",
+   "statement": "Helse og mestring lå an til å bruke rundt førti millioner kroner mer enn budsjettet i 2026.",
+   "quotes": [
+    "Helse og mestring har et forventet merforbruk på om lag 40 mill. kroner sett opp mot budsjett."
+   ]
+  },
+  "t-renter": {
+   "source": "t-sam",
+   "statement": "Renter og avdrag er økt med mer enn halvparten fra 2023 til budsjettforslaget for 2027.",
+   "quotes": [
+    "I 2023 brukte kommunen til sammen om lag 113 mill. kroner på renter og avdrag. I 2027 er det budsjettert med om lag 183 mill. kroner."
+   ]
+  },
+  "t-gjeld": {
+   "source": "t-oko",
+   "statement": "Gjelden kommunen selv må betale renter på, er ventet å bli nesten like stor som ett års inntekter i 2027. Kommunens eget tak er langt lavere.",
+   "quotes": [
+    "Renteeksponert gjeld var 74 prosent av driftsinntektene i 2025 og er beregnet til 88 prosent i 2026 og 97 prosent i 2027. Kommunens måltall er maksimalt 60 prosent."
+   ]
+  },
+  "t-hvorfor": {
+   "source": "t-forord",
+   "statement": "Kommunen har hatt høye inntekter og gode resultater, men har brukt mye av pengene på drift. Derfor er byggene i stor grad betalt med lån.",
+   "quotes": [
+    "Kommunen har levert gode regnskapsresultater over tid, men en stor del av inntektsfordelen er brukt i den løpende driften",
+    "Når investeringene er større enn det kommunen klarer å finansiere selv, må resten lånefinansieres."
+   ]
+  },
+  "t-avlop": {
+   "source": "t-gebyr",
+   "statement": "Kommunedirektøren foreslo å øke avløpsgebyret med rundt en tidel i 2027 og holde vanngebyret uendret. Begge er ventet å øke videre fram mot 2030, mest for avløp.",
+   "quotes": [
+    "avløpsgebyret økes med 11 prosent",
+    "vanngebyret holdes uendret",
+    "Vann- og avløpsgebyrene forventes å øke videre i økonomiplanperioden. Økningen blir størst innen avløp."
+   ]
+  },
+  "t-faste": {
+   "source": "t-mal",
+   "statement": "Kostnadene til skole faller ikke av seg selv når det blir færre barn. Bygg, ledelse og bemanning består hvis kommunen ikke endrer noe.",
+   "quotes": [
+    "Men kostnadene faller ikke automatisk når barnetallet går ned. Skolebygg, ledelse, bemanning og andre faste kostnader består dersom kommunen ikke gjør endringer."
+   ]
+  },
+  "t-bo": {
+   "source": "t-bolig",
+   "statement": "I en undersøkelse blant godt voksne og eldre innbyggere svarte nesten to av tre at de trolig ikke vil flytte de neste ti årene. Under fire av ti mente at boligen passer godt til å bli eldre i. Svarene er ikke nødvendigvis representative.",
+   "quotes": [
+    "oppgir 64 prosent at de sannsynligvis ikke vil flytte fra dagens bolig de neste ti årene.",
+    "svarer 37 prosent at den er tilpasset i stor grad",
+    "men er ikke nødvendigvis representative for alle innbyggere"
+   ]
+  },
+  "t-tomme": {
+   "source": "t-oko",
+   "statement": "Det er ikke avklart eller regnet ut hva det koster å ta Aksdaltunet og omsorgsdelen på Tysværtunet i bruk til noe nytt.",
+   "quotes": [
+    "Mulig ombruk av Aksdaltunet og omsorgsdelen på Tysværtunet er ennå ikke fullt ut avklart eller kostnadsberegnet."
+   ]
+  },
+  "t-digi": {
+   "source": "t-helse",
+   "statement": "Kommunen har tatt i bruk blant annet digitalt tilsyn og fallsensorer. Ny elektronisk pasientjournal er planlagt i 2027.",
+   "quotes": [
+    "Kommunen har tatt i bruk blant annet trygghetsalarmer, digitalt tilsyn, fallsensorer og elektronisk medisineringsstøtte. Ny elektronisk pasientjournal er planlagt innført i 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "t-flertall": {
+   "publisher": "Tysvær kommune",
+   "title": "Budsjettforslaget som fikk flertall i formannskapet 1. desember 2026",
+   "url": "https://pub.framsikt.net/2027/tysver/ps-2027-budsjettforslag_h,_frp,_sp/#/polsim/politicalsimulation/"
+  },
+  "t-off": {
+   "publisher": "Tysvær kommune",
+   "title": "Budsjettframlegg til offentlig ettersyn",
+   "url": "https://www.tysver.kommune.no/aktuelt/budsjettframlegg-til-offentlig-ettersyn.26212.aspx"
+  },
+  "t-sam": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: sammendrag",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/introduction/608ddb7c-39d5-4101-b2e8-0536da6872b9-cn"
+  },
+  "t-forord": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: forord",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/introduction/2ee5a760-6828-4e9d-97e1-fb9b6ac57fc5-cn"
+  },
+  "t-oko": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: økonomisk situasjon",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/prfrev"
+  },
+  "t-helse": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: helse og mestring",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/budsa/orgstructuremain/3"
+  },
+  "t-gebyr": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: selvkostområdene",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/ad6c14a2-6740-4f32-b2f8-2ef2ecd2aa71-cn"
+  },
+  "t-tk": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: TK2030",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/066fa169-c4cf-468f-bcf3-10dd4a29dfd1-cn"
+  },
+  "t-mal": {
+   "publisher": "Tysvær kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: mål, utvikling og rammer",
+   "url": "https://pub.framsikt.net/2027/tysver/bm-2027-ohp2730#/generic/summary/790705ec-259b-4f01-b218-0f6d92f922d0-cn"
+  },
+  "t-bolig": {
+   "publisher": "Tysvær kommune",
+   "title": "Hvordan vil vi bo når vi blir eldre?",
+   "url": "https://www.tysver.kommune.no/aktuelt/hvordan-vil-vi-bo-nar-vi-blir-eldre.26353.aspx"
+  }
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "headline": {
+  "kind": "analyse",
+  "text": "Staten vil fjerne et tilskudd dere har bygd tjenester på, og sparepengene er brukt opp.",
+  "facts": [
+   "ve-vert",
+   "ve-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Staten foreslår å avvikle vertskommunetilskuddet. I Vestnes henger det sammen med tjenester til blant annet mennesker med utviklingshemming. Siste utbetaling skal etter forslaget komme i 2031.",
+   "facts": [
+    "ve-vert",
+    "ve-enheter",
+    "ve-omst"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Tilskuddet til bosetting av flyktninger faller også. I planen er det under en firedel av dagens nivå i 2030.",
+   "facts": [
+    "ve-integ"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Merforbruket i 2025 tømte sparepengene, så neste overraskelse går rett ut over tjenestene.",
+   "facts": [
+    "ve-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I 2027 må dere velge hva som skal endres i boenhetene, barnehagene og skolebyggene. De tre valgene henger sammen, for alle binder penger i mange år.",
+   "facts": [
+    "ve-april",
+    "ve-bhg",
+    "ve-skole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Staten vil avvikle et stort tilskudd",
+   "when": "Trappes ned til og med 2031",
+   "status": "foreslått",
+   "until": "2031-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Etter forslaget faller tilskuddet med seksten millioner kroner i året etter 2027. Fra 2032 er det borte, også om brukerne fortsatt trenger hjelp.",
+    "facts": [
+     "ve-vert",
+     "ve-vert2"
+    ]
+   },
+   "here": {
+    "kind": "fakta",
+    "text": "Kommunen har elleve boenheter med tjenester hele døgnet på dette området. Utgiftene til pensjon er ikke tatt med i forslaget og kommer i tillegg.",
+    "facts": [
+     "ve-enheter",
+     "ve-vert3"
+    ]
+   }
+  },
+  {
+   "title": "Nye rutiner for opptak i barnehagene",
+   "when": "Skal være klare til påske 2027",
+   "status": "foreslått",
+   "until": "2027-08-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren vil gå gjennom opptak, åpningstider, antall ledere og hvor barnehagene ligger i 2027.",
+    "facts": [
+     "ve-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Budsjettet gir foreløpig ikke rom for opptak gjennom hele året. Foreldre som skal tilbake i jobb midt i året, kan bli stående uten plass.",
+    "facts": [
+     "ve-bhg2"
+    ]
+   }
+  },
+  {
+   "title": "Et sykehjem får ny turnus",
+   "when": "Fra mars 2027",
+   "status": "foreslått",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Stella Maris skal etter planen gå over til årsturnus i mars 2027. Det er regnet inn som en innsparing på flere millioner kroner i året.",
+    "facts": [
+     "ve-turnus"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den ekstra bemanningen forsvinner samtidig. Spør før sommeren om vaktene blir dekket uten overtid og innleie.",
+    "facts": [
+     "ve-turnus",
+     "ve-fond"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Tomme plasser nå, flere eldre snart",
+   "kind": "analyse",
+   "text": "Seksten institusjonsplasser står ubrukt til vanlig drift. Samtidig venter SSB {pop:80+:2030} innbyggere over 80 år i 2030, mot {pop:80+:2026} i 2026. Dere har noen få år på å bygge opp hjelpen hjemme før plassene trengs igjen.",
+   "facts": [
+    "ve-tomme",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Trappen mangler et trinn",
+   "kind": "analyse",
+   "text": "Vestnes gir flere eldre plass på institusjon enn landet, men har ikke hatt bokollektiv, som ligger mellom hjemmet og sykehjemmet. Da kan noen få plass på sykehjem fordi det ikke finnes noe midt imellom.",
+   "facts": [
+    "inst",
+    "ve-kollektiv"
+   ]
+  },
+  {
+   "title": "Tre private skoler gjør elevtallet skjørt",
+   "kind": "analyse",
+   "text": "Rundt en femdel av elevene går på private skoler, og kommunen blir trukket i tilskudd for dem. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} nå. Størrelsen på en ny ungdomsskole avhenger av begge deler.",
+   "facts": [
+    "ve-privat",
+    "ve-trekk",
+    "pop:6-15:2026",
+    "pop:6-15:2040"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal boenhetene se ut når tilskuddet er borte?",
+   "when": "Forslag skal være klart innen midten av april 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen regner med innsparinger som vokser hvert år til 2030, men tiltakene er ikke funnet ennå. Dette handler om hjemmene til mennesker som trenger trygghet.",
+    "facts": [
+     "ve-innsparing",
+     "ve-april"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Samle flere boliger rundt felles personale",
+     "gives": "Tryggere vakter og mindre sårbart ved sykdom.",
+     "costs": "Noen må flytte fra et hjem de kjenner. Det må tas i god tid.",
+     "facts": [
+      "ve-enheter"
+     ]
+    },
+    {
+     "field": "Fagfolk",
+     "title": "Gå gjennom hver enkelts behov sammen med beboere og pårørende",
+     "gives": "Noen kan klare mer selv, andre får bedre hjelp.",
+     "costs": "Tar tid, og svaret kan bli at behovet er større.",
+     "facts": [
+      "ve-april",
+      "ve-trapp"
+     ]
+    },
+    {
+     "field": "Påvirkning",
+     "title": "Be staten om lengre overgang sammen med andre kommuner",
+     "gives": "Mer tid til å gjøre endringene skånsomt.",
+     "costs": "Usikkert om det nytter. Planen må tåle et nei.",
+     "facts": [
+      "ve-vert",
+      "ve-vert2"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal den nye ungdomsskolen romme?",
+   "when": "2027, mens skissene lages",
+   "why": {
+    "kind": "analyse",
+    "text": "Budsjettet har penger til planlegging, men planen viser ingen byggekostnad. Den bør på bordet før dere bestemmer størrelsen.",
+    "facts": [
+     "ve-skole",
+     "ve-lan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett en øvre grense for lånet først",
+     "gives": "Skissene blir laget innenfor det dere kan betale.",
+     "costs": "Kan bety at ønsker må ut tidlig.",
+     "facts": [
+      "ve-lan",
+      "ve-fond"
+     ]
+    },
+    {
+     "field": "Kultur",
+     "title": "Bygg sammen med kulturskolen, slik kommunedirektøren foreslår",
+     "gives": "Rommene brukes både dag og kveld.",
+     "costs": "Større bygg og høyere lån.",
+     "facts": [
+      "ve-kultur"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Regn på utvidelse av en skole dere har",
+     "gives": "Kan gi lavere lån og kortere byggetid.",
+     "costs": "Skolen på Tomrefjord trenger selv oppussing.",
+     "facts": [
+      "ve-tomre"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva vil dere bruke de ledige plassene til fram mot 2030?",
+   "when": "I arbeidet med boligpolitisk plan",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen for boliger er på høring nå. Da er det rett tid å se bygg, boliger og hjelp hjemme samlet.",
+    "facts": [
+     "ve-bolig",
+     "ve-tomme"
+    ]
+   },
+   "options": [
+    {
+     "field": "Omsorg",
+     "title": "Prøv bokollektiv i en av de ledige avdelingene",
+     "gives": "Fyller trinnet som mangler, uten nytt bygg.",
+     "costs": "Krever ansatte og avklaring med Husbanken.",
+     "facts": [
+      "ve-kollektiv",
+      "ve-tomme"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Tilby korttidsplasser til nabokommuner",
+     "gives": "Kan gi inntekt og holde fagmiljøet i gang.",
+     "costs": "Plassene kan være opptatt når dere trenger dem selv.",
+     "facts": [
+      "ve-tomme"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Behold dagsenteret der og bygg ut hjelpen hjemme",
+     "gives": "Flere klarer seg lenger i eget hjem.",
+     "costs": "Gevinsten kommer sent.",
+     "facts": [
+      "ve-tomme",
+      "ve-hjem"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi leste forslaget som var på høring til 15. desember 2026. Kommunestyret skulle vedta budsjettet 17. desember, men vi fant ikke vedtaket.",
+  "Vi vet ikke om Stortinget har godtatt avviklingen av tilskuddet slik regjeringen foreslo.",
+  "SSB venter litt flere innbyggere fram mot 2030, mens folketallet har gått ned så langt i 2026."
+ ],
+ "own_facts": {
+  "ve-vert": {
+   "source": "utv",
+   "statement": "I statsbudsjettet for 2027 er vertskommunetilskuddet foreslått avviklet, med siste bevilgning i 2031.",
+   "quotes": [
+    "I statsbudsjettet for 2027 er ordninga med vertskommunetilskot foreslått avvikla, med siste bevilling i 2031."
+   ]
+  },
+  "ve-vert2": {
+   "source": "utv",
+   "statement": "Etter forslaget går tilskuddet til Vestnes ned med seksten millioner kroner i året etter 2027. Fra 2032 kommer det ikke noe, uansett om det fortsatt lever brukere som ordningen gjelder.",
+   "quotes": [
+    "Deretter vil tilskotet, etter forslaget, verte redusert med 16 mill.kroner per år fram til og med 2031. Frå og med 2032 vil vi altså ikkje motta tilskot.",
+    "Dette uavhengig av eventuelt attlevande vertskommunebrukarar då."
+   ]
+  },
+  "ve-vert3": {
+   "source": "utv",
+   "statement": "Kommunedirektøren peker på at statens forslag ikke tar hensyn til de store merutgiftene til pensjon.",
+   "quotes": [
+    "Forslaget tek heller ikkje omsyn til dei store meirutgiftene til pensjon"
+   ]
+  },
+  "ve-integ": {
+   "source": "ved",
+   "statement": "Integreringstilskuddet er nesten sekstien millioner kroner i budsjettet for 2026 og under femten millioner i 2030.",
+   "quotes": [
+    "Integreringstilskott | -68 702 | -60 740 | -46 600 | -33 300 | -21 600 | -14 500"
+   ]
+  },
+  "ve-fond": {
+   "source": "utv",
+   "statement": "Kommunen måtte bruke opp disposisjonsfondet for å dekke merforbruket i 2025. Uten et slikt fond slår uventede utgifter rett inn i tjenestene.",
+   "quotes": [
+    "disposisjonsfondet måtte brukast opp for å dekke inn meirforbruket",
+    "Utan eit tilstrekkeleg disposisjonsfond, vil uventa bortfall av inntekter eller auke i utgifter slå direkte inn på tenesteproduksjonen."
+   ]
+  },
+  "ve-april": {
+   "source": "hel",
+   "statement": "Et prosjekt skal legge fram konkrete forslag innen midten av april 2027, med vurdering av følger for økonomi, fag og ansatte. Det legges opp til å avvikle boenheter i 2027.",
+   "quotes": [
+    "Det skal innan medio april 2027 leggast fram konkrete forslag til tiltak med vurdering av økonomiske, faglege og personalmessige konsekvensar",
+    "Det vert lagt opp til avvikling av bueiningar i 2027."
+   ]
+  },
+  "ve-omst": {
+   "source": "hel",
+   "statement": "Behovet for å endre tjenestene i aktivisering og mestring blir større hvis forslaget om å avvikle vertskommunetilskuddet blir vedtatt.",
+   "quotes": [
+    "Behovet blir ytterlegar forsterka om forslag til avvikling av vertskommunetilskotet blir vedteke."
+   ]
+  },
+  "ve-innsparing": {
+   "source": "hel",
+   "statement": "Omstillingen i aktivisering og mestring er lagt inn med rundt seks millioner kroner i 2027 og over førti millioner i 2030.",
+   "quotes": [
+    "| -6 150 | -18 500 | -31 500 | -44 500"
+   ]
+  },
+  "ve-enheter": {
+   "source": "hel",
+   "statement": "Enheten for aktivisering og mestring gir tjenester til blant annet mennesker med utviklingshemming, og har elleve boenheter med tjenester hele døgnet.",
+   "quotes": [
+    "Aktivisering og meistring yter tenester til personar med psykisk utviklingshemming",
+    "Eininga består av 11 bueiningar med heildøgns tenester"
+   ]
+  },
+  "ve-turnus": {
+   "source": "hel",
+   "statement": "Stella Maris har hatt ekstra bemanning på sju årsverk i en overgang, fram til årsturnus innføres i mars 2027. Virkningen er regnet inn med over fem millioner kroner i 2027 og mer i årene etter.",
+   "quotes": [
+    "Stella Maris har hatt ekstra bemanning med 7 årsverk etter at 16 institusjonsplassar vart satt vakant frå januar 2026. Dette som ei overgangsordning fram til innføring av årsturnus i mars 2027.",
+    "| -5 250 | -6 300 | -6 300 | -6 300"
+   ]
+  },
+  "ve-bhg": {
+   "source": "opp",
+   "statement": "I 2027 vil kommunedirektøren gå gjennom opptak, åpningstider, antall ledere og antall og plassering av barnehager. Delen om opptak skal være klar til påske 2027.",
+   "quotes": [
+    "opptakspraksis, opningstider, tal på leiarar, tal og geografisk beliggenhet på barnehagane",
+    "må vere klar til påske 2027"
+   ]
+  },
+  "ve-bhg2": {
+   "source": "opp",
+   "statement": "Budsjettet for 2027 legger foreløpig ikke opp til opptak i barnehagene gjennom hele året.",
+   "quotes": [
+    "Førebels legg ikkje budsjett for barnehagane for 2027 opp til opptak gjennom heile året"
+   ]
+  },
+  "ve-tomme": {
+   "source": "hel",
+   "statement": "To bogrupper med til sammen seksten institusjonsplasser er satt vakante i 2026, i samarbeid med Husbanken. Den ene brukes til dagsenter for eldre. Det kan bli behov for plassene i 2030.",
+   "quotes": [
+    "sett to bugrupper, med til saman 16 institusjonsplassar, vakant. Dette er gjort i nært samarbeid med Husbanken",
+    "Framskrivingar tilseier at det kan bli behov for plassane i 2030",
+    "ei av dei vakante bugruppene nytta til dagsenter for eldre"
+   ]
+  },
+  "ve-kollektiv": {
+   "source": "hel",
+   "statement": "Vestnes har ikke hatt tilbud om bokollektiv, som er trinnet under institusjon.",
+   "quotes": [
+    "Vestnes kommune ikkje har hatt tilbod om bukollektiv, som er trinnet under institusjon i innsatstrappa"
+   ]
+  },
+  "ve-privat": {
+   "source": "opp",
+   "statement": "Høsten 2026 går rundt en femdel av elevene på tre private skoler, resten på de offentlige.",
+   "quotes": [
+    "Det er totalt 631 elevar registrert på dei offentlege skulane og 160 elevar på dei private skulane i Vestnes hausten 2026."
+   ]
+  },
+  "ve-trekk": {
+   "source": "dri",
+   "statement": "Kommunen blir trukket i rammetilskudd for elever i private skoler. Nettovirkningen er over femten millioner kroner i 2027.",
+   "quotes": [
+    "blir nettoeffekten av å ha elevar i private og statlege skular 15,6 mill. kroner i 2027"
+   ]
+  },
+  "ve-skole": {
+   "source": "inv",
+   "statement": "Det er foreslått et par millioner kroner i 2027 til å planlegge ny ungdomsskole, og ingenting på den posten i årene etter.",
+   "quotes": [
+    "Kommunedirektøren foreslår å løyve 2,5 mill.kroner i 2027 til planlegging av ny ungdomsskule.",
+    "| 2 500 | 0 | 0 | 0 | 2 500"
+   ]
+  },
+  "ve-lan": {
+   "source": "inn",
+   "statement": "Kommunedirektøren skriver at en ny ungdomsskole vil gi nye lånekostnader hvert år.",
+   "quotes": [
+    "Vi er i gong med å planlegge ny ungdomsskule, som vil bety nye lånekostnader pr år."
+   ]
+  },
+  "ve-kultur": {
+   "source": "opp",
+   "statement": "Kommunedirektøren har foreslått at kulturskolen blir en del av den nye ungdomsskolen.",
+   "quotes": [
+    "kommunedirektøren har foreslått kulturskulen som integrert del av den nye ungdomsskulen"
+   ]
+  },
+  "ve-tomre": {
+   "source": "inv",
+   "statement": "Tomrefjord skole har utfordringer med ventilasjon og temperatur. En full renovering er tenkt etter at ny ungdomsskole er bygd.",
+   "quotes": [
+    "Ventilasjonsanlegget på Tomrefjord skule er gammalt",
+    "den totale renoveringen av skulen som er planlagt etter at ny ungdomsskule er realisert"
+   ]
+  },
+  "ve-trapp": {
+   "source": "inn",
+   "statement": "Kommunestyret vedtok i 2026 en trapp for innsats. Målet er at flere skal klare seg godt med mindre omfattende kommunal hjelp.",
+   "quotes": [
+    "Den heilskaplege innsatstrappa som kommunestyret vedtok i 2026",
+    "fleire skal klare seg godt med mindre behov for omfattande kommunal hjelp"
+   ]
+  },
+  "ve-hjem": {
+   "source": "hel",
+   "statement": "Kommunedirektøren vil styrke hjemmetjenesten og legger inn et par millioner kroner ekstra i året.",
+   "quotes": [
+    "Omstilling til ei meir robust Heimeteneste",
+    "| 2 500 | 2 500 | 2 500 | 2 500"
+   ]
+  },
+  "ve-bolig": {
+   "source": "akt",
+   "statement": "Et forslag til boligpolitisk plan for 2027–2032 er på høring.",
+   "quotes": [
+    "Høyring: Forslag til bustadpolitisk plan 2027–2032"
+   ]
+  }
+ },
+ "own_sources": {
+  "ved": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/generic/summary/budprp"
+  },
+  "utv": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Rammevilkår og økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/generic/summary/prfrev"
+  },
+  "dri": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Driftsbudsjett",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/generic/summary/budsum"
+  },
+  "inn": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/generic/summary/caebf35a-8ced-4bf9-b14a-34930e593a24-cn"
+  },
+  "inv": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/generic/summary/investmentplan"
+  },
+  "opp": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/budsa/orgstructuremain/30"
+  },
+  "hel": {
+   "publisher": "Vestnes kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030, forslag: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/vestnes/bm-2027-hop2730#/budsa/orgstructuremain/40"
+  },
+  "akt": {
+   "publisher": "Vestnes kommune",
+   "title": "Aktuelt",
+   "url": "https://www.vestnes.kommune.no/aktuelt/"
+  }
+ }
+}
