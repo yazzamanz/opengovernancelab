@@ -6,10 +6,10 @@ from about 2009 has ``Kapittel``/``Tittel``/``A``, the older ``kapittel``/``tit`
 
 **Kept are the paragraphs with a "§", word for word, each with the headings it stands under.** The text of the law that
 is proposed or adopted, and the proposals to vote over, are left out: they are the law's words and not a reason for them.
-No field holds a name. **The record keeps the text as Stortinget gives it; the build holds back a paragraph that seems to name a
-person** (``ogl_publish.steps.legalsources``), by the same rule as for the government's bills (``kudos.people``; AGENTS.md, rule 3).
+No field holds a name. **A paragraph that seems to name a private person, or stands under a heading that does, is left out and
+counted**, by the same rule as for the government's bills (``kudos.people``; AGENTS.md, rule 3): the stored copy is a public file.
 Members of Stortinget may be named, as Stortinget's own text names them. A paragraph that names no one but those on its list of
-representatives for the four years the session is in says so (``names_members_only``), and the build lets it through.
+representatives for the four years the session is in is kept and says so (``names_members_only``), and the build lets it through.
 """
 
 from __future__ import annotations
@@ -135,15 +135,16 @@ def members(rows: Iterable[Mapping[str, Any]]) -> Members:
     return Members(*(re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, sorted(some, key=len, reverse=True)))})(?!\w)") for some in (elected, names)))
 
 
-def marked(record: Mapping[str, Any], members_of: Callable[[str], Members]) -> dict[str, Any]:
-    """A record, new or of an earlier run, with ``names_members_only`` on each paragraph that names members of Stortinget and, by
-    today's rule, no private person. No text is changed. ``members_of`` gives the members of a period, and is asked only when a paragraph names someone."""
-    def members_only(passage: Mapping[str, Any]) -> bool:
-        named = [text for text in (passage["text"], passage["heading"] or "") if people.names_a_person(text)]
-        if not named:
-            return False
-        sitting = members_of(period(record["session"]))
-        return not any(people.names_a_person(text, sitting.with_deputies if _COMMITTEE.search(text) else sitting.elected) for text in named)
-
-    passages = [{k: v for k, v in p.items() if k != "names_members_only"} | ({"names_members_only": True} if members_only(p) else {}) for p in record["passages"]]
-    return {**record, "passages": passages}
+def cleaned(record: Mapping[str, Any], members_of: Callable[[str], Members]) -> dict[str, Any]:
+    """A record, new or of an earlier run, without the paragraphs that by today's rule name a private person, and with
+    ``names_members_only`` on those that name members of Stortinget. ``members_of`` gives the members of a period, and is asked only when a paragraph names someone."""
+    kept = []
+    for passage in record["passages"]:
+        passage = {k: v for k, v in passage.items() if k != "names_members_only"}
+        if named := [text for text in (passage["text"], passage["heading"] or "") if people.names_a_person(text)]:
+            sitting = members_of(period(record["session"]))
+            if any(people.names_a_person(text, sitting.with_deputies if _COMMITTEE.search(text) else sitting.elected) for text in named):
+                continue
+            passage["names_members_only"] = True
+        kept.append(passage)
+    return {**record, "passages": kept, "passages_that_name_a_person": record.get("passages_that_name_a_person", 0) + len(record["passages"]) - len(kept)}

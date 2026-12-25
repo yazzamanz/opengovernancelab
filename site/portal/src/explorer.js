@@ -146,7 +146,8 @@ function fitted(text, width, font) {
   return t.trimEnd() + "…";
 }
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
-// so nothing is only in the picture.
+// so nothing is only in the picture. On a screen too narrow for its words to be read the picture is not shown
+// (styles.css, issue #398), and neither is what stands on the page only to explain it: that carries the class "with-graph".
 function focusGraph(centre, groups) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
@@ -368,7 +369,7 @@ async function section(id) {
     eu.length ? list("eu", eu, "") : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     // The figure of the same links is folded and stands last: it shows nothing the lists do not, and the reader came for the text.
-    el("details", { class: "lawtext not-in-note" }, el("summary", {}, "Se sammenhengene som figur"),
+    el("details", { class: "lawtext not-in-note with-graph" }, el("summary", {}, "Se sammenhengene som figur"),
       el("div", { class: "text" }, el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Det samme står som lister på siden."), focusGraph({ label: name, sub: law }, groups))),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
@@ -506,8 +507,8 @@ async function documentView(id) {
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
     heard,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
-      el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
-      into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
+      el("p", { class: "soft with-graph" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
+      into.cut ? el("p", { class: "soft with-graph" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
     el("h3", { id: "liste-paragraf", tabindex: "-1" }, !d.sections && texts.length ? "Teksten i dokumentet (" + texts.length + ")" : "Paragrafer (" + d.sections + ")" + (texts.length ? " og annen tekst (" + texts.length + ")" : "")),
     texts.length && d.sections ? el("p", { class: "soft" }, "Annen tekst er for eksempel vedlegg, EU-rettsakter og merknader. Alt står i samme rekkefølge som i " + itOf(d)[0] + ".") : null,
     d.sections || texts.length ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),

@@ -123,7 +123,7 @@ class _Blocks(HTMLParser):
             self.blocks[-1]["anchor"] = a.get("id")
         elif tag == "h3" and not self._quote:
             self._h3 = []
-        elif self._comment is not None and tag in ("p", "li", "br", "h4", "h5", "tr"):
+        elif self._comment is not None and tag in ("p", "li", "br", "h3", "h4", "h5", "tr"):
             self._comment.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
@@ -152,8 +152,8 @@ class _Blocks(HTMLParser):
             self._h3 = None
             if text == "Helsedirektoratets kommentarer" and self.blocks:
                 self._comment = []
-            elif self._comment is not None and self.blocks:
-                self._flush()
+            elif self._comment is not None and text:  # a heading inside the comment ("Første ledd"): the comment goes on under it
+                self._comment.append(f"\n{text}\n")
 
     def handle_data(self, data: str) -> None:
         if self._skip:

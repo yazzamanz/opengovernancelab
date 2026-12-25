@@ -285,8 +285,11 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
                 reasons.append(f"source_not_named: {name}")
             if not are_passages(fact.get("passages", [])):
                 reasons.append(f"passage_not_whole: {name}")
+            if "ssb" in fact and not ssbexact.is_look(fact["ssb"], str(fact.get("url", source["url"])), code):
+                reasons.append(f"figures_not_named: {name}")
+                continue
             comes_from[name] = document_of(source["url"])
-            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [], "passages": list(fact.get("passages", [])), "worked_out": False})
+            facts.append({"id": name, "statement": fact["statement"], "from": "source", **{k: source[k] for k in ("publisher", "title", "url", "read_on")}, **{k: fact[k] for k in ("url", "read_on") if k in fact}, "exact": [ssbexact.looked_at(fact["ssb"], str(fact.get("url", source["url"])))] if "ssb" in fact else [], "passages": list(fact.get("passages", [])), "worked_out": False})
             continue
         figure = figures.of(name, code)
         if figure is None:

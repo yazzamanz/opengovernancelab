@@ -334,6 +334,21 @@ def test_the_newest_list_a_person_saved_is_used_and_the_feed_is_then_not_asked_f
 
 
 @needs_bash
+@pytest.mark.parametrize("whole, used", [(True, "today"), (False, "2026-12-25")])
+def test_a_list_the_site_gives_goes_before_the_saved_one_unless_it_cannot_be_read(tmp_path, whole, used):
+    lists = tmp_path / "lists"
+    lists.mkdir()
+    (lists / "2026-12-25.csv").write_text("saved", "utf-8")
+    refuse = "" if whole else 'if [[ "$given" == *ministry-list* ]]; then exit 2; fi; '
+    stand_in = RECORDING_PYTHON.replace('case "$what" in\n', 'case "$what" in\n  "regjeringen fetch-list") mkdir -p "$out"; echo x > "$out/2027-02-01.csv" ;;\n'
+                                        f'  "regjeringen saved-list") {refuse}echo "$given" > "$out/consultation_list.jsonl" ;;\n')
+    stand_in = stand_in.replace("while [ $# -gt 0 ]; do if", 'given="$4 $6"\nwhile [ $# -gt 0 ]; do if')
+    run, _ = _recorded(tmp_path, python_code=stand_in, OGL_MINISTRY_LISTS_DIR=str(lists))
+    assert run.returncode == 7, run.stderr
+    assert (tmp_path / "work" / "hearings" / "consultation_feed.jsonl").read_text("utf-8").strip().endswith("2027-02-01" if used == "today" else used)
+
+
+@needs_bash
 def test_a_saved_list_that_cannot_be_read_leaves_the_feed_to_be_asked_for(tmp_path):
     (tmp_path / "2026-12-25.csv").write_text("not the list", "utf-8")
     run, calls = _recorded(tmp_path, fails="regjeringen saved-list", OGL_MINISTRY_LISTS_DIR=str(tmp_path))
