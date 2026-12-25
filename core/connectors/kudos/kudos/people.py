@@ -1,7 +1,7 @@
 """Paragraphs that seem to name a private person are left out, and counted (AGENTS.md, rule 3; issue #574).
 
 The ministry's remarks seldom name anyone: a party in a case, an author of a textbook, a member of a committee. The test is a
-given name followed by a word with a capital. It lets bodies, places and foreign words through, and cannot promise to catch a
+given name followed by a word with a capital, or a party in a case against a state ("Testesen mot Norge"). It lets bodies, places and foreign words through, and cannot promise to catch a
 rare given name or a surname alone.
 """
 
@@ -28,6 +28,13 @@ torhild torill toril torkel torleif torstein torunn tove trine trond trude trygv
 _PAIR = re.compile(r"\b([A-ZÆØÅ][a-zæøåéüö]+)(?=(?:[ -](?:[A-ZÆØÅ]\.|[A-ZÆØÅ][a-zæøåéüö]+)))")
 _NO_PERSON = re.compile(r"Jan Mayen|Peter I\b|Hans Majestet|Hans Kongelige|Henrik Ibsen|Per (?:[A-ZÆØÅ]\w+ )?(?:januar|desember)")
 
+_STATES = ("Belgia|Bulgaria|Danmark|Det forente|Estland|Finland|Frankrike|Hellas|Irland|Island|Italia|Kroatia|Kypros|Latvia|Liechtenstein|Litauen|Luxembourg|Malta|Moldova|Nederland|Nord-Makedonia|Noreg|Norge|"
+           "Polen|Portugal|Romania|Russland|Serbia|Slovakia|Slovenia|Spania|Storbritannia|Sveits|Sverige|Tsjekkia|Tyrkia|Tyskland|Ukraina|Ungarn|Østerrike")
+# Bodies and states may stand before "mot", and so may what is done against a state: "Etterretningsaktivitet mot Norge".
+_PARTY = re.compile(rf"\b(?!\w*(?:aktivitet|virksomhet|angrep|handling|handlinger|trusler)\b|(?:ESA|EFTAs|Herzegovina|Kommisjonen|Rådet|{_STATES})\b)[A-ZÆØÅ][^\W\d]+(?: (?:m\.fl\.|med flere|og andre))? mot (?:{_STATES})\b")
+# "klagen Kari Testesen i 1997 fremmet mot Norge"
+_COMPLAINT = re.compile(r"\b(?:klagen|klager|klageren|saksøker|saksøkeren) [A-ZÆØÅ][a-zæøåéüö]+ [A-ZÆØÅ][a-zæøåéüö]+")
+
 
 def names_a_person(text: str) -> bool:
-    return any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(text, found.start()) for found in _PAIR.finditer(text))
+    return bool(_PARTY.search(text) or _COMPLAINT.search(text)) or any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(text, found.start()) for found in _PAIR.finditer(text))

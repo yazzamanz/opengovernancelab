@@ -128,6 +128,8 @@ ADDRESSES: dict[str, str] = {
     "data/section_versions/*.json": _LAW_BEFORE,
     "table duty_candidate": _LAW,
     "data/duties.json": _LAW,
+    "table duty_service": _LAW,
+    "data/duty_services.json": _LAW,
     "table more_duty": _LAW,
     "data/more_duties.json": _LAW,
     "table kor_duty": "the purpose of a reporting duty, as Kommunalt rapporteringsregister writes it",

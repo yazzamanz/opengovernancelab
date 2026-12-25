@@ -12,12 +12,15 @@ Members of Stortinget are named only where the paragraph itself names them; no f
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterable, Iterator, Mapping
 from typing import Any
 
 from lxml import etree
 
 LISTED = re.compile(r"^Innst\.?\s*(?:(?P<old>O)\.?\s*nr\.?\s*(?P<old_number>\d+)|(?P<number>\d+)\s*L)\s*\((?P<session>\d{4}\s*[-–]\s*\d{4})\)", re.IGNORECASE)
+# From 2009-2010 to 2015-2016 the list leaves the letter out ("Innst. 302 (2012-2013)"); the list of cases has it.
+_WITHOUT_LETTER = re.compile(r"^Innst\.?\s*(?P<number>\d+)\s*\((?P<session>\d{4}\s*[-–]\s*\d{4})\)")
+_ON_A_LAW = re.compile(r"\bInnst\.?\s*(\d+)\s*L\s*\((\d{4})\s*[-–]\s*(\d{4})\)")
 _LAW_TEXT = {"vedtak", "vedtakl", "vedtaktillov", "endring", "paragraf", "omloven", "lovkap", "lovdel", "forslag", "forslagtillov", "tilraading", "tilrading", "innhold", "lov", "lovtekst",
              "sluttseksjon", "vedlegg", "fotnote", "note", "table", "tabell"}
 _HEADINGS = {"tittel", "tit"}
@@ -30,13 +33,30 @@ class NotRead(ValueError):
     """The answer is not a recommendation in one of the two layouts."""
 
 
-def listed(row: Mapping[str, Any]) -> dict[str, Any] | None:
-    """The number and session of a recommendation on a law in Stortinget's list of publications; None for any other."""
-    found = LISTED.match(" ".join((row.get("tittel") or "").split()))
-    if not found:
+def on_laws(cases: Iterable[Mapping[str, Any]]) -> set[tuple[int, str]]:
+    """The number and session of each recommendation on a law that Stortinget's list of cases refers to."""
+    return {(int(number), f"{start}-{end}") for case in cases for number, start, end in _ON_A_LAW.findall(case.get("henvisning") or "")}
+
+
+def without_letter(row: Mapping[str, Any]) -> bool:
+    """The list does not say whether this recommendation is on a law."""
+    return bool(_WITHOUT_LETTER.match(" ".join((row.get("tittel") or "").split())))
+
+
+def listed(row: Mapping[str, Any], laws: Collection[tuple[int, str]] = ()) -> dict[str, Any] | None:
+    """The number and session of a recommendation on a law in Stortinget's list of publications; None for any other. One the
+    list gives without its letter is on a law when it is in ``laws``."""
+    title = " ".join((row.get("tittel") or "").split())
+    if found := LISTED.match(title):
+        kind, number = ("innst_o", found["old_number"]) if found["old"] else ("innst", found["number"])
+    elif found := _WITHOUT_LETTER.match(title):
+        kind, number = "innst", found["number"]
+    else:
         return None
-    return {"publication_id": row["id"], "kind": "innst_o" if found["old"] else "innst", "number": int(found["old_number"] or found["number"]),
-            "session": re.sub(r"\s*[-–]\s*", "-", found["session"])}
+    session = re.sub(r"\s*[-–]\s*", "-", found["session"])
+    if found.re is _WITHOUT_LETTER and (int(number), session) not in laws:
+        return None
+    return {"publication_id": row["id"], "kind": kind, "number": int(number), "session": session}
 
 
 def address(publication_id: str, kind: str, session: str) -> str:

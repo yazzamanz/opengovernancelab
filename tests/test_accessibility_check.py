@@ -64,7 +64,7 @@ def test_the_statement_gives_the_size_of_the_battery_it_reports():
     assert re.search(r"widths: \[([\d, ]+)\]", run).group(1) == re.search(r"MODES = \[([\d, ]+)\]", CODE).group(1)
     of = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)[,\s]", run + ",")}
     assert of["openLeft"] + of["openLow"] <= of["open"]
-    assert {a["route"] for a in apart} >= {"utforsk", "utforsk-tabell"}   # the graph's share is out of the run, so the statement counts Utforsk from these
+    assert 0 < of["openInUtforsk"] <= of["open"]   # the statement says how many of the places are in Utforsk
     assert "Ingen person har gått gjennom stedene" in STATEMENT
     assert re.search(r'day: "\d{4}-\d{2}-\d{2}"', run) and re.search(r'axe: "\d+\.\d+\.\d+"', run)
 
@@ -128,6 +128,16 @@ def test_a_page_with_nothing_wrong_passes_in_both_widths_and_both_themes(tmp_pat
     assert "axe not run" in done.stdout and "axe was not run" in done.stdout   # never silent about what was left out
     counts = json.loads((tmp_path / "clean" / "log.jsonl").read_text("utf-8"))["counts"]
     assert counts["front/375/light"] == {"own": 0, "axe": None, "left_open_by_axe": None, "to_look_at": None}
+
+
+@needs_browser
+def test_a_front_page_that_draws_late_is_measured_when_it_is_there(tmp_path: Path):
+    """The front page never takes the focus, so the check must see for itself that it has come: an empty page has no faults to find."""
+    start, end = CLEAN.index('<main id="view"'), CLEAN.index("</main>")
+    inner = CLEAN[CLEAN.index(">", start) + 1:end]
+    late = CLEAN.replace(inner, "").replace("</body>", f"<script>setTimeout(() => {{ document.getElementById('view').innerHTML = {json.dumps(inner)}; }}, 2000)</script></body>")
+    _, out = _run(tmp_path / "late", late, "--only", "front")
+    assert [(r["stops"], r["faults"]) for r in out["results"]] == [(5, [])] * 6
 
 
 @needs_browser
