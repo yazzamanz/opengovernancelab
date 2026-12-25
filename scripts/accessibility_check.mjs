@@ -219,6 +219,14 @@ async function open(context, address, at) {
     // #utforsk and #feedback put the focus elsewhere. A view that never takes it is left to the walk to report.
     if (at && !/^(utforsk|feedback)(\/|$)/.test(at))
       await page.waitForFunction(() => document.activeElement && document.activeElement.id === "view", null, { timeout: 15000 }).catch(() => {});
+    // The front page never takes the focus, and #feedback and #utforsk lie under and over a view, so the wait above says nothing
+    // of them. A page is there when it has its heading, says "Henter …" nowhere, and its text has stood still for half a second.
+    await page.waitForFunction(() => {
+      const waits = [...document.querySelectorAll("p")].some(p => p.textContent.startsWith("Henter …") && p.getClientRects().length);
+      const size = document.querySelector("h1") && !waits ? document.body.textContent.length : -1;
+      if (size !== window.__size) { window.__size = size; window.__since = performance.now(); }
+      return size >= 0 && performance.now() - window.__since > 500;
+    }, null, { timeout: 15000, polling: 100 }).catch(() => {});
     await page.evaluate(inPage);
     return page;
   } catch (error) { await page.close(); throw error; }
