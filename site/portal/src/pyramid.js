@@ -217,7 +217,10 @@ const pyramidView = (() => {
   }
   // The build's inputs behind one kind of point. A document we only know from a list names that list.
   const sourcesOf = n => { const from = { law: /^lovdata/, forskrift: /^lovdata/, form: /oppgaveregisteret/, service: /^lovdata/ }[n.t]; return from ? (body.provenance || []).filter(p => from.test(p.source || "")) : []; };
-  const listedText = n => n.listed_in ? el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`) : null;
+  const foundIn = n => (n.named_in || ["title"]).map(place => ({ title: "tittelen", description: "beskrivelsen i Kudos" })[place]).join(" og ");
+  // Statens vegvesen's normals stand in Kudos' list of guides, but set requirements. The page says so in the words of Statens vegvesen, and claims no more.
+  const normalText = n => n.kind === "normal" ? el("p", {}, "Dette er en normal, etter tittelen. Statens vegvesen skriver at vegnormalene er kravdokumenter, og at veiledninger er hjelpedokumenter. ", outside(NORMALS_PAGE, "Les hva Statens vegvesen skriver om håndbøkene")) : null;
+  const listedText = n => n.listed_in ? [normalText(n), el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`)] : null;
   function choose(i, turnTo) {
     const n = nodes[i], under = down[i], places = new Set([n, ...under.map(j => nodes[j])].flatMap(o => o.m));
     chosen = i; if (side >= 0 && side !== n.side) side = -1;
@@ -226,7 +229,7 @@ const pyramidView = (() => {
       el("p", {}, el("button", { type: "button", class: "btn pri", "data-pmore": "1" }, "Se detaljer, KI-analyse og kilder")), listedText(n),
       n.t === "service" && n.unreviewed ? el("p", { class: "xnote" }, "Utkast til tjenestetype skrevet av KI (" + aiWrote([n]) + "). Ingen jurist har vurdert det.") : null,
       n.tied_by_ai ? el("p", { class: "xnote" }, "KI har lest dokumentet og funnet hvilke lover og forskrifter det handler om: " + readByModels([n]) + "Ingen jurist har kontrollert det.") : null,
-      n.tied_by_program ? el("p", { class: "xnote" }, `Et program har funnet henvisningene til lover og forskrifter i ${n.listed_in ? "tittelen" : "teksten"}. Ingen har kontrollert dem.`) : null,
+      n.tied_by_program ? el("p", { class: "xnote" }, `Et program har funnet henvisningene til lover og forskrifter i ${n.listed_in ? foundIn(n) : "teksten"}. Ingen har kontrollert dem.${n.listed_in ? " Et eldre dokument kan mene en tidligere lov eller forskrift med samme navn." : ""}`) : null,
       n.layer > 1 ? el("p", { class: "xnote" }, placedText(n)) : null,
       n.layer < 2 ? el("p", {}, under.length ? (under.length === 1 ? "Ett dokument, én tjeneste eller ett skjema står rett under" : count(under.length) + " dokumenter, tjenester og skjemaer står rett under") + (places.size > 1 ? ", og de er fordelt på " + places.size + " departementer." : ", hos samme departement.") : "Ingenting i dataene står rett under.") : null,
       n.t === "service" ? sectionsOf(n) : null,
@@ -235,6 +238,14 @@ const pyramidView = (() => {
     ask();
   }
   const byUse = (a, b) => down[b.i].length - down[a.i].length || a.i - b.i;
+  // One publisher with many documents would hide the others, so each has its own count and list. In the order of the alphabet: a count says nothing of how much guidance there is.
+  function byPublisher(guides) {
+    const from = [...new Set(guides.map(n => n.issuer))].sort((a, b) => a.localeCompare(b, "nb")).map(issuer => [issuer, guides.filter(n => n.issuer === issuer)]);
+    if (from.length < 2) return list(guides.map(n => n.i), undefined, 6);
+    return [el("p", { class: "xnote" }, "Fordelt på hvem som har utgitt dokumentene. Antallet sier ikke hvor mye veiledning noen gir: et dokument kan være på noen få ark eller en hel bok."),
+      from.map(([issuer, own]) => { const normals = own.filter(n => n.kind === "normal").length;
+        return el("details", { class: "more" }, el("summary", {}, `${issuer} (${count(own.length)}${normals ? `, ${count(normals)} av dem er normaler` : ""})`), list(own.map(n => n.i), undefined, 6)); })];
+  }
   function face(i) {
     const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse),
       guides = here.filter(n => n.layer === 2).sort((a, b) => (b.published || "").localeCompare(a.published || "") || a.i - b.i);
@@ -244,7 +255,7 @@ const pyramidView = (() => {
       s.n[2] ? null : el("p", {}, "Vi har ikke hentet veiledning på dette området ennå. Det betyr ikke at den ikke finnes."),
       here.some(n => n.listed_in) ? el("p", { class: "xnote" }, "Veiledningen her er ikke komplett. " + OLDER) : null,
       laws.length ? [el("h2", {}, "Lover, de med mest under seg først"), list(laws.map(n => n.i), undefined, 12)] : el("p", {}, "Ingen lover ligger her."),
-      guides.length ? [el("h2", {}, `Veiledning, nyeste først (${count(guides.length)})`), list(guides.map(n => n.i), undefined, 6)] : null,
+      guides.length ? [el("h2", {}, `Veiledning, nyeste først (${count(guides.length)})`), byPublisher(guides)] : null,
       cross.length ? [el("h2", {}, `Forskrifter som bare bygger på andres lover (${count(cross.length)})`), list(cross.map(n => n.i), undefined, 6)] : null);
     ask();
   }

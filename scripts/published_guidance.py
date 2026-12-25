@@ -58,6 +58,12 @@ BODIES = {
 }
 OWNERS = {**{m: m for m in (*MINISTRIES, "Statsministerens kontor", "Stortinget")}, **BODIES}
 KINDS = {"Veileder": "veileder", "Retningslinjer": "retningslinjer"}
+# Statens vegvesen: "N for normaler, N-V eller V for veiledninger og R for retningslinjer", and "Vegnormalene er kravdokumenter"
+# (vegvesen.no/fag/publikasjoner/handboker, read 25 December 2026). Kudos lists its normals among the guides. A document is called a normal only when
+# its own title gives an N number or calls it one; a proposal that was sent to the ministry is not a normal yet.
+_NORMAL, _PROPOSED = re.compile(r"\bN\d{3}\b|: normal(?:er)?\b|\bvegnormal\b", re.I), re.compile(r"\bsendt til\b|\bhøring|\bveiled(?:er|ning)\b", re.I)
+# How a law or a regulation is named in running text. Only these names are kept of a description, never its text.
+_NAMES = re.compile(r"(?:[a-zæøå]+(?:-|s-) og )?[a-zæøå-]*(?:lov|forskrift)(?:en|a)s?\b|\bforskrift om [^.;:|()§]{4,160}", re.I)
 NORWEGIAN = ("nb", "nn", "no")
 KUDOS = "https://kudos.dfo.no/dokument/"
 _ID = re.compile(r"/(id\d+)(?:[/?#]|$)")
@@ -73,6 +79,16 @@ def _key(url: str | None) -> str | None:
         return None
     found = _ID.search(url) if "regjeringen.no/" in url else None
     return found[1] if found else re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+
+
+def named(description: str) -> list[str]:
+    """The names of laws and regulations in a description, as written, each once."""
+    found = (_said(m[0]) for m in _NAMES.finditer(_said(description)))
+    return list(dict.fromkeys(n for n in found if n.lower() not in ("loven", "lovens", "lova", "lovas", "forskriften", "forskriftens", "forskrifta", "forskriftas") and not names_a_person(n)))
+
+
+def kind_of(kind: str, title: str, issuers: list[str]) -> str:
+    return "normal" if "Statens vegvesen" in issuers and _NORMAL.search(title) and not _PROPOSED.search(title) else KINDS[kind]
 
 
 def circulars(rows: Iterable[Mapping[str, Any]], read_on: str) -> list[dict[str, Any]]:
@@ -100,8 +116,8 @@ def guides(rows: Iterable[Mapping[str, str]], read_on: str) -> list[dict[str, An
         if not known:
             continue
         own = [o for o in known if o not in BODIES]   # a ministry among the owners is the one it stands with
-        out.append({"id": f"kudos:{r['uuid']}", "title": _said(r["title"]), "kind": KINDS[r["type"]], "issuers": issuers, "published": r["publish_date"], "ministries": list(dict.fromkeys(OWNERS[o] for o in (own or known))),
-                    "placed_by": "issuer" if own else "stortinget" if known == ["Sivilombudet"] else "budget", "url": KUDOS + r["uuid"], "publisher_url": r["external_public_url"] or None, "listed_in": "Kudos", "read_on": read_on})
+        out.append({"id": f"kudos:{r['uuid']}", "title": _said(r["title"]), "kind": kind_of(r["type"], r["title"], issuers), "issuers": issuers, "published": r["publish_date"], "ministries": list(dict.fromkeys(OWNERS[o] for o in (own or known))),
+                    "placed_by": "issuer" if own else "stortinget" if known == ["Sivilombudet"] else "budget", "url": KUDOS + r["uuid"], "publisher_url": r["external_public_url"] or None, "listed_in": "Kudos", "read_on": read_on, **({"names_in_description": names} if (names := named(r["abstract"])) else {})})
     return out
 
 

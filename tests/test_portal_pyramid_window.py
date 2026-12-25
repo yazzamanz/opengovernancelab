@@ -76,3 +76,11 @@ def test_the_window_opens_from_the_panel_the_picture_and_the_keyboard_and_gives_
     joined = page(ROOT / "site" / "portal")
     assert joined.index("const exploreView") < joined.index("const pyramidWindow") < joined.index("const pyramidView")
     assert "fetch(" not in JS and "innerHTML" not in JS
+
+
+@needs_node
+@pytest.mark.parametrize("many, hidden", [(5, None), (6, None), (7, "Vis de 2 andre")])
+def test_a_list_never_hides_a_single_row(many, hidden):
+    services = [{"id": f"service_type:{i}", "t": "service", "name": f"Nr{i}", "unreviewed": True, "generated_by": MODEL, "drafted": "2026-12-19"} for i in range(many)]
+    said = shown(LAW, {}, down=services)
+    assert (hidden in said if hidden else "andre" not in said) and all(f"Nr{i}<" in said for i in range(many))
