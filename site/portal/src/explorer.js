@@ -484,6 +484,7 @@ async function documentView(id) {
   const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length || skjema.length;
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
+  const heard = el("div", {});   // open hearings that name the law (hearings.js)
   show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null, ministryLine(d),
@@ -496,6 +497,7 @@ async function documentView(id) {
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
     origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
+    heard,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
       el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
       into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
@@ -510,6 +512,7 @@ async function documentView(id) {
     asked && asked.data.length ? askedSections(asked) : null,
     commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
     ...inBlock, caveats(incoming));
+  putHearingsAbout(heard, "law", d.id);
   foot(body, onDocument, origin, korHere && korHere.data.length ? korHere : null, commented && someOf(commented, commented.data), circularsOf(asked));
 }
 

@@ -203,6 +203,7 @@ async function kommuneView(asked) {
     changed,
     sheets,
     side,
+    hearings,
   ] = await Promise.all([   // the page stands without them, and says so
     /^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null,
     api("/service-types"),
@@ -211,6 +212,7 @@ async function kommuneView(asked) {
     changedAll().catch(notThere),
     api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null),
     /^\d{4}$/.test(code) ? api("/kommuner").catch(notThere) : null,
+    api("/hearings").catch(error => error && error.failed ? { failed: true } : null),
   ]);
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = await kommuneNames(withFigures);
@@ -335,6 +337,8 @@ async function kommuneView(asked) {
       el("p", { class: "soft" }, "Paragrafer der Lovdatas note nevner lovens siste endring, og som en tjeneste bygger på, slik prosjektet leser loven. Datoen er når den endringen gjelder fra."),
       el("p", {}, el("label", { for: "endringer-vindu" }, "Tell endringer som gjelder: "), windowPick), onlyMine ? el("p", {}, onlyMine, " ", el("label", { for: "endringer-folger" }, "Bare områdene jeg følger")) : null, changedBody,
       el("p", { class: "not-in-note" }, link("changed-sections/service-types", "Se listen over endrede paragrafer"), " · ", link("changes", "Følg endringene som feed"))) : null;
+  const heard = kommuneHearings(hearings, chosen, types.data, withFigures, own), hearingsBody = hearings && !hearings.failed ? hearings : null;
+  const heardTab = heard ? jump("k-horinger", "Høringer" + (heard.count === null ? "" : " (" + number(heard.count) + ")")) : null;
   if (chosen) {
     const foundHere = keep.get("fant") === chosen.code, saved = keep.get("lagret") === chosen.code; keep.set("fant", ""); keep.set("lagret", "");   // said once, right after the choice
     const other = home && home.code !== chosen.code, panel = el("details", { class: "bytt not-in-note" }, el("summary", {}, "Bytt kommune"), picker);
@@ -355,6 +359,7 @@ async function kommuneView(asked) {
       economy ? jump("k-okonomi", "Økonomi") : null,
       jump("k-omrader", "Tjenesteområder"),
       alike ? jump("k-samme", "Samme framtid") : null,
+      heardTab,
       touchedTab,
       overview ? jump("k-krav", "Krav") : null,
       jump("ta-med", "Kopier notat"));
@@ -368,14 +373,15 @@ async function kommuneView(asked) {
       picture || jumps,
       areaTable,
       alike,
-      changes,
       ahead ? el("details", { class: "servicegroup" }, el("summary", {}, "Alle tall for årene framover"), ahead) : null,
+      heard && heard.section,
+      changes,
       overview,
       folded,
       notKnown(chosen.name, !!said),
       caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, economy, jumps });
-    foot(...[types, areas, duties, whole, side].filter(Boolean));
+    foot(...[types, areas, duties, whole, side, hearingsBody].filter(Boolean));
     return;
   }
   const title = el("h1", { class: "small" }, "Hva må en kommune levere, hvordan og hvorfor?");
@@ -389,7 +395,8 @@ async function kommuneView(asked) {
       lines.length ? tile("Netto i områdene med regnskap", kroner(lines.reduce((n, l) => n + l.net, 0)), "alle kommuner, regnskap " + year + ", " + number(lines.length) + " linjer") : null,
       touched === null ? null : el("li", { class: "stat" }, el("div", { class: "label" }, "Endrede paragrafer med en tjeneste"), touchedFigure, touchedSub),
       duties ? tile("Kandidater til plikt", number(duties.page.candidates), "paragrafer i " + number(duties.page.laws) + " lover, ikke validert") : null),
-    el("p", { class: "tabs" }, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
+    el("p", { class: "tabs" }, heardTab, accounts ? jump("k-regnskap", "Regnskap") : null, jump("k-tjenester", "Tjenester (" + number(mine.length) + ")"), touchedTab, duties ? jump("k-plikter", "Plikter (" + number(duties.page.candidates) + ")") : null),
+    heard && heard.section,
     accounts,
     services,
     changes,
@@ -398,5 +405,5 @@ async function kommuneView(asked) {
       el("p", {}, link("duties", "Se kandidatene, lov for lov"))) : null,
     el("p", { class: "soft" }, "Ikke med: forskrifter, rundskriv og veiledere, som ofte sier mer om hvordan enn loven gjør. Fylkeskommunens tjenester står i ", link("service-types", "hele listen"), "."),
     caveats(types));
-  foot(quotedOnly(types, []), areas, duties);
+  foot(quotedOnly(types, []), areas, duties, hearingsBody);
 }

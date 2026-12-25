@@ -73,7 +73,7 @@ async function at(width, steps) {
   }
   frame.remove(); return out;
 }
-(async () => { document.getElementById("out").textContent = JSON.stringify({ phone: await at(375, true), mid: await at(1440, false), wide: await at(1920, false) }); })();
+(async () => { document.getElementById("out").textContent = JSON.stringify({ phone: await at(375, true), mid: await at(1440, false), wide: await at(1920, false), widest: await at(2016, false) }); })();
 </script>
 """
 
@@ -117,11 +117,11 @@ def test_the_keyboard_goes_the_way_the_eye_does_at_every_width_also_with_the_men
 
 
 def test_the_search_controls_show_their_words_whole_at_every_width(seen: dict):
-    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == []
+    assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == [] and seen["widest"]["start"]["cut"] == []
 
 
 def test_the_field_names_laws_and_regulations_in_the_words_that_fit(seen: dict):
-    assert seen["wide"]["start"]["words"] == "Søk i lover og forskrifter" and seen["mid"]["start"]["words"] == seen["phone"]["start"]["words"] == "Lov, forskrift"
+    assert seen["widest"]["start"]["words"] == "Søk i lover og forskrifter" and all(seen[size]["start"]["words"] == "Lov, forskrift" for size in ("phone", "mid", "wide"))
 
 
 def test_the_skip_link_shows_when_the_keyboard_reaches_it_also_over_the_header_that_stays_at_the_top(seen: dict):
