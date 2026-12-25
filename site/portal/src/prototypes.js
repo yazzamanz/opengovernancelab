@@ -13,7 +13,7 @@ function demoNode(d, heading) {
     el("p", {}, el("strong", {}, DEMO_WARNING)), demoMark(d),
     el("p", {}, "Demoen består " + ofTests(d.now) + ", sist prøvd " + day(d.now.on) + ". "
       + (counted ? "Første gang besto den " + ofTests(first) + "." : "Hvor mange den besto første gang, er ikke talt.") + (first.gaps === null ? "" : first.gaps ? " KI-en meldte om " + number(first.gaps) + " hull i det den bygde fra." : " KI-en meldte ikke om noen hull.")),
-    d.gaps_nb.length ? fold("Hull KI-en møtte (" + number(d.gaps_nb.length) + ")", el("ul", { class: "list" }, d.gaps_nb.map(x => el("li", {}, x)))) : null,
+    d.gaps_nb.length ? fold(first.gaps > d.gaps_nb.length ? "Noen av hullene KI-en møtte (" + number(d.gaps_nb.length) + " av " + number(first.gaps) + ")" : "Hull KI-en møtte (" + number(d.gaps_nb.length) + ")", el("ul", { class: "list" }, d.gaps_nb.map(x => el("li", {}, x)))) : null,
     d.open_nb.length ? fold("Dette må en fagperson avgjøre (" + number(d.open_nb.length) + ")", el("ul", { class: "list" }, d.open_nb.map(x => el("li", {}, x)))) : null,
     el("p", { class: "actions not-in-note" }, el("a", { href: d.path }, "Åpne demoen")));
 }

@@ -262,7 +262,7 @@ def test_the_copy_keeps_a_letters_general_sentence_and_nothing_of_the_case(tmp_p
 
 # --- the page ---------------------------------------------------------------------------------------------------------------
 
-GROUND = ("Teksten er gjengitt fordi uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7). "
+GROUND = ("Teksten er gjengitt fordi forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7). "
           "Dette er vår lesning av loven, ikke en juridisk vurdering.")
 
 

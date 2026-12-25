@@ -453,10 +453,12 @@ async function legalSourcesOf(doc, section, name, none) {
   if (!((await file("build.json")).legal_sources || []).includes(name)) throw new Error(none);
   const kind = name === "circular_requirements" ? name : "section_" + name;
   if (!(doc.legal_sources || []).includes(name)) return envelope([], kind);
-  const path = "legal_sources/" + fileName(doc.document.id) + ".json", whole = await sameBuild(await file(path), path), kept = whole[name];
+  const path = (name === "bill_remarks" ? "bill_remarks/" : "legal_sources/") + fileName(doc.document.id) + ".json", whole = await sameBuild(await file(path), path), kept = whole[name];
   if (!section) return envelope(whole[name + "_by_section"], kind);   // a law's own page: how many each of its sections has
   if (name === "court_decisions") return envelope(kept[section.id] || [], kind);
   if (name === "circular_requirements") return envelope((kept.sections[section.id] || []).map(r => ({ ...r, ...kept.circulars[r.circular_id] })), kind);
+  if (name === "bill_remarks") return envelope((kept.sections[section.id] || []).map(([id, bill, remark, law_named, number_in_the_bill, section_changed_since]) =>
+    ({ id, section_id: section.id, document_id: doc.document.id, ...kept.bills[bill], ...kept.remarks[remark], law_named, number_in_the_bill, section_changed_since })), kind);
   // A paragraph that names ten sections is in the file once, and so is what is said of its act; put them back on every row.
   return envelope((kept.sections[section.id] || []).map(([id, act, passage]) => ({ id, section_id: section.id, document_id: doc.document.id, ...kept.acts[act], ...kept.passages[passage] })), "section_" + name);
 }
@@ -543,6 +545,13 @@ async function staticApi(path, params) {
     const [shown, page] = paged(rows, params);
     return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
   }
+  if (parts[0] === "duty-candidates") {   // the rows behind the counts of kinds and levels below
+    const kind = params.kind || "law";
+    if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
+    const rows = (await duties()).filter(r => r.document_id.startsWith(kind + ":") && (!params.kind_of_duty || (r.kinds || []).includes(params.kind_of_duty)) && (!params.chain_level || (r.chain_levels || []).includes(params.chain_level)));
+    const [shown, page] = paged(rows, params);
+    return envelope(shown, "document_duties" + dutyMark(kind), { ...page, candidates: rows.length });
+  }
   if (parts[0] === "duties") {
     const kind = params.kind || "law";
     if (!["law", "forskrift"].includes(kind)) throw new Error("kind må være law eller forskrift");
@@ -589,6 +598,10 @@ async function staticApi(path, params) {
     const { build, ...data } = graph;
     return withDecrees(await envelope(data, "explore"), data.nodes.some(n => n.in_force_decree));
   }
+  if (parts[0] === "pyramid") {  // every law and regulation with what stands under it, by layer and ministry
+    const { build, ...data } = await sameBuild(await file("pyramid.json"), "pyramid.json");
+    return withDecrees(await envelope(data, "pyramid"), data.nodes.some(n => n.in_force_decree));
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");
@@ -607,6 +620,8 @@ async function staticApi(path, params) {
                                                  of_them_with_a_service_type: all.filter(r => r.project_reading === "service_type").length });
   }
   if (parts[0] === "regelide-services") return envelope(await file("regelide_services.json"), "regelide_services");  // Regel-IDE's catalogue, a machine proposal
+  if (parts[0] === "role-briefs") return envelope(await file("role_briefs.json").catch(missing("Dette bygget har ingen oppsummeringer for rollene")), "role_briefs");  // what is going on for each role, by a language model
+  if (parts[0] === "meeting-steps") return envelope(await file("meeting_steps.json").catch(missing("Dette bygget har ingen tekst om hva du kan gjøre rundt et møte")), "meeting_steps");  // before, in and after the meeting, by a language model
   if (parts[0] === "service-ideas") return envelope(await file("service_ideas.json").catch(missing("Dette bygget har ingen ideer til tjenester")), "service_ideas");  // ways to give a service to more people, by a language model
   if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
@@ -722,6 +737,7 @@ async function staticApi(path, params) {
     if (parts[2] === "comments") return envelope(commentsOf(doc)[section.id] || [], "section_comments");
     if (parts[2] === "circular-requirements") return legalSourcesOf(doc, section, "circular_requirements", "Dette bygget har ingen krav fra rundskriv");
     if (parts[2] === "court-decisions") return legalSourcesOf(doc, section, "court_decisions", "Dette bygget har ingen rettsavgjørelser");
+    if (parts[2] === "bill-remarks") return legalSourcesOf(doc, section, "bill_remarks", "Dette bygget har ingen lovforslag");
     if (parts[2] === "preparatory-works") return legalSourcesOf(doc, section, "preparatory_works", "Dette bygget har ingen forarbeider");
     if (parts[2] === "eu-acts") return envelope(((doc.section_eu_acts || {})[section.id] || []).map(a => ({ act: a[0], mentions: a[1], carries_out: a[2], names: a[3] })), "eu_acts");
     if (parts[2] === "referred-by") return staticReferences(doc, doc.referred_by.filter(r => r[4] === section.id), true, params);

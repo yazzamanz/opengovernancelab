@@ -1,0 +1,108 @@
+"""The whole build in four layers, one side per ministry: what the pyramid in Utforsk draws (issue #497).
+
+Laws are at the top, then regulations, then what the state has published to guide the reader, then services and forms. A
+law or a regulation stands with the ministry or ministries Lovdata's header names. Guidance, services and forms name no
+ministry of law: each stands with the ministry of the documents it names most, which is worked out here and said so.
+Every link is one the build holds. Nothing is scored or ranked.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from collections import Counter
+from collections.abc import Mapping
+from typing import Any
+
+LAYERS = ("law", "forskrift", "guidance", "service", "form")
+
+
+def _has(db: sqlite3.Connection, table: str) -> bool:
+    return db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone() is not None
+
+
+def tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
+
+
+def _json(value: Any) -> Any:
+    return json.loads(value) if isinstance(value, str) else value
+
+
+def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    """Each published document once, with how many times it is tied to each law or regulation."""
+    found: dict[str, dict[str, Any]] = {}
+
+    def tie(key: str, document_id: str, times: int, **node: Any) -> None:
+        held = found.setdefault(key, {"node": node, "names": Counter()})
+        held["names"][document_id] += times
+        held["node"].update({mark: True for mark in ("tied_by_program", "unreviewed") if node.get(mark)})  # one unread tie marks the document
+
+    if _has(db, "rundskriv_comment"):
+        for r in db.execute('SELECT issuer, rundskriv, document_id, COUNT(*) AS times, MIN(rundskriv_title) AS title, MIN(document_url) AS front, MIN(page_url) AS page, MIN(document_kind) AS kind, '
+                            'MAX(link_basis = \'cited_in_text\') AS by_program, MAX(review_status = \'unreviewed\') AS unreviewed '
+                            'FROM "rundskriv_comment" GROUP BY issuer, rundskriv, document_id ORDER BY issuer, rundskriv, document_id'):
+            tie(f"guidance:{r['issuer']}:{r['rundskriv']}", r["document_id"], r["times"], t="guidance", name=r["title"] or r["rundskriv"], url=r["front"] or r["page"], kind=r["kind"], issuer=r["issuer"],
+                tied_by_program=bool(r["by_program"]) or None, unreviewed=bool(r["unreviewed"]) or None)
+    if _has(db, "circular_requirement"):
+        for r in db.execute('SELECT issuer, circular_id, circular_title, circular_kind, publisher_url, section_document_id, COUNT(*) AS times, MIN(generated_by) AS generated_by, MIN(checked_by) AS checked_by, '
+                            'MAX(read_on) AS read_on, MAX(review_status = \'unreviewed\') AS unreviewed FROM "circular_requirement" '
+                            "GROUP BY circular_id, section_document_id ORDER BY circular_id, section_document_id"):
+            key = f"guidance:{r['issuer']}:{r['publisher_url'].rstrip('/').rsplit('/', 1)[-1]}"
+            if key in found:  # the directorate's own comments to the same law are there already
+                continue
+            tie(f"guidance:{r['issuer']}:{r['circular_id']}", r["section_document_id"], r["times"], t="guidance", name=r["circular_title"], url=r["publisher_url"], kind=r["circular_kind"],
+                issuer=r["issuer"], tied_by_ai=True, unreviewed=bool(r["unreviewed"]), generated_by=_json(r["generated_by"]), checked_by=_json(r["checked_by"]), read_on=r["read_on"])
+    return found
+
+
+def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
+    """``ministries``, ``nodes`` and ``links``. A node's ``m`` and a link's two numbers are places in the lists they point to."""
+    from . import api
+    nodes: list[dict[str, Any]] = []
+    at: dict[str, int] = {}
+    named: dict[str, list[str]] = {}
+
+    def add(key: str, ministries: list[str], **node: Any) -> None:
+        at[key], named[key] = len(nodes), ministries
+        nodes.append({"id": key, **{k: v for k, v in node.items() if v is not None}})
+
+    documents = db.execute('SELECT id, kind, title, short_title, ministries, eli, in_force_state, in_force_next FROM "document" ORDER BY kind != \'law\', id').fetchall()
+    changed = dict(db.execute('SELECT document_id, MAX(in_force) FROM "document_change" GROUP BY document_id')) if _has(db, "document_change") else {}
+    for d in documents:
+        waits = {} if d["in_force_state"] == "in_force" else {"in_force_state": d["in_force_state"], "in_force_next": d["in_force_next"], "in_force_decree": api.brief_decree(decrees, d["id"])}
+        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits)
+    links = {(at[r[0]], at[r[1]]) for r in db.execute('SELECT DISTINCT from_document_id, to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND to_document_id IS NOT NULL '
+                                                     "AND from_document_id <> to_document_id") if r[0] in at and r[1] in at}
+    left_out = Counter()
+
+    def under(key: str, names: Mapping[str, int], **node: Any) -> None:
+        """A node that stands with the ministry named by most of its ties; on a tie, the first by name. With no document in the build it has no place."""
+        here = {d: n for d, n in names.items() if d in at}
+        if not here:
+            left_out[node["t"]] += 1
+            return
+        count: Counter[str] = Counter()
+        for d, n in here.items():
+            count.update({m: n for m in named[d][:1]})
+        add(key, [min(count, key=lambda m: (-count[m], m))] if count else [], **node)
+        links.update((at[key], at[d]) for d in here)
+
+    for key, g in sorted(_guidance(db).items()):
+        under(key, g["names"], **g["node"])
+    if _has(db, "service_type"):
+        for st in api.service_types_of(db):
+            under(st["id"], Counter(b["document_id"] for b in st["legal_basis"] if b["in_build"] and b["document_id"]), t="service", name=st["label"],
+                  unreviewed=st["review_status"] == "unreviewed", generated_by=st["generated_by"], drafted=st["drafted"])
+    if _has(db, "form"):
+        ties: dict[str, Counter[str]] = {}
+        for form, document in db.execute('SELECT form_id, to_document_id FROM "form_link" WHERE to_document_id IS NOT NULL'):
+            ties.setdefault(form, Counter())[document] += 1
+        for f in db.execute('SELECT id, number, title, owner_name FROM "form" ORDER BY id').fetchall():
+            under(f["id"], ties.get(f["id"], {}), t="form", name=f["title"], number=f["number"], owner_name=f["owner_name"])
+    ministries = sorted({m for names in named.values() for m in names})
+    place = {m: i for i, m in enumerate(ministries)}
+    for node in nodes:
+        node["m"] = [place[m] for m in named[node["id"]]]
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+            "without_a_ministry": sum(not n["m"] for n in nodes)}

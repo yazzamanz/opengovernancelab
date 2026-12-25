@@ -13,7 +13,7 @@ SHOWN = SECTION[SECTION.index("  show(trailBar(),"):SECTION.index("  foot(body, 
 
 
 def test_the_parts_of_a_sections_page_stand_in_the_readers_order():
-    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "    impact,", "commentsBlock(commented)", "rulingsBlock(rulings)", "remarksBlock(remarks)", 'id: "liste-plikt"', "sectionServicesBlock(services, d)",
+    order = ['el("h1", { class: "small" }, title)', 'el("summary", {}, "Paragrafens tekst")', "    impact,", "commentsBlock(commented)", "rulingsBlock(rulings)", "billsBlock(bills)", "remarksBlock(remarks, bills)", 'id: "liste-plikt"', "sectionServicesBlock(services, d)",
              'id: "liste-tjeneste"', "sectionCostBlock(figures)", "kostraIndicators(indicators,", 'list("hjemmel", hjemmel,', 'list("henviser", henviser,', 'id: "liste-endrer"', 'el("summary", {}, "Se sammenhengene som figur")']
     places = [SHOWN.index(part) for part in order]
     assert places == sorted(places), [order[i] for i in range(1, len(order)) if places[i] < places[i - 1]]

@@ -40,6 +40,7 @@ FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
 SHORT_CHARACTERS = 5_000  # a document without sections is given whole on its year's page up to this length
 WITHHELD = "Teksten vises ikke, fordi den kan navngi privatpersoner"
+REFERRING = 10            # documents named as referring to one section; the rest are counted
 NAMED = 40                # regulations named under one section; the rest are counted
 CHANGES = 200
 DRAFT = "[Ikke validert]"
@@ -59,7 +60,7 @@ LEVEL = {"kommune": "kommunen", "fylkeskommune": "fylkeskommunen"}
 # Why the content may be used where the publisher states no licence: the same words as REUSE_GROUNDS and OUR_READING in the
 # portal's core.js, and a test holds them together.
 REUSE_GROUNDS = {
-    PUBLIC_STATEMENTS: "uttalelser fra offentlige organer om hvordan loven brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
+    PUBLIC_STATEMENTS: "forslag og uttalelser fra offentlige organer om loven og hvordan den brukes, er uten opphavsrett (åndsverkloven § 14), og dokumentene er åpne (offentleglova § 7)",
     OPEN_DOCUMENTS: "dokumenter fra offentlige organer er åpne (offentleglova § 7)",
     NOT_PROTECTED: "lover, forskrifter, vedtak og rettsavgjørelser er uten opphavsrett (åndsverkloven § 14)",
 }
@@ -77,11 +78,19 @@ SOURCE_PAGES = [
     ("udir", "Utdanningsdirektoratet", "https://www.udir.no/regelverk-og-tilsyn/"),
     ("nav_no", "Nav", "https://www.nav.no/samarbeidspartner/tolkning-sosialtjenesteloven"),
     ("bufdir", "Bufdir", "https://www.bufdir.no/fagstotte/produkter/"),
+    ("kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 # The places in page.html that hold the way in. Only an export fills them; the page served beside the API has no plain pages.
 # The main area is matched empty: the page's script takes anything in it, a comment too, for a view that is already drawn.
+# The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
+# assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
+# the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
+VIEWS = ("catalogue", "changed-sections", "changes", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
+         "lover", "om-dataene", "outdated-references", "service-areas", "service-types")
+TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
+                 f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
 STYLE = ("body{font:1rem/1.6 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color-scheme:light dark}table{border-collapse:collapse}"
          "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li{overflow-wrap:anywhere}")
@@ -253,7 +262,7 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
             "<nav>" + a(top, "Lovgraf Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
@@ -400,13 +409,14 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body += [p(escape(line)) for line in (s["text"] or "Vi har ingen tekst for denne paragrafen.").splitlines() if line.strip()]
                 rows = incoming.get(s["id"], [])
                 under = sorted({r[1] for r in rows if r[0] == "HJEMLER"})
-                refers = len({r[2] or r[1] for r in rows if r[0] == "HENVISER_TIL"})
+                citing = [r for r in rows if r[0] == "HENVISER_TIL"]
+                refers = len({r[2] or r[1] for r in citing})
                 tied = list(on_section.get(s["id"], []))
                 if under:
-                    tied.insert(0, f"Forskrifter gitt med hjemmel her ({number(len(under))}): " + ", ".join(pages.to(name, pages.document_page[u], titles[u]) for u in under[:NAMED] if u in titles)
+                    tied.insert(0, f"Forskrifter som oppgir paragrafen som hjemmel ({number(len(under))}). Hjemmelen er oppgitt for hele forskriften, ikke for hver paragraf i den: " + ", ".join(pages.to(name, pages.document_page[u], titles[u]) for u in under[:NAMED] if u in titles)
                                 + (f" og {number(len(under) - NAMED)} til i datafilen" if len(under) > NAMED else ""))
                 if refers:
-                    tied.append(f"Bestemmelser som viser hit: {number(refers)}")
+                    tied.append(_who_refers(pages, name, key, citing, refers, titles))
                 if forms.get(s["id"]):
                     tied.append(f"Rapporteringsskjemaer som oppgir paragrafen som lovhjemmel: {number(len(forms[s['id']]))}")
                 if s["lovdata_url"]:
@@ -426,6 +436,26 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
     for year, entries in bare.items():
         pages.write(_without_sections(year), f"Dokumenter fra {year} uten paragrafer", [p(f"{number(len(entries))} dokumenter fra {year} som ikke er delt i paragrafer."), *entries], ["section"])
     return counted
+
+
+def _who_refers(pages: _Pages, here: str, own: str, citing: list[list[Any]], count: int, titles: dict[str, str]) -> str:
+    """The provisions that refer to a section, by document: its own first, then laws, then regulations. A link outside the sections is said to be so."""
+    places: dict[str, dict[str, None]] = defaultdict(dict)
+    for _, document, _, at, _, _, *more in citing:
+        marked, place = [*more, None, None][:2]
+        where = {"remarks": "i merknadene", "outside_sections": "utenfor paragrafene"}.get(place or "") or section_head(at)
+        places[document][where + (" (merket lenke: den kan gå til feil dokument)" if marked is not None else "")] = None   # core.js, issue #313
+    in_order = sorted(places, key=lambda d: (d != own, not d.startswith("law:"), titles.get(d, "").lower(), d))
+    said = [("samme dokument" if d == own else pages.to(here, pages.document_page[d], titles[d])) + " " + escape(", ".join(sorted(places[d], key=_natural)))
+            for d in in_order[:REFERRING] if d in titles]
+    rest = len(in_order) - REFERRING
+    return (("Steder" if any(len(r) > 7 and r[7] for r in citing) else "Bestemmelser") + f" som viser hit ({number(count)}): " + "; ".join(said)
+            + (f"; og {number(rest)} {'dokument' if rest == 1 else 'dokumenter'} til i datafilen" if rest > 0 else ""))
+
+
+def _natural(words: str) -> list[tuple[int, str]]:
+    """§ 2 before § 10."""
+    return [(int(x), "") if x.isdigit() else (-1, x) for x in re.findall(r"\d+|\D+", words)]
 
 
 def _headings(outside: list[dict[str, Any]]) -> str:
@@ -820,12 +850,18 @@ WAYS_IN = [
 ]
 
 
+# How an older address, with nothing before the #, is made into one of a page here. On the front page too, which is all such an address gives a tool.
+LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <code>les/dokument/law-1982-12-17-84.html</code>, "
+            "og <code>#kommune/1103</code> er <code>les/kommune/1103.html</code>.")
+
+
 def _index(pages: _Pages) -> None:
     here = "index.html"
     pages.write(here, "Lovgraf Norge som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
+        p(LEADS_TO),
         p("Det som står etter #, lages i nettleseren og kan ikke hentes. Innholdet finnes igjen her:"),
         ul(["<code>#kommune/1103</code> og <code>#service-area-kommune/…/1103</code>: kommunen med nummer 1103 i " + pages.to(here, "kommuner.html", "listen over kommuner"),
             "<code>#service-type/…</code>: " + pages.to(here, "tjenester.html", "tjenester"), "<code>#service-area/…</code>: " + pages.to(here, "tjenesteomrader.html", "brukere og kostnad"),
@@ -846,7 +882,8 @@ def front(page: str) -> str:
                       p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
                       p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),
-                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), ". For KI-assistenter og verktøy: ", a("llms.txt", "llms.txt"), "."), "</div>"])
+                      p(a(f"{FOLDER}/index.html", "Alle sidene, hva som ikke er med, og hvordan en adresse med # finnes igjen"), ". For KI-assistenter og verktøy: ", a("llms.txt", "llms.txt"), "."),
+                      p("Fikk du en adresse med # og kom hit? Da står innholdet på en av de vanlige sidene. " + LEADS_TO), "</div>"])
     return page.replace(HEAD_MARK, head).replace(MAIN_MARK, MAIN_MARK.replace("></main>", f">{main}</main>"))
 
 
@@ -869,6 +906,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _outdated(pages)
     _index(pages)
     pages.check()
+    (pages.root / "portal.js").write_text(TO_THE_PORTAL, "utf-8")
     robots = "User-agent: *\nAllow: /\nDisallow: /demo/\n"  # the demos hold invented cases (issue #638)
     if site_url:
         base = site_url.rstrip("/")
@@ -877,4 +915,4 @@ def write(out: Path, site_url: str | None = None) -> int:
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"<url><loc>{escape(x)}</loc></url>\n" for x in places) + "</urlset>\n", "utf-8")
     (out / "robots.txt").write_text(robots, "utf-8")
-    return len(pages.anchors) + 1 + bool(site_url)
+    return len(pages.anchors) + 2 + bool(site_url)

@@ -136,7 +136,7 @@ def test_the_block_says_that_it_is_a_demo_and_who_built_it_before_the_link():
     node = render("demoNode", {"__args": [page_demo(), "h3"]})
     said = text(node)
     order = ["Prøv en demo: Prøvetjenesten", "Demo med oppdiktede saker. Ingen fagperson har kontrollert reglene.", "Ikke validert", "Bygd av KI (Prøvemodell 1, 22.12.2026) fra byggegrunnlaget",
-             "Demoen består 10 av 10 testtilfeller, sist prøvd 24.12.2026. Første gang besto den 9 av 10 testtilfeller. KI-en meldte om 2 hull", "Hull KI-en møtte (1)Satsen manglet.",
+             "Demoen består 10 av 10 testtilfeller, sist prøvd 24.12.2026. Første gang besto den 9 av 10 testtilfeller. KI-en meldte om 2 hull", "Noen av hullene KI-en møtte (1 av 2)Satsen manglet.",
              "Dette må en fagperson avgjøre (1)Hvem vurderer unntak?", "Åpne demoen"]
     assert [said.index(words) for words in order] == sorted(said.index(words) for words in order)
     [link] = find(node, "a")
