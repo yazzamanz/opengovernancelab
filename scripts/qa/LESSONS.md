@@ -357,3 +357,8 @@ regjeringen.no refuses programs from our cloud with a robot check. DayZero's liv
 
 78 old test folders (`pt-*`, about 1.1 GB each) and 40 batch worktrees filled the session's disk, and batch.sh stopped #725 before merging. Removing them freed 33 GB.
 **Check:** after each batch, the waiter removes that batch's `pt-*` folder. `git worktree list` is pruned at the start of each hourly round.
+
+## 25 Dec 2026: a waiter never started its batch because pgrep found itself
+
+A waiter that ran `while pgrep -f "qa/batch.sh Y24t"` matched its own shell, because that shell's command line holds the same words. So it waited forever, or ended at once with no output, and #748, a rule 3 fix, sat for twenty minutes.
+**Check:** a waiter waits on the outcome line in the earlier batch's output, and on `ps -eo args | grep "^bash …/batch.sh"`, never on `pgrep -f` with words from its own command. `$S/qa/after.sh` does this.
