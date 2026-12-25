@@ -19,7 +19,7 @@ function economyOf(whole, name) {
   if (!rows.length) return null;
   const all = [...new Set(rows.flatMap(r => r.years.map(y => y.year)))].sort(), empty = all.filter(y => rows.every(r => !r.years.some(v => v.year === y && v.value !== null))), years = all.filter(y => !empty.includes(y));
   return el("section", { class: "o-sec", id: "k-okonomi", tabindex: "-1" }, el("h2", {}, "Hvor godt rustet er dere i dag?"),
-    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter (SSB, tabell 12143). Vi har ikke kommunens budsjetter for årene framover, så dette er startpunktet, ikke en prognose."),
+    el("p", {}, "Regnskapet til og med siste år, i prosent av brutto driftsinntekter. Vi har ikke kommunens budsjetter for årene framover, så dette er startpunktet, ikke en prognose."),
     el("ul", { class: "o-eco" }, rows.map(r => { const last = r.years.filter(y => y.value !== null).pop();
       return el("li", {}, outlook.economyChart(r.key, ECONOMY[r.key][0], r.years, name),
         el("p", { class: "soft" }, el("strong", {}, ECONOMY[r.key][0] + (last ? " " + pct(last.value) : "")), last ? " (" + last.year + "). Landet: " + pct(last.country) + ". " : ". ", ECONOMY[r.key][1])); })),
@@ -29,7 +29,7 @@ function economyOf(whole, name) {
         el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Prosent av brutto driftsinntekter"), years.map(y => el("th", { scope: "col" }, y)))),
         el("tbody", {}, rows.flatMap(r => [["value", ECONOMY[r.key][0] + ", " + name], ["country", ECONOMY[r.key][0] + ", landet"]].map(([field, words]) =>
           el("tr", {}, el("th", { scope: "row" }, words), years.map(y => { const at = r.years.find(v => v.year === y); return el("td", {}, at ? pct(at[field]) : "–"); }))))))),
-      empty.length ? el("p", { class: "soft" }, "SSB har ikke tall for " + name + " i " + empty.join(", ") + " i denne tabellen. Det er slik når en kommune har fått nytt nummer.") : null));
+      empty.length ? el("p", { class: "soft" }, "SSB har ikke tall for " + name + " i " + empty.join(", ") + " i denne tabellen. Det er slik når en kommune har fått nytt nummer.") : null), ssbTables("12143"));
 }
 
 // The buildings the kommune owns: what it spends on maintenance per square metre, year by year, beside the country without Oslo. What others
@@ -133,7 +133,7 @@ function areasOf(name, code, areas, own, changedIn) {
       el("caption", {}, "Regnskap " + (years.join(" og ") || "") + " og innbyggere fra SSB, framskrevet i hovedalternativet. Lovtallene er paragrafer et program har funnet i hele loven bak området. To områder kan hvile på samme lov, så tallene kan ikke legges sammen."),
       el("thead", {}, lawColumns ? el("tr", {}, el("td", { colspan: 3 }), el("th", { scope: "colgroup", colspan: lawColumns, class: "over" }, "I lovene bak")) : null,
         el("tr", {}, ["Tjenesteområde", "Netto utgift", "Aldersgruppen"].map(h => el("th", { scope: "col" }, h)), [...(withLaw ? ["Mulige plikter", "Rapportering", "Tilsyn og sanksjon"] : []), ...(changedIn ? ["Endret"] : [])].map(h => el("th", { scope: "col", class: "num" }, h)))),
-      el("tbody", {}, first.map(row)))));
+      el("tbody", {}, first.map(row)))), ssbTables("12367", "07459", "14746"));
 }
 
 // The years ahead: SSB's people, and what today's amount per resident would come to. The second is the project's arithmetic and says so.
@@ -159,8 +159,11 @@ function aheadOf(whole, name, areas, own) {
   if (!people && !money) return null;
   return el("section", { class: "group", id: "k-framover", tabindex: "-1" }, el("h2", { class: "small" }, "Årene framover"),
     el("p", {}, "SSBs framskriving av innbyggere, ikke kommunens egen. Den er usikker, og mest for små kommuner. Tallene sier hvor mange innbyggerne kan bli. De sier ikke hva budsjettet blir."), people,
-    people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money);
+    people ? el("p", { class: "soft" }, "Barn under ett år er bare med i «Alle».") : null, money, money ? ssbTables("07459", "14746", "12367") : ssbTables("07459", "14746"));
 }
+// Most kommuner have no summary from AI (issue #635). The page says so first, in one line, and leads to what it does have.
+const noSummary = (name, code) => el("p", { class: "soft not-in-note", id: "k-uten-ki" }, "Siden har ikke en oppsummering fra KI for " + name + " nå. Du kan ",
+  link("landet", "se hvordan det står til i alle kommuner"), " eller ", link(workbench.address(code), "lage en sak med tallene for kommunen"), ".");
 const notKnown = (name, said) => el("section", { class: "group", id: "k-vet-ikke" }, el("h2", { class: "small" }, "Dette vet siden ikke"),
   el("ul", {}, ["Om " + name + " oppfyller kravene i lovene.", "Hva statlige tilsyn har funnet i " + name + ".", said ? "Kommunens budsjett og økonomiplan som tall år for år. Det oppsummeringen fra KI sier om dem, er lest i kommunens egne dokumenter." : "Kommunens budsjett og økonomiplan. Oppsummeringen fra KI, som leser slike dokumenter, er foreløpig bare skrevet for noen få kommuner.", "Hvordan " + name + " ligger an mot sin KOSTRA-gruppe.", "Hva det koster å gjøre det loven krever som et minimum."].map(t => el("li", {}, t))),
   el("p", {}, "Siden kan ikke brukes som bevis på at kommunen følger loven."));

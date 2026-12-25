@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+from ogl_ontology.checklists import POINTS_FILE
+
 from .build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, publish
 from .store import load
 
@@ -216,6 +218,10 @@ def _build(args: argparse.Namespace) -> int:
                             licence_verified=False, reuse_basis=PUBLIC_STATEMENTS, attribution="Kilde: Helsedirektoratet",
                             retrieved_at=rundskrivcomments.fetched_on(args.rundskriv_comments),  # a build can use an earlier copy (issue #432)
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
+        # The ministries' circulars that are issued under one section, kept in the repository since regjeringen.no does not answer the build.
+        inputs.append(Input(name=rundskrivcomments.MINISTRY, path=str(rundskrivcomments.MINISTRY_FILE), source="ministry-circulars", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
+                            attribution=rundskrivcomments.ministries(), retrieved_at=rundskrivcomments.fetched_on(rundskrivcomments.MINISTRY_FILE),
+                            content_sha256=rundskrivcomments.records_sha256(rundskrivcomments.MINISTRY_FILE), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
                             (rundskrivcomments.NAV_STATEMENTS, args.nav_statements), (rundskrivcomments.BUFDIR, args.bufdir_documents),
                             (rundskrivcomments.BUFDIR_STATEMENTS, args.bufdir_statements)):
@@ -287,8 +293,14 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=circularrequirements.INPUT, path=str(read[0]), source="circulars_read", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                                 attribution=circularrequirements.ATTRIBUTION, retrieved_at=circularrequirements.READ_ON, sha256_covers=circularrequirements.COVERS))
             steps.append(circularrequirements.run)
-        from .steps import prototypes, rulefaults
+        from .steps import buildingchecklists, prototypes, rulefaults
 
+        if any(buildingchecklists.holds(path) for path in args.model_drafts):
+            # DiBK's national checklists for building permits (issue #637). The points are DiBK's words and travel with the code; what each wording names comes
+            # with the drafts. No licence was found on the publisher's pages. The owner decided on 21 December 2026 that the lists can be reused and published.
+            inputs.append(Input(name=buildingchecklists.INPUT, path=str(POINTS_FILE), source=buildingchecklists.SOURCE, licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
+                                attribution=buildingchecklists.ATTRIBUTION, retrieved_at=buildingchecklists.read_on(POINTS_FILE)))
+        steps.append(buildingchecklists.run)
         steps.append(prototypes.run)  # after services: a demo is of a service type
         steps.append(rulefaults.run)  # after the law graph, which the words of every finding are looked up in
     if args.duties:

@@ -711,11 +711,25 @@ const issuersOf = rows => [...new Set(rows.map(r => r.issuer))].map(i => i + "s"
 const someOf = (body, rows) => ({ ...body, data: rows, provenance: body.provenance.filter(p => rows.some(r => r.input === p.input)) });
 const STATEMENT_INPUTS = ["nav_statements", "bufdir_statements"];
 const isStatement = r => STATEMENT_INPUTS.includes(r.input);   // a public body's answer to a question about the law: short, and many to a section
-const isComment = r => r.comment_characters > 0;   // the other rows are documents that name the section (issue #152)
+const isCircular = r => r.link_basis === "names_the_section";   // a ministry's circular that is issued under this one section
+const isComment = r => r.comment_characters > 0 && !isCircular(r);   // the other rows are documents that name the section (issue #152)
 function commentsBlock(body) {
-  const comments = body.data.filter(isComment), statements = body.data.filter(isStatement), documents = body.data.filter(r => !isComment(r) && !isStatement(r));
-  return el("div", {}, comments.length ? commentsOnly(someOf(body, comments)) : null, documents.length ? guidanceBlock(someOf(body, documents)) : null,
+  const comments = body.data.filter(isComment), statements = body.data.filter(isStatement), circulars = body.data.filter(isCircular), documents = body.data.filter(r => !isComment(r) && !isStatement(r) && !isCircular(r));
+  return el("div", {}, circulars.length ? circularsBlock(someOf(body, circulars)) : null, comments.length ? commentsOnly(someOf(body, comments)) : null, documents.length ? guidanceBlock(someOf(body, documents)) : null,
     statements.length ? statementsBlock(someOf(body, statements)) : null, caveats(body));
+}
+// The rates a circular sets, one to a line in its own text ("Einslege: kr 8500 (kr 8300)"): shown first, since they are what most readers come for.
+const ratesIn = words => words.split("\n").map(line => /^(.{3,60}): (kr [\d \u00a0]+)( \(kr [\d \u00a0]+\))?$/.exec(line)).filter(Boolean);
+function circularsBlock(body) {
+  return el("section", { class: "group", id: "liste-departementsrundskriv", tabindex: "-1", "aria-label": "Departementets rundskriv om paragrafen" },
+    el("h3", {}, "Departementets rundskriv om paragrafen"),
+    introOf(body, "Teksten er departementets egne ord, ikke lovens og ikke våre. Mottakere og underskrift er utelatt. "),
+    body.data.map(r => { const rates = ratesIn(r.comment);
+      return el("article", { class: "comment" }, el("p", {}, outside(r.page_url, r.rundskriv_title), " · " + r.issuer + " · " + day(r.last_changed)),
+        rates.length ? el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "Satsene i rundskrivet" }, el("table", { class: "figures" },
+          el("caption", {}, r.heading),
+          el("tbody", {}, rates.map(([, who, now, before]) => el("tr", {}, el("th", { scope: "row" }, who), el("td", {}, el("strong", {}, now), before || "")))))) : null,
+        el("details", { class: "lawtext" }, el("summary", {}, "Vis hele rundskrivet (" + number(r.comment.length) + " tegn)"), el("div", { class: "text" }, r.comment))); }));
 }
 function commentsOnly(body) {
   const rows = body.data;
@@ -915,8 +929,9 @@ function statementsBlock(body) {
 const documentWords = rows => rows.every(isStatement) ? "tolkningsuttalelser" : rows.some(isStatement) ? "rundskriv, veiledere og tolkningsuttalelser" : "rundskriv og veiledere";
 // On a law's page: how many of its sections have a comment or are named in a rundskriv or veileder, and a link to each.
 function commentedSections(body) {
-  const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r));
-  return el("div", {}, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null, caveats(body));
+  const comments = body.data.filter(isComment), guidance = body.data.filter(r => !isComment(r) && !isCircular(r)), circulars = body.data.filter(isCircular);
+  return el("div", {}, circulars.length ? el("section", { class: "group", id: "liste-departementsrundskriv", tabindex: "-1", "aria-label": "Rundskriv fra departementet" }, el("h3", {}, "Rundskriv fra departementet"),
+    el("ul", { class: "list" }, circulars.map(r => el("li", {}, link("section/" + enc(r.section_id), sectionName(r.section_number)), ": " + r.rundskriv_title + ", " + day(r.last_changed))))) : null, comments.length ? commentedOnly(someOf(body, comments)) : null, guidance.length ? guidedSections(someOf(body, guidance)) : null, caveats(body));
 }
 function guidedSections(body) {
   const bySection = new Map();

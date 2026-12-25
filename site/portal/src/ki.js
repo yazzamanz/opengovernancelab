@@ -1,6 +1,6 @@
 // ---- the KI block: the one box for every text a language model wrote (issue #307, AGENTS.md rule 4) ----
 // It fails closed: a text that does not say which model and version wrote it, on which day, and that nobody has reviewed it,
-// is not drawn at all. The head says it in words before the text, the foot says it again after, and a copied note has both.
+// is not drawn at all, and neither is one without a link to what it rests on. The head says it in words before the text, the foot says it again after, and a copied note has both.
 // A row is { generated_by: { model, version }, written_on, review_status, mark }; mark is the gate's own line, and stands in the foot. The kinds and the words are those of the gate
 // (ogl_publish.modeltext, MARKS), and two more: the reasoning behind a draft, which has its own table (issue #455), and what AI reads out of a section, on a workbench. Inside, a statement is one of three things, told apart by its words and by the line round
 // them (whole, dashed, dotted), so that nothing rests on colour: what a source says, what KI reads out of it, what KI suggests.
@@ -40,14 +40,25 @@ function kiProofs(rows, open) {
   const list = el("ul", { class: "proof" }, rows.map(([f, href]) => kiProof(f, href)));
   return !rows.length ? null : open ? list : el("details", { class: "proof-fold not-in-note" }, el("summary", {}, "Se grunnlaget (" + number(rows.length) + ")"), list);
 }
+// A text that leads to nothing it rests on cannot be checked, so it is not drawn (AGENTS.md rule 4, issue #472). What counts is where a link goes:
+// a page outside with an address of its own, or one of the portal's pages that hold a law, a document or the rows behind a count of ours.
+// A jump on the page, the form for feedback and the way to a workbench, a comparison or a kommune are no sources, so a box with only those is not drawn.
+const SOURCE_LINK = /^(https?:\/\/[^/\s?#]+\.[^/\s?#]+\/[^\s]|#(section|document|landet|departementer|law-decisions|duties|changed-sections|horinger)(\/|$))/;
+const kiLinked = box => [...box.querySelectorAll("a")].some(a => SOURCE_LINK.test(a.getAttribute("href") || ""));
 function kiMarked(row) {
   const made = row && row.generated_by, filled = v => typeof v === "string" && v.trim() !== "";
   return Boolean(made && filled(made.model) && filled(made.version) && /^\d{4}-\d\d-\d\d$/.test(row.written_on || "") && row.review_status === "unreviewed");
 }
+// The tables of SSB's that a part of a page rests on, named and linked under it (issue #472): a figure without its table cannot be checked.
+const SSB_TABLES = { "07459": "innbyggere i dag", 14746: "framskriving", 12367: "regnskap", 12143: "nøkkeltall" };
+const ssbTables = (...numbers) => el("p", { class: "soft source" }, "Kilde: SSB, ", numbers.map((n, i) => [i ? (i === numbers.length - 1 ? " og " : ", ") : "", outside("https://www.ssb.no/statbank/table/" + n, "tabell " + n), " (" + (SSB_TABLES[n] || "brukere") + ")"]), ".");
+// The same for one statement of a brief or a comparison where it stands in a list away from its own page: a law's section opens here.
+const kiGrounds = (whole, ids) => kiProofs(ids.map(id => whole.facts.find(f => f.id === id)).filter(Boolean).map(f => [f, (f.sections || []).length ? "#section/" + enc(f.sections[0].section_id) : null]), false);
 function kiBlock(kind, row, options, ...body) {
   if (!KI_KINDS[kind] || !kiMarked(row)) return null;
   const o = options || {}, made = row.generated_by.model + " " + row.generated_by.version + ", " + day(row.written_on);
-  return el("section", { class: "ki", id: o.id || null, tabindex: o.id ? "-1" : null, "data-short": o.short || null, "aria-label": KI_KINDS[kind] + (o.about ? " " + o.about : "") + ", ikke validert" },
+  const box = el("section", { class: "ki", id: o.id || null, tabindex: o.id ? "-1" : null, "data-short": o.short || null, "aria-label": KI_KINDS[kind] + (o.about ? " " + o.about : "") + ", ikke validert" },
     el("p", { class: "ki-head" }, el("strong", {}, KI_KINDS[kind]), " ", el("span", {}, made), " ", notReviewed()),
     el("div", { class: "ki-body" }, body, el("p", { class: "ki-foot soft" }, row.mark || KI_KINDS[kind] + " (" + made + "). Ikke validert.")));
+  return kiLinked(box) ? box : null;
 }

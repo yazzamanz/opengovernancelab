@@ -2074,6 +2074,66 @@ def service_ideas(request: Request) -> Answer:
     return Answer(service_ideas_of(request.db), SERVICE_IDEA_TABLES, statements=SERVICE_IDEAS_SAY, caveats=(SERVICE_IDEAS_ARE,))
 
 
+CHECKLIST_TABLES = ("checklist_point", "checklist_reading", "checklist_doubt")
+CHECKLIST_POINTS_ARE = ("A checklist point is DiBK's own: its words, theme, types of application, day and legal basis are copied word for word from the national checklists for building permits, on the day "
+                        "the source was read. A few points are a kommune's or KOSTRA's, and the owner stands beside each. The publisher's guidance, outcomes and rules are not here. A slip in the source is shown "
+                        "and not mended. A place that is not in the data is not thereby repealed.")
+CHECKLIST_READINGS_ARE = ("Which place in the law each point names is read from the publisher's words by a language model, and looked up in the data. Nobody has checked it. That a place is there does not say that it "
+                          "is the right basis. Whether a ledd exists is said only where the ledd of the section are counted. Lovdata's notes on changes are read for laws, not for regulations.")
+CHECKLIST_DOUBTS_ARE = ("A doubt is a language model's analysis: the cited place seems to be about something else than the point asks. Another model, asked apart, found the same. Neither is a lawyer, and nobody has reviewed "
+                        "it. Each rests on a quote from the section as it stands in the data, and one whose quote is gone is left out.")
+CHECKLIST_STATEMENTS = {"link_class": "suggested", "review_status": "unreviewed",
+                        "meaning": "the points and their legal bases are the publisher's own words; which place each names, and every doubt, is a language model's (generated_by on each)"}
+
+
+def building_checklists_of(db: sqlite3.Connection, section: str | None = None) -> dict[str, Any]:
+    """The points by owner, DiBK first, and then by number, each with the places read from its legal bases and the doubts about them; with ``section``, the points that name it."""
+    of = lambda table, order: [dict(r) for r in db.execute(f'SELECT * FROM "{table}" ORDER BY {order}')]  # noqa: E731
+    places, doubts = of("checklist_reading", "point_id, basis, place"), of("checklist_doubt", "point_id, id")
+    points = sorted(of("checklist_point", "id"), key=lambda p: (p["owner_name"] != "DiBK", p["owner"], [int(n) for n in re.findall(r"\d+", p["number"])], p["id"]))
+    if section is not None:
+        on = {r["point_id"] for r in places if r["section_id"] == section}
+        points = [p for p in points if p["id"] in on]
+    named = _named_sections(db, {r[k] for r in places + doubts for k in ("section_id", "should_be_section_id") if r.get(k)})
+    titles = {r["id"]: dict(r) for r in db.execute('SELECT id, title AS document_title, short_title AS document_short_title FROM "document" WHERE id IN (SELECT document_id FROM "checklist_reading")')}
+    by_point: dict[str, dict[str, list[dict[str, Any]]]] = {p["id"]: {"readings": [], "doubts": []} for p in points}
+    for r in places:
+        if r["point_id"] in by_point:
+            about = titles.get(r["document_id"]) or {}
+            by_point[r["point_id"]]["readings"].append({**{k: v for k, v in r.items() if k != "point_id"}, "ledd": json.loads(r["ledd"]) if r["ledd"] else None,
+                                                        "changed_after": json.loads(r["changed_after"]) if r["changed_after"] else None, "generated_by": json.loads(r["generated_by"]),
+                                                        "document_title": about.get("document_title"), "document_short_title": about.get("document_short_title")})
+    for r in doubts:
+        if r["point_id"] in by_point:
+            by_point[r["point_id"]]["doubts"].append({**{k: v for k, v in r.items() if k != "point_id"}, "generated_by": json.loads(r["generated_by"]), "checked_by": json.loads(r["checked_by"]),
+                                                      "section": named.get(r["section_id"]), "should_be_section": named.get(r["should_be_section_id"])})
+    return {"about": manifest_of(db)["notes"].get("building_checklists") or {},
+            "points": [dict(p, categories=json.loads(p["categories"]), basis=json.loads(p["basis"]), **by_point[p["id"]]) for p in points]}
+
+
+def checklist_documents_of(db: sqlite3.Connection) -> list[str]:
+    """The documents some point names a section of: only their sections can have checklist points."""
+    return [r[0] for r in db.execute('SELECT DISTINCT document_id FROM "checklist_reading" WHERE section_id IS NOT NULL ORDER BY document_id')]
+
+
+def _checklist_answer(data: Any) -> Answer:
+    return Answer(data, CHECKLIST_TABLES, statements=CHECKLIST_STATEMENTS, caveats=(CHECKLIST_POINTS_ARE, CHECKLIST_READINGS_ARE, CHECKLIST_DOUBTS_ARE))
+
+
+def building_checklists(request: Request) -> Answer:
+    """DiBK's national checklists for building permits, with the place in the law each point names (issue #637)."""
+    if not _has_table(request.db, "checklist_point"):
+        raise ApiError(404, "this build has no checklists")
+    return _checklist_answer(building_checklists_of(request.db))
+
+
+def section_checklist_points(request: Request) -> Answer:
+    """The checklist points that name this section: none for nearly every section."""
+    if not _has_table(request.db, "checklist_point"):
+        raise ApiError(404, "this build has no checklists")
+    return _checklist_answer(building_checklists_of(request.db, request.one("section", request.path_args["id"])["id"])["points"])
+
+
 PROTOTYPE_TABLES = ("service_prototype",)
 PROTOTYPES_ARE = ("A demo is built by a language model from the build basis of a service or from the law and guides, to show what they are enough for. The cases in it are invented, no professional has checked the rules, "
                   "and it is not a service anyone can use. That it passes its test cases says only that it gives the answers written down for them; a language model wrote most of those too.")
@@ -2344,7 +2404,8 @@ DUTY_ROW = ('SELECT c.*, s.number AS section_number, s.title AS section_title, s
 
 COMMENTS_ARE = ("A comment is a directorate's own reading of a section, in its own words, from its rundskriv 'med kommentarer'. It is "
                "tied to the section by the Lovdata link the directorate gives. It is not the law and not this project's reading. A section "
-               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv.")
+               "with no comment here may still be commented on elsewhere: in a veileder, a letter or another directorate's rundskriv. "
+               "Where link_basis is names_the_section, the text is a ministry's circular that says itself which section it is issued under.")
 
 
 # A build whose rows are not all tied by the publisher itself (issue #152).
@@ -3167,6 +3228,13 @@ NORWEGIAN: dict[str, str] = {
     DECREES_ARE: ("Forskriftene om ikraftsetting er lest fra Norsk Lovtidend. De er funnet på tittelen og satt ved siden av Lovdatas felt i pakken med "
                   "gjeldende lover, som kan ligge etter; feltet er ikke endret. Hvilke paragrafer en forskrift setter i kraft, står i teksten i den og er "
                   "ikke lest. En lov uten en slik forskrift her er ikke dermed uten ikraftsetting."),
+    CHECKLIST_POINTS_ARE: ("Et sjekkpunkt er DiBKs eget: ordene, temaet, søknadstypene, datoen og hjemmelen er kopiert ord for ord fra de nasjonale sjekklistene for byggesak den dagen kilden ble lest. "
+                           "Noen få punkter tilhører en kommune eller KOSTRA, og eieren står ved hvert punkt. DiBKs veiledning, utfall og regler er ikke med. En skrivefeil i kilden vises og rettes ikke. "
+                           "Et sted som ikke er i dataene, er ikke dermed opphevet."),
+    CHECKLIST_READINGS_ARE: ("Hvilket sted i loven hvert punkt nevner, har KI lest ut fra ordene i sjekklisten og slått opp i dataene. Ingen har kontrollert det. At stedet finnes, sier ikke at det er riktig hjemmel. "
+                             "Vi sier bare at et ledd ikke finnes der leddene i paragrafen er talt. Lovdatas noter om endringer er lest for lover, ikke for forskrifter."),
+    CHECKLIST_DOUBTS_ARE: ("Der KI stiller spørsmål ved en hjemmel, er det KI sin analyse: Stedet ser ut til å handle om noe annet enn det punktet spør om. En annen KI ble spurt for seg og kom til det samme. "
+                           "Ingen av dem er jurist, og ingen person har validert det. Hvert spørsmål bygger på et sitat fra paragrafen slik den står i dataene. Finnes ikke sitatet der lenger, er spørsmålet tatt ut."),
     PROTOTYPES_ARE: ("En demo er bygd av KI fra byggegrunnlaget for en tjeneste, eller fra lov og veiledere, for å vise hva de er nok til. Sakene i den er oppdiktet, ingen fagperson har kontrollert reglene, "
                      "og ingen kan bruke den som en tjeneste. At den består testtilfellene, sier bare at den gir svarene som er skrevet ned for dem. De fleste av svarene har også KI skrevet."),
     WHO_CAN_CHANGE_IS: ("For en lov er svaret Stortinget, med Grunnlovens egne ord. For en forskrift er svaret det paragrafene den bygger på, selv sier: Et program finner setningene som lar noen gi forskrift, og gjengir dem ord for ord. "
@@ -3219,7 +3287,8 @@ NORWEGIAN: dict[str, str] = {
                   "paragrafen, er heller ikke med."),
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
-                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv."),
+                   "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
+                   "Der link_basis er names_the_section, er teksten et rundskriv fra et departement, og rundskrivet sier selv hvilken paragraf det gjelder."),
     GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
                   "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
@@ -3619,6 +3688,9 @@ NORWEGIAN_SHORT: dict[str, str] = {
     RULE_FAULTS_ARE: "Dette er mulige feil funnet av KI, og verken en jurist eller de ansvarlige har kontrollert dem.",
     RULE_FAULTS_REACH: "Listen er det vi har funnet, ikke alle feil som finnes.",
     RULE_FAULTS_STATE: "En feil står som rettet bare når noen har lest den nye teksten i kilden.",
+    CHECKLIST_POINTS_ARE: "Punktene er DiBKs egne ord, og en skrivefeil i kilden vises og rettes ikke.",
+    CHECKLIST_READINGS_ARE: "KI har lest hvilket sted i loven hvert punkt nevner, og ingen har kontrollert det.",
+    CHECKLIST_DOUBTS_ARE: "Der KI stiller spørsmål ved en hjemmel, er det en analyse fra KI som ingen har validert.",
     PROTOTYPES_ARE: "Demoene er bygd av KI, sakene er oppdiktet, og ingen fagperson har kontrollert reglene.",
     WHO_CAN_CHANGE_IS: "Setningene er lovens egne, funnet av et program og ikke validert, og makten kan være gitt videre til andre.",
     ROLE_BRIEFS_ARE: "Oppsummeringen er skrevet av KI og ikke validert, og ingen i rollen er intervjuet.",
@@ -3744,6 +3816,9 @@ ROUTES: tuple[Route, ...] = (
           "Local Government Act it rests on (issue #585)", meeting_steps, (), MEETING_STEP_TABLES),
     Route("/v1/service-ideas", "Ways to give a service to more people with the same people at work, by a language model, unreviewed, with the law and what others have done (issue #160)",
           service_ideas, (), SERVICE_IDEA_TABLES),
+    Route("/v1/building-checklists", "DiBK's national checklists for building permits, each point with the places in the law it names as a language model read them, and the points where a language model "
+          "finds that the place is about something else, unreviewed (issue #637)", building_checklists, (), CHECKLIST_TABLES),
+    Route("/v1/sections/{id}/checklist-points", "The checklist points for building permits that name a section, read by a language model, unreviewed", section_checklist_points, (), CHECKLIST_TABLES),
     Route("/v1/service-prototypes", "Demos of services built by a language model, with invented cases: how many test cases each passes, what was missing and what a professional must settle (issue #638)",
           service_prototypes, (), PROTOTYPE_TABLES),
     Route("/v1/change-alternatives", "What a language model says for and against each kind of alternative to a change in a law or regulation, unreviewed, each claim with the sections it "

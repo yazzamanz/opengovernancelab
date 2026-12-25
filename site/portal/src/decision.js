@@ -111,6 +111,6 @@ function decisionsFor(body, code, listed) {   // listed: the summary above has t
   if (body && body.failed) return [notFetched("forslagene til beslutninger", () => route())];
   const mine = listed ? [] : sheetsOf(body, code);
   const gone = leftOutOf(body).filter(x => x.region_code === code).map(x => el("p", { class: "soft" }, "Et forslag fra KI til en beslutning her er tatt bort, fordi " + takenOut(x) + ".", keptOf(x.id) ? [" ", link("decision/" + enc(x.id), "Se valget dere lagret")] : null));
-  return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text),
+  return [...mine.map(s => kiBlock("proposal", s, { about: "om " + s.question }, el("h2", {}, link("decision/" + enc(s.id), s.question)), el("p", {}, kiTag(s.headline.kind), " ", s.headline.text), kiGrounds(s, s.headline.facts),
     el("p", {}, number(coursesOf(s).length) + " valg side om side, også «Som i dag». ", link("decision/" + enc(s.id), "Se valgene")), keptLine(s.id))), ...gone];
 }

@@ -139,7 +139,9 @@ def test_who_is_a_person(text, person):
     "Forutsetning i sak C -9/02 (Testesen) om omgåelse.", "Dommen 1. mai 2003 i sak C 1/02 2. juni 2003 Testesen.", "Forenede saker 286/82 og 26/83 Testesen and Carbone.", "Jf. Testesen 33/89 og Philips C-1/89.",
     "Dette heter det i Testesen-dommen.", "I Testesen-saken uttales det (avsnitt 559).", "Den såkalte «Testesen»-saken.", "Den såkalte Testesen-paragrafen.", "Rettens dom i Testesensaken avsnitt 510.",
     "7. NOU 1996: 15 Testesensaken", "Etter artikkel 6, jf. saken Testesen mot Frankrike (1/98).", "I saken mot Testesen m.fl. ble to dømt.", "Rwandadomstolens dom mot Testesen og andre.",
-    "That was held in the Testesen case.", "See, inter alia, the Testesen judgement of 24 April 1990.", "It was held in the case of Testesen.", "EMDs dom 12. juni 2012 i saken Testesen og andre mot Norge."])
+    "That was held in the Testesen case.", "See, inter alia, the Testesen judgement of 24 April 1990.", "It was held in the case of Testesen.", "EMDs dom 12. juni 2012 i saken Testesen og andre mot Norge.",
+    "Jf. Rt. 2001 s. 1 (Testesen).", "Jf. Rt 2001 s 1 (Testesen).", "Jf. Rt. 2001 side 1 (Testesen), der retten sa det samme.", "Se HR-2020-1-A (Testesen) avsnitt 5.", "Se HR-2020-1-A («Testesen»).", "Se Rt-2001-1 (Testesen).",
+    "Se Rt. 2001 s. 1 (Testesen mot Prøvesen).", "Se Rt. 2001 s. 1 (Henkel) og Rt. 2002 s. 2 (Testesen)."])
 def test_a_private_party_in_a_case_is_a_person_in_each_form_a_case_is_cited_in(text):
     assert people.names_a_person(text)
 
@@ -151,9 +153,20 @@ def test_a_private_party_in_a_case_is_a_person_in_each_form_a_case_is_cited_in(t
     "Jf. saken A mot Norge.", "I.M. mot Frankrike og M.S.S.-dommen.", "Sak C-20/12, Departementet mener.", "Dom C-49/11 av 5. juli 2012.", "Se sak C-215/01. I denne saken var det et foretak.",
     "Direktiv 2005/36/EF og Rådsdirektiv 98/30/EF.", "Rådsforordning 384/96 av 22. desember 1995.", "Se retningslinjer 2002/C 165/03 Markedsanalyser.", "Rundskriv T-2/09 kapittel 2.3.", "Uttrykket «Eiendommen kan bare deles» er nytt.",
     "Regler for Finnmarkseiendommen.", "Når saken er avgjort, og Voldgiftsdommen foreligger.", "I saken mot én aktør kan det komme frem.", "Søksmål i saken mellom Datatilsynet og Statens vegvesen.",
-    "Aarbakke m.fl.: Aksjeloven og allmennaksjeloven.", "In this case, the Court finds that it is so."])
+    "Aarbakke m.fl.: Aksjeloven og allmennaksjeloven.", "In this case, the Court finds that it is so.",
+    "Jf. Rt. 2001 s. 1 (Skattedirektoratet).", "Jf. Rt. 2001 side 1 (Staten).", "Se HR-2020-1-A (Danske Bank).", "Se Rt-2001-1 (Henkel).", "Se Rt. 2001 s. 1 (Fusa-dommen).", "Se Rt. 2001 s. 1 (A).",
+    "Se Rt. 2001 s. 1 (dissens 3–2).", "Se Rt. 2001 s. 1 (se omtalen i kapittel 5)."])
 def test_a_body_a_company_a_mark_a_place_or_a_letter_in_a_case_is_no_person(text):
     assert not people.names_a_person(text)
+
+
+def test_the_official_title_of_a_statute_stays_and_the_name_in_it_goes_anywhere_else():
+    """Law 2023-06-09-26. The title is read from the repository's list of laws, so that no name is written here."""
+    title = json.loads((Path(__file__).parents[1] / "core/connectors/public_services/public_services/reference/no_current_laws.json").read_text("utf-8"))
+    [title] = [found["2023-06-09-26"]["title"] for found in title.values() if isinstance(found, dict) and isinstance(found.get("2023-06-09-26"), dict)]
+    name = title.split("straffesaken mot ")[1].split(" i Baneheia-saken")[0]
+    assert not people.names_a_person(title) and not people.names_a_person(f"Endres ved {title}, i kraft straks.") and not people.parties(title)
+    assert people.names_a_person(f"{title} Se {name}.") and people.names_a_person(f"Saken mot {name}.") and people.names_a_person(f"{title} Se Kari Testesen.")
 
 
 def test_a_case_with_a_private_party_goes_from_a_bill_kept_from_before_too():

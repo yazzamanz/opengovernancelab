@@ -196,6 +196,9 @@ def main(argv: list[str]) -> int:
         whole.append(("/meeting-steps", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'checklist_reading'").fetchone():
+        named = db.execute('SELECT section_id FROM "checklist_reading" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
+        whole += [("/building-checklists", {})] + [(f"/sections/{on}/checklist-points", {}) for on in ([named[0]] if named else []) + [section]]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_prototype'").fetchone():
         whole.append(("/service-prototypes", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
