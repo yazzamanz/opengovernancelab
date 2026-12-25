@@ -332,3 +332,8 @@ Five PRs were merged from the owner's GitHub account between 08:16 and 09:57 UTC
 
 Run Y24a passed (6268 passed) with #679 and #686 from jedi-raa's fork. merge_batch.sh merged #685 and #684, then GitHub refused #679 with *Required status check "pytest" is expected*. A fork's Actions run waits for approval from someone with write access, and QA does not give it (it acts in the owner's name). The refusal also stopped #678, the last of the batch, which carried the only deploy: the two merges before it carried `[skip netlify]`.
 **Check:** batch.sh already stops on a PR whose pytest is not green. Put no fork PR in a batch until its pytest run exists and is green. Ask the owner to approve the run first. When a batch stops partway, the next batch must deploy what came before it.
+
+## 25 Dec 2026: a link check on an AI box counted the feedback link as a source (#696)
+
+#696 made the AI box refuse text with no link to a source. Its check took any `#…` or `http(s)://` link as a source, and the box's own "Si hva som stemmer" feedback link (`#feedback`) is inside the box, so every box passed.
+**Check:** when a PR adds a "must link to a source" rule, test three cases: a box with no source plus the feedback link, a box whose only link is an in-page jump (`#k-varsel`), and a box whose only link is a bare `https://`. None of them may pass.
