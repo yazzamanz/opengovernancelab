@@ -11,6 +11,8 @@ const brief = (() => {
       el("ul", { class: "ki-options" }, rows.map(i => el("li", {}, el("p", {}, kiTag("forslag"), " ", el("strong", {}, i.title), refs(i.facts)), proofs(i.facts, false), el("p", {}, i.what),
         el("p", {}, el("strong", {}, "Hva det gir: "), i.gives), el("p", {}, el("strong", {}, "Hva som må på plass: "), i.needs)))));
   }
+  // The council's own decision on the budget could not be read, so the text rests on a proposal or on no budget at all (issue #635). Said beside the text, not only in it.
+  const councilUnread = u => !u ? null : "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. " + (u.read ? "KI har i stedet lest " + u.read + (u.dated ? ", datert " + day(u.dated) : "") + ". Det som står om budsjettet her, er forslag, og kan være endret." : "KI har heller ikke lest noe forslag til budsjett for 2027.");
   function draw(b, name, today, wayOn, sheets = [], words) {   // wayOn(decision) gives the way from a decision to its workbench; sheets are the comparisons there are for this kommune; words, what the page says of where its figures are from
     if (!kiMarked(b)) return null;   // the box draws nothing either; asked first, since the rest reads the row
     const w = words || { build: "tall siden henter fra SSB", figures: "Andre tall enn SSBs er fortalt med ord her og står hos kilden." };
@@ -26,10 +28,11 @@ const brief = (() => {
     const made = b.generated_by.model + " " + b.generated_by.version + ", " + day(b.written_on), old = (Date.parse(now) - Date.parse(b.written_on)) / 864e5 > OLD_DAYS;
     // The short note cannot carry the links, so each line names who it rests on, with the mark and the kind of statement in words.
     const from = ids => " (Kilde: " + [...new Set(ids.map(id => b.facts[at[id] - 1].publisher))].join(", ") + ")", line = s => "[" + KI_STATEMENTS[s.kind] + "] " + s.text + from(s.facts);
-    const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : ""), line(b.headline), ...b.summary.map(line),
+    const inShort = ["Oppsummert av KI, " + made + ". [Ikke validert] «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne." + (old ? " Oppsummeringen er mer enn tre måneder gammel." : "") + (b.council_unread ? " " + councilUnread(b.council_unread) : ""), line(b.headline), ...b.summary.map(line),
       ...mattersOf(b.decisions, sheets).map(m => "[" + KI_STATEMENTS.forslag + "] Dette må dere ta stilling til: " + m.title + (m.decision ? " (" + m.decision.when + ")" : "")), ...(b.ideas || []).map(i => "[" + KI_STATEMENTS.forslag + "] Idé: " + i.title + ". " + i.what + from(i.facts)), "Alternativene, endringene og lenker til kildene står på siden."].join("\n");
     return kiBlock("summary", b, { id: "k-ki", about: "for " + name, short: inShort },
       el("h2", {}, b.headline.text), el("p", { class: "ki-under" }, kiTag(b.headline.kind), refs(b.headline.facts)), proofs(b.headline.facts, false),
+      b.council_unread ? el("p", { class: "note", id: "k-ki-vedtak" }, councilUnread(b.council_unread)) : null,
       old ? el("p", { class: "note" }, "Oppsummeringen er mer enn tre måneder gammel. Sjekk om noe har skjedd siden.") : null,
       el("div", { class: "ki-top" }, el("div", {}, el("ul", { class: "ki-points" }, b.summary.map(s => say(s, "li", false))),
         el("p", { class: "soft" }, "«Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Tallene i hakeparentes er lenker til kilden. " + w.figures + " Et sitat viser hva kilden sier, noen ganger bare om en del av påstanden. Det viser ikke at KI har forstått kilden riktig. Dere vurderer og bestemmer.")),
