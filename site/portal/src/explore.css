@@ -64,9 +64,9 @@
    box-shadow:0 2px 4px #1e2b3c18,0 20px 40px #1e2b3c26,0 48px 96px #1e2b3c22;animation:xp-pop .18s ease-out}
   @keyframes xp-pop{from{transform:translateY(8px) scale(.98);opacity:0}}
   @media(prefers-reduced-motion:reduce){#xp .dlg{animation:none}}
-  #xp .dlg header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-  #xp .dlg header h3{flex:1;margin:0;font-size:20px}
-  @media(max-width:600px){#xp .dlg header h3{flex:1 0 100%}#xp .dlg .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  #xp .dlg .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  #xp .dlg .dhead h3{flex:1;margin:0;font-size:20px}
+  @media(max-width:600px){#xp .dlg .dhead h3{flex:1 0 100%}#xp .dlg .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   #xp #xp-mbody{overflow:auto;padding:16px 20px 24px}
   /* The pyramid and the table of the same items, and the way from one to the other (issue #497). */
   #xp .pictures{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--solid);pointer-events:auto;box-shadow:0 2px 8px #1e2b3c18}
@@ -94,6 +94,12 @@
   #xp #xp-players li{display:flex;align-items:center;gap:8px;min-height:24px}
   #xp #xp-ptools{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
   #xp #xp-ptools .btn{pointer-events:auto;min-height:44px;min-width:44px}
+  #xp button[hidden]{display:none}
+  #xp #xp-pmore{position:absolute;right:16px;bottom:72px;min-height:44px}
+  #xp .xai{margin:18px 0;padding:2px 16px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+  #xp #xp-mbody h2{margin:22px 0 6px;font-size:19px;color:var(--ink)}
+  #xp #xp-mbody h3{margin:16px 0 4px;font-size:16px}
+  #xp #xp-mbody li{margin:4px 0}
   #xp #xp-pside-panel{margin:0 12px 12px 0;padding:14px 18px 24px}
   #xp #xp-pside-panel h2{margin-top:20px}
   #xp #xp-pback{margin-top:12px}
@@ -111,4 +117,4 @@
   #xp #xp-table td .lnk,#xp #xp-table th .lnk{min-height:28px}
   @media(max-width:900px){#xp{overflow:auto}#xp #xp-app{position:static;display:block}#xp #xp-pyramid{display:block}#xp #xp-table{overflow:visible}#xp #xp-pbody{display:block}#xp #xp-pstage{height:62vh;min-height:360px}#xp #xp-pcanvas{touch-action:pan-y}#xp #xp-pside-panel{margin:12px;overflow:visible}#xp .news{flex-wrap:wrap;height:auto;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear{height:38px}}
   @media(max-width:900px){#xp.table #xp-pbody{display:none}}
-  @media(max-width:600px){#xp #xp-players{right:8px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 14px;font-size:13px}#xp #xp-ptools{left:8px;right:8px;bottom:8px;gap:4px}#xp #xp-ptools .btn{flex:auto;padding:4px 8px}}
+  @media(max-width:600px){#xp #xp-players{right:8px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 14px;font-size:13px}#xp #xp-ptools{left:8px;right:8px;bottom:8px;gap:4px}#xp #xp-pmore{right:8px;bottom:112px}#xp #xp-ptools .btn{flex:auto;padding:4px 8px}}

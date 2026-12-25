@@ -28,9 +28,9 @@ const quoted = words => el("span", { class: "proof-words" }, "«" + words + "»"
 // Words taken from a table are a run of figures with no columns, which nobody can read (issue #727). Then the plain sentence stands first, marked as
 // KI's, and the table's own words are one press away, a line for each piece.
 const FIGURE = /^[-−]?\d[\d.,]*%?$/, fromTable = words => { const parts = words.split(/\s+/); return parts.filter(p => FIGURE.test(p)).length > parts.length * 0.6; };
-const tableWords = f => [f.statement, el("details", { class: "proof-table" }, el("summary", {}, "Se ordene og tallene slik de står i kilden"), f.passages.map(p => el("p", {}, quoted(p))))];
+const tableWords = f => [f.statement, " ", el("details", { class: "proof-table" }, el("summary", {}, "Se ordene og tallene slik de står i kilden"), f.passages.map(p => el("p", {}, quoted(p))))];
 function kiProof(f, href) {
-  const kind = proofKind(f), table = kind === "source" && (f.passages || []).some(fromTable), named = table ? "told" : kind, mark = el("strong", { class: "proof-mark proof-" + named }, PROOF[named]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : onPortal(f.url) ? link(f.url.slice(1), f.title) : outside(f.url, f.publisher + ", " + f.title);
+  const kind = proofKind(f), table = kind === "source" && f.from !== "build" && (f.passages || []).some(fromTable), named = table ? "told" : kind, mark = el("strong", { class: "proof-mark proof-" + named }, PROOF[named]), parts = f.exact || [], open = href ? el("a", { href }, f.title) : onPortal(f.url) ? link(f.url.slice(1), f.title) : outside(f.url, f.publisher + ", " + f.title);
   const lead = /^\p{Lu}/u, whole = q => (lead.test(q) ? "" : "… ") + q + (/[.!?]$/.test(q) ? "" : " …");
   return el("li", {}, mark, ": ",
     kind === "law" ? f.sections.filter(s => s.quote).map((s, i) => [i ? " " : "", quoted(whole(s.quote))])

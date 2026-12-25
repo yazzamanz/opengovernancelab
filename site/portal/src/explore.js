@@ -32,12 +32,13 @@ const exploreView = (() => {
   const levelOf = id => (N[id] || {}).level || null;
 
   // ---- the window over one change ----------------------------------------------------------------------------------------
-  function modal(heading, content, id) {
-    opener = document.activeElement;
+  function modal(heading, content, id, inPyramid = false) {
+    if (!$("modal").classList.contains("open")) opener = document.activeElement;
+    $("mshow").hidden = inPyramid; $("app").inert = true;   // what lies under the window is out of reach until it closes
     $("mtitle").textContent = heading; $("mbody").replaceChildren(...[content].flat(4).filter(Boolean));
-    modalFor = id; $("modal").classList.add("open"); $("mshow").focus();
+    $("mbody").scrollTop = 0; modalFor = id; $("modal").classList.add("open"); $(inPyramid ? "mclose" : "mshow").focus();
   }
-  function closeModal() { if (!$("modal").classList.contains("open")) return; $("modal").classList.remove("open"); if (opener && opener.isConnected) opener.focus(); }
+  function closeModal() { if (!$("modal").classList.contains("open")) return; $("modal").classList.remove("open"); $("app").inert = false; if (opener && opener.isConnected) opener.focus(); }
   function openNews(x) {
     const n = N[x.doc], basis = edges.filter(e => e.k === "HJEMLER" && e.s === n.id).map(e => N[e.o]), waits = inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree);
     const atHome = atLovdata({ kind: n.t, eli: n.eli });
@@ -101,7 +102,7 @@ const exploreView = (() => {
           el("div", { class: "phead" }, el("h1", { id: "xp-title", tabindex: "-1" }, "Lovpyramiden"), el("nav", { class: "pictures", "aria-label": "Velg visning" }, PICTURES.map(([at, words]) => el("a", { href: "#" + at }, words)))),
           el("div", { id: "xp-pbody" }), el("div", { id: "xp-table" }))),
       el("div", { id: "xp-modal" }, el("div", { class: "dlg", role: "dialog", "aria-modal": "true", "aria-labelledby": "xp-mtitle" },
-        el("header", {}, el("h3", { id: "xp-mtitle" }), button("mshow", "Vis i pyramiden", "btn pri"), button("mclose", "Lukk", "btn")), el("div", { id: "xp-mbody" }))));
+        el("div", { class: "dhead" }, el("h3", { id: "xp-mtitle" }), button("mshow", "Vis i pyramiden", "btn pri"), button("mclose", "Lukk", "btn")), el("div", { id: "xp-mbody" }))));
   }
   // To one item in the pyramid, from the table or the window over a change.
   function go(id) {
@@ -174,5 +175,5 @@ const exploreView = (() => {
     document.documentElement.style.overflow = "";
     if (pageTitle) document.title = pageTitle;
   }
-  return { open, close, basisOf };
+  return { open, close, basisOf, seeIn, window: modal };
 })();

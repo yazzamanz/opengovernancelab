@@ -38,7 +38,7 @@ KOMMUNE_BRIEF = Table(
     name="kommune_brief", sources=(INPUT, "kommune_service_costs"),
     description="What is going on in one kommune, written by a language model from the figures of this build and named outside sources. Not reviewed by anyone.",
     key=("region_code",),
-    columns=BRIEF_COLUMNS)
+    columns=(*BRIEF_COLUMNS, Column("council_unread", "json", description="null, or what was read (read, dated) because the council's own decision on the budget could not be: the page says so beside the text")))
 TABLES = (KOMMUNE_BRIEF,)
 
 
