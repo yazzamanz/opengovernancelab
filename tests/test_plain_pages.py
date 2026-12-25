@@ -178,6 +178,32 @@ def test_the_start_page_does_not_say_that_the_years_texts_are_missing(folder):
     assert "vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer" in left_out and "annen tekst utenfor paragrafene" not in left_out
 
 
+def test_a_section_names_what_refers_to_it_and_what_a_regulations_basis_covers(folder):
+    """A reader that has only this page asked which provisions refer to a section, and which part of a regulation rests on it."""
+    text = (folder / "les" / "dokument" / "law-2001-01-01-1.html").read_text("utf-8")
+    own = text[text.index('<h3 id="paragraf-1">'):].split("<h3 ")[1]
+    rows = [r for r in data(folder, "doc/law-2001-01-01-1.json")["referred_by"] if r[4] == S1]
+    assert {r[0] for r in rows} >= {"HENVISER_TIL"}
+    line = own[own.index("som viser hit ("):].split("</li>")[0]
+    assert line.startswith("som viser hit (2): samme dokument § 2; <a href=") and line.endswith("§ 1")
+    assert "Hjemmelen er oppgitt for hele forskriften, ikke for hver paragraf i den: <a href=" in text
+
+
+def test_references_to_a_section_are_named_by_document_and_the_long_lists_counted():
+    class Pages:
+        document_page = {f"{k}:{n}": f"{k}-{n}.html" for k in ("law", "forskrift") for n in range(9)}
+
+        def to(self, here, there, words):
+            return f"[{words}]"
+
+    titles = {d: d.replace(":", " ") for d in Pages.document_page}
+    row = lambda d, at, *more: ["HENVISER_TIL", d, at and f"section:{d}:{at}", at, "x", "", *more]
+    said = plainpages._who_refers(Pages(), "x", "law:1", [row("forskrift:2", "10"), row("forskrift:2", "2"), row("law:3", None, None, "remarks"), row("law:1", "4", "7"), row("law:3", None, None, "outside_sections")], 5, titles)
+    assert said == ("Steder som viser hit (5): samme dokument § 4 (merket lenke: den kan gå til feil dokument); [law 3] i merknadene, utenfor paragrafene; [forskrift 2] § 2, § 10")
+    many = plainpages._who_refers(Pages(), "x", "law:1", [row(d, "1") for d in sorted(titles)][:plainpages.REFERRING + 1], 11, titles)
+    assert many.startswith("Bestemmelser som viser hit (11): ") and many.count("§ 1") == plainpages.REFERRING and many.endswith("; og 1 dokument til i datafilen")
+
+
 def test_documents_without_sections_stand_on_one_page_a_year(folder):
     """Their own pages would take a tenth of the files a host lets the folder have."""
     page_of_year, anchor = folder / "les" / "dokument" / "uten-paragrafer-2003.html", BARE.replace(":", "-")

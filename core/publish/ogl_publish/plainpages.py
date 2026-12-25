@@ -40,6 +40,7 @@ FOLDER = "les"
 PART_CHARACTERS = 60_000  # of law text on one page; assistants cut a long page, so a long law is given in parts
 SHORT_CHARACTERS = 5_000  # a document without sections is given whole on its year's page up to this length
 WITHHELD = "Teksten vises ikke, fordi den kan navngi privatpersoner"
+REFERRING = 10            # documents named as referring to one section; the rest are counted
 NAMED = 40                # regulations named under one section; the rest are counted
 CHANGES = 200
 DRAFT = "[Ikke validert]"
@@ -408,13 +409,14 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 body += [p(escape(line)) for line in (s["text"] or "Vi har ingen tekst for denne paragrafen.").splitlines() if line.strip()]
                 rows = incoming.get(s["id"], [])
                 under = sorted({r[1] for r in rows if r[0] == "HJEMLER"})
-                refers = len({r[2] or r[1] for r in rows if r[0] == "HENVISER_TIL"})
+                citing = [r for r in rows if r[0] == "HENVISER_TIL"]
+                refers = len({r[2] or r[1] for r in citing})
                 tied = list(on_section.get(s["id"], []))
                 if under:
-                    tied.insert(0, f"Forskrifter gitt med hjemmel her ({number(len(under))}): " + ", ".join(pages.to(name, pages.document_page[u], titles[u]) for u in under[:NAMED] if u in titles)
+                    tied.insert(0, f"Forskrifter som oppgir paragrafen som hjemmel ({number(len(under))}). Hjemmelen er oppgitt for hele forskriften, ikke for hver paragraf i den: " + ", ".join(pages.to(name, pages.document_page[u], titles[u]) for u in under[:NAMED] if u in titles)
                                 + (f" og {number(len(under) - NAMED)} til i datafilen" if len(under) > NAMED else ""))
                 if refers:
-                    tied.append(f"Bestemmelser som viser hit: {number(refers)}")
+                    tied.append(_who_refers(pages, name, key, citing, refers, titles))
                 if forms.get(s["id"]):
                     tied.append(f"Rapporteringsskjemaer som oppgir paragrafen som lovhjemmel: {number(len(forms[s['id']]))}")
                 if s["lovdata_url"]:
@@ -434,6 +436,26 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
     for year, entries in bare.items():
         pages.write(_without_sections(year), f"Dokumenter fra {year} uten paragrafer", [p(f"{number(len(entries))} dokumenter fra {year} som ikke er delt i paragrafer."), *entries], ["section"])
     return counted
+
+
+def _who_refers(pages: _Pages, here: str, own: str, citing: list[list[Any]], count: int, titles: dict[str, str]) -> str:
+    """The provisions that refer to a section, by document: its own first, then laws, then regulations. A link outside the sections is said to be so."""
+    places: dict[str, dict[str, None]] = defaultdict(dict)
+    for _, document, _, at, _, _, *more in citing:
+        marked, place = [*more, None, None][:2]
+        where = {"remarks": "i merknadene", "outside_sections": "utenfor paragrafene"}.get(place or "") or section_head(at)
+        places[document][where + (" (merket lenke: den kan gå til feil dokument)" if marked is not None else "")] = None   # core.js, issue #313
+    in_order = sorted(places, key=lambda d: (d != own, not d.startswith("law:"), titles.get(d, "").lower(), d))
+    said = [("samme dokument" if d == own else pages.to(here, pages.document_page[d], titles[d])) + " " + escape(", ".join(sorted(places[d], key=_natural)))
+            for d in in_order[:REFERRING] if d in titles]
+    rest = len(in_order) - REFERRING
+    return (("Steder" if any(len(r) > 7 and r[7] for r in citing) else "Bestemmelser") + f" som viser hit ({number(count)}): " + "; ".join(said)
+            + (f"; og {number(rest)} {'dokument' if rest == 1 else 'dokumenter'} til i datafilen" if rest > 0 else ""))
+
+
+def _natural(words: str) -> list[tuple[int, str]]:
+    """§ 2 before § 10."""
+    return [(int(x), "") if x.isdigit() else (-1, x) for x in re.findall(r"\d+|\D+", words)]
 
 
 def _headings(outside: list[dict[str, Any]]) -> str:
