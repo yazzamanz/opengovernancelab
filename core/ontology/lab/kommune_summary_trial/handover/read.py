@@ -6,7 +6,7 @@ rp=urllib.robotparser.RobotFileParser()
 try:
     r=subprocess.run(['curl','-sSL','-m','30','-w','\n%{http_code}',f'{p.scheme}://{p.netloc}/robots.txt'],capture_output=True,text=True).stdout.rsplit('\n',1)
     if r[1] in('401','403'): sys.exit('NOT READ: robots.txt answers '+r[1])
-    rp.parse(r[0].splitlines() if r[1]=='200' and '<html' not in r[0].lower() else [])
+    rp.parse(r[0].lstrip('\ufeff').splitlines() if r[1]=='200' and '<html' not in r[0].lower() else [])   # an invisible mark at the start hid the first rule
 except OSError: pass
 if not rp.can_fetch('Mozilla/5.0',u) or not rp.can_fetch('*',u): sys.exit('NOT READ: robots.txt says no')
 time.sleep(1)

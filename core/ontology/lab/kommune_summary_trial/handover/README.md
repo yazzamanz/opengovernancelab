@@ -13,3 +13,5 @@ The scripts point at a folder in the session that wrote them (`/tmp/claude-0/s/.
 **Measured:** about 245,000 tokens to write and 146,000 to read one summary, 36,000 for the later readings. The search cost about 18,000 per kommune.
 
 **What helped most:** the council's decision in the writer's hand from the start, the list of faults, and corrected texts as the model to follow. An old text with the faults in it is copied, faults and all.
+
+**A fault, mended on 25 December about 21:00 UTC.** The first `read.py` missed the first rule in a robots.txt that begins with an invisible mark (a byte order mark). Because of that it opened pages on innsynpluss.onacos.no (meeting overviews for Birkenes, Kåfjord, Os and Røros), which closes itself to all programs. Use this version, not an earlier copy. No text that is live or in #734 rests on that site; one point in the draft for Birkenes did, and it is out. `held_back_4216.json` in the folder above is the old draft, with that point in it: do not use it.
