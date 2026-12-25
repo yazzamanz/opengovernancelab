@@ -118,8 +118,11 @@ def circulars_of(rows: Rows) -> list[dict[str, Any]] | None:
         row[r["stands_in"]] += 1
         row["law_changed"] += r["law_today"] == "changed"
         laws.setdefault(r["circular_id"], Counter())[r["section_document_id"]] += 1
+    names = {d["id"]: d["short_title"] or d["title"] for d in rows("document")}
     for of, row in out.items():
-        row["document_id"] = laws[of].most_common(1)[0][0]   # a circular can be about several laws: the one with most of its requirements
+        row["document_id"] = laws[of].most_common(1)[0][0]
+        # a circular can be about several laws, and its requirements stand on the page of each
+        row["laws"] = [{"document_id": law, "title": names[law], "requirements": n} for law, n in sorted(laws[of].items(), key=lambda p: (-p[1], p[0]))]
     return [out[k] for k in sorted(out)]
 
 
