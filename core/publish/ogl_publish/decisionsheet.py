@@ -235,7 +235,7 @@ def are_passages(value: Any) -> bool:
 def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
     where = f"facts.{name}"
     kind = fact.get("from") if isinstance(fact, Mapping) else None
-    if not isinstance(kind, str) or kind not in FACTS or set(fact) != FACTS[kind] or not _text(fact["statement"]):
+    if not isinstance(kind, str) or kind not in FACTS or set(fact) - ({"ssb"} if kind == "source" else set()) != FACTS[kind] or not _text(fact["statement"]):
         yield "form", f"{where}: not a fact from section, source or build"
         return
     if kind == "section":
@@ -249,6 +249,8 @@ def _fact_faults(name: str, fact: Any) -> Iterator[tuple[str, str]]:
         yield "form", f"{where}: read_on is not a day"
     if kind == "source" and not are_passages(fact["passages"]):
         yield "form", f"{where}: passages is a list of at most {PASSAGES} texts, each the source's own words, {SHORTEST_PASSAGE} to {LONGEST_PASSAGE} letters and unshortened; empty when we have none"
+    if kind == "source" and "ssb" in fact and not ssbexact.is_look(fact["ssb"], fact["url"]):
+        yield "form", f"{where}: ssb names contents, regions and years of the table at its address"
     if kind == "build" and (not _text(fact["table"]) or not _text(fact["column"]) or not isinstance(fact["key"], Mapping) or not fact["key"]):
         yield "form", f"{where}: a figure of the build is named by table, key and column"
     elif kind == "build" and _figures_of(fact) is None:
@@ -433,7 +435,7 @@ def check(sheet: Mapping[str, Any], sources: Sources, tables: Mapping[str, Any],
             places[name] = written(values[name], found["figure"]["unit"])
             made |= {"statement": fact["statement"].replace("{value}", places[name]), **found}
         else:
-            made |= {k: fact[k] for k in ("statement", "publisher", "title", "url", "read_on", "passages")}
+            made |= {k: fact[k] for k in ("statement", "publisher", "title", "url", "read_on", "passages")} | {"exact": [ssbexact.looked_at(fact["ssb"], fact["url"])] if "ssb" in fact else []}
         facts[name] = made
     if not any(sheet["facts"][n]["from"] == "build" and n not in values for n in _used(sheet)) and values and (now := fingerprint(values)) != sheet["figures_sha256"]:
         reasons.append(f"figures_changed: {now}")

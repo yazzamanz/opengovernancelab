@@ -38,6 +38,11 @@ Asks for nothing. Reads the list of all consultations (the file ``consultations`
 their browser, since the site refuses programs that file. Keeps the consultations sent, or with a deadline, in the year before
 the day it was saved, or later. Writes ``consultation_list.jsonl``, with ministry, deadline and status, and its manifest.
 
+    python -m regjeringen fetch-list --out FOLDER
+
+Asks for that list itself, after robots.txt, and only when robots.txt answers and does not close it; otherwise exit code 2 and
+nothing is written. Puts the file in ``FOLDER``, named by the day, for ``saved-list`` to read.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 the source could not be read (nothing is written).
 """
@@ -56,6 +61,7 @@ from collections import Counter
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from public_services.http import RedirectRefused
 
@@ -616,6 +622,25 @@ def run_feed(out: Path, get: report.Get = report.http_get, retrieved_at: str | N
     return manifest
 
 
+def run_fetch_list(out: Path, get: report.Get = report.http_get, robots: Callable[[str], tuple[int | None, bytes]] = report.robots_get) -> dict:
+    """The site's list of all consultations as a file, by a program, the day the site allows it. robots.txt is read first."""
+    if reason := feed.closed_by(*robots(feed.ROBOTS), agent=report.AGENT, address=consultations.URL):
+        raise report.SourceError(f"the list was not asked for: {reason}")
+    body = get(consultations.URL)
+    if body is None:
+        raise report.SourceError(f"{consultations.URL} does not exist")
+    try:
+        rows = consultations.rows(body)
+    except consultations.FileError as error:
+        raise report.SourceError(f"what came is not the list: {error}") from error
+    if not rows:
+        raise report.SourceError("the list has no rows")
+    day = datetime.now(ZoneInfo("Europe/Oslo")).date().isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{day}.csv").write_bytes(body)
+    return {"file": str(out / f"{day}.csv"), "rows": len(rows), "requests": 2, "ok": True}
+
+
 LIST_DAYS_BACK = 365
 # Consultations whose title names a private person. They are left out whole (AGENTS.md, rule 3), by the number of their page.
 NAMES_A_PERSON = frozenset({"3164414"})
@@ -701,6 +726,8 @@ def main(argv: list[str] | None = None) -> int:
     seven.add_argument("file", type=Path)
     seven.add_argument("--saved-on", required=True, help="the day the file was saved, YYYY-MM-DD")
     seven.add_argument("--out", type=Path, required=True)
+    eight = commands.add_parser("fetch-list", help="ask for that list, only when the site's robots.txt answers and allows it")
+    eight.add_argument("--out", type=Path, required=True, help="the folder the file is put in, named by the day")
     args = parser.parse_args(argv)
     try:
         if args.command == "proposition-statements":
@@ -715,6 +742,8 @@ def main(argv: list[str] | None = None) -> int:
             manifest = run_pages(args.out, args.index, args.cache, args.year, args.limit, args.page_id, retrieved_at=args.retrieved_at)
         elif args.command == "consultation-feed":
             manifest = run_feed(args.out, retrieved_at=args.retrieved_at)
+        elif args.command == "fetch-list":
+            manifest = run_fetch_list(args.out)
         elif args.command == "saved-list":
             manifest = run_saved_list(args.out, args.file, args.saved_on)
         elif args.command == "consultations":

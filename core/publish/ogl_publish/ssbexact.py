@@ -11,6 +11,7 @@ each other. A figure this module has no selection for gets no part, and keeps it
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 from urllib.parse import quote
@@ -27,6 +28,10 @@ ARTS = {"net": ("AGD2", "netto utgift"), "gross": ("AGD10", "brutto utgift"), "o
         "transfers": ("AG34", "overføringer"), "user_fees": ("A600", "brukerbetaling"), "operating_income": ("AGD14", "driftsinntekter")}
 KEYS = {"net_operating_result": ("AGD23", "netto driftsresultat"), "free_reserve": ("56", "disposisjonsfond"), "net_loan_debt": ("KG31", "netto lånegjeld"),
         "uncovered_overspending": ("5900", "merforbruk i driftsregnskapet"), "net_interest": ("AGD97", "netto renter")}
+
+# A line of cost -> SSB's table of its users, the figure, and the choice in every other variable. As ``ssb_pxweb.users`` reads them.
+USERS = {"cost:barnehage": ("14522", "KOSbhgbarn0000", {"KOKalder0000": "F001-005", "KOKeierforhold0000": "0", "KOKoppholdstid0000": "0000"}, "barn i barnehage")}
+_STATBANK = re.compile(r"https://www\.ssb\.no/statbank/table/(\d{5})")
 
 
 def _address(table: str, select: Sequence[tuple[str, str]]) -> str:
@@ -102,6 +107,28 @@ def owned_area(region: str, year: str, value: float) -> dict[str, Any]:
                                       ("valueCodes[ContentsCode]", "KOSareal0000"), ("valueCodes[Tid]", year)])}
 
 
+def users(region: str, cost_id: str, year: str, value: float) -> dict[str, Any] | None:
+    """How many used the service in the kommune, for the lines of cost whose count is one row at SSB."""
+    if cost_id not in USERS:
+        return None
+    table, contents, choice, words = USERS[cost_id]
+    return {"label": f"{words[0].upper()}{words[1:]}, {year}", "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *((f"valueCodes[{k}]", v) for k, v in choice.items()), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", year)]), "value": value, "rows": 1}
+
+
+def is_look(look: Any, url: str) -> bool:
+    """Whether ``look`` says which figures of the KOSTRA table at ``url`` a sentence was read from: which figures, whose, and for which years. It holds no figure itself."""
+    return bool(_STATBANK.fullmatch(url)) and isinstance(look, Mapping) and set(look) == {"contents", "regions", "years"} and all(
+        isinstance(look[k], list) and look[k] and all(isinstance(v, str) and re.fullmatch(form, v) for v in look[k])
+        for k, form in (("contents", r"KOS\w+"), ("regions", rf"\d{{4}}|{COUNTRY_OF_KOMMUNER}"), ("years", r"\d{4}")))
+
+
+def looked_at(look: Mapping[str, Any], url: str) -> dict[str, Any]:
+    """The address of the figures a sentence was read from, on one page. ``value`` is null: the sentence tells them in words, and we show no figure to hold against SSB's."""
+    whose = "kommunen og landet" if len(look["regions"]) > 1 else "landet" if look["regions"] == [COUNTRY_OF_KOMMUNER] else "kommunen"
+    return {"label": f"{whose}, {' og '.join(look['years'])}", "url": _address(_STATBANK.fullmatch(url).group(1), [("valueCodes[KOKkommuneregion0000]", ",".join(look["regions"])),
+            ("valueCodes[ContentsCode]", ",".join(look["contents"])), ("valueCodes[Tid]", ",".join(look["years"]))]), "value": None, "rows": len(look["contents"]) * len(look["regions"]) * len(look["years"])}
+
+
 def parts_of(table: str, column: str, row: Mapping[str, Any], line: Mapping[str, Any], of_today: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The parts behind one figure of the build: ``row`` holds it, ``line`` is its row in service_area_cost, and ``of_today`` its kommune's row in service_area_cost_kommune."""
     region, group = row["region_code"], (line.get("group_id") or "").removeprefix("group:age:")
@@ -110,7 +137,9 @@ def parts_of(table: str, column: str, row: Mapping[str, Any], line: Mapping[str,
         return [p for p in then if p]
     today = [residents(region, group, line["residents_year"], of_today["residents"])] if group and line.get("residents_year") and of_today.get("residents") is not None else []
     spent = [spending(region, line.get("functions") or (), "net" if column not in ARTS else column, line["year"], of_today["net" if column not in ARTS else column])] if line.get("year") and of_today else []
-    if table == "service_area_cost_kommune":
+    if table == "service_area_cost_kommune" and column == "users":
+        found = [users(region, row["cost_id"], line["users_year"], row["users"])] if line.get("users_year") else []
+    elif table == "service_area_cost_kommune":
         found = today if column == "residents" else spent if column in ARTS else [*spent, *today] if column == "net_kroner_per_resident" else []
     else:
         found = [*spent, *today, *then]  # a sum of ours: what was spent, on how many, and how many there will be

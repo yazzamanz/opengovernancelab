@@ -203,12 +203,16 @@ beside stortinget ask_stortinget_all
 MINISTRY_LISTS="${OGL_MINISTRY_LISTS_DIR:-core/connectors/regjeringen/saved}"
 ask_ministries() {
   if [ -s "$HEARDIR/consultation_feed.jsonl" ]; then return 0; fi
-  local saved
-  saved=$(ls "$MINISTRY_LISTS"/????-??-??.csv 2> /dev/null | tail -n 1) || true
-  if [ -n "$saved" ] && "$PYTHON" -m regjeringen saved-list "$saved" --saved-on "$(basename "$saved" .csv)" --out "$HEARDIR"; then
-    mv "$HEARDIR/consultation_list.jsonl" "$HEARDIR/consultation_feed.jsonl"
-    return 0
-  fi
+  local list fetched="$WORK/ministry-list"
+  # Today's list when the site lets a program have it (robots.txt is read first), and else the newest one a person saved.
+  rm -rf "$fetched"
+  "$PYTHON" -m regjeringen fetch-list --out "$fetched" || true
+  for list in "$(ls "$fetched"/????-??-??.csv 2> /dev/null | tail -n 1)" "$(ls "$MINISTRY_LISTS"/????-??-??.csv 2> /dev/null | tail -n 1)"; do
+    if [ -n "$list" ] && "$PYTHON" -m regjeringen saved-list "$list" --saved-on "$(basename "$list" .csv)" --out "$HEARDIR"; then
+      mv "$HEARDIR/consultation_list.jsonl" "$HEARDIR/consultation_feed.jsonl"
+      return 0
+    fi
+  done
   if ! "$PYTHON" -m regjeringen consultation-feed --out "$HEARDIR"; then : > "$HEARDIR/consultation_feed.jsonl"; fi
 }
 beside ministries ask_ministries

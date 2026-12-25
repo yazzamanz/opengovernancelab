@@ -193,6 +193,8 @@ def main(argv: list[str]) -> int:
         whole.append(("/meeting-steps", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_prototype'").fetchone():
+        whole.append(("/service-prototypes", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
