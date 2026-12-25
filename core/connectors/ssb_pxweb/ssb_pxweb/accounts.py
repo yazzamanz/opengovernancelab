@@ -10,8 +10,9 @@ down unchanged, in 1000 kroner:
 
 And one table over the last five years, each cell beside SSB's figure for the whole country:
 
-* **12143**: three key figures of the kommune's economy in per cent of gross operating income: net operating
-  result, the free reserve (disposisjonsfond) and net loan debt. A kommune that got a new number has no figure
+* **12143**: five key figures of the kommune's economy in per cent of gross operating income: net operating
+  result, the free reserve (disposisjonsfond), net loan debt, the overspending not yet covered (merforbruk, below zero
+  when there is any) and net interest. A kommune that got a new number has no figure
   for the years before; SSB's mark for that is kept and it is never read as zero.
 
 And what each kommune spends on **every** function of 12367, net and gross, in one record per kommune (``function_spending``),
@@ -61,6 +62,8 @@ KEY_FIGURES = {
     "AGD23": "net operating result (netto driftsresultat)",
     "56": "free reserve (disposisjonsfond)",
     "KG31": "net loan debt (netto lånegjeld)",
+    "5900": "overspending in the operating accounts not yet covered (merforbruk)",
+    "AGD97": "net interest (renter, netto)",
 }
 KEY_FIGURE_YEARS = 5
 

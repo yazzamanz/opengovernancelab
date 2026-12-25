@@ -139,7 +139,7 @@ KOMMUNE_KEY_FIGURE = Table(
     key=("region_code", "figure", "year"),
     columns=(
         Column("region_code", nullable=False), Column("region_name", nullable=False),
-        Column("figure", nullable=False, description="net_operating_result, free_reserve or net_loan_debt"),
+        Column("figure", nullable=False, description="net_operating_result, free_reserve, net_loan_debt, uncovered_overspending (below zero when the kommune has any, as SSB writes it) or net_interest"),
         Column("year", nullable=False, description="the accounting year"),
         Column("value", "real", description="per cent of the kommune's gross operating income; empty when SSB gives none, for example for the years before the kommune got its number"),
         Column("country", "real", description="the same figure for the kommuner of the whole country, as SSB gives it"),
@@ -166,7 +166,7 @@ KOMMUNE_FUNCTION_SPENDING = Table(
         Column("year", nullable=False, description="the accounting year"),
         Column("net", "integer", description="net operating expenditure, 1000 kr (AGD2)"), Column("gross", "integer", description="gross operating expenditure, 1000 kr (AGD10)"),
     ))
-KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt")
+KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt", "uncovered_overspending", "net_interest")
 WHOLE = "group:age:all"
 
 

@@ -1119,7 +1119,9 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
               "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief")
+ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
+            "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_brief", "robek_register", "robek_kommune")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1132,12 +1134,19 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "key_figures": [], "population": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "key_figures": [], "population": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
                 found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+    if _has_table(db, "robek_register") and _has_table(db, "robek_kommune"):
+        register = {k: v for k, v in dict(db.execute('SELECT * FROM "robek_register"').fetchone()).items() if k != "id"}
+        listed = {row["region_code"]: row for row in db.execute('SELECT * FROM "robek_kommune"')}
+        for key, kommune in found.items():   # a kommune that is not in the register has listed false, with the same day
+            row = listed.get(key)
+            notice = {"grounds": json.loads(row["grounds"]), **{f: row[f] for f in ("notice_dated", "notice_publisher", "notice_url")}} if row is not None and row["notice_url"] else None
+            kommune["robek"] = {**register, "listed": row is not None, "notice": notice}
     return found
 
 
@@ -1147,7 +1156,8 @@ def kommune(request: Request) -> Answer:
     found = kommuner_of(request.db, code)
     if code not in found:
         raise ApiError(404, f"no kommune {code!r} has figures of its own in this build")
-    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=(KOMMUNE_IS,))
+    caveats = (KOMMUNE_IS, ROBEK_IS) if found[code]["robek"] else (KOMMUNE_IS,)
+    return Answer(found[code], KOMMUNE_TABLES, statements=KOMMUNE_STATEMENTS, caveats=caveats)
 
 
 COUNTRY_RULES_ARE = ("The counts are of sections, each counted once however many readers found it: both lists of possible duties (/v1/duties and /v1/more-duties) are added together, so they are higher "
@@ -1171,7 +1181,7 @@ def country_tables(db: sqlite3.Connection) -> tuple[str, ...]:
 
 
 def country_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
-    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
+    said = ((COUNTRY_RULES_ARE, "duty_candidate"), (REQUIREMENTS_ARE, "circular_requirement"), (COUNTRY_ECONOMY_IS, "kommune_key_figure"), (ROBEK_IS, "robek_register"), (COUNTRY_SERVICES_ARE, "kommune_function_spending"), (FORECAST_IS, "service_area_forecast_kommune"),
             (COUNTRY_BRIEF_IS, countrybrief.KIND))
     return tuple(words for words, table in said if _has_table(db, table))
 
@@ -3262,6 +3272,8 @@ NORWEGIAN: dict[str, str] = {
                       "Utgiften er SSBs netto tall (tabell 12367) for hver linje, og beløpet per innbygger er det tallet delt på innbyggerne i aldersgruppen, regnet ut av "
                       "prosjektet. Hvilke kommuner en side sier ligner, følger av grenser som står på siden og som leseren kan flytte. Det er ikke en inndeling fra SSB. "
                       "Ulik utgift er verken sløsing eller kvalitet: behov, avstander, lønn og føring av regnskapet spiller også inn. Framskrivingen for en liten kommune er usikker."),
+    ROBEK_IS: ("ROBEK er statens register over kommuner der staten kontrollerer budsjettet og godkjenner lån (kommuneloven kapittel 28). Listen er én utgave av departementets side, med dato, lest fra en kopi som er navngitt. "
+               "Kommuner kan ha kommet til eller gått ut siden. SSBs tall for merforbruk teller kommunen med foretakene, og loven teller bare kommunekassen. Tallet avgjør derfor ikke om en kommune skal stå i registeret."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -3466,6 +3478,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COUNTRY_ECONOMY_IS: "Nøkkeltallene er SSBs; antall, medianer og summer har vi regnet ut, og ingenting her er en rangering.",
     COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
+    ROBEK_IS: "ROBEK-listen er én datert utgave, og kommuner kan ha kommet til eller gått ut siden.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
 }
