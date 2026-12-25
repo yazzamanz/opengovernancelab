@@ -20,7 +20,7 @@ def test_the_parts_of_a_sections_page_stand_in_the_readers_order():
 
 
 def test_the_figure_is_folded_and_the_text_is_open_unless_it_is_very_long():
-    figure = SHOWN[SHOWN.index('el("details", { class: "lawtext not-in-note" }'):]
+    figure = SHOWN[SHOWN.index('el("details", { class: "lawtext not-in-note with-graph" }'):]
     assert "open" not in figure[:figure.index("focusGraph(")], "the figure stands open"
     assert 'open: s.text && s.text.length < 2500 ? "" : null' in SHOWN
     assert 'class: "explorer"' not in SHOWN, "the figure and the counts no longer share a box at the top"

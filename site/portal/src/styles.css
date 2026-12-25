@@ -340,6 +340,12 @@
   .pager { margin: 10px 0 0; } .pager button { min-height: 40px; padding: 6px 14px; }
   .graphbox { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
   svg.graph { width: 100%; height: auto; display:block; }
+  /* The picture is 760 units wide and takes the width it is given, so its words shrink with it: the smallest are 11.5 px
+     (.n2), and are 12 px on the screen only when the picture is 794 px wide (760 * 12 / 11.5). Around it stand up to 96 px
+     (the page's margins, and on a section's page the box it is folded in), and a scrollbar can take 17 px: 907 px in all.
+     On a narrower screen the words cannot be read, on a phone they are 5 px high, so the picture is not shown there. The
+     lists on the page hold the same content. On paper it is drawn as before. (Issue #398.) */
+  @media screen and (max-width: 906px) { .graphbox, .with-graph { display: none; } }
   svg.graph .edge { stroke-width: 2; fill: none; }
   svg.graph .dashed, .swatch.dashed { stroke-dasharray: 7 5; }
   svg.graph .dotted, .swatch.dotted { stroke-dasharray: 2 5; }
