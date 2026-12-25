@@ -83,6 +83,12 @@ def changed(change) -> dict:
 
 # --- a sheet that holds -----------------------------------------------------------------------------------------------
 
+def test_a_sheet_may_propose_to_move_money_between_budgets(tmp_path: Path):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    build = build_with(tmp_path, changed(lambda s: s["options"][0]["what"].update(text="Flytt pengene fra skolen til omsorgen.")))
+    assert failed(build) == [] and len(build.rows("decision_sheet")) == 1
+
+
 def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
     build = build_with(tmp_path, sheet(), draft())
     assert failed(build) == []

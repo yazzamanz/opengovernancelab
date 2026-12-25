@@ -151,6 +151,11 @@ def test_one_fault_keeps_the_whole_brief_out_and_says_why(figures: Figures, chan
     assert reason in judged(figures, change)
 
 
+def test_a_brief_may_propose_to_move_money_between_budgets(figures: Figures):
+    """The owner on 25 Dec 2026 took back the "no" to such proposals."""
+    assert judged(figures, lambda b: b["decisions"][0]["options"][0].update(title="Flytt penger fra skolen til omsorgen")) == []
+
+
 @pytest.mark.parametrize("text, loose", [
     ("Fristen er 2. februar 2027, etter NOU 2026: 12.", []), ("Barn fra 6 til 15 år og folk over 80 år.", []), ("Planen for 2027–2030.", []),
     ("Det koster 2000 millioner.", ["2000"]), ("Det er 2026 innbyggere.", ["2026"]), ("Gjelden er 2030,5.", ["2030,5."]), ("Om 15 år.", ["15"]), ("Gebyret er 18 prosent høyere.", ["18"]),

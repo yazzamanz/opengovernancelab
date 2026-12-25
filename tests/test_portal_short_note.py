@@ -106,6 +106,13 @@ def test_a_roles_note_has_one_line_of_sources_and_not_the_list_they_stand_in(not
 
 
 @needs_chrome
+def test_the_line_of_sources_ends_with_one_full_stop(notes):
+    """QA on PR 724: SSB's line ends with a full stop of its own, and the note put a second one after it."""
+    assert not [name for name, note in notes.items() if isinstance(note, dict) and ".. Hentet via" in note.get("short", "")]
+    assert re.search(r'oneLine\(from\)\.replace\(/\\\.\$/, ""\)', (ROOT / "site/portal/src/note.js").read_text("utf-8"))
+
+
+@needs_chrome
 def test_a_nought_keeps_the_sentence_that_says_what_it_means(notes):
     noughts = [line for line in notes["lab"]["short"].split("\n") if line.startswith("- 0 ")]
     assert noughts and all(line.replace(" [Ikke validert]", "").count(".") >= 2 for line in noughts)
