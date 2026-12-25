@@ -362,3 +362,8 @@ regjeringen.no refuses programs from our cloud with a robot check. DayZero's liv
 
 A waiter that ran `while pgrep -f "qa/batch.sh Y24t"` matched its own shell, because that shell's command line holds the same words. So it waited forever, or ended at once with no output, and #748, a rule 3 fix, sat for twenty minutes.
 **Check:** a waiter waits on the outcome line in the earlier batch's output, and on `ps -eo args | grep "^bash …/batch.sh"`, never on `pgrep -f` with words from its own command. `$S/qa/after.sh` does this.
+
+## 25 Dec 2026, 23:02: a second production build stopped within 14 seconds
+
+The build after #748 ended in "error" 14 seconds after it started, with no message. That is before the build script runs, as at 18:30. So the live site kept a person's remark that #748 took out (rule 3).
+**Check:** after every merge that should deploy, a script waits for live `build.json` to change and then checks the changed data (for #748: `$S/qa/live748.py`). If no new build comes within 30 minutes, QA starts the next passed batch so that a new build runs. If a second one stops early too, QA tells operations, and the owner must read Netlify's build log, since QA has no Netlify access.
