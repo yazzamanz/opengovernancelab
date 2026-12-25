@@ -1210,7 +1210,8 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
     if _has_table(db, "kommune_brief"):
         for row in db.execute(f'SELECT * FROM "kommune_brief" {where} ORDER BY region_code', args):
             if row["region_code"] in found:
-                found[row["region_code"]]["brief"] = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF}
+                found[row["region_code"]]["brief"] = {**{f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF},
+                                                      "council_unread": json.loads(row["council_unread"]) if row["council_unread"] else None}
     if _has_table(db, "kommune_outlook_figure"):
         ties: dict[str, list[dict[str, Any]]] = {}
         for row in db.execute('SELECT t.*, d.title AS document_title, d.short_title AS document_short_title FROM "kommune_outlook_tie" AS t LEFT JOIN "document" AS d ON d.id = t.document_id ORDER BY t.ordinal'):

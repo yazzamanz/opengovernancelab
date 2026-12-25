@@ -307,7 +307,7 @@ def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
 def test_the_section_page_has_the_requirements_apart_from_the_duties():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("requirementsBlock(asked)") < page.index("rulingsBlock(rulings)") < page.index('id: "liste-plikt"')
-    assert page.count('"/circular-requirements").catch(notThere)') == 1 and '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449)
+    assert page.count('"/circular-requirements")') == page.count('"/circular-requirements").catch(notThere)') == 3 and '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449): the law's page, and the window in the pyramid for a law and for a circular (issue #711)
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     assert 'target: "liste-rundskrivkrav", mark: notReviewed' in around and "funnet av KI" in around   # the overview at the top leads down to them
     assert page.count("circularsOf(asked));") == 2   # the line of sources under the heading, for a section and for a law, names them

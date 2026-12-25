@@ -546,6 +546,14 @@ NO_SOURCE = "(Ingen kilde: dette har KI ikke funnet ut)"
 WRITTEN_BY_KI = "[Skrevet av KI]"  # before a heading: it names what follows and states nothing of its own
 
 
+def _council_unread(told: dict[str, Any]) -> str:
+    """The same words as brief.js councilUnread: the text rests on a proposal, or on no budget, since the council's own decision could not be read."""
+    dated = f", datert {day(told['dated'])}" if told["dated"] else ""
+    rest = (f"KI har i stedet lest {escape(told['read'])}{dated}. Det som står om budsjettet her, er forslag, og kan være endret." if told["read"]
+            else "KI har heller ikke lest noe forslag til budsjett for 2027.")
+    return "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. " + rest
+
+
 def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen", figures: str = "tall siden henter fra SSB") -> list[str]:
     """What a language model has written about one kommune, or one ministry, as brief.js shows it. Every line of it has its mark in front, since a tool
     may quote one line alone, and every statement has its sources after it. What the model is unsure of has no source, and says so."""
@@ -568,6 +576,7 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
 
     body = [f'<h2 id="ki">Oppsummert av KI for {escape(name)} {DRAFT}</h2>',
             p(f"Skrevet av KI ({by}). Ingen har validert teksten. «Gjengitt av KI» er det kilden sier, med KI-ens ord. Analyser og forslag er KI-ens egne. Folk vurderer og bestemmer."),
+            *([p(_council_unread(brief["council_unread"]))] if brief.get("council_unread") else []),
             p(f"<strong>{statement(brief['headline'])}</strong>"), ul(map(statement, brief["summary"])), f"<h3>Dette må {who} ta stilling til</h3>"]
     for d in brief["decisions"]:
         body += [f"<h4>{WRITTEN_BY_KI} {escape(d['title'])} ({escape(d['when'])})</h4>", p(statement(d["why"])), p("Alternativer fra ulike fag:"),
