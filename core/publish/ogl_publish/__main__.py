@@ -217,7 +217,7 @@ def _build(args: argparse.Namespace) -> int:
                             retrieved_at=rundskrivcomments.fetched_on(args.rundskriv_comments),  # a build can use an earlier copy (issue #432)
                             content_sha256=rundskrivcomments.records_sha256(args.rundskriv_comments), sha256_covers=rundskrivcomments.COVERS))
         # The ministries' circulars that are issued under one section, kept in the repository since regjeringen.no does not answer the build.
-        inputs.append(Input(name=rundskrivcomments.MINISTRY, path=str(rundskrivcomments.MINISTRY_FILE), source="regjeringen", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
+        inputs.append(Input(name=rundskrivcomments.MINISTRY, path=str(rundskrivcomments.MINISTRY_FILE), source="ministry-circulars", licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                             attribution=rundskrivcomments.ministries(), retrieved_at=rundskrivcomments.fetched_on(rundskrivcomments.MINISTRY_FILE),
                             content_sha256=rundskrivcomments.records_sha256(rundskrivcomments.MINISTRY_FILE), sha256_covers=rundskrivcomments.COVERS))
     for publisher, path in ((rundskrivcomments.UDIR, args.udir_guidance), (rundskrivcomments.NAV, args.nav_guides),
