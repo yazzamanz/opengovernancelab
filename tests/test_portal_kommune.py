@@ -23,7 +23,7 @@ from ogl_publish.store import load
 
 from test_kommune_brief import held, with_briefs
 from test_portal_layout import CHROME, Quiet
-from test_rundskriv_comments_portal import needs_node
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "site" / "portal" / "src" / "lab.js"
@@ -292,3 +292,13 @@ def test_nothing_about_the_hearings_stands_above_the_kommunes_own_picture(used: 
     day = used["openDay"]
     assert day["hearings"].startswith("Høringer som kan angå alle kommuner") and "1 høring med åpen frist" in day["hearings"] and day["button"] == "Høringer (1)"
     assert "Alstahaug" in day["above"] and not re.search(r"\d+ høring|Se høringene|kan angå", day["above"])   # the line of sources names the feed
+
+
+@needs_node
+def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
+    """Most kommuner have no summary from AI (issue #635). One line says so, and a request that failed is not told as that."""
+    line = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
+    assert text(line) == "Siden har ikke en oppsummering fra KI for Prøvestad nå. Du kan se hvordan det står til i alle kommuner eller lage en sak med tallene for kommunen."
+    assert [a["attrs"]["href"] for a in find(line, "a")] == ["#landet", "#arbeidsbenk/9999"]
+    view = LAB.read_text("utf-8")
+    assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")
