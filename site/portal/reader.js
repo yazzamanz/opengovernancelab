@@ -60,12 +60,13 @@ async function envelope(data, kind, page, extraCaveats) {
 }
 // An answer that holds a decree from Lovtidend on entry into force names that source and its caveat too (issue #283).
 const documentHasDecrees = d => !!(d.in_force_decrees || (d.will_be_repealed_by || []).some(r => r.in_force_decree));
-async function withDecrees(body, any) {
+// The caveat stands first, or last where the API puts it after the caveats on the rows themselves (issue #425).
+async function withDecrees(body, any, last) {
   if (!any) return body;
   const build = await file("build.json"), more = build.provenance.in_force_decrees || [];
+  const added = name => { const said = build[name].in_force_decrees || []; return last ? [...body[name], ...said] : [...said, ...body[name]]; };
   return { ...body, provenance: [...body.provenance, ...more].sort((x, y) => (x.input < y.input ? -1 : 1)),
-           caveats: [...(build.caveats.in_force_decrees || []), ...body.caveats], caveats_nb: [...(build.caveats_nb.in_force_decrees || []), ...body.caveats_nb],
-           caveats_nb_short: [...(build.caveats_nb_short.in_force_decrees || []), ...body.caveats_nb_short] };
+           caveats: added("caveats"), caveats_nb: added("caveats_nb"), caveats_nb_short: added("caveats_nb_short") };
 }
 function paged(rows, params) {
   const limit = Number(params.limit || 50), start = Number(params.after || 0);
@@ -538,7 +539,7 @@ async function staticApi(path, params) {
     const rows = (await reporting()).filter(r => (!params.asks_for || r.asks_for.includes(params.asks_for)) && (!params.recipient || r.recipients.includes(params.recipient))
       && (!params.kind || r.document_kind === params.kind));
     const [shown, page] = paged(rows, params);
-    return envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size });
+    return withDecrees(await envelope(shown, "reporting_duties", { ...page, rows: rows.length, documents: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
   // Possible outdated references, each with the checks made of it: one file holds every row, in the API's order.
   if (parts[0] === "outdated-references") {
@@ -554,7 +555,7 @@ async function staticApi(path, params) {
       if (params[name] && !known.includes(params[name])) throw new Error(name + " må være " + known.join(" eller "));
     const rows = (await powers()).filter(r => (!params.over || r.over === params.over) && (!params.power || r.power === params.power));
     const [shown, page] = paged(rows, params);
-    return envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size });
+    return withDecrees(await envelope(shown, "supervision_powers", { ...page, rows: rows.length, laws: new Set(rows.map(r => r.document_id)).size }), shown.some(r => r.in_force_decree), true);
   }
   if (parts[0] === "duty-candidates") {   // the rows behind the counts of kinds and levels below
     const kind = params.kind || "law";
@@ -724,8 +725,10 @@ async function staticApi(path, params) {
     if (parts[2] === "duty-service") return envelope((await dutyServices()).filter(r => r.section_id === section.id), "duty_services");
     if (parts[2] === "more-duties") return envelope((await moreDuties()).filter(r => r.section_id === section.id), "document_more_duties");
     if (parts[2] === "kor-duties") return korDuties(r => r.legal_basis.some(b => b.to_id === section.id));
-    if (parts[2] === "reporting-duties") return envelope((await reporting()).filter(r => r.section_id === section.id), "reporting_duties");
-    if (parts[2] === "supervision-powers") return envelope((await powers()).filter(r => r.section_id === section.id), "supervision_powers");
+    if (["reporting-duties", "supervision-powers"].includes(parts[2])) {   // a row has what a decree says of its law (issue #425)
+      const rows = (await (parts[2] === "reporting-duties" ? reporting() : powers())).filter(r => r.section_id === section.id);
+      return withDecrees(await envelope(rows, parts[2].replace("-", "_")), rows.some(r => r.in_force_decree), true);
+    }
     if (parts[2] === "service-types") return envelope((await file("service_types.json")).filter(t => t.legal_basis.some(b => b.section_id === section.id)), "service_type");
     if (parts[2] === "services") {
       const all = await file("section_services.json").catch(missing("Dette bygget har ingen tjenester ved paragrafene"));
