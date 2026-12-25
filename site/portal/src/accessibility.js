@@ -2,30 +2,20 @@
 // Says what was measured, when and with what, what the measuring cannot see, and what nobody has tested. The figures are
 // those of one run of scripts/accessibility_check.mjs and are changed only together with a new run. It is the project's own
 // account and never a certification (AGENTS.md rule 5).
-const ACCESSIBILITY_RUN = { day: "2026-12-24", routes: 57, widths: [1920, 2560, 375], axe: "4.14.1", build: "bb7fe0a4df4ca5a68", faults: 0,
-  open: 2345, openLow: 6, openLeft: 95, live: false };   // what axe could not decide, how much of it was too weak before it was put right (issue #390), and what is still undecided
-// That run also measured the graph in Utforsk (one route, 1204 places axe could not decide, 2 of them still undecided). The graph was taken away the same
-// day, so its share is taken out of the figures above, and what stands there now is measured apart below. openLow is what the run before it found.
+const ACCESSIBILITY_RUN = { day: "2026-12-25", routes: 67, widths: [1920, 2560, 375], axe: "4.14.1", build: "b3cf129dc0f345ea0", faults: 0,
+  open: 3319, openInUtforsk: 268, openLow: 6, openLeft: 137, live: true };   // what axe could not decide, its share in Utforsk, how much of it was too weak before it was put right (issue #390), and what is still undecided
+// openLow is what the first run found, in a graph in Utforsk that was later taken away.
 // The pages that came after that run, each measured for itself with --only (issue #620). A change that adds a page adds one line here, in alphabetical
-// order by route, and leaves the figures above alone; the page adds them up. A new run of the whole battery empties the list.
+// order by route, and leaves the figures above alone; the page adds them up. A new run of the whole battery empties the list. A line looks like this:
+//   { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
   { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
-  { route: "for", what: "siden for utrederen", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
-  { route: "for-departement", what: "siden for departementslederen", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
-  { route: "for-skjemaeier", what: "siden for skjemaeieren", day: "2026-12-24", build: "b70cd36b170d19adc", faults: 0, open: 9, left: 2 },
-  { route: "formotet", what: "listen over saker før møtet", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
-  { route: "formotet-sak", what: "siden «Før møtet» for én sak", day: "2026-12-24", build: "b7abec0a653c84f4c", faults: 0, open: 13, left: 0 },
-  { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
-  { route: "outdated-references", what: "listen over mulige utdaterte henvisninger", day: "2026-12-24", build: "bea9e2776e810904f", faults: 0, open: 11, left: 4 },
-  { route: "personvern", what: "siden om personvern", day: "2026-12-24", build: "b78137f3cd9e5de2e", faults: 0, open: 9, left: 2 },
-  { route: "utforsk", what: "lovpyramiden i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 172, left: 16 },
-  { route: "utforsk-tabell", what: "tabellen i Utforsk", day: "2026-12-24", build: "b005975424a204bce", faults: 0, open: 96, left: 0 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);
   return { ...run, routes: run.routes + apart.length, faults: run.faults + more("faults"), open: run.open + more("open"),
-    openInUtforsk: apart.filter(a => /^utforsk/.test(a.route)).reduce((n, a) => n + a.open, 0), openLeft: run.openLeft + more("left") };
+    openInUtforsk: run.openInUtforsk + apart.filter(a => /^utforsk/.test(a.route)).reduce((n, a) => n + a.open, 0), openLeft: run.openLeft + more("left") };
 }
 async function accessibilityView() {
   const r = measured(ACCESSIBILITY_RUN, MEASURED_APART), body = await api("/build").catch(() => null);
