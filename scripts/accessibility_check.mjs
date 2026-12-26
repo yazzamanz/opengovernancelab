@@ -46,6 +46,8 @@ export const ROUTES = [
   { name: "document", from: "section" },
   { name: "eu-act", from: "front" },
   { name: "changes", at: "changes" },
+  { name: "kommende-endringer", at: "kommende-endringer" },
+  { name: "kommende-endringer-alle", at: "kommende-endringer/alle", address: "kommende-endringer" },
   { name: "changed-sections", at: "changed-sections/service-types" },
   { name: "changed-doc", from: "changed-sections", kind: "document" },
   { name: "screening", at: "screening/regulations_under" },
@@ -64,6 +66,13 @@ export const ROUTES = [
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
   { name: "krav", from: "kommune-chosen" },
+  { name: "decision", from: "kommune-chosen" },
+  { name: "folkevalgt", at: "folkevalgt" },
+  { name: "folkevalgt-kommune", at: "folkevalgt/0301" },
+  { name: "folkevalgt-landet", at: "folkevalgt/landet/skole" },
+  { name: "folkevalgt-tema", at: "folkevalgt/0301/skole" },
+  { name: "formotet", at: "formotet" },
+  { name: "formotet-sak", from: "formotet", address: "formotet", kind: "formotet" },
   { name: "arbeidsbenk", at: "arbeidsbenk/0301" },
   { name: "arbeidsbenk-sak", from: "arbeidsbenk", address: "arbeidsbenk", kind: "arbeidsbenk" },
   { name: "arbeidsbenk-svar", from: "horinger", address: "arbeidsbenk", kind: "arbeidsbenk" },
@@ -71,13 +80,29 @@ export const ROUTES = [
   { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
   { name: "arbeidsbenk-paragrafer", at: "arbeidsbenk/paragraf" },
   { name: "arbeidsbenk-utredning", from: "arbeidsbenk-paragrafer", address: "arbeidsbenk", kind: "arbeidsbenk/paragraf" },
+  { name: "farekart", at: "farekart" },
+  { name: "farekart-kommune", at: "farekart/4601" },
+  { name: "for", at: "for/utreder" },
+  { name: "for-skjemaeier", at: "for/skjemaeier" },
+  { name: "for-departement", at: "for/departement" },
+  { name: "arbeidsbenk-stortinget", at: "arbeidsbenk/stortinget" },
+  { name: "arbeidsbenk-bakgrunn", from: "arbeidsbenk-stortinget", address: "arbeidsbenk", kind: "arbeidsbenk/stortinget" },
+  { name: "arbeidsbenk-naering", at: "arbeidsbenk/naering" },
+  { name: "arbeidsbenk-varsel", from: "arbeidsbenk-naering", address: "arbeidsbenk", kind: "arbeidsbenk/naering" },
+  { name: "arbeidsbenk-motet", at: "arbeidsbenk/motet" },
+  { name: "arbeidsbenk-sjekk", at: "arbeidsbenk/motet/5601" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
   { name: "more-duties", at: "more-duties" },
+  { name: "duty-services", at: "duty-services" },
   { name: "supervision", at: "supervision" },
+  { name: "mulige-feil", at: "mulige-feil" },
+  { name: "mulige-feil-hos", at: "mulige-feil/hos/" + encodeURIComponent("Kommunal- og distriktsdepartementet") },
+  { name: "outdated-references", at: "outdated-references" },
   { name: "reporting", at: "reporting" },
   { name: "kor-duty", from: "reporting" },
+  { name: "landet", at: "landet" },
   { name: "departementer", at: "departementer" },
   { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
@@ -90,10 +115,13 @@ export const ROUTES = [
   { name: "lab", at: "lab" },
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
+  { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
+  { name: "om-prosjektet", at: "om-prosjektet" },
   { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
+  { name: "personvern", at: "personvern" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
 ];
@@ -209,6 +237,14 @@ async function open(context, address, at) {
     // #utforsk and #feedback put the focus elsewhere. A view that never takes it is left to the walk to report.
     if (at && !/^(utforsk|feedback)(\/|$)/.test(at))
       await page.waitForFunction(() => document.activeElement && document.activeElement.id === "view", null, { timeout: 15000 }).catch(() => {});
+    // The front page never takes the focus, and #feedback and #utforsk lie under and over a view, so the wait above says nothing
+    // of them. A page is there when it has its heading, says "Henter …" nowhere, and its text has stood still for half a second.
+    await page.waitForFunction(() => {
+      const waits = [...document.querySelectorAll("p")].some(p => p.textContent.startsWith("Henter …") && p.getClientRects().length);
+      const size = document.querySelector("h1") && !waits ? document.body.textContent.length : -1;
+      if (size !== window.__size) { window.__size = size; window.__since = performance.now(); }
+      return size >= 0 && performance.now() - window.__since > 500;
+    }, null, { timeout: 15000, polling: 100 }).catch(() => {});
     await page.evaluate(inPage);
     return page;
   } catch (error) { await page.close(); throw error; }

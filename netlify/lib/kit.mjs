@@ -37,7 +37,7 @@ export async function kitOf(env, context) {
       drop: key => blobs.delete(key),
       keys: async prefix => (await blobs.list({ prefix })).blobs.map(blob => blob.key),
     },
-    send: ({ to, subject, text, stop }) => post.sendMail({ from: { name: "Lovgraf Norge", address: env.NOTICE_SMTP_USER }, to, subject, text,
+    send: ({ to, subject, text, stop }) => post.sendMail({ from: { name: "Forvaltningstvilling Norge", address: env.NOTICE_SMTP_USER }, to, subject, text,
       headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click", "Auto-Submitted": "auto-generated" } }),
   };
 }

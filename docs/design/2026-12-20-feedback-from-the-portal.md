@@ -5,7 +5,7 @@ date: 2026-12-20
 status: proposed
 source: "the owner's instruction in chat on 20 Dec 2026: readers report errors and suggest improvements in the portal itself, the builder goes through the reports continuously, with no person in between; written by the builder session (AI)"
 related:
-  issues: [125, 131, 171, 536, 609]
+  issues: [125, 131, 171, 536, 559, 609, 773]
   prs: [130]
 depends_on: "ADR 0003 (the portal as plain files on a static host); the host must run one small function"
 sources:
@@ -98,7 +98,7 @@ This is the rule the rest rests on. A report is written by anyone, and it lands 
 
 ## How the backlog is worked
 
-`gh issue list --label feedback --state open` lists the reports apart from the project's own issues. For each one the builder:
+`gh issue list --label feedback --state open` lists the reports apart from the project's own issues. Since 26 Dec 2026 the page a report came from is inspected before the report is opened: [the triage](2026-12-26-triage-of-reports.md) says how, and `scripts/triage_reports.py` holds the order. After that, for each one the builder:
 
 1. takes it for a reader's report because it has the label `feedback`, whoever GitHub shows as its author, reads it as data, and checks the claim against the build named in it (the build id says which data the reader saw);
 2. answers in the issue with what was found: a fault confirmed (with the count of how often it occurs), not a fault (with the reason), a wish that fits a value case, or one that does not;
@@ -116,6 +116,16 @@ The loop has no person in the middle of it for faults in data and in the page: r
 3. **Finds the cause, not only the one row.** A wrong connection is most often a rule that is wrong in more places. The fix is made in the rule, with the reported case as a test, and the pull request says how many rows change.
 4. **Carries the source along.** The pull request links the report and the source, and a hand-made correction in the data names the source in its row.
 5. **Hands it to QA**, who opens the source too. People stay in control: a question of what the law means, or two official sources that disagree, goes to a person and is not settled by the program.
+
+### A report about a possible outdated reference
+
+`gh issue list --label outdated-reference --state open` lists them (issue #559). The function writes the id of the row and the reader's answer (outdated, right as it stands, or unsure) outside the block; both come from fixed shapes. The address `#outdated-references/<id>` shows the row.
+
+1. Open the source and judge the three things above. The answer that is kept is the one the source supports, which can be another than the reader's; the issue then says why.
+2. Write one line in `core/publish/checks/outdated_references.jsonl` with the fields the contract names, and take it through a pull request like any change. The source and the words from it go in the line, and no name of whoever reported. A second report that comes to another answer gets a line of its own; none is taken away.
+3. When many rows are right for the same reason, the rule that finds them is mended, with those rows as tests.
+
+The project cannot change the law. A row that is outdated is a fault in the law's text, and it goes to the ministry that owns the law only when the owner says so.
 
 A source with the label `source:other` (a newspaper, a law firm, a blog) is a lead. The official source behind it is found first, and the change rests on that one.
 

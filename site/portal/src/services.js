@@ -103,6 +103,7 @@ function lawQuote(r, again) {
   if (r.failed) return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name)), notFetched("lovteksten", again));
   return el("div", { class: "lawquote" }, el("h3", {}, link("section/" + enc(r.basis.section_id), name), r.section && sectionOwnTitle(r.basis.section_number, r.section.title) ? " " + sectionOwnTitle(r.basis.section_number, r.section.title) : "", " ",
       el("span", { class: "tag" }, "handler om " + (ROLE[r.basis.role] || r.basis.role))),
+    r.section ? pictureNote(r.section.document, r.section) : null,
     sectionText(r.section && r.section.document, r.section, "Vi har ikke teksten til denne paragrafen i dataene."),
     r.documents.length ? [el("p", {}, el("strong", {}, "Forskrifter som er gitt med hjemmel i denne paragrafen (" + number(r.documents.length) + "):")),
       el("ul", { class: "list" }, r.documents.slice(0, 12).map(d => el("li", {}, link("document/" + enc(d.from_document_id), docName(d.from_document_title, d.from_document_short_title))))),
@@ -153,14 +154,17 @@ async function serviceTypeView(id) {
   const quote = r => { const node = lawQuote(r, askAgain); if (r.failed) waiting.set(node, r.basis); return node; };
   const askAgain = () => { const now = [...waiting]; waiting.clear(); return Promise.all(now.map(async ([node, b]) => node.replaceWith(quote(await readOrFailed(b))))); };
   const build = await buildBasisBlock(t.id);   // null when the build has none
+  const lists = await checklistsOn(t.id);   // null for a service without checklists
   visit(short(t.label, 30));
+  const heard = el("div", {});   // open hearings with words for the service (hearings.js)
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), typesByAi([t], "Navn, mottakere og paragrafer er skrevet"), " ", el("span", { class: "tag" }, "ytes av " + (PROVIDER[t.level] || t.level))),
     el("p", { class: "overline" }, "Tjenester og lovhjemler"), el("h1", { class: "small" }, t.label),
     typeDescription(t.description),
     t.recipients ? el("p", {}, "For: " + t.recipients) : null,
     reviewIt(),
     el("p", {}, link("service-types", "Alle tjenestetypene"), t.service_area_id ? [" · ", link("service-area/" + enc(t.service_area_id), "Brukere og kostnad for tjenesteområdet")] : null, build ? [" · ", link("build-basis", "Hva vi har for hver tjeneste")] : null),
-    build && build.node,
+    heard,
+    build && build.node, build && build.body && build.body.data.basis ? null : await demoBlock(t.id, "h2"), lists && lists.node,
     el("section", { class: "group" }, el("h2", { class: "small" }, "Paragrafer prosjektet har funnet for tjenesten (" + number(t.legal_basis.length) + ")"),
       el("p", { class: "soft" }, "Det er prosjektet som har vurdert hva hver paragraf handler om. Det er ikke noe loven eller en myndighet har sagt."),
       el("ul", { class: "list" }, t.legal_basis.map(typeBasisItem))),
@@ -175,7 +179,8 @@ async function serviceTypeView(id) {
     groupingBlock(t),
     t.kostra_functions.length ? el("p", { class: "soft", "data-in-full": "" }, "KOSTRA-funksjon " + t.kostra_functions.join(", ") + " (prosjektets lesning av funksjonsnavnene, ikke kontrollert mot KOSTRA-veilederen).") : el("p", { class: "soft" }, "Vi har ikke funnet ut hvilken KOSTRA-funksjon tjenesten hører til."),
     caveats(body));
-  foot(quotedOnly(body), build && build.body);
+  putHearingsAbout(heard, "service", t.id);
+  foot(quotedOnly(body), build && build.body, lists && lists.body);
 }
 async function catalogueView() {
   const rows = [];
@@ -308,7 +313,8 @@ async function serviceAreaView(id, line) {
       ...(some("residents") ? [{ head: "Innbyggere i aldersgruppen", number: true, value: r => r.residents }, kr("Netto per innbygger i gruppen", "net_kroner_per_resident")] : []),
     ], rows, { id: "kommune", label: "Finn en kommune", hint: "Skriv navnet", sort: 0, empty: "Ingen kommune med tall passer." });
     table.append(...kommuneListHead(id, a, chosen, rows.length), list);
-    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."));
+    table.append(el("p", { class: "soft" }, "Rekkefølgen er din egen; tabellen vurderer ingenting. En strek betyr at SSB ikke oppgir tallet for kommunen. Det er ikke det samme som null."),
+      ssbTables("12367", ...(rows.some(r => r.residents) ? ["07459"] : []), ...(chosen.users_label && chosen.users_table ? [chosen.users_table.replace(/^ssb:table:/, "")] : [])));
   }
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), notReviewed(), el("span", { class: "tag" }, "ytes av " + (LEVEL[a.level] || a.level))),
     el("p", { class: "overline" }, "Brukere og kostnad"), el("h1", { class: "small" }, a.label),
@@ -381,7 +387,7 @@ function forecastOfLine(l, name, links, told) {
     l.residents ? number(l.residents) + " innbyggere " + groupWords(l.group_id) + " i " + l.residents_year + ", " + number(l.net_kroner_per_resident) + " kr netto per innbygger i gruppen." : "");
   const note = l.group_id && planningGroup(links, l.group_id) ? planningNote(l.group_id) : null;
   if (!years.length || !l.residents) return el("section", { class: "group", "data-short": shortOfLine(l) }, head, today, note, costElements(l),
-    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Prosjektet har ikke satt en aldersgruppe for denne linjen, så den har ingen framskriving her."));
+    el("p", { class: "soft" }, l.group_id ? "SSB har ingen framskriving som kan brukes for denne linjen i kommunen." : "Prosjektet har ikke satt en aldersgruppe for denne linjen, så den har ingen framskriving her."), l.residents ? ssbTables("12367", "07459") : ssbTables("12367"));
   const pick = (year, field) => ({ year, main: by[year].MMMM[field], low: (by[year].LLML || by[year].MMMM)[field], high: (by[year].HHMH || by[year].MMMM)[field] });
   const people = [{ year: l.residents_year, main: l.residents }, ...years.map(y => pick(y, "residents"))];
   const money = [{ year: l.year, main: l.net }, ...years.map(y => pick(y, "net_at_unchanged_cost_per_resident"))];
@@ -399,7 +405,7 @@ function forecastOfLine(l, name, links, told) {
       el("thead", {}, el("tr", {}, ["År", "Innbyggere i gruppen", "Lav–høy", "Netto ved uendret beløp", "Lav–høy", "Endring mot " + l.year].map(h => el("th", { scope: "col" }, h)))),
       el("tbody", {}, el("tr", {}, el("td", {}, "I dag (innbyggere " + l.residents_year + ", regnskap " + l.year + ")"), el("td", {}, number(l.residents)), el("td", {}, ""), el("td", {}, kroner(l.net)), el("td", {}, ""), el("td", {}, "")),
         years.map((yr, i) => el("tr", {}, el("td", {}, yr), el("td", {}, number(people[i + 1].main)), el("td", {}, number(people[i + 1].low) + "–" + number(people[i + 1].high)),
-          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))));
+          el("td", {}, kroner(money[i + 1].main)), el("td", {}, kroner(money[i + 1].low) + " – " + kroner(money[i + 1].high)), el("td", {}, signed(by[yr].MMMM.net_change, kroner))))))), ssbTables("12367", "07459", "14746"));
 }
 async function serviceAreaKommuneView(id, code) {
   const [area, body] = await Promise.all([api("/service-areas/" + enc(id)), api("/service-areas/" + enc(id) + "/kommuner/" + enc(code))]);

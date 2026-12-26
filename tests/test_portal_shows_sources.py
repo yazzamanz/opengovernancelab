@@ -18,8 +18,6 @@ from ogl_publish.build import Table
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
-    "/v1/decision-sheets": "the first sheets are in the build; the page for them comes with the workbenches (issue #464)",
-    "/v1/forms-not-in-packs": "the forms page makes the same list from /v1/form-links, with the box for bases that are not in the data",
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
 }
@@ -28,10 +26,13 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
-_NO_PAGE = "no reference of this kind goes on the portal before a second reader has measured how many are right (issue #554, in the contract)"
-_SHEET = "a part of a decision sheet; the page for the sheets comes with the workbenches (issue #464)"
 NOT_NAMED = {
-    ("kor_link", "duty_id"): _ID,
+    ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,
+    **{("topic_figure", name): "SSB's code for the figure: it is in the link to the figure at SSB, which the page has beside it" for name in ("contents_code", "dimension_value")},
+    ("kor_link", "duty_id"): _ID, ("checklist_reading", "point_id"): _ID, ("checklist_doubt", "point_id"): _ID, ("checklist_doubt", "should_be_section_id"): _ANOTHER,
+    **{(table, name): "a part of the grant the page gives whole; the change is the same" for table, name in (("state_grant_year", "proposed_innbyggertilskudd"), ("state_grant_year", "innbyggertilskudd"),
+                                                                                                             ("state_grant_kommune", "proposed_innbyggertilskudd"), ("state_grant_kommune", "innbyggertilskudd"))},
+    ("rule_power", "method_version"): _VERSION,
     ("service_type_description", "model_text_id"): _ID,
     **{("service_build_basis", name): _ANOTHER for name in ("section_ids", "regulation_ids")},
     ("service_solution", "licence_basis"): "how the licence was read; the page shows the licence, and the link goes to the code where it stands",
@@ -47,8 +48,7 @@ NOT_NAMED = {
     ("reporting_duty", "method_version"): _VERSION, ("supervision_power", "method_version"): _VERSION,
     ("form", "legal_bases_in_the_packs"): _ANOTHER, ("kor_duty", "legal_bases_in_the_packs"): _ANOTHER,
     ("service_type", "legal_bases_in_build"): _ANOTHER, ("storting_case", "first_event"): _ANOTHER,
-    ("section_change", "stands_under"): _ANOTHER, ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
-    ("eu_act_mention", "relation"): _ANOTHER,
+    ("document_change", "from_date"): _ANOTHER, ("act_origin", "laws_changed"): _ANOTHER,
     ("section_change_marking", "source_file"): _ID, ("section_change_marking", "in_note"): _ANOTHER,
     ("section_change_marking", "paths"): "the act's own path to each marked part, for machines; the page names the section",
     ("section", "lovdata_url_built_by"): "says who put the address together, for machines",
@@ -65,7 +65,6 @@ NOT_NAMED = {
     ("section_kostra_indicator", "dimensions"): "the exact cell asked for in SSB's table, for machines; the page names the figure and the table",
     ("section_kostra_indicator", "sum_over_kommuner"): "for the build's checks; the page shows each kommune's figure",
     ("model_text", "premise_findings"): "for answers to questions; the build has none, only descriptions and decision sheets",
-    **{("decision_sheet", name): _SHEET for name in ("decide_by", "why_now", "as_today", "unknowns")},
     **{(f"accuracy_{name}", "counted_by"): _ANOTHER for name in ("section", "reference", "link")},
     ("accuracy_figure", "value_case"): _ANOTHER,
     ("accuracy_reference", "by_range"): "how the text wrote the reference; the page names the section it lands on",
@@ -73,11 +72,21 @@ NOT_NAMED = {
     ("service_type", "reasoning_text_id"): _ID, ("outside_text", "source_anchor"): _ID, ("more_duty", "method_version"): _VERSION,
     ("outside_text", "lovdata_url_built_by"): "says who put the address together, for machines",
     ("storting_hearing", "state_as_written"): "Stortinget's own word for the state; the page says what the deadline shows",
+    ("ministry_consultation", "status_as_written"): "the site's own word for the state, kept by hand there; the deadline says more",
     ("circular_requirement", "circular_kind"): _ANOTHER,
     ("circular_requirement", "settled_by"): "the model that settled seven of the rows; the page names the two that read every row",
-    **{("outdated_reference", name): _NO_PAGE for name in ("cited_document_id", "cited_section_id", "cited_paths", "lovdata_footnotes", "method_version", "set_aside")},
+    ("change_text", "rests_on"): "the ids of the changes a text rests on; the page puts the text at the change, and names the changes of a pattern",
+    ("outdated_reference", "set_aside"): "the page's answer leaves out the rows set aside and says so; the reason for each stands in the data (issue #559)",
+    ("outdated_reference", "method_version"): _VERSION, ("outdated_reference_check", "reference_id"): _ID,
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
+    ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
+    ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
+    ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
+    ("ministry_line", "position"): "the order the page shows the lines in",
+    ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
+    ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
+    ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
 }
 

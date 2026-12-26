@@ -1,0 +1,2206 @@
+{
+ "list": [
+  {
+   "municipalityName": "Oslo",
+   "municipalityId": "0301"
+  },
+  {
+   "municipalityName": "Bergen",
+   "municipalityId": "4601"
+  },
+  {
+   "municipalityName": "Kárášjohka - Karasjok",
+   "municipalityId": "5610"
+  },
+  {
+   "municipalityName": "Haugesund",
+   "municipalityId": "1106"
+  },
+  {
+   "municipalityName": "Ålesund",
+   "municipalityId": "1508"
+  },
+  {
+   "municipalityName": "Herøy (Møre og Romsdal)",
+   "municipalityId": "1515"
+  },
+  {
+   "municipalityName": "Herøy (Nordland)",
+   "municipalityId": "1818"
+  },
+  {
+   "municipalityName": "Fyresdal",
+   "municipalityId": "4032"
+  }
+ ],
+ "profiles": {
+  "0301": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Oslo",
+   "municipalityId": "0301",
+   "countyName": "Oslo",
+   "lastGenerated": "2026-12-01T23:56:09.242974+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Oslo \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+30 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,2 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+13 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "1–2,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Oslos kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,2 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+30 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Oslo forventes å stige med 30 cm (0 cm – 50 cm) fram mot 2100, og 40 cm (0 cm – 100 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Oslo er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 160–160 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 240–240 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 260–260 cm \n- Øvre estimat for stormflo, med klimapåslag: 310–310 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+13 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "10",
+        "11–12",
+        "12–15"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Oslo. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og én eller begge framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Oslo",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Oslo.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "1–2,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1106": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Haugesund",
+   "municipalityId": "1106",
+   "countyName": "Rogaland",
+   "lastGenerated": "2026-12-01T23:56:09.425653+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Haugesund \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Klimaendringer kan påvirke skredfaren.",
+         "keyFigure": "",
+         "helpText": "Dette gjelder faren for steinskred og steinsprang, men effekten er usikker."
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,4 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+10 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Kort eller ingen skisesong",
+         "keyFigure": "",
+         "helpText": "Skiføre kan opptre i enkeltår, men slike år blir færre."
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Haugesunds kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,4 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Haugesund forventes å stige med 60 cm (30 cm – 90 cm) fram mot 2100, og 90 cm (50 cm – 150 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Haugesund er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 110–110 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 210–210 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 210–220 cm \n- Øvre estimat for stormflo, med klimapåslag: 260–270 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+10 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "25",
+        "27–30",
+        "29–32"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for Haugesund. Det kan være lokale forskjeller. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og ingen av framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Haugesund",
+       "caption": "Skisesongens lengde regnes som antall døgn i året med snøvannekvivalent over 60 mm (omtrent 25 cm snødybde tidlig i sesongen). Ifølge disse tallene har Haugesund allerede mindre enn en halv måned skisesong, for kort til at den framtidige reduksjonen kan tallfestes.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Kort eller ingen skisesong",
+         "keyFigure": "",
+         "helpText": "Skiføre kan opptre i enkeltår, men slike år blir færre."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1508": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Ålesund",
+   "municipalityId": "1508",
+   "countyName": "Møre og Romsdal",
+   "lastGenerated": "2026-12-01T23:56:10.978230+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Ålesund \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+50 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,6 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+6 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5–3 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "glacier",
+         "keyInfo": "Breene smelter",
+         "keyFigure": "",
+         "helpText": "Breene vil minke betydelig eller smelte helt bort."
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Ålesunds kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,6 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+50 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Ålesund forventes å stige med 50 cm (30 cm – 80 cm) fram mot 2100, og 80 cm (40 cm – 140 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Ålesund er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 170–180 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 260–280 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 270–290 cm \n- Øvre estimat for stormflo, med klimapåslag: 330–360 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+6 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "25",
+        "26–29",
+        "25–32"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Ålesund. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og én eller begge framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Ålesund",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Ålesund.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5–3 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1515": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Herøy (Møre og Romsdal)",
+   "municipalityId": "1515",
+   "countyName": "Møre og Romsdal",
+   "lastGenerated": "2026-12-01T23:56:11.194889+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Herøy \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,4 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+7 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0–1,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Herøys kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,4 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Herøy forventes å stige med 60 cm (30 cm – 90 cm) fram mot 2100, og 80 cm (40 cm – 140 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Herøy er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 170–170 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 260–270 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 270–280 cm \n- Øvre estimat for stormflo, med klimapåslag: 340–340 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+7 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "19",
+        "19–22",
+        "20–24"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Herøy. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og én eller begge framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Herøy.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0–1,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1818": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Herøy (Nordland)",
+   "municipalityId": "1818",
+   "countyName": "Nordland",
+   "lastGenerated": "2026-12-01T23:56:13.342883+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Herøy \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+30 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "",
+         "keyFigure": "",
+         "helpText": "Klimaendringer har liten direkte påvirkning på kvikkleireskred, men kan stedvis gi indirekte effekt ved økt erosjon."
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,0 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+14 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Herøys kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,0 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+30 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Herøy forventes å stige med 30 cm (10 cm – 60 cm) fram mot 2100, og 50 cm (0 cm – 110 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Herøy er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 200–210 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 280–300 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 300–310 cm \n- Øvre estimat for stormflo, med klimapåslag: 380–390 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+14 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "12",
+        "13–16",
+        "14–18"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for Herøy. Det kan være lokale forskjeller. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og ingen av framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Herøy",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Herøy.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "4032": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Fyresdal",
+   "municipalityId": "4032",
+   "countyName": "Telemark",
+   "lastGenerated": "2026-12-01T23:56:22.584545+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Fyresdal \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,0 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+11 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "1–3 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Fyresdals kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+3,0 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+11 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "10",
+        "11–13",
+        "12–16"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Fyresdal. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og én eller begge framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Fyresdal",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Fyresdal.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "1–3 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "4601": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Bergen",
+   "municipalityId": "4601",
+   "countyName": "Vestland",
+   "lastGenerated": "2026-12-01T23:56:24.421014+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Bergen \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        },
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,5 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+10 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5–3,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Bergens kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+2,5 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seaLevel",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "Endringen i relativt havnivå er beregnet for et høyt utslippsscenario og gjelder for slutten av århundret (2100) sammenlignet med dagens havnivå (1996–2014).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "seaLevel",
+         "keyInfo": "Havnivåstigning",
+         "keyFigure": "+60 cm",
+         "helpText": "Forventet økning i havnivå"
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "type": "text",
+       "body": "### Forventet havnivåstigning\nHavnivået i Bergen forventes å stige med 60 cm (30 cm – 90 cm) fram mot 2100, og 80 cm (40 cm – 140 cm) fram til 2150, i forhold til referanseperioden 1996–2014, gitt et høyt utslippsscenario. Tallene i parentes indikerer modellusikkerhet, uttrykt ved spennet mellom lav og høy modellsimulering (17- og 83-persentiler). Beregningene tar høyde for landhevning.\n\nDet største skadepotensialet oppstår imidlertid ved hendelser med ekstremt høy vannstand, som stormflo."
+      },
+      {
+       "order": 5,
+       "type": "text",
+       "body": "For Bergen er de anbefalte nivåene som følger (med geografisk spenn):\n\n- Sikkerhetsklasse F1 – 20-års stormflo (uten klimapåslag): 120–130 cm \n- Sikkerhetsklasse F2 – 200-års stormflo med klimapåslag: 210–230 cm \n- Sikkerhetsklasse F3 – 1000-års stormflo med klimapåslag: 220–230 cm \n- Øvre estimat for stormflo, med klimapåslag: 270–290 cm"
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+10 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "41",
+        "42–48",
+        "44–53"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Bergen. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og ingen av framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Ingen endring i tørkeperioder",
+         "keyFigure": "",
+         "helpText": "Det forventes ingen vesentlig endring i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen øker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Bergen",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Bergen.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "0,5–3,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "5610": {
+   "schemaVersion": "klimaprofil-v1",
+   "municipalityName": "Kárášjohka - Karasjok",
+   "municipalityId": "5610",
+   "countyName": "Finnmark",
+   "lastGenerated": "2026-12-01T23:56:31.752091+01:00",
+   "sections": [
+    {
+     "id": "introduction",
+     "content": [
+      {
+       "order": 1,
+       "title": "# Nøkkelinformasjon for Karasjok \nNøkkelinformasjonen viser beregnet utvikling frem mot slutten av århundret, gitt et høyt utslippsscenario.",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        },
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "0, 20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen kan øke"
+        },
+        {
+         "id": "landslide",
+         "keyInfo": "Flere vannutløste skred",
+         "keyFigure": "",
+         "helpText": "Flere jord- og flomskred som følge av mer regn, og flere sørpeskred, særlig i høyereliggende områder"
+        },
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+4,5 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        },
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+14 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        },
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "2–2,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        },
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        },
+        {
+         "id": "wind",
+         "keyInfo": "Trolig liten endring",
+         "keyFigure": "",
+         "helpText": "Ekstrem vind kan øke noe, men endringen er liten sammenlignet med naturlige variasjoner."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "temperature",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "Endring i årsmiddeltemperatur er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Temperaturendringen er beregnet for arealet som ligger 0–300 meter over havet, det vil si omkring Karasjoks kommunesentrum.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "temperature",
+         "keyInfo": "Høyere temperaturer",
+         "keyFigure": "+4,5 °C",
+         "helpText": "Økning i årlig gjennomsnittstemperatur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "precipitation",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "Den relative endringen i årsnedbør er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "precipitation",
+         "keyInfo": "Mer nedbør",
+         "keyFigure": "+14 %",
+         "helpText": "Økning i årlig nedbørmengde"
+        }
+       ]
+      },
+      {
+       "order": 12,
+       "type": "climateSquares",
+       "index": "pr20mm",
+       "title": "Døgn med kraftig nedbør",
+       "shortDef": "Minst 20 mm",
+       "numbers": [
+        "2",
+        "1–2",
+        "2–3"
+       ],
+       "units": "dager per år",
+       "caption": "Figuren viser antall døgn med kraftig nedbør, det vil si antall døgn per år med 20 mm nedbør eller mer, i nåtid og i framtidsperiodene, gitt et høyt utslippsscenario. Tallene er gjennomsnitt for arealet som ligger 0–300 meter over havet, det vil si omkring kommunesentrum i Karasjok. Det kan være lokale forskjeller, og tallene er annerledes for andre høyder. På grunn av usikkerhet i klimaframskrivningene vises framtidsverdiene som et spenn mellom modellsimuleringene (10- og 90-persentiler)."
+      },
+      {
+       "order": 15,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "stormwater",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "stormwater",
+         "keyInfo": "Klimapåslag for kraftig nedbør",
+         "keyFigure": "30 eller 40 %",
+         "helpText": "Anbefalt påslag for å hensynta hyppigere og mer intenst styrtregn"
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "type": "table",
+       "columns": [
+        "",
+        "Kortere enn 50-års gjentaksintervall",
+        "50-års gjentaksintervall eller lengre"
+       ],
+       "rows": [
+        [
+         "Under 3 timer",
+         "30 %",
+         "40 %"
+        ],
+        [
+         "3–24 timer",
+         "30 %",
+         "30 %"
+        ]
+       ],
+       "caption": "Tabellen viser anbefalte klimapåslag basert på forventet endring i dimensjonerende nedbør fram til slutten av århundret. Klimapåslaget for kraftig nedbør brukes i beregninger og kartlegging av fare fra overvann, gitt et høyt utslippsscenario.",
+       "title": ""
+      }
+     ]
+    },
+    {
+     "id": "drought",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "Endring i tørkevarighet er beregnet for et høyt utslippsscenario, og én eller begge framtidsperiodene (2041–2070 og 2071–2100) viser økning sammenlignet med dagens klima (1991–2020).",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "drought",
+         "keyInfo": "Tørkeperiodene kan bli lengre.",
+         "keyFigure": "",
+         "helpText": "Det forventes en økning i varigheten på tørkehendelser om sommeren."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riverFlood",
+     "content": [
+      {
+       "order": 0,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "riverFlood",
+         "keyInfo": "Klimapåslag for flom",
+         "keyFigure": "0, 20 eller 40 %",
+         "helpText": "Anbefalt klimapåslag for å ta hensyn til at flomstørrelsen kan øke"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "snow",
+     "content": [
+      {
+       "order": 1,
+       "title": "## Nøkkelinformasjon for Karasjok",
+       "caption": "Endring i skisesongens lengde er beregnet for et høyt utslippsscenario og gjelder for perioden mot slutten av århundret (2071–2100) sammenlignet med dagens klima (1991–2020). Tallene representerer gjennomsnitt for laveste og høyeste høydeintervall i Karasjok.",
+       "type": "keyIndicators",
+       "indicators": [
+        {
+         "id": "snow",
+         "keyInfo": "Skisesongen forkortes med",
+         "keyFigure": "2–2,5 måneder",
+         "helpText": "Reduksjon i perioden med snødybde over ca. 25 cm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

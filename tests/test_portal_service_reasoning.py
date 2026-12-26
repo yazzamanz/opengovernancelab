@@ -11,7 +11,7 @@ from test_rundskriv_comments_portal import find, needs_node, render, text
 SECTION = {"section_id": "section:x:1", "section_number": "1", "section_title": "Rett", "document_id": "law:x", "document_title": "Lov om prøving", "document_short_title": "Prøveloven"}
 SAID = {"text": "Barn har rett til prøving.", "question": False, "sections": [SECTION]}
 OPEN = {"text": "Bør dette være en egen tjeneste?", "question": True, "sections": [SECTION]}
-ROW = {"claims": [SAID, OPEN], "generated_by": {"model": "Prøvemodell", "version": "1"}, "written_on": "2026-12-23", "review_status": "unreviewed", "mark": "Begrunnelse skrevet av KI (Prøvemodell 1, 2026-12-23). Ikke validert."}
+ROW = {"claims": [SAID, OPEN], "generated_by": {"model": "Prøvemodell", "version": "1"}, "written_on": "2026-12-23", "review_status": "unreviewed", "mark": "Begrunnelse skrevet av KI (Prøvemodell 1, 23.12.2026). Ikke validert."}
 
 
 def drawn(reasoning) -> dict:

@@ -1,0 +1,522 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og et forslag fra fire partier til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene ser ut til å være nesten brukt opp før de store byggene i 2029",
+  "facts": [
+   "s-fond",
+   "s-helse2040"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen ventet i høst å gå med underskudd i 2026. Sparepengene kan være nede i litt over en prosent av inntektene ved nyttår. Målet for 2027 er minst tre prosent.",
+   "facts": [
+    "s-tertial",
+    "s-fond",
+    "s-maal"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunedirektøren foreslo mer penger til skole, barnevern, omsorg og bydrift i 2027 og 2028, for å dekke deler av merforbruket. I 2029 er det ekstra borte. Da øker byggingen kraftig.",
+   "facts": [
+    "s-ekstra",
+    "s-ekstra2",
+    "s-ekstra3",
+    "s-helse2040"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må velge hvordan driften skal komme ned før 2029, hvem som skal jobbe i de nye boligene, og hvilke skoler dere skal ha.",
+   "facts": [
+    "s-ekstra",
+    "s-ekstra2",
+    "s-ekstra3",
+    "s-kjop",
+    "s-skolesak"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Kommunen kjøper omsorgsboliger på Flotmyr Torg og Ekornsæter Hage",
+   "when": "Avtale i desember 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen takket ja til å kjøpe inntil tjue boliger i hvert av to prosjekter. De skal først og fremst gå til innbyggere med funksjonsvariasjon.",
+    "facts": [
+     "s-kjop"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Boligene gir flere et eget hjem. Vi har ikke sett noen plan for hvem som skal gi hjelpen der, eller hva den koster hvert år.",
+    "facts": [
+     "s-kjop"
+    ]
+   }
+  },
+  {
+   "title": "Ekstra penger til fire tjenester varer bare i to år",
+   "when": "2027 og 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo sytti millioner kroner ekstra i 2027 og seksti i 2028 til skole, barnevern, omsorg og bydrift, etter vår utregning. I 2029 er det null.",
+    "facts": [
+     "s-ekstra",
+     "s-ekstra2",
+     "s-ekstra3"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Pengene er ment å dekke deler av merforbruket, ikke å gi nye tilbud. Går ikke kostnadene ned innen 2029, kommer hullet tilbake.",
+    "facts": [
+     "s-ekstra",
+     "s-ekstra2",
+     "s-ekstra3",
+     "s-hvorfor"
+    ]
+   }
+  },
+  {
+   "title": "Ny svømmehall på Håvåsen",
+   "when": "Start i 2027, mest i 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren satte av penger til å bygge ut. Høyre, Pensjonistpartiet, Venstre og INP foreslo det samme og la til femten millioner kroner i 2030.",
+    "facts": [
+     "s-svom"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Å bygge ut krever nesten fem ganger så mye lån som å leie. Det koster også litt mer hvert år, men tallene er sikrere. Publikumsbading er ikke regnet med i leien.",
+    "facts": [
+     "s-svomvalg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Planen for sparepengene ser ut til å starte for høyt",
+   "kind": "analyse",
+   "text": "Planen viser at sparepengene er over målet i 2027. Men prognosen for 2026 er langt lavere enn tallet planen starter med, og det som settes av i 2027 er lite. Etter vår utregning når dere trolig ikke målet i 2027.",
+   "facts": [
+    "s-fond",
+    "s-fondplan",
+    "s-avsett",
+    "s-maal"
+   ]
+  },
+  {
+   "title": "Lånene koster over hundre millioner kroner mer i 2030 enn i 2027",
+   "kind": "analyse",
+   "text": "Renter og avdrag vokser hvert år. Samtidig venter SSB {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} i dag. Begge deler skal betales av de samme inntektene.",
+   "facts": [
+    "s-renter",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Flere trenger hjelp, men tallet på ansatte har et tak",
+   "kind": "analyse",
+   "text": "Bystyret har satt et tak for årsverk i 2027. Telemarksforsking venter at tallet på folk i arbeid vokser mye mindre enn kommunens behov for ansatte. Nye bygg løser ikke det.",
+   "facts": [
+    "s-tak",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere driften ned før 2029?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I planen er det under en prosent av inntektene i 2027 og 2028. Det tåler lite.",
+    "facts": [
+     "s-ndr",
+     "s-ekstra",
+     "s-ekstra2",
+     "s-ekstra3"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Lag en trapp ned for hver av de fire tjenestene, og følg den hvert kvartal",
+     "gives": "Dere ser tidlig hvem som ligger etter.",
+     "costs": "Ledere må kutte før det ekstra er borte.",
+     "facts": [
+      "s-ekstra",
+      "s-ekstra2",
+      "s-ekstra3"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Selg eller riv bygg dere ikke trenger, før nye tas i bruk",
+     "gives": "Lavere utgifter til strøm og vedlikehold.",
+     "costs": "Noen lag og tjenester mister lokalene sine.",
+     "facts": [
+      "s-bygg"
+     ]
+    },
+    {
+     "field": "Investering",
+     "title": "Vent med ett stort bygg til sparepengene er over målet",
+     "gives": "Mindre renter og avdrag i de tyngste årene.",
+     "costs": "Folk venter lenger, og bygget kan bli dyrere.",
+     "facts": [
+      "s-renter",
+      "s-maal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal jobbe i de nye boligene?",
+   "when": "Før de første flytter inn",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen kjøper nå, og planlegger for flere plasser med hjelp døgnet rundt fram mot 2040. Den skriver at det blir stadig vanskeligere å få tak i sykepleiere og helsefagarbeidere.",
+    "facts": [
+     "s-kjop",
+     "s-plasser",
+     "s-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "La dem som har fagutdanning gi pleien, og andre ta mat, renhold og selskap",
+     "gives": "Fagfolk rekker flere.",
+     "costs": "Krever opplæring og enighet med de ansatte.",
+     "facts": [
+      "s-folk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer om natten og KI til vakter og kjøreruter",
+     "gives": "Færre unødige besøk, mindre planlegging.",
+     "costs": "Koster å innføre og passer ikke for alle.",
+     "facts": [
+      "s-ki"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del nattevakt mellom boliger som ligger nær hverandre",
+     "gives": "Færre på jobb om natten uten at noen er alene.",
+     "costs": "Det kan ta lenger tid før hjelpen er der.",
+     "facts": [
+      "s-kjop"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke skoler skal dere ha?",
+   "when": "Første tertial 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "En ny sak om framtidens skole skal legges fram tidlig i 2027. Tallet på elever har falt mye, og SSB venter {diff:6-15:2026:2030} færre barn fra 6 til 15 år i 2030.",
+    "facts": [
+     "s-skolesak",
+     "s-elever",
+     "diff:6-15:2026:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Slå sammen skoler som ligger nær hverandre",
+     "gives": "Større fagmiljø og færre bygg å drive.",
+     "costs": "Noen barn får lengre vei, og nærmiljø mister skolen.",
+     "facts": [
+      "s-skolesak"
+     ]
+    },
+    {
+     "field": "Undervisning",
+     "title": "Behold skolene, men del lærere og ledelse mellom dem",
+     "gives": "Barna beholder nærskolen.",
+     "costs": "Byggene koster det samme som før.",
+     "facts": [
+      "s-elever"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet bystyrets vedtak om budsjettet for 2027. Tallene er fra kommunedirektørens forslag og fra forslaget til Høyre, Pensjonistpartiet, Venstre og INP.",
+  "Regnskapet for 2026 er ikke klart. Sparepengene kan bli større eller mindre enn ventet.",
+  "Avtalen om boligkjøp sier ikke noe om pris eller når boligene er ferdige."
+ ],
+ "own_facts": {
+  "s-tertial": {
+   "source": "kutt",
+   "statement": "Etter andre tertial 2026 ventet kommunen et negativt netto driftsresultat, klart svakere enn budsjettet.",
+   "quotes": [
+    "Prognosen er et negativt netto driftsresultat tilsvarende −0,3 prosent av brutto driftsinntekter og 94 millioner kroner svakere enn vedtatt budsjett."
+   ]
+  },
+  "s-fond": {
+   "source": "kutt",
+   "statement": "Prognosen etter andre tertial 2026 viste sparepenger (disposisjonsfond) på litt over en prosent av driftsinntektene, rundt femti millioner kroner.",
+   "quotes": [
+    "Prognosen ved andre tertial 2026 viste et disposisjonsfond på 1,2 prosent av driftsinntektene, tilsvarende om lag 51 millioner kroner."
+   ]
+  },
+  "s-maal": {
+   "source": "kutt",
+   "statement": "Bystyrets mål er at sparepengene skal være minst tre prosent av driftsinntektene i 2027 og øke til fem prosent i løpet av planperioden.",
+   "quotes": [
+    "Disposisjonsfondet skal utgjøre minst 3 prosent av brutto driftsinntekter i 2027 og øke til 5 prosent gjennom økonomiplanperioden."
+   ]
+  },
+  "s-tak": {
+   "source": "kutt",
+   "statement": "Bystyret har vedtatt et måltall for hvor mange årsverk som kan være i bruk ved utgangen av 2027. Tallet kan justeres hvis nye krav fra staten gir behov for flere.",
+   "quotes": [
+    "Antall årsverk i bruk skal ikke overstige 2 250 per 31. desember 2027."
+   ]
+  },
+  "s-fondplan": {
+   "source": "utv",
+   "statement": "I kommunedirektørens plan er sparepengene over tre prosent av driftsinntektene både i 2026 og 2027, og over seks prosent i 2030.",
+   "quotes": [
+    "Haugesund | 11,0 % | 7,3 % | 4,6 % | 2,7 % | 3,4 % | 3,7 % | 4,1 % | 5,1 % | 6,4 %"
+   ]
+  },
+  "s-ndr": {
+   "source": "utv",
+   "statement": "I kommunedirektørens plan er netto driftsresultat under en prosent av driftsinntektene i 2027 og 2028. Det øker i 2029 og 2030.",
+   "quotes": [
+    "Haugesund | 2,1 % | -0,7 % | -0,7 % | 0,2 % | 1,9 % | 0,6 % | 0,8 % | 1,4 % | 1,7 %"
+   ]
+  },
+  "s-avsett": {
+   "source": "parti",
+   "statement": "I 2027 foreslo både kommunedirektøren og de fire partiene å sette av litt mer til disposisjonsfondet enn det som brukes av det. Forskjellen er under femten millioner kroner.",
+   "quotes": [
+    "Avsetninger til disposisjonsfond|34 971|-1 019|33 952|37 061|-142|36 919|64 363|-395|63 968|77 976|-878|77 098",
+    "Bruk av disposisjonsfond|-21 904|0|-21 904|-20 200|0|-20 200|-20 200|0|-20 200|-20 200|0|-20 200"
+   ]
+  },
+  "s-hvorfor": {
+   "source": "innl",
+   "statement": "Kommunedirektøren skrev at rammene øker for å dekke deler av merforbruket, og at tjenestene ikke får mer å rutte med.",
+   "quotes": [
+    "Justeringene skal dekke deler av merforbruket og bidra til balanse i driften.",
+    "Dette betyr ikke at tjenesteområdene får «mer å rutte med»."
+   ]
+  },
+  "s-renter": {
+   "source": "hoved",
+   "statement": "I kommunedirektørens forslag vokser renter og avdrag med mer enn hundre millioner kroner fra 2027 til 2030.",
+   "quotes": [
+    "Renteutgifter, prov. og andre fin.utgifter | 176 483 | 191 000 | 206 500 | 232 000 | 258 000 | 282 000",
+    "Avdrag på lån | 126 803 | 162 700 | 165 840 | 181 760 | 197 750 | 197 800"
+   ]
+  },
+  "s-helse2040": {
+   "source": "inv",
+   "statement": "Første del av Helse 2040 er satt opp med over en milliard kroner fra 2027 til 2030. Nesten alt kommer i 2029 og 2030.",
+   "quotes": [
+    "Helse 2040 trinn 1Lenke åpnes i Sprettoppvindu | 22 000 | 54 900 | 497 300 | 439 100 | 1 013 300 | 285 400"
+   ]
+  },
+  "s-kjop": {
+   "source": "kjop",
+   "statement": "Kommunen skrev 23. desember 2026 at den hadde inngått avtale om å kjøpe inntil tjue omsorgsboliger i hvert av prosjektene Flotmyr Torg og Ekornsæter Hage. Innbyggere med funksjonsvariasjon skal gå først.",
+   "quotes": [
+    "Haugesund kommune har i dag takket ja til utbyggers tilbud om å kjøpe inntil 20 boliger i hvert av prosjektene.",
+    "skal prioriteres til innbyggere med funksjonsvariasjon"
+   ]
+  },
+  "s-svom": {
+   "source": "parti",
+   "statement": "Høyre, Pensjonistpartiet, Venstre og INP foreslo å starte bygging av svømmeanlegg på Håvåsen i 2027. De beholdt kommunedirektørens beløp for 2027 til 2029 og la til femten millioner kroner i 2030.",
+   "quotes": [
+    "Haugesund kommune skal i 2027 igangsette byggingen av et svømmeanlegg på Håvåsen",
+    "|0|12 600|0|12 600|10 700|0|10 700|107 400|0|107 400|39 700|15 000|54 700"
+   ]
+  },
+  "s-svomvalg": {
+   "source": "svom",
+   "statement": "Kommunedirektøren sammenlignet utvidelse på Håvåsen med leie. Utvidelse krever mye mer lån og koster noe mer hvert år. Usikkerheten er lav for utvidelse og høy for leie. Leie er regnet uten åpen publikumsbading.",
+   "quotes": [
+    "Netto lånebehov            108,4                   22,2                        279,1",
+    "Sum årlig belastning       11,5                    9,8                         18,8",
+    "Estimatusikkerhet (risiko) Lav (± 10 %)            Høy (± 50 %)                Middels (± 25 %)",
+    "tilbudt publikum              publikumsbading."
+   ]
+  },
+  "s-bygg": {
+   "source": "parti",
+   "statement": "De fire partiene foreslo at kommunen fortsatt skal selge eller rive bygg som er dyre eller lite egnet, og lage en samlet oversikt over eiendommene.",
+   "quotes": [
+    "kommunen skal fortsatt være en pådriver for salg eller riving av kostnadsdrivende og uhensiktsmessige eiendommer"
+   ]
+  },
+  "s-plasser": {
+   "source": "helse",
+   "statement": "Kommunen planlegger for hundre og femti flere plasser med heldøgns omsorg fram mot 2040.",
+   "quotes": [
+    "Gjennom Helse 2040 er det lagt til grunn en netto økning på 150 plasser med heldøgns omsorg fram mot 2040."
+   ]
+  },
+  "s-folk": {
+   "source": "inst",
+   "statement": "Kommunen skriver at sykehjemmene har stadig større utfordringer med å få tak i og holde på fagfolk, særlig sykepleiere og helsefagarbeidere.",
+   "quotes": [
+    "Institusjonstjenester står overfor stadig større utfordringer knyttet til rekruttering og stabil tilgang på kvalifisert personell, særlig sykepleiere og helsefagarbeidere."
+   ]
+  },
+  "s-ki": {
+   "source": "parti",
+   "statement": "De fire partiene ba kommunedirektøren bruke KI i helse og omsorg, blant annet til turnus og kjøreruter i hjemmetjenesten, og melde tilbake i løpet av våren 2027.",
+   "quotes": [
+    "Vi utfordrer kommunedirektøren til å benytte handlingsrommet som ligger i KI-støttede verktøy til å effektivisere sektoren.",
+    "turnusplanlegging, kommunikasjonsverktøy, ruteplanlegging i hjemmetjenesten"
+   ]
+  },
+  "s-skolesak": {
+   "source": "oppv",
+   "statement": "En politisk sak om framtidens skole skal legges fram i første tertial 2027. Den skal se på skoler, skolekretser, bygg og investeringer samlet.",
+   "quotes": [
+    "Arbeidet med framtidens skole pågår, og det legges fram politisk sak i 1.tertial 2027."
+   ]
+  },
+  "s-elever": {
+   "source": "skole",
+   "statement": "Skolene har rundt fem hundre færre elever enn for sju år siden. Kommunen venter at nedgangen fortsetter, men saktere.",
+   "quotes": [
+    "Haugesundsskolen har hatt en nedgang på rundt 500 elever i løpet av de siste sju årene."
+   ]
+  },
+  "s-ekstra": {
+   "source": "oppv",
+   "statement": "Kommunedirektøren foreslo ekstra til skole og barnevern i 2027 og 2028, femten millioner kroner til hver. I 2029 og 2030 er det null.",
+   "quotes": [
+    "Justering av budsjettramme barnevernetLenke åpnes i sprettoppvindu | 15 000 | 15 000 | 0 | 0",
+    "Justering av budsjettramme skoleLenke åpnes i sprettoppvindu | 15 000 | 15 000 | 0 | 0"
+   ]
+  },
+  "s-ekstra2": {
+   "source": "helse",
+   "statement": "Kommunedirektøren foreslo ekstra til helse, omsorg og sosiale tjenester: tjue millioner kroner i 2027, femten i 2028 og null etter det.",
+   "quotes": [
+    "Justert budsjettrammeLenke åpnes i sprettoppvindu | 20 000 | 15 000 | 0 | 0"
+   ]
+  },
+  "s-ekstra3": {
+   "source": "bydrift",
+   "statement": "Kommunedirektøren foreslo ekstra til bydrift: tjue millioner kroner i 2027, femten i 2028 og null etter det.",
+   "quotes": [
+    "Justering budsjettramme BydriftLenke åpnes i sprettoppvindu | 20 000 | 15 000 | 0 | 0"
+   ]
+  }
+ },
+ "own_sources": {
+  "kjop": {
+   "title": "Avtale om kjøp av omsorgsboliger fra Trygge Hjem",
+   "publisher": "Haugesund kommune",
+   "url": "https://www.haugesund.kommune.no/aktuelt/avtale-om-kjop-av-omsorgsboliger-fra-trygge-hjem.33916.aspx",
+   "read_on": "2026-12-24"
+  },
+  "parti": {
+   "title": "Budsjett 2027, forslag fra Høyre, Pensjonistpartiet, Venstre og INP",
+   "url": "https://pub.framsikt.net/2027/haugesund/ps-2027-budsjett_2027_-_h%C3%B8yre/#/polsim/politicalsimulation/",
+   "publisher": "Haugesund kommune",
+   "read_on": "2026-12-24"
+  },
+  "svom": {
+   "title": "Spørsmål og svar om svømmeanlegg, budsjett 2027",
+   "publisher": "Haugesund kommune",
+   "url": "https://www.haugesund.kommune.no/_f/p1/ibe293d37-b6fe-486f-834d-0d0de113b733/sammenstilling-av-sporsmal-til-kommunedirektor-med-tilhorende-svar-angaende-svommeanlegg-i-budsjett-og-okonomiplan.pdf",
+   "read_on": "2026-12-24"
+  },
+  "kutt": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Kostnadsreduksjon",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/summary/ea20ce33-b6b1-48ce-9525-8521772b2820-cn",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Økonomisk utvikling",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "innl": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Innledning",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/summary/introduction/0975a160-9516-4c4f-896f-943d421e60ba-cn",
+   "read_on": "2026-12-24"
+  },
+  "hoved": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Hovedtallene",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Investeringer",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Helse, omsorg og sosiale tjenester",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "inst": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Institusjonsdrift",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/orgstructuremain/3/304",
+   "read_on": "2026-12-24"
+  },
+  "oppv": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Oppvekst",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-24"
+  },
+  "skole": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: Skoler",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/generic/orgstructuremain/2/202",
+   "read_on": "2026-12-24"
+  },
+  "bydrift": {
+   "title": "Kommunedirektørens budsjettforslag 2027–2030: By og samfunn",
+   "publisher": "Haugesund kommune",
+   "url": "https://pub.framsikt.net/2027/haugesund/bm-2027-hk27bud#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-24"
+  }
+ }
+}

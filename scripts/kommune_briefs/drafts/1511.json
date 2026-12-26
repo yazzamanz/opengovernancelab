@@ -1,0 +1,459 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "forslaget til budsjett for 2027 som formannskapet la ut på høring",
+  "dated": "2026-09-01"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Ny ungdomsskole og skipstunnel starter i 2027, mens sparepengene er brukt opp.",
+  "facts": [
+   "va-skule",
+   "va-stad",
+   "va-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettforslaget for 2027 har ingen sparepenger (disposisjonsfond) igjen, og ingen i årene fram til 2030. Kommunens eget mål er et fond på flere millioner kroner.",
+   "facts": [
+    "va-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Forslaget setter av flere titalls millioner til ny ungdomsskole i 2027. Gjelden går da fra under kommunens mål i 2025 til klart over målet.",
+   "facts": [
+    "va-skule",
+    "va-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Kommunen har kuttet mye allerede. Det viktigste nå er om den neste sparepakken gir virkning i 2027, for det finnes ikke noe fond å falle tilbake på.",
+   "facts": [
+    "va-omst1",
+    "va-omst2",
+    "va-fond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny felles ungdomsskole på Fiskå",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt å bygge skolen. I forslaget på høring går det meste av investeringene i 2027 til den.",
+    "facts": [
+     "va-vedskule",
+     "va-skule"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Byggesaken og sparingen treffer samme år. Avklar hva driften av skolen skal koste før dere låser tegningene.",
+    "facts": [
+     "va-skule",
+     "va-omst2"
+    ]
+   }
+  },
+  {
+   "title": "Den andre sparepakken skal virke",
+   "when": "I 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok Omstillingsplan II i oktober 2025. Rammen er på over ti millioner kroner, og kommunedirektøren regnet den som nødvendig for balanse i 2027.",
+    "facts": [
+     "va-omst2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I mai 2026 sto det i en møteplan at det var ventet å spare tre millioner i 2026 og 2027. Det er langt under rammen. Be om å få se hva som faktisk er funnet.",
+    "facts": [
+     "va-mai",
+     "va-omst2"
+    ]
+   }
+  },
+  {
+   "title": "Stad skipstunnel skal bygges",
+   "when": "Tidlig i 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kystverket skrev kontrakt i august 2026. Tunnelen starter innerst i Vanylvsfjorden, og byggingen er ventet å ta omtrent fem år.",
+    "facts": [
+     "va-stad"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk og bedrifter kommer til området før tunnelen er ferdig. Arealplanen og vannledningen avgjør hvor mye av det som blir værende hos dere.",
+    "facts": [
+     "va-stad",
+     "va-areal",
+     "va-vann"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mange flere eldre, men samme tall i fire år",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Rammen til helse og omsorg er like stor hvert år fram til 2030 i forslaget. Planen viser altså ikke hva veksten vil koste.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "va-ramme"
+   ]
+  },
+  {
+   "title": "En inntekt som kan svikte",
+   "kind": "analyse",
+   "text": "Kommunedirektøren regnet i fjor med at pengene fra Havbruksfondet ville falle kraftig i 2027. I forslaget står den posten der de lå i 2026, uendret hvert år til 2030. Spør om det bygger på en ny prognose.",
+   "facts": [
+    "va-havbruk",
+    "va-inntekt"
+   ]
+  },
+  {
+   "title": "Få å ansette, og mye overtid",
+   "kind": "analyse",
+   "text": "Tallet på sysselsatte som bor hos dere, er ventet å falle klart fram mot 2050, mens behovet for ansatte er omtrent uendret. Helse og omsorg bruker alt nå mye på overtid og vikarbyrå.",
+   "facts": [
+    "tf",
+    "va-overtid"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan bygger dere skolen uten en buffer?",
+   "when": "Før kontrakt om bygging",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har ikke noe fond hvis byggingen blir dyrere. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026.",
+    "facts": [
+     "va-fond",
+     "va-skule",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Tegn skolen for lavere elevtall, med rom som andre kan bruke",
+     "gives": "Mindre å varme opp og vaske, og bygget kan brukes på kvelden.",
+     "costs": "Kan bli trangt hvis tunnelen gir tilflytting.",
+     "facts": [
+      "pop:6-15:2040",
+      "va-stad"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett en øvre grense for pris og et punkt der dere kan stoppe",
+     "gives": "Dere styrer gjelden før den er tatt opp.",
+     "costs": "Kan gi en enklere skole eller en senere åpning.",
+     "facts": [
+      "va-gjeld",
+      "va-fond"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Lag en plan for hva de gamle rommene skal brukes til",
+     "gives": "Dere unngår å betale for tomme bygg.",
+     "costs": "Bygdene kan være uenige om hva som skal skje.",
+     "facts": [
+      "va-vedskule"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere folk nok i omsorgen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver innbygger på 80 år og eldre i dag, og SSB venter {per80:2040} i 2040. Sykehjemsplasser er satt på pause.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "va-pause"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk medisindispensere, tilsyn på natt og KI som skriver utkast til notater",
+     "gives": "Kan gi mer tid til dem som trenger folk.",
+     "costs": "Krever opplæring og at noen har ansvar for utstyret.",
+     "facts": [
+      "va-overtid",
+      "va-ai"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Fordel oppgavene på nytt og sett vakter etter behov",
+     "gives": "Kan gi mindre overtid og færre vikarer.",
+     "costs": "Må lages sammen med de ansatte, som nettopp har vært gjennom kutt.",
+     "facts": [
+      "va-overtid",
+      "va-omst1"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi flere trening og hjelp til å klare seg hjemme tidlig",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Virkningen kommer sent, og det er ikke vist at det blir billigere.",
+     "facts": [
+      "pop:80+:2030",
+      "va-pause"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Vanylven sitte igjen med etter tunnelen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Byggetiden er omtrent fem år. Arealplanen er ikke ferdig ut fra det vi har funnet.",
+    "facts": [
+     "va-stad",
+     "va-areal"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Gjør ferdig arealplanen med tomter og boliger nær sentrum",
+     "gives": "Bedrifter og familier har et sted å slå seg ned.",
+     "costs": "Noen områder må ut av planen, og det blir uenighet.",
+     "facts": [
+      "va-areal"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Avtal med Stad kommune hvem som gjør hva for bedrifter og reisende",
+     "gives": "Dere slipper å bygge det samme på hver side.",
+     "costs": "Dere må dele på gevinsten.",
+     "facts": [
+      "va-vann",
+      "va-stad"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest forslaget som formannskapet la ut på høring 1. september 2026. Vi har ikke funnet kommunestyrets vedtak om budsjettet for 2027.",
+  "Forslaget viser de samme driftstallene som budsjettet for 2026. Tallene kan være endret før vedtaket. Låneopptaket i tabellen er større enn investeringene trenger, så gjelden kan bli lavere.",
+  "Vanylven er en liten kommune. Noen få familier, eller tunnelarbeidet, kan endre framskrivingene."
+ ],
+ "own_facts": {
+  "va-fond": {
+   "source": "va-utv",
+   "statement": "Disposisjonsfondet er null prosent av inntektene i 2027 og i 2030. Kommunens mål er sju prosent.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 7,0 % | 0,0 % | 0,0 %",
+    "Vanylven | 8,9 % | 5,5 % | 1,2 % | 0,0 % | 0,0 % | 0,0 % | 0,0 % | 0,0 % | 0,0 %",
+    "Sum inntekter | -408 376 | -408 376 | -408 376 | -408 376 | -408 376"
+   ]
+  },
+  "va-gjeld": {
+   "source": "va-utv",
+   "statement": "Netto lånegjeld var under kommunens mål i 2025. I forslaget er den klart over målet i 2027 og fortsatt over i 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 70,0 % | 90,2 % | 84,4 %",
+    "Vanylven | 69,0 % | 72,9 % | 69,1 % | 62,4 % | 71,3 % | 90,2 % | 90,0 % | 87,5 % | 84,4 %"
+   ]
+  },
+  "va-skule": {
+   "source": "va-vedtak",
+   "statement": "Forslaget har flere titalls millioner kroner til Vanylven ungdomsskule i 2027. Det er det meste av investeringene det året.",
+   "quotes": [
+    "Vanylven ungdomsskule | 0 | 2 500 | 2 500 | 2 500 | 62 500 | 62 500 | 62 500 | 62 500 | 0 | 0 | 0 | 62 500",
+    "Investeringar i varige driftsmidlar | 7 496 | 27 913 | 27 913 | 27 913 | 71 038 | 71 038 | 71 038 | 71 038 | 2 313 | 2 813 | 0 | 76 163"
+   ]
+  },
+  "va-vedskule": {
+   "source": "va-folk",
+   "statement": "Kommunestyret har vedtatt å bygge en ny, samlet ungdomsskole på Fiskå.",
+   "quotes": [
+    "Kommunestyret har vedteke bygging av ny ungdomsskule på Fiskå.",
+    "planlegginga av ei ny og samla ungdomsskule på Fiskå"
+   ]
+  },
+  "va-omst1": {
+   "source": "va-omst",
+   "statement": "Omstillingsplan I fra april 2025 kuttet mer enn tjue årsverk etter et stort merforbruk i 2024.",
+   "quotes": [
+    "Vanylven kommunestyret vedtok 8. april 2025 omstillingsplan I knytt til eit stort meirforbruk i 2024",
+    "med eit nedtrekk på 27 årsverk"
+   ]
+  },
+  "va-omst2": {
+   "source": "va-omst",
+   "statement": "Kommunestyret vedtok Omstillingsplan II 27. oktober 2025. Rammen er over ti millioner kroner, og kommunedirektøren vurderte den som nødvendig for balanse i 2027.",
+   "quotes": [
+    "Kommunestyret vedtok Omstillingsplan II 27. oktober 2025",
+    "vart det vurdert som nødvendig med Omstillingsplan II med ei ramme på 13 millionar kroner for å kunne drifte i økonomisk balanse i 2027"
+   ]
+  },
+  "va-mai": {
+   "source": "va-mote",
+   "statement": "Saklisten til kommunestyrets arbeidsmøte 26. mai 2026 nevner en forventning om å spare tre millioner kroner i 2026 og 2027.",
+   "quotes": [
+    "Politiske vedtak for innparingar for 2026 og vidare framover – forventning at vi skal spare 3 mill i 2026/2027"
+   ]
+  },
+  "va-stad": {
+   "source": "va-kyst",
+   "statement": "Kystverket skrev kontrakt om Stad skipstunnel 17. august 2026. Tunnelen går fra Kjødepollen i Vanylvsfjorden til Moldefjorden. Byggingen skal starte tidlig i 2027 og ta omtrent fem år.",
+   "quotes": [
+    "from Kjødepollen in the Vanylvsfjord to Moldefjorden near Selje",
+    "Construction is scheduled to start early in 2027, with the construction period estimated at approximately five years."
+   ]
+  },
+  "va-vann": {
+   "source": "va-sjo",
+   "statement": "Vannledninger til tunnelområdet er planlagt sammen med Stad kommune. De kan også gi vann til områder som ikke har kommunal vannforsyning i dag.",
+   "quotes": [
+    "Tiltaket er planlagt i samarbeid med Stad kommune og Vanylven kommune, som er med på å finansiere arbeidet.",
+    "vil òg gi kommunane høve til å knyte til område som i dag ikkje har kommunal vassforsyning"
+   ]
+  },
+  "va-areal": {
+   "source": "va-kpa",
+   "statement": "Kommunen har laget et utkast til ny arealdel med områder som kan tas ut og nye innspill. I mai 2026 var planen ennå ikke lagt ut på høring.",
+   "quotes": [
+    "med skraverte felt på administrative forslag til det som skal takast ut av planen gjennom planvasken",
+    "Når endeleg plan er klar og den politiske behandlinga er avslutta blir forslaget til ny plan lagt ut på høyring."
+   ]
+  },
+  "va-ramme": {
+   "source": "va-vedtak",
+   "statement": "I forslaget er rammen til helse og omsorg like stor hvert år fra 2027 til 2030, og den samme som i det vedtatte budsjettet for 2026.",
+   "quotes": [
+    "Helse og omsorg | 135 354 | 115 555 | 115 555 | 125 623 | 0 | 0 | 131 314 | 115 555 | 115 555 | 115 555 | 115 555"
+   ]
+  },
+  "va-havbruk": {
+   "source": "va-omst",
+   "statement": "I budsjettet for 2026 regnet kommunedirektøren med at utbetalingen fra Havbruksfondet ville falle til rundt en tredel i 2027.",
+   "quotes": [
+    "utbetalinga frå havbruksfondet aukar frå 2,6 millionar kroner i 2025 til 10,9 millionar kroner i 2026. Kommunedirektøren legg til grunn at utbetalinga frå havbruksfondet vil gå ned til 3,7 millionar kroner i 2027."
+   ]
+  },
+  "va-inntekt": {
+   "source": "va-vedtak",
+   "statement": "Andre generelle driftsinntekter står med samme beløp i forslaget for hvert år fra 2027 til 2030 som i det vedtatte budsjettet for 2026.",
+   "quotes": [
+    "Andre generelle driftsinntekter | -18 885 | -10 900 | -10 900 | -11 900 | 0 | 0 | 0 | -10 900 | -10 900 | -10 900 | -10 900"
+   ]
+  },
+  "va-overtid": {
+   "source": "va-helse",
+   "statement": "Helse og omsorg har store ekstra kostnader til overtid og vikarbyrå fordi det er lite folk og vikarer å få.",
+   "quotes": [
+    "Dette spesielt knytt til overtid og bruk av vikarbyrå, som følgje av lite tilgang på personell og vikarar ved fråvær."
+   ]
+  },
+  "va-pause": {
+   "source": "va-helse",
+   "statement": "Kommunen satte sykehjemsplasser på pause i 2025 og ville fortsette med det i 2026. Den skriver at det ikke har gitt venteliste.",
+   "quotes": [
+    "Tiltaket frå 2025 med pausing av sjukeheimsplassar har vore vellykka",
+    "Ein vil derfor vidareføre denne pausinga av plassar i 2026."
+   ]
+  },
+  "va-ai": {
+   "source": "va-kd",
+   "statement": "Alle ansatte fikk tilgang til en KI-assistent i desember 2025.",
+   "quotes": [
+    "I desember 2025 fekk alle tilsette tilgang til AI-agent (Ayfie) gjennom pålogging med sin brukar i kommunen."
+   ]
+  }
+ },
+ "own_sources": {
+  "va-utv": {
+   "publisher": "Vanylven kommune",
+   "title": "Økonomiplan 2027–2030 med budsjett for 2027, forslag på høring: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/vanylven/bm-2027-okonomiplan#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "va-vedtak": {
+   "publisher": "Vanylven kommune",
+   "title": "Økonomiplan 2027–2030 med budsjett for 2027, forslag på høring: Budsjettoversikter",
+   "url": "https://pub.framsikt.net/2027/vanylven/bm-2027-okonomiplan#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "va-folk": {
+   "publisher": "Vanylven kommune",
+   "title": "Invitasjon til folkemøte: Ny felles ungdomsskule på Fiskå",
+   "url": "https://www.vanylven.kommune.no/aktuelt/invitasjon-til-folkemote-ny-felles-ungdomsskule-pa-fiska.170881.aspx",
+   "read_on": "2026-12-24"
+  },
+  "va-omst": {
+   "publisher": "Vanylven kommune",
+   "title": "Økonomiplan 2026–2029: Omstilling 2025 og 2026",
+   "url": "https://pub.framsikt.net/2026/vanylven/bm-2026-okplan_2026#/generic/summary/introduction/1ce89b0f-b52a-4f60-b776-d0d449ddbd87-cn",
+   "read_on": "2026-12-24"
+  },
+  "va-kd": {
+   "publisher": "Vanylven kommune",
+   "title": "Økonomiplan 2026–2029: Kommunedirektøren",
+   "url": "https://pub.framsikt.net/2026/vanylven/bm-2026-okplan_2026#/generic/summary/introduction/42068cae-afbc-4428-be78-517bc8a52d00-cn",
+   "read_on": "2026-12-24"
+  },
+  "va-helse": {
+   "publisher": "Vanylven kommune",
+   "title": "Økonomiplan 2026–2029: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2026/vanylven/bm-2026-okplan_2026#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "va-mote": {
+   "publisher": "Vanylven kommune",
+   "title": "Kommunestyret held arbeidsmøte 26. mai 2026",
+   "url": "https://www.vanylven.kommune.no/aktuelt/kommunestyret-held-arbeidsmote-26-mai-kl-08-00-13-00-pa-kommunestyresalen.171289.aspx",
+   "read_on": "2026-12-24"
+  },
+  "va-kyst": {
+   "publisher": "Kystverket",
+   "title": "Contract signed for construction of the Stad Ship Tunnel",
+   "url": "https://www.kystverket.no/en/news/contract-signed-for-construction-of-the-stad-ship-tunnel/",
+   "read_on": "2026-12-24"
+  },
+  "va-sjo": {
+   "publisher": "Vanylven kommune",
+   "title": "Informasjon om arbeidet med sjøleidningar til Stad skipstunnel",
+   "url": "https://www.vanylven.kommune.no/aktuelt/informasjon-om-arbeidet-med-sjoleidningar-til-stad-skipstunnel.171521.aspx",
+   "read_on": "2026-12-24"
+  },
+  "va-kpa": {
+   "publisher": "Vanylven kommune",
+   "title": "Utkast til ny arealdel til kommuneplanen",
+   "url": "https://www.vanylven.kommune.no/aktuelt/utkast-til-ny-arealdel-til-kommuneplanen.171277.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

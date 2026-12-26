@@ -59,7 +59,7 @@ def test_the_form_cannot_fill_an_inbox(out):
 
 
 def test_one_mail_for_each_new_status_and_the_address_is_deleted_after_the_last(out):
-    said = [[step[0], *(s.removeprefix("Lovgraf Norge: ") for s in step[1:])] for step in out["steps"]]
+    said = [[step[0], *(s.removeprefix("Forvaltningstvilling Norge: ") for s in step[1:])] for step in out["steps"]]
     assert said == [["same"], ["sent", "vi arbeider med saken"], ["same"], ["sent", "endringen er godkjent"], ["sent", "endringen er live"]]
     assert out["left"] == []
     assert "slettet fra varslingslisten. E-poster vi har sendt deg, kan bli liggende" in out["liveText"] and "Stopp varslene" not in out["liveText"]

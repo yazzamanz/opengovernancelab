@@ -57,7 +57,9 @@ def test_a_choice_or_somebody_elses_duty_is_not_read(sentence: str):
 
 def test_the_levels_words_name():
     assert levels_named("fylkeskommunen og kommunen") == ["fylkeskommune", "kommune"] and levels_named("Fylkesvalgstyret skal") == ["fylkeskommune"]
-    assert levels_named("Valgstyret skal") == ["kommune"] and levels_named("elektronisk kommunikasjon") == []
+    assert levels_named("Valgstyret skal") == ["kommune"] and levels_named("elektronisk kommunikasjon") == [] and levels_named("Distriktsvalgstyret skal") == []
+    # Sametinget's rules on elections, § 69: one board counts for a whole constituency and is not a kommune's (QA on PR #653).
+    assert levels_named("fordeler opptellingsvalgstyret disse til kandidatene på listen") == [] and levels_named("Riksvalgstyret skal") == [] and levels_named("Samevalgstyret skal") == ["kommune"]
 
 
 # --- the table and its gate ---------------------------------------------------------------------------------------
@@ -149,6 +151,40 @@ def test_the_table_may_carry_a_models_finds_only_while_its_own_check_passes(tmp_
     assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 
 
+ELECTIONS = {  # valgloven § 11-4; the other texts are shortened from the regulation on elections to Sametinget §§ 66, 67 and 85, and valgforskriften § 11-1
+    "11-4": ("Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater", "Distriktsvalgstyret skal fordele valgdistriktets direktevalgte mandater mellom listene."),
+    "66": ("Opptellingsvalgstyret avgjør", "Dersom opptellingsvalgstyret finner feil i samevalgstyrets opptelling, skal feilene rettes. Opptellingsvalgstyret avgjør om stemmesedler skal godkjennes."),
+    "67": ("Samevalgstyret skal føre protokoll", "Samevalgstyret skal føre protokoll. Opptellingsvalgstyret skal føre protokoll."),
+    "85": ("plikter å gi de oppgaver", "Samevalgstyrene, opptellingsvalgstyrene og Sametinget plikter å gi de oppgaver som departementet krever."),
+    "11-1": ("skal stemmesedlene sorteres", "Når distriktsvalgstyret og fylkesvalgstyret teller, skal stemmesedlene sorteres i separate bunker."),
+}
+
+
+@pytest.mark.parametrize("number, levels, board", [
+    ("11-4", None, ""), ("66", None, ""), ("67", "kommune", "opptellingsvalgstyret"), ("85", "kommune", "opptellingsvalgstyret"), ("11-1", "fylkeskommune", "distriktsvalgstyret")])
+def test_a_duty_of_an_election_board_that_is_not_the_kommunes_is_no_kommune_duty(tmp_path: Path, monkeypatch, number: str, levels: str | None, board: str):
+    """The code decides over the models (issue #632): alone, the board's duty is left out; beside the kommune's own body, the row is borderline and names the board."""
+    quote, words = ELECTIONS[number]
+    made = graph()
+    next(n for n in made["nodes"] if n["id"] == f"paragraph:{S4}:1")["text"] = words
+    monkeypatch.setitem(globals(), "graph", lambda: made)
+    build = build_with(tmp_path, monkeypatch, {**FIND, "quote": quote})
+    row, left = rows_of(build).get(S4), build.notes["more_duties"]["lines_left_out"]
+    assert not failed(build)
+    if levels is None:
+        assert row is None and left == {"the duty falls on an election board that is not the kommune's": 1}
+    else:
+        assert (row["levels"], row["borderline"], row["other_boards"], left) == (levels, True, [board], {})
+
+
+def test_the_same_words_in_a_chapter_and_in_one_inside_it_are_counted_once():
+    outer, inner, other = "section:x:kapittel-2", "section:x:kapittel-2-kapittel-3", "section:x:kapittel-2-kapittel-4"
+    sections = {outer: {"text": "SFO skal gi omsorg.\nSFO skal gi lek."}, inner: {"text": "SFO skal gi omsorg."}, other: {"text": "SFO skal gi lek."}}
+    find = lambda *ids: {s: {"quote": sections[s]["text"].split("\n")[0]} for s in ids}  # noqa: E731
+    assert moreduties._said_again_inside(find(outer, inner, other), sections) == {outer}
+    assert moreduties._said_again_inside(find(outer, other), sections) == set()  # the outer chapter's words are in no other find
+
+
 # --- the routes and the page --------------------------------------------------------------------------------------
 
 @pytest.mark.skipif(NODE is None and not os.environ.get("CI"), reason="node is needed to run the page's reader")
@@ -217,8 +253,12 @@ def test_the_finds_in_the_repository_are_marked_and_are_those_both_models_call_a
     assert len({x["id"] for x in lines}) == len({x["section_id"] for x in lines}) == len(lines) and not [x["id"] for x in lines if moreduties.line_faults(x)]
     answers = json.loads((ROOT / "core/ontology/lab/duty_other_words_test/ai_reading.json").read_text("utf-8"))
     both = found_by_ai({s: row for s, row in answers["sections"].items() if s not in answers["check_of_no"]})
+    unnamed = json.loads((ROOT / "core/ontology/lab/duty_unnamed_test/ai_reading.json").read_text("utf-8"))["sections"]  # issue #606
+    also = {s for s, (opus, _, fable, _) in unnamed.items() if opus == fable == "yes"}
+    assert len(also) == 687 and len(unnamed) == 6842 and not also & both and not set(unnamed) & set(answers["sections"])
+    assert {x["section_id"]: x["borderline"] for x in lines if x["section_id"] in also} == {s: unnamed[s][1] or unnamed[s][3] for s in also}
     # one section is left out: the words the model gave are its heading and not in its text
-    assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both
+    assert both - {x["section_id"] for x in lines} == {"section:1995-09-20-4146:kapittel-4-kapittel-5-kapittel-3"} and {x["section_id"] for x in lines} <= both | also
 
 
 def test_what_the_api_says_was_measured_is_what_the_labels_say():
@@ -256,3 +296,13 @@ def test_a_space_lovdata_puts_before_a_mark_does_not_hide_the_words_and_a_missin
     now = "Kommunen skal etter § 13-7 , jf. § 2 ,\na. føre tilsyn."
     assert moreduties._spaces("skal etter § 13-7, jf. § 2, a. føre tilsyn") in moreduties._spaces(now)
     assert moreduties._spaces("jf. § 2, føre tilsyn") not in moreduties._spaces(now)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
+def test_a_section_that_names_no_kommune_says_so_beside_the_row():
+    row = {"levels": "", "found_by": ["model"], "statements": [], "quote": "Skolen skal ha ei leiing", "borderline": False, "only_a_ban": False, "mark": "Funnet av KI"}
+    assert "paragrafen nevner verken kommunen eller fylkeskommunen; KI mener at en av dem har plikten" in text(render("moreDutyItem", {"__args": [row]}))
+    assert "gjelder kommune" in text(render("moreDutyItem", {"__args": [{**row, "levels": "kommune"}]}))
+    assert "har plikten grensetilfelle" in text(render("moreDutyItem", {"__args": [{**row, "borderline": True}]}))
+    also = {**row, "levels": "kommune", "borderline": True, "other_boards": ["distriktsvalgstyret"]}
+    assert "gjelder kommune grensetilfelle nevner også distriktsvalgstyret, som ikke hører til kommunen" in text(render("moreDutyItem", {"__args": [also]}))

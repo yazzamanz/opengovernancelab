@@ -34,9 +34,9 @@ const caseLine = (record, repo) => `Saken: https://github.com/${repo}/issues/${r
 /** One mail in plain text. The way out stands in every one of them but the last, when the address is deleted anyway. */
 export function letter(record, token, { site, repo }, subject, lines, last = false) {
   const stop = linkTo(site, token);
-  return { to: record.email, subject: `Lovgraf Norge: ${subject}`, stop,
+  return { to: record.email, subject: `Forvaltningstvilling Norge: ${subject}`, stop,
            text: [...lines, "", caseLine(record, repo), "", last ? "Dette er siste e-post om saken. Adressen din blir nå slettet fra varslingslisten. E-poster vi har sendt deg, kan bli liggende i postkassen vår."
-                    : `Vil du ikke ha flere e-poster om saken? Stopp varslene her, så slettes adressen din fra varslingslisten: ${stop}`, "", "Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste."].join("\n") };
+                    : `Vil du ikke ha flere e-poster om saken? Stopp varslene her, så slettes adressen din fra varslingslisten: ${stop}`, "", "Forvaltningstvilling Norge er et privat initiativ og ikke en offentlig tjeneste."].join("\n") };
 }
 
 /** Keeps the address and sends the one mail that asks for a yes. Answers "confirm" when it is sent and "unavailable" when not. */
@@ -50,7 +50,7 @@ export async function subscribe({ email, questions, issue }, { store, send, site
   await store.put(keyOf(token), record);
   try {
     await send(letter(record, token, { site, repo }, "bekreft at du vil ha varsel", [
-      "Noen har bedt om varsel til denne adressen om en sak de har sendt inn på Lovgraf Norge.", "",
+      "Noen har bedt om varsel til denne adressen om en sak de har sendt inn på Forvaltningstvilling Norge.", "",
       `Er det deg? Bekreft her: ${linkTo(site, token)}`, "",
       `Er det ikke deg, trenger du ikke gjøre noe. Adressen slettes fra varslingslisten etter ${UNCONFIRMED_DAYS} dager, og du får ingen flere e-poster.`]));
   } catch (error) { await store.drop(keyOf(token)); throw error; }

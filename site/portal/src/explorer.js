@@ -62,6 +62,13 @@ function atLovdata(d, s, what = "paragrafen") {
     " (lovdata.no). Lovteksten og paragrafene her er lest fra Lovdatas åpne datasett.",
     own ? " Adressen til " + what + " er satt sammen av prosjektet etter Lovdatas mønster." : "");
 }
+// A picture in the source is never copied. Where one stands, the page says so and where to see it (issue #516).
+function pictureNote(d, row) {
+  if (!row.pictures) return null;
+  const { whole, own } = lovdataAddresses(d, row), at = own || whole, one = row.pictures === 1;
+  return el("p", {}, "Her har " + itOf(d)[0] + " " + (one ? "et bilde eller en figur" : number(row.pictures) + " bilder eller figurer") + " som ikke vises her. ",
+    at ? outside(at, one ? "Se det hos Lovdata" : "Se dem hos Lovdata") : (one ? "Se det" : "Se dem") + " hos Lovdata.");
+}
 // Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
 function marksTakenOut(d, s, what = "paragrafen") {
   if (!s || !s.eu_markers_removed) return null;
@@ -74,10 +81,18 @@ function marksTakenOut(d, s, what = "paragrafen") {
   return el("p", { class: "soft" }, said,
     own ? outside(own, "Se " + (s.text || s.only_eu_markers ? what : "overskriften") + " hos Lovdata") : whole ? outside(whole, "Se hele " + itOf(d)[0] + " hos Lovdata") : null);
 }
-// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: the text can be one to be followed only from a later date. No date is promised:
-// one list gives none, and the same code can stand for another act in another list (QA on #540). Issue #544 is for saying more.
-const laterTextNote = s => s && /[►◄]\s*M[XZ](?![\p{L}\p{N}])/u.test(s.text || "") ? el("p", { class: "soft" },
-  "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null;
+// Above the text, since an annex can be very long. "►MX … ◄MX" and "►MZ … ◄MZ" stay in the text: it can be one to be followed only from a later date. ``later_acts`` has
+// what the regulation's own list says of each mark (issue #544). A mark the list does not explain gets the general words, and no date is guessed.
+// The list itself has no such note: there the mark stands before the entry for the act, not before text from it, and the list says the same (issue #628).
+function laterTextNote(s) {
+  const marks = [...new Set([...((s && s.text) || "").matchAll(/[►◄]\s*(M[XZ])(?![\p{L}\p{N}])/gu)].map(m => m[1]))].sort();
+  if (!marks.length) return null;
+  const said = (s.later_acts || []).filter(a => marks.includes(a.mark));
+  return [...said.filter(a => a.list_id !== s.id).map(a => el("p", { class: "soft" }, "►" + a.mark + " viser tekst fra " + a.act[0].toLowerCase() + a.act.slice(1) + ". ",
+      a.followed_from ? "Den skal følges i EØS fra " + day(a.followed_from) + ", etter listen over rettsakter i forskriften." : "Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS.",
+      " ", link("section/" + enc(a.list_id), "Se listen"))),
+    said.length < marks.length ? el("p", { class: "soft" }, "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er.") : null];
+}
 // A section's own text, and what is to be said of it. ``missing`` is said when the data has no text and no mark explains it.
 const sectionText = (d, s, missing) => [laterTextNote(s), s && s.text ? el("div", { class: "text" }, s.text) : s && s.only_eu_markers ? null : el("p", { class: "soft" }, missing), marksTakenOut(d, s)];
 const sectionName = number => sectionHead(number, "art. ");
@@ -132,7 +147,8 @@ function fitted(text, width, font) {
   return t.trimEnd() + "…";
 }
 // One picture of a node and what is nearest to it. Every node is a link; the same content stands as lists below it,
-// so nothing is only in the picture.
+// so nothing is only in the picture. On a screen too narrow for its words to be read the picture is not shown
+// (styles.css, issue #398), and neither is what stands on the page only to explain it: that carries the class "with-graph".
 function focusGraph(centre, groups) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, attrs, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v); n.append(...children.flat().filter(c => c !== null && c !== undefined)); return n; };
@@ -183,15 +199,18 @@ async function section(id) {
   const onSection = await formsOn("/sections/" + enc(id) + "/forms");
   const duty = await formsOn("/sections/" + enc(id) + "/duties");   // null when the build has no duty candidates
   const further = await api("/sections/" + enc(id) + "/more-duties").catch(notThere);   // null when the build has no further candidates; an empty list for most sections
+  const meets = await api("/sections/" + enc(id) + "/duty-service").catch(notThere);   // null when the build has no such reading; an empty list for most sections
   const services = await api("/sections/" + enc(id) + "/services").catch(notThere);   // null when the build has no service types; an empty list for many sections
   const indicators = await api("/sections/" + enc(id) + "/kostra-indicators").catch(notThere);   // null when the build has no such table; an empty list for nearly every section
   const areas = await api("/sections/" + enc(id) + "/service-areas").catch(notThere);   // null when the build has no service areas; an empty list for nearly every section
+  const power = await api("/documents/" + enc(body.data.document.id) + "/who-can-change").catch(notThere);   // null when the build does not say it (issue #593)
   const kept = await api("/sections/" + enc(id) + "/versions").catch(notThere);   // null when the build keeps no earlier wordings
   const comments = await api("/sections/" + enc(id) + "/comments").catch(notThere);   // null when the build has no comments from rundskriv; an empty list for most sections
   const commented = comments && comments.data.length ? comments : null;
   const [korHere, reportingHere] = await Promise.all(["/kor-duties", "/reporting-duties"].map(path => api("/sections/" + enc(id) + path).catch(notThere)));   // null when the build has none
-  const [rulings, remarks, asked] = await Promise.all(["court-decisions", "preparatory-works", "circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
+  const [rulings, remarks, asked, bills] = await Promise.all(["court-decisions", "preparatory-works", "circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)));   // null when the build has none; an empty list for most sections
   const regelide = await api("/sections/" + enc(id) + "/regelide-services").catch(() => null);   // null when the build has no Regel-IDE services
+  const checked = await api("/sections/" + enc(id) + "/checklist-points").catch(notThere);   // null when the build has no checklists; an empty list for nearly every section
   const s = body.data, d = s.document;
   // Many forms state a whole law or regulation as their legal basis and no section: they are counted for the document, and said to be so.
   const onDocument = await formsOn("/documents/" + enc(d.id) + "/forms");
@@ -240,9 +259,10 @@ async function section(id) {
   // Everything found around the section, in the order it stands on the page: how many, what, and the block that holds it. A new
   // kind of content is one entry here. What was looked for and not found is named in one line below, never as a row of zeros.
   const around = [
-    { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
+    { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments && !(asked && asked.data.length) ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
     { n: asked ? asked.data.length : 0, label: "krav til kommunen i rundskriv, funnet av KI", one: "krav til kommunen i et rundskriv, funnet av KI", target: "liste-rundskrivkrav", mark: notReviewed },   // nothing is said where there is none: only a few documents are read
     { n: rulings ? rulings.data.length : 0, label: "avgjørelser fra Høyesterett nevner paragrafen", one: "avgjørelse fra Høyesterett nevner paragrafen", none: rulings ? "avgjørelser fra Høyesterett siden november 2021" : null, target: "liste-dommer", mark: notReviewed },
+    { n: bills ? bills.data.length : 0, label: "merknader fra regjeringen om paragrafen, i lovforslaget", one: "merknad fra regjeringen om paragrafen, i lovforslaget", none: bills ? "merknader i regjeringens lovforslag" : null, target: "liste-lovforslag", mark: notReviewed },
     { n: remarks ? remarks.data.length : 0, label: "avsnitt i innstillinger fra Stortinget nevner paragrafen", one: "avsnitt i en innstilling fra Stortinget nevner paragrafen", none: remarks ? "forarbeider fra Stortinget" : null, target: "liste-forarbeider", mark: notReviewed },
     { n: duties.length, label: "kandidater: ord i paragrafen kan legge en plikt på kommunen", one: "kandidat: ord i paragrafen kan legge en plikt på kommunen", target: duty && duty.data.length ? "liste-plikt" : "liste-plikt-flere", mark: notReviewed },
     { n: korHere ? korHere.data.length : 0, label: "rapporteringsplikter i KOR oppgir paragrafen som hjemmel", one: "rapporteringsplikt i KOR oppgir paragrafen som hjemmel", target: "liste-kor" },
@@ -250,7 +270,8 @@ async function section(id) {
     { n: tied.length, label: "tjenester paragrafen kan gjelde", one: "tjeneste paragrafen kan gjelde: " + (tied.length ? tied[0].service.label : ""), none: services && services.page.through_chapters ? (regelide && regelide.data.length ? "andre tjenester" : "tjenester") : null, target: "liste-tjenestetype", mark: notReviewed },
     { n: registered.length, label: "digitale tjenester og skjemaer kommuner har registrert", one: "digital tjeneste eller skjema en kommune har registrert", none: tied.length ? "digitale tjenester og skjemaer registrert av kommuner" : null, target: "liste-digitale" },
     { n: regelide ? regelide.data.length : 0, label: "tjenester i Regel-IDEs katalog oppgir paragrafen som hjemmel", one: "tjeneste i Regel-IDEs katalog oppgir paragrafen som hjemmel", target: "liste-regelide", mark: notReviewed },
-    { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", target: "liste-tjeneste" },
+    { n: checked ? checked.data.length : 0, label: "sjekkpunkter for byggesak viser til paragrafen", one: "sjekkpunkt for byggesak viser til paragrafen", target: "liste-sjekkpunkter", mark: notReviewed },
+    { n: areaLines.length, label: "regnskapslinjer med kostnad for tjenesteområdet", one: "regnskapslinje med kostnad for tjenesteområdet", none: areas && !areas.data.length ? "tall fra kommunene for et tjenesteområde" : null, target: "liste-tjeneste" },
     { n: figures.spending.length, figure: one ? kroner(one.net) : null, label: "KOSTRA-funksjoner med kostnad for hele landet", one: one ? "brukte " + ACCOUNTS_OF[one.level] + " netto på hele funksjonen " + one.label + " i " + one.year + ", for hele landet og ikke for paragrafen" : "",
       none: services && services.page.through_chapters && !areaLines.length ? "kostnad" : null, target: "liste-kostnad" },
     { n: figures.counts.length, figure: figures.counts.length === 1 ? number(figures.counts[0].count) : null, label: "tall for hvor mange tjenestene når i hele landet, ikke for paragrafen",
@@ -270,7 +291,7 @@ async function section(id) {
   const notFound = around.filter(a => !a.n && a.none).map(a => a.none);
   const listed = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " eller " + words[words.length - 1];
   const noUsers = tied.length && !areaLines.length && !figures.users.length && !figures.counts.length;
-  const notRead = rulings && remarks ? "" : rulings ? "Forarbeider" : remarks ? "Rettsavgjørelser" : "Rettsavgjørelser og forarbeider";   // what this build has not read at all
+  const notRead = rulings && (remarks || bills) ? "" : rulings ? "Forarbeider" : remarks || bills ? "Rettsavgjørelser" : "Rettsavgjørelser og forarbeider";   // what this build has not read at all
   const impact = el("section", { class: "impact", "aria-labelledby": "impact-title" },
     el("h3", { id: "impact-title" }, "Hva henger sammen med ", el("span", { style: "white-space: nowrap" }, name)),
     el("p", { class: "soft" }, "Oversikten sier hva som er knyttet til bestemmelsen, ikke hva en endring vil bety."),
@@ -279,7 +300,7 @@ async function section(id) {
     notFound.length ? el("p", { class: "soft" }, "Vi fant ikke " + listed(notFound) + " knyttet til paragrafen i dataene. Det kan likevel finnes.") : null,
     noUsers || notRead ? el("p", { class: "soft" }, noUsers ? "Vi har ikke tall for antall brukere ennå. " : "", notRead ? notRead + (noUsers ? " er heller ikke med ennå." : " er ikke med ennå.") : "") : null,
     layer3 ? [el("h4", {}, "Neste steg: det som viser til disse forskriftene"), layer3] : null,
-    el("p", {}, link("lab/" + enc(s.id), "Prøv en endring i lovlaben"), " · ", link("arbeidsbenk/paragraf/" + enc(s.id), "Lag et utkast til konsekvenskapittel")));
+    el("p", {}, link("lab/" + enc(s.id), "Prøv en endring i lovlaben"), " · ", link("arbeidsbenk/paragraf/" + enc(s.id), "Lag et utkast til konsekvenskapittel"), " · ", link("arbeidsbenk/stortinget/" + enc(s.id), "Lag et bakgrunnsnotat til Stortinget")));
   // A long list shows its first rows and folds the rest (the owner, 22 Dec 2026: what the reader needs comes first). Every
   // row is still on the page, one press away, and the heading over the list says how many there are.
   const LIST_SHOWN = 12;
@@ -298,14 +319,15 @@ async function section(id) {
     s.number_first ? el("p", { class: "soft" }, "Denne posten står for paragrafene " + s.number_first + " til " + s.number_last + ".") : null,
     // What the reader came for stands first (the owner, 22 Dec 2026): the section's own text, then what it means for a
     // kommune (duty, services, users and cost), then what hangs on it, then the lists, and the figure last.
+    pictureNote(d, s),
     el("details", { class: "lawtext", open: s.text && s.text.length < 2500 ? "" : null }, el("summary", {}, "Paragrafens tekst"),
       sectionText(d, s, "Ingen tekst i datagrunnlaget for denne paragrafen.")),
     earlierWordings(kept ? kept.data : null, { title: s.title, text: s.text || "", kind: d.kind }),
     // Then everything around it, how much and where on the page, so that nobody has to scroll to learn what is there.
-    impact,
+    impact, whoCanChange(s, power),
     commented ? commentsBlock(commented) : null, commented ? null : notReadBlock(comments, "paragrafen"),
     asked && asked.data.length ? requirementsBlock(asked) : null,
-    rulings && rulings.data.length ? rulingsBlock(rulings) : null, remarks && remarks.data.length ? remarksBlock(remarks) : null,
+    rulings && rulings.data.length ? rulingsBlock(rulings) : null, bills && bills.data.length ? billsBlock(bills) : null, remarks && remarks.data.length ? remarksBlock(remarks, bills) : null,
     duty && duty.data.length ? el("section", { class: "group", id: "liste-plikt", tabindex: "-1", "aria-label": "Kandidat: plikt for kommunen" },
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Et program har funnet ord som «kommunen skal» i paragrafen. Ingen person har validert at den legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
@@ -314,6 +336,7 @@ async function section(id) {
       el("h3", {}, "Kandidat: kan legge en plikt på kommunen ", notReviewed()),
       el("p", { class: "soft" }, "Ordene er paragrafens egne. Ingen person har validert at de legger en plikt på kommunen. ", link("duties-doc/" + enc(s.document_id || d.id), "Se alle kandidatene i " + (d.kind === "law" ? "loven" : "forskriften"))),
       el("ul", { class: "list" }, further.data.map(moreDutyItem)), caveats(further)) : null,
+    meets && meets.data.length ? dutyServiceBlock(meets) : null,
     korHere && korHere.data.length ? korList("Rapporteringsplikter som oppgir paragrafen som hjemmel", korHere) : null,
     reportingHere && reportingHere.data.length ? reportingOnSection(reportingHere) : null,
     tied.length ? sectionServicesBlock(services, d) : null,
@@ -321,6 +344,7 @@ async function section(id) {
       el("h3", {}, "Tjenester i Regel-IDEs katalog som oppgir paragrafen som hjemmel (" + number(regelide.data.length) + ")"),
       regelideMark(regelide), el("ul", { class: "list" }, regelide.data.map(t => regelideItem(t, s.id))),
       el("p", { class: "soft" }, link("regelide", "Se hele katalogen med hjemlene")), caveats(regelide)) : null,
+    checked && checked.data.length ? sectionChecklist(checked, s.id) : null,
     areas && areas.data.length ? el("section", { class: "group", id: "liste-tjeneste", tabindex: "-1", "aria-label": "Tjenesteområde, brukere og kostnad" },
       el("h3", {}, "Tjenesteområde prosjektet har koblet paragrafen til ", notReviewed()),
       el("p", { class: "soft" }, "Prosjektet har koblet paragrafen til et tjenesteområde. Koblingen er ikke validert. Tallene under er for hele tjenesteområdet i kommunenes regnskap, ikke for denne paragrafen."),
@@ -346,11 +370,11 @@ async function section(id) {
     eu.length ? list("eu", eu, "") : null,
     skjema.length ? formsList("liste-skjema", "Skjemaer som oppgir paragrafen som hjemmel", onSection.data, onSection) : null,
     // The figure of the same links is folded and stands last: it shows nothing the lists do not, and the reader came for the text.
-    el("details", { class: "lawtext not-in-note" }, el("summary", {}, "Se sammenhengene som figur"),
+    el("details", { class: "lawtext not-in-note with-graph" }, el("summary", {}, "Se sammenhengene som figur"),
       el("div", { class: "text" }, el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Det samme står som lister på siden."), focusGraph({ label: name, sub: law }, groups))),
     incoming.cut || outgoing.cut ? el("p", { class: "soft" }, "Listene er kuttet ved 1000 rader.") : null,
     caveats(incoming));
-  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, remarks && remarks.data.length ? remarks : null, circularsOf(asked));
+  foot(body, onSection, withOrigin ? history : null, korHere && korHere.data.length ? korHere : null, areas && areas.data.length ? areas : null, tied.length ? services : null, meets && meets.data.length ? meets : null, commented && someOf(commented, commented.data), rulings && rulings.data.length ? rulings : null, bills && bills.data.length ? bills : null, remarks && remarks.data.length ? remarks : null, checked && checked.data.length ? checked : null, circularsOf(asked));
   // Layer 2, fetched after the view is shown: how much refers in turn to each regulation issued under the section.
   if (layer3) {
     const BOUND = 40;
@@ -377,7 +401,7 @@ function formsOnDocument(d, forms) {
   if (n === null || n === undefined) return null;
   const name = docName(d.title, d.short_title);
   return el("p", {}, el("span", { class: "tag" }, "Skjemaer"), " ", n ? [number(n) + (n === 1 ? " rapporteringsskjema oppgir" : " rapporteringsskjemaer oppgir") + " dokumentet eller en paragraf i det som lovhjemmel. ",
-    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ", licenceNotConfirmed());
+    link("forms/" + enc(d.id), "Se skjemaene som oppgir " + name), ". "] : "Ingen rapporteringsskjemaer i Oppgaveregisteret oppgir dokumentet som lovhjemmel i dataene. ");
 }
 // Text that stands outside the sections of a document (issue #515): an annex, an EU act, remarks. It is listed among the sections where it
 // stands in the source, and has a page of its own.
@@ -408,6 +432,7 @@ async function outsideText(id) {
     el("h1", { class: "small" }, outsideName(t)),
     el("p", { class: "soft" }, "Denne teksten står utenfor paragrafene i " + itOf(d)[0] + "."),
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
+    t.withheld ? null : pictureNote(d, t),
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
         laterTextNote(t), el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]
@@ -432,6 +457,7 @@ async function documentView(id) {
   const asked = await api("/documents/" + enc(id) + "/circular-requirements").catch(notThere);   // null when the build has no requirements from circulars; an empty list for nearly every document
   const commented = comments && comments.data.length ? comments : null;
   const korHere = await api("/documents/" + enc(id) + "/kor-duties", { limit: 200 }).catch(notThere);   // null when the build does not have the register
+  const meets = d.kind === "law" ? await dutyServicesOf(id) : null;
   visit(short(docName(d.title, d.short_title), 30));
   const sectionList = el("ul", { class: "list" });
   const texts = (await all("/documents/" + enc(id) + "/outside-texts", {}, 10000).catch(error => notThere(error) || { data: [] })).data, waiting = [...texts];
@@ -467,21 +493,23 @@ async function documentView(id) {
   const hasPicture = most.length || into.data.length || euNodes.length || lastChange.length || skjema.length;
   const actItem = a => el("li", {}, link("eu-act/" + enc(a.act), a.act.toUpperCase()), " ", el("span", { class: "soft" }, a.mentions + (a.mentions === 1 ? " lenke" : " lenker")));
   const inBlock = referenceBlock("Hva viser til dokumentet eller en av paragrafene", "/documents/" + enc(id) + "/referred-by", true, incoming.page.total_by_type);
+  const heard = el("div", {});   // open hearings that name the law (hearings.js)
   show(trailBar(),
     el("p", {}, el("span", { class: "tag strong" }, KIND[d.kind] || d.kind), d.lov_id ? el("span", { class: "tag" }, d.lov_id) : null, inForceTag(d.in_force_state, d.in_force_next, d.kind, d.in_force_decrees)),
     el("h1", { class: "small" }, d.title), d.short_title ? el("p", { class: "soft" }, d.short_title) : null, ministryLine(d),
     inForceNote(d), repealNotes(d),
     d.eli ? el("p", { class: "soft" }, "Kjennemerke (ELI): ", d.eli) : null, atLovdata(d),
     d.sections ? el("p", {}, link("screening-doc/" + enc(id) + "/regulations_under", "Se tellinger per paragraf: hva som henger på hver av dem")) : null,
-    formsOnDocument(d, forms),
+    formsOnDocument(d, forms), dutyServiceLine(meets, id),
     lastChange.length ? el("p", {}, el("span", { class: "tag draft" }, "Sist endret"), " ", lastChange[0].in_force ? "Siste endring gjelder fra " + day(lastChange[0].in_force) + ", ved " : "Ved ",
       lastChange.map((c, i) => [i ? ", " : "", announced(c.act_href, changeWords(d.kind, c.act_href))]), ". ", lastChange[0].sections_naming_the_act ? [link("changed-doc/" + enc(id), "Se paragrafene der noten nevner endringen"), "."] : "",
       lastChange.filter(c => c.origin).map(c => originLine(c.origin))) : null,
     origin && origin.data.origin ? el("p", { id: "opphav" }, el("span", { class: "tag draft" }, "Stortingets vedtak"), " Loven kom fra: ", originLine(origin.data.origin)) : null,
     origin && !origin.data.origin && beforeOrigin(d.id) ? el("p", { class: "soft", id: "opphav" }, "Loven er kunngjort før " + ORIGIN_FROM + ". Stortingets vedtak bak den er ikke i dataene.") : null,
+    heard,
     hasPicture ? [el("p", { class: "overline" }, "Utforsker"), el("h2", { class: "small" }, "Dokumentet og det det henger sammen med"),
-      el("p", { class: "soft" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
-      into.cut ? el("p", { class: "soft" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
+      el("p", { class: "soft with-graph" }, "Velg en boks for å sette den i midten. Tallene under hver boks sier hvor mange bestemmelser som viser hit, eller hvor mange som viser til paragrafen."), picture,
+      into.cut ? el("p", { class: "soft with-graph" }, "Bildet bygger på de første 1000 henvisningene til dokumentet.") : null] : null,
     el("h3", { id: "liste-paragraf", tabindex: "-1" }, !d.sections && texts.length ? "Teksten i dokumentet (" + texts.length + ")" : "Paragrafer (" + d.sections + ")" + (texts.length ? " og annen tekst (" + texts.length + ")" : "")),
     texts.length && d.sections ? el("p", { class: "soft" }, "Annen tekst er for eksempel vedlegg, EU-rettsakter og merknader. Alt står i samme rekkefølge som i " + itOf(d)[0] + ".") : null,
     d.sections || texts.length ? sectionHolder : el("p", { class: "soft" }, "Dokumentet har ingen paragrafer i datagrunnlaget."),
@@ -493,6 +521,7 @@ async function documentView(id) {
     asked && asked.data.length ? askedSections(asked) : null,
     commented ? commentedSections(commented) : null, commented ? null : notReadBlock(comments, "en paragraf her"),
     ...inBlock, caveats(incoming));
+  putHearingsAbout(heard, "law", d.id);
   foot(body, onDocument, origin, korHere && korHere.data.length ? korHere : null, commented && someOf(commented, commented.data), circularsOf(asked));
 }
 

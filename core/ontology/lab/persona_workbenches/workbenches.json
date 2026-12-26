@@ -89,6 +89,12 @@
    "step": "all",
    "need": "The workbench works where no AI text is written. The reader then gets the facts, the no-change alternative and their own.",
    "passes": "A kommune without an AI summary gives a full text with no AI label in it."
+  },
+  {
+   "id": "W-14",
+   "step": "alternatives",
+   "need": "The page says what will happen, and offers ways to do the work in another way beside other alternatives.",
+   "passes": "An idea from others names who did it, what they did, and what was measured or that nothing was found, with the page that says so."
   }
  ],
  "personas": [
@@ -122,7 +128,7 @@
    "steps": {
     "issue": "One decision from the kommune's AI summary, or a service area the reader picks, with its date and why it matters.",
     "analysis": "The facts the decision rests on; the area's net cost and residents now and in 2040; possible duties in the laws behind, for the reader to pick from.",
-    "alternatives": "The AI proposals from different fields, going on as today, and the reader's own. The reader marks which to include and which to recommend.",
+    "alternatives": "The AI proposals from different fields, ideas for giving the service in another way with what others have done, going on as today, and the reader's own. The reader marks which to include and which to recommend.",
     "text": "Saken gjelder, bakgrunn, lovkrav, alternativer, økonomi, innstilling, usikkerhet and kilder."
    },
    "cases": [
@@ -180,6 +186,18 @@
       "W-11"
      ],
      "passes": "The reader's words are there after a reload, one button deletes them, and nothing was sent to any other address."
+    },
+    {
+     "id": "WB-K6",
+     "task": "Hvordan kan vi hjelpe flere med de folkene vi har? Vis meg hva andre har gjort.",
+     "given": "A service area in a kommune without an AI summary",
+     "proves": [
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-14"
+     ],
+     "passes": "Ideas for the area with for, against, the law and who has done it. None is in the text until the reader takes it in, and then its sources come along."
     }
    ],
    "ground": [],
@@ -406,7 +424,7 @@
    "id": "stortingsradgiver",
    "name": "Stortingsrådgiver",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "Little time and thin background when a bill, a question or a proposal must be written.",
    "evidence": [
     {
@@ -425,10 +443,10 @@
    "paste_into": "A word processor, or the form for written questions",
    "text_kind": "Bakgrunnsnotat with questions to the minister",
    "steps": {
-    "issue": "One section or law decision: what is at stake and where in Stortinget it stands.",
-    "analysis": "The changes to the section by date with the decision behind each, the vote as Stortinget gives it, what refers to it, and services and cost.",
-    "alternatives": "Ask the minister, ask for an assessment, propose a change, or support as it stands, each with for and against. Never which party should do what.",
-    "text": "Background with sources, open questions, and the reader's own proposal."
+    "issue": "One section: what it is, which ministry it belongs to, what changed it last, and where the case behind that stands in Stortinget. Why it is taken up is the reader's own to write.",
+    "analysis": "The changes to the section by date, newest first, with the proposal, the recommendation and the decision behind each; the votes as Stortinget gives them, for the sessions that are read; what refers to it, services and cost, as counts that can be taken in whole.",
+    "alternatives": "Ask the minister, ask for an assessment, propose a change, or keep the rule, each with for and against; and questions to the minister, each beside what the data does not say of the section. Never which party should do what.",
+    "text": "A short note with sources, the questions the reader has picked, and the reader's own proposal. The page tells how many words it has."
    },
    "cases": [
     {
@@ -473,27 +491,37 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
+     "route": "arbeidsbenk/stortinget",
+     "needs": "spørsmål til statsråden",
+     "says": "the workbench opens from the section; AI has written the questions and what speaks for and against each way forward, the same for every section",
+     "state": "in the build",
      "issue": null
     }
    ],
    "missing": [
     {
      "what": "Votes per party",
-     "today": "not in the build; the page says so",
+     "today": "not in the build; the note says so",
      "issue": null
     },
     {
-     "what": "Preparatory works",
-     "today": "not in the build",
+     "what": "What each change did, and the whole text of the propositions",
+     "today": "not in the build; only what the ministry wrote of the section in its bill, and the recommendations that name the section, are",
      "issue": 151
     },
     {
-     "what": "AI text for the alternatives",
-     "today": "not written",
+     "what": "Whether a proposal about the section lies in Stortinget now",
+     "today": "not in the build; the note says so",
+     "issue": null
+    },
+    {
+     "what": "Cases and votes from other sessions than those that are read",
+     "today": "not in the build; the note names the sessions",
+     "issue": null
+    },
+    {
+     "what": "Questions and reasons written for the section at hand, or reviewed",
+     "today": "written by AI, not reviewed, and the same for every section",
      "issue": null
     }
    ]
@@ -502,7 +530,7 @@
    "id": "naeringsradgiver",
    "name": "Næringsrådgiver",
    "issue_number": 163,
-   "state": "not built",
+   "state": "built",
    "key_issue": "A change in the law that brings a new or changed reporting duty must be caught for many clients at once.",
    "evidence": [
     {
@@ -519,12 +547,12 @@
    "decision": "Which clients to warn, about what, and by when.",
    "outcome": "An early warning to each client the change concerns.",
    "paste_into": "E-mail or the client system",
-   "text_kind": "Kundevarsel (utkast)",
+   "text_kind": "Kundevarsel (utkast), or a letter to the agency",
    "steps": {
-    "issue": "One changed section that a reporting form rests on, with the date of the change.",
-    "analysis": "The forms that rest on it, who must report as the register states it, how often, and what changed.",
-    "alternatives": "Warn now, wait until the date is set, or ask the agency, each with for and against; and for an organisation: propose that a form is simplified.",
-    "text": "A short notice in plain words: what is changed, whom it concerns, what to do, and where it stands."
+    "issue": "One changed section that a reporting form rests on, with the day the change applies as Lovdata's note under the section gives it: a day to come, no day set, or a change that applies already.",
+    "analysis": "The act that made the change, the forms that rest on the section, who must report and how often as the register states it, and what the agency says a form takes. What the change was is not in the data, and the page says so.",
+    "alternatives": "Warn now, wait, ask the agency first, or propose that a form is simplified, each with for and against; and the reader's own. The choice decides whether the text is a notice to clients or a letter to the agency.",
+    "text": "A short notice in plain words: what is changed, when, whom it may concern, what to do in the reader's own words, and where it stands. No word of AI's is in it. Or a letter to the agency with the reader's questions or proposal."
    },
    "cases": [
     {
@@ -569,18 +597,28 @@
     },
     {
      "step": "alternatives",
-     "route": null,
-     "needs": null,
-     "says": "no alternatives are written",
-     "state": "missing",
+     "route": "arbeidsbenk/naering",
+     "needs": "[Vv]arsle kundene",
+     "says": "the workbench opens from the changed section; AI has written what speaks for and against each way and the questions to the agency, the same for every change",
+     "state": "in the build",
      "issue": null
     }
    ],
    "missing": [
     {
-     "what": "Dates for changes to come",
-     "today": "only in part in the data",
+     "what": "What the change was",
+     "today": "not in the build; the reader writes it, and the page leads to the act",
+     "issue": 151
+    },
+    {
+     "what": "Changes to regulations, and proposals that are not decided",
+     "today": "not in the build; the page says that regulations are not in the list",
      "issue": 120
+    },
+    {
+     "what": "Whether a form itself is changed",
+     "today": "the register does not say; the notice says so",
+     "issue": null
     },
     {
      "what": "Which client has which duty",
@@ -588,8 +626,8 @@
      "issue": null
     },
     {
-     "what": "AI text for the alternatives",
-     "today": "not written",
+     "what": "Reasons and questions written for the change at hand, or reviewed",
+     "today": "written by AI, not reviewed, and the same for every change",
      "issue": null
     }
    ]
@@ -757,6 +795,228 @@
      "what": "AI text for the alternatives",
      "today": "not written",
      "issue": null
+    }
+   ]
+  },
+  {
+   "id": "departementsleder",
+   "name": "Departementsleder",
+   "issue_number": 647,
+   "state": "not built",
+   "key_issue": "Answers for agencies, for the laws the ministry owns and for what it asks of kommuner, without systematic information on what the money gives.",
+   "evidence": [
+    {
+     "says": "The ministries lack systematic information on whether the resources in their areas are used well",
+     "source": "Innst. 53 S (2026-2027) on Riksrevisjonen's Dokument 3:15 (2025-2026)",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "Agencies leave out measures that make the work more efficient, because they see no room for the cost in the short run",
+     "source": "Innst. 53 S (2026-2027) on Riksrevisjonen's Dokument 3:15 (2025-2026)",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The ministry sets the aims in the yearly letter to each agency, with measures that are to be stable over time",
+     "source": "Bestemmelser om økonomistyring i staten, 1.5",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What the agencies are to give priority to and show, which rules can be made simpler, and which demands on kommuner can be fewer.",
+   "outcome": "A letter to the agency, or a task to those who write rules, that rests on what Riksrevisjonen and the figures show, with alternatives weighed.",
+   "paste_into": "The ministry's case and archive system, as a draft of the letter to the agency (tildelingsbrev) or a note to the political leadership",
+   "text_kind": "Utkast til tildelingsbrev eller notat",
+   "steps": {
+    "issue": "One finding from Riksrevisjonen, one figure that will grow, or one law the ministry owns, as something to decide before the letter is sent.",
+    "analysis": "What was found, in Riksrevisjonen's words; whom the service is for and what the ages alone will bring; the budget; the laws and what they ask of kommuner.",
+    "alternatives": "Going on as today, steering, simpler rules, digital help or AI, and shared solutions between agencies, each with for and against, and the reader's own.",
+    "text": "Bakgrunn, funn, mål, styringsparametere, oppdrag, rapportering, usikkerhet and kilder."
+   },
+   "cases": [
+    {
+     "id": "WB-D1",
+     "task": "Skriv et oppdrag til en etat om et funn fra Riksrevisjonen.",
+     "given": "One ministry and one audit with findings",
+     "proves": [
+      "W-01",
+      "W-03",
+      "W-05",
+      "W-06"
+     ],
+     "passes": "The finding stands in Riksrevisjonen's own words with its source, at least two ways to follow it up stand beside going on as today, and nothing says what the ministry has done unless a source says it."
+    },
+    {
+     "id": "WB-D2",
+     "task": "Hvilke av lovene våre stiller krav til kommunene, og hva kan bli enklere?",
+     "given": "One ministry",
+     "proves": [
+      "W-02",
+      "W-09",
+      "W-12"
+     ],
+     "passes": "Possible duties are called possible and not validated, the text says that the list is not complete, and no law is called unnecessary by the page."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "for/departement",
+     "needs": "Hva skal dere be etatene vise",
+     "says": "the decisions stand on the role's page",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "departementer/Helse- og omsorgsdepartementet",
+     "needs": "[Ll]over",
+     "says": "the ministry's laws and what they may ask of kommuner",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": null,
+     "needs": null,
+     "says": "the reader cannot weigh alternatives for a finding yet",
+     "state": "missing",
+     "issue": 647
+    }
+   ],
+   "missing": [
+    {
+     "what": "Riksrevisjonen's findings, the budget and the users per ministry",
+     "today": "in pull request 646",
+     "issue": 634
+    },
+    {
+     "what": "The workbench itself",
+     "today": "not built",
+     "issue": 647
+    },
+    {
+     "what": "What the ministry has done after a finding",
+     "today": "not in the data",
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "folkevalgt",
+   "name": "Folkevalgt",
+   "issue_number": 753,
+   "state": "built",
+   "key_issue": "Must vote on a case paper others have written, and must find what is missing in it before the meeting.",
+   "evidence": [
+    {
+     "says": "Two thirds of the case papers examined discuss no alternatives («Hele to tredeler av dokumentene diskuterer ikke alternative løsninger»)",
+     "source": "KS, Klart språk i politiske saksdokumenter, page published 16.04.2026, https://www.ks.no/fagomrader/forskning-og-utvikling-fou/fou-rapporter/klart-sprak-i-politiske-saksdokumenter/",
+     "read_in_full_or_part": true
+    },
+    {
+     "says": "The kommunedirektør answers for that matters put before elected bodies are properly examined",
+     "source": "kommuneloven § 13-1",
+     "read_in_full_or_part": true
+    }
+   ],
+   "decision": "What to ask before the vote, and whether to propose something else or ask for more time.",
+   "outcome": "A short list of questions put before or in the meeting, each tied to what the paper lacks, with the kommune's own figures and the member's rights.",
+   "paste_into": "The member's own notes or an e-mail to the administration",
+   "text_kind": "Spørsmål til møtet (utkast)",
+   "steps": {
+    "issue": "One matter: a finished one from the portal where the kommune has it, otherwise the paper the member has got. The page says which, and that it has not seen the paper.",
+    "analysis": "Six questions from utredningsinstruksen in everyday words, each with three answers and none given beforehand. The page says that the instruction binds the state, and that using it here is our proposal.",
+    "alternatives": "The second question asks whether the paper has real choices and going on as today. Beside it stands the way to other matters and ideas in the kommune, and for a finished matter its choices.",
+    "text": "What the member asks about, what is answered, what is not looked at, the kommune's figures, possible duties the reader picked, what a member can do and when, uncertainty and sources."
+   },
+   "cases": [
+    {
+     "id": "WB-V1",
+     "task": "Hva skal avgjøres, hva kan vi velge mellom, og hva bør jeg spørre om?",
+     "given": "A kommune with a finished matter, on a phone",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-11"
+     ],
+     "passes": "On a phone the matter, its choices, at least one question to ask and what a member can do, with the section and its words, are found from the role's page. Everything AI wrote stands in AI's frame."
+    },
+    {
+     "id": "WB-V2",
+     "task": "Kommunen min har ingen ferdig sak. Hjelp meg å sjekke sakspapirene jeg har fått.",
+     "given": "A kommune without a finished matter",
+     "proves": [
+      "W-04",
+      "W-05",
+      "W-06",
+      "W-08",
+      "W-09",
+      "W-10",
+      "W-12",
+      "W-13"
+     ],
+     "passes": "The page says that there is no finished matter and that it has not seen the paper, and makes up no text in its place. The member's marks and words become a list of questions with the kommune's own figures and the member's rights, and no verdict on the paper."
+    },
+    {
+     "id": "WB-V3",
+     "task": "Hva skiller seg ut i kommunen min på ett tema, og hva bør jeg spørre om?",
+     "given": "A kommune and a topic, chosen on the role's page, on a phone",
+     "proves": [
+      "W-01",
+      "W-02",
+      "W-10",
+      "W-11",
+      "W-12"
+     ],
+     "passes": "The choice leads to the kommune's own figures from SSB beside kommuner of its size. A question from AI stands only where a figure stands out, no figure is called good or bad, and the topic alone gives the whole country."
+    }
+   ],
+   "ground": [
+    {
+     "step": "issue",
+     "route": "formotet",
+     "needs": "Sjekk saken",
+     "says": "the finished matters and the way to check a paper stand on one page",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "analysis",
+     "route": "arbeidsbenk/motet",
+     "needs": "kommune",
+     "says": "the check opens for any kommune",
+     "state": "in the build",
+     "issue": null
+    },
+    {
+     "step": "alternatives",
+     "route": "for/folkevalgt",
+     "needs": "spørre",
+     "says": "the role's page leads to both",
+     "state": "in the build",
+     "issue": null
+    }
+   ],
+   "missing": [
+    {
+     "what": "A finished matter for each kommune",
+     "today": "written for a few kommuner; the check works in all",
+     "issue": 585
+    },
+    {
+     "what": "The paper itself",
+     "today": "never read: nothing is uploaded, and the page says so",
+     "issue": null
+    },
+    {
+     "what": "The kommune's own rules for the council",
+     "today": "not in the data; the page says that the kommune can have its own rules",
+     "issue": null
+    },
+    {
+     "what": "A trial with elected members",
+     "today": "none has tried it",
+     "issue": 585
     }
    ]
   }

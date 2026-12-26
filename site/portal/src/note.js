@@ -3,7 +3,7 @@
 // summarised here. A list, a table or a law's text may be cut, and a cut is told. **The words around it never are:** what
 // says who made a figure, what it covers or what is missing goes with it, or the whole part is left out (QA on PR 480).
 // A view may say what a part is in short, with the attribute data-short on the part itself (or data-short-end for what
-// always stands, last), one line per line, with its limits; otherwise the page is read from the top. What the view says
+// always stands, last), one line per line, with its limits, and "## " before a heading; such lines are the view's own choice and are not cut. Otherwise the page is read from the top. What the view says
 // belongs in the full copy (data-in-full) is left out. A box "Les dette først" gives its one line: with its part when it
 // stands in one, and at the end when it is the whole page's.
 const SHORT_AIM = 1500, SHORT_COLUMNS = 3;
@@ -17,12 +17,12 @@ function shortGroups(root) {
   const told = [...root.querySelectorAll("[data-short]")].filter(n => !n.closest(LEFT_OUT));
   const boxWords = box => [...box.querySelectorAll(":scope > p")].map(oneLine).filter(Boolean);
   for (const box of root.querySelectorAll(":scope > .note")) for (const text of boxWords(box)) if (!always.includes(text)) always.push(text);
-  if (told.length) { for (const n of told) for (const text of n.getAttribute("data-short").split("\n")) add({ kind: "li", text }); return { always, groups }; }
+  if (told.length) { for (const n of told) for (const text of n.getAttribute("data-short").split("\n")) text.startsWith("## ") ? groups.push({ head: text.slice(3), lines: [] }) : add({ kind: "li", text }); return { always, groups: groups.filter(g => g.lines.length), whole: true }; }
   const walk = node => {
     if (node.nodeType !== 1 || node.matches(LEFT_OUT) || node.matches(SHORT_OUT)) return;
     if (node.matches(".note")) { if (node.parentNode !== root) for (const text of boxWords(node)) add({ kind: "p", text }); return; }
     if (node.matches("table")) { const of = { name: oneLine(node.querySelector("thead tr:last-child th") || node.querySelector("th") || node).slice(0, 60), rows: Number((node.querySelector("tbody[data-rows]") || node).getAttribute("data-rows")) || 0 };
-      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden]")) continue;
+      for (const tr of node.querySelectorAll("tr")) { if (tr.closest("[hidden], [data-in-full]") || (tr.closest("thead") && tr.nextElementSibling)) continue;   // of two rows of heads, the last has the names
         const cells = [...tr.children].slice(0, SHORT_COLUMNS).map(oneLine); if (cells.some(Boolean)) add({ kind: "row", head: Boolean(tr.closest("thead")), item: true, of, cells, text: cells.join(" | ") }); }
       return; }
     if (node.matches("li.stat")) { const part = c => { const n = node.querySelector("." + c); return n ? oneLine(n) : ""; };
@@ -37,7 +37,7 @@ function shortGroups(root) {
     for (const child of node.children) walk(child);
   };
   const h1 = root.querySelector("h1");   // what stands before the heading is the page's marks and the way to it
-  for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2)) walk(child);
+  for (const child of root.children) if (!(h1 && h1.compareDocumentPosition(child) & 2) && !child.matches(".kommunehode")) walk(child);
   // Small print that ends the page, outside its sections, is said of the whole page.
   const last = groups[groups.length - 1].lines, ending = [];
   while (groups.length > 1 && last.length && last[last.length - 1].loose) ending.unshift(last.pop().text);
@@ -46,17 +46,19 @@ function shortGroups(root) {
 }
 function shortSource() {
   const pill = document.getElementById("status"), from = view.querySelector(".sources"), plain = plainAddress(location.hash, documentHere());
-  return (from ? oneLine(from) + ". " : "") + "Hentet via Lovgraf Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
+  return (from ? oneLine(from).replace(/\.$/, "") + ". " : "") + "Hentet via Forvaltningstvilling Norge, et privat initiativ: " + hereIs() + " (" + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? "; " + pill.textContent.replace(" · ", ", ") : "") +
     ")." + (plain ? " For en KI-assistent: " + plain + " ." : "") + " «Ikke validert» betyr at ingen fagperson har gått gjennom det. Notatet er ikke en juridisk vurdering.";
 }
+// The page's head, where it is a box of its own round the heading (the kommune page): its marks are the page's.
+const headOf = h1 => { let node = h1; while (node.parentNode && node.parentNode !== view) node = node.parentNode; return node.matches("header, .kommunehode") ? node : h1; };
 // The note's lines: the heading, the page's own marks, what fits, what is said of the whole page, and the source.
 function shortLines() {
-  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || t.closest(".kommunehode") || (h1.compareDocumentPosition(t) & 2)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
-  const { always, groups } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
+  const h1 = view.querySelector("h1"), marks = [...view.querySelectorAll(".tag")].filter(t => (h1.contains(t) || (h1.compareDocumentPosition(t) & 2) || headOf(h1).contains(t)) && !t.closest(LEFT_OUT)).map(t => "[" + t.textContent.trim() + "]");
+  const { always, groups, whole } = shortGroups(view), size = lines => lines.reduce((n, l) => n + l.text.length + 4, 0);
   const head = [{ kind: "h1", text: headingText(h1) }, ...(marks.length ? [{ kind: "p", text: marks.join(" ") }] : [])];
   const ends = [...[...view.querySelectorAll("[data-short-end]")].map(n => n.getAttribute("data-short-end")), ...(always.length ? ["Les dette først: " + always.join(" ")] : []), shortSource()].map(text => ({ kind: "p", text }));
   const kept = [];
-  let left = SHORT_AIM - size(head) - 60, cut = false;
+  let left = whole ? Infinity : SHORT_AIM - size(head) - 60, cut = false;
   for (const [i, g] of groups.entries()) {
     const words = [...(g.head ? [{ kind: "head", text: g.head }] : []), ...g.lines.filter(l => !l.item)], items = g.lines.filter(l => l.item), first = items.find(l => !l.head);
     // A group comes with its words and one item at least, or not at all. The first comes in any case.

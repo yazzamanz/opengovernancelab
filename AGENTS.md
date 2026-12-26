@@ -71,10 +71,15 @@ A pull request that breaks one of these is closed, however good the rest is.
    - **Counts are still counts.** A measured figure is never mixed with a model's score or ranking; where a model scores or ranks, the page says it is the model's.
    Drafts made by a program or an AI session are marked `review_status: unreviewed` in the data and "Ikke validert" on the page, and a hard check holds the mark there.
 5. **Nothing is claimed that is not so.** No public body's name on the product, no certification, no "live" or "synchronised". A document that is not in the data is never called repealed. A lower figure is never called a saving.
-6. **`licence_verified` is true only when the publisher itself states the licence for the data.**
+6. **`licence_verified` is true only when the publisher itself states the licence for the data.** What a Norwegian public body has written and published itself is open content and needs no licence; the owner set this rule on 22 Dec 2026. So do not hold back such text, and do not put a warning on it, because no licence is stated. The source and its link are always shown. Four things stay as they are:
+   - A licence is named only where the publisher states one. "Open content" is this project's reading of the law ([contract, section 6](docs/contract/CONTRACT.md)), not a licence someone has given.
+   - Material on such a page that others made (photos, illustrations, consultants' reports, standards) is not covered.
+   - Rule 3 holds: no private person is named, and no words of a letter that may describe a person's case are published.
+   - Lovdata is not a public body. Its packs are used on its own terms, and rule 2 holds for its pages and for every robots.txt.
 7. **Generated data is not committed.** Builds are made from the sources.
 8. **Do not touch** `.github/workflows/`, `netlify.toml`, `netlify/functions/`, `scripts/netlify_build.sh`, `LICENSE`, or this file, `CLAUDE.md` and `CONTRIBUTING.md`, unless the issue you took says so in words. Never read, print, add or ask for a token, key or password.
 9. **Do not add a dependency** unless the issue says so. Never add code that calls out to a service at run time on the portal.
+10. **An error in a source goes on the list.** The owner on 25 Dec 2026. When you find an error or a conflict in a law, a regulation, a circular, a policy, guidance or a published figure, add it with `scripts/rule_faults.py`. Each finding has the source's own words, an exact link, what it conflicts with, why it matters and a proposed correction. It is shown as AI's and "Ikke validert", never as a proven error. Once a week the sources are read again. A finding is marked as fixed only when the new text has been read, and it stays on the page with the date. Nothing is sent to a ministry or another body unless the owner says so.
 
 ## 5. Hand it back
 

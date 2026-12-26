@@ -87,6 +87,39 @@ def test_any_doubt_means_that_stortinget_is_asked(tmp_path, monkeypatch):
     assert files(tmp_path / "out") == {}
 
 
+KEPT_ALONE = [w for w in same_day.ASKED if w != same_day.LAW_CASES]
+
+
+@pytest.mark.parametrize("what", KEPT_ALONE)
+def test_the_files_behind_the_ministries_pages_are_kept_for_the_day_each_by_itself(tmp_path, what):
+    """Issue #634: a deploy by day asks DFØ, Stortinget and SSB for none of them again, and yesterday's are never taken."""
+    session = ["2026-2027"] if "{session}" in same_day.ASKED[what].records else []
+    records, manifest = same_day.names(*(session or [""]), what)
+    asked = tmp_path / "asked"
+    asked.mkdir()
+    (asked / records).write_text('{"id": "prøve"}\n', "utf-8")
+    said = {"ok": True, "retrieved_at": f"{TODAY}T03:00:00Z", "outputs": {records: {"sha256": hashlib.sha256((asked / records).read_bytes()).hexdigest()}}, **({"session": session[0]} if session else {})}
+    (asked / manifest).write_text(json.dumps(said), "utf-8")
+
+    def run(command: str, out: Path, today: str = TODAY) -> int:
+        return same_day.main([command, "--what", what, "--store", str(tmp_path / "store"), "--out", str(out), *session], today=today)
+    assert run("take", tmp_path / "none") == 1 and run("keep", asked) == 0
+    assert run("take", tmp_path / "out") == 0 and files(tmp_path / "out") == files(asked)
+    assert run("take", tmp_path / "later", "2026-12-23") == 1 and files(tmp_path / "later") == {}
+    assert [p.name for p in (tmp_path / "store").iterdir()] == [same_day.ASKED[what].kept_as]
+
+
+def test_the_names_are_those_the_connectors_write():
+    """A name spelled another way here would only mean that the source is asked at every deploy, and nobody would see it."""
+    from dfo_statsregnskap import __main__ as dfo
+    from ssb_pxweb import __main__ as ssb
+    from stortinget import __main__ as storting
+
+    for what, module in (("state-budget", dfo), ("state-services", ssb), ("storting-audits", storting), ("storting-budget", storting)):
+        source = Path(str(module.__file__)).read_text("utf-8")
+        assert all(name in source for name in same_day.ASKED[what][3:]), what
+
+
 # --- the build script -----------------------------------------------------------------------------------------------------
 
 FAKE = """#!/usr/bin/env bash
@@ -94,6 +127,26 @@ if [ "$1" = "-c" ]; then echo "2025-2026 2026-2027"; exit 0; fi
 if [ "$1" = "scripts/same_day.py" ]; then echo "$2" >> "$CALLS"; [ "$2" = "keep" ] || exit "$HAS"; exit 0; fi
 echo "asked $4" >> "$CALLS"
 """
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+@pytest.mark.parametrize("store, hook, has, calls", [
+    ("/store", {}, "0", ["take"]),
+    ("/store", {}, "1", ["take", "asked", "keep"]),
+    ("/store", {"INCOMING_HOOK_TITLE": "nightly"}, "0", ["asked", "keep"]),
+    ("", {}, "0", ["asked"]),
+])
+def test_a_source_of_the_ministries_pages_is_asked_once_a_day(tmp_path, store, hook, has, calls):
+    script = (ROOT / "scripts" / "netlify_build.sh").read_text("utf-8")
+    start = script.index("once_a_day() {")
+    python = tmp_path / "python"
+    python.write_text(FAKE.replace('"asked $4"', '"asked"'), "utf-8")
+    python.chmod(0o755)
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("INCOMING_HOOK")}
+    function = script[start:script.index("\n}\n", start) + 3]
+    subprocess.run(["bash", "-euo", "pipefail", "-c", f'{function}\nonce_a_day state-budget records.jsonl "$PLACE" "" "$PYTHON" -m dfo'], check=True, cwd=ROOT,
+                   env={**clean, **hook, "PYTHON": str(python), "STORE": store, "PLACE": str(tmp_path), "HAS": has, "CALLS": str(tmp_path / "calls")})
+    assert (tmp_path / "calls").read_text().splitlines() == calls
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")

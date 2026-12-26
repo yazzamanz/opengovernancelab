@@ -16,6 +16,8 @@ recommendation and keeps the paragraphs that name a section. A paragraph is set 
   touches has a section with that number that it changed, and
 - the section has not got its number after that act (Lovdata's note under it says so when it has).
 
+A paragraph that seems to name a private person gets no row (``held_back``; AGENTS.md, rule 3); the notes count them.
+
 So "§ 4-5" in the recommendation on a change of opplæringslova is § 4-5 of that act. A section the paragraph only refers
 to in passing, and the act did not change, gets no row.
 
@@ -31,6 +33,8 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
+
+from kudos import people
 
 from .. import citedin
 from ..build import NOT_PROTECTED, Build
@@ -88,7 +92,7 @@ PREPARATORY_REMARK = Table(
 SUGGESTED = {"link_class": "suggested", "review_status": "unreviewed"}
 
 
-def _lines(path: str | Path) -> list[dict[str, Any]]:
+def read_lines(path: str | Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
 
 
@@ -96,7 +100,7 @@ def _lines(path: str | Path) -> list[dict[str, Any]]:
 
 
 def _rulings(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
-    records = _lines(build.input(RULINGS).path)
+    records = read_lines(build.input(RULINGS).path)
     linker.not_tied.clear()
     linker.refused.clear()
     rows, tied = [], set()
@@ -143,7 +147,7 @@ def _after(note: str, act: str) -> str | None:
     return None
 
 
-class _Acts:
+class Acts:
     """Which sections each act made or changed, under the number they still have."""
 
     def __init__(self, build: Build):
@@ -185,10 +189,17 @@ def _ties(mentions: Iterable[Any], changed: Mapping[str, set[str]], numbers: Map
     return out
 
 
+def held_back(passage: Mapping[str, Any]) -> bool:
+    """Whether a paragraph seems to name a private person, itself or in its heading. The connector says which name members of
+    Stortinget only; a party in a case is held back whatever it says."""
+    texts = (passage["text"], passage["heading"] or "")
+    return any(map(people.parties, texts)) or (not passage.get("names_members_only") and any(map(people.names_a_person, texts)))
+
+
 def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
-    records = {(r["kind"], r["number"], r["session"]): r for r in _lines(build.input(RECOMMENDATIONS).path)}
-    acts, sources = _Acts(build), linker.sources
-    rows, used, wanted, without_a_tie = [], set(), set(), 0
+    records = {(r["kind"], r["number"], r["session"]): r for r in read_lines(build.input(RECOMMENDATIONS).path)}
+    acts, sources = Acts(build), linker.sources
+    rows, used, wanted, held, without_a_tie = [], set(), set(), set(), 0
     for origin in build.rows("act_origin"):
         act = origin["act_id"]
         changed = acts.of.get(act)
@@ -204,7 +215,11 @@ def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
             used.add(key)
             before = len(rows)
             for place, passage in enumerate(record["passages"], start=1):
-                for section in sorted(_ties(sources.mentions(passage["text"]), changed, numbers)):
+                ties = _ties(sources.mentions(passage["text"]), changed, numbers)
+                if ties and held_back(passage):
+                    held.add((record["publication_id"], place))
+                    continue
+                for section in sorted(ties):
                     document = sources.sections[section]["document_id"]
                     rows.append({
                         "id": f"{record['publication_id']}:{place}:{section}:{act}", "section_id": section, "document_id": document, "act_id": act, "act_date": act[4:14],
@@ -218,7 +233,7 @@ def _remarks(build: Build, linker: citedin.Linker) -> list[dict[str, Any]]:
     sessions = sorted(r["session"] for r in records.values())
     build.notes["preparatory_works"] = {
         "recommendations_read": len(records), "sessions": [sessions[0], sessions[-1]] if sessions else None, "recommendations_behind_a_change_or_a_law": len(wanted),
-        "of_them_read": len(used), "of_them_with_no_paragraph_tied": without_a_tie, "rows": len(rows), "sections": len({r["section_id"] for r in rows}),
+        "of_them_read": len(used), "of_them_with_no_paragraph_tied": without_a_tie, "paragraphs_held_back_for_a_name": len(held), "rows": len(rows), "sections": len({r["section_id"] for r in rows}),
         "documents": len({r["document_id"] for r in rows}),
         "what_is_not_here": "the proposition's own remarks to each section, NOUs and consultations; laws from before 2001; regulations, whose changes are not read; paragraphs that name no section",
     }

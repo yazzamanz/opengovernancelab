@@ -87,12 +87,12 @@ Section 21-4 was last amended with effect from 1 July 2025. We have not checked 
 - "In the graph" does not mean that the basis is right.
 - A checklist mostly checks what the applicant must do. It cannot measure how many of a kommune's duties we find, only what we make of the sections it cites.
 - The figures were made again on main on 22 December, up to PR #359, with the graph built anew from the same packs. Only the citation reader's figures changed.
-- The lists change: the newest point was updated on 16 December 2026. The figures are for the files read on 21 December, with their checksums in `points.json`.
+- The lists change: the newest point was updated on 16 December 2026. The figures are for the files read on 21 December, with their checksums in `core/ontology/ogl_ontology/checklists/data/building_permits.json`.
 
 ## Run it again
 
 ```
-python core/ontology/lab/run_building_checklists.py check GRAPH.json --out DIR
+python core/ontology/lab/run_building_checklists.py check GRAPH.json --model-drafts core/publish/drafts/model_drafts.jsonl --out DIR
 ```
 
 `GRAPH.json` is made by `core/agents/law_graph_agent/benchmarks/build_corpus_graph.py`. `tests/test_building_checklists.py` checks the key and the rules without the packs.

@@ -9,9 +9,9 @@ const MAX_ANSWER = 4000;
 const safe = text => String(text).replace(/[&<>"']/g, sign => `&#${sign.charCodeAt(0)};`);
 const HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex",
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" };
-const page = (status, title, ...parts) => new Response(`<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${safe(title)} – Lovgraf Norge</title>
+const page = (status, title, ...parts) => new Response(`<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${safe(title)} – Forvaltningstvilling Norge</title>
 <style>body{font:1.05rem/1.6 system-ui,sans-serif;max-width:38rem;margin:0 auto;padding:24px 20px;color:#1b2733;background:#fff}h1{font-size:1.5rem;line-height:1.3}form{margin:20px 0}textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:8px 0}button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid #0b5cad;border-radius:4px;background:#0b5cad;color:#fff}button.quiet{background:#fff;color:#0b5cad}blockquote{margin:12px 0;padding-left:16px;border-left:3px solid #0b5cad;white-space:pre-wrap}a{color:#0b5cad}</style></head>
-<body><main><h1>${safe(title)}</h1>${parts.join("\n")}<p><a href="/">Til Lovgraf Norge</a></p></main></body></html>`, { status, headers: HEADERS });
+<body><main><h1>${safe(title)}</h1>${parts.join("\n")}<p><a href="/">Til Forvaltningstvilling Norge</a></p></main></body></html>`, { status, headers: HEADERS });
 const button = (token, action, words, quiet = false) => `<form method="post"><input type="hidden" name="n" value="${token}"><input type="hidden" name="action" value="${action}"><button${quiet ? ' class="quiet"' : ""}>${words}</button></form>`;
 const gone = () => page(404, "Vi finner ikke varselet", "<p>Lenken er brukt opp, varslene er stoppet, eller saken er ferdig. Adressen din er da slettet fra varslingslisten.</p>");
 const caseLink = (kit, record) => `<a href="https://github.com/${kit.repo}/issues/${Number(record.issue)}" rel="noopener noreferrer">sak ${Number(record.issue)} på GitHub</a>`;

@@ -1,0 +1,575 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere låner til ny barnehage mens sparepengene krymper raskere enn budsjettet la til grunn",
+  "facts": [
+   "au-bhg",
+   "au-fond",
+   "au-fond27"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo underskudd i 2027 og nær tjue millioner kroner i årlige kutt fra 2028. Kommunestyret vedtok budsjettet 17. desember 2026.",
+   "facts": [
+    "au-kutt",
+    "au-underskudd",
+    "au-vedtak"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "I oktober var sparepengene ved utgangen av 2026 ventet å bli om lag sju millioner kroner lavere enn i budsjettforslaget. Mindre penger fra havbruk er en viktig grunn.",
+   "facts": [
+    "au-fond",
+    "au-fond27",
+    "au-havbruk"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må ta stilling til hva barnehagen kan koste, hvordan omsorgen skal få nok folk, og hvor mange bygg og veier dere kan holde i stand.",
+   "facts": [
+    "au-bhg",
+    "au-folk",
+    "au-bygg"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Færre ansatte og steder i oppveksten",
+   "when": "Høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å legge ned Stemshaug barnehage og SFO på Nordlandet, og å kutte seks årsverk i skolen.",
+    "facts": [
+     "au-oppvekst",
+     "au-stemshaug"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Barnehagen på Stemshaug har tjueto barn. Familiene trenger å vite tidlig hvor barna får plass, og pengene til den nye barnehagen i sentrum er fordelt helt til 2028.",
+    "facts": [
+     "au-barn",
+     "au-bhg"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt på bolig og hytte",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satsen ble foreslått hevet fra to til tre promille. Det er regnet å gi om lag tre og en halv million kroner mer i året.",
+    "facts": [
+     "au-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningen dekker bare en liten del av det som mangler. Fortell innbyggerne hva pengene går til.",
+    "facts": [
+     "au-skatt",
+     "au-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Mindre forebygging i helsetjenesten",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunepsykologen ble foreslått kuttet fra hel stilling til én dag i uka. Også folkehelse, frisklivsarbeid og jordmor ble foreslått redusert.",
+    "facts": [
+     "au-helse"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skole og helsestasjon kan få flere saker når psykologen har mindre tid. Følg med på ventetiden fra første dag.",
+    "facts": [
+     "au-helse",
+     "au-uro"
+    ]
+   }
+  },
+  {
+   "title": "Felles legevakt med Smøla",
+   "when": "2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Smøla kommune skriver at Aure skal være vertskommune for en ny felles legevakt.",
+    "facts": [
+     "au-legevakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Som vertskommune får dere ansvaret for vaktene. Avklar bemanning og kostnader før oppstart.",
+    "facts": [
+     "au-legevakt",
+     "au-folk"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omsorgen starter året bak",
+   "kind": "analyse",
+   "text": "I oktober var omsorgen ventet å koste nesten hundre og tjueto millioner kroner i 2026. Den foreslåtte rammen for 2027 er flere millioner lavere. Innleie av vikarer var en av grunnene til merforbruket.",
+   "facts": [
+    "au-omsorg26",
+    "au-omsorg27",
+    "au-vikar"
+   ]
+  },
+  {
+   "title": "Mer gjeld, og mest med flytende rente",
+   "kind": "analyse",
+   "text": "Over halvparten av gjelda følger renta opp og ned. Gjelda er foreslått å øke til 2028 og er langt over kommunens eget mål. Da er det mindre å gå på hvis barnehagen blir dyrere.",
+   "facts": [
+    "au-gjeld",
+    "au-rente",
+    "au-bhg"
+   ]
+  },
+  {
+   "title": "Flere trenger hjelp, og færre kan gi den",
+   "kind": "analyse",
+   "text": "Tallet på dem som får helse- og omsorgshjelp, har økt med om lag en firedel på fire år. Det er {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre i dag, og SSB venter {per80:2030} i 2030.",
+   "facts": [
+    "au-mottakere",
+    "per80:2026",
+    "per80:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal den nye barnehagen koste?",
+   "when": "Før byggingen starter",
+   "why": {
+    "kind": "analyse",
+    "text": "Anslaget er hevet fra sytti til hundre millioner kroner, fordi det var usikkert. Det er {pop:1-5:2026} barn fra ett til fem år nå, og {pop:1-5:2030} i 2030.",
+    "facts": [
+     "au-bhg",
+     "pop:1-5:2026",
+     "pop:1-5:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for kostnaden før dere skriver kontrakt",
+     "gives": "Beskytter sparepengene.",
+     "costs": "Kan bety enklere løsninger i bygget.",
+     "facts": [
+      "au-bhg",
+      "au-fond"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, så dere kan utvide ved behov",
+     "gives": "Lavere lån først.",
+     "costs": "Å bygge på senere kan bli dyrere til sammen.",
+     "facts": [
+      "au-bhg",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Planlegg rom som andre kan bruke om kvelden",
+     "gives": "Lag og kultur får et sted i sentrum.",
+     "costs": "Krever avtaler om renhold, nøkler og tilsyn.",
+     "facts": [
+      "au-bhg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får omsorgen nok folk?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Omsorgen mangler særlig helsefagarbeidere og vernepleiere. Kommunedirektøren skrev at fagfolk er en større utfordring enn økonomien.",
+    "facts": [
+     "au-folk",
+     "au-fagfolk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Tilby flere hele stillinger og flere lærlingplasser",
+     "gives": "Folk blir lenger, og innleien kan gå ned.",
+     "costs": "Krever nye turnuser og tid til opplæring.",
+     "facts": [
+      "au-folk",
+      "au-vikar"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bygg videre på digitale dørlåser og lignende hjelpemidler",
+     "gives": "Mindre kjøring og mer tid hos folk.",
+     "costs": "Koster innføring og opplæring.",
+     "facts": [
+      "au-dor"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del fagfolk med Smøla og andre naboer",
+     "gives": "Mindre sårbart ved sykdom.",
+     "costs": "Lange avstander og mindre lokal styring.",
+     "facts": [
+      "au-legevakt",
+      "au-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg og veier skal dere beholde?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen har et stort etterslep på bygg, veier og vannanlegg. Enheten som har ansvaret, foreslår selv å se på om dere eier for mye.",
+    "facts": [
+     "au-bygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Lag en liste over bygg dere kan selge eller rive",
+     "gives": "Lavere strøm og vedlikehold.",
+     "costs": "Noen bygder kan miste et møtested.",
+     "facts": [
+      "au-bygg",
+      "au-strom"
+     ]
+    },
+    {
+     "field": "Vei",
+     "title": "Bli enige om klare regler for hvilke veier som er kommunale",
+     "gives": "Likt for alle, og pengene rekker lenger.",
+     "costs": "De som bor langs veien, får utgiften.",
+     "facts": [
+      "au-vei"
+     ]
+    },
+    {
+     "field": "Energi",
+     "title": "Kutt strømbruken i byggene dere skal beholde",
+     "gives": "Strøm er en av de store utgiftene.",
+     "costs": "Må betales før det lønner seg.",
+     "facts": [
+      "au-strom",
+      "au-bygg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet innholdet i kommunestyrets budsjettvedtak fra 17. desember 2026. Teksten bygger på kommunedirektørens forslag, og kutt og skatt kan være endret.",
+  "Vi vet ikke om kommunestyret godtok endringene i oktoberrapporten, eller hva regnskapet for 2026 viser.",
+  "SSB viser framskrivinger, ikke fasit. Noen få familier kan endre bildet i en liten kommune."
+ ],
+ "own_facts": {
+  "au-vedtak": {
+   "source": "au-mote",
+   "statement": "Kommunestyret gjorde budsjettvedtak 17. desember 2026. Hovedutvalg for helse og oppvekst avvikles etter denne valgperioden.",
+   "quotes": [
+    "I henhold til kommunestyrets budsjettvedtak 17. desember 2026 avvikles Hovedutvalg for helse og oppvekst etter inneværende valgperiode."
+   ]
+  },
+  "au-kutt": {
+   "source": "au-hoved",
+   "statement": "Kommunedirektørens forslag har nye innsparinger på nær tolv millioner kroner i 2027 og om lag tjue millioner kroner i året fra 2028.",
+   "quotes": [
+    "Nye innsparingstiltak | -11 590 | -19 663 | -20 063 | -19 776"
+   ]
+  },
+  "au-underskudd": {
+   "source": "au-utv",
+   "statement": "Forslaget gir negativt netto driftsresultat i 2027 og positivt i årene etter. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "quotes": [
+    "vil vi i 2027 få et negativt netto driftsresultat. I de øvrige årene vil netto driftsresultat være positivt"
+   ]
+  },
+  "au-fond": {
+   "source": "au-okt",
+   "statement": "Oktoberrapporten viser at disposisjonsfondet, kommunens sparepenger, faller fra vel førtifem til om lag trettito millioner kroner i 2026 hvis forslagene der følges.",
+   "quotes": [
+    "medføre at disposisjonsfondet går fra 45,4 millioner kroner til 32,1 millioner kroner"
+   ]
+  },
+  "au-fond27": {
+   "source": "au-hoved",
+   "statement": "Budsjettforslaget regnet med trettini millioner kroner i disposisjonsfondet ved starten av 2027, og å bruke ti av dem i 2027.",
+   "quotes": [
+    "Saldo 01.01. | 45 370 | 39 037 | 28 801 | 42 069 | 42 162",
+    "Bruk | - 7 553 | - 10 236"
+   ]
+  },
+  "au-havbruk": {
+   "source": "au-okt",
+   "statement": "Inntekten fra Havbruksfondet i 2026 ble først satt ned med nesten ni millioner kroner, og i oktoberrapporten med over seks millioner til.",
+   "quotes": [
+    "Siste beregning viser at inntektene må justeres ned med 6,4 millioner kroner i forhold til revidert budsjett. Som vi husker, ble inntektene justert ned med 8,8 millioner kroner"
+   ]
+  },
+  "au-bhg": {
+   "source": "au-samm",
+   "statement": "Ny barnehage i Aure sentrum er den eneste store investeringen i forslaget. Anslaget er hevet fra sytti til hundre millioner kroner, fordelt på 2026, 2027 og 2028, fordi kostnaden er usikker.",
+   "quotes": [
+    "I og med at kostnadsanslaget for ny barnehage er noe usikkert, er summen justert opp fra 70 millioner kroner til 100 millioner kroner.",
+    "ny barnehage i Aure sentrum med 100,0 millioner kroner, fordelt på 2026 (revidert budsjett), 2027 og 2028"
+   ]
+  },
+  "au-oppvekst": {
+   "source": "au-opp",
+   "statement": "Kommunedirektøren foreslo å legge ned Nordlandet SFO og Stemshaug barnehage og kutte seks årsverk i skolen, med full virkning fra 2028.",
+   "quotes": [
+    "Legge ned Nordlandet SFOLenke åpnes i sprettoppvindu | -170 | -340",
+    "Legge ned Stemshaug barnehageLenke åpnes i sprettoppvindu | -585 | -1 170",
+    "Redusere 6 årsverk i skoleLenke åpnes i sprettoppvindu | -2 400 | -4 800"
+   ]
+  },
+  "au-stemshaug": {
+   "source": "au-plan",
+   "statement": "Stemshaug barnehage er foreslått lagt ned fra høsten 2027.",
+   "quotes": [
+    "Nedleggelse av Stemshaug barnehage fra høsten 2027"
+   ]
+  },
+  "au-barn": {
+   "source": "au-opp",
+   "statement": "Stemshaug barnehage hadde tjueto barn høsten 2026.",
+   "quotes": [
+    "Stemshaug barnehage Antall årsverk: 7,2 årsverk Antall barn: 22 barn"
+   ]
+  },
+  "au-uro": {
+   "source": "au-opp",
+   "statement": "Skolene og barnehagene ser at flere barn trenger individuell oppfølging, og den pedagogisk-psykologiske tjenesten har hatt ventelister.",
+   "quotes": [
+    "flere barn har behov for mer individuell oppfølging enn tidligere",
+    "PPT rapporterer om høy saksmengde og begrenset kapasitet, noe som har ført til ventelister i tjenesten."
+   ]
+  },
+  "au-skatt": {
+   "source": "au-hoved",
+   "statement": "Eiendomsskatten på bolig og fritidsbolig er foreslått hevet fra to til tre promille fra 2027. Det gir om lag tre og en halv million kroner mer i året.",
+   "quotes": [
+    "Eiendommer med bolig- og fritids-bebyggelse har i 2026 en skattesats på 2,0 promille.",
+    "foreslått en skattesats på 3 promille fra og med 2027. Dette gir en merinntekt på ca. 3,6 millioner kroner årlig"
+   ]
+  },
+  "au-helse": {
+   "source": "au-hefa",
+   "statement": "Kommunedirektøren foreslo å kutte kommunepsykologen fra hel stilling til en femdels stilling, og å redusere stillingene for folkehelse, friskliv og jordmor.",
+   "quotes": [
+    "reduksjon 0,8 årsverk - kommunepsykolog (fra 100 til 20% stilling)",
+    "reduksjon 50 % årsverk - folkehelsekoordinator",
+    "reduksjon 60 % stilling frisklivkoordinator",
+    "Redusere hjemmel jordmor fra 70 til 50%"
+   ]
+  },
+  "au-legevakt": {
+   "source": "au-smola",
+   "statement": "Smøla kommune har i sin plan for 2027 at ny legevakt skal være et samarbeid med Aure som vertskommune. Arbeidet står der som ikke startet.",
+   "quotes": [
+    "Nytt legevakt organiseres som et vertskommunesamarbeid der Aure kommune er vertskommune og Smøla kommune er samarbeidskommune. | 2027 | 2027 | Ikke startet"
+   ]
+  },
+  "au-omsorg26": {
+   "source": "au-inns",
+   "statement": "I oktober ventet kommunen at omsorgen ville koste nesten hundre og tjueto millioner kroner i 2026.",
+   "quotes": [
+    "Enhet omsorg | 109 702 | 107 975 | 117 283 | 121 883"
+   ]
+  },
+  "au-vikar": {
+   "source": "au-okt",
+   "statement": "Omsorgen trengte mer penger i 2026 på grunn av svikt i tilskudd og økte kostnader til kjøp av vikartjenester.",
+   "quotes": [
+    "forventet svikt i tilskuddet til ressurskrevende brukere samt økte kostnader til kjøp av vikartjenester"
+   ]
+  },
+  "au-omsorg27": {
+   "source": "au-oms",
+   "statement": "Rammen til omsorgen er foreslått til vel hundre og sytten millioner kroner i 2027 og er nesten uendret til 2030.",
+   "quotes": [
+    "Ramme 2027-2030 | 117 330 | 117 640 | 117 290 | 117 290"
+   ]
+  },
+  "au-mottakere": {
+   "source": "au-oms",
+   "statement": "De siste fire årene har tallet på innbyggere som får helse- og omsorgstjenester, økt med om lag en firedel.",
+   "quotes": [
+    "har antall personer som mottar helse- og omsorgstjenester i Aure kommune økt med om lag 24 prosent"
+   ]
+  },
+  "au-folk": {
+   "source": "au-oms",
+   "statement": "Omsorgen skriver at det særlig er mangel på helsefagarbeidere og vernepleiere, og at arbeidet med hele stillinger og lærlinger skal fortsette.",
+   "quotes": [
+    "Særlig er det mangel på helsefagarbeidere og vernepleiere",
+    "Enheten vil videreføre arbeidet med heltidskultur, rekruttering og beholde ansatte.",
+    "Rekruttering og oppfølging av lærlinger vil fortsatt være et viktig virkemiddel"
+   ]
+  },
+  "au-dor": {
+   "source": "au-oms",
+   "statement": "Omsorgen skriver at erfaringene med elektroniske dørlåser viser at ansatte kan bruke tiden bedre.",
+   "quotes": [
+    "Erfaringene med blant annet elektroniske dørlåser viser et potensial for mer effektiv ressursutnyttelse."
+   ]
+  },
+  "au-fagfolk": {
+   "source": "au-innl",
+   "statement": "Kommunedirektøren skrev at den største utfordringen ikke vil være økonomi alene, men tilgang til fagfolk.",
+   "quotes": [
+    "Den største utfordringen vil likevel ikke være økonomi alene. Den største utfordringen vil være tilgang til fagfolk."
+   ]
+  },
+  "au-gjeld": {
+   "source": "au-utv",
+   "statement": "Gjelda er foreslått å øke fram til 2028 og ligger over målet i kommunens egen handlingsregel alle årene.",
+   "quotes": [
+    "Aure | 76,0 % | 73,7 % | 67,5 % | 63,6 % | 67,5 % | 75,2 % | 81,4 % | 78,7 % | 72,3 %",
+    "Handlingsregel | 50,0 % | 50,0 %"
+   ]
+  },
+  "au-rente": {
+   "source": "au-hoved",
+   "statement": "Etter regnskapet for 2025 har over halvparten av gjelda flytende rente.",
+   "quotes": [
+    "Flytende rente (14) | 182 624 | 44,5",
+    "Flytende rente (grønn pt. rente) (1) | 47 793 | 11,6"
+   ]
+  },
+  "au-bygg": {
+   "source": "au-plan",
+   "statement": "Enheten for plan og drift skriver at etterslepet er stort på bygg, vann, avløp og veier, og at kommunen kanskje må eie mindre.",
+   "quotes": [
+    "det store etterslepet innen vedlikehold for den kommunale bygningsmassen, vann- og avløpsanlegg, samt innen det kommunale veinettet",
+    "mulig redusere eiendomsmassen, redusere mengden kommunale veier"
+   ]
+  },
+  "au-vei": {
+   "source": "au-plan",
+   "statement": "Enheten ber om en ny politisk avklaring av hvor mye kommunal vei Aure skal ha, og forslaget regner med innsparing fra å gjøre veier private.",
+   "quotes": [
+    "Det bør avklares hvor mange effektive km kommunal vei, Aure Kommune bør ha i fremtiden.",
+    "Privatisering av kommunale veierLenke åpnes i sprettoppvindu | -800 | -1 000"
+   ]
+  },
+  "au-strom": {
+   "source": "au-okt",
+   "statement": "Oktoberrapporten peker på strøm som en særlig stor utfordring blant de faste kostnadene til kommunens bygg.",
+   "quotes": [
+    "utfordringen de faste kostnadene på bygningsmassen, og da i særlig grad strømkostnadene"
+   ]
+  }
+ },
+ "own_sources": {
+  "au-mote": {
+   "publisher": "Aure kommune",
+   "title": "Politisk møteplan for 2027",
+   "url": "https://www.aure.kommune.no/nyheter/politisk-moteplan.8041.aspx",
+   "read_on": "2026-12-24"
+  },
+  "au-okt": {
+   "publisher": "Aure kommune",
+   "title": "Økonomimelding oktober 2026: Sammendrag",
+   "url": "https://pub.framsikt.net/2026/aure/mr-202610-okmoktober2026#/generic/summary/foreword-2",
+   "read_on": "2026-12-24"
+  },
+  "au-inns": {
+   "publisher": "Aure kommune",
+   "title": "Økonomimelding oktober 2026: Innstilling til vedtak",
+   "url": "https://pub.framsikt.net/2026/aure/mr-202610-okmoktober2026#/generic/summary/decisions",
+   "read_on": "2026-12-24"
+  },
+  "au-hoved": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "au-samm": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "au-innl": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Innledning",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/generic/summary/introduction/0abe04a6-901d-4de9-8d4b-022c6f0c974d-cn",
+   "read_on": "2026-12-24"
+  },
+  "au-utv": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "au-opp": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Oppvekst og integrering",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "au-oms": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Omsorg",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "au-hefa": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Helse og familie",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/budsa/orgstructuremain/33",
+   "read_on": "2026-12-24"
+  },
+  "au-plan": {
+   "publisher": "Aure kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Plan og drift",
+   "url": "https://pub.framsikt.net/2027/aure/bm-2027-okpl_2027-2030#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-24"
+  },
+  "au-smola": {
+   "publisher": "Smøla kommune",
+   "title": "Økonomiplan 2027–2030: Helse",
+   "url": "https://pub.framsikt.net/2027/smøla/bm-2027-vedtak#/budsa/orgstructuremain/31",
+   "read_on": "2026-12-24"
+  }
+ }
+}
