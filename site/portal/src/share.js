@@ -59,6 +59,7 @@ const PLAIN_LISTS = {
   lover: "lover",
   "mulige-feil": "mulige-feil",
   "om-dataene": "om-dataene",
+  "om-prosjektet": "om-prosjektet",
   "outdated-references": "utdaterte-henvisninger",
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
@@ -141,7 +142,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "personvern" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "om-prosjektet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -294,6 +295,7 @@ const MENU_OF = {
   "more-duties": "kommune",
   "mulige-feil": "feil",
   "om-dataene": "om",
+  "om-prosjektet": "prosjektet",
   "outdated-references": "lover",
   personvern: "om",
   regelide: "tjenester",
@@ -412,6 +414,7 @@ function route() {
     : name === "more-duties" ? moreDutiesView(args[0])
     : name === "mulige-feil" ? faultsView(...args)
     : name === "om-dataene" ? aboutView()
+    : name === "om-prosjektet" ? projectView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
     : name === "regelide" ? regelideView()
