@@ -283,6 +283,16 @@ ask_helsedirektoratet() {
 }
 beside helsedirektoratet ask_helsedirektoratet
 
+# What a kommune should see coming (issue #636): today its own answers to DSB's survey on preparedness, one request for one
+# workbook. A source that cannot be read is named in the log and left out, and the site is published without it.
+# Set OGL_OUTLOOK_DIR to a folder that already holds the outlook_*.json files to build without asking.
+OUTLOOKDIR="${OGL_OUTLOOK_DIR:-$WORK/outlook}"
+ask_outlook() {
+  if ls "$OUTLOOKDIR"/outlook_*.json > /dev/null 2>&1; then return 0; fi
+  "$PYTHON" -m kommune_outlook all --out "$OUTLOOKDIR" || echo "[outlook] not every source could be read: the kommune pages go out without it"
+}
+beside outlook ask_outlook
+
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -471,6 +481,10 @@ wc -l "$WORK/storting_law_cases.jsonl"
 awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl core/publish/drafts/section_service_ties.jsonl core/publish/drafts/service_count_ties.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
+wait_for outlook "What a kommune should see coming"
+if [ -f "$WORK/outlook.log" ]; then grep '^\[outlook\]' "$WORK/outlook.log" || true; fi
+outlook=()
+for file in "$OUTLOOKDIR"/outlook_*.json; do [ ! -s "$file" ] || outlook+=(--kommune-outlook "$file"); done
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
@@ -494,6 +508,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --model-drafts core/publish/drafts/rule_faults.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
+  ${outlook[@]+"${outlook[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")

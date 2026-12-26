@@ -508,6 +508,7 @@
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
   .o-watch p{line-height:1.5}
+  .ready{list-style:none;margin:20px 0 14px;padding:0} .ready li{padding:14px 0;border-top:1px solid var(--line)} .ready h3{font-size:1.2rem;margin:0 0 4px;font-weight:600} .ready p{max-width:68ch;margin:4px 0;line-height:1.5}
 
   /* folk */
   .o-carry{margin-top:16px} .o-carry svg{display:block;width:100%;overflow:visible} .o-carry .lab{font-weight:500;margin:12px 0 4px}
