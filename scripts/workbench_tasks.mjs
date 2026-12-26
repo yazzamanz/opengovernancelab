@@ -93,9 +93,9 @@ async function toDuties(go, page) {   // from the list of laws to barnehageloven
 const MINISTRY = "Helse- og omsorgsdepartementet";
 async function toFinding(go, page) {   // from the ministry to the first report the build has findings and advice from; what the build says of it is held against the page
   await go("arbeidsbenk/departement"); await page.locator("#view a", { hasText: new RegExp("^" + MINISTRY + "$") }).first().click(); await page.locator("#view a[href*='/dok3-'], #view a[href*='departement/']").first().waitFor();
-  const held = await page.evaluate(async name => { const a = (await api("/ministries/" + encodeURIComponent(name))).data.audits.find(x => x.conclusions.length && x.advice.length && x.graded_sentences.length), q = s => "«" + s + "»", advice = [];
+  const held = await page.evaluate(async name => { const a = (await api("/ministries/" + encodeURIComponent(name))).data.audits.find(x => x.conclusions.length && x.advice.length && (x.overall || x.graded_sentences.length)), q = s => "«" + s + "»", advice = [];
     for (const r of a.advice) if (r.kind === "item" && advice.length) advice[advice.length - 1] += " " + q(r.text); else advice.push(q(r.text));
-    return { title: a.title, quotes: [...a.graded_sentences.map(s => [s.text, ...s.items].map(q).join(" ")), ...a.conclusions.map(q), ...advice] }; }, MINISTRY);
+    return { title: a.title, quotes: [...(a.overall && a.overall.passages.length ? [a.overall.passages.map(s => [s.text, ...s.items].map(q).join(" ")).join(" ")] : []), ...a.graded_sentences.map(s => [s.text, ...s.items].map(q).join(" ")), ...a.conclusions.map(q), ...advice] }; }, MINISTRY);
   await page.locator("#view .list a").filter({ hasText: held.title }).first().click(); await ready(page); await page.evaluate(() => document.querySelectorAll("#wb-analysen details").forEach(d => { d.open = true; }));
   return held;
 }
@@ -372,7 +372,7 @@ Object.assign(WALKS, {
     const page1 = await page.locator("#view").innerText(), ways = await page.locator("#wb-alternativene .wb-alt h3").allInnerTexts(), boxes = await page.locator("#wb-alternativene .wb-alt .ki .ki-head").allInnerTexts(), ideas = page.getByLabel(/^Ta med ideen: /), n = await ideas.count();
     for (const [label, words] of [["Hvilken etat er teksten til?", "Prøveetaten <b>her</b>"], ["Hva vil dere oppnå?", "Prøvemål"], ["Hvordan vil dere se om det blir bedre?", "Prøvetall per år"], ["Hva skal etaten gjøre?", "Prøveoppdrag"], ["Når og hvordan skal etaten melde tilbake?", "Prøvefrist"], ["Hvorfor?", "Prøvegrunn bare for oss"]]) await page.getByLabel(label, { exact: true }).fill(words);
     await page.locator("#wb-alternativene").getByRole("radio", { name: "Bestille en evaluering" }).check(); if (n) await ideas.first().check();
-    const text = await copied(page), j = judge(text.plain), pieces = [...text.plain.matchAll(/^(Fakta: Riksrevisjonen fant: |Fakta: Riksrevisjonens anbefaling: |Fakta: Slik ordlegger Riksrevisjonen kritikken: )(.+?)(?: \[\d+\])*$/gm)].map(x => ({ kind: x[1], words: x[2] })), strange = pieces.filter(x => !held.quotes.includes(x.words));
+    const text = await copied(page), j = judge(text.plain), pieces = [...text.plain.matchAll(/^(Fakta: Riksrevisjonen fant: |Fakta: Riksrevisjonens anbefaling: |Fakta: Slik gjengir kontrollkomiteen kritikken: |Fakta: Riksrevisjonens samlede vurdering av undersøkelsen: [^.«]+\. (?=«))(.+?)(?: \[\d+\])*$/gm)].map(x => ({ kind: x[1], words: x[2] })), strange = pieces.filter(x => !held.quotes.includes(x.words));
     const unknown = "Dataene sier ikke hva departementet eller etaten har gjort etter rapporten.", mine = l => text.plain.includes("Vår tekst" + l), proposal = j.said.filter(x => x.label === "Forslag fra KI");
     await page.getByLabel("Ta med i teksten: funn 1", { exact: true }).uncheck(); const less = (await copied(page)).plain; await page.waitForTimeout(500);
     await page.reload(); await ready(page); const back = await page.getByLabel("Hva skal etaten gjøre?", { exact: true }).inputValue(), still = await page.locator("#wb-alternativene").getByRole("radio", { name: "Bestille en evaluering" }).isChecked();

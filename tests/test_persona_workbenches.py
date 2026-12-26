@@ -751,7 +751,7 @@ def test_what_the_reader_writes_cannot_break_a_row_of_the_table():
 
 # --- the workbench for one who leads a ministry, on the plain functions ----------------------------------------------------
 
-FINDING = {"id": "storting:audit:dok3-2025-2026-7", "number": 7, "session": "2025-2026", "title": "Prøve", "yearly": False, "read": True, "ministries": [HOD], "own_grades": ["kritikkverdig"], "conclusions": ["Køen er lang.", "Ingen har oversikt."],
+FINDING = {"id": "storting:audit:dok3-2025-2026-7", "number": 7, "session": "2025-2026", "title": "Prøve", "yearly": False, "read": True, "ministries": [HOD], "overall": {"grade": "kritikkverdig", "passages": [{"text": "Samlet sett er dette kritikkverdig.", "items": []}], "responsible": "Departementet har ansvaret for køen."}, "conclusions": ["Køen er lang.", "Ingen har oversikt."],
            "graded_sentences": [{"text": "Det er kritikkverdig at", "items": ["køen er lang"]}], "other_graded_sentences": [], "advice": [{"kind": "paragraph", "text": "Vi anbefaler departementet å:"}, {"kind": "item", "text": "følge med"}, {"kind": "item", "text": "måle"}],
            "document_url": "https://www.stortinget.no/d", "case_url": "https://www.stortinget.no/s", "recommendation_url": "https://data.stortinget.no/i"}
 
@@ -769,7 +769,7 @@ def assignment(then: str, **more):
 def test_advice_and_criticism_with_items_are_quoted_piece_by_piece():
     said = assignment("words()")
     assert any("Riksrevisjonens anbefaling: «Vi anbefaler departementet å:» «følge med» «måle»" in x for x in said)
-    assert any("Slik ordlegger Riksrevisjonen kritikken: «Det er kritikkverdig at» «køen er lang»" in x for x in said)
+    assert any("Slik gjengir kontrollkomiteen kritikken: «Det er kritikkverdig at» «køen er lang»" in x for x in said)
 
 
 @needs_node

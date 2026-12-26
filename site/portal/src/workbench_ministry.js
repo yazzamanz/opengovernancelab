@@ -34,11 +34,13 @@ const ministryTask = (() => {
   const refsOf = (brief, ids) => ids.map(id => brief.facts.find(f => f.id === id)).filter(Boolean).flatMap(f => workbench.factOf(f).refs).map(r => /^#/.test(r.url) ? { ...r, url: location.href.split("#")[0] + r.url } : r);
 
   // --- a finding
+  // The grade is the audit's, never the ministry's (issue #709): it stands under that name only, with the sentence that names the ministry responsible.
+  const overallOf = (o, words) => !o ? [] : ["Riksrevisjonens samlede vurdering av undersøkelsen: " + o.grade + "." + (o.passages.length ? " " + o.passages.map(words).join(" ") : ""), o.passages.some(p => p.text.includes(o.responsible)) ? null : "Om ansvaret står det: " + quote(o.responsible)].filter(Boolean);
   function findingOf(name, audit, d) {
     const at = [{ publisher: "Stortinget", title: "Innstillingen om " + ministry.auditName(audit), url: audit.recommendation_url || audit.case_url, date: "Hentet da nettsiden ble bygget" }], report = [{ publisher: "Riksrevisjonen", title: ministry.auditName(audit) + ": " + audit.title, url: audit.document_url, date: "Rapporten er fra sesjonen " + audit.session.replace("-", "–") }];
     const words = s => [s.text, ...s.items].map(quote).join(" "), others = audit.ministries.filter(x => x !== name);
     return { name, title: "Oppfølging av rapporten «" + audit.title + "»", audit, report: fact("Riksrevisjonen har levert rapporten «" + audit.title + "», " + ministry.auditName(audit) + "." + (others.length ? " Den gjelder også " + joined(others) + "." : ""), [...report, ...at]),
-      grades: audit.graded_sentences.map(s => fact("Slik ordlegger Riksrevisjonen kritikken: " + words(s), at)), elsewhere: audit.other_graded_sentences.length,
+      grades: [...overallOf(audit.overall, words).map(t => fact(t, at)), ...audit.graded_sentences.map(s => fact("Slik gjengir kontrollkomiteen kritikken: " + words(s), at))], elsewhere: audit.other_graded_sentences.length,
       found: audit.conclusions.map((c, i) => ({ id: "c" + i, ...fact("Riksrevisjonen fant: " + quote(c), at) })), advice: adviceOf(audit.advice).map((a, i) => ({ id: "a" + i, ...fact("Riksrevisjonens anbefaling: " + a.map(quote).join(" "), at) })),
       numbers: (d.lines || []).map(figureOf), ...ideasOn(d.brief, audit), brief: d.brief, texts: d.texts || [], dated: d.dated, rule: d.rule || null };
   }
@@ -144,7 +146,7 @@ async function ministryChoose(says) {
 async function ministryMatters(name, says) {
   const body = await api("/ministries/" + enc(name)).catch(notThere);
   if (!body || !body.data.own_page) return ministryChoose("Vi fant ikke departementet i adressen.");
-  const audits = body.data.audits, item = a => el("li", {}, link(ministryAt(name, ministryTask.keyOf(a)), a.title), el("div", { class: "soft" }, ministry.auditName(a) + " · " + ministry.gradeWords(a)));
+  const audits = body.data.audits, item = a => el("li", {}, link(ministryAt(name, ministryTask.keyOf(a)), a.title), el("div", { class: "soft" }, ministry.auditName(a)));
   visit("Arbeidsbenk: " + short(name, 20));
   show(el("p", {}, link("arbeidsbenk/departement", "Velg et annet departement"), " · ", link("departementer/" + enc(name), "Siden om departementet")), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, "Hva vil du ta tak i?"), says ? el("p", { class: "note" }, says) : null, ministrySaved(ministryDrafts(name)),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Et funn fra Riksrevisjonen"), !audits ? el("p", { class: "note" }, "Vi har ikke data om rapportene fra Riksrevisjonen nå.") : audits.length ? [el("p", { class: "soft" }, "Velg en rapport, og få en tekst til tildelingsbrevet eller et notat til ledelsen. De nyeste står først."), el("ul", { class: "list" }, audits.map(item))] : el("p", {}, "Vi har ikke funnet noen rapport som gjelder dette departementet. Vi har sett på rapporter Stortinget har behandlet siden høsten 2023.")),
