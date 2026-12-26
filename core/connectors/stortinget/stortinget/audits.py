@@ -5,8 +5,8 @@ opens with Riksrevisjonen's own conclusions, its overall assessment and its reco
 open data gives that text as XML. riksrevisjonen.no answers programs with 403, and is not asked.
 
 **Kept, word for word:** the conclusions, the sentences of the overall assessment where Riksrevisjonen gives one of its grades, and what it
-recommends. The committee's remarks, the minister's answer, the background and the earlier audit that a follow-up retells are left out. Nothing
-is summed up or put in other words. The words are the committee's rendering of the report, not read from the report itself.
+recommends. The committee's remarks, the minister's answer, one board member's own remark, the background and the earlier audit that a follow-up retells
+are left out. Nothing is summed up or put in other words. The words are the committee's rendering of the report, not read from the report itself.
 
 **A grade is Riksrevisjonen's own** (``given``): a sentence where the ministry, the minister or the committee speaks gives none, and nor does one that
 only calls something by the word ("de kritikkverdige forholdene"). **A sentence that leans on others stands with them** (``passages``): "Dette er
@@ -52,7 +52,11 @@ _COMMITTEE = re.compile(r"komit[eé]|merknad", re.I)
 _PART = re.compile(r"Dokument 3:(\d+) \((\d{4})")   # one recommendation can treat two audits, each under its own heading
 _SUBJECT = re.compile(r"revisjonsobjekt|ansvarlig departement|forelagt|lagt fram for|presentert for|forelagd", re.I)
 _OF_THE_CASE = re.compile(r"^(?:Dokumenta?(?:ene)? i saka|Sakens dokumenter)\b.*stortinget\.no", re.I)   # Stortinget's own line on where the papers are
-_EARLIER = re.compile(r"^(?:Utdyping|Forslag|Opprinnelig undersøkelse|Opphavleg undersøking)", re.I)   # a follow-up retells what the first audit found and advised
+# Headings inside Riksrevisjonen's part with text that is not its findings: a follow-up retells what the first audit found and advised, and the minister answers.
+_NOT_FINDINGS = re.compile(r"^(?:Utdyping|Forslag|Opprinnelig undersøkelse|Opphavleg undersøking|Statsråden|(?:Riksrevisjonens )?uttalelse til statsråden)", re.I)
+# What can stand last under a heading and is not Riksrevisjonen's finding or advice: one board member's own remark, with the name, and the lines on the minister's answer.
+_FROM_HERE_OTHERS = re.compile(r"^Særmerkna|\b(?:medlemmet|medlemet|dette medlem)\b|^Statsråden(?:e?s)? svar\b|^Svaret frå statsråden|^Riksrevisjonen har ing(?:en|a) (?:fle(?:i)?re )?merknad"
+                               r"|^(?:Dokument 3:\d+|Rapporten)\b.*\b(?:ble|blei|vart|er) (?:sendt|oversendt|lagt fr[ae]m|forelagt|forelagd)\b", re.I)
 _SEVERAL = re.compile(r"\bdepartement(?:ene|er|a)\b", re.I)
 # Someone else is speaking: "Departementet understreker at …", "etter komiteens syn …".
 _OTHER_SPEAKER = re.compile(r"\b(?:\w*departementet|statsråden|ministeren|regjeringen|regjeringa|komit[eé]en|flertallet|fleirtalet|mindretallet|mindretalet|medlemmene|medlemene)\s+(?:\w+\s+){0,2}"
@@ -108,7 +112,7 @@ def _walk(element: Any, headings: tuple[str, ...]) -> Iterator[tuple[tuple[str, 
 
 def _place(headings: tuple[str, ...]) -> str | None:
     """Which part of Riksrevisjonen's own text a passage stands in, by the innermost heading that says so."""
-    if any(_COMMITTEE.search(h) for h in headings) or any(_EARLIER.search(h) for h in headings):
+    if any(_COMMITTEE.search(h) for h in headings) or any(_NOT_FINDINGS.search(h) for h in headings):
         return None
     for heading in reversed(headings):
         for place, pattern in _HEADING.items():
@@ -198,13 +202,16 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     grade_headings: list[str] = []
     assessment: list[tuple[tuple[str, ...], str, str]] = []
     whole = list(_walk(root, ()))
+    others_from: tuple[str, ...] | None = None   # the heading under which someone else has begun to speak
     parts = {(int(m[1]), m[2]) for headings, _, _ in whole for h in headings[:2] if (m := _PART.search(h)) and not _COMMITTEE.search(h)}
     for headings, kind, text in whole:
         of = next(((int(m[1]), m[2]) for h in headings if (m := _PART.search(h))), None)
         if len(parts) > 1 and of != (number, session[:4]):
             continue   # the other audit in the same recommendation, or what the committee says of both
         place = _place(headings)
-        if place and not _OF_THE_CASE.search(text):
+        if place and kind == "paragraph" and _FROM_HERE_OTHERS.search(text):
+            others_from = headings
+        if place and headings != others_from and not _OF_THE_CASE.search(text):
             kept[place].append((kind, text))
             if place == "assessment":
                 assessment.append((headings, kind, text))

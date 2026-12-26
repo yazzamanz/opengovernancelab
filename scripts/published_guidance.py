@@ -59,7 +59,7 @@ BODIES = {
 OWNERS = {**{m: m for m in (*MINISTRIES, "Statsministerens kontor", "Stortinget")}, **BODIES}
 KINDS = {"Veileder": "veileder", "Retningslinjer": "retningslinjer"}
 # Statens vegvesen: "N for normaler, N-V eller V for veiledninger og R for retningslinjer", and "Vegnormalene er kravdokumenter"
-# (vegvesen.no/fag/publikasjoner/handboker, read 25 December 2026). Kudos lists its normals among the guides. A document is called a normal only when
+# (vegvesen.no/fag/publikasjoner/handboker, read 25 December 2026). Kudos lists its normals as "Retningslinjer". A document is called a normal only when
 # its own title gives an N number or calls it one; a proposal that was sent to the ministry is not a normal yet.
 _NORMAL, _PROPOSED = re.compile(r"\bN\d{3}\b|: normal(?:er)?\b|\bvegnormal\b", re.I), re.compile(r"\bsendt til\b|\bhøring|\bveiled(?:er|ning)\b", re.I)
 # How a law or a regulation is named in running text. Only these names are kept of a description, never its text.
@@ -81,9 +81,13 @@ def _key(url: str | None) -> str | None:
     return found[1] if found else re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
 
 
+# Where the name of a regulation ends and the sentence goes on.
+_GOES_ON = re.compile(r",? (?:skal|er|som|kan|må|bør|gjelder|gir|stiller|krever|oppdatert|vedtatt|fastsatt)\b.*", re.I)
+
+
 def named(description: str) -> list[str]:
     """The names of laws and regulations in a description, as written, each once."""
-    found = (_said(m[0]) for m in _NAMES.finditer(_said(description)))
+    found = (_GOES_ON.sub("", _said(m[0])) for m in _NAMES.finditer(_said(description)))
     return list(dict.fromkeys(n for n in found if n.lower() not in ("loven", "lovens", "lova", "lovas", "forskriften", "forskriftens", "forskrifta", "forskriftas") and not names_a_person(n)))
 
 

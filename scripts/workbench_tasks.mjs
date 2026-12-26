@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // The personas' workbenches, tested against their requirements in a real browser.
 //
-//   node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1,WB-K4] [--kommune 4032] [--without 5601] [--section "helse- og omsorgstjenesteloven § 3-2"] [--json FILE]
+//   node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1,WB-K4] [--kommune 4032] [--without 5601] [--section "helse- og omsorgstjenesteloven § 3-2"] [--changed "barnehageloven § 16"] [--json FILE]
 //
 // ADDRESS is where the portal is served. --page is a folder with index.html and reader.js to use over the data at ADDRESS.
 // --kommune is one that has an AI summary, --without one that has none. --section is the section the utreder is to change: one that
-// regulations rest on and that is tied to a service area with accounts.
+// regulations rest on and that is tied to a service area with accounts. --changed is the one the adviser at Stortinget asks about: one that laws have changed.
 //
 // The requirements (W-..) and the cases (WB-..) are in core/ontology/lab/persona_workbenches/workbenches.json. A workbench that is
 // built has its cases walked: the reader's clicks and keys, and the text as it lies on the clipboard. For one that is not built
@@ -27,7 +27,8 @@ const HEADS = { "SAKSFRAMLEGG (UTKAST)": ["SAKEN GJELDER", "LOVKRAV", "ALTERNATI
   "HØRINGSSVAR (UTKAST)": ["OM HØRINGEN", "VÅRT SYN", "ENDRINGER VI BER OM", "FAKTA VI BYGGER PÅ", "PLIKTER I LOVENE I DAG", "USIKKERHET"], "NOTAT TIL SAKEN (UTKAST)": ["OM HØRINGEN", "VURDERING"],
   "ENDRINGSMELDING FOR ET SKJEMA (UTKAST)": ["SKJEMAET", "OPPGITT HJEMMEL", "DETTE FANT VI", "ANDRE SKJEMAER MED SAMME HJEMMEL", "ALTERNATIVER", "FORSLAG", "DETTE KAN BARE EIEREN AV SKJEMAET BEKREFTE", "USIKKERHET"],
   "KONSEKVENSKAPITTEL (UTKAST)": ["1. HVA ER PROBLEMET, OG HVA VIL VI OPPNÅ?", "2. HVILKE TILTAK ER RELEVANTE?", "3. HVILKE PRINSIPIELLE SPØRSMÅL REISER TILTAKENE?", "4. HVA ER DE POSITIVE OG NEGATIVE VIRKNINGENE AV TILTAKENE, HVOR VARIGE ER DE, OG HVEM BLIR BERØRT?",
-    "5. HVILKET TILTAK ANBEFALES, OG HVORFOR?", "6. HVA ER FORUTSETNINGENE FOR EN VELLYKKET GJENNOMFØRING?", "DETTE ER IKKE I DATAENE", "USIKKERHET"] };
+    "5. HVILKET TILTAK ANBEFALES, OG HVORFOR?", "6. HVA ER FORUTSETNINGENE FOR EN VELLYKKET GJENNOMFØRING?", "DETTE ER IKKE I DATAENE", "USIKKERHET"],
+  "BAKGRUNNSNOTAT (UTKAST)": ["1. HVA GJELDER SAKEN?", "2. HVA HAR ENDRET PARAGRAFEN?", "3. HVA HENGER SAMMEN MED PARAGRAFEN?", "4. HVA KAN DERE GJØRE?", "5. SPØRSMÅL TIL STATSRÅDEN", "6. VÅRT FORSLAG", "DETTE ER IKKE I DATAENE", "USIKKERHET"] };
 const cut = (text, n = 150) => String(text || "").replace(/\s+/g, " ").trim().slice(0, n);
 const given = (name, yes, saw) => ({ name, verdict: yes ? "ok" : "FAIL", saw });
 const flat = text => text.replace(/\s+/g, " ").trim();
@@ -188,10 +189,13 @@ async function toForm(go, page) {   // from the agency's list to the first form 
   return { at, rows, says };
 }
 // From the words a reader would type to the section's own workbench.
-async function toSection(go, page, words) {
-  await go("arbeidsbenk/paragraf"); await page.locator("#wb-paragraf").fill(words); await page.locator("#wb-paragraf").press("Enter"); await ready(page);
+async function toSection(go, page, words, home = "arbeidsbenk/paragraf") {
+  await go(home); await page.locator("#wb-paragraf").fill(words); await page.locator("#wb-paragraf").press("Enter"); await ready(page);
   return page.evaluate(() => decodeURIComponent(location.hash.slice(1)));
 }
+// The parties at Stortinget by name. None of them is ever told what to do; what a source calls a case is the source's own.
+const PARTY = /(?<!\p{L})(Arbeiderpartiet|Fremskrittspartiet|Senterpartiet|Sosialistisk Venstreparti|Kristelig Folkeparti|Miljøpartiet|Høyre|Venstre|Rødt|Ap|FrP|Sp|SV|KrF|MDG)(?!\p{L})/u;
+const STEPS_AT_STORTINGET = ["Spørre statsråden", "Be om en utredning", "Foreslå en endring"], NOTE_WORDS = 700;
 const WAYS = ["Endre regelen", "Veiledning", "Penger", "Avtale med kommunene", "En smalere regel"];
 Object.assign(WALKS, {
   async "WB-U1"({ go, page, outside, section }) {
@@ -231,6 +235,44 @@ Object.assign(WALKS, {
       given("W-02 what AI has written stands in its frame, with the model, the day and that nobody has checked it, and each statement leads to its source", cards.slice(0, 6).every(c => c.sides.length === 2 && c.sides.every(n => n > 0) && c.linked && /Forslag fra KI.*\d\.\d.*Ikke validert/.test(flat(c.mark))), cut(cards[0].mark)), given("W-04 nothing is chosen beforehand, and the order is said not to be a ranking", none === 0 && /Må fylles ut av dere: hvilket tiltak dere anbefaler/.test(open.plain) && /Rekkefølgen er ikke en rangering/.test(open.plain), none + " chosen at first"),
       given("an alternative that is taken out is gone from the text", full("Penger") && !text.plain.includes("\nPenger\n"), "Penger"), given("W-08 the reader's words and choice stand under the reader's own label", ["Prøvegrunn for", "Prøvegrunn mot", "Vi anbefaler «En smalere regel».", "Prøvebegrunnelse"].every(own), "all four"), ...text.checks, ...j.checks,
       given("W-13 without AI's text the page says so, the rest works, and the text asks the reader for the reasons", /KI har ikke skrevet/.test(bare.note) && !/Forslag fra KI/.test(bare.text) && /Må fylles ut av dere: hva som taler for og mot/.test(bare.text) && bare.kept === "Prøvebegrunnelse", cut(bare.note)), given("W-10 no other address was asked", !outside.length, outside.length ? cut(outside[0]) : "none")];
+  },
+  async "WB-S1"({ go, page, outside, changed }) {
+    const at = await toSection(go, page, changed, "arbeidsbenk/stortinget"), id = at.split("/")[2], none = await nothingChosen(page);
+    const head = await page.evaluate(() => ({ h1: document.querySelector("#view h1").textContent, facts: document.querySelectorAll("#wb-saken .wb-facts li").length, seen: document.querySelector("#wb-saken .wb-facts li").getBoundingClientRect().bottom < innerHeight }));
+    // What the page tells, held against the build's own answers for the section.
+    const held = await page.evaluate(async id => { const path = "/sections/" + encodeURIComponent(id), rows = (await api(path + "/changes")).data.filter(r => r.marked_by_act || !["commencement", "reference", "changed_the_amending_act"].includes(r.role)), acts = rows.filter((r, i) => rows.findIndex(x => x.act_id === r.act_id) === i);
+      const refs = []; for (let after = null, one = true; one || after; one = false) { const part = await api(path + "/referred-by", { limit: 200, after }); refs.push(...part.data); after = part.page.next_after; }
+      return { acts: acts.map(r => ({ date: r.act_date, words: actWords(r.act_href || r.act_id.replace("law:", "lov/")), behind: r.origin ? r.origin.named.map(n => n.text) : [], decision: r.origin ? r.origin.law_decision_url : null })), places: new Set(refs.filter(r => r.type === "HENVISER_TIL").map(r => r.from_section_id || r.from_document_id)).size }; }, id);
+    const shown = await page.locator("#wb-analysen ol.wb-facts > li").evaluateAll(all => all.map(l => ({ text: l.textContent, links: [...l.querySelectorAll("a")].map(a => a.href) }))), text = await copied(page), j = judge(text.plain), part = text.plain.split("\n2. HVA HAR ENDRET PARAGRAFEN?")[1].split("\n3. HVA HENGER")[0];
+    const newest = held.acts.slice(0, 3), told = Number((/Teksten er på ([\d\s\u00a0]+) ord/.exec(await page.locator("#wb-teksten").innerText()) || ["", ""])[1].replace(/\D/g, "")), counted = j.body.join(" ").split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
+    const box = page.getByLabel("Ta med i notatet: steder i regelverket som viser til paragrafen"); await box.check(); const more = await page.locator(BENCH).innerText(); await box.uncheck();
+    const all = page.getByLabel("Ta med alle endringene i notatet"); if (held.acts.length > 3) await all.check(); const whole = await page.locator(BENCH).innerText(); if (held.acts.length > 3) await all.uncheck();
+    await page.getByLabel("Hva gjelder saken, og hvorfor tar dere den opp?").fill("Prøvesak <b>her</b>"); await page.waitForTimeout(500); await page.reload(); await ready(page); const back = await copied(page);
+    await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(200); const phone = await page.evaluate(() => { document.querySelectorAll(".wb details").forEach(d => { d.open = true; }); return { over: document.documentElement.scrollWidth - innerWidth, bare: [...document.querySelectorAll(".wb input, .wb select, .wb textarea:not([hidden])")].filter(e => !e.labels.length && !e.getAttribute("aria-label")).length }; });
+    await go("arbeidsbenk/stortinget"); const drafts = await page.locator("#view .group", { hasText: "Utkast i denne nettleseren" }).locator(".list a").count(); await go("arbeidsbenk/stortinget/" + encodeURIComponent("section:1814-05-17:finnes-ikke")); const gone = await page.locator("#view .note").first().innerText();
+    const inOrder = held.acts.every((a, i) => !i || a.date <= held.acts[i - 1].date), refers = l => new RegExp("^Fakta: " + held.places + " sted(er)? i \\d+ lov").test(l);
+    return [given("W-01 the question and the section stand on the first screen, and nothing is chosen", /Hva vil dere spørre om/.test(head.h1) && head.seen && head.facts > 1 && none === 0, cut(head.h1)),
+      given("every act that has changed the section is on the page, newest first, with the proposal, the recommendation and the decision behind it", held.acts.length > 0 && inOrder && shown.length === held.acts.length && held.acts.every((a, i) => shown[i].text.toLowerCase().includes(a.words) && a.behind.every(b => shown[i].text.includes(b)) && (!a.decision || shown[i].links.includes(a.decision))), shown.length + " of " + held.acts.length),
+      given("the note has the newest changes in the same order, each with the decision behind it", newest.every((a, i) => part.toLowerCase().indexOf(a.words) >= 0 && (!i || part.toLowerCase().indexOf(a.words) > part.toLowerCase().indexOf(newest[i - 1].words)) && a.behind.every(b => part.includes(b))), newest.map(a => a.words).join(", ")),
+      given("the note says how many changes are left out, and has them all when the reader asks", held.acts.length <= 3 || (/eldre endring(er)? er ikke tatt med her/.test(part) && held.acts.every(a => whole.toLowerCase().includes(a.words))), held.acts.length + " changes"), given("the note says that the data does not say what a change was", /Dataene sier ikke hva hver endring gikk ut på/.test(part), "said"),
+      given("the note has what refers to the section, by the build's own count", held.places > 0 ? j.body.some(refers) : !/ viser til paragrafen/.test(text.plain), held.places + " places"), given("what the reader ticks comes in whole, and is not there before", held.places === 0 || (/ viser til paragrafen: /.test(more) && !/ viser til paragrafen: /.test(text.plain)), "one list"),
+      given("the note is short, and the page tells its length", counted <= NOTE_WORDS && Math.abs(told - counted) <= 5, counted + " words, told " + told), given("W-12 no party is named by the page", !j.body.some(l => !l.startsWith("Fakta: ") && PARTY.test(l)), "none"), given("W-08 the reader's words stand under the reader's own label, and are there after a reload", back.plain.includes("Vår tekst, saken: Prøvesak <b>her</b>") && drafts === 1, drafts + " draft"),
+      ...text.checks, ...j.checks, given("an address that leads to no section says so, and offers to find one", /Vi fant ikke paragrafen/.test(gone), cut(gone)), given("W-10 no other address was asked", !outside.length, outside.length ? cut(outside[0]) : "none"), given("W-11 no sideways scroll at 375 px with every list open, and every control has a name", phone.over <= 0 && !phone.bare, `${phone.over} px, ${phone.bare} without a name`)];
+  },
+  async "WB-S2"({ go, page, outside, changed }) {
+    const at = await toSection(go, page, changed, "arbeidsbenk/stortinget"), none = await nothingChosen(page), open = await copied(page), ticks = await page.locator("#wb-alternativene input[aria-label^='Ta med spørsmålet']:checked").count();
+    const asked = await page.locator("#wb-alternativene .wb-alt", { hasText: "Dette sier ikke dataene" }).evaluateAll(all => all.map(c => { const ai = c.querySelector(".ki"), gap = [...c.querySelectorAll("p")].filter(e => !e.closest(".ki") && !e.closest(".wb-facts")).map(e => e.textContent).join(" "); return { gap, question: ai ? ai.querySelector(".ki-body p").firstChild.textContent : "", mark: ai ? ai.querySelector(".ki-head").textContent : "", linked: ai ? !!ai.querySelector("a[href^='https:']") : false }; }));
+    const parts = open.plain.split("\n4. HVA KAN DERE GJØRE?")[1].split("\n5. SPØRSMÅL")[0].split("\n\n").map(p => p.trim().split("\n")), of = t => (parts.find(p => p[0] === t) || []).slice(1), full = STEPS_AT_STORTINGET.filter(t => of(t).some(l => l.startsWith("Forslag fra KI, for: ")) && of(t).some(l => l.startsWith("Forslag fra KI, mot: ")));
+    const boxes = page.locator("#wb-alternativene input[aria-label^='Ta med spørsmålet']"); await boxes.nth(0).check(); await boxes.nth(1).check(); await page.getByLabel("Hva vil dere spørre om selv?").fill("Prøvespørsmål?");
+    await page.getByLabel("Ta med i teksten: Be om en utredning").uncheck(); await page.locator(".wb-choice").getByLabel("Spørre statsråden").check(); await page.getByLabel("Hvorfor?").fill("Prøvebegrunnelse");
+    const text = await copied(page), j = judge(text.plain), own = w => j.said.some(x => x.label === "Vår tekst" && x.l.includes(w)), five = text.plain.split("\n5. SPØRSMÅL TIL STATSRÅDEN")[1].split("\n6. VÅRT FORSLAG")[0].split("\n"), put = asked.slice(0, 2).map(q => { const i = five.findIndex(l => l.startsWith("Forslag fra KI, spørsmål: " + q.question.trim())); return i >= 0 && five.slice(i + 1).some(l => l === "Grunnen til å spørre: " + q.gap); });
+    const file = url => url.pathname.endsWith("/background_texts.json"); await page.route(file, r => r.fulfill({ status: 404, body: "" })); await go(at.split("/").slice(0, 2).join("/") + "/" + encodeURIComponent(at.split("/")[2])); await page.reload(); await ready(page); await page.unroute(file);
+    const bare = { note: await page.locator("#wb-alternativene .note").first().innerText(), page: await page.locator("#wb-alternativene").innerText(), text: await page.locator(BENCH).innerText() };
+    return [given("W-03 at least two ways forward besides keeping the rule have both for and against", full.length >= 2, full.join(", ") || "none"), given("at least two questions, each beside what the data does not say of the section", asked.filter(q => q.question.includes("?") && q.gap.length > 20).length >= 2, asked.length + " questions"),
+      given("W-02 every question stands in AI's frame, with the model, the day and that nobody has checked it, and leads to its source", asked.every(q => q.linked && /Forslag fra KI.*\d\.\d.*Ikke validert/.test(flat(q.mark))), cut(asked[0] && asked[0].mark)), given("W-04 no question and no way is chosen beforehand, and the text says what the reader must fill in", none === 0 && ticks === 0 && /Må fylles ut av dere: hvilke spørsmål dere vil stille/.test(open.plain) && /Må fylles ut av dere: hva dere foreslår/.test(open.plain) && /Rekkefølgen er ikke en rangering/.test(open.plain), none + ticks + " chosen at first"),
+      given("a question the reader picks stands in the note with the reason for asking it", put.length === 2 && put.every(Boolean), put.length + " picked"), given("a way that is taken out is gone from the note", !text.plain.includes("\nBe om en utredning\n"), "Be om en utredning"), given("W-08 the reader's words and choice stand under the reader's own label", ["Prøvespørsmål?", "Vi foreslår «Spørre statsråden».", "Prøvebegrunnelse"].every(own), "all three"),
+      given("W-12 no party is advised", !j.body.some(l => !l.startsWith("Fakta: ") && PARTY.test(l)) && !PARTY.test(bare.page.replace(/Fakta.*/g, "")), "none is named"), ...text.checks, ...j.checks,
+      given("W-13 without AI's text the page says so, still says what the data lacks, and has nothing marked as AI's proposal", /KI har ikke skrevet/.test(bare.note) && /KI har ikke skrevet spørsmål/.test(bare.page) && /Dette sier ikke dataene/.test(bare.page) && !/Forslag fra KI/.test(bare.text) && /Prøvespørsmål\?/.test(bare.text), cut(bare.note)), given("W-10 no other address was asked", !outside.length, outside.length ? cut(outside[0]) : "none")];
   },
   async "WB-F1"({ go, page }) {
     const { at, rows, says } = await toForm(go, page), told = Number((/^(\d+) av \d+ skjema/.exec(says) || [])[1]);
@@ -282,8 +324,8 @@ async function ground(go, page, g) {
 async function main(argv) {
   const options = {}, rest = [], cases = CATALOGUE.personas.flatMap(p => p.cases.map(c => ({ ...c, persona: p })));
   for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) options[argv[i].slice(2)] = argv[++i]; else rest.push(argv[i]);
-  const names = options.only ? options.only.split(",") : cases.map(c => c.id), strange = names.filter(n => !cases.some(c => c.id === n)), unknown = Object.keys(options).filter(k => !["page", "only", "json", "kommune", "without", "section"].includes(k) || !options[k]);
-  if (rest.length !== 1 || strange.length || unknown.length) { console.error("node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1] [--kommune 4032] [--without 5601] [--section CITATION] [--json FILE]" + (strange.length ? "\nno such case: " + strange.join(", ") : "") + (unknown.length ? "\nnot known, or without a value: " + unknown.join(", ") : "")); return 2; }
+  const names = options.only ? options.only.split(",") : cases.map(c => c.id), strange = names.filter(n => !cases.some(c => c.id === n)), unknown = Object.keys(options).filter(k => !["page", "only", "json", "kommune", "without", "section", "changed"].includes(k) || !options[k]);
+  if (rest.length !== 1 || strange.length || unknown.length) { console.error("node scripts/workbench_tasks.mjs ADDRESS [--page DIR] [--only WB-K1] [--kommune 4032] [--without 5601] [--section CITATION] [--changed CITATION] [--json FILE]" + (strange.length ? "\nno such case: " + strange.join(", ") : "") + (unknown.length ? "\nnot known, or without a value: " + unknown.join(", ") : "")); return 2; }
   const address = rest[0].replace(/\/+$/, ""), { chromium } = createRequire(import.meta.url)("playwright"), proxy = process.env.HTTPS_PROXY && !/^https?:\/\/(localhost|127\.)/.test(address) ? { server: process.env.HTTPS_PROXY } : undefined;
   const browser = await chromium.launch({ proxy, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}) }), origin = new URL(address).origin;
   const fresh = async () => {   // a browser of its own for each case: no draft of one is seen by another
@@ -295,7 +337,7 @@ async function main(argv) {
     const go = async at => { await page.goto("about:blank"); await page.goto(address + "/#" + at, { timeout: 60000 });
       await page.waitForFunction(() => { const v = document.getElementById("view"); return v && v.querySelector("h1") && ![...v.querySelectorAll("[role=status]")].some(e => e.textContent.startsWith("Henter …")); }, null, { timeout: 60000 });
       const failed = await page.locator("#view > .error[role=alert]").count(); if (failed) throw new Error("the view #" + at + " could not be made"); };
-    return { context, page, go, outside, kommune: options.kommune || "4032", without: options.without || "5601", section: options.section || "helse- og omsorgstjenesteloven § 3-2" };
+    return { context, page, go, outside, kommune: options.kommune || "4032", without: options.without || "5601", section: options.section || "helse- og omsorgstjenesteloven § 3-2", changed: options.changed || "barnehageloven § 16" };
   };
   const results = [], grounds = [];
   try {

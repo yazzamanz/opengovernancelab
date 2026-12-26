@@ -218,7 +218,7 @@ const pyramidView = (() => {
   // The build's inputs behind one kind of point. A document we only know from a list names that list.
   const sourcesOf = n => { const from = { law: /^lovdata/, forskrift: /^lovdata/, form: /oppgaveregisteret/, service: /^lovdata/ }[n.t]; return from ? (body.provenance || []).filter(p => from.test(p.source || "")) : []; };
   const foundIn = n => (n.named_in || ["title"]).map(place => ({ title: "tittelen", description: "beskrivelsen i Kudos" })[place]).join(" og ");
-  // Statens vegvesen's normals stand in Kudos' list of guides, but set requirements. The page says so in the words of Statens vegvesen, and claims no more.
+  // Statens vegvesen's normals stand in Kudos' list as guidelines, but set requirements. The page says so in the words of Statens vegvesen, and claims no more.
   const normalText = n => n.kind === "normal" ? el("p", {}, "Dette er en normal, etter tittelen. Statens vegvesen skriver at vegnormalene er kravdokumenter, og at veiledninger er hjelpedokumenter. ", outside(NORMALS_PAGE, "Les hva Statens vegvesen skriver om håndbøkene")) : null;
   const listedText = n => n.listed_in ? [normalText(n), el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`)] : null;
   function choose(i, turnTo) {

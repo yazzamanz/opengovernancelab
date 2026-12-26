@@ -102,6 +102,7 @@ def test_a_guide_is_tied_only_to_a_law_or_regulation_its_title_or_description_na
 
 def test_only_names_of_laws_and_regulations_are_kept_of_a_description():
     assert script.named("Kari Nordmann skrev veilederen. Den følger plan- og bygningsloven, forskrift om utførelse av arbeid § 2-1 og lovens krav.") == ["plan- og bygningsloven", "forskrift om utførelse av arbeid"]
+    assert script.named("Tiltak etter forskrift om konsekvensutredninger skal vurderes nøye") == script.named("Se forskrift om konsekvensutredninger, oppdatert i 2021") == ["forskrift om konsekvensutredninger"]
 
 
 @pytest.mark.parametrize("title, kind", [

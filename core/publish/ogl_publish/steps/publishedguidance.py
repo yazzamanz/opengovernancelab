@@ -34,7 +34,7 @@ PUBLISHED_GUIDANCE = Table(
     description="A circular or guide the state has published since 2016, by title, day and address. The document itself is not read, and the row does not say that it still holds.",
     key=("id",), indexes=(("published", "id"),),
     columns=(
-        Column("id", nullable=False), Column("title", nullable=False, description="as the list gives it"), Column("kind", nullable=False, description="rundskriv, veileder or retningslinjer, by the list; normal for a document from Statens vegvesen whose title has an N number or calls it a normal, which Statens vegvesen says sets requirements and is not guidance"),
+        Column("id", nullable=False), Column("title", nullable=False, description="as the list gives it"), Column("kind", nullable=False, description="rundskriv, veileder or retningslinjer, by the list; normal for a document from Statens vegvesen whose title has an N number or calls it a normal, which Statens vegvesen says sets requirements"),
         Column("issuers", "json", nullable=False, description="who published or owns it, by the list"), Column("published", nullable=False, description="the day the list gives (YYYY-MM-DD); in Kudos often 1 January, when only the year is known"),
         Column("ministries", "json", nullable=False, description="the ministry or ministries it stands with; Stortinget for a body Stortinget has chosen"),
         Column("placed_by", nullable=False, description="issuer: a ministry published it; budget: a body did, and the ministry is the one whose part of the state budget for 2026 the body stands in; stortinget: Sivilombudet did, which Stortinget chooses"),
