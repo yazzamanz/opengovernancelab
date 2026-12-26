@@ -164,3 +164,23 @@ The site refuses programs the list of all consultations, but anyone can open it 
 - **How it reaches the portal.** The file is kept as it was saved, but for one row whose title names a private person, in `core/connectors/regjeringen/saved/`, named by the day (`2026-12-25.csv`). It is a source for the build, not made by it. The build script reads the newest; the feed is asked for only when there is none or it cannot be read. To renew it: save the list again, take out the rows of `NAMES_A_PERSON` in `__main__.py` (and look for new titles that name a private person), add it under the new day's name and remove the old one. The command leaves those rows out in any case.
 - **On 25 December 2026:** 5,088 rows as saved, 335 kept, 75 of them with a deadline that day or later, from 16 ministries.
 - **When the site opens, nobody has to save it.** `python -m regjeringen fetch-list --out FOLDER` asks for the same file, only when `robots.txt` answers 200 and closes nothing that matches. The build tries it first and uses the saved copy until then. On 25 December 2026 `robots.txt` answered 403, so the list was not asked for.
+
+## The ministries' circulars (rundskriv), when the site lets this client in
+
+```bash
+pip install -e .
+python -m regjeringen circulars --out ~/rundskriv --id id3198347 --id id3197990
+python -m regjeringen circulars --out ~/rundskriv --most 50
+```
+
+It runs only where regjeringen.no lets this client in, as it is. On 25 December 2026 the site answered this project's cloud with 403. That is the site's no to this program. **Nobody runs it from another machine or network to get past that no**, even though robots.txt allows the addresses and the program is slow (rule 2 in AGENTS.md, as read by the builder and project manager session on [#731](https://github.com/yazzamanz/opengovernancelab/pull/731)). So today it stops at its first request. It is part of no build and no workflow. Until the site opens, the ways to a circular are an open source that has it, or access or an export from those who run the site, which the owner asks for.
+
+- **The first refusal ends the run.** robots.txt that is not given, or that closes the address for every program, for this one or for AI agents by name (`AI_AGENTS`); any answer but 200; a robot check; a redirect to anything but the same document; a document page with no title or no date where the reader looks for them, since its layout is then unknown. No address is asked again and no other name is tried. What was read before is kept, and the exit code is 2.
+- **One request at a time**, three seconds apart, or longer when robots.txt has a `Crawl-delay`.
+- **Only what is new or changed** since the last run in the same folder: a document is due when its row in the list is new or not the same. The list must hold as many rows as it states, and at least four fifths of the last one.
+- **Only the document's own files.** The site keeps a document's files in one folder under `/contentassets/`. When a page links to several folders, only the folder with more than half of the files is taken as the document's own; the rest are listed in `files_not_fetched`, and so is every file after the first 20 (`MOST_FILES`). Tried on 21 saved pages on 25 December 2026: right for all but A-1/2026, whose one file is another document's guide. So the files' names are for a person to read too.
+- **The folder** has `circulars_list.jsonl`, `circulars.jsonl` (one record per document: title, number, date, ministry, files with checksums, `look_at`) and `documents/<id>/`. Keep it outside the repository.
+- **A fetched page is outside data.** `look_at` names what a person must see to before it is used: a title that is not the list's, no number, files left out, or a text that may name a private person. A list of given names cannot find every name.
+- **What the list does not say:** whether a circular still applies.
+
+How it comes into the project: the chosen documents, looked through, as a pull request, with the robots.txt of the run. Nothing fetched past a refusal comes in. Before that a person has looked for private persons' names, and each row says on what basis the text is reused (`reuse_basis`, #456).

@@ -244,7 +244,7 @@ class Asked:
             if status not in (200, 404, 410):
                 raise Refused(f"{site}/robots.txt answered {status}")
             rules = urllib.robotparser.RobotFileParser()
-            rules.parse(text.splitlines() if status == 200 else [])
+            rules.parse(text.removeprefix("\ufeff").splitlines() if status == 200 else [])   # a byte order mark first would hide the first rule
             self.rules[site, agent] = rules
         return self.rules[site, agent]
 
