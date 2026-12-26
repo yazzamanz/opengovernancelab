@@ -86,6 +86,7 @@ NOT_NAMED = {
     ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
     ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
     ("ministry_line", "position"): "the order the page shows the lines in",
+    ("perspective_figure", "position"): "the order the page shows the figures in", ("perspective_figure", "data_url"): _ID,
     ("ministry_line", "bands"): "the age groups behind the arithmetic, for one who wants to do it again; the page says how it is done",
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",

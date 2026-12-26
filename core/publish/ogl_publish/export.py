@@ -524,7 +524,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
     writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
-    # The shared figures of the state budget: asked for by the pyramid's money view, Lovlab and the simulators.
+    # The shared figures of the state budget: asked for by the budget view in Utforsk, Lovlab and the simulators.
     budget = statebudget.of(ministry.rows_of(db)(statebudget.TABLE))
     if budget:
         writer.write("data/state_budget.json", budget)
@@ -756,7 +756,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
-        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), *([api.PERSPECTIVES_ARE] if "perspective_figure" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),

@@ -17,7 +17,8 @@ const pyramidView = (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   let box = null, ready = null, body = null, nodes = [], sides = [], folds = [], up = [], down = [], top = -1, named = [];
   let cam = { turn: 0, tilt: SIDE, zoom: 1 }, goal = null, frame = 0, chosen = -1, side = -1, crossing = false, group = -1, bubbles = true;
-  let hidden = new Set(), money = false, income = false, source = -1;  // what the reader has taken out of the picture, what of the money is in it, and the source of income that is chosen
+  let view = -1, theme = -1;  // the perspective that is on, and the theme of it that is meant
+  let hidden = new Set(), money = false;  // what the reader has taken out of the picture, and whether the spending is in it
   let W = 0, H = 0, colour = {}, drawn = [], facing = new Set(), names = [];
 
   // ---- the data, and each point's place on the pyramid ---------------------------------------------------------------------
@@ -37,7 +38,7 @@ const pyramidView = (() => {
     const all = [...ministries, ...(nodes.some(n => !n.m.length) ? ["Uten departement i kilden"] : [])];
     sides = all.map((name, i) => ({ i, whole: name, name: shortName(name), n: LAYERS.map((_, layer) => nodes.filter(n => n.side === i && n.layer === layer).length) }));
     place();
-    pyramidGroups.read(answer.data.groups || null, nodes); pyramidMoney.read(answer.data.budget || null);
+    pyramidGroups.read(answer.data.groups || null, nodes); pyramidMoney.read(answer.data.budget || null); pyramidPerspectives.read(answer.data.perspectives || null, nodes);
   }
   // A wide side is folded into flat parts. One flat side over a third of the way round would cut so far in that it looked much smaller than its share.
   const foldAt = (s, angle) => folds[s.first + Math.max(0, Math.min(s.many - 1, Math.floor((angle - s.from) / (s.to - s.from) * s.many)))];
@@ -91,20 +92,19 @@ const pyramidView = (() => {
   // ---- the picture ---------------------------------------------------------------------------------------------------------
   function colours() {  // a canvas takes no token, so the page's day or night is read out as colours
     const probe = el("i"); box.append(probe);
-    for (const [key, token] of [...LAYERS.map((l, i) => [i, l.colour]), ["ink", "--ink"], ["line", "--line"], ["ground", "--bg2"], ["face", "--solid"], ["lit", "--tint"], ["accent", "--accent"], ["cross", "--chg"], ["duty", "--duty"], ["gives", "--gives"], ["money", "--money"]]) {
+    for (const [key, token] of [...LAYERS.map((l, i) => [i, l.colour]), ["ink", "--ink"], ["soft", "--soft"], ["line", "--line"], ["ground", "--bg2"], ["face", "--solid"], ["lit", "--tint"], ["accent", "--accent"], ["cross", "--chg"], ["duty", "--duty"], ["gives", "--gives"]]) {
       probe.style.color = `var(${token})`; colour[key] = getComputedStyle(probe).color;
     }
     probe.remove();
   }
   function lens() {
     const ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt), ca = Math.cos(cam.turn), sa = Math.sin(cam.turn);
-    const over = $("players").offsetHeight, room = H - $("ptools").offsetHeight - 22 - over - strip(), rimmed = money && strip() ? 1 : 0, unit = Math.min(W / 2.75, room / (2.5 + 0.35 * rimmed)) * cam.zoom;  // the rim needs its own room above the sources of income
+    const over = $("players").offsetHeight, room = H - $("ptools").offsetHeight - 22 - over, rimmed = money ? 1 : 0, unit = Math.min(W / 2.75, room / (2.5 + 0.35 * rimmed)) * cam.zoom * (view < 0 ? 1 : W < 600 ? 0.62 : 0.88);  // the rim needs its own room above the buttons
     return p => {
       const x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, near = 4 / (4 - (p.y * st + z * ct)) * unit;
       return [W / 2 + x * near, over + room * (0.5 - 0.035 * rimmed) + 4 + (z * st - p.y * ct - 0.17 * ct * ct) * near];
     };
   }
-  const strip = () => income ? pyramidMoney.high(W) : 0;  // the height the sources of income take under the pyramid
   const shown = j => j === chosen || !hidden.has(nodes[j].layer);
   const turned = q => q.reduce((sum, a, i) => { const b = q[(i + 1) % q.length]; return sum + a[0] * b[1] - b[0] * a[1]; }, 0) < 0;
   const radius = n => Math.min(6.5, 1.1 + Math.sqrt(down[n.i].length) * 0.38 + (n.layer === 0 ? 0.9 : 0)) * Math.min(2.2, Math.sqrt(cam.zoom)) * (W < 500 ? 0.62 : 1);
@@ -113,8 +113,8 @@ const pyramidView = (() => {
     if (!W || !H) return;
     if (canvas.width !== Math.round(W * dots) || canvas.height !== Math.round(H * dots)) { canvas.width = Math.round(W * dots); canvas.height = Math.round(H * dots); }
     g.setTransform(dots, 0, 0, dots, 0, 0); g.clearRect(0, 0, W, H);
-    const see = lens(), whole = cam.zoom <= 1.1; if (strip()) { pyramidMoney.layout(W, $("ptools").offsetTop - strip()); if (whole) pyramidMoney.streams(g, see({ x: 1.05 * Math.sin(cam.turn), y: -0.6, z: 1.05 * Math.cos(cam.turn) }), colour, source); }
-    const related = group >= 0 ? pyramidGroups.nodesOf(group) : chosen < 0 ? null : new Set([chosen, ...up[chosen], ...down[chosen]]);
+    const see = lens();
+    const related = group >= 0 ? pyramidGroups.nodesOf(group) : view >= 0 && chosen < 0 ? pyramidPerspectives.nodesOf(view, theme) : chosen < 0 ? null : new Set([chosen, ...up[chosen], ...down[chosen]]);
     const quad = (f, a, b) => [corner(f, a, f.from), corner(f, b, f.from), corner(f, b, f.to), corner(f, a, f.to)].map(see);
     facing = new Set(folds.filter(f => turned(quad(f, ...BANDS[1]))).map(f => f.at));
     const faces = [];  // the parts of one side that turn the same way, as one face
@@ -143,8 +143,8 @@ const pyramidView = (() => {
     }
     g.globalAlpha = 1; names = [];
     // The list of the layers lies over the canvas. A name under it could not be read, so its place is taken from the start.
-    const layers = $("players"), key = [layers.offsetLeft, layers.offsetTop, layers.offsetLeft + layers.offsetWidth, layers.offsetTop + layers.offsetHeight], taken = [key], floor = $("ptools").offsetTop - strip();
-    const around = drawGroups(g, faces, key, floor); taken.push(...around.map(b => b.box));
+    const layers = $("players"), key = [layers.offsetLeft, layers.offsetTop, layers.offsetLeft + layers.offsetWidth, layers.offsetTop + layers.offsetHeight], taken = [key], floor = $("ptools").offsetTop;
+    const around = view >= 0 ? drawThemes(g, faces, key, floor, isFront) : drawGroups(g, faces, key, floor); taken.push(...around.map(b => b.box));
     function label(text, x, y, o = {}) {  // o: size, bold, middle (it stands under a side, and is moved in from the edge), colour, always
       const size = o.size || 13; g.font = (o.bold ? "600 " : "") + size + "px Inter, system-ui, sans-serif";
       const more = o.under ? size - 1 : 0, w = Math.max(g.measureText(text).width, o.under ? g.measureText(o.under).width : 0), at = o.middle ? x - w / 2 : x, b = [at - 3, y - size, at + w + 3, y + 5 + (more && more + 3)];
@@ -157,6 +157,8 @@ const pyramidView = (() => {
       g.globalAlpha = 1; g.fillStyle = o.colour || colour.ink; const put = (words, line) => g.fillText(words, o.under ? (b[0] + b[2] - g.measureText(words).width) / 2 : b[0] + 3, line); put(text, y); if (o.under) { g.font = more + "px Inter, system-ui, sans-serif"; put(o.under, y + more + 3); } return b;
     }
     if (group >= 0) litByGroup(g, related, around, isFront);
+    if (view >= 0 && chosen < 0) for (const j of related) if (shown(j)) { g.globalAlpha = isFront(nodes[j]) ? 1 : 0.35; g.fillStyle = colour.accent; g.beginPath(); g.arc(drawn[j][0], drawn[j][1], Math.max(3.4, radius(nodes[j])), 0, TURN); g.fill(); g.strokeStyle = colour.ground; g.lineWidth = 1.2; g.stroke(); }
+    g.globalAlpha = 1;
     if (chosen >= 0) {
       const from = drawn[chosen];
       for (const j of [...up[chosen], ...down[chosen]].filter(shown)) {
@@ -171,15 +173,15 @@ const pyramidView = (() => {
       label(cut(nodes[chosen].name, 44) + (nodes[chosen].unreviewed ? " · ikke validert" : ""), from[0] + 12, from[1] - 10, { bold: true, size: 15, always: true });
     }
     const feet = faces.filter(f => f.front).map(f => { const part = f.parts[f.parts.length >> 1], middle = (f.parts[0].from + f.parts.at(-1).to) / 2; return [f, see(corner(part, 1.14 + (money ? (pyramidMoney.rim(f.s.i, f.s.amount) || { deep: 0 }).deep : 0), middle))]; }).sort((a, b) => (b[0].s.i === side) - (a[0].s.i === side) || a[0].s.widened - b[0].s.widened || b[1][1] - a[1][1]);  // the chosen side gets its name first, then the nearest, and the narrowest sides last
-    for (const [f, p] of feet) {
+    for (const [f, p] of view >= 0 && chosen < 0 ? [] : feet) {   // the themes need the room, and a law that is chosen under one has the names back
       const low = f.q[3], end = low[f.parts.length], size = W < 500 ? 12 : 14;
       if (side !== f.s.i && Math.hypot(low[0][0] - end[0], low[0][1] - end[1]) < (f.s.widened ? 9 : 26)) continue;
       let b = null;  // narrow sides stand close, so a name with no room goes a line or two down, or up
       for (const line of [0, 1, 2, -1, -2]) if (!b) b = label(f.s.name, p[0], p[1] + 4 + line * (size + 7), { middle: true, bold: side === f.s.i, size, colour: side === f.s.i ? colour.accent : colour.ink, under: money ? pyramidMoney.under(f.s.i, f.s.amount, W < 500) : null });
       if (b) names.push([b, f.s.i]);
     }
-    if (strip()) { g.globalAlpha = whole ? 0 : 0.9; g.fillStyle = colour.ground; g.fillRect(0, floor, W, H - floor); g.globalAlpha = 1; pyramidMoney.draw(g, W, colour, source); }
     if (group >= 0) { for (const n of [...related].map(j => nodes[j]).filter(n => n.layer === 0 && shown(n.i) && isFront(n)).sort(byUse).slice(0, 7)) label(cut(n.name, 28), drawn[n.i][0] + 8, drawn[n.i][1] + 4, { size: 12 }); return; }
+    if (view >= 0 && chosen < 0) { if (theme >= 0) for (const n of [...related].map(j => nodes[j]).filter(n => shown(n.i) && isFront(n)).sort(byUse)) label(cut(n.name, 28), drawn[n.i][0] + 8, drawn[n.i][1] + 4, { size: 12 }); return; }
     if (chosen >= 0) { for (const j of up[chosen].filter(shown).slice(0, 8)) label(cut(nodes[j].name, 30), drawn[j][0] + 8, drawn[j][1] + 4); return; }
     if (top >= 0 && shown(top)) label("Grunnloven", drawn[top][0] + 10, drawn[top][1] + 2, { bold: true });
     if (!hidden.has(0) && !(money && side < 0)) for (const n of named) if (isFront(n) && !dim(n) && (cam.zoom >= 1.5 || side >= 0 || n.rank <= 5)) label(cut(n.name, 28), drawn[n.i][0] + radius(n) + 4, drawn[n.i][1] + 4, { size: 12 });
@@ -192,6 +194,12 @@ const pyramidView = (() => {
     const boxes = pyramidGroups.draw(g, pyramidGroups.layout({ W, small, outline, from, to }), { W, small, colour, lit: lit && lit.size ? lit : chosen >= 0 ? new Set() : null, chosen: group });
     if (chosen >= 0) for (const t of pyramidGroups.tiesOf(chosen)) { const b = boxes.find(o => o.i === t.g); if (b) line(g, b, chosen, t.role, 0.8); }
     return boxes;
+  }
+  // The themes of the perspective that is on, in the same free room. They stay when the pyramid is turned, and go when it is seen from above or close up.
+  function drawThemes(g, faces, key, floor, front) {
+    if (cam.zoom > 1.1 || cam.tilt > 0.75 || chosen >= 0) return [];
+    const small = W < 600, outline = faces.flatMap(f => f.q.map(q => [...q, q[0]]));
+    return pyramidPerspectives.draw(g, pyramidPerspectives.layout({ W, small, outline, from: key[3] + 6, to: Math.min(floor - 4, Math.max(...outline.flat().map(p => p[1])) + (small ? 26 : 10)), view }), { W, small, colour, theme, drawn, front });
   }
   function line(g, bubble, j, role, strength) { g.globalAlpha = strength; g.strokeStyle = role ? colour.gives : colour.duty; g.lineWidth = 1; g.setLineDash(role ? [4, 3] : []); g.beginPath(); g.moveTo(bubble.x, bubble.y); g.lineTo(drawn[j][0], drawn[j][1]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
   function litByGroup(g, related, around, isFront) {
@@ -209,8 +217,8 @@ const pyramidView = (() => {
   }
   function move(to) { if (to.turn !== undefined) to.turn = cam.turn + Math.atan2(Math.sin(to.turn - cam.turn), Math.cos(to.turn - cam.turn)); goal = { ...goal, ...to }; pressed(); ask(); }
   function pressed() { const above = (goal && goal.tilt !== undefined ? goal.tilt : cam.tilt) > 1.2; $("pside").setAttribute("aria-pressed", String(!above)); $("pabove").setAttribute("aria-pressed", String(above)); 
-    for (const b of $("players").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.pl ? !hidden.has(+b.dataset.pl) : { pcross: crossing, pgroups: bubbles, pmoney: money, pincome: income }[b.id.slice(3)]));
-    $("pkey").replaceChildren(...(bubbles ? pyramidGroups.legend() : []), ...pyramidMoney.legend(money, income)); $("pstage").classList.toggle("income", income);
+    for (const b of $("players").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.pl ? !hidden.has(+b.dataset.pl) : { pcross: crossing, pgroups: bubbles && view < 0, pmoney: money }[b.id.slice(3)] ?? view === +b.dataset.pv));
+    $("pkey").replaceChildren(...(bubbles && view < 0 ? pyramidGroups.legend() : []), ...pyramidMoney.legend(money));
   }
   const zoom = by => { cam.zoom = Math.max(0.7, Math.min(9, cam.zoom * by)); if (goal) delete goal.zoom; ask(); };
   const turn = by => move({ turn: (goal && goal.turn !== undefined ? goal.turn : cam.turn) + by });
@@ -274,7 +282,7 @@ const pyramidView = (() => {
   const listedText = n => n.listed_in ? [normalText(n), el("p", {}, `Utgitt ${publishedOn(n)}. Vi har hentet tittel, dato og lenke fra listen ${n.listed_in === "Kudos" ? "i Kudos (DFØ)" : "på " + n.listed_in}, men ikke lest dokumentet. Vi har ikke kontrollert om det fortsatt gjelder.`)] : null;
   function choose(i, turnTo) {
     const n = nodes[i], under = down[i], places = new Set([n, ...under.map(j => nodes[j])].flatMap(o => o.m));
-    chosen = i; group = source = -1; hidden.delete(n.layer); if (side >= 0 && side !== n.side) side = -1;
+    chosen = i; group = -1; hidden.delete(n.layer); if (side >= 0 && side !== n.side) side = -1;
     if (turnTo) move({ turn: sides[n.side].mid, zoom: 1 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, n.name), el("p", { class: "kind" }, about(n), marks(n)), sourceOf(n),
       el("p", {}, el("button", { type: "button", class: "btn pri", "data-pmore": "1" }, "Se detaljer, KI-analyse og kilder")), listedText(n),
@@ -300,7 +308,7 @@ const pyramidView = (() => {
   function face(i) {
     const s = sides[i], here = nodes.filter(n => n.side === i), laws = here.filter(n => n.layer === 0).sort(byUse), cross = here.filter(n => n.crosses).sort(byUse),
       guides = here.filter(n => n.layer === 2).sort((a, b) => (b.published || "").localeCompare(a.published || "") || a.i - b.i);
-    side = i; chosen = group = source = -1; move({ turn: s.mid, zoom: 1 });
+    side = i; chosen = group = view = theme = -1; move({ turn: s.mid, zoom: 1 });
     show(back(), el("h3", { id: "xp-pname", tabindex: "-1" }, s.whole),
       el("p", { class: "kind" }, `${count(s.n[0])} lover, ${count(s.n[1])} forskrifter, ${count(s.n[2])} veiledninger og ${count(s.n[3])} tjenester og skjemaer`),
       s.amount === null ? null : el("p", {}, `${kroner(s.amount / 1000)} i statsbudsjettet for ${body.data.budget.year}, ${shareOf(s)} av utgiftene. `, pyramidMoney.wasWords(s.i, s.amount), s.widened ? "Siden er tegnet bredere enn det, så den kan ses. " : "", el("a", { href: "#departementer/" + enc(s.whole) + "/budsjett" }, "Se budsjettet")),
@@ -313,14 +321,24 @@ const pyramidView = (() => {
   }
   // One group: the laws and services it is tied to are lit in the colour of what they do for it.
   function crowd(i) {
-    group = i; chosen = side = source = -1; bubbles = true; move({ zoom: 1, tilt: SIDE });
+    group = i; chosen = side = view = theme = -1; bubbles = true; move({ zoom: 1, tilt: SIDE });
     show(back(), pyramidGroups.panel(i, j => down[j].length, j => sides[nodes[j].side].name));
     ask();
   }
-  // One source of income: what it is, how much it gives, and what it is made of.
-  function purse(i) { source = i; chosen = side = group = -1; income = true; move({ zoom: 1 }); show(back(), pyramidMoney.panel(i)); ask(); }
-  // The money in the picture, or out of it. The groups stand where the income's names need room, so they are put away and can be taken back.
-  function pay(spent, came) { const more = (spent && !money) || (came && !income); money = spent; income = came; if (more) bubbles = false; if (chosen < 0 && side < 0 && !$("pq").value.trim() && (source < 0 || !income)) overview(); pressed(); ask(); }
+  // A perspective rests on SSB's figures and on the laws. The link at each figure and law leads to the place itself.
+  const twinSources = () => openableSources((body.provenance || []).filter(p => /^(ssb|lovdata)/.test(p.source || "")));
+  // One perspective on the country: its themes stand round the pyramid. -1 puts it away.
+  function look(i) {
+    view = i; chosen = side = group = theme = -1; if (i >= 0) money = false;
+    if (i < 0) { overview(); move({ zoom: 1 }); return; }
+    move({ zoom: 1, tilt: SIDE }); show(back(), pyramidPerspectives.panel(i), twinSources()); ask();
+  }
+  function lookAt(i) {
+    view = pyramidPerspectives.viewOf(i); theme = i; chosen = side = group = -1; money = false; move({ zoom: 1, tilt: SIDE });
+    show(back(), pyramidPerspectives.themePanel(i, j => down[j].length, j => sides[nodes[j].side].name), twinSources()); ask();
+  }
+  // The spending in the picture, or out of it. The groups stand where the amounts need room, so they are put away and can be taken back.
+  function pay(on) { money = on; if (on) { bubbles = false; if (view >= 0) { view = theme = -1; overview(); } } if (chosen < 0 && side < 0 && !$("pq").value.trim()) overview(); pressed(); ask(); }
   const shareOf = s => (Math.round(s.share * 1000) / 10).toLocaleString("nb-NO", { minimumFractionDigits: 1 }) + " %";
   // What the width of a side means, what is counted, and which sides are drawn wider than their share.
   function widthWords() {
@@ -334,14 +352,21 @@ const pyramidView = (() => {
     return el("p", { class: crossing ? "pcross" : null }, `${count(cross)} av ${count(on)} forskrifter med hjemmel i lov bygger bare på lover som andre departementer har ansvar for.`, crossing ? " De er røde i pyramiden." : ["  ", el("button", { type: "button", class: "lnk", "data-pcross": "1" }, "Vis dem")]);
   }
   const OLDER = "Rundskriv og veiledere fra før 2016 er stort sett ikke med, og vi har ikke kontrollert om de som er med, fortsatt gjelder.";
+  // The table sets the ministries side by side, so it says itself that the count of guidance is no measure of a ministry (issue #720). The publisher with the most is named.
+  function guidanceWords() {
+    const guides = nodes.filter(n => n.layer === 2), of = new Map();
+    for (const n of guides) of.set(n.issuer, (of.get(n.issuer) || 0) + 1);
+    const [most, many] = [...of].sort((a, b) => b[1] - a[1])[0] || [];
+    return most ? el("p", { class: "xnote" }, `«Veil.» er antall dokumenter vi har hentet, også fra etatene under departementet. Det måler ikke hvor mye veiledning et departement gir: ${count(many)} av ${count(guides.length)} er fra ${most}. Velg et departement for å se antallet per utgiver.`) : null;
+  }
   function overview() {
-    chosen = side = group = source = -1;
-    if (money || income) { show(pyramidMoney.overview(sides, money, income)); ask(); return; }
+    chosen = side = group = -1;
+    if (money) { show(pyramidMoney.overview(sides)); ask(); return; }
     const left = body.data.left_out, sources = [...new Set((body.provenance || []).map(p => p.attribution).filter(Boolean))];
     show(el("h3", { id: "xp-pname", tabindex: "-1" }, "Én side per departement, med lovene øverst"),
-      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under. Knappene over bildet viser og skjuler delene."), widthWords(), pyramidMoney.there ? el("p", {}, el("button", { type: "button", class: "btn", "data-pay": "1" }, "Se budsjettet: utgifter og inntekter")) : null, openableSources(body.provenance || []), crossingWords(),
+      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under. Knappene over bildet viser og skjuler delene."), pyramidPerspectives.doors(), widthWords(), pyramidMoney.there ? el("p", {}, el("a", { href: "#utforsk/budsjett" }, "Se budsjettet: hvor pengene kommer fra, og hvem som får dem")) : null, openableSources(body.provenance || []), crossingWords(),
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Departement"), LAYERS.map(l => el("th", { scope: "col", class: "num" }, l.column)))),
-        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av utgiftene")), s.n.map(n => el("td", { class: "num" }, count(n))))))),
+        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av utgiftene")), s.n.map(n => el("td", { class: "num" }, count(n))))))), guidanceWords(),
       pyramidGroups.overview(nodes.filter(n => n.layer === 0).length),
       el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
       el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
@@ -366,9 +391,9 @@ const pyramidView = (() => {
     const chip = (more, token, words, n) => el("button", { type: "button", class: "pchip", ...more }, el("span", { class: "xdot", style: `--dot:var(${token})` }), words, n ? el("span", { class: "pcount" }, " " + n) : null);
     $("pbody").replaceChildren(
       el("div", { id: "xp-pstage" }, el("canvas", { id: "xp-pcanvas", tabindex: "0", role: "application", "aria-label": "Pyramiden. Pil til venstre og høyre snur den, pil opp og ned vipper den, pluss og minus zoomer, Enter åpner detaljene om punktet du har valgt, Escape viser hele. Listene ved siden av har det samme innholdet." }),
-        el("div", { id: "xp-players" }, el("div", { class: "pchips", role: "group", "aria-label": "Vis eller skjul deler av bildet" },
+        el("div", { id: "xp-players" }, pyramidPerspectives.there ? el("div", { class: "pchips pviews", role: "group", "aria-label": "Se landet på tre måter" }, pyramidPerspectives.list.map((p, i) => el("button", { type: "button", class: "pchip", "data-pv": i }, p.short))) : null, el("div", { class: "pchips", role: "group", "aria-label": "Vis eller skjul deler av bildet" },
           LAYERS.map((l, layer) => chip({ "data-pl": layer }, l.colour, l.many, count(nodes.filter(n => n.layer === layer).length))), chip({ id: "xp-pcross" }, "--chg", "Krysser departement"),
-          pyramidGroups.there ? chip({ id: "xp-pgroups" }, "--duty", "Grupper") : null, pyramidMoney.there ? el("div", { class: "pbudget", role: "group", "aria-labelledby": "xp-pbudget" }, el("span", { id: "xp-pbudget" }, "Budsjett"), chip({ id: "xp-pmoney" }, "--accent", "Utgifter"), pyramidMoney.income ? chip({ id: "xp-pincome" }, "--money", "Inntekter") : null) : null), el("ul", { id: "xp-pkey", "aria-label": "Hva fargene betyr" })),
+          pyramidGroups.there ? chip({ id: "xp-pgroups" }, "--duty", "Grupper") : null, pyramidMoney.there ? chip({ id: "xp-pmoney" }, "--accent", "Utgifter") : null), el("ul", { id: "xp-pkey", "aria-label": "Hva fargene betyr" })),
         el("button", { type: "button", class: "btn pri", id: "xp-pmore", "data-pmore": "1", hidden: "" }, "Se detaljer"),
         el("div", { id: "xp-ptools" }, button("pside", "Fra siden"), button("pabove", "Ovenfra"), button("pleft", "←", "Snu mot venstre"), button("pright", "→", "Snu mot høyre"), button("pout", "−", "Zoom ut"), button("pin", "+", "Zoom inn"))),
       el("aside", { class: "xcard", id: "xp-pside-panel", "aria-label": "Innholdet i pyramiden" }, el("label", { for: "xp-pq", class: "xnote" }, "Søk i lover, forskrifter, veiledning, tjenester og skjemaer"),
@@ -385,7 +410,7 @@ const pyramidView = (() => {
     }
     return best;
   }
-  function all() { overview(); $("pq").value = ""; move({ zoom: 1 }); }
+  function all() { view = theme = -1; overview(); $("pq").value = ""; move({ zoom: 1 }); }
   function bind() {
     const canvas = $("pcanvas"), fingers = new Map();
     let went = 0, apart = 0;
@@ -395,12 +420,11 @@ const pyramidView = (() => {
       else if (t.dataset.pn) { choose(+t.dataset.pn, true); heading(); }
       else if (t.dataset.ps) { face(+t.dataset.ps); heading(); }
       else if (t.dataset.pg) { crowd(+t.dataset.pg); heading(); }
-      else if (t.dataset.pi) { purse(+t.dataset.pi); heading(); }
-      else if (t.dataset.pay) { pay(true, true); heading(); }
+      else if (t.dataset.pv) { const i = +t.dataset.pv; look(view === i && theme < 0 && t.closest(".pviews") ? -1 : i); heading(); }
+      else if (t.dataset.pt) { lookAt(+t.dataset.pt); heading(); }
       else if (t.dataset.pl) { const layer = +t.dataset.pl; if (hidden.has(layer)) hidden.delete(layer); else hidden.add(layer); pressed(); ask(); }
-      else if (t.id === "xp-pmoney") pay(!money, income);
-      else if (t.id === "xp-pincome") pay(money, !income);
-      else if (t.id === "xp-pgroups") { bubbles = !bubbles; if (group >= 0) overview(); pressed(); ask(); }
+      else if (t.id === "xp-pmoney") pay(!money);
+      else if (t.id === "xp-pgroups") { bubbles = view >= 0 || !bubbles; if (view >= 0) look(-1); if (group >= 0) overview(); pressed(); ask(); }
       else if (t.id === "xp-pback") { all(); heading(); }
       else if (t.id === "xp-pcross" || t.dataset.pcross) { crossing = !crossing; pressed(); if (chosen < 0 && side < 0 && !$("pq").value.trim()) { overview(); if (t.dataset.pcross) heading(); } ask(); }
     });
@@ -419,13 +443,13 @@ const pyramidView = (() => {
       if (!fingers.delete(e.pointerId) || went >= 5 || e.type !== "pointerup") return;
       const x = e.offsetX, y = e.offsetY, hit = names.find(([b]) => x > b[0] - 4 && x < b[2] + 4 && y > b[1] - 8 && y < b[3] + 8);
       if (hit) { face(hit[1]); return; }
-      const paidBy = income ? pyramidMoney.hit(x, y) : -1;
-      if (paidBy >= 0) { purse(paidBy); return; }
-      const crowded = bubbles ? pyramidGroups.hit(x, y) : -1;
+      const meant = view >= 0 && chosen < 0 ? pyramidPerspectives.hit(x, y) : -1;
+      if (meant >= 0) { lookAt(meant); return; }
+      const crowded = bubbles && view < 0 ? pyramidGroups.hit(x, y) : -1;
       if (crowded >= 0) { crowd(crowded); return; }
       const i = nearest(x, y);
       if (i >= 0 && i === chosen) details(i);   // a second press on the point that is chosen opens its window
-      else if (i >= 0) choose(i); else if (group >= 0 || source >= 0) overview(); else if (chosen >= 0) { if (side >= 0) face(side); else overview(); }
+      else if (i >= 0) choose(i); else if (group >= 0) overview(); else if (view >= 0) { if (chosen >= 0 && theme >= 0) lookAt(theme); else look(view); } else if (chosen >= 0) { if (side >= 0) face(side); else overview(); }
     };
     canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
     canvas.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
@@ -438,13 +462,17 @@ const pyramidView = (() => {
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
     new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
+  // The build's answer, read once: this view and the small pyramid on the front page (front_pyramid.js) stand on the same points.
+  let got = null;
+  const load = () => got = got || api("/pyramid").then(read).catch(error => { got = null; throw error; });
+  const model = () => ({ nodes, up, down, folds, sides, corner, BANDS, colours: LAYERS.map(l => l.colour), sources: body.provenance || [] });
   // Shown in `into`, the element explore.js keeps for it. The first time it is seen from above, every side at once, and then tips up into the pyramid.
   function open(into, also) {
     box = into;
     if (!ready) {
       $("pbody").replaceChildren(el("p", { class: "xnote", role: "status" }, "Henter …"));
-      ready = Promise.all([api("/pyramid"), also]).then(([answer]) => {
-        read(answer); shell(); colours(); bind();
+      ready = Promise.all([load(), also]).then(() => {
+        shell(); colours(); bind();
         const most = sides.reduce((a, b) => b.part > a.part ? b : a);
         cam.turn = body.data.budget ? most.from : (sides.find(s => s.whole.startsWith("Helse")) || sides[0]).mid;  // the edge of the widest side, so that it and smaller ones are seen at once
          cam.tilt = still() ? SIDE : ABOVE;
@@ -464,5 +492,7 @@ const pyramidView = (() => {
     return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Portalen" };
   });
   const sources = () => openableSources(body.provenance || []);
-  return { open, show: pick, items, sources };
+  // A perspective from the address, such as #utforsk/helse: false when the build has none by that name.
+  function perspective(id) { const i = pyramidPerspectives.at(id); if (i < 0) return false; look(i); return true; }
+  return { open, perspective, show: pick, items, sources, load, model };
 })();
