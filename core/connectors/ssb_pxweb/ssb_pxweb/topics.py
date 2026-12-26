@@ -4,7 +4,7 @@ The cells are KOSTRA's own key figures per kommune, over the last five years, ea
 written down unchanged, one record per kommune (``kommune_topic_figures``), since a record per cell would be about 25,000 records. Which topic
 a figure belongs to and what it is called on the page is decided in ``ogl_ontology.groups.topics``, not here.
 
-A table SSB cannot give today is left out and named in the manifest (``topic_tables_not_read``): the accounts the rest of the portal
+A table SSB cannot give today is left out and named on a line of the run's log: the accounts the rest of the portal
 stands on are not to fail with it. A refusal (401 or 403) is not passed over.
 """
 

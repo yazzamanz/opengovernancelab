@@ -150,7 +150,7 @@ def test_every_topic_has_what_is_decided_and_ways_with_both_sides_and_no_text_ha
         assert f"topic-decides-{topic.id}" in ids and sum(i.startswith(f"topic-way-{topic.id}-") and i.endswith("-what") for i in ids) >= 2, topic.id
         assert any(f"topic-ask-{f.id}-{side}" in ids for f in load_figures() if f.topic == topic.id for side in ("high", "low"))
     assert not [d["id"] for d in DRAFTS for c in d["claims"] if re.search(r"\d", c["text"])]
-    assert not [d["id"] for d in DRAFTS for c in d["claims"] if re.search(r"spare penger|innsparing|ulovlig|best kommune", c["text"])]
+    assert not [d["id"] for d in DRAFTS for c in d["claims"] if re.search(r"spare penger|innsparing|ulovlig|best kommune|som virker|svake? resultat|flinke", c["text"])]
 
 
 @pytest.mark.parametrize("change", [{"id": "topic-way-ukjent-money-what"}, {"id": "topic-way-skole-ukjent-what"}, {"id": "topic-decides-skole", "kind": "summary"}])

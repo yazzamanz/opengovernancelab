@@ -162,7 +162,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         if not t.functions or t.id in FEES or not spent:
             continue
         year = next(iter(next(iter(spent.values())).values()))["year"]
-        sums = {code: sum(of[f]["net"] or 0 for f in t.functions if f in of) for code, of in spent.items() if residents.get(code) and any(f in of for f in t.functions)}
+        sums = {code: sum(of[f]["net"] for f in t.functions if f in of) for code, of in spent.items() if residents.get(code) and any(f in of for f in t.functions) and all(of[f]["net"] is not None for f in t.functions if f in of)}
         add({"id": SPENT + t.id, "topic_id": t.id, "label": f"Kommunens netto driftsutgifter til {t.label[0].lower() + t.label[1:]} per innbygger", "unit": "kroner", "decimals": 0, "table_number": "12367", "contents_code": "KOSbelop0000",
              "dimension_value": None, "own_arithmetic": True, "table_updated": None},
             {code: {year: round(net * 1000 / residents[code])} for code, net in sums.items()}, lambda value: True,
