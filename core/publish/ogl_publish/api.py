@@ -3373,13 +3373,13 @@ NORWEGIAN: dict[str, str] = {
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
-                   "Der link_basis er names_the_section, er teksten et rundskriv fra et departement, og rundskrivet sier selv hvilken paragraf det gjelder."),
-    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
-                  "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
+                   "Noen av tekstene er i stedet et rundskriv fra et departement, som selv sier hvilken paragraf det gjelder."),
+    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. Vi vet det enten fra "
+                  "utgiverens egen lenke til paragrafen, eller fra en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
-                  "quote er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er quote tom, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
+                  "Sitatet er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er det ikke noe sitat, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
@@ -3459,7 +3459,7 @@ NORWEGIAN: dict[str, str] = {
         "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
         "Etterpå er 672 paragrafer som ikke nevner en kommune, lagt til. Med de første 105, fra fire lover, ble andelen i lov omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene. Det er ikke regnet på nytt med de andre 567."),
     DUTY_KINDS_ARE: (
-        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (versjon 1 av reglene), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
         "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk en type, fikk den riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan eller budsjett» stemte i 15 av 15 og "
         "«sørge for noe» i 8 av 15, der de andre for det meste var regler om saksgang. Om «antall eller størrelse» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
@@ -3649,7 +3649,7 @@ NORWEGIAN: dict[str, str] = {
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
     NOTE_NOT_COMPLETE: ("Historikken til en paragraf er lovene noten under den nevner. Den er ikke fullstendig fra noe bestemt år. Lover kunngjort "
                         "fra 2024 merker paragrafene de endrer, og holdt mot disse merkene utelater notene noen av endringene "
-                        "(ogl_ontology.lawchain.notes_against_markings; tallene står i CONTRACT.md). Før 2024 merker bare noen lover endringene sine, "
+                        "(tallene står i prosjektets dokumentasjon). Før 2024 merker bare noen lover endringene sine, "
                         "og ingen før 2022, så eldre år kan ikke kontrolleres slik. En paragraf uten note er ikke dermed uendret."),
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
@@ -3672,7 +3672,7 @@ NORWEGIAN: dict[str, str] = {
                   "som oppgir flere lover, teller fullt under hver av dem, så timene kan ikke legges sammen på tvers av lover."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
-    LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
+    LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i raden. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
