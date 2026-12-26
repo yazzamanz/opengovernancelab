@@ -89,7 +89,8 @@ def test_how_it_is_built_keeps_today_and_later_apart_and_says_the_same_in_all_th
     note = (ROOT / "docs" / "architecture.md").read_text("utf-8")
     for row in ("| Load | 31.5 s | 9.5 s | 9.7 s |", "| 0.5 ms | 0.2 ms | 97 ms |", "| 1.0 ms | 46.8 s | 61.8 min |", "| 0.2 ms | 23 ms | 699 ms |", "| 265 ms | 532 ms | 743 ms |", "## What runs today, and why it is built this way"):
         assert row in note, row
-    assert re.findall(r'^  \["[^"]+", (.+)\],$', page, re.M) == ['"31,5 s", "9,5 s", "9,7 s"', '"0,0005 s", "0,0002 s", "0,1 s"', '"0,001 s", "46,8 s", "62 min"', '"0,0002 s", "0,02 s", "0,7 s"', '"0,3 s", "0,5 s", "0,7 s"']
+    assert re.findall(r'^  \["[^"]+", (.+)\],$', page, re.M) == ['"31,5 s", "9,5 s"', '"0,0005 s", "0,0002 s"', '"0,001 s", "46,8 s"', '"0,0002 s", "0,02 s"', '"0,3 s", "0,5 s"']
+    assert "Apache AGE" not in page + told and "skissen" not in page + told   # the owner, 26 Dec 2026: no need to refer to the first sketch's architecture
 
 
 # Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.

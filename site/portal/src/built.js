@@ -3,13 +3,13 @@
 // ogl_publish.plainpages has a shorter form for readers without scripts (les/slik-er-det-bygget.html): what changes here changes in both.
 // The model is named in the AI mark only, as on the page about the project (about.js).
 const BUILT_TEXT = { written: "2026-12-26", model: "Claude Opus 5.6" };
-// The store benchmark of 19 Dec 2026, medians of seven runs (docs/architecture.md, decision note 2). Written as it is there, in seconds and minutes.
+// The store benchmark of 19 Dec 2026, medians of seven runs (docs/architecture.md, decision note 2). Written in seconds. The owner, 26 Dec 2026: the page need not refer to the architecture in the first sketch, so the third database of the test is in that note only.
 const STORE_TEST = [
-  ["Legge inn hele lovgrafen", "31,5 s", "9,5 s", "9,7 s"],
-  ["Finne forskriftene til én paragraf", "0,0005 s", "0,0002 s", "0,1 s"],
-  ["Finne forskriftene til én lov", "0,001 s", "46,8 s", "62 min"],
-  ["Følge endringer fra lov til lov", "0,0002 s", "0,02 s", "0,7 s"],
-  ["Finne paragrafene flest viser til", "0,3 s", "0,5 s", "0,7 s"],
+  ["Legge inn hele lovgrafen", "31,5 s", "9,5 s"],
+  ["Finne forskriftene til én paragraf", "0,0005 s", "0,0002 s"],
+  ["Finne forskriftene til én lov", "0,001 s", "46,8 s"],
+  ["Følge endringer fra lov til lov", "0,0002 s", "0,02 s"],
+  ["Finne paragrafene flest viser til", "0,3 s", "0,5 s"],
 ];
 async function builtView() {
   const body = await api("/build").catch(() => null);
@@ -63,11 +63,11 @@ async function builtView() {
       el("p", {}, first("Hvorfor Oxigraph? "), "Den bruker de åpne standardene RDF og SPARQL. Det gjør også ", out("https://data.norge.no/nb/sparql", "data.norge.no"), " og ", out("https://publications.europa.eu/webapi/rdf/sparql", "EUs publikasjonskontor"), ". Den er åpen og gratis."),
       el("p", {}, first("Hvorfor ikke bare Oxigraph? "), "Den er fortsatt under utvikling, og ", out("https://github.com/oxigraph/oxigraph", "utviklerne skriver selv"), " at spørringene ikke er optimalisert ennå. Derfor skal PostgreSQL ta vare på dataene, og Oxigraph få en kopi som andre kan spørre i.")),
     part("Slik testet vi dem",
-      el("p", {}, "I skissen til Digdir foreslo vi Apache AGE, som legger en graf oppå PostgreSQL. 19. desember 2026 prøvde vi alle tre på hele lovgrafen, med rundt 620 000 punkter og 668 000 koblinger. De ga de samme svarene, men brukte ulik tid."),
+      el("p", {}, "19. desember 2026 prøvde vi begge på hele lovgrafen, med rundt 620 000 punkter og 668 000 koblinger. De ga de samme svarene, men brukte ulik tid."),
       el("div", { class: "figures-wrap" }, el("table", { class: "figures explained" }, el("caption", {}, "Tid per oppgave. Spørsmålene er målt sju ganger, og tallet er den midterste målingen."),
-        el("thead", {}, el("tr", {}, ["Oppgave", "PostgreSQL", "Oxigraph", "Apache AGE"].map(h => el("th", { scope: "col" }, h)))),
+        el("thead", {}, el("tr", {}, ["Oppgave", "PostgreSQL", "Oxigraph"].map(h => el("th", { scope: "col" }, h)))),
         el("tbody", {}, STORE_TEST.map(([what, ...times]) => el("tr", {}, el("th", { scope: "row" }, what), times.map(t => el("td", {}, t))))))),
-      el("p", {}, "Dette var én test på én maskin, med fire spørsmål. Spørsmålene til Oxigraph og Apache AGE var ikke finpusset, så de kan trolig bli raskere. Valget er det vi arbeider ut fra nå, og det kan endres. ", out(DOCS + "architecture.md#2-graph-store--postgresql-17-bitemporal-sot--oxigraph-rdf-projection", "Les hele vurderingen"), " (på engelsk).")),
+      el("p", {}, "Dette var én test på én maskin, med fire spørsmål. Spørsmålene til Oxigraph var ikke finpusset, så den kan trolig bli raskere. Valget er det vi arbeider ut fra nå, og det kan endres. ", out(DOCS + "architecture.md#2-graph-store--postgresql-17-bitemporal-sot--oxigraph-rdf-projection", "Les hele vurderingen"), " (på engelsk).")),
     part("For deg som vil se nærmere",
       items([[out(DOCS + "architecture.md", "Teknisk beskrivelse"), " (på engelsk)"], [out(DOCS + "adr/0002-builds-read-only-database-and-read-api.md", "Hvorfor en ny database for hver bygging"), " (på engelsk)"],
         [out(DOCS + "adr/0003-static-export-for-hosts-without-a-server.md", "Hvorfor ferdige filer"), " (på engelsk)"], out(REPO, "Koden på GitHub"),

@@ -5,8 +5,8 @@ proposal (`Lovgraf_Norge_Digdir_Strategi.pdf`). That PDF is a **proposal to
 Digitaliseringsdirektoratet (Digdir)**, prepared as a basis for a pilot
 decision; it is **not** issued or endorsed by Digdir. See
 [`Lovgraf_Norge_Digdir_Strategi.NOTE.md`](../Lovgraf_Norge_Digdir_Strategi.NOTE.md).
-Within this repository it is the single reference for the five-layer stack and
-the pilot roadmap. This repository adds an **agentic core** (Outcome Accounts,
+It is where the five layers and the pilot roadmap below come from. What we build
+today is described in [the next section](#what-runs-today-and-why-it-is-built-this-way). This repository adds an **agentic core** (Outcome Accounts,
 Decision Records) on top of that proposed stack; the agentic core is **not** one
 of the proposal’s five layers.
 
@@ -20,8 +20,12 @@ Norwegian, for readers who are not developers: the view `#slik-er-det-bygget`
 (`site/portal/src/built.js`). What changes here changes there.
 
 Open data goes in, Python connects laws, services, people and money, and out
-comes a website of finished files. The rest of this document also describes
-parts that are proposed or planned; this section says what is in use.
+comes a website of finished files.
+
+**This section is what holds.** The sections after it began as a comparison with
+the architecture sketched in the proposal to Digdir. That sketch is background:
+it does not bind what we build, and new choices need no comparison with it (the
+owner, 26 December 2026).
 
 | Part | In use today | Where it is decided |
 | --- | --- | --- |
@@ -32,7 +36,7 @@ parts that are proposed or planned; this section says what is in use.
 | Database | One SQLite file per build, made once and then only read | [ADR 0002](adr/0002-builds-read-only-database-and-read-api.md) |
 | Website | Plain HTML, JavaScript and JSON files on a static host | [ADR 0003](adr/0003-static-export-for-hosts-without-a-server.md) |
 | On a server while someone reads | Only the function that receives a reader's report (`netlify/functions/feedback.mjs`) | issue #131 |
-| **Not in use** | PostgreSQL, Oxigraph, Airflow, MinIO, Qdrant, a local language model | decision note below |
+| **Not in use yet** | PostgreSQL and Oxigraph | below |
 
 ### Why Python
 
@@ -91,7 +95,7 @@ the EU](https://publications.europa.eu/webapi/rdf/sparql) do, and it is open and
 free. **Why not Oxigraph alone:** [its developers say](https://github.com/oxigraph/oxigraph)
 that it is in heavy development and that query evaluation has not been optimized
 yet. PostgreSQL therefore keeps the data, and Oxigraph holds a copy to query. The
-test of both, and of Apache AGE, is in decision note 2 below.
+test of both is in decision note 2 below.
 
 ## Decisions
 
