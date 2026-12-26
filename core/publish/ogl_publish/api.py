@@ -1824,7 +1824,7 @@ PYRAMID_IS = ("The pyramid is every law and central regulation in the build, wit
               "and where neither is known, with the ministry of the documents it names most. The links to a regulation's basis are those its header names. The ties of guidance and services are unreviewed, "
               "and an AI model found some of them. Most of the guidance is known by title, day and address only, and tied to a law or regulation only when its title or its description in the list names it, from regjeringen.no's list of circulars and DFØ's list "
               "in Kudos, from 2016 on: the documents are not read, and nobody has checked that they still hold. regjeringen.no turns our program away, so the ministries' circulars could not be read there by the build, and new ones are not fetched. The lists are not complete, so an empty place does not mean that there is none. A form or service that names no document in the build is "
-              "counted in left_out and not drawn. Nothing is scored or ranked.")
+              "counted in left_out and not drawn. budget is what Stortinget granted each ministry for the newest year, and the picture gives each side its share of it. Nothing is scored or ranked.")
 PYRAMID_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                       "meaning": "the ministry of a law or regulation and its basis are asserted by Lovdata's header, and a form's basis by the register; the place of guidance, services and "
                                  "forms is worked out by this project, and the ties of guidance and services are unreviewed"}
@@ -1835,7 +1835,7 @@ def pyramid(request: Request) -> Answer:
     from . import pyramid as whole
     found = whole.of(request.db, decrees_in_force(request.db))
     tables, said = _decrees_said(any(n.get("in_force_decree") for n in found["nodes"]))
-    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -4071,7 +4071,7 @@ ROUTES: tuple[Route, ...] = (
     Route("/v1/explore", "The slice Utforsk reads its latest changes and the sections of a service from: draft service types, their sections and laws, the regulations issued under "
           "those sections, the references between those laws, and the latest changes (issue #185)", explore, (), EXPLORE_TABLES),
     Route("/v1/pyramid", "Every law and central regulation with the guidance, services and forms tied to it, in layers and by ministry, for the pyramid in Utforsk (issue #497)", pyramid, (),
-          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "in_force_decree")),
+          ("document", "reference", "document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "in_force_decree", "ministry_budget")),
     Route("/v1/catalogue-services", "The services public bodies have registered in Felles datakatalog; nearly none state a legal basis", catalogue_services,
           (Param("authority", "the responsible body, by its name as the catalogue writes it"), *PAGING), CATALOGUE_TABLES),
     Route("/v1/regelide-services", "Regel-IDE's open service catalogue, each service with the sections it names: a machine proposal, unreviewed",

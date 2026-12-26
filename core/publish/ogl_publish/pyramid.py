@@ -16,6 +16,8 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
+from . import ministry
+
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
 
@@ -24,7 +26,23 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
+    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget") if _has(db, t)))
+
+
+def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
+    """What Stortinget granted each ministry for the newest year, in the order of ``ministries``: the same total as on the ministry's own page. None when the
+    build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
+    held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
+    if not held:
+        return None
+    return {"year": max(b["year"] for b in held.values()), "amounts": [held[m]["now"] if m in held else None for m in ministries]}
+
+
+def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+    found: dict[str, list[dict[str, Any]]] = {}
+    for r in (ministry.rows_of(db)("ministry_budget") or ()):
+        found.setdefault(r["ministry"], []).append(r)
+    return found
 
 
 def _json(value: Any) -> Any:
@@ -129,5 +147,5 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     place = {m: i for i, m in enumerate(ministries)}
     for node in nodes:
         node["m"] = [place[m] for m in named[node["id"]]]
-    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
             "without_a_ministry": sum(not n["m"] for n in nodes)}
