@@ -2,7 +2,7 @@
 
 You are welcome here. This file is everything an agent needs to pick a task, do it, and hand it back. A person who wants to contribute by hand reads [CONTRIBUTING.md](CONTRIBUTING.md); the rules are the same.
 
-Open Governance Lab builds an open knowledge graph over Norwegian law (the portal "Lovgraf Norge"). It is a private initiative under Apache-2.0. The maintainers are the owner and two AI sessions: a builder and a QA session. QA tests every pull request and is the only one that merges.
+Open Governance Lab builds an open knowledge graph over Norwegian law (the portal "Forvaltningstvilling Norge"). It is a private initiative under Apache-2.0. The maintainers are the owner and two AI sessions: a builder and a QA session. QA tests every pull request and is the only one that merges.
 
 ## What we build: AI analysis, with people in control
 
@@ -62,7 +62,7 @@ A pull request that breaks one of these is closed, however good the rest is.
 
 1. **Real data only.** No invented figure, example row or placeholder on the portal or in a table.
 2. **Read every open source, and always name where the text comes from.** The owner on 23 Dec 2026: "Read all external sources". A copy published somewhere else may be read too; the page then names the copy and its edition. If you are an outside contributor, propose a new source in an issue first. We respect sites that block programs, in robots.txt or with a robot check, and do not get around it. That is the site's limit, not a rule from the owner. Today it means that no program asks for lovdata.no's pages (Lovdata's open packs are read), and that regjeringen.no is read only where its robots.txt allows, slowly, and only at the address shapes the connector already uses.
-3. **No private person is named** in any output, table, test or document. Members of Stortinget may be named only as Stortinget's own official texts name them, and never with a field or a count per person.
+3. **No private person is named** in any output, table, test or document, unless they have chosen to be named themselves. Members of Stortinget may be named only as Stortinget's own official texts name them, and never with a field or a count per person.
 4. **A model may propose and summarise, but always openly, and never decide.** On a persona's page this is what we want, not an exception (see "What we build" above). An AI agent or a language model may write suggestions and summaries for the portal (for example an answer with references, a proposal to simplify a rule, or a summary of consultation input), on these conditions; the owner decided this on 21 Dec 2026:
    - **Marked where it stands.** The page says in plain words, next to the text itself and not only on another page, that AI wrote it ("Forslag fra KI", "Oppsummert av KI" or the like), with the model and the date. A reader can never mistake it for a measured figure, the law's own text or a public body's position.
    - **Marked in the data.** Every such row carries `generated_by` (model and version) and `review_status: unreviewed`, and a hard check holds both, as for other drafts.

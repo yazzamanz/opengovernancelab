@@ -5,7 +5,7 @@ date: 2026-12-24
 status: proposed
 source: "the owner's question in the project thread on 24 Dec 2026 (can a kommune give tips and sources from its own online resources, such as the saksliste); a program's reading of the kommuner's own sites the same day; written by a project session (AI)"
 related:
-  issues: [605, 536, 131, 171, 160]
+  issues: [605, 822, 536, 131, 171, 160]
   prs: []
 depends_on: "the feedback form and its rule of proof (docs/design/2026-12-20-feedback-from-the-portal.md)"
 sources:
@@ -25,7 +25,7 @@ sources:
 
 # Sources from the kommune itself
 
-Status: **proposed**. The first step is built: a link on the kommune's page and a tip in the form. The later steps are not.
+Status: **proposed**. Two steps are built: a link on the kommune's page with a tip in the form, and the coming meetings of the kommuner whose calendar a program may read. The later steps are not.
 
 ## The question
 
@@ -54,7 +54,29 @@ What this cannot do is carry something the kommune has not published. That is in
 2. **The form** has the choice "Tips om en kilde fra kommunen". It asks for the link and what it shows, without an account. Sent from a kommune's page, the report carries the kommune's number.
 3. **The file** `core/publish/sources/kommune_sources.jsonl` holds the addresses. A tip that holds becomes a line there through a pull request, tested by QA like everything else.
 
-**Private persons.** Case papers can name them. Only the address is kept, and nothing behind it is read into the build (AGENTS.md rule 3).
+**Private persons.** Case papers can name them, and are not read into the build (AGENTS.md rule 3). What is read since 26 December is described next.
+
+## The coming meetings (issue #822)
+
+The owner asked on 26 December 2026 that the sakslister themselves are used, and that a page says so when a kommune's system keeps programs out. Each of the 249 addresses was asked once that day:
+
+| What a program met | Kommuner |
+|---|---|
+| A calendar with agendas on the kommune's own site (Acos' website module) | 59 |
+| The address is in a closed system | 79 |
+| The page can be read, but it links to a closed system | 58 |
+| The kommune's own robots.txt closes the page | 21 |
+| No list recognised, eInnsyn only, or no answer | 32 |
+
+**How the 59 are read.** By the connector `kommune_outlook`, source `meetings`, at most once a day, under its own name. It reads robots.txt first and stops at a no. The list answers only a visitor who has opened the page, through a cookie the page gives everyone. The connector opens the page and keeps that cookie for the visit. It does not send the site's `X-Anti-CSRF` header or pretend to be a browser. A redirect is followed only on the same site: another site has a robots.txt of its own, and is never asked. If a kommune or Acos says that programs are not wanted there, the kommune comes off the list.
+
+**What is let through.** On 2,077 real titles from 58 kommuner, many pointed to somebody's house (an address or a property number in a building case) and a few to a person. A list of names to remove can never be complete, so the filter works the other way: a title is shown only when it comes from a kommunestyre or formannskap, is about a public subject on a list, and has nothing that looks like a name, a property, an application, a complaint or an appointment. An AI session read the 418 titles that an early version kept and found no private person among them; nobody else has. The run that day showed 333 titles of the about 1,200 on the agendas of the newest council meetings. The page gives the number left out and links to the whole agenda.
+
+**The build looks again.** The step has its own check for names, properties and addresses, and stops the build if one has come through.
+
+**When programs are turned away**, the page says so and that it is often the supplier's setting, and has a ready-written e-mail the reader can send. The letter names robots.txt only for systems whose robots.txt has been read. The portal sends nothing.
+
+**Known limits.** Few agendas for January were out at Christmas, so most coming meetings had only a day. A meeting can be moved after it was read. Kommuner with other website systems are not read yet.
 
 ## How a tip is worked
 

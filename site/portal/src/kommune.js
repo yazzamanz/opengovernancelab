@@ -191,8 +191,7 @@ function ownSources(name, sources) {
   const tip = el("a", { href: "#feedback", onclick: () => { const r = form().querySelector('input[value="kilde"]'); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } }, "Tips oss om en kilde fra kommunen");
   return el("section", { class: "group", id: "k-kilder", tabindex: "-1" }, el("h2", { class: "small" }, "Fra kommunens egne nettsider"),
     meetings ? [el("p", {}, outside(meetings.url, "Politiske møter og sakspapirer i " + name)),
-        el("p", { class: "soft" }, "Et program fant lenken på ", outside(meetings.found_on, "kommunens nettsted"), " " + day(meetings.read_on) + ". ", notReviewed(), " Vi viser bare lenken, fordi sakspapirer kan navngi privatpersoner." +
-          (meetings.closed_to_programs ? " Systemet kommunen bruker, slipper ikke programmer inn. Derfor kan denne siden ikke si fra om nye saker." : ""))]
+        el("p", { class: "soft" }, "Et program fant lenken på ", outside(meetings.found_on, "kommunens nettsted"), " " + day(meetings.read_on) + ". ", notReviewed(), " Sakspapirene viser vi ikke, fordi de kan navngi privatpersoner.")]
       : el("p", {}, "Vi har ikke funnet hvor " + name + " legger ut møteplan og sakspapirer. Det betyr ikke at de mangler."),
     el("p", { class: "not-in-note" }, "Arbeider du i kommunen, eller kjenner du den godt? ", tip, ": sakslister, budsjett, planer, lokale forskrifter eller en side som er flyttet."));
 }

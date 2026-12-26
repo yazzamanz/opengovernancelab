@@ -268,7 +268,7 @@ def test_what_the_reader_takes_out_and_chooses_is_followed():
 def test_the_decision_page_and_the_workbench_lead_to_each_other():
     page = (SRC / "decision.js").read_text("utf-8")
     assert '"#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken")' in page
-    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
+    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
 
 
 # --- one list of matters (issue #584) -------------------------------------------------------------------------------------

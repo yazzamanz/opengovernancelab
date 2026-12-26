@@ -213,6 +213,7 @@
   .facts { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); gap: 0 20px; margin: 12px 0 20px; max-width: 68rem; }
   .facts dt { font-weight: 500; padding: 10px 0; border-top: 1px solid var(--line); }
   .facts dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  #k-moter p, #k-moter li { overflow-wrap: anywhere; }   /* the letter has a long address in it */
   .facts ul { margin: 0; padding: 0; list-style: none; }
   .facts li + li { margin-top: 6px; }
   .aswritten { white-space: pre-line; overflow-wrap: anywhere; }
@@ -477,6 +478,9 @@
   .o-honest{flex:1 1 26em;font-size:.92rem;color:var(--soft);line-height:1.5}
   /* The workbench (docs/design/2026-12-22-persona-workbenches.md): the work to the left and the text to the right, one under the other where there is no room. */
   .wb{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px;margin-top:20px} .wb-work>section{margin:0 0 44px} .wb h2:focus{outline:none} .wb h2:focus-visible{outline:3px solid var(--focus)}
+  /* A phone: what is to be decided, when and why begin on the first screen, under the site's own head. The number of a step stands in the button's name, and the first heading is still read out. */
+  @media (max-width:30rem){.wb-steps{display:grid;grid-template-columns:repeat(4,auto);gap:4px;margin:8px 0} .wb-steps button{padding:0 4px;font-size:.8rem;min-height:44px} .wb-steps .wb-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb{margin-top:8px}
+    #wb-saken>h2:not(:focus),.overline:has(~ .wb-steps){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb .ki{margin:4px 0} #view .wb .ki-body{padding:8px 16px 12px} #view .wb .ki-body>:is(h2,h3):first-child{margin:0 0 4px;font-size:1.15rem} .wb .ki-head{padding:6px 16px;gap:2px 12px} .wb .ki-head>:nth-child(2){order:1} #view .sources:has(~ .wb-steps){font-size:.85rem;margin:6px 0} #view .wb-when{font-size:1rem;margin:4px 0}}
   .wb-when{font-size:1.1rem} .wb .ki{margin:12px 0} .wb .ki-body{padding-top:14px} .ki h2.small{font-size:1.4rem;font-weight:600} .wb-list{padding-left:20px} .wb-list li{padding:8px 0}
   .wb .ki-kind{background:none;color:var(--ink);border:1px solid var(--soft);margin:0 4px 0 0;white-space:normal} .wb .ki-analyse{border-style:dashed} .wb .ki-forslag{border-style:dotted;border-width:2px} .wb .wb-sum{border:3px double var(--soft)} .wb .wb-retold{border-style:dashed dashed dashed solid;border-width:1px 1px 1px 5px} .wb .wb-maybe{border-style:dotted} .wb .wb-own{border:2px solid var(--ink)}
   .wb-facts{list-style:none;padding:0;margin:0 0 12px;max-width:none} .wb-facts li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;max-width:none} .wb-source{font-size:.9rem;color:var(--soft)}
