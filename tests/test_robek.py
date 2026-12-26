@@ -112,6 +112,26 @@ def test_the_deadline_for_the_plan_follows_the_letters_and_is_open_when_they_are
 
 
 @needs_node
+def test_the_section_is_for_kommuner_in_the_register_and_silent_for_the_rest(tmp_path: Path):
+    """The owner, 26 Dec 2026: no space is used to say that a kommune is not in it. A list we lack is another case, and is said."""
+    source = (SRC / "kommune.js").read_text("utf-8")
+    code = source[source.index("const robekSource"):source.index("function robekPart")] + source[source.index("function robekPart"):].split("\n}\n")[0] + "\n}\n"
+    register = {"as_of": "2026-10-09", "listed_kommuner": 35, "limit_pct": 3.0, "notice": None}
+    figure = lambda value: [{"figure": "uncovered_overspending", "year": "2025", "value": value}]
+    cases = [{"robek": robek_, "key_figures": figures, "population": []} for robek_, figures in [
+        ({**register, "listed": True}, []), ({**register, "listed": False}, []), ({**register, "listed": False}, figure(-.4)), ({**register, "listed": False}, figure(-6.4)), (None, figure(-6.4))]]
+    stubs = """const ROBEK_NEAR = 1, words = x => Array.isArray(x) ? x.map(words).join("") : x === null || x === undefined ? "" : String(x), el = (tag, has, ...rest) => words(rest), outside = (a, w) => w, lawAt = (a, n) => "§ " + n, day = x => x, number = String, oneDecimal = String;
+const figuresOf = (rows, name) => rows.filter(r => r.figure === name);
+"""
+    (tmp_path / "run.js").write_text(stubs + code + f"\nconsole.log(JSON.stringify({json.dumps(cases)}.map(c => robekPart(c, 'Prøve'))));", "utf-8")
+    inside, outside, little, much, missing = json.loads(subprocess.run([shutil.which("node"), str(tmp_path / "run.js")], capture_output=True, text=True, timeout=60, check=True).stdout)
+    assert inside.startswith("Prøve sto i ROBEK 2026-10-09") and "kopien hos" in inside
+    assert outside is None and little is None
+    assert much.startswith("Merforbruk som ikke er dekket inn") and "§ 28-1" in much and "sto ikke" not in much and "ikke blant" not in much
+    assert missing.startswith("Vi mangler listen")
+
+
+@needs_node
 def test_the_page_warns_of_the_register_first_and_of_overspending_outside_it(tmp_path: Path):
     from test_portal_outlook import kommune
 
