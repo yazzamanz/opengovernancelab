@@ -298,10 +298,17 @@ def test_no_reading_points_at_a_number_only_the_readers_had():
 
 @needs_node
 def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
-    words = text(render("askedSections", get(site[1], f"/v1/documents/{LAW}/circular-requirements")))
-    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, og 1 står ifølge KI også i loven." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
+    body = get(site[1], f"/v1/documents/{LAW}/circular-requirements")
+    words = text(render("askedSections", body))
+    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, 1 står ifølge KI også i loven, 1 bygger ifølge KI på en annen lov eller forskrift, og om 1 er KI-modellene uenige." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
     assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, sist 22.12.2026." in words and "slik KI leser dem, står først" in words   # rule 4: the models and the day
     assert "ikke plikter i lov" in words
+    # A kind there are none of is left out, and what stands still adds up (#766).
+    none = dict.fromkeys(("sharper", "circular", "law", "elsewhere", "models_differ"), 0)
+    few = text(render("askedSections", {**body, "data": [{**body["data"][0], **none, "requirements": 6, "sharper": 4, "law": 2}]}))
+    assert "her. 4 går lenger enn lovens ord ifølge KI, og 2 står ifølge KI også i loven." in few
+    one = text(render("askedSections", {**body, "data": [{**body["data"][0], **none, "requirements": 1, "models_differ": 1}]}))
+    assert "her. Om 1 er KI-modellene uenige." in one
 
 
 def test_the_section_page_has_the_requirements_apart_from_the_duties():
