@@ -209,6 +209,8 @@ const SOURCE_PAGES = [
   ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
+// What Statens vegvesen says of its own handbooks: its normals set requirements, its guides help the reader (issue #721). Opened 25 December 2026.
+const NORMALS_PAGE = "https://www.vegvesen.no/fag/publikasjoner/handboker/om-handbokene/";
 const pageOf = p => p.page || sourcePage(p.source);   // a view can name the page of a source itself, when one source has several
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
