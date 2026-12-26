@@ -19,6 +19,7 @@ from ogl_publish.build import Table
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
 NOT_SHOWN = {
     "/v1/documents/{id}/eu-act-mentions": "each single mention, for machines; the document's page shows them per act from /v1/documents/{id}/eu-acts",
+    "/v1/simulator": "SIM Norge's model is on the portal and its page comes in the next pull request; until then the file is for the model's tests and for machines",
     "/v1/lookup": "for machines that have an address or a citation; the page's search answers a reader",
 }
 
@@ -83,6 +84,7 @@ NOT_NAMED = {
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
     ("state_budget_post", "post_group"): "the same kind of expense, for Lovlab and the simulators that read the shared file",
+    **{("simulator_people", name): "SIM Norge's model gets it by year and age in one list; the page shows the people it gives" for name in ("lives_on", "without_moves")},
     ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
     ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
     ("ministry_line", "position"): "the order the page shows the lines in",

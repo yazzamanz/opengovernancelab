@@ -18,7 +18,7 @@ LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
-SSB_STATE = "Kilde: Statistisk sentralbyrå (statens ansatte, brukere av statlige tjenester, folkemengde og framskriving)."
+SSB_STATE = "Kilde: Statistisk sentralbyrå (statens ansatte, brukere av statlige tjenester, folkemengde og framskriving, og tallene SIM Norge starter fra)."
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
 FDK = "Kilde: Digitaliseringsdirektoratet, Felles datakatalog (data.norge.no)."
 DRAFTS = "Utkast skrevet av en språkmodell, fra Lovdatas data, tallene i bygget og navngitte offentlige kilder."
@@ -75,6 +75,7 @@ def _build(args: argparse.Namespace) -> int:
         serviceideas,
         serviceproduction,
         services,
+        simulator,
         stategrants,
         supervision,
         topics,
@@ -352,6 +353,10 @@ def _build(args: argparse.Namespace) -> int:
             inputs.append(Input(name=buildingchecklists.INPUT, path=str(POINTS_FILE), source=buildingchecklists.SOURCE, licence=None, licence_verified=False, reuse_basis=PUBLIC_STATEMENTS,
                                 attribution=buildingchecklists.ATTRIBUTION, retrieved_at=buildingchecklists.read_on(POINTS_FILE)))
         steps.append(buildingchecklists.run)
+        if args.state_budget and args.state_services:
+            # What SIM Norge starts from: SSB's figures and the budget are inputs already, the assumptions are among the drafts, and the figures SSB lacks are kept in the repository.
+            inputs.append(Input(name=simulator.INPUT, path=str(simulator.FILE), source=simulator.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=simulator.ATTRIBUTION))
+            steps.append(simulator.run)  # after the ministries, which put the state budget in its table
         steps.append(prototypes.run)  # after services: a demo is of a service type
         steps.append(rulefaults.run)  # after the law graph, which the words of every finding are looked up in
     if args.duties:

@@ -10,13 +10,13 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from public_services.http import SourceError
-from ssb_pxweb import country_figures, state_services
+from ssb_pxweb import country_figures, simulation, state_services
 from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
 AGES = [f"{n:03}" for n in range(105)] + ["105+"]
-EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"]}
-YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], "top(41)": [f"2025K{q}" for q in range(1, 5)]}
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"], "Tid": ["2026", "2027"]}
+YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], **{f"from({y})": ["2025", "2026"] for y in (1991, 1995, 2010)}, "top(41)": [f"2025K{q}" for q in range(1, 5)]}
 
 
 def ssb(url: str, missing: str | None = None) -> dict:
@@ -52,6 +52,32 @@ def test_a_year_without_a_figure_stays_empty_with_ssbs_mark_and_a_line_with_none
 def test_a_missing_number_of_residents_stops_the_run():
     with pytest.raises(SourceError, match="residents is missing"):
         state_services.ages("2026-12-24T12:00:00Z", lambda url: ssb(url, missing="14740"))
+
+
+def test_what_sim_norge_starts_from_is_in_the_same_file_with_its_table_and_what_was_added(tmp_path: Path):
+    manifest = run_state_services(tmp_path, "2026-12-24T12:00:00Z", ssb)
+    records = {r["id"]: r for r in map(json.loads, (tmp_path / STATE_FILE).read_text("utf-8").splitlines())}
+    assert manifest["simulation_figures"] == len(simulation.FIGURES) and manifest["simulation_ages"] == 3 * len(AGES) and manifest["simulation_failed"] is None
+    whole, added = records["ssb:simulation:bought"], records["ssb:simulation:bought_other"]
+    assert whole["added_over"] is None and added["added_over"] == "SITC" and added["cell"]["SITC"] == ["3", "4", "9"] and added["years"]["2025"] == 100 + 102 + 104, "three codes, and the years between them"
+    assert records["ssb:simulation-age:MM0:003"]["years"] == {"2026": 2, "2027": 2} and records["ssb:simulation-age:registered:105+"]["alternative"] is None
+
+
+def test_a_sum_that_lacks_a_part_is_no_figure():
+    def one_gone(url: str) -> dict:
+        answer = ssb(url)
+        return {**answer, "value": [None, *answer["value"][1:]]}
+    found = simulation.figures("2026-12-24T12:00:00Z", one_gone, {"bought_other": simulation.FIGURES["bought_other"]})
+    assert found[0]["years"]["2025"] is None and found[0]["years"]["2026"] is not None
+
+
+def test_a_table_only_sim_norge_needs_never_takes_the_ministries_figures_with_it(tmp_path: Path):
+    def changed(url: str) -> dict:
+        if "/09283/" in url:
+            raise SourceError("SSB table 09283: gone")
+        return ssb(url)
+    manifest = run_state_services(tmp_path, "2026-12-24T12:00:00Z", changed)
+    assert manifest["ok"] and manifest["simulation_failed"] == "SSB table 09283: gone" and manifest["simulation_figures"] == 0 and manifest["lines"] == len(state_services.SERIES)
 
 
 def test_a_figure_for_the_country_is_ssbs_own_or_the_sum_over_one_variable_and_never_nought_for_a_gap():
