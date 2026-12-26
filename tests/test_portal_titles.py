@@ -140,3 +140,11 @@ def test_the_waiting_line_is_a_status_and_a_failure_is_an_alert():
     assert 'show(el("p", { class: "soft", role: "status" }, "Henter …"));' in ROUTER
     fail = (SRC / "core.js").read_text("utf-8").split("function fail(error) {")[1].split("\n}")[0]
     assert '"Vi fikk ikke hentet siden" : "Det gikk ikke"' in fail and 'el("p", { class: "error", role: "alert" }' in fail and ": error.message)" in fail
+
+
+def test_a_report_names_the_page_where_the_reader_pressed_si_fra(found):
+    """The link to the form changes the address to #feedback, and that address was what the report carried."""
+    sent = [(report["page"], report["view"]) for report in found["__walk"]["sent"]]
+    assert [page for page, _ in sent] == ["#bidra", "#om-dataene", "#lover", "#utforsk"]
+    assert sent[3][1] == "Utforsk" and all(view for _, view in sent) and sent[0][1] != sent[2][1]
+    assert found["__walk"]["sent"][2]["area"] == found["__walk"]["sent"][0]["area"] == ""

@@ -2,7 +2,7 @@
 // What is kept, where, for how long and how to have it deleted. Written from what the code does: the pages' use of the browser's
 // storage, and netlify/functions/feedback.mjs. tests/test_privacy_statement.py fails when a page keeps something under a name that
 // is not in KEPT, or when the feedback form sends a field that is not in SENT, so that the statement is changed with the code.
-const PRIVACY = { written: "2026-12-25", model: "Claude Opus 5.6" };
+const PRIVACY = { written: "2026-12-26", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
   [["rolle"], "rollen du har valgt under «Vis som»"],
@@ -18,6 +18,7 @@ const SENT = [   // [the field; what the reader is told]
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
   ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
+  ["credit", "at du vil bli nevnt i endringen på GitHub, hvis du krysset av for det"], ["kudos", "at vi kan takke deg offentlig på nett, hvis du krysset av for det"],
 ];
 // Everything this site has kept in the browser, and nothing another site has: a browser keeps each site's things apart.
 function forgetAll() {
@@ -71,6 +72,7 @@ async function privacyView() {
       el("p", {}, "Meldingen blir en offentlig sak på GitHub, som er eid av Microsoft. Alle kan lese den. Ikke skriv navn, helseopplysninger eller andre personopplysninger. Dette sendes:"),
       items(SENT.map(([, words]) => words)),
       el("p", {}, "Tidspunktet blir også med. Skjemaet spør ikke etter navnet ditt, og IP-adressen din står ikke i saken. Meldingen går gjennom Netlify på veien."),
+      el("p", {}, "Krysser du ikke av for å bli nevnt, er du anonym. Krysser du av, nevner vi deg først når du har bekreftet det i en kommentar i saken fra din egen GitHub-konto. Kommentaren og GitHub-brukernavnet ditt er offentlige. Du kan ombestemme deg når som helst. Da tar vi navnet bort der vi kan, men andre kan ha kopiert det."),
       el("p", {}, "Virker ikke skjemaet, får du en lenke som åpner meldingen din på GitHub. Lenken har teksten din i adressen. Sender du den inn der, eller bruker du et av skjemaene på GitHub, står GitHub-brukernavnet ditt offentlig i saken, og GitHubs egne vilkår gjelder."),
       el("p", {}, "Vi bruker KI-verktøy, blant annet Claude fra Anthropic, når vi leser og følger opp saker."),
       el("p", {}, "Saken blir liggende til vi sletter den. Det er ingen fast frist. Andre kan ha kopiert den før det.")),
