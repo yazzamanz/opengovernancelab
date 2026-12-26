@@ -971,6 +971,98 @@ def document_changed_sections(request: Request) -> Answer:
                   caveats=_changed_caveats(request.db))
 
 
+COMING_CHANGES_ARE = ("A coming change is read from Lovdata's own notes and headers in the files of one day: a note that says a part will be changed, or has been "
+                      "changed, by an act from a day that has not come, and a header that says when a law or regulation begins or ceases to apply. The words of the note are given. \"In force\" "
+                      "and \"with effect\" are kept apart, and a change that someone is still to set in force has no date. A header that gives several days does not "
+                      "say which part each is for.")
+COMING_CHANGES_MISS = ("Not here: a change Stortinget has passed and Lovdata has not noted yet, a bill or a proposal that is not decided, a local regulation, and a "
+                       "circular. A law that is not listed is therefore not said to stay as it is.")
+COMING_CHANGES_DUTY = ("A change is said to touch a possible duty when it is to a section, or adds words, where a program or a language model has found words that may put a duty on a kommune or "
+                       "fylkeskommune; no person has validated those. When the note is on a chapter or a whole document, it is said that such sections stand there. It is "
+                       "never said that the duty itself changes: read the new words.")
+COMING_CHANGES_WORDS = ("The new words are the amending act's own. For a law Lovdata marks which part each change is to. For a regulation a program reads the line that "
+                        "opens the change, and it does not find them all. When an act changes a section on two days, all its changes to that section are shown at both.")
+COMING_CHANGE_TEXTS = ("What a change means for a kommune, for some of the changes, is written by a language model from the old and the new words. No person has reviewed it, and "
+                       "it is left out as soon as the words it rests on change. What to find out and the ways to go are proposals: people decide.")
+COMING_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                     "meaning": "the part, the act and the day are named together by Lovdata's own note or header. That a change touches a possible duty rests on unreviewed "
+                                "candidates, and the texts are a language model's and carry their own mark"}
+COMING_ON = ("kommune", "fylkeskommune")
+_COMING_ROW = ("id", "part", "section_id", "stands_under", "change", "timing", "decided_by", "note", "change_itself", "wording_by", "wording_cut", "duty", "duty_levels", "duty_sections")
+_COMING_TEXT = ("id", "title", "what", "clarify", "choice", "written_on", "generated_by", "review_status", "mark")
+
+
+def coming_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("coming_change", "document") + (("change_text",) if _has_table(db, "change_text") else ())
+
+
+def coming_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (COMING_CHANGES_ARE, COMING_CHANGES_MISS, COMING_CHANGES_DUTY, COMING_CHANGES_WORDS) + ((COMING_CHANGE_TEXTS,) if _has_table(db, "change_text") else ())
+
+
+def _change_text(row: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: json.loads(row[k]) if k in ("clarify", "choice", "generated_by") and row[k] is not None else row[k] for k in _COMING_TEXT}
+
+
+def coming_changes_of(db: sqlite3.Connection, document_id: str | None = None) -> list[dict[str, Any]]:
+    """What is about to change, one entry for each document, act and day, soonest first; those without a day come last. ``words`` of a part says how many
+    changes the act's own words are held for; the words themselves are in ``coming_words_of``."""
+    texts = {(r["document_id"], r["act_id"], r["date"]): _change_text(r) for r in db.execute("SELECT * FROM \"change_text\" WHERE kind = 'change_brief'")} if _has_table(db, "change_text") else {}
+    where, args = ("WHERE c.document_id = ?", (document_id,)) if document_id else ("", ())
+    found: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
+    for r in db.execute('SELECT c.*, d.kind, d.title, d.short_title, d.eli, s.number, s.title AS section_title, s.ordinal FROM "coming_change" AS c JOIN "document" AS d ON d.id = c.document_id '
+                        f'LEFT JOIN "section" AS s ON s.id = c.section_id {where} ORDER BY c.date IS NULL, c.date, d.kind = \'forskrift\', c.document_id, c.act_id, s.ordinal IS NOT NULL, s.ordinal, c.id', args):
+        key = (r["document_id"], r["act_id"], r["date"])
+        entry = found.setdefault(key, {"document_id": r["document_id"], "kind": r["kind"], "title": r["title"], "short_title": r["short_title"], "eli": r["eli"], "date": r["date"],
+                                       "act_id": r["act_id"], "act_title": r["act_title"], "act_in_build": bool(r["act_in_build"]), "levels": [], "parts": [], "text": texts.get(key)})
+        entry["parts"].append({**{k: r[k] for k in _COMING_ROW}, "wording_cut": bool(r["wording_cut"]), "duty_levels": json.loads(r["duty_levels"]), "duty_sections": json.loads(r["duty_sections"]),
+                               "number": r["number"], "section_title": r["section_title"], "words": len(json.loads(r["wording"]))})
+    for entry in found.values():
+        entry["levels"] = sorted({level for part in entry["parts"] if part["duty"] for level in part["duty_levels"]})
+    return list(found.values())
+
+
+def coming_words_of(db: sqlite3.Connection, document_id: str | None = None) -> dict[str, list[dict[str, Any]]]:
+    """The act's own words for each coming change that has them, by the change's id."""
+    where, args = ("AND document_id = ?", (document_id,)) if document_id else ("", ())
+    return {r["id"]: json.loads(r["wording"]) for r in db.execute(f'SELECT id, wording FROM "coming_change" WHERE wording_by IS NOT NULL {where} ORDER BY id', args)}
+
+
+def coming_totals(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    dated = [e for e in entries if e["date"]]
+    return {"changes": len(entries), "documents": len({e["document_id"] for e in entries}), "dated": len(dated), "dates": len({e["date"] for e in dated}),
+            **{f"on_{level}": sum(level in e["levels"] for e in entries) for level in COMING_ON}, **{f"dated_on_{level}": sum(level in e["levels"] for e in dated) for level in COMING_ON}}
+
+
+def coming_patterns_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """What a language model sees across several of the changes it has written about."""
+    if not _has_table(db, "change_text"):
+        return []
+    return [{**_change_text(r), "briefs": json.loads(r["rests_on"])} for r in db.execute("SELECT * FROM \"change_text\" WHERE kind = 'change_pattern' ORDER BY id")]
+
+
+def coming_changes(request: Request) -> Answer:
+    """Laws and central regulations that are about to change, by date (issue #568)."""
+    on = request.get("on")
+    if on is not None and on not in COMING_ON:
+        raise ApiError(400, "on must be one of: " + ", ".join(COMING_ON))
+    start, every = _offset(request), coming_changes_of(request.db)
+    rows = [e for e in every if on in e["levels"]] if on else every
+    return Answer(rows[start: start + request.limit], coming_tables(request.db), statements=COMING_STATEMENTS, caveats=coming_caveats(request.db),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if start + request.limit < len(rows) else None, **coming_totals(every), "patterns": coming_patterns_of(request.db)})
+
+
+def document_coming_changes(request: Request) -> Answer:
+    """What is about to change in one law or regulation, with the acts' own words."""
+    document = request.one("document", request.path_args["id"])["id"]
+    words = coming_words_of(request.db, document)
+    rows = coming_changes_of(request.db, document)
+    for entry in rows:
+        for part in entry["parts"]:
+            part["wording"] = words.get(part["id"], [])
+    return Answer(rows, coming_tables(request.db), statements=COMING_STATEMENTS, caveats=coming_caveats(request.db))
+
+
 SERVICE_AREAS_ARE = ("A service area is a group of services a kommune provides, such as barnehage or barnevern. The link from a section of a law to a "
                      "service area is written by this project: the section that sets up the service, and the age group it is for. No person who "
                      "knows the field has gone through the links; each is a draft for a person to judge. A service area rests on many provisions. "
@@ -3792,6 +3884,19 @@ NORWEGIAN: dict[str, str] = {
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
+    COMING_CHANGES_ARE: ("En kommende endring er lest fra Lovdatas egne noter og hoder i filene fra én dag: en note som sier at en del blir eller er endret ved "
+                         "en lov eller forskrift fra en dag som ikke er kommet, og et hode som sier når en lov eller forskrift begynner eller slutter å gjelde. Notens "
+                         "egne ord står der. «I kraft» og «med virkning» holdes fra hverandre, og en endring som noen ennå skal sette i kraft, har ingen dato. Et hode med flere datoer sier "
+                         "ikke hvilken del hver dato gjelder."),
+    COMING_CHANGES_MISS: ("Ikke med: en endring Stortinget har vedtatt og Lovdata ikke har lagt inn note om ennå, et forslag som ikke er vedtatt, lokale forskrifter og "
+                          "rundskriv. At en lov ikke står her, betyr altså ikke at den blir som den er."),
+    COMING_CHANGES_DUTY: ("Det står at en endring berører en mulig plikt når den gjelder en paragraf, eller legger til ord, der et program eller en språkmodell har funnet ord som kan legge en plikt på en "
+                          "kommune eller fylkeskommune. Ingen person har validert disse. Gjelder noten et kapittel eller hele dokumentet, står det at slike paragrafer finnes der. "
+                          "Det står aldri at selve plikten endres: les de nye ordene."),
+    COMING_CHANGES_WORDS: ("De nye ordene er endringslovens eller endringsforskriftens egne. I lover merker Lovdata hvilken del hver endring gjelder. I forskrifter leser et program linjen som "
+                           "innleder endringen, og det finner ikke alle. Endres en paragraf på to datoer ved samme lov, vises alle endringene i paragrafen begge steder."),
+    COMING_CHANGE_TEXTS: ("Hva en endring betyr for en kommune, er for noen av endringene skrevet av en språkmodell ut fra de gamle og de nye ordene. Ingen person har kontrollert det, og "
+                          "teksten tas ut så snart ordene den bygger på, endres. Det som bør avklares, og de ulike veiene, er forslag: mennesker bestemmer."),
     CHANGED_SECTIONS_ARE: ("En endret paragraf er en paragraf i en lov der noten nevner den loven som lovens hode oppgir som siste endring. Begge deler "
                            "er Lovdatas egne ord i filene fra én dag; to dager er ikke sammenlignet. En paragraf som endringsloven opphevet helt, kan "
                            "være borte fra filene og står da ikke i listen, så en lov uten paragrafer i listen er ikke dermed uendret. En note nevner "
@@ -3900,6 +4005,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
     CHANGES_ARE: "En endring er det Lovdatas filer sier; hva den gikk ut på, står ikke her.",
     NOTE_NOT_COMPLETE: "Historikken er ikke fullstendig; en paragraf uten note er ikke dermed uendret.",
     CHANGES_REACH: "Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for det.",
+    COMING_CHANGES_ARE: "Listen bygger på Lovdatas noter og hoder i filene fra én dag.",
+    COMING_CHANGES_MISS: "En lov som ikke står her, blir ikke dermed som den er: noen vedtatte endringer mangler ennå note.",
+    COMING_CHANGES_DUTY: "At en endring berører en mulig plikt, er ikke validert, og sier ikke at plikten endres.",
+    COMING_CHANGES_WORDS: "De nye ordene er endringslovens egne, men et program finner ikke alle i forskrifter.",
+    COMING_CHANGE_TEXTS: "Tekstene om hva endringene betyr, er skrevet av KI og ikke kontrollert.",
     CHANGED_SECTIONS_ARE: "Bare lover er med, og en lov uten paragrafer i listen er ikke dermed uendret.",
     CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
@@ -4028,6 +4138,9 @@ ROUTES: tuple[Route, ...] = (
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY)), *PAGING), ("section_indicator",)),
     Route("/v1/changes", "Documents by the day their last change applies from, newest first; the day can lie ahead (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
+    Route("/v1/coming-changes", "Laws and central regulations that are about to change, soonest first, with the parts, Lovdata's notes and, for some, what a language model has written about it (issue #568)",
+          coming_changes, (Param("on", "only changes that touch a possible duty on this level: " + ", ".join(COMING_ON)), *PAGING), ("coming_change", "document")),
+    Route("/v1/documents/{id}/coming-changes", "What is about to change in a law or regulation, with the amending acts' own words", document_coming_changes, (), ("coming_change", "document")),
     Route("/v1/changed-sections", "Sections of laws whose note names the act that changed the law last, newest first, with the forms and drafts that rest on each (value case 7)",
           changed_sections, (Param("on", "only sections with at least one of these resting on them: " + ", ".join(CHANGED_ON)), *PAGING), CHANGED_TABLES),
     Route("/v1/documents/{id}/changed-sections", "The sections of a law whose note names the act that changed the law last", document_changed_sections, (), CHANGED_TABLES),

@@ -717,6 +717,12 @@ async function staticApi(path, params) {
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
   if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(missing("Dette bygget har ingen høringer")), "hearings");
+  if (parts[0] === "coming-changes") {  // laws and regulations that are about to change, soonest first (issue #568)
+    const all = await file("coming_changes.json").catch(missing("Dette bygget har ingen liste over kommende endringer"));
+    if (params.on && !["kommune", "fylkeskommune"].includes(params.on)) throw new Error("on må være kommune eller fylkeskommune");
+    const [rows, page] = paged(params.on ? all.rows.filter(r => r.levels.includes(params.on)) : all.rows, params);
+    return envelope(rows, "coming_changes", { ...page, ...all.totals, patterns: all.patterns });
+  }
   if (parts[0] === "changed-sections") {  // sections whose note names the act that changed the law last, with what rests on each
     const all = await file("changed_sections.json"), column = { forms: "forms", "service-types": "service_types", duties: "duty_candidates" }[params.on];
     if (params.on && !column) throw new Error("on må være forms, service-types eller duties");
@@ -814,6 +820,10 @@ async function staticApi(path, params) {
                     comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
       }
       return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });
+    }
+    if (parts[2] === "coming-changes") {
+      const [all, words] = await Promise.all([file("coming_changes.json"), file("coming_words.json")].map(f => f.catch(missing("Dette bygget har ingen liste over kommende endringer"))));
+      return envelope(all.rows.filter(r => r.document_id === doc.document.id).map(r => ({ ...r, parts: r.parts.map(p => ({ ...p, wording: words[p.id] || [] })) })), "document_coming_changes");
     }
     if (parts[2] === "changed-sections") return envelope((await file("changed_sections.json")).rows.filter(r => r.document_id === doc.document.id), "document_changed_sections");
     if (parts[2] === "changes") return envelope((doc.last_change || []).map(r => doc.origins ? { ...r, origin: doc.origins[r.act_id] || null } : r), "document_changes");

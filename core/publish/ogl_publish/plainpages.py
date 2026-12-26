@@ -16,10 +16,12 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
-    les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html, les/om-prosjektet.html
+    les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html,
+    les/om-prosjektet.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
-does. Nothing is summarised by a model, and the only sums are the counts a page names. Drafts keep the words "Ikke
+does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
+their own mark before them. The only sums are the counts a page names. Drafts keep the words "Ikke
 validert" beside them. Every link between the pages is followed before the folder is given out; one that leads nowhere
 stops the export.
 """
@@ -100,7 +102,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
-VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
+VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
          "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
@@ -1046,6 +1048,47 @@ def _changes(pages: _Pages) -> None:
         ["changes"], "changes", ["changes.json"])
 
 
+COMING = {"change": "endres", "add": "er ny", "repeal": "oppheves", "heading": "får ny overskrift", "starts": "begynner å gjelde", "starts_in_part": "får flere deler som begynner å gjelde (hodet sier ikke hvilke)",
+          "ends": "slutter å gjelde", "amending_act": "endrer andre lover eller forskrifter"}  # coming.js CHANGE
+
+
+def _coming(pages: _Pages) -> None:
+    """What is about to change for a kommune, by date (issue #568). One page: a page for each document would be hundreds of files."""
+    here, found = "kommende-endringer.html", pages.data("coming_changes.json", {})
+    title = "Regelendringer kommunen bør forberede seg på"
+    if not found:  # a build made before the list
+        pages.write(here, title, [p("Dette bygget har ingen liste over kommende endringer.")])
+        return
+    rows, totals = [r for r in found["rows"] if "kommune" in r["levels"]], found["totals"]
+
+    def part(r: dict[str, Any], x: dict[str, Any]) -> str:
+        name = " ".join(filter(None, [section_head(x["number"]), x["section_title"]])) if x["section_id"] else x["part"] or "Hele dokumentet"
+        return (pages.section(here, x["section_id"], name) if x["section_id"] else escape(name)) + f" {COMING[x['change']]}. Lovdata skriver: «{escape(x['note'])}»"
+
+    def text(t: dict[str, Any]) -> list[str]:
+        ways = [f"{escape(w['way'])}. For: {escape(w['for'])} Mot: {escape(w['against'])}" for w in (t["choice"] or {"ways": []})["ways"]]
+        return [p(f"<strong>{escape(t['mark'])}</strong> {escape(t['title'])}. {escape(t['what'])}"), *([p("Forslag fra KI, dette bør avklares:"), ul(escape(c) for c in t["clarify"])] if t["clarify"] else []),
+                *([p(f"Forslag fra KI, ulike veier. {escape(t['choice']['question'])}"), ul(ways)] if ways else [])]
+
+    body = [p(f"{number(totals['on_kommune'])} av {number(totals['changes'])} endringer berører paragrafer som kan gi kommunen en plikt {DRAFT}. {number(totals['dated_on_kommune'])} av dem har en dato. "
+              "Resten av endringene står i datafilen. Ikke med: vedtatte endringer Lovdata ikke har skrevet note om, forslag, lokale forskrifter og rundskriv.")]
+    before: Any = ()
+    for r in rows:
+        if r["date"] != before:
+            before = r["date"]
+            body.append(f"<h2>{day(r['date']) if r['date'] else 'Vedtatt, men uten dato'}</h2>")
+        body.append("<h3>" + pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + "</h3>")
+        body.append(ul(part(r, x) for x in r["parts"] if x["duty"] and "kommune" in x["duty_levels"]))
+        body += text(r["text"]) if r["text"] else []
+    if found["patterns"]:
+        about = {r["text"]["id"]: r for r in rows if r["text"]}
+        body.append("<h2>På tvers av endringene</h2>")
+        for t in found["patterns"]:
+            rests = [about[b] for b in t["briefs"] if b in about]
+            body += [*text(t), p("Bygger på: " + ", ".join(pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + (f" ({day(r['date'])})" if r["date"] else "") for r in rests) + ".")]
+    pages.write(here, title, body, ["coming_changes"], "kommende-endringer", ["coming_changes.json", "coming_words.json"])
+
+
 def _cited(row: dict[str, Any]) -> str:
     """The provision a row cites, named as outdated.js does: the document, then the places in Lovdata's addresses."""
     places = list(dict.fromkeys(filter(None, (re.sub(r"^kap(?=[\dIVX])", "kapittel ", re.sub(r"^§\s*", "§ ", " ".join(path.split("/")[2:]))) for path in row["cited_paths"]))))
@@ -1155,6 +1198,7 @@ WAYS_IN = [
     ("rapportering.html", "Rapportering", "hva kommuner skal rapportere til staten"),
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
+    ("kommende-endringer.html", "Kommende endringer", "vedtatte regelendringer som berører mulige kommuneplikter, etter dato"),
     ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
@@ -1240,6 +1284,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _forms(pages)
     _duties_and_reporting(pages)
     _changes(pages)
+    _coming(pages)
     _outdated(pages)
     _rule_faults(pages)
     _index(pages)
