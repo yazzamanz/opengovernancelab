@@ -372,3 +372,8 @@ The build after #748 ended in "error" 14 seconds after it started, with no messa
 
 A queue of batches started at 23:35 named each PR by its head. Two PRs got new heads while it ran (#746 and #757). batch.sh rightly leaves a moved PR out, but a batch of only that PR would then stop the whole queue.
 **Check:** each hourly round, compare the queue's heads with the open PRs. Re-read a moved PR's delta and post a verdict. Stop the queue's own shell (`kill` its pid, which leaves a running batch.sh to finish), then start a new queue behind that batch.
+
+## 26 Dec 2026, 02:20: a background task's two-hour limit killed a running merge batch
+
+The merge queue ran as a background task of the QA session, which is stopped after two hours. It was stopped in the middle of the batch for #759 and #758, so nothing merged. Every waiter chained behind it then waited for an end line that never came.
+**Check:** start a merge queue with `setsid nohup bash $S/qa/queue.sh … > $S/qa/queue-<label>.log 2>&1 &`, so that no task limit holds it. Watch the log, not a task's output. Chain one queue per run and no waiters behind it; to change the order, kill the queue's own pid between batches and start a new one.
