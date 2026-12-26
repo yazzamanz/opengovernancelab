@@ -360,7 +360,7 @@ async function kommuneView(asked) {
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
       el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Farekart"),
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
-      robek ? jump("k-robek", "ROBEK") : null,
+      robek && robek.id ? jump("k-robek", whole.data.robek.listed ? "ROBEK" : "Merforbruk") : null,
       state ? jump("k-stat", "Pengene fra staten") : null,
       economy ? jump("k-okonomi", "Økonomi") : null,
       ready ? jump("k-beredskap", "Beredskap") : null,
