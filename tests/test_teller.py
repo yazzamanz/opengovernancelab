@@ -98,7 +98,9 @@ def test_the_page_says_no_more_than_the_statement_tells():
     assert not re.search(r"mineKommune|referrer|userAgent|screen\.|\blanguage\b", PAGE)   # what the reader has chosen, or what they use, is not read
     for told in ("bruker vi IP-adressen din til ett oppslag", "IP-adressen og resten av navnet lagrer vi ikke", "få personer", "Vi teller hvilke sider som åpnes", "sayNoToCounting()", "berettiget interesse"):
         assert told in STATEMENT, told
-    assert "ikke noe verktøy som måler" not in STATEMENT
+    assert "ikke noe verktøy som måler" not in STATEMENT and "ingen verktøy fra andre" not in STATEMENT
+    # Netlify's own speed measurement is told of when its script is in the page, whatever the owner has chosen that day.
+    assert 'document.getElementById("netlify-rum-container") ? part("Når Netlify måler farten"' in STATEMENT
 
 
 def test_the_function_keeps_no_address_and_writes_no_log():
