@@ -1,6 +1,7 @@
 """What SIM Norge starts from: Norway on 1 January 2026, made from sources, with every assumption named (the owner, 26 December 2026).
 
-The model itself is ``site/portal/src/sim_model.js``. It holds no figure of its own: it stops when one is missing. Here are the figures, in three kinds that are never mixed:
+The model itself is ``site/portal/src/sim_model.js``. Every figure and every assumption it reckons with comes from here, and it stops when one is missing.
+What is written in the model's own code is the form of each reckoning and the game's rules: how far each choice goes, its steps and the terms. Here are the figures, in three kinds that are never mixed:
 
 - **read**: a source's own figure, from SSB (``simulation_figure``) or read by hand from the page the line names (``core/publish/sources/simulator_figures.json``);
 - **reckoned**: this project's arithmetic on figures that were read. ``how`` says which;
@@ -52,7 +53,7 @@ BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Alderspensjon", "sick": "
                  "road": "Vei og bane", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
 
 INCOME_TITLES = {group: title for group, title, _ in statebudget.GROUPS}
-_JSON = {"links", "series", "residents", "weight", "mature", "caught", "start", "young", "quotas", "young_next", "error", "values", "generated_by"}
+_JSON = {"links", "series", "residents", "weight", "mature", "caught", "start", "young", "quotas", "rule", "young_next", "error", "values", "generated_by"}
 
 
 class Missing(ValueError):
@@ -261,7 +262,7 @@ def fish_rows(held: Mapping[str, Any]) -> list[dict[str, Any]]:
         _, _, n = fish_run(stock, stock["fitted"])
         times = stock["years"][-1][1] / sum(a * b * c for a, b, c in zip(n, weight, mature))     # start at the official stock of 2026
         young = [row[3] for row in stock["years"] if row[0] < BASE]
-        rows.append({"stock": stock_id, "title": stock["title"], "publisher": stock["publisher"], "url": stock["url"], "read_on": stock["read_on"], "safe": stock["safe"], "danger": stock["danger"], "death": stock["death"],
+        rows.append({"stock": stock_id, "title": stock["title"], "publisher": stock["publisher"], "url": stock["url"], "read_on": stock["read_on"], "safe": stock["safe"], "danger": stock["danger"], "death": stock["death"], "rule": stock["rule"],
                      "weight": [round(x, 6) for x in weight], "mature": [round(x, 6) for x in mature], "caught": [round(x, 6) for x in caught], "start": [round(n[0]), *(round(a * times) for a in n[1:])], "young": young,
                      "usual": round(sum(young[-20:]) / 20), "landed_2025": next(row[2] for row in stock["years"] if row[0] == _Y), "quotas": stock["quotas"], "young_next": stock["young_next"], "error": fish_error(stock)})
     return rows
@@ -277,6 +278,9 @@ def faults(held: Mapping[str, Any]) -> list[str]:
         years = [row[0] for row in stock["years"]]
         if years != list(range(years[0], BASE + 1)):
             found.append(f"{stock_id}: a year is missing")
+        rule = stock.get("rule") or {}
+        if not (all(isinstance(rule.get(k), (int, float)) for k in ("pressure", "highest", "rises_from", "rises_to", "lowest")) and rule.get("text") and str(rule.get("url")).startswith("https://") and rule.get("publisher") and len(rule.get("read_on", "")) == 10):
+            found.append(f"{stock_id}: the agreed rule for fishing lacks a number, its words or its source")
     return found
 
 

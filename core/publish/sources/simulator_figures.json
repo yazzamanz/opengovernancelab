@@ -80,8 +80,9 @@
     [2025, 330486, 340000, 537000, 0.511],
     [2026, 325486, 285000, 378000, 0.36]
    ],
-   "fitted": [78.9551, 0.0598899, 6.85605, 4.78376, 0.583878],
-   "fitted_to_2008": [80.6373, 0.0593068, 6.82635, 4.87509, 0.538804],
+   "fitted": [121.548, 0.049961, 6.92087, 4.83783, 0.60113],
+   "fitted_to_2008": [375.686, 0.0330576, 6.81015, 4.75017, 0.575809],
+   "rule": {"pressure": 0.4, "highest": 0.6, "rises_from": 2, "rises_to": 3, "lowest": 0, "text": "Fiskepresset er 0,40 når gytebestanden er over føre-var-nivået, og stiger jevnt til 0,60 mellom to og tre ganger nivået. Under nivået faller det i takt med bestanden.", "agreed": 2016, "publisher": "Havforskningsinstituttet", "url": "https://www.hi.no/hi/nettrapporter/imr-pinro-2025-4", "read_on": "2026-12-26"},
    "quotas": [285000, 325000],
    "young_next": [322000, 356000]
   },
@@ -136,8 +137,9 @@
     [2025, 2553445, 419205, 3301923, 0.166],
     [2026, 2930910, null, 15269710, null]
    ],
-   "fitted": [0.187415, 0.599068, 5.25658, 4.44074, 0.375695],
-   "fitted_to_2008": [0.179362, 0.599531, 4.88398, 4.25006, 0.420168],
+   "fitted": [0.187426, 0.599868, 5.26074, 4.4462, 0.375762],
+   "fitted_to_2008": [0.179661, 0.599989, 4.88692, 4.25035, 0.420098],
+   "rule": {"pressure": 0.14, "highest": 0.14, "rises_from": 1, "rises_to": 1, "lowest": 0.05, "text": "Fiskepresset er 0,14 når gytebestanden er over føre-var-nivået. Under nivået faller det jevnt til 0,05 ved den kritiske grensen, og er 0,05 også under den.", "agreed": 2018, "publisher": "Det internasjonale råd for havforskning (ICES), kopi hos Færøyenes havforskningsinstitutt", "url": "https://www.hav.fo/wp-content/uploads/2025/09/ICES_Nordhavssild_her.27.1-24a514a_2025.pdf", "read_on": "2026-12-26"},
    "quotas": [],
    "young_next": []
   }

@@ -7,6 +7,7 @@ the same figures, and the model in node on the file the step gives.
 from __future__ import annotations
 
 import copy
+import importlib.util
 import json
 import os
 import shutil
@@ -155,7 +156,7 @@ def test_the_sums_that_are_split_come_back_whole(values):
 
 
 def test_cod_and_herring_pass_on_the_years_the_model_was_not_fitted_to(data):
-    assert data["fish"]["cod"]["error"] == {"spawners": .282, "landed": .144} and data["fish"]["her"]["error"] == {"spawners": .173, "landed": .149}
+    assert data["fish"]["cod"]["error"] == {"spawners": .34, "landed": .122} and data["fish"]["her"]["error"] == {"spawners": .173, "landed": .149}
 
 
 def test_the_route_the_file_and_the_page_have_the_same(served, data):
@@ -243,6 +244,29 @@ def test_every_figure_and_assumption_is_used_and_none_is_made_up_in_the_model(to
     unused = (set(values) | set(assumed)) - set(told["asked"])
     assert unused <= left and set(told["asked"]) <= set(values) | set(assumed)
     assert told["missing"] == "SIM Norge mangler tallet «fund»"
+
+
+def test_the_agreed_rules_for_fishing_come_from_their_sources_and_are_followed(told, data):
+    cod, herring = told["fished"]["cod"], told["fished"]["her"]      # at .3, .5, .9, 1, 1.5, 2.5 and 4 times the safe level
+    assert cod == pytest.approx([.12, .2, .36, .4, .4, .5, .6])
+    slope = lambda x: .05 + .09 * (x * 3177000 - 2286000) / (3177000 - 2286000)  # noqa: E731
+    assert herring == pytest.approx([.05, .05, slope(.9), .14, .14, .14, .14]), "0.05 also below the critical level, as point 7 of the strategy says"
+    assert all(f["rule"]["url"].startswith("https://") and f["rule"]["text"] and f["rule"]["read_on"] for f in data["fish"].values())
+    broken = copy.deepcopy(HELD)
+    del broken["fish"]["her"]["rule"]["lowest"]
+    assert simulator.faults(broken) == ["her: the agreed rule for fishing lacks a number, its words or its source"]
+
+
+def test_the_shape_of_the_fish_is_the_best_the_fitting_script_finds():
+    spec = importlib.util.spec_from_file_location("fit_fish", ROOT / "scripts" / "fit_fish.py")
+    fit_fish = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fit_fish)
+    for stock in HELD["fish"].values():
+        for name, last in (("fitted_to_2008", 2008), ("fitted", 2026)):
+            held = fit_fish.miss(stock, stock[name], last)
+            for i in range(5):
+                for times in (.97, 1.03):
+                    assert held <= fit_fish.miss(stock, [x * (times if j == i else 1) for j, x in enumerate(stock[name])], last) + 1e-5
 
 
 def test_no_choice_or_bad_luck_breaks_it_and_a_seed_gives_the_same_future(told):

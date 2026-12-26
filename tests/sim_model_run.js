@@ -18,13 +18,15 @@ const numbers = o => Object.entries(o).flatMap(([k, v]) => k === "draw" && v ===
 let missing = null;
 try { simModel.make({ ...given, figures: given.figures.filter(f => f.key !== "fund") }); } catch (e) { missing = e.message; }
 const budgets = [course[0], course[1], course[20]].map(a => { const b = sim.budget(a); return { b, in: sum(INCOME.map(k => b[k])), out: sum(SPENDING.map(k => b[k])) }; });
+const goals = sim.goals(course);   // before `asked` is read, so that the goals' weights are among them
+const fished = Object.fromEntries(["cod", "her"].map(k => [k, [.3, .5, .9, 1, 1.5, 2.5, 4].map(x => sim.allowed(x * given.fish[k].safe, given.fish[k]))]));
 console.log(JSON.stringify({
   first: year(course[0]), y2027: { ...year(course[1]), deficit: course[1].deficit }, y2035: year(at(course, 2035)), y2050: year(at(course, 2050)), last: year(course[YEARS]),
   no_moves: go({ migration: 0 })[YEARS].pop, oil: Object.fromEntries([0, 1, 2].map(o => [o, at(go({ oil: o }), 2050).oil / oil2025])),
   work: Object.fromEntries(Object.entries(given.earlier).map(([y, ages]) => [y, work(ages)])), need: Object.fromEntries(Object.entries(given.earlier).map(([y, ages]) => [y, need(ages)])), need_2040: need(given.main_2040),
   asked: [...asked].filter(k => typeof k === "string"), missing, finite: paths.every(p => p.length === YEARS + 1 && p.every(a => numbers(a).every(Number.isFinite))), below_zero: paths.some(p => p.some(a => a.fund < 0 || a.pop <= 0 || a.cod < 0)),
   same_seed: JSON.stringify(go({}, {}, 7)) === JSON.stringify(go({}, {}, 7)), other_seed: JSON.stringify(go({}, {}, 7)) === JSON.stringify(go({}, {}, 8)), budgets,
-  goals: sim.goals(course), start: Object.keys(LEVERS).filter(k => !(sim.today[k] >= LEVERS[k].min && sim.today[k] <= LEVERS[k].max)),
+  goals, fished, start: Object.keys(LEVERS).filter(k => !(sim.today[k] >= LEVERS[k].min && sim.today[k] <= LEVERS[k].max)),
   way: { tax: at(go({ tax: 4 }), 2040).gap - at(course, 2040).gap, climate: at(go({ climate: 5 }), 2040).cutEm - at(course, 2040).cutEm, fishing: at(go({ catch: 1.8 }), 2045).cod - at(course, 2045).cod, robots: at(go({ robot: 1 }), 2045).hands,
     ai_fails: at(go({ tech: 1, health: 1, office: 2 }, { ai: 0 }), 2060).gap - at(course, 2060).gap },
 }));

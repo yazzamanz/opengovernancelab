@@ -48,7 +48,7 @@ SIMULATOR_FISH = Table(
     key=("stock",),
     columns=(Column("stock", nullable=False), Column("title", nullable=False), Column("publisher", nullable=False), Column("url", nullable=False), Column("read_on", nullable=False), Column("safe", "integer", nullable=False), Column("danger", "integer", nullable=False),
              Column("death", "real", nullable=False), *(Column(c, "json", nullable=False) for c in ("weight", "mature", "caught", "start", "young")), Column("usual", "integer", nullable=False), Column("landed_2025", "integer", nullable=False),
-             Column("quotas", "json", nullable=False), Column("young_next", "json", nullable=False), Column("error", "json", nullable=False, description="how far off the model is for 2009 to 2026 when fitted to the years before")))
+             Column("rule", "json", nullable=False, description="the pressure the agreed rule allows for the size of the stock, in numbers and words, with its source"), Column("quotas", "json", nullable=False), Column("young_next", "json", nullable=False), Column("error", "json", nullable=False, description="how far off the model is for 2009 to 2026 when fitted to the years before")))
 SIMULATOR_ASSUMPTION = Table(
     name=simulator.ASSUMPTION, sources=(DRAFTS,),
     description="What SIM Norge takes for granted where no source has a figure, written by a language model with its reason. Not reviewed by anyone.",
