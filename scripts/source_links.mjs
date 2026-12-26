@@ -109,7 +109,7 @@ async function look(context, address, route, at, eli) {
       }
       for (const way of [...ways].slice(0, 3)) await open(context, address, way).then(p => p.close(), error => faults.push(`way: #${way} did not open: ${error.message.split("\n")[0]}`));
     } else {
-      links.push(...(await page.evaluate(linksIn, route.name === "utforsk-tabell" ? "#xp-table" : "#view")).filter(isOutside));
+      links.push(...(await page.evaluate(linksIn, { "utforsk-tabell": "#xp-table", "utforsk-budsjett": "#xp-river" }[route.name] || "#view")).filter(isOutside));
       if (!links.some(l => l.named && l.drawn)) faults.push("named: no source with a link under the heading");
       const own = itself ? links.filter(l => !l.named && itself.test(l.href)) : [];
       if (itself && !own.length) faults.push("itself: no link to the very thing the page is about");

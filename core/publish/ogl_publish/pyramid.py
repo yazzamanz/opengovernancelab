@@ -30,14 +30,14 @@ def tables(db: sqlite3.Connection) -> tuple[str, ...]:
 
 
 def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
-    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, and where the income comes from: the same total as on the ministry's own page. None when the
+    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, where the income comes from and who gets the money first: the same total as on the ministry's own page. None when the
     build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
     held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
     if not held:
         return None
     first, whole = next(iter(held.values())), statebudget.of(ministry.rows_of(db)(statebudget.TABLE)) or {}
     return {"year": first["year"], "year_before": first["year_before"], "amounts": [held[m]["now"] if m in held else None for m in ministries], "amounts_before": [held[m]["before"] if m in held else None for m in ministries],
-            "income": whole.get("income", []), "balance": whole.get("balance", [])}
+            "income": whole.get("income", []), "receivers": whole.get("receivers", []), "receivers_by": whole.get("receivers_by"), "balance": whole.get("balance", [])}
 
 
 def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:

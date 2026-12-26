@@ -62,7 +62,7 @@ def test_the_view_builds_its_elements_and_never_writes_markup_from_a_string():
 
 def test_the_graph_is_gone_and_every_old_address_leads_to_the_pyramid():
     """The owner, 24 Dec 2026: "Remove the graph. The pyramid rules"."""
-    assert 'const PICTURES = [["utforsk", "Pyramide"], ["utforsk/tabell", "Tabell"]];' in JS and 'const asTable = picture === "tabell";' in JS
+    assert 'const PICTURES = [["utforsk", "Pyramide"], ["utforsk/budsjett", "Budsjett"], ["utforsk/tabell", "Tabell"]];' in JS and 'const asTable = picture === "tabell",' in JS
     assert "xp-graph" not in JS + CSS and "svg(" not in JS and 'localStorage.removeItem("lovgraf-utforsk-1")' in JS
 
 

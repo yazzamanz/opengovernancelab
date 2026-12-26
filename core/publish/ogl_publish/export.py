@@ -513,7 +513,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
     writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
-    # The shared figures of the state budget: asked for by the pyramid's money view, Lovlab and the simulators.
+    # The shared figures of the state budget: asked for by the budget view in Utforsk, Lovlab and the simulators.
     budget = statebudget.of(ministry.rows_of(db)(statebudget.TABLE))
     if budget:
         writer.write("data/state_budget.json", budget)

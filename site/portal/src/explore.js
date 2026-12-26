@@ -9,7 +9,7 @@ const exploreView = (() => {
   const ROLE = { right: "rett", duty: "plikt", responsibility: "ansvar", procedure: "saksbehandling", may: "kan", purpose: "formål" };
   const TYPE = { law: "Lov", forskrift: "Forskrift" };
   // The pyramid has the view's own address. #utforsk/pyramide was handed out before the graph was taken away, and any other address under #utforsk leads to the pyramid too.
-  const PICTURES = [["utforsk", "Pyramide"], ["utforsk/tabell", "Tabell"]];
+  const PICTURES = [["utforsk", "Pyramide"], ["utforsk/budsjett", "Budsjett"], ["utforsk/tabell", "Tabell"]];
   let root = null, ready = null, pageTitle = "", opener = null, modalFor = null, want = null, tabled = false;
   let N = {}, edges = [], news = [], strip = "waiting", asOf = "Lovdatas filer";
   const $ = id => document.getElementById("xp-" + id);
@@ -100,14 +100,14 @@ const exploreView = (() => {
           button("hear", "Høringer", "hear"), button("tema", "", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
         el("section", { id: "xp-pyramid", "aria-labelledby": "xp-title" },
           el("div", { class: "phead" }, el("h1", { id: "xp-title", tabindex: "-1" }, "Lovpyramiden"), el("nav", { class: "pictures", "aria-label": "Velg visning" }, PICTURES.map(([at, words]) => el("a", { href: "#" + at }, words)))),
-          el("div", { id: "xp-pbody" }), el("div", { id: "xp-table" }))),
+          el("div", { id: "xp-pbody" }), el("div", { id: "xp-river" }), el("div", { id: "xp-table" }))),
       el("div", { id: "xp-modal" }, el("div", { class: "dlg", role: "dialog", "aria-modal": "true", "aria-labelledby": "xp-mtitle" },
         el("div", { class: "dhead" }, el("h3", { id: "xp-mtitle" }), button("mshow", "Vis i pyramiden", "btn pri"), button("mclose", "Lukk", "btn")), el("div", { id: "xp-mbody" }))));
   }
   // To one item in the pyramid, from the table or the window over a change.
   function go(id) {
     closeModal(); want = id;
-    if (root.classList.contains("table")) location.hash = "utforsk"; else arrive();
+    if (root.classList.contains("table") || root.classList.contains("river")) location.hash = "utforsk"; else arrive();
   }
   function arrive() {
     if (want && pyramidView.show(want)) { want = null; return; }
@@ -137,7 +137,7 @@ const exploreView = (() => {
   }
 
   function open(picture) {
-    const asTable = picture === "tabell";
+    const asTable = picture === "tabell", asRiver = picture === "budsjett", kind = asTable ? "table" : asRiver ? "river" : "";
     if (!root) {
       root = el("div", { id: "xp", role: "region", "aria-label": "Utforsk" });
       document.body.append(root);
@@ -149,11 +149,11 @@ const exploreView = (() => {
       const more = strip === "read" ? null : api("/explore").then(read).catch(error => { strip = error && error.failed ? "failed" : "none"; }).then(drawStrip);
       ready = pyramidView.open($("pbody"), more).then(ok => { if (!ok) ready = null; return ok; });
     }
-    const opened = root.hidden || !pageTitle, changed = root.classList.contains("table") !== asTable;
+    const opened = root.hidden || !pageTitle, changed = root.dataset.view !== kind;
     if (opened) pageTitle = document.title;
-    document.title = (asTable ? "Lovpyramiden som tabell" : "Lovpyramiden") + " – Forvaltningstvilling Norge";
-    root.classList.toggle("table", asTable);
-    root.querySelectorAll(".pictures a").forEach((a, i) => { if ((i === 1) === asTable) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.title = (asTable ? "Lovpyramiden som tabell" : asRiver ? "Statsbudsjettet: inntekter og utgifter" : "Lovpyramiden") + " – Forvaltningstvilling Norge";
+    root.dataset.view = kind; root.classList.toggle("table", asTable); root.classList.toggle("river", asRiver); $("title").textContent = asRiver ? "Statsbudsjettet" : "Lovpyramiden";
+    root.querySelectorAll(".pictures a").forEach((a, i) => { if (i === (asRiver ? 1 : asTable ? 2 : 0)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (opened) {
       root.hidden = false;
       for (const node of document.body.children) if (node !== root) node.inert = true;  // the page under the view is out of reach until it closes
@@ -161,9 +161,10 @@ const exploreView = (() => {
     }
     if (asTable && !tabled) $("table").replaceChildren(el("p", { class: "xnote", role: "status" }, "Henter …"));
     ready.then(ok => {
-      if (root.hidden || root.classList.contains("table") !== asTable) return;  // the reader has gone on while it was fetched
+      if (root.hidden || root.dataset.view !== kind) return;  // the reader has gone on while it was fetched
       if (asTable && ok && !tabled) { table(); tabled = true; }
       else if (asTable && !ok) $("table").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente tabellen. ", el("a", { href: "#" }, "Tilbake til forsiden")));
+      if (asRiver) { if (ok) budgetRiver.open($("river")); else $("river").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente budsjettet. ", el("a", { href: "#" }, "Tilbake til forsiden"))); }
       if (opened || changed || want) arrive();
     });
     return ready;

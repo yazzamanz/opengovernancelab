@@ -1924,9 +1924,9 @@ def explore(request: Request) -> Answer:
 
 STATE_BUDGET_IS = ("The state budget is as Stortinget adopted it in December before each year: from DFØ, or from Stortinget's own decisions for a year DFØ does not have yet. Changes made during the year are not in it, and the "
                    "amounts are not adjusted for prices. The total that shares are taken of leaves out the transfer to the oil fund and loans and capital (posts 90-99). Petroleum income goes into the oil fund and is shown apart; "
-                   "what is taken out of the fund is counted. Which income goes in which group is this project's sorting, by chapter and post. DFØ's file does not have the state's new debt (chapter 5999), so loans do not balance for a year read from it.")
+                   "what is taken out of the fund is counted. Which income goes in which group is this project's sorting, by chapter and post. Who gets the money first is sorted by a language model and is not validated; a krone is counted once, with the first who gets it. DFØ's file does not have the state's new debt (chapter 5999), so loans do not balance for a year read from it.")
 STATE_BUDGET_STATEMENTS = {"link_class": "asserted", "review_status": None,
-                           "meaning": "the amounts are Stortinget's and the ministry of a chapter is DFØ's; the groups of income, the sums and the shares are this project's arithmetic"}
+                           "meaning": "the amounts are Stortinget's and the ministry of a chapter is DFØ's; the groups of income, the sums and the shares are this project's arithmetic; the sorting of spending by receiver is a language model's, unreviewed"}
 
 
 def state_budget(request: Request) -> Answer:
@@ -3678,7 +3678,7 @@ NORWEGIAN: dict[str, str] = {
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
     STATE_BUDGET_IS: ("Statsbudsjettet er slik Stortinget vedtok det i desember før hvert år: fra DFØ, eller fra Stortingets egne vedtak for et år DFØ ikke har ennå. Endringer gjennom året er ikke med, og beløpene er ikke justert for "
                       "prisstigning. Summen som andelene er regnet av, er uten overføringen til oljefondet og uten lån og kapital (postene 90–99). Inntektene fra olje og gass går inn i oljefondet og står for seg; det staten henter ut av fondet, "
-                      "er regnet med. Vi har sortert inntektene i grupper etter kapittel og post. DFØs fil har ikke statens nye gjeld (kapittel 5999), så lånene går ikke opp for et år som er hentet derfra."),
+                      "er regnet med. Vi har sortert inntektene i grupper etter kapittel og post. KI har sortert utgiftene etter hvem som får pengene først, og det er ikke validert. Hver krone er talt én gang, hos den som får den først. DFØs fil har ikke statens nye gjeld (kapittel 5999), så lånene går ikke opp for et år som er hentet derfra."),
     PYRAMID_GROUPS_ARE: ("Boblene rundt pyramiden viser hvilke grupper av folk og virksomheter en lov gir plikter eller rettigheter, og hvem en tjeneste er for, slik KI har lest det før siden ble bygd. Hver kobling bygger på ord "
                          "i én paragraf, eller i det tjenestelisten vår sier om hvem som får tjenesten, og et program har sjekket at ordene står der. Ingen har validert koblingene. En lov uten kobling kan gjelde en gruppe "
                          "likevel, og en lov kan si mer om gruppen enn ordene som vises. Tallet på en gruppe er SSBs tall for dem som er nevnt ved siden av, og det er ikke alltid hele gruppen."),

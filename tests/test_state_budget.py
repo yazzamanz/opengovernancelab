@@ -18,7 +18,7 @@ from test_portal_reader import run_reader
 from test_publish import get
 
 SRC = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
-MONEY, PYRAMID = (SRC / "pyramid_money.js").read_text("utf-8"), (SRC / "pyramid.js").read_text("utf-8")
+MONEY, PYRAMID, RIVER = ((SRC / name).read_text("utf-8") for name in ("pyramid_money.js", "pyramid.js", "budget_river.js"))
 needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own code")
 
 
@@ -58,7 +58,7 @@ def test_a_figure_that_is_lost_shows_in_the_balance():
 def test_a_line_joins_on_chapter_and_post_and_names_its_source():
     found = statebudget.of(statebudget.post_rows(OLD, NEW, {"0100": "Kunnskapsdepartementet"}))
     first = found["spending_lines"][0]
-    assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary",
+    assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary", "receiver": "state",
                      "before": 100, "now": 200, "source": "stortinget", "source_url": "https://www.stortinget.no/vedtak", "source_url_before": statebudget.post_rows(OLD, [])[0]["source_url"]}
     assert first["source_url_before"] != first["source_url"]
     assert {line["part"] for line in found["income_lines"]} == set(statebudget.PARTS) and all(line["now"] > 0 for line in found["income_lines"])
@@ -77,7 +77,7 @@ def test_the_route_the_file_and_the_page_have_the_same_figures(served):
     assert body["data"] == file and file["total"]["now"] == sum(m["now"] for m in file["ministries"]) + 5   # the new chapter 2950 has no ministry, and is in the sum
     assert body["provenance"] and all(nb != c for c, nb in zip(body["caveats"], body["caveats_nb"])) and set(body["statements"]) >= {"link_class", "review_status"}
     pyramid = get(api, "/v1/pyramid")["data"]["budget"]
-    assert pyramid["income"] == file["income"] and pyramid["balance"] == file["balance"]
+    assert pyramid["income"] == file["income"] and pyramid["receivers"] == file["receivers"] and pyramid["balance"] == file["balance"]
     answers, outside = run_reader(dist, [("/state-budget", {})])
     assert outside == [] and answers[0]["body"]["data"] == file and any("oljefondet" in c for c in answers[0]["body"]["caveats_nb"])
 
@@ -86,36 +86,106 @@ def test_the_route_the_file_and_the_page_have_the_same_figures(served):
 
 def _run(code: str):
     stub = "const kroner = n => n + ' tusen', el = (tag, more, ...inside) => ({ tag, more, inside }), outside = (url, words) => words;"
-    return json.loads(subprocess.run([NODE, "-e", stub + MONEY + code], capture_output=True, text=True, check=True).stdout)
+    return json.loads(subprocess.run([NODE, "-e", stub + MONEY + RIVER + code], capture_output=True, text=True, check=True).stdout)
+
+
+def _budget() -> dict:
+    """What the page gets: every source of income and every receiver, each with an amount of its own, and the two sides equal."""
+    income = [{"id": key, "title": title, "what": "", "counted": key != "petroleum", "note": None, "before": 20e9 + i * 1e9, "now": 25e9 + i * 1e9} for i, (key, title, _) in enumerate(statebudget.GROUPS)]
+    paid = {year: sum(g[year] for g in income if g["counted"]) for year in ("before", "now")}
+    receivers = [{"id": key, "title": title, "what": "", "before": 5e9, "now": 5e9} for key, title, _ in statebudget.RECEIVERS]
+    receivers[0].update({year: paid[year] - 5e9 * (len(receivers) - 1) for year in paid})
+    return {"year": 2027, "year_before": 2026, "amounts": [110, 90, None], "amounts_before": [100, 100, None], "balance": [], "income": income, "receivers": receivers, "receivers_by": statebudget.RECEIVERS_BY}
 
 
 @needs_node
-def test_the_rim_follows_the_change_and_a_blobs_area_its_amount():
-    group = {"title": "T", "what": "", "counted": True, "note": None}
-    budget = {"year": 2027, "year_before": 2026, "amounts": [110, 90, None], "amounts_before": [100, 100, None], "balance": [],
-              "income": [{**group, "id": "vat", "before": 4e9, "now": 1e9}, {**group, "id": "fund", "before": 1e9, "now": 4e9}]}
-    got = _run(f"""pyramidMoney.read({json.dumps(budget)}); pyramidMoney.layout(1000, 100);
-      console.log(JSON.stringify({{ rims: [pyramidMoney.rim(0, 110), pyramidMoney.rim(1, 90), pyramidMoney.rim(2, null)], said: [pyramidMoney.change(110, 100), pyramidMoney.change(90, 100), pyramidMoney.change(5, 0), pyramidMoney.change(10000, 10001)], at: pyramidMoney.places() }}));""")
+def test_the_rim_follows_the_change():
+    got = _run(f"""pyramidMoney.read({json.dumps(_budget())});
+      console.log(JSON.stringify({{ rims: [pyramidMoney.rim(0, 110), pyramidMoney.rim(1, 90), pyramidMoney.rim(2, null)], said: [[110, 100], [90, 100], [5, 0], [10000, 10001]].map(([a, b]) => pyramidMoney.words.change(a, b)) }}));""")
     more, less, none = got["rims"]
     assert more["deep"] == pytest.approx(less["deep"]) and not more["less"] and less["less"] and none is None
     assert got["said"] == ["+10,0\u00a0%", "−10,0\u00a0%", "ny", "0,0\u00a0%"]
-    assert got["at"][1]["r"] == pytest.approx(2 * got["at"][0]["r"]) and got["at"][0]["was"] == pytest.approx(2 * got["at"][0]["r"])   # four times the amount, four times the area
 
 
 @needs_node
 def test_without_last_years_figures_there_is_no_money_to_show():
-    assert _run("pyramidMoney.read({ year: 2027, amounts: [1] }); console.log(JSON.stringify([pyramidMoney.there, pyramidMoney.income, pyramidMoney.high(400)]));") == [False, False, 0]
+    assert _run("pyramidMoney.read({ year: 2027, amounts: [1] }); budgetRiver.read(pyramidMoney.budget); console.log(JSON.stringify([pyramidMoney.there, budgetRiver.rows]));") == [False, {"from": [], "to": []}]
+
+
+@needs_node
+@pytest.mark.parametrize("wide, high", [(700, 690), (880, 690), (1520, 850), (2160, 1300)])
+def test_the_bands_are_as_wide_as_their_amounts_and_stand_clear_of_each_other(wide, high):
+    budget = _budget()
+    at = _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.wide({wide}, {high})));")
+    total = sum(g["now"] for g in budget["receivers"])
+    for side in (at["from"], at["to"]):
+        assert sum(p["r"]["now"] for p in side) == pytest.approx(total) and sum(p["h"] for p in side) == pytest.approx(at["deep"])   # both sides fill the treasury
+        assert all(p["h"] / p["r"]["now"] == pytest.approx(at["k"]) for p in side)   # one scale for all
+        assert all(a["mid"] + a["slot"] / 2 < b["mid"] - b["slot"] / 2 for a, b in zip(side, side[1:])) and side[-1]["mid"] + side[-1]["slot"] / 2 <= high
+    assert at["gate"][1] >= 0 and at["gate"][1] + at["deep"] <= high and at["x0"] < at["left"] < at["gate"][0] < at["right"] < at["x1"]
+
+
+@needs_node
+def test_on_a_phone_the_money_runs_down_one_trunk():
+    at = _run(f"budgetRiver.read({json.dumps(_budget())}); console.log(JSON.stringify(budgetRiver.narrow(359)));")
+    assert at["from"][0]["x"] == pytest.approx(at["x0"]) and at["to"][-1]["x"] == pytest.approx(at["x0"])   # both sides fill the trunk from edge to edge
+    assert [p["x"] for p in at["from"]] == sorted(p["x"] for p in at["from"]) and [p["x"] for p in at["to"]] == sorted((p["x"] for p in at["to"]), reverse=True)   # so no band crosses another
+    assert at["arm"] < 359 * 0.55
+
+
+@needs_node
+def test_every_group_of_the_build_has_a_row_and_one_the_page_does_not_know_is_not_lost():
+    budget = _budget()
+    rows = _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.rows));")
+    assert [len(rows["from"]), len(rows["to"])] == [6, 15]
+    assert sorted(i for r in rows["to"] for i in r["of"]) == sorted(key for key, _, _ in statebudget.RECEIVERS)
+    assert sorted(i for r in rows["from"] for i in r["of"]) == sorted(key for key, _, _ in statebudget.GROUPS if key != "petroleum")
+    budget["receivers"].append({"id": "new", "title": "Ny", "what": "", "before": 1, "now": 1})
+    assert _run(f"budgetRiver.read({json.dumps(budget)}); console.log(JSON.stringify(budgetRiver.rows.to.at(-1)));")["title"] == "Ny"
 
 
 def test_the_page_says_what_the_money_does_not_mean():
-    assert "er ikke justert for prisstigning" in MONEY and "Størrelsen sier ikke hvor viktig et departement er." in MONEY and "ikke det som faktisk kom inn" in MONEY
-    assert "fordi de går inn i oljefondet" in MONEY and "går ikke opp" in MONEY and "Vi har sortert inntektene i grupper" in MONEY
+    assert "er ikke justert for prisstigning" in MONEY and "Størrelsen sier ikke hvor viktig et departement er." in MONEY
+    assert "går inn i oljefondet" in RIVER and "går ikke opp" in RIVER and "ikke det som faktisk ble betalt" in RIVER and "Budsjettet sier ikke hvilken inntekt som betaler hvilken utgift." in RIVER
+    assert "ikke én person" in RIVER and "netto" not in RIVER.lower()   # the two ways are not subtracted
+
+
+def test_the_sorting_is_marked_as_ais_where_it_stands():
+    assert "KI har sortert utgiftene etter hvem som får dem" in RIVER and "Ikke validert." in RIVER and "sortert av KI, ikke validert" in RIVER and "wrote(paid.receivers_by)" in RIVER and "wrote(g.note)" in RIVER
+    assert statebudget.RECEIVERS_BY["review_status"] == "unreviewed" and statebudget.RECEIVERS_BY["generated_by"]["model"]
 
 
 def test_every_part_of_the_picture_can_be_hidden():
-    for part in ('"data-pl": layer', "xp-pcross", "xp-pgroups", "xp-pmoney", "xp-pincome"):
+    for part in ('"data-pl": layer', "xp-pcross", "xp-pgroups", "xp-pmoney"):
         assert part in PYRAMID
     assert re.search(r'role: "group", "aria-label": "Vis eller skjul deler av bildet"', PYRAMID) and "hidden.delete(n.layer)" in PYRAMID   # what the reader chooses in a list is shown again
+    assert 'chip("from", "Inntekter")' in RIVER and 'chip("to", "Utgifter")' in RIVER
+
+
+def test_the_river_calls_no_other_site_and_every_name_in_it_is_a_button():
+    assert "fetch(" not in RIVER and "innerHTML" not in RIVER and 'api("/state-budget")' in RIVER
+    assert 'el("button", { type: "button", class: `rname' in RIVER and '"aria-hidden": "true", focusable: "false"' in RIVER
+
+
+# --- who gets the money first -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("chapter, post, group, name, to", [
+    ("0571", 60, "transfers_to_kommuner", "Kommunal- og distriktsdepartementet", "kommuner"), ("0732", 72, "transfers_to_others", "Helse- og omsorgsdepartementet", "hospitals"), ("2670", 70, "transfers_to_others", "Arbeids- og inkluderingsdepartementet", "pension"),
+    ("1750", 21, "operations", "Forsvarsdepartementet", "abroad"), ("1720", 1, "operations", "Forsvarsdepartementet", "defence"), ("0440", 1, "operations", "Justis- og beredskapsdepartementet", "state"), ("1820", 1, "operations", "Energidepartementet", "state"),
+    ("1820", 77, "transfers_to_others", "Energidepartementet", "power"), ("0260", 50, "transfers_within_state", "Kunnskapsdepartementet", "schools"), ("0634", 1, "operations", "Arbeids- og inkluderingsdepartementet", "state"), ("0634", 76, "transfers_to_others", "Arbeids- og inkluderingsdepartementet", "jobless"),
+    ("1150", 74, "transfers_to_others", "Landbruks- og matdepartementet", "farming"), ("0335", 79, "transfers_to_others", "Kultur- og likestillingsdepartementet", "associations"), ("9998", 70, "transfers_to_others", None, "others"),
+    ("2440", 30, "investment", "Energidepartementet", None), ("2800", 50, "transfers_within_state", "Finansdepartementet", None), ("2410", 90, "loans_and_capital", "Kunnskapsdepartementet", None)])
+def test_who_gets_the_money_first(chapter, post, group, name, to):
+    assert statebudget.receiver(chapter, post, group, name) == to
+
+
+def test_the_receivers_add_up_to_what_the_state_spends():
+    found = statebudget.of(statebudget.post_rows([*OLD, dfo(2026, "0571", "60", 30), dfo(2026, "5800", "51", 30)], NEW))
+    for year, balance in zip(("before", "now"), found["balance"]):
+        assert sum(r[year] for r in found["receivers"]) == balance["spending"] == balance["income"] + balance["from_fund"]
+    held = {r["id"]: r["before"] for r in found["receivers"] if r["before"]}
+    assert held == {"state": 100, "kommuner": 30} and {line["receiver"] for line in found["spending_lines"] if line["part"] != "ordinary"} == {None}
+    assert all("receiver" not in line for line in found["income_lines"]) and len({key for key, _, _ in statebudget.RECEIVERS}) == len(statebudget.RECEIVERS)
 
 
 def test_the_notes_are_for_the_year_they_were_written_for():
@@ -131,10 +201,10 @@ def test_a_new_post_has_no_source_for_the_year_before():
 
 def test_a_note_says_that_ai_wrote_it():
     group = next(g for g in statebudget.of(statebudget.post_rows(OLD, NEW))["income"] if g["id"] == "tax_people")
-    assert group["note"]["review_status"] == "unreviewed" and group["note"]["generated_by"]["model"] and "Skrevet av KI" in MONEY and "Ikke validert." in MONEY
+    assert group["note"]["review_status"] == "unreviewed" and group["note"]["generated_by"]["model"] and " Skrevet av KI" in RIVER and "Ikke validert." in RIVER
 
 
 def test_a_budget_is_spending_and_income():
     """The owner on 26 December 2026: "Change 'penger' to Utgifter. I think a 'budsjett' consist of inntekter and utgifter"."""
-    assert '"Budsjett"), chip({ id: "xp-pmoney" }, "--accent", "Utgifter")' in PYRAMID and '"--money", "Inntekter"' in PYRAMID and '"Penger"' not in PYRAMID
-    assert "Statsbudsjettet har to deler: utgifter og inntekter." in MONEY and "Hele budsjettet" not in MONEY
+    assert 'chip({ id: "xp-pmoney" }, "--accent", "Utgifter")' in PYRAMID and '"#utforsk/budsjett"' in PYRAMID and '"Penger"' not in PYRAMID + RIVER
+    assert 'el("h3", {}, "Inntekter")' in RIVER and 'el("h3", {}, "Utgifter")' in RIVER
