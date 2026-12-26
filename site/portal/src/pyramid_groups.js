@@ -77,7 +77,7 @@ const pyramidGroups = (() => {
     const ties = tiesOf(n.i);
     if (!data || !["law", "service"].includes(n.t)) return null;
     if (!ties.length) return still ? null : el("p", { class: "xnote" }, `KI har ikke koblet ${n.t === "law" ? "loven" : "tjenesten"} til noen av gruppene rundt pyramiden. Den kan gjelde noen likevel.`);
-    return el("section", { class: "group" }, el(still ? "h3" : "h2", {}, n.t === "law" ? "Hvem loven gjelder " : "Hvem tjenesten er for ", notReviewed()),
+    return el("section", { class: "group" }, el(still ? "h3" : "h2", {}, n.t === "law" ? "Hvem loven gjelder " : ties.every(t => t.role === REGULATED) ? "Hvem tjenesten kontrollerer eller følger opp " : "Hvem tjenesten er for ", notReviewed()),
       el("ul", { class: "gwho" }, ties.map(t => el("li", {}, dot(t.role), " ", still ? el("b", {}, all[t.g].name) : el("button", { type: "button", class: "lnk", "data-pg": t.g }, all[t.g].name), ": " + DOES[t.role].toLowerCase() + ".", basis(t)))), marked());
   }
   function overview(laws) {
