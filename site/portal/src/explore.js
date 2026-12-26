@@ -1,4 +1,4 @@
-// ---- Utforsk: the full-screen explore view (issues #185 and #497) ----------------------------------------------------------
+// ---- "Tvillingen" to the reader, #utforsk in the address and Utforsk in the code: the full-screen explore view (issues #185 and #497) ----------------------------------------------------------
 // The law graph as a pyramid that can be turned (pyramid.js), and the same items as a table to sort, narrow and take out.
 // The owner on 24 Dec 2026: "Remove the graph. The pyramid rules". This part is the frame round the two: the strip with the
 // latest changes and the window over one of them, the table, and the way in and out. The strip and the sections each draft
@@ -97,7 +97,7 @@ const exploreView = (() => {
     root.replaceChildren(
       el("div", { id: "xp-app" },
         el("div", { class: "news", role: "region", "aria-label": "Siste endringer" }, el("b", {}, "Siste endringer ", el("small", { id: "xp-asof" })), el("div", { class: "tick", id: "xp-tick" }),
-          button("hear", "Høringer", "hear"), button("tema", "", "hear"), el("a", { class: "close", href: "#" }, "Lukk Utforsk")),
+          button("hear", "Høringer", "hear"), button("tema", "", "hear"), el("a", { class: "close", href: "#" }, "Lukk Tvillingen")),
         el("section", { id: "xp-pyramid", "aria-labelledby": "xp-title" },
           el("div", { class: "phead" }, el("h1", { id: "xp-title", tabindex: "-1" }, "Lovpyramiden"), el("nav", { class: "pictures", "aria-label": "Velg visning" }, PICTURES.map(([at, words]) => el("a", { href: "#" + at }, words)))),
           el("div", { id: "xp-pbody" }), el("div", { id: "xp-river" }), el("div", { id: "xp-table" }))),
@@ -139,7 +139,7 @@ const exploreView = (() => {
   function open(picture) {
     const asTable = picture === "tabell", asRiver = picture === "budsjett", kind = asTable ? "table" : asRiver ? "river" : "";
     if (!root) {
-      root = el("div", { id: "xp", role: "region", "aria-label": "Utforsk" });
+      root = el("div", { id: "xp", role: "region", "aria-label": "Tvillingen" });
       document.body.append(root);
       shell(); bind();
       try { localStorage.removeItem("lovgraf-utforsk-1"); } catch (e) { /* what the graph kept in this browser has no use any more */ }

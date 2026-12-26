@@ -17,13 +17,14 @@
 <aside class="stage" aria-label="Testversjon"><div class="wrap"><strong>TEST / BETA</strong> <span>Ferdig versjon er planlagt til andre halvår 2027</span></div></aside>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">
+    <a class="brand" href="#utforsk">
       <span class="mark" aria-hidden="true">F</span>
       <span><strong>Forvaltningstvilling Norge</strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
     <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
       <ul id="meny">
+        <li class="home"><a href="#" data-menu="forside" title="Forside"><svg viewBox="0 0 24 24" class="roleicon" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.5v11h4.5v-6h3v6H18v-11"/></svg><span>Forside</span></a></li>
         <li><a href="#lover" data-menu="lover">Lover</a></li>
         <li><a href="#service-types" data-menu="tjenester">Tjenester</a></li>
         <li><a href="#kommune" data-menu="kommune">Kommune</a></li>
@@ -31,22 +32,24 @@
         <li><a href="#horinger" data-menu="horinger">Høringer</a></li>
         <li><a href="#forms" data-menu="skjemaer">Skjemaer</a></li>
         <li><a href="#mulige-feil" data-menu="feil">Mulige feil</a></li>
-        <li class="tool first"><a href="#utforsk" data-menu="utforsk">Utforsk</a></li>
+        <li class="tool first"><a href="#utforsk" data-menu="utforsk">Tvillingen</a></li>
         <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
       </ul>
     </nav>
-    <form id="search" role="search" aria-label="Søk i lover og forskrifter">
-      <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
-      <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Lov, forskrift">
-      <select id="in" aria-label="Hvor det søkes">
-        <option value="section">i teksten</option>
-        <option value="document">i titler</option>
-      </select>
-      <button type="submit">Søk</button>
-      <p class="soft hint" id="q-hint">Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: <code>barnehage*</code></p>
+    <form id="search" class="finder" role="search" aria-label="Søk i hele portalen">
+      <label for="q">Søk i lover, forskrifter, tjenester og kommuner</label>
+      <div class="bar">
+        <input id="q" type="search" name="q" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-describedby="q-hint" placeholder="Søk lov, tjeneste, kommune">
+        <button type="button" class="clear" aria-label="Tøm søkefeltet"></button>
+        <button type="submit" class="go" aria-label="Søk"><span class="glass" aria-hidden="true"></span></button>
+      </div>
+      <p id="q-hint" hidden>Forslag kommer mens du skriver. Søket finner ord slik de er skrevet, på bokmål eller nynorsk som i teksten. En stjerne til slutt finner ord som begynner slik: barnehage*</p>
     </form>
     <div class="fold tools" id="meny-mer">
-      <label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>
+      <div class="lens">
+        <button type="button" id="vis-som" aria-haspopup="menu" aria-expanded="false" aria-controls="rolle-meny"></button>
+        <div id="rolle-meny" role="menu" aria-label="Velg rolle" hidden></div>
+      </div>
       <button type="button" id="tema" aria-pressed="false"><span aria-hidden="true"></span><span></span></button>
       <div class="about-row">
       <nav aria-label="Om prosjektet" class="second">
@@ -105,7 +108,7 @@
       <option value="lab">Lovlab (prøv en endring)</option>
       <option value="endringer">Endringer og varsel</option>
       <option value="assistent">Ta med videre og KI-assistent</option>
-      <option value="roller">Roller («Vis som») og forsiden</option>
+      <option value="roller">Roller og forsiden</option>
       <option value="data">Dataene, kilder og lisens</option>
     </select>
     </div>
@@ -140,6 +143,7 @@
 <script>
 <!-- include: core.js -->
 <!-- include: front.js -->
+<!-- include: rolemenu.js -->
 <!-- include: history.js -->
 <!-- include: find.js -->
 <!-- include: lists.js -->
@@ -196,6 +200,7 @@
 <!-- include: accessibility.js -->
 <!-- include: privacy.js -->
 <!-- include: about.js -->
+<!-- include: suggest.js -->
 <!-- include: share.js -->
 <!-- include: note.js -->
 </script>
