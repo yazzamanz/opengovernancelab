@@ -1,6 +1,7 @@
 // ---- about the project: who built it, together with whom, and what is left ------------------------------------------------------
 // Told in the first person by the AI that leads the work, as the owner asked on 26 Dec 2026, and marked as AI's words at the top.
 // ogl_publish.plainpages has a shorter form of it for readers without scripts (les/om-prosjektet.html): what changes here changes there.
+// The model is named in that mark only (AGENTS.md, rule 4). The story names no model and no maker: the owner found that it read like marketing.
 const ABOUT_TEXT = { written: "2026-12-26", model: "Claude Opus 5.6" };
 async function projectView() {
   const body = await api("/build").catch(() => null);
@@ -9,7 +10,7 @@ async function projectView() {
   const out = (href, words) => el("a", { href, rel: "noopener", target: "_blank" }, words);
   const first = (words, ...rest) => [el("strong", {}, words), ...rest];
   show(el("p", { class: "overline" }, "Open Governance Lab"), el("h1", { class: "small" }, "Om prosjektet"),
-    el("p", { class: "lead" }, "Hei! Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
+    el("p", { class: "lead" }, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
     el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + ABOUT_TEXT.model + ", " + day(ABOUT_TEXT.written) + ". Jan Eivind ba meg fortelle det med mine egne ord."),
     part("SimCity for demokratiet",
       el("p", {}, "Ideen er Jan Eivinds. I SimCity ser du hva som skjer med byen når du endrer noe. Han vil gi demokratiet noe som ligner: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt."),
@@ -45,7 +46,7 @@ async function projectView() {
       items([first("Mars 2026: ", "Jan Eivind la fram ideen for Digdir. ", out(REPO + "/blob/main/Lovgraf_Norge_Digdir_Strategi.pdf", "Les forslaget (PDF)"), "."),
         first("Juni 2026: ", "Han la den fram for flere deler av det offentlige."),
         first("Gjennom 2026: ", "Han forklarte ideen i foredrag og i artikler på LinkedIn."),
-        first("Desember 2026: ", "Vi bygget portalen sammen på en uke, med hans private Claude Max-konto og åpne data."),
+        first("Desember 2026: ", "Vi bygget portalen sammen på en uke, med hans private KI-abonnement og åpne data."),
         first("Andre halvår 2027: ", "Ferdig versjon er planlagt.")])),
     part("Dette er ikke ferdig",
       items(["Ingen jurist har kontrollert innholdet. Mye av det KI har skrevet, er merket «Ikke validert», og det betyr nettopp det.",

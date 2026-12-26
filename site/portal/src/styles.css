@@ -180,6 +180,7 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .tabs a.open { min-height: 44px; padding: 8px 14px; border-radius: 999px; }   /* a way to another page, in the same row and of the same size as the jumps */
   /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
   .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
   .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
@@ -198,7 +199,7 @@
   .figures th div.soft, .figures td div.soft { font-size: .84rem; }
   @media (max-width: 60rem) { table.rows.areas thead th { white-space: normal; } table.rows.areas th, table.rows.areas td { padding: 10px 6px; } }   /* a tablet: the heads fold before the page grows wider than the screen */
   @media (max-width: 46rem) {
-    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row button { flex: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
+    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row > * { flex: none; white-space: nowrap; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
     table.areas tbody td.law { display: inline-block; margin-right: 14px; line-height: 44px; vertical-align: top; } table.areas tbody th a { font-size: 1.15rem; }
     table.areas .law a { min-height: 44px; min-width: 44px; line-height: 44px; }
   }
@@ -491,11 +492,12 @@
   .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
   .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
   .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
-  .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4{margin:12px 0 4px}
+  .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4,.wb-alt h3{margin:12px 0 4px;font-size:1rem}
+  .wb-table{overflow-x:auto;margin:0 0 12px} .wb-table table{border-collapse:collapse;font-size:.85rem;min-width:44rem} .wb-table th,.wb-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word}
   .wb-alt{padding:16px 0;border-top:1px solid var(--line)} .wb-alt h3{margin-top:0} .wb-ownpart{margin:12px 0}
   .wb-p{margin:10px 0 12px} .wb-p label{display:block;font-weight:500;margin-bottom:4px} .wb-field{display:block;width:100%;max-width:40rem} .wb-field[hidden]{display:none} .wb select{max-width:100%}
   .wb-tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer} .wb-tick input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
-  .wb-duties,.wb-choice{border:0;padding:0;margin:0;min-width:0} .wb-choice{border-top:1px solid var(--line);padding-top:16px;margin-top:8px} .wb-choice legend{font-size:1.15rem;font-weight:600;float:left;width:100%;margin-bottom:6px} .wb-options{clear:both}
+  .wb-duties,.wb-choice{border:0;padding:0;margin:0;min-width:0} .wb-choice{border-top:1px solid var(--line);padding-top:16px;margin-top:8px} .wb-choice legend{font-size:1.15rem;font-weight:600;float:left;width:100%;margin-bottom:6px} .wb-options{clear:both} .wb-row{display:flex;flex-wrap:wrap;gap:0 20px}
   .wb-duties legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb-duty{padding:6px 0 10px;border-top:1px solid var(--line)} .wb-duty>div{padding-left:34px;max-width:none} .wb-duty-links a{display:inline-block;padding:4px 0} .wb-group{font-weight:600;margin:14px 0 4px}
   .wb-missing{margin:0 0 12px;padding-left:20px} .wb-copy{display:flex;flex-wrap:wrap;gap:10px} .wb-says:empty{display:none} .wb-text .wb-field{max-width:none} .wb [aria-disabled="true"]{background:var(--panel);color:var(--soft);cursor:default}
   .wb-preview{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px;overflow-wrap:anywhere;font-size:.95rem;margin-bottom:12px} .wb-preview h3{font-size:1.25rem;margin:2px 0 10px} .wb-preview h4{font-size:.95rem;font-weight:650;margin:20px 0 6px} .wb-preview h5{font-size:.95rem;font-weight:600;margin:14px 0 4px} .wb-preview p{margin:0 0 8px;max-width:none} .wb-kind{color:var(--soft)}
@@ -651,7 +653,9 @@
   .fk-other{fill:var(--bg);stroke:var(--ink);stroke-width:1.4px} .fk-mark{cursor:pointer} .fk-mark circle,.fk-mark rect{stroke:var(--bg);stroke-width:2px;fill:var(--ink)} .fk-mark .fk-press{fill:transparent;stroke:none} .fk-is-look circle,.fk-is-look rect{fill:var(--bg);stroke:var(--ink);stroke-width:2.2px} .fk-is-look .fk-middle{fill:var(--ink);stroke:none} .fk-is-other circle,.fk-is-other rect{fill:var(--soft);stroke-width:1.2px}
   .fk-list .figures th:first-child{width:46%} .fk-list .figures th,.fk-list .figures td{text-align:left;white-space:normal;overflow-wrap:anywhere} .fk-list .opens>td{line-height:1.5!important;vertical-align:middle} .fk-list details{border-top:1px solid var(--line)}
   .fk-tags{display:flex;flex-wrap:wrap;gap:4px} .fk-tags .tag{margin:0;white-space:normal;line-height:1.5} .fk-ways{display:grid;gap:12px 32px} .fk-ways h3{margin:12px 0 0} .fk-side{margin:8px 0 0;font-weight:500} .fk-ways ul{margin-top:2px} @media (min-width:60rem){.fk-ways{grid-template-columns:1fr 1fr}}
-  @media (forced-colors:active){.fk-zone{stroke:CanvasText}}
+  .fk-rail,.fk-roads .fk-rail{fill:none;stroke:var(--soft);stroke-width:2px;stroke-dasharray:7 3;vector-effect:non-scaling-stroke} .fk-road{fill:none;vector-effect:non-scaling-stroke} .fk-hit{fill:none;stroke:var(--ink);stroke-width:6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none} .fk-in{stroke:var(--fk);stroke-width:3.4px}
+  .figures.fk-critical th:nth-child(n),.figures.fk-critical td:nth-child(n){text-align:left;white-space:normal;vertical-align:top} .fk-critical{min-width:36rem}
+  @media (forced-colors:active){.fk-zone,.fk-hit{stroke:CanvasText}}
   .faults{margin:12px 0 0} .fault{border-top:1px solid var(--line)} .faults>.fault:last-child{border-bottom:1px solid var(--line)} .fault summary{cursor:pointer;padding:14px 0;min-height:44px} .fault summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)}
   .fault summary strong{font-weight:600} .fault .tag{margin:0 6px 4px 0} .fault-what{display:block;max-width:70ch;overflow-wrap:anywhere} .fault-card{padding:0 0 20px 18px;overflow-wrap:anywhere} #view>.fault-card{padding-left:0}
   .fault-part{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;max-width:76ch} .fault-analyse{border-left-style:dashed} .fault-forslag{border-left-style:dotted;border-left-color:var(--ink)} .fault-part blockquote{margin:6px 0 14px}

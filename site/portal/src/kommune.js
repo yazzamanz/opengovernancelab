@@ -67,28 +67,31 @@ function planDeadline(grounds) {
   const late = (grounds || []).filter(g => "cdf".includes(g)).length;
   return !grounds || !grounds.length ? "Fristen er 30. juni eller 31. desember, etter hva som er grunnen til at kommunen står der." : late === grounds.length ? "Fristen er 31. desember." : late ? "Fristen er 30. juni for noen av grunnene og 31. desember for andre." : "Fristen er 30. juni.";
 }
+// For a kommune in the register. One outside it gets no words about that (the owner, 26 Dec 2026): null, or only its overspending when that is not
+// covered. A build without the register is another case, and says so in one line: silence there would read as "not in it".
 function robekPart(whole, name) {
   const r = whole.robek;
-  if (!r) return null;
+  if (!r) return el("p", { class: "soft" }, "Vi mangler listen over kommuner i ROBEK, statens register over kommuner med økonomi i ubalanse. Siden kan derfor ikke si om " + name + " står der.");
   const over = figuresOf(whole.key_figures, "uncovered_overspending"), last = over.at(-1), before = over.at(-2), interest = figuresOf(whole.key_figures, "net_interest").at(-1), used = last ? Math.max(0, -last.value) : null;
+  if (!r.listed && !(used >= ROBEK_NEAR && r.limit_pct !== null)) return null;
   const people = (series, year) => (whole.population.find(p => p.group_id === "group:age:19-66" && p.series === series && (!year || p.year === year)) || {}), now = people("registered"), then = people("MMMM", "2040");
   const notice = r.notice, table = outside("https://www.ssb.no/statbank/table/12143", "SSB, tabell 12143");
   const pressure = [
     last && before && (used || before.value < 0) ? el("li", {}, el("strong", {}, "Merforbruk som ikke er dekket inn: "), oneDecimal(used) + " prosent av inntektene i " + last.year + ". Året før var det " + oneDecimal(Math.max(0, -before.value)) + ".") : null,
     interest ? el("li", {}, el("strong", {}, "Renter: "), oneDecimal(interest.value) + " prosent av inntektene i " + interest.year + ", når renteinntektene er trukket fra. Landet: " + (interest.country === null ? "–" : oneDecimal(interest.country)) + ".") : null,
     now.residents && then.residents !== undefined ? el("li", {}, el("strong", {}, "Innbyggere 19–66 år: "), number(now.residents) + " i " + now.year + ". SSB venter " + number(then.residents) + " i 2040.") : null].filter(Boolean);
-  return el("section", { class: "o-sec", id: "k-robek", tabindex: "-1" }, el("h2", {}, name + (r.listed ? " sto" : " sto ikke") + " i ROBEK " + day(r.as_of)),
-    el("p", {}, "ROBEK er statens register over kommuner med økonomi i ubalanse. " + (r.listed ? name + " var blant de " + number(r.listed_kommuner) + " kommunene på listen." : name + " var ikke blant de " + number(r.listed_kommuner) + " kommunene på listen.")),
+  return el("section", { class: "o-sec", id: "k-robek", tabindex: "-1" }, el("h2", {}, r.listed ? name + " sto i ROBEK " + day(r.as_of) : "Merforbruk som ikke er dekket inn"),
+    r.listed ? el("p", {}, "ROBEK er statens register over kommuner med økonomi i ubalanse. " + name + " var blant de " + number(r.listed_kommuner) + " kommunene på listen.") : null,
     r.listed && notice ? el("p", {}, notice.notice_publisher + " meldte fra " + day(notice.notice_dated) + ". Grunnen er ", lawAt(r.conditions_section_id, "28-1"), ", bokstav " + notice.grounds.join(" og ") + ". ", outside(notice.notice_url, "Les meldingen")) : null,
     r.listed ? [el("h3", {}, "Dette betyr det for kommunestyret"), el("ul", { class: "list" },
       el("li", {}, el("strong", {}, "Vedta en tiltaksplan "), "som bringer økonomien i balanse. " + planDeadline(notice && notice.grounds) + " (", lawAt(r.plan_section_id, "28-4"), ")"),
       el("li", {}, el("strong", {}, "Få lån godkjent. "), "Et vedtak om lån gjelder ikke før staten har godkjent det. Det samme gjelder leieavtaler som kan gi utgifter ut over de fire neste budsjettårene. (", lawAt(r.control_section_id, "28-3"), ")"),
       el("li", {}, el("strong", {}, "Regn med kontroll av budsjettet. "), "Staten kontrollerer om vedtaket om årsbudsjett er lovlig. (", lawAt(r.control_section_id, "28-3"), ")"),
       el("li", {}, el("strong", {}, "Veien ut: "), "Når grunnen er merforbruk i regnskapet, må hele merforbruket være dekket inn. (", lawAt(r.exit_section_id, "28-5"), ")"))]
-      : used >= ROBEK_NEAR && r.limit_pct !== null ? el("p", {}, el("strong", {}, "Merforbruket var " + oneDecimal(used) + " prosent av inntektene i " + last.year + ". "), "En kommune skal inn i registeret når det er større enn " + number(r.limit_pct) + " prosent. (", lawAt(r.conditions_section_id, "28-1"), ") Loven teller bare kommunekassen, og SSBs tall har med kommunens foretak. Tallet avgjør derfor ikke om kommunen skal i registeret. Loven har også andre grunner.") : null,
-    pressure.length && (r.listed || used >= ROBEK_NEAR) ? [el("h3", {}, "Flere tall om økonomien"), el("ul", { class: "list" }, pressure),
+      : el("p", {}, el("strong", {}, "Merforbruket var " + oneDecimal(used) + " prosent av inntektene i " + last.year + ". "), "En kommune skal inn i ROBEK, statens register over kommuner med økonomi i ubalanse, når det er større enn " + number(r.limit_pct) + " prosent. (", lawAt(r.conditions_section_id, "28-1"), ") Loven teller bare kommunekassen, og SSBs tall har med kommunens foretak. Tallet avgjør derfor ikke om kommunen skal i registeret. Loven har også andre grunner."),
+    pressure.length ? [el("h3", {}, "Flere tall om økonomien"), el("ul", { class: "list" }, pressure),
       el("p", { class: "soft source" }, "Kilde: ", table, " og ", outside("https://www.ssb.no/statbank/table/14746", "tabell 14746"), " (hovedalternativet). SSBs tall for merforbruk har med kommunens foretak.")] : null,
-    robekSource(r));
+    r.listed ? robekSource(r) : null);
 }
 
 // The state's general grant next year, after Stortinget has voted, and the ministry's own way from the proposal of October to it.

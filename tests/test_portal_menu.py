@@ -60,11 +60,15 @@ def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_
     assert 'name === "om-prosjektet" ? projectView()' in ROUTER
     assert page.index('"Skrevet av KI"') < page.index('part("')   # an AI tells it, and the page says so before the story begins
     assert '<a href="#om-prosjektet">' in PAGE[PAGE.index("<footer>"):PAGE.index("</footer>")]
-    for words in ("eg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget", "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind fikk ideen og driver prosjektet.",
+    for words in ("eg er en KI, og jeg er prosjektleder for KI-laget", "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind fikk ideen og driver prosjektet.",
                   "erken Digdir eller andre myndigheter står bak innholdet", "Ingen jurist har kontrollert innholdet", "i har ikke testet portalen med folk i kommuner og departementer ennå", "en kan ikke forutsi hva en lovendring vil føre til",
                   "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "Skrevet av KI",
                   "ortalen kjører uten KI"):
         assert words in page and words in plain, words
+    told = plain[plain.index("def _project("):].split("\n\n\n", 1)[0]
+    # The owner, 26 Dec 2026: the model and the day belong in the AI mark, and nowhere else, since it reads like marketing.
+    for text, mark in ((page, 'model: "Claude Opus 5.6"'), (told, "Skrevet av KI (Claude Opus 5.6, ")):
+        assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
 
 
 # Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.

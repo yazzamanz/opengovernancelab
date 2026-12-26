@@ -541,9 +541,10 @@ def day_nb(iso: str) -> str:
     return ".".join(str(int(part)) for part in reversed(iso.split("-")))
 
 
-def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
-    """The words that stand beside the text: that AI wrote it, which model, when, and that nobody has checked it."""
-    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
+def mark(kind: str, generated_by: Mapping[str, str], written_on: str, edited_on: str | None = None) -> str:
+    """The words that stand beside the text: that AI wrote it, which model, when, when AI changed it after that, and that nobody has checked it."""
+    edited = f", endret av KI {day_nb(edited_on)}" if edited_on else ""
+    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}){edited}. Ikke validert."
 
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:
