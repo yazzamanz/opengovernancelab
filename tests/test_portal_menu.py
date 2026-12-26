@@ -66,7 +66,9 @@ def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_
                   "ortalen kjører uten KI"):
         assert words in page and words in plain, words
     told = plain[plain.index("def _project("):].split("\n\n\n", 1)[0]
-    assert not re.search("claude|anthropic", page + told, re.I)   # the owner, 26 Dec 2026: the page names no model and no maker
+    # The owner, 26 Dec 2026: the model and the day belong in the AI mark, and nowhere else, since it reads like marketing.
+    for text, mark in ((page, 'model: "Claude Opus 5.6"'), (told, "Skrevet av KI (Claude Opus 5.6, ")):
+        assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
 
 
 # Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.

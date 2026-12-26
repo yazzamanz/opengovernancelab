@@ -90,10 +90,10 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
-def test_the_page_about_the_project_has_the_day_of_the_view_and_names_no_model(folder):
-    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else. No model is named: the owner, 26 Dec 2026."""
-    written = re.search(r'ABOUT_WRITTEN = "([\d-]+)"', (ROOT / "site/portal/src/about.js").read_text("utf-8")).group(1)
-    assert f"Skrevet av KI, {day_nb(written)}." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
+def test_the_page_about_the_project_has_the_model_and_the_day_of_the_view(folder):
+    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else."""
+    written, model = re.search(r'ABOUT_TEXT = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src/about.js").read_text("utf-8")).groups()
+    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
 
 
 def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):

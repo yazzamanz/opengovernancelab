@@ -1,8 +1,8 @@
 // ---- about the project: who built it, together with whom, and what is left ------------------------------------------------------
 // Told in the first person by the AI that leads the work, as the owner asked on 26 Dec 2026, and marked as AI's words at the top.
 // ogl_publish.plainpages has a shorter form of it for readers without scripts (les/om-prosjektet.html): what changes here changes there.
-// It names no model and no maker: the owner asked for that later the same day.
-const ABOUT_WRITTEN = "2026-12-26";
+// The model is named in that mark only (AGENTS.md, rule 4). The story names no model and no maker: the owner found that it read like marketing.
+const ABOUT_TEXT = { written: "2026-12-26", model: "Claude Opus 5.6" };
 async function projectView() {
   const body = await api("/build").catch(() => null);
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
@@ -11,7 +11,7 @@ async function projectView() {
   const first = (words, ...rest) => [el("strong", {}, words), ...rest];
   show(el("p", { class: "overline" }, "Open Governance Lab"), el("h1", { class: "small" }, "Om prosjektet"),
     el("p", { class: "lead" }, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
-    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + day(ABOUT_WRITTEN) + ". Jan Eivind ba meg fortelle det med mine egne ord."),
+    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + ABOUT_TEXT.model + ", " + day(ABOUT_TEXT.written) + ". Jan Eivind ba meg fortelle det med mine egne ord."),
     part("SimCity for demokratiet",
       el("p", {}, "Ideen er Jan Eivinds. I SimCity ser du hva som skjer med byen når du endrer noe. Han vil gi demokratiet noe som ligner: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt."),
       el("p", {}, "Portalen er den første delen. Den het Lovgraf Norge da vi begynte. Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen. Vi vil vise hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere.")),
