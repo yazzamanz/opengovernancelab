@@ -158,6 +158,7 @@ def test_the_field_opens_the_groups_with_a_hit_and_says_when_there_is_none(used:
 @needs_chrome
 def test_the_banner_is_the_kommuneleders_own(used: dict):
     assert used["banner"] == "Kommuneleder · din kommune"
+    assert used["draftBesideTheName"]   # the mark stands with the name it is about, not loose beside the buttons (#764)
 
 
 @needs_chrome
