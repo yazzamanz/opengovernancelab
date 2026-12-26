@@ -2379,12 +2379,16 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
     for r in db.execute('SELECT * FROM "topic_figure_size" ORDER BY figure_id, size'):
         groups.setdefault(r["figure_id"], []).append({k: r[k] for k in r.keys() if k != "figure_id"})
     functions = {t["id"]: json.loads(t["functions"]) for t in db.execute('SELECT id, functions FROM "topic"')}
+    had: dict[str, set[str]] = {}   # the years up to the figure's own that SSB has, for the country or a kommune
+    for r in db.execute('SELECT DISTINCT f.id, y.key FROM "topic_figure" AS f, json_each(f.country_years) AS y WHERE y.key <= f.year UNION '
+                        'SELECT DISTINCT k.figure_id, y.key FROM "topic_figure_kommune" AS k JOIN "topic_figure" AS f ON f.id = k.figure_id, json_each(k.years) AS y WHERE y.key <= f.year'):
+        had.setdefault(r[0], set()).add(r[1])
 
     def text(key: str) -> dict[str, Any] | None:
         return {"claims": texts[key]["claims"], **texts[key]["marked"]} if key in texts else None
 
     def figure(r: sqlite3.Row) -> dict[str, Any]:
-        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], r["dimension_value"], r["year"])
+        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], r["dimension_value"], had[r["id"]])
         return {**{k: r[k] for k in ("id", "label", "unit", "decimals", "table_number", "year", "country", "kommuner", "table_updated")}, "country_years": json.loads(r["country_years"]), "own_arithmetic": bool(r["own_arithmetic"]), "exact": _for_any(cell),
                 "sizes": groups.get(r["id"], []), "ask": {side: found for side in TOPIC_SIDES if (found := text(f"ask-{r['id']}-{side}"))}}
 
