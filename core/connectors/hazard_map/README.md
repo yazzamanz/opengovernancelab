@@ -19,7 +19,7 @@ Give `hazard_map.jsonl.gz` (not committed) to `python -m ogl_publish export … 
 | Kartverket, N250 | The map behind: sea, lakes, built-up areas, roads, names and the kommune borders. |
 | Kartverket, `ws.geonorge.no/adresser` | Where an address is. |
 | Udir, `data-nsr.udir.no` | The schools in use (primary, lower and upper secondary), with the number of pupils. |
-| Enhetsregisteret, `data.brreg.no` | The nursing homes (industry code 87.102). |
+| Enhetsregisteret, `data.brreg.no` | The nursing homes (industry code 87.102), without the kitchens, laundries and offices filed under the same code, which are told by their name. |
 
 None of them needs a key.
 

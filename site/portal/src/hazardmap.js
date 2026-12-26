@@ -61,7 +61,7 @@ const sourceLine = c => { const first = new Map(); for (const s of c.sources) if
 const yardstick = () => el("details", { class: "more" }, el("summary", {}, "Slik har vi gjort det"),
   el("p", {}, "Vi bruker kravene til nye bygg som målestokk. En ny skole skal stå trygt for en flom som kommer omtrent én gang på 200 år, og et nytt sykehjem for en som kommer én gang på 1000 år. Begge skal stå trygt for skred som har 1/5000 sannsynlighet hvert år. ",
     outside(RULES[0], "Se kravene til flom og stormflo"), " og ", outside(RULES[1], "kravene til skred"), " hos DiBK. Kravene gjelder ikke for bygg som alt står der."),
-  el("p", {}, "Skolene er de som er i drift i Nasjonalt skoleregister, både grunnskoler og videregående. Sykehjemmene er de som er registrert som sykehjem i Enhetsregisteret. Barnehager og omsorgsboliger er ikke med."),
+  el("p", {}, "Skolene er de som er i drift i Nasjonalt skoleregister, både grunnskoler og videregående. Sykehjemmene er de som er registrert som sykehjem i Enhetsregisteret. Kjøkken, vaskerier og kontorer er registrert på samme måte. Vi har tatt ut dem som har det i navnet, men noen kan være igjen. Barnehager og omsorgsboliger er ikke med."),
   el("p", {}, "Vi leter etter skolebygg og sykehjem i Matrikkelen innen 300 meter fra adressen, og ser på hvert bygg. Hvert bygg er ett punkt. Finner vi ikke noe bygg, bruker vi adressen, og det står ved stedet."),
   el("p", {}, "Der NVE ikke har kartlagt nøye, spør vi NVEs grove kart. De er laget av en datamaskin ut fra terrenget og viser hvor det kan være fare."));
 
@@ -230,14 +230,14 @@ async function all(says) {
   const [country, texts, build] = await Promise.all([data("farekart.json"), api("/hazard-texts").catch(notThere), api("/build")]);
   visit("Farekart");
   if (!country) {
-    show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, "Skoler og sykehjem i faresoner"), el("p", {}, "Farekartet er ikke med på siden akkurat nå. Det blir laget en gang i uken. Du kan se sonene hos NVE så lenge."), el("p", {}, outside("https://temakart.nve.no/", "Åpne NVEs kart")));
+    show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, "Skoler og sykehjem i faresoner"), el("p", { class: "soft sources" }, "Kilde: ", outside("https://temakart.nve.no/", "NVE")), el("p", {}, "Farekartet er ikke med på siden akkurat nå. Det blir laget en gang i uken. Du kan se sonene hos NVE så lenge."), el("p", {}, outside("https://temakart.nve.no/", "Åpne NVEs kart")));
     foot(build); return;
   }
   const t = country.tally, lost = country.without_place.school + country.without_place.nursing_home, sites = both(t, "all");
   const by = Object.keys(HAZARDS).map(h => el("li", {}, el("strong", {}, HAZARDS[h] + ": "), several(t.school[h].in || 0, "school") + " og " + several(t.nursing_home[h].in || 0, "nursing_home")));
   show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, "Skoler og sykehjem i faresoner for flom, skred og stormflo"), sourceLine(country),
-    el("p", { class: "lead" }, several(t.school.in_any, "school") + " og " + several(t.nursing_home.in_any, "nursing_home") + " i Norge ligger i en faresone. Skolene har til sammen minst " + number(t.school.pupils_in) + " elever."),
-    el("p", {}, "Det største hullet er kartleggingen. For " + number(both(t, "not_surveyed")) + " av " + number(sites) + " skoler og sykehjem sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye."),
+    el("p", { class: "lead" }, several(t.school.in_any, "school") + " og " + several(t.nursing_home.in_any, "nursing_home") + " i Norge ligger i en faresone." + (t.school.pupils_in ? " Skolene har til sammen minst " + number(t.school.pupils_in) + " elever." : "")),
+    el("p", {}, "For " + number(both(t, "not_surveyed")) + " av " + number(sites) + " skoler og sykehjem sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye."),
     el("p", {}, el("strong", {}, "Dette må hver kommune ta stilling til: "), "Er stedene vurdert, finnes det en plan for å få alle ut, og hva bør kartlegges nøyere?"),
     chooser(country, says), twoTraps(),
     el("section", {}, el("h2", {}, "Hvor de ligger"), el("p", {}, "Et sted kan ligge i flere soner."), el("ul", {}, by), countryMap(country)),

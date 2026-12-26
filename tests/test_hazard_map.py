@@ -122,6 +122,13 @@ def test_an_address_with_two_numbers_or_only_lettered_entrances_is_found():
     assert registers.at_address(get, "Hoveveien 2-4", "1108") and registers.at_address(get, None, "0301") is None
 
 
+def test_a_kitchen_a_laundry_and_an_office_are_not_nursing_homes():
+    names = ["SOLBAKKEN SYKEHJEM", "BYEN KOMMUNE SENTRALKJØKKEN", "BYEN KOMMUNE VASKERI", "BYEN KOMMUNE TJENESTEKONTORET", "OMSORG AS ADMINISTRASJON", "STABÆKTUNET SYKEHJEM"]
+    units = [{"organisasjonsnummer": str(i), "navn": n, "naeringskode1": {"kode": registers.NURSING_CODE}, "beliggenhetsadresse": {"kommunenummer": "4032"}} for i, n in enumerate(names)]
+    homes, lost = registers.nursing_homes(lambda url: {"_embedded": {"underenheter": units}, "page": {"totalPages": 1}})
+    assert not homes and [p["name"] for p in lost] == ["Solbakken sykehjem", "Stabæktunet sykehjem"]
+
+
 def test_buildings_go_to_the_nearest_place_of_their_kind_and_without_one_the_address_is_used_and_said():
     a, b, home = ({**place(name, at, kind=kind), "place": at} for name, at, kind in (("a", (0.0, 0.0), "school"), ("b", (400.0, 0.0), "school"), ("hjem", (0.0, 0.0), "nursing_home")))
     left = registers.give_buildings([a, b, home], [{"type": "613", "place": (100.0, 0.0)}, {"type": "619", "place": (90.0, 0.0)}, {"type": "613", "place": (5000.0, 0.0)}])

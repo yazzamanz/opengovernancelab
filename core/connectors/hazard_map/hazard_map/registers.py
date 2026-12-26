@@ -24,6 +24,8 @@ UNITS = "https://data.brreg.no/enhetsregisteret/api/underenheter"
 ADDRESSES = "https://ws.geonorge.no/adresser/v1/sok"
 BUILDINGS = "https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt"
 NURSING_CODE = "87.102"  # Sykehjemstjenester in the standard for industries that applies from 2025
+# Units under that code where nobody lives: kitchens, laundries and offices. The register does not mark them; their own name does.
+NOT_A_HOME = re.compile(r"kjøkken|vaskeri|kontor|administrasjon|stabsfun", re.IGNORECASE)
 SCHOOL_CATEGORIES = ("1", "2")  # primary and lower secondary, and upper secondary
 # The cadastre's building types. The first list is used when a place has one near; the second only when it has none of the first.
 TYPES = {"school": (("613", "614", "615", "616"), ("619",)), "nursing_home": (("721",), ("722", "729"))}
@@ -96,12 +98,12 @@ def _street(lines: Sequence[str]) -> str | None:
 def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Every unit registered as a nursing home, at the place of its address, and those whose address could not be placed.
 
-    Several units at one address (wards, a kitchen) are one place on the map, with the count of the others.
+    A unit whose name says kitchen, laundry or office is left out. Several units at one address (wards) are one place on the map, with the count of the others.
     """
     units, page = [], 0
     while True:
         answer = get(f"{UNITS}?{urlencode({'naeringskode': NURSING_CODE, 'size': 500, 'page': page})}")
-        units += [u for u in answer.get("_embedded", {}).get("underenheter", []) if not u.get("nedleggelsesdato") and u["naeringskode1"]["kode"] == NURSING_CODE]
+        units += [u for u in answer.get("_embedded", {}).get("underenheter", []) if not u.get("nedleggelsesdato") and u["naeringskode1"]["kode"] == NURSING_CODE and not NOT_A_HOME.search(u["navn"])]
         page += 1
         if page >= answer["page"]["totalPages"]:
             break
