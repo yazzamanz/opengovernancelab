@@ -17,7 +17,7 @@ import sys
 import time
 import urllib.request
 
-DEPLOYS = "https://api.netlify.com/api/v1/sites/forvaltningstvilling.netlify.app/deploys?per_page=50"
+DEPLOYS = "https://api.netlify.com/api/v1/sites/forvaltningstvilling.no/deploys?per_page=50"
 WAIT_MINUTES = 60
 
 

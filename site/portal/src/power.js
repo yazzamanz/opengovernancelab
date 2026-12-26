@@ -19,7 +19,7 @@ function powerText(s, d, answer, leads) {
   const law = docName(s.document.title, s.document.short_title);
   return ["Forslag om å endre en regel", "", "Regelen: " + law + " " + sectionLabel(s.number, s.title), s.lovdata_url ? "Lovdata: " + s.lovdata_url : null, "", "Dette sier regelen:", s.text || "(Teksten er ikke i dataene.)", "",
     "Hvem kan endre den: " + answer, ...d.basis.flatMap(b => b.powers.map(p => basisName(b) + ": «" + p.quote + "»")), ...passedOn(d).map(b => "Makten, eller en del av den, er gitt videre i: " + docName(b.document_title, b.document_short_title)), !d.constitution && d.ministries.length ? "Ansvarlig departement, slik Lovdata oppgir det: " + d.ministries.join(", ") : null, "",
-    "Dette fører regelen til:", leads.trim() || "(Skriv her.)", "", d.kind === "law" || !bodiesOf(d).length ? "Teksten er satt sammen i Lovgraf Norge." : "Ikke validert: Et program i Lovgraf Norge har funnet hvem som kan endre regelen, og ingen fagperson har sett over det."].filter(l => l !== null).join("\n");
+    "Dette fører regelen til:", leads.trim() || "(Skriv her.)", "", d.kind === "law" || !bodiesOf(d).length ? "Teksten er satt sammen i Forvaltningstvilling Norge." : "Ikke validert: Et program i Forvaltningstvilling Norge har funnet hvem som kan endre regelen, og ingen fagperson har sett over det."].filter(l => l !== null).join("\n");
 }
 function whoCanChange(s, power) {
   if (!power) return null;

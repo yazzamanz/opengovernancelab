@@ -1,0 +1,477 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til økonomiplan for 2026 til 2029",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Planen for å bygge opp sparepengene hviler på et settefiskanlegg",
+  "facts": [
+   "v-regel",
+   "v-skatt",
+   "v-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "analyse",
+   "text": "Vi har ikke funnet budsjettet for 2027 på nett. Teksten bygger på kommunedirektørens forslag til økonomiplan 2026–2029 og nyere høringer. Vi har ikke sett vedtaket.",
+   "facts": [
+    "v-fond",
+    "v-slatt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunens buffer, disposisjonsfondet, var ventet å være omtrent tomt ved starten av 2026. Kommunedirektøren foreslo å spare i 2026 og bruke av fondet i 2027.",
+   "facts": [
+    "v-fond",
+    "v-2027"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fra 2028 regner forslaget med mer eiendomsskatt fra Vevelstad Settefisk. Også det nye vannverket henger sammen med anlegget.",
+   "facts": [
+    "v-skatt",
+    "v-fjell"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Boring for nytt vannverk venter på konsesjon",
+   "when": "2026–2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Den største investeringen er å bore gjennom fjell for å hente vann. Prosjektet kan bare gjennomføres sammen med settefiskanlegget, og farten avhenger av en ny konsesjonssøknad.",
+    "facts": [
+     "v-fjell",
+     "v-storst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kostnaden tilsvarer omtrent halvparten av kommunens inntekter i et år. Det meste skal dekkes av tilskudd. Faller et tilskudd bort, kan regningen bli tung.",
+    "facts": [
+     "v-sum",
+     "v-regel"
+    ]
+   }
+  },
+  {
+   "title": "2027 ligger an til underskudd",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er negativt for 2027 i forslaget. Fondet skal dekke underskuddet.",
+    "facts": [
+     "v-2027",
+     "v-regel"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Havbruksfondet gir mye i 2026 og 2028, men lite i 2027. Da er det lite å gå på hvis noe uventet skjer.",
+    "facts": [
+     "v-regel",
+     "v-saarbar"
+    ]
+   }
+  },
+  {
+   "title": "Tomtene i Slåttvika må flyttes",
+   "when": "Frist for innspill 18. januar 2027",
+   "status": "på høring",
+   "until": "2027-01-18",
+   "fact": {
+    "kind": "fakta",
+    "text": "Grunnen er ikke fast der boligene var planlagt. Kommunen vil flytte tomtene til den andre siden av veien i feltet, og endringen er på høring.",
+    "facts": [
+     "v-slatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nye boliger kan gjøre det lettere å få ansatte til å flytte hit. Få prisen på den nye løsningen før dere går videre.",
+    "facts": [
+     "v-slatt",
+     "v-rekr"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Ett anlegg, tre planer",
+   "kind": "analyse",
+   "text": "Skatten, vannverket og oppbyggingen av fondet bygger alle på settefiskanlegget. Blir det forsinket, rammes alt samtidig. Kommunen skrev i 2023 at anlegget ikke var endelig besluttet.",
+   "facts": [
+    "v-skatt",
+    "v-fjell",
+    "v-regel",
+    "v-notat"
+   ]
+  },
+  {
+   "title": "Flere eldre, men boligene er slitte",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Kommunen har for få omsorgsboliger i god stand. Da kan valget stå mellom hjemmesykepleie og sykehjem.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "v-bolig"
+   ]
+  },
+  {
+   "title": "Slukkevann er også et spørsmål for sykehjemmet",
+   "kind": "analyse",
+   "text": "Kommunen har funnet høy risiko for at det mangler slukkevann ved brann på sykehjemmet. Den leide tankbilen var ventet å holde ut 2026. Ny bil var foreslått i 2027, det samme året som fondet skal brukes.",
+   "facts": [
+    "v-tank",
+    "v-2027"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis settefiskanlegget blir forsinket?",
+   "when": "Før neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget sier selv at fondet først kan bygges opp fra 2028 uten nye inntekter eller lavere utgifter. Dere trenger en plan som virker uten anlegget.",
+    "facts": [
+     "v-saarbar",
+     "v-skatt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Lag et budsjett uten skatten fra anlegget",
+     "gives": "Viser tidlig hva dere har råd til.",
+     "costs": "Kan bety at ønskede tiltak må vente.",
+     "facts": [
+      "v-skatt",
+      "v-saarbar"
+     ]
+    },
+    {
+     "field": "Teknikk",
+     "title": "Få utredet et mindre vannprosjekt for innbyggerne",
+     "gives": "Trygg vannforsyning uten å vente på andre.",
+     "costs": "Tilskudd kan falle bort, og utredningen koster.",
+     "facts": [
+      "v-fjell",
+      "v-sum"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utvid samarbeidet med Vega om regnskap og lønn",
+     "gives": "Mindre sårbart når noen er borte.",
+     "costs": "Tar tid, og dere styrer mindre selv.",
+     "facts": [
+      "v-vega"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp?",
+   "when": "I arbeidet med neste budsjett",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo lavere bemanning på sykehjemmet i 2026. Samtidig melder tjenesten om økende behov.",
+    "facts": [
+     "v-turnus",
+     "v-bolig",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Pusse opp omsorgsboligene, noen få om gangen",
+     "gives": "Flere kan bo trygt utenfor sykehjemmet.",
+     "costs": "Krever penger mens fondet er lite.",
+     "facts": [
+      "v-bolig",
+      "v-fond"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk mer digital oppfølging hjemme med naboene",
+     "gives": "Færre lange kjøreturer.",
+     "costs": "Opplæring og drift koster også.",
+     "facts": [
+      "v-digital"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La Frivilligsentralen hjelpe med middag og besøk",
+     "gives": "Kan forebygge og gi mer kontakt.",
+     "costs": "Kan ikke erstatte helsepersonell.",
+     "facts": [
+      "v-friv"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke prosjekter skal vente?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skrev at aktiviteten er på grensen av hva organisasjonen tåler. Vann, boliger, tankbil og en ny reguleringsplan for Hesstun krever arbeid samtidig.",
+    "facts": [
+     "v-grense",
+     "v-hess",
+     "v-tank",
+     "v-slatt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Beredskap",
+     "title": "Avklar tankbilen først",
+     "gives": "Lavere risiko ved brann på sykehjemmet.",
+     "costs": "Mindre rom for andre investeringer.",
+     "facts": [
+      "v-tank"
+     ]
+    },
+    {
+     "field": "Samfunn",
+     "title": "Gjør ferdig tomtene i Slåttvika før nye planer",
+     "gives": "Tomter kan gi tilflytting.",
+     "costs": "Hesstun kan ta lengre tid.",
+     "facts": [
+      "v-slatt",
+      "v-hess"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi vet ikke hva kommunestyret vedtok for 2026 eller 2027. Tallene kan være endret.",
+  "Vi har ikke funnet åpne kilder som viser hvor settefiskanlegget og den nye konsesjonssøknaden står nå.",
+  "Kommunen er liten. Noen få familier som flytter, kan endre SSBs framskriving mye."
+ ],
+ "own_facts": {
+  "v-fond": {
+   "source": "v-regler",
+   "statement": "I forslaget var disposisjonsfondet ventet å være rundt null ved starten av planperioden 2026–2029. Det skal settes av penger i 2026, 2028 og 2029 og brukes av fondet i 2027.",
+   "quotes": [
+    "det avsettes midler til disposisjonsfondet i årene 2026, 2028 og 2029. Derimot er det lagt opp til bruk av disposisjonsfond i regnskapsår 2027. Ved inngangen av planperioden er disposisjonsfondet rundt 0"
+   ]
+  },
+  "v-regel": {
+   "source": "v-regler",
+   "statement": "I forslaget er netto driftsresultat positivt i 2026, 2028 og 2029 og negativt i 2027. Årene 2026 og 2028 har høy utbetaling fra Havbruksfondet. Mer eiendomsskatt fra Vevelstad Settefisk er lagt inn i 2028 og 2029.",
+   "quotes": [
+    "-2,6% i 2027, +10,2% i 2028 og +4,3% i 2029.",
+    "er år med høy utbetaling fra fondet, og derav bedre netto driftsresultat disse årene",
+    "Lagt inn høyere inntekter knyttet til eiendomsskatt for perioden 2028 og 2029 jf. etablering av Vevelstad Settefisk",
+    "For Vevelstad kommune utgjør det dette nivået omlag 11,8 mnok"
+   ]
+  },
+  "v-2027": {
+   "source": "v-ramme",
+   "statement": "I 2027 må det etter forslaget brukes penger fra fondet for å dekke løpende utgifter i driften. Disposisjonsfondet var ventet å være omtrent null ved utgangen av 2025.",
+   "quotes": [
+    "I 2027 må det brukes 2,8 mill kr for å dekke løpende utgiftene innenfor driften.",
+    "Disposisjonsfondet vil være omtrent null per 31.12.2025."
+   ]
+  },
+  "v-saarbar": {
+   "source": "v-ramme",
+   "statement": "Uten økte inntekter eller lavere utgifter kan fondet først bygges opp fra 2028. Kommunen vil være sårbar for uforutsette hendelser.",
+   "quotes": [
+    "vil byggingen av disposisjonsfondet først bli mulig fra 2028. Kommunen vil være i en sårbar situasjon"
+   ]
+  },
+  "v-skatt": {
+   "source": "v-ramme",
+   "statement": "Forslaget regner med økt eiendomsskatt fra Vevelstad Settefisk fra 2028 og enda mer fra 2029.",
+   "quotes": [
+    "lagt inn et lavt estimat på eiendomsskatt Vevelstad Settefisk med økt inntekt på 3,5 mill kr fra 2028 og 7 mill kr fra 2029."
+   ]
+  },
+  "v-fjell": {
+   "source": "v-inv",
+   "statement": "Fjellboringen for vannverket kan etter forslaget gjennomføres i sammenheng med Vevelstad Settefisk. Framdriften avhenger av behandlingen av en ny konsesjonssøknad.",
+   "quotes": [
+    "Dette er et prosjekt som realiserbart i sammenheng med etableringen av Vevelstad Settefisk.",
+    "Fremdrift i prosjektet vil være avhengig av behandlingen til konsesjonssøknaden."
+   ]
+  },
+  "v-storst": {
+   "source": "v-regler",
+   "statement": "Styrt fjellboring er den største investeringen i forslaget.",
+   "quotes": [
+    "Den største investeringen er knyttet til styrt fjellboring."
+   ]
+  },
+  "v-sum": {
+   "source": "v-inv",
+   "statement": "Fjellboringen er satt til seksti millioner kroner i 2026 og 2027 til sammen. Investeringene disse årene skal for det meste dekkes av tilskudd fra andre.",
+   "quotes": [
+    "37 500 | 22 500 | 0 | 0 | 60 000",
+    "Tilskudd fra andre | -26 710 | -22 500 | 0 | 0"
+   ]
+  },
+  "v-tank": {
+   "source": "v-inv",
+   "statement": "Kommunen har funnet høy risiko for at det ikke er nok slukkevann ved en brann ved blant annet sykehjemmet. Den leide tankbilen var ventet å holde ut 2026. Ny bil er lagt inn fra 2027.",
+   "quotes": [
+    "Det er avdekket en høy risiko for at det ikke vil være nok slukkevann ved en eventuell brann ved blant annet sykehjemmet.",
+    "Det er estimert at denne bilen holder ett år til, altså ut 2026",
+    "lagt inn et investeringsbehov for ny tankbil fra 2027"
+   ]
+  },
+  "v-grense": {
+   "source": "v-komm",
+   "statement": "Kommunedirektøren skrev at aktivitetsnivået er på grensen av hva organisasjonen tåler, og at det som er i gang, må gå først.",
+   "quotes": [
+    "aktivitetsnivået er på grensen av hva organisasjonen tåler for å kunne arbeide godt med alle igangsatte prosjekter"
+   ]
+  },
+  "v-bolig": {
+   "source": "v-syk",
+   "statement": "Behovet for døgnbemannede plasser, omsorgsboliger og hjemmetjeneste øker. Kommunen har ikke nok oppgraderte omsorgsboliger, og etterslepet kan gjøre at valget står mellom hjemmesykepleie og institusjon.",
+   "quotes": [
+    "Det er økende behov for plasser med døgnbemanning, omsorgsboliger og for hjemmetjeneste.",
+    "Kommunen har i dag ikke tilstrekkelig med oppgraderte/renoverte omsorgsboliger.",
+    "kan dermed bli valg mellom hjemmesykepleie eller institusjonsplass"
+   ]
+  },
+  "v-turnus": {
+   "source": "v-syk",
+   "statement": "Forslaget har redusert bemanning på sykehjemmet fra 2026.",
+   "quotes": [
+    "Totalt utgjorde dette en reduksjon i bemanningen på 0,8 årsverk."
+   ]
+  },
+  "v-digital": {
+   "source": "v-syk",
+   "statement": "Kommunen samarbeider med nabokommuner om elektronisk oppfølging av pasienter hjemme. Opplæring og drift krever også ressurser.",
+   "quotes": [
+    "vi samarbeider med nabokommuner om å ta i bruk dette verktøy",
+    "Men opplæring og drift krever også ressurser."
+   ]
+  },
+  "v-friv": {
+   "source": "v-syk",
+   "statement": "Kommunen peker på frivillige og Frivilligsentralen som viktige i det forebyggende arbeidet, og på at andre enn helsepersonell kan kjøre ut middag.",
+   "quotes": [
+    "Frivilligheten og samarbeid med Frivillighetsentralen er en viktig nøkkel i forebyggende arbeid.",
+    "Her kan man benytte andre enn helsepersonell til utkjøringen."
+   ]
+  },
+  "v-rekr": {
+   "source": "v-syk",
+   "statement": "Kommunen må rekruttere helsepersonell.",
+   "quotes": [
+    "Rekruttere helsepersonell. Jobbe med faglig oppdatering av personalet"
+   ]
+  },
+  "v-slatt": {
+   "source": "v-brev",
+   "statement": "Grunnundersøkelser viste at grunnen ikke er fast der boligene i Slåttvika var planlagt. Kommunen vil flytte byggeområdene til den andre siden av den interne veien. Fristen for merknader er 18. januar 2027.",
+   "quotes": [
+    "prøvetakningen viser at det ikke er fast grunn i det opprinnelige byggeområdet",
+    "er det vurdert som nødvendig å flytte byggeområdene til den andre siden av den interne veien",
+    "rettes inne svarfrist 18.01.2027"
+   ]
+  },
+  "v-hess": {
+   "source": "v-hbrev",
+   "statement": "Forslag til reguleringsplan for Hesstun er på høring med frist 15. februar 2027.",
+   "quotes": [
+    "legges forslag til detaljregulering for Hesstun ut til høring",
+    "rettes innen svarfrist den 15.02.2027"
+   ]
+  },
+  "v-notat": {
+   "source": "v-nve",
+   "statement": "Kommunen skrev i 2023 at det ikke var tatt investeringsbeslutning for settefiskanlegget.",
+   "quotes": [
+    "Det er ikke gjort investeringsbeslutning for settefiskanlegget."
+   ]
+  },
+  "v-vega": {
+   "source": "v-vegakilde",
+   "statement": "Vega og Vevelstad har startet et samarbeid om regnskap og lønn og hjelper hverandre ved behov.",
+   "quotes": [
+    "Vega og Vevelstad har tjuvstartet dette samarbeidet og utveksler kompetanse og bistår hverandre ved behov."
+   ]
+  }
+ },
+ "own_sources": {
+  "v-regler": {
+   "publisher": "Vevelstad kommune",
+   "title": "Økonomiplan 2026–2029, kommunedirektørens forslag: Handlingsregler",
+   "url": "https://pub.framsikt.net/2026/vevelstad/bm-2026-hpvevelstad26#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "v-ramme": {
+   "publisher": "Vevelstad kommune",
+   "title": "Økonomiplan 2026–2029, kommunedirektørens forslag: Driftsrammer",
+   "url": "https://pub.framsikt.net/2026/vevelstad/bm-2026-hpvevelstad26#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "v-inv": {
+   "publisher": "Vevelstad kommune",
+   "title": "Økonomiplan 2026–2029, kommunedirektørens forslag: Investeringer",
+   "url": "https://pub.framsikt.net/2026/vevelstad/bm-2026-hpvevelstad26#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "v-komm": {
+   "publisher": "Vevelstad kommune",
+   "title": "Økonomiplan 2026–2029, kommunedirektørens forslag: Kommunedirektørens kommentar",
+   "url": "https://pub.framsikt.net/2026/vevelstad/bm-2026-hpvevelstad26#/generic/summary/introduction/f4420272-14cf-4ad7-b4f4-d942f3281636-cn",
+   "read_on": "2026-12-24"
+  },
+  "v-syk": {
+   "publisher": "Vevelstad kommune",
+   "title": "Økonomiplan 2026–2029, kommunedirektørens forslag: Vevelstad sykehjem",
+   "url": "https://pub.framsikt.net/2026/vevelstad/bm-2026-hpvevelstad26#/generic/orgstructuremain/30/132",
+   "read_on": "2026-12-24"
+  },
+  "v-brev": {
+   "publisher": "Vevelstad kommune",
+   "title": "Høringsbrev om reguleringsplan Slåttvika, 16. desember 2026",
+   "url": "https://www.vevelstad.kommune.no/_f/p1/i055233e3-b11e-4e2e-83f0-4e20f0b5e34e/horingsbrev-slattvika.pdf",
+   "read_on": "2026-12-24"
+  },
+  "v-hbrev": {
+   "publisher": "Vevelstad kommune",
+   "title": "Høringsbrev om reguleringsplan Hesstun, 16. desember 2026",
+   "url": "https://www.vevelstad.kommune.no/_f/p1/iebc29370-6c44-4f97-9f2f-327e730bf958/forslag-til-reguleringsplan-hesstun-horing-og-offentlig-ettersyn-kopi.pdf",
+   "read_on": "2026-12-24"
+  },
+  "v-nve": {
+   "publisher": "Vevelstad kommune",
+   "title": "Notat til NVE etter befaring 29. august 2023",
+   "url": "https://webfileservice.nve.no/API/PublishedFiles/Download/804959be-2188-454e-858f-ebe27919617f/202224742/3441366",
+   "read_on": "2026-12-24"
+  },
+  "v-vegakilde": {
+   "publisher": "Vega kommune",
+   "title": "Økonomiplan 2027–2030, vedtatt: Sentraladministrasjon",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/budsa/orgstructuremain/10",
+   "read_on": "2026-12-24"
+  }
+ }
+}

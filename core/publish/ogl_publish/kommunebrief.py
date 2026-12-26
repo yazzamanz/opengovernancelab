@@ -43,7 +43,8 @@ KINDS = ("fakta", "analyse", "forslag")
 STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavklart")
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry"}   # ids, dates and marks
+UNREAD = "council_unread"   # only on a kommune's brief, and only when the council's own decision on the budget could not be read (issue #635)
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", UNREAD}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -197,6 +198,14 @@ def fingerprint(values: Mapping[str, float]) -> str:
     return hashlib.sha256("\n".join(f"{name}={values[name]!r}" for name in sorted(values)).encode()).hexdigest()
 
 
+def _is_basis(told: Any) -> bool:
+    """What was read in the place of the council's decision: a document in words and its day, or ``read`` null when no budget could be read at all."""
+    if not isinstance(told, Mapping) or set(told) != {"read", "dated"}:
+        return False
+    read, dated = told["read"], told["dated"]
+    return dated is None if read is None else isinstance(read, str) and 10 <= len(read.strip()) <= 160 and not loose_digits(read) and (dated is None or _is_day(dated))
+
+
 def _texts(part: Any) -> Iterator[str]:
     """Every string of the brief that a reader may meet."""
     if isinstance(part, str):
@@ -254,12 +263,32 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
+_DECIDED = re.compile(r"(?:\b|budsjett)ved(?:tatt|tak|tok|teke|tekne)\w*", re.I)
+_NOT_DECIDED = re.compile(r"forsl[aå]g|framlegg|innstilling|\binnst\b|tilråding|formannskap|kommunedirektør|rådm[aåe]nn|(?:til|for|før) vedtak|vedtak skjer|forventet vedtak|vedtak(?:es|ast)\b|(?:vert|blir) ved(?:teke|tatt)", re.I)
+_BUDGET_YEAR = re.compile(r"budsjett\w*(?: for)? (20\d\d)", re.I)
+_PLAN_FROM = re.compile(r"(?:økonomiplan|økonomi- og handlingsplan|handlingsprogram)\w*(?: for)? (20\d\d)\s*[-–]", re.I)   # asked only where no budget year stands: a plan can begin the year after its budget
+_MINUTES = re.compile(r"(?:protokoll|møtebok)\b.*(?:kommunestyr|bystyr|heradsstyr).*(?:oktober |november |desember |\b\d\d?\.\s?1[0-2]\.\s?)(20\d\d)", re.I)
+
+
+def names_council_decision(title: str, written_on: str) -> bool:
+    """True when a source's title says that it is the kommunestyre's own decision on the budget that is next, or the one in force.
+
+    The budget for a year is decided in the last months of the year before, so a text written from November on is about next year's.
+    The minutes of a council's meeting in those months count too. The title is all the build has; that the document says so is for
+    the reader of the draft to check."""
+    day = date.fromisoformat(written_on)
+    year = day.year + (day.month >= 11)
+    if (minutes := _MINUTES.search(title)) and int(minutes[1]) == year - 1:
+        return True
+    return str(year) in (_BUDGET_YEAR.findall(title) or _PLAN_FROM.findall(title)) and bool(_DECIDED.search(title)) and not _NOT_DECIDED.search(title)
+
+
 def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
     ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
     ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
-    if set(brief) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
+    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
         return _check(brief, figures, key, more)
@@ -322,6 +351,10 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     for d in brief["decisions"]:
         if len(d["options"]) < 2 or len({o["field"] for o in d["options"]}) < 2:
             reasons.append("decision_without_alternatives")
+    if brief.get(UNREAD) is not None and not _is_basis(brief[UNREAD]):
+        reasons.append("council_unread_not_told")
+    if brief["kind"] == KIND and brief.get(UNREAD) is None and not any(names_council_decision(s["title"], brief["written_on"]) for s in sources.values()):
+        reasons.append("council_decision_not_named")   # an old plan or a proposal would stand as the kommune's budget (issue #779)
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
@@ -338,4 +371,4 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
     return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
-            "facts": facts}, []
+            "facts": facts, **({UNREAD: brief.get(UNREAD)} if brief["kind"] == KIND else {})}, []

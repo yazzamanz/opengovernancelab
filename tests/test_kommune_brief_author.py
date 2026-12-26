@@ -1,0 +1,200 @@
+"""The program an agent writes the kommuner's summaries with (scripts/kommune_briefs/brief.py, issue #635). Nothing here asks the network."""
+
+import io
+import json
+import sys
+import urllib.error
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "kommune_briefs"))
+import asking  # noqa: E402
+import brief  # noqa: E402
+import national_facts  # noqa: E402
+
+DRAFTS = sorted((ROOT / "scripts" / "kommune_briefs" / "drafts").glob("*.json"))
+
+
+def a_draft(**changed):
+    said = {"kind": "analyse", "text": "Reserven er nesten brukt opp.", "facts": ["x"]}
+    draft = {"rests_on": "council", "state": "unread", "headline": dict(said), "summary": [dict(said)] * 2,
+             "changes": [{"title": "Ny skole", "when": "2027", "status": "vedtatt", "until": None, "fact": {**said, "kind": "fakta"}, "here": dict(said)}] * 2,
+             "patterns": [{**said, "title": "Lite å gå på"}] * 2,
+             "decisions": [{"title": "Hva skal bygges?", "when": "2027", "why": dict(said),
+                            "options": [{"field": f, "title": "Vent", "gives": "Kan gi tid.", "costs": "Bygget blir eldre.", "facts": ["x"]} for f in ("Bygg", "Økonomi")]}] * 2,
+             "unsure": ["Vi har ikke lest vedtaket."], "own_facts": {}, "own_sources": {}}
+    return {**draft, **changed}
+
+
+def said_of(text):
+    faults, look = brief.author_faults(a_draft(summary=[{"kind": "fakta", "text": text, "facts": ["x"]}] * 2), robek={})
+    return " ".join(faults), " ".join(look)
+
+
+def test_every_kommune_is_in_one_batch_or_done_or_left_to_another_session():
+    listed = brief.listed()
+    planned = [c for batch in listed["batches"] for c in batch]
+    assert len(planned) == len(set(planned)) and not set(planned) & set(listed["left_to_others"])
+    assert set(planned) | set(listed["left_to_others"]) | brief.done() == set(listed["kommuner"]) and len(listed["kommuner"]) == 357
+
+
+def test_no_national_fact_rests_on_a_site_that_refuses_programs():
+    assert not [s for s in brief.listed()["sources"].values() if "regjeringen.no" in s["url"] or "lovdata.no" in s["url"]]
+
+
+def test_the_drafts_are_of_known_kommuner_say_how_far_they_are_checked_and_are_not_in_the_build_yet():
+    codes = {p.stem for p in DRAFTS}
+    assert codes <= set(brief.listed()["kommuner"]) and not codes & brief.done()
+    for path in DRAFTS:
+        draft = json.loads(path.read_text("utf-8"))
+        assert draft["state"] in ("unread", "judged", "read") and draft["rests_on"] in (None, *brief.RESTS), path.stem
+
+
+def test_a_projection_told_as_fact_is_a_fault_and_one_with_an_owner_is_not():
+    assert "a projection told as fact" in said_of("Det blir {pop:80+:2040} eldre i 2040.")[0]
+    assert "a projection told as fact" in said_of("Tallet på barn faller fram til 2035.")[0]
+    assert "a projection told as fact" not in said_of("SSB venter {pop:80+:2040} eldre i 2040.")[0]
+
+
+def test_the_reader_is_shown_words_that_often_go_further_than_the_source():
+    look = said_of("Planen går opp bare hvis alle kutt virker.")[1]
+    assert "«bare»" in look and "money from the state" not in look
+    assert "money from the state" in said_of("Rammetilskuddet er lavere enn ventet.")[1]
+
+
+READ = {"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}
+
+
+@pytest.mark.parametrize(("rests", "unread", "fault"), [("council", None, False), ("council", READ, True), ("proposal", None, True), ("proposal", READ, False),
+                                                        ("proposal", {"read": None, "dated": None}, True), ("none", {"read": None, "dated": None}, False), (None, None, True)])
+def test_a_text_that_does_not_rest_on_the_councils_decision_says_what_was_read(rests, unread, fault):
+    faults, _ = brief.author_faults(a_draft(rests_on=rests, council_unread=unread), robek={})
+    assert any("council_unread" in f or "rests_on" in f for f in faults) is fault
+
+
+@pytest.mark.parametrize("unread", [READ, None])
+def test_what_was_read_in_place_of_the_councils_decision_goes_into_the_line(monkeypatch, unread):
+    monkeypatch.setattr(brief, "national", lambda *a: ({}, {}, {}))
+    monkeypatch.setattr(brief, "pages", lambda code: {})
+    line, faults = brief.line_of(a_draft(council_unread=unread), "1151", brief.Figures([], [], [], [], []), {"generated_by": {"model": "m", "version": "1"}})
+    assert line.get("council_unread") == unread and not any("not known" in f for f in faults)
+
+
+def test_every_draft_that_has_been_judged_says_what_it_rests_on():
+    for path in DRAFTS:
+        draft = json.loads(path.read_text("utf-8"))
+        if draft["state"] != "unread":
+            assert (draft["rests_on"] == "council") is (draft.get("council_unread") is None), path.stem
+
+
+def test_a_kommune_in_robek_is_told_so():
+    assert any("ROBEK" in f for f in brief.author_faults(a_draft(), robek={"listed": True, "as_of": "2026-10-09"})[0])
+    named = a_draft(summary=[{"kind": "fakta", "text": "Dere står i ROBEK.", "facts": ["x"]}] * 2)
+    assert any("9 October" not in x and "2027-03-01" in x for x in brief.author_faults(named, robek={"listed": False, "as_of": "2027-03-01"})[1])
+
+
+def test_a_quote_is_found_as_the_source_writes_it_and_a_changed_word_is_not():
+    page = "ADRESSE: https://x.no/a\n\nMeirforbruket må dekkjast\n inn | innan 2027 – seinast.\n"
+    assert brief.find("Meirforbruket må dekkjast inn innan 2027 - seinast.", [page])[0] == "Meirforbruket må dekkjast inn innan 2027 – seinast."
+    assert brief.find("Meirforbruket skal dekkjast inn innan 2027", [page]) is None
+
+
+class Answer(io.BytesIO):
+    """What a site sends."""
+
+
+def site(monkeypatch, robots, asked):
+    """A site whose robots.txt is these bytes, or an error with this code."""
+    def answer(address, timeout, is_page):
+        asked.append(address)
+        if address.endswith("/robots.txt"):
+            if isinstance(robots, int):
+                raise urllib.error.HTTPError(address, robots, "no", {}, None)
+            return Answer(robots)
+        return Answer(b"<p>Budsjettet</p>")
+    asking._rules.cache_clear()
+    monkeypatch.setattr(asking, "_open", answer)
+
+
+@pytest.mark.parametrize("url", ["https://lovdata.no/lov/2018-06-22-83", "https://www.regjeringen.no/no/id4/", "https://innsynpluss.onacos.no/x/moter", "https://prod01.elementscloud.no/x"])
+def test_sites_that_refuse_programs_are_never_asked(url, monkeypatch):
+    asked = []
+    site(monkeypatch, b"", asked)
+    assert brief.fetch("1151", url).startswith("NOT READ") and asked == []
+
+
+@pytest.mark.parametrize("robots", [403, 503, b"User-agent: *\nDisallow: /", b"\xef\xbb\xbfUser-agent: *\nDisallow: /", b"User-agent: ClaudeBot\nDisallow: /budsjett"])
+def test_a_site_that_closes_an_address_is_not_asked_for_it(robots, monkeypatch):
+    asked = []
+    site(monkeypatch, robots, asked)
+    assert "Do not go around it" in brief.fetch("1151", "https://www.x.kommune.no/budsjett") and asked == ["https://www.x.kommune.no/robots.txt"]
+
+
+@pytest.mark.parametrize("robots", [404, b"", b"User-agent: *\nDisallow: /innsyn"])
+def test_an_open_address_is_read(robots, monkeypatch):
+    site(monkeypatch, robots, [])
+    assert asking.get("https://www.x.kommune.no/budsjett") == b"<p>Budsjettet</p>"
+
+
+@pytest.mark.parametrize("to", ["https://www.regjeringen.no/no/id4/", "https://innsynpluss.onacos.no/x", "https://closed.no/a"])
+def test_a_redirect_to_a_closed_site_is_not_followed(to, monkeypatch):
+    site(monkeypatch, b"User-agent: *\nDisallow: /", [])
+    with pytest.raises(asking.Refused):
+        asking._Redirects(True).redirect_request(asking.urllib.request.Request("https://www.x.kommune.no/a"), None, 302, "", {}, to)
+
+
+def test_the_facts_per_kommune_say_what_the_sources_numbers_say():
+    assert national_facts.report("  1822  Leirfjord     6    -20,5 %    12,0 %   -3 %") == {"1822": (6, -20.5, 12.0)}
+    assert "er ventet å vokse" in national_facts.tf("X", 6, -20.5, 12.0) and "mye mer enn" in national_facts.tf("X", 6, -20.5, -5.0)
+    assert national_facts.sone("X", {"5"}) == "X er i sonen uten arbeidsgiveravgift i 2027." and national_facts.sone("X", {"1"}) is None
+    assert national_facts.sone("X", {"1", "2"}).startswith("Deler av X")
+    assert national_facts.dsb("X", "2024", "Nei", "Ja") == ("X svarer selv: helhetlig risiko- og sårbarhetsanalyse er fra 2024, siste øvelse var ikke holdt. "
+                                                             "Har kommunen øvd på å nå innbyggerne på andre måter når strøm, telefon og nett er borte lenge? Ja.")
+
+
+def test_a_summary_no_third_reader_has_seen_is_not_added(monkeypatch, capsys):
+    monkeypatch.setattr(brief, "draft_of", lambda code: a_draft())
+    monkeypatch.setattr(brief, "judge", lambda *a: ({}, [], []))
+    monkeypatch.setattr(brief, "figures_for", lambda codes: None)
+    before = brief.LINES.read_text("utf-8")
+    assert brief.add(["1151"], {}) == 1 and "NOT ADDED" in capsys.readouterr().out and brief.LINES.read_text("utf-8") == before
+
+
+def test_a_whole_number_is_the_builds_and_not_the_exports():
+    assert repr(brief.as_built(7.0)) == "7" and brief.as_built(3.9) == 3.9 and brief.as_built(None) is None
+
+
+def test_a_pdf_is_kept_as_it_lies_and_column_by_column_so_that_a_quote_from_a_page_in_columns_is_found(monkeypatch, tmp_path):   # issue #779
+    monkeypatch.setattr(brief, "WORK", tmp_path)
+    monkeypatch.setattr(brief.asking, "refusal", lambda url: None)
+    monkeypatch.setattr(brief.asking, "get", lambda url: b"%PDF-1.7")
+    lies, columns = b"Kommunen skal    Andre ord\nspare penger.    her.", "Kommunen skal\nspare penger.\nAndre ord\nher.".encode()
+    monkeypatch.setattr(brief.subprocess, "run", lambda how, **_: type("Ran", (), {"stdout": lies if "-layout" in how else columns})())
+    brief.fetch("4032", "https://example.no/plan.pdf")
+    texts = brief.pages("4032")[brief.address("https://example.no/plan.pdf")]
+    assert len(texts) == 2 and brief.find("Kommunen skal spare penger.", texts) and brief.find("Kommunen skal Andre ord", texts)
+
+
+def test_what_the_kommune_answered_is_told_as_its_answer_and_a_question_without_one_is_left_out(monkeypatch):   # issue #733
+    def asked(name: str, **figure: str | None) -> dict:
+        return {"id": name, "asked": "Har kommunen øvd?", "basis": "self_reported", "publisher": "Direktoratet for samfunnssikkerhet og beredskap (DSB)", "figures": [{"period": "2026", "text": None, "mark": None, **figure}], "ties": []}
+    monkeypatch.setattr(brief, "live", lambda code: {"outlook": [asked("dsb-ku-a", text="Nei"), asked("dsb-ku-b", mark="Ikke besvart"), {**asked("else", text="Ja"), "basis": "measured"}]})
+    monkeypatch.setattr(brief, "_kostra", lambda table: {})
+    facts = brief.national("4032", brief.listed())[0]
+    assert facts["dsb-ku-a"]["statement"] == "Fyresdal svarte selv i 2026 på spørsmålet «Har kommunen øvd?»: Nei." and not {"dsb-ku-b", "else"} & set(facts)
+
+
+def test_the_climate_is_told_in_words_and_only_which_way_the_figure_points(monkeypatch):   # issue #636
+    def shown(name: str, *figures: dict) -> dict:
+        return {"id": f"climate-{name}", "asked": "", "basis": "modelled", "publisher": "Norsk klimaservicesenter", "page": "https://klimaservicesenter.no/", "unit": "centimeter", "note": None, "ties": [],
+                "figures": [{"period": "2100", "value": None, "text": None, "mark": None, "url": None, **f} for f in figures]}
+    monkeypatch.setattr(brief, "live", lambda code: {"outlook": [
+        shown("sea-level", {"value": -3}), shown("snow-season", {"text": "Kort eller ingen skisesong"}), shown("landslide", {"text": "Flere jord- og flomskred som følge av mer regn"}),
+        shown("heavy-rain-days", {"period": "2071-2100", "text": "9–14 dager per år"}, {"period": "1991-2020", "value": 6}), shown("something-new", {"value": 1})]})
+    told = {r["id"]: r for r in brief.climate("4032")}
+    assert set(told) == {"climate-sea-level", "climate-landslide", "climate-heavy-rain-days"}
+    assert "ikke stiger" in told["climate-sea-level"]["statement"] and told["climate-sea-level"]["behind"] == "2100: -3 centimeter"
+    assert "flere døgn" in told["climate-heavy-rain-days"]["statement"] and told["climate-heavy-rain-days"]["behind"].startswith("1991-2020: 6")
+    assert not any(ch.isdigit() for r in told.values() for ch in r["statement"].replace("2100", ""))

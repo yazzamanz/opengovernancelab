@@ -9,12 +9,13 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
-| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536, #559; PR #130 |
+| [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536, #559, #773; PR #130 |
 | [docs/design/2026-12-21-democracy-2-0-the-development-loop.md](design/2026-12-21-democracy-2-0-the-development-loop.md) | design | proposed | 2026-12-21 | issues #121, #125, #147, #151, #152, #153, #157, #159, #160, #161, #162, #165, #185, #191; PR #192 |
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
 | [docs/design/2026-12-24-first-principles-until-the-beta.md](design/2026-12-24-first-principles-until-the-beta.md) | design | proposed | 2026-12-24 | issues #160, #161, #464, #470, #583, #584, #585, #590; PRs #552, #586, #589 |
 | [docs/design/2026-12-25-faults-in-the-rules.md](design/2026-12-25-faults-in-the-rules.md) | design | proposed | 2026-12-25 | issues #554, #559, #697 |
+| [docs/design/2026-12-26-triage-of-reports.md](design/2026-12-26-triage-of-reports.md) | design | proposed | 2026-12-26 | issues #131, #536, #605, #609, #773 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |
@@ -28,20 +29,24 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/research/2026-12-19-service-to-law-linking-norway.md](research/2026-12-19-service-to-law-linking-norway.md) | research | proposed | 2026-12-19 | issues #8, #9, #23 |
 | [docs/research/2026-12-19-norwegian-consultations-and-bills-data.md](research/2026-12-19-norwegian-consultations-and-bills-data.md) | research | proposed | 2026-12-19 | issues #119, #121 |
 | [docs/research/2026-12-20-value-cases-on-current-foundation.md](research/2026-12-20-value-cases-on-current-foundation.md) | research | proposed | 2026-12-20 | issues #116, #117, #118, #119, #120, #121, #122, #123, #124 |
+| [docs/research/2026-12-25-form-home-care-checklist.md](research/2026-12-25-form-home-care-checklist.md) | research | proposed | 2026-12-25 | issue #596 |
 | [docs/notes/project-knowledge-base.md](notes/project-knowledge-base.md) | notes | draft | 2026-12-18 | PRs #21, #22, #25 |
 | [docs/notes/2026-12-21-backlog-groomed.md](notes/2026-12-21-backlog-groomed.md) | notes | draft | 2026-12-21 | issues #8, #9, #10, #13, #14, #16, #18, #36, #37, #96, #116, #117, #118, #119, #121, #123, #124, #125, #127, #147, #157, #160, #161, #162, #174, #176, #179, #180, #181, #182, #183, #185; PRs #177, #184, #186, #187 |
 | [docs/notes/2026-12-21-observer-first-session.md](notes/2026-12-21-observer-first-session.md) | notes | draft | 2026-12-21 | issues #122, #151, #152, #153, #161, #165, #166, #171, #176, #198, #199, #200 |
 | [docs/notes/2026-12-21-handover-to-a-new-account.md](notes/2026-12-21-handover-to-a-new-account.md) | notes | draft | 2026-12-21 | issues #96, #120, #121, #147, #151, #152, #153, #157, #159, #160, #161, #162, #163, #165, #166, #171, #174, #176; PRs #148, #169, #170 |
+| [docs/notes/2026-12-25-kommune-summaries-by-an-agent.md](notes/2026-12-25-kommune-summaries-by-an-agent.md) | notes | draft | 2026-12-25 | issues #160, #582, #583, #635, #668, #669, #691; PRs #413, #672, #714, #722, #726, \#739 |
 | [docs/adr/0001-national-core-vs-tenant-configuration.md](adr/0001-national-core-vs-tenant-configuration.md) | adr | proposed | 2026-12-18 | PR #22 |
 | [docs/adr/0002-builds-read-only-database-and-read-api.md](adr/0002-builds-read-only-database-and-read-api.md) | adr | proposed | 2026-12-20 | issues #37, #96, #116, #117, #118, #119, #120, #121, #122, #123, #124, #125 |
 | [docs/adr/0003-static-export-for-hosts-without-a-server.md](adr/0003-static-export-for-hosts-without-a-server.md) | adr | proposed | 2026-12-20 | issues #116, #118, #124, #125; PRs #128, #129 |
 | [docs/contract/CONTRACT.md](contract/CONTRACT.md) | contract | proposed | 2026-12-18 | issues #3, #5, #7, #10, #11, #12, #13, #14, #15, #18, #39, #41, #43, #51, #53, #56, #58, #59, #60, #61, #62, #63, #64, #70, #71, #72, #73, #74, #75, #76, #87, #89, #90, #92, #94, #100, #102, #108, #110, #111, #112, #113, #114, #125, #116, #118, #117, #123, #120, #122, #119, #121, #23, #209; PRs #21, #22, #26, #32, #34, #35, #38, #42, #44, #45, #49, #50, #52 |
 | [docs/lab/public-services-lab-2026-12-18.md](lab/public-services-lab-2026-12-18.md) | lab | draft | 2026-12-18 | issues #6, #9; PRs #21 |
+| [docs/lab/2026-12-26-lessons-from-readers-ideas.md](lab/2026-12-26-lessons-from-readers-ideas.md) | lab | proposed | 2026-12-26 | issues #131, #773 |
 | [docs/lab/2026-12-21-failure-mode-test-batteries.md](lab/2026-12-21-failure-mode-test-batteries.md) | lab | proposed | 2026-12-21 | issues #122, #198, #201, #202, #214, #223, #224, #226, #232, #233, #253, #254, #255, #256, #257, #258, #259; PRs #239 |
 | [docs/lab/2026-12-21-legal-check-agent.md](lab/2026-12-21-legal-check-agent.md) | lab | proposed | 2026-12-21 | issues #96, #116, #122, #198, #215, #254, #256, #327; PRs #260, #288, #315 |
 | [docs/lab/2026-12-21-acceptance-tests-from-the-reports.md](lab/2026-12-21-acceptance-tests-from-the-reports.md) | lab | proposed | 2026-12-21 | issues #122, #198, #214, #215, #216, #217, #219, #220, #226, #232, #233, #234, #235 |
 | [docs/lab/2026-12-21-building-permit-checklists.md](lab/2026-12-21-building-permit-checklists.md) | lab | proposed | 2026-12-21 | issues #116, #122, #198, #215, #253, #254, #319, #339; PRs #288, #315, #324, #328, #351 |
 | [docs/lab/2026-12-21-passive-duties-hand-reading.md](lab/2026-12-21-passive-duties-hand-reading.md) | lab | proposed | 2026-12-21 | issues #254, #122, #214; PRs #239, #260 |
+| [docs/lab/2026-12-25-third-reading-health-circular-sharper.md](lab/2026-12-25-third-reading-health-circular-sharper.md) | lab | proposed | 2026-12-25 | issues #706, #152 |
 | [docs/lab/2026-12-25-must-get-nursing-home.md](lab/2026-12-25-must-get-nursing-home.md) | lab | proposed | 2026-12-25 | issue #691 |
 | [docs/lab/2026-12-25-goal-or-way-kindergarten.md](lab/2026-12-25-goal-or-way-kindergarten.md) | lab | proposed | 2026-12-25 | issue #691 |
 | [docs/lab/2026-12-24-duties-and-the-services-that-meet-them.md](lab/2026-12-24-duties-and-the-services-that-meet-them.md) | lab | proposed | 2026-12-24 | issues #641, #603, #606, #233 |

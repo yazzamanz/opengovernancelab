@@ -14,6 +14,7 @@ import pytest
 from ogl_publish import plainpages
 from ogl_publish.build import _NOT_FOR_THESE, OPEN_DOCUMENTS
 from ogl_publish.export import export
+from ogl_publish.modeltext import day_nb
 from ogl_publish.portal import page
 from ogl_publish.store import load
 
@@ -87,6 +88,22 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     listed = re.findall(r"<loc>https://example\.org/(.*?)</loc>", (folder / "sitemap.xml").read_text("utf-8"))
     assert set(listed) == {f for f in found if f.startswith("les/")} | {""}
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
+
+
+def test_the_page_about_the_project_has_the_model_and_the_day_of_the_view(folder):
+    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else."""
+    written, model = re.search(r'ABOUT_TEXT = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src/about.js").read_text("utf-8")).groups()
+    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
+
+
+def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):
+    """Issue #761. The host shows 404.html at any depth, so every link starts at the root and leads to a page that is there."""
+    text = (folder / "404.html").read_text("utf-8")
+    assert '<html lang="nb">' in text and "<h1>Vi fant ikke siden</h1>" in text and 'content="noindex"' in text
+    links = re.findall(r'<a [^>]*?href="([^"]+)"', text)
+    assert {"/", "/les/index.html"} <= set(links) and all(link.startswith("/") for link in links)
+    assert all((folder / (urldefrag(link)[0].lstrip("/") or "index.html")).is_file() for link in links)
+    assert "404" not in (folder / "sitemap.xml").read_text("utf-8")
 
 
 def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
@@ -276,7 +293,7 @@ def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
         assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
-        if path.name != "index.html":
+        if path.name not in ("index.html", "om-prosjektet.html"):   # the page about the project shows nothing from a source
             assert "Åpne kilden: " in text, path
     core = (SITE / "src" / "core.js").read_text("utf-8")
     listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)

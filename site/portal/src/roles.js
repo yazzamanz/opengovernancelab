@@ -6,19 +6,19 @@ const rolePage = (() => {
   const SHOWN = 5;
   // Where each role takes a decision further: the workbench where there is one, otherwise the list the work starts from.
   const ON = { folkevalgt: ["formotet", "Gjør deg klar til møtet"], departement: ["departementer", "Åpne siden til departementet ditt"],
-    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["law-decisions", "Se hva Stortinget har vedtatt"],
-    naering: ["changed-sections/forms", "Se endrede paragrafer med skjemaer"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
+    utreder: ["arbeidsbenk/paragraf", "Utred alternativene for en paragraf på arbeidsbenken"], horingsinstans: ["horinger", "Velg en høring og skriv svaret på arbeidsbenken"], storting: ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat om en paragraf"],
+    naering: ["arbeidsbenk/naering", "Lag et kundevarsel om en endring"], jurist: ["duties", "Se mulige plikter, lov for lov"], skjemaeier: ["arbeidsbenk/skjema", "Gå gjennom skjemaene på arbeidsbenken"] };
   const law = r => docName(r.title, r.short_title), changed = r => "Loven sist endret" + (r.in_force ? " med virkning fra " + day(r.in_force) : "");
   const row = (to, words, under, ...more) => el("li", {}, to ? link(to, words) : words, under ? el("div", { class: "soft" }, under) : null, more);
-  const sectionRow = under => r => row("section/" + enc(r.section_id), law(r) + " " + sectionHead(r.number) + (sectionOwnTitle(r.number, r.section_title) ? " " + sectionOwnTitle(r.number, r.section_title) : ""), changed(r) + under(r));
-  const changedList = async (get, on, title, lead, under, all, words) => { const body = await get("/changed-sections", { on, limit: SHOWN });
-    return { title, lead, rows: body.data.map(sectionRow(under)), all: [all, words] }; };
+  const sectionRow = (under, at = "section/") => r => row(at + enc(r.section_id), law(r) + " " + sectionHead(r.number) + (sectionOwnTitle(r.number, r.section_title) ? " " + sectionOwnTitle(r.number, r.section_title) : ""), changed(r) + under(r));
+  const changedList = async (get, on, title, lead, under, all, words, at) => { const body = await get("/changed-sections", { on, limit: SHOWN });
+    return { title, lead, rows: body.data.map(sectionRow(under, at)), all: [all, words] }; };
   const several = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
   // Each gives the heading, one line on what the list is, the rows, and the way to all of them.
   const READY = {
     folkevalgt: async get => { const [body, all] = await Promise.all([get("/decision-sheets"), get("/kommuner")]), names = new Map(all.data.map(k => [k.region_code, k.region_name])), home = mineKommune();
       const cases = body.data.filter(s => s.region_code && kiMarked(s)).sort((a, b) => (home ? (b.region_code === home.code) - (a.region_code === home.code) : 0));
-      return { title: "Saker å gjøre seg klar til", lead: "Sakene er skrevet av KI. Ikke validert. Vi har saker for bare noen få kommuner ennå.", all: ["formotet", "Se alle sakene"], rows: cases.slice(0, SHOWN).map(s => row(meetingAddress(s), s.question, names.get(s.region_code) || "")) }; },
+      return { title: "Saker å gjøre seg klar til", lead: "Sakene er skrevet av KI. Ikke validert. Vi har saker for bare noen få kommuner ennå.", all: ["formotet", "Se alle sakene"], more: el("p", {}, link(caseAt(home ? home.code : ""), "Sjekk sakspapirene du har fått, også når kommunen din ikke er med her")), rows: cases.slice(0, SHOWN).map(s => row(meetingAddress(s), s.question, names.get(s.region_code) || "")) }; },
     departement: async get => { const all = (await get("/ministries")).data.filter(m => /departementet$|^Statsministerens kontor$/.test(m.ministry));   // Lovdata names Stortinget here too
       return { title: "Siden til hvert departement", lead: "Velg departementet ditt. Lovene og forskriftene er dem Lovdata oppgir at departementet har ansvar for.", all: ["departementer", "Se departementene side om side"],
         rows: all.sort((a, b) => a.ministry.localeCompare(b.ministry, "nb")).map(m => row("departementer/" + enc(m.ministry), m.ministry, several(m.laws, "lov", "lover") + " · " + several(m.regulations, "sentral forskrift", "sentrale forskrifter"))) }; },
@@ -33,8 +33,8 @@ const rolePage = (() => {
           ...(dated ? [] : undated(d).slice(0, SHOWN)).map(c => row("arbeidsbenk/horing/" + enc(c.id), c.title, "Lagt ut " + day(c.published)))] }; },
     storting: async get => { const body = await get("/law-decisions", { limit: SHOWN });
       return { title: "Siste lovvedtak", lead: "Forslaget, innstillingen, behandlingen og voteringene for hver sak.", all: ["law-decisions", "Se alle lovvedtakene"],
-        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)) }; },
-    naering: get => changedList(get, "forms", "Endrede paragrafer som skjemaer bygger på", "Hvert skjema oppgir paragrafen som hjemmel. Vi vet ikke om endringen betyr noe for skjemaet.", r => " · " + several(r.forms, "skjema", "skjemaer"), "changed-sections/forms", "Se alle med skjemaer"),
+        rows: body.data.map(r => row("law-decision/" + enc(r.law_decision_id), r.case_title, r.act_short_title || null)), more: el("p", {}, link("landet", "Se kravene til kommunene og økonomien deres for hele landet")) }; },
+    naering: get => changedList(get, "forms", "Endrede paragrafer som skjemaer bygger på", "Hvert skjema oppgir paragrafen som hjemmel. Vi vet ikke om endringen betyr noe for skjemaet.", r => " · " + several(r.forms, "skjema", "skjemaer"), "arbeidsbenk/naering", "Se alle, etter når endringen gjelder", "arbeidsbenk/naering/"),
     jurist: get => changedList(get, "duties", "Endrede paragrafer som kan legge en plikt på kommunen", "Et program har funnet ord som kan bety en plikt. Ingen har validert treffene.", () => "", "changed-sections/duties", "Se alle med mulige plikter"),
     skjemaeier: async get => { const [forms, links] = await Promise.all([get("/forms", null, everyRow), get("/forms-not-in-packs", null, everyRow)]), owner = new Map(forms.data.map(f => [f.id, f])), by = new Map();
       for (const l of links.data) { const f = owner.get(l.form_id); if (f && f.owner_organisation_number) by.set(f.owner_organisation_number, { name: f.owner_name, forms: (by.get(f.owner_organisation_number) || { forms: new Set() }).forms.add(f.id) }); }
@@ -62,7 +62,8 @@ const rolePage = (() => {
     if (!READY[role]) return null;
     const waits = () => el("div", {}, el("p", { class: "soft", role: "status" }, "Henter …")), top = waits(), under = waits();
     under.setAttribute("data-own-sources", "");   // the list names its own sources, so foot() puts no line of the build's sources under the heading, over a challenge that rests on others
-    return { nodes: [top, under], done: Promise.all([said(role, top), ready(role, under)]) };
+    const choose = role === "folkevalgt" ? el("div", {}) : null;   // the member of a kommunestyre starts by choosing a kommune, a topic or both (topics.js)
+    return { nodes: [choose, top, under].filter(Boolean), done: Promise.all([choose ? topicPages.chooseHere(choose) : null, said(role, top), ready(role, under)]) };
   }
   return { parts };
 })();

@@ -12,7 +12,7 @@ each other. A figure this module has no selection for gets no part, and keeps it
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 from urllib.parse import quote
 
@@ -92,6 +92,14 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
     return {"label": f"{words[0].upper()}{words[1:]}, {year}" + (", landet" if region == COUNTRY_OF_KOMMUNER else ""),
             "url": _address(KEY_FIGURES, [("valueCodes[KOKkommuneregion0000]", region), ("valueCodes[KOKartkap0000]", code), ("valueCodes[ContentsCode]", "KOSbelopbrinv0000"), ("valueCodes[Tid]", year)]),
             "value": value, "rows": 1}
+
+
+def topic_figure(region: str, table: str, contents: str, choice: str | None, years: Iterable[str]) -> dict[str, Any]:
+    """One key figure of a topic for the last five of ``years``, the years SSB has it for: SSB answers 400 to a year the table does not have (issue #801).
+    ``choice`` is the value of the key figure table's own variable. No value is given: the reader sees several years."""
+    asked = sorted(years)[-5:]
+    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked),
+            "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *([("valueCodes[KOKartkap0000]", choice)] if choice else []), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
 
 
 def maintenance(region: str, year: str, value: float) -> dict[str, Any]:

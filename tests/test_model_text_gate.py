@@ -443,7 +443,7 @@ def test_the_build_keeps_what_passes_and_logs_the_rest_without_its_words(tmp_pat
     assert failed(build) == []
     row, = build.rows("model_text")
     assert row["review_status"] == "unreviewed" and row["generated_by"] == {"model": "testmodell", "version": "1"}
-    assert row["mark"] == f"Svar fra KI (testmodell 1, {DAY}). Ikke validert."
+    assert row["mark"] == "Svar fra KI (testmodell 1, 21.12.2026). Ikke validert."
     assert build.notes["model_text"]["refused"] == [{"id": "d-2", "reasons": ["section_not_in_build"]}]
     assert "Hemmelig" not in json.dumps(build.notes) + json.dumps(build.checks)
     build.write(tmp_path / "builds")
@@ -501,9 +501,9 @@ def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_che
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
-    from ogl_publish.steps import changedsections, changes, euacts, screening
+    from ogl_publish.steps import changedsections, changes, changetexts, comingchanges, euacts, screening
 
-    for step in (changedsections, changes, euacts, screening):
+    for step in (changedsections, changes, changetexts, comingchanges, euacts, screening):
         monkeypatch.setattr(step, "run", lambda build, options: None)
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),

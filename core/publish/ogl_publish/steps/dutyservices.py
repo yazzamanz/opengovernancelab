@@ -26,7 +26,7 @@ from dataclasses import replace
 from typing import Any
 
 from ..build import Build
-from ..modeltext import REVIEW_STATUS, marking_faults
+from ..modeltext import REVIEW_STATUS, day_nb, marking_faults
 from ..tables import Column, Table
 from .lawgraph import INPUT
 from .moreduties import _spaces, files_with, lines_of
@@ -83,8 +83,7 @@ def line_faults(line: Mapping[str, Any], known: set[str]) -> list[str]:
 
 def mark(line: Mapping[str, Any]) -> str:
     named = lambda who: f"{who['model']} {who['version']}"  # noqa: E731
-    day = ".".join(str(int(part)) for part in reversed(line["written_on"].split("-")))
-    return (f"Lest av KI: {named(line['generated_by'])}, {day}. {named(line['also_read_by'])} leste paragrafen for seg og "
+    return (f"Lest av KI: {named(line['generated_by'])}, {day_nb(line['written_on'])}. {named(line['also_read_by'])} leste paragrafen for seg og "
             + ("svarte det samme. " if line["agreed"] else "svarte noe annet. En tredje lesning, også av KI, avgjorde. ") + "Ikke validert av et menneske.")
 
 

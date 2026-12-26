@@ -648,6 +648,9 @@ async function staticApi(path, params) {
   if (parts[0] === "building-checklists") return envelope(await file("building_checklists.json").catch(missing("Dette bygget har ingen sjekklister")), "building_checklists");  // DiBK's checklists for building permits
   if (parts[0] === "service-prototypes") return envelope(await file("service_prototypes.json").catch(missing("Dette bygget har ingen demoer")), "service_prototypes");  // demos of services, built by a language model
   if (parts[0] === "change-alternatives") return envelope(await file("change_alternatives.json").catch(missing("Dette bygget har ingen tekst om alternativer")), "change_alternatives");  // for and against each kind of alternative to a change in the law, by a language model
+  if (parts[0] === "background-texts") return envelope(await file("background_texts.json").catch(missing("Dette bygget har ingen tekst til et bakgrunnsnotat")), "background_texts");  // for and against each thing Stortinget can do, and questions to the minister, by a language model
+  if (parts[0] === "hazard-texts") return envelope(await file("hazard_texts.json").catch(missing("Dette bygget har ingen tekst til farekartet")), "hazard_texts");  // for and against each thing a kommune can do about a building in a hazard zone, by a language model
+  if (parts[0] === "notice-texts") return envelope(await file("notice_texts.json").catch(missing("Dette bygget har ingen tekst til et kundevarsel")), "notice_texts");  // for and against each way to warn clients of a change, and questions to the agency, by a language model
   if (parts[0] === "decision-sheets") {  // decisions a language model has set out, unreviewed: as today and other courses on the same points
     const { sheets, left_out } = await file("decision_sheets.json").catch(missing("Dette bygget har ingen beslutningsark"));
     return envelope(sheets, "decision_sheets", { left_out });
@@ -655,6 +658,10 @@ async function staticApi(path, params) {
   if (parts[0] === "kostra-functions") {  // SSB's spending per KOSTRA function, with the service types that name each; SSB's groups apart
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }
+  // The topics a member of a kommunestyre can choose: all of them, one kommune by kommune, or one kommune topic by topic.
+  if (parts[0] === "topics" && !parts[1]) return envelope(await file("topics.json").catch(missing("Dette bygget har ikke tall for temaene")), "topics");
+  if (parts[0] === "topics" && parts[2] === "kommuner") return envelope(await file("topics/" + encodeURIComponent(parts[1]) + ".json").catch(missing("Dette bygget har ikke temaet " + parts[1])), "topic_kommuner");
+  if (parts[0] === "kommuner" && /^\d{4}$/.test(parts[1] || "") && parts[2] === "topics") return envelope(await file("kommune_topics/" + parts[1] + ".json").catch(missing("Dette bygget har ikke tall for temaene i kommune " + parts[1])), "kommune_topics");
   if (parts[0] === "kommuner" && !parts[1]) {  // every kommune beside the others: residents today and in 2040, and what each line of cost came to
     const { kommuner, ...page } = await file("kommuner.json").catch(missing("Dette bygget har ikke kommunene side om side"));
     return envelope(kommuner, "kommuner", page);
@@ -711,6 +718,12 @@ async function staticApi(path, params) {
     return envelope(shown, "law_decisions", { ...page, sessions_read: all.sessions_read, law_decisions: all.decisions.length });
   }
   if (parts[0] === "hearings") return envelope(await file("hearings.json").catch(missing("Dette bygget har ingen høringer")), "hearings");
+  if (parts[0] === "coming-changes") {  // laws and regulations that are about to change, soonest first (issue #568)
+    const all = await file("coming_changes.json").catch(missing("Dette bygget har ingen liste over kommende endringer"));
+    if (params.on && !["kommune", "fylkeskommune"].includes(params.on)) throw new Error("on må være kommune eller fylkeskommune");
+    const [rows, page] = paged(params.on ? all.rows.filter(r => r.levels.includes(params.on)) : all.rows, params);
+    return envelope(rows, "coming_changes", { ...page, ...all.totals, patterns: all.patterns });
+  }
   if (parts[0] === "changed-sections") {  // sections whose note names the act that changed the law last, with what rests on each
     const all = await file("changed_sections.json"), column = { forms: "forms", "service-types": "service_types", duties: "duty_candidates" }[params.on];
     if (params.on && !column) throw new Error("on må være forms, service-types eller duties");
@@ -808,6 +821,10 @@ async function staticApi(path, params) {
                     comment_characters: c.comment_characters, last_changed: c.last_changed, page_url: c.page_url, section_url: c.section_url });
       }
       return envelope(rows, "section_comments", { comments: rows.length, sections: new Set(rows.map(r => r.section_id)).size });
+    }
+    if (parts[2] === "coming-changes") {
+      const [all, words] = await Promise.all([file("coming_changes.json"), file("coming_words.json")].map(f => f.catch(missing("Dette bygget har ingen liste over kommende endringer"))));
+      return envelope(all.rows.filter(r => r.document_id === doc.document.id).map(r => ({ ...r, parts: r.parts.map(p => ({ ...p, wording: words[p.id] || [] })) })), "document_coming_changes");
     }
     if (parts[2] === "changed-sections") return envelope((await file("changed_sections.json")).rows.filter(r => r.document_id === doc.document.id), "document_changed_sections");
     if (parts[2] === "changes") return envelope((doc.last_change || []).map(r => doc.origins ? { ...r, origin: doc.origins[r.act_id] || null } : r), "document_changes");

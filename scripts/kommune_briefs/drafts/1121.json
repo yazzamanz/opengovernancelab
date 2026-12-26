@@ -1,0 +1,455 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sykehjemmet er skjøvet ut av planen, men kommunestyret vil ha det tidligere",
+  "facts": [
+   "ti-ut",
+   "ti-fram"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Nye sykehjemsplasser skulle etter forrige plan stått klare i 2030. Nå er byggingen tatt ut av planen til og med 2030. Kommunestyret har bedt om å få vurdert om den kan komme tidligere likevel.",
+   "facts": [
+    "ti-ut",
+    "ti-klar",
+    "ti-fram"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, når målet i 2027 og faller under det fra 2028.",
+   "facts": [
+    "ti-ndr"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Å framskynde bygget krever derfor nye penger hvert år, ikke bare et lån. Driften av plassene koster langt mer enn renter og avdrag.",
+   "facts": [
+    "ti-kost",
+    "ti-ndr"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sykehjemmet er utsatt",
+   "when": "Neste økonomiplan",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren fant ikke rom til å bygge nytt sykehjem før etter 2030. Kommunestyret ba 9. desember 2026 om en vurdering av raskere bygging i neste økonomiplan.",
+    "facts": [
+     "ti-ut",
+     "ti-fram"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Uten nye plasser kan dere måtte kjøpe plasser i andre kommuner, og hjemmetjenesten får mer å gjøre. Be om at vurderingen også viser hva det koster å vente.",
+    "facts": [
+     "ti-vente",
+     "ti-fram"
+    ]
+   }
+  },
+  {
+   "title": "Felles ungdomsskole med Klepp",
+   "when": "August 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Time og Klepp planlegger en felles ungdomsskole på Kvernaland fra august 2027. Time blir vertskommune og får ansvaret for drift, ledelse og ansatte.",
+    "facts": [
+     "ti-ung"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Ansvaret blir deres, også for elevene fra Klepp. Avtalen bør si tydelig hvem som betaler når elevtall eller behov endrer seg.",
+    "facts": [
+     "ti-ung"
+    ]
+   }
+  },
+  {
+   "title": "Flere omsorgsboliger på Kvernaland",
+   "when": "Høsten og desember 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Utvidelsen av Kvernaland omsorgssenter skal stå klar høsten 2027. Et foreldreinitiativ og nye kommunale boliger åpner i desember samme år.",
+    "facts": [
+     "ti-kvern"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Mye skal bemannes på få måneder, samtidig som tjenesten skal spare. Følg med på om rekrutteringen holder tritt med åpningene.",
+    "facts": [
+     "ti-kvern",
+     "ti-spar"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Behovet vokser mens bygget venter",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere på 80 år og eldre er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} i 2030 og videre til {pop:80+:2040} i 2040. Andelen som bor på institusjon, er alt lavere enn i landet, og kommunen venter at dekningen faller videre.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "inst",
+    "ti-vente"
+   ]
+  },
+  {
+   "title": "Kommunen venter mye sterkere vekst enn SSB",
+   "kind": "analyse",
+   "text": "SSB venter {pop:all:2030} innbyggere i 2030. Kommunens egen framskriving gir omtrent dobbelt så sterk vekst og klart flere barnehagebarn. Likevel er pengene til å utvide Ådalen barnehage tatt ut av planen, og undersøkelsen av grunnen er utsatt til 2028.",
+   "facts": [
+    "pop:all:2030",
+    "ti-vekst",
+    "ti-aadalen",
+    "ti-grunn"
+   ]
+  },
+  {
+   "title": "Innsparingen kommer før tiltakene",
+   "kind": "analyse",
+   "text": "For en god del av sparekravet fram til 2028 er tiltakene ikke bestemt. Budsjettet regner også med et mindre beløp spart med kunstig intelligens fra 2027, mens strategien for den først skal lages nå.",
+   "facts": [
+    "ti-spar",
+    "ti-ki",
+    "ti-kistrat"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Skal sykehjemmet bygges tidligere?",
+   "when": "Neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen mangler penger til å nå sitt eget mål for resultatet i 2030, også før utgiftene til et nytt sykehjem er regnet med.",
+    "facts": [
+     "ti-kost",
+     "ti-ndr"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Få utredet eiendomsskatt på næringseiendom, slik kommunedirektøren foreslo",
+     "gives": "Kan gi store inntekter hvert år uten skatt på boliger.",
+     "costs": "Bedriftene får høyere utgifter, og noen kan velge andre kommuner.",
+     "facts": [
+      "ti-skatt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør Klepp om dere kan planlegge plasser sammen",
+     "gives": "Klepp planlegger også et stort sykehjem, og kunnskap og folk kan deles.",
+     "costs": "Bygget i Klepp kommer sent, og noen får lengre vei til familien.",
+     "facts": [
+      "ti-klepp",
+      "ti-vente"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk trening og tilrettelegging hjemme fra 2027",
+     "gives": "Flere kan klare seg hjemme lenger mens bygget venter.",
+     "costs": "Erstatter ikke plasser til dem som trenger tilsyn hele døgnet.",
+     "facts": [
+      "ti-vente",
+      "hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal skje med Hognestad skole?",
+   "when": "Ny skolebruksplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret tok pengene til branntiltak ved skolen ut av budsjettet for 2027. Det ba samtidig om vedlikehold så skolen drives lovlig til en ny skolebruksplan er behandlet.",
+    "facts": [
+     "ti-hogn"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Få prisen på trygg og lovlig drift i mange år framover",
+     "gives": "Dere velger ut fra hele kostnaden, ikke bare neste reparasjon.",
+     "costs": "Undersøkelsen tar tid, og uroen for elever og foreldre varer lenger.",
+     "facts": [
+      "ti-hogn"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Prøv felles lærere og aktiviteter med en naboskole",
+     "gives": "Elevene får et større fagmiljø uten å bytte skole.",
+     "costs": "Løser ikke det som må gjøres med bygget.",
+     "facts": [
+      "ti-hogn"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Spør elever, foreldre og bygda før forslaget er ferdig",
+     "gives": "Dere får vite hva skolen betyr for stedet.",
+     "costs": "Kan skape forventninger dere ikke kan innfri.",
+     "facts": [
+      "ti-hogn"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere spare uten at tjenestene blir dårligere?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Time er alt blant de mest effektive kommunene. Kommunen skriver selv at nye kutt lettere vil merkes av innbyggerne.",
+    "facts": [
+     "ti-eff",
+     "ti-spar"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La KI skrive utkast til notater og sortere post, og mål tiden før og etter",
+     "gives": "Kan gi ansatte mer tid til folk.",
+     "costs": "Krever opplæring og trygg behandling av opplysninger.",
+     "facts": [
+      "ti-kistrat"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del løsninger og innkjøp med de andre Jær-kommunene",
+     "gives": "Dere slipper å prøve ut alt selv.",
+     "costs": "Felles valg tar lengre tid.",
+     "facts": [
+      "ti-kistrat"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Planen sier ikke tydelig om kommunestyret sluttet seg til utredningen av eiendomsskatt på næring. Vedtaket nevner den ikke for seg.",
+  "Framskrivingene av barnetall og folketall er usikre. De avhenger av hvor raskt det bygges boliger.",
+  "Kommunestyret mener inntektene fra 2028 blir bedre enn før antatt. Det er en vurdering, ikke penger som er sikret."
+ ],
+ "own_facts": {
+  "ti-ut": {
+   "source": "inv",
+   "statement": "Nytt byggetrinn for sykehjem er tatt ut av handlings- og økonomiplanen for 2027 til 2030 på grunn av høyere renter og stram økonomi, selv om behovet er reelt.",
+   "quotes": [
+    "Bygging av nytt sjukeheimstrinn er difor prioritert ut av denne handlings- og økonomiplanen, sjølv om behovet er reelt."
+   ]
+  },
+  "ti-klar": {
+   "source": "helse",
+   "statement": "I forrige økonomiplan var det planlagt at nye sykehjemsplasser skulle være ferdige i 2030.",
+   "quotes": [
+    "i førrige økonomiplan planlagt å ferdigstilla nye sjukeheimsplassar i 2030"
+   ]
+  },
+  "ti-fram": {
+   "source": "vedtak",
+   "statement": "Kommunestyret ba 9. desember 2026 kommunedirektøren vurdere å framskynde byggingen av nytt sykehjem i neste økonomiplan.",
+   "quotes": [
+    "Kommunestyret behandla 09.12.2026 to saker tilknytt årsbudsjettet for 2027.",
+    "Kommunestyret bed kommunedirektøren vurdere moglegheita for å framskunde bygginga av ny sjukeheim i neste økonomiplan."
+   ]
+  },
+  "ti-ndr": {
+   "source": "drift",
+   "statement": "Netto driftsresultat er lik kommunens mål i 2027, under målet fra 2028 og rundt halvparten av målet i 2030.",
+   "quotes": [
+    "Netto driftsresultat | 1,5 % | 1,5 % | 1,0 % | 0,9 % | 0,8 % |"
+   ]
+  },
+  "ti-kost": {
+   "source": "omst",
+   "statement": "Kommunen mangler penger for å nå målet for resultatet i 2030. I tillegg kommer årlige renter og avdrag for et nytt sykehjem, og driften av plassene er anslått til mer enn det dobbelte av dette.",
+   "quotes": [
+    "I 2030 manglar kommunen om lag 17 millionar kroner for å nå måltalet om eit netto driftsresultat på 1,5 prosent.",
+    "årlege rente- og avdragskostnader på om lag 23 millionar kroner",
+    "Ved full drift av 40 nye plassar utgjer dette om lag 52 millionar kroner årleg."
+   ]
+  },
+  "ti-vente": {
+   "source": "helse",
+   "statement": "Kommunen venter lavere dekning av institusjonsplasser i 2031. Det kan bety kjøp av plasser i andre kommuner, problemer med å ta imot pasienter fra sykehuset og høyere utgifter i hjemmetjenesten.",
+   "quotes": [
+    "Det gjer at dekningsgrada i institusjon vil vera under 10 % i 2031. Det kan gje behov for kjøp av institusjonsplassar i andre kommunar, vanskar med å ta heim utskrivningsklare pasientar frå sjukehuset og auka kostnadar i heimetenesta"
+   ]
+  },
+  "ti-ung": {
+   "source": "oppv",
+   "statement": "Time og Klepp planlegger en felles ungdomsskole på Kvernaland fra august 2027. Time er vertskommune med ansvar for drift, ledelse, personale og administrasjon.",
+   "quotes": [
+    "Time og Klepp kommunar planlegg å etablera ein felles ungdomsskule på Kvernaland frå august 2027.",
+    "der Time kommune er vertskommune og har ansvar for drift, leiing, personale og administrasjon"
+   ]
+  },
+  "ti-kvern": {
+   "source": "helse",
+   "statement": "Nye omsorgsboliger ved Kvernaland omsorgssenter står klare høsten 2027 og tas i bruk etter behov. Foreldreinitiativet og nye kommunale boliger åpner i desember 2027.",
+   "quotes": [
+    "Utviding av Kvernaland omsorgssenter med 27 nye omsorgsbustadar står klar hausten 2027. Nye plassar vil bli tatt i bruk etter behov.",
+    "Foreldreinitiativet og nye kommunale bustadar på Kvernaland åpnar i desember 2027."
+   ]
+  },
+  "ti-spar": {
+   "source": "omst",
+   "statement": "Alle tjenesteområder har krav om innsparing i 2025 til 2028. For mer enn en tredel av beløpet mangler det tiltak.",
+   "quotes": [
+    "Av eit samla omstillingsbeløp på 45 millionar kroner, manglar det tiltak for 17 millionar kroner."
+   ]
+  },
+  "ti-vekst": {
+   "source": "bef",
+   "statement": "Kommunens egen framskriving gir omtrent dobbelt så sterk vekst i folketallet fram til utgangen av 2030 som SSBs hovedalternativ. Den gir også flere barn i barnehagealder.",
+   "quotes": [
+    "Den nyaste KOMPAS-framskrivinga viser høgare folkevekst enn SSB si framskriving.",
+    "Den siste prognosen viser ein samla folkevekst på 8,6 prosent ved slutten av økonomiplanperioden",
+    "Den nye framskrivinga viser ein auke i talet på barnehagebarn i åra framover.",
+    "| 22 505\n | 4,2 %\n | 10,0 %"
+   ]
+  },
+  "ti-aadalen": {
+   "source": "oppv",
+   "statement": "Pengene som lå inne i 2028 og 2029 for å utvide Ådalen barnehage, er tatt ut av planperioden. Behovet kan samtidig være større enn før antatt på Kvernaland og Bryne. En ny barnehagebruksplan kommer våren 2027.",
+   "quotes": [
+    "Investeringsmidlane på 18,5 millionar kroner som låg inne for 2028–2029, er tekne ut av økonomiplanperioden.",
+    "viser at kapasitetsbehovet kan vera større enn tidlegare lagt til grunn både på Kvernaland og Bryne",
+    "Barnehagebruksplan 2027-2030 som vert lagt fram våren 2027"
+   ]
+  },
+  "ti-grunn": {
+   "source": "vedtak",
+   "statement": "Kommunestyret flyttet undersøkelsen av grunnen ved Ådalen barnehage fra 2027 til 2028.",
+   "quotes": [
+    "Ådalen barnehage, forskyve grunnundersøkelse | -500 \n | 500"
+   ]
+  },
+  "ti-ki": {
+   "source": "vedtak",
+   "statement": "Kommunestyret la inn en mindre årlig innsparing ved bruk av kunstig intelligens fra 2027.",
+   "quotes": [
+    "AI (effektivisering) | -1 000"
+   ]
+  },
+  "ti-kistrat": {
+   "source": "vedtak",
+   "statement": "Kommunestyret ba om en strategi med handlingsplan for kunstig intelligens, med mål som kan måles. Samarbeid med andre kommuner, særlig på Jæren, skal vurderes.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren utarbeida ein strategi med handlingsplan for bruk av kunstig intelligens i heile organisasjonen",
+    "det skal vurderast samarbeid med andre kommunar, særleg på Jæren"
+   ]
+  },
+  "ti-skatt": {
+   "source": "omst",
+   "statement": "Kommunedirektøren foreslo å utrede eiendomsskatt på næringseiendom. Foreløpige anslag tyder på flere titalls millioner kroner i året. Boliger er ikke med.",
+   "quotes": [
+    "Kommunedirektøren føreslår å utgreia innføring av eigedomsskatt på næringseigedom.",
+    "kan gje kommunen inntekter på mellom 50-100 millionar kroner",
+    "utan at eigedomsskatten blir skriven ut på bustader og fritidseigedomar"
+   ]
+  },
+  "ti-eff": {
+   "source": "omst",
+   "statement": "Time bruker mindre enn de fleste kommuner når det er justert for behov. Kommunen skriver at framtidige innsparinger i større grad kan påvirke tjenestene enn før.",
+   "quotes": [
+    "Time kommune er allereie blant dei mest effektive kommunane i landet.",
+    "framtidige innsparingar i større grad vil kunne påverke tenestenivået enn tidlegare"
+   ]
+  },
+  "ti-hogn": {
+   "source": "vedtak",
+   "statement": "Kommunestyret tok branntiltak ved Hognestad skole ut av investeringsbudsjettet for 2027. Det ba om nødvendig vedlikehold for lovlig drift fram til ny skolebruksplan er behandlet.",
+   "quotes": [
+    "Hognestad skule, oppfølging branntilsyn | -9 000",
+    "Kommunestyret ber kommunedirektøren om at nødvendig vedlikehold skal utføres for å opprettholde lovlig drift av Hognestad Skule fram til behandlingen av ny skulebruksplan"
+   ]
+  },
+  "ti-klepp": {
+   "source": "klepp",
+   "statement": "Klepp har satt av penger til et nytt, stort sykehjem i 2033 til 2035. Sted og løsning er ikke vedtatt.",
+   "quotes": [
+    "ein ny stor sjukeheim i 2033-2035",
+    "Lokalisering og løysing er ikkje vedtatt"
+   ]
+  }
+ },
+ "own_sources": {
+  "inv": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Investeringsbudsjett",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "oppv": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/budsa/orgstructuremain/2",
+   "read_on": "2026-12-24"
+  },
+  "drift": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Driftsbudsjett",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "bef": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Utvikling i befolkning",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/generic/summary/popstat",
+   "read_on": "2026-12-24"
+  },
+  "vedtak": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Kommunestyrets vedtak 9. desember 2026",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/generic/summary/introduction/869b4c72-9db7-4948-8d29-a89b0630c748-cn",
+   "read_on": "2026-12-24"
+  },
+  "omst": {
+   "publisher": "Time kommune",
+   "title": "Vedtatt handlings- og økonomiplan 2027–2030: Bærekraftige tjenester 2040",
+   "url": "https://pub.framsikt.net/2027/time/bm-2027-ok_plan_vedtatt#/generic/summary/introduction/52eda528-c335-4c20-a0f9-0ea207a23965-cn",
+   "read_on": "2026-12-24"
+  },
+  "klepp": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Investeringsbudsjett",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  }
+ }
+}

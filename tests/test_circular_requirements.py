@@ -131,6 +131,37 @@ def test_the_two_readers_must_agree_before_a_row_says_where_a_requirement_stands
     assert build.notes["circular_requirements"]["the_two_models_agree"] == 5
 
 
+def test_a_later_reading_decides_the_row_and_the_two_models_answers_stay(tmp_path, monkeypatch, records):
+    law = {k: records[0][k] for k in ("law_section_id", "law_quote")}
+    later = {"stands_in": "law", **law, "generated_by": OPUS, "read_on": "2026-12-25"}
+    records += [reading(7, "sharper", law=(S1, "ord fra et sted leseren så først"), later_reading=later), reading(8, "sharper", second="circular", law=(law["law_section_id"], law["law_quote"]), later_reading=later)]
+    build = built_with(tmp_path, monkeypatch, records)
+    rows = {r["id"].split(":")[1]: r for r in build.rows("circular_requirement")}
+    assert failed(build) == [] and [(rows[n]["stands_in"], rows[n]["first_reading"], rows[n]["second_reading"], rows[n]["difference"]) for n in "78"] == [("law", "sharper", "sharper", None), ("law", "sharper", "circular", None)]
+    assert rows["7"]["law_quote"] == law["law_quote"] and rows["7"]["later_reading"] == {"stands_in": "law", "generated_by": OPUS, "read_on": "2026-12-25"} and rows["1"]["later_reading"] is None
+
+
+@pytest.mark.parametrize("wrong", [{"generated_by": None}, {"read_on": None}, {"read_on": "2026-12-01"}, {"law_quote": None}, {"stands_in": "sharper"}])
+def test_a_later_reading_without_its_model_its_day_or_the_laws_words_stops_the_build(tmp_path, monkeypatch, records, wrong):
+    later = {"stands_in": "law", **{k: records[0][k] for k in ("law_section_id", "law_quote")}, "generated_by": OPUS, "read_on": "2026-12-25"}
+    build = built_with(tmp_path, monkeypatch, [*records, reading(7, "circular", later_reading={**later, **wrong})])
+    assert failed(build) == ["circular requirements: a later reading names its model and its day, and has the law's own words"]
+
+
+def test_the_five_rows_read_again_keep_what_the_two_models_answered():
+    again = {r["id"].split(":", 1)[1]: (r["stands_in"], r["second_reading"]) for r in READINGS if r.get("later_reading")}
+    assert again == {"384:2": ("sharper", "sharper"), "504:1": ("sharper", "sharper"), "572:1": ("sharper", "sharper"), "605:1": ("sharper", "law"), "608:1": ("sharper", "law")}
+
+
+@needs_node
+def test_the_page_says_that_a_requirement_was_read_again_by_whom_and_what_was_answered_before(tmp_path, monkeypatch, records):
+    later = {"stands_in": "law", **{k: records[0][k] for k in ("law_section_id", "law_quote")}, "generated_by": OPUS, "read_on": "2026-12-25"}
+    build = built_with(tmp_path, monkeypatch, [reading(7, "sharper", law=(later["law_section_id"], later["law_quote"]), later_reading=later)])
+    asked = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements")
+    assert asked["data"][0]["later_reading"]["generated_by"] == OPUS
+    assert "Lest på nytt av Claude Opus 5.6 25.12.2026, mot mer av loven: står også i loven. Før det svarte første modell: går lenger enn loven, og andre modell: går lenger enn loven." in text(render("requirementsBlock", asked))
+
+
 def test_a_requirement_is_left_out_when_the_law_has_got_other_words_or_the_section_is_gone(tmp_path, monkeypatch, records):
     records += [reading(7, "law", law=(S1, "ord som ikke står i loven lenger")), reading(8, "circular", about="section:1900-01-01-1:paragraf-1")]
     build = built_with(tmp_path, monkeypatch, records)
@@ -298,16 +329,23 @@ def test_no_reading_points_at_a_number_only_the_readers_had():
 
 @needs_node
 def test_the_laws_page_puts_the_sections_with_most_beyond_the_law_first(site):
-    words = text(render("askedSections", get(site[1], f"/v1/documents/{LAW}/circular-requirements")))
-    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, og 1 står ifølge KI også i loven." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
+    body = get(site[1], f"/v1/documents/{LAW}/circular-requirements")
+    words = text(render("askedSections", body))
+    assert "stiller 6 krav under 2 paragrafer her. 2 går lenger enn lovens ord ifølge KI, 1 fant KI ikke i loven, 1 står ifølge KI også i loven, 1 bygger ifølge KI på en annen lov eller forskrift, og om 1 er KI-modellene uenige." in words and "5 krav, 3 ut over lovens ord ifølge KI" in words
     assert "Claude Fable 5.2 leste dokumentet, og Claude Opus 5.6 vurderte hvert krav på nytt, sist 22.12.2026." in words and "slik KI leser dem, står først" in words   # rule 4: the models and the day
     assert "ikke plikter i lov" in words
+    # A kind there are none of is left out, and what stands still adds up (#766).
+    none = dict.fromkeys(("sharper", "circular", "law", "elsewhere", "models_differ"), 0)
+    few = text(render("askedSections", {**body, "data": [{**body["data"][0], **none, "requirements": 6, "sharper": 4, "law": 2}]}))
+    assert "her. 4 går lenger enn lovens ord ifølge KI, og 2 står ifølge KI også i loven." in few
+    one = text(render("askedSections", {**body, "data": [{**body["data"][0], **none, "requirements": 1, "models_differ": 1}]}))
+    assert "her. Om 1 er KI-modellene uenige." in one
 
 
 def test_the_section_page_has_the_requirements_apart_from_the_duties():
     page = portal_page(ROOT / "site" / "portal")
     assert page.index("commented ? commentsBlock(commented)") < page.index("requirementsBlock(asked)") < page.index("rulingsBlock(rulings)") < page.index('id: "liste-plikt"')
-    assert page.count('"/circular-requirements").catch(notThere)') == 1 and '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449)
+    assert page.count('"/circular-requirements")') == page.count('"/circular-requirements").catch(notThere)') == 3 and '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a failed fetch is never "not there" (issue #449): the law's page, and the window in the pyramid for a law and for a circular (issue #711)
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     assert 'target: "liste-rundskrivkrav", mark: notReviewed' in around and "funnet av KI" in around   # the overview at the top leads down to them
     assert page.count("circularsOf(asked));") == 2   # the line of sources under the heading, for a section and for a law, names them

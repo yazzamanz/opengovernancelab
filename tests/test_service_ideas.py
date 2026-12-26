@@ -40,7 +40,7 @@ def test_the_route_and_the_file_give_the_same_with_the_law_and_the_example(tmp_p
     export(database, tmp_path / "dist")
     body = get(Api(database), "/v1/service-ideas")
     (row,) = body["data"]
-    assert row["mark"] == "Forslag fra KI (Prøvemodell 1, 2026-12-24). Ikke validert." and row["review_status"] == body["statements"]["review_status"] == "unreviewed"
+    assert row["mark"] == "Forslag fra KI (Prøvemodell 1, 24.12.2026). Ikke validert." and row["review_status"] == body["statements"]["review_status"] == "unreviewed"
     assert row["law"][0]["sections"][0]["url"].startswith("https://") and row["examples"][0]["measured"] is None and row["needs_new_law"] is False
     assert body["caveats"][0] == SERVICE_IDEAS_ARE and SERVICE_IDEAS_ARE in NORWEGIAN and SERVICE_IDEAS_ARE in NORWEGIAN_SHORT
     assert json.loads((tmp_path / "dist/data/service_ideas.json").read_text("utf-8")) == body["data"] and json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_service_ideas"] is True

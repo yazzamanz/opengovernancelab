@@ -110,6 +110,15 @@ def test_a_bill_that_was_not_read_gives_nothing_and_a_wrong_address_or_an_empty_
     assert failed(built_with(tmp_path / "b", {**BILL, "page_url": "https://www.regjeringen.no/x"})) == ["bills: every address is the bill's page at Kudos"]
 
 
+def test_the_build_notes_count_the_bills_without_a_remark_by_why(tmp_path):
+    other = "kudos:00000000-0000-4000-8000-00000000000"
+    build = built_with(tmp_path, BILL, {**bill(), "id": other + "3", "number": 97, "headings_elsewhere": 2},
+                       {**bill(), "id": other + "4", "number": 98}, {**bill(), "id": other + "5", "number": 99, "left_out": "the file gives no text"})
+    notes = build.notes["bill_remarks"]
+    assert notes["bills_without_remarks"] == {"file_not_read": 1, "no_section_headings": 1, "section_headings_elsewhere": 1}
+    assert notes["bills_with_remarks"] + sum(notes["bills_without_remarks"].values()) == 4
+
+
 def test_a_supplement_is_not_the_bill_it_adds_to():
     """Lovdata names both behind one act of 2013: "Prop.1 LS (2013–2014) og Prop.1 LS Tillegg 1 (2013–2014)"."""
     def named(text): return {"kind": "prop", "session": "2013-2014", "text": text}

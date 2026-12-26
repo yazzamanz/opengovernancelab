@@ -375,3 +375,26 @@ def test_a_file_that_is_cut_short_is_not_taken_for_whole(monkeypatch):
     Answers(monkeypatch, (200, b"%PDF-1.4 bare begynnelsen", {"Content-Length": "500"}))
     with pytest.raises(SourceError, match="cut short"):
         Site()(f"{bills.SITE}/x")
+
+
+# --- why a record has no remark (issue #694) ------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("more, why", [
+    ({"passages": [{"text": "T"}]}, None),
+    ({"left_out": "the file was not read: the file has no text"}, "file_not_read"),
+    ({"headings_that_name_a_person": 1, "headings_elsewhere": 2}, "headings_name_a_person"),
+    ({"headings_elsewhere": 2}, "section_headings_elsewhere"),
+    ({}, "no_section_headings")])
+def test_why_a_record_has_no_remark(more, why):
+    record = {"passages": [], "headings_that_name_a_person": 0, "headings_elsewhere": 0, **more}
+    assert bills.why_empty(record) == why and (why is None or why in bills.NO_REMARKS)
+
+
+def test_every_record_without_a_remark_says_why_also_one_kept_from_before_and_the_run_counts_them(tmp_path):
+    manifest, records = run(tmp_path / "a", server(ROWS[:1], pdf([]))[0])
+    assert [r["no_remarks"] for r in records] == ["file_not_read"] and manifest["without_remarks"] == {"file_not_read": 1}
+    _, whole = run(tmp_path / "b", server(ROWS[:1])[0])
+    before = [{**whole[0], "passages": [], "headings_elsewhere": 0, "headings_that_name_a_person": 0}]  # as the copy of 25 Dec 2026 holds it
+    manifest, records = run(tmp_path / "c", server(ROWS[:1])[0], before=before)
+    assert [r["no_remarks"] for r in records] == ["no_section_headings"] and manifest["without_remarks"] == {"no_section_headings": 1}

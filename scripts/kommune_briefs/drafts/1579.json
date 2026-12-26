@@ -1,0 +1,506 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere planlegger et nytt helsesenter dere ennå ikke har råd til å drive.",
+  "facts": [
+   "f-senter",
+   "f-ikkenok"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å bygge et nytt helse- og rehabiliteringssenter fra 2029. Kommunedirektøren skrev også at tiltakene i planen ikke er nok til å betale lånene og driften fra 2031.",
+   "facts": [
+    "f-senter",
+    "f-ikkenok"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Sparepengene er nesten halvert på ett år, fordi 2026 går mot underskudd. Planen for 2027 går akkurat i null. I 2028 skal dere spare nesten førti millioner kroner, og i 2030 syttifem.",
+   "facts": [
+    "f-fond",
+    "f-null",
+    "f-spar"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig trenger flere hjelp nå. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. Det er før et nytt senter kan stå ferdig.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "f-senter"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må derfor velge hva senteret skal være, hva som må endres først, og hvordan folk får hjelp hjemme i mellomtiden.",
+   "facts": [
+    "f-konsept",
+    "f-ikkenok",
+    "f-hjemme"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Arbeidet med nytt helsesenter er i gang",
+   "when": "Høsten 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok i september 2026 å starte konseptfasen. Den skal begynne med behov og tjenester, ikke et ferdig bygg. Forslaget satte av over seks hundre millioner kroner, nesten alt i 2029 og 2030.",
+    "facts": [
+     "f-konsept",
+     "f-senter"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nå er det billigst å endre kurs. Når bygget er tegnet, er de store kostnadene langt på vei låst.",
+    "facts": [
+     "f-konsept",
+     "f-senter"
+    ]
+   }
+  },
+  {
+   "title": "Eiendomsskatten øker for boliger og hytter",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å fjerne bunnfradraget for boliger og hytter. Det skulle gi over fem millioner kroner mer i året.",
+    "facts": [
+     "f-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fradraget er likt for alle. Uten det øker skatten mest i prosent for de rimeligste boligene. Forklar det godt til dem som får regningen.",
+    "facts": [
+     "f-skatt"
+    ]
+   }
+  },
+  {
+   "title": "Egen sak om skoler og barnehager",
+   "when": "Høsten 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "En sak om endringer i oppvekst skal til politisk behandling høsten 2027. Innsparingen er alt lagt inn i planen fra høsten 2028.",
+    "facts": [
+     "f-oppvekst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Saken kommer rundt kommunevalget 13. september. Foreldre og ansatte bør få vite tidlig hva som er åpent, og hva som er regnet inn.",
+    "facts": [
+     "f-oppvekst",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Lånene tar mer, mens bufferen er tynn",
+   "kind": "analyse",
+   "text": "Andelen av inntektene som går til renter og avdrag, dobles fra 2022 til 2030 i planen. Alt i 2025 var gjelden større enn i landet, målt mot inntektene. Bufferen er bare om lag halvparten av kommunens eget mål. Høyere rente vil da raskt treffe tjenestene.",
+   "facts": [
+    "f-renter",
+    "f-mal",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Hjemmetjenesten må bære årene fram til bygget",
+   "kind": "analyse",
+   "text": "Kommunedirektøren så ikke rom for flere heldøgns plasser før et nytt senter. Alt i dag får en større andel av dem på 80 år og eldre hjemmetjenester enn i landet. Kommunen skriver at mangel på plasser gir mer press hjemme.",
+   "facts": [
+    "f-plasser",
+    "hjemme",
+    "f-flyt"
+   ]
+  },
+  {
+   "title": "Folk kan bli like knapt som penger",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere i arbeid er ventet å falle fram mot 2050, mens kommunen trenger flere ansatte. Kommunen skriver selv at den bruker for lite teknologi i helse og velferd. Et teknologiløft sto likevel bare på listen over ønsker.",
+   "facts": [
+    "tf",
+    "f-tekno",
+    "f-onske"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva må være på plass før dere sier ja til å bygge?",
+   "when": "I konseptfasen, før 2029",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren sa at omstillingen må lykkes før kommunen kan bygge og drive senteret.",
+    "facts": [
+     "f-lykkes",
+     "f-ikkenok"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett en grense for lån og drift før dere velger bygg",
+     "gives": "Et klart svar på hva dere tåler.",
+     "costs": "Senteret kan bli mindre eller komme senere.",
+     "facts": [
+      "f-renter",
+      "f-ikkenok"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, med de mest nødvendige plassene først",
+     "gives": "Hjelp tidligere og mindre lån om gangen.",
+     "costs": "Kan bli dyrere til sammen, og drift i flere bygg lenger.",
+     "facts": [
+      "f-senter",
+      "f-spredt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utred rehabilitering sammen med kommunene i 2040-prosjektet",
+     "gives": "Større fagmiljø og delt risiko.",
+     "costs": "Lengre vei for noen, og mindre egen styring.",
+     "facts": [
+      "f-seks"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere få hjelp hjemme fram til 2031?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Behovet vokser før bygget kommer. Forslaget styrket hjemmetjenesten, men bare med noen vakter.",
+    "facts": [
+     "f-hjemme",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk digitalt tilsyn om natten og bedre kjøreruter",
+     "gives": "Mindre kjøring og mer tid hos folk.",
+     "costs": "Koster før det gir noe igjen. Dere trenger en plan for strømbrudd.",
+     "facts": [
+      "f-tekno",
+      "f-ovelse"
+     ]
+    },
+    {
+     "field": "Mat",
+     "title": "Gå fra daglig varm mat til kald mat som varmes hjemme",
+     "gives": "Færre turer og tryggere mat.",
+     "costs": "Noen mister et daglig besøk og trenger annen kontakt.",
+     "facts": [
+      "f-mat"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Gjør om omsorgsboliger så flere kan bo med hjelp hele døgnet",
+     "gives": "Trygghet uten å vente på nytt bygg.",
+     "costs": "Krever flere ansatte på natt.",
+     "facts": [
+      "f-omsenter",
+      "tf"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal saken om skoler og barnehager svare på?",
+   "when": "Før høsten 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Planen har innsparingen inne før noen har valgt løsning.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "f-oppvekst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Vis flere løsninger, også én der alle skolene består",
+     "gives": "Et ærlig valg, der følgene for barna er synlige.",
+     "costs": "Består alle, må pengene i planen finnes på andre måter.",
+     "facts": [
+      "f-oppvekst"
+     ]
+    },
+    {
+     "field": "Lærere",
+     "title": "La skolene dele lærere og fag på tvers",
+     "gives": "Elevene får flere faglærere uten å flytte.",
+     "costs": "Mer reising og vanskeligere timeplaner.",
+     "facts": [
+      "f-skoler"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta planen 10. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på kommunedirektørens forslag fra november, og skatt og tiltak kan være endret.",
+  "Prisen på senteret er et tidlig anslag. Verken innhold eller sted er bestemt.",
+  "Vi vet ikke hvilke skoler eller barnehager saken i 2027 vil gjelde."
+ ],
+ "own_facts": {
+  "f-senter": {
+   "source": "f-inv",
+   "statement": "Planen setter av over seks hundre millioner kroner til nybygg og oppgradering i helse. Nesten alt ligger i 2029 og 2030.",
+   "quotes": [
+    "Nybygg og oppgradering/tilpasning i eksisterende byggLenke åpnes i Sprettoppvindu | 5 000 | 10 000 | 335 000 | 290 000 | 640 000"
+   ]
+  },
+  "f-ikkenok": {
+   "source": "f-innl",
+   "statement": "Kommunedirektøren skrev at tiltakene i planen ikke er nok til å håndtere økte finansutgifter og drift av et nytt helse- og rehabiliteringssenter i 2031.",
+   "quotes": [
+    "Kommunedirektøren vil påpeke at tiltakene som er foreslått i økonomiplanen ikke er tilstrekkelige til å håndtere økte finansutgifter og drift av et nytt helse- og rehabiliteringssenter i 2031."
+   ]
+  },
+  "f-lykkes": {
+   "source": "f-nytt",
+   "statement": "Kommunedirektøren sa at omstillingen fram mot 2030 må lykkes for at kommunen skal kunne både bygge og drive et nytt senter.",
+   "quotes": [
+    "Skal vi ha økonomisk evne til både å bygge og drifte et nytt helse- og rehabiliteringssenter, må vi lykkes med omstillingen fram mot 2030."
+   ]
+  },
+  "f-konsept": {
+   "source": "f-marked",
+   "statement": "Kommunestyret vedtok 17. september 2026 å sette i gang konseptfasen for et nytt helse- og rehabiliteringssenter. Den skal starte med behov og tjenester, ikke et bestemt bygg.",
+   "quotes": [
+    "Kommunestyret vedtok 17. september å sette i gang konseptfasen for et nytt helse- og rehabiliteringssenter i Hustadvika kommune.",
+    "Ambisjonen er at konseptfasen skal starte med framtidige behov og tjenestemodeller – ikke med et forhåndsdefinert bygg."
+   ]
+  },
+  "f-fond": {
+   "source": "f-nytt",
+   "statement": "2026 går mot et negativt årsresultat på om lag femten millioner kroner. Disposisjonsfondet, kommunens sparepenger, er ventet å gå fra nesten trettito til om lag seksten millioner i løpet av 2026.",
+   "quotes": [
+    "Disposisjonsfondet forventes å bli redusert fra 31,7 millioner kroner ved inngangen til 2026 til om lag 16 millioner kroner ved inngangen til 2027."
+   ]
+  },
+  "f-spar": {
+   "source": "f-nytt",
+   "statement": "Forslaget la opp til innsparinger på nesten førti millioner kroner i 2028. Beløpet øker til syttifem millioner i 2030.",
+   "quotes": [
+    "Det legges opp til innsparinger på 39 millioner kroner i 2028, 66 millioner kroner i 2029 og 75 millioner kroner i 2030."
+   ]
+  },
+  "f-null": {
+   "source": "f-utv",
+   "statement": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er null i forslaget for 2027. Målet er nesten to prosent.",
+   "quotes": [
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,75 % | 0,00 % | 0,10 %"
+   ]
+  },
+  "f-mal": {
+   "source": "f-utv",
+   "statement": "Disposisjonsfondet er i forslaget om lag halvparten av kommunens eget mål, både i 2027 og i 2030.",
+   "quotes": [
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 2,4 % | 2,4 %"
+   ]
+  },
+  "f-renter": {
+   "source": "f-utv",
+   "statement": "Den delen av inntektene som går til renter og avdrag, dobles fra 2022 til 2030 i forslaget.",
+   "quotes": [
+    "Vi ser at dette øker fra 5,9% i 2022 til 12,2% i 2030."
+   ]
+  },
+  "f-skatt": {
+   "source": "f-nytt",
+   "statement": "Kommunedirektøren foreslo å fjerne bunnfradraget i eiendomsskatten for boliger og fritidseiendommer fra 2027. Det er beregnet å gi over fem millioner kroner mer i året.",
+   "quotes": [
+    "Kommunedirektøren foreslår å fjerne bunnfradraget i eiendomsskatten for bolig- og fritidseiendommer fra 2027. Dette er beregnet å gi 5,4 millioner kroner i økte årlige inntekter."
+   ]
+  },
+  "f-oppvekst": {
+   "source": "f-nytt",
+   "statement": "En egen sak om endringer i oppvekstsektoren skal behandles politisk høsten 2027. Forventede innsparinger er lagt inn i økonomiplanen fra høsten 2028.",
+   "quotes": [
+    "En egen sak om endringer i oppvekstsektoren skal legges fram til politisk behandling høsten 2027. Foreløpige forventede innsparinger er innarbeidet i økonomiplanen fra høsten 2028."
+   ]
+  },
+  "f-plasser": {
+   "source": "f-nytt",
+   "statement": "Kommunedirektøren vurderte at det ikke er økonomisk rom for flere heldøgns omsorgsplasser før et eventuelt nytt senter er på plass.",
+   "quotes": [
+    "Kommunedirektøren vurderer at det ikke er økonomisk rom for å øke antallet heldøgns omsorgsplasser før et eventuelt nytt helse- og rehabiliteringssenter er på plass."
+   ]
+  },
+  "f-flyt": {
+   "source": "f-hdo",
+   "statement": "Kommunen skriver at mangel på riktig tilbud kan gi opphopning på korttidsplasser og økt belastning på hjemmetjenestene.",
+   "quotes": [
+    "Mangel på riktig tilbud kan føre til opphopning på korttidsplasser, utfordringer med å ta imot utskrivningsklare pasienter og økt belastning på hjemmebaserte tjenester."
+   ]
+  },
+  "f-omsenter": {
+   "source": "f-hdo",
+   "statement": "Kommunen har tre omsorgssentre med leiligheter. To av dem har bemanning hele døgnet, mens Bjørklia har bemanning på dag og kveld.",
+   "quotes": [
+    "Auretunet og Lundhaugen har heldøgns bemanning og felles tjenesteleder.",
+    "Bjørklia har bemanning på dag og kveld, og ligger organisatorisk inn under Eide sykehjem."
+   ]
+  },
+  "f-mat": {
+   "source": "f-hdo",
+   "statement": "Kommunen skriver at daglig kjøring av varm mat er krevende for mattrygghet, logistikk og bruk av folk, fordi avstandene er store.",
+   "quotes": [
+    "Dagens ordning med daglig utkjøring av varm mat til hjemmeboende er utfordrende både med tanke på mattrygghet, logistikk og ressursbruk."
+   ]
+  },
+  "f-hjemme": {
+   "source": "f-hjt",
+   "statement": "Forslaget styrket hjemmetjenesten med vakter på dag, kveld og natt, med større sum fra 2028.",
+   "quotes": [
+    "Styrke hjemmetjenesten med en dag, en kveld og en nattLenke åpnes i sprettoppvindu | 1 950 | 4 900 | 4 900 | 5 900"
+   ]
+  },
+  "f-tekno": {
+   "source": "f-hov",
+   "statement": "Kommunen peker selv på for lite bruk av teknologi i helse og velferd, og skriver at bruken må øke.",
+   "quotes": [
+    "For lite bruk av helse- og mestringsteknologi",
+    "Vi må øke bruken av helse- og mestringsteknologi og digitale løsninger"
+   ]
+  },
+  "f-onske": {
+   "source": "f-hov",
+   "statement": "Et teknologiløft i helse- og velferdstjenestene står på listen over ønskede tiltak, som ikke er med i rammen.",
+   "quotes": [
+    "Teknologiløft i helse- og velferdstjenesteneLenke åpnes i Sprettoppvindu | Nytt tiltak | 1 000 | 1 000 | 1 000 | 1 000"
+   ]
+  },
+  "f-spredt": {
+   "source": "f-hov",
+   "statement": "Kommunen skriver at spredte tjenester og mange steder er krevende både for bemanning og økonomi.",
+   "quotes": [
+    "En fragmentert tjenestestruktur med små fagmiljøer, spredte tjenester, mange lokasjoner og enkeltstående tiltak er krevende både personellmessig og økonomisk"
+   ]
+  },
+  "f-seks": {
+   "source": "f-2040",
+   "statement": "Hustadvika samarbeider med Aukra, Kristiansund, Molde, Rauma og Vestnes om helse- og velferdstjenester fram mot 2040.",
+   "quotes": [
+    "Hustadvika samarbeider derfor med Aukra, Kristiansund, Molde, Rauma og Vestnes om å utvikle bærekraftige helse- og velferdstjenester frem mot 2040."
+   ]
+  },
+  "f-ovelse": {
+   "source": "f-bered",
+   "statement": "Helsetjenestene øvde i november 2026 på langvarig bortfall av strøm og nett. Dagen før var appene i hjemmetjenesten nede en stund, og ansatte manglet informasjon om pasientene.",
+   "quotes": [
+    "Kommunen måtte planlegge for å opprettholde kritiske tjenester i minst 72 timer uten stabil strøm og elektronisk kommunikasjon.",
+    "Men i perioden systemene var nede, hadde ikke de ansatte tilgang til informasjonen om pasientene som de vanligvis bruker i arbeidet."
+   ]
+  },
+  "f-skoler": {
+   "source": "f-skole",
+   "statement": "Kommunen skriver at lavere elevtall og svak økonomi gjør at skolene fortsatt må se på endringer i strukturen.",
+   "quotes": [
+    "gjør at sektoren fortsatt må se på strukturelle endringer for å kunne nå de økonomiske målsettingene."
+   ]
+  }
+ },
+ "own_sources": {
+  "f-inv": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "f-innl": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "f-utv": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "f-hdo": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Heldøgns omsorg",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/budsa/orgstructuremain/31",
+   "read_on": "2026-12-24"
+  },
+  "f-hjt": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Forebygging, mestring og helsetjenester i hjemmet",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/budsa/orgstructuremain/32",
+   "read_on": "2026-12-24"
+  },
+  "f-hov": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "f-skole": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Skoler",
+   "url": "https://pub.framsikt.net/2027/hustadvika/bm-2027-hop2730#/budsa/orgstructuremain/22",
+   "read_on": "2026-12-24"
+  },
+  "f-nytt": {
+   "publisher": "Hustadvika kommune",
+   "title": "Kommunedirektøren sitt forslag til handlings- og økonomiplan 2027-2030",
+   "url": "https://hustadvika.kommune.no/aktuelt-i-kommunen/kommunedirektoren-sitt-forslag-til-handlings-og-okonomiplan-2027-2030.51241.aspx",
+   "read_on": "2026-12-24"
+  },
+  "f-marked": {
+   "publisher": "Hustadvika kommune",
+   "title": "Hustadvika inviterer til markedsdialog om framtidig helse- og rehabiliteringssenter",
+   "url": "https://hustadvika.kommune.no/aktuelt-i-kommunen/hustadvika-inviterer-til-markedsdialog-om-framtidig-helse-og-rehabiliteringssenter.51096.aspx",
+   "read_on": "2026-12-24"
+  },
+  "f-2040": {
+   "publisher": "Hustadvika kommune",
+   "title": "Stort engasjement for fremtidens helse- og velferdstjenester i Hustadvika",
+   "url": "https://hustadvika.kommune.no/aktuelt-i-kommunen/stort-engasjement-for-fremtidens-helse-og-velferdstjenester-i-hustadvika.51293.aspx",
+   "read_on": "2026-12-24"
+  },
+  "f-bered": {
+   "publisher": "Hustadvika kommune",
+   "title": "Beredskapsøvelse gjennomført 17. november",
+   "url": "https://hustadvika.kommune.no/aktuelt-i-kommunen/beredskapsovelse-gjennomfort-17-november-hva-skjer-med-helsetjenestene-nar-strommen-og-mobilnettet-blir-borte.51252.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

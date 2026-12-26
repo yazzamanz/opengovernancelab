@@ -25,7 +25,7 @@ def course(title: str, field: str | None, cost: dict | None) -> dict:
 
 
 SHEET = {"id": "prove-0301", "region_code": "0301", "service_area_id": None, "written_on": "2026-12-22", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
-         "mark": "Forslag fra KI (Prøvemodell 1, 2026-12-22). Ikke validert.", "question": "Hvordan skal Prøveby prøve?", "headline": said("Prøveby har 30 prøver.", "analyse", "tall"),
+         "mark": "Forslag fra KI (Prøvemodell 1, 22.12.2026). Ikke validert.", "question": "Hvordan skal Prøveby prøve?", "headline": said("Prøveby har 30 prøver.", "analyse", "tall"),
          "who_decides": said("Kommunestyret.", "fakta"), "decide_by": None, "why_now": [said("Tallet er 30.", "fakta", "tall"), said("Loven gjelder.", "fakta")],
          "as_today": course("Som i dag", None, said("Koster 5.", "fakta", "tall")), "options": [course("Flytt", "Helse", said("Koster 6.", "analyse", "tall")), course("Del", "Samarbeid", None)],
          "unknowns": [{"unknown": "Hvor mange som slutter.", "would_change": "Om det går."}],
@@ -164,7 +164,7 @@ def test_each_ground_says_in_words_which_of_four_things_it_is():
 def test_words_from_a_table_have_the_plain_sentence_first_and_the_figures_a_press_away():   # issue #727: a run of figures without columns cannot be read
     rows = ["Beløp i 1000 2027 2028", "Renter 26 032 31 026 50 271 60 550"]
     drawn = render("(f => kiProof(f))", {"__args": [{**TOLD, "passages": rows}]})
-    assert text(drawn).startswith("Gjengitt av KI: Kommunen mangler folk.") and "Står i kilden" not in text(drawn) and "Prøveby, Plan" in text(drawn)
+    assert text(drawn).startswith("Gjengitt av KI: Kommunen mangler folk. ") and "Står i kilden" not in text(drawn) and "Prøveby, Plan" in text(drawn)
     fold, = find(drawn, "details")
     assert [text(p) for p in find(fold, "p")] == ["«" + r + "»" for r in rows]   # every word quoted is still there to check
     prose = "Gjeldsgraden synker fra 110,6% i 2026 til 105,6% ved utgangen av 2030."
@@ -252,7 +252,7 @@ def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
     s["headline"]["facts"] = ["tall", "lov", "plan", "eget"]
     note = draft_of(s)
     assert "Tall fra SSB, gjengitt av KI: Prøver i dag: 7. [" in note
-    assert "Regnestykke fra Lovgraf Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
     assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
     assert "Fakta" not in note
     assert 'm.sheet ? inBox("summary", b, "om tallene saken bygger på"' in BENCH   # on the page they stand in AI's own frame
@@ -268,7 +268,7 @@ def test_what_the_reader_takes_out_and_chooses_is_followed():
 def test_the_decision_page_and_the_workbench_lead_to_each_other():
     page = (SRC / "decision.js").read_text("utf-8")
     assert '"#" + workbench.address(sheet.region_code, sheet.id) }, "Lag saken")' in page
-    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
+    assert 'link("decision/" + enc(sheet.id), "Sammenlign valgene")' in BENCH and "x.id === matter && x.region_code === code && kiMarked(x)" in BENCH
 
 
 # --- one list of matters (issue #584) -------------------------------------------------------------------------------------

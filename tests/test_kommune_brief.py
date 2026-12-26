@@ -12,14 +12,16 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish import plainpages
 from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
-from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
+from ogl_publish.kommunebrief import names_council_decision, NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
 from ogl_publish.steps import kommunebrief as step
 from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -32,7 +34,7 @@ def a(text: str, *facts: str, kind: str = "analyse") -> dict:
 
 def held() -> dict:
     """One brief for Oslo, whose figures are those of the small build: 90 residents of 80 years or more today, 92 in 2040."""
-    source = {"publisher": "Prøve kommune", "title": "Budsjett", "url": "https://example.no/budsjett", "read_on": "2026-12-22"}
+    source = {"publisher": "Prøve kommune", "title": "Budsjett 2027, kommunestyrets vedtak", "url": "https://example.no/budsjett", "read_on": "2026-12-22"}
     return {
         "id": "kommune_brief-0301", "kind": "kommune_brief", "region_code": "0301", "written_on": "2026-12-22",
         "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
@@ -80,7 +82,7 @@ def judged(figures: Figures, change: Callable[[dict], None]) -> list[str]:
 
 def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_met(figures: Figures):
     row, reasons = check(held(), figures)
-    assert reasons == [] and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 2026-12-22). Ikke validert."
+    assert reasons == [] and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 22.12.2026). Ikke validert."
     assert [s["text"] for s in row["summary"]] == ["Det er 90 innbyggere over 80 år i dag og 92 i 2040.", "Reserven på 6,1 prosent rekker ikke til bygget."]
     assert row["patterns"][0]["text"] == "Bygget er dyrt, og veksten er på 2."
     assert [f["id"] for f in row["facts"]] == ["pop:80+:2040", "bygg", "pop:80+:2026", "key:free_reserve:2025", "valg", "diff:80+:2026:2040"]
@@ -221,6 +223,14 @@ def test_the_briefs_in_the_repository_keep_to_the_rules_that_need_no_figures():
         assert all(s["url"].startswith("https://") and "lovdata.no" not in s["url"] for s in brief["sources"].values())
 
 
+def test_a_sheet_that_stands_for_a_decision_names_one_the_summary_has():
+    """The page leaves the summary's decision out when a sheet is about the same (`instead_of`); a title written anew would show both (issue #779)."""
+    drafts = [json.loads(line) for line in DRAFTS.read_text("utf-8").splitlines()]
+    titles = {b["region_code"]: [d["title"] for d in b["decisions"]] for b in drafts if b["kind"] == "kommune_brief"}
+    named = [(s["region_code"], s["instead_of"]) for s in drafts if s["kind"] == "decision_sheet" and s["instead_of"]]
+    assert named and [n for n in named if n[1] not in titles.get(n[0], [])] == []
+
+
 def test_the_drafts_reach_a_build_only_through_the_option():
     """No code names the file: a build that is not given --model-drafts has no text of a model's (decided on PR #427)."""
     for path in (ROOT / "core" / "publish").rglob("*.py"):
@@ -268,3 +278,61 @@ def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
     unsaid = [(b["region_code"], s) for b in briefs for s in sentences(b)
               if re.search(r"\b(blir|vil|kommer til å|dobles|faller|vokser)\b", s) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", s)) and not expected.search(s)]
     assert ahead and not told and not unsaid
+
+
+PROPOSAL = {"read": "formannskapets forslag til budsjett", "dated": "2026-12-03"}
+
+
+def test_a_brief_can_say_that_the_councils_own_decision_could_not_be_read(figures: Figures):   # issue #635
+    assert check(held(), figures)[0]["council_unread"] is None
+    for told in (PROPOSAL, {**PROPOSAL, "dated": None}, {"read": None, "dated": None}):
+        row, reasons = check({**held(), "council_unread": told}, figures)
+        assert reasons == [] and row["council_unread"] == told
+
+
+@pytest.mark.parametrize("told", [True, {}, {"read": "et forslag til budsjett"}, {"read": "", "dated": None}, {**PROPOSAL, "dated": "3. desember"}, {"read": None, "dated": "2026-12-03"},
+                                  {**PROPOSAL, "read": "et forslag med et kutt på 12 millioner"}, {**PROPOSAL, "more": 1}])
+def test_a_brief_that_tells_it_in_another_form_is_refused(figures: Figures, told):
+    assert check({**held(), "council_unread": told}, figures) == (None, ["council_unread_not_told"])
+
+
+@pytest.mark.parametrize("title, written_on, named", [
+    ("Budsjett 2027 og økonomiplan 2027–2030, vedtatt utgave", "2026-12-25", True), ("Økonomiplan 2027–2030, kommunestyrets vedtak", "2026-12-25", True),
+    ("Kommunestyret har vedteke budsjett og økonomiplan for 2027–2030", "2026-12-25", True), ("Møteprotokoll, kommunestyret 8. desember 2026", "2026-12-25", True),
+    ("Vedtatt budsjett 2027", "2027-06-01", True), ("Vedtatt budsjett 2027", "2027-11-20", False),
+    ("Økonomiplan 2027–2029 og årsbudsjett 2026, vedtatt 11. desember 2025", "2026-12-25", False),   # issue #779: a year old, and it names 2027
+    ("Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030", "2026-12-25", False), ("Budsjett 2027, formannskapets vedtak", "2026-12-25", False),
+    ("Budsjett 2027: Hovedtallene i budsjettet", "2026-12-25", False), ("Møteprotokoll, kommunestyret 11. desember 2025", "2026-12-25", False),
+    ("Budsjett 2027 – til vedtak i kommunestyret", "2026-12-26", False), ("Budsjett 2027, kommunedirektørens budsjett, til vedtak", "2026-12-26", False),   # QA on #789: a proposal that speaks of the decision to come
+    ("Kommunedirektørens budsjett 2027 – vedtak skjer 10. desember", "2026-12-26", False), ("Rådmannens budsjett 2027 og plan for vedtak", "2026-12-26", False),
+    ("Budsjett 2027 vedtakes 10. desember", "2026-12-26", False), ("Budsjett 2027 – vedtakast i desember", "2026-12-26", False),
+    ("Budsjett 2027 vert vedteke 10. desember", "2026-12-26", False), ("Budsjett 2027 – forventet vedtak 12. desember", "2026-12-26", False),
+    ("Vedtatt kommuneplan 2027–2039", "2026-12-26", False), ("Vedtatt boligsosial handlingsplan 2027–2030", "2026-12-26", False),   # a plan, and not the budget
+    ("Budsjettvedtak 2027", "2026-12-26", True), ("Vedtatt økonomi- og handlingsplan 2027–2030", "2026-12-26", True), ("Møtebok kommunestyret 10. desember 2026", "2026-12-26", True),
+    ("Protokoll Kommunestyre 10.12.2026", "2026-12-26", True), ("Protokoll Kommunestyre 10.09.2026", "2026-12-26", False)])
+def test_what_title_names_the_councils_decision(title, written_on, named):
+    assert names_council_decision(title, written_on) is named
+
+
+def test_a_brief_on_an_older_budget_or_a_proposal_is_refused_unless_it_says_so(figures: Figures):   # issue #779
+    brief = held()
+    brief["sources"]["plan"]["title"] = "Økonomiplan 2027–2029 og årsbudsjett 2026, vedtatt 11. desember 2025"
+    assert check(brief, figures) == (None, ["council_decision_not_named"])
+    assert check({**brief, "council_unread": PROPOSAL}, figures)[1] == []
+
+
+@needs_node
+@pytest.mark.parametrize("told, words", [
+    (PROPOSAL, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har i stedet lest formannskapets forslag til budsjett, datert 3.12.2026. Det som står om budsjettet her, er forslag, og kan være endret."),
+    ({"read": None, "dated": None}, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har heller ikke lest noe forslag til budsjett for 2027.")])
+def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figures: Figures, told, words):
+    row = check({**held(), "council_unread": told}, figures)[0]
+    drawn = render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [row]})
+    assert [" ".join(text(p).split()) for p in find(drawn, "p") if p["attrs"].get("id") == "k-ki-vedtak"] == [words] and words in drawn["attrs"]["data-short"]
+    assert plainpages._council_unread(told) == words
+    class Pages:
+        def web(self, address: str, words: str) -> str:
+            return words
+    body = " ".join(plainpages._brief(Pages(), row, "Prøvestad"))
+    assert body.index("Litt flere eldre, og et bygg som koster mye") < body.index("Vi fikk ikke lest") < body.index("innbyggere over 80 år i dag")   # under the headline, as in the app
+    assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))

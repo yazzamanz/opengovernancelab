@@ -12,6 +12,7 @@
     --focus:#1e2b3c;
     --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
     --v-eldre:#d9591b; --v-skole:#257de0; --v-barnehage:#079375; --v-helse:#a87800;   /* the four services in the sack, and the way ahead (outlook.js) */
+    --fk-flood:#1c5fc4; --fk-slide:#d9591b; --fk-surge:#0d8f7c; --fk-clay:#8b2f8f; --fk-water:#d5e6f3; --fk-built:#e4e2dc; --fk-road:#b9b6ad;   /* the hazard map (hazardmap.js) */
     --sky-1:#cfe5f8; --sky-2:#fdf6ea; --hill-1:#8fbbdc; --hill-2:#d6e7f3; --ridge:#1f5f96; --fog:#ffffff; --fog-o:.34; --fogline:#7fa9c9; --ghost:#6c7f94;
     color-scheme: light;
     --page: 68rem;
@@ -24,6 +25,7 @@
     --focus:#ffffff;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
   } }
@@ -35,6 +37,7 @@
     --focus:#ffffff;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
   }
@@ -70,8 +73,11 @@
   .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
-  .brand .beta { display:inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-                 color: var(--warn); background: var(--warnbg); border: 1px solid var(--warnline); vertical-align: 2px; }
+  /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
+     band scrolls away, so the header that stays at the top is as low as before. */
+  .stage { background: var(--warnbg); color: var(--warn); border-bottom: 1px solid var(--warnline); }
+  .stage .wrap { display:flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-top: 7px; padding-bottom: 7px; line-height: 1.35; }
+  .stage strong { font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
   nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover { border-bottom-color: var(--line); }
@@ -95,7 +101,7 @@
                   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
   #search:focus-within .hint { display: block; }
   /* The field's own words are set a little smaller than what the reader types, so they show whole beside the choice and the
-     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has eight items) the field is short, and its words are the short ones
+     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has nine items) the field is short, and its words are the short ones
      (core.js sets them): "Lov, forskrift". */
   #search input[type=search]::placeholder { font-size: .88rem; }
   /* A wide screen: the brand and the menu on the first row; the search, "Vis som", day/night and the project's links on the
@@ -104,7 +110,7 @@
     .top { position: sticky; top: 0; z-index: 20; }
     html { scroll-padding-top: 8rem; }
     .top .wrap { gap: 4px 16px; }
-    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 14px; }
+    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 10px; font-size: .94rem; }   /* nine items keep one row from 1152 pixels */
     #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
   /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
@@ -121,7 +127,7 @@
   /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
   @media (min-width: 110rem) {
-    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 12px; }   /* eight items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
+    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 8px; }   /* nine items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
     .top nav.fold { flex: 0 1 auto; } #search { max-width: none; }
     .about-row { flex-basis: 100%; justify-content: flex-end; margin-top: -2px; }
   }
@@ -129,17 +135,18 @@
      then the tools. */
   @media (max-width: 71.99rem) {
     .brand { margin-right: auto; } #search { flex: 1 0 100%; }
-    .top nav.fold ul { gap: 4px 12px; }   /* the brand and the menu's eight items share a row on a tablet on its side */
+    .top nav.fold ul { gap: 4px 12px; }   /* nine items stand in one row under the brand on a tablet on its side */
   }
   /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
      the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the
      search. */
   @media (max-width: 40rem) {
     .top .wrap { gap: 6px 12px; padding-top: 8px; padding-bottom: 6px; }
-    /* The name and its mark stay on one line whatever font the reader's machine has: with a wider font the mark fell to a
-       second line and the header grew by a row. The button and the sign are a little smaller to leave the name room. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; } .brand strong { white-space: nowrap; }
-    .brand span span { font-size: .74rem; line-height: 1.25; } .brand .beta { margin-left: 4px; padding: 1px 6px; }
+    .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
+    /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
+       font, the name takes a second line; it never runs in under the button. */
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
@@ -277,7 +284,7 @@
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
-  #feedback input[type=radio] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+  #feedback input[type=radio], #feedback input[type=checkbox] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
   #feedback legend, #feedback label[for] { font-weight: 500; padding: 0; margin-bottom: 4px; }
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback select { display: block; max-width: 100%; margin: 6px 0 12px; }
@@ -471,10 +478,19 @@
   .o-honest{flex:1 1 26em;font-size:.92rem;color:var(--soft);line-height:1.5}
   /* The workbench (docs/design/2026-12-22-persona-workbenches.md): the work to the left and the text to the right, one under the other where there is no room. */
   .wb{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px;margin-top:20px} .wb-work>section{margin:0 0 44px} .wb h2:focus{outline:none} .wb h2:focus-visible{outline:3px solid var(--focus)}
+  /* A phone: what is to be decided, when and why begin on the first screen, under the site's own head. The number of a step stands in the button's name, and the first heading is still read out. */
+  @media (max-width:30rem){.wb-steps{display:grid;grid-template-columns:repeat(4,auto);gap:4px;margin:8px 0} .wb-steps button{padding:0 4px;font-size:.8rem;min-height:44px} .wb-steps .wb-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb{margin-top:8px}
+    #wb-saken>h2:not(:focus),.overline:has(~ .wb-steps){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .wb .ki{margin:4px 0} #view .wb .ki-body{padding:8px 16px 12px} #view .wb .ki-body>:is(h2,h3):first-child{margin:0 0 4px;font-size:1.15rem} .wb .ki-head{padding:6px 16px;gap:2px 12px} .wb .ki-head>:nth-child(2){order:1} #view .sources:has(~ .wb-steps){font-size:.85rem;margin:6px 0} #view .wb-when{font-size:1rem;margin:4px 0}}
   .wb-when{font-size:1.1rem} .wb .ki{margin:12px 0} .wb .ki-body{padding-top:14px} .ki h2.small{font-size:1.4rem;font-weight:600} .wb-list{padding-left:20px} .wb-list li{padding:8px 0}
   .wb .ki-kind{background:none;color:var(--ink);border:1px solid var(--soft);margin:0 4px 0 0;white-space:normal} .wb .ki-analyse{border-style:dashed} .wb .ki-forslag{border-style:dotted;border-width:2px} .wb .wb-sum{border:3px double var(--soft)} .wb .wb-retold{border-style:dashed dashed dashed solid;border-width:1px 1px 1px 5px} .wb .wb-maybe{border-style:dotted} .wb .wb-own{border:2px solid var(--ink)}
   .wb-facts{list-style:none;padding:0;margin:0 0 12px;max-width:none} .wb-facts li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;max-width:none} .wb-source{font-size:.9rem;color:var(--soft)}
   .wb-layer{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0 16px;padding:10px 0;border-top:1px solid var(--line)} .wb-layer>details{flex:1 1 20rem;min-width:0;margin:0} .wb-layer>details[open]{flex-basis:100%} .wb-layer>.wb-tick{margin:0}
+  .fv-choose { display: grid; gap: 12px 16px; grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin: 16px 0; align-items: end; } .fv-choose label { display: block; font-weight: 500; margin-bottom: 4px; }
+  .fv-choose :is(input, select) { width: 100%; min-width: 0; } .fv-choose > :is(.finnmin, p) { grid-column: 1 / -1; margin: 0; } .fv-choose p:empty { display: none; } @media (min-width: 40rem) { .fv-choose { grid-template-columns: 1fr 1fr auto; } }
+  .fv-out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--bg); min-width: 0; } .fv-out h3 { margin: 0 0 6px; font-size: 1.05rem; } .fv-out p { margin: 6px 0 0; } .fv-out ul { margin: 6px 0 0; padding-left: 20px; } .fv-value strong { font-size: 1.35rem; }
+  .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+  .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
+  .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
   .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4{margin:12px 0 4px}
   .wb-alt{padding:16px 0;border-top:1px solid var(--line)} .wb-alt h3{margin-top:0} .wb-ownpart{margin:12px 0}
   .wb-p{margin:10px 0 12px} .wb-p label{display:block;font-weight:500;margin-bottom:4px} .wb-field{display:block;width:100%;max-width:40rem} .wb-field[hidden]{display:none} .wb select{max-width:100%}
@@ -507,6 +523,7 @@
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
   .o-watch p{line-height:1.5}
+  .ready{list-style:none;margin:20px 0 14px;padding:0} .ready li{padding:14px 0;border-top:1px solid var(--line)} .ready h3{font-size:1.2rem;margin:0 0 4px;font-weight:600} .ready p{max-width:68ch;margin:4px 0;line-height:1.5}
 
   /* folk */
   .o-carry{margin-top:16px} .o-carry svg{display:block;width:100%;overflow:visible} .o-carry .lab{font-weight:500;margin:12px 0 4px}
@@ -561,6 +578,9 @@
     .takeaway details[open], .takeaway > .soft, .takeaway > textarea { flex-basis: 100%; }
   }
   /* the KI block (issue #307): the one box for text a language model wrote */
+  .coming{border:1px solid var(--line);border-radius:8px;padding:14px 20px 6px;margin:0 0 14px;overflow-wrap:anywhere} .coming h3{font-size:1.15rem;margin:0 0 2px} .coming h4{font-size:1.02rem;margin:14px 0 4px}
+  .coming-parts{padding-left:20px;margin:6px 0 10px} .coming-parts li{padding:3px 0} .coming>details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+  .coming blockquote{margin:6px 0 12px;padding:2px 0 2px 14px;border-left:3px solid var(--line)} .coming blockquote p{margin:0 0 6px} .coming .ki{margin:12px 0 14px} .coming .ki-body{padding:4px 20px 10px}
   .ki{border:2px dashed var(--accent);border-radius:8px;margin:14px 0 36px;overflow:clip}
   .landet>section{margin:44px 0} .landet>section.ki{margin:20px 0 32px} .landet>section:not(.ki) h3{margin:26px 0 6px;font-size:1.1rem}
   .l-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0 0 12px} .l-jump a{display:inline-block;padding:10px 0}
@@ -589,13 +609,14 @@
   .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
   /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
   @page meet{margin:10mm 11mm}
-  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,.stage,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
     body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
     body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
     body:has(.meet-ask) #view .meet-sources{columns:3;column-gap:12pt} body:has(.meet-ask) #view .meet-courses{columns:2} body:has(.meet-ask) #view .note[role=note]{border:0;padding:0;margin:2pt 0;background:none} body:has(.meet-ask) #view .ki .ki-say{margin:0 0 2pt;max-width:none} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}
   .proof-table summary{cursor:pointer;padding:4px 0} .proof-table p{margin:0 0 8px}
   .ki-say{margin:0 0 12px;max-width:70ch} .proof-fold summary{font-size:.92rem;cursor:pointer;padding:4px 0} @media print{.proof-fold{display:none}}
   .ki-under{margin-bottom:12px} .ki-points{list-style:none;padding:0;margin:0 0 14px;max-width:none} .ki-points li{max-width:none;padding:10px 0;border-top:1px solid var(--line)}
+  .ki-points li li{border:0;padding:3px 0}
   .ki-top,.ki-parts{display:grid;gap:8px 48px} .ki h3{font-size:1.15rem;font-weight:600;margin:16px 0 6px}
   .ki details{border-top:1px solid var(--line)} .ki summary{cursor:pointer;min-height:44px;padding:10px 0} .ki summary strong{font-weight:500} .ki-when{display:block;font-size:.9rem;color:var(--soft)}
   .ki summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)} .ki-in{padding:0 0 10px 18px} .ki-in p{margin-bottom:8px}
@@ -610,6 +631,27 @@
   .decide thead th{border-top:0;font-size:1.05rem;font-weight:600} .decide tbody th{font-weight:600;width:11rem} .decide tbody th .tag{margin-top:6px} .decide .course{display:none} .legalroom{display:grid;gap:8px 36px} .legalroom .list{columns:auto;display:block} .legalroom blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--line)}
   @media (min-width:60rem){.decide-who{grid-template-columns:1fr 1fr}.legalroom{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
   @media (max-width:47.99rem){.decide,.decide tbody,.decide tr,.decide th,.decide td{display:block;width:auto} .decide thead{display:none} .decide tbody th{padding:18px 0 4px;font-size:1.1rem;width:auto;border-top:2px solid var(--ink)} .decide td{padding:8px 0;border-top:1px solid var(--line)} .decide .course{display:block;font-weight:600}}
+  /* The hazard map (hazardmap.js). Each zone has a colour, a line and a hatching of its own, so that none is told by colour alone. */
+  .fk-flood{--fk:var(--fk-flood)} .fk-surge{--fk:var(--fk-surge)} .fk-slide{--fk:var(--fk-slide)} .fk-clay{--fk:var(--fk-clay)}
+  .fk-traps{display:grid;gap:10px 28px;margin:18px 0;padding:14px 18px;border:1px solid var(--warnline);border-left-width:6px;border-radius:8px;background:var(--warnbg)} .fk-traps p{margin:0;max-width:62ch} @media (min-width:60rem){.fk-traps{grid-template-columns:1fr 1fr}}
+  .fk-whole{display:grid;gap:14px 24px;margin-bottom:28px} .fk-whole>div{min-width:0} @media (min-width:60rem){.fk-whole{grid-template-columns:minmax(0,1fr) 17rem;align-items:start}}
+  .fk-map{height:min(70vh,34rem);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)} .fk-map svg{display:block;width:100%;height:100%;touch-action:pan-x pan-y;cursor:grab} .fk-map svg:active{cursor:grabbing} .fk-tall{height:min(80vh,44rem);max-width:40rem}
+  .fk-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} .fk-tools button{min-width:44px;min-height:44px;padding:4px 10px}
+  .fk-key{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem} .fk-key li{display:flex;align-items:center;gap:6px;margin:0}
+  .fk-choices{border:1px solid var(--line);border-radius:8px;padding:8px 14px 12px;margin:0} .fk-choices legend{font-weight:500;padding:0 6px} .fk-choices label{display:flex;gap:8px;align-items:flex-start;padding:7px 0;cursor:pointer} .fk-choices input{width:20px;height:20px;flex:none;margin:2px 0 0} .fk-choices .soft{font-size:.88rem}
+  .fk-only{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 10px;max-width:40rem}
+  .fk-swatch{display:inline-block;flex:none;width:18px;height:18px;margin-top:3px;border:2px solid var(--fk);border-radius:3px;box-sizing:border-box;background:repeating-linear-gradient(0deg,var(--fk) 0 1.5px,transparent 1.5px 5px)}
+  .fk-swatch.fk-surge{background:repeating-linear-gradient(0deg,var(--fk) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(90deg,var(--fk) 0 1.5px,transparent 1.5px 5px)} .fk-swatch.fk-slide{background:repeating-linear-gradient(-60deg,var(--fk) 0 1.5px,transparent 1.5px 5px)}
+  .fk-swatch.fk-clay{background:radial-gradient(var(--fk) 1.3px,transparent 1.6px) 0 0/5px 5px} .fk-swatch.fk-mapped{border:2px dashed var(--soft);background:none} .tag .fk-swatch{width:12px;height:12px;margin:0 6px 0 0;border-width:1.5px;vertical-align:-1px}
+  .fk-land{fill:var(--bg)} .fk-water{fill:var(--fk-water)} .fk-built{fill:var(--fk-built)} .fk-roads path{fill:none;stroke:var(--fk-road);stroke-width:1.2px;vector-effect:non-scaling-stroke} .fk-roads .fk-main{stroke-width:2.4px}
+  .fk-border,.fk-country{fill:none;stroke:var(--soft);stroke-width:1.6px;vector-effect:non-scaling-stroke} .fk-country{fill:var(--fk-built);stroke-width:.6px}
+  .fk-zone{stroke:var(--fk);stroke-width:1.6px;vector-effect:non-scaling-stroke;fill-opacity:.95} .fk-rare{stroke-dasharray:5 4;stroke-width:1.2px} path.fk-flood.fk-zone{fill:url(#fk-p-flood)} path.fk-flood.fk-rare{fill:none} path.fk-surge.fk-zone{fill:url(#fk-p-surge)} path.fk-slide.fk-zone{fill:url(#fk-p-slide)} path.fk-clay.fk-zone{fill:url(#fk-p-clay)}
+  pattern .fk-line{stroke:var(--fk);stroke-width:1.5;fill:none} pattern .fk-dot{fill:var(--fk)} .fk-mapped{fill:none;stroke:var(--soft);stroke-width:1.4px;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+  .fk-name{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+  .fk-other{fill:var(--bg);stroke:var(--ink);stroke-width:1.4px} .fk-mark{cursor:pointer} .fk-mark circle,.fk-mark rect{stroke:var(--bg);stroke-width:2px;fill:var(--ink)} .fk-mark .fk-press{fill:transparent;stroke:none} .fk-is-look circle,.fk-is-look rect{fill:var(--bg);stroke:var(--ink);stroke-width:2.2px} .fk-is-look .fk-middle{fill:var(--ink);stroke:none} .fk-is-other circle,.fk-is-other rect{fill:var(--soft);stroke-width:1.2px}
+  .fk-list .figures th:first-child{width:46%} .fk-list .figures th,.fk-list .figures td{text-align:left;white-space:normal;overflow-wrap:anywhere} .fk-list .opens>td{line-height:1.5!important;vertical-align:middle} .fk-list details{border-top:1px solid var(--line)}
+  .fk-tags{display:flex;flex-wrap:wrap;gap:4px} .fk-tags .tag{margin:0;white-space:normal;line-height:1.5} .fk-ways{display:grid;gap:12px 32px} .fk-ways h3{margin:12px 0 0} .fk-side{margin:8px 0 0;font-weight:500} .fk-ways ul{margin-top:2px} @media (min-width:60rem){.fk-ways{grid-template-columns:1fr 1fr}}
+  @media (forced-colors:active){.fk-zone{stroke:CanvasText}}
   .faults{margin:12px 0 0} .fault{border-top:1px solid var(--line)} .faults>.fault:last-child{border-bottom:1px solid var(--line)} .fault summary{cursor:pointer;padding:14px 0;min-height:44px} .fault summary>span{display:inline-block;vertical-align:top;max-width:calc(100% - 1.6em)}
   .fault summary strong{font-weight:600} .fault .tag{margin:0 6px 4px 0} .fault-what{display:block;max-width:70ch;overflow-wrap:anywhere} .fault-card{padding:0 0 20px 18px;overflow-wrap:anywhere} #view>.fault-card{padding-left:0}
   .fault-part{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;max-width:76ch} .fault-analyse{border-left-style:dashed} .fault-forslag{border-left-style:dotted;border-left-color:var(--ink)} .fault-part blockquote{margin:6px 0 14px}

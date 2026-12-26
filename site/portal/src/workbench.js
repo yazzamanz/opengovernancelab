@@ -4,7 +4,7 @@
 // one is the kommuneleder's. Nothing is written by a model here: AI's statements come from the kommune's brief, let into the build
 // through its gate (ogl_publish.kommunebrief). The page recommends nothing. What the reader writes stays in this browser.
 const workbench = (() => {
-  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Lovgraf Norge", figureTold: "Tall fra SSB, gjengitt av KI", sumTold: "Regnestykke fra Lovgraf Norge, gjengitt av KI", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
+  const LABEL = { fact: "Fakta", retold: "Gjengitt av KI fra kilden", sum: "Regnestykke fra Forvaltningstvilling Norge", figureTold: "Tall fra SSB, gjengitt av KI", sumTold: "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI", duty: "Mulig plikt, ikke validert", found: "Funnet av et program", analysis: "Analyse fra KI", proposal: "Forslag fra KI", own: "Vår tekst" };
   const LOOK = { fact: "ki-fakta", retold: "wb-retold", sum: "wb-sum", figureTold: "wb-retold", sumTold: "wb-retold", duty: "wb-maybe", found: "wb-sum", analysis: "ki-analyse", proposal: "ki-forslag", own: "wb-own" };
   const BY_AI = [LABEL.retold, LABEL.figureTold, LABEL.sumTold, LABEL.analysis, LABEL.proposal];
   const PROPOSED = " (forslag fra KI)";   // after a title AI has proposed, wherever it stands outside the KI block: in the text, among the choices, in the list of drafts
@@ -92,7 +92,7 @@ const workbench = (() => {
     const head = (text, at) => blocks.push({ kind: "part", text, at }), sub = (text, at) => blocks.push({ kind: "sub", text, at }), p = (text, at) => blocks.push({ kind: "p", text, at });
     const say = (st, at) => blocks.push({ kind: "p", label: st.label + (st.more || ""), text: st.text, refs: refs(st.refs), at });
     const mine = (more, text, at) => { const all = lines(text); if (!all.length) blocks.push({ kind: "p", label: LABEL.own + more, text: "ikke fylt ut.", at }); for (const l of all) blocks.push({ kind: "p", label: LABEL.own + more, text: l, at }); };
-    const made = today => p(m.name + ". Laget " + day(today) + " med Lovgraf Norge, et privat initiativ og ikke en offentlig tjeneste.");
+    const made = today => p(m.name + ". Laget " + day(today) + " med Forvaltningstvilling Norge, et privat initiativ og ikke en offentlig tjeneste.");
     // The possible duties the reader has ticked, how many were left out, and what the list is not. `none` is what is said without laws.
     function duties(s, laws, none) {
       if (!m.duties) { p(m.lost ? LOST : none, "plikter"); return; }
@@ -169,6 +169,7 @@ const workbench = (() => {
   const seen = b => { const note = linkNote(b.url); return note ? " " + note.words : ""; };
   const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date + seen(b) : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
   const plainOf = blocks => blocks.map((b, i) => (i && ["part", "sub"].includes(b.kind) ? "\n" : "") + words(b)).join("\n");
+  const wordsIn = blocks => plainOf(blocks.filter(b => b.kind !== "source" && b.text !== "KILDER")).split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
   const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
   // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
   const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
@@ -222,9 +223,9 @@ const workbench = (() => {
 
   // ---- BENCH: what every workbench has in common. It holds the draft, the text beside the fields, the copying, and the area with its
   // figures and possible duties. `o` is one persona's own part: `m` the matter, `first` an empty draft, `textOf` and `missingOf` the text,
-  // `parts` its three first steps, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
+  // `parts` its three first steps, `words` whether the length is told, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
   async function bench(o) {
-    const { key, m, first, textOf, missingOf, areas } = o, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
+    const { key, m, first, textOf, missingOf, areas } = o, steps = o.steps || STEPS, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
     let s = stored || first(), copied = null, timer = null, storing = true, undo = null, search = "", showAll = false, asked = 0;
     if (o.tidy) o.tidy(s);
 
@@ -237,12 +238,13 @@ const workbench = (() => {
     document.addEventListener("visibilitychange", left); window.addEventListener("pagehide", left);
 
     // --- the text
-    const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
+    const missing = el("ul", { class: "wb-missing", "aria-label": "Dette mangler i teksten" }), size = el("p", { class: "soft", hidden: o.words ? null : "" }), says = el("p", { role: "status", class: "wb-says" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", class: "wb-field", "aria-label": "Teksten som skulle kopieres" });
     const preview = el("div", { class: "wb-preview", role: "region", "aria-label": "Teksten slik den blir kopiert", tabindex: "0" });
     let blocks = [];
     function draw(at) {
       blocks = textOf(m, s, now); preview.replaceChildren(...drawn(blocks, true));
       const lacks = [...missingOf(m, s), m.lost ? "Vi fikk ikke hentet tallene og lovkravene. Prøv igjen under «Analysen»." : null].filter(Boolean); missing.replaceChildren(...lacks.map(t => el("li", {}, t))); missing.hidden = !lacks.length; byHand.hidden = true;
+      size.textContent = "Teksten er på " + number(wordsIn(blocks)) + " ord, uten kildelisten.";
       if (copied && copied !== plainOf(blocks)) { copied = null; says.textContent = "Teksten er endret etter at du kopierte. Kopier på nytt."; }
       const to = at && preview.scrollHeight > preview.clientHeight + 4 && !preview.contains(document.activeElement) ? preview.querySelector('[data-at="' + CSS.escape(at) + '"]') : null;
       if (to) preview.scrollTop += to.getBoundingClientRect().top - preview.getBoundingClientRect().top - 12;
@@ -324,16 +326,16 @@ const workbench = (() => {
     const fill = () => { for (const c of controls) c(); if (o.filled) o.filled(ui); const had = s.area; loadArea().then(() => { if (had === s.area) draw(); }); };
 
     // --- the page
-    const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
+    const step = (id, words) => { const [, n, name] = /^(\d\. )(.*)$/.exec(words), go = el("button", { type: "button" }, el("span", { class: "wb-n" }, n), name); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
-    const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + STEPS[i], nodes));
-    const teksten = part("wb-teksten", "4. Teksten", missing, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
+    const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + steps[i], nodes));
+    const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
       el("p", { class: "soft" }, "Det du skriver, lagres bare i denne nettleseren. Andre som bruker samme nettleser, kan se det. Skriv ikke navn på privatpersoner eller noe som er taushetsbelagt."), el("p", { class: "wb-copy" }, remove, " ", again));
     const page = el("div", { class: "wb" }, el("div", { class: "wb-work" }, saken, analysen, alternativene), teksten);
     fill();
     await loadArea();
     visit(o.visited);
-    show(o.heads(stored), el("div", { class: "tabs wb-steps", role: "group", "aria-label": "Gå til en del av saken" }, ["wb-saken", "wb-analysen", "wb-alternativene", "wb-teksten"].map((id, i) => step(id, (i + 1) + ". " + STEPS[i]))), page);
+    show(o.heads(stored), el("div", { class: "tabs wb-steps", role: "group", "aria-label": "Gå til en del av saken" }, ["wb-saken", "wb-analysen", "wb-alternativene", "wb-teksten"].map((id, i) => step(id, (i + 1) + ". " + steps[i]))), page);
     draw(); foot(...o.bodies);
   }
 
@@ -341,6 +343,9 @@ const workbench = (() => {
     if (code === "horing") return hearingBench(matter);
     if (code === "skjema") return formBench(matter);
     if (code === "paragraf") return sectionBench(matter);
+    if (code === "stortinget") return backgroundBench(matter);
+    if (code === "naering") return noticeBench(matter);
+    if (code === "motet") return caseBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all, sheets, others] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere), api("/service-ideas").catch(notThere)]);
@@ -380,7 +385,7 @@ const workbench = (() => {
       tidy: s => { if (about) s.area = about.id; const known = ["same", ...m.options.map(o => slug(o.title))]; s.out = s.out.filter(x => known.includes(x)); if (s.choice && !alternativesOf(m, s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
       redraw: (ui, at) => { if (["alt-own", "alternativer"].includes(at)) drawChoice(ui); }, filled: ui => { choiceSays.textContent = ""; drawChoice(ui); }, parts: partsOf, visited: (decision ? "Sak foreslått av KI: " : "Sak: ") + short(m.title, 24), bodies: [whole, all, others, sheet ? sheets : null].filter(Boolean),
       onArea: ui => { drawIdeas(ui); drawChoice(ui); },
-      heads: stored => [el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
+      heads: stored => [el("p", {}, link("kommune/" + enc(code), name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
         rewritten(stored) ? el("p", { class: "note" }, (sheet ? "Forslaget fra KI" : "KI-oppsummeringen") + " er skrevet på nytt siden sist. Det du skrev, er beholdt. Se over valgene dine.") : null] });
     function partsOf(ui) {
       const { field, tick, ownPart, areaPick, costBox, dutyBox, sameBox } = ui;
@@ -414,5 +419,14 @@ const workbench = (() => {
       return [saken, analysen, alternativene];
     }
   }
-  return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, sheetMatter, textOf, plainOf, figuresOf, factOf, slug };
+  return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, sheetMatter, textOf, plainOf, wordsIn, figuresOf, factOf, slug };
 })();
+
+// A sentence of the law that a page quotes itself, as a fact with its source: [section, words, what stands before them]. The words are looked up in the
+// build; a sentence that is not in the text any more gives nothing, and is never told from memory.
+async function quotedRule([id, words, lead], dated) {
+  const body = await api("/sections/" + enc(id)).catch(notThere), d = body && body.data;
+  if (!d || !String(d.text || "").replace(/\s+/g, " ").includes(words)) return null;
+  return { label: workbench.LABEL.fact, text: lead + "«" + words + "»", refs: [{ publisher: "Lovdata", title: docName(d.document.title, d.document.short_title) + " " + (/^kap/.test(d.number) ? "punkt " + d.number.replace(/^kap/, "") : sectionHead(d.number)), url: d.lovdata_url || "https://api.lovdata.no/", date: dated(d.document.id) }] };
+}
+const lawDated = build => { const as = build.law_data_as_of || {}; return id => { const on = kindOfId(id) === "law" ? as.laws : as.regulations; return on ? "Slik teksten sto " + day(on.slice(0, 10)) : "Vi vet ikke hvilken dag teksten ble hentet"; }; };

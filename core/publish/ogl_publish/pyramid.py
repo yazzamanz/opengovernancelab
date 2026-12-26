@@ -16,6 +16,8 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
+from . import groups, ministry
+
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
 
@@ -24,7 +26,23 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link") if _has(db, t)))
+    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget") if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
+
+
+def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
+    """What Stortinget granted each ministry for the newest year, in the order of ``ministries``: the same total as on the ministry's own page. None when the
+    build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
+    held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
+    if not held:
+        return None
+    return {"year": max(b["year"] for b in held.values()), "amounts": [held[m]["now"] if m in held else None for m in ministries]}
+
+
+def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+    found: dict[str, list[dict[str, Any]]] = {}
+    for r in (ministry.rows_of(db)("ministry_budget") or ()):
+        found.setdefault(r["ministry"], []).append(r)
+    return found
 
 
 def _json(value: Any) -> Any:
@@ -67,12 +85,12 @@ def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
         # Known by title and address only. A document that is there already, with the sections it names, is not drawn twice.
         there = {_address(g["node"]["url"]) for g in found.values()} | {(g["node"]["issuer"], g["node"]["name"].casefold()) for g in found.values()}
         for r in db.execute('SELECT * FROM "published_guidance" ORDER BY id'):
-            issuers, laws = _json(r["issuers"]), _json(r["laws"])
+            issuers, names = _json(r["issuers"]), [*_json(r["laws"]), *_json(r["regulations"])]
             if {_address(r["url"]), _address(r["publisher_url"]) or "", *((i, r["title"].casefold()) for i in issuers)} & there:
                 continue
-            found[f"guidance:{r['id']}"] = {"names": Counter(laws), "ministries": _json(r["ministries"]), "node": {
+            found[f"guidance:{r['id']}"] = {"names": Counter(names), "ministries": _json(r["ministries"]), "node": {
                 "t": "guidance", "name": r["title"], "url": r["url"], "kind": r["kind"], "issuer": ", ".join(issuers), "published": r["published"], "listed_in": r["listed_in"], "placed_by": r["placed_by"],
-                "tied_by_program": True if laws else None, "unreviewed": True if laws else None}}
+                "tied_by_program": True if names else None, "named_in": _json(r["named_in"]) or None, "unreviewed": True if names else None}}
     return found
 
 
@@ -129,5 +147,5 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     place = {m: i for i, m in enumerate(ministries)}
     for node in nodes:
         node["m"] = [place[m] for m in named[node["id"]]]
-    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
             "without_a_ministry": sum(not n["m"] for n in nodes)}

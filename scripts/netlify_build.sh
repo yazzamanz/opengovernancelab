@@ -283,6 +283,16 @@ ask_helsedirektoratet() {
 }
 beside helsedirektoratet ask_helsedirektoratet
 
+# What a kommune should see coming (issue #636): today its own answers to DSB's survey on preparedness, one request for one
+# workbook. A source that cannot be read is named in the log and left out, and the site is published without it.
+# Set OGL_OUTLOOK_DIR to a folder that already holds the outlook_*.json files to build without asking.
+OUTLOOKDIR="${OGL_OUTLOOK_DIR:-$WORK/outlook}"
+ask_outlook() {
+  if ls "$OUTLOOKDIR"/outlook_*.json > /dev/null 2>&1; then return 0; fi
+  "$PYTHON" -m kommune_outlook all --out "$OUTLOOKDIR" || echo "[outlook] not every source could be read: the kommune pages go out without it"
+}
+beside outlook ask_outlook
+
 step "Lovdata's packs"
 for pack in gjeldende-lover gjeldende-sentrale-forskrifter; do
   if [ ! -s "$PACKS/$pack.tar.bz2" ]; then
@@ -471,6 +481,10 @@ wc -l "$WORK/storting_law_cases.jsonl"
 awk 1 core/ontology/ogl_ontology/services/data/service_type_model_drafts.jsonl core/publish/drafts/model_drafts.jsonl core/publish/drafts/service_types.jsonl core/publish/drafts/section_service_ties.jsonl core/publish/drafts/service_count_ties.jsonl > "$WORK/model_drafts.jsonl"
 
 step "build (stops here if a hard check fails)"
+wait_for outlook "What a kommune should see coming"
+if [ -f "$WORK/outlook.log" ]; then grep '^\[outlook\]' "$WORK/outlook.log" || true; fi
+outlook=()
+for file in "$OUTLOOKDIR"/outlook_*.json; do [ ! -s "$file" ] || outlook+=(--kommune-outlook "$file"); done
 rm -rf "$WORK/builds" "$WORK/served" dist
 "$PYTHON" -m ogl_publish build --corpus-graph "$WORK/corpus_graph.json" \
   --laws "$PACKS/gjeldende-lover.tar.bz2" --forskrifter "$PACKS/gjeldende-sentrale-forskrifter.tar.bz2" \
@@ -494,6 +508,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --model-drafts core/publish/drafts/rule_faults.jsonl \
   ${publishers[@]+"${publishers[@]}"} \
   ${links[@]+"${links[@]}"} \
+  ${outlook[@]+"${outlook[@]}"} \
   --graph-accuracy "$WORK/graph_accuracy.json" \
   --out "$WORK/builds" --publish
 build=$("$PYTHON" -c "import json; print(json.load(open('$WORK/builds/current.json'))['build_id'])")
@@ -518,19 +533,47 @@ fi
 step "plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
 
+# The schools and nursing homes in the hazard zones (issue #769), read once a week by the workflow hazard-map. It is a map beside the build and no
+# part of it: when the file is not there, is too old or cannot be read, the site is published without it and the page says so.
+step "the hazard map from the weekly job"
+hazards=()
+HAZARDDIR="${OGL_HAZARD_MAP_DIR:-$WORK/hazard-map}"
+if [ ! -s "$HAZARDDIR/hazard_map.jsonl.gz" ]; then "$PYTHON" -m hazard_map read --out "$HAZARDDIR" || echo "NO HAZARD MAP in this build."; fi
+if [ -s "$HAZARDDIR/hazard_map.jsonl.gz" ]; then hazards=(--hazard-map "$HAZARDDIR/hazard_map.jsonl.gz"); fi
+
 # Has the new build quietly lost something that the live one has? The live site's own files are fetched and compared.
 # OGL_LIVE_URL is the site that is live; on Netlify that is URL. With no address (a build on a desk) there is nothing
 # to compare with and the script goes on. With an address, a build that could not be compared is stopped, unless
 # OGL_FIRST_BUILD=1 says this is the first build to a new site.
+# When the portal's own domain does not answer (issue #729), the live site is read at this Netlify address of the same site
+# instead: the branch address of main. The older forvaltningstvilling.netlify.app forwards to the domain, so it would not help.
 step "against the build that is live (stops here if much is gone)"
 LIVE="${OGL_LIVE_URL:-${URL:-}}"
 rm -rf "$WORK/live" && mkdir -p "$WORK/live"
+live_why=""  # why the live build.json could not be fetched, a clause for each address that was tried
 if [ -n "$LIVE" ]; then
-  curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
-  curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
-  curl -fsSL --retry 2 -o "$WORK/live/decision_sheets.json" "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
+  fetch_live() { curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$WORK/live/${1##*/}" "$1"; }
+  if ! said=$(fetch_live "$LIVE/data/build.json" 2>&1); then
+    live_why="$LIVE/data/build.json (${said##*$'\n'})"
+    if [ "${LIVE%/}" = "https://forvaltningstvilling.no" ]; then
+      LIVE="https://main--forvaltningstvilling.netlify.app"
+      if said=$(fetch_live "$LIVE/data/build.json" 2>&1); then
+        echo "could not fetch $live_why; the live site is read at $LIVE instead" >&2
+        live_why=""
+      else
+        live_why="$live_why, nor $LIVE/data/build.json (${said##*$'\n'})"
+      fi
+    fi
+  fi
+  [ -z "$live_why" ] || rm -f "$WORK/live/build.json"
+  fetch_live "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+  fetch_live "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
-"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
+"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE" || {
+  code=$?
+  [ -z "$live_why" ] || echo "the live site could not be read: could not fetch $live_why" >&2
+  exit "$code"
+}
 
 # A decision sheet whose cited sections read otherwise is left out of the build (issue #520). A deploy preview stops when it loses
 # one that is live, so the pull request that changed how the law is read shows it. The build of the live site only warns: there it
@@ -553,7 +596,7 @@ if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"} ${hazards[@]+"${hazards[@]}"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist

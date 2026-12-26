@@ -130,7 +130,7 @@ def test_the_first_choice_is_said_to_be_kept_and_a_look_at_a_neighbour_is_only_a
 @needs_chrome
 def test_the_note_is_the_figures_with_their_limits_and_not_the_controls(used: dict):
     note = used["note"]
-    assert "Netto driftsresultat" in note and "[Ikke validert]" in note and "Dette vet siden ikke" in note and "Kilde: Lovgraf Norge" in note
+    assert "Netto driftsresultat" in note and "[Ikke validert]" in note and "Dette vet siden ikke" in note and "Kilde: Forvaltningstvilling Norge" in note
     for control in ("Bytt kommune", "Posisjonen brukes", "Alle kommuner samlet", "er lagret som din", "Se årene bak", "Alle tjenestene og paragrafene bak"):
         assert control not in note, control
 
@@ -158,6 +158,7 @@ def test_the_field_opens_the_groups_with_a_hit_and_says_when_there_is_none(used:
 @needs_chrome
 def test_the_banner_is_the_kommuneleders_own(used: dict):
     assert used["banner"] == "Kommuneleder · din kommune"
+    assert used["draftBesideTheName"]   # the mark stands with the name it is about, not loose beside the buttons (#764)
 
 
 @needs_chrome
@@ -269,7 +270,7 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     # what each claim rests on: one press away in the summary, open inside a part the reader has unfolded (issue #583)
     assert ki["grounds"][0].startswith("Se grunnlaget (2)") and "Står i kilden: Innbyggere 80 år og eldre i 2026: 90. Se tallet hos SSB." in ki["grounds"][0] and not ki["firstOpen"]
     assert re.match("Gjengitt av KI|Står i kilden|Regnet ut av oss", ki["inside"])
-    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
+    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 22.12.2026)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead
 
 
@@ -300,7 +301,5 @@ def test_a_kommune_without_a_summary_says_so_first_and_leads_on():
     line = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "9999"]})
     assert text(line) == "Siden har ikke en oppsummering fra KI for Prøvestad nå. Du kan se hvordan det står til i alle kommuner eller lage en sak med tallene for kommunen."
     assert [a["attrs"]["href"] for a in find(line, "a")] == ["#landet", "#arbeidsbenk/9999"]
-    held_back = render('((name, code) => { const workbench = { address: c => "arbeidsbenk/" + c }; return eval("(" + noSummary.toString() + ")")(name, code); })', {"__args": ["Prøvestad", "5026"]})
-    assert "nå. Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. Du kan" in text(held_back)
     view = LAB.read_text("utf-8")
     assert "said || (whole ? noSummary(chosen.name, chosen.code) : null)" in view and view.index("said || (whole") < view.index("decisionsFor(sheets, chosen.code")

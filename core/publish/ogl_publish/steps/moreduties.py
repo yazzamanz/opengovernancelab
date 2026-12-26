@@ -35,7 +35,7 @@ from ogl_ontology.duties.otherwords import FORMS, in_other_words
 from ogl_ontology.duties.regulations import regulation_texts
 
 from ..build import Build
-from ..modeltext import REVIEW_STATUS, marking_faults
+from ..modeltext import REVIEW_STATUS, day_nb, marking_faults
 from ..tables import Column, Table
 from .duties import KOMMUNELOVEN
 from .lawgraph import INPUT
@@ -100,8 +100,7 @@ def _spaces(text: str) -> str:
 
 def mark(line: Mapping[str, Any]) -> str:
     named = lambda who: f"{who['model']} {who['version']}"  # noqa: E731
-    day = ".".join(str(int(part)) for part in reversed(line["written_on"].split("-")))  # as the portal writes a day: 22.12.2026
-    return f"Funnet av KI: {named(line['generated_by'])}, {day}. {named(line['confirmed_by'])} leste paragrafen for seg og er enig. Ikke validert av et menneske."
+    return f"Funnet av KI: {named(line['generated_by'])}, {day_nb(line['written_on'])}. {named(line['confirmed_by'])} leste paragrafen for seg og er enig. Ikke validert av et menneske."
 
 
 def line_faults(line: Mapping[str, Any]) -> list[str]:

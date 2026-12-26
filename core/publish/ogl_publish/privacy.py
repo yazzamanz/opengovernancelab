@@ -66,6 +66,7 @@ _KOMMUNE = "a kommune, by SSB's name for it"
 _WEB = "the web address of the form"
 _COMMENT = "a directorate's own comment to a section, from its published rundskriv"
 _MADE_UP = "a figure for a made-up person, whose id says so"
+_ON_MAP = "a kommune, a school, a nursing home or a place on the map, as the public register writes it"
 _PROJECT = "the project itself, as the feed's author"
 _AUTHORITY = "a public body, or a class of them such as \"Kommune (hver for sitt område)\", that Regel-IDE's catalogue names as competent for a service"
 _POINT = "a point of the checklists for building permits, in the publisher's words"
@@ -90,9 +91,15 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kommune_population", "region_name"): _KOMMUNE,
     ("table kommune_buildings", "region_name"): _KOMMUNE,
     ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table topic_figure_kommune", "region_name"): _KOMMUNE,
+    ("data/topics/*.json", "region_name"): _KOMMUNE,
+    ("data/kommune_topics/*.json", "region_name"): _KOMMUNE,
     ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/country.json", "region_name"): _KOMMUNE,
+    ("data/farekart.json", "name"): _ON_MAP,
+    ("data/farekart/*.json", "name"): _ON_MAP,
+    ("data/farekart/*.json", "names"): _ON_MAP,
     ("data/kommuner.json", "region_name"): _KOMMUNE,
     ("data/service_areas.json", "region_name"): _KOMMUNE,
     ("table section_kostra_indicator_kommune", "region_name"): _KOMMUNE,
@@ -103,7 +110,7 @@ NAMED: dict[tuple[str, str], str] = {
     **{(place, field): what for place in ("table service_build_basis", "data/build_basis/*.json") for field, what in
        {"born": _MADE_UP + ", so that siblings can be put in order", "personal_income": _MADE_UP + ", in a test case"}.items()},
     ("data/explore.json", "name"): "a law, a regulation or a service type",
-    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type or a form",
+    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type, a form, or a broad group such as pupils or kommuner",
     ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,
@@ -120,7 +127,7 @@ NAMED: dict[tuple[str, str], str] = {
 }
 # (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
 # rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
-KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_change", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status", "by_timing")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form and what it asks for, as Oppgaveregisteret writes it"
@@ -275,7 +282,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/kommune_topics/", ""), ("data/farekart/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-"), ("data/topics/", "")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):
