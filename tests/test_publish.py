@@ -1287,7 +1287,7 @@ def test_a_service_type_says_what_it_is_in_the_laws_words_or_marked_as_written_b
     body = get(Api(load(with_drafts(tmp_path, AI_DRAFT).write(tmp_path / "builds"), tmp_path / "served")), f"/v1/service-types/{TYPE_GONE}")
     model = body["data"]["description"]
     assert (model["source_type"], model["generated_by"], model["review_status"]) == ("model", {"model": "testmodell", "version": "1"}, "unreviewed")
-    assert model["mark"] == "Skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and [s["section_id"] for p in model["passages"] for s in p["sections"]] == [S1]
+    assert model["mark"] == "Skrevet av KI (testmodell 1, 22.12.2026). Ikke validert." and [s["section_id"] for p in model["passages"] for s in p["sections"]] == [S1]
     assert "model_drafts" in {p["input"] for p in body["provenance"]}
 
 
@@ -1315,7 +1315,7 @@ def test_a_service_type_says_why_it_rests_on_its_sections_and_each_claim_names_t
     assert [(c["text"], c["question"], [s["section_id"] for s in c["sections"]]) for c in found["claims"]] == [
         ("Barn har rett til prøving.", False, [S2]), ("Bør dette være en egen tjeneste?", True, [S1, S2])]
     assert (found["generated_by"], found["written_on"], found["review_status"]) == ({"model": "testmodell", "version": "1"}, "2026-12-22", "unreviewed")
-    assert found["mark"] == "Begrunnelse skrevet av KI (testmodell 1, 2026-12-22). Ikke validert." and not {"rationale", "open_point"} & set(data)
+    assert found["mark"] == "Begrunnelse skrevet av KI (testmodell 1, 22.12.2026). Ikke validert." and not {"rationale", "open_point"} & set(data)
 
 
 def test_a_reasoning_with_a_claim_that_cites_no_section_is_not_shown(tmp_path: Path):
@@ -1434,7 +1434,7 @@ def test_every_answer_with_a_service_type_says_which_model_wrote_it_and_when(api
     assert len(rows) >= 7 and all((r["generated_by"], r["drafted"]) == (by, "2026-12-19") for r in rows)
     built = get(api, "/v1/build-basis")["data"]["services"] + [get(api, f"/v1/service-types/{TYPE_GONE}/build-basis")["data"]]
     assert all((r["service_type_generated_by"], r["service_type_drafted"]) == (by, "2026-12-19") for r in built)
-    assert "er skrevet av KI (testmodell 1, 2026-12-19). Ikke validert." in built[-1]["brief"]
+    assert "er skrevet av KI (testmodell 1, 19.12.2026). Ikke validert." in built[-1]["brief"]
     assert "model_drafts" in {p["input"] for p in get(api, f"/v1/service-types/{TYPE}")["provenance"]}
 
 
