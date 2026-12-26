@@ -305,6 +305,8 @@ def test_a_brief_that_tells_it_in_another_form_is_refused(figures: Figures, told
     ("Budsjett 2027: Hovedtallene i budsjettet", "2026-12-25", False), ("Møteprotokoll, kommunestyret 11. desember 2025", "2026-12-25", False),
     ("Budsjett 2027 – til vedtak i kommunestyret", "2026-12-26", False), ("Budsjett 2027, kommunedirektørens budsjett, til vedtak", "2026-12-26", False),   # QA on #789: a proposal that speaks of the decision to come
     ("Kommunedirektørens budsjett 2027 – vedtak skjer 10. desember", "2026-12-26", False), ("Rådmannens budsjett 2027 og plan for vedtak", "2026-12-26", False),
+    ("Budsjett 2027 vedtakes 10. desember", "2026-12-26", False), ("Budsjett 2027 – vedtakast i desember", "2026-12-26", False),
+    ("Budsjett 2027 vert vedteke 10. desember", "2026-12-26", False), ("Budsjett 2027 – forventet vedtak 12. desember", "2026-12-26", False),
     ("Vedtatt kommuneplan 2027–2039", "2026-12-26", False), ("Vedtatt boligsosial handlingsplan 2027–2030", "2026-12-26", False),   # a plan, and not the budget
     ("Budsjettvedtak 2027", "2026-12-26", True), ("Vedtatt økonomi- og handlingsplan 2027–2030", "2026-12-26", True), ("Møtebok kommunestyret 10. desember 2026", "2026-12-26", True),
     ("Protokoll Kommunestyre 10.12.2026", "2026-12-26", True), ("Protokoll Kommunestyre 10.09.2026", "2026-12-26", False)])
