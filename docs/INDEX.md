@@ -6,7 +6,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 
 | Path | Type | Status | Date | Related issues / PRs |
 | --- | --- | --- | --- | --- |
-| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-26 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
 | [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536, #559, #773; PR #130 |

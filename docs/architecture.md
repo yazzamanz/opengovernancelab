@@ -13,6 +13,86 @@ of the proposal’s five layers.
 `law_graph_agent` remains **structure-only**: no policy interpretation and no
 optimization (Phase 1 data contract below).
 
+## What runs today, and why it is built this way
+
+Written on 26 December 2026 at the owner's request. The portal says the same in
+Norwegian, for readers who are not developers: the view `#slik-er-det-bygget`
+(`site/portal/src/built.js`). What changes here changes there.
+
+Open data goes in, Python connects laws, services, people and money, and out
+comes a website of finished files. The rest of this document also describes
+parts that are proposed or planned; this section says what is in use.
+
+| Part | In use today | Where it is decided |
+| --- | --- | --- |
+| Sources | One small connector per publisher (`core/connectors/`), plus Lovdata's open packs | `scripts/netlify_build.sh` |
+| Reading and connecting | Python | below |
+| AI text | Written before the build, given to it as an input file and marked. Nothing in the build or the portal calls a model | `AGENTS.md`, rule 4 |
+| Checks | Hard checks in the build. When one fails, the earlier site stays up | ADR 0002 |
+| Database | One SQLite file per build, made once and then only read | [ADR 0002](adr/0002-builds-read-only-database-and-read-api.md) |
+| Website | Plain HTML, JavaScript and JSON files on a static host | [ADR 0003](adr/0003-static-export-for-hosts-without-a-server.md) |
+| On a server while someone reads | Only the function that receives a reader's report (`netlify/functions/feedback.mjs`) | issue #131 |
+| **Not in use** | PostgreSQL, Oxigraph, Airflow, MinIO, Qdrant, a local language model | decision note below |
+
+### Why Python
+
+The task is to read, connect and check open data, and Python suits that well. We
+chose the simplest thing that works, and we know what comes next when we outgrow
+it.
+
+- **Is it a usual choice?** Yes. 58 percent use Python in [Stack Overflow's
+  developer survey for 2026](https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/),
+  and GitHub calls it [dominant in AI and data science](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/).
+  It also runs large services: Instagram's engineers described [a Django
+  application serving a billion users a month](https://pycon-archive.python.org/2019/schedule/presentation/372) in 2019.
+- **Is everything Python?** No. Python joins the parts. Much of the heavy work is
+  done by fast tools written in C, such as SQLite and the XML reader (lxml).
+  What the reader sees in the browser is JavaScript.
+- **Is it fast?** Python is slower than many other languages. It matters little
+  here, because the work is done before anyone visits. Reading 754 laws took
+  about 4.6 seconds (18 December 2026). The four production builds on Netlify
+  between 10:05 and 11:46 UTC on 26 December 2026 took 10 to 12 minutes each.
+- **Does it scale?** Finished files are easy to serve to many readers at once. No
+  load test has been run. The design does not suit sign-in, case handling or
+  data that changes every second.
+- **Is it cheap?** The tools are free and there is no database server to run. What
+  costs money is hosting, builds and the AI that writes the code.
+- **One language** also makes it easier for people and AI agents to contribute,
+  and for [other countries](adopt/README.md) to copy.
+
+**What can fairly be criticised:** the code is young, AI wrote most of it, and we
+know of no independent review. The answer is open code, more than 7,000
+automatic tests, and a separate QA that tests every change before it is merged.
+
+### When we need PostgreSQL
+
+SQLite is enough as long as the database is only read. The number of readers is
+not the reason to move; [one writer at a time](https://www.sqlite.org/whentouse.html)
+is. PostgreSQL is needed when the portal has to keep what several people write:
+
+- professionals approve or correct what AI has proposed, and the answers are stored
+  (review decisions, ADR 0002);
+- simulation runs are stored, to be compared and opened again (ADR 0002);
+- the history is kept, so that one can ask what the law said on a day, and what
+  we knew then (the bitemporal model, note 3 below).
+
+**Why PostgreSQL:** it is open and free, it answered every query in our test in
+under 0.3 seconds, and it speaks SQL as SQLite does, so much of the code can be
+kept.
+
+### When we need Oxigraph
+
+Oxigraph is needed when others are to ask their own questions of the law graph
+from their own systems, or join it directly to open data from Norway and the EU.
+
+**Why Oxigraph:** it uses the open standards RDF and SPARQL, as
+[data.norge.no](https://data.norge.no/nb/sparql) and the [Publications Office of
+the EU](https://publications.europa.eu/webapi/rdf/sparql) do, and it is open and
+free. **Why not Oxigraph alone:** [its developers say](https://github.com/oxigraph/oxigraph)
+that it is in heavy development and that query evaluation has not been optimized
+yet. PostgreSQL therefore keeps the data, and Oxigraph holds a copy to query. The
+test of both, and of Apache AGE, is in decision note 2 below.
+
 ## Decisions
 
 - [ADR 0001 — National core vs tenant configuration model for kommune deployment](adr/0001-national-core-vs-tenant-configuration.md) — **proposed hypothesis** (2026-12-18), not a settled decision. How kommune deployment sits on the five charter layers: one shared national core, a thin per-tenant configuration layer (not a database per kommune), and a simulation plane. This ADR does not change the charter.
