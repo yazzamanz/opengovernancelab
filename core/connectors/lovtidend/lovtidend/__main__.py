@@ -12,6 +12,12 @@ The packs are Lovdata's open ones, fetched beforehand from
 reads the markings Lovdata puts in an amending act on each change it makes, and writes ``law_changes.jsonl``
 and ``law_changes.manifest.json``.
 
+    python -m lovtidend local --pack lovtidend-avd2-2001-2025.tar.bz2 --pack lovtidend-avd2-2026.tar.bz2 \\
+        --out data/derived/lovtidend
+
+reads Norsk Lovtidend avd. II, the local regulations, and writes ``local_regulations.jsonl`` and
+``local_regulations.manifest.json``: one record per regulation, with the legal basis its header lists.
+
     python -m lovtidend in-force --pack … --pack … --out data/derived/lovtidend
 
 reads the regulations that set a law in force, and writes ``in_force_decrees.jsonl`` and ``in_force_decrees.manifest.json``.
@@ -35,7 +41,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, changes, inforce, records, repeals
+from . import __version__, changes, inforce, local, records, repeals
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -179,6 +185,52 @@ def run_changes(out: Path, packs: list[Path], retrieved_at: str | None = None) -
     return manifest
 
 
+LOCAL_NOT_COVERED = ("Local regulations announced before 2001 are not in the packs. The packs give no kommune number; the "
+                     "kommune is named only as the header's \"Gjelder for\" names it. A regulation that is not in the "
+                     "pack of this year is not thereby repealed: the packs hold regulations as they were announced.")
+
+
+def run_local(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    rows, pack_facts = [], []
+    for pack in packs:
+        try:
+            built, facts = local.build(pack, retrieved_at, LICENCE)
+        except (tarfile.TarError, EOFError) as error:
+            raise records.PackError(f"{pack} is not a readable pack: {type(error).__name__}: {error}") from error
+        rows += built
+        pack_facts.append(facts)
+    rows.sort(key=lambda r: r["id"])
+    ids = Counter(r["id"] for r in rows)
+    bases = [b for r in rows for b in r["legal_basis"]]
+    failures = []
+    if not rows:
+        failures.append("no_regulations")
+    if any(count > 1 for count in ids.values()):
+        failures.append("duplicate_ids")
+    out.mkdir(parents=True, exist_ok=True)
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
+    (out / "local_regulations.jsonl").write_bytes(body)
+    manifest = {
+        "connector": "lovtidend", "connector_version": __version__, "retrieved_at": retrieved_at, "packs": pack_facts,
+        "regulations": len(rows), "duplicate_ids": sorted(i for i, n in ids.items() if n > 1),
+        "regulations_by_year": dict(sorted(Counter(r["date"][:4] for r in rows).items())),
+        "by_issuer_level": dict(sorted(Counter(str(r["issuer_level"]) for r in rows).items())),
+        "with_an_issuer_read": sum(1 for r in rows if r["issued_by"]),
+        "with_one_kommune_named": sum(1 for r in rows if r["kommune_name"]),
+        "without_legal_basis_links": sum(1 for r in rows if not r["legal_basis"]),
+        "legal_basis_links": len(bases), "legal_basis_links_to_a_section": sum(1 for b in bases if b["section_number"]),
+        "legal_basis_links_not_read": sorted({b["href"] for b in bases if not b["read"]}),
+        "how_the_issuer_is_read": "the words after \"Fastsatt av\" (or \"Fastsett av\", \"Vedtatt av\") up to the first date in the "
+                                  "header's line; the level only when those words name a body of a kommune or fylkeskommune",
+        "not_covered": LOCAL_NOT_COVERED, "licence": LICENCE,
+        "outputs": {"local_regulations.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "local_regulations.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def run_in_force(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     decrees, left_out, pack_facts = [], [], []
@@ -259,6 +311,10 @@ def main(argv: list[str] | None = None) -> int:
     two.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
     two.add_argument("--out", type=Path, required=True)
     two.add_argument("--retrieved-at")
+    three = commands.add_parser("local", help="the local regulations of Lovtidend avd. II, with the legal basis each header lists")
+    three.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. II pack; give it once per pack")
+    three.add_argument("--out", type=Path, required=True)
+    three.add_argument("--retrieved-at")
     decrees = commands.add_parser("in-force", help="the regulations that set a law in force, with their dates")
     decrees.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
     decrees.add_argument("--out", type=Path, required=True)
@@ -268,12 +324,13 @@ def main(argv: list[str] | None = None) -> int:
     whole.add_argument("--out", type=Path, required=True)
     whole.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
+    command = {"origin": run, "changes": run_changes, "in-force": run_in_force, "repeals": run_repeals, "local": run_local}[args.command]
     try:
-        manifest = {"origin": run, "changes": run_changes, "in-force": run_in_force, "repeals": run_repeals}[args.command](args.out, args.pack, args.retrieved_at)
+        manifest = command(args.out, args.pack, args.retrieved_at)
     except (records.PackError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "laws_by_year", "by_year")},
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("licence", "laws_by_year", "by_year", "regulations_by_year", "legal_basis_links_not_read")},
                      ensure_ascii=False, indent=2))
     return 0 if manifest["ok"] else 1
 

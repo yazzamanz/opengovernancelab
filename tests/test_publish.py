@@ -20,7 +20,7 @@ from ogl_publish.__main__ import DRAFTS_LICENCE
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, serviceproduction, services, supervision, topics
+from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, localregulations, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, serviceproduction, services, supervision, topics
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -406,6 +406,22 @@ ORIGINS.append(origin_record(SECOND_ACT, ORIGINS[0]["origin_text"], [(c["kind"],
 LOVTIDEND = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution="Kilde: Lovdata, Norsk Lovtidend")
 
 
+localregulations.FEWEST_REGULATIONS = 1   # the bound is for the packs of avd. II whole
+# One local regulation as the connector reads it from the header of lf-20260211-0216 in Lovdata's pack lovtidend-avd2-2026
+# (issue #276). Its legal basis names a law that is not in the small graph here.
+LOCAL_REGULATION = {
+    "type": "local_regulation", "id": "forskrift:2026-02-11-216", "legacy_id": "FOR-2026-02-11-216", "dokid": "LTII/forskrift/2026-02-11-216",
+    "date": "2026-02-11", "title": "Forskrift om endring i forskrift om tilsyn i bygninger, Lillesand kommune, Aust-Agder", "short_title": None,
+    "published": "2026-02-17 14:25", "date_in_force_raw": "2026-03-18", "applies_to": "Lillesand kommune, Agder", "issued_by": "Lillesand bystyre",
+    "issuer_level": "kommune", "kommune_name": "Lillesand", "kommune_county": "Agder",
+    "legal_basis_text": "Fastsatt av Lillesand bystyre 11. februar 2026 med hjemmel i lov 14. juni 2002 nr. 20 om vern mot brann, eksplosjon og "
+                        "ulykker med farlig stoff og om brannvesenets redningsoppgaver (brann- og eksplosjonsvernloven) § 13 fjerde ledd.",
+    "legal_basis": [{"href": "lov/2002-06-14-20/§13", "read": True, "document": "law:2002-06-14-20", "section_number": "13"}],
+    "changes_documents": ["forskrift/2018-03-14-2322"],
+    "provenance": {"file": "ltii/2026/lf-20260211-0216.xml", "pack": "lovtidend-avd2-2026.tar.bz2"},
+}
+
+
 GUIDE_PAGES: list[dict] = []   # Helsedirektoratet's guide pages on what a service is; tests/test_service_guides.py has some
 REGELIDE_COMMIT = "1837e82729f4bf8b62116a049c8453366ac08971"
 NLOD = {"@id": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"}
@@ -474,6 +490,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     (tmp_path / "kommune_costs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in KOMMUNE_COSTS), "utf-8")
     write_types(tmp_path, SERVICE_TYPES, (*basis_lines(BUILD_BASIS), *solution_lines(BUILD_SOLUTIONS), *(TIES if drafts is None else drafts)))
     (tmp_path / "comments.jsonl").write_text("".join(json.dumps(c) + "\n" for c in COMMENTS), "utf-8")
+    (tmp_path / "local_regulations.jsonl").write_text(json.dumps(LOCAL_REGULATION) + "\n", "utf-8")
     (tmp_path / "catalogue.jsonl").write_text("".join(json.dumps(c) + "\n" for c in CATALOGUE), "utf-8")
     regelide_manifest = write_regelide(tmp_path / "regelide")
     for name, rows in (("kor_duties", KOR_DUTIES), ("kor_links", KOR_LINKS)):
@@ -506,7 +523,9 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
                    Input(name="helsedirektoratet_commentaries", path=str(tmp_path / "comments.jsonl"), **HELSEDIR,
                          content_sha256=rundskrivcomments.records_sha256(tmp_path / "comments.jsonl"), sha256_covers=rundskrivcomments.COVERS),
                    Input(name=regelide.INPUT, path=str(regelide_manifest), source=regelide.SOURCE, licence=regelide.LICENCE, licence_verified=True,
-                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS)]
+                         attribution=regelide.ATTRIBUTION, content_sha256=regelide.records_sha256(regelide_manifest), sha256_covers=regelide.COVERS),
+                   Input(name="local_regulations", path=str(tmp_path / "local_regulations.jsonl"), **LOVTIDEND,
+                         content_sha256=localregulations.records_sha256(tmp_path / "local_regulations.jsonl"), sha256_covers=localregulations.COVERS)]
                   + ([Input(name=services.GUIDES, path=str(guides), **HELSEDIR, content_sha256=services.records_sha256(guides), sha256_covers=services.COVERS)] if GUIDE_PAGES else []))
     lawgraph.run(build, {})
     euacts.run(build, {})
@@ -530,6 +549,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     buildbasis.run(build, {})
     comingchanges.run(build, {})
     rulepower.run(build, {})
+    localregulations.run(build, {})
     changedsections.run(build, {})
     screening.run(build, {})
     return build

@@ -139,6 +139,12 @@ def test_the_build_script_reads_regelide_at_a_pinned_commit_before_the_build():
     assert '-e ".[conformance]"' in script   # rdflib and pyshacl, which the connector needs for JSON-LD and the SHACL gate
 
 
+def test_the_build_script_passes_the_local_regulations_the_connector_wrote():
+    script = SCRIPT.read_text("utf-8")
+    assert script.index("-m lovtidend local") < script.index("-m ogl_publish build")
+    assert '--local-regulations "$WORK/local-regulations/local_regulations.jsonl"' in script
+
+
 def test_the_build_script_reads_lovtidends_in_force_decrees_from_the_packs_it_has():
     """Issue #283: the same packs as for where each act came from, read before the build, and the file handed to it."""
     script = SCRIPT.read_text("utf-8")
@@ -189,6 +195,7 @@ case "$what" in
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
   "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
+  "lovtidend local") echo "{}" > "$out/local_regulations.jsonl" ;;
   "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
   "run_asserted.py") echo "{}" | tee "$WORK/form-links/service_law_links_asserted.jsonl" > "$WORK/kor-links/service_law_links_asserted.jsonl" ;;
   "run_kommune_costs.py") echo "{}" | tee "$out/group_links.jsonl" > "$out/kommune_service_costs.jsonl" ;;
@@ -207,7 +214,8 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
         folder.mkdir(exist_ok=True)
     for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter") if packs else ():
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
-    (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
+    for pack in ("lovtidend-avd1-2026", "lovtidend-avd2-2026"):   # both are there, so that nothing is fetched
+        (folders["lovtidend"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
     env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails, **more,
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
