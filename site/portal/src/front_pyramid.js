@@ -1,27 +1,44 @@
 // ---- the pyramid on the front page (the owner, 26 December 2026) -----------------------------------------------------------
 // A small picture of the law pyramid in the free space beside the opening words. It turns slowly, and one after another a few of
-// the laws and regulations with the most connections light up, each with a line that says what is seen. Pressing it opens the
+// the laws and regulations with the most connections light up, down through every layer, each with a line that says what is seen. Pressing it opens the
 // pyramid itself. The points, their places and the connections are those of the pyramid (pyramid.js), read from the same answer,
-// and which are shown follows from counts of Lovdata's own headers: nothing is picked by hand, scored or ranked.
+// and which are shown follows from counts of them: nothing is picked by hand, scored or ranked.
 // The text comes first: the data is asked for when the page is at rest and the picture is near the screen. It stands still for a
 // reader who has asked for less motion, when it is out of sight, and while the pointer or the keyboard is on it. There is no button
 // to stop it: the owner took it away (26 December 2026).
 const frontPyramid = (() => {
-  const TURN = Math.PI * 2, ROUND = 100, EACH = 7, TILT = 0.36, WIDE = "(min-width: 1000px)";   // seconds for a whole turn, and for each connection
+  const TURN = Math.PI * 2, ROUND = 100, EACH = 8, TILT = 0.36, WIDE = "(min-width: 1000px)";   // seconds for a whole turn, and for each connection
   const count = n => n.toLocaleString("nb-NO"), still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The connections worth stopping at: the laws whose regulations come from the most ministries, the laws with the most
-  // regulations, and the regulations that rest on the most laws. Only what Lovdata's headers say is counted.
+  const KINDS = [["forskrift", "forskrift", "forskrifter"], ["guidance", "veiledning", "veiledninger"], ["service", "tjeneste", "tjenester"], ["form", "skjema", "skjemaer"]];
+
+  // The connections worth stopping at: the laws whose regulations come from the most ministries, those with the most regulations, with the
+  // most guidance, and with the most services and forms, and the regulations that rest on the most laws. A law lights up all that stands
+  // under it, in every layer. Only the ties the pyramid holds are counted, and those nobody has checked are said to be so.
   function highlights({ nodes, up, down }) {
-    const rules = i => down[i].filter(j => nodes[j].t === "forskrift"), owners = list => new Set(list.flatMap(j => nodes[j].m)).size, name = n => n.name.replace(/ \((bokmål|nynorsk)\)$/, "");
-    const laws = nodes.filter(n => n.t === "law").map(n => { const to = rules(n.i); return { i: n.i, to, name: name(n), many: owners(to) }; }).filter(l => l.to.length > 1), out = [], taken = new Set();
-    const say = l => `${count(l.to.length)} forskrifter bygger på denne loven` + (l.many > 1 ? `. De hører til ${count(l.many)} departementer.` : ".");
+    const name = n => n.name.replace(/ \((bokmål|nynorsk)\)$/, ""), out = [], taken = new Set();
+    const laws = nodes.filter(n => n.t === "law").map(n => {
+      const of = Object.fromEntries(KINDS.map(([t]) => [t, down[n.i].filter(j => nodes[j].t === t)])), to = Object.values(of).flat(), owners = new Set(of.forskrift.flatMap(j => nodes[j].m)).size;
+      return { i: n.i, to, of, name: name(n), owners, rules: of.forskrift.length, guides: of.guidance.length, used: of.service.length + of.form.length };
+    });
     const take = (list, n) => { for (const l of list) if (n && !taken.has(l.i)) { taken.add(l.i); n--; out.push(l); } };
-    take([...laws].sort((a, b) => b.many - a.many || b.to.length - a.to.length || a.i - b.i).map(l => ({ ...l, says: say(l) })), 4);
-    take([...laws].sort((a, b) => b.to.length - a.to.length || a.i - b.i).map(l => ({ ...l, says: say(l) })), 4);
-    take(nodes.filter(n => n.t === "forskrift").map(n => ({ i: n.i, to: up[n.i].filter(j => nodes[j].t === "law"), name: name(n) })).filter(r => r.to.length > 4 && r.name.length < 60).sort((a, b) => b.to.length - a.to.length || a.i - b.i)
-      .map(r => ({ ...r, says: `Denne forskriften bygger på ${count(r.to.length)} lover.` })), 2);
+    const by = (n, most, ...keys) => take(laws.filter(l => l[keys[0]] > most).sort((a, b) => keys.reduce((sum, k) => sum || b[k] - a[k], 0) || a.i - b.i), n);
+    by(4, 1, "owners", "rules"); by(3, 1, "rules"); by(3, 1, "guides", "rules"); by(3, 1, "used", "rules");
+    for (const l of out) {
+      l.parts = KINDS.map(([t, one, many]) => ({ t, n: l.of[t].length, words: `${count(l.of[t].length)} ${l.of[t].length === 1 ? one : many}` + (t === "forskrift" && l.owners > 1 ? ` fra ${count(l.owners)} departementer` : "") })).filter(p => p.n);
+      l.says = ""; l.unread = unread(l.to.map(k => nodes[k]).filter(n => n.unreviewed));
+    }
+    take(nodes.filter(n => n.t === "forskrift").map(n => ({ i: n.i, to: up[n.i].filter(j => nodes[j].t === "law"), name: name(n), parts: [], unread: "" })).filter(r => r.to.length > 4 && r.name.length < 60).sort((a, b) => b.to.length - a.to.length || a.i - b.i)
+      .map(r => ({ ...r, meets: true, says: `Her er det omvendt: ${count(r.to.length)} lover møtes i én forskrift.` })), 2);
     return out;
+  }
+  // Which of the ties nobody has checked, and who made them: each model once, with its days.
+  function unread(some) {
+    const guides = some.filter(n => n.t === "guidance"), read = guides.filter(n => n.tied_by_ai).map(n => ({ by: n.generated_by, on: n.read_on })), services = some.filter(n => n.t === "service").map(n => ({ by: n.generated_by, on: n.drafted }));
+    const who = rows => { const days = new Map(); for (const r of rows) { const model = r.by.model + " " + r.by.version; days.set(model, new Set(days.get(model)).add(r.on)); } return "KI (" + [...days].map(([model, on]) => model + ", " + [...on].sort().map(day).join(" og ")).join("; ") + ")"; };
+    const made = guides.length ? ["veiledninger koblet av " + [guides.length > read.length ? "et program" : null, read.length ? who(read) : null].filter(Boolean).join(" og ")] : [];
+    if (services.length) made.push("tjenester skrevet av " + who(services));
+    return made.length ? "Ikke validert: " + made.join(", ") + "." : "";
   }
   // The next one is among those that turn towards the reader, the one that was shown longest ago.
   const next = (shown, facing) => shown.map((h, k) => ({ h, k })).sort((a, b) => a.h.last - b.h.last || facing(b.h) - facing(a.h)).slice(0, Math.max(1, shown.length >> 1)).sort((a, b) => facing(b.h) - facing(a.h))[0].k;
@@ -35,7 +52,8 @@ const frontPyramid = (() => {
     let unit = 1, sa = 0, ca = 1;
     const see = p => { const x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, near = 4 / (4 - (p.y * st + z * ct)) * unit; return [W / 2 + x * near, H * 0.5 + (z * st - p.y * ct - 0.14) * near, z]; };
     const facing = h => Math.cos(nodes[h.i].angle - turn);
-    const pick = () => { round++; now = round === 1 ? 0 : next(list, facing); list[now].last = round; since = 0; says.replaceChildren(el("b", {}, list[now].name), list[now].says); };
+    const pick = () => { round++; now = round === 1 ? 0 : next(list, facing); list[now].last = round; since = 0; const h = list[now];
+      says.replaceChildren(...[el("b", {}, h.name), h.says, h.parts.length ? el("span", { class: "parts" }, h.parts.map(p => el("span", {}, el("i", { class: "dot " + p.t }), p.words))) : null, h.unread ? el("small", {}, h.unread) : null].filter(Boolean)); };
     // The rings of each part and its points, once: only the turning is worked out for each picture.
     const quads = folds.map(f => BANDS.map(([a, b]) => [corner(f, a, f.from), corner(f, b, f.from), corner(f, b, f.to), corner(f, a, f.to)]));
     const layers = m.colours.map((_, layer) => nodes.filter(n => n.layer === layer)).reverse();
@@ -52,18 +70,20 @@ const frontPyramid = (() => {
       if (now >= 0) connection(list[now], small);
       g.globalAlpha = 1;
     }
-    // One item and all it is tied to. The lines grow out from it, bent outwards so that they stand clear of the sides, and a light runs along each.
+    // One item and all it is tied to. The lines run from the law and down, one layer after another, also where many laws meet in one regulation.
+    // They are bent outwards so that they stand clear of the sides, and a light runs along each.
     function connection(h, small) {
-      const grown = moving ? Math.min(1, since / 1.8) : 1, fade = moving ? Math.min(1, since / 0.4, (EACH - since) / 0.8) : 1, from = nodes[h.i], a = see(from), eased = 1 - (1 - grown) ** 3; if (fade <= 0) return;
+      const fade = moving ? Math.min(1, since / 0.4, (EACH - since) / 0.8) : 1, from = nodes[h.i], own = see(from); if (fade <= 0) return;
       for (const j of h.to) {
-        const to = nodes[j], b = see(to), away = 0.3 + 0.3 * Math.hypot(from.x - to.x, from.z - to.z), mx = (from.x + to.x) / 2, mz = (from.z + to.z) / 2, d = Math.hypot(mx, mz) || 1, c = see({ x: mx + mx / d * away, y: (from.y + to.y) / 2 + away * 0.5, z: mz + mz / d * away }), back = b[2] < 0 ? 0.35 : 1;
+        const to = nodes[j], other = see(to), [a, b] = h.meets ? [other, own] : [own, other], grown = moving ? Math.max(0, Math.min(1, (since - (h.meets ? 0 : (to.layer - 1) * 0.8)) / 1.4)) : 1, eased = 1 - (1 - grown) ** 3, away = 0.3 + 0.3 * Math.hypot(from.x - to.x, from.z - to.z), mx = (from.x + to.x) / 2, mz = (from.z + to.z) / 2, d = Math.hypot(mx, mz) || 1, c = see({ x: mx + mx / d * away, y: (from.y + to.y) / 2 + away * 0.5, z: mz + mz / d * away }), back = other[2] < 0 ? 0.35 : 1;
+        if (h.meets || grown === 1) { g.globalAlpha = fade * back; g.fillStyle = colour[to.layer]; g.beginPath(); g.arc(other[0], other[1], 2.2 * small, 0, TURN); g.fill(); }
+        if (!grown) continue;
         const at = t => [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]];
         const mid = [a[0] + (c[0] - a[0]) * eased, a[1] + (c[1] - a[1]) * eased], end = at(eased);
         g.globalAlpha = fade * back * (h.to.length > 120 ? 0.3 : 0.5); g.strokeStyle = colour[to.layer]; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mid[0], mid[1], end[0], end[1]); g.stroke();
-        if (grown === 1) { g.globalAlpha = fade * back; g.fillStyle = colour[to.layer]; g.beginPath(); g.arc(b[0], b[1], 2.2 * small, 0, TURN); g.fill();
-          if (moving) { const p = at((since * 0.45 + (j * 0.618) % 1) % 1); g.globalAlpha = fade * back * 0.9; g.fillStyle = colour.ink; g.fillRect(p[0] - 1, p[1] - 1, 2, 2); } }
+        if (grown === 1 && moving) { const p = at((since * 0.45 + (j * 0.618) % 1) % 1); g.globalAlpha = fade * back * 0.9; g.fillStyle = colour.ink; g.fillRect(p[0] - 1, p[1] - 1, 2, 2); }
       }
-      g.globalAlpha = fade; g.fillStyle = colour[from.layer]; g.beginPath(); g.arc(a[0], a[1], 6 * small, 0, TURN); g.fill(); g.strokeStyle = colour.ink; g.lineWidth = 2; g.stroke();
+      g.globalAlpha = fade; g.fillStyle = colour[from.layer]; g.beginPath(); g.arc(own[0], own[1], 6 * small, 0, TURN); g.fill(); g.strokeStyle = colour.ink; g.lineWidth = 2; g.stroke();
     }
     const may = () => moving && seen && !document.hidden && !canvas.closest("[inert]");
     function tick(at) {
@@ -84,7 +104,8 @@ const frontPyramid = (() => {
     sight.observe(canvas); size.observe(canvas); night.addEventListener("change", recolour); document.addEventListener("visibilitychange", go);
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); for (const part of document.body.children) cover.observe(part, { attributes: true, attributeFilter: ["inert"] });
     colours(); W = canvas.clientWidth; H = canvas.clientHeight; pick(); draw(); box.classList.add("on"); go();
-    const from = openableSources(m.sources.filter(p => /^lovdata/.test(p.source || ""))); if (from) more.append(from);
+    const from = openableSources(m.sources.filter(p => /^lovdata|oppgaveregisteret/.test(p.source || "")));
+    if (from) { from.append(" · ", el("a", { href: "#utforsk/tabell" }, "utgiverne av veiledningene")); more.append(from); }
   }
 
   // The place for it in the page. It keeps its height while the data is fetched, so that nothing below it moves.

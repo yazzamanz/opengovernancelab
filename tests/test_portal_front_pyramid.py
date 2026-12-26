@@ -15,11 +15,11 @@ needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the 
 
 
 def _graph() -> dict:
-    """Four laws and what rests on them: one with regulations from three ministries, one with many from one, one with a single one, and one that only guidance names."""
+    """Four laws and what rests on them: one with regulations from three ministries, one with many from one, one that guidance and a service name, one that forms name, and one with a single regulation."""
     nodes, links = [], []
 
-    def add(kind: str, name: str, ministries: list[int], on: tuple[int, ...] = ()) -> int:
-        nodes.append({"i": len(nodes), "t": kind, "name": name, "m": ministries})
+    def add(kind: str, name: str, ministries: list[int], on: tuple[int, ...] = (), **more) -> int:
+        nodes.append({"i": len(nodes), "t": kind, "name": name, "m": ministries, **more})
         links.extend((len(nodes) - 1, j) for j in on)
         return len(nodes) - 1
 
@@ -30,7 +30,11 @@ def _graph() -> dict:
         add("forskrift", f"Stor forskrift {k}", [1], (many,))
     add("forskrift", "Eneste forskrift", [1], (single,))
     for k in range(9):
-        add("guidance", f"Veileder {k}", [2], (guided,))
+        add("guidance", f"Veileder {k}", [2], (guided,), unreviewed=True, **({"tied_by_ai": True, "generated_by": {"model": "Modell", "version": "1"}, "read_on": "2026-12-23"} if k < 2 else {}))
+    add("service", "Tjeneste", [2], (guided,), unreviewed=True, generated_by={"model": "Modell", "version": "2"}, drafted="2026-12-19")
+    formed = add("law", "Lov med skjemaer", [2])
+    for k in range(4):
+        add("form", f"Skjema {k}", [2], (formed,))
     others = [add("law", f"Lov {k}", [0]) for k in range(6)]
     add("forskrift", "Samlende forskrift", [0], tuple(others))
     up, down = [[] for _ in nodes], [[] for _ in nodes]
@@ -45,12 +49,22 @@ def _run(code: str):
 
 
 @needs_node
-def test_what_lights_up_is_counted_from_lovdatas_headers_and_said_in_words():
-    found = _run(f"console.log(JSON.stringify(frontPyramid.highlights({json.dumps(_graph())})))")
-    assert [(h["name"], h["says"]) for h in found] == [
-        ("Vid lov", "3 forskrifter bygger på denne loven. De hører til 3 departementer."), ("Stor lov", "5 forskrifter bygger på denne loven."), ("Samlende forskrift", "Denne forskriften bygger på 6 lover.")]
-    assert all(len(h["to"]) == int(re.search(r"\d+", h["says"]).group()) for h in found)   # as many lines as the words say
-    # guidance is tied by a program or by AI, so it is not counted here, and a law with one regulation is no crossing worth a stop
+def test_what_lights_up_is_counted_in_every_layer_and_said_in_words():
+    helpers = "const count = String, day = d => d;"
+    found = {h["name"]: h for h in _run(f"{helpers} console.log(JSON.stringify(frontPyramid.highlights({json.dumps(_graph())})))")}
+    assert {name: [p["words"] for p in h["parts"]] for name, h in found.items()} == {
+        "Vid lov": ["3 forskrifter fra 3 departementer"], "Stor lov": ["5 forskrifter"], "Lov med veiledning": ["9 veiledninger", "1 tjeneste"], "Lov med skjemaer": ["4 skjemaer"], "Samlende forskrift": []}
+    assert all(len(h["to"]) == sum(p["n"] for p in h["parts"]) for h in found.values() if h["parts"])   # as many lines as the words say
+    # a regulation that rests on many laws is told apart from a law with much under it, and its lines run down to it (the owner, 26 December 2026)
+    assert found["Samlende forskrift"]["says"] == "Her er det omvendt: 6 lover møtes i én forskrift." and len(found["Samlende forskrift"]["to"]) == 6
+    assert "h.meets ? [other, own] : [own, other]" in JS
+
+
+@needs_node
+def test_a_tie_nobody_has_checked_says_so_with_the_model_and_the_day():
+    found = {h["name"]: h["unread"] for h in _run(f"const count = String, day = d => d; console.log(JSON.stringify(frontPyramid.highlights({json.dumps(_graph())})))")}
+    assert found.pop("Lov med veiledning") == "Ikke validert: veiledninger koblet av et program og KI (Modell 1, 2026-12-23), tjenester skrevet av KI (Modell 2, 2026-12-19)."
+    assert not any(found.values())
 
 
 @needs_node
