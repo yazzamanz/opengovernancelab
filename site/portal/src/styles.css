@@ -9,7 +9,7 @@
     --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
     --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
     --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
-    --focus:#1e2b3c;
+    --focus:#1e2b3c; --logo-1:#0b192c; --logo-2:#0066cc; --logo-3:#0d9488;
     --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
     --v-eldre:#d9591b; --v-skole:#257de0; --v-barnehage:#079375; --v-helse:#a87800;   /* the four services in the sack, and the way ahead (outlook.js) */
     --fk-flood:#1c5fc4; --fk-slide:#d9591b; --fk-surge:#0d8f7c; --fk-clay:#8b2f8f; --fk-water:#d5e6f3; --fk-built:#e4e2dc; --fk-road:#b9b6ad;   /* the hazard map (hazardmap.js) */
@@ -22,7 +22,7 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
@@ -34,7 +34,7 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
@@ -70,7 +70,10 @@
   .top { border-bottom: 1px solid var(--line); background: var(--bg); }
   .top .wrap { display:flex; align-items:center; gap: 6px 20px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
   .brand { display:flex; align-items:center; gap: 12px; text-decoration:none; color: var(--ink); }
-  .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
+  /* The logo, chosen by the owner on 26 Dec 2026: the solid shape turns into its digital twin in one loop. On a phone the square
+     icon stands in its place (the same drawing as favicon.svg), because the wide one would push the name onto a second line. */
+  .brand .mark { flex: none; } .brand .mark svg { display: block; } .brand .mark .wide { height: 34px; width: 54px; } .brand .mark .small { display: none; width: 30px; height: 30px; }
+  .mark .l1 { stop-color: var(--logo-1); } .mark .l2 { stop-color: var(--logo-2); } .mark .l3 { stop-color: var(--logo-3); } .mark .dots { fill: var(--logo-3); } .mark .net { fill: none; stroke: var(--logo-3); stroke-width: 4; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
   /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
@@ -164,7 +167,7 @@
     .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
     /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
        font, the name takes a second line; it never runs in under the button. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark .wide { display: none; } .brand .mark .small { display: block; }
     .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
