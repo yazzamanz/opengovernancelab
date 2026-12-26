@@ -1,21 +1,15 @@
 // SIM Norge: Norway one year at a time, from 1 January 2026 to 1 January 2060. A model for trying choices, not a forecast.
 // The numbers it reckons with come in with the data (simulator.json): `figures` are read or reckoned from sources, `assumptions` are guesses
 // a language model wrote, each with its reason. A number the data lacks stops the model. What stands here in the code is the form of each
-// reckoning and the game's own rules, in TERMS and LEVERS.
+// reckoning, the terms of Stortinget (TERMS) and how fine each scale is (STEPS).
 // The reckoning touches no page: tests/test_simulator.py runs it in node.
 const simModel = (() => {
   const START = 2026, END = 2060, YEARS = END - START, OLDEST = 105, FISH_AGES = 13;
   const TERMS = [2027, 2030, 2034, 2038, 2042, 2046, 2050, 2054];   // the first full budget after each Storting election; the first is now
-  // The game's own rules: how far each choice can go, its steps, and the most it can change from one term to the next. Where each starts is in the data.
-  const LEVERS = {
-    oil: { min: 0, max: 2, step: .25, most: 1 }, power: { min: 0, max: 6, step: .2, most: 2 }, industry: { min: 0, max: 5, step: .2, most: 2 },
-    climate: { min: 0, max: 8, step: .5, most: 2.5 }, farm: { min: -1, max: 3, step: .25, most: 1 }, fish: { min: 0, max: 5, step: .5, most: 2 },
-    catch: { min: .6, max: 1.8, step: .05, most: .3 }, tollFood: { min: 0, max: 40, step: 1, most: 10 }, tollGoods: { min: 0, max: 25, step: 1, most: 5 },
-    tollInput: { min: 0, max: 25, step: 1, most: 5 }, protect: { min: 0, max: 6, step: .5, most: 2 }, tax: { min: -6, max: 10, step: .5, most: 2 },
-    pension: { min: 0, max: 4, step: .5, most: 1.5 }, tech: { min: 0, max: 1.5, step: .1, most: .5 }, migration: { min: 0, max: 2, step: .1, most: .5 },
-    robot: { min: 0, max: 1.5, step: .1, most: .5 }, auto: { min: 0, max: 10, step: .5, most: 3 }, office: { min: 0, max: 3, step: .25, most: 1 },
-    open: { min: 0, max: 10, step: 1, most: 4 }, aid: { min: 0, max: 2, step: .1, most: .4 }, own: { min: 0, max: 5, step: .1, most: 1.5 },
-    health: { min: 0, max: 1.5, step: .1, most: .5 }, school: { min: 0, max: 2, step: .1, most: .7 },
+  // What the reader can choose, and how fine each scale is. How far a choice can go, and how much it can change in one term, are among the assumptions, and so is where each starts.
+  const STEPS = {
+    oil: .25, power: .2, industry: .2, climate: .5, farm: .25, fish: .5, catch: .05, tollFood: 1, tollGoods: 1, tollInput: 1, protect: .5, tax: .5,
+    pension: .5, tech: .1, migration: .1, robot: .1, auto: .5, office: .25, open: 1, aid: .1, own: .1, health: .1, school: .1,
   };
   const TAXES = ["vat", "tax_people", "employers", "social_security", "tax_companies", "fees"];
   const INCOME = [...TAXES, "returns", "other", "fund"], SPENDING = ["kom", "hosp", "pens", "sick", "def", "edu", "road", "rest", "new"];
@@ -31,6 +25,7 @@ const simModel = (() => {
     const V = strict(Object.fromEntries(data.figures.map(f => [f.key, f.value])), "tallet"), A = strict(Object.fromEntries(data.assumptions.flatMap(a => a.values.map(v => [v.key, v.value]))), "antakelsen");
     const { ages: people, weather, fish } = data, B = Object.fromEntries(data.budget.groups.map(g => [g.id, [g.before, g.now]]));
     const WORLD = { oilPrice: A.oil_price_later, ret: A.fund_return, growth: V.growth_per_hour, trade: 0, heat: 1, births: 1, ai: A.ai_delivers };
+    const LEVERS = Object.fromEntries(Object.entries(STEPS).map(([k, step]) => [k, { min: A["least_" + k], max: A["most_" + k], step, most: A["term_" + k] }]));
     const today = Object.fromEntries(Object.keys(LEVERS).map(k => [k, A["start_" + k]]));
     const base = () => TERMS.map(y => ({ ...today, ...(y >= 2038 ? { power: A.later_power, industry: A.later_industry } : {}) }));
 
@@ -255,7 +250,7 @@ const simModel = (() => {
     deficit0 += (B.fund[1] / V.prices_2027 - trial[1].deficit) * trial[0].gdp / trial[1].gdp;
     const course = run(base(), {}, 0);
     reference = course[1].drives; room0 = course[0].room; each0 = course[0].gdpc;
-    return { run, base, today, WORLD, goals, needsOf, budget, atWork, careNeed, spawners, allowed };
+    return { LEVERS, run, base, today, WORLD, goals, needsOf, budget, atWork, careNeed, spawners, allowed };
   }
-  return { make, START, END, YEARS, TERMS, LEVERS, INCOME, SPENDING, TAXES };
+  return { make, START, END, YEARS, TERMS, CHOICES: Object.keys(STEPS), INCOME, SPENDING, TAXES };
 })();

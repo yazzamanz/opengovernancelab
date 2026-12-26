@@ -1,7 +1,7 @@
 """What SIM Norge starts from: Norway on 1 January 2026, made from sources, with every assumption named (the owner, 26 December 2026).
 
 The model itself is ``site/portal/src/sim_model.js``. Every figure and every assumption it reckons with comes from here, and it stops when one is missing.
-What is written in the model's own code is the form of each reckoning and the game's rules: how far each choice goes, its steps and the terms. Here are the figures, in three kinds that are never mixed:
+What is written in the model's own code is the form of each reckoning, the terms of Stortinget and how fine each scale is. Here are the figures, in three kinds that are never mixed:
 
 - **read**: a source's own figure, from SSB (``simulation_figure``) or read by hand from the page the line names (``core/publish/sources/simulator_figures.json``);
 - **reckoned**: this project's arithmetic on figures that were read. ``how`` says which;
@@ -16,8 +16,10 @@ import json
 import math
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any
+from urllib.parse import urlsplit
 
 from . import statebudget
+from .modeltext import day_nb
 
 BASE, LAST = 2026, 2060                          # 1 January of each
 FIGURE, PEOPLE, EARLIER_PEOPLE, FISH, ASSUMPTION = "simulator_figure", "simulator_people", "simulator_earlier", "simulator_fish", "simulator_assumption"
@@ -53,6 +55,8 @@ BUDGET_GROUPS = {"kom": "Kommuner og fylker", "pens": "Alderspensjon", "sick": "
                  "road": "Vei og bane", "rest": "Resten av staten", "oil": "Olje og gass, inn i oljefondet"}
 
 INCOME_TITLES = {group: title for group, title, _ in statebudget.GROUPS}
+# What a single number rests on. The words are the page's: a figure or an estimate that is published and linked, no change from today, or nothing but a guess.
+RESTS_ON = {"source": "satt etter kilden", "today": "som i dag", "judgement": "ingen kilde – skjønn"}
 _JSON = {"links", "series", "residents", "weight", "mature", "caught", "start", "young", "quotas", "rule", "young_next", "error", "values", "generated_by"}
 
 
@@ -284,6 +288,11 @@ def faults(held: Mapping[str, Any]) -> list[str]:
     return found
 
 
+def assumed_by(generated_by: Mapping[str, str], written_on: str) -> str:
+    """The words that stand beside every assumption, wherever it is shown (the ruling on PR 860, 26 December 2026)."""
+    return f"Antakelse foreslått av KI ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
+
+
 def assumption_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
     seen, found = set(), []
     for line in lines:
@@ -297,7 +306,12 @@ def assumption_faults(lines: Iterable[Mapping[str, Any]]) -> list[str]:
             seen.add(key)
             if not isinstance(held.get("value"), (int, float)) or not held.get("what"):
                 found.append(f"{key}: no number, or no words for what it is")
+            if held.get("rests_on") not in RESTS_ON:
+                found.append(f"{key}: does not say what it rests on")
+            if held.get("rests_on") == "source" and not line.get("links"):
+                found.append(f"{key}: rests on a source the assumption does not link to")
         found += [f"{name}: a link without words or address" for link in line.get("links", []) if not (link.get("words") and str(link.get("url")).startswith("https://"))]
+        found += [f"{name}: a link to a site's front page and not to the page itself" for link in line.get("links", []) if not urlsplit(str(link.get("url"))).path.strip("/")]
     return found
 
 

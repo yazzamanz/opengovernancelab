@@ -2,11 +2,11 @@
 const fs = require("fs");
 const [data, source] = process.argv.slice(2), given = JSON.parse(fs.readFileSync(data, "utf8"));
 const simModel = new Function(fs.readFileSync(source, "utf8") + "\nreturn simModel;")();
-const { START, YEARS, LEVERS, INCOME, SPENDING } = simModel;
+const { START, YEARS, INCOME, SPENDING } = simModel;
 // The same model, which remembers the figures it asked for.
 const asked = new Set(), Kept = Proxy;
 const watching = new Function("Proxy", fs.readFileSync(source, "utf8") + "\nreturn simModel;")(function (o, { get }) { return new Kept(o, { get(t, k) { asked.add(k); return get(t, k); } }); });
-const sim = watching.make(given), oil2025 = given.figures.find(f => f.key === "oil_2025").value;
+const sim = watching.make(given), LEVERS = sim.LEVERS, oil2025 = given.figures.find(f => f.key === "oil_2025").value;
 const sum = a => a.reduce((x, y) => x + y, 0), at = (path, y) => path[y - START], over = more => sim.base().map(term => ({ ...term, ...more }));
 const go = (more = {}, world = {}, seed = 0) => sim.run(over(more), world, seed), course = sim.run(sim.base(), {}, 0);
 const work = ages => sum(ages.map((n, a) => n * sim.atWork(a))), need = ages => sum(ages.map((n, a) => n * sim.careNeed(a)));

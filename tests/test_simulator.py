@@ -143,7 +143,7 @@ def test_every_figure_has_a_source_and_says_what_kind_it_is(data, assumed):
 def test_every_assumption_is_marked_as_an_ais_with_what_each_number_is(data):
     assert len(data["assumptions"]) == len(DRAFTS)
     for a in data["assumptions"]:
-        assert a["review_status"] == "unreviewed" and a["generated_by"]["model"] and a["mark"].startswith("Skrevet av KI") and a["mark"].endswith("Ikke validert.") and a["text"]
+        assert a["review_status"] == "unreviewed" and a["generated_by"]["model"] and a["mark"].startswith("Antakelse foreslått av KI") and a["mark"].endswith("Ikke validert.") and a["text"]
         assert all(v["what"] for v in a["values"])
 
 
@@ -244,6 +244,19 @@ def test_every_figure_and_assumption_is_used_and_none_is_made_up_in_the_model(to
     unused = (set(values) | set(assumed)) - set(told["asked"])
     assert unused <= left and set(told["asked"]) <= set(values) | set(assumed)
     assert told["missing"] == "SIM Norge mangler tallet «fund»"
+
+
+def test_every_assumption_is_marked_where_it_stands_and_says_what_it_rests_on(data):
+    """The ruling on PR 860, 26 December 2026."""
+    for a in data["assumptions"]:
+        assert a["mark"].startswith("Antakelse foreslått av KI (") and a["mark"].endswith("Ikke validert.") and a["review_status"] == "unreviewed"
+        assert all(v["rests_on"] in simulator.RESTS_ON for v in a["values"])
+    line = next(d for d in DRAFTS if d["id"] == "simulator-skatt")
+    wrong = lambda **more: simulator.assumption_faults([{**line, **more}])  # noqa: E731
+    first = line["values"][0]
+    assert wrong(values=[{k: v for k, v in first.items() if k != "rests_on"}]) == ["work_tax: does not say what it rests on"]
+    assert wrong(values=[{**first, "rests_on": "source"}]) == ["work_tax: rests on a source the assumption does not link to"]
+    assert wrong(links=[{"words": "Riksrevisjonen", "url": "https://www.riksrevisjonen.no/"}]) == ["simulator-skatt: a link to a site's front page and not to the page itself"]
 
 
 def test_the_agreed_rules_for_fishing_come_from_their_sources_and_are_followed(told, data):
