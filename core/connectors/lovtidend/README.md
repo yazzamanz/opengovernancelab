@@ -59,6 +59,27 @@ From 2022 on, and for most acts only from 2024 on, Lovdata marks each change in 
 
 The connector does not look the section up in the law graph. That is done in [`ogl_ontology.lawchain`](../../ontology/README.md), which writes a link only where the section is a node of the graph.
 
+## Local regulations: Norsk Lovtidend avd. II (issue #276)
+
+```bash
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2001-2025.tar.bz2   # 25 MB
+curl -O https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2026.tar.bz2        # 2 MB, rebuilt every night
+python -m lovtidend local --pack lovtidend-avd2-2001-2025.tar.bz2 --pack lovtidend-avd2-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `local_regulations.jsonl` (37 MB) and `local_regulations.manifest.json`: one record per regulation that a kommune, a fylkeskommune or a regional state body made under a law, read from the header of its file and nothing else.
+
+- **`legal_basis`**: the header's own list of legal bases (`basedOn`, "Hjemmel"), one entry per link, such as `lov/1981-03-13-6/§26`: the document in the law graph's id (`law:1981-03-13-6`) and the number after `§` as written. A link of another shape (a chapter, an EU act, words) keeps `read: false`. The build looks the number up among the sections of that document; the connector makes no section id.
+- **`issued_by`**: the words after "Fastsatt av" (or "Fastsett av", "Vedtatt av") in the header's line, as written, up to the first date written as day, month name and year (a date written another way stays in). Where several bodies share that date, all of them are kept; where each has its own date, only the first. A regulation made "ved kgl.res." has none.
+- **`issuer_level`**: `kommune` or `fylkeskommune` only when those words name one of their bodies (kommunestyre, bystyre, heradsstyre, formannskap, byråd, bydelsutval, "… kommune"; fylkesting, fylkesutval, fylkesråd, "… fylkeskommune"). Fylkesmannen, Statsforvalteren and the directorates have none, and neither has a line that names one of them first ("Statsforvalteren i Innlandet i samråd med Innlandet fylkeskommune").
+- **`kommune_name`** and **`kommune_county`**: the kommune and county the header's "Gjelder for" names, when it names exactly one kommune ("Lillesand kommune, Agder") and the level is `kommune`. The name is the pack's, as it was then; the pack gives no kommune number and none is made.
+- **`applies_to`**, **`title`**, **`date`**, **`published`**, **`date_in_force_raw`**, **`changes_documents`**: as the header writes them.
+
+**What the packs gave on 26 December 2026:** 22,787 regulations (21,153 and 1,634). 20,218 have an issuer read; 13,974 are made by a kommune body and 606 by a fylkeskommune body; 13,572 name one kommune. Their headers list 60,726 links of legal basis; 25 are of another shape. On the law graph of that day, 39,572 links land on exactly one section, 7,020 name a whole document, 100 name a section number that no section of the document has in that graph, and 14,009 name a document that is not in the packs of current law (9,553 a law, 4,456 a regulation). Not being in the packs does not make a document or a section repealed; the packs do not say why it is not there. No link named two sections.
+
+**A regulation missing from the pack of this year is not thereby repealed.** The packs hold regulations as they were announced; whether one is still in force is not in them. Licence as for avd. I.
+
 ## Which decrees set a law in force (issue #283)
 
 ```bash
@@ -92,7 +113,7 @@ On the packs of 23 December 2026: 5,789 repeals.
 
 ## When the run fails
 
-`ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. Exit code 2 means a pack could not be read and nothing was written.
+`ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. For `local`: no regulation, or one id twice (the same regulation in two packs). Exit code 2 means a pack could not be read, or a file has no id of the form `FOR-…-N`, and nothing was written.
 
 ## What it does not hold
 

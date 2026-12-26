@@ -15,6 +15,7 @@ from .store import load
 KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
+LOVTIDEND_II = "Kilde: Lovdata, Norsk Lovtidend avd. II (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
 SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
@@ -55,6 +56,7 @@ def _build(args: argparse.Namespace) -> int:
         lawcases,
         lawgraph,
         linkstatus,
+        localregulations,
         markings,
         ministries,
         ministrybrief,
@@ -306,6 +308,13 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(billremarks.run)
     if args.rundskriv_comments or args.udir_guidance or args.nav_guides or args.nav_statements or args.bufdir_documents or args.bufdir_statements:
         steps.append(rundskrivcomments.run)  # one table for all of them
+    if args.local_regulations:
+        # Lovdata's open packs of Norsk Lovtidend avd. II, the local regulations (issue #276). As for avd. I, Lovdata's list of the
+        # files names no licence for them, so the licence is not marked as verified. The owner said yes to them on 26 December 2026.
+        inputs.append(Input(name=localregulations.INPUT, path=str(args.local_regulations), source="lovdata-lovtidend",
+                            licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND_II,
+                            content_sha256=localregulations.records_sha256(args.local_regulations), sha256_covers=localregulations.COVERS))
+        steps.append(localregulations.run)
     if args.storting_hearings:
         inputs.append(Input(name=hearings.HEARINGS, path=str(args.storting_hearings), source="stortinget", licence="NLOD", licence_verified=True, attribution=STORTINGET,
                             content_sha256=hearings.records_sha256(args.storting_hearings), sha256_covers=hearings.COVERS))
@@ -479,6 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--forskrifter", type=Path, required=True, help="Lovdata's pack of current central regulations")
     build.add_argument("--forms", type=Path, help="oppgaveregisteret_forms.jsonl from the connector oppgaveregisteret")
     build.add_argument("--form-links", type=Path, help="service_law_links_asserted.jsonl: the forms' stated legal bases, looked up in the packs")
+    build.add_argument("--local-regulations", type=Path, help="local_regulations.jsonl from python -m lovtidend local, run on Lovdata's packs of Norsk Lovtidend avd. II")
     build.add_argument("--kor-duties", type=Path, help="kor_duties.jsonl from python -m kor duties")
     build.add_argument("--kor-links", type=Path, help="service_law_links_asserted.jsonl: the legal bases KOR states, looked up in the packs")
     build.add_argument("--law-origin", type=Path, help="law_origin.jsonl from python -m lovtidend origin, run on Lovdata's packs of Norsk Lovtidend avd. I")

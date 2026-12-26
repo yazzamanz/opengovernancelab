@@ -26,6 +26,7 @@ NOT_SHOWN = {
 _ID = "an id or a file name that ties rows together, for machines"
 _VERSION = "which version of this project's reader made the row; the build is stopped when it is not the version that was measured"
 _ANOTHER = "the page shows the same fact from another column or from the answer that joins it"
+_LOCAL = "the local regulations are in the build and on no page yet: the route and the view are the second part of issue #276"
 NOT_NAMED = {
     ("topic_figure", "topic_id"): _ID, ("topic_figure_kommune", "topic_id"): _ID, ("topic_figure_kommune", "figure_id"): _ID, ("topic_figure_size", "figure_id"): _ID,
     **{("topic_figure", name): "SSB's code for the figure: it is in the link to the figure at SSB, which the page has beside it" for name in ("contents_code",)},
@@ -91,6 +92,8 @@ NOT_NAMED = {
     ("ministry_audit", "ministries_from"): "which part of the text named the ministry; the caveat on the page says it in words",
     ("ministry_audit", "grades_of"): "the page shows the part that is about its own ministry, as own_grades",
     ("link_status", "names_the_form"): "a sign for a person to look at, and not a dead link; the page claims nothing from it",
+    **{("local_regulation", column): _LOCAL for column in ("dokid", "applies_to", "issued_by", "issuer_level", "kommune_name", "kommune_county", "legal_basis_text", "bases_on_a_section", "source_file")},
+    **{("local_regulation_basis", column): _LOCAL for column in ("regulation_id",)},
 }
 
 

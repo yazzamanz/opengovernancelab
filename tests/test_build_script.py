@@ -11,6 +11,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -188,6 +189,7 @@ case "$what" in
   "kommune_outlook all") mkdir -p "$out"; echo "{}" > "$out/outlook_dsb.json"; echo "[outlook] dsb: read" ;;
   "lovtidend origin") echo "{}" > "$out/law_origin.jsonl" ;;
   "lovtidend changes") echo "{}" > "$out/law_changes.jsonl" ;;
+  "lovtidend local") echo "{}" > "$out/local_regulations.jsonl" ;;
   "lovtidend repeals") echo "{}" > "$out/repeals.jsonl" ;;
   "ogl_ontology.services "*) echo "{}" > "$out/service_types.jsonl" ;;
   "run_asserted.py") echo "{}" | tee "$WORK/form-links/service_law_links_asserted.jsonl" > "$WORK/kor-links/service_law_links_asserted.jsonl" ;;
@@ -197,7 +199,8 @@ echo "end $what" >> "$CALLS"
 """
 
 
-def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None, **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
+def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | None = None,
+              laws_announced: tuple[str, ...] = ("lovtidend-avd1-2026", "lovtidend-avd2-2026"), **more: str) -> tuple[subprocess.CompletedProcess, list[str]]:
     tmp_path.mkdir(exist_ok=True)
     python, calls = tmp_path / "python", tmp_path / "calls"
     python.write_text(python_code or RECORDING_PYTHON, "utf-8")
@@ -207,7 +210,8 @@ def _recorded(tmp_path, fails: str = "", packs: bool = True, python_code: str | 
         folder.mkdir(exist_ok=True)
     for pack in ("gjeldende-lover", "gjeldende-sentrale-forskrifter") if packs else ():
         (folders["packs"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
-    (folders["lovtidend"] / "lovtidend-avd1-2026.tar.bz2").write_bytes(b"not a pack")
+    for pack in laws_announced:   # avd. I and avd. II are both there, so that nothing is fetched
+        (folders["lovtidend"] / f"{pack}.tar.bz2").write_bytes(b"not a pack")
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OGL_")}
     env = {**clean, "PYTHON": str(python), "WORK": str(tmp_path / "work"), "OGL_WORK_DIR": str(tmp_path / "work"), "CALLS": str(calls), "FAILS": fails, **more,
            **{f"OGL_{name.upper()}_DIR": str(folder) for name, folder in folders.items()}}
@@ -456,3 +460,35 @@ def test_the_last_line_has_the_connectors_own_words_of_what_was_wrong(tmp_path):
     assert fake != RECORDING_PYTHON
     run, _ = _recorded(tmp_path, fails="ssb_pxweb accounts", python_code=fake)
     assert run.stderr.splitlines()[-1].endswith("SSB could not be read, or its answer did not pass the checks (SSB table 12364: HTTP 400 from https://data.ssb.no/x)")
+
+
+# --- the local regulations (issue #276) -----------------------------------------------------------------------------------
+
+
+@needs_bash
+def test_the_build_script_reads_every_pack_of_lovtidend_avd_ii_it_holds_and_hands_the_file_to_the_build(tmp_path):
+    """The avd. II packs and no avd. I pack go to the connector, and what it wrote goes to the build."""
+    stand_in = RECORDING_PYTHON.replace('if [ "$what" = "ogl_publish build" ]', 'if [ "$what" = "lovtidend local" ]; then echo "$*" > "$CALLS.local"; fi\nif [ "$what" = "ogl_publish build" ]')
+    run, calls = _recorded(tmp_path, python_code=stand_in)
+    assert run.returncode == 7, run.stderr
+    call = (tmp_path / "calls.local").read_text("utf-8").split()
+    assert [call[i + 1] for i, word in enumerate(call) if word == "--pack"] == [str(tmp_path / "lovtidend" / "lovtidend-avd2-2026.tar.bz2")]
+    out = call[call.index("--out") + 1]
+    assert calls.index("end lovtidend local") < calls.index("start ogl_publish build")
+    assert f"--local-regulations {out}/local_regulations.jsonl" in (tmp_path / "calls.build").read_text("utf-8")
+
+
+@needs_bash
+def test_a_pack_of_lovtidend_avd_ii_that_cannot_be_fetched_is_named_in_the_last_line(tmp_path):
+    """The packs are asked from api.lovdata.no only. A stand-in for curl gives Lovdata's list and refuses the pack."""
+    curl = tmp_path / "bin" / "curl"
+    curl.parent.mkdir()
+    curl.write_text('#!/bin/sh\necho "$*" >> "$CALLS.curl"\ncase "$*" in\n  */publicData/list) while [ "$1" != "-o" ]; do shift; done\n'
+                    "    echo '[{\"filename\": \"lovtidend-avd2-2026.tar.bz2\"}]' > \"$2\" ;;\n  *) exit 22 ;;\nesac\n", "utf-8")
+    curl.chmod(0o755)
+    stand_in = RECORDING_PYTHON.replace('if [ "$1" = "-c" ]; then', f'if [ "$1" = "-c" ] && [ -n "$3" ]; then exec {sys.executable} "$@"; fi\nif [ "$1" = "-c" ]; then')
+    run, _ = _recorded(tmp_path, python_code=stand_in, laws_announced=("lovtidend-avd1-2026",), PATH=f"{curl.parent}{os.pathsep}{os.environ['PATH']}")
+    assert run.returncode == 22, run.stderr
+    assert "Lovdata's pack lovtidend-avd2-2026.tar.bz2 could not be read" in run.stderr.splitlines()[-1]
+    asked = (tmp_path / "calls.curl").read_text("utf-8")
+    assert "https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2026.tar.bz2" in asked and "https://lovdata.no" not in asked

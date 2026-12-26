@@ -4,7 +4,7 @@
 #   bash scripts/netlify_build.sh
 #
 # What it does, in order: installs this repository, fetches Lovdata's two packs of current law (NLOD 2.0), builds the
-# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, and the sections it marks as changed), Stortinget's hearings and law cases, the ministries' newest consultations, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
+# law graph, reads Brønnøysund's register of reporting forms, Lovdata's packs of Norsk Lovtidend (where each act came from, the sections it marks as changed, and the local regulations of avd. II), Stortinget's hearings and law cases, the ministries' newest consultations, SSB's figures for service areas, the services in Felles datakatalog and Regel-IDE's open service catalogue at a pinned commit, makes the build (hard checks; a failed check stops here and nothing is published), loads it, and writes
 # it out as plain files with the portal page (docs/adr/0003). Netlify then publishes dist/.
 #
 # Set OGL_PACKS_DIR to a folder that already holds the two packs to build without fetching them.
@@ -363,6 +363,23 @@ mkdir -p "$WORK/law-changes"
 stored law-changes --out "$WORK/law-changes" -- -m lovtidend changes "${lovtidend_packs[@]}" --out "$WORK/law-changes" > "$WORK/law-changes.log"
 wc -l "$WORK/law-changes/law_changes.jsonl"
 
+# The local regulations (issue #276): Norsk Lovtidend avd. II, what kommuner, fylkeskommuner and regional state bodies make
+# under a law, each with the list of legal bases its header gives. The packs are read the same way as avd. I, from
+# Lovdata's own list, and carried with licence_verified false; the owner said on 26 Dec 2026 yes to these packs from api.lovdata.no. If
+# the packs cannot be read the script stops here and the live site stays as it is. OGL_LOVTIDEND_DIR may hold them too.
+step "Norsk Lovtidend avd. II: local regulations"
+mkdir -p "$WORK/local-regulations"
+if ! ls "$LTI"/lovtidend-avd2-*.tar.bz2 > /dev/null 2>&1; then
+  [ -s "$WORK/lovdata-list.json" ] || from_source "Lovdata's list of packs" curl -fsSL --retry 3 -o "$WORK/lovdata-list.json" "https://api.lovdata.no/v1/publicData/list"
+  for pack in $("$PYTHON" -c "import json, re, sys; print(' '.join(f['filename'] for f in json.load(open(sys.argv[1])) if re.fullmatch(r'lovtidend-avd2-[0-9-]+\.tar\.bz2', f['filename'])))" "$WORK/lovdata-list.json"); do
+    from_source "Lovdata's pack $pack" curl -fsSL --retry 3 -o "$LTI/$pack" "https://api.lovdata.no/v1/publicData/get/$pack"
+  done
+fi
+local_packs=()
+for pack in "$LTI"/lovtidend-avd2-*.tar.bz2; do local_packs+=(--pack "$pack"); done
+stored local-regulations --out "$WORK/local-regulations" -- -m lovtidend local "${local_packs[@]}" --out "$WORK/local-regulations" > "$WORK/local-regulations.log"
+wc -l "$WORK/local-regulations/local_regulations.jsonl"
+
 # The laws and regulations each act says it repeals whole (issues #554 and #559): the same packs again, nothing fetched. With them the
 # build lists references in current law to provisions that are gone, as possible faults for anyone to check with proof.
 step "Norsk Lovtidend: what each act repeals"
@@ -494,6 +511,7 @@ rm -rf "$WORK/builds" "$WORK/served" dist
   --law-origin "$WORK/origin/law_origin.jsonl" --law-changes "$WORK/law-changes/law_changes.jsonl" --law-cases "$WORK/storting_law_cases.jsonl" \
   --storting-hearings "$WORK/storting_hearings.jsonl" --ministry-consultations "$HEARDIR/consultation_feed.jsonl" \
   --in-force-decrees "$WORK/in-force/in_force_decrees.jsonl" \
+  --local-regulations "$WORK/local-regulations/local_regulations.jsonl" \
   --repeals "$WORK/repeals/repeals.jsonl" --reference-checks core/publish/checks/outdated_references.jsonl \
   --service-area-links "$WORK/service-areas/group_links.jsonl" --kommune-costs "$WORK/service-areas/kommune_service_costs.jsonl" \
   --service-types "$WORK/service-types/service_types.jsonl" --catalogue-services "$FDKDIR/fdk_services.jsonl" \
