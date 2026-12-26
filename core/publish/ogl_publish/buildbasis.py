@@ -18,6 +18,7 @@ from ogl_ontology.services.build_basis import LEGAL
 from ogl_ontology.services.compliance import FORMAT, WHAT, fingerprint
 
 from .api import BUILD_BASIS_TABLES, ApiError, _has_table, section_head
+from .modeltext import day_nb
 
 OPTIONAL = ("kostra_function", "rundskriv_comment")
 PART_NB = {"definition": "Hva tjenesten er", "sections": "Lovtekst", "regulations": "Forskrifter", "guidance": "Rundskriv og veiledning", "rules": "Forretningsregler",
@@ -261,7 +262,7 @@ def brief(data: Mapping[str, Any]) -> str:
         out += _basis_text(data)
     else:
         out += ["## Hva tjenesten er", "", f"{data['label']}. For: {data['recipients'] or 'ikke skrevet ned'}. Ytes av: {data['level']}.", "",
-                f"Navnet, mottakerne og paragrafene er skrevet av KI ({data['service_type_generated_by']['model']} {data['service_type_generated_by']['version']}, {data['service_type_drafted']}). Ikke validert.", ""]
+                f"Navnet, mottakerne og paragrafene er skrevet av KI ({data['service_type_generated_by']['model']} {data['service_type_generated_by']['version']}, {day_nb(data['service_type_drafted'])}). Ikke validert.", ""]
     out += ["## Kostnad", ""]
     if b:
         lost = {(q["source"], q["quote"]) for q in data["quotes_not_found"]}

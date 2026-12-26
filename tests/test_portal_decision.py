@@ -25,7 +25,7 @@ def course(title: str, field: str | None, cost: dict | None) -> dict:
 
 
 SHEET = {"id": "prove-0301", "region_code": "0301", "service_area_id": None, "written_on": "2026-12-22", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed",
-         "mark": "Forslag fra KI (Prøvemodell 1, 2026-12-22). Ikke validert.", "question": "Hvordan skal Prøveby prøve?", "headline": said("Prøveby har 30 prøver.", "analyse", "tall"),
+         "mark": "Forslag fra KI (Prøvemodell 1, 22.12.2026). Ikke validert.", "question": "Hvordan skal Prøveby prøve?", "headline": said("Prøveby har 30 prøver.", "analyse", "tall"),
          "who_decides": said("Kommunestyret.", "fakta"), "decide_by": None, "why_now": [said("Tallet er 30.", "fakta", "tall"), said("Loven gjelder.", "fakta")],
          "as_today": course("Som i dag", None, said("Koster 5.", "fakta", "tall")), "options": [course("Flytt", "Helse", said("Koster 6.", "analyse", "tall")), course("Del", "Samarbeid", None)],
          "unknowns": [{"unknown": "Hvor mange som slutter.", "would_change": "Om det går."}],

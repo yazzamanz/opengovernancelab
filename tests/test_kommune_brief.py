@@ -82,7 +82,7 @@ def judged(figures: Figures, change: Callable[[dict], None]) -> list[str]:
 
 def test_the_build_writes_the_figures_and_gives_the_facts_in_the_order_they_are_met(figures: Figures):
     row, reasons = check(held(), figures)
-    assert reasons == [] and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 2026-12-22). Ikke validert."
+    assert reasons == [] and row["mark"] == "Oppsummert av KI (Prøvemodell 1, 22.12.2026). Ikke validert."
     assert [s["text"] for s in row["summary"]] == ["Det er 90 innbyggere over 80 år i dag og 92 i 2040.", "Reserven på 6,1 prosent rekker ikke til bygget."]
     assert row["patterns"][0]["text"] == "Bygget er dyrt, og veksten er på 2."
     assert [f["id"] for f in row["facts"]] == ["pop:80+:2040", "bygg", "pop:80+:2026", "key:free_reserve:2025", "valg", "diff:80+:2026:2040"]

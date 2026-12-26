@@ -95,7 +95,7 @@ def test_a_sheet_is_a_row_with_its_figures_sections_and_mark(tmp_path: Path):
     (row,) = build.rows("decision_sheet")
     assert len(build.rows("model_text")) == 1, "the other drafts still go to their own gate"
     assert row["headline"]["text"] == "Prøvingen koster 12,3\u00a0millioner kroner i dag."
-    assert row["mark"] == "Forslag fra KI (testmodell 1, 2026-12-22). Ikke validert." and row["review_status"] == "unreviewed"
+    assert row["mark"] == "Forslag fra KI (testmodell 1, 22.12.2026). Ikke validert." and row["review_status"] == "unreviewed"
     facts = {f["id"]: f for f in row["facts"]}
     assert facts["net"]["figure"] == {**NET, "value": 12345, "unit": "1000 kr", "period": "2025"} and facts["net"]["url"].endswith("/12367")
     assert [p["value"] for p in facts["net"]["exact"]] == [12345] and facts["plan"]["exact"] == facts["duty"]["exact"] == [], "issue #582"
