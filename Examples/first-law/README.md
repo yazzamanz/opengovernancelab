@@ -18,8 +18,11 @@ Make the database. The last line it prints is the file:
 
 ```bash
 .venv/bin/python Examples/first-law/build.py /tmp/graph.json --source legislation.gov.uk --licence OGL-UK-3.0 \
+  --licence-url https://www.legislation.gov.uk/developer --licence-verified \
   --attribution "Contains public sector information licensed under the Open Government Licence v3.0." --out /tmp/builds
 ```
+
+`--licence-verified` says that you have read, on the page in `--licence-url`, that the publisher states this licence for this file. Leave it out until you have. The build then says `licence_verified: false`, and it works all the same.
 
 Ask it something:
 
@@ -42,7 +45,7 @@ curl -L -o /tmp/act.xml https://www.legislation.gov.uk/ukpga/2014/23/data.xml
 | File | What it does |
 | --- | --- |
 | `uk_act.py` | Reads the publisher's XML and writes the graph. This is the part you write anew |
-| `build.py` | Runs the shared step and its hard checks, and writes the database. This you can use as it is |
+| `build.py` | Runs the shared step and its hard checks, and writes the database. This you can use as it is, with your own source and licence |
 | `care-act-2014-excerpt.xml` | Sections 1, 9, 18 and 89 with all their words, without the ids of the editors' notes. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
 
 ## Write yours

@@ -28,7 +28,7 @@ As it was on 26 December 2026:
 
 ## The memory
 
-About 60 short notes, one for each subject, and an index that says when to read each. A new thread reads the index and only the notes it needs. The notes hold:
+Short notes, one for each subject, and an index that says when to read each. A new thread reads the index and only the notes it needs. The notes hold:
 
 - the owner's decisions and standing rules, with the date;
 - how something is done, and what to look out for;

@@ -50,14 +50,37 @@ def test_words_the_reader_would_drop_stop_it():
         uk_act.graph_of(changed)
 
 
-def test_the_two_commands_in_the_guide_end_in_a_database_with_the_law_in_it(tmp_path):
-    graph, builds = tmp_path / "graph.json", tmp_path / "builds"
+def _build(folder, *terms):
+    graph, builds = folder / "graph.json", folder / "builds"
     subprocess.run([sys.executable, str(HERE / "uk_act.py"), str(ACT), "--out", str(graph)], check=True, capture_output=True)
-    done = subprocess.run([sys.executable, str(HERE / "build.py"), str(graph), "--source", "legislation.gov.uk", "--licence", "OGL-UK-3.0",
+    done = subprocess.run([sys.executable, str(HERE / "build.py"), str(graph), "--source", "legislation.gov.uk", "--licence", "OGL-UK-3.0", *terms,
                            "--attribution", "Contains public sector information licensed under the Open Government Licence v3.0.", "--out", str(builds)],
-                          check=True, capture_output=True, text=True)
+                          capture_output=True, text=True)
+    return done, [json.loads(p.read_text("utf-8")) for p in builds.glob("b*/build.json")]
+
+
+def test_the_two_commands_in_the_guide_end_in_a_database_with_the_law_in_it(tmp_path):
+    page = "https://www.legislation.gov.uk/developer"
+    done, (said,) = _build(tmp_path, "--licence-url", page, "--licence-verified")
+    assert done.returncode == 0, done.stderr
     with sqlite3.connect(done.stdout.strip()) as db:
         text, = db.execute("SELECT text FROM section WHERE id = 'section:ukpga-2014-23:1'").fetchone()
     assert text.startswith("(1) The general duty of a local authority")
     assert "(a) personal dignity" in text
-    assert json.loads(next(builds.glob("b*/build.json")).read_text("utf-8"))["passed"] is True
+    assert said["passed"] is True
+    assert said["inputs"][0]["licence_verified"] is True
+    assert said["notes"]["licence_url"] == page
+
+
+def test_a_licence_nobody_says_they_have_checked_is_not_verified(tmp_path):
+    done, (said,) = _build(tmp_path)
+    assert done.returncode == 0, done.stderr
+    assert said["passed"] is True
+    assert said["inputs"][0]["licence_verified"] is False
+
+
+def test_a_verified_licence_names_the_page_that_states_it(tmp_path):
+    done, builds = _build(tmp_path, "--licence-verified")
+    assert done.returncode == 2
+    assert "--licence-url" in done.stderr
+    assert builds == []
