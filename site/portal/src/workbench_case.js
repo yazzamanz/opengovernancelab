@@ -4,16 +4,17 @@
 // for a kommune they are our proposal. The answers are the reader's own. There is no score, and nothing says whether a paper is good enough.
 const caseCheck = (() => {
   const { LABEL } = workbench;
-  // The question in everyday words, and what to look for. The order is the instruction's own.
+  // The question means what the instruction's own question means, in everyday words, and in its order. What to look for is ours: anything the
+  // instruction does not ask for («som i dag», rights, what speaks against) stands there and never in the question.
   const QUESTIONS = [["problem", "Hva er problemet, og hva vil vi oppnå?", "Se etter et mål dere kan kontrollere etterpå."],
-    ["ways", "Hvilke valg finnes? Er «som i dag» ett av dem?", "Se etter minst to valg som er ulike på ordentlig."],
-    ["rights", "Hvilke prinsipper og rettigheter gjelder det?", "Se etter hva loven krever, og hva kommunen selv kan velge."],
+    ["ways", "Hvilke valg er aktuelle?", "Se etter minst to valg som er ulike på ordentlig, og om «som i dag» er ett av dem."],
+    ["rights", "Hvilke prinsipielle spørsmål reiser valgene?", "Se etter rettigheter, hva loven krever, og hva kommunen selv kan velge."],
     ["effects", "Hva blir bedre, hva blir verre, for hvem, og hvor lenge?", "Se etter tall for flere år, og hvem som merker det."],
-    ["advice", "Hva anbefales, og hva taler mot?", "Se etter innvendingene, ikke bare grunnene."],
+    ["advice", "Hvilket valg anbefales, og hvorfor?", "Se etter innvendingene også, ikke bare grunnene."],
     ["needs", "Hva må være på plass for at det skal virke?", "Se etter folk, penger, tid og hvem som har ansvaret."]];
   const VERDICTS = [["yes", "Svart på"], ["part", "Delvis svart på"], ["no", "Mangler"]];
   const NOT_READ = "Forvaltningstvilling Norge har ikke sett sakspapirene. Svarene er dine egne.";
-  const OURS = "Instruksen gjelder for staten. For kommunen er spørsmålene et forslag fra oss.";
+  const OURS = "Instruksen gjelder for staten. For kommunen er spørsmålene et forslag fra oss. Vi har skrevet dem med enklere ord.";
   const forEach = value => Object.fromEntries(QUESTIONS.map(([id]) => [id, value]));   // a draft is read back only in the shape it begins with, so every question is there from the start
   const empty = () => ({ v: 1, title: "", when: "", area: "", duties: [], said: forEach(""), notes: forEach(""), more: "", steps: true });
   const withVerdict = (s, ...which) => QUESTIONS.filter(([id]) => which.includes(s.said[id]));
@@ -78,7 +79,7 @@ async function caseBench(code) {
         : el("p", { class: "note" }, sheets ? "Vi har ingen ferdig sak for " + name + ". Bruk sakspapirene du har fått." : "Vi har ikke data om ferdige saker nå. Bruk sakspapirene du har fått."),
         el("p", {}, C.NOT_READ), ownPart("saken", field("Hva gjelder saken?", () => ui.s.title, v => { ui.s.title = v; }, "saken"), field("Når er møtet?", () => ui.s.when, v => { ui.s.when = v; }, "saken")),
         el("p", { class: "wb-p" }, el("label", { for: "wb-area" }, "Hvilket tjenesteområde gjelder saken?"), areaPick)],
-      [duty || asks ? el("ul", { class: "wb-facts" }, [duty, asks].filter(Boolean).map(f => statement(f))) : null, el("p", { class: "soft" }, C.OURS), C.QUESTIONS.map(one), ownPart("flere spørsmål", field("Vil du spørre om noe mer?", () => ui.s.more, v => { ui.s.more = v; }, "more", 2))],
+      [duty || asks ? el("ul", { class: "wb-facts" }, [duty, asks].filter(Boolean).map(f => statement(f))) : null, el("p", { class: "soft" }, C.OURS + " Rådene om hva du kan se etter, er våre."), C.QUESTIONS.map(one), ownPart("flere spørsmål", field("Vil du spørre om noe mer?", () => ui.s.more, v => { ui.s.more = v; }, "more", 2))],
       [el("h3", {}, "Kostnad og innbyggere"), costBox, dutyBox,
         m.steps.length ? [kiBlock("answer", m.steps[0].of, { about: "om hva du kan gjøre" }, el("h3", {}, "Dette kan du gjøre, og når"), el("p", { class: "soft" }, STEPS_FOR), m.steps.map(r => [el("h4", {}, r.title), el("ul", { class: "wb-claims" }, r.rows.map(x => el("li", {}, x.text, workbench.sourcesOf(x.refs))))])), tick("Ta med i teksten", () => ui.s.steps, on => { ui.s.steps = on; }, "steps", "Ta med i teksten: Dette kan du gjøre, og når")]
           : el("p", { class: "note" }, "Teksten om hva du kan gjøre i møtet, er ikke med akkurat nå.")]];

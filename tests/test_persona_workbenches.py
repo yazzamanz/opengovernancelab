@@ -579,8 +579,12 @@ def paper(then: str, **more):
 def test_the_text_asks_only_about_what_the_reader_marked_and_says_what_is_not_looked_at():
     said = paper('(a.said.ways = "no", a.said.needs = "part", a.said.problem = "yes", a.notes.ways = "Hva med naboen?", words())')
     ask, done, left = said.index("DETTE SPØR JEG OM"), said.index("DETTE ER SVART PÅ"), said.index("DETTE ER IKKE SETT PÅ")
-    assert [x for x in said[ask:done] if x.endswith("?")] == ["Hvilke valg finnes? Er «som i dag» ett av dem?", "Vår tekst: Hva med naboen?", "Hva må være på plass for at det skal virke?"]
+    assert [x for x in said[ask:done] if x.endswith("?")] == ["Hvilke valg er aktuelle?", "Vår tekst: Hva med naboen?", "Hva må være på plass for at det skal virke?"]
     assert said[done + 1] == "Hva er problemet, og hva vil vi oppnå?" and len([x for x in said[left:said.index("TALL FRA KOMMUNEN")] if x.endswith("?")]) == 3
+    # The page names utredningsinstruksen punkt 2-1 as the source, so a question asks for nothing the instruction does not ask for.
+    asked = paper("caseCheck.QUESTIONS.map(q => q[1])")
+    assert asked == ["Hva er problemet, og hva vil vi oppnå?", "Hvilke valg er aktuelle?", "Hvilke prinsipielle spørsmål reiser valgene?", "Hva blir bedre, hva blir verre, for hvem, og hvor lenge?", "Hvilket valg anbefales, og hvorfor?", "Hva må være på plass for at det skal virke?"]
+    assert not any(word in " ".join(asked) for word in ("rettigheter", "som i dag", "taler mot")) and any("Vi har skrevet dem med enklere ord." in x for x in said)
     assert paper("caseCheck.missingOf(k, a)") == ["Du har ikke skrevet hva saken gjelder.", "Du har ikke svart på 6 av de seks spørsmålene."]
 
 
