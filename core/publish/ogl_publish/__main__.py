@@ -381,7 +381,7 @@ def _export(args: argparse.Namespace) -> int:
     from .export import ExportError, export
 
     try:
-        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history, args.kommune_borders), indent=2))
+        print(json.dumps(export(args.database, args.out, args.site, args.site_url, args.section_history, args.kommune_borders, args.hazard_map), indent=2))
     except ExportError as error:
         print(str(error), file=sys.stderr)
         return 1
@@ -507,6 +507,7 @@ def main(argv: list[str] | None = None) -> int:
     exporter.add_argument("--out", type=Path, required=True, help="a new, empty folder")
     exporter.add_argument("--site", type=Path, help="the portal's files to put at the top of the folder, for example site/portal")
     exporter.add_argument("--site-url", help="the address the folder is served at; with it the feeds of last changes are written")
+    exporter.add_argument("--hazard-map", type=Path, help="hazard_map.jsonl.gz from the connector hazard_map; with it the page #farekart shows the zones on schools and nursing homes")
     exporter.add_argument("--kommune-borders", type=Path, help="kommunegrenser.json from the connector kartverket; with it the page can find the reader's kommune from the place")
     exporter.add_argument("--section-history", type=Path, help="the file python -m ogl_publish history wrote: the earlier wordings of sections")
     exporter.set_defaults(run=_export)
