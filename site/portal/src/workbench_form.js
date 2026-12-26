@@ -4,7 +4,7 @@
 // said to be without a basis. The ways to solve it are the same for every form; AI has written nothing here, so what speaks for and
 // against each is the reader's to write.
 const formMessage = (() => {
-  const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Lovgraf Norge", OWN = "Vår tekst", NAMED = 5;
+  const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Forvaltningstvilling Norge", OWN = "Vår tekst", NAMED = 5;
   const WAYS = [["same", "Fortsette som i dag"], ["correct", "Rette hjemmelen i registeret"], ["share", "Spørre én gang, sammen med en annen etat"], ["simplify", "Forenkle skjemaet"], ["end", "Avvikle skjemaet"]];
   const filled = text => text.trim() !== "";
   const written = l => [l.title_as_written ? "«" + l.title_as_written + "»" : "", l.reference_as_written ? "«" + l.reference_as_written + "»" : ""].filter(Boolean).join(", ") || "en hjemmel uten navn";
@@ -170,6 +170,6 @@ async function formBench(id) {
   return workbench.bench({ key: "skjema." + id, m, areas: [], first: formMessage.empty, parts, textOf: formMessage.textOf, missingOf: formMessage.missingOf, into: "saksbehandlingssystemet, eller i meldingen til Oppgaveregisteret", pick: "",
     nameOf: () => m.title, tidy: s => { s.out = s.out.filter(x => known.includes(x)); if (s.choice && !formMessage.alternativesOf(s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
     redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) drawChoice(ui); }, filled: ui => { says.textContent = ""; drawLaws(); drawChoice(ui); }, visited: "Skjema: " + short(form.title, 22), bodies: [body, links],
-    heads: () => [el("p", {}, link("arbeidsbenk/skjema/etat-" + enc(form.owner_organisation_number || ""), "Alle skjemaer fra etaten"), " · ", link("form/" + enc(form.id), "Skjemaet i Lovgraf Norge")), el("p", { class: "overline" }, "Arbeidsbenk · " + form.owner_name),
+    heads: () => [el("p", {}, link("arbeidsbenk/skjema/etat-" + enc(form.owner_organisation_number || ""), "Alle skjemaer fra etaten"), " · ", link("form/" + enc(form.id), "Skjemaet i Forvaltningstvilling Norge")), el("p", { class: "overline" }, "Arbeidsbenk · " + form.owner_name),
       el("h1", { class: "small" }, m.missing ? "Hva skal dere gjøre med hjemmelen til skjemaet?" : "Hva skal dere gjøre med skjemaet?"), el("p", { class: "lead" }, m.title), el("p", { class: "wb-when" }, el("strong", {}, "Når: "), "Registeret oppgir ingen frist.")] });
 }

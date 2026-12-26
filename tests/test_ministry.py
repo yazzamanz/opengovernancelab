@@ -210,7 +210,7 @@ def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai
     # Issue #701: what KI is unsure of says that it has no source, every other line of KI's has one with a link, and the SSB table is a link.
     assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own and own.count(plainpages.NO_SOURCE) >= 1
     assert ki_lines_without_a_source(own) == [] and len(ki_lines_without_a_source(own.replace(" " + plainpages.NO_SOURCE, ""))) == own.count(plainpages.NO_SOURCE)
-    assert "ikke en hel nettadresse" not in own and '(Regnet ut av <a href="#brukere">Lovgraf Norge</a>)' in own   # the ministry's own sums: a link to them on this page
+    assert "ikke en hel nettadresse" not in own and '(Regnet ut av <a href="#brukere">Forvaltningstvilling Norge</a>)' in own   # the ministry's own sums: a link to them on this page
     assert ssb_tables_without_a_link(page) == [] and re.search(r'\(<a href="https://www\.ssb\.no/statbank/table/(\d{5})">SSB, tabell \1</a>\)</caption>', page)
     listing = (served[0] / "les" / "departementer.html").read_text("utf-8")
     assert "[Analyse fra KI] Flere eldre på sykehus (Oppsummert av KI (Prøvemodell 1, 2026-12-24). Ikke validert.)" in listing
@@ -249,7 +249,7 @@ def test_an_idea_may_propose_to_move_money_between_budgets():
 def test_our_own_arithmetic_has_our_name_and_a_projection_has_the_table_it_is_from():
     figures = MinistryFigures({name: rows for name, rows in zip(ministry.TABLES, (budget_rows(DFO, DECISIONS)[0], staff_rows(ssb_rows()), line_rows(ssb_rows(), budget_rows(DFO, DECISIONS)[0]), AUDITS))}.get)
     ours = [figures.of("line:liggedoegn:ahead:2035", HOD), figures.of("cost:alderspensjon:2035", AID), figures.of("cost:alderspensjon:each", AID)]
-    assert all(f.calculated and f.source["publisher"] == "Lovgraf Norge" and f.source["url"].endswith("/brukere") for f in ours)
+    assert all(f.calculated and f.source["publisher"] == "Forvaltningstvilling Norge" and f.source["url"].endswith("/brukere") for f in ours)
     then, now = figures.of("line:alderspensjon:change:2035", AID), figures.of("line:alderspensjon:now", AID)
     assert not then.calculated and then.source["url"].endswith("/14740") and now.table == "07459"
     assert "50 prosent" in figures.of("line:oppklart:since:2024", "Justis- og beredskapsdepartementet").statement

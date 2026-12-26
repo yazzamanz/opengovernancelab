@@ -43,6 +43,7 @@ def _build(args: argparse.Namespace) -> int:
         hearings,
         inforcedecrees,
         kommunebrief,
+        kommuneoutlook,
         kor,
         kostrafunctions,
         kostraindicators,
@@ -69,6 +70,7 @@ def _build(args: argparse.Namespace) -> int:
         services,
         stategrants,
         supervision,
+        topics,
     )
 
     steps = [lawgraph.run, euacts.run, changes.run]
@@ -135,12 +137,25 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        steps.append(topics.run)  # after service costs: it takes residents and spending from its tables
         # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
         inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))
         steps.append(robek.run)
         # What each kommune gets from the state next year, from the ministry's circular after the vote, kept in the repository in the same way.
         inputs.append(Input(name=stategrants.INPUT, path=str(stategrants.FILE), source=stategrants.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=stategrants.ATTRIBUTION))
         steps.append(stategrants.run)
+    if args.kommune_outlook:
+        if not args.kommune_costs:
+            print("--kommune-outlook needs --kommune-costs: the figures stand on the page of a kommune that has figures of its own", file=sys.stderr)
+            return 2
+        # What a kommune should see coming (issue #636), one file per source. The licence flag is the connector's: true only when the publisher states it for these data.
+        for path in args.kommune_outlook:
+            found = kommuneoutlook.document(path)
+            terms = found["licence"]
+            inputs.append(Input(name=kommuneoutlook.INPUT + found["source"], path=str(path), source=kommuneoutlook.SOURCES[found["source"]], licence=terms["claimed"], licence_verified=terms["verified"],
+                                reuse_basis=None if terms["claimed"] else OPEN_DOCUMENTS, attribution=terms["attribution"], retrieved_at=found["retrieved_at"][:10],
+                                content_sha256=kommuneoutlook.records_sha256(path), sha256_covers=kommuneoutlook.COVERS))
+        steps.append(kommuneoutlook.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
         return 2
@@ -465,6 +480,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--udir-guidance", type=Path, help="udir_guidance.jsonl from python -m udir guidance")
     build.add_argument("--nav-guides", type=Path, help="nav_guides.jsonl from python -m nav_no guides")
     build.add_argument("--nav-statements", type=Path, help="nav_statements.jsonl from python -m nav_no statements")
+    build.add_argument("--kommune-outlook", type=Path, action="append", help="outlook_{source}.json from python -m kommune_outlook: what a kommune should see coming, such as its preparedness; needs --kommune-costs. May be given more than once")
     build.add_argument("--link-status", type=Path, help="link_status.jsonl from scripts/link_status.py: what each outside link answered when it was last asked")
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")

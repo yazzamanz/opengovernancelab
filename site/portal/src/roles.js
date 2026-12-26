@@ -62,7 +62,8 @@ const rolePage = (() => {
     if (!READY[role]) return null;
     const waits = () => el("div", {}, el("p", { class: "soft", role: "status" }, "Henter …")), top = waits(), under = waits();
     under.setAttribute("data-own-sources", "");   // the list names its own sources, so foot() puts no line of the build's sources under the heading, over a challenge that rests on others
-    return { nodes: [top, under], done: Promise.all([said(role, top), ready(role, under)]) };
+    const choose = role === "folkevalgt" ? el("div", {}) : null;   // the member of a kommunestyre starts by choosing a kommune, a topic or both (topics.js)
+    return { nodes: [choose, top, under].filter(Boolean), done: Promise.all([choose ? topicPages.chooseHere(choose) : null, said(role, top), ready(role, under)]) };
   }
   return { parts };
 })();

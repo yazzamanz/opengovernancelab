@@ -6,7 +6,7 @@
 // and where the build holds no AI text about the point, the window says so.
 const pyramidWindow = (() => {
   const NONE = { law: "loven", forskrift: "forskriften", guidance: "dokumentet", service: "tjenesten", form: "skjemaet" };
-  const few = (rows, one, most = 5) => [el("ul", {}, rows.slice(0, most).map(one)), rows.length > most ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rows.length - most) + " andre"), el("ul", {}, rows.slice(most).map(one))) : null];
+  const few = (rows, one, most = 5) => [el("ul", {}, rows.slice(0, rows.length === most + 1 ? rows.length : most).map(one)), rows.length > most + 1 ? el("details", { class: "more" }, el("summary", {}, "Vis de " + number(rows.length - most) + " andre"), el("ul", {}, rows.slice(most).map(one))) : null];
   // Sections AI found that the first program did not (the list "more duties"), in the section's own words.
   function dutiesByAi(rows, n) {
     const found = rows.filter(byModel);

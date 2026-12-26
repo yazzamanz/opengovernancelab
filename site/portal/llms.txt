@@ -1,4 +1,4 @@
-# Lovgraf Norge
+# Forvaltningstvilling Norge
 
 > An open knowledge graph over Norwegian laws and central regulations, section by section, with what refers to what, change history, decisions in Stortinget, reporting forms, draft lists of the services and duties of kommuner, and cost and users per kommune. A private initiative and an open-source project; not a service from a public body. Language of the content: Norwegian (bokmål).
 
@@ -21,7 +21,7 @@ The portal is one HTML file with addresses after `#` (for example `#lab/…`, `#
 - [les/tjenesteomrader.html](les/tjenesteomrader.html): cost and users per service area, for the country and kommune by kommune.
 - [les/lovlab.html](les/lovlab.html): what Lovlab shows for a section, and the sum it does.
 - [les/lover.html](les/lover.html) and [les/forskrifter.html](les/forskrifter.html): laws and regulations with their text; a long one goes on over several pages.
-- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/mulige-feil.html](les/mulige-feil.html) (possible faults in laws, regulations and circulars, with a page for each body that can correct them), [les/utdaterte-henvisninger.html](les/utdaterte-henvisninger.html) (possible outdated references, for anyone to check with proof), [les/om-dataene.html](les/om-dataene.html).
+- [les/stortinget.html](les/stortinget.html), [les/skjemaer.html](les/skjemaer.html), [les/rapportering.html](les/rapportering.html), [les/plikter.html](les/plikter.html), [les/endringer.html](les/endringer.html), [les/mulige-feil.html](les/mulige-feil.html) (possible faults in laws, regulations and circulars, with a page for each body that can correct them), [les/utdaterte-henvisninger.html](les/utdaterte-henvisninger.html) (possible outdated references, for anyone to check with proof), [les/om-dataene.html](les/om-dataene.html), [les/om-prosjektet.html](les/om-prosjektet.html) (who made the portal, why and how).
 
 For whole tables, fetch the data files below; they are plain JSON, served with open CORS. A person can copy any page as text with the button "Kopier alt på siden" or "Til KI-assistenten din".
 

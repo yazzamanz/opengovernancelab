@@ -270,7 +270,7 @@ def test_the_summary_in_the_repository_keeps_to_the_rules_that_need_no_figures()
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
 def test_a_count_of_our_own_leads_to_the_portal_and_a_source_outside_leads_out():
-    fact = {"publisher": "Lovgraf Norge", "title": "Regler", "statement": "Tall.", "url": "#landet/regler"}
+    fact = {"publisher": "Forvaltningstvilling Norge", "title": "Regler", "statement": "Tall.", "url": "#landet/regler"}
     assert [n["attrs"]["href"] for n in find(render("kiSource", {"__args": [fact, 1]}), "a")] == ["#landet/regler"]
     outside = render("kiSource", {"__args": [{**fact, "url": "https://example.no/rapport"}, 2]})
     assert [n["attrs"]["href"] for n in find(outside, "a")] == ["https://example.no/rapport"] and text(outside) == "[2]"

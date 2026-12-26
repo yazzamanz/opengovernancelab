@@ -70,8 +70,11 @@
   .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
-  .brand .beta { display:inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-                 color: var(--warn); background: var(--warnbg); border: 1px solid var(--warnline); vertical-align: 2px; }
+  /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
+     band scrolls away, so the header that stays at the top is as low as before. */
+  .stage { background: var(--warnbg); color: var(--warn); border-bottom: 1px solid var(--warnline); }
+  .stage .wrap { display:flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-top: 7px; padding-bottom: 7px; line-height: 1.35; }
+  .stage strong { font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
   nav ul { list-style:none; display:flex; gap: 4px 18px; flex-wrap: wrap; margin:0; padding:0; }
   nav a { display:inline-block; padding: 10px 2px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a:hover { border-bottom-color: var(--line); }
@@ -95,7 +98,7 @@
                   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
   #search:focus-within .hint { display: block; }
   /* The field's own words are set a little smaller than what the reader types, so they show whole beside the choice and the
-     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has eight items) the field is short, and its words are the short ones
+     button also with a wider font than Inter. Below 126rem (an office screen of 1920 pixels too, since the menu has nine items) the field is short, and its words are the short ones
      (core.js sets them): "Lov, forskrift". */
   #search input[type=search]::placeholder { font-size: .88rem; }
   /* A wide screen: the brand and the menu on the first row; the search, "Vis som", day/night and the project's links on the
@@ -104,7 +107,7 @@
     .top { position: sticky; top: 0; z-index: 20; }
     html { scroll-padding-top: 8rem; }
     .top .wrap { gap: 4px 16px; }
-    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 14px; }
+    .top nav.fold { flex: 1 1 calc(100% - 22rem); } .top nav.fold ul { gap: 4px 10px; font-size: .94rem; }   /* nine items keep one row from 1152 pixels */
     #search { max-width: 46rem; } .about-row { flex-wrap: nowrap; }   /* the search takes the room that is left; an auto margin on the links would take it first */
   }
   /* Two rows (issue #367): the search field is at least 320 pixels wide, so a whole citation shows as it is typed. The
@@ -121,7 +124,7 @@
   /* A very wide screen, the office screen the portal is made for: the search, "Vis som" and day/night stand in the first row
      too, and the second row is only the slim line of links and the day of the data. */
   @media (min-width: 110rem) {
-    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 12px; }   /* eight items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
+    .top .wrap { gap: 0 14px; } .top nav.fold ul { gap: 4px 8px; }   /* nine items and "Departementsleder" in "Vis som" keep one row at 1920 pixels also in a font wider than Inter */
     .top nav.fold { flex: 0 1 auto; } #search { max-width: none; }
     .about-row { flex-basis: 100%; justify-content: flex-end; margin-top: -2px; }
   }
@@ -129,17 +132,18 @@
      then the tools. */
   @media (max-width: 71.99rem) {
     .brand { margin-right: auto; } #search { flex: 1 0 100%; }
-    .top nav.fold ul { gap: 4px 12px; }   /* the brand and the menu's eight items share a row on a tablet on its side */
+    .top nav.fold ul { gap: 4px 12px; }   /* nine items stand in one row under the brand on a tablet on its side */
   }
   /* A phone: the brand and "Meny" on one row, the search on the next, and the day of the data under it. The button opens
      the menu between the two rows, where it stands in the page, and "Vis som", day/night and the project's links under the
      search. */
   @media (max-width: 40rem) {
     .top .wrap { gap: 6px 12px; padding-top: 8px; padding-bottom: 6px; }
-    /* The name and its mark stay on one line whatever font the reader's machine has: with a wider font the mark fell to a
-       second line and the header grew by a row. The button and the sign are a little smaller to leave the name room. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; } .brand strong { white-space: nowrap; }
-    .brand span span { font-size: .74rem; line-height: 1.25; } .brand .beta { margin-left: 4px; padding: 1px 6px; }
+    .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
+    /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
+       font, the name takes a second line; it never runs in under the button. */
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; }
@@ -275,7 +279,7 @@
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
-  #feedback input[type=radio] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+  #feedback input[type=radio], #feedback input[type=checkbox] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
   #feedback legend, #feedback label[for] { font-weight: 500; padding: 0; margin-bottom: 4px; }
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback select { display: block; max-width: 100%; margin: 6px 0 12px; }
@@ -473,6 +477,12 @@
   .wb .ki-kind{background:none;color:var(--ink);border:1px solid var(--soft);margin:0 4px 0 0;white-space:normal} .wb .ki-analyse{border-style:dashed} .wb .ki-forslag{border-style:dotted;border-width:2px} .wb .wb-sum{border:3px double var(--soft)} .wb .wb-retold{border-style:dashed dashed dashed solid;border-width:1px 1px 1px 5px} .wb .wb-maybe{border-style:dotted} .wb .wb-own{border:2px solid var(--ink)}
   .wb-facts{list-style:none;padding:0;margin:0 0 12px;max-width:none} .wb-facts li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;max-width:none} .wb-source{font-size:.9rem;color:var(--soft)}
   .wb-layer{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0 16px;padding:10px 0;border-top:1px solid var(--line)} .wb-layer>details{flex:1 1 20rem;min-width:0;margin:0} .wb-layer>details[open]{flex-basis:100%} .wb-layer>.wb-tick{margin:0}
+  .fv-choose { display: grid; gap: 12px 16px; grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin: 16px 0; align-items: end; } .fv-choose label { display: block; font-weight: 500; margin-bottom: 4px; }
+  .fv-choose :is(input, select) { width: 100%; min-width: 0; } .fv-choose > :is(.finnmin, p) { grid-column: 1 / -1; margin: 0; } .fv-choose p:empty { display: none; } @media (min-width: 40rem) { .fv-choose { grid-template-columns: 1fr 1fr auto; } }
+  .fv-out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--bg); min-width: 0; } .fv-out h3 { margin: 0 0 6px; font-size: 1.05rem; } .fv-out p { margin: 6px 0 0; } .fv-out ul { margin: 6px 0 0; padding-left: 20px; } .fv-value strong { font-size: 1.35rem; }
+  .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+  .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
+  .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
   .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4{margin:12px 0 4px}
   .wb-alt{padding:16px 0;border-top:1px solid var(--line)} .wb-alt h3{margin-top:0} .wb-ownpart{margin:12px 0}
   .wb-p{margin:10px 0 12px} .wb-p label{display:block;font-weight:500;margin-bottom:4px} .wb-field{display:block;width:100%;max-width:40rem} .wb-field[hidden]{display:none} .wb select{max-width:100%}
@@ -505,6 +515,7 @@
   .o-watch .when{font-size:.88rem;font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:6px} .o-watch h3{font-size:1.2rem;margin:2px 0 4px;font-weight:600}
   .o-watch a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
   .o-watch p{line-height:1.5}
+  .ready{list-style:none;margin:20px 0 14px;padding:0} .ready li{padding:14px 0;border-top:1px solid var(--line)} .ready h3{font-size:1.2rem;margin:0 0 4px;font-weight:600} .ready p{max-width:68ch;margin:4px 0;line-height:1.5}
 
   /* folk */
   .o-carry{margin-top:16px} .o-carry svg{display:block;width:100%;overflow:visible} .o-carry .lab{font-weight:500;margin:12px 0 4px}
@@ -587,7 +598,7 @@
   .only-print{display:none} .meet-ask>li{margin:0 0 12px;max-width:70ch} .meet-ask ul{margin:4px 0 0} .meet-sources{list-style:none;padding:0} .meet-sources li{padding:3px 0;overflow-wrap:anywhere} 
   /* The page before the meeting is made for paper too: at most two sheets, so what belongs to the screen is left out there. */
   @page meet{margin:10mm 11mm}
-  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
+  @media print{body:has(.meet-ask){page:meet} body:has(.meet-ask) .wrap{padding-left:0;padding-right:0;max-width:none} .only-print{display:inline} h3.only-print{display:block} body:has(.meet-ask) :is(body>header,.stage,#feedback,footer,.takeaway,.trail,.not-in-note,.reviewit,summary){display:none}
     body:has(.meet-ask){font-size:8.6pt;line-height:1.3} body:has(.meet-ask) #view :is(p,li,div,h1,h2,h3,span,a,strong){font-size:inherit;line-height:inherit} body:has(.meet-ask) #view h1{font-size:14pt} body:has(.meet-ask) #view h2{font-size:10.5pt;margin:7pt 0 2pt} body:has(.meet-ask) #view h3{font-size:9pt;margin:4pt 0 1pt}
     body:has(.meet-ask) #view :is(p,ul,ol){margin-top:0;margin-bottom:2pt} body:has(.meet-ask) #view .ki{margin:4pt 0} body:has(.meet-ask) #view .ki-body{padding:4pt 8pt} body:has(.meet-ask) #view .ki-head{padding:2pt 8pt} body:has(.meet-ask) #view li{padding:1pt 0;margin:0;max-width:none} body:has(.meet-ask) #view p{max-width:none}
     body:has(.meet-ask) #view .meet-sources{columns:3;column-gap:12pt} body:has(.meet-ask) #view .meet-courses{columns:2} body:has(.meet-ask) #view .note[role=note]{border:0;padding:0;margin:2pt 0;background:none} body:has(.meet-ask) #view .ki .ki-say{margin:0 0 2pt;max-width:none} body:has(.meet-ask) #view .meet-sources :is(li,a,span){font-size:7.4pt;line-height:1.2}}
