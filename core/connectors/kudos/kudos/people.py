@@ -5,8 +5,9 @@ given name followed by a word with a capital, or a party in a case, in one of th
 lets bodies, places and foreign words through, and cannot promise to catch a rare given name, or a surname alone with no year
 or work beside it.
 
-**An author cited by surname** with a year or a work (``_CITED``) is held back until someone has read the name and given it a
-line in ``NAMES_READ``, the one list of names that may be shown. The list holds marks, never the names.
+**An author cited by surname** with a year or a work (``_CITED``) is held back until someone has read the name and put its mark
+on that bill's or recommendation's line in ``NAMES_READ``, the one list of names that may be shown. A line opens for its own document
+only, so another author with the same surname elsewhere is held back. The list holds marks, never the names.
 
 **A name in the place of a party is taken for a person's unless ``_NO_PRIVATE_PARTY`` has it.** That list holds states, bodies,
 companies, trade marks and places, so no private name has to stand in this file. A company it lacks is held back until someone
@@ -16,6 +17,8 @@ has read it and added it. Letters alone ("A mot Norge", "I.M. mot Frankrike") na
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
+from typing import Any
 
 from law_graph_agent.private_persons import NAMES_READ, mark_of
 
@@ -49,7 +52,6 @@ _COMPANIES = ("Actif|Adidas|Airtours|Allseas|Anheuser-Busch|Arthur et Félicie|B
               "Hartwall|Hauck|Heidelberger Bauchemie|Henkel|Impala|Jernbanebetenkningen|La Mer Technology|Le Chef DE CUISINE|Leidseplein Beheer|Levi Strauss|Libertel|Linde|Lindt|L‘Oréal|Malaysia Dairy|Matratzen Concord|Max Manus|Merck|Minimax|Paranova|Peak Holding|Pedagogisk-Psykologisk Distriktssenter|"
               "Philips|Postkantoor|Rolex|Sabel|Safariland|Sebago|Selsøyvik Havbruk|Senior|Shell|Shield Mark|Søtt & Salt|Tine|Tre Traktörer|Upjohn|Van Doren|Vitafruit|Windsurfing Chiemsee|Zino Davidoff")
 _PLACES = "Bremanger|Dublin|Eigersund|Elverum|Engebø|Fosen|Fusa|Kamskjell|Korssjøfjell|Kårstø|Mortensrud|Selbu|Storskog|Sunnfjord|Tampa|Torghatten|Vangestadmyra|World Trade|Østmarka"
-_AUTHOR_OF = "b: author"  # the lines of ``NAMES_READ`` that are about authors of published works
 _CASE_WORD = r"(?:saken|saka|sakene|dommen|dommene|kjennelsen|avgjørelsen)"
 _NO_PRIVATE_PARTY = re.compile(rf"(?<!\w)(?:{_STATES}|{_BODIES}|{_COMPANIES.replace('.', '[.]')}|{_PLACES})(?=\W|$|s?{_CASE_WORD}\b)")
 # What is done against someone, and words that open a sentence before a case: "Etterretningsaktivitet mot Norge", "Sak C-1/02".
@@ -86,8 +88,8 @@ _COMPLAINT = re.compile(r"\b(?:klagen|klager|klageren|saksøker|saksøkeren) [A-
 
 
 # An author cited by surname alone (issue #656): one or more surnames, then a year or a work. "Testesen (2010)", "Testesen og Prøvesen:
-# Arverett (2017)", "Testesen, Obligasjonsrett, 2. utgave", "Testesen s. 111". Such an author may stand once someone has read the name:
-# ``law_graph_agent.private_persons.NAMES_READ``, the one list of names that may be shown.
+# Arverett (2017)", "Testesen, Obligasjonsrett, 2. utgave", "Testesen s. 111". Such a name may stand once someone has read it where it
+# stands: on that document's line in ``law_graph_agent.private_persons.NAMES_READ``, the one list of names that may be shown.
 _SURNAME = rf"{_CAPITAL}[a-zß-öø-ÿčćšžł]+(?:-{_CAPITAL}[a-zß-öø-ÿčćšžł]+)*"
 _AND = r"(?: og | and | ?& ?|/)"
 _JOIN = rf"(?:{_AND}|, (?={_SURNAME}(?:, {_SURNAME})*{_AND}{_SURNAME}))"  # a comma joins names only in a list that ends in "og"
@@ -122,8 +124,15 @@ _NO_SURNAME = re.compile(
     r"Veileder|Veiledning|Veiledar|Modell|Håndbok|Bruprosjektering|Strategi|Notat|Av|For|Om|Som|Ifølge|Del|Bind|Norsk|Kristelig|Rettens|Uttalelsen|Avgjørelsen|Avgjørelsene|Saksforholdet|Saksforholdene|Betraktningene|Henvisninger|Explanatory|Consumer|European|Polluter|Delutredning|Budsjettinnstilling|Högsta|Prioriteringsområde")
 
 
-def _read_authors() -> frozenset[str]:
-    return frozenset(mark for why, marks in NAMES_READ.values() if why.startswith(_AUTHOR_OF) for mark in marks.split())
+def document_of(record: Mapping[str, Any]) -> str:
+    """The key of a bill's or a recommendation's line in ``NAMES_READ``; empty for any other record."""
+    letters = f" {record['letters']}" if record.get("letters") else ""
+    kind = record.get("series") or record.get("kind")
+    return f"{kind}:{record['number']}{letters} ({record['session']})" if kind in ("prop", "ot_prp", "innst", "innst_o") else ""
+
+
+def _read_in(document: str) -> frozenset[str]:
+    return frozenset(NAMES_READ.get(document, ("", ""))[1].split())
 
 
 def authors(text: str) -> frozenset[str]:
@@ -152,12 +161,14 @@ def parties(text: str) -> frozenset[str]:
     return frozenset(out)
 
 
-def names_a_person(text: str, allowed: re.Pattern[str] | None = None) -> bool:
-    """Whether a text seems to name a private person. ``allowed`` matches whole names that may stand, but not in the place of a party in a case."""
+def names_a_person(text: str, allowed: re.Pattern[str] | None = None, document: str = "") -> bool:
+    """Whether a text seems to name a private person. ``allowed`` matches whole names that may stand, but not in the place of a party in a case.
+    ``document`` is the key of the bill or recommendation the text stands in (``document_of``): a surname cited with a year or a work
+    stands only when it was read in that document."""
     if _COMPLAINT.search(text) or parties(text):
         return True
     rest = _STATUTE_TITLE.sub("…", text)
     rest = allowed.sub("…", rest) if allowed else rest
-    if (found := authors(rest)) and not {mark_of(name) for name in found} <= _read_authors():
+    if (found := authors(rest)) and not {mark_of(name) for name in found} <= _read_in(document):
         return True
     return any(found[1].lower() in GIVEN_NAMES and not _NO_PERSON.match(rest, found.start()) for found in _PAIR.finditer(rest))
