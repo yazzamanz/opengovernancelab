@@ -32,8 +32,8 @@ from .api import section_head
 ENTRIES = 200
 # A tag URI (RFC 4151) for entry ids: this project's repository on GitHub and the day the feed was first made.
 TAG = "tag:github.com,2026-12-20:yazzamanz/opengovernancelab"
-TITLE = "Lovgraf Norge: sist endrede lover og forskrifter"
-TITLE_WITH_FORMS = "Lovgraf Norge: endrede lover og forskrifter som skjemaer hviler på"
+TITLE = "Forvaltningstvilling Norge: sist endrede lover og forskrifter"
+TITLE_WITH_FORMS = "Forvaltningstvilling Norge: endrede lover og forskrifter som skjemaer hviler på"
 KIND = {"law": "Lov", "forskrift": "Forskrift"}
 
 
@@ -101,7 +101,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         f"  <link rel=\"self\" type=\"application/atom+xml\" href={quoteattr(f'{site}/feed/{name}')}/>",
         f"  <link rel=\"alternate\" type=\"text/html\" href={quoteattr(f'{site}/#changes')}/>",
         f"  <updated>{newest}T00:00:00Z</updated>",
-        "  <author><name>Lovgraf Norge</name></author>",
+        "  <author><name>Forvaltningstvilling Norge</name></author>",
         "  <rights>" + escape("Lovdata: Norsk lisens for offentlige data (NLOD 2.0)."
                               + (" Brønnøysundregistrene, Oppgaveregisteret: åpne dokumenter fra et offentlig organ (offentleglova § 7)." if with_forms else "")) + "</rights>",
     ]

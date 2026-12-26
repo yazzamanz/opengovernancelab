@@ -43,7 +43,7 @@ const exploreView = (() => {
     const n = N[x.doc], basis = edges.filter(e => e.k === "HJEMLER" && e.s === n.id).map(e => N[e.o]), waits = inForceWords(n.in_force_state, n.in_force_next, n.t, n.in_force_decree);
     const atHome = atLovdata({ kind: n.t, eli: n.eli });
     modal(x.name, [el("p", { class: "kind" }, TYPE[n.t] + " · " + (n.full || ""), waits ? [" ", el("span", { class: "badge" }, waits)] : null),
-      el("div", { class: "xsrc" }, atHome ? atHome.children[0] : null, el("a", { href: "#document/" + enc(n.id) }, "Åpne dokumentet i Lovgraf")),
+      el("div", { class: "xsrc" }, atHome ? atHome.children[0] : null, el("a", { href: "#document/" + enc(n.id) }, "Åpne dokumentet i portalen")),
       el("div", { class: "figs" }, [[day(x.in_force), "endringen gjelder fra"], [x.date ? day(x.date) : "–", "dato for " + (x.kind === "law" ? "endringsloven" : "endringsforskriften")], [x.sections ?? 0, "paragrafer nevner endringen"]]
         .map(([v, words]) => el("div", {}, el("b", {}, v), el("span", {}, words)))),
       el("p", {}, "Endret ved ", announced(hrefOf(x), actName(x)), announcedAt(hrefOf(x)) ? " (slik den ble kunngjort i Norsk Lovtidend)." : "."),
@@ -72,7 +72,7 @@ const exploreView = (() => {
     }
     function download() {  // made in the browser from the rows the reader has narrowed to; nothing is sent
       const q = v => { v = String(v ?? ""); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, all = lines();
-      const a = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + all.map(l => l.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" })), download: "lovgraf-utvalg.csv" });
+      const a = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + all.map(l => l.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" })), download: "forvaltningstvilling-utvalg.csv" });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       message.textContent = number(all.length - 1) + " rader lastet ned";
     }
@@ -151,7 +151,7 @@ const exploreView = (() => {
     }
     const opened = root.hidden || !pageTitle, changed = root.classList.contains("table") !== asTable;
     if (opened) pageTitle = document.title;
-    document.title = (asTable ? "Lovpyramiden som tabell" : "Lovpyramiden") + " – Lovgraf Norge";
+    document.title = (asTable ? "Lovpyramiden som tabell" : "Lovpyramiden") + " – Forvaltningstvilling Norge";
     root.classList.toggle("table", asTable);
     root.querySelectorAll(".pictures a").forEach((a, i) => { if ((i === 1) === asTable) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (opened) {

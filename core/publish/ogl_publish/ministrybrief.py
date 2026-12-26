@@ -16,7 +16,7 @@ from .ministry import MAIN, RIGHT, landing_of
 KIND = "ministry_brief"
 MORE = ("ideas",)
 FEWEST_IDEAS = 2
-OWN = "Lovgraf Norge"
+OWN = "Forvaltningstvilling Norge"
 BUDGET = "statsbudsjettet"   # a chapter and the sum of them all are one source
 AHEAD = "14740"   # SSB's projection of the residents by age
 
