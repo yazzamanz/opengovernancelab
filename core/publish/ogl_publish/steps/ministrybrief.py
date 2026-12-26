@@ -20,6 +20,7 @@ MINISTRY_BRIEF = Table(
     name=KIND, sources=(INPUT, "state_budget", "ssb_state_services", "storting_audits"),
     description="What is going on in one ministry's services, what Riksrevisjonen asks it to improve, and ways to do it better. Written by a language model from the figures of this build and named outside sources. Not reviewed by anyone.",
     key=("ministry",), columns=(Column("ministry", nullable=False), *(c for c in BRIEF_COLUMNS if c.name != "region_code"),
+                                Column("edited_on", description="null, or the day AI changed the text after it was written (YYYY-MM-DD); the mark says it too"),
                                 Column("ideas", "json", nullable=False, description="title, what, gives, needs and facts of each way to use AI, digital tools or simpler rules; every one is a proposal")))
 TABLES = (MINISTRY_BRIEF,)
 

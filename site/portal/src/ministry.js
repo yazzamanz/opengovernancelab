@@ -4,47 +4,46 @@
 const ministry = (() => {
 const PLACES = ["riksrevisjonen", "horinger", "brukere", "budsjett", "ansatte", "lover"], MAIN = "MMM";
 const GROUP = { operations: "Drift", investment: "Investeringer", transfers_within_state: "Overføringer til andre deler av staten", transfers_to_kommuner: "Overføringer til kommuner og fylkeskommuner", transfers_to_others: "Overføringer til personer, foretak, organisasjoner og andre" };
-const GRADES = ["sterkt kritikkverdig", "kritikkverdig", "ikke tilfredsstillende"];
 const heading = (id, words) => el("h2", { id: "d-" + id, tabindex: "-1" }, words), kr = amount => kroner(amount / 1000), source = (...parts) => el("p", { class: "soft source" }, "Kilde: ", parts);
 const percent = (now, before) => before ? Math.round((now - before) / before * 1000) / 10 : null;
 const more = (now, before) => signed(now - before, kr) + (percent(now, before) === null ? "" : " (" + signed(percent(now, before), n => pct(n)) + ")");
 const at = (name, place) => "departementer/" + enc(name) + (place ? "/" + place : "");
 const amountOf = (line, n) => n.toLocaleString("nb-NO", { maximumFractionDigits: Math.abs(n) < 1000 && !Number.isInteger(n) ? 1 : 0 }) + (line.unit === "personer" ? "" : line.unit === "prosent" ? " %" : " " + line.unit);
-const sharpest = audits => GRADES.find(g => audits.some(a => a.own_grades.includes(g)));   // own_grades: those Riksrevisjonen gives this ministry, not another one in the same audit
 // A part the build could not fetch: said in words, with the way to the source, and never shown as zero or none (issue #634).
 const MISSING = "Ikke hentet denne gangen", DFO = "https://statsregnskapet.dfo.no/", AUDITS = "https://www.riksrevisjonen.no/rapporter/";
 const missing = (id, title, what, href, words) => el("section", {}, heading(id, title), el("p", { class: "note" }, "Vi fikk ikke hentet " + what + " da siden ble bygget. Det betyr ikke at det ikke finnes. ", outside(href, words), "."));
-const gradeWords = a => a.own_grades.length ? a.own_grades[0] : a.grades.length ? "karakteren navngir ikke dette departementet" : "ingen karakter";
 const folded = (words, ...inside) => el("details", {}, el("summary", {}, words), inside);
 const auditName = a => "Dokument 3:" + a.number + " (" + a.session.replace("-", "–") + ")";
 
 // The four figures a reader asks for first. Each leads to the part of the page where it stands with its source.
 function glance(name, m) {
-  const { budget, staff, lines, audits } = m, first = (lines || [])[0], then = first && (first.ahead || []).find(a => a.alternative === MAIN && a.year === "2035"), grade = audits && sharpest(audits), year = staff && Object.keys(staff.fte).sort().at(-1);
+  const { budget, staff, lines, audits } = m, first = (lines || [])[0], then = first && (first.ahead || []).find(a => a.alternative === MAIN && a.year === "2035"), year = staff && Object.keys(staff.fte).sort().at(-1);
   const card = (place, head, big, under) => el("li", {}, link(at(name, place), head), el("strong", {}, big), el("span", { class: "soft" }, under));
   return el("ul", { class: "d-glance", "aria-label": "Nøkkeltall" }, budget ? card("budsjett", "Statsbudsjettet " + budget.year, kr(budget.now), more(budget.now, budget.before) + " fra " + budget.year_before) : card("budsjett", "Statsbudsjettet", MISSING, "Se hvor tallene finnes"),
     first ? card("brukere", first.title, amountOf(first, first.value), then ? "I " + first.year + ". " + signed(percent(then.value, first.value), n => pct(n)) + " til 2035" : "I " + first.year) : lines ? null : card("brukere", "Brukere", MISSING, "Se hvor tallene finnes"),
     staff ? card("ansatte", "Årsverk", number(staff.fte[year]), "I " + year + ", med underliggende virksomheter") : card("ansatte", "Årsverk", MISSING, "Se hvor tallene finnes"),
-    audits ? card("riksrevisjonen", "Riksrevisjonen", number(audits.length) + (audits.length === 1 ? " rapport" : " rapporter"), grade ? "Strengeste kritikk: " + grade : audits.length ? "Ingen karakter til dette departementet" : "Ingen funnet siden høsten 2023") : card("riksrevisjonen", "Riksrevisjonen", MISSING, "Se hvor rapportene finnes"));
+    audits ? card("riksrevisjonen", "Riksrevisjonen", number(audits.length) + (audits.length === 1 ? " rapport" : " rapporter"), audits.length ? "Om dette departementet, siden høsten 2023" : "Ingen funnet siden høsten 2023") : card("riksrevisjonen", "Riksrevisjonen", MISSING, "Se hvor rapportene finnes"));
 }
 
 function auditsPart(name, audits) {
   if (!audits) return missing("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre", "rapportene fra Riksrevisjonen", AUDITS, "Se rapportene hos Riksrevisjonen");
-  const strength = a => { const i = GRADES.findIndex(g => a.own_grades.includes(g)); return i < 0 ? GRADES.length : i; };
-  const one = a => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, a.title), el("span", { class: "ki-when" }, auditName(a) + " · " + gradeWords(a)), a.conclusions.length ? el("span", { class: "d-first" }, "«" + a.conclusions[0] + "»") : null)),
-    el("div", { class: "d-in" }, a.conclusions.length ? [el("h4", {}, "Dette fant Riksrevisjonen"), el("ul", {}, a.conclusions.map(c => el("li", {}, c)))] : null,
+  const one = a => el("details", {}, el("summary", {}, el("span", {}, el("strong", {}, a.title), el("span", { class: "ki-when" }, auditName(a)), a.conclusions.length ? el("span", { class: "d-first" }, "«" + a.conclusions[0] + "»") : null)),
+    el("div", { class: "d-in" }, a.overall ? overall(a.overall) : null, a.conclusions.length ? [el("h4", {}, "Dette fant Riksrevisjonen"), el("ul", {}, a.conclusions.map(c => el("li", {}, c)))] : null,
       a.advice.length ? [el("h4", {}, "Dette anbefaler Riksrevisjonen"), a.advice.some(x => x.kind === "item") ? advice(a.advice) : a.advice.map(x => el("p", {}, x.text))] : null,
-      a.graded_sentences.length ? [el("h4", {}, "Slik ordlegger Riksrevisjonen kritikken"), el("ul", {}, a.graded_sentences.map(quoted))] : null,
+      a.graded_sentences.length ? [el("h4", {}, "Slik gjengir kontrollkomiteen kritikken"), el("ul", {}, a.graded_sentences.map(quoted))] : null,
       a.other_graded_sentences.length ? [el("h4", {}, "Kritikk i rapporten som ikke navngir dette departementet"), el("ul", {}, a.other_graded_sentences.map(quoted))] : null,
       a.ministries.length > 1 ? el("p", { class: "soft" }, "Rapporten gjelder også ", a.ministries.filter(x => x !== name).map((x, i) => [i ? ", " : "", link(at(x), x)]), ".") : null,
       el("p", {}, a.recommendation_url ? [outside(a.recommendation_url, "Les Stortingets behandling"), " · "] : null, outside(a.document_url, "Les hele rapporten"), " · ", outside(a.case_url, "Se saken"))));
-  const rows = [...audits].sort((a, b) => strength(a) - strength(b)), shown = rows.slice(0, 4), rest = rows.slice(4);
+  const rows = audits, shown = rows.slice(0, 4), rest = rows.slice(4);
   return el("section", { class: "d-audits" }, heading("riksrevisjonen", "Hva Riksrevisjonen mener bør bli bedre"),
-    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de med strengest kritikk av departementet først. Sitatene er hentet ordrett fra innstillingene, der komiteen gjengir rapportene. Hva departementet har gjort etterpå, står ikke her."),
+    rows.length ? [el("p", {}, "Riksrevisjonen kontrollerer staten for Stortinget. Her er " + number(rows.length) + (rows.length === 1 ? " rapport" : " rapporter") + " som gjelder dette departementet, de nyeste først. Sitatene er hentet ordrett fra innstillingene, der komiteen gjengir rapportene. Hva departementet har gjort etterpå, står ikke her."),
       shown.map(one), rest.length ? folded("Vis " + number(rest.length) + (rest.length === 1 ? " rapport til" : " rapporter til"), rest.map(one)) : null]
       : el("p", {}, "Vi har ikke funnet noen rapport som retter kritikk eller råd til dette departementet. Vi har sett på rapporter Stortinget har behandlet siden høsten 2023."),
     source("Riksrevisjonen, gjengitt i innstillingene fra Stortingets kontroll- og konstitusjonskomité."));
 }
+// The grade is the audit's, never the ministry's (issue #709): it stands under this name only, with the sentence that names the ministry responsible.
+const overall = o => [el("h4", {}, "Riksrevisjonens samlede vurdering av undersøkelsen: " + o.grade), o.passages.length ? el("ul", {}, o.passages.map(quoted)) : null,
+  o.passages.some(p => p.text.includes(o.responsible)) ? null : el("p", {}, "Om ansvaret står det: «" + o.responsible + "»")];
 // A quote, with the list it leads inside the quotation marks.
 const quoted = s => el("li", {}, "«" + s.text + (s.items.length ? "" : "»"), s.items.length ? el("ul", {}, s.items.map((x, i) => el("li", {}, x + (i === s.items.length - 1 ? "»" : "")))) : null);
 // A paragraph leads the items that follow it, so they are drawn as its list.
@@ -154,7 +153,7 @@ function cards(rows) {
   const one = r => { const s = r.short, b = s.budget; return el("li", {}, el("h3", {}, link(at(r.ministry), r.ministry)),
     s.headline ? el("p", {}, kiTag(s.headline.kind), " ", s.headline.text, " ", el("span", { class: "soft" }, s.headline.mark)) : null,
     el("p", { class: "d-facts" }, b ? "Budsjett " + b.year + ": " + kr(b.now) + " (" + signed(percent(b.now, b.before), n => pct(n)) + " fra " + b.year_before + ")" : "Budsjettet er ikke hentet denne gangen", " · " + (s.fte ? number(s.fte) + " årsverk" : "årsverkene er ikke hentet"),
-      " · " + (s.audits ? number(s.audits.read) + (s.audits.read === 1 ? " rapport" : " rapporter") + " fra Riksrevisjonen" + (s.audits.sharpest ? ", " + number(s.audits.sharpest) + " med strengeste kritikk" : "") : "rapportene fra Riksrevisjonen er ikke hentet"))); };
+      " · " + (s.audits ? number(s.audits.read) + (s.audits.read === 1 ? " rapport" : " rapporter") + " fra Riksrevisjonen" + "" : "rapportene fra Riksrevisjonen er ikke hentet"))); };
   return el("section", {}, el("h2", {}, "Velg et departement"), el("ul", { class: "d-cards" }, some.map(one)));
 }
 function waiting(rows) {
