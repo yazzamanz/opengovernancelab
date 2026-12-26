@@ -730,8 +730,9 @@ def test_each_row_that_is_copied_says_that_the_find_is_not_validated():
     assert any("«Ikke validert» betyr at ingen fagperson har kontrollert funnet før dere." in b.get("text", "") for b in blocks)
 
 
-def test_the_jurists_bench_claims_no_deadline_that_no_source_shows():
-    assert "ingen frist" not in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
+@pytest.mark.parametrize("part", ["workbench_duties.js", "workbench_ministry.js"])
+def test_a_bench_claims_no_deadline_that_no_source_shows(part):
+    assert "setter ingen frist" not in (ROOT / "site/portal/src" / part).read_text("utf-8")
 
 
 @needs_node

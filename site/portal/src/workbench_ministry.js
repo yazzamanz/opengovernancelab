@@ -221,5 +221,5 @@ async function ministryDemands(name) {
   };
   return workbench.bench({ key: "departement." + name + "." + T.DEMANDS, m, areas: [], first: T.emptyDemands, parts, textOf: T.demandsText, missingOf: T.missingDemands, into: "saks- og arkivsystemet", pick: "", words: true, nameOf: () => name + ": krav til kommunene", tidy: s => { s.laws = s.laws.filter(x => m.rows.some(r => r.id === x)); s.ways = s.ways.filter(x => T.DEMAND_WAYS.some(([k]) => k === x)); },
     visited: "Krav til kommunene: " + short(name, 20), bodies: [body, written, reporting, powers, moreLaws].filter(Boolean),
-    heads: () => [el("p", {}, link(ministryAt(name), "Velg en annen sak"), " · ", link("departementer/" + enc(name) + "/lover", "Lovene på siden til departementet")), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, m.title), el("p", { class: "wb-when" }, el("strong", {}, "Når: "), "Loven setter ingen frist for en slik gjennomgang.")] });
+    heads: () => [el("p", {}, link(ministryAt(name), "Velg en annen sak"), " · ", link("departementer/" + enc(name) + "/lover", "Lovene på siden til departementet")), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, m.title), el("p", { class: "wb-when" }, el("strong", {}, "Når: "), "Dere velger tidspunktet. Vi har ikke data om en frist.")] });
 }
