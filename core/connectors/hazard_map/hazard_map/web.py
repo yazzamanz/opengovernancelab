@@ -5,16 +5,19 @@ from __future__ import annotations
 import http.client
 import json
 import math
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, TypeVar
 
 from . import __version__
 
 TRIES = 4
+WAITS = (60.0, 300.0)  # seconds between the rounds of ``again``
+T = TypeVar("T")
 AGENT = f"opengovernancelab-hazard-map/{__version__}"
 
 
@@ -30,7 +33,7 @@ def fetch(address: str, data: Mapping[str, Any] | bytes | None = None, headers: 
         try:
             with urllib.request.urlopen(request, timeout=timeout) as answer:
                 return answer.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
+        except (OSError, http.client.HTTPException) as error:  # an answer that breaks off half way is an HTTPException, not an OSError
             code = getattr(error, "code", None)
             if not left or (code is not None and 400 <= code < 500 and code != 429):
                 raise SourceError(f"{address[:200]} could not be read: {type(error).__name__}: {error}") from error
@@ -67,14 +70,26 @@ def fetch_json(address: str, data: Mapping[str, Any] | None = None, **more: Any)
         raise SourceError(f"{address[:200]} did not answer with JSON") from error
 
 
+def again(call: Callable[[], T], sleep: Callable[[float], None] = time.sleep) -> T:
+    """Ask a source the run cannot do without. The tries in ``fetch`` are over in seconds, and a service can be down for some minutes: on 26 December 2026
+    one "504 Gateway Timeout" for the airports stopped the whole weekly run."""
+    for wait in WAITS:
+        try:
+            return call()
+        except SourceError as error:
+            print(f"{str(error)[-200:]}. Asked again in {wait:.0f} seconds.", file=sys.stderr, flush=True)
+            sleep(wait)
+    return call()
+
+
 def kept(cache: Path | None, name: str, get: Callable[[], bytes]) -> bytes:
     """What an earlier run in the same folder fetched, or a new answer. For work on the program; the weekly job has no cache."""
     if cache is None:
-        return get()
+        return again(get)
     file = cache / name
     if not file.is_file():
         file.parent.mkdir(parents=True, exist_ok=True)
         part = file.with_name(file.name + ".part")
-        part.write_bytes(get())
+        part.write_bytes(again(get))
         part.rename(file)
     return file.read_bytes()
