@@ -14,6 +14,7 @@ from test_accessibility_check import NODE
 
 JS = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "pyramid.js").read_text("utf-8")
 GROUPS = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "pyramid_groups.js").read_text("utf-8")
+MONEY = (Path(__file__).resolve().parents[1] / "site" / "portal" / "src" / "pyramid_money.js").read_text("utf-8")
 needs_node = pytest.mark.skipif(NODE is None, reason="node is needed to run the page's own code")
 WHOLE = ["Stor", "Middels", "Liten", "Uten tall"]
 
@@ -22,7 +23,7 @@ def _placed(budget) -> dict:
     """What the page's own code makes of four ministries with one law each."""
     nodes = [{"id": f"law:{i}", "t": "law", "name": "Lov", "m": [i]} for i in range(len(WHOLE))]
     inside = JS[:JS.index("  // ---- the picture")] + "return { read, get sides() { return sides; }, get folds() { return folds; }, get nodes() { return nodes; } }; })();"
-    code = f"{GROUPS}{inside}\npyramidView.read({json.dumps({'data': {'ministries': WHOLE, 'nodes': nodes, 'links': [], 'budget': budget}})});" \
+    code = f"{GROUPS}{MONEY}{inside}\npyramidView.read({json.dumps({'data': {'ministries': WHOLE, 'nodes': nodes, 'links': [], 'budget': budget}})});" \
            "console.log(JSON.stringify({ sides: pyramidView.sides, folds: pyramidView.folds.map(f => ({ from: f.from, to: f.to })), nodes: pyramidView.nodes }));"
     return json.loads(subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True).stdout)
 
@@ -61,5 +62,5 @@ def test_the_amounts_are_the_totals_of_the_ministries_own_pages():
     for year, chapter, group, name, amount in ((2027, "0001", "operations", "Stor", 70), (2027, "0002", ministry.APART, "Stor", 900), (2027, ministry.OIL_FUND, "transfers_within_state", "Stor", 900),
                                                (2026, "0001", "operations", "Stor", 5), (2027, "0003", "investment", "Liten", 30)):
         db.execute("INSERT INTO ministry_budget VALUES (?, ?, 'Kapittel', ?, ?, 'dfo', ?, 'dfo', 'https://statsregnskapet.dfo.no/')", (year, chapter, group, name, amount))
-    assert pyramid._budget(db, WHOLE) == {"year": 2027, "amounts": [70, None, 30, None]}
+    assert pyramid._budget(db, WHOLE) == {"year": 2027, "year_before": 2026, "amounts": [70, None, 30, None], "amounts_before": [5, None, 0, None], "income": [], "balance": []}
     assert "ministry_budget" in pyramid.tables(db)

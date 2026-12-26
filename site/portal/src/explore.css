@@ -5,7 +5,7 @@
   #xp{--line:light-dark(#d9dde2,#2c3e5a);
    --bg:light-dark(#f3f6fa,#050d1c);--bg2:light-dark(#ffffff,#0b1a30);--panel:light-dark(#ffffffe8,#101f36e8);--solid:light-dark(#fff,#101f36);
    --accent2:var(--accent-strong);--on:var(--on-accent);
-   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);--duty:light-dark(#a3216f,#f58ac4);--gives:light-dark(#0b7f86,#5fd6d8);}
+   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);--duty:light-dark(#a3216f,#f58ac4);--gives:light-dark(#0b7f86,#5fd6d8);--money:light-dark(#8a6400,#f0c44c);}
   #xp *{box-sizing:border-box;min-width:0}
   /* The page's own element rules stop at the view's edge. */
   #xp a{text-underline-offset:3px}
@@ -90,8 +90,26 @@
   #xp #xp-pstage{position:relative;overflow:hidden}
   #xp #xp-pcanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
   #xp #xp-pcanvas:focus-visible{outline-offset:-4px}
-  #xp #xp-players{position:absolute;left:8px;top:4px;margin:0;padding:0 8px;border-radius:8px;background:color-mix(in srgb,var(--bg2) 88%,transparent);list-style:none;pointer-events:none;font-size:14px}
-  #xp #xp-players li{display:flex;align-items:center;gap:8px;min-height:24px}
+  #xp #xp-players{position:absolute;left:8px;right:8px;top:4px;padding-bottom:4px;pointer-events:none;font-size:14px}
+  #xp .pchips{display:flex;flex-wrap:wrap;gap:6px}
+  #xp .pchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:2px 12px;border:1px solid var(--line);border-radius:18px;background:var(--solid);color:var(--ink);cursor:pointer;pointer-events:auto}
+  #xp .pchip .xdot{box-sizing:border-box;border:2px solid var(--dot);background:var(--dot)}
+  #xp .pchip[aria-pressed=false]{border-style:dashed;background:var(--bg2);color:var(--soft)}
+  #xp .pchip[aria-pressed=false] .xdot{background:transparent;box-shadow:none}
+  #xp .pcount{color:var(--soft)}
+  #xp #xp-pkey{display:flex;flex-wrap:wrap;gap:0 14px;margin:2px 0 0;padding:0 4px;list-style:none;font-size:13px}
+  #xp #xp-pkey li{display:flex;align-items:center;gap:6px;min-height:22px}
+  #xp .xdot.more{background:var(--accent)}
+  #xp .xdot.less{border:1px solid var(--ink);background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 3px)}
+  #xp .xdot.was{border:1px dashed var(--ink)}
+  #xp #xp-ppanel .pmoney{margin-bottom:8px;font-size:13px}
+  #xp #xp-ppanel .pmoney th,#xp #xp-ppanel .pmoney td{padding:4px 3px}
+  #xp #xp-ppanel .pmoney .num{white-space:nowrap}
+  #xp #xp-ppanel .pmoney .lnk{text-align:left;overflow-wrap:anywhere}
+  #xp #xp-ppanel tfoot th,#xp #xp-ppanel tfoot td{font-weight:600}
+  #xp .psources{margin:0 0 8px;padding-left:18px}
+  #xp .psources li{margin:8px 0}
+  #xp .psources small{display:block;font-size:13px;color:var(--soft)}
   #xp #xp-ptools{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
   #xp #xp-ptools .btn{pointer-events:auto;min-height:44px;min-width:44px}
   #xp button[hidden]{display:none}
@@ -121,4 +139,4 @@
   #xp #xp-table td .lnk,#xp #xp-table th .lnk{min-height:28px}
   @media(max-width:900px){#xp{overflow:auto}#xp #xp-app{position:static;display:block}#xp #xp-pyramid{display:block}#xp #xp-table{overflow:visible}#xp #xp-pbody{display:block}#xp #xp-pstage{height:62vh;min-height:360px}#xp #xp-pcanvas{touch-action:pan-y}#xp #xp-pside-panel{margin:12px;overflow:visible}#xp .news{flex-wrap:wrap;height:auto;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear{height:38px}}
   @media(max-width:900px){#xp.table #xp-pbody{display:none}}
-  @media(max-width:600px){#xp #xp-players{right:8px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 14px;font-size:13px}#xp #xp-ptools{left:8px;right:8px;bottom:8px;gap:4px}#xp #xp-pmore{right:8px;bottom:112px}#xp #xp-ptools .btn{flex:auto;padding:4px 8px}}
+  @media(max-width:600px){#xp #xp-players{font-size:13px}#xp .pchips{gap:4px}#xp .pchip{min-height:32px;padding:0 9px;gap:5px}#xp .pcount{display:none}#xp #xp-pstage.income{height:calc(62vh + 150px)}#xp #xp-pkey{font-size:12px}#xp #xp-ptools{left:8px;right:8px;bottom:8px;gap:4px}#xp #xp-pmore{right:8px;bottom:62px}#xp #xp-ptools .btn{flex:auto;padding:4px 8px}}

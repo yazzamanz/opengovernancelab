@@ -27,6 +27,7 @@ AHEAD = ("2030", "2035", "2040")
 MAIN, LOW, HIGH = "MMM", "LLL", "HHH"
 STATBANK = "https://www.ssb.no/statbank/table/"
 RIGHT, USE, OTHER = "right", "use", "other"
+DFO_PAGE = "https://statsregnskapet.dfo.no/"
 TABLES = ("ministry_budget", "ministry_staff", "ministry_line", "ministry_audit")
 
 
@@ -122,16 +123,16 @@ def budget_rows(dfo: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[st
 
     for r in lines:
         if r["year"] in (last, last - 1) and r["adopted_rows"]:
-            put(r["year"], r["kapittel"], r["kapittel_name"], r["post_group"], r["adopted"], "dfo", "https://statsregnskapet.dfo.no/")
+            put(r["year"], r["kapittel"], r["kapittel_name"], r["post_group"], r["adopted"], "dfo", DFO_PAGE)
     if last > newest:
         for d, a in adopted:
-            put(last, a["kapittel"], a["kapittel_name"], _group(int(a["post"])), a["amount"], "stortinget", d["provenance"]["source_page"])
+            put(last, a["kapittel"], a["kapittel_name"], group_of(int(a["post"])), a["amount"], "stortinget", d["provenance"]["source_page"])
     rows = [found[k] for k in sorted(found)]
     without = sorted({r["chapter"] for r in rows if r["ministry"] is None})
     return [r for r in rows if r["ministry"]], {"years": [last - 1, last], "chapters_without_a_ministry": without, "chapters_tied_by_their_neighbours": sorted({r["chapter"] for r in rows if r["ministry_from"] == "neighbours"})}
 
 
-def _group(post: int) -> str:
+def group_of(post: int) -> str:
     return GROUPS[0] if post < 30 else GROUPS[1] if post < 50 else GROUPS[2] if post < 60 else GROUPS[3] if post < 70 else GROUPS[4] if post < 90 else APART
 
 

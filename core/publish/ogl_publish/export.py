@@ -31,6 +31,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/explore.json          the slice Utforsk reads its latest changes and services' sections from: service types, their sections and laws, regulations, references, latest changes
     data/budget_ties.json      which posts of the state budget pay for what a law or a section is about, an AI model's pairs, for the money in Lovlab
     data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
+    data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
@@ -58,6 +59,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
+    data/search/outside.json, o-*.json, t-*.json  the same for the texts outside the sections, by the first letter (issue #619); none that is held back
     les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
     robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
     404.html                   what a host shows for an address the folder does not have (issue #761)
@@ -81,10 +83,11 @@ import re
 import shutil
 import sqlite3
 from collections import defaultdict
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from . import address, api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
+from . import address, api, buildbasis, ministry, outsidelinks, plainpages, privacy, pyramid, sectionhistory, statebudget
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -180,6 +183,11 @@ def word_key(word: str, length: int) -> str:
     return key if re.fullmatch(r"[a-z0-9æøå]+", key) else "_"
 
 
+def packed(found: list[int]) -> list[int]:
+    """Each number as the step from the one before; the list is in rising order."""
+    return [n - (found[i - 1] if i else 0) for i, n in enumerate(found)]
+
+
 class _Writer:
     def __init__(self, root: Path) -> None:
         self.root, self.files, self.bytes = root, 0, 0
@@ -211,6 +219,24 @@ def _marks(row: Any) -> list[Any]:
 
 def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
     return db.execute(sql, args).fetchall()
+
+
+def _outside_index(writer: _Writer, db: sqlite3.Connection, position: Mapping[str, int]) -> None:
+    """The texts outside the sections and the words in them, by themselves (issue #619): the index for the sections is then no slower to fetch.
+
+    It is small enough for one file per first letter, and no word is left out. A text that is held back is not here at all, not even by its heading.
+    """
+    texts: list[list[Any]] = []
+    found: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for number, row in enumerate(db.execute('SELECT id, document_id, title, part, headings_above, text FROM "outside_text" WHERE withheld IS NULL ORDER BY document_id, ordinal')):
+        texts.append([row["id"], position[row["document_id"]], row["title"], row["part"], json.loads(row["headings_above"])])
+        for word in {w.lower() for w in WORD.findall(f"{row['title'] or ''} {row['text'] or ''}")}:
+            found[word_key(word, 1)][word].append(number)
+    for start in range(0, len(texts), SECTIONS_PER_FILE):
+        writer.write(f"data/search/t-{start // SECTIONS_PER_FILE}.json", texts[start:start + SECTIONS_PER_FILE])
+    for key, words in sorted(found.items()):
+        writer.write(f"data/search/o-{key}.json", {word: packed(numbers) for word, numbers in words.items()})
+    writer.write("data/search/outside.json", {"files": {key: f"o-{key}.json" for key in sorted(found)}, "texts": len(texts), "texts_per_file": SECTIONS_PER_FILE})
 
 
 def _hazard_files(packed: Path, writer: Any) -> None:
@@ -290,9 +316,6 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for word in too_common:
         del postings[word]
 
-    def packed(found: list[int]) -> list[int]:  # each number as the step from the one before; the list is in rising order
-        return [n - (found[i - 1] if i else 0) for i, n in enumerate(found)]
-
     by_two: dict[str, dict[str, list[int]]] = defaultdict(dict)
     for word, found in postings.items():
         by_two[word_key(word, 2)][word] = packed(found)
@@ -313,6 +336,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         word_files[key] = None  # split: look under three letters
     writer.write("data/search/index.json", {"files": word_files, "sections": len(catalogue), "sections_per_file": SECTIONS_PER_FILE,
                                             "too_common": too_common, "too_common_above": TOO_COMMON, "words": len(postings)})
+
+    _outside_index(writer, db, position)
 
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
@@ -491,6 +516,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/budget_ties.json", api.budget_ties_of(db))
     # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
     writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
+    # The shared figures of the state budget: asked for by the pyramid's money view, Lovlab and the simulators.
+    budget = statebudget.of(ministry.rows_of(db)(statebudget.TABLE))
+    if budget:
+        writer.write("data/state_budget.json", budget)
 
     # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
     has_build_basis = api._has_table(db, "service_build_basis")
@@ -659,6 +688,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
+        "search_outside": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.SEARCH_OUTSIDE, api.CURRENT_LAW_ONLY],
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
         "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY],
@@ -713,7 +743,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         **({"budget_ties": [api.BUDGET_TIES_ARE]} if api._has_table(db, "budget_tie") else {}),
-        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
+        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
@@ -771,7 +802,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
-                       "pyramid": provenance(*pyramid.tables(db)), **({"budget_ties": provenance("budget_tie")} if api._has_table(db, "budget_tie") else {}),
+                       "pyramid": provenance(*pyramid.tables(db)),
+                       **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
+                       **({"budget_ties": provenance("budget_tie")} if api._has_table(db, "budget_tie") else {}),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
                        **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
                        **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
@@ -833,7 +866,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
                        "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS, "budget_ties": api.BUDGET_TIE_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS, "state_budget": api.STATE_BUDGET_STATEMENTS, "budget_ties": api.BUDGET_TIE_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,

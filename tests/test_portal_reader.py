@@ -214,6 +214,43 @@ def test_word_search_finds_the_same_sections_as_the_api_with_and_without_a_star(
     assert len(by_query["kommun*"]["body"]["data"]) == 5 and len(by_query["finnesikke"]["body"]["data"]) == 0
 
 
+def test_the_texts_outside_the_sections_are_searched_and_say_where_they_stand(both):
+    """Issue #619. The same hits as the API, each with its document and the headings above it. A text held back is no hit, not even by its heading."""
+    folder, api = both
+    asked = ["kunngjort", "satser", "vedlegg", "del", "kron*", "vare kroner", "prøving", "finnesikke", "i"]
+    answers, fetched_outside = run_reader(folder, [("/search", {"q": q, "in": "outside_text", "limit": 200}) for q in asked])
+    assert fetched_outside == []
+    keys = ("id", "document_id", "document_title", "document_short_title", "title", "headings_above", "part")
+    for q, answer in zip(asked, answers):
+        theirs = from_api(api, "/search", {"q": q, "in": "outside_text", "limit": 200})
+        assert answer["ok"] and answer["body"]["total"] == len(theirs["data"]), (q, answer)
+        assert sorted([r[k] for k in keys] for r in answer["body"]["data"]) == sorted([r[k] for k in keys] for r in theirs["data"]), q
+        assert set(answer["body"]["caveats"]) == set(theirs["caveats"]) and len(answer["body"]["caveats_nb_short"]) == len(theirs["caveats"])
+    got = {q: a["body"]["data"] for q, a in zip(asked, answers)}
+    assert [r["id"] for r in got["vedlegg"]] == [f"outside_text:{LAW}:vedlegg-1"]   # the regulation has a "Vedlegg 1" too, and it is held back
+    assert got["del"][0]["headings_above"] == ["Vedlegg 1"] and got["satser"][0]["snippet"].startswith("[Satser]: Vare | Kroner")
+    assert got["i"] and got["finnesikke"] == []   # no word is too common here
+    assert not any("vedlegg" in json.dumps(r) and REG in json.dumps(r) for name in ("t-0.json",) for r in json.loads((folder / "data" / "search" / name).read_text("utf-8")))
+    assert api.answer("GET", "/v1/search", "q=x&in=annex")[0] == 400
+
+
+def test_the_passage_shown_is_the_one_with_the_word_itself_and_not_one_that_only_begins_so():
+    code = (ROOT / "site" / "portal" / "reader.js").read_text("utf-8")
+    show = code[code.index("const plainWords ="):code.index("// Those with the words in the title first")] + code[code.index("function snippetOf("):code.index("const signNote =")]
+    said = "Barnehagen har vedtekter. " + "Mye annet står her. " * 12 + "Barn i barnehage får plass."
+    done = subprocess.run([NODE, "-e", show + f"console.log(snippetOf({json.dumps(said)}, ['barnehage'])); console.log(snippetOf({json.dumps(said)}, ['barneha*']));"], capture_output=True, text=True, check=True)
+    exact, beginning = done.stdout.splitlines()
+    assert "Barn i [barnehage] får plass." in exact and beginning.startswith("[Barnehagen] har vedtekter.")
+
+
+def test_the_pyramid_counts_the_pictures_that_are_left_out_of_a_document(both):
+    """Issue #619: what stands in its sections and in its texts outside them; a document without any has no count, and one in a text held back is not told of."""
+    folder, api = both
+    nodes = {n["id"]: n for n in from_api(api, "/pyramid", {})["data"]["nodes"]}
+    assert {i: n["pictures"] for i, n in nodes.items() if "pictures" in n} == {LAW: 2 + 1 + 2}
+    assert json.loads((folder / "data" / "pyramid.json").read_text("utf-8"))["nodes"] == list(nodes.values())
+
+
 def test_each_caveat_the_reader_makes_for_a_search_has_its_short_form(both):
     """Issue #415: the sentences the reader writes itself (the sign §, a list that was cut) carry a short form too."""
     folder, _ = both
