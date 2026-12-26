@@ -29,7 +29,7 @@ from ogl_ontology.checklists import DOUBT, READING
 from ogl_ontology.groups.topics import load_figures, load_topics
 from ogl_ontology.services import REASONING_ID
 
-from .. import countrybrief, decisionsheet, kommunebrief, ministrybrief, rolebrief, serviceideas
+from .. import countrybrief, decisionsheet, groups, kommunebrief, ministrybrief, rolebrief, serviceideas
 from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS, TOPIC_ASK_ID, TOPIC_DECIDES_ID, TOPIC_ID, TOPIC_SIDES, TOPIC_WAY_ID, TOPIC_WAY_PARTS, TOPIC_WAYS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
@@ -39,7 +39,7 @@ from .topics import SPENT
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND,
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND,
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
@@ -92,6 +92,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                     "every row to a line of the drafts, word for word, unreviewed, with model, version and day.",
     serviceideas.KIND: "an idea for giving a service in another way (issue #160): it rests on what others have done as well as on law. ogl_publish.serviceideas holds it: what it says "
                        "of the law goes through check_claim, and steps/serviceideas.py holds every row unreviewed, with model, version and day.",
+    groups.KIND: "which groups a law or a service is about: ids and the source's own words, no sentence a model wrote. steps/groups.py looks the words up and holds every row "
+                 "unreviewed, with model, version and day.",
     "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
                                 "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
     "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
@@ -124,6 +126,7 @@ MARKS_HELD_BY: dict[str, str] = {
     countrybrief.KIND: "country brief: every row carries generated_by, review_status unreviewed and the AI mark",
     rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
+    groups.KIND: "group ties: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
     "duty_service": dutyservices.MARKING,
     "circular_requirement": circularrequirements.MARKING,

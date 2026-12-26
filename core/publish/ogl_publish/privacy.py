@@ -106,7 +106,7 @@ NAMED: dict[tuple[str, str], str] = {
     **{(place, field): what for place in ("table service_build_basis", "data/build_basis/*.json") for field, what in
        {"born": _MADE_UP + ", so that siblings can be put in order", "personal_income": _MADE_UP + ", in a test case"}.items()},
     ("data/explore.json", "name"): "a law, a regulation or a service type",
-    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type or a form",
+    ("data/pyramid.json", "name"): "a law, a regulation, a published guidance document, a service type, a form, or a broad group such as pupils or kommuner",
     ("data/pyramid.json", "owner_name"): _BODY,
     ("table regelide_service", "name"): _AUTHORITY,
     ("data/regelide_services.json", "name"): _AUTHORITY,

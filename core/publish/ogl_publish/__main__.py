@@ -40,6 +40,7 @@ def _build(args: argparse.Namespace) -> int:
         dutyservices,
         euacts,
         forms,
+        groups,
         hearings,
         inforcedecrees,
         kommunebrief,
@@ -308,6 +309,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(kommunebrief.run)  # after service costs: it puts the kommune's figures into the text
         steps.append(rolebrief.run)  # after the law graph, which its quotes are looked up in
         steps.append(serviceideas.run)  # after the service areas, which an idea names
+        steps.append(groups.run)  # after the law graph and the services, which its words are looked up in
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
         from .steps import circularrequirements
 

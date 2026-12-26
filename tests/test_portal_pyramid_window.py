@@ -16,7 +16,7 @@ JS, PYRAMID, EXPLORE = ((SRC / name).read_text("utf-8") for name in ("pyramid_wi
 # The part of the page's own code that is stood in for: every drawer gives its name, and el gives words in the order they stand.
 STUB = """
 const el = (tag, attrs, ...rest) => { const node = { words: rest.flat(9).filter(Boolean).map(x => x.words ?? String(x)).join(" "), replaceChildren(...now) { this.words = now.map(x => x.words).join(" "); } };
-  if (tag !== "section" || !attrs["aria-labelledby"]) return node; const inner = rest[1]; return { get words() { return rest[0].words + " | " + inner.words; } }; };
+  if (tag !== "section" || !attrs["aria-labelledby"]) return node; const inner = rest.at(-1); return { get words() { return rest[0].words + " | " + inner.words; } }; };
 const enc = encodeURIComponent, number = String, link = (to, words) => el("a", {}, words + "<" + to + ">"), outside = (to, words) => el("a", {}, words + "<" + to + ">");
 const notReviewed = () => "Ikke validert", byModel = r => !!r.generated_by, moreWords = r => [r.quote], moreRemarks = () => "", modelsOf = r => r.generated_by.model + " " + r.written_on;
 const sectionLabel = (n, t) => "§ " + n + " " + t, aiWrote = rows => rows.map(r => r.generated_by.model + " " + r.drafted).join("; "), readByModels = rows => rows[0].generated_by.model + " leste. ";
