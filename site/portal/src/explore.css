@@ -114,6 +114,7 @@
   #xp #xp-ppanel th{font-weight:600}
   #xp #xp-ppanel .num{text-align:right;font-variant-numeric:tabular-nums}
   #xp #xp-ppanel td .lnk{min-height:36px}
+  #xp #xp-ppanel .pshare{display:block;color:var(--soft)}
   #xp #xp-table td .lnk,#xp #xp-table th .lnk{min-height:28px}
   @media(max-width:900px){#xp{overflow:auto}#xp #xp-app{position:static;display:block}#xp #xp-pyramid{display:block}#xp #xp-table{overflow:visible}#xp #xp-pbody{display:block}#xp #xp-pstage{height:62vh;min-height:360px}#xp #xp-pcanvas{touch-action:pan-y}#xp #xp-pside-panel{margin:12px;overflow:visible}#xp .news{flex-wrap:wrap;height:auto;min-height:44px}#xp .news>b{flex:1 0 100%;height:38px}#xp .tick{flex:1 0 100%;order:3;padding:7px 0}#xp .news .hear{height:38px}}
   @media(max-width:900px){#xp.table #xp-pbody{display:none}}

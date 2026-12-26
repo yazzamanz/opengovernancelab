@@ -31,6 +31,7 @@ from ogl_publish.api import Api  # noqa: E402
 PAGED = (
     "/catalogue-services",
     "/changed-sections",
+    "/coming-changes",
     "/decision-sheets",
     "/duty-services",
     "/kor-duties",
@@ -146,6 +147,9 @@ def main(argv: list[str]) -> int:
             written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
             without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()
             whole += [("/build-basis", {})] + [(f"/service-types/{t}/build-basis", {}) for t in dict.fromkeys([written, *(without or ())])]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'coming_change'").fetchone():
+            whole += [("/coming-changes", {"limit": 200}), ("/coming-changes", {"limit": 200, "after": "200"}), ("/coming-changes", {"on": "kommune", "limit": 200}), ("/coming-changes", {"on": "fylkeskommune", "limit": 200})]
+            whole += [(f"/documents/{r[0]}/coming-changes", {}) for r in db.execute('SELECT document_id FROM "coming_change" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 2')]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
             most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
             whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),
@@ -194,6 +198,9 @@ def main(argv: list[str]) -> int:
         whole.append(("/role-briefs", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'meeting-step-%'").fetchone():
         whole.append(("/meeting-steps", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'topic_figure'").fetchone():
+        topic, code = db.execute('SELECT topic_id, region_code FROM "topic_figure_kommune" ORDER BY topic_id, region_code LIMIT 1').fetchone()
+        whole += [("/topics", {}), (f"/topics/{topic}/kommuner", {}), (f"/kommuner/{code}/topics", {})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'checklist_reading'").fetchone():
