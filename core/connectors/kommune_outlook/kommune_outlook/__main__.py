@@ -21,7 +21,7 @@ from pathlib import Path
 from . import common
 
 # Each is a module here with read() -> common.Found.
-SOURCES = ("dsb", "climate")
+SOURCES = ("dsb", "climate", "folkehelse")
 FAULTS = (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
 

@@ -22,7 +22,7 @@ HOME = FRONT[FRONT.index("const taskItem"):FRONT.index("// ---- about the data")
 
 def test_every_task_names_the_thing_it_is_about_and_none_carries_the_projects_own_milestone_name():
     things = re.findall(r'\{ thing: "([a-z]+)", title: "', NOW)
-    assert len(things) == NOW.count("title:") == 19 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "horinger", "skjemaer", "verktoy"}
+    assert len(things) == NOW.count("title:") == 20 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "horinger", "skjemaer", "verktoy"}
     assert "Verdieksempel" not in NOW and "Verdieksempel" not in HOME and "over:" not in NOW
 
 
@@ -107,7 +107,7 @@ def test_before_a_role_is_chosen_every_persona_stands_with_its_challenge_and_wha
 
 def test_every_task_keeps_its_mark_and_its_limits_on_the_start_page(pages: dict):
     page = pages["alle"]
-    assert len(page["tags"]) == page["limits"] == 20 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
+    assert len(page["tags"]) == page["limits"] == 21 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
     assert page["tags"].count("Første utkast") == NOW.count("draft: true") + 1
 
 

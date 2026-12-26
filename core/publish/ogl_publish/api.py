@@ -851,7 +851,7 @@ def marking_caveat(year: str | None) -> tuple[str, str, str]:
     added = ("A section's history is the acts the note under it names, and the acts that mark the section, in their own text in Norsk Lovtidend, "
              "as one they change while the note does not name them; those have source act_marking and no words of a note. ")
     added_nb = ("Historikken til en paragraf er lovene noten under den nevner, og lovene som i sin egen tekst i Norsk Lovtidend merker paragrafen "
-                "som en de endrer uten at noten nevner dem; de har kilde act_marking og ingen ord fra en note. ")
+                "som en de endrer uten at noten nevner dem. De siste står uten ord fra en note. ")
     limits = ("Not checked this way: a section whose number an act has moved since, a section that is not in today's law, and a change marked on "
               "a chapter or a whole law. A section with no note and no marking is not thereby unchanged.")
     limits_nb = ("Ikke kontrollert slik: en paragraf som en lov har flyttet nummeret til siden, en paragraf som ikke står i loven i dag, og en "
@@ -969,6 +969,98 @@ def document_changed_sections(request: Request) -> Answer:
     request.one("document", request.path_args["id"])
     return Answer(changed_sections_of(request.db, "WHERE x.document_id = ?", (request.path_args["id"],)), CHANGED_TABLES, statements=CHANGED_STATEMENTS,
                   caveats=_changed_caveats(request.db))
+
+
+COMING_CHANGES_ARE = ("A coming change is read from Lovdata's own notes and headers in the files of one day: a note that says a part will be changed, or has been "
+                      "changed, by an act from a day that has not come, and a header that says when a law or regulation begins or ceases to apply. The words of the note are given. \"In force\" "
+                      "and \"with effect\" are kept apart, and a change that someone is still to set in force has no date. A header that gives several days does not "
+                      "say which part each is for.")
+COMING_CHANGES_MISS = ("Not here: a change Stortinget has passed and Lovdata has not noted yet, a bill or a proposal that is not decided, a local regulation, and a "
+                       "circular. A law that is not listed is therefore not said to stay as it is.")
+COMING_CHANGES_DUTY = ("A change is said to touch a possible duty when it is to a section, or adds words, where a program or a language model has found words that may put a duty on a kommune or "
+                       "fylkeskommune; no person has validated those. When the note is on a chapter or a whole document, it is said that such sections stand there. It is "
+                       "never said that the duty itself changes: read the new words.")
+COMING_CHANGES_WORDS = ("The new words are the amending act's own. For a law Lovdata marks which part each change is to. For a regulation a program reads the line that "
+                        "opens the change, and it does not find them all. When an act changes a section on two days, all its changes to that section are shown at both.")
+COMING_CHANGE_TEXTS = ("What a change means for a kommune, for some of the changes, is written by a language model from the old and the new words. No person has reviewed it, and "
+                       "it is left out as soon as the words it rests on change. What to find out and the ways to go are proposals: people decide.")
+COMING_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                     "meaning": "the part, the act and the day are named together by Lovdata's own note or header. That a change touches a possible duty rests on unreviewed "
+                                "candidates, and the texts are a language model's and carry their own mark"}
+COMING_ON = ("kommune", "fylkeskommune")
+_COMING_ROW = ("id", "part", "section_id", "stands_under", "change", "timing", "decided_by", "note", "change_itself", "wording_by", "wording_cut", "duty", "duty_levels", "duty_sections")
+_COMING_TEXT = ("id", "title", "what", "clarify", "choice", "written_on", "generated_by", "review_status", "mark")
+
+
+def coming_tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return ("coming_change", "document") + (("change_text",) if _has_table(db, "change_text") else ())
+
+
+def coming_caveats(db: sqlite3.Connection) -> tuple[str, ...]:
+    return (COMING_CHANGES_ARE, COMING_CHANGES_MISS, COMING_CHANGES_DUTY, COMING_CHANGES_WORDS) + ((COMING_CHANGE_TEXTS,) if _has_table(db, "change_text") else ())
+
+
+def _change_text(row: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: json.loads(row[k]) if k in ("clarify", "choice", "generated_by") and row[k] is not None else row[k] for k in _COMING_TEXT}
+
+
+def coming_changes_of(db: sqlite3.Connection, document_id: str | None = None) -> list[dict[str, Any]]:
+    """What is about to change, one entry for each document, act and day, soonest first; those without a day come last. ``words`` of a part says how many
+    changes the act's own words are held for; the words themselves are in ``coming_words_of``."""
+    texts = {(r["document_id"], r["act_id"], r["date"]): _change_text(r) for r in db.execute("SELECT * FROM \"change_text\" WHERE kind = 'change_brief'")} if _has_table(db, "change_text") else {}
+    where, args = ("WHERE c.document_id = ?", (document_id,)) if document_id else ("", ())
+    found: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
+    for r in db.execute('SELECT c.*, d.kind, d.title, d.short_title, d.eli, s.number, s.title AS section_title, s.ordinal FROM "coming_change" AS c JOIN "document" AS d ON d.id = c.document_id '
+                        f'LEFT JOIN "section" AS s ON s.id = c.section_id {where} ORDER BY c.date IS NULL, c.date, d.kind = \'forskrift\', c.document_id, c.act_id, s.ordinal IS NOT NULL, s.ordinal, c.id', args):
+        key = (r["document_id"], r["act_id"], r["date"])
+        entry = found.setdefault(key, {"document_id": r["document_id"], "kind": r["kind"], "title": r["title"], "short_title": r["short_title"], "eli": r["eli"], "date": r["date"],
+                                       "act_id": r["act_id"], "act_title": r["act_title"], "act_in_build": bool(r["act_in_build"]), "levels": [], "parts": [], "text": texts.get(key)})
+        entry["parts"].append({**{k: r[k] for k in _COMING_ROW}, "wording_cut": bool(r["wording_cut"]), "duty_levels": json.loads(r["duty_levels"]), "duty_sections": json.loads(r["duty_sections"]),
+                               "number": r["number"], "section_title": r["section_title"], "words": len(json.loads(r["wording"]))})
+    for entry in found.values():
+        entry["levels"] = sorted({level for part in entry["parts"] if part["duty"] for level in part["duty_levels"]})
+    return list(found.values())
+
+
+def coming_words_of(db: sqlite3.Connection, document_id: str | None = None) -> dict[str, list[dict[str, Any]]]:
+    """The act's own words for each coming change that has them, by the change's id."""
+    where, args = ("AND document_id = ?", (document_id,)) if document_id else ("", ())
+    return {r["id"]: json.loads(r["wording"]) for r in db.execute(f'SELECT id, wording FROM "coming_change" WHERE wording_by IS NOT NULL {where} ORDER BY id', args)}
+
+
+def coming_totals(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    dated = [e for e in entries if e["date"]]
+    return {"changes": len(entries), "documents": len({e["document_id"] for e in entries}), "dated": len(dated), "dates": len({e["date"] for e in dated}),
+            **{f"on_{level}": sum(level in e["levels"] for e in entries) for level in COMING_ON}, **{f"dated_on_{level}": sum(level in e["levels"] for e in dated) for level in COMING_ON}}
+
+
+def coming_patterns_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """What a language model sees across several of the changes it has written about."""
+    if not _has_table(db, "change_text"):
+        return []
+    return [{**_change_text(r), "briefs": json.loads(r["rests_on"])} for r in db.execute("SELECT * FROM \"change_text\" WHERE kind = 'change_pattern' ORDER BY id")]
+
+
+def coming_changes(request: Request) -> Answer:
+    """Laws and central regulations that are about to change, by date (issue #568)."""
+    on = request.get("on")
+    if on is not None and on not in COMING_ON:
+        raise ApiError(400, "on must be one of: " + ", ".join(COMING_ON))
+    start, every = _offset(request), coming_changes_of(request.db)
+    rows = [e for e in every if on in e["levels"]] if on else every
+    return Answer(rows[start: start + request.limit], coming_tables(request.db), statements=COMING_STATEMENTS, caveats=coming_caveats(request.db),
+                  page={"limit": request.limit, "next_after": str(start + request.limit) if start + request.limit < len(rows) else None, **coming_totals(every), "patterns": coming_patterns_of(request.db)})
+
+
+def document_coming_changes(request: Request) -> Answer:
+    """What is about to change in one law or regulation, with the acts' own words."""
+    document = request.one("document", request.path_args["id"])["id"]
+    words = coming_words_of(request.db, document)
+    rows = coming_changes_of(request.db, document)
+    for entry in rows:
+        for part in entry["parts"]:
+            part["wording"] = words.get(part["id"], [])
+    return Answer(rows, coming_tables(request.db), statements=COMING_STATEMENTS, caveats=coming_caveats(request.db))
 
 
 SERVICE_AREAS_ARE = ("A service area is a group of services a kommune provides, such as barnehage or barnevern. The link from a section of a law to a "
@@ -1216,7 +1308,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         ties: dict[str, list[dict[str, Any]]] = {}
         for row in db.execute('SELECT t.*, d.title AS document_title, d.short_title AS document_short_title FROM "kommune_outlook_tie" AS t LEFT JOIN "document" AS d ON d.id = t.document_id ORDER BY t.ordinal'):
             ties.setdefault(row["measure_id"], []).append({**{f: row[f] for f in ("kind", "quote", "document_id", "document_title", "document_short_title", "section_id", "section_number", "url", "review_status")}, "answers": json.loads(row["answers"])})
-        measures = {row["id"]: {f: json.loads(row[f]) if f == "answers" else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "answers")}
+        measures = {row["id"]: {f: json.loads(row[f]) if f in ("answers", "country") else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "country", "attention", "answers")}
                     for row in db.execute('SELECT * FROM "kommune_outlook_measure" ORDER BY ordinal')}
         for row in db.execute(f'SELECT f.* FROM "kommune_outlook_figure" AS f JOIN "kommune_outlook_measure" AS m ON m.id = f.measure_id {where.replace("region_code", "f.region_code")} ORDER BY f.region_code, m.ordinal, f.period', args):
             if row["region_code"] not in found:
@@ -2708,7 +2800,7 @@ FOUND_BY_HEADING = {"link_class": "suggested", "review_status": "unreviewed", "m
                     "meaning": "the text is the ministry's own; this project's program tied it to the section by the act the bill led to, the law the headings name and the number, and no person has reviewed the tie"}
 REQUIREMENTS_ARE = ("A row is one requirement a circular or a supervision guide puts on the kommune, in the document's own words. It is not a duty in a law or regulation and is never counted with those. "
                     "Two AI models read each one. asks and difference are the first model's words; stands_in says where both found it: in the law too (law), in the law but with the document going further "
-                    "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). No person has "
+                    "than the law's words (sharper), not in the laws they looked in (circular), in another law the document names (elsewhere), or that they do not agree (models_differ). A few rows were read again later beside more of the law; later_reading says by which model and when, and stands_in follows it. No person has "
                     "reviewed it. It says where the words stand, never whether a requirement is lawful. For the ministries' circulars both models also said whether the law of today still says what the circular presupposes (law_today). Only 22 documents are read: R-35, H-2/14, Helsetilsynet's Internserien 2/2024, three circulars from Helsedirektoratet (of its comments to helse- og omsorgstjenesteloven only chapters 1 to 4) and 16 from the ministries at regjeringen.no. R-35 is given as it was last changed on 8 December 2026. "
                     "Where models_read_edition is set, the models read the requirement in that older edition, and a program found the same words in today's.")
 FOUND_BY_TWO_MODELS = {"link_class": "suggested", "review_status": "unreviewed", "method": "read_by_claude_fable_5_2_and_again_by_claude_opus_5_6, version 1",
@@ -2747,7 +2839,7 @@ def section_preparatory_works(request: Request) -> Answer:
 
 
 def requirement_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {**row, **{k: json.loads(row[k]) for k in ("raised_by_ks", "generated_by", "checked_by") if isinstance(row[k], str)}}
+    return {**row, **{k: json.loads(row[k]) for k in ("raised_by_ks", "later_reading", "generated_by", "checked_by") if isinstance(row[k], str)}}
 
 
 def section_circular_requirements(request: Request) -> Answer:
@@ -3496,7 +3588,7 @@ NORWEGIAN: dict[str, str] = {
                   "har tolket paragrafen. Om en avgjørelse fortsatt gir uttrykk for gjeldende rett, må en jurist vurdere."),
     REQUIREMENTS_ARE: ("En rad er ett krav et rundskriv eller en tilsynsveileder stiller til kommunen, med dokumentets egne ord. Det er ikke en plikt i lov eller forskrift, og det telles aldri sammen med slike. "
                        "To KI-modeller har lest hvert krav. Setningen om hva kommunen skal gjøre, og setningen om forskjellen, er skrevet av den første. Begge har sagt om kravet også står i loven, om dokumentet går "
-                       "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
+                       "lenger enn lovens ord, eller om det ikke står i lovene de lette i. Der de er uenige, står det. Noen få krav er lest på nytt senere mot mer av loven; da gjelder det svaret, og det står ved kravet. Ingen person har kontrollert det. Det sier hvor ordene står, aldri om et krav er lovlig. "
                        "For departementenes rundskriv har begge også svart på om loven i dag sier det rundskrivet bygger på. Svaret er KIs lesning, og det sier ikke når loven ble endret. "
                        "Bare 22 dokumenter er lest: R-35, H-2/14, Helsetilsynets Internserien 2/2024, tre rundskriv fra Helsedirektoratet (av kommentarene til helse- og omsorgstjenesteloven bare kapittel 1 til 4) og 16 fra departementene på regjeringen.no. R-35 gjengis slik det var etter endringen 8. desember 2026. Der det står, leste KI kravet i utgaven fra 2020, og et program fant de samme ordene i dagens tekst."),
     BILLS_ARE: ("En rad er det departementet skrev om en paragraf i regjeringens lovforslag, ord for ord, lest i Kudos, DFØs åpne samling av offentlige dokumenter. Det er regjeringens forslag og ikke loven: "
@@ -3511,13 +3603,13 @@ NORWEGIAN: dict[str, str] = {
     COMMENTS_ARE: ("En kommentar er et direktorats egen lesning av en paragraf, med direktoratets egne ord, fra et rundskriv «med kommentarer». "
                    "Den er knyttet til paragrafen med Lovdata-lenken direktoratet selv oppgir. Den er ikke loven og ikke dette prosjektets lesning. "
                    "En paragraf uten kommentar her kan likevel være kommentert andre steder: i en veileder, et brev eller et annet direktorats rundskriv. "
-                   "Der link_basis er names_the_section, er teksten et rundskriv fra et departement, og rundskrivet sier selv hvilken paragraf det gjelder."),
-    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. link_basis sier hvordan vi vet det: publisher_link er "
-                  "utgiverens egen lenke til paragrafen, cited_in_text er en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
+                   "En tekst kan i stedet være et rundskriv fra et departement, som selv sier hvilken paragraf det gjelder."),
+    GUIDANCE_IS: ("En rad uten kommentar er en side i et rundskriv eller en veileder, eller en tolkningsuttalelse, som nevner paragrafen. Vi vet det enten fra "
+                  "utgiverens egen lenke til paragrafen, eller fra en henvisning i teksten som et program har funnet og ingen har kontrollert. Bare "
                   "henvisninger som nevner loven ved navn, er lest, så et dokument kan handle om paragrafen uten å stå her. En side som sist ble endret før loven "
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
-                  "quote er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er quote tom, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
+                  "Sitatet er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er det ikke noe sitat, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
     EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
@@ -3597,7 +3689,7 @@ NORWEGIAN: dict[str, str] = {
         "uten å se merknadene, og mente at noen av dem er en plikt. Regnes de som mangler, hadde listene omtrent 79 prosent av pliktene i lov og omtrent 65 prosent i de seks forskriftene registeret dekker. "
         "Etterpå er 672 paragrafer som ikke nevner en kommune, lagt til. Med de første 105, fra fire lover, ble andelen i lov omtrent 89 prosent. Det er trolig for godt, siden Claude Fable 5.2 også leste de paragrafene. Det er ikke regnet på nytt med de andre 567."),
     DUTY_KINDS_ARE: (
-        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (kind_of_duty_by_words, versjon 1), ikke av en person og ikke av en språkmodell. "
+        "Hver merket setning har fått en type plikt, og hva plikten styrer, av faste regler over ordene (versjon 1 av reglene), ikke av en person og ikke av en språkmodell. "
         "Hva slags plikt noe er, er en juridisk vurdering, og ingen jurist har sett på en eneste. Målt 22. desember 2026 av to KI-økter som leste hver for seg, den ene økten som skrev reglene, på 155 "
         "setninger, lover og forskrifter sammen, fra kandidater den økten ikke hadde lest da den skrev reglene, bortsett fra en liste over de vanligste ordene i alle: Omtrent 7 av 10 setninger som fikk en type, fikk den riktige. En tredje KI-økt, prosjektets QA, leste siden de samme setningene uten å se svarene og fant 66 prosent. Det varierer: «plan eller budsjett» stemte i 15 av 15 og "
         "«sørge for noe» i 8 av 15, der de andre for det meste var regler om saksgang. Om «antall eller størrelse» er de to uenige (5 og 13 av 15): Den ene kalte minstestørrelsen på et kommunestyre en regel om organisering. "
@@ -3787,11 +3879,24 @@ NORWEGIAN: dict[str, str] = {
                   "står ikke her: filene har loven slik den er nå, ikke slik den var. Ingenting etter datoen for filene er med."),
     NOTE_NOT_COMPLETE: ("Historikken til en paragraf er lovene noten under den nevner. Den er ikke fullstendig fra noe bestemt år. Lover kunngjort "
                         "fra 2024 merker paragrafene de endrer, og holdt mot disse merkene utelater notene noen av endringene "
-                        "(ogl_ontology.lawchain.notes_against_markings; tallene står i CONTRACT.md). Før 2024 merker bare noen lover endringene sine, "
+                        "(tallene står i prosjektets dokumentasjon). Før 2024 merker bare noen lover endringene sine, "
                         "og ingen før 2022, så eldre år kan ikke kontrolleres slik. En paragraf uten note er ikke dermed uendret."),
     CHANGES_REACH: ("Det som henger på et endret dokument, er talt fra lenkene i dataene: paragrafene som nevner endringsloven, og det som viser til "
                     "dokumentet fra andre dokumenter. Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for noe av det. "
                     "For en forskrift telles ingen paragrafer som nevner endringen: notene under forskrifter er ikke lest."),
+    COMING_CHANGES_ARE: ("En kommende endring er lest fra Lovdatas egne noter og hoder i filene fra én dag: en note som sier at en del blir eller er endret ved "
+                         "en lov eller forskrift fra en dag som ikke er kommet, og et hode som sier når en lov eller forskrift begynner eller slutter å gjelde. Notens "
+                         "egne ord står der. «I kraft» og «med virkning» holdes fra hverandre, og en endring som noen ennå skal sette i kraft, har ingen dato. Et hode med flere datoer sier "
+                         "ikke hvilken del hver dato gjelder."),
+    COMING_CHANGES_MISS: ("Ikke med: en endring Stortinget har vedtatt og Lovdata ikke har lagt inn note om ennå, et forslag som ikke er vedtatt, lokale forskrifter og "
+                          "rundskriv. At en lov ikke står her, betyr altså ikke at den blir som den er."),
+    COMING_CHANGES_DUTY: ("Det står at en endring berører en mulig plikt når den gjelder en paragraf, eller legger til ord, der et program eller en språkmodell har funnet ord som kan legge en plikt på en "
+                          "kommune eller fylkeskommune. Ingen person har validert disse. Gjelder noten et kapittel eller hele dokumentet, står det at slike paragrafer finnes der. "
+                          "Det står aldri at selve plikten endres: les de nye ordene."),
+    COMING_CHANGES_WORDS: ("De nye ordene er endringslovens eller endringsforskriftens egne. I lover merker Lovdata hvilken del hver endring gjelder. I forskrifter leser et program linjen som "
+                           "innleder endringen, og det finner ikke alle. Endres en paragraf på to datoer ved samme lov, vises alle endringene i paragrafen begge steder."),
+    COMING_CHANGE_TEXTS: ("Hva en endring betyr for en kommune, er for noen av endringene skrevet av en språkmodell ut fra de gamle og de nye ordene. Ingen person har kontrollert det, og "
+                          "teksten tas ut så snart ordene den bygger på, endres. Det som bør avklares, og de ulike veiene, er forslag: mennesker bestemmer."),
     CHANGED_SECTIONS_ARE: ("En endret paragraf er en paragraf i en lov der noten nevner den loven som lovens hode oppgir som siste endring. Begge deler "
                            "er Lovdatas egne ord i filene fra én dag; to dager er ikke sammenlignet. En paragraf som endringsloven opphevet helt, kan "
                            "være borte fra filene og står da ikke i listen, så en lov uten paragrafer i listen er ikke dermed uendret. En note nevner "
@@ -3810,7 +3915,7 @@ NORWEGIAN: dict[str, str] = {
                   "som oppgir flere lover, teller fullt under hver av dem, så timene kan ikke legges sammen på tvers av lover."),
     FORMS_NOT_IN_PACK: ("En hjemmel som ikke er i filene, er ikke dermed opphevet: filene har gjeldende lover og sentrale forskrifter, en lokal forskrift "
                         "har aldri vært i dem, og registeret kan være utdatert. Det betyr bare at dokumentet som er oppgitt, ikke er i datagrunnlaget."),
-    LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i checked_on. En lenke som ikke virket den dagen, "
+    LINKS_ARE: ("Hver rad er hva én forespørsel til en adresse utenfor portalen ga, den dagen som står i raden. En lenke som ikke virket den dagen, "
                 "kan virke i dag, og omvendt. At en lenke er død, sier ikke at siden, skjemaet eller plikten er trukket tilbake: adressen er den kilden "
                 "selv oppgir. Bare svarene 404 og 410 kalles døde. «refused» betyr at nettstedet ikke slipper et program inn, ikke at lenken er død. lovdata.no blir aldri spurt."),
     SEARCH_WORDS: ("Ordsøk: et ord finnes slik det er skrevet, eller etter begynnelsen med * til slutt. Søket vet ikke at to ord betyr det samme. "
@@ -3900,6 +4005,11 @@ NORWEGIAN_SHORT: dict[str, str] = {
     CHANGES_ARE: "En endring er det Lovdatas filer sier; hva den gikk ut på, står ikke her.",
     NOTE_NOT_COMPLETE: "Historikken er ikke fullstendig; en paragraf uten note er ikke dermed uendret.",
     CHANGES_REACH: "Tallet sier hva som er knyttet til dokumentet, ikke hva endringen betydde for det.",
+    COMING_CHANGES_ARE: "Listen bygger på Lovdatas noter og hoder i filene fra én dag.",
+    COMING_CHANGES_MISS: "En lov som ikke står her, blir ikke dermed som den er: noen vedtatte endringer mangler ennå note.",
+    COMING_CHANGES_DUTY: "At en endring berører en mulig plikt, er ikke validert, og sier ikke at plikten endres.",
+    COMING_CHANGES_WORDS: "De nye ordene er endringslovens egne, men et program finner ikke alle i forskrifter.",
+    COMING_CHANGE_TEXTS: "Tekstene om hva endringene betyr, er skrevet av KI og ikke kontrollert.",
     CHANGED_SECTIONS_ARE: "Bare lover er med, og en lov uten paragrafer i listen er ikke dermed uendret.",
     CHANGED_SECTIONS_REST: "Et tall sier at noe er knyttet til paragrafen, ikke at endringen betyr noe; utkast er uvaliderte.",
     FORMS_ARE: "Bare skjemaer til næringslivet i Oppgaveregisteret er med, ikke innbyggernes eller kommunenes.",
@@ -4028,6 +4138,9 @@ ROUTES: tuple[Route, ...] = (
           (Param("by", "the count to order by: " + ", ".join(SCREENING_BY)), *PAGING), ("section_indicator",)),
     Route("/v1/changes", "Documents by the day their last change applies from, newest first; the day can lie ahead (value case 7, first step)", changes, PAGING,
           ("document_change", "document")),
+    Route("/v1/coming-changes", "Laws and central regulations that are about to change, soonest first, with the parts, Lovdata's notes and, for some, what a language model has written about it (issue #568)",
+          coming_changes, (Param("on", "only changes that touch a possible duty on this level: " + ", ".join(COMING_ON)), *PAGING), ("coming_change", "document")),
+    Route("/v1/documents/{id}/coming-changes", "What is about to change in a law or regulation, with the amending acts' own words", document_coming_changes, (), ("coming_change", "document")),
     Route("/v1/changed-sections", "Sections of laws whose note names the act that changed the law last, newest first, with the forms and drafts that rest on each (value case 7)",
           changed_sections, (Param("on", "only sections with at least one of these resting on them: " + ", ".join(CHANGED_ON)), *PAGING), CHANGED_TABLES),
     Route("/v1/documents/{id}/changed-sections", "The sections of a law whose note names the act that changed the law last", document_changed_sections, (), CHANGED_TABLES),

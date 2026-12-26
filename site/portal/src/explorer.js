@@ -259,7 +259,7 @@ async function section(id) {
   // Everything found around the section, in the order it stands on the page: how many, what, and the block that holds it. A new
   // kind of content is one entry here. What was looked for and not found is named in one line below, never as a row of zeros.
   const around = [
-    { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
+    { n: commented ? commented.data.length : 0, label: "kommentarer, rundskriv og veiledere om paragrafen", one: "kommentar, rundskriv eller veileder om paragrafen", none: comments && !(asked && asked.data.length) ? "rundskriv og veiledere" : null, target: "liste-veiledning" },
     { n: asked ? asked.data.length : 0, label: "krav til kommunen i rundskriv, funnet av KI", one: "krav til kommunen i et rundskriv, funnet av KI", target: "liste-rundskrivkrav", mark: notReviewed },   // nothing is said where there is none: only a few documents are read
     { n: rulings ? rulings.data.length : 0, label: "avgjørelser fra Høyesterett nevner paragrafen", one: "avgjørelse fra Høyesterett nevner paragrafen", none: rulings ? "avgjørelser fra Høyesterett siden november 2021" : null, target: "liste-dommer", mark: notReviewed },
     { n: bills ? bills.data.length : 0, label: "merknader fra regjeringen om paragrafen, i lovforslaget", one: "merknad fra regjeringen om paragrafen, i lovforslaget", none: bills ? "merknader i regjeringens lovforslag" : null, target: "liste-lovforslag", mark: notReviewed },

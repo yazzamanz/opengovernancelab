@@ -1,0 +1,408 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene skal vokse, men først må skole og sykehjem komme i balanse",
+  "facts": [
+   "r-fond",
+   "r-over"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Planen for 2027 til 2030 er vedtatt. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger over deres eget mål i 2027. Sparepengene ligger fortsatt under målet.",
+   "facts": [
+    "r-plan"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Høsten 2026 ventet tjenestene å bruke godt over ti millioner kroner mer enn budsjettet det året. Mest gjaldt det skole og helse og velferd.",
+   "facts": [
+    "r-over"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Pluss i budsjettet hjelper bare hvis driften følger etter. Følg derfor skolene og sykehjemmet tett tidlig i 2027.",
+   "facts": [
+    "r-plan",
+    "r-over"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Sparepengene skal bygges opp",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet for 2027 har sparepenger under kommunens eget mål. I kommunedirektørens forslag vokser de hvert år og når målet før 2030 er omme.",
+    "facts": [
+     "r-plan",
+     "r-fond"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Veksten krever at tiltakene i planen blir gjennomført. Et nytt år med overforbruk vil spise av pengene som skulle spares.",
+    "facts": [
+     "r-fond",
+     "r-over"
+    ]
+   }
+  },
+  {
+   "title": "Store prosjekter skal vise hva de koster i drift",
+   "when": "Oversikt før sommeren 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Flertallets budsjettforslag ber om at større investeringer viser ventet driftskostnad eller besparelse. Det ber også om en oversikt over kommunens bygg før sommeren 2027.",
+    "facts": [
+     "r-bygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nye Randaberg stadion var ventet å få byggestart i mai 2027. Be om å få se driftskostnaden samlet for stadion og neste helsebygg.",
+    "facts": [
+     "r-stadion",
+     "r-helsebygg"
+    ]
+   }
+  },
+  {
+   "title": "Nytt havneområde i Mekjarvik",
+   "when": "Frist for innspill 4. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-04",
+   "fact": {
+    "kind": "fakta",
+    "text": "Stavangerregionen Havn har varslet oppstart av reguleringsplan for det nye havneområdet Mekjarvik Sør. Fristen for innspill er 4. februar 2027.",
+    "facts": [
+     "r-havn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Nå er det tid for å si fra om trafikk, støy og arbeidsplasser. I 2026 ventet dere også penger fra salget av Mekjarvik næringsområde. Slike penger kommer bare én gang.",
+    "facts": [
+     "r-havn",
+     "r-salg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolene krymper nå, men kan vokse igjen",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030, og opp igjen til {pop:6-15:2040} i 2040. Skolene har alt hatt problemer med å tilpasse seg færre elever. Velg grep som kan gjøres om.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040",
+    "r-skole"
+   ]
+  },
+  {
+   "title": "Presset ligger på sykehjemmet, ikke hjemme",
+   "kind": "analyse",
+   "text": "Et døgn på institusjon koster mer hos dere enn i landet, viser SSB. I 2026 brukte sykehjemmet bemanningsbyrå og ventet overforbruk. Hjemmetjenesten ga flere timer hjelp, men ventet likevel å bruke mindre enn budsjettet.",
+   "facts": [
+    "dogn",
+    "r-sykehjem",
+    "r-hjemme"
+   ]
+  },
+  {
+   "title": "Liten buffer når regningene kommer",
+   "kind": "analyse",
+   "text": "Sparepengene var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet, ifølge SSB. Samtidig øker rentene, og et nytt helsebygg er under planlegging. Rekkefølgen på prosjektene betyr mye.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "r-rente",
+    "r-helsebygg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan bemanner dere sykehjemmet med egne folk?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Tallet på folk i arbeid er ventet å vokse mye mindre enn kommunens behov for ansatte. Å leie inn blir da en dyr vane.",
+    "facts": [
+     "tf",
+     "r-sykehjem"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Lag en fast gruppe som dekker fravær",
+     "gives": "Beboerne møter kjente ansatte, og innleie kan gå ned.",
+     "costs": "Lønnen løper også når fraværet er lavt.",
+     "facts": [
+      "r-sykehjem"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv sensorer om natten i stedet for faste runder",
+     "gives": "Kan gi roligere netter og bedre bruk av nattevaktene.",
+     "costs": "Krever opplæring, og varsler må alltid bli fulgt opp.",
+     "facts": [
+      "r-sykehjem",
+      "tf"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del vikarer med Stavanger eller Sola",
+     "gives": "Flere å ringe til før byrået.",
+     "costs": "Naboene kan mangle folk på samme tid.",
+     "facts": [
+      "r-sykehjem"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal neste helsebygg være?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Kommunedirektøren har pekt på behov for nye sykehjemsplasser.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2040",
+     "r-helsebygg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Utvid Vardheim i trinn",
+     "gives": "Dere kan stoppe eller bygge videre når behovet er klarere.",
+     "costs": "Flere byggetrinn kan koste mer enn ett.",
+     "facts": [
+      "r-helsebygg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Få fram boliger som er lette å bo i som gammel",
+     "gives": "Flere kan klare seg hjemme lenger.",
+     "costs": "Hjelper lite for dem som trenger pleie hele døgnet.",
+     "facts": [
+      "r-hjemme",
+      "pop:80+:2040"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi trening og tilpasning hjemme før behovet blir stort",
+     "gives": "Kan utsette flytting til sykehjem.",
+     "costs": "Virkningen på utgiftene er usikker.",
+     "facts": [
+      "r-hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan tilpasser skolene seg uten å bygge ned for mye?",
+   "when": "Før skolestart 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rammene følger elevtallet ned, men kommunen venter vekst igjen på lengre sikt.",
+    "facts": [
+     "r-skole",
+     "r-elever"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La de tre skolene planlegge lærere og timer sammen",
+     "gives": "Lettere å holde på fag og folk når klassene blir mindre.",
+     "costs": "Noen lærere må reise mellom skoler.",
+     "facts": [
+      "r-elever"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI lage utkast til undervisningsopplegg som lærerne retter",
+     "gives": "Kan gi mer tid til elevene.",
+     "costs": "Tar tid å lære, og kvaliteten må sjekkes.",
+     "facts": [
+      "r-skole"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Ta skolene med i den nye oversikten over bygg",
+     "gives": "Dere ser hvilke rom som kan brukes av flere.",
+     "costs": "Rommene kan trengs igjen når elevtallet stiger.",
+     "facts": [
+      "r-bygg",
+      "r-elever"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunens budsjettside er merket vedtatt 10. desember 2026, men vi har ikke lest selve vedtaket. Punktene om bygg og investeringer kjenner vi bare fra flertallets forslag.",
+  "Mye av teksten på budsjettsiden er kommunedirektørens forslag. Tallene for årene etter 2027 kan være endret.",
+  "Overforbruket er et anslag fra høsten 2026. Kommunen ventet å få det ned før nyttår, og regnskapet er ikke klart.",
+  "Tallene for barn og eldre er framskrivinger. Nye boligfelt kan endre dem."
+ ],
+ "own_facts": {
+  "r-plan": {
+   "source": "plan",
+   "statement": "Kommunens budsjettside er merket vedtatt 10. desember 2026. I 2027 er netto driftsresultat over kommunens minstemål, mens de ubundne fondene (sparepengene) er under minstemålet.",
+   "quotes": [
+    "Vedtatt 10.desember.2026",
+    "Netto driftsresultat i % av driftsinntektene 2,5% Måltallet er min. 2 prosent",
+    "Ubundne fond i % av driftsinntektene 7,4 Måltallet er min. 10 prosent"
+   ]
+  },
+  "r-fond": {
+   "source": "plan",
+   "statement": "I kommunedirektørens forslag vokser de ubundne driftsfondene jevnt og er over kommunens minstemål ved utgangen av 2030. Det forutsetter at driftsresultatene og avsetningene i planen blir noe av.",
+   "quotes": [
+    "Økonomiplanen legger opp til en jevn oppbygging av fondene. I 2027 er beholdningen beregnet til 102 millioner kroner, tilsvarende 7,5 prosent av driftsinntektene. Ved utgangen av 2030 øker den til 156 millioner kroner og 11,3 prosent.",
+    "Fondsveksten forutsetter at de planlagte driftsresultatene og avsetningene realiseres.",
+    "Måltallet er min. 10 prosent"
+   ]
+  },
+  "r-rente": {
+   "source": "plan",
+   "statement": "Kommunedirektøren foreslo å øke budsjettet for renteutgifter i planen for 2027–2030, fordi rentene er høyere enn ventet.",
+   "quotes": [
+    "Kommunedirektøren foreslår derfor å øke budsjettet for renteutgifter med 8 millioner kroner i handlings- og økonomiplanen 2027–2030."
+   ]
+  },
+  "r-over": {
+   "source": "t2",
+   "statement": "I andre tertial 2026 meldte tjenestene om et samlet ventet merforbruk på godt over ti millioner kroner, særlig i skole og i helse og velferd. Det må håndteres for å nå det budsjetterte resultatet.",
+   "quotes": [
+    "Samtidig rapporterer tjenesteområdene et samlet forventet merforbruk på 14,4 millioner kroner etter foreslåtte budsjettjusteringer. Merforbruket er særlig knyttet til skole og helse og velferd.",
+    "For å oppnå det budsjetterte driftsresultatet må det gjenstående merforbruket håndteres."
+   ]
+  },
+  "r-skole": {
+   "source": "t2",
+   "statement": "Skolene ventet merforbruk i 2026. Rammene er redusert fordi det er færre elever, og skolene har ikke i tilstrekkelig grad klart å tilpasse seg.",
+   "quotes": [
+    "Skoleområdet forventer et merforbruk på 5,7 millioner kroner. Budsjettrammene er redusert som følge av færre elever, men skolene har ikke i tilstrekkelig grad klart å tilpasse aktiviteten og kostnadsnivået til de reduserte rammene."
+   ]
+  },
+  "r-sykehjem": {
+   "source": "t2",
+   "statement": "Sykehjemstjenesten ventet et merforbruk på flere millioner kroner i 2026. Det skyldes blant annet større behov for hjelp og bruk av bemanningsbyrå.",
+   "quotes": [
+    "Sykehjemstjenesten forventer et netto merforbruk på 8,4 millioner kroner. Av dette gjelder 945 000 kroner økt tjenestebehov",
+    "Det resterende merforbruket skyldes blant annet bruk av bemanningsbyrå i perioder der bemanningsbehovet ikke har latt seg dekke med egne ansatte."
+   ]
+  },
+  "r-hjemme": {
+   "source": "t2",
+   "statement": "Hjemmetjenesten ventet å bruke mindre enn budsjettet i 2026, selv om hjemmesykepleien utførte flere timer per uke.",
+   "quotes": [
+    "Hjemmetjenesten forventer et mindreforbruk på 2 millioner kroner, til tross for en økning i antall utførte timer per uke i hjemmesykepleien."
+   ]
+  },
+  "r-stadion": {
+   "source": "t2",
+   "statement": "Etter valg av entreprenør var det lagt opp til byggestart for nye Randaberg stadion i mai 2027.",
+   "quotes": [
+    "Etter gjennomføring av tilbudsevalueringen og valg av entreprenør er det lagt opp til byggestart i mai 2027."
+   ]
+  },
+  "r-salg": {
+   "source": "t2",
+   "statement": "Kommunen ventet i 2026 inntekter fra havneselskapets salg av Mekjarvik næringsområde. Kommunen kaller dem ekstraordinære.",
+   "quotes": [
+    "Kommunen forventer imidlertid ekstraordinære inntekter fra salget av Mekjarvik næringsområde i løpet av 2026.",
+    "fra Stavangerregionen Havn IKS sitt salg av Mekjarvik næringsområde"
+   ]
+  },
+  "r-elever": {
+   "source": "ramme",
+   "statement": "Kommunen venter færre elever fram til 2030 og vekst igjen på lengre sikt. Kapasiteten på de tre skolene er vurdert som god nok i årene som kommer.",
+   "quotes": [
+    "det forventet en nedgang på om lag 92 elever i Randabergskolen. På lengre sikt viser prognosene igjen vekst i antall barn og unge.",
+    "Utviklingen innebærer at kapasiteten ved kommunens tre skoler vurderes som tilstrekkelig i årene som kommer."
+   ]
+  },
+  "r-helsebygg": {
+   "source": "ramme",
+   "statement": "Kommunedirektøren peker på behov for nye sykehjemsplasser og planlegging av en utvidelse av Vardheim, samtidig som gjelden er høy og renteutgiftene øker.",
+   "quotes": [
+    "Kommunedirektøren peker på høy gjeld, økte renteutgifter, behov for nye sykehjemsplasser og planlegging av Vardheim-utvidelse på over 60 millioner kroner."
+   ]
+  },
+  "r-bygg": {
+   "source": "flertall",
+   "statement": "Flertallets forslag ber om en oversikt over kommunens bygg og eiendommer før sommeren 2027, uten de kommunale boligene. Det ber også om at investeringer over en viss størrelse viser ventet driftskostnad eller besparelse. Vedlikehold er unntatt.",
+   "quotes": [
+    "Eiendomsportefølje: Kommunedirektøren bes legge frem en oversikt av",
+    "Sak legges frem før sommeren 2027",
+    "driftskostnader eller besparelser ved investeringsprosjekter på over 10 millioner"
+   ]
+  },
+  "r-havn": {
+   "source": "havn",
+   "statement": "Stavangerregionen Havn IKS varsler oppstart av detaljregulering for det nye havneområdet Mekjarvik Sør. Fristen for innspill er 4. februar 2027.",
+   "quotes": [
+    "oppstart av detaljreguleringen for det nye havneområdet",
+    "Frist for innspill er 04.02.2027"
+   ]
+  }
+ },
+ "own_sources": {
+  "plan": {
+   "publisher": "Randaberg kommune",
+   "title": "Handlings- og økonomiplanen 2027–2030, vedtatt 10. desember 2026",
+   "url": "https://randabergkom.wixsite.com/budsjett/hop2027",
+   "read_on": "2026-12-24"
+  },
+  "t2": {
+   "publisher": "Randaberg kommune",
+   "title": "Andre tertialrapport 2026",
+   "url": "https://randabergkom.wixsite.com/budsjett/andre-tertialrapport-2026",
+   "read_on": "2026-12-24"
+  },
+  "ramme": {
+   "publisher": "Randaberg kommune",
+   "title": "Rammesak 2027",
+   "url": "https://randabergkom.wixsite.com/budsjett/rammesak-2027",
+   "read_on": "2026-12-24"
+  },
+  "flertall": {
+   "publisher": "Randaberg kommune",
+   "title": "Flertallets budsjettforslag for 2027–2030, sak 58/26",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/9487c454-fc88-4c35-940a-f260fb791d74.pdf",
+   "read_on": "2026-12-24"
+  },
+  "havn": {
+   "publisher": "Randaberg kommune",
+   "title": "Oppstart: detaljregulering av Mekjarvik Sør",
+   "url": "https://www.randaberg.kommune.no/nyhet/aeb8790a-e174-4603-865b-9c5a1fcfe526",
+   "read_on": "2026-12-24"
+  }
+ }
+}

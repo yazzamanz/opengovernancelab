@@ -1,0 +1,471 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Fondet til bro vokser hvert år, men sparepengene til driften er brukt opp i 2030",
+  "facts": [
+   "au-bro",
+   "au-tom"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Dere setter av store beløp hvert år til en fast forbindelse til fastlandet. Kommunens generelle sparepenger er samtidig ventet å gå i minus innen utgangen av 2030.",
+   "facts": [
+    "au-bro",
+    "au-tom"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Penger på bok er altså ikke det samme som penger dere kan bruke. Mer enn ni av ti kroner i fondene er etter vår utregning bundet til forbindelsen ved utgangen av 2027.",
+   "facts": [
+    "au-andel"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Alle enheter får et trekk i rammen fra 2027. Kommunedirektøren skriver at kuttet ikke er nok, og at flere tiltak må finnes i de neste planene.",
+   "facts": [
+    "au-kutt",
+    "au-meir"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Alle enheter må spare",
+   "when": "Fra andre halvår 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Alle enheter har fått et trekk i rammen. Det får halv virkning i 2027 og full virkning fra 2028, og tiltakene skal vare.",
+    "facts": [
+     "au-kutt",
+     "au-vedtak"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Enhetene må finne tiltakene tidlig i 2027. Be om å få se hva hvert tiltak betyr for tjenestene før det settes i verk.",
+    "facts": [
+     "au-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Gjelden går over deres eget mål",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Netto lånegjeld går over målet i 2027 og er høyere enn ett års inntekter fra 2029. Ny idrettshall og sambrukshus i Julsundet er de største byggene i planen.",
+    "facts": [
+     "au-gjeld",
+     "au-bygg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Målet er fra 2023, og kommunedirektøren varslet bruddet. Renter og avdrag må betales av den samme driften som skal ned.",
+    "facts": [
+     "au-gjeld",
+     "au-tvil",
+     "au-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Byggfondet må vente",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret flyttet årets avsetning fra fondet for kommunale bygg til de generelle sparepengene. Det skal lages regler for byggfondet i løpet av 2027.",
+    "facts": [
+     "au-byggfond"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det gir litt bedre luft nå, men ikke mer penger. Behovet for å pusse opp byggene er der fortsatt.",
+    "facts": [
+     "au-byggfond",
+     "au-tom"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Rik på papiret, trang i hverdagen",
+   "kind": "analyse",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var {key:net_operating_result:2025} prosent av inntektene i 2025, mot {land:net_operating_result:2025} i landet. Det meste skal til forbindelsen. Derfor viser ikke tallet hvor trang driften er.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "au-bro"
+   ]
+  },
+  {
+   "title": "Flere små barn når barnehagene skal spare",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. Begge de kommunale barnehagene får samtidig lavere ramme i 2028 enn i 2027.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "au-bhg"
+   ]
+  },
+  {
+   "title": "Den største inntekten står stille",
+   "kind": "analyse",
+   "text": "Eiendomsskatten gir omtrent en tredel av inntektene etter vår utregning. Den er ført opp med samme beløp hvert år til 2030, og satsen er alt den høyeste som er lov. Tallet på innbyggere på 80 år og eldre går samtidig fra {pop:80+:2026} til {pop:80+:2030}.",
+   "facts": [
+    "au-skatt",
+    "au-innt",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal dere drive billigere og fortsatt godt?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen bruker klart mer enn landet på skole, barnehage og omsorg. Fristen er kort, og like store kutt overalt treffer ikke nødvendigvis der det er mest å hente.",
+    "facts": [
+     "au-dyr",
+     "au-kutt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Gå gjennom vaktplaner og oppgaver sammen med de ansatte",
+     "gives": "Tiltakene kommer fra dem som kjenner arbeidet.",
+     "costs": "Tar tid i et år med kort frist.",
+     "facts": [
+      "au-kutt"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La digitale verktøy skrive utkast til notater og vaktplaner",
+     "gives": "Kan gi mer tid til brukere og barn.",
+     "costs": "Krever opplæring, og ansatte må kontrollere alt.",
+     "facts": [
+      "au-dyr"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del fagfolk og innkjøp med naboene",
+     "gives": "Små fagmiljøer blir mindre sårbare.",
+     "costs": "Dere gir fra dere noe av styringen.",
+     "facts": [
+      "au-region"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva må være avklart før de store byggene settes i gang?",
+   "when": "Før anbudet på idrettshallen, første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hallen skal ut på anbud i 2027. For sambrukshuset er verken innhold, størrelse eller driftsform avklart.",
+    "facts": [
+     "au-hall",
+     "au-sambruk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for gjelden og la byggene konkurrere om plassen",
+     "gives": "Målet får betydning igjen.",
+     "costs": "Noe må trolig vente, og ventetid kan gi høyere pris.",
+     "facts": [
+      "au-gjeld",
+      "au-bygg"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Regn ut drift, renter og avdrag for hvert bygg før kontrakt",
+     "gives": "Dere ser hele regningen, også etter 2030.",
+     "costs": "Kan forsinke anbudet.",
+     "facts": [
+      "au-hall",
+      "au-tom"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Avtal bruk og ansvar med lag og foreninger først",
+     "gives": "Huset blir brukt hele dagen.",
+     "costs": "Frivillige kan ikke bære fast drift alene.",
+     "facts": [
+      "au-sambruk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis fastlandsforbindelsen lar vente på seg?",
+   "when": "I arbeidet med planen for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Prosjektet er ikke finansiert i den nasjonale transportplanen, men avtalen med fylkeskommunen binder dere til å sette av penger hvert år.",
+    "facts": [
+     "au-ntp",
+     "au-avtale"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Be fylkeskommunen om en felles gjennomgang av avtale og framdrift",
+     "gives": "Dere får vite hva som gjelder hvis prosjektet drar ut.",
+     "costs": "Kan skape tvil om viljen til å bygge.",
+     "facts": [
+      "au-avtale",
+      "au-ntp"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Hold fast på avtalen, og vis fondet for seg i alle regnskap",
+     "gives": "Forutsigbart, og folk ser hva som er bundet.",
+     "costs": "Driften må tilpasses uten hjelp fra fondet.",
+     "facts": [
+      "au-avtale",
+      "au-andel"
+     ]
+    },
+    {
+     "field": "Transport",
+     "title": "Få utredet hva som kan gjøre reisen enklere i ventetiden",
+     "gives": "Kan hjelpe pendlere og rekruttering tidligere.",
+     "costs": "Koster penger uten å løse behovet for vei.",
+     "facts": [
+      "au-ntp"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Mange kapitler i budsjettet er kommunedirektørens tekst fra før vedtaket. Vi har brukt tallene i den vedtatte utgaven.",
+  "Avkastningen på fondene er usikker, skriver kommunen. Et dårlig år i markedet endrer regnestykket.",
+  "SSBs tall for 2030 er en framskriving. Barnetallet er lite, så noen få familier kan endre det."
+ ],
+ "own_facts": {
+  "au-bro": {
+   "source": "au-hoved",
+   "statement": "Kommunen har en avtale med fylkeskommunen om å sette av penger hvert år til en fast forbindelse til fastlandet. Avsetningen er beregnet å øke hvert år fra 2027 til 2030, og fondet vokser.",
+   "quotes": [
+    "Avsettinga er berekna til 198, 9 mill i 2027 og deretter auka til kr. 217,9 mill. kroner i 2030.",
+    "Fond for fastlandsløysing vil, gitt desse føresetnadane, ha ein saldo ved utgangen av 2030 på 2.389,5 mill. kroner.",
+    "Fond for fastlandsløysing | 1 959 113 | 212 567 | 0 | 2 171 680"
+   ]
+  },
+  "au-tom": {
+   "source": "au-hoved",
+   "statement": "Kommunens generelle disposisjonsfond, sparepengene til driften, er ventet å være negativt ved utgangen av 2030.",
+   "quotes": [
+    "Som følgje av dette blir det generelle disposisjonsfondet gradvis redusert, og det er berekna å ha ei negativ behaldning på 20,4 mill. kroner ved utgangen av 2030."
+   ]
+  },
+  "au-andel": {
+   "source": "au-hoved",
+   "statement": "Fondet for fastlandsforbindelsen er ved utgangen av 2027 mange ganger større enn alle de andre disposisjonsfondene til sammen.",
+   "quotes": [
+    "825050 | Fond for fastlandsløysing | 1 555 000 | 198 921 | 0 | 1 753 921",
+    "825099 | Andre disposisjonsfond | 408 | 0 | 0 | 408\nSum |  |  |  |  | 1 922 851"
+   ]
+  },
+  "au-kutt": {
+   "source": "au-hoved",
+   "statement": "Alle enheter får et trekk i rammen. Trekket har halv virkning i 2027 og full virkning fra 2028. Enhetene skal finne tiltak fra starten av 2027, og tiltakene skal ha varig effekt.",
+   "quotes": [
+    "Alle einingar i Aukra kommune får eit trekk i ramma si i økonomiplanperioden 2027–2030.",
+    "Det er lagt inn halvårseffekt i 2027, då det er lagt til grunn at tiltaka først får verknad frå andre halvår 2027.",
+    "Det er ein føresetnad at tiltaka gir varig effekt.",
+    "Innsparingstiltak | -11 362 | -22 572 | -22 574 | -22 576"
+   ]
+  },
+  "au-vedtak": {
+   "source": "au-vedtak",
+   "statement": "Kommunestyret har vedtatt driftsbudsjettet for 2027 og driftsdelen av økonomiplanen for 2027–2030 slik den går fram av oversiktene.",
+   "quotes": [
+    "Kommunestyret sitt vedtak\nDriftsbudsjettet 2027 og økonomiplana sin driftsdel for 2027 – 2030 blir vedteke slik det går fram av"
+   ]
+  },
+  "au-meir": {
+   "source": "au-ord",
+   "statement": "Kommunedirektøren skriver at rammetrekket ikke løser de økonomiske utfordringene i planperioden, og at kommunen må finne flere tiltak i de neste planene.",
+   "quotes": [
+    "Tiltaket løyser ikkje dei økonomiske utfordringane i økonomiplanperioden",
+    "må kommunen likevel identifisere og innarbeide ytterlegare tiltak i komande budsjett- og økonomiplanar"
+   ]
+  },
+  "au-gjeld": {
+   "source": "au-utv",
+   "statement": "Netto lånegjeld er over kommunens eget mål hvert år fra 2027 til 2030. Fra 2029 er den høyere enn driftsinntektene i ett år.",
+   "quotes": [
+    "Aukra kommune | 82,7 % | 79,7 % | 75,7 % | 70,7 % | 71,2 % | 82,3 % | 96,8 % | 101,9 % | 106,5 %",
+    "korrigert netto lånegjeld skal vere lågare enn 75 prosent av brutto driftsinntekter"
+   ]
+  },
+  "au-tvil": {
+   "source": "au-ord",
+   "statement": "Kommunedirektøren skrev at investeringene fører til brudd med målet for gjeld som kommunestyret vedtok i 2023.",
+   "quotes": [
+    "vil føre til at kommunen kjem i brot med det finansielle måltalet for gjeldsgrad, slik det vart vedteke i kommunestyret i 2023"
+   ]
+  },
+  "au-bygg": {
+   "source": "au-inv",
+   "statement": "Aukra idrettshall og Julsundet sambrukshus er de to største investeringene i planen for 2027–2030.",
+   "quotes": [
+    "Aukra IdrettshallLenke åpnes i Sprettoppvindu | 30 000 | 151 600 | 0 | 0 | 181 600",
+    "Julsundet sambrukshusLenke åpnes i Sprettoppvindu | 15 500 | 5 000 | 65 000 | 65 000 | 150 500"
+   ]
+  },
+  "au-byggfond": {
+   "source": "au-vedtak",
+   "statement": "Kommunestyret vedtok at pengene som skulle til fondet for kommunale bygg i 2027, i stedet går til disposisjonsfondet. Det skal lages retningslinjer for byggfondet i løpet av 2027.",
+   "quotes": [
+    "7 000 000 avsettes til disposisjonsfondet istedenfor \"Fond for påkostning og reinvestering av kommunale bygg\" i 2027.",
+    "Det utarbeides retningslinjer for \"Fond for påkostning og reinvestering av kommunale bygg\" i løpet av 2027."
+   ]
+  },
+  "au-bhg": {
+   "source": "au-vedtak",
+   "statement": "Barnebo og Bergetippen barnehage har begge lavere ramme i 2028 enn i 2027.",
+   "quotes": [
+    "Barnebo barnehage | 26 802 | 27 717 | 27 656 | 26 558 | 25 310 | 25 310 | 25 310",
+    "Bergetippen barnehage | 21 271 | 23 704 | 25 795 | 26 488 | 23 839 | 23 644 | 23 644"
+   ]
+  },
+  "au-skatt": {
+   "source": "au-hoved",
+   "statement": "Eiendomsskatten er ført opp med samme beløp hvert år fra 2027 til 2030. Satsen er den høyeste en kommune kan ha.",
+   "quotes": [
+    "Eiendomsskatt | -266 700 | -267 071 | -267 071 | -270 571 | -270 571 | -270 571 | -270 571",
+    "Rammetilskudd | -166 010 | -179 832 | -175 000 | -184 824 | -188 812 | -189 160 | -189 208",
+    "skatteøyret vert sett til 7 promille, som er den høgaste skatteøyre ein kan ha"
+   ]
+  },
+  "au-innt": {
+   "source": "au-utv",
+   "statement": "Kommunen regner ut kravet til overskudd som en fast andel av driftsinntektene hvert år. Av kravet kan de samlede driftsinntektene regnes ut.",
+   "quotes": [
+    "Krav om 1,75 prosent av sum driftsinntekter | 13 799"
+   ]
+  },
+  "au-dyr": {
+   "source": "au-ord",
+   "statement": "Kommunedirektøren skriver at driftskostnadene i skole, barnehage og helse og omsorg ligger klart over landsgjennomsnittet, også når det er tatt hensyn til alderen på innbyggerne.",
+   "quotes": [
+    "viser at driftskostnadene i Aukra ligg mellom 26 og 39 prosent over landsgjennomsnittet"
+   ]
+  },
+  "au-region": {
+   "source": "au-region",
+   "statement": "Kommunen skriver at den må se ut over egne grenser for å dekke tjenester og kompetanse som er vanskelig å rekruttere.",
+   "quotes": [
+    "vil måtte sjå utover eigne grenser for å dekke opp tenester og kompetanse som det ut frå erfaring er vanskeleg å rekruttere"
+   ]
+  },
+  "au-hall": {
+   "source": "au-inv",
+   "statement": "Kommunen har som mål å lyse ut anbudet på Aukra idrettshall i løpet av første halvår 2027.",
+   "quotes": [
+    "Det er eit mål om at anbodskonkurransen lysast ut i løpet av 1. halvår 2027."
+   ]
+  },
+  "au-sambruk": {
+   "source": "au-inv",
+   "statement": "For Julsundet sambrukshus er det ikke avklart hvordan huset skal drives, hva det skal inneholde, eller hvor stort det skal være.",
+   "quotes": [
+    "Det er foreløpig uavklart kva driftsmodell som skal gjelde, kva innhald som skal inn i bygget og kor stort det skal vere"
+   ]
+  },
+  "au-ntp": {
+   "source": "au-attr",
+   "statement": "Kommunen skriver at Nasjonal transportplan 2025–2036 ikke finansierer eller utsetter Møreaksen, og i praksis da også Kjerringsundet. Det er likevel vedtatt å fortsette å sette av penger.",
+   "quotes": [
+    "ikkje finansierar/utsett “Møreaksen”, og i praksis då også “Kjerringsundet”, så er det vedteke å fortsette med å sette av store deler av eigedomsskatteinntektene"
+   ]
+  },
+  "au-avtale": {
+   "source": "au-berekr",
+   "statement": "Aukra har siden 2022 en avtale med fylkeskommunen om å sette av et årlig beløp, og avkastningen av pengene, til kommunens del av prosjektet er betalt.",
+   "quotes": [
+    "Etter avtale (2022) med Møre og Romsdal fylkeskommune",
+    "Aukra kommune forpliktar seg og å tilføre avkasting/renteinntekter på dei avsette midlane til fond"
+   ]
+  }
+ },
+ "own_sources": {
+  "au-hoved": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Hovedtall drift",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "au-vedtak": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Kommunestyrets vedtak",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "au-ord": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Kommunedirektøren har ordet",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "au-utv": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "au-inv": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "au-region": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Aukra i regionen",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/focusarea/2708",
+   "read_on": "2026-12-24"
+  },
+  "au-attr": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Attraktiv kommune",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/focusarea/2705",
+   "read_on": "2026-12-24"
+  },
+  "au-berekr": {
+   "publisher": "Aukra kommune",
+   "title": "Budsjett 2027 og økonomiplan 2027–2030: Økonomiforvaltning",
+   "url": "https://pub.framsikt.net/2027/aukra/bm-2027-budsjett2027#/generic/summary/focusarea/2711",
+   "read_on": "2026-12-24"
+  }
+ }
+}

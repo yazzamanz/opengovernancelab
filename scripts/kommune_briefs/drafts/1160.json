@@ -1,0 +1,433 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Omsorgssenteret har fått plass i Ølen. Nå må dere avgjøre om dere har råd.",
+  "facts": [
+   "v-sted",
+   "v-ikkeja",
+   "v-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har valgt tomt i Ølen for ett samlet omsorgssenter, den klart største investeringen i planen. Formannskapet understreket i november at den endelige beslutningen om å bygge ikke er tatt.",
+   "facts": [
+    "v-sted",
+    "v-stor",
+    "v-ikkeja"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Bygges alt som planlagt, blir lånegjelden større enn ett års inntekter i 2030. Det er langt over grensen kommunen selv har satt.",
+   "facts": [
+    "v-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere starter fra et sterkt sted, med god buffer og lav gjeld. Men flere av inntektene som ga gode år, blir mindre. Valgene bør tas mens dere fortsatt har penger i ryggen.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "v-ekstra"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ett omsorgssenter i stedet for to",
+   "when": "Mest bygging fra 2029",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Senteret skal samle kommunens institusjonsplasser. Før endelig ja vil formannskapet vite hva som skal skje med de to gamle byggene, og hvordan hjemmetjenesten skal styrkes.",
+    "facts": [
+     "v-sted",
+     "v-ikkeja"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kostnaden er mer enn senteret. Ombygging av de gamle byggene og en sterkere hjemmetjeneste må med i samme regnestykke.",
+    "facts": [
+     "v-ikkeja",
+     "v-stor"
+    ]
+   }
+  },
+  {
+   "title": "Mindre penger til bosetting av flyktninger",
+   "when": "2027–2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Statens tilskudd til integrering er ventet å falle mye. Mange av flyktningene nærmer seg slutten på de fem årene som gir tilskudd.",
+    "facts": [
+     "v-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen regner med nær en halvering fra 2027 til 2030, og den forutsetter at nye flyktninger kommer. Skjer ikke det, blir fallet større.",
+    "facts": [
+     "v-flykt",
+     "v-flykt2"
+    ]
+   }
+  },
+  {
+   "title": "Innsparing i skole, barnehage og kultur",
+   "when": "Fra 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen har et kutt på nær tjue millioner kroner i oppvekst og kultur fra 2029. Kommunedirektøren skriver at kuttet i liten grad er gjort konkret.",
+    "facts": [
+     "v-oppv"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030, mot {pop:6-15:2026} i 2026. Færre barn gir ikke lavere utgifter av seg selv når de er spredt på sju skoler.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "v-oppv",
+     "v-skoler"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sparepengene er mindre frie enn de ser ut",
+   "kind": "analyse",
+   "text": "Sparepengene var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Men under en tredel ligger i det generelle fondet. Resten er satt av til pensjon, integrering, omsorgsbygg og annet.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "v-fond"
+   ]
+  },
+  {
+   "title": "Gode år har dekket over for dyr drift",
+   "kind": "analyse",
+   "text": "Overskuddet i 2025 var {key:net_operating_result:2025} prosent, mot {land:net_operating_result:2025} i landet. Kommunen skriver at det i stor grad kom av ekstra inntekter, mens flere tjenester brukte mer enn budsjettet.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "land:net_operating_result:2025",
+    "v-ekstra"
+   ]
+  },
+  {
+   "title": "Flere eldre, men en lavere ramme",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030. I samme plan synker pengene til helse og omsorg fra 2027 til 2030. Det går bare hvis arbeidet gjøres på nye måter før senteret står ferdig.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "v-ramme",
+    "v-stor"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Når og hvordan sier dere endelig ja til omsorgssenteret?",
+   "when": "Før byggestart",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet vil ha lavere låneopptak enn planen viser. Samtidig er det vanskelig å få nok helsepersonell til to steder.",
+    "facts": [
+     "v-ikkeja",
+     "v-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for lånet før tegningene er ferdige",
+     "gives": "Dere styrer størrelsen, ikke omvendt.",
+     "costs": "Kan bety færre plasser eller enklere løsninger.",
+     "facts": [
+      "v-gjeld",
+      "v-ikkeja"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del prosjektet i trinn som kan stoppes eller utvides",
+     "gives": "Dere binder mindre penger om gangen.",
+     "costs": "Flere byggetrinn kan bli dyrere samlet og gi uro for beboerne.",
+     "facts": [
+      "v-stor",
+      "v-ikkeja"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv nattilsyn med sensorer og nye vaktplaner på dagens to sentre",
+     "gives": "Dere vet hvor mange ansatte det nye bygget trenger.",
+     "costs": "Koster tid og opplæring i en presset tjeneste.",
+     "facts": [
+      "v-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan kan flere bo lenger hjemme?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet vil at kommunen skal kjøpe leiligheter i nye private bygg, og viser til rapporter om et stort behov for nye boliger.",
+    "facts": [
+     "v-bolig"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Lys ut avtaler om kjøp av leiligheter nær hjemmetjenestens baser",
+     "gives": "Kan få byggeprosjekter i gang og korte ned kjøringen.",
+     "costs": "Kommunen tar en risiko hvis leilighetene blir stående tomme.",
+     "facts": [
+      "v-bolig"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "La den nye ergoterapeuten begynne med dem som nettopp har søkt hjelp",
+     "gives": "Små endringer hjemme kan utsette behovet for mer hjelp.",
+     "costs": "Stillingen er avhengig av at budsjettet holder etter våren.",
+     "facts": [
+      "v-ergo"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Lag faste avtaler med lag og pensjonister om besøk og følge",
+     "gives": "Gir møteplasser og trygghet i bygdene.",
+     "costs": "Kan ikke erstatte helsehjelp, og noen må lede arbeidet.",
+     "facts": [
+      "v-frivillig"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal innsparingen i oppvekst være?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kuttet kommer i 2029, men endringer i skole og barnehage trenger lang tid og god dialog.",
+    "facts": [
+     "v-oppv",
+     "v-skoler"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "La små skoler dele lærere, også på skjerm i noen fag",
+     "gives": "Kan gi fagtilbud uten at elevene må reise.",
+     "costs": "Passer bare for deler av undervisningen.",
+     "facts": [
+      "v-skoler"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Vis hva hvert bygg koster, og hva det kan brukes til på kveldstid",
+     "gives": "Bygdene får et felles grunnlag å diskutere ut fra.",
+     "costs": "Tallene kan skape uro før noe er bestemt.",
+     "facts": [
+      "v-skoler",
+      "v-oppv"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet 15. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på formannskapets innstilling fra 24. november.",
+  "Mye av teksten i innstillingen er kommunedirektørens, skrevet før partiene gjorde endringer. Gjeldstallene varierer derfor litt inne i dokumentet.",
+  "Gjelden regnes for hele kommunen. En vesentlig del gjelder vann og avløp og betales i hovedsak med gebyrer."
+ ],
+ "own_facts": {
+  "v-sted": {
+   "source": "inv",
+   "statement": "Kommunestyret vedtok 16. juni 2026 å legge et nytt omsorgssenter øst for beredskapssenteret i Ølen. Det skal samle kommunens institusjonsplasser.",
+   "quotes": [
+    "Kommunestyret vedtok 16. juni 2026 å lokalisera eit nytt, samlokalisert Vindafjord omsorgssenter aust for beredskapssenteret i Ølen. Prosjektet skal samla kommunen sine institusjonsplassar"
+   ]
+  },
+  "v-stor": {
+   "source": "inv",
+   "statement": "Omsorgssenteret er den klart største enkeltinvesteringen i planen. Hoveddelen er lagt til 2029 og 2030, og arbeidet fortsetter etter 2030.",
+   "quotes": [
+    "der nytt omsorgssenter utgjer den klart største enkeltinvesteringa.",
+    "Hovuddelen av investeringa er planlagd i 2029 og 2030.",
+    "Nytt omsorgssenterLenke åpnes i Sprettoppvindu | 35 581 | 13 910 | 168 180 | 349 830 | 567 501 | 272 770 | 135 250 |"
+   ]
+  },
+  "v-ikkeja": {
+   "source": "verb",
+   "statement": "Formannskapets innstilling sier at beslutningen om å bygge ikke er tatt, og at låneopptaket må bli lavere enn planlagt. Før endelig beslutning må det være klart hva som skal skje med de to byggene som ikke lenger skal være omsorgssentre, og hvordan hjemmetjenesten og forebygging skal styrkes.",
+   "quotes": [
+    "kommunestyret ser det som viktig at investeringsbeslutning enno ikkje er teke.",
+    "Kommunestyret meiner me må ha lågare låneopptak enn det som det i dag er planlagt for.",
+    "Før endeleg investeringsbeslutning må det vera klart kva som skal skje med dei to bygga som ikkje lengre skal vera omsorgsentre, inkludert eit kostnadsoverslag for ombygging, samt korleis kommunedirektøren ser for seg å styrka heimetenestene"
+   ]
+  },
+  "v-gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld går i planen fra like under kommunens egen grense i 2027 til mer enn ett års driftsinntekter i 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 80,0 % | 79,1 % | 107,7 %"
+   ]
+  },
+  "v-fond": {
+   "source": "utv",
+   "statement": "Kommunens samlede disposisjonsfond er stort, men under en tredel lå i det generelle fondet ved utgangen av 2025. Resten er satt av til blant annet pensjon, integrering, nytt bygg for eldreomsorg og mulige tap på finans.",
+   "quotes": [
+    "Pensjonsfond (premieavvik) | 113,8 mill. kr\n | \nGenerelt disposisjonsfond | 82,3 mill. kr",
+    "Sum disposisjonsfond | 292,7 mill. kr"
+   ]
+  },
+  "v-ekstra": {
+   "source": "utv",
+   "statement": "Kommunen skriver at de gode resultatene i stor grad skyldes ekstraordinære inntekter fra skatt, utbytte, finans og integreringstilskudd. Flere av disse inntektene er redusert eller ventet å bli det. Flere tjenesteområder har brukt mer enn rammene i flere år.",
+   "quotes": [
+    "Dei gode samla resultata skuldast i stor grad ekstraordinære inntekter frå skatt, utbytte, finansforvaltning og integreringstilskot, heller enn at den ordinære drifta har vore fullt ut i balanse.",
+    "Fleire av desse inntektene er no reduserte eller venta å bli reduserte i løpet av økonomiplanperioden.",
+    "Fleire rammeområde har likevel hatt meirforbruk i høve til vedtekne rammer gjennom fleire år."
+   ]
+  },
+  "v-flykt": {
+   "source": "hov",
+   "statement": "Integreringstilskuddet er ventet å falle betydelig i planperioden hvis det ikke kommer nye bosettinger. Mange av flyktningene nærmer seg slutten av femårsperioden som gir rett til tilskudd.",
+   "quotes": [
+    "Oppdaterte prognosar frå IMDi viser at integreringstilskotet vil falle betydeleg i planperioden dersom det ikkje kjem nye busettingar. Nedgangen kjem i hovudsak av at mange av flyktningane som allereie er busette i kommunen nærmar seg slutten av femårsperioden"
+   ]
+  },
+  "v-flykt2": {
+   "source": "hov",
+   "statement": "Planen regner med nær halvparten så mye integreringstilskudd i 2030 som i prognosen for 2027, og legger til grunn at det kommer nye bosettinger.",
+   "quotes": [
+    "Prognosen for 2027 viser inntekter på om lag 26 mill. kroner utan ny busetting",
+    "20 mill. kroner i 2028, 17 mill. kroner i 2029 og 14 mill. kroner i 2030. Dette er høgare enn prognosen utan ny busetting og reflekterer ei føresetnad om vidare busetting i planperioden."
+   ]
+  },
+  "v-oppv": {
+   "source": "utv",
+   "statement": "Fra 2029 ligger det inne en reduksjon på nær tjue millioner kroner i oppvekst og kultur sammenlignet med dagens drift. Kuttene er i begrenset grad konkretisert.",
+   "quotes": [
+    "Særleg innan oppvekst og kultur ligg det frå 2029 inne reduksjonar på om lag 18 mill. kroner samanlikna med dagens driftsnivå. Desse innsparingane er i avgrensa grad konkretiserte"
+   ]
+  },
+  "v-skoler": {
+   "source": "opp",
+   "statement": "Vindafjord har sju kommunale skoleenheter og en privat grunnskole.",
+   "quotes": [
+    "Vindafjord kommune har sju kommunale skuleeiningar, inkludert oppvekstsenter",
+    "I tillegg er Vindafjord Montessori ein privat grunnskule i kommunen."
+   ]
+  },
+  "v-ramme": {
+   "source": "vedt",
+   "statement": "Rammen til helse og omsorg synker hvert år fra 2027 til 2030 i formannskapets innstilling.",
+   "quotes": [
+    "Helse og omsorg | 396 606 | 388 558 | 399 195 | 391 895 | 390 045 | 386 235"
+   ]
+  },
+  "v-folk": {
+   "source": "hel",
+   "statement": "Kommunen venter at knapp tilgang på fagfolk, særlig sykepleiere og annet helsepersonell, blir en av de største utfordringene. Sykehjemsplassene er i dag fordelt på to steder.",
+   "quotes": [
+    "Knapp tilgang på faglært arbeidskraft, særleg sjukepleiarar og anna helsepersonell, vil vere ei av dei største utfordringane i planperioden.",
+    "sjukeheimsplassane i kommunen som er fordelt på Vindafjordtunet og Ølen omsorgssenter."
+   ]
+  },
+  "v-bolig": {
+   "source": "verb",
+   "statement": "Formannskapet vil sette av fem millioner kroner mer til å kjøpe leiligheter med livsløpsstandard i private nybygg. Innstillingen viser til rapporter om et stort behov for nye boliger i årene framover.",
+   "quotes": [
+    "Rapportar peiker på at me i åra framover må bygga opptil 400 nye husvære.",
+    "Me aukar dette med 5 million, og ber samtidig kommunedirektøren ta meir aktive grep for å få omsetning på denne avsettinga."
+   ]
+  },
+  "v-ergo": {
+   "source": "verb",
+   "statement": "Innstillingen har penger til en ny ergoterapeut fra 1. juli 2027. Stillingen lyses bare ut hvis helse og omsorg fortsatt har dekning i budsjettet etter årets første fire måneder.",
+   "quotes": [
+    "Beløpet det blir bedt om blir lagt inn frå 1. juli 2027, men oppretting og utlysing blir gjort avhengig av at det etter fyrste tertial framleis er budsjettmessig dekning i rammeområdet."
+   ]
+  },
+  "v-frivillig": {
+   "source": "hel",
+   "statement": "Kommunen vil styrke samarbeidet med innbyggere, pårørende, frivillige organisasjoner og lokalsamfunn om omsorgen.",
+   "quotes": [
+    "vil kommunen styrkje samarbeidet med innbyggjarar, pårørande, frivillige organisasjonar og lokalsamfunn."
+   ]
+  }
+ },
+ "own_sources": {
+  "inv": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "verb": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "hov": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "hel": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/budsa/orgstructuremain/4",
+   "read_on": "2026-12-24"
+  },
+  "vedt": {
+   "publisher": "Vindafjord kommune",
+   "title": "Formannskapets innstilling til budsjett 2027 og økonomiplan 2027–2030: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/vindafjord/bm-2027-budsjett2027op2730fs#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  }
+ }
+}

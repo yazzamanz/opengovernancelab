@@ -1,0 +1,489 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "to forslag til budsjett for 2027 fra partiene i formannskapet",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Første år skal det nye sykehjemmet bemannes med penger fra dagens omsorg",
+  "facts": [
+   "e-folk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Byggingen av Langevann helsesenter er i gang. Bygget skal overleveres 15. januar 2029. Begge budsjettforslagene fra partiene i formannskapet har penger til bemanning fra 2029. Et like stort beløp skal tas fra resten av helse og omsorg det året. De sparer også opp et fond til sykehjemmet.",
+   "facts": [
+    "e-lang",
+    "e-folk",
+    "e-fond"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har større sparepenger enn landet og hadde overskudd i 2025. Men lånene øker mye i 2027, lønnskostnadene skal ned, og et stort statlig tilskudd faller år for år.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_operating_result:2025",
+    "e-laan",
+    "e-lonn",
+    "e-vert"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Skolene er utredet flere ganger. Nå trengs et valg som står seg.",
+   "facts": [
+    "e-skole",
+    "e-pwcskole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt sykehjem på Lagård",
+   "when": "Overleveres 15. januar 2029",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Langevann helsesenter får sykehjem, dagtilbud og nytt produksjonskjøkken. Kontrakten er signert, og første spadetak ble tatt 3. november 2026. Bygget erstatter deler av dagens bygg.",
+    "facts": [
+     "e-lang",
+     "e-kontrakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} i dag til {pop:80+:2030} i 2030. To år er kort tid til å finne og lære opp folk.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2030",
+     "e-lang"
+    ]
+   }
+  },
+  {
+   "title": "Alle skolene kan bli stående",
+   "when": "Skoleåret 2027/2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å legge ned Helleland skole, Husabø skole og ungdomstrinnet på Hellvik. Formannskapet sa nei 11. juni 2026 og ville beholde dagens skoler. Kommunestyret skulle avgjøre saken 15. juni.",
+    "facts": [
+     "e-skole",
+     "e-forslag"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Blir skolene stående, må innsparingen finnes på andre måter. Kommunedirektøren skrev at det da i hovedsak betyr færre ansatte i skolene.",
+    "facts": [
+     "e-skole",
+     "e-ansatte"
+    ]
+   }
+  },
+  {
+   "title": "Lavere lønnskostnader i alle de store tjenestene",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Begge budsjettforslagene trekker ned lønnskostnadene i oppvekst, helse og omsorg og teknisk. Samlet er kuttet mer enn dobbelt så stort i 2028 som i 2027. Kutt i driften fra 2026 i oppvekst og teknisk blir varige.",
+    "facts": [
+     "e-lonn",
+     "e-varig"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Forslagene er like her. Få vist tidlig i 2027 hvilke stillinger det gjelder, og hva innbyggerne vil merke.",
+    "facts": [
+     "e-lonn"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Færre lønnskroner når sykehjemmet trenger flere folk",
+   "kind": "analyse",
+   "text": "Kuttet i lønn er størst i 2029, samme år som sykehjemmet skal tas i bruk. Telemarksforsking venter færre folk i arbeid i Eigersund fram mot 2050, mens kommunen trenger flere. Sykefraværet er også høyt i helse og omsorg.",
+   "facts": [
+    "e-lonn",
+    "e-lang",
+    "tf",
+    "e-syk"
+   ]
+  },
+  {
+   "title": "Statlig tilskudd faller mens lånene øker",
+   "kind": "analyse",
+   "text": "Vertskommunetilskuddet er ventet å falle til omtrent en tredel fra 2026 til 2030. Låneopptaket nesten tredobles fra 2026 til 2027. I 2025 var gjelden lavere enn i landet. Det kan snu.",
+   "facts": [
+    "e-vert",
+    "e-laan",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "title": "Tallet for rensing av avløp har falt brått",
+   "kind": "analyse",
+   "text": "SSB viser at langt færre enn før er på anlegg der rensekravet er oppfylt. Samtidig kommer strengere krav fra EU. Begge budsjettforslagene har lavere investeringer i avløp i 2028 og 2029. Finn ut hva som ligger bak tallet før planen låses.",
+   "facts": [
+    "rens",
+    "ikkerens",
+    "avlop",
+    "e-avlop"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal Langevann bemannes fra 2029?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} i arbeidsfør alder i dag og SSB venter {per80:2040} i 2040. Folk må læres opp før bygget åpner.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "e-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Lag en opplæringsplan nå, med lærlinger, voksne som bytter yrke og Menn i helse",
+     "gives": "Folkene er klare når bygget er det.",
+     "costs": "Krever veiledere i en travel hverdag.",
+     "facts": [
+      "e-menn",
+      "e-lang"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Planlegg nattilsyn med sensorer og enklere journalføring sammen med de ansatte",
+     "gives": "Kan gi færre faste runder og mer tid hos beboerne.",
+     "costs": "Må prøves i dagens bygg først, og noen må følge det opp.",
+     "facts": [
+      "e-lang",
+      "e-syk"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gå gjennom langtidsfraværet i de avdelingene der det er høyest",
+     "gives": "Hver som kommer tilbake, er alt opplært.",
+     "costs": "Årsakene er ulike, og virkningen er usikker.",
+     "facts": [
+      "e-syk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Når tar dere det endelige valget om skolene?",
+   "when": "Før neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Omtrent en tredel av plassene i skolene står tomme. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i dag.",
+    "facts": [
+     "e-pwcskole",
+     "pop:6-15:2026",
+     "pop:6-15:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Bli enige om målestokken først, og avgjør så saken én gang for flere år",
+     "gives": "Familier, ansatte og bygder vet hva som gjelder.",
+     "costs": "Noen blir skuffet uansett utfall.",
+     "facts": [
+      "e-pwcskole",
+      "e-skole"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Fyll ledige rom med andre kommunale tjenester, som voksenopplæring",
+     "gives": "Kan spare leie og holde liv i byggene.",
+     "costs": "Ombygging koster, og ikke alle rom passer.",
+     "facts": [
+      "e-etterbruk",
+      "e-kart"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke råd fra PwC følger dere først?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "PwC har gått gjennom kommunen på politisk bestilling. De mener dere har for mye i gang samtidig, og ber dere starte med få tiltak.",
+    "facts": [
+     "e-pwc"
+    ]
+   },
+   "options": [
+    {
+     "field": "Ledelse",
+     "title": "Sett et tak på hvor mange store prosjekter som går samtidig",
+     "gives": "Nøkkelfolk får fullført det de har begynt på.",
+     "costs": "Noen gode ideer må vente.",
+     "facts": [
+      "e-tak"
+     ]
+    },
+    {
+     "field": "Tjenester",
+     "title": "Start med byggesakene, og bruk KI til å sjekke om søknader er komplette",
+     "gives": "SSB viser at tiden er lengre enn i landet. Innbyggerne merker en bedring fort.",
+     "costs": "En saksbehandler må fortsatt avgjøre.",
+     "facts": [
+      "byggtid12",
+      "byggtid3",
+      "e-bygg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke kunnet lese budsjettet kommunestyret skulle vedta i desember 2026. Teksten bygger på to forslag fra partiene i formannskapet. Vi nevner bare det som er likt i begge.",
+  "Vi har ikke sett kommunestyrets endelige vedtak om skolene fra juni 2026.",
+  "PwC sin rapport er rådgiverens egen vurdering. Kommunen har ikke godkjent den.",
+  "Et brått fall i rensetallet kan skyldes måling eller rapportering. Det vet vi ikke."
+ ],
+ "own_facts": {
+  "e-lang": {
+   "source": "spade",
+   "statement": "Langevann helsesenter er under bygging. Bygget skal testes høsten 2028 og overleveres 15. januar 2029.",
+   "quotes": [
+    "Høsten 2028 Testing og ferdigstillelse. Funksjonstester, befaringer, opplæring og utbedringer",
+    "15. januar 2029 Overlevering",
+    "Sist oppdatert 3. november 2026"
+   ]
+  },
+  "e-kontrakt": {
+   "source": "kontrakt",
+   "statement": "Kontrakten for Langevann helsesenter er signert. Det får sykehjem, dagtilbud, produksjonskjøkken og lokaler for helse- og omsorgstjenester, og erstatter deler av dagens bygg.",
+   "quotes": [
+    "signerte i dag kontrakten med",
+    "Prosjektet omfatter et nytt sykehjem med 60 beboerrom, dagaktivitetstilbud, produksjonskjøkken og lokaler for helse- og omsorgstjenester. Det nye helsesenteret skal erstatte deler av dagens bygningsmasse."
+   ]
+  },
+  "e-folk": {
+   "source": "fa",
+   "statement": "Forslaget fra Frp, Høyre og INP legger inn penger til bemanning av nytt sykehjem i 2029 og mer i 2030. I begge årene skal et fast beløp omdisponeres fra resten av helse og omsorg. I 2029 er de to beløpene like store. De samme linjene står i forslaget fra Ap, Sp, SV og KrF.",
+   "quotes": [
+    "Bemanning nytt sykehjem Lagård 37xx 10 000 22 000",
+    "Omdisponeringer i HO - nytt sykehjem 3xxx -10 000 -10 000"
+   ]
+  },
+  "e-fond": {
+   "source": "fa",
+   "statement": "Penger settes av i et fond til sykehjemmet hvert år fra 2027. Det samme står i forslaget fra Ap, Sp, SV og KrF.",
+   "quotes": [
+    "Avsetning demografimidler til fond sykehjem 3100 5 000 5 000 9 000 12 000 15 000"
+   ]
+  },
+  "e-laan": {
+   "source": "fa",
+   "statement": "Kommunens samlede låneopptak til investeringer øker fra 2026 til 2027 til nesten tre ganger så mye. I forslaget fra Ap, Sp, SV og KrF er det noe høyere enn i dette. Lånene blir mindre igjen fra 2028.",
+   "quotes": [
+    "Sum finansiering ved låneopptak 89 700 248 750 118 000 52 300 40 300"
+   ]
+  },
+  "e-lonn": {
+   "source": "fb",
+   "statement": "Lønnskostnadene skal ned hvert år fra 2027 i kultur og oppvekst, helse og omsorg, teknisk og sentraladministrasjonen. Kuttet er størst i 2029. De samme linjene står i forslaget fra Frp, Høyre og INP.",
+   "quotes": [
+    "HØP27 - Lønnsreduksjoner 2100 -4 000 -8 500 -10 500 -8 500",
+    "HØP27 - Lønnsreduksjoner 3100 -4 000 -8 500 -10 500 -8 500",
+    "HØP27 - Lønnsreduksjoner 6100 -2 000 -3 000 -3 000 -3 000",
+    "HØP27 - Lønnsreduksjoner 1100 -63 -757 -501 -721"
+   ]
+  },
+  "e-varig": {
+   "source": "fb",
+   "statement": "Kutt i driften som i 2026 var ført som midlertidige i kultur og oppvekst og i teknisk, er ført som varige fra 2027. Det samme står i forslaget fra Frp, Høyre og INP.",
+   "quotes": [
+    "Varige driftsreduksjoner -18 301 -18 301 -18 301 -18 301",
+    "Driftsreduksjoner 2103 -18 301",
+    "Omstilling/reduksjon drift 6108 -8 330 -8 330 -8 330 -8 330"
+   ]
+  },
+  "e-vert": {
+   "source": "fa",
+   "statement": "Vertskommunetilskuddet fra staten er ventet å falle hvert år fram til 2030. Da er det omtrent en tredel av beløpet i 2026.",
+   "quotes": [
+    "Vertskommunetilskudd 8045 -37 015 -29 996 -23 997 -17 998 -11 998"
+   ]
+  },
+  "e-avlop": {
+   "source": "fb",
+   "statement": "Investeringene i avløp er lavere i 2028 og 2029 enn i 2027, og høyere igjen i 2030. Tallene er de samme i begge forslagene.",
+   "quotes": [
+    "Avløpssektoren 11 200 11 500 8 500 7 500 17 000"
+   ]
+  },
+  "e-forslag": {
+   "source": "sak",
+   "statement": "Kommunedirektøren foreslo å legge ned Helleland skole og Husabø skole og flytte ungdomstrinnet på Hellvik fra skoleåret 2027/2028. Kommunestyret skulle behandle saken 15. juni 2026.",
+   "quotes": [
+    "Ungdomstrinnet ved Hellvik skole flyttes til Lagård ungdomsskole fra skoleåret 2027-2028.",
+    "Helleland skole vedtas lagt ned, og elevene flyttes til Grøne Bråden skole fra skoleåret",
+    "Husabø skole vedtas lagt ned, og elevene blir fordelt mellom Grøne Bråden skole og",
+    "Kommunestyret                                       15.06.2026"
+   ]
+  },
+  "e-ansatte": {
+   "source": "sak",
+   "statement": "Kommunedirektøren skrev at en innsparing uten endring i skolene i hovedsak må skje ved færre ansatte i skolene.",
+   "quotes": [
+    "reduksjon i personellkostnader. Dette innebærer færre ansatte i skolene, enten gjennom naturlig"
+   ]
+  },
+  "e-etterbruk": {
+   "source": "sak",
+   "statement": "Kommunedirektøren nevnte at voksenopplæringen kunne flytte inn i Husabø skole hvis den ble lagt ned, slik at kommunen sparer leie.",
+   "quotes": [
+    "Husabø skole: Her kan et alternativ være å flytte voksenopplæringen til lokalene, for",
+    "å frigjøre midler som er brukt til leie av lokaler."
+   ]
+  },
+  "e-skole": {
+   "source": "fs",
+   "statement": "Formannskapet vedtok 11. juni 2026 å foreslå at dagens skolestruktur videreføres. Ingen stemte for kommunedirektørens forslag.",
+   "quotes": [
+    "Kommunedirektørens forslag falt med 0 stemmer for forslaget.",
+    "Dagens skolestruktur videreføres."
+   ]
+  },
+  "e-kart": {
+   "source": "fs",
+   "statement": "Formannskapet ba om en samlet oversikt over lokaler kommunen eier, leier eller ikke bruker fullt ut.",
+   "quotes": [
+    "Kartleggingen skal redegjøre for kommunalt eide lokaler som er i bruk, kommunalt eide lokaler som er ubrukte/delvis ubrukte, samt lokaler som kommunen leier."
+   ]
+  },
+  "e-pwcskole": {
+   "source": "anb",
+   "statement": "PwC skriver at omtrent to tredeler av plassene i grunnskolen er i bruk. Skolene er utredet flere ganger, og PwC råder kommunen til å bruke det den vet og avklare saken politisk.",
+   "quotes": [
+    "Kommunens samlede kapasitetsutnyttelse i grunnskolen er",
+    "om lag 67 prosent, med betydelige variasjoner mellom",
+    "å avklare framtidig skolestruktur. Kommunen bør ikke starte"
+   ]
+  },
+  "e-pwc": {
+   "source": "pwc",
+   "statement": "PwC mener for mange tiltak samtidig og begrenset kapasitet svekker evnen til å gjennomføre. Kommunen bør starte med et begrenset antall tiltak.",
+   "quotes": [
+    "Organisasjonsgjennomgangen er en omforent politisk bestilling.",
+    "og høy innsatsvilje. Samtidig svekkes gjennomføringskraften av driftspress, for mange parallelle",
+    "Kommunen bør starte med et begrenset antall tiltak, avklare ansvar og nødvendig leder-, fag- og",
+    "gjennomføring. Kapasitetsutfordringene som er identifisert i gjennomgangen gjelder også flere av"
+   ]
+  },
+  "e-tak": {
+   "source": "pwc",
+   "statement": "PwC råder kommunen til å sette et tak på hvor mange nye tiltak som går samtidig, og til å utsette eller stoppe noe når kapasiteten ikke strekker til.",
+   "quotes": [
+    "nye initiativer starter. Innfør et kapasitetsbudsjett og et tak på samtidige initiativer, og vær forberedt på å"
+   ]
+  },
+  "e-bygg": {
+   "source": "pwc",
+   "statement": "PwC peker på byggesak som ett av områdene der arbeidsmåten bør bedres først.",
+   "quotes": [
+    "Prioriter prosesser med dokumenterte utfordringer, blant annet byggesak, boligsosialt arbeid og"
+   ]
+  },
+  "e-syk": {
+   "source": "pwc",
+   "statement": "Sykefraværet er høyest i kultur og oppvekst og i helse og omsorg. Det meste er langtidsfravær.",
+   "quotes": [
+    "I første tertial 2026 var fraværet høyest i",
+    "kultur og oppvekst med 10,2 prosent og i helse og omsorg med 9,6 prosent.",
+    "peker derfor først og fremst mot langtidsfraværet som den sentrale kapasitetsutfordringen."
+   ]
+  },
+  "e-menn": {
+   "source": "arkiv",
+   "statement": "Eigersund er med i Menn i helse, der arbeidssøkende menn kan ta fagbrev som helsefagarbeider.",
+   "quotes": [
+    "Menn i helse i samarbeid med Eigersund kommune, Rogaland fylkeskommune og Nav søker nå etter arbeidssøkende menn"
+   ]
+  }
+ },
+ "own_sources": {
+  "spade": {
+   "title": "Første spadestikk for Langevann helsesenter, 3. november 2026",
+   "url": "https://www.eigersund.kommune.no/nyheter/2026-11-03-forste-spadestikk-for-langevann-helsesenter",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "kontrakt": {
+   "title": "Avtalen om bygging av Langevann helsesenter signert, 16. oktober 2026",
+   "url": "https://www.eigersund.kommune.no/nyheter/2026-10-16-avtalen-om-bygging-av-langevann-helsesenter-signert",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "fa": {
+   "title": "Forslag fra Frp, Høyre og INP til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.eigersund.kommune.no/download/18.4f4c14561a1f89f533c2219/1795684813799/Forslag%20%20INP%20+%20FRP%20+H.pdf",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "fb": {
+   "title": "Forslag fra Ap, Sp, SV og KrF til budsjett 2027 og økonomiplan 2027–2030",
+   "url": "https://www.eigersund.kommune.no/download/18.4f4c14561a1f89f533c221a/1795684813832/Forslag%20%20AP+KRF+SV+V.pdf",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "sak": {
+   "title": "Skolebruksplan 2026–2036, saksframlegg 26. mai 2026",
+   "url": "https://www.eigersund.kommune.no/download/18.2d4f8d7219e635b0f2658a/1779868195157/000+Skolebruksplan+2026+-+2036+(DokID+1196038).pdf",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "fs": {
+   "title": "Formannskapets behandling av skolebruksplanen, 11. juni 2026",
+   "url": "https://www.eigersund.kommune.no/nyheter/2026-06-11-formannskapets-behandling-av-skolebruksplanen",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  },
+  "anb": {
+   "publisher": "PwC for Eigersund kommune",
+   "title": "Helhetlig organisasjonsgjennomgang: anbefalte tiltak, 26. oktober 2026",
+   "url": "https://www.eigersund.kommune.no/download/18.c02152d1a1a19781612d4d/1794311705668/26.10.26_PwC_Anbefalinger_Eigersund.pdf",
+   "read_on": "2026-12-24"
+  },
+  "pwc": {
+   "publisher": "PwC for Eigersund kommune",
+   "title": "Helhetlig organisasjonsgjennomgang: sluttrapport, 26. oktober 2026",
+   "url": "https://www.eigersund.kommune.no/download/18.4bf135121a1a1838e401157/1793877410784/Sluttrapport%20PwC%20Eigersund%20kommune%2026-10-2026.pdf",
+   "read_on": "2026-12-24"
+  },
+  "arkiv": {
+   "title": "Nyhetsarkiv: Menn søkes!, 21. desember 2026",
+   "url": "https://www.eigersund.kommune.no/nyhetsarkiv",
+   "publisher": "Eigersund kommune",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -1,0 +1,498 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparekravet er under halvparten av måltallet, og sentrum venter på flomtunnelen.",
+  "facts": [
+   "so-spar",
+   "so-bolig"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo et budsjett for 2027 med negativt netto driftsresultat. Det betyr at det mangler penger når drift, renter og avdrag er betalt. Sparepenger skal dekke det.",
+   "facts": [
+    "so-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Sparekravet for 2027 er under halvparten av måltallet i kommunens egen omstillingsplan. Gjelden er ventet å gå fra litt under kommunens grense i 2027 til mer enn ett års inntekter i 2030.",
+   "facts": [
+    "so-spar",
+    "so-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "To saker avgjør mye på lang sikt: om flomtunnelen gjør det mulig å bygge for eldre i sentrum, og hva som skal komme etter steinuttaket i Rekefjord.",
+   "facts": [
+    "so-bolig",
+    "so-rek"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Strengere kontroll før stillinger lyses ut",
+   "when": "I 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet gikk 25. november 2026 inn for at kommunedirektørens ledergruppe skal vurdere hver ledig stilling før den lyses ut. Det ba også om en sak om færre årsverk fram mot 2030.",
+    "facts": [
+     "so-still",
+     "so-arsverk",
+     "so-horing"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Saken skal komme før sommerferien 2027. Da må dere si hvilke oppgaver som skal bort, ikke bare hvor mange stillinger.",
+    "facts": [
+     "so-arsverk"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt på boliger",
+   "when": "Fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "I forslaget er satsen for boliger og fritidsboliger uendret i 2027, men øker senere i planen.",
+    "facts": [
+     "so-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Inntekten er regnet med i planen. Sier dere nei til økningen, må flere millioner i året finnes et annet sted.",
+    "facts": [
+     "so-skatt2"
+    ]
+   }
+  },
+  {
+   "title": "SFO: mer gratis tid, men kortere dager",
+   "when": "Fra høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å fjerne ferie-SFO, korte ned ettermiddagen og samle SFO på ett sted. Formannskapet la inn penger til ferie-SFO igjen. Staten gjør deler av SFO-uka gratis også på fjerde trinn fra 1. august 2027.",
+    "facts": [
+     "so-sfo",
+     "so-feriesfo",
+     "sfo"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere er i en av sonene som får den nye ordningen. Foreldrene bør få vite om alt dette samlet og i god tid.",
+    "facts": [
+     "sfo",
+     "tf",
+     "so-sfo"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flomtunnelen er også en sak om eldre",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Kommunen skriver at den er helt avhengig av et flomtiltak for å bygge aldersvennlige boliger i sentrum. Investeringsplanen har penger til tunnelen i 2027, men ingen i årene etter.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "so-bolig",
+    "so-tunnel"
+   ]
+  },
+  {
+   "title": "Sparepengene er store, men lite er fritt",
+   "kind": "analyse",
+   "text": "SSB viser et disposisjonsfond, altså sparepenger, på {key:free_reserve:2025} prosent av inntektene. Nesten alt ligger i kraftandelsfondet. Hele den ventede gevinsten derfra skal tas ut hvert år, og kommunen ser en fare for at fondet taper verdi.",
+   "facts": [
+    "key:free_reserve:2025",
+    "so-fond",
+    "so-gevinst"
+   ]
+  },
+  {
+   "title": "Færre i arbeid og et steinuttak som tar slutt",
+   "kind": "analyse",
+   "text": "Tallet på sysselsatte som bor hos dere, er ventet å falle fram mot 2050. Kommunen venter samtidig at steinuttaket i Rekefjord stanser om ti til tolv år. Nye arbeidsplasser må planlegges lenge før det.",
+   "facts": [
+    "tf",
+    "so-rek"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal resten av innsparingen komme fra?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at innsparing ut over nivået i 2027 vil bety færre årsverk. Hvilke skal avklares i 2027.",
+    "facts": [
+     "so-mer"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La digitale verktøy og KI ta brev, referater og enkel saksbehandling",
+     "gives": "Kan gi færre timer til papirarbeid. Formannskapet har alt bedt om en slik sak.",
+     "costs": "Krever opplæring, og gevinsten kommer sjelden første året.",
+     "facts": [
+      "so-ki"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Samle tjenester i færre bygg og selg dem dere ikke trenger",
+     "gives": "Mindre renhold, strøm og vedlikehold hvert år.",
+     "costs": "Lag og foreninger kan miste lokaler og må få et annet sted.",
+     "facts": [
+      "so-ki",
+      "so-eiendom"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del brannvakt og andre små fagområder med nabokommunene",
+     "gives": "Færre vakter å dekke alene.",
+     "costs": "Beredskapen må være like god, og det tar tid å bli enige.",
+     "facts": [
+      "so-ki"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere hvis flomtunnelen drar ut?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Søknaden om penger ligger hos NVE, og en innsigelse fra Statsforvalteren er ikke løst. Behovet for boliger vokser imens.",
+    "facts": [
+     "so-status",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Finn tomter nær sentrum som er trygge for flom i dag",
+     "gives": "Noen boliger kan bygges uten å vente.",
+     "costs": "Kan gi lengre vei til butikk og tjenester.",
+     "facts": [
+      "so-bolig"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Hjelp folk å gjøre boligen de har, enklere å bli gammel i",
+     "gives": "Flere kan bo hjemme lenger, og det kan starte nå.",
+     "costs": "Hjelp til folk som bor spredt, tar fortsatt mye reisetid.",
+     "facts": [
+      "so-bolig"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Avklar hva dere selv kan betale av tunnelen",
+     "gives": "Dere vet hva dere kan si ja til når NVE svarer.",
+     "costs": "Gjelden er allerede på vei over egen grense.",
+     "facts": [
+      "so-status",
+      "so-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Vallnesbruddet brukes til?",
+   "when": "Før neste arealplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Bedriften vil fylle bruddet med behandlet avfall. Kommunen har svart at flere løsninger må utredes først, og har skrevet til departementet.",
+    "facts": [
+     "so-noah",
+     "so-noah2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Areal",
+     "title": "Start utredningen av etterbruk nå",
+     "gives": "Dere har egne svar klare når bedriften kommer tilbake.",
+     "costs": "Tar tid og penger fra andre plansaker.",
+     "facts": [
+      "so-noah"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Gjør Tellenes klart for nye bedrifter først",
+     "gives": "Gir flere bein å stå på, uansett hva som skjer i Rekefjord.",
+     "costs": "Løser ikke hva bruddet skal bli.",
+     "facts": [
+      "so-tellenes",
+      "so-rek"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag og formannskapets innstilling, men ikke funnet kommunestyrets vedtak. Møtet var satt til 10. desember 2026.",
+  "Gjelden, skatten og gevinsten fra fondet er anslag. Et dårlig år på børsen endrer bildet.",
+  "Måltallet for innsparing bygger på prognoser og er ikke det samme som underskuddet i 2027.",
+  "Kommunen er liten, så noen få flyttinger påvirker framskrivingene."
+ ],
+ "own_facts": {
+  "so-res": {
+   "source": "so-utv",
+   "statement": "Kommunedirektøren foreslo et budsjett for 2027 med negativt netto driftsresultat. Mer hentes fra fond enn det som settes av.",
+   "quotes": [
+    "Kommunedirektørens budsjettforslag for 2027 foreslås vedtatt med et negativt netto driftsresultat",
+    "Sum disponeringer eller dekning av netto driftsresultat | 4 767 | -1 684 | 2 482 | 2 565 | 7 677"
+   ]
+  },
+  "so-spar": {
+   "source": "so-omst",
+   "statement": "Kravet til innsparing i 2027 er under halvparten av måltallet samme år. I 2030 er kravet halvparten av måltallet.",
+   "quotes": [
+    "Totalt | 10 100 000 | 14 100 000 | 18 250 000 | 20 000 000",
+    "Måltall | 23 900 000 | 35 800 000 | 40 000 000 | 40 000 000"
+   ]
+  },
+  "so-gjeld": {
+   "source": "so-utv",
+   "statement": "Netto lånegjeld er like under kommunens grense i 2027 og over ett års inntekter i 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 80,0 % | 79,4 % | 102,2 %"
+   ]
+  },
+  "so-horing": {
+   "source": "so-hor",
+   "statement": "Formannskapet behandlet budsjettet 25. november 2026 og innstilte på kommunedirektørens forslag med endringer. Kommunestyret skulle vedta det 10. desember.",
+   "quotes": [
+    "Budsjettet var oppe til behandling i formannskapet 25/11",
+    "Budsjettforslaget skal endelig vedtas i kommunestyret 10/12."
+   ]
+  },
+  "so-still": {
+   "source": "so-felles",
+   "statement": "Formannskapets innstilling innfører skjerpet stillingskontroll i 2027. Ledige stillinger skal drøftes i kommunedirektørens ledergruppe, som avgjør om de lyses ut. Det er ikke en generell ansettelsesstopp.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren innføre skjerpet stillingskontroll i 2027.",
+    "Ledige stillinger løftes til kommunedirektøren. Kommunedirektørens ledergruppe",
+    "drøfter og beslutter om en stilling skal lyses ut eksternt"
+   ]
+  },
+  "so-arsverk": {
+   "source": "so-felles",
+   "statement": "Formannskapets innstilling ber om en sak før sommerferien 2027 om færre årsverk fram mot 2030, ut over kuttene som alt ligger i forslaget. Kuttene skal helst tas i oppgaver som ikke er lovpålagte.",
+   "quotes": [
+    "Kommunestyret ber om en sak før sommerferien 2027 på reduksjon i årsverk fram",
+    "mot 2030, ut over stillingskutt som allerede ligger i kommunedirektørens forslag til",
+    "Reduksjonen skal fortrinnsvis skje ved kutt i ikke-lovpålagte"
+   ]
+  },
+  "so-skatt": {
+   "source": "so-hoved",
+   "statement": "I kommunedirektørens forslag er eiendomsskatten på boliger og fritidsboliger uendret fra 2026 til 2027 og øker videre i planperioden.",
+   "quotes": [
+    "I kommunedirektørens budsjettforslag holdes eiendomsskatt og bunnfradag uendret fra 2026 til 2027, men stiger med 1 promille videre i planperioden for boliger og fritidseiendom."
+   ]
+  },
+  "so-skatt2": {
+   "source": "so-svar",
+   "statement": "Uten økt eiendomsskatt på boliger og fritidsboliger blir inntektene flere millioner kroner lavere i året fra 2028.",
+   "quotes": [
+    "Ved å beholde eiendomsskatt på 2 promille ville inntektene blitt redusert med 2,8 millioner i 2028 og 5,6 millioner i 29 og 30."
+   ]
+  },
+  "so-sfo": {
+   "source": "so-omst",
+   "statement": "Kommunedirektøren foreslo å fjerne ferie-SFO, samle SFO på én base og redusere åpningstiden om ettermiddagen.",
+   "quotes": [
+    "Fjerne ferie SFO, flytte til en base, redusere åpningstid ettermiddag"
+   ]
+  },
+  "so-feriesfo": {
+   "source": "so-felles",
+   "statement": "Formannskapets innstilling øker rammen til skolen på grunn av ferie-SFO, med halvårsvirkning i 2027.",
+   "quotes": [
+    "Økt ramme til skolen pga. ferie-",
+    "SFO (halvårsvirkning i 2027)"
+   ]
+  },
+  "so-bolig": {
+   "source": "so-omst",
+   "statement": "Kommunen skriver at den er helt avhengig av et flomtiltak for å kunne bygge i sentrum og få flere aldersvennlige boliger nær tjenestene.",
+   "quotes": [
+    "For å sikre nødvendig samfunnsutvikling av sentrumsområdene med flere aldersvennlige boliger i nærheten til kommunale tjenester er vi helt avhengig av et flomtiltak som gjør det mulig å bygge på områdene i sentrum."
+   ]
+  },
+  "so-tunnel": {
+   "source": "so-vedtak",
+   "statement": "Flomtunnelen har penger i investeringsplanen for 2027, men ingen i 2028, 2029 og 2030.",
+   "quotes": [
+    "Flomsikring - flomtunell | 0 | 1 600 | 500 | 0 | 0 | 0"
+   ]
+  },
+  "so-status": {
+   "source": "so-omst",
+   "statement": "En innsigelse fra Statsforvalteren til planen for flomtunnelen gjenstår. Kommunen har søkt NVE om penger til prosjektet.",
+   "quotes": [
+    "Her gjenstår en siste innsigelse fra Statsforvalteren og en er i dialog om løsning.",
+    "Videre har en sendt søknad til NVE om finansiering av prosjektet."
+   ]
+  },
+  "so-fond": {
+   "source": "so-hoved",
+   "statement": "Ved utgangen av 2027 ligger nesten hele disposisjonsfondet i kraftandelsfondet. Det generelle disposisjonsfondet er på et lavt nivå.",
+   "quotes": [
+    "Generelt disposisjonsfond | 6 450 | 0 | -2 618 | 3 832",
+    "Kraftandelsfondet | 77 979 | 0 | 0 | 77 979",
+    "Det generelle disposisjonsfondet er på et lavt nivå i starten av økonomiplanperioden."
+   ]
+  },
+  "so-gevinst": {
+   "source": "so-hoved",
+   "statement": "Hele den ventede gevinsten fra kraftandelsfondet skal tas ut. Kommunen skriver at det er en risiko for at fondets verdi svekkes over tid når dette gjentas hvert år.",
+   "quotes": [
+    "Det budsjetteres derfor med å ta ut hele den forventede gevinsten på 13 millioner fra kraftandelsfondet",
+    "Når tilsvarende uttak videreføres gjennom økonomiplanperioden, er det derfor risiko for at fondets realverdi svekkes over tid."
+   ]
+  },
+  "so-rek": {
+   "source": "so-omst",
+   "statement": "Driftsplaner viser at steinuttaket til Rekefjord Stone vil opphøre om ti til tolv år. Bedriften er en av to hjørnesteinsbedrifter.",
+   "quotes": [
+    "samtidig viser driftsplaner at videre drift av området vil opphøre om anslagsvis 10-12 år",
+    "Kommunen har i dag to større hjørnesteinsbedrifter, Rekefjord Stone og Titania."
+   ]
+  },
+  "so-tellenes": {
+   "source": "so-omst",
+   "statement": "Kommunen vil prioritere utvikling av Tellenes næringsområde høyt i 2027.",
+   "quotes": [
+    "I 2027 blir dette et høyt prioritert prosjekt for kommunen. Det er stor interesse for arealene"
+   ]
+  },
+  "so-mer": {
+   "source": "so-svar",
+   "statement": "Innsparing ut over nivået i 2027 vil innebære færre årsverk. Hvilke det blir, skal avklares i 2027.",
+   "quotes": [
+    "Videre innsparinger utover dette nivået vil innebære reduksjon i årsverk. Hvilke konkrete årsverk dette blir må avklares i 2027."
+   ]
+  },
+  "so-ki": {
+   "source": "so-felles",
+   "statement": "Formannskapets innstilling ber om egne saker om samling av tjenester og bedre bruk av kommunale bygg, om samarbeid om brannvakt, og om hva som kan forenkles med digitalisering og kunstig intelligens.",
+   "quotes": [
+    "Kommunestyret ber om en sak som vurderer samlokalisering og mer effektiv og",
+    "brannvaktordning, f.eks. ved å inngå samarbeid med andre kommuner",
+    "forenkles gjennom digitalisering, automatisering og bruk av kunstig intelligens."
+   ]
+  },
+  "so-eiendom": {
+   "source": "so-omst",
+   "statement": "Kommunedirektøren foreslo flere kommunale eiendommer for salg i 2027. Et av byggene brukes av lag og foreninger.",
+   "quotes": [
+    "foreslår administrasjonen at følgende eiendom skal vurderes for salg eller avhending i 2027",
+    "Lokalene benyttes i dag av ulike lag og foreninger i Sokndal"
+   ]
+  },
+  "so-noah": {
+   "source": "so-brev",
+   "statement": "Bedriften sendte et nytt forslag i oktober 2026 om å legge behandlet avfall i Vallnesbruddet. Kommunen svarte at andre løsninger må utredes, og viste til neste revisjon av arealplanen.",
+   "quotes": [
+    "Bedriften sendte kommunen nytt planinitiativ i oktober 2026 for deponering av «behandlet",
+    "avfall» i Vallnesbruddet.",
+    "Kommunen har på bakgrunn av dette henvist NOAH til neste revidering av",
+    "alternativer for etterbruk må identifiseres, utredes og vurderes opp mot hverandre"
+   ]
+  },
+  "so-noah2": {
+   "source": "so-nyhet",
+   "statement": "Bedriften skrev til Klima- og miljødepartementet 10. desember 2026, og kommunen har sendt sitt eget brev dit.",
+   "quotes": [
+    "NOAH sendte brev til Klima- og Miljødepartementet 10.12.26.",
+    "har kommunen vurdert det som nødvendig å sende eget brev til Klima- og Miljødepartementet med utfyllende opplysninger"
+   ]
+  }
+ },
+ "own_sources": {
+  "so-utv": {
+   "publisher": "Sokndal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/sokndal/bm-2027-budsjett27#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "so-vedtak": {
+   "publisher": "Sokndal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Budsjettvedtak og oversikter",
+   "url": "https://pub.framsikt.net/2027/sokndal/bm-2027-budsjett27#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "so-hoved": {
+   "publisher": "Sokndal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/sokndal/bm-2027-budsjett27#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "so-omst": {
+   "publisher": "Sokndal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Planlagte omstillingstiltak",
+   "url": "https://pub.framsikt.net/2027/sokndal/bm-2027-budsjett27#/generic/summary/5a516702-2f76-4614-ad7d-39b8febdc7df-cn",
+   "read_on": "2026-12-24"
+  },
+  "so-svar": {
+   "publisher": "Sokndal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: Politiske spørsmål og svar",
+   "url": "https://pub.framsikt.net/2027/sokndal/bm-2027-budsjett27#/generic/summary/introduction/1eac1ecc-6706-45a7-8da5-c82a23c024e5-cn",
+   "read_on": "2026-12-24"
+  },
+  "so-hor": {
+   "publisher": "Sokndal kommune",
+   "title": "Høring: Årsbudsjett 2027 og handlings- og økonomiplan 2027–2030",
+   "url": "https://www.sokndal.kommune.no/aktuelt/horing-arsbudsjett-2027-og-handlings-og-okonomiplan-2027-2030.13225.aspx",
+   "read_on": "2026-12-24"
+  },
+  "so-felles": {
+   "publisher": "Sokndal kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, fellesforslag innstilt av formannskapet",
+   "url": "https://www.sokndal.kommune.no/_f/p1/id096d3e9-103d-48cf-b638-143c3c26d503/budsjett-og-okonomiplan-2027-2030_fellesforslag_innstilt.pdf",
+   "read_on": "2026-12-24"
+  },
+  "so-brev": {
+   "publisher": "Sokndal kommune",
+   "title": "Brev til Klima- og miljødepartementet om Vallnesbruddet, 17. desember 2026",
+   "url": "https://www.sokndal.kommune.no/_f/p1/i903bf3a3-c235-4250-b5eb-defdc1992fb9/vedrorende-vallnes-bruddet-i-sokndal-kommune-og-noah-sitt-planinitiativ.pdf",
+   "read_on": "2026-12-24"
+  },
+  "so-nyhet": {
+   "publisher": "Sokndal kommune",
+   "title": "Rekefjord Øst og Vallnesbruddet, brev til departementet",
+   "url": "https://www.sokndal.kommune.no/aktuelt/rekefjord-ost-og-vallnesbruddet-brev-til-departementet.13311.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}
