@@ -20,6 +20,7 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish import api
 from ogl_publish.decisionsheet import sections_fingerprint
 from ogl_publish.export import export
 from ogl_publish.steps import decisionsheet
@@ -61,7 +62,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "skjemaeier", "folkevalgt"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "kommunejurist", "skjemaeier", "folkevalgt"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -142,6 +143,13 @@ FAULTS = {
     "a notice that says what the client must do": ('p(agency ? "Lovdataene sier ikke hva', 'p("Du må sende inn skjemaet på nytt."); p(agency ? "Lovdataene sier ikke hva', "WB-N2", "nothing but the reader's own words"),
     "the reader's reasons sent to the client": ('if (filled(s.due)) mine(", når", s.due, "due");', 'if (filled(s.due)) mine(", når", s.due, "due"); mine("", s.why, "due");', "WB-N2", "why the reader chose this"),
     "a form left out without a word": ('if (m.forms && forms.length && forms.length < m.forms.length)', 'if (false)', "WB-N2", "a form that is taken out"),
+    "another day told as the one the reader judged on": ('r => day(t.said.get(r.id).on)]', 'r => "1.1.2020"]', "WB-J1", "only what the reader marked"),
+    "a list that has lost what is not judged": ('table(t.left, "left"', 'table(t.left.slice(1), "left"', "WB-J1", "W-04 nothing is chosen beforehand"),
+    "the last change of the law left out": ("...news] };", "] };", "WB-J1", "what the last change of the law did"),
+    "the reader's follow-up lost": ('[section, words, verdict, next, on, by, where]', '[section, words, verdict, on, by, where]', "WB-J1", "W-08 how a duty is followed up"),
+    "a list of duties called complete": ('"Listen er ikke komplett. En plikt kan stå i en paragraf som ikke nevner kommunen."', '"Listen er komplett."', "WB-J2", "the list is never called complete"),
+    "a copied row that does not say it is not validated": ('UNCHECKED = ", ikke validert"', 'UNCHECKED = ""', "WB-J2", "W-02 each row in the text says that the find is not validated"),
+    "how much is found left out": ('    say(measured(m), null);', '', "WB-J2", "W-09 the page and the text say what share"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'p("Tallene gjelder " + m.kommune + ".", "kostnad"); if', "WB-H2", "the text has the kommune's own figures"),
     "a check that claims to have read the paper": ('const NOT_READ = "Forvaltningstvilling Norge har ikke sett sakspapirene. Svarene er dine egne.";', 'const NOT_READ = "Vi har gått gjennom sakspapirene.";', "WB-V2", "the page and the text say that nobody has seen the paper"),
@@ -204,14 +212,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHNSFV"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2", "WB-V1", "WB-V2", "WB-V3")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHJNSFV"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-J1", "WB-J2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2", "WB-V1", "WB-V2", "WB-V3")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
-    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHNSFV"} == {"not built"}
-    assert "19 of 23 cases pass, 0 fail, 0 not judged, 4 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHJNSFV"} == {"not built"}
+    assert "21 of 23 cases pass, 0 fail, 0 not judged, 2 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
@@ -604,3 +612,97 @@ def test_a_phone_hides_the_number_of_a_step_from_the_eye_only():
     phone = next(line for line in (source / "styles.css").read_text(encoding="utf-8").splitlines() if ".wb-steps .wb-n{" in line)
     rule = phone.split(".wb-steps .wb-n{")[1].split("}")[0]
     assert "max-width:30rem" in phone and "clip-path" in rule and "display:none" not in rule
+
+
+# --- the workbench for a kommune's jurist, on the plain functions ----------------------------------------------------------
+
+def duties(then: str, first=(), more=(), kind: str = "law"):
+    report = re.search(r"const dutyList = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8"), re.S).group(0)
+    return section_report(f"""(() => {{ const changeWords = (kind, href) => href, moreWords = r => r.words, sentencesOf = list => list,  dutyRemarks = () => "", moreRemarks = () => "", byModel = r => r.found_by.includes("model"), otherBoards = () => null, UNNAMED = "som KI mener";
+      {report}
+      const D = dutyList, d = {{ name: "Prøveloven", title: "Plikter i prøveloven", kind: {json.dumps(kind)}, rows: D.rowsOf({json.dumps(list(first))}, {json.dumps(list(more))}, "Prøveloven"), hasMore: true, address: r => "https://lovdata.no/lov/x/" + r.number, code: "", areas: [], facts: [] }};
+      const s = D.empty(), mark = (id, verdict, words) => {{ s.marks = D.put(s.marks, id, verdict, "2026-12-24", D.markOf(words)); }};
+      const table = heading => {{ const b = D.textOf(d, s, "2026-12-24"), i = b.findIndex(x => x.text === heading), rest = b.slice(i + 1), end = rest.findIndex(x => x.kind === "part"); return (rest.slice(0, end).find(x => x.kind === "table") || {{ rows: [] }}).rows; }}; return {then}; }})()""")
+
+
+def possible(number: int, *words: str) -> dict:
+    return {"section_id": f"section:x:{number}", "section_number": str(number), "section_title": "Prøving", "chapter_title": None, "ordinal": number, "statements": [{"sentence": w} for w in words], "levels": ["kommune"]}
+
+
+def other(number: int, words: str, by: str = "words") -> dict:
+    return {**possible(number), "words": [words], "found_by": [by], "generated_by": {"model": "Prøvemodell", "version": "1"}, "written_on": "2026-12-22"}
+
+
+@needs_node
+def test_the_last_change_of_the_law_is_told_with_the_sections_on_the_list_and_never_guessed():
+    def change(number: int, *roles: str, day: str | None = "2026-12-21") -> dict:
+        return {"act_id": "law:2026-12-21-97", "act_href": "lov/2026-12-21-97", "section_id": f"section:x:{number}", "in_force": day, "roles": list(roles)}
+
+    def told(*changes: dict) -> str:
+        return duties(f"D.changesOf([...d.rows.program], {json.dumps(changes)}, []).map(c => c.text).join(' | ')", first=[possible(n, "Kommunen skal prøve.") for n in range(1, 9)])
+
+    assert told() == ""
+    assert told(change(2, "amending_act"), change(99, "amending_act")).endswith("På listen gjelder endringen § 2.") and "med virkning fra" in told(change(2, "amending_act"))
+    assert "med virkning" not in told(change(2, "amending_act", day=None))
+    assert told(change(2, "reference")).endswith("Lovdatas merknader sier ikke at den endret noen av paragrafene på listen.")
+    assert told(*(change(n, "amending_act") for n in range(1, 8))).endswith("§ 1, § 2, § 3, § 4, § 5 og 2 til.")
+
+
+@needs_node
+def test_the_share_told_for_the_duties_is_the_one_the_contract_of_the_route_tells():
+    found = re.search(r"first list has (\d+) per cent in laws and (\d+) per cent", api.MORE_DUTIES_MEASURED)
+    more = re.search(r"second set of rules (\d+) and (\d+)", api.MORE_DUTIES_MEASURED)
+    assert duties("[D.FOUND_IN_TEST.law, D.FOUND_IN_TEST.forskrift, D.WITH_MORE_WORDS.law, D.WITH_MORE_WORDS.forskrift]") == [int(n) for n in (*found.groups(), *more.groups())]
+    register = re.search(r"the lists had about (\d+) per cent of the duties in laws, and about (\d+) per cent in the six regulations", api.MORE_DUTIES_MEASURED)
+    assert duties("[D.IN_REGISTER.law, D.IN_REGISTER.forskrift]") == [int(n) for n in register.groups()]
+    assert "79 av 100" in duties("D.checked(d).text") and "65 av 100 paragrafer med en plikt i de seks forskriftene" in duties("D.checked(d).text", kind="forskrift")
+    assert "52 av 100" in duties("D.measured(d).text") and "45 av 100 paragrafer med en plikt i forskrifter" in duties("D.measured(d).text", kind="forskrift")
+
+
+@needs_node
+def test_a_section_whose_words_have_changed_since_the_verdict_is_told_and_keeps_the_verdict():
+    rows = [possible(1, "Kommunen skal prøve."), possible(2, "Kommunen skal føre register.")]
+    act = '(mark("section:x:1", "duty", ["Kommunen skal prøve litt."]), mark("section:x:2", "duty", ["Kommunen skal føre register."]), '
+    assert [r[2] for r in duties(act + 'table("PLIKTER VI HAR BEKREFTET"))', rows)] == ["Plikt for oss (ordene er endret etterpå)", "Plikt for oss"]
+    assert "Ordene er endret i 1 paragraf etter at du vurderte dem. Se på dem igjen." in duties(act + "D.missingOf(d, s))", rows)
+
+
+@needs_node
+def test_a_judged_section_that_is_gone_from_the_list_is_told():
+    said = duties('(mark("section:x:9", "duty", ["Noe"]), [D.missingOf(d, s), table("PLIKTER VI HAR BEKREFTET")])', [possible(1, "Kommunen skal prøve.")])
+    assert "1 paragraf du har vurdert, står ikke i listen lenger. De er ikke med i teksten." in said[0] and said[1] == []
+
+
+@needs_node
+def test_the_rows_stand_in_the_order_of_the_law_and_say_who_found_each():
+    rows = duties('table("IKKE VURDERT")', [possible(3, "Kommunen skal prøve.")], [other(1, "Kommunen er ansvarlig."), other(2, "Kommunen har ansvar.", "model")])
+    assert [r[0].split(" Prøving")[0] for r in rows] == ["Prøveloven § 1", "Prøveloven § 2", "Prøveloven § 3"]
+    assert [re.split(r" \(|,", r[1])[0] for r in rows] == ["Et program", "KI", "Et program"] and "Prøvemodell" in rows[1][1]
+
+
+@needs_node
+def test_each_row_that_is_copied_says_that_the_find_is_not_validated():
+    """The mark follows the row into the reader's own system, also after the reader has judged it (AGENTS.md, rule 4)."""
+    first, more = [possible(1, "Kommunen skal prøve."), possible(2, "Kommunen skal føre register.")], [other(3, "Kommunen har ansvar.", "model")]
+    judged = 'mark("section:x:1", "duty", ["Kommunen skal prøve."]), mark("section:x:3", "no", ["Kommunen har ansvar."])'
+    blocks = duties(f'({judged}, D.textOf(d, s, "2026-12-24"))', first, more)
+    found = [r[b["head"].index("Funnet av")] for b in blocks if b["kind"] == "table" for r in b["rows"]]
+    assert len(found) == 3 and all(re.match(r"(KI \([^)]+\)|Et program), ikke validert", f) for f in found), found
+    assert any("«Ikke validert» betyr at ingen fagperson har kontrollert funnet før dere." in b.get("text", "") for b in blocks)
+
+
+def test_the_jurists_bench_claims_no_deadline_that_no_source_shows():
+    assert "ingen frist" not in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
+
+
+@needs_node
+def test_a_section_that_never_names_the_kommune_says_so_in_the_text():
+    rows = duties('table("IKKE VURDERT")', [], [{**other(1, "Skolen skal prøve.", "model"), "levels": None}, other(2, "Kommunen har ansvar.", "model")])
+    assert rows[0][1].endswith("Merk: nevner verken kommunen eller fylkeskommunen") and "Merk" not in rows[1][1]
+    assert "Der er det KI som mener at en av dem har plikten." in duties('D.textOf(d, s, "2026-12-24").map(b => b.text).join(" ")', [], [{**other(1, "Skolen skal prøve.", "model"), "levels": None}])
+
+
+@needs_node
+def test_what_the_reader_writes_cannot_break_a_row_of_the_table():
+    rows = duties('(mark("section:x:1", "duty", ["Kommunen skal prøve."]), s.follow = D.put(s.follow, "section:x:1", "role", "Leder\\tA\\nB"), table("PLIKTER VI HAR BEKREFTET"))', [possible(1, "Kommunen skal prøve.")])
+    assert len(rows) == 1 and rows[0][3] == "En rolle som har ansvar: Leder A B"
