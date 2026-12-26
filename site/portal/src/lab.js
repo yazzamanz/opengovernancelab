@@ -204,6 +204,7 @@ async function kommuneView(asked) {
     sheets,
     side,
     hearings,
+    comingBody,
   ] = await Promise.all([   // the page stands without them, and says so
     /^\d{4}$/.test(code) ? api("/kommuner/" + enc(code)).catch(notThere) : null,
     api("/service-types"),
@@ -213,6 +214,7 @@ async function kommuneView(asked) {
     api("/decision-sheets").catch(error => error && error.failed ? { failed: true } : null),
     /^\d{4}$/.test(code) ? api("/kommuner").catch(notThere) : null,
     api("/hearings").catch(error => error && error.failed ? { failed: true } : null),
+    coming.forKommune().catch(notThere),
   ]);
   const withFigures = areas ? areas.data.filter(a => a.cost_lines.length) : [];
   const kommuner = await kommuneNames(withFigures);
@@ -352,6 +354,7 @@ async function kommuneView(asked) {
     const ahead = aheadOf(whole ? whole.data : null, chosen.name, withFigures, own), economy = whole ? economyOf(whole.data, chosen.name) : null, robek = whole ? robekPart(whole.data, chosen.name) : null, houses = whole ? buildingsOf(whole.data, chosen.name) : null, state = whole ? statePart(whole.data, chosen.name) : null;
     const folded = el("details", { class: "servicegroup not-in-note", id: "k-alle-tjenester" }, el("summary", {}, "Alle tjenestene og paragrafene bak (" + number(mine.length) + ")"), services);
     const said = whole && whole.data.brief ? brief.draw(whole.data.brief, chosen.name, null, d => workbench.way(chosen.code, d), sheetsOf(sheets, chosen.code)) : null;
+    const onTheWay = coming.onKommune(comingBody);
     const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null;
     const jumps = el("p", { class: "tabs row" },
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
@@ -361,6 +364,7 @@ async function kommuneView(asked) {
       economy ? jump("k-okonomi", "Økonomi") : null,
       ready ? jump("k-beredskap", "Beredskap") : null,
       climate ? jump("k-klima", "Klima") : null,
+      onTheWay ? jump("k-kommende", "På vei") : null,
       jump("k-omrader", "Tjenesteområder"),
       houses ? jump("k-bygg", "Bygg") : null,
       alike ? jump("k-samme", "Samme framtid") : null,
@@ -378,6 +382,7 @@ async function kommuneView(asked) {
       picture || jumps,
       ready,
       climate,
+      onTheWay,
       areaTable,
       houses,
       alike,

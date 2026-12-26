@@ -10,7 +10,7 @@ The drafts can come in several files, which are read as one.
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets (issue #464) the kommuner's briefs and the ideas for services (issue #160), which have gates of their own,
+count (issue #198), the decision sheets (issue #464), the kommuner's briefs and the ideas for services (issue #160) and the texts on coming changes (issue #568), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), the demos (issue #638), and the
@@ -43,7 +43,7 @@ OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommun
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
-               circularrequirements.KIND: "circular_requirement", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault"}
+               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -82,6 +82,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                     "steps/dutyservices.py holds every row unreviewed, with both models, the day and the AI mark.",
     kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
                        "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
+    "change_text": "what a coming change means for a kommune (issue #568): it rests on the words of an act that is not in force yet, which the gate would refuse as "
+                   "a source, so it has a gate of its own. steps/changetexts.py holds every row unreviewed, with model, version and the AI mark.",
     countrybrief.KIND: "the summary of the whole country for Stortinget: figures of the build and named sources, as a kommune's brief, and through the same gate "
                        "(ogl_publish.kommunebrief) with the figures of ogl_publish.countrybrief. steps/countrybrief.py holds every row unreviewed, with model, version and the AI mark.",
     ministrybrief.KIND: "the summary of a ministry (issue #634): figures of the build and named sources, as a kommune's brief, and through the same gate "
@@ -128,6 +130,7 @@ MARKS_HELD_BY: dict[str, str] = {
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     groups.KIND: "group ties: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
+    "change_text": "change texts: every row carries generated_by, review_status unreviewed and the AI mark",
     "duty_service": dutyservices.MARKING,
     "circular_requirement": circularrequirements.MARKING,
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",

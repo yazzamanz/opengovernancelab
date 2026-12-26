@@ -52,6 +52,7 @@ const PLAIN_LISTS = {
   form: "skjemaer",
   forms: "skjemaer",
   "forms-outside": "skjemaer",
+  "kommende-endringer": "kommende-endringer",
   kommune: "kommuner",
   "kostra-functions": "tjenesteomrader",
   lab: "lovlab",
@@ -130,6 +131,7 @@ const ASSISTANT_TASKS = {
   document: ["Lag en oversikt over hva som viser til loven og hva som er gitt med hjemmel i den, slik det står i utdraget."],
   "law-decision": ["Lag en tidslinje fra forslag til vedtak slik utdraget viser den.", "Gjengi voteringene med tallene slik de står."],
   "changed-sections": ["Skriv et kort varsel til dem som eier skjemaene og tjenestene som er nevnt, om hvilke paragrafer som er endret."],
+  "kommende-endringer": ["Lag en liste over endringene med dato, paragraf og hvem i kommunen som bør få vite om dem, slik de står i utdraget.", "Skriv et kort notat til kommuneledelsen om hva som må være klart før neste dato, og hva som er KI-tekst som ikke er kontrollert."],
   changes: ["Lag en liste over endringene som kan angå en kommune, slik de står i utdraget."],
   reporting: ["Lag en årsplan for rapporteringen: plikt, mottaker og hvor ofte, slik det står i utdraget."],
   form: ["Lag en sjekkliste for den som eier skjemaet: hvilke lovhjemler det oppgir, og hvilke som ikke er i dataene."],
@@ -283,6 +285,7 @@ const MENU_OF = {
   forms: "skjemaer",
   "forms-outside": "skjemaer",
   horinger: "horinger",
+  "kommende-endringer": "kommune",
   kommune: "kommune",
   "kor-duty": "kommune",
   "kostra-functions": "tjenester",
@@ -402,6 +405,7 @@ function route() {
     : name === "forms" ? formsView(false, args.join("/"))
     : name === "forms-outside" ? formsView(true, args.join("/"))
     : name === "horinger" ? hearingsView(args[0])
+    : name === "kommende-endringer" ? coming.view(args[0], args[1], args[2])
     : name === "kommune" ? kommuneView(args[0])
     : name === "kor-duty" ? korDutyView(args.join("/"))
     : name === "kostra-functions" ? kostraFunctionsView(args[0])
@@ -473,6 +477,7 @@ const AREA_OF = {
   forms: "skjema",
   "forms-outside": "skjema",
   horinger: "horing",
+  "kommende-endringer": "endringer",
   kommune: "kommune",
   "kostra-functions": "kostnad",
   krav: "kommune",
