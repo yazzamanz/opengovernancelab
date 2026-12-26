@@ -12,6 +12,7 @@
     --focus:#1e2b3c;
     --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
     --v-eldre:#d9591b; --v-skole:#257de0; --v-barnehage:#079375; --v-helse:#a87800;   /* the four services in the sack, and the way ahead (outlook.js) */
+    --law:#0062ba; --reg:#6a4bb0; --svc:#d4520f;   /* the layers of the law pyramid */
     --fk-flood:#1c5fc4; --fk-slide:#d9591b; --fk-surge:#0d8f7c; --fk-clay:#8b2f8f; --fk-water:#d5e6f3; --fk-built:#e4e2dc; --fk-road:#b9b6ad;   /* the hazard map (hazardmap.js) */
     --sky-1:#cfe5f8; --sky-2:#fdf6ea; --hill-1:#8fbbdc; --hill-2:#d6e7f3; --ridge:#1f5f96; --fog:#ffffff; --fog-o:.34; --fogline:#7fa9c9; --ghost:#6c7f94;
     color-scheme: light;
@@ -25,6 +26,7 @@
     --focus:#ffffff;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --law:#56c8ff; --reg:#b39cf0; --svc:#ff9a62;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
@@ -37,6 +39,7 @@
     --focus:#ffffff;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --law:#56c8ff; --reg:#b39cf0; --svc:#ff9a62;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
@@ -170,6 +173,24 @@
 
   main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
   .hero { padding: 12px 0 8px; }
+  /* The small pyramid on the front page (front_pyramid.js). It takes the free space beside the text, down to the role cards. */
+  .fpyr { margin: 20px 0 0; position: relative; }
+  .fpyr > a { display: block; color: var(--ink); text-decoration: none; border-radius: 8px; }
+  .fpyr canvas { display: block; width: 100%; height: 300px; opacity: 0; transition: opacity .8s; }
+  .fpyr.on canvas { opacity: 1; }
+  .fpyr .says { display: block; min-height: 3em; margin: 0; text-align: center; line-height: 1.45; }
+  .fpyr .says b { display: block; font-weight: 600; }
+  .fpyr .more { min-height: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: .92rem; }
+  .fpyr .more p { margin: 0; }
+  .fpyr .more button { min-height: 44px; padding: 6px 12px; font-size: .92rem; }
+  @media (prefers-reduced-motion: reduce) { .fpyr canvas { transition: none; } }
+  @media (min-width: 1000px) {
+    .hero.beside { display: grid; grid-template-columns: minmax(0, 60ch) minmax(300px, 1fr); column-gap: 40px; align-content: start; }
+    .hero.beside > * { grid-column: 1; }
+    .hero.beside > .fpyr { grid-column: 2; grid-row: 1 / span 9; margin: -20px 0 -200px; }
+    .hero.beside + .roles > h2, .hero.beside + .roles > h2 ~ p:not(ul ~ p) { max-width: min(60ch, 56%); }
+    .hero.beside .fpyr canvas { height: 380px; }
+  }
   .lens { font-size: .92rem; color: var(--soft); display:inline-flex; align-items:center; gap: 8px; }
   .lens select { min-height: 44px; padding: 6px 10px; max-width: 12rem; }
   #tema { min-height: 44px; padding: 6px 12px; font-size: .92rem; display:inline-flex; align-items:center; gap: 8px; }

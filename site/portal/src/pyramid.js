@@ -429,13 +429,17 @@ const pyramidView = (() => {
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
     new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
+  // The build's answer, read once: this view and the small pyramid on the front page (front_pyramid.js) stand on the same points.
+  let got = null;
+  const load = () => got = got || api("/pyramid").then(read).catch(error => { got = null; throw error; });
+  const model = () => ({ nodes, up, down, folds, sides, corner, BANDS, colours: LAYERS.map(l => l.colour), sources: body.provenance || [] });
   // Shown in `into`, the element explore.js keeps for it. The first time it is seen from above, every side at once, and then tips up into the pyramid.
   function open(into, also) {
     box = into;
     if (!ready) {
       $("pbody").replaceChildren(el("p", { class: "xnote", role: "status" }, "Henter …"));
-      ready = Promise.all([api("/pyramid"), also]).then(([answer]) => {
-        read(answer); shell(); colours(); bind();
+      ready = Promise.all([load(), also]).then(() => {
+        shell(); colours(); bind();
         const most = sides.reduce((a, b) => b.part > a.part ? b : a);
         cam.turn = body.data.budget ? most.from : (sides.find(s => s.whole.startsWith("Helse")) || sides[0]).mid;  // the edge of the widest side, so that it and smaller ones are seen at once
          cam.tilt = still() ? SIDE : ABOVE;
@@ -455,5 +459,5 @@ const pyramidView = (() => {
     return { id: n.id, name: n.name, type: KIND[n.t], ministry: n.m.map(m => sides[m].whole), up: up[n.i].length, down: down[n.i].length, changed: n.changed || null, crosses: n.crosses, marks: () => [marks(n), n.unreviewed ? el("span", { class: "kind" }, " " + madeBy(n)) : null, listed(n) ? el("span", { class: "kind" }, " " + listed(n)) : null], remarks: remarks(n), source, outside: source[1] !== "Portalen" };
   });
   const sources = () => openableSources(body.provenance || []);
-  return { open, show: pick, items, sources };
+  return { open, show: pick, items, sources, load, model };
 })();

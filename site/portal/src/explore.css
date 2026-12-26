@@ -5,7 +5,7 @@
   #xp{--line:light-dark(#d9dde2,#2c3e5a);
    --bg:light-dark(#f3f6fa,#050d1c);--bg2:light-dark(#ffffff,#0b1a30);--panel:light-dark(#ffffffe8,#101f36e8);--solid:light-dark(#fff,#101f36);
    --accent2:var(--accent-strong);--on:var(--on-accent);
-   --law:light-dark(#0062ba,#56c8ff);--reg:light-dark(#6a4bb0,#b39cf0);--svc:light-dark(#d4520f,#ff9a62);--chg:light-dark(#b3251e,#ff8a80);--duty:light-dark(#a3216f,#f58ac4);--gives:light-dark(#0b7f86,#5fd6d8);--inn:light-dark(#b45f06,#f0a35e);--ut:light-dark(#2a6fb8,#6fb9f5);}
+   --chg:light-dark(#b3251e,#ff8a80);--duty:light-dark(#a3216f,#f58ac4);--gives:light-dark(#0b7f86,#5fd6d8);--inn:light-dark(#b45f06,#f0a35e);--ut:light-dark(#2a6fb8,#6fb9f5);}
   #xp *{box-sizing:border-box;min-width:0}
   /* The page's own element rules stop at the view's edge. */
   #xp a{text-underline-offset:3px}

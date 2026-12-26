@@ -46,7 +46,7 @@ class Element { constructor(tag) { this.tag = tag; this.attrs = {}; this.childre
   setAttribute(k, v) { this.attrs[k] = String(v); } append(...n) { this.children.push(...n); } replaceChildren(...n) { this.children = n; } get firstChild() { return this.children[0] || null; } querySelector() { return null; }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; } querySelectorAll(tag) { return this.children.flatMap(c => all(c, tag)); }   // by tag name only
   addEventListener(kind, run) { (this.on = this.on || {})[kind] = run; } click() { if (this.on && this.on.click) this.on.click({ preventDefault() {} }); } focus() { this.focused = true; } }
-const shown = [];
+const shown = [], frontPyramid = { part: () => ({ box: new Element("div"), beside: true }) };
 const document = { createElement: t => new Element(t), createTextNode: t => ({ nodeType: 3, text: String(t) }), querySelector: () => null, querySelectorAll: () => [], documentElement: { dataset: {} }, addEventListener() {}, title: "",
   getElementById: id => id === "view" ? { replaceChildren: (...n) => { shown.length = 0; shown.push(...n); }, querySelector: () => null, setAttribute() {}, removeAttribute() {}, focus() {} } : new Element("div") };
 const window = { addEventListener() {} }, location = { hash: "" };
