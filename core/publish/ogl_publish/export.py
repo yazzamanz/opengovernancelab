@@ -65,8 +65,9 @@ API answers from is also written as a folder of JSON files, shaped by what the p
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
 
-Limits the hosts set, and how the folder keeps them: Cloudflare Pages takes at most 20,000 files of at most
-25 MB each. The export stops with an error if a file would be larger than ``MAX_FILE_BYTES`` or the folder
+Limits the hosts set, and how the folder keeps them: Netlify, where the portal is, takes about 54,000 files in one
+folder and names no limit for the whole site; Cloudflare Pages takes 20,000 files on its free plan and 100,000 on a
+paid one, of at most 25 MB each. The export stops with an error if a file would be larger than ``MAX_FILE_BYTES`` or the folder
 would hold more than ``MAX_FILES`` files.
 """
 
@@ -86,7 +87,7 @@ from . import address, api, buildbasis, outsidelinks, plainpages, privacy, pyram
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
-MAX_FILES = 18_000
+MAX_FILES = 30_000  # about 17,800 on 26 Dec 2026, and some 360 more for each kind of file per kommune; past 20,000 Cloudflare Pages' free plan is no longer a way out
 SECTIONS_PER_FILE = 2_000
 SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
 WORD = re.compile(r"\w+", re.UNICODE)
