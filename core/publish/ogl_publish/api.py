@@ -4051,7 +4051,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember, uten inntekter, lån og overføringen til oljefondet.",
-    STATE_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember. Olje og gass, overføringen til oljefondet og lån står for seg.",
+    STATE_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember; olje og gass, overføringen til oljefondet og lån står for seg.",
     MINISTRY_LINES_ARE: "Tallene er eksempler vi har valgt, og tallene framover er regnestykker, ikke prognoser.",
     MINISTRY_STAFF_IS: "Årsverkene er SSBs, uten sykehus, statlige selskaper og kommuner.",
     MINISTRY_AUDITS_ARE: "Funnene er komiteens gjengivelse av Riksrevisjonens rapporter; hva departementet har gjort siden, står ikke her.",

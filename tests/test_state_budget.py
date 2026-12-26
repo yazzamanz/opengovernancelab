@@ -74,9 +74,10 @@ def test_the_route_the_file_and_the_page_have_the_same_figures(served):
     dist, api = served
     body, file = get(api, "/v1/state-budget"), json.loads((dist / "data" / "state_budget.json").read_text("utf-8"))
     assert body["data"] == file and file["total"]["now"] == sum(m["now"] for m in file["ministries"]) + 5   # the new chapter 2950 has no ministry, and is in the sum
+    assert body["provenance"] and all(nb != c for c, nb in zip(body["caveats"], body["caveats_nb"])) and set(body["statements"]) >= {"link_class", "review_status"}
     pyramid = get(api, "/v1/pyramid")["data"]["budget"]
     assert pyramid["income"] == file["income"] and pyramid["balance"] == file["balance"]
-    answers, outside = run_reader(dist, ["/v1/state-budget"])
+    answers, outside = run_reader(dist, [("/state-budget", {})])
     assert outside == [] and answers[0]["body"]["data"] == file and any("oljefondet" in c for c in answers[0]["body"]["caveats_nb"])
 
 
