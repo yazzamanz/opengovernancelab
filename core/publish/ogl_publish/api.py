@@ -1389,7 +1389,8 @@ def country_of(db: sqlite3.Connection) -> dict[str, Any]:
     """The whole country: what ``ogl_publish.country`` adds up, and the summary a model wrote of it, or None."""
     row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
     brief = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF} if row else None
-    return {"brief": brief, **country.country_of(country.rows_of(db))}
+    refused = (manifest_of(db)["notes"].get(countrybrief.KIND) or {}).get("refused")
+    return {"brief": brief, "brief_left_out": bool(refused) and brief is None, **country.country_of(country.rows_of(db))}
 
 
 def whole_country(request: Request) -> Answer:
