@@ -27,8 +27,8 @@ function preparednessOf(outlook, name) {
   const row = m => el("tr", {}, el("th", { scope: "row" }, m.label, el("div", { class: "soft" }, "Spørsmålet: «" + m.asked + "»"), m.note ? el("div", { class: "soft" }, m.note) : null),
     el("td", { "data-head": "Svaret" }, givenOf(m).text !== null ? el("strong", {}, givenOf(m).text) : givenOf(m).mark), el("td", { "data-head": "I landet" }, sameAnswer(m) || "–"));
   return el("section", { class: "o-sec", id: "k-beredskap", tabindex: "-1" }, el("h2", {}, "Er dere klare når noe skjer?"), el("p", { class: "lead" }, lead, gaps),
-    look.length ? el("ul", { class: "ready" }, look.map(item)) : null,
-    el("p", { class: "soft" }, "Svarene er fra ", survey, ". De er kommunens egne, ikke funn fra tilsyn. Et svar her er ikke bevis på at loven er brutt.", look.length ? [" KI har koblet svarene til paragrafene og rådene. ", notReviewed()] : null),
+    look.length ? [el("p", { class: "soft" }, "KI har koblet svarene til paragrafene og rådene. ", notReviewed()), el("ul", { class: "ready" }, look.map(item))] : null,
+    el("p", { class: "soft" }, "Svarene er fra ", survey, ". De er kommunens egne, ikke funn fra tilsyn. Et svar her er ikke bevis på at loven er brutt."),
     el("details", { class: "servicegroup" }, el("summary", {}, "Alle spørsmålene og svarene (" + number(asked.length) + ")"),
       el("div", { class: "datatable" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, ["Hva DSB spurte om", "Svaret", "I landet"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, asked.map(row))))));
 }
