@@ -225,7 +225,7 @@ const workbench = (() => {
   // figures and possible duties. `o` is one persona's own part: `m` the matter, `first` an empty draft, `textOf` and `missingOf` the text,
   // `parts` its three first steps, `words` whether the length is told, `into` the system the text is for, `pick` what is said without figures, and hooks for its own controls.
   async function bench(o) {
-    const { key, m, first, textOf, missingOf, areas } = o, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
+    const { key, m, first, textOf, missingOf, areas } = o, steps = o.steps || STEPS, now = new Date().toLocaleDateString("sv-SE"), stored = read(key, first());
     let s = stored || first(), copied = null, timer = null, storing = true, undo = null, search = "", showAll = false, asked = 0;
     if (o.tidy) o.tidy(s);
 
@@ -328,14 +328,14 @@ const workbench = (() => {
     // --- the page
     const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
-    const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + STEPS[i], nodes));
-    const teksten = part("wb-teksten", "4. Teksten", missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
+    const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + steps[i], nodes));
+    const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
       el("p", { class: "soft" }, "Det du skriver, lagres bare i denne nettleseren. Andre som bruker samme nettleser, kan se det. Skriv ikke navn på privatpersoner eller noe som er taushetsbelagt."), el("p", { class: "wb-copy" }, remove, " ", again));
     const page = el("div", { class: "wb" }, el("div", { class: "wb-work" }, saken, analysen, alternativene), teksten);
     fill();
     await loadArea();
     visit(o.visited);
-    show(o.heads(stored), el("div", { class: "tabs wb-steps", role: "group", "aria-label": "Gå til en del av saken" }, ["wb-saken", "wb-analysen", "wb-alternativene", "wb-teksten"].map((id, i) => step(id, (i + 1) + ". " + STEPS[i]))), page);
+    show(o.heads(stored), el("div", { class: "tabs wb-steps", role: "group", "aria-label": "Gå til en del av saken" }, ["wb-saken", "wb-analysen", "wb-alternativene", "wb-teksten"].map((id, i) => step(id, (i + 1) + ". " + steps[i]))), page);
     draw(); foot(...o.bodies);
   }
 
@@ -345,6 +345,7 @@ const workbench = (() => {
     if (code === "paragraf") return sectionBench(matter);
     if (code === "stortinget") return backgroundBench(matter);
     if (code === "naering") return noticeBench(matter);
+    if (code === "motet") return caseBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all, sheets, others] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere), api("/service-ideas").catch(notThere)]);
@@ -420,3 +421,12 @@ const workbench = (() => {
   }
   return { LOST, drafts, sourcesOf, pickedOf, drawn, open, way, address, bench, writer, lawNames, areaKey, LABEL, sheetMatter, textOf, plainOf, wordsIn, figuresOf, factOf, slug };
 })();
+
+// A sentence of the law that a page quotes itself, as a fact with its source: [section, words, what stands before them]. The words are looked up in the
+// build; a sentence that is not in the text any more gives nothing, and is never told from memory.
+async function quotedRule([id, words, lead], dated) {
+  const body = await api("/sections/" + enc(id)).catch(notThere), d = body && body.data;
+  if (!d || !String(d.text || "").replace(/\s+/g, " ").includes(words)) return null;
+  return { label: workbench.LABEL.fact, text: lead + "«" + words + "»", refs: [{ publisher: "Lovdata", title: docName(d.document.title, d.document.short_title) + " " + (/^kap/.test(d.number) ? "punkt " + d.number.replace(/^kap/, "") : sectionHead(d.number)), url: d.lovdata_url || "https://api.lovdata.no/", date: dated(d.document.id) }] };
+}
+const lawDated = build => { const as = build.law_data_as_of || {}; return id => { const on = kindOfId(id) === "law" ? as.laws : as.regulations; return on ? "Slik teksten sto " + day(on.slice(0, 10)) : "Vi vet ikke hvilken dag teksten ble hentet"; }; };

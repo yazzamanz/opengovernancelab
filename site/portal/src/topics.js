@@ -121,7 +121,7 @@ const topicPages = (() => {
     const asks = questions(asked, mine).filter(Boolean), may = decides(t), go = ways(t).filter(Boolean), ahead = [asks.length ? ["sporsmal", "Spørsmål du kan stille"] : null, may ? ["bestemmer", "Dette kan dere bestemme"] : null, go.length ? ["veier", "Veier videre"] : null].filter(Boolean);
     visit(t.label + " i " + name);
     if (hearings) bodies.push(hearings);
-    show(top(name, t.label + " i " + name, whole, kommuner, { code, topic: t.id }, link(at(code), "Alle temaer i " + name), link(at("", t.id), t.label + " i hele landet"), link("kommune/" + enc(code), "Kommunens side")),
+    show(top(name, t.label + " i " + name, whole, kommuner, { code, topic: t.id }, link(at(code), "Alle temaer i " + name), link(at("", t.id), t.label + " i hele landet"), link(caseAt(code), "Sjekk en sak før møtet"), link("kommune/" + enc(code), "Kommunens side")),
       el("section", { class: "group fv-short", id: "kort" }, el("h2", { class: "small" }, "Kort sagt"),
         !have.length ? el("p", {}, "SSB har ingen tall om dette for " + name + ".") : out.length ? el("ul", { class: "ki-points" }, side("Høyere enn i ni av ti kommuner på samme størrelse", names("highest")), side("Lavere enn i ni av ti kommuner på samme størrelse", names("lowest")))
           : el("p", {}, "Ingen av de " + number(have.length) + " tallene skiller seg klart ut fra kommuner på samme størrelse." + (lean.length ? " Nærmest er " + listed(lean.map(f => lower(f.label))) + "." : "")),
@@ -143,7 +143,7 @@ const topicPages = (() => {
     const rows = whole.topics.map(t => ({ t, out: standing(t, mine, OUT) })), most = rows.filter(r => r.out.length), robek = page && page.data.robek, cases = sheets ? sheets.data.filter(s => s.region_code === code && kiMarked(s)) : [];
     const spent = whole.topics.map(t => ({ t, f: t.figures.find(f => f.id === "brukt-" + t.id) })).filter(r => r.f && mine[r.f.id] && mine[r.f.id].value !== null), high = spent.filter(r => mine[r.f.id].place === "highest"), low = spent.filter(r => mine[r.f.id].place === "lowest");
     visit(name + " for folkevalgte");
-    show(top(name, name + ", tema for tema", whole, kommuner, { code }, link("kommune/" + enc(code), "Kommunens side"), link("formotet", "Gjør deg klar til møtet")),
+    show(top(name, name + ", tema for tema", whole, kommuner, { code }, link("kommune/" + enc(code), "Kommunens side"), link(caseAt(code), "Sjekk en sak før møtet")),
       el("section", { class: "group fv-short", id: "kort" }, el("h2", { class: "small" }, "Kort sagt"), el("ul", { class: "ki-points" },
         robek && robek.listed ? el("li", {}, "Kommunen sto i ROBEK, statens register over kommuner med økonomi i ubalanse. Da må staten godkjenne lån. ", link("kommune/" + enc(code), "Se hvorfor på kommunens side"), ".") : null,
         el("li", {}, high.length ? "Kommunen bruker mer per innbygger enn ni av ti på " + listed(high.map(r => lower(r.t.label))) + "." : "Kommunen bruker ikke mer per innbygger enn ni av ti på noe tema."), low.length ? el("li", {}, "Den bruker mindre enn ni av ti på " + listed(low.map(r => lower(r.t.label))) + ".") : null,
