@@ -148,6 +148,7 @@ FAULTS = {
     "the last change of the law left out": ("...news] };", "] };", "WB-J1", "what the last change of the law did"),
     "the reader's follow-up lost": ('[section, words, verdict, next, on, by, where]', '[section, words, verdict, on, by, where]', "WB-J1", "W-08 how a duty is followed up"),
     "a list of duties called complete": ('"Listen er ikke komplett. En plikt kan stå i en paragraf som ikke nevner kommunen."', '"Listen er komplett."', "WB-J2", "the list is never called complete"),
+    "a copied row that does not say it is not validated": ('UNCHECKED = ", ikke validert"', 'UNCHECKED = ""', "WB-J2", "W-02 each row in the text says that the find is not validated"),
     "how much is found left out": ('    say(measured(m), null);', '', "WB-J2", "W-09 the page and the text say what share"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('p("Tallene gjelder " + m.kommune + ".", "kostnad"); if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'p("Tallene gjelder " + m.kommune + ".", "kostnad"); if', "WB-H2", "the text has the kommune's own figures"),
@@ -676,7 +677,22 @@ def test_a_judged_section_that_is_gone_from_the_list_is_told():
 def test_the_rows_stand_in_the_order_of_the_law_and_say_who_found_each():
     rows = duties('table("IKKE VURDERT")', [possible(3, "Kommunen skal prøve.")], [other(1, "Kommunen er ansvarlig."), other(2, "Kommunen har ansvar.", "model")])
     assert [r[0].split(" Prøving")[0] for r in rows] == ["Prøveloven § 1", "Prøveloven § 2", "Prøveloven § 3"]
-    assert [r[1].split(" (")[0] for r in rows] == ["Et program", "KI", "Et program"] and "Prøvemodell" in rows[1][1]
+    assert [re.split(r" \(|,", r[1])[0] for r in rows] == ["Et program", "KI", "Et program"] and "Prøvemodell" in rows[1][1]
+
+
+@needs_node
+def test_each_row_that_is_copied_says_that_the_find_is_not_validated():
+    """The mark follows the row into the reader's own system, also after the reader has judged it (AGENTS.md, rule 4)."""
+    first, more = [possible(1, "Kommunen skal prøve."), possible(2, "Kommunen skal føre register.")], [other(3, "Kommunen har ansvar.", "model")]
+    judged = 'mark("section:x:1", "duty", ["Kommunen skal prøve."]), mark("section:x:3", "no", ["Kommunen har ansvar."])'
+    blocks = duties(f'({judged}, D.textOf(d, s, "2026-12-24"))', first, more)
+    found = [r[b["head"].index("Funnet av")] for b in blocks if b["kind"] == "table" for r in b["rows"]]
+    assert len(found) == 3 and all(re.match(r"(KI \([^)]+\)|Et program), ikke validert", f) for f in found), found
+    assert any("«Ikke validert» betyr at ingen fagperson har kontrollert funnet før dere." in b.get("text", "") for b in blocks)
+
+
+def test_the_jurists_bench_claims_no_deadline_that_no_source_shows():
+    assert "ingen frist" not in (ROOT / "site/portal/src/workbench_duties.js").read_text("utf-8")
 
 
 @needs_node

@@ -12,7 +12,7 @@ const dutyList = (() => {
   // How much all the lists together had of the duties a register of the kommunes' powers names, before more sections were read: the same statement has the figures.
   const IN_REGISTER = { law: 79, forskrift: 65 };
   const REGISTER = { publisher: "Forvaltningstvilling Norge", title: "Kommuneplikter mot et delegeringsreglement (på engelsk)", url: "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-24-kommune-duties-against-a-delegation-register.md", date: "Målt 24.12.2026" };
-  const AI = "KI", PROGRAM = "Et program";
+  const AI = "KI", PROGRAM = "Et program", UNCHECKED = ", ikke validert";   // each row that is copied says it, as each row on the page does
 
   // A short mark of the words a row rests on. Two different texts can have the same mark, but that is rare, and the mark only asks the reader to look again.
   const markOf = words => { let h = 5381; for (const ch of words.join("|")) h = (h * 33 + ch.codePointAt(0)) >>> 0; return h.toString(36); };
@@ -56,13 +56,13 @@ const dutyList = (() => {
   function textOf(m, s, today) {
     const w = workbench.writer(m), { blocks, head, p, say, mine, made, list } = w, t = tally(m, s), follow = followOf(s), looked = t.rows.length - t.left.length;
     const table = (rows, at, columns) => blocks.push({ kind: "table", at, about: blocks[blocks.length - 1].kind === "part" ? lowerFirst(blocks[blocks.length - 1].text.toLowerCase()) : "ikke vurdert", head: columns.map(c => c[0]), rows: rows.map(r => columns.map(c => c[1](r))) });
-    const section = ["Paragraf", r => r.name], words = ["Ordene i paragrafen", r => r.words.map(x => "«" + x + "»").join(" ")], by = ["Funnet av", r => r.by ? AI + " (" + sectionReport.madeBy(r.by) + ")" + (r.told ? ". Merk: " + r.told : "") : PROGRAM + (r.remarks ? ". Merk: " + r.remarks : "")], where = ["Adresse", r => m.address(r)];
+    const section = ["Paragraf", r => r.name], words = ["Ordene i paragrafen", r => r.words.map(x => "«" + x + "»").join(" ")], by = ["Funnet av", r => r.by ? AI + " (" + sectionReport.madeBy(r.by) + ")" + UNCHECKED + (r.told ? ". Merk: " + r.told : "") : PROGRAM + UNCHECKED + (r.remarks ? ". Merk: " + r.remarks : "")], where = ["Adresse", r => m.address(r)];
     const verdict = ["Vår vurdering", r => title(VERDICTS, t.said.get(r.id).verdict) + (changed(r, t.said.get(r.id)) ? " (ordene er endret etterpå)" : "")], on = ["Vurdert", r => day(t.said.get(r.id).on)];
     const next = ["Oppfølging", r => { const f = follow.get(r.id); return f && f.kind ? title(FOLLOW, f.kind) + (f.text.trim() ? ": " + f.text.trim() : "") : "Ikke fylt ut"; }];
     blocks.push({ kind: "kind", text: "PLIKTOVERSIKT (UTKAST)" }, { kind: "title", text: m.title, at: "saken" });
     made(today);
     p("Dere har vurdert " + number(looked) + " av " + count(t.rows.length, "paragraf", "paragrafer") + " som kan legge en plikt på kommunen. Vurderingene er deres egne.", "saken");
-    if (t.rows.some(r => r.by)) p("«Funnet av KI» betyr at en språkmodell har pekt på paragrafen. Ingen fagperson har validert funnet før dere, og hvor ofte KI har rett, er ikke målt.", "saken");
+    p("«Ikke validert» betyr at ingen fagperson har kontrollert funnet før dere." + (t.rows.some(r => r.by) ? " Står det KI, har en språkmodell pekt på paragrafen. Hvor ofte KI har rett, er ikke målt." : ""), "saken");
     if (t.rows.some(r => r.unnamed)) p("Noen paragrafer nevner verken kommunen eller fylkeskommunen. Der er det KI som mener at en av dem har plikten.", "saken");
     for (const f of m.facts) say(f, "saken");
     if (s.note.trim()) mine("", s.note, "saken");
@@ -91,7 +91,7 @@ async function dutyHome(says) {
   const named = new Set((areas ? areas.data : []).flatMap(a => a.laws.map(l => l.document_id))), name = r => docName(r.title, r.short_title);
   const item = r => { const d = saved.find(x => x.matter === r.document_id), n = d ? dutyList.marksOf({ marks: d.marks || [] }).size : 0; return el("li", {}, link(at + enc(r.document_id), name(r)), el("div", { class: "soft" }, sectionReport.count(r.candidates, "mulig plikt", "mulige plikter") + (n ? ". Du har vurdert " + number(n) + "." : ""))); };
   const list = rows => el("ul", { class: "list" }, [...rows].sort((a, b) => name(a).localeCompare(name(b), "nb")).map(item)), first = laws ? laws.data.filter(r => named.has(r.document_id)) : [];
-  visit("Arbeidsbenk: plikter");
+  if (!says) visit("Arbeidsbenk: plikter");   // an address that leads nowhere is not kept as a page the reader has seen
   show(el("p", { class: "overline" }, "Arbeidsbenk · kommunejurist"), el("h1", { class: "small" }, "Hvilken lov vil du gå gjennom?"), says ? el("p", { class: "note" }, says) : null,
     el("p", { class: "lead" }, "Velg en lov. Du får paragrafene som kan legge en plikt på kommunen, sier hva hver av dem er for dere, og får en oversikt du kan lime inn i kvalitetssystemet."), draftList(saved, at),
     first.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Lover bak tjenestene vi har tall for"), list(first)) : null,
@@ -110,8 +110,9 @@ async function dutyBench(id) {
   if (!first) return dutyHome("Vi har ikke data om mulige plikter nå.");
   const D = dutyList, d = doc.data, name = docName(d.title, d.short_title), kind = kindOfId(id), asOf = (doc.build.law_data_as_of || {})[kind === "law" ? "laws" : "regulations"], stands = asOf ? "Slik teksten sto " + day(asOf.slice(0, 10)) : "Vi vet ikke hvilken dag teksten ble hentet";
   const rows = D.rowsOf(first.data, more ? more.data : [], name), whole = { publisher: "Lovdata", title: name, url: d.eli || "https://api.lovdata.no/", date: stands };
-  // Some regulations have chapters and no sections; Lovdata has no address of its own for those, so the row leads to the whole regulation.
-  const at = r => !r.number.startsWith("§") ? d.eli || "https://api.lovdata.no/" : d.eli ? "https://lovdata.no/" + (kind === "law" ? "lov/" : "forskrift/") + id.split(":")[1] + "/" + r.number.replace(/\s/g, "") : "https://api.lovdata.no/";
+  // Some regulations have chapters or points and no sections. The number does not say where at Lovdata those stand, so their addresses are asked for; without one the row leads to the whole regulation.
+  const loose = [...rows.program, ...rows.ai].some(r => !r.number.startsWith("§")), sections = loose ? await everyRow(path + "/sections").catch(notThere) : null, own = new Map((sections ? sections.data : []).map(s => [s.id, lovdataAddresses(d, s).own]));
+  const at = r => !r.number.startsWith("§") ? own.get(r.id) || d.eli || "https://api.lovdata.no/" : d.eli ? "https://lovdata.no/" + (kind === "law" ? "lov/" : "forskrift/") + id.split(":")[1] + "/" + r.number.replace(/\s/g, "") : "https://api.lovdata.no/";
   const news = changes ? D.changesOf([...rows.program, ...rows.ai].sort((a, b) => a.order - b.order), changes.data, [whole]) : [], newest = news.find(c => c.ids.length), changeOf = r => news.find(c => c.ids.includes(r.id));
   const m = { changes: changes ? news : null, name, title: "Plikter i " + lowerFirst(name), kind, rows, hasMore: !!more, address: at, code: "", areas: [], figures: null, duties: null, lawSource: {},
     facts: [{ label: workbench.LABEL.fact, text: name + " har " + sectionReport.count(d.sections, "paragraf", "paragrafer") + " i dataene.", refs: [whole] }, ...news] };
@@ -151,5 +152,5 @@ async function dutyBench(id) {
       [el("p", {}, "Velg hvordan hver plikt skal følges opp. Skriv en rolle, ikke navnet på en person."), rule ? el("ul", { class: "wb-facts" }, statement(rule)) : null, el("p", { class: "note" }, "KI har ikke skrevet forslag til oppfølging. Det må dere bestemme."), followBox]];
   };
   return workbench.bench({ key: "jurist." + id, m, areas: [], first: D.empty, parts, textOf: D.textOf, missingOf: D.missingOf, into: "kvalitetssystemet eller et regneark", pick: "", nameOf: () => m.title, visited: "Plikter: " + short(name, 24), bodies: [first, more, doc].filter(Boolean),
-    heads: () => [el("p", {}, link("arbeidsbenk/jurist", "Velg en annen lov"), " · ", link("duties-doc/" + enc(id), "Listen i Forvaltningstvilling Norge")), el("p", { class: "overline" }, "Arbeidsbenk · kommunejurist"), el("h1", { class: "small" }, "Hvilke av disse er plikter for dere?"), el("p", { class: "lead" }, name), el("p", { class: "wb-when" }, el("strong", {}, "Når: "), newest ? "Se på " + newest.short + " først. Endringen gjelder" + (newest.from ? newest.from.replace(" med virkning", "") : " nå") + ". Ellers setter loven ingen frist for gjennomgangen." : kind === "law" ? "Loven setter ingen frist for gjennomgangen. Kom tilbake når loven endres." : "Forskriften setter ingen frist for gjennomgangen. Kom tilbake når den endres.")] });
+    heads: () => [el("p", {}, link("arbeidsbenk/jurist", "Velg en annen lov"), " · ", link("duties-doc/" + enc(id), "Listen i Forvaltningstvilling Norge")), el("p", { class: "overline" }, "Arbeidsbenk · kommunejurist"), el("h1", { class: "small" }, "Hvilke av disse er plikter for dere?"), el("p", { class: "lead" }, name), el("p", { class: "wb-when" }, el("strong", {}, "Når: "), newest ? "Se på " + newest.short + " først. Endringen gjelder" + (newest.from ? newest.from.replace(" med virkning", "") : " nå") + ". Se på listen igjen neste gang loven endres." : kind === "law" ? "Se på listen igjen når loven endres." : "Se på listen igjen når forskriften endres.")] });
 }
