@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import subprocess
+import threading
 from datetime import date
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -33,7 +35,7 @@ def test_a_public_matter_is_shown(title):
 @pytest.mark.parametrize("title", [
     "Helse og omsorg - klage fra pårørende", "Omsorgsbolig for Kari Nordmann", "Omsorgsbolig for KARI NORDMANN", "Skole - permisjon for rektor", "Brev om skolen fra Nordmann", "Skoleplass - Kari M. Nordmann",
     "Avløp Prøveveien 12", "Avløp gbnr 12/3", "Avløp 12/3 - ny ledning", "Bolig 12/34/0/0", "Søknad om bolig", "Dispensasjon fra kommuneplan", "Ansettelse av skolesjef", "Valg av medlemmer til barnehageutvalg",
-    "Salg av bolig", "Barnevern - rettssak", "Bolig, unntatt offentlighet", "Godkjenning av protokoll om skole", "Æresborger", "Noe ingen kjenner emnet til", "Skole kari@example.no",
+    "Salg av bolig", "Barnevern - rettssak", "Bolig, unntatt offentlighet", "Godkjenning av protokoll om skole", "Æresborger", "Noe ingen kjenner emnet til", "Skole kari@example.no", "Bomavgift på privat veg", "Arealstrategi for Prøve gard",
 ])
 def test_a_title_that_can_point_to_someone_is_left_out(title):
     assert not meetings.shown(title)
@@ -84,6 +86,36 @@ def test_a_site_that_says_no_is_asked_for_nothing_more(robots):
     with pytest.raises(meetings.SourceError, match="robots"):
         meetings.meetings_of("0301", PAGE, date(2026, 12, 26), site(robots, seen))
     assert [a.rsplit("/", 1)[-1] for a in seen] == ["robots.txt"]
+
+
+def test_a_redirect_to_another_site_is_not_followed_and_one_on_the_same_site_is(monkeypatch):
+    monkeypatch.setattr(meetings, "PAUSE", 0)
+    asked: list[tuple[str, str]] = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append((self.headers["Host"].split(":")[0], self.path))
+            to = {"/moved": "/here", "/away": f"http://localhost:{self.server.server_port}/closed"}.get(self.path)
+            self.send_response(302 if to else 200)
+            if to:
+                self.send_header("Location", to)
+            self.end_headers()
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        here = f"http://127.0.0.1:{server.server_port}"
+        ask = meetings.visitor(here + "/")
+        assert ask(here + "/moved") == ""
+        with pytest.raises(meetings.SourceError, match="localhost, which was not asked"):
+            ask(here + "/away")
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert asked == [("127.0.0.1", "/moved"), ("127.0.0.1", "/here"), ("127.0.0.1", "/away")], "the other site got no question"
 
 
 def test_one_site_that_is_down_does_not_take_the_others_with_it_and_most_down_stops_the_source():
@@ -148,7 +180,7 @@ def test_the_ordinary_page_says_when_programs_are_turned_away():
 
 STAND_IN = """
 const flat = c => c == null || c === false ? "" : Array.isArray(c) ? c.map(flat).join(" ") : typeof c === "object" ? flat(c.children) + (c.attrs && c.attrs.href ? "<" + c.attrs.href + ">" : "") : String(c);
-const el = (tag, attrs, ...children) => ({ attrs, children }), outside = (to, words) => el("a", { href: to }, words), number = String, day = t => t, toClipboard = async () => true;
+const el = (tag, attrs, ...children) => ({ attrs, children }), outside = (to, words) => el("a", { href: to }, words), number = String, day = t => t, toClipboard = async () => true, notReviewed = () => "[Ikke validert]";
 """
 
 
@@ -162,7 +194,7 @@ def test_the_page_goes_by_the_readers_day_and_says_what_it_leaves_out():
     rows = [{**r, "read_on": "2026-12-26"} for r in meetings.meetings_of("0301", PAGE, date(2026, 12, 26), site())]
     text = drawn(rows, [{"kind": "meetings", "url": PAGE, "found_on": PAGE, "stopped_by": None}], "2026-12-26")
     assert text.index("Neste møter") < text.index("Formannskapet") < text.index("Nylig behandlet") < text.index("Tilstandsrapport skole")
-    assert "3 saker på sakslisten" in text and "2 saker til er ikke vist her" in text and "ingen har kontrollert utvalget" in text and "mailto:" not in text
+    assert "3 saker på sakslisten" in text and "2 saker til er ikke vist her" in text and "ingen har kontrollert utvalget" in text and "[Ikke validert]" in text and "mailto:" not in text
     later = drawn(rows, [], "2027-01-15")
     assert later.index("Eldrerådet") < later.index("Nylig behandlet") < later.index("Årsbudsjett 2027") and "Tilstandsrapport" not in later, "a meeting that has been is no longer a coming one"
 
@@ -171,6 +203,13 @@ def test_the_page_goes_by_the_readers_day_and_says_what_it_leaves_out():
 @pytest.mark.parametrize("why", ["system", "leads_on", "own_site"])
 def test_a_kommune_that_turns_programs_away_is_said_to_and_the_reader_gets_a_letter(why):
     text = drawn([], [{"kind": "meetings", "url": PAGE, "found_on": "https://www.prove.kommune.no/", "stopped_by": why}], "2026-12-26")
-    assert "stenger" in text and "Du sender den selv" in text and "mailto:?subject=" in text and "robots.txt" in text
+    assert "stenger" in text and "Du sender den selv" in text and "mailto:?subject=" in text and ("robots.txt" in text) is (why == "own_site")
     assert ("leverandøren" in text) is (why != "own_site"), "a supplier is named only where it is the supplier's system"
     assert drawn([], [{"kind": "meetings", "url": PAGE, "found_on": PAGE, "stopped_by": None}], "2026-12-26").strip() == "NOTHING"
+
+
+@needs_node
+@pytest.mark.parametrize(("host", "named"), [("prod01.elementscloud.no", True), ("innsynpluss.onacos.no", True), ("opengov.360online.com", True), ("innsyn.onacos.no", False), ("prove.documaster.no", False)])
+def test_the_letter_names_robots_txt_only_where_it_was_read(host, named):
+    text = drawn([], [{"kind": "meetings", "url": f"https://{host}/moter", "found_on": PAGE, "stopped_by": "system"}], "2026-12-26")
+    assert "stenger for programmer" in text and ("robots.txt" in text) is named

@@ -16,10 +16,13 @@ const STOPPED = {
   leads_on: ["Kommunens møteside fører videre til et system som stenger for programmer.", "Siden fører videre til et system som stenger for programmer."],
   own_site: ["Kommunens nettsted stenger møtesiden for programmer.", "Nettstedet stenger denne siden for programmer."],
 };
+// The systems whose robots.txt was read and closes them to every program. Others turn programs away in other ways, and the letter then does not name the file.
+const ROBOTS_READ = ["elementscloud.no", "innsynpluss.onacos.no", "opengov.360online.com"];
+const saysInRobots = source => source.stopped_by === "own_site" || source.stopped_by === "system" && ROBOTS_READ.some(h => ("." + new URL(source.url).hostname).endsWith("." + h));
 const letterTo = (name, source) => ({
   subject: "Kan programmer få lese møteplanen og sakslistene i " + name + "?",
   body: ["Hei,", name + " legger ut politiske møter og sakslister på nettet: " + source.url,
-    STOPPED[source.stopped_by][1] + " Det står i filen robots.txt. Derfor kan ikke åpne tjenester vise innbyggerne hvilke saker som skal opp." + (source.stopped_by === "own_site" ? "" : " Ofte er det leverandøren som har valgt dette, ikke kommunen."),
+    STOPPED[source.stopped_by][1] + (saysInRobots(source) ? " Det står i filen robots.txt." : "") + " Derfor kan ikke åpne tjenester vise innbyggerne hvilke saker som skal opp." + (source.stopped_by === "own_site" ? "" : " Ofte er det leverandøren som har valgt dette, ikke kommunen."),
     "Kan dere åpne møteplanen og sakslistene for programmer" + (source.stopped_by === "own_site" ? "?" : ", eller be leverandøren om å gjøre det?") + " Det gjelder bare det som alt er offentlig.", "Vennlig hilsen"].join("\n\n"),
 });
 function stoppedNote(name, source) {
@@ -41,5 +44,5 @@ function politicalMeetings(name, meetings, sources, today = isoDay(new Date())) 
       first.length ? [el("h3", {}, "Neste møter"), el("ul", { class: "list" }, first.map(meetingLine)),
         rest.length ? el("details", { class: "servicegroup" }, el("summary", {}, "Flere møter (" + rest.length + ")"), el("ul", { class: "list" }, rest.map(meetingLine))) : null] : null,
       past.length ? [el("h3", {}, "Nylig behandlet"), el("ul", { class: "list" }, past.map(meetingLine))] : null,
-      el("p", { class: "soft" }, "Lest i ", source ? outside(source.url, "kommunens egen møtekalender") : "kommunens egen møtekalender", " " + day(rows[0].read_on) + ". Møter kan være flyttet siden. Et program velger hvilke saker som vises, og ingen har kontrollert utvalget.")]);
+      el("p", { class: "soft" }, "Lest i ", source ? outside(source.url, "kommunens egen møtekalender") : "kommunens egen møtekalender", " " + day(rows[0].read_on) + ". Møter kan være flyttet siden. Et program velger hvilke saker som vises, og ingen har kontrollert utvalget. ", notReviewed())]);
 }

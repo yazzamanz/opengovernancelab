@@ -68,13 +68,13 @@ The owner asked on 26 December 2026 that the sakslister themselves are used, and
 | The kommune's own robots.txt closes the page | 21 |
 | No list recognised, eInnsyn only, or no answer | 32 |
 
-**How the 59 are read.** By the connector `kommune_outlook`, source `meetings`, at most once a day, under its own name. It reads robots.txt first and stops at a no. The list answers only a visitor who has opened the page, through a cookie the page gives everyone. The connector opens the page and keeps that cookie for the visit. It does not send the site's `X-Anti-CSRF` header or pretend to be a browser. If a kommune or Acos says that programs are not wanted there, the kommune comes off the list.
+**How the 59 are read.** By the connector `kommune_outlook`, source `meetings`, at most once a day, under its own name. It reads robots.txt first and stops at a no. The list answers only a visitor who has opened the page, through a cookie the page gives everyone. The connector opens the page and keeps that cookie for the visit. It does not send the site's `X-Anti-CSRF` header or pretend to be a browser. A redirect is followed only on the same site: another site has a robots.txt of its own, and is never asked. If a kommune or Acos says that programs are not wanted there, the kommune comes off the list.
 
 **What is let through.** On 2,077 real titles from 58 kommuner, many pointed to somebody's house (an address or a property number in a building case) and a few to a person. A list of names to remove can never be complete, so the filter works the other way: a title is shown only when it comes from a kommunestyre or formannskap, is about a public subject on a list, and has nothing that looks like a name, a property, an application, a complaint or an appointment. An AI session read the 418 titles that an early version kept and found no private person among them; nobody else has. The run that day showed 333 titles of the about 1,200 on the agendas of the newest council meetings. The page gives the number left out and links to the whole agenda.
 
 **The build looks again.** The step has its own check for names, properties and addresses, and stops the build if one has come through.
 
-**When programs are turned away**, the page says so and that it is often the supplier's setting, and has a ready-written e-mail the reader can send. The portal sends nothing.
+**When programs are turned away**, the page says so and that it is often the supplier's setting, and has a ready-written e-mail the reader can send. The letter names robots.txt only for systems whose robots.txt has been read. The portal sends nothing.
 
 **Known limits.** Few agendas for January were out at Christmas, so most coming meetings had only a day. A meeting can be moved after it was read. Kommuner with other website systems are not read yet.
 

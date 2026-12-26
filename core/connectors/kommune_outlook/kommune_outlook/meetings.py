@@ -39,7 +39,7 @@ READABLE = tuple("""
 """.split())
 COMING = 10       # meetings kept per kommune: the first page of the list
 HELD_DAYS = 60    # an older meeting is not news
-AT_ONCE = 16      # sites, never two questions to one site at a time
+AT_ONCE = 8        # sites, never two questions to one site at a time. With 16, two sites timed out
 PAUSE = 0.5       # seconds between two questions to one site
 
 COUNCIL = re.compile(r"kommunestyre|heradsstyre|bystyre|formannskap", re.I)
@@ -55,7 +55,7 @@ PRIVATE = re.compile(
     r"klag|dispensasjon|konsesjon|ferdigattest|brukstillat|tillat|søknad|søker\b|søkjar|fritak|permisjon|oppsigelse|oppseiing|ansett|tilset|tilsett|konstituer|personal|erstatning|"
     r"rettssak|søksmål|stevning|forlik|advokat|løyve|bevilling|skjenke|varsel|varsling|unntatt|unnateke|u\.?\s?off|offl|fvl|ekspropri|innløs|tvang|vergemål|"
     r"\bval(?:g)? av|suppleringsval|nyval|oppnemn|oppnevn|utpek|ordfører|ordførar|direktør|rådmann|ettergi|æres|innbyggerforslag|innbyggerinitiativ|innbyggarinitiativ|"
-    r"kjøp|\bsal|tomt|eiendom(?!sskatt)|eigedom(?!sskatt)|grunneier|grunneigar|frådeling|fradeling|"
+    r"kjøp|\bsal|tomt|privat ve[gi]|\bg[aå]rd(?:en)?\b|eiendom(?!sskatt)|eigedom(?!sskatt)|grunneier|grunneigar|frådeling|fradeling|"
     r"tilskudd til|tilskot til|støtte|garanti|lån til|minne|gave|legat|fond", re.I)
 SUBJECT = re.compile(
     r"budsjett|økonomi|handlings(?:plan|program)|kommuneplan|kommunedelplan|samfunnsdel|arealdel|planstrategi|planprogram|temaplan|strategi|regnskap|rekneskap|tertial|"
@@ -89,16 +89,23 @@ def shown(title: str) -> bool:
     return len(text) <= 200 and bool(SUBJECT.search(text)) and not (ROUTINE.search(text) or PRIVATE.search(text) or names_a_person(text) or lone)
 
 
+class SameSite(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only on the site it came from. Another site has a robots.txt of its own, which nobody has read, so it is never asked."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlsplit(newurl).hostname != urlsplit(req.full_url).hostname:
+            raise SourceError(f"the site sends the question on to {urlsplit(newurl).hostname}, which was not asked")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def visitor(page: str) -> Ask:
     """Asks one site, one question at a time, with one visitor's cookies."""
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener = urllib.request.build_opener(SameSite, urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def ask(address: str, body: bytes | None = None) -> str:
         time.sleep(PAUSE)
         request = urllib.request.Request(address, data=body, headers={"User-Agent": AGENT, "Referer": page, **({"Content-Type": "application/json"} if body is not None else {})})
         with opener.open(request, timeout=30) as response:
-            if urlsplit(response.geturl()).hostname != urlsplit(page).hostname:
-                raise SourceError("the site sent the question on to another site")
             return response.read().decode("utf-8", "replace")
     return ask
 
