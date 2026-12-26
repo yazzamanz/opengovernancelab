@@ -184,6 +184,14 @@ def test_the_whole_text_is_still_held_back_when_more_than_the_name_is_in_it(held
     assert is_about_private_persons("Vedlegg", without_held_names(text, HELD_IN + "-1")[0], 0, HELD_IN + "-1")
 
 
+def test_a_word_of_the_name_may_stand_when_it_was_read_as_something_else(held, monkeypatch):
+    text = "Kari Prøvesen lager snacks (Prøvesen-produkt)."
+    assert without_held_names(text, HELD_IN) == (text, 0)
+    monkeypatch.setitem(NAMES_READ, HELD_IN, ("n: the name of a product", mark_of("Prøvesen")))
+    assert without_held_names(text, HELD_IN) == ("[navn utelatt] lager snacks (Prøvesen-produkt).", 1)
+    assert not is_about_private_persons("Vedlegg", without_held_names(text, HELD_IN)[0], 0, HELD_IN)
+
+
 def test_the_name_is_in_no_node_and_the_file_is_compared_with_the_name_in_it(monkeypatch):
     words = "<p>Anlegget til Kari Prøvesen i Oslo.</p>"
     before = read(section(1) + part("vedlegg-1", "Vedlegg 1", words))[0]

@@ -147,18 +147,14 @@ NAMES_READ: dict[str, tuple[str, str]] = {
     "forskrift:2016-06-07-585:kapittel-1": ("n: a place in Italy", "cf9c3a1e"),
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-1": ("n: a street", "f1e2d552"),
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-2": ("n: a place in the USA", "c9b5857e"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-3-kapittel-1": ("n: a company", "f995dd2a"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-4-kapittel-1": ("n: a company", "ffed2004"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1": ("n: a company", "be8dd808"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-7-kapittel-1": ("n: a company", "0a23590c"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-23-kapittel-1": ("n: a company", "4d3accee"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("n: a company", "e93beca3"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("n: the name of a product, which is a word of a name that is taken out", "a75224dc"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-33-kapittel-1": ("n: a company", "d3ae8efc"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1": ("n: a company", "da622e75"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-46-kapittel-1": ("n: a company", "05b0e29f"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-61-kapittel-1": ("n: a company", "28042154"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-62-kapittel-1": ("n: a company", "daab6c60"),
-    "forskrift:2010-02-17-187:kapittel-1-kapittel-64-kapittel-1": ("n: a company", "c00a0ff4"),
     "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": ("n: the end of a farm's name, with the country code of the next entry", "fefb6b32"),
 }
 # Texts where a name was read and must not be shown: the reason, and a mark of each such name. ``without_held_names`` puts NAME_LEFT_OUT
@@ -166,6 +162,11 @@ NAMES_READ: dict[str, tuple[str, str]] = {
 NAMES_HELD: dict[str, tuple[str, str]] = {
     "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": ("a fish farm in an EU list goes by a person's name with no form of company, so it may be the person", "1e14eaa2"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-22-kapittel-1": ("two living persons who applied for a health claim", "a4e1cacd d1b0c0be"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-3-kapittel-1": ("an applicant under a name that no public register has for a company", "f995dd2a"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1": ("an applicant under a name that no public register has for a company", "be8dd808"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("an applicant under a name that no public register has for a company", "e93beca3"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1": ("an applicant under a name that no public register has for a company", "da622e75"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-64-kapittel-1": ("an applicant under a name that no public register has for a company", "c00a0ff4"),
 }
 NAME_LEFT_OUT = "[navn utelatt]"
 
@@ -196,7 +197,7 @@ def without_held_names(text: str, text_id: str) -> tuple[str, int]:
     """The text with NAME_LEFT_OUT in the place of each name in ``NAMES_HELD``, and in how many places.
 
     The text comes back as it was, and is then held back whole by ``is_about_private_persons``, when it also has a name nobody has
-    read, or when the last word of a name that was taken out (a surname) still stands in what is left.
+    read, or when the last word of a name that was taken out (a surname) still stands in what is left, unless that word is read too.
     """
     held, names = _marks(NAMES_HELD, text_id), names_to_read(text)
     taken = sorted((name for name in names if mark_of(name) in held), key=len, reverse=True)
@@ -206,7 +207,8 @@ def without_held_names(text: str, text_id: str) -> tuple[str, int]:
     for name in taken:
         out, times = re.subn(rf"(?<![\w-]){re.escape(name)}(?![\w-])", NAME_LEFT_OUT, out)
         places += times
-    if any(re.search(rf"(?<!\w){re.escape(name.split()[-1])}(?!\w)", out, re.IGNORECASE) for name in taken):
+    left = {name.split()[-1] for name in taken if mark_of(name.split()[-1]) not in _marks(NAMES_READ, text_id)}
+    if any(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", out, re.IGNORECASE) for word in left):
         return text, 0
     return out, places
 
