@@ -111,7 +111,7 @@ def test_the_page_says_first_what_to_look_at_and_never_that_the_law_is_broken(se
     out = subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout
     oslo, alstahaug, no_answer, nothing, only_advice = json.loads(out)
     assert "2 svar bør dere se nærmere på." in oslo and "Ett svar gjelder noe loven ber om, og ett gjelder råd fra DSB" in oslo
-    assert re.search(r"§ 1 i .* sier: «Loven skal sikre prøving.»", oslo) and "1 av 2 kommuner svarte det samme" in oslo and "[Ikke validert]" in oslo
+    assert re.search(r"§ 1 i .* sier: «Loven skal sikre prøving.»", oslo) and "1 av 2 kommuner svarte det samme" in oslo and oslo.index("[Ikke validert]") < oslo.index("§ 1 i")
     assert "Ingen av svarene fra Alstahaug" in alstahaug and "ikke bevis på at loven er brutt" in alstahaug and "Svarte ikke" in alstahaug
     assert "Oslo svarte ikke på" in no_answer and "Ingen av svarene" not in no_answer and nothing is None
     assert "Begge gjelder råd fra DSB." in only_advice

@@ -279,7 +279,7 @@
   #feedback fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
   #feedback fieldset[hidden] { display: none; }
   #feedback fieldset label { display:flex; align-items:center; gap: 10px; min-height: 44px; }
-  #feedback input[type=radio] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+  #feedback input[type=radio], #feedback input[type=checkbox] { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
   #feedback legend, #feedback label[for] { font-weight: 500; padding: 0; margin-bottom: 4px; }
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback select { display: block; max-width: 100%; margin: 6px 0 12px; }
@@ -477,6 +477,12 @@
   .wb .ki-kind{background:none;color:var(--ink);border:1px solid var(--soft);margin:0 4px 0 0;white-space:normal} .wb .ki-analyse{border-style:dashed} .wb .ki-forslag{border-style:dotted;border-width:2px} .wb .wb-sum{border:3px double var(--soft)} .wb .wb-retold{border-style:dashed dashed dashed solid;border-width:1px 1px 1px 5px} .wb .wb-maybe{border-style:dotted} .wb .wb-own{border:2px solid var(--ink)}
   .wb-facts{list-style:none;padding:0;margin:0 0 12px;max-width:none} .wb-facts li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;max-width:none} .wb-source{font-size:.9rem;color:var(--soft)}
   .wb-layer{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0 16px;padding:10px 0;border-top:1px solid var(--line)} .wb-layer>details{flex:1 1 20rem;min-width:0;margin:0} .wb-layer>details[open]{flex-basis:100%} .wb-layer>.wb-tick{margin:0}
+  .fv-choose { display: grid; gap: 12px 16px; grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin: 16px 0; align-items: end; } .fv-choose label { display: block; font-weight: 500; margin-bottom: 4px; }
+  .fv-choose :is(input, select) { width: 100%; min-width: 0; } .fv-choose > :is(.finnmin, p) { grid-column: 1 / -1; margin: 0; } .fv-choose p:empty { display: none; } @media (min-width: 40rem) { .fv-choose { grid-template-columns: 1fr 1fr auto; } }
+  .fv-out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--bg); min-width: 0; } .fv-out h3 { margin: 0 0 6px; font-size: 1.05rem; } .fv-out p { margin: 6px 0 0; } .fv-out ul { margin: 6px 0 0; padding-left: 20px; } .fv-value strong { font-size: 1.35rem; }
+  .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+  .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
+  .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
   .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4{margin:12px 0 4px}
   .wb-alt{padding:16px 0;border-top:1px solid var(--line)} .wb-alt h3{margin-top:0} .wb-ownpart{margin:12px 0}
   .wb-p{margin:10px 0 12px} .wb-p label{display:block;font-weight:500;margin-bottom:4px} .wb-field{display:block;width:100%;max-width:40rem} .wb-field[hidden]{display:none} .wb select{max-width:100%}

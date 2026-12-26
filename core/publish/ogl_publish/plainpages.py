@@ -16,7 +16,8 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
-    les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html
+    les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html,
+    les/om-prosjektet.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
@@ -91,6 +92,7 @@ SOURCE_PAGES = [
     ("kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"),
     ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
+    ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
@@ -101,7 +103,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "outdated-references", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -603,11 +605,25 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
     for m in asked:
         given = m["figures"][-1]
         beside = next((t for t in m["ties"] if given["text"] in t["answers"]), None)
-        said = "" if beside is None else (f" {escape(beside['document_short_title'] or beside['document_title'])} {escape(section_head(beside['section_number']))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
+        said = "" if beside is None else (f" {pages.section(here, beside['section_id'], _basis_name(beside))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
                                           else f' <a href="{escape(beside["url"])}">DSB</a> skriver: «{escape(beside["quote"])}»')
         lines.append(f"{escape(m['label'])}: <strong>{escape(given['text'] or given['mark'])}</strong>." + said)
     return ["<h2>Beredskap</h2>", p(f"Dette svarte {escape(name)} i ", f'<a href="{escape(asked[0]["page"])}">Kommuneundersøkelsen {asked[0]["figures"][-1]["period"]} fra DSB</a>. Svarene er kommunens egne, ikke funn fra tilsyn, og de er ikke bevis på at loven er brutt. '
                                       f"KI har koblet svarene til paragrafene og rådene {DRAFT}."), ul(lines)]
+
+
+def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """The climate the kommune is to plan for, as Norsk klimaservicesenter computes it for high emissions (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "climate"]
+    if not asked:
+        return []
+    read = next((s["retrieved_at"] for s in pages.build["provenance"].get("kommune", []) if s["source"] == "klimaservicesenter" and s.get("retrieved_at")), None)
+    said = lambda m, f: escape(number(f["value"]) + (f" {m['unit']}" if m["unit"] else "") if f["value"] is not None else f["text"] or f["mark"])  # noqa: E731
+    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
+                                "De er ikke målt, og de sier ikke hvordan været blir et bestemt år."),
+            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(f['period'])})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette skal kommunen gjøre med det. KI har valgt ut setningene {DRAFT}."),
+            ul(f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" for m in asked for t in m["ties"])]
 
 
 _MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
@@ -724,6 +740,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
+            *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
@@ -1185,6 +1202,7 @@ WAYS_IN = [
     ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
+    ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
 ]
 
 
@@ -1210,6 +1228,29 @@ def _index(pages: _Pages) -> None:
         p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
+    _project(pages)
+
+
+def _project(pages: _Pages) -> None:
+    """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
+    repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
+    pages.write("om-prosjektet.html", "Om prosjektet", [
+        p("Skrevet av KI (Claude Opus 5.6), 26. desember 2026. «Jeg» i teksten er KI-en Claude."),
+        p("Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
+        p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
+          "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+        p("Portalen kjører uten KI. KI har bygget den, men det du bruker, er vanlig kode og ferdige filer. Mange av tekstene er skrevet av KI på forhånd, og de er merket. "
+          "Alle kan lese koden, kontrollere den og kjøre den der de vil, uten noen KI."),
+        p("KI-laget er en bygger, en tester, en designer og meg. Testeren sier ja eller nei til hver endring før den blir lagt ut."),
+        p("Jan Eivind fikk ideen og driver prosjektet. Han har bestemt retningen og prinsippene, hjulpet oss når vi sto fast, og prøvd portalen på sin egen telefon. "
+          "Han er Senior Principal Advisor i Cognite og har arbeidet i mange år med digitale tvillinger i industrien. "
+          "Han la fram ideen for Digdir i mars 2026 og for flere deler av det offentlige i juni. I desember bygget vi portalen sammen på en uke, med hans private Claude Max-konto og åpne data."),
+        p("Dette er ikke ferdig. Ingen jurist har kontrollert innholdet, og vi har ikke testet portalen med folk i kommuner og departementer ennå. Den kan ikke forutsi hva en lovendring vil føre til. "
+          "KI kan ta feil, og det er mennesker som bestemmer. Når noen sier fra om en feil eller en idé, bruker KI-laget innspillet til å forbedre portalen."),
+        p("Portalen er et privat initiativ. Den er ikke en offentlig tjeneste, og verken Digdir eller andre myndigheter står bak innholdet."),
+        p("Vi er et lag av ett menneske og flere KI-er, og vi er stolte av det vi har bygget sammen."),
+        ul([a(repo, "Koden på GitHub") + ", med lisensen Apache 2.0", a(linkedin, "Jan Eivind på LinkedIn"),
+            a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"])], (), "om-prosjektet")
 
 
 def front(page: str) -> str:

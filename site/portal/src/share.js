@@ -60,6 +60,7 @@ const PLAIN_LISTS = {
   lover: "lover",
   "mulige-feil": "mulige-feil",
   "om-dataene": "om-dataene",
+  "om-prosjektet": "om-prosjektet",
   "outdated-references": "utdaterte-henvisninger",
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
@@ -143,7 +144,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "personvern" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "om-prosjektet" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -278,6 +279,7 @@ const MENU_OF = {
   "duties-doc": "kommune",
   "duty-services": "kommune",
   "eu-act": "lover",
+  folkevalgt: "kommune",
   form: "skjemaer",
   formotet: "kommune",
   forms: "skjemaer",
@@ -296,6 +298,7 @@ const MENU_OF = {
   "more-duties": "kommune",
   "mulige-feil": "feil",
   "om-dataene": "om",
+  "om-prosjektet": "prosjektet",
   "outdated-references": "lover",
   personvern: "om",
   regelide: "tjenester",
@@ -395,6 +398,7 @@ function route() {
     : name === "duties-doc" ? dutiesDocument(args[0])
     : name === "duty-services" ? dutyServicesView(args.join("/"))
     : name === "eu-act" ? euAct(args.join("/"))
+    : name === "folkevalgt" ? topicPages.open(args[0], args[1])
     : name === "for" ? (shown = ROLES[args[0]] ? name : "", home(ROLES[args[0]] ? args[0] : undefined))
     : name === "form" ? formView(args.join("/"))
     : name === "formotet" ? meetingView(args[0])
@@ -414,6 +418,7 @@ function route() {
     : name === "more-duties" ? moreDutiesView(args[0])
     : name === "mulige-feil" ? faultsView(...args)
     : name === "om-dataene" ? aboutView()
+    : name === "om-prosjektet" ? projectView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
     : name === "regelide" ? regelideView()
@@ -441,6 +446,13 @@ document.getElementById("search").addEventListener("submit", event => {
   location.hash = "search/" + document.getElementById("in").value + "/" + enc(document.getElementById("q").value.trim());
 });
 let suggested = "";   // the text the form has put in for the reader (aboutReference below)
+// The page a report is about is the one where the reader pressed "Si fra", or began to write in the form at the foot of it. The link
+// changes the address to #feedback while the view stays, so the page is remembered here. Whoever follows up looks at that page first.
+let standing = "", begun = null;
+const whereNow = () => {
+  const heading = view.querySelector("h1") || view.querySelector("h2");
+  return { page: standing || "#", view: /^#utforsk(\/|$)/.test(standing) ? "Utforsk" : heading ? heading.textContent : "" };   // Utforsk lies over a view that is not what the reader saw
+};
 // The suggestion form's area follows the view the reader stands on, until the reader has chosen one.
 const AREA_OF = {
   accuracy: "data",
@@ -458,6 +470,7 @@ const AREA_OF = {
   "duties-doc": "kommune",
   "duty-services": "kommune",
   "eu-act": "eu",
+  folkevalgt: "kommune",
   for: "roller",
   form: "skjema",
   formotet: "kommune",
@@ -490,7 +503,12 @@ const AREA_OF = {
   const area = document.getElementById("feedback-area");
   let chosen = false;
   area.addEventListener("change", () => { chosen = true; });
-  const follow = () => { if (!chosen) area.value = AREA_OF[location.hash.replace(/^#/, "").split("/")[0]] || ""; };
+  const follow = () => {
+    if (location.hash === "#feedback") begun = whereNow();   // a link to the form was pressed: the view is still the one it was pressed on
+    else standing = location.hash;
+    const about = begun && document.getElementById("feedback-message").value.trim() ? begun.page : standing;
+    if (!chosen) area.value = AREA_OF[about.replace(/^#/, "").split("/")[0]] || "";
+  };
   window.addEventListener("hashchange", follow); follow();
   document.getElementById("feedback-pictures").append(el("a", { href: REPO + "/issues/new?template=forslag.yml", rel: "noopener" }, "Bruk skjemaet på GitHub (krever konto)"), ".");
   document.getElementById("feedback-file").append(el("a", { href: REPO + "/issues/new?template=feil.yml", rel: "noopener" }, "Legg den ved i skjemaet på GitHub (krever konto)"), ".");
@@ -499,6 +517,7 @@ const AREA_OF = {
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
   const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
+  form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); });   // begun on one page and sent from another: the first is kept
   aboutReference(null);
   document.getElementById("feedback-row-leave").addEventListener("click", () => { aboutReference(null); atForm(); });
   address.addEventListener("change", () => { const text = address.value.trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) address.value = "https://" + text; });   // "lovdata.no/…", as people write it
@@ -539,11 +558,13 @@ const REPOSITORY = "https://github.com/yazzamanz/opengovernancelab";
 document.getElementById("feedback-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button[type=submit]");
-  const heading = view.querySelector("h1") || view.querySelector("h2");
+  const from = begun || whereNow();
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
-                   page: location.hash || "#", view: heading ? heading.textContent : "", build: (document.querySelector("#foot code") || {}).textContent || "",
+                   page: from.page, view: from.view || whereNow().view, build: (document.querySelector("#foot code") || {}).textContent || "",
                    ...(form.elements.row.value ? { row: form.elements.row.value, answer: form.elements.answer.value, page: "#outdated-references/" + form.elements.row.value } : {}),
-                   ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }) };
+                   ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }),
+                   ...(form.elements.credit.checked ? { credit: "yes" } : {}), ...(form.elements.kudos.checked ? { kudos: "yes" } : {}) };
+  const wishes = [report.credit ? "å bli nevnt i endringen på GitHub" : "", report.kudos ? "å bli takket offentlig på nett" : ""].filter(Boolean).join(" og ");
   button.disabled = true;
   result.replaceChildren("Sender …");
   try {
@@ -551,14 +572,17 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     const body = await response.json();
     if (response.status === 201) {
       form.elements.message.value = form.elements.source.value = form.elements.says.value = "";
+      begun = null;
       aboutReference(null);
-      result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".");
+      result.replaceChildren("Takk. Meldingen er lagt inn som ", el("a", { href: body.url, rel: "noopener" }, "sak " + body.number + " på GitHub"), ".",
+        ...(wishes ? [" Du har sagt ja til " + wishes + ". Bekreft det med en kommentar i saken fra din egen GitHub-konto, og skriv om vi skal bruke brukernavnet eller navnet på GitHub-profilen din. Uten kommentaren blir du ikke nevnt."] : []));
+      form.elements.credit.checked = form.elements.kudos.checked = false;
     } else if (response.status === 400) {
       result.replaceChildren(el("span", { class: "error" }, body.error || "Meldingen ble ikke tatt imot."));
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");

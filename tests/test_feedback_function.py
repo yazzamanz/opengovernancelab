@@ -144,7 +144,7 @@ def test_the_portals_own_page_is_let_in(tmp_path):
     assert got["status"] == 201
 
 
-@pytest.mark.parametrize("field", ["kind", "message", "page", "view", "build", "website", "source", "says"])
+@pytest.mark.parametrize("field", ["kind", "message", "page", "view", "build", "website", "source", "says", "credit", "kudos"])
 @pytest.mark.parametrize("value", [{"toString": "x"}, {"valueOf": 1}, ["a"], 7, True, {"length": 9}])
 def test_a_field_that_is_not_text_is_refused_and_nothing_is_thrown(tmp_path, field, value):
     """QA on PR 132: {"kind": {"toString": "x"}} made the function throw, and the host answered with its own error."""
@@ -330,3 +330,16 @@ def test_the_page_and_the_function_ask_for_a_source_for_the_same_kinds():
     assert set(re.findall(r'name="kind" value="([a-z]+)"', form)) == set(re.findall(r"(\w+): \"", re.search(r"KINDS = \{(.*?)\};", function).group(1)))
     errors = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feil.yml").read_text("utf-8")
     assert "required: true" in errors[errors.index("id: bevis"):errors.index("id: onske")]
+
+
+def test_a_reader_is_anonymous_unless_they_say_otherwise_and_no_name_is_taken(tmp_path):
+    """The owner, 26 Dec 2026: ask whether the reader wants to be named, and whether they want kudos online."""
+    none, named, both, odd = run(tmp_path, [{"report": GOOD}, {"report": {**GOOD, "credit": "yes"}}, {"report": {**GOOD, "credit": "yes", "kudos": "yes"}},
+                                            {"report": {**GOOD, "credit": "Kari Nordmann", "kudos": "@noen", "name": "Kari Nordmann"}}])
+    lines = [[line for line in block_of(got["issue"]["body"])[0].split("\n") if line.startswith("- Vil bli")] for got in (none, named, both, odd)]
+    assert [len(found) for found in lines] == [0, 1, 2, 0] and all("når det er bekreftet" in line for found in lines for line in found)
+    assert "Nordmann" not in json.dumps(odd["sent"]) and "@noen" not in json.dumps(odd["sent"])
+    page = portal_page(ROOT / "site" / "portal")
+    form = page[page.index('<fieldset id="feedback-credit"'):page.index("</fieldset>", page.index('<fieldset id="feedback-credit"'))]
+    assert form.count('type="checkbox"') == 2 and "checked" not in form and 'type="text"' not in form   # nothing is chosen for the reader, and no name is asked for
+    assert "Krysser du ikke av, er du anonym." in form and "kan i praksis ikke trekkes helt tilbake" in form
