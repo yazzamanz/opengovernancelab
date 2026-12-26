@@ -34,7 +34,7 @@
     </div></fieldset>`;
   const fixed = (label, words) => `<div class="fixed"><p><strong>${label}</strong></p><p>${words}</p><p class="hint">Fast tekst i demoen. Her kan ingen skrive.</p></div>`;
 
-  const sourceLine = s => `<li>«${s.quote}» <a href="${s.url}">${s.name}</a></li>`;
+  const sourceLine = s => `<li>«${s.quote}» <a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>`;
   const ruleBody = r => `<p>${r.text}</p>${r.choice ? `<p class="choice"><strong>Vårt valg:</strong> ${r.choice}</p>` : ''}
     <ul class="sources">${r.sources.map(sourceLine).join('')}</ul>`;
   const tag = kind => `<span class="tag ${kind}">${KINDS[kind]}</span>`;
@@ -169,11 +169,11 @@
       + radio('f.voluntary', 'Hva med frivillig hjelp?', f.voluntary, Object.entries(Flow.VOLUNTARY))
       + radio('f.agreed', 'Passer et opphold med avtalt tvang (§ 10-4)?', f.agreed, YES_NO, 'Da sier personen selv ja på forhånd til å kunne bli holdt tilbake en tid.')
       + row(button('investigate', 'Undersøkelsene er ferdige'), likeExample()) },
-    decide: { title: 'Avgjørelse', rules: ['R12', ...Rules.steps[4].rules], body: (c, f) => `<p>Vilkårene i <a href="https://lovdata.no/lov/2011-06-24-30/§${c.section}">§ ${c.section}</a>. Alle må være oppfylt før saken kan gå til nemnda. Systemet foreslår ikke noe svar.</p>`
+    decide: { title: 'Avgjørelse', rules: ['R12', ...Rules.steps[4].rules], body: (c, f) => `<p>Vilkårene i <a href="https://lovdata.no/lov/2011-06-24-30/§${c.section}" target="_blank" rel="noopener">§ ${c.section}</a>. Alle må være oppfylt før saken kan gå til nemnda. Systemet foreslår ikke noe svar.</p>`
       + Engine.CONDITIONS[c.section].map(x => radio('conditions.' + x.id, x.text, (f.conditions || {})[x.id], YES_NO_UNKNOWN)).join('')
       + (c.temporary ? note(`<p>Midlertidig vedtak er tatt ${day(c.temporary)}. ${reminders(c).join(' ')}</p>`)
         : radio('f.harm', 'Kan det gjøre stor skade å vente på nemnda?', f.harm, YES_NO, 'Bare da kan kommunen ta et midlertidig vedtak selv.')
-          + (f.harm === 'ja' ? note(`<p>Et midlertidig vedtak må også straks til nemndlederen for godkjenning (<a href="https://lovdata.no/lov/2021-06-18-97/§14-22">barnevernsloven § 14-22</a>). Det steget er ikke med i demoen.</p>${row(button('temporary', 'Ta midlertidig vedtak', true))}`) : ''))
+          + (f.harm === 'ja' ? note(`<p>Et midlertidig vedtak må også straks til nemndlederen for godkjenning (<a href="https://lovdata.no/lov/2021-06-18-97/§14-22" target="_blank" rel="noopener">barnevernsloven § 14-22</a>). Det steget er ikke med i demoen.</p>${row(button('temporary', 'Ta midlertidig vedtak', true))}`) : ''))
       + radio('f.outcome', 'Hva vil kommunen gjøre?', f.outcome, [['fremme', 'Sende saken til nemnda'], ['frivillig', 'Ikke sende. Gi frivillig hjelp']])
       + (f.outcome ? radio('f.reason', 'Hvorfor?', f.reason, Flow.reasonsFor(c, f).map(r => [r.id, r.text]), 'Faste begrunnelser. Bare de som passer med svarene over, vises.') : '')
       + row(button('decide', 'Lagre avgjørelsen'), likeExample()) },

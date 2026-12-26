@@ -91,7 +91,7 @@ SOURCE = {"url": "https://eksempel.test/side", "publisher": "Prøveetaten", "tit
 @needs_node
 def test_a_source_is_a_link_with_its_name_and_a_dead_one_is_told_and_is_no_link():
     alive = render("((f) => kiSource(f, 3))", {"__args": [SOURCE]})
-    assert alive["tag"] == "a" and alive["attrs"]["href"] == SOURCE["url"] and alive["attrs"]["aria-label"] == "Kilde 3: Prøveetaten, Side" and text(alive) == "[3]"
+    assert alive["tag"] == "a" and alive["attrs"]["href"] == SOURCE["url"] and alive["attrs"]["aria-label"] == "Kilde 3: Prøveetaten, Side (åpnes i nytt vindu)" and text(alive) == "[3]"
     dead = render('((f, row) => { linksNoted.set(f.url, row); return kiSource(f, 3); })', {"__args": [SOURCE, {"verdict": "dead", "http_status": 404, "checked_on": "2026-12-22"}]})
     assert dead["tag"] == "span" and text(dead) == "[3]" and "svarte 404" in dead["attrs"]["title"]
 

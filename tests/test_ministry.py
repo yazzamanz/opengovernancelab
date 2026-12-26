@@ -211,7 +211,7 @@ def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai
     assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own and own.count(plainpages.NO_SOURCE) >= 1
     assert ki_lines_without_a_source(own) == [] and len(ki_lines_without_a_source(own.replace(" " + plainpages.NO_SOURCE, ""))) == own.count(plainpages.NO_SOURCE)
     assert "ikke en hel nettadresse" not in own and '(Regnet ut av <a href="#brukere">Forvaltningstvilling Norge</a>)' in own   # the ministry's own sums: a link to them on this page
-    assert ssb_tables_without_a_link(page) == [] and re.search(r'\(<a href="https://www\.ssb\.no/statbank/table/(\d{5})">SSB, tabell \1</a>\)</caption>', page)
+    assert ssb_tables_without_a_link(page) == [] and re.search(r'\(<a href="https://www\.ssb\.no/statbank/table/(\d{5})" target="_blank" rel="noopener">SSB, tabell \1</a>\)</caption>', page)
     listing = (served[0] / "les" / "departementer.html").read_text("utf-8")
     assert "[Analyse fra KI] Flere eldre på sykehus (Oppsummert av KI (Prøvemodell 1, 24.12.2026). Ikke validert.)" in listing
 

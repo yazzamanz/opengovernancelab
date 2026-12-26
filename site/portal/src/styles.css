@@ -49,6 +49,10 @@
   .skip:focus { left: 8px; }
   a { color: var(--link); text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
+  /* A link that leaves the portal opens in a window of its own (core.js outward, issue #710). The words after the stroke are what a
+     screen reader says for the arrow; a browser that does not know them takes the line before. The small numbered references have
+     no room for an arrow and say it in their aria-label. Not on paper, where nothing opens. */
+  @media screen{a[target="_blank"]::after{content:"\00a0↗";content:"\00a0↗" / " (åpnes i nytt vindu)"} .ki-refs a[target="_blank"]::after{content:none}}
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; box-shadow: 0 0 0 6px var(--bg); }
   /* After a change of view the content gets focus, so that a keyboard and a screen reader start at its top. It is no control: a line
      over it says where the focus is, not a frame around the page. The clear outline is what a forced-colours mode draws. */
@@ -720,6 +724,7 @@
   .fault-part{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;max-width:76ch} .fault-analyse{border-left-style:dashed} .fault-forslag{border-left-style:dotted;border-left-color:var(--ink)} .fault-part blockquote{margin:6px 0 14px}
   .fault-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center} .fault-kinds{display:grid;gap:8px 48px} @media (min-width:60rem){.fault-kinds{grid-template-columns:1fr 1fr;align-items:start}}
   @media (max-width:47.99rem){.fault-card{padding-left:0}.fault-bar select,.fault-bar input[type=search]{width:100%}}
+
   /* The drawing on "Slik er det bygget": the parts in order, two stages in use and one, with a broken frame, that is not. */
   .built { display: grid; gap: 16px; margin: 16px 0 20px; } .bstage { border: 2px solid var(--accent); border-radius: 8px; padding: 14px 16px 16px; background: var(--tint); } .bstage.later { border: 2px dashed var(--soft); background: var(--bg); }
   .bstage h3 { margin: 0 0 12px; } .bstage ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; } .bstage li { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
