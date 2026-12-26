@@ -8,6 +8,7 @@ const source = (...parts) => el("p", { class: "soft source" }, "Kilde: ", parts)
 // SSB writes ", kommune" after some of its areas; the page is about the kommuner all the way.
 const named = f => f.label.replace(/, kommune$/, "");
 const share = (n, all) => { const p = n / all * 100; return p > 0 && p < 1 ? "under 1 %" : Math.round(p) + " %"; };
+const ROUNDED = " Prosentene er avrundet hver for seg, så summen kan bli litt over eller under 100.";
 const said = (n, all) => kostraKroner(n) + (n > 0 && n <= all ? ", " + share(n, all) : "");
 const count = (n, unit) => unit === "1000 kr" ? kroner(n) : (n >= 1e6 ? (n / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mill." : n.toLocaleString("nb-NO", { maximumFractionDigits: n < 100 ? 1 : 0 })) + " " + unit;
 const solid = (n, words) => [{ n, look: "solid", words }];
@@ -34,7 +35,7 @@ function usePart(parts, f) {
   if (!parts.length) return null;
   const rest = parts.find(p => p.part === "rest");
   return el("section", {}, el("h2", {}, "Hva går pengene til?"), split(parts, f.gross_operating_expenditure, "Utgiftene etter hva pengene er brukt til"),
-    rest ? el("p", { class: "soft" }, "«Resten» er det som er igjen når SSBs poster er trukket fra totalen." + (rest.amount < 0 ? " Den er under null fordi postene til sammen er litt større enn totalen." : "")) : null, source(table("12367"), "."));
+    rest ? el("p", { class: "soft" }, "«Resten» er det som er igjen når SSBs poster er trukket fra totalen." + (rest.amount < 0 ? " Den er under null fordi postene til sammen er litt større enn totalen." : "") + ROUNDED) : null, source(table("12367"), "."));
 }
 function workPart(parts, f, split_) {
   if (!parts.length) return null;
@@ -42,7 +43,7 @@ function workPart(parts, f, split_) {
   return el("section", {}, el("h2", {}, building ? "Hva koster det å drive byggene?" : "Hva koster noen av oppgavene?"),
     building ? null : el("p", {}, "SSB oppgir kroner for disse to. De er ikke hele tjenesten."),
     split(parts, f.gross_operating_expenditure, building ? "Utgifter til å drive byggene" : "Utgifter til noen av oppgavene"),
-    building ? el("p", { class: "soft" }, "Dette er de samme pengene som over, delt på en annen måte. Bygg som er kjøpt som en ferdig tjeneste, er ikke med her.") : null,
+    building ? el("p", { class: "soft" }, "Dette er de samme pengene som over, delt på en annen måte. Bygg som er kjøpt som en ferdig tjeneste, er ikke med her." + ROUNDED) : null,
     source(tables.map((t, i) => [i ? ", " : "", i ? outside("https://www.ssb.no/statbank/table/" + t, "tabell " + t) : table(t)]), ". ", building ? "«Annen løpende drift» har vi regnet ut som det som er igjen." : null));
 }
 function countPart(c) {

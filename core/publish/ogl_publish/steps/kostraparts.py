@@ -66,7 +66,7 @@ COUNTS: dict[str, dict[str, Any]] = {
                          "note": "SSB har regnet om barna etter alder og oppholdstid. De private barnehagene får tilskudd fra kommunen. Det står under «Hele tjenester kjøpt av andre» over.",
                          "parts": {"1": "Kommunal barnehage", "4": "Privat barnehage", "5": "Barnehage eid av fylkeskommunen eller staten"}},
     "institution-days": {"title": "Døgn i institusjon i året", "unit": "døgn", "whole": True,
-                         "note": "Et kort opphold kan koste mer per døgn enn et langt. Derfor kan døgnene ikke gjøres om til kroner.", "parts": {"long": "Langtidsopphold", "KOSliggedogntids0000": "Tidsbegrenset opphold"}},
+                         "note": "SSB oppgir ikke hva et døgn koster.", "parts": {"long": "Langtidsopphold", "KOSliggedogntids0000": "Tidsbegrenset opphold"}},
     "home-hours": {"title": "Timer i uken til hver bruker, i snitt", "unit": "timer i uken", "whole": False,
                    "note": "Tallene gjelder alle hjemmetjenester samlet, både i omsorgsboliger med fast personale og hjemme hos folk. SSB deler dem ikke mellom de to.",
                    "parts": {"KOSgjtimerprakti0000": "Praktisk bistand", "KOSgjtimerhjsyk0000": "Helsetjenester i hjemmet"}},
