@@ -13,6 +13,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
   [["lab."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
+  [["ikke-tell"], "at du har bedt om at sidene du åpner, ikke telles"],
 ];
 const SENT = [   // [the field; what the reader is told]
   ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["kommune", "nummeret på kommunen, hvis du sto på siden til en kommune"], ["message", "teksten du skrev"],
@@ -29,7 +30,7 @@ function forgetAll() {
 }
 function forgetButton() {   // asked twice, since a draft in a workbench is gone for good
   const says = el("p", { role: "status" }), first = el("button", { type: "button" }, "Slett alt som er lagret i denne nettleseren");
-  const sure = el("button", { type: "button", class: "primary" }, "Ja, slett"), no = el("button", { type: "button" }, "Avbryt"), ask = el("p", { hidden: "" }, "Utkast og beslutninger du har lagret, blir også borte og kan ikke hentes tilbake. ", sure, " ", no);
+  const sure = el("button", { type: "button", class: "primary" }, "Ja, slett"), no = el("button", { type: "button" }, "Avbryt"), ask = el("p", { hidden: "" }, "Utkast og beslutninger du har lagret, blir også borte og kan ikke hentes tilbake. Har du bedt om ikke å bli telt, må du velge det på nytt. ", sure, " ", no);
   const open = on => { ask.hidden = !on; first.hidden = on; (on ? sure : first).focus(); };
   first.addEventListener("click", () => { says.textContent = ""; open(true); });
   no.addEventListener("click", () => open(false));
@@ -57,12 +58,13 @@ async function privacyView() {
   if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Personvern"),
     el("p", { class: "lead" }, "Du kan bruke Forvaltningstvilling Norge uten å si hvem du er. Her står det hva som lagres, hvor, hvor lenge, og hvordan du får det slettet."),
-    items(["Siden har ingen innlogging, ingen informasjonskapsler og ikke noe verktøy som måler hva du gjør.",
+    items(["Siden har ingen innlogging, og den bruker ingen informasjonskapsler.",
+      "Vi teller hvilke sider som åpnes, men ikke hvem som åpner dem. Du kan si nei.",
       "Valgene dine lagres bare i din egen nettleser.",
       "Det du sender med skjemaet «Si fra», blir offentlig."]),
     el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
     part("I nettleseren din",
-      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Lagringen sender ingenting til oss."),
+      el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Det som er lagret, sendes ikke til oss."),
       el("p", {}, "Har nettleseren din en innebygd KI som støtter WebMCP, kan den hente forsøket ditt i Lovlab, målet du har skrevet og tekstene som er koblet til paragrafen. Den kan også levere et svar på siden. Vi sender ingenting til den. Leverandøren av KI-en bestemmer hva som skjer med teksten."),
       items(KEPT.map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
@@ -70,6 +72,17 @@ async function privacyView() {
       el("p", {}, "Nettstedet ligger hos Netlify, et amerikansk selskap. Netlify får IP-adressen din og hvilke filer nettleseren henter. Filene kan vise omtrent hva du ser på eller søker etter."),
       el("p", {}, "Netlify logger IP-adresser for å finne feil og stoppe angrep, og loggingen kan ikke slås av. I 2021 opplyste Netlify at loggene lagres i mindre enn 30 dager. ", out("https://answers.netlify.com/t/can-access-logs-be-turned-off/34557", "Les svaret fra Netlify"), " eller ", out("https://www.netlify.com/privacy/", "Netlifys personvernerklæring"), "."),
       el("p", {}, "Bruker du knappen som finner kommunen din, spør nettleseren deg først. Har du sagt ja før og ikke valgt kommune, finner kommunesiden posisjonen når du åpner den, uten at du trykker på knappen. Du kan trekke tilbake tillatelsen i nettleseren. Posisjonen brukes bare på enheten din. Den sendes ikke og lagres ikke, men kommunen du kommer til, lagres i nettleseren.")),
+    // Netlify puts this script in the page while the owner has its speed measurement on (Real User Monitoring). It is told when it is there, and only then.
+    document.getElementById("netlify-rum-container") ? part("Når Netlify måler farten",
+      el("p", {}, "Netlify måler også hvor raskt sidene lastes. Et skript fra Netlify sender da nettleser, operativsystem, type enhet, skjermstørrelse, adressen, tidspunktet og målingene til Netlify når du er på nettstedet. Netlify får også IP-adressen din. Adressen kan vise hvilken side du leser. Søkeordene dine er ikke med, og skriptet bruker ikke informasjonskapsler. Valget under om ikke å bli telt, stopper ikke denne målingen.")) : null,
+    part("Når vi teller sider",
+      el("p", {}, "Vi vil vite hvilke sider som er nyttige, og hvilke kommuner som bruker portalen. Derfor sender siden en liten melding til oss når du åpner en side. Vi teller bare meldinger fra Norge, og lagrer bare hvor mange ganger"),
+      items(["hver type side er åpnet i løpet av en uke, for eksempel «En kommunes side» eller «Søk»",
+        "det er åpnet en side om hver kommune i løpet av en måned",
+        "det er åpnet en side fra et nettverk som har en kommunes navn, i løpet av en måned"]),
+      el("p", {}, "For å finne nettverket bruker vi IP-adressen din til ett oppslag i internettets navnetjeneste (DNS). Den som driver nettverket, kan da se at noen har spurt om adressen. Slutter navnet på for eksempel kommune.no, legger vi én til på tallet for den kommunen. IP-adressen og resten av navnet lagrer vi ikke. Jobber du i en liten kommune, kan tallet i praksis handle om få personer. Derfor er det bare den ansvarlige for nettstedet som ser det, og det står ikke noe om hvilke sider som ble åpnet."),
+      el("p", {}, "Vi lagrer ikke hva du søker etter, hvilken paragraf du leser, eller hvilken kommune du har valgt som din. Tellingen lagrer ingenting i nettleseren din. Tallene ligger hos Netlify i Frankfurt og har ingen slettefrist. ", el("a", { href: "#lesertall" }, "Se hva som leses mest"), "."),
+      el("p", {}, "Vil du ikke være med, krysser du av her. Vi teller heller ikke når nettleseren din ber om ikke å bli sporet."), sayNoToCounting()),
     part("Når du bruker «Si fra»",
       el("p", {}, "Meldingen blir en offentlig sak på GitHub, som er eid av Microsoft. Alle kan lese den. Ikke skriv navn, helseopplysninger eller andre personopplysninger. Dette sendes:"),
       items(SENT.map(([, words]) => words)),
@@ -85,10 +98,10 @@ async function privacyView() {
         "Vil du ikke skrive det offentlig, ta kontakt direkte. Se under."])),
     part("Hvem som har ansvaret, og rettighetene dine",
       el("p", {}, "Jan Eivind Raa Danielsen er ansvarlig for personopplysningene. Forvaltningstvilling Norge er et privat initiativ og ikke en offentlig tjeneste. Ta kontakt på ", out("https://www.linkedin.com/in/danielsenconsulting", "LinkedIn"), "."),
-      el("p", {}, "Vi behandler meldinger og tekniske logger fordi vi trenger det for å rette feil og holde nettstedet trygt. Det kalles berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f)."),
+      el("p", {}, "Vi behandler meldinger og tekniske logger fordi vi trenger det for å rette feil og holde nettstedet trygt. Vi slår opp nettverket når vi teller sider, fordi vi vil vite om kommunene har nytte av portalen. Det kalles berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f)."),
       el("p", {}, "Du kan be om å få se, rette eller slette opplysninger om deg, og du kan protestere mot at vi bruker dem. Du kan også ", out("https://www.datatilsynet.no/om-datatilsynet/kontakt-oss/klage-til-datatilsynet/", "klage til Datatilsynet"), "."),
       el("p", {}, "Innholdet på portalen kommer fra åpne kilder. Noen personer er navngitt der i en offisiell rolle, for eksempel på Stortinget. Er du navngitt og mener det er feil, så si fra.")),
-    el("p", { class: "soft" }, "Koden er åpen, så alle kan kontrollere det som står her: ", out(REPO + "/blob/main/site/portal/src/privacy.js", "denne siden"), " og ", out(REPO + "/blob/main/netlify/functions/feedback.mjs", "det som tar imot meldingene"), "."));
+    el("p", { class: "soft" }, "Koden er åpen, så alle kan kontrollere det som står her: ", out(REPO + "/blob/main/site/portal/src/privacy.js", "denne siden"), ", ", out(REPO + "/blob/main/netlify/functions/feedback.mjs", "det som tar imot meldingene"), " og ", out(REPO + "/blob/main/netlify/lib/teller.mjs", "det som teller sidene"), "."));
   foot(body);
   for (const line of view.querySelectorAll(".sources")) line.remove();   // foot names the sources of the data, and this page shows none
 }

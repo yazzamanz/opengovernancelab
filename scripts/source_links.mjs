@@ -42,6 +42,7 @@ export const NO_SOURCE = {
   assistant: "how to use an assistant; no data", tilgjengelighet: "the project's own measurement", personvern: "what is kept about the reader; no data", bidra: "how to contribute; no data",
   "om-prosjektet": "who made it and why; no data",
   "slik-er-det-bygget": "how the portal is built and why; its own measurements, no data",
+  lesertall: "the site's own counts of page views",
 };
 
 export const documentOf = href => { const m = /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/(\d{4})\/(\d{2})\/(\d{2})\/(\d+)$/.exec(href); return m ? `${m[1] === "lov" ? "law" : "forskrift"}-${m[2]}-${m[3]}-${m[4]}-${Number(m[5])}` : null; };
