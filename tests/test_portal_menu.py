@@ -27,7 +27,7 @@ ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function r
 
 def test_the_menu_names_the_seven_things_then_the_two_tools_and_the_project_stands_apart():
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
-    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Mulige feil", "Tvillingen", "Lovlab"]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Feil i lovverket", "Tvillingen", "Lovlab"]
     assert '<li class="home"><a href="#" data-menu="forside" title="Forside">' in main and "<span>Forside</span>" in main   # the brand opens Tvillingen, so the way home is an item of its own
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
     assert re.findall(r">([^<>]+)</a>", second) == ["Om prosjektet", "Om dataene", "Si fra", "Bidra"]
