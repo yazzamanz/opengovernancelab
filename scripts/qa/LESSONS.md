@@ -377,3 +377,8 @@ A queue of batches started at 23:35 named each PR by its head. Two PRs got new h
 
 The merge queue ran as a background task of the QA session, which is stopped after two hours. It was stopped in the middle of the batch for #759 and #758, so nothing merged. Every waiter chained behind it then waited for an end line that never came.
 **Check:** start a merge queue with `setsid nohup bash $S/qa/queue.sh … > $S/qa/queue-<label>.log 2>&1 &`, so that no task limit holds it. Watch the log, not a task's output. Chain one queue per run and no waiters behind it; to change the order, kill the queue's own pid between batches and start a new one.
+
+## 26 Dec 2026, about 02:37: the QA machine restarted and took the merge queue with it
+
+A merge queue started at 02:20 with `setsid nohup` died at about 02:37. `dmesg` showed a fresh boot, and nothing was running. The files under the scratchpad survived, but no process did, so the batch for #759 and #758 was lost halfway through its test run.
+**Check:** each hourly round, and whenever a batch takes longer than 40 minutes, check `ps` for batch.sh and the age of `$S/logs/q<label>-full.log`. If nothing runs, look at `uptime`, then start the queue again from the first PR that did not merge.
