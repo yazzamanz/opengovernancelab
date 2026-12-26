@@ -14,12 +14,13 @@ from urllib.parse import quote
 
 import pytest
 
+from ogl_ontology.groups.production import lines as production_lines
 from ogl_ontology.services.build_basis import basis_lines, solution_lines
 from ogl_publish.__main__ import DRAFTS_LICENCE
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, services, supervision, topics
+from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, serviceproduction, services, supervision, topics
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -331,6 +332,9 @@ def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None,
 AREA_LINKS = [area_link(1, AREA, "Prøving", "kommune", "group:age:1-5", S2), area_link(2, AREA_FYLKE, "Vidaregåande prøving", "fylkeskommune", "group:age:16-18", S1)]
 # the second kommune has no count of users: SSB withholds small counts
 KOMMUNE_COSTS = [kommune_costs("0301", "Oslo", 1000, 900, 30, 45), kommune_costs("1820", "Alstahaug", 200, 150, None, 5)]
+for _record in KOMMUNE_COSTS:   # what its services cost to run: building applications have figures, the rest none (tests/test_service_production.py has the whole of it)
+    _counts = {"12597:KOSbyggesokalleb0000": 30, "12597:KOSoppretgruneie0000": 15, "12597:KOSeierseksjoner0000": 5}
+    _record["production"] = production_lines({"year": "2025", "amounts": {"302": {"own": 900, "bought": 100, "transfers": 0, "wages": 500}}, "counts": _counts, "count_years": dict.fromkeys(_counts, "2025")})
 SSB = dict(source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Statistisk sentralbyrå")
 lawcases.FEWEST_CASES = 1   # the bound is for a session whole
 hearings.FEWEST_HEARINGS = 1   # likewise
@@ -514,6 +518,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     kommunesources.run(build, {})
     topics.run(build, {})
     services.run(build, {})
+    serviceproduction.run(build, {})
     regelide.run(build, {})
     duties.run(build, {})
     moreduties.run(build, {})
