@@ -1287,7 +1287,7 @@ def _built(pages: _Pages) -> None:
     """How the portal is built and why: a shorter form of built.js, which holds the whole text. AI's words, and marked so."""
     docs = "https://github.com/yazzamanz/opengovernancelab/blob/main/docs"
     pages.write("slik-er-det-bygget.html", "Slik er det bygget", [
-        p("Skrevet av KI (Claude Opus 5.6, 26.12.2026)."),
+        p("Skrevet av KI (Claude Opus 5.6, 26.12.2026). Ikke validert."),
         p("Åpne data går inn. Et program kobler sammen lover, tjenester, mennesker og penger. Ut kommer et raskt nettsted som verken trenger en database eller KI mens du leser."),
         "<h2>Fra kilde til skjerm</h2>",
         ul(["Kildene: Lovdata, Stortinget, SSB og flere. Hver kilde har sitt eget lille program som henter dataene.",

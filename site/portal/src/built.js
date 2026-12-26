@@ -22,7 +22,7 @@ async function builtView() {
   const DOCS = REPO + "/blob/main/docs/";
   show(el("p", { class: "overline" }, link("om-prosjektet", "Om prosjektet")), el("h1", { class: "small" }, "Slik er det bygget"),
     el("p", { class: "lead" }, "Åpne data går inn. Et program kobler sammen lover, tjenester, mennesker og penger. Ut kommer et raskt nettsted som verken trenger en database eller KI mens du leser."),
-    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + BUILT_TEXT.model + ", " + day(BUILT_TEXT.written) + "."),
+    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + BUILT_TEXT.model + ", " + day(BUILT_TEXT.written) + ". Ikke validert."),
     part("Fra kilde til skjerm",
       el("div", { class: "built" },
         stage("Når vi bygger", "now",
@@ -71,7 +71,7 @@ async function builtView() {
     part("For deg som vil se nærmere",
       items([[out(DOCS + "architecture.md", "Teknisk beskrivelse"), " (på engelsk)"], [out(DOCS + "adr/0002-builds-read-only-database-and-read-api.md", "Hvorfor en ny database for hver bygging"), " (på engelsk)"],
         [out(DOCS + "adr/0003-static-export-for-hosts-without-a-server.md", "Hvorfor ferdige filer"), " (på engelsk)"], out(REPO, "Koden på GitHub"),
-        ["Standardene vi bruker: ", out("https://eur-lex.europa.eu/eli-register/implementing_countries.html", "ELI"), " for lover og ", out("https://data.norge.no/specification/cpsv-ap-no", "CPSV-AP-NO"), " for offentlige tjenester"]])));
+        ["Standardene vi bruker: ", out("https://op.europa.eu/en/web/eu-vocabularies/eli", "ELI"), " for lover og ", out("https://data.norge.no/specification/cpsv-ap-no", "CPSV-AP-NO"), " for offentlige tjenester"]])));
   foot(body);
   for (const line of view.querySelectorAll(".sources")) line.remove();   // foot names the sources of the data, and this page shows none
 }

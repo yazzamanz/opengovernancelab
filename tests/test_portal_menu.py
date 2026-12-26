@@ -81,7 +81,7 @@ def test_how_it_is_built_keeps_today_and_later_apart_and_says_the_same_in_all_th
     today = page[page.index('"Når vi bygger", "now"'):page.index('"Senere, når vi trenger det"')]
     assert "PostgreSQL" in later and "Oxigraph" in later and "PostgreSQL" not in today and "Oxigraph" not in today
     for words in ("verken trenger en database eller KI mens du leser", "Vi har valgt det enkleste som virker, og vi vet hva som kommer når vi vokser ut av det.", "Vi kjenner ikke til at uavhengige utviklere har gått gjennom den",
-                  "passer ikke til innlogging, saksbehandling eller data som endrer seg hvert sekund", "Oxigraph få en kopi som andre kan spørre i"):
+                  "Ikke validert.", "passer ikke til innlogging, saksbehandling eller data som endrer seg hvert sekund", "Oxigraph få en kopi som andre kan spørre i"):
         assert words in page and words in told, words
     for text, mark in ((page, 'model: "Claude Opus 5.6"'), (told, "Skrevet av KI (Claude Opus 5.6, ")):   # the model in the AI mark, and nowhere else
         assert text.count(mark) == 1 and not re.search("claude|anthropic", text.replace(mark, ""), re.I)
