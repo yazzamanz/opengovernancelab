@@ -31,7 +31,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
-from . import ministrybrief
+from . import ministrybrief, statebudget
 from .rulefaults import STATES as RULE_FAULT_STATES
 from .rulepower import passes_on
 from .steps import stategrants
@@ -1389,7 +1389,8 @@ def country_of(db: sqlite3.Connection) -> dict[str, Any]:
     """The whole country: what ``ogl_publish.country`` adds up, and the summary a model wrote of it, or None."""
     row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
     brief = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF} if row else None
-    return {"brief": brief, **country.country_of(country.rows_of(db))}
+    refused = (manifest_of(db)["notes"].get(countrybrief.KIND) or {}).get("refused")
+    return {"brief": brief, "brief_left_out": bool(refused) and brief is None, **country.country_of(country.rows_of(db))}
 
 
 def whole_country(request: Request) -> Answer:
@@ -2035,6 +2036,21 @@ def explore(request: Request) -> Answer:
     return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
+STATE_BUDGET_IS = ("The state budget is as Stortinget adopted it in December before each year: from DFØ, or from Stortinget's own decisions for a year DFØ does not have yet. Changes made during the year are not in it, and the "
+                   "amounts are not adjusted for prices. The total that shares are taken of leaves out the transfer to the oil fund and loans and capital (posts 90-99). Petroleum income goes into the oil fund and is shown apart; "
+                   "what is taken out of the fund is counted. Which income goes in which group is this project's sorting, by chapter and post. DFØ's file does not have the state's new debt (chapter 5999), so loans do not balance for a year read from it.")
+STATE_BUDGET_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                           "meaning": "the amounts are Stortinget's and the ministry of a chapter is DFØ's; the groups of income, the sums and the shares are this project's arithmetic"}
+
+
+def state_budget(request: Request) -> Answer:
+    """Spending and income of the state by chapter and post, this year and the next, with the sums the portal shows."""
+    found = statebudget.of(ministry_figures.rows_of(request.db)(statebudget.TABLE))
+    if found is None:
+        raise ApiError(404, "this build has no state budget")
+    return Answer(found, (statebudget.TABLE,), statements=STATE_BUDGET_STATEMENTS, caveats=(STATE_BUDGET_IS,))
+
+
 PYRAMID_IS = ("The pyramid is every law and central regulation in the build, with the guidance, services and forms tied to them, in four layers with one side per ministry. The ministry of a law or "
               "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Services and forms stand with the "
               "ministry of the documents they name most, which this project works out; guidance stands with the ministry that published it or that its publisher belongs to in the state budget for 2026, "
@@ -2055,7 +2071,7 @@ def pyramid(request: Request) -> Answer:
     from . import pyramid as whole
     found = whole.of(request.db, decrees_in_force(request.db))
     tables, said = _decrees_said(any(n.get("in_force_decree") for n in found["nodes"]))
-    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), *((PYRAMID_GROUPS_ARE,) if found["groups"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), *((STATE_BUDGET_IS,) if found["budget"] and found["budget"]["income"] else ()), *((PYRAMID_GROUPS_ARE,) if found["groups"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -3774,6 +3790,9 @@ NORWEGIAN: dict[str, str] = {
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
+    STATE_BUDGET_IS: ("Statsbudsjettet er slik Stortinget vedtok det i desember før hvert år: fra DFØ, eller fra Stortingets egne vedtak for et år DFØ ikke har ennå. Endringer gjennom året er ikke med, og beløpene er ikke justert for "
+                      "prisstigning. Summen som andelene er regnet av, er uten overføringen til oljefondet og uten lån og kapital (postene 90–99). Inntektene fra olje og gass går inn i oljefondet og står for seg; det staten henter ut av fondet, "
+                      "er regnet med. Vi har sortert inntektene i grupper etter kapittel og post. DFØs fil har ikke statens nye gjeld (kapittel 5999), så lånene går ikke opp for et år som er hentet derfra."),
     PYRAMID_GROUPS_ARE: ("Boblene rundt pyramiden viser hvilke grupper av folk og virksomheter en lov gir plikter eller rettigheter, og hvem en tjeneste er for, slik KI har lest det før siden ble bygd. Hver kobling bygger på ord "
                          "i én paragraf, eller i det tjenestelisten vår sier om hvem som får tjenesten, og et program har sjekket at ordene står der. Ingen har validert koblingene. En lov uten kobling kan gjelde en gruppe "
                          "likevel, og en lov kan si mer om gruppen enn ordene som vises. Tallet på en gruppe er SSBs tall for dem som er nevnt ved siden av, og det er ikke alltid hele gruppen."),
@@ -4163,6 +4182,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember, uten inntekter, lån og overføringen til oljefondet.",
+    STATE_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember; olje og gass, overføringen til oljefondet og lån står for seg.",
     MINISTRY_LINES_ARE: "Tallene er eksempler vi har valgt, og tallene framover er regnestykker, ikke prognoser.",
     MINISTRY_STAFF_IS: "Årsverkene er SSBs, uten sykehus, statlige selskaper og kommuner.",
     MINISTRY_AUDITS_ARE: "Funnene er komiteens gjengivelse av Riksrevisjonens rapporter; hva departementet har gjort siden, står ikke her.",
@@ -4256,6 +4276,7 @@ ROUTES: tuple[Route, ...] = (
           ministries, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND)),
     Route("/v1/ministries/{name}", "One ministry: its state budget, its staff, the people its services are for and what the ages alone will bring, what Riksrevisjonen found, an AI summary, and its laws and regulations",
           ministry, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND, "in_force_decree")),
+    Route("/v1/state-budget", "The state budget by chapter and post, spending and income, for this year and the next, with the sums per ministry and per source of income", state_budget, (), (statebudget.TABLE,)),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
