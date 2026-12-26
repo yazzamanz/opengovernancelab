@@ -10,7 +10,8 @@ Three things stand apart from ordinary spending and income, because adding them 
 - **Loans and capital** (posts 90-99): money lent and paid back.
 
 Stortinget adopts a budget that balances: ordinary spending is ordinary income and the transfer from the fund, to the krone, and what petroleum leaves is the transfer
-into the fund. ``balance`` gives both sums, so a figure lost on the way shows. Which income goes in which group is this project's own sorting, by chapter and post.
+into the fund. ``balance`` gives both sums, so a figure lost on the way shows. Which income goes in which group is this project's own sorting, by chapter and post,
+and so is who gets the money first (``RECEIVERS``).
 """
 
 from __future__ import annotations
@@ -84,6 +85,70 @@ def part_of_spending(chapter: str, post_group: str) -> str:
     return LOANS if post_group == ministry.APART else FUND if chapter == ministry.OIL_FUND else PETROLEUM if chapter in PETROLEUM_SPENDING else ORDINARY
 
 
+# Who gets the money first when the state pays it out: id, what a reader calls them, and what is in it. A krone is counted once, with the first who gets it: what a kommune or a
+# hospital pays on to others stands with the kommune and the hospital. So the receivers add up to ordinary spending, as the groups of income and the fund do. Loans, the money put
+# into the oil fund and the state's own oil fields have no receiver.
+RECEIVERS: tuple[tuple[str, str, str], ...] = (
+    ("pension", "Pensjonister og etterlatte", "Alderspensjon, avtalefestet pensjon, statens tilskudd til Statens pensjonskasse og stønad til etterlatte."),
+    ("sick", "Syke og uføre", "Sykepenger, arbeidsavklaringspenger, uføretrygd, og stønad til hjelpemidler og grunnleggende behov."),
+    ("families", "Barnefamilier", "Barnetrygd, foreldrepenger, kontantstøtte, bidragsforskott og stønad til enslige foreldre."),
+    ("jobless", "Arbeidssøkere", "Dagpenger, arbeidsmarkedstiltak og lønnsgaranti ved konkurs."),
+    ("students", "Studenter og elever", "Stipend, og det studielånene koster staten i renter og avskrivning."),
+    ("housing", "De som får bostøtte", "Bostøtte fra Husbanken."),
+    ("power", "Strømkunder", "Norgespris, strømstøtte og andre ordninger som gjør strømmen billigere."),
+    ("kommuner", "Kommuner og fylkeskommuner", "Rammetilskudd og andre tilskudd. Kommunene bruker pengene på blant annet skole, barnehage og omsorg."),
+    ("hospitals", "Sykehusene", "Bevilgningene til de fire regionale helseforetakene."),
+    ("care", "Leger, tannleger og medisin", "Det folketrygden betaler til fastleger, spesialister, tannleger, psykologer, fysioterapeuter og apotek."),
+    ("schools", "Universiteter, skoler og forskning", "Universiteter, høyskoler, private skoler, folkehøyskoler og forskning gjennom Norges forskningsråd."),
+    ("state", "Politi, Nav og resten av staten", "Drift og investeringer i departementer og etater, blant annet politiet, Nav, domstolene, fengslene og Skatteetaten."),
+    ("defence", "Forsvaret", "Drift, materiell og bygg. Militær støtte til Ukraina står under andre land."),
+    ("roads", "Vei, bane og reiser", "Riksveier, jernbane, ferjer, tog og flyruter staten betaler for."),
+    ("abroad", "Ukraina og andre land", "Støtte til Ukraina, bistand, EØS-midler, internasjonale organisasjoner og utenrikstjenesten."),
+    ("farming", "Bønder og reindrift", "Støtten etter jordbruksavtalen og reindriftsavtalen, og andre tilskudd til landbruket."),
+    ("business", "Bedrifter", "Tilskudd og kjøp av tjenester fra næringslivet, blant annet CO₂-kompensasjon, posttjenester og næringsrettet forskning."),
+    ("associations", "Kultur, frivillige og trossamfunn", "NRK, teatre, museer, idrett, frivillige organisasjoner, Den norske kirke og andre tros- og livssynssamfunn."),
+    ("lenders", "De som har lånt staten penger", "Rentene på statsgjelden."),
+    ("others", "Andre", "Tilskudd som ikke hører til i en av de andre gruppene, blant annet til private og ideelle virksomheter."),
+)
+# The sorting was made by a language model and nobody has checked it, so it is handed on with that said.
+RECEIVERS_BY = dict(_WRITTEN)
+_WHOLE_CHAPTERS = {chapter: key for key, chapters in {
+    "abroad": ("0288", "1482", "1750"), "lenders": ("1650", "1651"), "hospitals": ("0732",), "care": ("2711", "2751", "2752", "2755", "2756"),
+    "pension": ("0611", "0612", "0613", "0614", "0616", "0666", "2670", "2680"), "sick": ("2650", "2651", "2655", "2661", "2686"), "families": ("0844", "0845", "2530", "2531", "2620"),
+    "roads": ("1310", "1315", "1320", "1321", "1330", "1352", "1358"), "associations": ("0320", "0880", "0881")}.items() for chapter in chapters}
+_SCHOOLS = ("0228", "0231", "0240", "0241", "0253", "0260", "0270", "0271", "0272", "0273", "0274", "0275", "0276", "0285")
+_POSTS = {("0581", 70): "housing", ("0667", 70): "pension", ("0667", 71): "sick", **{("1820", post): "power" for post in (75, 77, 78, 79)}, **{("2410", post): "students" for post in (50, 70, 71, 72, 73, 74)}}
+
+
+def receiver(chapter: str, post: int, post_group: str, name: str | None) -> str | None:
+    """Who gets the money first, or None for spending that is not ordinary. ``name`` is the ministry of the chapter."""
+    if part_of_spending(chapter, post_group) != ORDINARY:
+        return None
+    of_ministry = (name or "").startswith
+    if post_group == "transfers_to_kommuner" and chapter not in ("0288", "1482", "1750") and not of_ministry("Utenriks"):
+        return "kommuner"
+    if (chapter, post) in _POSTS:
+        return _POSTS[chapter, post]
+    if chapter in _WHOLE_CHAPTERS:
+        return _WHOLE_CHAPTERS[chapter]
+    if of_ministry("Forsvars"):
+        return "defence"
+    if of_ministry("Utenriks"):
+        return "abroad"
+    if chapter in ("0634", "2541", "2542") and post >= 70:
+        return "jobless"
+    if chapter in _SCHOOLS and post >= 50:
+        return "schools"
+    if of_ministry("Landbruks") and post >= 50:
+        return "farming"
+    if post_group != "transfers_to_others":
+        return "state"
+    if of_ministry("Kultur"):
+        return "associations"
+    return "business" if of_ministry(("Nærings", "Klima", "Energi")) or chapter in ("1370", "1380") else "others"
+
+
+
 def _title(text: str) -> str:
     """A post's name without the dots and spaces the decision fills its table with."""
     return re.sub(r"\s*(\.\.\.|:)?\s*$", "", text).replace(" ,", ",")
@@ -152,15 +217,21 @@ def of(rows: Iterable[Mapping[str, Any]] | None) -> dict[str, Any] | None:
     def line(held: list[Mapping[str, Any]]) -> dict[str, Any]:
         newest = max(held, key=lambda r: r["year"])
         kind = "income_group" if newest["side"] == INCOME else "post_group"
-        return {**{k: newest[k] for k in ("chapter", "post", "chapter_title", "post_title", "ministry", kind, "part")}, **both(held), "source": newest["source"], "source_url": newest["source_url"], "source_url_before": next((r["source_url"] for r in held if r["year"] == before), None)}
+        to: dict[str, Any] = {}
+        if newest["side"] != INCOME:   # the sorting is a model's, so each line that has it says so itself: a line read alone is marked too
+            to["receiver"] = receiver(newest["chapter"], newest["post"], newest["post_group"], newest["ministry"])
+            to["receiver_by"] = RECEIVERS_BY if to["receiver"] else None
+        return {**{k: newest[k] for k in ("chapter", "post", "chapter_title", "post_title", "ministry", kind, "part")}, **to, **both(held), "source": newest["source"], "source_url": newest["source_url"], "source_url_before": next((r["source_url"] for r in held if r["year"] == before), None)}
 
     def side(which: str) -> list[dict[str, Any]]:
         return [line(posts[k]) for k in sorted(posts) if posts[k][0]["side"] == which]
 
+    spent = side(SPENDING)
     return {
         "year_before": before, "year": now, "unit": "kroner", "status": "adopted", "adopted_by": next(r["source"] for r in rows if r["year"] == now), "total": both(counted),
         "ministries": [{"ministry": m, **both(r for r in counted if r["ministry"] == m)} for m in sorted({r["ministry"] for r in counted if r["ministry"]})],
         "income": [{"id": key, "title": title, "what": what, "counted": key != "petroleum", **both(r for r in rows if r["income_group"] == key), "note": {**NOTES[now, key], **_WRITTEN} if (now, key) in NOTES else None} for key, title, what in GROUPS],
+        "receivers": [{"id": key, "title": title, "what": what, **{year: sum(r[year] for r in spent if r["receiver"] == key) for year in ("before", "now")}, **RECEIVERS_BY} for key, title, what in RECEIVERS], "receivers_by": RECEIVERS_BY,
         "balance": [{"year": year, **balance(r for r in rows if r["year"] == year)} for year in (before, now)],
-        "spending_lines": side(SPENDING), "income_lines": side(INCOME),
+        "spending_lines": spent, "income_lines": side(INCOME),
     }

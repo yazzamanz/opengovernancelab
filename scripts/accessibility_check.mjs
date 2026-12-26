@@ -121,6 +121,10 @@ export const ROUTES = [
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
   { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
+  { name: "utforsk-budsjett", at: "utforsk/budsjett", over: true },
+  { name: "utforsk-ressurser", at: "utforsk/ressurser", over: true },
+  { name: "utforsk-helse", at: "utforsk/helse", over: true },
+  { name: "utforsk-verdier", at: "utforsk/verdier", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
   { name: "om-prosjektet", at: "om-prosjektet" },

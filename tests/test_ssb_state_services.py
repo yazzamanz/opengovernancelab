@@ -10,12 +10,12 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from public_services.http import SourceError
-from ssb_pxweb import state_services
+from ssb_pxweb import country_figures, state_services
 from ssb_pxweb.__main__ import MINISTRIES, STATE_FILE, run_state_services
 
 UNITS = {"0": "Staten i alt", **{f"{n:02}.01.00": f"Prøve{n}departementet med underliggende enheter" for n in range(1, MINISTRIES + 1)}, "01.01.01": "En etat", "17.02.00": "Noe annet"}
 AGES = [f"{n:03}" for n in range(105)] + ["105+"]
-EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES}
+EVERY = {"StatligEnhet": list(UNITS), "Alder": AGES, "BygnType": ["01", "02"], "Byggeareal": ["01", "02", "03"]}
 YEARS = {"top(10)": ["2024", "2025"], "top(11)": ["2025", "2026"], "top(41)": [f"2025K{q}" for q in range(1, 5)]}
 
 
@@ -52,3 +52,18 @@ def test_a_year_without_a_figure_stays_empty_with_ssbs_mark_and_a_line_with_none
 def test_a_missing_number_of_residents_stops_the_run():
     with pytest.raises(SourceError, match="residents is missing"):
         state_services.ages("2026-12-24T12:00:00Z", lambda url: ssb(url, missing="14740"))
+
+
+def test_a_figure_for_the_country_is_ssbs_own_or_the_sum_over_one_variable_and_never_nought_for_a_gap():
+    read = {r["line"]: r for r in country_figures.read("2026-12-26T12:00:00Z", ssb)}
+    assert set(read) == set(country_figures.FIGURES)
+    assert read["korn"]["years"] == {"2024": 100, "2025": 101} and read["korn"]["added_over"] is None
+    assert read["boliger"]["years"] == {"2024": 100 + 102, "2025": 101 + 103} and read["boliger"]["added_over"] == "BygnType"
+    gone = {r["line"]: r for r in country_figures.read("2026-12-26T12:00:00Z", lambda url: ssb(url, missing="06265"))}
+    assert set(gone["boliger"]["years"].values()) == {None}
+
+
+def test_a_figure_that_comes_back_split_stops_the_run():
+    line = {"boliger": {k: v for k, v in country_figures.FIGURES["boliger"].items() if k != "adds"}}
+    with pytest.raises(SourceError, match="split by BygnType"):
+        country_figures.read("2026-12-26T12:00:00Z", ssb, line)
