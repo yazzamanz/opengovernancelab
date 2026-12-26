@@ -431,7 +431,7 @@
   /* The laboratory (lab_view.js): the links in tiers that widen downwards, and the try beside them. A state has a sign and a word, never colour alone. */
   .lab-steps { display:grid; gap: 6px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding-left: 1.3rem; }
   .lab-cols { display:grid; gap: 0 24px; } .lab-cols > * { min-width: 0; }
-  .lab-map { display:grid; gap: 6px; justify-items: center; } .lab-map + * { margin-top: 10px; }
+  .lab-map { display:grid; gap: 6px; justify-items: center; margin-bottom: 12px; }
   .lab-tier { width: 100%; padding: 8px 12px 10px; border: 1px solid var(--line); border-top: 4px solid var(--soft); border-radius: 6px; background: var(--bg); box-sizing: border-box; }
   .lab-tiername { margin: 0 0 6px; font-size: .85rem; color: var(--soft); text-align: center; max-width: none; }
   .lab-chips { display:flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
