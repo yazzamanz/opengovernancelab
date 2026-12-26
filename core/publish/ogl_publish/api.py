@@ -43,7 +43,8 @@ REFERENCE_TYPES = ("HENVISER_TIL", "HJEMLER", "HJEMMEL_IN_TEXT", "ENDRER", "OPPH
 NOT_LEGAL_ADVICE = "This is data read from open sources by a program. It is not legal advice, and it is not a statement of what the law is."
 OUTSIDE_TEXT_IS = ("This text stands in the document outside its sections, as an annex, an EU act or remarks do. A table is written with one line per row. "
                    "A text where a program finds signs of private persons (a list of persons, a birth date, a national id, a name nobody has read) is not shown. "
-                   "It can miss a name.")
+                   "Where someone has read the name and it may be a private person's, only the name is taken out, and \"[navn utelatt]\" stands in its place. "
+                   "The program can miss a name.")
 CURRENT_LAW_ONLY = ("Only Lovdata's packs of current laws and central regulations are covered, as they were on the date in build.law_data_as_of. "
                     "The packs also hold laws that are passed and not yet in force; a document's in_force_state says which (issue #255). "
                     "A document that is not in the packs is not thereby repealed.")
@@ -376,7 +377,7 @@ def document_sections(request: Request) -> Answer:
     return Answer(rows, ("section",), caveats=(SHARED_NUMBER,), page={"limit": request.limit, "next_after": str(rows[-1]["ordinal"]) if more else None})
 
 
-OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, later_acts, tables, pictures, withheld, source_anchor, "
+OUTSIDE_TEXT_FIELDS = ("id, document_id, ordinal, after_sections, title, headings_above, part, characters, eu_markers_removed, only_eu_markers, later_acts, tables, pictures, withheld, names_left_out, source_anchor, "
                        "lovdata_url, lovdata_url_built_by")
 
 
@@ -2513,8 +2514,8 @@ def hazard_texts(request: Request) -> Answer:
 # topic-way-<topic>-<kind>-<what|for|against> and topic-decides-<topic>.
 TOPIC_ID, TOPIC_ASK_ID, TOPIC_WAY_ID, TOPIC_DECIDES_ID = "topic-", "topic-ask-", "topic-way-", "topic-decides-"
 TOPIC_SIDES, TOPIC_WAYS, TOPIC_WAY_PARTS = ("high", "low"), ("anew", "together", "offer", "money"), ("what", "for", "against")
-TOPICS_ARE = ("The topics are this project's own division of KOSTRA functions and laws. The figures are SSB's key figures (KOSTRA), which the kommuner report themselves; where own_arithmetic is true, this project divided "
-              "the figure by the residents. A kommune is compared with the kommuner in the same of five groups of size, which are this project's and not SSB's. That a figure is lower or higher than in nine of ten of them is no "
+TOPICS_ARE = ("The topics are this project's own division of KOSTRA functions and laws. The figures are SSB's, most of them key figures the kommuner report themselves (KOSTRA); where own_arithmetic is true, this project divided "
+              "the figure by the residents, or by another of SSB's figures for a share (divided_by). A kommune is compared with the kommuner in the same of five groups of size, which are this project's and not SSB's. That a figure is lower or higher than in nine of ten of them is no "
               "judgement and no ranking: need, distances, age and how accounts are kept count too, and in a small kommune a few people move a figure much from one year to the next. A figure that cannot be right, "
               "such as a share above 100 per cent, is shown as SSB has it, is marked doubtful and is compared with nothing. Without a figure means that SSB has none, not that it is zero.")
 TOPIC_TEXTS_ARE = ("What kommunestyret decides, the questions beside a figure, and the ways to go with what speaks for and against, are written by a language model before the build, on the sections they cite, and are not "
@@ -2558,8 +2559,9 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
         return {"claims": texts[key]["claims"], **texts[key]["marked"]} if key in texts else None
 
     def figure(r: sqlite3.Row) -> dict[str, Any]:
-        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], r["dimension_value"], had[r["id"]])
-        return {**{k: r[k] for k in ("id", "label", "unit", "decimals", "table_number", "year", "country", "kommuner", "table_updated")}, "country_years": json.loads(r["country_years"]), "own_arithmetic": bool(r["own_arithmetic"]), "exact": _for_any(cell),
+        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], {name: values.split(",") for name, _, values in (c.partition("=") for c in json.loads(r["choice"]))}, had[r["id"]])
+        return {**{k: r[k] for k in ("id", "label", "unit", "decimals", "table_number", "year", "country", "kommuner", "table_updated")}, "country_years": json.loads(r["country_years"]), "own_arithmetic": bool(r["own_arithmetic"]), "divided_by": r["divided_by"], "exact": _for_any(cell),
+                "country_code": ssbexact.topic_country(r["contents_code"]) if r["country"] is not None else None,
                 "sizes": groups.get(r["id"], []), "ask": {side: found for side in TOPIC_SIDES if (found := text(f"ask-{r['id']}-{side}"))}}
 
     figures: dict[str, list[dict[str, Any]]] = {}
@@ -3693,7 +3695,8 @@ RELATION = Param("relation", "carries_out or names")
 # both, in the same order. A sentence made for one answer brings its Norwegian with it in ``Answer.norwegian``.
 NORWEGIAN: dict[str, str] = {
     OUTSIDE_TEXT_IS: ("Denne teksten står i dokumentet utenfor paragrafene, slik vedlegg, EU-rettsakter og merknader gjør. En tabell er skrevet med én linje per rad. "
-                      "Der et program finner tegn på opplysninger om privatpersoner, vises teksten ikke. Programmet kan overse et navn."),
+                      "Der et program finner tegn på opplysninger om privatpersoner, vises teksten ikke. "
+                      "Er navnet lest og kan det være en privatpersons, er bare navnet tatt ut, og «[navn utelatt]» står i stedet. Programmet kan overse et navn."),
     ACCURACY_IS: ("Dette er tellinger i et trukket utvalg, ikke en poengsum og ikke et anslag for hele grafen. En KI-økt leste kilden og skrev, etter eget utsagn, ned hva "
                   "den fant før den åpnet grafens svar. Ingen person og ingen jurist har telt, og ingen rad er validert."),
     ACCURACY_LIMITS: ("Utvalget er lite, og henvisninger til samme paragraf er ikke uavhengige av hverandre. Den virkelige usikkerheten er derfor større enn intervallet "
@@ -3729,7 +3732,7 @@ NORWEGIAN: dict[str, str] = {
     BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                            "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
                            "Det er mennesker som bestemmer."),
-    TOPICS_ARE: ("Temaene er prosjektets egen inndeling av KOSTRA-funksjoner og lover. Tallene er SSBs nøkkeltall (KOSTRA), som kommunene selv rapporterer. Der det står at vi har regnet, har vi delt tallet på antall innbyggere. "
+    TOPICS_ARE: ("Temaene er prosjektets egen inndeling av KOSTRA-funksjoner og lover. Tallene er SSBs. De fleste er nøkkeltall kommunene selv rapporterer (KOSTRA). Der det står at vi har regnet, har vi delt tallet på antall innbyggere eller på et annet av SSBs tall. "
                  "Kommunen er sammenlignet med kommunene i samme av fem størrelsesgrupper. Gruppene er prosjektets, ikke SSBs. At et tall er lavere eller høyere enn i ni av ti av dem, er ingen dom og ingen rangering: "
                  "Behov, avstander, alder og måten regnskapet føres på betyr også noe, og i en liten kommune kan noen få personer flytte tallet mye fra år til år. Et tall som ikke kan stemme, for eksempel over 100 prosent, "
                  "vises slik SSB har det, er merket, og er ikke sammenlignet med noe. At et tall mangler, betyr at SSB ikke har det, ikke at det er null."),
@@ -3786,7 +3789,7 @@ NORWEGIAN: dict[str, str] = {
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
                   "Sitatet er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er det ikke noe sitat, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
-    EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
+    EXPLORE_IS: ("Tvillingen viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
@@ -4141,7 +4144,7 @@ NORWEGIAN: dict[str, str] = {
 # The point of each caveat in one sentence, for the box that says "read this first" (issue #415): what is left out, or what the figure cannot be
 # used for. It says nothing the long form does not say, and the long form is always shown beside it. At most 20 words.
 NORWEGIAN_SHORT: dict[str, str] = {
-    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og tekst som kan gjelde privatpersoner, holdes tilbake når et program finner den.",
+    OUTSIDE_TEXT_IS: "Teksten står utenfor paragrafene, og navn eller tekst som kan gjelde privatpersoner, holdes tilbake når et program finner det.",
     DECREES_ARE: "Forskriftene er funnet på tittelen, uten å lese paragrafene; en lov uten treff kan likevel være satt i kraft.",
     KOSTRA_FUNCTIONS_ARE: "Tallene er regnskap for hele landet per KOSTRA-funksjon, ikke hva en tjeneste koster.",
     KOSTRA_TIES_ARE: "Tjenestetypene ved en funksjon er prosjektets utkast, og ingen er validert.",

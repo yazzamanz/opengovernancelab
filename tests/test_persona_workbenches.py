@@ -157,6 +157,7 @@ FAULTS = {
     "a question the reader marked lost from the text": ('ask = withVerdict(s, "no", "part")', 'ask = withVerdict(s, "part")', "WB-V2", "what is missing in the paper"),
     "a kommune without a matter that is not told so": ('"Vi har ingen ferdig sak for " + name + ". Bruk', '"Bruk', "WB-V2", "a kommune without a finished matter"),
     "a figure of the kommune changed on the way": ('plain(own1.value, f), groupOf', 'plain(own1.value + 1, f), groupOf', "WB-V3", "every figure the build has for the kommune"),
+    "a status that does not say where it comes from": ('class: "fv-links" }, links.filter(Boolean)', 'class: "fv-links" }, []', "WB-V4", "each part of the status"),
     "a verdict on the paper": ('p("Teksten sier ikke om saken er godt nok utredet.', 'p("Saken er ikke godt nok utredet.', "WB-V2", "W-12 no score"),
     "the member's rights without the law's words": ('PROOF.law), ": ", quoted(x.quote)', 'PROOF.law), ": ", ""', "WB-V1", "what the member can do"),
     "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
@@ -212,14 +213,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHJNSFV"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-J1", "WB-J2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2", "WB-V1", "WB-V2", "WB-V3")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHJNSFV"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-J1", "WB-J2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2", "WB-V1", "WB-V2", "WB-V3", "WB-V4")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
     assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHJNSFV"} == {"not built"}
-    assert "21 of 23 cases pass, 0 fail, 0 not judged, 2 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert "22 of 24 cases pass, 0 fail, 0 not judged, 2 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
