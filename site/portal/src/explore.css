@@ -92,6 +92,8 @@
   #xp #xp-pcanvas:focus-visible{outline-offset:-4px}
   #xp #xp-players{position:absolute;left:8px;right:8px;top:4px;padding-bottom:4px;pointer-events:none;font-size:14px}
   #xp .pchips{display:flex;flex-wrap:wrap;gap:6px}
+  #xp .pbudget{display:inline-flex;align-items:center;gap:6px}
+  #xp .pbudget>span{padding:0 2px 0 6px;font-weight:600}
   #xp .pchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:2px 12px;border:1px solid var(--line);border-radius:18px;background:var(--solid);color:var(--ink);cursor:pointer;pointer-events:auto}
   #xp .pchip .xdot{box-sizing:border-box;border:2px solid var(--dot);background:var(--dot)}
   #xp .pchip[aria-pressed=false]{border-style:dashed;background:var(--bg2);color:var(--soft)}

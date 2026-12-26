@@ -120,3 +120,9 @@ def test_every_part_of_the_picture_can_be_hidden():
 def test_the_notes_are_for_the_year_they_were_written_for():
     for (year, group), note in statebudget.NOTES.items():
         assert group in {key for key, _, _ in statebudget.GROUPS} and str(year) in note["links"][0]["words"] and all(link["url"].startswith("https://www.stortinget.no/") for link in note["links"])
+
+
+def test_a_budget_is_spending_and_income():
+    """The owner on 26 December 2026: "Change 'penger' to Utgifter. I think a 'budsjett' consist of inntekter and utgifter"."""
+    assert '"Budsjett"), chip({ id: "xp-pmoney" }, "--accent", "Utgifter")' in PYRAMID and '"--money", "Inntekter"' in PYRAMID and '"Penger"' not in PYRAMID
+    assert "Statsbudsjettet har to deler: utgifter og inntekter." in MONEY and "Hele budsjettet" not in MONEY

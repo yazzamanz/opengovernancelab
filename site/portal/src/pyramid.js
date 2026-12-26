@@ -326,7 +326,7 @@ const pyramidView = (() => {
   function widthWords() {
     const paid = body.data.budget, all = sides.filter(s => s.amount !== null), thin = all.filter(s => s.widened), none = sides.filter(s => s.amount === null && body.data.ministries.includes(s.whole)), loose = sides.find(s => !body.data.ministries.includes(s.whole)), names = some => some.map(s => s.name).join(", ").replace(/, ([^,]*)$/, " og $1");
     if (!paid) return el("p", { class: "xnote" }, "Vi fikk ikke hentet statsbudsjettet. Bredden på hver side følger derfor hvor mye som ligger på den.");
-    return [el("p", {}, `Bredden på hver side viser hvor stor del av statsbudsjettet for ${paid.year} departementet har. Budsjettet er på ${kroner(all.reduce((sum, s) => sum + s.amount, 0) / 1000)}. Pensjoner og andre utgifter i folketrygden er med. Lån og overføringen til oljefondet er ikke med. Bredden sier bare hvor mye penger departementet har på budsjettet. Den sier ikke hvor viktig departementet er, eller hvor mye regelverk det har.`),
+    return [el("p", {}, `Bredden på hver side viser hvor stor del av utgiftene i statsbudsjettet for ${paid.year} departementet har. Utgiftene er på ${kroner(all.reduce((sum, s) => sum + s.amount, 0) / 1000)}. Pensjoner og andre utgifter i folketrygden er med. Lån og overføringen til oljefondet er ikke med. Bredden sier bare hvor mye penger departementet har på budsjettet. Den sier ikke hvor viktig departementet er, eller hvor mye regelverk det har.`),
       thin.length || none.length || loose ? el("p", { class: "xnote" }, thin.length ? `${names(thin)} er tegnet bredere enn andelen sin, så de kan ses og trykkes på.` : "", none.length ? ` ${names(none)} har ikke eget tall her, og er tegnet like smalt. Utgiftene står hos Finansdepartementet i statsregnskapet.` : "", loose ? ` «${loose.name}» er ikke et departement, og er også tegnet like smalt.` : "") : null];
   }
   function crossingWords() {
@@ -336,12 +336,12 @@ const pyramidView = (() => {
   const OLDER = "Rundskriv og veiledere fra før 2016 er stort sett ikke med, og vi har ikke kontrollert om de som er med, fortsatt gjelder.";
   function overview() {
     chosen = side = group = source = -1;
-    if (money || income) { show(pyramidMoney.overview(sides)); ask(); return; }
+    if (money || income) { show(pyramidMoney.overview(sides, money, income)); ask(); return; }
     const left = body.data.left_out, sources = [...new Set((body.provenance || []).map(p => p.attribution).filter(Boolean))];
     show(el("h3", { id: "xp-pname", tabindex: "-1" }, "Én side per departement, med lovene øverst"),
-      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under. Knappene over bildet viser og skjuler delene."), widthWords(), pyramidMoney.there ? el("p", {}, el("button", { type: "button", class: "btn", "data-pay": "1" }, "Se pengene: utgifter og inntekter")) : null, openableSources(body.provenance || []), crossingWords(),
+      el("p", {}, "Dra for å snu pyramiden. Velg et departement eller et punkt for å se hva det bygger på, og hva som står under. Knappene over bildet viser og skjuler delene."), widthWords(), pyramidMoney.there ? el("p", {}, el("button", { type: "button", class: "btn", "data-pay": "1" }, "Se budsjettet: utgifter og inntekter")) : null, openableSources(body.provenance || []), crossingWords(),
       el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Departement"), LAYERS.map(l => el("th", { scope: "col", class: "num" }, l.column)))),
-        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av budsjettet")), s.n.map(n => el("td", { class: "num" }, count(n))))))),
+        el("tbody", {}, [...sides].sort((a, b) => a.mid - b.mid).map(s => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), s.amount === null ? null : el("small", { class: "pshare" }, shareOf(s) + " av utgiftene")), s.n.map(n => el("td", { class: "num" }, count(n))))))),
       pyramidGroups.overview(nodes.filter(n => n.layer === 0).length),
       el("h2", {}, "Hva er fakta, og hva har vi regnet ut?"),
       el("p", { class: "xnote" }, "Fakta: Lovdata oppgir departementet for hver lov og forskrift, og hvilken lov en forskrift bygger på."),
@@ -368,7 +368,7 @@ const pyramidView = (() => {
       el("div", { id: "xp-pstage" }, el("canvas", { id: "xp-pcanvas", tabindex: "0", role: "application", "aria-label": "Pyramiden. Pil til venstre og høyre snur den, pil opp og ned vipper den, pluss og minus zoomer, Enter åpner detaljene om punktet du har valgt, Escape viser hele. Listene ved siden av har det samme innholdet." }),
         el("div", { id: "xp-players" }, el("div", { class: "pchips", role: "group", "aria-label": "Vis eller skjul deler av bildet" },
           LAYERS.map((l, layer) => chip({ "data-pl": layer }, l.colour, l.many, count(nodes.filter(n => n.layer === layer).length))), chip({ id: "xp-pcross" }, "--chg", "Krysser departement"),
-          pyramidGroups.there ? chip({ id: "xp-pgroups" }, "--duty", "Grupper") : null, pyramidMoney.there ? chip({ id: "xp-pmoney" }, "--accent", "Penger") : null, pyramidMoney.income ? chip({ id: "xp-pincome" }, "--money", "Inntekter") : null), el("ul", { id: "xp-pkey", "aria-label": "Hva fargene betyr" })),
+          pyramidGroups.there ? chip({ id: "xp-pgroups" }, "--duty", "Grupper") : null, pyramidMoney.there ? el("div", { class: "pbudget", role: "group", "aria-labelledby": "xp-pbudget" }, el("span", { id: "xp-pbudget" }, "Budsjett"), chip({ id: "xp-pmoney" }, "--accent", "Utgifter"), pyramidMoney.income ? chip({ id: "xp-pincome" }, "--money", "Inntekter") : null) : null), el("ul", { id: "xp-pkey", "aria-label": "Hva fargene betyr" })),
         el("button", { type: "button", class: "btn pri", id: "xp-pmore", "data-pmore": "1", hidden: "" }, "Se detaljer"),
         el("div", { id: "xp-ptools" }, button("pside", "Fra siden"), button("pabove", "Ovenfra"), button("pleft", "←", "Snu mot venstre"), button("pright", "→", "Snu mot høyre"), button("pout", "−", "Zoom ut"), button("pin", "+", "Zoom inn"))),
       el("aside", { class: "xcard", id: "xp-pside-panel", "aria-label": "Innholdet i pyramiden" }, el("label", { for: "xp-pq", class: "xnote" }, "Søk i lover, forskrifter, veiledning, tjenester og skjemaer"),
