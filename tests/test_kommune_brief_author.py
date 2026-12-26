@@ -184,3 +184,17 @@ def test_what_the_kommune_answered_is_told_as_its_answer_and_a_question_without_
     monkeypatch.setattr(brief, "_kostra", lambda table: {})
     facts = brief.national("4032", brief.listed())[0]
     assert facts["dsb-ku-a"]["statement"] == "Fyresdal svarte selv i 2026 på spørsmålet «Har kommunen øvd?»: Nei." and not {"dsb-ku-b", "else"} & set(facts)
+
+
+def test_the_climate_is_told_in_words_and_only_which_way_the_figure_points(monkeypatch):   # issue #636
+    def shown(name: str, *figures: dict) -> dict:
+        return {"id": f"climate-{name}", "asked": "", "basis": "modelled", "publisher": "Norsk klimaservicesenter", "page": "https://klimaservicesenter.no/", "unit": "centimeter", "note": None, "ties": [],
+                "figures": [{"period": "2100", "value": None, "text": None, "mark": None, "url": None, **f} for f in figures]}
+    monkeypatch.setattr(brief, "live", lambda code: {"outlook": [
+        shown("sea-level", {"value": -3}), shown("snow-season", {"text": "Kort eller ingen skisesong"}), shown("landslide", {"text": "Flere jord- og flomskred som følge av mer regn"}),
+        shown("heavy-rain-days", {"period": "2071-2100", "text": "9–14 dager per år"}, {"period": "1991-2020", "value": 6}), shown("something-new", {"value": 1})]})
+    told = {r["id"]: r for r in brief.climate("4032")}
+    assert set(told) == {"climate-sea-level", "climate-landslide", "climate-heavy-rain-days"}
+    assert "ikke stiger" in told["climate-sea-level"]["statement"] and told["climate-sea-level"]["behind"] == "2100: -3 centimeter"
+    assert "flere døgn" in told["climate-heavy-rain-days"]["statement"] and told["climate-heavy-rain-days"]["behind"].startswith("1991-2020: 6")
+    assert not any(ch.isdigit() for r in told.values() for ch in r["statement"].replace("2100", ""))

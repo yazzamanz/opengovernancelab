@@ -74,6 +74,14 @@ No proposal is told as decided.
 - A question the kommune did not answer is not in the list. That is never a "no".
 - The rule or advice beside an answer was tied to it by AI and nobody has checked it. No answer shows that the law is broken, so do not say so.
 
+### The climate
+
+`sheet` lists what Norsk klimaservicesenter has computed for the kommune (`climate-sea-level` and the like). Three things hold:
+
+- The figures are computed for a scenario with high emissions. They are not measured, and no forecast for a given year. Say whose they are and for what scenario.
+- The rise of the sea is very uncertain. Say so where you use it.
+- The allowance for heavy rain is advice, and the same in the whole country. It says nothing special about this kommune, so it is no pattern on its own.
+
 ### The committee on the health service (NOU 2026: 12)
 
 `nou12` (emergency primary care to the specialist health service, and small kommuner merging) and `nou-frist` (the deadline, 2 February 2027) are national facts. For a small kommune the merging is the heavier of the two: say it in the title and ask what they will answer.
