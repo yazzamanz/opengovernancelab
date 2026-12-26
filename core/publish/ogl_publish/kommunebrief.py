@@ -44,7 +44,7 @@ STATUSES = ("vedtatt", "på høring", "foreslått", "pågår", "ventet", "uavkla
 FIELDS = {"id", "kind", "region_code", "written_on", "generated_by", "review_status", "headline", "summary", "changes", "patterns", "decisions", "unsure",
           "facts", "sources", "figures_sha256"}
 UNREAD = "council_unread"   # only on a kommune's brief, and only when the council's own decision on the budget could not be read (issue #635)
-NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", UNREAD}   # ids, dates and marks
+NOT_TEXT = FIELDS - {"headline", "summary", "changes", "patterns", "decisions", "unsure"} | {"facts", "until", "ministry", "edited_on", UNREAD}   # ids, dates and marks
 NBSP = "\u00a0"
 STATBANK = "https://www.ssb.no/statbank/table/"
 CARE = ("cost:omsorg-aktivisering", "cost:omsorg-hjemme", "cost:omsorg-institusjon")
@@ -260,6 +260,11 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
         date.fromisoformat(brief["written_on"])
     except (KeyError, TypeError, ValueError):
         faults.append("written_on")
+    if "edited_on" in brief:   # a brief of a ministry whose text was changed after it was written (issue #709)
+        try:
+            date.fromisoformat(brief["edited_on"])
+        except (TypeError, ValueError):
+            faults.append("edited_on")
     return faults
 
 
@@ -288,7 +293,7 @@ def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more
 
     ``key`` is the field that says whom the brief is for (a kommune here, a role in ``ogl_publish.rolebrief``, a ministry in
     ``ogl_publish.ministrybrief``), and ``more`` the parts this kind has beside the common ones."""
-    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
+    if set(brief) - ({UNREAD} if brief.get("kind") == KIND else set()) - ({"edited_on"} if key == "ministry" else set()) != FIELDS - {"region_code"} | {key, *more} or not isinstance(brief["facts"], Mapping):
         return None, ["brief_not_read"]   # a text in a field nothing checks would pass unread
     try:
         return _check(brief, figures, key, more)
@@ -370,6 +375,7 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
 
     made = {k: brief["generated_by"][k] for k in ("model", "version")}
     changes = [{k: c.get(k) for k in ("title", "when", "status", "until", "fact", "here")} for c in brief["changes"]]
-    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"]),
+    return {key: code, "written_on": brief["written_on"], "generated_by": made, "review_status": REVIEW_STATUS, "mark": mark("summary", made, brief["written_on"], brief.get("edited_on")),
+            **({"edited_on": brief.get("edited_on")} if key == "ministry" else {}),
             **{k: filled(brief[k]) for k in ("headline", "summary")}, "changes": filled(changes), **{k: filled(brief[k]) for k in ("patterns", "decisions", "unsure", *more)},
             "facts": facts, **({UNREAD: brief.get(UNREAD)} if brief["kind"] == KIND else {})}, []

@@ -42,10 +42,11 @@ def whole(value: float, unit: str) -> str:
 
 
 # A grade belongs to Riksrevisjonen's audit, never to a ministry (issue #709). A brief is on a ministry's page, so it says what was found and
-# gives no grade: not to the ministry, not as the overall one, and not by calling it the strongest.
+# gives no grade: not in a grade's own words, not to the ministry, and not by calling a criticism the strongest. The model's words are not the
+# source's, so a grade in them could be read as given to more than Riksrevisjonen graded.
 _AS_GRADE = (
-    re.compile(r"departement(?:et|ene)\b[^.]{0,60}?\b(?:fikk|får|har fått)\s+(?:\w+\s+){0,2}?(?:kritikk(?:en)?\b|karakter(?:en)?\b|«?(?:sterkt )?kritikkverdig|«?ikke tilfredsstillende)", re.I),
-    re.compile(r"\b(?:samlet|samla|samlede)\s+(?:vurdering|sett)\b[^.]*?(?:kritikkverdig|tilfredss?till)", re.I),
+    re.compile(r"kritikkverdig|\bikk?j?e (?:er )?tilfredss?till", re.I),   # a grade's own words, whatever they are said of
+    re.compile(r"departement(?:et|ene)\b[^.]{0,60}?\b(?:fikk|får|har fått)\s+(?:\w+\s+){0,2}?(?:kritikk(?:en)?\b|karakter(?:en)?\b)", re.I),
     re.compile(r"\b(?:kritikk|karakter)\w*\b[^.]*\bstrengeste\b|\bstrengeste\s+(?:kritikk|karakter)", re.I),
 )
 

@@ -75,9 +75,9 @@ _CONCESSIVE = re.compile(r"^(?:Selv|Sjølv) om\b", re.I)
 _OVERALL_HEADING = re.compile(r"\bvurdering(?:a)?(?: for denne undersøkelsen)?\s*:\s*(?P<grade>.+)$", re.I)
 _OVERALL_SENTENCE = re.compile(r"\b(?:samlet|samla) sett\b|\b(?:samlet|samla|samlede) vurdering", re.I)
 _LIST = rf"(?P<of>(?:{_NAMES.pattern})(?:(?:, | og )(?:{_NAMES.pattern}))*)"
-_WORDS = r"(?:(?!(?:ikke|ikkje|ingen)\b)[\w-]+\s+)"
+_WORDS = r"(?:(?!(?:ikke|ikkje|ingen)\b)[\w-]+,?\s+)"   # "det faglige, budsjettmessige og administrative ansvaret"
 _RESPONSIBLE = tuple(re.compile(pattern) for pattern in (
-    _LIST + r"(?: \([A-ZÆØÅ]+\))?\s+(?:har|hadde)(?:,[^,]*,)?\s+" + _WORDS + r"{0,4}?[\w-]*ansvar",   # "X har det overordnede ansvaret"
+    _LIST + r"(?: \([A-ZÆØÅ]+\))?\s+(?:har|hadde)(?:,[^,]*,|\s+som\s+[\w-]+(?:\s+og\s+[\w-]+)?)?\s+" + _WORDS + r"{0,5}?[\w-]*ansvar",   # "X har det overordnede ansvaret"
     r"\b(?:har|hadde)\s+" + _LIST + r"\s+" + _WORDS + r"{0,3}?[\w-]*ansvar",                          # "Videre har X et særlig ansvar"
     _LIST + r"\s+(?:er\s+" + _WORDS + r"{0,2}?|som\s+(?:overordnet\s+)?)ansvarlig",                      # "X er ansvarlig", "mot X som overordnet ansvarlig"
     _LIST + r"s\s+(?:overordne\w*\s+[\w-]*ansvar|[\w-]+ansvar)"))                                        # "X' overordnede ansvar", "Xs samordningsansvar"
@@ -246,6 +246,12 @@ def overall_of(ministries: list[str], headings: list[str], graded: list[dict[str
     return {"grade": grade, "sentences": carries, "responsible": responsible}
 
 
+def _elaboration(headings: tuple[str, ...]) -> bool:
+    """Whether a passage is Riksrevisjonen's summary or its elaboration of the conclusions: not findings to quote, but it says who is responsible."""
+    others = any(_COMMITTEE.search(h) or (_NOT_FINDINGS.search(h) and not h.startswith("Utdyping")) for h in headings)
+    return not others and any(h.startswith(("Sammendrag", "Utdyping")) for h in headings)
+
+
 def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     """Riksrevisjonen's conclusions, graded sentences and advice on one audit, word for word."""
     try:
@@ -257,6 +263,7 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     kept: dict[str, list[tuple[str, str]]] = {place: [] for place in _HEADING}
     grade_headings: list[str] = []
     assessment: list[tuple[tuple[str, ...], str, str]] = []
+    elaboration: list[str] = []
     whole = list(_walk(root, ()))
     others_from: tuple[str, ...] | None = None   # the heading under which someone else has begun to speak
     parts = {(int(m[1]), m[2]) for headings, _, _ in whole for h in headings[:2] if (m := _PART.search(h)) and not _COMMITTEE.search(h)}
@@ -265,6 +272,8 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
         if len(parts) > 1 and of != (number, session[:4]):
             continue   # the other audit in the same recommendation, or what the committee says of both
         place = _place(headings)
+        if _elaboration(headings) and not _FROM_HERE_OTHERS.search(text):
+            elaboration.append(text)
         if place and kind == "paragraph" and _FROM_HERE_OTHERS.search(text):
             others_from = headings
         if place and headings != others_from and not _OF_THE_CASE.search(text):
@@ -281,6 +290,6 @@ def read(body: bytes, number: int, session: str) -> dict[str, Any]:
     source = "findings" if named else None
     if not named and (named := _ministries([t for _, t in kept["scope"] if _SUBJECT.search(t)])):
         source = "scope"
-    texts = [t for place in ("assessment", "scope", "conclusions") for _, t in kept[place]]
+    texts = [t for place in ("assessment", "scope", "conclusions") for _, t in kept[place]] + elaboration
     headings = list(dict.fromkeys([*(h for hs, _, _ in assessment for h in hs), *grade_headings]))
     return {"conclusions": points, "overall": overall_of(named, headings, graded, texts), "grades": grades, "grades_of": grades_of(named, grades, graded), "graded_sentences": graded, "advice": advice, "ministries": named, "ministries_from": source}

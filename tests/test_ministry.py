@@ -329,13 +329,14 @@ def test_the_plain_page_and_the_list_say_it_the_same_way(tmp_path: Path):
 
 
 @pytest.mark.parametrize("words", [f"{HOD} fikk sterk kritikk.", "Departementet har fått karakteren ikke tilfredsstillende.", "Samlet vurdering er at det ikke er tilfredsstillende.",
-                                   "Riksrevisjonen mener samlet sett at det er kritikkverdig.", "Kritikken er den strengeste Riksrevisjonen gir."])
+                                   "Riksrevisjonen mener samlet sett at det er kritikkverdig.", "Kritikken er den strengeste Riksrevisjonen gir.",
+                                   "Riksrevisjonen mener det er kritikkverdig at sykmeldte får for lite oppfølging.", "Riksrevisjonen kaller økonomistyringen ikke tilfredsstillende."])
 def test_an_ai_brief_gives_no_ministry_a_grade(words: str, tmp_path: Path):
     figures = figures_of(built(tmp_path))
     row = brief(figures)
     row["facts"]["rapport"]["statement"] = words
     assert any(r.startswith("grade_told_of_ministry") for r in check(row, figures, "ministry", MORE)[1])
-    row["facts"]["rapport"]["statement"] = "Riksrevisjonen fant at departementet ikke får god nok informasjon, og at det ikke er tilfredsstillende."
+    row["facts"]["rapport"]["statement"] = "Riksrevisjonen fant at departementet ikke får god nok informasjon."
     assert check(row, figures, "ministry", MORE)[1] == []
 
 
@@ -437,3 +438,10 @@ def test_the_plain_page_of_a_ministry_has_the_hearings_with_a_deadline_from_the_
     assert "Representantforslag om loven" in others and "Fra naboen om loven" in others and "En annen sak" not in words and "[Ikke validert]" in others and "lagret 25.12.2026" in others
     held.pop("hearings.json")
     assert "Vi fikk ikke hentet høringene" in "".join(plainpages._ministry_hearings(pages, HOD))
+
+
+def test_a_brief_changed_after_it_was_written_says_when_in_its_mark(tmp_path: Path):
+    build = built(tmp_path, edited_on="2026-12-26")
+    assert failed(build) == [] and build.notes["ministry_brief"]["shown"] == 1
+    assert build.rows("ministry_brief")[0]["mark"] == "Oppsummert av KI (Prøvemodell 1, 24.12.2026), endret av KI 26.12.2026. Ikke validert."
+    assert marking_faults({**brief(), "edited_on": "i går"}) == ["edited_on"]

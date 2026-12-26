@@ -226,3 +226,29 @@ def test_an_audit_without_an_overall_grade_is_given_none():
     assert several("<A>Det er kritikkverdig at køen er lang.</A>", "Overordnet vurdering")["overall"] is None
     of_two = f"<A>Riksrevisjonen mener det samlet sett er kritikkverdig at {HOD} venter.</A>"
     assert several(of_two, "Overordnet vurdering")["overall"]["responsible"] == [{"ministry": HOD, "sentence": f"Riksrevisjonen mener det samlet sett er kritikkverdig at {HOD} venter."}]
+
+
+POL, SD = "Justis- og beredskapsdepartementet", "Samferdselsdepartementet"
+
+
+@pytest.mark.parametrize("ministry, sentence", [   # issue #709, QA: the four sentences as the committee's recommendations have them
+    (HOD, f"{HOD} har det overordnede ansvaret for at befolkningen får gode og likeverdige helse- og omsorgstjenester."),
+    (POL, f"{POL} har ansvar for etatsstyringen av politiet."),
+    (POL, f"{POL} har det faglige, budsjettmessige og administrative ansvaret for PST."),
+    (SD, f"{SD} har som sektormyndighet og eier et overordnet ansvar for å sørge for at Entur har rammer."),
+])
+def test_the_elaboration_of_the_conclusions_can_say_who_is_responsible(ministry: str, sentence: str):
+    body = f"""<Innstilling><Kapittel><Tittel>Riksrevisjonens undersøkelse, Dokument 3:12 (2023–2024)</Tittel>
+      <Seksjon><Tittel>Sammendrag</Tittel><Seksjon><Tittel>Utdyping av konklusjoner</Tittel><Seksjon><Tittel>Styringen er svak</Tittel><A>{sentence}</A></Seksjon></Seksjon></Seksjon>
+      <Seksjon><Tittel>Overordnet vurdering: Kritikkverdig</Tittel><A>Det er kritikkverdig at {ministry} venter.</A></Seksjon></Kapittel></Innstilling>""".encode()
+    found = audits.read(body, 12, "2023-2024")
+    assert found["overall"]["responsible"] == [{"ministry": ministry, "sentence": sentence}]
+    assert found["conclusions"] == [] and len(found["graded_sentences"]) == 1, "the elaboration is read for responsibility only"
+
+
+def test_what_the_committee_and_the_minister_say_of_responsibility_is_not_the_audits():
+    for heading in ("Komiteens merknader", "Statsrådens svar", "Opprinnelig undersøkelse"):
+        body = f"""<Innstilling><Kapittel><Tittel>Riksrevisjonens undersøkelse, Dokument 3:12 (2023–2024)</Tittel>
+          <Seksjon><Tittel>{heading}</Tittel><Seksjon><Tittel>Utdyping av konklusjoner</Tittel><A>{HOD} har ansvaret for dette.</A></Seksjon></Seksjon>
+          <Seksjon><Tittel>Overordnet vurdering: Kritikkverdig</Tittel><A>Det er kritikkverdig at {HOD} venter.</A></Seksjon></Kapittel></Innstilling>""".encode()
+        assert audits.read(body, 12, "2023-2024")["overall"]["responsible"] == [], heading
