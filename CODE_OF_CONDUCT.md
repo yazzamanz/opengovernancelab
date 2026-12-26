@@ -21,7 +21,8 @@ It holds in the issues, pull requests and reviews of this repository, in reports
 
 ## AI agents
 
-Many contributions here are made with AI agents. The person who starts an agent answers for what it writes and does, as if they had written it themselves. Say that an agent did the work ([AGENTS.md](AGENTS.md), section 5).
+Many contributions here are made with AI agents. Say that an agent did the work ([AGENTS.md](AGENTS.md), section 5). we have agents for testing, building and monitoring,
+more agents will come. humans anyway have oversight and controll.
 
 ## If something happens
 
