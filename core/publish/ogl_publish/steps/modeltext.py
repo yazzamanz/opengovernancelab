@@ -185,7 +185,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     two_sided = [f"{start}{kind}" for start, kinds in ((CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES), (BACKGROUND_WAY_ID, BACKGROUND_WAYS), (NOTICE_WAY_ID, NOTICE_WAYS), (HAZARD_WAY_ID, HAZARD_WAYS), (ASSIGNMENT_WAY_ID, ASSIGNMENT_WAYS), (DEMAND_WAY_ID, DEMAND_WAYS)) for kind in kinds]
     named = {f"{name}-{side}" for name in two_sided for side in ("for", "against")} | {start + kind for start, kinds in ((BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS), (NOTICE_QUESTION_ID, NOTICE_QUESTIONS), (HAZARD_QUESTION_ID, HAZARD_QUESTIONS)) for kind in kinds}
     build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
-                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith((CHANGE_ALTERNATIVE_ID, "background-", "notice-", "hazard-")) and (d["id"] not in named or d.get("kind") != "proposal")])
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith((CHANGE_ALTERNATIVE_ID, "background-", "notice-", "hazard-", "assignment-", "demand-")) and (d["id"] not in named or d.get("kind") != "proposal")])
     build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
                      sorted(name for name in two_sided if len({r["mark"] for r in rows if r["id"] in (f"{name}-for", f"{name}-against")}) > 1))
     build.check_none("model text: a question to the minister or an agency is one question", [r["id"] for r in rows if r["id"].startswith((BACKGROUND_QUESTION_ID, NOTICE_QUESTION_ID, HAZARD_QUESTION_ID)) and (len(r["claims"]) != 1 or not r["claims"][0]["text"].endswith("?"))])

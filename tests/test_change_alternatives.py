@@ -64,6 +64,10 @@ def test_a_draft_no_page_would_find_and_two_marks_on_one_alternative_stop_the_bu
     rows = alternatives()
     assert NAMED in failed(with_briefs(tmp_path / "name", *rows, {**rows[0], "id": "change-alternative-tax-for"}))
     assert NAMED in failed(with_briefs(tmp_path / "kind", {**rows[0], "kind": "summary"}, *rows[1:]))
+    for start in ("background-way-", "notice-way-", "hazard-way-", "assignment-way-", "demand-way-"):   # each workbench's own drafts, by name and by kind
+        first = next(r for r in rows if r["id"].startswith(start))
+        assert NAMED in failed(with_briefs(tmp_path / f"{start}name", *rows, {**first, "id": f"{start}tax-for"})), start
+        assert NAMED in failed(with_briefs(tmp_path / f"{start}kind", *[{**r, "kind": "summary"} if r is first else r for r in rows])), start
     assert ONE_MARK in failed(with_briefs(tmp_path / "day", {**rows[0], "written_on": "2026-12-01"}, *rows[1:]))
 
 
