@@ -2429,7 +2429,7 @@ def topics_of(db: sqlite3.Connection) -> dict[str, Any]:
         return {"claims": texts[key]["claims"], **texts[key]["marked"]} if key in texts else None
 
     def figure(r: sqlite3.Row) -> dict[str, Any]:
-        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], json.loads(r["choice"]), had[r["id"]])
+        cell = ssbexact.spending(_ANY, functions[r["topic_id"]], "net", r["year"], 0) if r["contents_code"] == "KOSbelop0000" else ssbexact.topic_figure(_ANY, r["table_number"], r["contents_code"], {name: values.split(",") for name, _, values in (c.partition("=") for c in json.loads(r["choice"]))}, had[r["id"]])
         return {**{k: r[k] for k in ("id", "label", "unit", "decimals", "table_number", "year", "country", "kommuner", "table_updated")}, "country_years": json.loads(r["country_years"]), "own_arithmetic": bool(r["own_arithmetic"]), "divided_by": r["divided_by"], "exact": _for_any(cell),
                 "country_code": ssbexact.topic_country(r["contents_code"]) if r["country"] is not None else None,
                 "sizes": groups.get(r["id"], []), "ask": {side: found for side in TOPIC_SIDES if (found := text(f"ask-{r['id']}-{side}"))}}

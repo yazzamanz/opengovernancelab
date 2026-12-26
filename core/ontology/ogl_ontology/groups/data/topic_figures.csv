@@ -66,7 +66,7 @@ ufore,befolkning-og-levekar,11820:KOSandelufor0000,Innbyggere 18 til 66 år som 
 enslige-eldre,befolkning-og-levekar,11820:KOSandelenslige80000,Innbyggere 80 år og eldre som bor alene,prosent,1,0,100,yes,,
 introdeltakere,integrering,12269:KOSintromottaker0003,Mottakere av introduksjonsstønad per 1 000 innbyggere 18 til 66 år,mottakere,1,0,,no,,
 etter-introprogram,integrering,10824:DeltakereProg1:Arbeidsmarkedsstatus=1:IntroAvbrudd=01:Kjonn=0,I arbeid eller utdanning året etter introduksjonsprogrammet,prosent,0,0,100,yes,,
-introkroner,integrering,12268:KOSnettodriftsut0004,Kommunens netto utgifter til introduksjonsordningen per mottaker,tusen kroner,0,0,,yes,,
+introkroner,integrering,12268:KOSnettodriftsut0004,Kommunens netto utgifter til introduksjonsordningen per mottaker,tusen kroner,0,,,yes,,
 sysselsatte,naering,06445:Sysselsatte:Alder=15-74:Kjonn=0,Innbyggere 15 til 74 år som er i arbeid,prosent,1,0,100,yes,,
 arbeidsplasser,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE,Arbeidsplasser i kommunen for hver 100 innbyggere som er i arbeid,arbeidsplasser,0,0,,yes,,13472:SysselEtterBoste:NACE2007=00-99:Sektor=ALLE
 privat-sektor,naering,13472:SysselEtterArbste:NACE2007=00-99:Sektor=A+B+D+E.0-1+9,Arbeidsplassene i kommunen som er i privat sektor,prosent,1,0,100,yes,,13472:SysselEtterArbste:NACE2007=00-99:Sektor=ALLE

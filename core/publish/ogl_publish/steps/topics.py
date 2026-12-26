@@ -55,7 +55,7 @@ TOPIC_FIGURE = Table(
         Column("id", nullable=False), Column("ordinal", "integer", nullable=False), Column("topic_id", nullable=False), Column("label", nullable=False, description="our words for the figure"),
         Column("unit", nullable=False), Column("decimals", "integer", nullable=False),
         Column("table_number", nullable=False, description="the number of SSB's table"), Column("contents_code", nullable=False, description="SSB's code for the figure, or for what it is worked out from; two with a comma between where one is divided by the other"),
-        Column("choice", "json", nullable=False, description="each of the table's own variables, and the values of it the figure is made of"),
+        Column("choice", "json", nullable=False, description="`VARIABLE=value,value` for each variable the table has of its own: the rows the figure is made of"),
         Column("own_arithmetic", "boolean", nullable=False, description="whether this project worked the figure out from SSB's"),
         Column("divided_by", description="residents, or whole where the figure is one of SSB's figures as a percentage of another; empty when it is SSB's own"),
         Column("year", nullable=False, description="the latest year most kommuner have a figure for"), Column("country", "real", description="the figure for the whole country that year; empty when there is none"),
@@ -165,7 +165,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
             everyone = sum(residents.values())
             values = {code: {last: round(v[last] / residents[code] * f.per_residents, f.decimals)} for code, v in values.items() if last in v and residents.get(code)}
             country = {last: round(country[last] / everyone * f.per_residents, f.decimals)} if last in country and everyone else {}
-        add({"id": f.id, "topic_id": f.topic, "label": f.label, "unit": f.unit, "decimals": f.decimals, "table_number": f.table, "contents_code": ",".join(f.contents), "choice": f.choices,
+        add({"id": f.id, "topic_id": f.topic, "label": f.label, "unit": f.unit, "decimals": f.decimals, "table_number": f.table, "contents_code": ",".join(f.contents), "choice": [f"{name}={','.join(values)}" for name, values in f.choices.items()],
              "own_arithmetic": bool(f.per_residents or f.share_of), "divided_by": "residents" if f.per_residents else "whole" if f.share_of else None, "table_updated": first["tables_updated"].get(f.table)}, values, f.possible, country)
     for t in topics:
         if not t.functions or t.id in FEES or not spent:
@@ -173,7 +173,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         year = next(iter(next(iter(spent.values())).values()))["year"]
         sums = {code: sum(of[f]["net"] for f in t.functions if f in of) for code, of in spent.items() if residents.get(code) and any(f in of for f in t.functions) and all(of[f]["net"] is not None for f in t.functions if f in of)}
         add({"id": SPENT + t.id, "topic_id": t.id, "label": f"Kommunens netto driftsutgifter til {t.label[0].lower() + t.label[1:]} per innbygger", "unit": "kroner", "decimals": 0, "table_number": "12367", "contents_code": "KOSbelop0000",
-             "choice": {}, "own_arithmetic": True, "divided_by": "residents", "table_updated": None},
+             "choice": [], "own_arithmetic": True, "divided_by": "residents", "table_updated": None},
             {code: {year: round(net * 1000 / residents[code])} for code, net in sums.items()}, lambda value: True,
             {year: round(sum(sums.values()) * 1000 / sum(residents[c] for c in sums))} if sums else {})
     build.add(TOPIC_FIGURE, figures)

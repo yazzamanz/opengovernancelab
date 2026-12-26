@@ -17,8 +17,8 @@ const topicPages = (() => {
   const several = (n, one, many) => number(n) + " " + (n === 1 ? one : many);
   const listed = rows => rows.length < 2 ? rows.join("") : rows.slice(0, -1).join(", ") + " og " + rows[rows.length - 1];
   // SSB's page for exactly this figure, five years of it: for one kommune, or for all of them together.
-  const cell = (f, code) => outside(f.exact.replace("{code}", code || "EAK"), "Se tallene hos SSB");
-  const madeBy = f => f.own_arithmetic ? " Vi har delt på antall innbyggere." : "";
+  const cell = (f, code) => code || f.country_code ? outside(f.exact.replace("{code}", code || f.country_code), "Se tallene hos SSB") : outside("https://www.ssb.no/statbank/table/" + f.table_number, "Se tabellen hos SSB");
+  const madeBy = f => f.divided_by === "residents" ? " Vi har delt på antall innbyggere." : f.divided_by === "whole" ? " Vi har regnet ut andelen." : "";
 
   // The choice. Nothing is kept: the address holds it, and the reader's own kommune is filled in where they have chosen one before.
   function chooser(whole, kommuner, chosen) {
@@ -90,8 +90,8 @@ const topicPages = (() => {
         own.map(w => el("article", { class: "fv-way" }, el("h3", {}, WAY[w.id]), w.what.map(c => el("p", {}, c.text, " ", lawRefs([c]))), el("h4", {}, "For"), claimList(w.for), el("h4", {}, "Mot"), claimList(w.against)))); });
   }
   // What others have done, from the ideas the workbench of the kommuneleder has too. Only the names here: the whole idea stands on that page's own block.
-  function ideasOf(t, body) {
-    const rows = body && t.service_area_id ? body.data.filter(i => kiMarked(i) && i.areas.includes(t.service_area_id) && i.examples.length) : [];
+  function ideasOf(t, body, most) {
+    const rows = body && t.service_area_id ? body.data.filter(i => kiMarked(i) && i.areas.includes(t.service_area_id) && i.examples.length).slice(0, most || undefined) : [];
     if (!rows.length) return null;
     const makers = [...new Set(rows.map(i => i.written_on + i.generated_by.version))];
     return makers.map(m => { const own = rows.filter(i => i.written_on + i.generated_by.version === m);
@@ -114,11 +114,13 @@ const topicPages = (() => {
   // Both: one topic in one kommune.
   async function both(whole, kommuner, t, code) {
     const [own, hearings, others, bodies] = [await api("/kommuner/" + enc(code) + "/topics"), await api("/hearings").catch(notThere), await api("/service-ideas").catch(notThere), []], k = own.data, mine = k.figures, name = k.region_name;
+    const ready = t.id === kommuneStatus.READY_TOPIC, page = ready ? await api("/kommuner/" + enc(code)).catch(notThere) : null, danger = ready ? await kommuneStatus.dangers(code, name, page) : [];
+    if (page) bodies.push(page);
     const out = standing(t, mine, OUT), lean = standing(t, mine, LEAN), asked = out.length ? out : lean, have = t.figures.filter(f => mine[f.id] && mine[f.id].value !== null), odd = have.filter(f => mine[f.id].doubtful);
     const one = f => el("li", {}, f.label + ": ", el("strong", {}, say(mine[f.id].value, f))), names = side => out.filter(f => mine[f.id].place === side).map(one);
     const side = (words, rows) => rows.length ? el("li", {}, el("strong", {}, words), el("ul", {}, rows)) : null;
     const count = Math.max(...t.figures.map(f => groupOf(f, k.size).kommuner || 0)), missing = t.figures.filter(f => !have.includes(f));
-    const asks = questions(asked, mine).filter(Boolean), may = decides(t), go = ways(t).filter(Boolean), ahead = [asks.length ? ["sporsmal", "Spørsmål du kan stille"] : null, may ? ["bestemmer", "Dette kan dere bestemme"] : null, go.length ? ["veier", "Veier videre"] : null].filter(Boolean);
+    const asks = questions(asked, mine).filter(Boolean), may = decides(t), go = ways(t).filter(Boolean), ahead = [ready ? ["farer", "Farer og kriser"] : null, asks.length ? ["sporsmal", "Spørsmål du kan stille"] : null, may ? ["bestemmer", "Dette kan dere bestemme"] : null, go.length ? ["veier", "Veier videre"] : null].filter(Boolean);
     visit(t.label + " i " + name);
     if (hearings) bodies.push(hearings);
     show(top(name, t.label + " i " + name, whole, kommuner, { code, topic: t.id }, link(at(code), "Alle temaer i " + name), link(at("", t.id), t.label + " i hele landet"), link(caseAt(code), "Sjekk en sak før møtet"), link("kommune/" + enc(code), "Kommunens side")),
@@ -127,6 +129,7 @@ const topicPages = (() => {
           : el("p", {}, "Ingen av de " + number(have.length) + " tallene skiller seg klart ut fra kommuner på samme størrelse." + (lean.length ? " Nærmest er " + listed(lean.map(f => lower(f.label))) + "." : "")),
         ahead.length ? el("p", { class: "fv-jump not-in-note" }, el("span", {}, "Lenger ned:"), ahead.map(([id, words]) => jump(id, words))) : null,
         el("p", { class: "soft" }, comparedWith(whole, k, count), " Høyt eller lavt er verken bra eller dårlig i seg selv. ", k.size === 0 ? "I en liten kommune kan noen få personer flytte et tall mye fra år til år. " : "", BY_US, ".")),
+      danger,
       out.length ? el("section", { class: "group", id: "skiller" }, el("h2", { class: "small" }, "Dette skiller seg ut"), el("p", { class: "soft" }, "Det mørke feltet er den midterste halvparten av kommunene på samme størrelse. Streken er den midterste kommunen, og prikken er " + name + "."), el("ul", { class: "cards" }, out.map(f => outCard(f, mine[f.id], k.size, code, "h3")))) : null,
       asks, may, go, ideasOf(t, others),
       have.length ? el("section", { class: "group", id: "tallene" }, el("h2", { class: "small" }, "Alle tallene"), table("Siste år SSB har tall for. Midten er den midterste kommunen på samme størrelse.", [["Tall"], [name, true], ["Midten", true], ["Landet", true], ["Sammenlignet"]],
@@ -137,25 +140,24 @@ const topicPages = (() => {
     foot(whole.body, own, ...bodies);
   }
 
-  // A kommune alone: every topic, with what stands out in each.
+  // A kommune alone: its status, what to look into and what it can do (status.js), then every topic with what stands out in each.
   async function kommuneAlone(whole, kommuner, code) {
-    const [own, page, sheets] = [await api("/kommuner/" + enc(code) + "/topics"), await api("/kommuner/" + enc(code)).catch(notThere), await api("/decision-sheets").catch(notThere)], k = own.data, mine = k.figures, name = k.region_name;
-    const rows = whole.topics.map(t => ({ t, out: standing(t, mine, OUT) })), most = rows.filter(r => r.out.length), robek = page && page.data.robek, cases = sheets ? sheets.data.filter(s => s.region_code === code && kiMarked(s)) : [];
-    const spent = whole.topics.map(t => ({ t, f: t.figures.find(f => f.id === "brukt-" + t.id) })).filter(r => r.f && mine[r.f.id] && mine[r.f.id].value !== null), high = spent.filter(r => mine[r.f.id].place === "highest"), low = spent.filter(r => mine[r.f.id].place === "lowest");
+    const [own, page, sheets, others] = [await api("/kommuner/" + enc(code) + "/topics"), await api("/kommuner/" + enc(code)).catch(notThere), await api("/decision-sheets").catch(notThere), await api("/service-ideas").catch(notThere)], k = own.data, mine = k.figures, name = k.region_name;
+    const rows = whole.topics.map(t => ({ t, out: standing(t, mine, OUT) })), cases = sheets ? sheets.data.filter(s => s.region_code === code && kiMarked(s)) : [];
+    const spent = whole.topics.map(t => ({ t, f: t.figures.find(f => f.id === "brukt-" + t.id) })).filter(r => r.f && mine[r.f.id] && mine[r.f.id].value !== null), about = page && page.data;
+    const look = kommuneStatus.watch(whole, k, about, code, comparedWith(whole, k)), can = kommuneStatus.chances(whole, look.picked, others, code).filter(Boolean);
     visit(name + " for folkevalgte");
-    show(top(name, name + ", tema for tema", whole, kommuner, { code }, link("kommune/" + enc(code), "Kommunens side"), link(caseAt(code), "Sjekk en sak før møtet")),
-      el("section", { class: "group fv-short", id: "kort" }, el("h2", { class: "small" }, "Kort sagt"), el("ul", { class: "ki-points" },
-        robek && robek.listed ? el("li", {}, "Kommunen sto i ROBEK, statens register over kommuner med økonomi i ubalanse. Da må staten godkjenne lån. ", link("kommune/" + enc(code), "Se hvorfor på kommunens side"), ".") : null,
-        el("li", {}, high.length ? "Kommunen bruker mer per innbygger enn ni av ti på " + listed(high.map(r => lower(r.t.label))) + "." : "Kommunen bruker ikke mer per innbygger enn ni av ti på noe tema."), low.length ? el("li", {}, "Den bruker mindre enn ni av ti på " + listed(low.map(r => lower(r.t.label))) + ".") : null,
-        el("li", {}, most.length ? "Flest tall skiller seg ut på " + listed([...most].sort((a, b) => b.out.length - a.out.length).slice(0, 3).map(r => lower(r.t.label) + " (" + number(r.out.length) + ")")) + "." : "Ingen tall skiller seg klart ut."), page && page.data.brief ? el("li", {}, link("kommune/" + enc(code), "Les KI-oppsummeringen av hva som er på vei i kommunen"), ".") : null),
-        el("p", { class: "soft" }, comparedWith(whole, k), " Høyt eller lavt er verken bra eller dårlig i seg selv. ", BY_US, ".")),
+    show(top(name, "Slik står det til i " + name, whole, kommuner, { code }, link("kommune/" + enc(code), "Kommunens side"), link(caseAt(code), "Sjekk en sak før møtet")),
+      el("p", { class: "fv-jump not-in-note" }, [["status-na", "Status nå"], ["se-pa", "Dette bør du se på"], can.length ? ["muligheter", "Muligheter"] : null, ["temaer", "Alle temaene"]].filter(Boolean).map(([id, words]) => jump(id, words))),
+      kommuneStatus.status(kommuneStatus.rowsOf(whole, k, about, code)), page ? null : el("p", { class: "note" }, "Vi har ikke tallene fra kommunens side akkurat nå, så noe av statusen mangler."),
+      about && about.brief ? el("p", {}, link("kommune/" + enc(code), "Les KI-oppsummeringen av hva som er på vei i kommunen"), ".") : null, look.node, look.asks, can,
       cases.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Saker å gjøre seg klar til"), el("ul", { class: "list" }, cases.map(s => el("li", {}, link(meetingAddress(s), s.question)))), el("p", { class: "soft" }, "Sakene er forslag fra KI. ", notReviewed())) : null,
-      el("section", { class: "group", id: "temaer" }, el("h2", { class: "small" }, "Velg et tema"), el("ul", { class: "cards" }, rows.map(({ t, out }) => el("li", { class: "fv-out" }, el("h3", {}, link(at(code, t.id), t.label)), el("p", { class: "soft" }, t.covers),
+      el("section", { class: "group", id: "temaer", tabindex: "-1" }, el("h2", { class: "small" }, "Tema for tema"), el("ul", { class: "cards" }, rows.map(({ t, out }) => el("li", { class: "fv-out" }, el("h3", {}, link(at(code, t.id), t.label)), el("p", { class: "soft" }, t.covers),
         out.length ? el("ul", {}, out.slice(0, 3).map(f => el("li", {}, (mine[f.id].place === "highest" ? "Høyt: " : "Lavt: ") + lower(f.label) + ", " + say(mine[f.id].value, f)))) : el("p", {}, "Ingen tall skiller seg klart ut."), out.length > 3 ? el("p", { class: "soft" }, "Og " + number(out.length - 3) + " til.") : null)))),
       spent.length ? el("section", { class: "group", id: "pengene" }, el("h2", { class: "small" }, "Slik brukte kommunen pengene i " + spent[0].f.year), table("Kroner per innbygger, netto driftsutgifter. Vi har delt SSBs tall på antall innbyggere.", [["Tema"], [name, true], ["Midten", true], ["Landet", true], ["Sammenlignet"]],
         spent.map(({ t, f }) => [[link(at(code, t.id), t.label), " ", el("span", { class: "soft" }, cell(f, code))], plain(mine[f.id].value, f), groupOf(f, k.size).median === null ? "–" : plain(groupOf(f, k.size).median, f), plain(f.country, f), mine[f.id].place ? PLACE[mine[f.id].place].replace(/^./, c => c.toUpperCase()) : "–"])),
         el("p", { class: "soft" }, "Vann, avløp og avfall er ikke med, fordi innbyggerne betaler for det med gebyrer.")) : null, caveats(whole.body));
-    foot(whole.body, own, ...[page, sheets].filter(Boolean));
+    foot(whole.body, own, ...[page, sheets, others].filter(Boolean));
   }
 
   // A topic alone: the whole country, by size of kommune, and every kommune in alphabetical order.
@@ -179,7 +181,7 @@ const topicPages = (() => {
         wide.length ? el("li", {}, el("strong", {}, "Stor forskjell mellom de minste og de største kommunene"), el("ul", {}, wide.slice(0, 3).map(r => el("li", {}, r.f.label + ": " + plain(r.s.median, r.f) + " i den midterste av de minste og " + say(r.b.median, r.f) + " i den midterste av de største.")))) : null), el("p", { class: "soft" }, "Prisene kan ha steget i samme tid; vi har ikke regnet det ut av kronebeløpene. ", BY_US, ".")),
       el("section", { class: "group", id: "spredning" }, el("h2", { class: "small" }, "Landet og kommuner på hver størrelse"), table("Landet er SSBs tall for alle kommunene samlet. De andre kolonnene er den midterste kommunen på hver størrelse.", [["Tall"], ["Landet", true], ...whole.sizes.map(s => [s.replace(/^under/, "Under"), true])],
         t.figures.map(f => [[f.label, el("div", { class: "soft" }, f.unit + ", " + f.year + "." + madeBy(f) + " ", cell(f))], f.country === null ? "–" : plain(f.country, f), ...whole.sizes.map((_, i) => { const m = groupOf(f, i).median; return m === null || m === undefined ? "–" : plain(m, f); })]))),
-      decides(t), ways(t), ideasOf(t, others),
+      t.id === kommuneStatus.READY_TOPIC ? [el("p", {}, link("farekart", "Se farekartet for hele landet")), kommuneStatus.crises()] : null, decides(t), ways(t), ideasOf(t, others),
       el("section", { class: "group", id: "kommunene" }, el("h2", { class: "small" }, "Se hver kommune"), el("p", {}, el("label", { for: "fv-tall" }, "Velg tall "), pick), place), lawsOf(t, hearings), caveats(whole.body));
     foot(whole.body, all, ...[hearings].filter(Boolean));
   }
@@ -199,5 +201,5 @@ const topicPages = (() => {
       el("section", { class: "group" }, el("h2", { class: "small" }, "Temaene i hele landet"), el("ul", { class: "cards" }, whole.topics.map(x => el("li", { class: "fv-out" }, el("h3", {}, link(at("", x.id), x.label)), el("p", { class: "soft" }, x.covers), el("p", {}, several(x.figures.length, "tall", "tall") + " per kommune"))))), caveats(body));
     foot(body);
   }
-  return { open, chooseHere };
+  return { open, chooseHere, parts: { say, plain, lower, listed, several, cell, groupOf, standing, lawRefs, claimList, questions, ideasOf, PLACE, WAY, OUT, at } };
 })();
