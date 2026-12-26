@@ -36,6 +36,7 @@ Write down, before any code:
 Fork the repository, or copy it, and run the tests as in the [README](../../README.md#quick-start). Before you publish anything, make sure that nothing in your copy points at ours:
 
 - **Turn off the scheduled workflows** in `.github/workflows/`. They read Norwegian sites and keep files on this repository's releases. Take back one at a time, when it reads your own sources.
+- **The count of page views.** Set your site's address in [`teller.js`](../../site/portal/src/teller.js) (`LIVE_SITE`), and your countries, time zone and the endings of your municipalities' domains in [`teller.mjs`](../../netlify/lib/teller.mjs). With another address in `LIVE_SITE` than your own, nothing is counted. The privacy statement says what is counted: change both together.
 - **Readers' reports.** Set `FEEDBACK_REPO` to your own repository where the site is hosted. Without it, a report from your readers becomes a public issue in the Norwegian project ([`feedback.mjs`](../../netlify/functions/feedback.mjs)).
 - **Names and addresses.** Find the rest with `grep -rn "yazzamanz/opengovernancelab\|forvaltningstvilling" --exclude-dir=docs .` and change them.
 - **Name and owner.** Give the portal a name of your own, write your own [privacy statement](../../site/portal/src/privacy.js) and your own contact in [SECURITY.md](../../SECURITY.md).

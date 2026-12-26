@@ -232,7 +232,7 @@ function seenList() {
 }
 async function home(asked) {   // asked: the role in the address #for/<role>, shown without being kept
   const role = asked || lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
-  const own = as ? rolePage.parts(role) : null;
+  const own = as ? rolePage.parts(role) : null, small = as ? null : frontPyramid.part();   // the law pyramid, small, beside the opening words
   const answer = el("div", {});   // the hearings that can be answered now, when they are there
   const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
@@ -241,12 +241,14 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
         role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, el("a", { class: role === "kommuneleder" ? "open" : null, href: "#" + as.start()[0] }, as.start()[1])),
         own ? roleChoice(role) : el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
     own ? own.nodes : null,
-    as ? null : el("div", { class: "hero" },
+    as ? null : el("div", { class: small.beside ? "hero beside" : "hero" },
       el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
       el("h1", {}, "Se hva som er på vei, og hva du må ta stilling til."),
       el("p", { class: "lead" }, "Forvaltningstvilling Norge kobler lover og sentrale forskrifter med tjenester, tall og høringer. KI peker på det viktige og foreslår alternativer. Du ser kildene og bestemmer selv."),
-      mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null),
-    own ? null : roleChoice(role),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
+      mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null,
+      small && small.beside ? small.box : null),
+    own ? null : roleChoice(role),
+    small && !small.beside ? small.box : null,   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
     since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
     answer,
@@ -276,8 +278,8 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
-    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Mulige feil i regelverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
-      limits: "KI har funnet steder der lover, forskrifter og rundskriv ikke passer sammen, viser til noe som er borte, eller er skrevet feil. Ingen jurist har kontrollert dem." }));
+    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Feil i lovverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
+      limits: "Dette er mulige feil, ikke bekreftede feil. KI har funnet steder der lover, forskrifter og rundskriv ser ut til å ikke passe sammen, vise til noe som er borte, eller være skrevet feil. Ingen jurist har kontrollert dem." }));
     if (rows.outdated_reference !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Hjelp til med å finne utdaterte henvisninger", draft: true, go: ["outdated-references", "Se listen og si hva som er riktig"],
       limits: "Et program har funnet henvisninger som kan vise til opphevede regler. Det er mulige feil, ikke påviste. Du trenger ingen konto, men en lenke til kilden." }));
     counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }

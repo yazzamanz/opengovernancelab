@@ -40,6 +40,8 @@ export const ITSELF = {
 export const NO_SOURCE = {
   assistant: "how to use an assistant; no data", tilgjengelighet: "the project's own measurement", personvern: "what is kept about the reader; no data", bidra: "how to contribute; no data",
   "om-prosjektet": "who made it and why; no data",
+  "slik-er-det-bygget": "how the portal is built and why; its own measurements, no data",
+  lesertall: "the site's own counts of page views",
 };
 
 export const documentOf = href => { const m = /^https:\/\/lovdata\.no\/eli\/(lov|forskrift)\/(\d{4})\/(\d{2})\/(\d{2})\/(\d+)$/.exec(href); return m ? `${m[1] === "lov" ? "law" : "forskrift"}-${m[2]}-${m[3]}-${m[4]}-${Number(m[5])}` : null; };
@@ -109,7 +111,7 @@ async function look(context, address, route, at, eli) {
       }
       for (const way of [...ways].slice(0, 3)) await open(context, address, way).then(p => p.close(), error => faults.push(`way: #${way} did not open: ${error.message.split("\n")[0]}`));
     } else {
-      links.push(...(await page.evaluate(linksIn, route.name === "utforsk-tabell" ? "#xp-table" : "#view")).filter(isOutside));
+      links.push(...(await page.evaluate(linksIn, { "utforsk-tabell": "#xp-table", "utforsk-budsjett": "#xp-river", "utforsk-ressurser": "#xp-ppanel", "utforsk-helse": "#xp-ppanel", "utforsk-verdier": "#xp-ppanel" }[route.name] || "#view")).filter(isOutside));
       if (!links.some(l => l.named && l.drawn)) faults.push("named: no source with a link under the heading");
       const own = itself ? links.filter(l => !l.named && itself.test(l.href)) : [];
       if (itself && !own.length) faults.push("itself: no link to the very thing the page is about");

@@ -24,3 +24,6 @@ data/derived/**/*.ttl
 
 # The portal page is joined from site/portal/src/ by the export, the server and `python -m ogl_publish page` (issue #179).
 /site/portal/index.html
+
+# The packages of the functions on the host (package.json)
+node_modules/

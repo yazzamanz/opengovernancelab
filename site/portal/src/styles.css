@@ -9,9 +9,10 @@
     --accent:#0062ba; --accent-strong:#004e95; --on-accent:#ffffff; --link:#0062ba;
     --ok:#0a6b1d; --okbg:#e6f3e8; --okline:#9fd0a8; --info:#0b4f91; --infobg:#e9f1fa; --infoline:#a9c9ea;
     --wait:#4f5562; --waitbg:#f4f5f6; --mark:#fff0a6; --warn:#5c3d00; --warnbg:#fff6e0; --warnline:#e6c877; --error:#b3251e;
-    --focus:#1e2b3c;
+    --focus:#1e2b3c; --logo-1:#0b192c; --logo-2:#0066cc; --logo-3:#0d9488;
     --g-henviser:#6b7280; --g-endrer:#b3251e; --g-ut:#8a6100; --g-eu:#0a6b1d; --g-skjema:#6b3fa0;
     --v-eldre:#d9591b; --v-skole:#257de0; --v-barnehage:#079375; --v-helse:#a87800;   /* the four services in the sack, and the way ahead (outlook.js) */
+    --law:#0062ba; --reg:#6a4bb0; --svc:#d4520f;   /* the layers of the law pyramid */
     --fk-flood:#1c5fc4; --fk-slide:#d9591b; --fk-surge:#0d8f7c; --fk-clay:#8b2f8f; --fk-water:#d5e6f3; --fk-built:#e4e2dc; --fk-road:#b9b6ad;   /* the hazard map (hazardmap.js) */
     --sky-1:#cfe5f8; --sky-2:#fdf6ea; --hill-1:#8fbbdc; --hill-2:#d6e7f3; --ridge:#1f5f96; --fog:#ffffff; --fog-o:.34; --fogline:#7fa9c9; --ghost:#6c7f94;
     color-scheme: light;
@@ -22,9 +23,10 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --law:#56c8ff; --reg:#b39cf0; --svc:#ff9a62;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
@@ -34,9 +36,10 @@
     --accent:#6fb9f5; --accent-strong:#9bd0f9; --on-accent:#071321; --link:#8cc7f8;
     --ok:#8fd89b; --okbg:#12301f; --okline:#2f6b3e; --info:#9ccbf7; --infobg:#14294a; --infoline:#2c5682;
     --wait:#a9b5c7; --waitbg:#101f36; --mark:#5a4a00; --warn:#f2d58a; --warnbg:#2c2410; --warnline:#6b5720; --error:#ff9a92;
-    --focus:#ffffff;
+    --focus:#ffffff; --logo-1:#ffffff; --logo-2:#6fb9f5; --logo-3:#00d2c4;
     --g-henviser:#a9b5c7; --g-endrer:#ff9a92; --g-ut:#f2d58a; --g-eu:#8fd89b; --g-skjema:#c7a6f2;
     --v-eldre:#e76624; --v-skole:#338ced; --v-barnehage:#00a888; --v-helse:#d28e05;
+    --law:#56c8ff; --reg:#b39cf0; --svc:#ff9a62;
     --fk-flood:#4a95f0; --fk-slide:#e06a25; --fk-surge:#18a586; --fk-clay:#b04fa0; --fk-water:#16304d; --fk-built:#26324a; --fk-road:#51607a;
     --sky-1:#0d2342; --sky-2:#0a1526; --hill-1:#234a70; --hill-2:#11263f; --ridge:#8cc7f8; --fog:#9cc4e6; --fog-o:.24; --fogline:#5d87ad; --ghost:#8a9ab0;
     color-scheme: dark;
@@ -70,7 +73,10 @@
   .top { border-bottom: 1px solid var(--line); background: var(--bg); }
   .top .wrap { display:flex; align-items:center; gap: 6px 20px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
   .brand { display:flex; align-items:center; gap: 12px; text-decoration:none; color: var(--ink); }
-  .brand .mark { width: 36px; height: 36px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display:grid; place-items:center; font-weight: 600; }
+  /* The logo, chosen by the owner on 26 Dec 2026: the solid shape turns into its digital twin in one loop. On a phone the square
+     icon stands in its place (the same drawing as favicon.svg), because the wide one would push the name onto a second line. */
+  .brand .mark { flex: none; } .brand .mark svg { display: block; } .brand .mark .wide { height: 34px; width: 54px; } .brand .mark .small { display: none; width: 30px; height: 30px; }
+  .mark .l1 { stop-color: var(--logo-1); } .mark .l2 { stop-color: var(--logo-2); } .mark .l3 { stop-color: var(--logo-3); } .mark .dots { fill: var(--logo-3); } .mark .net { fill: none; stroke: var(--logo-3); stroke-width: 4; }
   .brand strong { display:block; font-weight: 600; line-height: 1.2; }
   .brand span span { display:block; font-size: .82rem; color: var(--soft); }
   /* How far the portal has come, in a band of its own over the header: the name leaves no room for it beside the menu, and the
@@ -164,7 +170,7 @@
     .stage .wrap { padding-top: 5px; padding-bottom: 5px; } .stage span { font-size: .95rem; }
     /* The button and the sign are a little smaller to leave the name room on one line. On the narrowest phones, or in a wider
        font, the name takes a second line; it never runs in under the button. */
-    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark { width: 32px; height: 32px; }
+    .brand { flex: 1 1 0; min-width: 0; gap: 8px; } .brand .mark .wide { display: none; } .brand .mark .small { display: block; }
     .brand span span { font-size: .74rem; line-height: 1.25; }
     #meny-knapp { display: inline-flex; align-items: center; padding: 8px 12px; }
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
@@ -185,6 +191,29 @@
 
   main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
   .hero { padding: 12px 0 8px; }
+  /* The small pyramid on the front page (front_pyramid.js). It takes the free space beside the text, down to the role cards. */
+  .fpyr { margin: 20px 0 0; position: relative; }
+  .fpyr > a { display: block; color: var(--ink); text-decoration: none; border-radius: 8px; }
+  .fpyr canvas { display: block; width: 100%; height: 300px; opacity: 0; transition: opacity .8s; }
+  .fpyr.on canvas { opacity: 1; }
+  .fpyr .says { display: block; min-height: 9.4em; margin: 0; text-align: center; line-height: 1.45; }
+  .fpyr .says b { display: block; font-weight: 600; }
+  .fpyr .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+  .fpyr .parts .dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--svc); }
+  .fpyr .parts .dot.forskrift { background: var(--reg); } .fpyr .parts .dot.guidance { background: var(--ok); }
+  .fpyr .says small { display: block; font-size: .85rem; color: var(--soft); }
+  .fpyr .more { min-height: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: .92rem; }
+  .fpyr .more p { margin: 0; }
+  /* Room for the longest of the texts, so that nothing under it moves when the next one comes. */
+  @media (max-width: 360px) { .fpyr .says { min-height: 11.7em; } } @media (min-width: 1240px) { .fpyr .says { min-height: 7.9em; } } @media (min-width: 1400px) { .fpyr .says { min-height: 5.3em; } }
+  @media (prefers-reduced-motion: reduce) { .fpyr canvas { transition: none; } }
+  @media (min-width: 1000px) {
+    .hero.beside { display: grid; grid-template-columns: minmax(0, 60ch) minmax(300px, 1fr); column-gap: 40px; align-content: start; }
+    .hero.beside > * { grid-column: 1; }
+    .hero.beside > .fpyr { grid-column: 2; grid-row: 1 / span 9; margin: -20px 0 -200px; }
+    .hero.beside + .roles > h2, .hero.beside + .roles > h2 ~ p:not(ul ~ p) { max-width: min(60ch, 56%); }
+    .hero.beside .fpyr canvas { height: 330px; }
+  }
   /* the menu "Rolle" (rolemenu.js) */
   .lens { position: relative; flex: none; }
   .lens #vis-som { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 12px; border-radius: 22px; font-size: .92rem; white-space: nowrap; }
@@ -543,6 +572,10 @@
   .fv-out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--bg); min-width: 0; } .fv-out h3 { margin: 0 0 6px; font-size: 1.05rem; } .fv-out p { margin: 6px 0 0; } .fv-out ul { margin: 6px 0 0; padding-left: 20px; } .fv-value strong { font-size: 1.35rem; }
   .fv-band { display: block; width: 100%; height: 28px; margin: 6px 0 0; } .fv-line { stroke: var(--soft); stroke-width: 1; } .fv-half { fill: var(--soft); opacity: .45; } .fv-mid { stroke: var(--ink); stroke-width: 2; } .fv-here { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
   .fv-ask > li { margin: 0 0 14px; max-width: 70ch; } .fv-way { border-top: 1px solid var(--line); padding: 4px 0 8px; } .fv-short .ki-points li { max-width: 75ch; } .fv-short .ki-points ul { margin: 4px 0 0; padding-left: 20px; } .fv-short .ki-points ul li { border: 0; padding: 3px 0; }
+  .fv-status { margin: 0; } .fv-status > div { border-top: 1px solid var(--line); padding: 14px 0; } .fv-status dt { font-weight: 500; color: var(--soft); } .fv-status dd { margin: 2px 0 0; max-width: 70ch; } .fv-status dd > strong { font-size: 1.08rem; } .fv-status p { margin: 4px 0 0; } .fv-links { font-size: .95rem; } .fv-links button { border: 0; background: none; padding: 0; min-height: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  @media (min-width: 48rem) { .fv-status > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 20px; } .fv-status dd { margin: 0; } }
+  .fv-watch { margin: 8px 0 0; padding-left: 1.6rem; } .fv-watch > li { margin: 0 0 18px; max-width: 70ch; padding-left: 4px; } .fv-watch h3 { margin: 0; font-size: 1.08rem; } .fv-watch p { margin: 4px 0 0; } .fv-watch ul { margin: 4px 0 0; padding-left: 20px; }
+  .fv-crises { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); } .fv-crises ul { margin: 4px 0 0; padding-left: 20px; } .fv-crises li { padding: 3px 0; } .fv-crises h3 { font-size: 1.05rem; margin: 10px 0 0; }
   .fv-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .fv-short, .fv-short ~ section { margin-top: 28px; } .fv-choose :is(input, select) { height: 50px; } .fv-choose { margin-bottom: 28px; }
   .wb-claims{margin:0 0 12px;padding-left:20px} .wb-claims li{margin:0 0 8px;overflow-wrap:anywhere} .ki-body h4{margin:12px 0 4px} .wb-alt h4,.wb-alt h3{margin:12px 0 4px;font-size:1rem}
   .wb-table{overflow-x:auto;margin:0 0 12px} .wb-table table{border-collapse:collapse;font-size:.85rem;min-width:44rem} .wb-table th,.wb-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word}
@@ -713,3 +746,9 @@
   .fault-part{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;max-width:76ch} .fault-analyse{border-left-style:dashed} .fault-forslag{border-left-style:dotted;border-left-color:var(--ink)} .fault-part blockquote{margin:6px 0 14px}
   .fault-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center} .fault-kinds{display:grid;gap:8px 48px} @media (min-width:60rem){.fault-kinds{grid-template-columns:1fr 1fr;align-items:start}}
   @media (max-width:47.99rem){.fault-card{padding-left:0}.fault-bar select,.fault-bar input[type=search]{width:100%}}
+  /* The drawing on "Slik er det bygget": the parts in order, two stages in use and one, with a broken frame, that is not. */
+  .built { display: grid; gap: 16px; margin: 16px 0 20px; } .bstage { border: 2px solid var(--accent); border-radius: 8px; padding: 14px 16px 16px; background: var(--tint); } .bstage.later { border: 2px dashed var(--soft); background: var(--bg); }
+  .bstage h3 { margin: 0 0 12px; } .bstage ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; } .bstage li { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .bstage li strong, .bstage li span { display: block; } .bstage li span { font-size: .95rem; } .bstage.later ol { gap: 12px; }
+  .bstage.now li + li::before { content: "↓"; content: "↓" / ""; position: absolute; left: 0; right: 0; top: -30px; text-align: center; font-size: 1.2rem; line-height: 28px; color: var(--accent); }
+  @media (min-width: 60rem) { .bstage ol { grid-auto-flow: column; grid-auto-columns: 1fr; } .bstage.now li + li::before { content: "→"; content: "→" / ""; top: 0; bottom: 0; left: -30px; right: auto; width: 28px; display: grid; place-items: center; } }

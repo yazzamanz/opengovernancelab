@@ -18,7 +18,8 @@ country's net and gross expenditure on every KOSTRA function, latest year (issue
 ``duty-indicators`` writes ``ssb_duty_indicators.jsonl`` and ``ssb_duty_indicators.manifest.json``: the KOSTRA cells that
 speak to a duty of the kommuner, latest year (issue #233).
 ``state-services`` writes ``ssb_state_services.jsonl`` and ``ssb_state_services.manifest.json``: whom the state's own services reach,
-the state's staff per ministry, the residents of every age, registered and projected (issue #634), and what SIM Norge starts from.
+the state's staff per ministry, the residents of every age, registered and projected (issue #634), one figure for the whole country on what
+it has, how people fare and what it lives by (``country_figures``), and what SIM Norge starts from.
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
@@ -43,7 +44,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, counts, indicators, klass, population, production, pxweb, regions, simulation, state_services, topics, users
+from . import __version__, accounts, catalogue, counts, country_figures, indicators, klass, population, production, pxweb, regions, simulation, state_services, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -225,6 +226,7 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     """What a ministry's page needs from SSB, for the whole country (issue #634): see ``state_services``."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     lines, staff, ages = state_services.series(retrieved_at, get), state_services.staff(retrieved_at, get), state_services.ages(retrieved_at, get)
+    country = country_figures.read(retrieved_at, get)
     # What SIM Norge starts from travels in the same file. A table SSB has changed there leaves the simulator without its figures, and never the ministries without theirs.
     start, people, simulation_failed = [], [], None
     try:
@@ -232,11 +234,11 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     except SourceError as error:
         start, people, simulation_failed = [], [], str(error)
         print(f"[figures] SIM Norge has no figures from SSB in this run: {error}", file=sys.stderr)
-    records = [*lines, *staff, *ages, *start, *people]
+    records = [*lines, *staff, *ages, *country, *start, *people]
     failures = []
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
-    if empty := sorted(r["id"] for r in lines if all(v is None for v in r["years"].values())):
+    if empty := sorted(r["id"] for r in (*lines, *country) if all(v is None for v in r["years"].values())):
         failures.append("line_without_a_figure")
     if sum("departementet" in r["unit_name"] for r in staff) != MINISTRIES:
         failures.append("not_every_ministry_in_the_staff_table")

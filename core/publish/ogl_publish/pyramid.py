@@ -16,7 +16,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
-from . import groups, ministry, statebudget
+from . import groups, ministry, perspectives, statebudget
 
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
@@ -26,18 +26,18 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
+    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)), *perspectives.tables(lambda t: _has(db, t)))
 
 
 def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
-    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, and where the income comes from: the same total as on the ministry's own page. None when the
+    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, where the income comes from and who gets the money first: the same total as on the ministry's own page. None when the
     build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
     held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
     if not held:
         return None
     first, whole = next(iter(held.values())), statebudget.of(ministry.rows_of(db)(statebudget.TABLE)) or {}
     return {"year": first["year"], "year_before": first["year_before"], "amounts": [held[m]["now"] if m in held else None for m in ministries], "amounts_before": [held[m]["before"] if m in held else None for m in ministries],
-            "income": whole.get("income", []), "balance": whole.get("balance", [])}
+            "income": whole.get("income", []), "receivers": whole.get("receivers", []), "receivers_by": whole.get("receivers_by"), "balance": whole.get("balance", [])}
 
 
 def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
@@ -153,5 +153,5 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     place = {m: i for i, m in enumerate(ministries)}
     for node in nodes:
         node["m"] = [place[m] for m in named[node["id"]]]
-    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "perspectives": perspectives.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
             "without_a_ministry": sum(not n["m"] for n in nodes)}
