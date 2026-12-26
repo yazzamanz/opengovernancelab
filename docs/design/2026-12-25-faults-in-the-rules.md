@@ -14,6 +14,8 @@ The owner on 25 December 2026: "Let's make a dedicated report page on our portal
 
 The list is one file, `core/publish/drafts/rule_faults.jsonl`, with one finding to a line. The portal shows it at `#mulige-feil`, with one list for each responsible body at `#mulige-feil/hos/<name>` and an address for each finding. The fields are in [the contract](../contract/CONTRACT.md).
 
+The owner on 26 December 2026 named the page "Feil i lovverket", and asked that the page itself says that the faults are possible ones. So every place that uses the name says right there: "Dette er mulige feil, ikke bekreftede feil." The addresses are as before.
+
 ## How the first 938 were found
 
 | Step | What was done |

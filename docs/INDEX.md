@@ -6,7 +6,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 
 | Path | Type | Status | Date | Related issues / PRs |
 | --- | --- | --- | --- | --- |
-| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-19 | issue #37 |
+| [docs/architecture.md](architecture.md) | architecture | — | 2026-12-26 | issue #37 |
 | [docs/design/service-law-ontology-mapping.md](design/service-law-ontology-mapping.md) | design | draft | 2026-12-18 | issues #3, #4, #6, #8, #9, #19, #23; PRs #21, #22, #26 |
 | [docs/design/2026-12-19-open-portal-api-forecast-simulation.md](design/2026-12-19-open-portal-api-forecast-simulation.md) | design | proposed | 2026-12-19 | issues #5, #14, #17, #18, #37, #94, #96, #100; PRs #95, #98, #105 |
 | [docs/design/2026-12-20-feedback-from-the-portal.md](design/2026-12-20-feedback-from-the-portal.md) | design | proposed | 2026-12-20 | issues #125, #131, #171, #536, #559, #773; PR #130 |
@@ -17,6 +17,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/2026-12-24-sources-from-the-kommune.md](design/2026-12-24-sources-from-the-kommune.md) | design | proposed | 2026-12-24 | issues #605, #822, #536, #131, #171, #160 |
 | [docs/design/2026-12-25-faults-in-the-rules.md](design/2026-12-25-faults-in-the-rules.md) | design | proposed | 2026-12-25 | issues #554, #559, #697 |
 | [docs/design/2026-12-26-triage-of-reports.md](design/2026-12-26-triage-of-reports.md) | design | proposed | 2026-12-26 | issues #131, #536, #605, #609, #773 |
+| [docs/design/2026-12-26-lovlab-as-a-laboratory.md](design/2026-12-26-lovlab-as-a-laboratory.md) | design | proposed | 2026-12-26 | issues #18, #161, #165, #306, #460 |
 | [docs/research/2026-12-18-service-law-mapping-international.md](research/2026-12-18-service-law-mapping-international.md) | research | proposed | 2026-12-18 | issues #6, #8, #9, #23; PR #21 |
 | [docs/research/2026-12-19-linking-services-to-forskrifter.md](research/2026-12-19-linking-services-to-forskrifter.md) | research | proposed | 2026-12-19 | issues #8, #23; PR #38 |
 | [docs/research/2026-12-21-hjemmel-i-in-running-text.md](research/2026-12-21-hjemmel-i-in-running-text.md) | research | proposed | 2026-12-21 | issue #174 |

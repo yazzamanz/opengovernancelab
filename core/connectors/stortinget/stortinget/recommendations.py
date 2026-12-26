@@ -138,12 +138,12 @@ def members(rows: Iterable[Mapping[str, Any]]) -> Members:
 def cleaned(record: Mapping[str, Any], members_of: Callable[[str], Members]) -> dict[str, Any]:
     """A record, new or of an earlier run, without the paragraphs that by today's rule name a private person, and with
     ``names_members_only`` on those that name members of Stortinget. ``members_of`` gives the members of a period, and is asked only when a paragraph names someone."""
-    kept = []
+    kept, document = [], people.document_of(record)
     for passage in record["passages"]:
         passage = {k: v for k, v in passage.items() if k != "names_members_only"}
-        if named := [text for text in (passage["text"], passage["heading"] or "") if people.names_a_person(text)]:
+        if named := [text for text in (passage["text"], passage["heading"] or "") if people.names_a_person(text, document=document)]:
             sitting = members_of(period(record["session"]))
-            if any(people.names_a_person(text, sitting.with_deputies if _COMMITTEE.search(text) else sitting.elected) for text in named):
+            if any(people.names_a_person(text, sitting.with_deputies if _COMMITTEE.search(text) else sitting.elected, document) for text in named):
                 continue
             passage["names_members_only"] = True
         kept.append(passage)

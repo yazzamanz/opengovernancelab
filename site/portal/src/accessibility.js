@@ -36,6 +36,7 @@ const MEASURED_APART = [
   { route: "om-prosjektet", what: "siden om prosjektet", day: "2026-12-26", build: "b3ef7d17803850643", faults: 0, open: 9, left: 2 },
   { route: "produksjon", what: "siden om hva det koster kommunene å drive tjenestene", day: "2026-12-26", build: "b7a9ad5e084e51864", faults: 0, open: 9, left: 2 },
   { route: "produksjon-kommune", what: "det samme for én kommune", day: "2026-12-26", build: "b7a9ad5e084e51864", faults: 0, open: 9, left: 2 },
+  { route: "slik-er-det-bygget", what: "siden om hvordan portalen er bygget", day: "2026-12-26", build: "b39f7a21ff02a8988", faults: 0, open: 11, left: 4 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);
@@ -59,15 +60,15 @@ async function accessibilityView() {
         "Regler: de verktøyet axe-core " + r.axe + " har for WCAG 2.1 på nivå A og AA, blant dem kontrast.",
         "Kontrast der axe-core ikke kan avgjøre den, for eksempel i figurer: vårt eget program måler teksten mot det den står på, i bildet nettleseren tegner.")),
     part("Dette fant målingen",
-      el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Utforsk uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
-      el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Utforsk. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
-      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Utforsk, i en graf som siden er byttet ut med lovpyramiden: navn som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det ble rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle. Blant dem er også pilene og tegnene på fire knapper i lovpyramiden, der spørsmålet var om knappens navn passer med det du ser." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
+      el("p", {}, r.faults ? number(r.faults) + " feil gjensto da målingen ble gjort." : "Den første målingen fant feil, blant annet for svak kontrast på markerte ord i nattvisning, to sider som var bredere enn en mobilskjerm, og tabeller i Tvillingen uten riktig kodede overskrifter. De er rettet. Målingen etterpå fant ingen feil på de punktene den kontrollerer."),
+      el("p", {}, "axe-core kunne ikke avgjøre kontrasten " + number(r.open) + " steder, " + number(r.openInUtforsk) + " av dem i Tvillingen. Resten er blant annet tekst i figurene og tekst som delvis er dekket av noe annet. Den samme teksten er talt på nytt for hver bredde og for dag og natt. Vårt eget program målte disse stedene i bildet nettleseren tegner."),
+      el("p", {}, "Den første gangen var kontrasten for svak " + number(r.openLow) + " steder, alle i Tvillingen, i en graf som siden er byttet ut med lovpyramiden: navn som ble svakere jo lenger de sto fra det du hadde valgt, og knappen «Lagre», som feltet ved siden av skjøv ut av panelet. Det ble rettet. I målingen etterpå var ingen av stedene under kravet, og " + (r.openLeft ? number(r.openLeft) + " kunne heller ikke vårt program måle: et lite ord i figurene på en mobilskjerm, og felt i tilbakemeldingsskjemaet, også tomme felt som ikke har noen tekst å måle. Blant dem er også pilene og tegnene på fire knapper i lovpyramiden, der spørsmålet var om knappens navn passer med det du ser." : "programmet fikk målt alle.") + " Ingen person har gått gjennom stedene ett for ett.")),
     part("Dette er ikke kontrollert",
       items("Ingen har prøvd nettstedet med skjermleser, talestyring eller forstørring som del av denne målingen.",
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
         "Målingen åpnet ett eksempel på hver type side. Andre lover, kommuner og skjemaer kan ha innhold som gir feil vi ikke har sett.",
-        "Målingen ble gjort med nettleserens innstilling for mindre bevegelse. Båndet med siste endringer i Utforsk sto da stille.",
-        "Det som vises først når du trykker på noe, for eksempel vinduer i Utforsk og svar fra skjemaet, er ikke målt.",
+        "Målingen ble gjort med nettleserens innstilling for mindre bevegelse. Båndet med siste endringer i Tvillingen sto da stille.",
+        "Det som vises først når du trykker på noe, for eksempel vinduer i Tvillingen og svar fra skjemaet, er ikke målt.",
         "Lovtekstene er gjengitt slik Lovdata har dem. Vi har ikke vurdert om språket i dem er lett å forstå.",
         "Nettsider vi lenker til, er ikke med.")),
     part("Fant du noe som stenger deg ute?",

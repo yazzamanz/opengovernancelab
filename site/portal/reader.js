@@ -652,6 +652,9 @@ async function staticApi(path, params) {
     const { build, ...data } = await sameBuild(await file("pyramid.json"), "pyramid.json");
     return withDecrees(await envelope(data, "pyramid"), data.nodes.some(n => n.in_force_decree));
   }
+  if (parts[0] === "state-budget") {  // spending and income of the state by chapter and post, this year and the next
+    return envelope(await file("state_budget.json").catch(missing("Dette bygget har ikke statsbudsjettet")), "state_budget");
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");

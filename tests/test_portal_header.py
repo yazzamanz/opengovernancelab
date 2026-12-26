@@ -27,8 +27,9 @@ def test_the_order_in_the_page_is_brand_menu_search_tools_and_the_search_band_is
 
 def test_the_search_keeps_its_label_its_hint_and_its_role_for_a_screen_reader():
     form = PAGE[PAGE.index('<form id="search"'):PAGE.index("</form>")]
-    assert 'role="search"' in form and '<label for="q">Søk i gjeldende lover og sentrale forskrifter</label>' in form
+    assert 'role="search"' in form and '<label for="q">Søk i lover, forskrifter, tjenester og kommuner</label>' in form
     assert 'aria-describedby="q-hint"' in form and 'id="q-hint"' in form and "barnehage*" in form
+    assert "<select" not in form and 'aria-label="Søk"' in form   # one field: where the hits come from is chosen on the page with the hits
     assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE
 
 
@@ -36,6 +37,19 @@ def test_the_band_over_the_header_says_how_far_the_portal_has_come_and_the_heade
     band = PAGE[PAGE.index('<aside class="stage"'):PAGE.index("</aside>")]
     assert "<strong>TEST / BETA</strong>" in band and "andre halvår 2027" in band and PAGE.index("</aside>") < PAGE.index('<header class="top">')
     assert "<strong>Forvaltningstvilling Norge</strong>" in PAGE and "Lovgraf Norge" not in PAGE
+
+
+def test_the_logo_is_drawn_in_the_page_and_the_tab_has_the_same_drawing_as_a_phone():
+    mark = PAGE[PAGE.index('<span class="mark"'):PAGE.index("<strong>Forvaltningstvilling Norge</strong>")]
+    icon = (ROOT / "site" / "portal" / "favicon.svg").read_text("utf-8")
+    shapes = lambda svg: re.findall(r'<(?:path|circle|rect)[^>]*?((?: (?:d|cx|cy|r|rx)="[^"]+")+)', svg)  # noqa: E731
+    small = mark[mark.index('<svg class="small"'):]
+    assert mark.count("<svg") == 2 and 'aria-hidden="true"' in mark and "href" not in mark   # nothing is fetched for it
+    assert shapes(small) == shapes(icon) and len(shapes(icon)) == 7
+    ids = re.findall(r'id="([^"]+)"', mark)
+    assert sorted(ids) == sorted(re.findall(r"url\(#([^)]+)\)", mark)) == ["logo-s", "logo-w"]
+    styles = (SRC / "styles.css").read_text("utf-8")
+    assert all(styles.count(f"--logo-{n}:") == 3 for n in (1, 2, 3))   # light, dark by the system, dark by the reader's choice
 
 
 RUN = """
@@ -50,9 +64,9 @@ async function at(width, steps, font, date) {
   if (date) { const pill = d.getElementById("status"); pill.hidden = false; pill.textContent = "Lover per 22.12.2026 \u00b7 forskrifter per 22.12.2026"; }
   if (font || date) await wait(100);
   const read = () => ({ header: Math.round(d.querySelector("header.top").getBoundingClientRect().height), button: shown(d.getElementById("meny-knapp")), expanded: d.getElementById("meny-knapp").getAttribute("aria-expanded"),
-    menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
-    searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search label").getBoundingClientRect().width),
-    hint: shown(d.getElementById("q-hint")), field: Math.round(box("q").width), order: outOfOrder(), cut: cut(), words: d.getElementById("q").placeholder, skip: skipShows() });
+    menu: shown(d.getElementById("meny")), tools: shown(d.getElementById("tema")), role: shown(d.getElementById("vis-som")), search: shown(d.getElementById("q")), sideways: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+    searchRow: Math.round(box("q").top - d.querySelector(".brand").getBoundingClientRect().top), sticky: w.getComputedStyle(d.querySelector("header.top")).position, label: Math.round(d.querySelector("#search > label").getBoundingClientRect().width),
+    field: Math.round(box("q").width), order: outOfOrder(), cut: cut(), words: d.getElementById("q").placeholder, skip: skipShows() });
   // The skip link when the keyboard reaches it: what stands at its middle on the screen is the link itself, not the header over it.
   function skipShows() {
     const link = d.querySelector("a.skip"), before = d.activeElement; link.focus();
@@ -66,12 +80,13 @@ async function at(width, steps, font, date) {
     const stops = [...d.querySelectorAll("header.top a, header.top button, header.top input, header.top select")].filter(shown).map(n => { const b = n.getBoundingClientRect(); return { name: n.id || n.textContent.trim().slice(0, 12), top: b.top + b.height / 2, left: b.left }; });
     return stops.filter((s, i) => i && (s.top < stops[i - 1].top - 14 || (Math.abs(s.top - stops[i - 1].top) <= 14 && s.left < stops[i - 1].left))).map(s => s.name);
   }
-  // Words of the search controls that do not fit in them: the field's own words, and the longest choice.
+  // The field's own words, when they do not fit in it.
   function cut() {
     const wide = (words, like, part) => { const c = d.createElement("canvas").getContext("2d"), s = w.getComputedStyle(like), size = part ? w.getComputedStyle(like, part).fontSize : s.fontSize; c.font = s.fontWeight + " " + size + " " + s.fontFamily; return c.measureText(words).width; };
-    const room = (node, extra) => { const s = w.getComputedStyle(node); return node.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - extra; };
-    const q = d.getElementById("q"), pick = d.getElementById("in"), longest = [...pick.options].map(o => o.textContent).sort((a, b) => b.length - a.length)[0];
-    return [wide(q.placeholder, q, "::placeholder") > room(q, 0) ? "field" : null, wide(longest, pick) > room(pick, 16) ? "choice" : null].filter(Boolean);
+    // clientWidth of a search field leaves its padding out in Chrome, so the room is measured from the outer width.
+    const room = (node, extra) => { const s = w.getComputedStyle(node); return node.offsetWidth - ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, side) => n + parseFloat(s[side]), 0) - extra; };
+    const q = d.getElementById("q");
+    return [wide(q.placeholder, q, "::placeholder") > room(q, 0) ? "field" : null].filter(Boolean);
   }
   const out = { start: read() };
   if (steps) {
@@ -79,7 +94,6 @@ async function at(width, steps, font, date) {
     w.location.hash = "bidra"; await wait(300); out.afterGoing = read();
     d.getElementById("meny-knapp").click(); d.getElementById("q").focus(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.escapeInField = read();
     d.getElementById("meny-knapp").focus(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); out.afterEscape = read(); out.focus = d.activeElement.id;
-    d.getElementById("q").focus(); out.hintInField = shown(d.getElementById("q-hint"));
   }
   frame.remove(); return out;
 }
@@ -112,7 +126,7 @@ def seen(tmp_path_factory) -> dict:
 def test_on_a_phone_the_header_is_the_brand_the_button_and_the_search(seen: dict):
     start = seen["phone"]["start"]
     assert start["header"] <= 150 and start["button"] and start["expanded"] == "false" and start["search"]   # with the row for the day of the data
-    assert not start["menu"] and not start["tools"] and start["sideways"] <= 0 and start["sticky"] != "sticky"
+    assert not start["menu"] and not start["tools"] and start["role"] and start["sideways"] <= 0 and start["sticky"] != "sticky"
 
 
 def test_the_button_opens_the_menu_and_the_tools_and_they_close_on_another_address_and_on_escape(seen: dict):
@@ -135,8 +149,8 @@ def test_the_search_controls_show_their_words_whole_at_every_width(seen: dict):
     assert seen["phone"]["start"]["cut"] == [] and seen["phone"]["open"]["cut"] == [] and seen["mid"]["start"]["cut"] == [] and seen["wide"]["start"]["cut"] == [] and seen["widest"]["start"]["cut"] == []
 
 
-def test_the_field_names_laws_and_regulations_in_the_words_that_fit(seen: dict):
-    assert seen["widest"]["start"]["words"] == "Søk i lover og forskrifter" and all(seen[size]["start"]["words"] == "Lov, forskrift" for size in ("phone", "mid", "wide"))
+def test_the_field_says_what_it_finds_in_the_same_words_at_every_width(seen: dict):
+    assert all(seen[size]["start"]["words"] == "Søk lov, tjeneste, kommune" for size in ("phone", "mid", "wide", "widest"))
 
 
 def test_the_skip_link_shows_when_the_keyboard_reaches_it_also_over_the_header_that_stays_at_the_top(seen: dict):
@@ -148,8 +162,7 @@ def test_escape_in_the_search_field_is_the_fields_own_and_leaves_the_menu_open(s
     assert seen["phone"]["escapeInField"]["expanded"] == "true"
 
 
-def test_the_hint_shows_only_while_the_reader_is_in_the_field_and_the_label_is_for_a_screen_reader(seen: dict):
-    assert not seen["phone"]["start"]["hint"] and seen["phone"]["hintInField"]
+def test_the_label_is_for_a_screen_reader(seen: dict):
     assert all(seen[size]["start"]["label"] <= 1 for size in ("phone", "mid", "wide"))
 
 

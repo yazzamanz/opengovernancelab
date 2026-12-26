@@ -94,14 +94,20 @@ def plain_text(markup: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
+def _kroner(text: str) -> int:
+    return int(text.replace(" ", ""))
+
+
 def appropriations(markup: str) -> tuple[list[dict[str, Any]], int, int]:
     """Chapter, post and amount from the tables that follow "bevilges under"; the number of other tables; and the
     number of post rows left out because they have no amount.
 
     A table is read only when its heading has ``Kap.``, ``Post`` and ``Kroner`` and the text before it
     says "bevilges under". The amount is the first ``Kroner`` column; the second holds the chapter's sum.
-    A post row without an amount there is left out and nothing is guessed. Income is written as a
-    positive amount, as Stortinget writes it.
+    A state enterprise's result (post 24, "Driftsresultat") has no amount on its own row: the parts stand on
+    the rows under it, one column to the left, and the post's amount on the last of them. It is taken from there
+    when the parts add up to it. Any other post row without an amount is left out and nothing is guessed. Income
+    is written as a positive amount, as Stortinget writes it.
     """
     rows: list[dict[str, Any]] = []
     other = without_amount = 0
@@ -114,17 +120,30 @@ def appropriations(markup: str) -> tuple[list[dict[str, Any]], int, int]:
         column = head.index("Kroner")
         chapter: str | None = None
         chapter_name = ""
+        waiting: dict[str, Any] | None = None  # a post whose amount stands under it, and the sum of its parts so far
+        parts = 0
         for cells in table["rows"][1:]:
             if len(cells) < 3:
                 continue
+            if waiting and not cells[0] and not cells[1] and len(cells) > column and _AMOUNT_RE.match(cells[column - 1]):
+                parts += _kroner(cells[column - 1])
+                if _AMOUNT_RE.match(cells[column]):
+                    if parts == _kroner(cells[column]):
+                        rows.append({**waiting, "amount": parts})
+                        without_amount -= 1
+                    waiting = None
+                continue
+            waiting = None
             if cells[0].isdigit():
                 chapter, chapter_name = cells[0].zfill(4), cells[2]
             elif cells[1].isdigit() and chapter is not None:
                 if len(cells) > column and _AMOUNT_RE.match(cells[column]):
                     rows.append({"kapittel": chapter, "kapittel_name": chapter_name, "post": cells[1].zfill(2),
-                                 "post_name": cells[2], "amount": int(cells[column].replace(" ", ""))})
+                                 "post_name": cells[2], "amount": _kroner(cells[column])})
                 else:
                     without_amount += 1
+                    waiting, parts = {"kapittel": chapter, "kapittel_name": chapter_name, "post": cells[1].zfill(2),
+                                      "post_name": cells[2].rstrip(":")}, 0
     return rows, other, without_amount
 
 

@@ -82,6 +82,7 @@ NOT_NAMED = {
     ("link_status", "carried_by"): "where the address stands, for the one who mends it; the note stands at the link itself",
     ("link_status", "final_url"): "for the one who mends the address; the page says that the link led to a front page",
     ("ministry_budget", "post_group"): "the page has the sums, one for each kind of expense",
+    ("state_budget_post", "post_group"): "the same kind of expense, for Lovlab and the simulators that read the shared file",
     ("ministry_budget", "ministry_from"): "how a new chapter got its ministry; the caveat on the page says it in words",
     ("ministry_staff", "employees"): _ANOTHER, ("ministry_staff", "data_url"): _ID, ("ministry_line", "data_url"): _ID,
     ("ministry_line", "position"): "the order the page shows the lines in",
