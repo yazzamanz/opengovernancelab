@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="demo" content="invented cases, rules not checked by a professional">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Demo: melding fra pårørende om alvorlig rusbruk</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #10272d; --muted: #46606a; --line: #c3d3d6; --edge: #58757c; --page: #f4f7f7; --card: #fff;
+  --accent: #0b4a55; --soft: #e4f1f2; --stop: #a3320a; --stop-soft: #ffece3;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 7rem; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+[hidden] { display: none; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .6rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+p { margin: .5rem 0; max-width: 66ch; }
+ul, ol { margin: .5rem 0; padding-left: 1.4rem; }
+li { margin: .35rem 0; max-width: 66ch; }
+a { color: #075766; }
+:focus-visible { outline: 3px solid var(--stop); outline-offset: 2px; }
+h1:focus, #stage:focus { outline: none; }
+.hint { color: var(--muted); font-size: .95rem; }
+
+.demo-band { position: sticky; top: 0; z-index: 5; background: #ffe08a; color: #231c00; border-bottom: 2px solid #8a6100; padding: .45rem 1rem; font-size: .92rem; line-height: 1.35; }
+.demo-band p { max-width: 66rem; margin: 0 auto; }
+.demo-band a { color: inherit; }
+.help, header, main { max-width: 68rem; margin: 0 auto; padding: 1rem; }
+.help { background: var(--stop-soft); border: 2px solid var(--stop); border-top: 0; border-radius: 0 0 10px 10px; padding-bottom: .7rem; }
+.help p { margin: 0 0 .5rem; max-width: none; }
+.help ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem 1.2rem; }
+.help li { margin: 0; font-size: .95rem; line-height: 1.4; }
+.help li strong, .help li a { display: flex; align-items: center; min-height: 44px; font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+.help li a { color: var(--stop); }
+.help li a.more { display: inline; font-size: inherit; font-weight: 400; white-space: normal; }
+
+header { padding-bottom: 0; }
+header p { margin: 0 0 .4rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem; }
+nav a { display: flex; align-items: center; min-height: 44px; padding: .3rem .75rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--card); color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; margin: 0 0 1rem; }
+.columns { display: grid; gap: 1rem; align-items: start; }
+.law { background: var(--accent); color: #fff; border-radius: 8px; padding: 1.4rem; margin: 1rem 0; }
+.law blockquote { margin: 0 0 .8rem; font-size: 1.25rem; line-height: 1.6; }
+.law a { color: #fff; }
+.note { background: var(--soft); border-left: 4px solid var(--accent); padding: .6rem .9rem; margin: .8rem 0; }
+.note.stop { background: var(--stop-soft); border-color: var(--stop); }
+.clock { margin-bottom: 1rem; }
+.done { border-bottom: 1px solid var(--line); padding-bottom: .8rem; }
+.fixed { border: 2px dashed var(--edge); border-radius: 6px; padding: .5rem .9rem; margin: 1rem 0; }
+.fixed p { margin: .2rem 0; }
+
+.row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 .4rem; }
+button, .button { display: inline-flex; align-items: center; font: inherit; font-weight: 600; min-height: 44px; padding: .45rem 1rem; border: 2px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; cursor: pointer; }
+button.second, .button.second { background: var(--card); color: var(--accent); }
+button[aria-pressed=true] { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.queue { list-style: none; padding: 0; margin: 0; }
+.queue button { display: block; width: 100%; text-align: left; font-weight: 400; color: var(--ink); border-width: 1px; }
+.queue button > strong:first-child { display: block; }
+
+.field { margin: 0 0 1rem; }
+label, legend { font-weight: 600; }
+select { display: block; font: inherit; color: inherit; width: 100%; max-width: 28rem; min-height: 44px; margin-top: .25rem; padding: .4rem .6rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--card); }
+fieldset { border: 0; margin: 1.2rem 0; padding: 0; }
+legend { padding: 0; }
+fieldset .hint { margin: .1rem 0; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.options label { display: flex; align-items: center; gap: .55rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--edge); border-radius: 6px; font-weight: 400; cursor: pointer; }
+.options label:has(:checked) { background: var(--soft); box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
+.options input { width: 1.3rem; height: 1.3rem; margin: 0; flex: none; accent-color: var(--accent); }
+
+details { border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: .6rem 0; min-height: 44px; font-weight: 600; }
+.tag { display: inline-block; font-size: .85rem; font-weight: 600; border: 2px solid var(--accent); border-radius: 4px; padding: 0 .45rem; }
+.tag.lov { background: var(--accent); color: #fff; }
+.tag.valg { border: 2px dashed var(--stop); color: var(--stop); }
+.choice { border: 2px dashed var(--stop); border-radius: 4px; padding: .3rem .6rem; }
+.sources { font-size: .95rem; color: var(--muted); }
+pre { overflow: auto; max-height: 24rem; background: var(--soft); padding: .8rem; border-radius: 6px; font-size: .85rem; }
+
+.letter { background: #fff; border: 1px solid var(--edge); padding: 1.3rem; margin: 1rem 0; }
+.letter .mark { font-weight: 700; background: #ffe08a; color: #231c00; padding: .2rem .6rem; }
+.off-screen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 60rem) { .columns { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+@media (max-width: 48rem) { .help ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+  .demo-band { font-size: .88rem; padding: .4rem .8rem; }
+  .help li strong, .help li a { font-size: 1.15rem; }
+  nav a { padding: .3rem .6rem; }
+}
+@media print {
+  .demo-band { position: static; }
+  nav, .row, .clock, .field, aside { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="demo-band" role="note" aria-label="Dette er en demo"><p><strong>Demo med oppdiktede saker.</strong> Ingen fagperson har kontrollert reglene. Ikke bruk den i en ekte sak. <a href="../../#service-type/service_type:tjenester-til-personer-med-rusmiddelproblemer">Tilbake til tjenesten</a></p></div>
+
+<section class="help" aria-label="Hjelp på ordentlig">
+  <p><strong>Er du bekymret for noen på ordentlig?</strong> Denne siden kan ikke ta imot en melding, og ingen ser det du gjør her. Ta kontakt med noen av disse:</p>
+  <ul>
+    <li><a href="tel:113">113</a> Ved fare for liv.</li>
+    <li><a href="tel:116117">116 117</a> <a class="more" href="https://www.helsenorge.no/hjelpetilbud-i-kommunene/legevakt/">Legevakten</a>, når det haster.</li>
+    <li><a href="tel:80040567">800 40 567</a> <a class="more" href="https://www.ivareta.no/deg-som-parorende/parorendetelefonen/">Pårørendetelefonen</a> til Ivareta, for deg som er pårørende.</li>
+    <li><strong>Kommunen</strong> Ring kommunen der personen er. Si at du vil melde fra som pårørende.</li>
+  </ul>
+</section>
+
+<header>
+  <p><strong>Melding fra pårørende om alvorlig rusbruk.</strong> Eksempel kommune (oppdiktet)</p>
+  <nav id="menu" aria-label="Deler av demoen"></nav>
+</header>
+
+<main>
+<noscript><p class="note">Selve demoen trenger JavaScript. Resten av siden kan du lese uten.</p></noscript>
+<div id="view"></div>
+<div id="message" class="off-screen" role="status"></div>
+
+<section id="start">
+  <h1 tabindex="-1">Slik kan en kommune ta imot en melding fra pårørende</h1>
+  <p>Pårørende kan melde fra til kommunen om alvorlig rusbruk hos en de er glad i. Da må kommunen undersøke saken og gi beskjed når den er ferdig. Demoen viser hele veien, med fire oppdiktede saker.</p>
+  <div class="law">
+    <blockquote>«Kommunene skal ved melding fra pårørende om omfattende rusmiddelmisbruk foreta de nødvendige undersøkelser i saken, og vurdere om det skal fremmes sak etter §§ 10-2 eller 10-3. Når saken er utredet, skal den pårørende ha tilbakemelding om dette.»</blockquote>
+    <p><a href="https://lovdata.no/lov/2011-06-24-30/§10-1">Helse- og omsorgstjenesteloven § 10-1, første ledd</a></p>
+  </div>
+  <ol>
+    <li><a href="#melding">Den pårørende melder fra</a> i et skjema på fem korte sider.</li>
+    <li><a href="#kommunen">Kommunen undersøker</a>. En ansatt svarer på vilkårene i loven, ikke systemet.</li>
+    <li><a href="#svar">Den pårørende får svar</a>. Svaret holder tilbake det kommunen kanskje ikke har lov til å si.</li>
+  </ol>
+  <div class="row"><a class="button" href="#melding">Begynn med meldingen</a><button type="button" class="second" data-do="play">Spill gjennom alle fire sakene</button></div>
+  <p><strong>Reglene er et utkast fra KI og er ikke validert.</strong> <a href="#om">Fem spørsmål må en jurist svare på først</a>.</p>
+</section>
+
+<section id="om">
+  <h1 tabindex="-1">Om demoen</h1>
+  <ul>
+    <li><strong>Laget av KI.</strong> Claude Opus 5.6 laget demoen 24. desember 2026.</li>
+    <li><strong>Laget fra loven og veilederne.</strong> Portalen har ikke noe byggegrunnlag for denne tjenesten. Reglene er skrevet rett fra lovteksten og Helsedirektoratets veiledere.</li>
+    <li><strong>Ikke validert.</strong> De 19 reglene er et utkast fra KI. Ingen jurist eller fagperson har kontrollert dem.</li>
+    <li><strong>Alt er oppdiktet.</strong> Personene, meldingene og kommunen finnes ikke.</li>
+    <li><strong>Ingenting lagres eller sendes.</strong> Det du velger, er borte når du lukker siden.</li>
+    <li><strong>Dette er ikke en offentlig tjeneste.</strong> Open Governance Lab, som står bak, er et privat initiativ. Ingen KI vurderer saker i demoen.</li>
+  </ul>
+  <h2>Hva er testet?</h2>
+  <p>Koden besto 76 av 76 testtilfeller da vi kjørte dem 24. desember 2026. KI har skrevet testene også. De viser at koden følger utkastet, ikke at utkastet er riktig. <a href="tests.json">Se testtilfellene</a>.</p>
+
+  <h2>Dette må en jurist svare på først</h2>
+  <p>Her er kildene uenige, tause eller gamle. Spørsmålene er KI-ens lesning.</p>
+  <ol>
+    <li><strong>Hva kan den pårørende få vite uten samtykke?</strong> Brevmalen i <a href="https://helsedirektoratet.no/veiledere/tvang-overfor-personer-med-rusmiddelproblemer">Helsedirektoratets veileder</a> (side 107) sier om kommunen vil fremme sak, og nevner bare samtykke til videre samarbeid. <a href="https://www.helsedirektoratet.no/veiledere/parorendeveileder/involvere-parorende-i-utredning-behandling-og-oppfolging-av-pasient-eller-bruker/involvering-av-parorende-ved-vedtak-om-tvang/involver-parorende-ved-tvangstiltak-overfor-rusmiddelavhengige">Pårørendeveilederen</a> sier at resultatet krever samtykke. Vårt valg er det strengeste.</li>
+    <li><strong>Hvor lang tid kan det ta?</strong> <a href="https://lovdata.no/lov/2011-06-24-30/§10-1">§ 10-1</a> har ingen frist, verken for undersøkelsen eller for svaret. Tre virkedager og én måned i demoen er vårt valg.</li>
+    <li><strong>Hvem er pårørende når personen ikke har sagt det?</strong> Listen i <a href="https://lovdata.no/lov/1999-07-02-63/§1-3">pasient- og brukerrettighetsloven § 1-3</a> gjelder når personen ikke er i stand til å si det selv. Loven sier ikke hva kommunen skal gjøre før den har spurt.</li>
+    <li><strong>Kan navnet på den som melder, holdes skjult?</strong> Den saken gjelder, har rett til å se dokumentene (<a href="https://lovdata.no/lov/1967-02-10/§18">forvaltningsloven § 18</a>). <a href="https://lovdata.no/lov/1967-02-10/§19">§ 19</a> har noen unntak. Om de dekker navnet, må vurderes i hver sak.</li>
+    <li><strong>Hva i veilederen gjelder fortsatt?</strong> Veilederen om tvangstiltak er fra desember 2016. Loven er endret etter det.</li>
+  </ol>
+
+  <h2>Dette er ikke med</h2>
+  <ul>
+    <li>Innlogging, journal, arkiv og ekte utsending.</li>
+    <li>Nemndlederens godkjenning av midlertidige vedtak, etter <a href="https://lovdata.no/lov/2021-06-18-97/§14-22">barnevernsloven § 14-22</a>.</li>
+    <li>Det som skjer i nemnda og på institusjonen etterpå.</li>
+    <li>En vurdering av personvernet. Den må kommunen gjøre før ekte bruk.</li>
+  </ul>
+  <div class="row"><button type="button" class="second" data-do="reset">Begynn demoen på nytt</button></div>
+</section>
+</main>
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="cases.js"></script>
+<script src="flow.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

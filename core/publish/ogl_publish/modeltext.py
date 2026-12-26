@@ -157,7 +157,7 @@ class Mention:
     """A law, or a section of one, named in running text. ``documents`` is empty when no document of the build has the name."""
 
     start: int
-    end: int
+    end: int                   # where the reading stopped; ``text`` goes on past it for a letter after a space ("§ 14 a")
     text: str
     documents: tuple[str, ...]
     law: str = ""              # the name as written, without the section
@@ -253,7 +253,8 @@ class Sources:
             stop = next((s.start() for s in _SIGN.finditer(text, sign.end())), len(text)) if sign.group() == "§" else len(text)
             piece = text[sign.start():stop]
             # Read in the whole text: a bracket opened before the § says whether the one after "§ 8 a)" closes it (issue #350).
-            number = (section_at(text, sign.start()) or section_number(piece))[0]
+            read = section_at(text, sign.start())
+            number = (read or section_number(piece))[0]
             listed = read_places(text, sign.start(), ("section",)) if sign.group() == "§§" else None
             numbers = [_compact(number)] if number else []
             if number and listed:
@@ -279,7 +280,10 @@ class Sources:
             if named:
                 taken.add((law[0], law[1]))
             start, reach = min(law[0], sign.start()) if named else sign.start(), max(end, law[1] if named else end)
-            out.append(Mention(start, reach, _spaces(text[start:reach]).strip(_EDGE), law[2] if law else (),
+            # "§ 14 a": the words go on to where the number ends, past a letter that stands alone (issue #384). ``end`` stays
+            # where it was, since readers go on from it, and what they find there decides what they tie.
+            words = max(reach, read[1]) if read else reach
+            out.append(Mention(start, reach, _spaces(text[start:words]).strip(_EDGE), law[2] if law else (),
                                _spaces(text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named, readable and whole and bool(numbers)))
         out += [Mention(a, b, _spaces(text[a:b]).strip(_EDGE), d, _spaces(text[a:b]).strip(_EDGE)) for a, b, d in dict.fromkeys(laws) if (a, b) not in taken]
         return sorted(out, key=lambda m: (m.start, m.end))
@@ -532,9 +536,14 @@ def marking_faults(draft: Mapping[str, Any]) -> list[str]:
     return faults
 
 
+def day_nb(iso: str) -> str:
+    """A day as the portal writes it everywhere: 24.12.2026."""
+    return ".".join(str(int(part)) for part in reversed(iso.split("-")))
+
+
 def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
     """The words that stand beside the text: that AI wrote it, which model, when, and that nobody has checked it."""
-    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {written_on}). Ikke validert."
+    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
 
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:

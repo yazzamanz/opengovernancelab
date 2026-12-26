@@ -1,0 +1,486 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene er brukt opp, og planen hviler på to oppdrettsplasser som ikke er klarert",
+  "facts": [
+   "v-null",
+   "v-aqua"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret har vedtatt en plan med overskudd hvert år fra 2027 til 2030, etter flere år med underskudd. Kommunen går inn i 2027 uten sparepenger, og gjelden er langt over eget mål.",
+   "facts": [
+    "v-vedtatt",
+    "v-null",
+    "v-res",
+    "v-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Overskuddet i 2027 er mindre enn engangspengene dere venter fra en ny oppdrettsplass. Kommer de ikke, blir året et underskudd, og det er ikke noe fond å ta av.",
+   "facts": [
+    "v-res",
+    "v-aqua",
+    "v-null"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Alle de kommunale byggene har avvik fra brannforskriften. I 2027 skal kommunen også finne ut om skolen skal rustes opp eller bygges ny.",
+   "facts": [
+    "v-brann",
+    "v-skole"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Eiendomsskatt og overnattingsavgift",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen venter nesten dobbelt så mye i eiendomsskatt som i det første budsjettet for 2026. Boliger takseres på en ny måte. Fra 1. januar 2027 kommer også en overnattingsavgift.",
+    "facts": [
+     "v-skatt",
+     "v-skatttall"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk vil spørre hvorfor regningen endrer seg. Forklar den nye takseringen før regningene sendes ut, og vis hva overnattingsavgiften går til.",
+    "facts": [
+     "v-skatt",
+     "v-overn"
+    ]
+   }
+  },
+  {
+   "title": "Barnehagen stenger i påsken og tre uker i juli",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok 12. november 2026 at barnehagen skal være stengt tre uker i juli og i påskeuken. Skolen må i tillegg spare eller tjene inn tilsvarende en stilling i 2027.",
+    "facts": [
+     "v-bhg",
+     "v-skolekutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Foreldre som må jobbe i juli, trenger en annen løsning. Spør dem tidlig, også de som jobber hos dere selv.",
+    "facts": [
+     "v-bhg"
+    ]
+   }
+  },
+  {
+   "title": "Nytt journalsystem og nytt regnskapssystem",
+   "when": "2027 og tidlig i 2028",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Helse og omsorg og legene får nytt journalsystem i 2027. Regnskapssystemet går ut 1. februar 2028 og må byttes sammen med andre kommuner på Sør-Helgeland.",
+    "facts": [
+     "v-epj",
+     "v-regn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Staben er liten og sårbar ved fravær. To store bytter tett på hverandre kan gå ut over kontrollen med budsjettet, nettopp i året der det ikke er rom for avvik.",
+    "facts": [
+     "v-epj",
+     "v-regn",
+     "v-stab"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "For lite plass til eldre, for mye plass i skolen",
+   "kind": "analyse",
+   "text": "Kommunen skriver at byggene i helse og omsorg er for små, mens byggene for skole og oppvekst er større enn behovet. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040.",
+   "facts": [
+    "v-bygg",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Arbeid på byggene er skjøvet framover",
+   "kind": "analyse",
+   "text": "I 2026 ble det meste av pengene til brannavvik, og alt til nytt tak og varmeanlegg på skolen, utsatt. Nå skal dere ikke låne mer enn dere betaler ned. Da må brannsikring, skole og omsorg konkurrere om den samme rammen.",
+   "facts": [
+    "v-utsatt",
+    "v-brann",
+    "v-laan"
+   ]
+  },
+  {
+   "title": "Bufferen forsvant på få år",
+   "kind": "analyse",
+   "text": "SSB viser at sparepengene falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. Kommunen skriver at resten er brukt ved utgangen av 2026. Etter planen er fondet fortsatt under eget mål i 2030.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "v-null",
+    "v-fond30"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis oppdrettsplassen ikke er klar i tide?",
+   "when": "Før 1. september 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen forutsetter en ny plass klarert innen 1. september 2027 og en til året etter. Avgjørelsen kan komme så sent på året at det blir lite tid til å spare.",
+    "facts": [
+     "v-aqua",
+     "v-res"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem allerede i vår hvilke utgifter som stoppes hvis pengene uteblir",
+     "gives": "Dere slipper å finne kutt i hast på høsten.",
+     "costs": "Skaper uro om tiltak som kanskje aldri trengs.",
+     "facts": [
+      "v-aqua",
+      "v-null"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Gi arbeidet med arealplanen for sjøen egen framdrift og fast rapport",
+     "gives": "Dere ser tidlig om fristen holder.",
+     "costs": "Verdensarv, fiske og oppdrett kan ha ulike ønsker, og det tar tid.",
+     "facts": [
+      "v-areal",
+      "v-aqua"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal skolen rustes opp, bygges ny eller deles med andre?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Utredningen skal se på opprusting, nybygg eller begge deler, sammen med flerbrukshall og kontorer for kommunen. Gjelden setter grenser for hva dere kan velge.",
+    "facts": [
+     "v-skole",
+     "v-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Rust opp den delen av skolen dere trenger",
+     "gives": "Lavere kostnad nå, og mindre areal å varme opp.",
+     "costs": "Gamle feil kan dukke opp underveis.",
+     "facts": [
+      "v-skole",
+      "v-bygg"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Samle flere tjenester under ett tak",
+     "gives": "Færre bygg å holde ved like og brannsikre.",
+     "costs": "Krever et stort løft på en gang.",
+     "facts": [
+      "v-skole",
+      "v-brann"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Selg boliger og eiendommer før dere låner til nytt",
+     "gives": "Gjelden går ned før den går opp.",
+     "costs": "Tar tid, og prisen er usikker.",
+     "facts": [
+      "v-gjeld"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre sammen med naboene?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at den er for liten til å ha store nok fagmiljøer på alle områder. Målet er likevel å bestå som egen kommune.",
+    "facts": [
+     "v-liten",
+     "v-egen"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Gjør samarbeidet med Vevelstad om økonomi og lønn fast",
+     "gives": "Mindre sårbart når noen er borte.",
+     "costs": "Dere må bli enige om rutiner og hvem som bestemmer.",
+     "facts": [
+      "v-stab"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La KI sortere post og lage utkast til enkle svar",
+     "gives": "Kan frigjøre tid i en liten stab.",
+     "costs": "Noen må kontrollere svarene, og personopplysninger må sikres.",
+     "facts": [
+      "v-stab"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tallene er små. Noen få familier som flytter til eller fra, endrer bildet av både skole og omsorg.",
+  "Vi vet ikke hvor langt sakene om nye oppdrettsplasser er kommet, bare at budsjettet forutsetter dem.",
+  "Regnskapet for 2026 er ikke klart. Blir det dårligere enn ventet, begynner 2027 svakere enn planen sier."
+ ],
+ "own_facts": {
+  "v-vedtatt": {
+   "source": "v-ny",
+   "statement": "Kommunen melder at kommunestyret vedtok budsjett og handlingsplan for 2027–2030 i siste møte før jul.",
+   "quotes": [
+    "Kommunestyret vedtok Budsjett- og Handlingsplan 2027 - 2030 i siste møte før jul."
+   ]
+  },
+  "v-null": {
+   "source": "v-utv",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, er i null ved inngangen til 2027.",
+   "quotes": [
+    "Disposisjonsfondet er i null ved inngangen til 2027 og vi er ikke i posisjon til å håndtere store uforutsette kostnader."
+   ]
+  },
+  "v-res": {
+   "source": "v-utv",
+   "statement": "Netto driftsresultat var negativt i 2023, 2024 og 2025 og er budsjettert negativt i 2026. I planen er det positivt hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Vega | 3,8 % | -5,6 % | -7,2 % | -6,2 % | -3,7 % | 2,1 % | 2,9 % | 0,6 % | 2,4 %",
+    "vil vi igjennom hele fireårsperioden levere positive resultat"
+   ]
+  },
+  "v-gjeld": {
+   "source": "v-utv",
+   "statement": "Gjelden er langt over kommunens eget mål. Kommunen skriver at det bare endrer seg hvis den får solgt boliger og eiendommer.",
+   "quotes": [
+    "Vi er langt unna måltallet på gjeldsgrad på 80%, endringer her vil kun komme om vi får realisert salg av boliger og eiendommer i Høgåsmyra og Rørøya."
+   ]
+  },
+  "v-fond30": {
+   "source": "v-utv",
+   "statement": "Disposisjonsfondet bygges opp igjen, men er etter planen fortsatt under målet i 2030.",
+   "quotes": [
+    "Måltall for disposisjonsfondet er på 10% av brutto driftsinntekter og i siste år av økonomiplanperioden nærmer vi oss med 7,8 % (ca 14 MNOK)."
+   ]
+  },
+  "v-aqua": {
+   "source": "v-innl",
+   "statement": "Budsjettet forutsetter at en oppdrettslokalitet er klarert innen 1. september 2027 og en til innen 1. september 2028. Hver av dem skal gi en engangsutbetaling, og den er større enn det budsjetterte overskuddet i 2027.",
+   "quotes": [
+    "Vi forutsetter at én aqualokasjon klareres innen 1.september 2027. Det vil gi engangsutbetaling på 5 MNOK i 2027.",
+    "Vi forutsetter at ytterligere én aqualokasjon er klarert innen 1.september 2028.",
+    "i 2027 må vi bruke 1.25 MNOK i driften i 2027"
+   ]
+  },
+  "v-areal": {
+   "source": "v-innl",
+   "statement": "Kommuneplanens arealdel revideres nå. Kommunen arbeider også med å kunne ta i bruk buffersonen til næring.",
+   "quotes": [
+    "Vi rullerer Kommuneplanens arealdel nå og det pågår en prosess for å kunne ta i bruk buffersonen til næringsutvikling."
+   ]
+  },
+  "v-egen": {
+   "source": "v-innl",
+   "statement": "Kommunedirektøren skriver at omstillingen skjer for å kunne bestå som egen kommune.",
+   "quotes": [
+    "men vi gjør dette sammen - for å kunne bestå som egen kommune."
+   ]
+  },
+  "v-laan": {
+   "source": "v-innl",
+   "statement": "Det er et mål å ikke låne mer enn kommunen betaler ned hvert år.",
+   "quotes": [
+    "Det er et mål om å ikke ta opp mer i lån enn det vi nedbetaler i årlige avdrag."
+   ]
+  },
+  "v-skatt": {
+   "source": "v-vedtak",
+   "statement": "Kommunestyret har vedtatt at boliger takseres etter formuesgrunnlag, og at overnattingsavgift innføres fra 1. januar 2027.",
+   "quotes": [
+    "Boliger takseres etter formuesgrunnlag",
+    "Overnattingsavgift iht Besøksbidragsloven innføres fra 01.01.2027."
+   ]
+  },
+  "v-skatttall": {
+   "source": "v-vedtak",
+   "statement": "Budsjettert eiendomsskatt i 2027 er nesten dobbelt så høy som i det opprinnelige budsjettet for 2026.",
+   "quotes": [
+    "Eiendomsskatt | -2 275 | -2 200 | -4 000 | -4 000 | -4 000 | -4 000"
+   ]
+  },
+  "v-overn": {
+   "source": "v-samf",
+   "statement": "Pengene fra overnattingsavgiften skal gå til tiltak som håndterer utfordringer med turisme og tar vare på natur og kultur.",
+   "quotes": [
+    "Inntektene skal gå til tiltak som håndterer utfordringer knyttet til turisme, ivaretar natur- og kulturverdier"
+   ]
+  },
+  "v-bygg": {
+   "source": "v-samf",
+   "statement": "Kommunen skriver at byggene i helse og omsorg er for små, og at byggene for oppvekst og opplæring er større enn dagens og framtidens behov.",
+   "quotes": [
+    "Bygningsmassen innen helse og omsorg er underdimensjonert, mens bygningsmassen innen oppvekst og opplæring er større enn dagens og framtidens behov tilsier."
+   ]
+  },
+  "v-skole": {
+   "source": "v-samf",
+   "statement": "I 2027 skal framtidens skolebygg utredes: rehabilitering, nybygg eller en kombinasjon, sammen med flerbrukshall og mulige kontorer for administrasjonen.",
+   "quotes": [
+    "I 2027 skal framtidens skolebygg utredes med alternativer for rehabilitering, nybygg eller en kombinasjon. Dette ses i sammenheng med etablering av flerbrukshall og eventuell samlokalisering av kommunale administrasjonslokaler."
+   ]
+  },
+  "v-liten": {
+   "source": "v-samf",
+   "statement": "Kommunen skriver at den er for liten til å ha robuste fagmiljøer på alle områder.",
+   "quotes": [
+    "Vega kommune er for liten til å etablere robuste fagmiljøer innenfor alle ansvarsområder, og mye kompetanse er samlet hos et fåtall personer."
+   ]
+  },
+  "v-brann": {
+   "source": "v-inv",
+   "statement": "Alle kommunens bygg har betydelige avvik fra brannforskriften. Vega Omsorgssenter kommer først. Det er satt av penger hvert år til og med 2030.",
+   "quotes": [
+    "Vi har betydelig avvik ift brannforskriften på alle våre bygg og tiltak må utføres. I første omgang prioriteres Vega Omsorgssenter",
+    "2 000 | 2 000 | 1 000 | 1 000 | 6 000"
+   ]
+  },
+  "v-regn": {
+   "source": "v-inv",
+   "statement": "Dagens regnskapssystem går ut 1. februar 2028. Et nytt kjøpes sammen med andre kommuner på Sør-Helgeland.",
+   "quotes": [
+    "Regnskapssystemet Agresso utgår fra 01.02.2028 så vi må investere i nytt. Dette gjøres sammen med andre kommuner på Sør-Helgeland."
+   ]
+  },
+  "v-utsatt": {
+   "source": "v-tert",
+   "statement": "I 2026 ble det meste av pengene til brannavvik i byggene, og alle pengene til nytt tak og nytt varmesystem på skolen, tatt ut av årets budsjett.",
+   "quotes": [
+    "Avvik brann kommunale bygg | 0 | 7 000 | 0 | 1 000 | 6 000 | -6 000 | 3 000",
+    "VBU varmesystem | 0 | 5 500 | 0 | 0 | 5 500 | -5 500 | 0",
+    "VBU-tak | 0 | 2 000 | 0 | 0 | 2 000 | -2 000 | 0"
+   ]
+  },
+  "v-bhg": {
+   "source": "v-opp",
+   "statement": "Kommunestyret vedtok 12. november 2026 at barnehagen skal stenge tre uker i juli og i påskeuken.",
+   "quotes": [
+    "K-styret vedtok 12.november 2026 at barnehagen skal stenge tre uker i juli samt påskeuken."
+   ]
+  },
+  "v-skolekutt": {
+   "source": "v-opp",
+   "statement": "Skolen skal redusere utgiftene eller øke inntektene tilsvarende en hel stilling i 2027, og en til i 2028 og 2029.",
+   "quotes": [
+    "Reduksjon utgifter/økte inntekter tilsvarende 100 % stilling i 2027. Ytterligere 100 % i 2028-2029."
+   ]
+  },
+  "v-epj": {
+   "source": "v-helse",
+   "statement": "I løpet av 2027 innføres et nytt journalsystem for helse og omsorg og for legetjenesten.",
+   "quotes": [
+    "elektrosnik pasientjournal for helse og omsorgstjenesten og legetjenesten i løpet av 2027 skal ny EPJ etableres"
+   ]
+  },
+  "v-stab": {
+   "source": "v-adm",
+   "statement": "Staben er liten og sårbar ved fravær, og det er ikke rom for store avvik det kommende året. Vega og Vevelstad har begynt å hjelpe hverandre med regnskap og lønn.",
+   "quotes": [
+    "Vega har en liten organisasjon og staben, som skal støtte enhetene og de ansatte, er liten. Vi er sårbare ved fravær.",
+    "Det er ikke rom for vesentlig avvik det kommende året",
+    "Vega og Vevelstad har tjuvstartet dette samarbeidet og utveksler kompetanse og bistår hverandre ved behov."
+   ]
+  }
+ },
+ "own_sources": {
+  "v-ny": {
+   "publisher": "Vega kommune",
+   "title": "Aktuelt på kommunens forside, 21. desember 2026",
+   "url": "https://www.vega.kommune.no/",
+   "read_on": "2026-12-24"
+  },
+  "v-utv": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "v-vedtak": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "v-innl": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/generic/summary/introduction/6cc66a94-f4ea-40ca-b75a-9fe12c0e2be0-cn",
+   "read_on": "2026-12-24"
+  },
+  "v-inv": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Investeringer",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "v-samf": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Samfunn og utvikling",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/budsa/orgstructuremain/50",
+   "read_on": "2026-12-24"
+  },
+  "v-opp": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "v-helse": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Helse, pleie og omsorg",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "v-adm": {
+   "publisher": "Vega kommune",
+   "title": "Økonomi- og handlingsplan 2027–2030, vedtatt: Sentraladministrasjon",
+   "url": "https://pub.framsikt.net/2027/vega/bm-2027-hpvega2027vedtak#/budsa/orgstructuremain/10",
+   "read_on": "2026-12-24"
+  },
+  "v-tert": {
+   "publisher": "Vega kommune",
+   "title": "Tertialrapport 2, 2026: Innstilling til vedtak",
+   "url": "https://pub.framsikt.net/2026/vega/mr-202608-2tertvega#/generic/summary/decisions",
+   "read_on": "2026-12-24"
+  }
+ }
+}

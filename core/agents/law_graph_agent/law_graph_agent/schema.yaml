@@ -58,7 +58,9 @@ node_types:
     required: [id, type, law_id, chapter_id, number, title]
     # lovdata_url: the section's address at Lovdata, built from what the pack file states (issue #411). Absent when
     # sections share it. lovdata_url_built_by is then "connector".
-    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, valid_from, valid_to]
+    # pictures: how many pictures the section has in the source. They are not carried (issue #516). Absent when none.
+    # ledd_inside_parts: true when the section is divided into numbered parts that are not ledd themselves (issue #522). Absent otherwise.
+    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, pictures, ledd_inside_parts, valid_from, valid_to]
     parent_fields: [law_id, chapter_id]
   paragraph:
     required: [id, type, section_id, ordinal, text]
@@ -71,7 +73,7 @@ node_types:
     # headings_above: the headings it stands under, outermost first. part: 2 and up when a section or a heading divides the text of
     # one heading. text is null for a heading with nothing under it. tables: how many tables the text has, one line per row.
     # withheld: why the text is not carried; private_persons is the only reason so far.
-    optional: [title, headings_above, part, text, tables, withheld, source_anchor, lovdata_url, lovdata_url_built_by]
+    optional: [title, headings_above, part, text, tables, pictures, withheld, source_anchor, lovdata_url, lovdata_url_built_by]
     parent_fields: [law_id]
   condition:
     required: [id, type, parent_id, text]

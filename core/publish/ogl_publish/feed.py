@@ -26,13 +26,14 @@ from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
+from .address import feed_site
 from .api import section_head
 
 ENTRIES = 200
 # A tag URI (RFC 4151) for entry ids: this project's repository on GitHub and the day the feed was first made.
 TAG = "tag:github.com,2026-12-20:yazzamanz/opengovernancelab"
-TITLE = "Lovgraf Norge: sist endrede lover og forskrifter"
-TITLE_WITH_FORMS = "Lovgraf Norge: endrede lover og forskrifter som skjemaer hviler på"
+TITLE = "Forvaltningstvilling Norge: sist endrede lover og forskrifter"
+TITLE_WITH_FORMS = "Forvaltningstvilling Norge: endrede lover og forskrifter som skjemaer hviler på"
 KIND = {"law": "Lov", "forskrift": "Forskrift"}
 
 
@@ -94,15 +95,15 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         f"  <title>{escape(TITLE_WITH_FORMS if only_with_forms else TITLE)}</title>",
         "  <subtitle>" + escape("Bygger på det Lovdatas åpne filer selv sier om siste endring. Sier ikke hva endringen gikk ut på. "
                                 "Betaversjon fra et privat initiativ, ikke en offentlig tjeneste."
-                                + (" Skjemaene er fra Oppgaveregisteret; lisensen for de dataene er ikke bekreftet av Brønnøysundregistrene." if with_forms else ""))
+                                + (" Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene." if with_forms else ""))
         + "</subtitle>",
-        f"  <id>{escape(site)}/feed/{name}</id>",
+        f"  <id>{escape(feed_site(site))}/feed/{name}</id>",
         f"  <link rel=\"self\" type=\"application/atom+xml\" href={quoteattr(f'{site}/feed/{name}')}/>",
         f"  <link rel=\"alternate\" type=\"text/html\" href={quoteattr(f'{site}/#changes')}/>",
         f"  <updated>{newest}T00:00:00Z</updated>",
-        "  <author><name>Lovgraf Norge</name></author>",
+        "  <author><name>Forvaltningstvilling Norge</name></author>",
         "  <rights>" + escape("Lovdata: Norsk lisens for offentlige data (NLOD 2.0)."
-                              + (" Brønnøysundregistrene, Oppgaveregisteret: lisens ikke bekreftet av utgiveren." if with_forms else "")) + "</rights>",
+                              + (" Brønnøysundregistrene, Oppgaveregisteret: åpne dokumenter fra et offentlig organ (offentleglova § 7)." if with_forms else "")) + "</rights>",
     ]
     for row in rows:
         title = (row["short_title"] or "").split(" – ")[0] or row["title"]
@@ -121,7 +122,7 @@ def atom(db: sqlite3.Connection, site_url: str, *, only_with_forms: bool = False
         if with_forms:
             # "det" would point back at the section named in the sentence before; the count is for the whole document
             whole = "loven eller en paragraf i den" if row["kind"] == "law" else "forskriften eller en paragraf i den"
-            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir {whole} som lovhjemmel (lisens ikke bekreftet)." if row["forms"]
+            words.append(f"{row['forms']} {'skjema' if row['forms'] == 1 else 'skjemaer'} i Oppgaveregisteret oppgir {whole} som lovhjemmel." if row["forms"]
                          else f"Ingen skjemaer i Oppgaveregisteret oppgir {whole} som lovhjemmel.")
         link = f"{site}/#document/{quote(row['document_id'], safe='')}"
         lines += [

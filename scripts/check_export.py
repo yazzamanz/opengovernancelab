@@ -27,6 +27,22 @@ sys.path.insert(0, str(ROOT / "core" / "publish"))
 
 from ogl_publish.api import Api  # noqa: E402
 
+# The lists that come in one piece in the export and in pages from the API. One to a line, in alphabetical order (issue #620).
+PAGED = (
+    "/catalogue-services",
+    "/changed-sections",
+    "/coming-changes",
+    "/decision-sheets",
+    "/duty-services",
+    "/kor-duties",
+    "/ministries",
+    "/more-duties",
+    "/outdated-references",
+    "/reporting-duties",
+    "/rule-faults",
+    "/supervision-powers",
+)
+
 
 def dead_links_offered(dist: Path, db: sqlite3.Connection) -> list[str]:
     """The links that were dead when last asked and that the page would still offer as links (issue #424).
@@ -80,10 +96,13 @@ def main(argv: list[str]) -> int:
                               'GROUP BY c.document_id ORDER BY COUNT(*) DESC, c.document_id LIMIT 1', (kind,)).fetchone()
             requests += [("/duties", {"kind": kind, "limit": 200}), (f"/documents/{most[0]}/duties", {"limit": 200}), (f"/sections/{most[1]}/duties", {})]
         requests += [("/duties", {"limit": 200}), ("/screening", {"by": "duty_candidates", "limit": 200})]
+        requests += [("/duty-candidates", {"kind_of_duty": "plan", "limit": 200}), ("/duty-candidates", {"kind": "forskrift", "chain_level": "input", "limit": 200})]
     whole = []  # routes whose whole answer must be the same from the folder and from the database
     named = db.execute('SELECT ministries FROM "document" WHERE ministries IS NOT NULL ORDER BY json_array_length(ministries) DESC, id LIMIT 1').fetchone()
-    whole += [("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
-    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("circular_requirement", "circular-requirements")):
+    whole += [("/country", {}), ("/ministries", {})] + [(f"/ministries/{name}", {}) for name in (json.loads(named[0]) if named else [])]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'ministry_budget'").fetchone():   # one with a page of its own
+        whole += [(f"/ministries/{name}", {}) for name, in db.execute('SELECT ministry FROM "ministry_budget" ORDER BY ministry LIMIT 1')]
+    for table, route in (("court_decision_section", "court-decisions"), ("preparatory_remark", "preparatory-works"), ("bill_remark", "bill-remarks"), ("circular_requirement", "circular-requirements")):
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             most = db.execute(f'SELECT section_id FROM "{table}" GROUP BY section_id ORDER BY COUNT(*) DESC, section_id LIMIT 1').fetchone()
             whole += [(f"/sections/{on}/{route}", {}) for on in ([most[0]] if most else []) + [section]]
@@ -115,6 +134,7 @@ def main(argv: list[str]) -> int:
                       (f"/service-areas/{of_line}/kommuner", {"line": line, "limit": 200}), (f"/service-areas/{of_line}/kommuner", {"limit": 200, "after": "200"})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kommune_population'").fetchone():
             whole += [(f"/kommuner/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "kommune_population" ORDER BY region_code LIMIT 3')]
+            whole += [("/kommuner", {})]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
@@ -127,6 +147,9 @@ def main(argv: list[str]) -> int:
             written = db.execute('SELECT service_type_id FROM "service_build_basis" ORDER BY basis IS NULL, service_type_id LIMIT 1').fetchone()[0]
             without = db.execute('SELECT service_type_id FROM "service_build_basis" WHERE basis IS NULL ORDER BY service_type_id LIMIT 1').fetchone()
             whole += [("/build-basis", {})] + [(f"/service-types/{t}/build-basis", {}) for t in dict.fromkeys([written, *(without or ())])]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'coming_change'").fetchone():
+            whole += [("/coming-changes", {"limit": 200}), ("/coming-changes", {"limit": 200, "after": "200"}), ("/coming-changes", {"on": "kommune", "limit": 200}), ("/coming-changes", {"on": "fylkeskommune", "limit": 200})]
+            whole += [(f"/documents/{r[0]}/coming-changes", {}) for r in db.execute('SELECT document_id FROM "coming_change" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 2')]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'changed_section'").fetchone():
             most = db.execute('SELECT document_id FROM "changed_section" GROUP BY document_id ORDER BY COUNT(*) DESC, document_id LIMIT 1').fetchone()[0]
             whole += [("/changed-sections", {"limit": 200}), ("/changed-sections", {"limit": 200, "after": "200"}), (f"/documents/{most}/changed-sections", {}),
@@ -145,10 +168,18 @@ def main(argv: list[str]) -> int:
         supervision = [("/supervision-powers", {"limit": 200}), ("/supervision-powers", {"over": "kommune", "limit": 200}),
                        ("/supervision-powers", {"power": "sanction", "limit": 50, "after": "50"}), (f"/sections/{power_section}/supervision-powers", {})]
         whole += supervision
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'outdated_reference'").fetchone():
+        whole += [("/outdated-references", {"limit": 200}), ("/outdated-references", {"kind": "forskrift", "limit": 50, "after": "50"})]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'rule_fault'").fetchone():
+        whole += [("/rule-faults", {"limit": 200}), ("/rule-faults", {"responsible": "Kommunal- og distriktsdepartementet", "limit": 20, "after": "20"}), ("/rule-faults", {"state": "open", "limit": 5})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'more_duty'").fetchone():
         first = db.execute('SELECT section_id, document_id FROM "more_duty" ORDER BY generated_by IS NULL, id LIMIT 1').fetchone()
         more = [("/more-duties", {"limit": 200}), ("/more-duties", {"kind": "forskrift", "limit": 50, "after": "50"}), (f"/sections/{first[0] if first else section}/more-duties", {})]
         whole += more + ([(f"/documents/{first[1]}/more-duties", {"limit": 5})] if first else [])
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'duty_service'").fetchone():
+        first = db.execute('SELECT section_id, document_id FROM "duty_service" ORDER BY id LIMIT 1').fetchone() or (section, "")
+        whole += [("/duty-services", {"limit": 200}), ("/duty-services", {"sort": "service", "found": "no", "limit": 50, "after": "50"}), ("/duty-services", {"document": first[1], "limit": 50}),
+                  (f"/sections/{first[0]}/duty-service", {})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'reporting_duty'").fetchone():
         first = db.execute('SELECT section_id FROM "reporting_duty" ORDER BY id LIMIT 1').fetchone()
         reporting = [("/reporting-duties", {"limit": 200}), ("/reporting-duties", {"asks_for": "report", "recipient": "state", "limit": 200}),
@@ -163,6 +194,26 @@ def main(argv: list[str]) -> int:
         whole.append(("/decision-sheets", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'change-alternative-%'").fetchone():
         whole.append(("/change-alternatives", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'role_brief'").fetchone():
+        whole.append(("/role-briefs", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'meeting-step-%'").fetchone():
+        whole.append(("/meeting-steps", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'topic_figure'").fetchone():
+        topic, code = db.execute('SELECT topic_id, region_code FROM "topic_figure_kommune" ORDER BY topic_id, region_code LIMIT 1').fetchone()
+        whole += [("/topics", {}), (f"/topics/{topic}/kommuner", {}), (f"/kommuner/{code}/topics", {})]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
+        whole.append(("/service-ideas", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'checklist_reading'").fetchone():
+        named = db.execute('SELECT section_id FROM "checklist_reading" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
+        whole += [("/building-checklists", {})] + [(f"/sections/{on}/checklist-points", {}) for on in ([named[0]] if named else []) + [section]]
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_prototype'").fetchone():
+        whole.append(("/service-prototypes", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'background-%'").fetchone():
+        whole.append(("/background-texts", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'notice-%'").fetchone():
+        whole.append(("/notice-texts", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'hazard-%'").fetchone():
+        whole.append(("/hazard-texts", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]
@@ -199,7 +250,7 @@ def main(argv: list[str]) -> int:
                 wrong.append(f"{route}: the answer differs")
             if route.startswith("/sections/") and route.endswith("/changes") and mine.get("page") != theirs.get("page"):
                 wrong.append(f"{route}: the year from which every act marks its changes differs")
-            if route in ("/decision-sheets", "/catalogue-services", "/changed-sections", "/supervision-powers", "/reporting-duties", "/kor-duties", "/more-duties", "/ministries") and mine["page"] != theirs["page"]:
+            if route in PAGED and mine["page"] != theirs["page"]:
                 wrong.append(f"{route} {params}: the page differs")
             if route == "/law-decisions" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("sessions_read", "law_decisions", "next_after")):
                 wrong.append(f"{route}: the sessions read, the number of law decisions or the next page differ")
@@ -220,7 +271,7 @@ def main(argv: list[str]) -> int:
                     wrong.append(f"{route}: totals per type differ")
             elif route == "/duties" and any(mine["page"].get(k) != theirs["page"].get(k) for k in ("candidates", "candidates_outside_kommuneloven", "laws", "regulations", "outside_counts", "kinds", "chain_levels")):
                 wrong.append(f"{route} {params}: the totals differ")
-            elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties"):
+            elif "forms" in route or route in ("/changes", "/link-status") or "screening" in route or route.endswith("duties") or route == "/duty-candidates":
                 # the folder's reader pages by position and the API by key, so the cursors are not compared
                 if mine["data"] != theirs["data"] or mine.get("caveats_nb") != theirs.get("caveats_nb") or mine.get("caveats_nb_short") != theirs.get("caveats_nb_short") or mine.get("provenance") != theirs.get("provenance"):
                     wrong.append(f"{route}: the rows, the caveats or the provenance differ")

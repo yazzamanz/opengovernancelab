@@ -22,14 +22,14 @@ CHROME = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chro
 
 ITEMS = re.findall(r'<a href="#([a-z-]+)" data-menu="([a-z]+)">([^<]+)</a>', PAGE)
 MENU_OF = dict(re.findall(r'"?([a-z-]+)"?: "([a-z]+)"', ROUTER[ROUTER.index("const MENU_OF = {"):ROUTER.index("function markMenu")]))
-ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback"}
+ROUTES = set(re.findall(r'name === "([a-z-]+)"', ROUTER[ROUTER.index("function route()"):])) - {"feedback", "for"}   # a role's page belongs to the start page, not to one thing
 
 
-def test_the_menu_names_the_five_things_then_the_two_tools_and_the_project_stands_apart():
+def test_the_menu_names_the_seven_things_then_the_two_tools_and_the_project_stands_apart():
     main = PAGE[PAGE.index('<nav aria-label="Hovedmeny"'):PAGE.index('<form id="search"')]
-    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Skjemaer", "Utforsk", "Lovlab"]
+    assert re.findall(r">([^<>]+)</a>", main) == ["Lover", "Tjenester", "Kommune", "Stortinget", "Høringer", "Skjemaer", "Mulige feil", "Utforsk", "Lovlab"]
     second = PAGE[PAGE.index('<nav aria-label="Om prosjektet"'):PAGE.index('<span class="status"')]
-    assert re.findall(r">([^<>]+)</a>", second) == ["Om dataene", "Si fra", "Bidra"]
+    assert re.findall(r">([^<>]+)</a>", second) == ["Om prosjektet", "Om dataene", "Si fra", "Bidra"]
     assert "Bruksområder" not in PAGE
 
 
@@ -47,11 +47,37 @@ def test_every_address_the_page_knows_belongs_to_one_item_of_the_menu():
 def test_about_the_data_is_a_view_of_its_own_with_what_the_front_page_held():
     assert 'name === "om-dataene" ? aboutView()' in ROUTER and '"om-dataene"' not in ROUTER[ROUTER.index("const ANCHORS"):ROUTER.index("const MENU_OF")]
     about = FRONT[FRONT.index("async function aboutView()"):FRONT.index("// A citation such as")]
-    home = FRONT[FRONT.index("async function home()"):FRONT.index("async function aboutView()")]
+    home = FRONT[FRONT.index("async function home("):FRONT.index("async function aboutView()")]
     for words in ("Hvor opplysningene kommer fra", "Dette arbeider vi med", "Nøkkeltall fra datagrunnlaget", "ikke en tjeneste fra en offentlig myndighet", "Dette er en betaversjon"):
         assert words in about and words not in home, words
     assert 'link("om-dataene", "Om dataene")' in home and "Dette kan du gjøre nå" in home
     assert '<span>Privat initiativ · ikke en offentlig tjeneste</span>' in PAGE   # the front page still says whose it is, in the header
+
+
+
+def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_plain_page_says_the_same():
+    page, plain = (SRC / "about.js").read_text("utf-8"), (ROOT / "core" / "publish" / "ogl_publish" / "plainpages.py").read_text("utf-8")
+    assert 'name === "om-prosjektet" ? projectView()' in ROUTER
+    assert page.index('"Skrevet av KI"') < page.index('part("')   # an AI tells it, and the page says so before the story begins
+    assert '<a href="#om-prosjektet">' in PAGE[PAGE.index("<footer>"):PAGE.index("</footer>")]
+    for words in ("eg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget", "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind fikk ideen og driver prosjektet.",
+                  "erken Digdir eller andre myndigheter står bak innholdet", "Ingen jurist har kontrollert innholdet", "i har ikke testet portalen med folk i kommuner og departementer ennå", "en kan ikke forutsi hva en lovendring vil føre til",
+                  "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "Skrevet av KI",
+                  "ortalen kjører uten KI"):
+        assert words in page and words in plain, words
+
+
+# Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.
+AI_SERVICES = re.compile(r"api\.anthropic\.com|api\.openai\.com|api\.mistral\.ai|generativelanguage\.googleapis|openrouter\.ai|huggingface\.co|/v1/messages\b|/chat/completions"
+                         r"|^\s*(?:import|from)\s+(?:anthropic|openai|mistralai|litellm|langchain\w*|transformers|torch|ollama)\b|@anthropic-ai/|[\"'](?:anthropic|openai|mistralai|litellm|langchain|transformers|torch|ollama)\s*[\[<>=~\"']", re.M)
+
+
+def test_nothing_the_portal_or_the_build_runs_calls_a_language_model():
+    kinds = {".py", ".js", ".mjs", ".sh", ".toml", ".html", ".yml"}
+    files = [f for part in ("site", "netlify", "core", "scripts", ".github") for f in (ROOT / part).rglob("*") if f.suffix in kinds] + [ROOT / "pyproject.toml", ROOT / "netlify.toml"]
+    assert len(files) > 100
+    assert [str(f.relative_to(ROOT)) for f in files if AI_SERVICES.search(f.read_text("utf-8", "replace"))] == []
+    assert AI_SERVICES.search("import anthropic") and AI_SERVICES.search('"openai>=1"') and AI_SERVICES.search("https://api.anthropic.com/")   # and it would be found
 
 
 RUN = """
@@ -65,11 +91,15 @@ frame.addEventListener("load", async () => {
   for (const hash of %s) { w.location.hash = hash; await wait(250); out[hash] = current(); }
   w.location.hash = "forms"; await wait(250); w.location.hash = "feedback"; await wait(250); out.underForm = current();
   w.location.hash = ""; await wait(250); out.back = current();
+  const top = d.querySelector(".top"), pick = d.getElementById("vis-som");
+  d.getElementById("meny-knapp").click(); out.opened = top.classList.contains("open");
+  pick.value = "departement"; pick.dispatchEvent(new w.Event("change")); await wait(250);
+  out.chosen = [top.classList.contains("open"), d.querySelector("h1").textContent];
   document.getElementById("out").textContent = JSON.stringify(out);
 });
 </script>
 """
-WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-dataene", "bidra", "utforsk"]
+WALK = ["changes", "section/x", "service-types", "kommune", "service-area-kommune/a/b", "law-decisions", "horinger", "forms-outside", "lab", "om-prosjektet", "om-dataene", "bidra", "utforsk"]
 
 
 @pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to walk the menu")
@@ -82,6 +112,7 @@ def test_one_item_is_marked_on_each_address_and_none_on_the_front_page(tmp_path:
     assert found, done.stderr[-2000:]
     out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
     assert out["front"] == [] and out["back"] == []
-    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Stortinget=page"], ["Skjemaer=page"],
-                                      ["Lovlab=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
+    assert [out[h] for h in WALK] == [["Lover=page"], ["Lover=page"], ["Tjenester=page"], ["Kommune=page"], ["Kommune=page"], ["Stortinget=page"], ["Høringer=page"], ["Skjemaer=page"],
+                                      ["Lovlab=page"], ["Om prosjektet=page"], ["Om dataene=page"], ["Bidra=page"], ["Utforsk=page"]]
     assert out["underForm"] == ["Skjemaer=page"]   # the form lies under the view that is shown
+    assert out["opened"] and out["chosen"] == [False, "Hva skal etatene prioritere, og hva kan bli enklere?"]   # the menu folds away, so the role's page is seen

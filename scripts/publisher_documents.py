@@ -21,9 +21,10 @@ that has none (404) has no rule; one that will not say (any other answer) is not
 Each passage is cut to its citations (``excerpt``): the name of the law and the section numbers. Beside them, ``quotes`` has the
 whole sentences that cite, as ``quoting.quotable`` lets them in: a public body's own words, never a third party's, and of a
 letter only sentences on the law in general, so that what it says of a person's case stays out (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
-Two sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153), and
-the paragraphs of a committee's recommendation that name a section (issue #151). Their connectors have already left out what is not to be shown.
-For these two a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+Three sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153),
+the paragraphs of a committee's recommendation that name a section (issue #151), and the ministry's remarks to each section in the government's bills, read at
+Kudos (issue #574). Their connectors have already left out what is not to be shown.
+For these three a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
 The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
 
@@ -64,7 +65,7 @@ from pathlib import Path
 from typing import Any
 
 from ogl_publish import citedin, modeltext, quoting
-from ogl_publish.steps import legalsources, rundskrivcomments
+from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
@@ -73,7 +74,8 @@ FORMAT = 1
 LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
 FULL_READ_DAYS = 27  # the fourth weekly run after a full one is a full one
 OLD_DAYS = 21  # three weekly runs have then not read the source
-MOST_BYTES = 50_000_000
+MOST_BYTES = 100_000_000
+MOST_SOURCE_BYTES = 250_000_000  # of one source that is packed on its own; the bills were 52 million on 24 Dec 2026
 MOST_ROBOTS = 1_000_000  # bytes; those of 22 Dec 2026 are under a thousand
 
 # --- the words of a citation ----------------------------------------------------------------------------------------
@@ -210,6 +212,7 @@ class Source:
     whole: bool = False  # kept as the connector wrote it, and a document read before is not asked for again
     # The modules that decide what the connector finds, when it can be told what is known already (``known=`` in read).
     delta: tuple[str, ...] = ()
+    packed: bool = False  # its file is packed on its own inside the copy, so that a script that does not know the source still reads the rest
 
 
 class Refused(RuntimeError):
@@ -241,7 +244,7 @@ class Asked:
             if status not in (200, 404, 410):
                 raise Refused(f"{site}/robots.txt answered {status}")
             rules = urllib.robotparser.RobotFileParser()
-            rules.parse(text.splitlines() if status == 200 else [])
+            rules.parse(text.removeprefix("\ufeff").splitlines() if status == 200 else [])   # a byte order mark first would hide the first rule
             self.rules[site, agent] = rules
         return self.rules[site, agent]
 
@@ -318,12 +321,20 @@ def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str
     return connector.run_recommendations(out, before=before)
 
 
-DOMSTOL, STORTINGET = "https://www.domstol.no", "https://data.stortinget.no"
+def _bill_remarks(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from kudos import __main__ as connector
+    return connector.run_bills(out, fetcher=asked.fetcher(connector, "opengovernancelab-kudos", KUDOS, cache, connector.http_get), before=before)
+
+
+DOMSTOL, STORTINGET, KUDOS = "https://www.domstol.no", "https://data.stortinget.no", "https://kudos.dfo.no"
 SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
            Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
-           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True))
+           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True),
+           Source(billremarks.BILLS, KUDOS, _bill_remarks, whole=True, packed=True))
+PACKED = frozenset(f"{s.input}.jsonl" for s in SOURCES if s.packed)
+REUSE_BASIS = {**legalsources.REUSE_BASIS, billremarks.BILLS: billremarks.REUSE_BASIS}
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST, billremarks.BILLS: billremarks.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------
@@ -335,7 +346,7 @@ class NotWhole(ValueError):
 
 def counts(lines: list[Mapping[str, Any]]) -> dict[str, int]:
     records = [r for r in lines if not r.get("left_out")]  # a page that was not read does not count as one that was
-    return {"records": len(records), "documents": len({r["document_url"] for r in records}),
+    return {"records": len(records), "left_out": len(lines) - len(records), "lines": len(lines), "documents": len({r["document_url"] for r in records}),
             "section_signs": sum(p["text"].count("§") for r in records for p in r["passages"])}
 
 
@@ -343,7 +354,7 @@ def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | Non
     """Why a list is taken to be short, or None. Fewer than four fifths of what the copy from before holds is short."""
     if now["records"] < FEWEST[name]:
         return f"{now['records']} records; the build needs at least {FEWEST[name]}"
-    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in now if now[k] < LEAST_KEPT * before[k]] if before else []
+    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in ("records", "documents", "section_signs") if now[k] < LEAST_KEPT * before[k]] if before else []
     return "far fewer than before: " + "; ".join(fell) if fell else None
 
 
@@ -396,10 +407,20 @@ def pack(index: Mapping[str, Any], files: Mapping[str, bytes]) -> bytes:
     inner = io.BytesIO()
     with tarfile.open(fileobj=inner, mode="w", format=tarfile.USTAR_FORMAT) as tar:
         for name, body in {INDEX: (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"), **files}.items():
+            if name in PACKED:
+                name, body = f"{name}.gz", gzip.compress(body, mtime=0)
             entry = tarfile.TarInfo(name)
             entry.size = len(body)
             tar.addfile(entry, io.BytesIO(body))
     return gzip.compress(inner.getvalue(), mtime=0)
+
+
+def _whole(packed: bytes) -> bytes:
+    with gzip.GzipFile(fileobj=io.BytesIO(packed)) as whole:
+        found = whole.read(MOST_SOURCE_BYTES + 1)
+    if len(found) > MOST_SOURCE_BYTES:
+        raise NotWhole(f"a source of the copy unpacks to more than {MOST_SOURCE_BYTES} bytes")
+    return found
 
 
 def unpack(packed: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
@@ -422,7 +443,7 @@ def unpack(packed: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
             files = {}
             for source in SOURCES:
                 if entry := index["sources"].get(source.input):
-                    found = body(f"{source.input}.jsonl")
+                    found = _whole(body(f"{source.input}.jsonl.gz")) if source.packed else body(f"{source.input}.jsonl")
                     if (len(found), hashlib.sha256(found).hexdigest()) != (entry["bytes"], entry["sha256"]):
                         raise NotWhole(f"{source.input}.jsonl does not have the size and checksum the index gives")
                     date.fromisoformat(entry["fetched_on"])
@@ -468,7 +489,7 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
                                   "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"],
-                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else legalsources.REUSE_BASIS[name]}
+                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else REUSE_BASIS[name]}
         if rules:
             index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
         index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}
@@ -506,7 +527,8 @@ def report(index: Mapping[str, Any], today: str) -> list[str]:
             lines.append(f"{source.input}: NOT IN THE COPY; the build is made without it" + (f" ({why})" if why else ""))
             continue
         days = (date.fromisoformat(today) - date.fromisoformat(entry["fetched_on"])).days
-        lines.append(f"{source.input}: {entry['counts']['records']} records, fetched {entry['fetched_on']}, {days} days ago"
+        not_read = entry["counts"].get("left_out")  # a copy from before issue #694 does not say
+        lines.append(f"{source.input}: {entry['counts']['records']} records" + (f" and {not_read} listed and not read" if not_read else "") + f", fetched {entry['fetched_on']}, {days} days ago"
                      + (f"; {entry['pages_not_asked_for']} pages had not changed and were not asked for" if entry.get("pages_not_asked_for") else "")
                      + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + (f"; the last run kept it from before ({why})" if why else ""))
     return lines

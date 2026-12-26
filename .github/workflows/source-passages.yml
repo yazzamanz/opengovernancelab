@@ -1,0 +1,52 @@
+name: source-passages
+
+# Once a week: do the pages we quote still say what we quote? (issue #648, the owner's yes of 24 December 2026)
+#
+# scripts/source_passages.mjs opens each outside page a decision sheet quotes, once, in a browser, and looks for the quote word
+# for word. It asks robots.txt first, and one page at a time per site with a pause. Nothing is kept and nothing is changed.
+#
+# The job fails when a quote is not found, or when no page could be read, so that it is seen. A page that does not answer, also
+# the second time, is a warning: a slow site is not a changed quote. The run's summary has the whole list.
+# When a quote is gone: read the page again, and renew the quote or the claim in core/publish/drafts/model_drafts.jsonl.
+
+on:
+  schedule:
+    - cron: "37 2 * * 2"  # Tuesdays 02:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-passages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Pinned to a commit, as link-status.yml does.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # The browser stands beside the repository and not in it: the project gets no new dependency.
+      - name: Install a browser and a reader of PDFs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.63.0
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Look each quote up at its source
+        env:
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+        run: |
+          code=0
+          node scripts/source_passages.mjs > passages.txt || code=$?
+          cat passages.txt
+          { echo '```'; cat passages.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::Every quote that could be read is there, but some pages gave no answer. The run's summary names them."
+            exit 0
+          fi
+          exit "$code"

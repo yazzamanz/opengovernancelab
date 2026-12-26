@@ -5,7 +5,7 @@ How to tell Open Governance Lab about a vulnerability, or about an error that ca
 ## What is in scope
 
 - **The code** in this repository, on the `main` branch, including the function that receives reports from the portal.
-- **The portal** (Lovgraf Norge) as it is published from `main`.
+- **The portal** (Forvaltningstvilling Norge) as it is published from `main`.
 - **The published data**: the portal's tables and export files. For example personal data that should not be there, or a wrong link that shows a kommune a duty it does not have.
 - **Text written by AI**: today the drafts marked "Ikke validert", and later the answers ([#201](https://github.com/yazzamanz/opengovernancelab/issues/201)) and summaries ([#202](https://github.com/yazzamanz/opengovernancelab/issues/202)) once they are on the portal. For example text that is not marked as AI, or that states something its references do not say.
 

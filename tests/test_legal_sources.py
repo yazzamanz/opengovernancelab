@@ -95,6 +95,23 @@ def test_a_paragraph_stands_only_under_a_section_the_act_made_or_changed(tmp_pat
     assert rows[0]["passage"] == PASSAGES[0]["text"] and rows[0]["proposal"] == "Prop. 96 L (2019–2020)" and rows[0]["url"] == INNST and failed(build) == []
 
 
+def test_a_paragraph_that_names_a_private_person_is_in_the_stored_copy_and_in_no_exported_file(tmp_path):
+    """The forms of the places QA found in Stortinget's recommendations after #670, with made-up names."""
+    member = {"heading": "Komiteens merknader", "text": "Komiteen, medlemmene fra Høyre, Kari Prøvesen, viser til prøveloven § 1.", "names_members_only": True}
+    hidden = [{"heading": "Sammendrag", "text": "Prøveloven § 1 må leses i lys av artikkel 6, jf. saken Testesen mot Frankrike (1/98)."},
+              {"heading": "Sammendrag", "text": "Prøveloven § 1 var tema i dom 1. juni 2012 i saken Testesen og andre mot Norge."},
+              {"heading": "Dommen i Rt. 2007 s. 1 (Testesen-saken)", "text": "Departementet foreslår at prøveloven § 1 endres."},
+              {"heading": "Sammendrag", "text": "Et høringssvar fra Per Testesen gjelder prøveloven § 1."},
+              {"heading": "Sammendrag", "text": "Etter dommen i saken Kari Testesen mot Norge må prøveloven § 1 endres.", "names_members_only": True}]  # an old or wrong mark
+    build = built_with(tmp_path, recommendations=[{**RECOMMENDATIONS[0], "passages": [*hidden, PASSAGES[0], member]}])
+    assert (tmp_path / "storting_recommendations.jsonl").read_text("utf-8").count("Testesen") == 5
+    assert [(r["passage"], r["place"]) for r in build.rows("preparatory_remark")] == [(PASSAGES[0]["text"], 6), (member["text"], 7)] and failed(build) == []
+    assert build.notes["preparatory_works"]["paragraphs_held_back_for_a_name"] == 5
+    export(load(build.write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist")
+    files = [f.read_text("utf-8") for f in (tmp_path / "dist").rglob("*") if f.suffix in (".json", ".jsonl", ".html", ".js", ".xml", ".csv")]
+    assert any("Kari Prøvesen" in f for f in files) and not any("Testesen" in f for f in files)
+
+
 @pytest.mark.parametrize("record, check", [
     (ruling("HR-2021-1-A", "2021-10-31", "Prøveloven § 1"), "court decisions: every decision is from the time when the court removes private names from all it publishes"),
     (ruling("HR-2026-1-A", "2026-01-01", "Prøveloven § 1", page_url="https://lovdata.no/x"), "court decisions: every address is the court's own page"),
@@ -118,7 +135,7 @@ def test_the_routes_give_the_newest_first_and_say_what_is_not_here(site):
     assert body["provenance"][0]["source"] == "domstol" and body["provenance"][0]["licence_verified"] is False
     assert "courts of appeal" in body["caveats"][0] and "lagmannsrettene" in body["caveats_nb"][0]
     body = get(api, f"/v1/sections/{S1}/preparatory-works")
-    assert [r["place"] for r in body["data"]] == [1, 2] and "regjeringen.no" in body["caveats"][0] and "proposisjon" in body["caveats_nb"][0]
+    assert [r["place"] for r in body["data"]] == [1, 2] and "bill-remarks" in body["caveats"][0] and "lovforslag" in body["caveats_nb"][0]
     assert get(api, f"/v1/sections/{S2}/preparatory-works")["data"] == []
 
 
@@ -179,11 +196,11 @@ def test_the_page_shows_the_committees_paragraphs_under_their_act(site):
 
 def test_the_section_page_asks_for_both_and_sets_them_after_the_guidance():
     page = portal_page(ROOT / "site" / "portal")
-    assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks)")
+    assert page.index("commented ? commentsBlock(commented)") < page.index("rulingsBlock(rulings)") < page.index("remarksBlock(remarks, bills)")
     assert '["domstol", "Høyesterett"' in page
-    assert '"circular-requirements"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
+    assert '"circular-requirements", "bill-remarks"].map(of => api("/sections/" + enc(id) + "/" + of).catch(notThere)' in page   # a request that failed is never "not there" (issue #449)
     # Both are named in the overview at the top of the page, which leads down to them, and the page no longer says that they are not there.
     around = page[page.index("  const around = ["):page.index("  const jumpTo = ")]
     for target in ("liste-dommer", "liste-forarbeider"):
         assert 'target: "' + target + '", mark: notReviewed' in around and page.count('id: "' + target + '", tabindex: "-1"') == 1
-    assert 'rulings && remarks ? "" : ' in page
+    assert 'rulings && (remarks || bills) ? "" : ' in page

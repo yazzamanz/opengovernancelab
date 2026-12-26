@@ -1,0 +1,527 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Fra lavest gjeld i fylket til over eget tak, før helsetunet står ferdig",
+  "facts": [
+   "su-gjeld",
+   "su-tun"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren la fram et budsjett med underskudd hvert år fra 2027 til 2030. Formannskapet la til flere utgifter 24. november 2026, så underskuddet i 2027 ble større.",
+   "facts": [
+    "su-minus",
+    "su-form"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har fortsatt sparepenger over eget mål. Det gir tid til å velge, men lånene til helsetunet gjør hvert år dyrere enn det forrige.",
+   "facts": [
+    "su-fond",
+    "su-rente"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre valg haster: hvor kuttene skal tas, hvilke bygg som må vente, og hvordan nytt helsetun skal drives med færre folk å ansette.",
+   "facts": [
+    "su-kutt",
+    "su-tak",
+    "pop:19-66:2026",
+    "pop:19-66:2040"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Høyere eiendomsskatt og kutt som ikke er fordelt",
+   "when": "Budsjettet for 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skatten på boliger og fritidsboliger ble foreslått satt opp til høyeste lovlige sats. Alle tjenester fikk også et generelt kutt som må utredes videre.",
+    "facts": [
+     "su-skatt",
+     "su-kutt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tilskuddet for å bosette flyktninger faller med om lag en tredel fra 2026 til 2027. Dere kan ikke regne med at de pengene kommer tilbake.",
+    "facts": [
+     "su-flykt",
+     "su-kutt"
+    ]
+   }
+  },
+  {
+   "title": "Gjøra oppvekstsenter legges ned",
+   "when": "1. august 2027",
+   "status": "vedtatt",
+   "until": "2027-08-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Elevene flyttes til Løykja skole. Kommunestyret skal vedta nye grenser for skolekretsene før august 2027, og skyssen skal avklares med fylkeskommunen.",
+    "facts": [
+     "su-gjora"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Familiene trenger svar om skyss og skolekrets i god tid før sommeren.",
+    "facts": [
+     "su-gjora"
+    ]
+   }
+  },
+  {
+   "title": "Helsetunet bygges mens det er i drift",
+   "when": "Første del klar i mai 2028, resten i januar 2030",
+   "status": "pågår",
+   "until": "2030-01-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Bofellesskapet har færre plasser i 2027, noen på korttidsavdelingen må dele rom, og kjøkkenet lager ikke mat til hjemmeboende.",
+    "facts": [
+     "su-midl"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Midlertidige løsninger skal vare i inntil fire år. Følg med på arbeidsmiljøet og på dem som venter på plass, ikke bare på byggeregnskapet.",
+    "facts": [
+     "su-midl",
+     "su-tun"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Sparingen er lagt inn før de eldre blir flere",
+   "kind": "analyse",
+   "text": "Det nye bygget er ventet å gi lavere utgifter fra 2028 og full virkning i 2030. Kommunen skriver selv at virkningen er vanskelig å beregne. I de samme årene går tallet på innbyggere på 80 år og eldre fra {pop:80+:2026} til {pop:80+:2030}, og videre til {pop:80+:2040} i 2040.",
+   "facts": [
+    "su-gevinst",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Dyr omsorg møter mangel på folk",
+   "kind": "analyse",
+   "text": "Kommunen skriver at dere gir flere tjenester til flere enn dem dere sammenligner dere med, og at de koster mer. SSB viser at et døgn på institusjon koster mer enn i landet. I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. I 2040 er det {per80:2040}.",
+   "facts": [
+    "su-niva",
+    "dogn",
+    "per80:2026",
+    "per80:2040"
+   ]
+  },
+  {
+   "title": "Mer bygging, men samme låneramme",
+   "kind": "analyse",
+   "text": "Formannskapet flyttet fram arbeid på Sande idrettsanlegg til 2027 og ville dekke det med mer lån eller tilskudd. Lånerammen i innstillingen er likevel den samme som i kommunedirektørens forslag. Sjekk at tallene stemmer i det endelige vedtaket.",
+   "facts": [
+    "su-sande",
+    "su-ramme",
+    "su-laan"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal de generelle kuttene tas?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Beløpene er lagt inn, men ikke hva som skal gjøres annerledes. Formannskapet ba om en ny budsjettsak i februar.",
+    "facts": [
+     "su-kutt",
+     "su-feb"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Fordel vaktene etter behov og bruk tallene dere alt har i Helseplattformen",
+     "gives": "Kommunen ser selv et klart potensial i hjemmesykepleien.",
+     "costs": "Krever at ledere får tid til å bruke tallene.",
+     "facts": [
+      "su-hp"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La enkle verktøy sortere post og kontrollere små fakturaer",
+     "gives": "Mindre papirarbeid uten å røre tilbudet til innbyggerne.",
+     "costs": "Gevinsten er liten det første året, og noen må følge opp feil.",
+     "facts": [
+      "su-kutt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagfolk med nabokommunene",
+     "gives": "Mindre sårbart når én slutter.",
+     "costs": "Dere styrer mindre selv, og regningen kan vokse, slik barnevernet viser.",
+     "facts": [
+      "su-barnevern"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke bygg må vente til helsetunet er betalt?",
+   "when": "Før neste økonomiplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren mener investeringene er for høye. Svømmehallen, Tredal skole og en mulig samling av barneskolene i sentrum står i kø.",
+    "facts": [
+     "su-tak",
+     "su-svom",
+     "su-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån og en fast rekkefølge",
+     "gives": "Alle vet hva som kommer når, og gjelden kan holdes nede.",
+     "costs": "Noen må få nei, og utsatt vedlikehold kan bli dyrere.",
+     "facts": [
+      "su-gjeld",
+      "su-tak"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Ta bare strakstiltakene i svømmehallen nå",
+     "gives": "Hallen kan holdes åpen mens dere tenker.",
+     "costs": "Penger kan gå tapt hvis hallen senere bygges om.",
+     "facts": [
+      "su-svom"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Se på Tredal skole og de andre sentrumsskolene i samme utredning",
+     "gives": "Dere unngår å pusse opp et bygg som kanskje får ny bruk.",
+     "costs": "Formannskapet ville vente med skolestrukturen, og en utredning kan skape uro.",
+     "facts": [
+      "su-skole",
+      "su-vent",
+      "pop:6-15:2040"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal omsorgen drives når færre kan jobbe?",
+   "when": "2027, i ny helse- og omsorgsplan",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen skal skrives på nytt mens helsetunet bygges. Da kan arbeidsmåtene påvirke bygget, og ikke omvendt.",
+    "facts": [
+     "su-plan",
+     "su-tun"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Planlegg nattilsyn med sensorer fra første byggetrinn",
+     "gives": "Færre faste runder og roligere netter.",
+     "costs": "Må prøves før innflytting, og ikke alle beboere passer for det.",
+     "facts": [
+      "su-tun"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tren flere til å klare seg hjemme lenger",
+     "gives": "Kan utsette behovet for plass, og er bra for den det gjelder.",
+     "costs": "Krever innsats først. Virkningen på utgiftene er usikker.",
+     "facts": [
+      "su-plan",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lær opp flere uten helsefag til oppgaver rundt pleien",
+     "gives": "Fagfolk får mer tid til det bare de kan.",
+     "costs": "Opplæring tar tid, og ansvaret må være tydelig.",
+     "facts": [
+      "su-plan",
+      "pop:19-66:2040"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak fra 10. desember 2026. Teksten bygger på kommunedirektørens forslag og formannskapets innstilling, og skatt og kutt kan være endret.",
+  "Stortingets endelige budsjett kan gi andre inntekter enn det forslaget bygger på.",
+  "SSBs tall for årene framover er en framskriving. Kommunens bosetting av flyktninger kan endre bildet."
+ ],
+ "own_facts": {
+  "su-gjeld": {
+   "source": "su-utv",
+   "statement": "Sunndal hadde den laveste gjeldsgraden i fylket i 2024. Etter kommunedirektørens forslag går gjelden over kommunens eget tak, som er ett års inntekter, fra 2028 og videre opp til 2030.",
+   "quotes": [
+    "Sunndal Kommune hadde den laveste gjeldsgraden i fylket med 64% i 2024.",
+    "Sunndal | 59,2 % | 61,5 % | 63,9 % | 71,2 % | 79,7 % | 99,1 % | 104,9 % | 124,8 % | 127,4 %",
+    "I forslaget øker gjeldsgraden opp til 127 % i 2030."
+   ]
+  },
+  "su-minus": {
+   "source": "su-hoved",
+   "statement": "Kommunedirektørens forslag har underskudd hvert år fra 2027 til 2030.",
+   "quotes": [
+    "Det er lagt opp til underskudd for 2027 - 2030."
+   ]
+  },
+  "su-form": {
+   "source": "su-prot",
+   "statement": "Formannskapets flertall innstilte 24. november 2026 på kommunedirektørens forslag med flere utgifter til blant annet skolemat, sosiallærere, lærebøker og sommeråpen barnehage. De dekkes med et svakere driftsresultat.",
+   "quotes": [
+    "ble vedtatt med 7 mot 4 stemmer",
+    "Redusert driftsresultat i kommunebudsjettet            kr    3 200 000",
+    "sommeråpen barnehage"
+   ]
+  },
+  "su-fond": {
+   "source": "su-utv",
+   "statement": "Kommunens sparepenger er over kommunens eget mål i hele perioden, men synker gradvis.",
+   "quotes": [
+    "Sunndal | 22,2 % | 21,8 % | 18,2 % | 16,9 % | 17,4 % | 16,6 % | 16,3 % | 15,7 % | 15,2 %",
+    "Handlingsregel | 10,0 % | 10,0 %"
+   ]
+  },
+  "su-rente": {
+   "source": "su-hoved",
+   "statement": "Netto utgifter til renter og avdrag er ventet å øke fra 2027 til 2030.",
+   "quotes": [
+    "forventes netto finansutgifter (rente- og avdragsutgifter fradratt renteinntekter og andre kapitalinntekter) å øke fra ca 65 mill kr i 2027 til ca 78 mill kr i 2030"
+   ]
+  },
+  "su-kutt": {
+   "source": "su-innl",
+   "statement": "Kommunedirektøren foreslo generelle kutt i alle tjenesteområder. Kuttene er ikke spesifisert og må utredes videre.",
+   "quotes": [
+    "Kommunedirektøren har derfor foreslått generelle rammekutt på ca 2 prosent for alle tjenesteområder",
+    "Disse kuttene er ikke spesifisert og må utredes videre"
+   ]
+  },
+  "su-tak": {
+   "source": "su-inv",
+   "statement": "Kommunedirektøren skriver at andre investeringer enn helsetunet må prioriteres hardt, og at investeringstakten i planen er for høy.",
+   "quotes": [
+    "Det betyr i klartekst at alle andre investeringer må prioriteres hardt og holdes nede.",
+    "Denne investeringstakten er etter kommunedirektørens syn for høy"
+   ]
+  },
+  "su-skatt": {
+   "source": "su-innl",
+   "statement": "Kommunedirektøren foreslo å øke eiendomsskatten på boliger og fritidsboliger til den høyeste satsen som er tillatt.",
+   "quotes": [
+    "forslag om å øke eiendomsskatten på boliger og fritidsboliger fra 3 til 4 promille som er maksimalsatsen"
+   ]
+  },
+  "su-flykt": {
+   "source": "su-hoved",
+   "statement": "Tilskuddet for å integrere flyktninger er budsjettert om lag en tredel lavere i 2027 enn i 2026, fordi mange kommer ut av perioden på fem år.",
+   "quotes": [
+    "For 2026 ble det budsjettert et tilskudd på ca 55,6 mill kr.",
+    "det er budsjettert til kr 37,5 mill for 2027"
+   ]
+  },
+  "su-gjora": {
+   "source": "su-handl",
+   "statement": "Kommunestyret har vedtatt å avvikle Gjøra oppvekstsenter fra høsten 2027. Elevene overføres til Løykja skole, og skolekretsgrensene skal vedtas før august 2027. Kommunen samarbeider med fylkeskommunen om skoleskyss.",
+   "quotes": [
+    "Følge opp kommunestyrets vedtak om å avvikle Gjøra oppvekstsenter fra skoleåret 2027/28. Elevene overføres til Løykja skole.",
+    "Skolekretsgrensene vedtas i kommunestyret før august 2027.",
+    "Det samarbeides med fylkeskommunen om skoleskyss for elevene"
+   ]
+  },
+  "su-tun": {
+   "source": "su-handl",
+   "statement": "Første byggetrinn av nytt Sunndal helsetun skal være klart til innflytting i mai 2028, og hele prosjektet skal være ferdig i januar 2030.",
+   "quotes": [
+    "Denne skal være innflyttingsklar i mai 2028. Hele prosjektet skal ferdigstilles i januar 2030.",
+    "Mye av dette skal driftes i inntil fire år til hele utbyggingen er ferdig."
+   ]
+  },
+  "su-midl": {
+   "source": "su-helse",
+   "statement": "Mens helsetunet bygges, har bofellesskapet færre plasser i 2027, noen plasser på korttidsavdelingen løses med dobbeltrom, og kjøkkenet lager ikke mat til hjemmeboende i 2027.",
+   "quotes": [
+    "I 2027 reduseres kapasiteten i Bofellesskapet med 4 plasser",
+    "I 2027 produseres det ikke mat til hjemmeboende.",
+    "må 4 plasser løses ved bruk av dobbeltrom"
+   ]
+  },
+  "su-gevinst": {
+   "source": "su-helse",
+   "statement": "Økonomiplanen regner med lavere utgifter fra 2028 og full virkning i 2030 av nytt helsetun. Kommunen skriver at virkningen er vanskelig å beregne.",
+   "quotes": [
+    "Effektene av å bygge et nytt Sunndal Helsetun er vanskelig å beregne.",
+    "fra 10 mill kr i årene 2028 og 2029 til 5 mill kr og så full effekt i 2030 når nytt anlegg står ferdig"
+   ]
+  },
+  "su-niva": {
+   "source": "su-status",
+   "statement": "Kommunen skriver at den gir flere tjenester innen helse og omsorg til flere innbyggere enn dem den sammenligner seg med, og at tjenestene koster mer.",
+   "quotes": [
+    "Vi tilbyr flere tjenester til flere innbyggere enn de vi sammenligner oss med. Samtidig koster disse tjenestene mer"
+   ]
+  },
+  "su-sande": {
+   "source": "su-prot",
+   "statement": "Formannskapet satte av penger til idrettsanlegget på Sande i 2027 og 2028, og ville dekke den økte investeringen i 2027 med mer lån eller tilskudd fra andre.",
+   "quotes": [
+    "Det settes av 20 000 000 kr i 2027 og 20 000 000 kr i 2028 i økonomiplanen til investeringer for",
+    "Økt låneopptak/tilskudd fra andre (tippemidler)        kr   20 500 000"
+   ]
+  },
+  "su-ramme": {
+   "source": "su-prot",
+   "statement": "Formannskapets innstilling har en samlet ramme for lån til investeringer i 2027 på samme beløp som i kommunedirektørens tabell.",
+   "quotes": [
+    "Kommunestyret vedtar låneopptak for 2027 på samlet inntil kr 243 480 000 til finansiering av"
+   ]
+  },
+  "su-laan": {
+   "source": "su-inv",
+   "statement": "Kommunedirektørens forslag hadde arbeidet på Sande i 2028 og 2029, og viser hvor mye lån som skulle brukes til investeringer i 2027.",
+   "quotes": [
+    "Bruk av lån | -86 740 | -108 592 | -243 480 | -98 100",
+    "Kommunedirektøren anbefaler derfor at prosjektet deles opp og gjennomføres i 2028 og 2029."
+   ]
+  },
+  "su-feb": {
+   "source": "su-prot",
+   "statement": "Formannskapet ba om en sak om endring av budsjettet for 2027 i februar, når statsbudsjettet er endelig.",
+   "quotes": [
+    "kommunefinansieringen i det endelige statsbudsjettet, legges fram for kommunestyret i februar"
+   ]
+  },
+  "su-hp": {
+   "source": "su-handl",
+   "statement": "Kommunen skriver at rapportene i Helseplattformen i liten grad er brukt til styring, og at den ser et klart potensial i tiden hjemmesykepleien bruker hos brukerne.",
+   "quotes": [
+    "i liten grad har blitt tatt systematisk i bruk til styring og ressursfordeling",
+    "brukerrettet tid i hjemmesykepleien, der vi ser at vi har et klart potensiale"
+   ]
+  },
+  "su-barnevern": {
+   "source": "su-velferd",
+   "statement": "Barnevernet drives sammen med andre kommuner, med Surnadal som vertskommune. Surnadal har varslet en betydelig økning i utgiftene i 2026 og 2027.",
+   "quotes": [
+    "Indre Nordmøre Barnevernstjeneste driftes av Surnadal kommune som vertskommune. De har varslet en betydelig økning i både tiltaksutgifter og administrative utgifter, både i 2026 og i 2027."
+   ]
+  },
+  "su-svom": {
+   "source": "su-handl",
+   "statement": "Svømmehallen trenger omfattende rehabilitering. Strakstiltak anbefales i 2027, og de to langsiktige løsningene er begge svært kostbare.",
+   "quotes": [
+    "derfor anbefales det en del strakstiltak som bør gjennomføres i 2027",
+    "Tilstandsvurderingen har skissert to ulike scenarioer som begge er svært kostbare"
+   ]
+  },
+  "su-skole": {
+   "source": "su-handl",
+   "statement": "Kommunedirektøren foreslo å utrede ny struktur for skolene i sentrum, og peker på dårlig teknisk tilstand på store deler av Tredal skole.",
+   "quotes": [
+    "foreslått at det må utredes en ny struktur for skolene i sentrum, dvs både Tredal, Sande og Sunndal ungdomsskole",
+    "den dårlige tekniske tilstanden på store deler av Tredal skole"
+   ]
+  },
+  "su-vent": {
+   "source": "su-prot",
+   "statement": "Formannskapets flertall ville vente med å utrede skolestrukturen, og heller vurdere renovering av Tredal skole i 2027.",
+   "quotes": [
+    "kan vi avvente utviklingen de nærmeste årene før kommunen om nødvendig må utrede og",
+    "Behov for og kostnader ved eventuell renovering av Tredal skole skal vurderes i 2027."
+   ]
+  },
+  "su-plan": {
+   "source": "su-handl",
+   "statement": "Kommunen skal revidere helse- og omsorgsplanen. Den venter vansker med å rekruttere når det blir flere eldre og færre i arbeidsfør alder.",
+   "quotes": [
+    "Dette vil medføre vansker med rekruttering og ytterligere press på arbeidskraftintensive tjenester.",
+    "Kommunen må derfor revidere den overordnede helse- og omsorgsplanen for kommunen"
+   ]
+  }
+ },
+ "own_sources": {
+  "su-utv": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "su-hoved": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Hovedtallene i budsjettforslaget",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "su-innl": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Innledning",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "su-status": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Status og rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/intro",
+   "read_on": "2026-12-24"
+  },
+  "su-handl": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Handlingsplan",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/introgoaltarget",
+   "read_on": "2026-12-24"
+  },
+  "su-inv": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "su-helse": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Helse- og omsorgstjenesten",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/budsa/orgstructuremain/32",
+   "read_on": "2026-12-24"
+  },
+  "su-velferd": {
+   "publisher": "Sunndal kommune",
+   "title": "Kommunedirektørens forslag 2027–2030: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030#/budsa/orgstructuremain/28",
+   "read_on": "2026-12-24"
+  },
+  "su-prot": {
+   "publisher": "Sunndal kommune",
+   "title": "Formannskapets innstilling 24. november 2026, sak 51/26",
+   "url": "https://www.sunndal.kommune.no/_f/p1/i8edfb9f8-6e7b-4e14-a6c7-e1de0e1dcde5/saksprotokoll-fra-behandling-i-formannskapet-24112026-med-formannskapets-innstilling-til-kommunestyret.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}
