@@ -48,10 +48,10 @@ const PAGE_WORDS = {
   farekart: "Farekartet", folkevalgt: "Kommunen, for folkevalgte", form: "Et skjema", formotet: "Før møtet i kommunestyret", forms: "Skjemaer", "forms-outside": "Skjemaer med hjemmel utenfor dataene",
   horinger: "Høringer", "kommende-endringer": "Kommende regelendringer", kommune: "En kommunes side", "kor-duty": "En rapporteringsplikt", "kostra-functions": "KOSTRA-funksjoner", krav: "Lovkrav til et tjenesteområde",
   lab: "Lovlab", landet: "Hele landet", "law-decision": "Et lovvedtak", "law-decisions": "Stortingets lovvedtak", lesertall: "Hva leses mest", lover: "Lover", "more-duties": "Flere mulige plikter",
-  "mulige-feil": "Mulige feil i regelverket", "om-dataene": "Om dataene", "om-prosjektet": "Om prosjektet", "outdated-references": "Mulige utdaterte henvisninger", personvern: "Personvern", produksjon: "Hva tjenestene koster å drive",
+  "mulige-feil": "Feil i lovverket", "om-dataene": "Om dataene", "om-prosjektet": "Om prosjektet", "outdated-references": "Mulige utdaterte henvisninger", personvern: "Personvern", produksjon: "Hva tjenestene koster å drive",
   regelide: "Tjenester i Regel-IDE", reporting: "Rapportering", screening: "Hva som viser til lover og forskrifter", "screening-doc": "Hva som viser til ett dokument", "screening-forskrift": "Hva som viser til forskrifter",
   "screening-law": "Hva som viser til lover", search: "Søk", section: "En paragraf", "service-area": "Et tjenesteområde", "service-area-kommune": "Et tjenesteområde i én kommune", "service-areas": "Tjenesteområder",
-  "service-type": "En tjeneste", "service-types": "Tjenester", supervision: "Tilsyn", tilgjengelighet: "Tilgjengelighetserklæring", utforsk: "Utforsk",
+  "service-type": "En tjeneste", "service-types": "Tjenester", "slik-er-det-bygget": "Slik er det bygget", supervision: "Tilsyn", tilgjengelighet: "Tilgjengelighetserklæring", utforsk: "Utforsk",
   "arbeidsbenk/horing": "Arbeidsbenken for høringer", "arbeidsbenk/skjema": "Arbeidsbenken for skjemaer", "arbeidsbenk/paragraf": "Arbeidsbenken for en paragraf", "arbeidsbenk/stortinget": "Arbeidsbenken for Stortinget",
   "arbeidsbenk/naering": "Arbeidsbenken for næringsrådgivere", "arbeidsbenk/motet": "Arbeidsbenken for folkevalgte", "arbeidsbenk/jurist": "Arbeidsbenken for kommunejurister",
 };

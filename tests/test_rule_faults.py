@@ -168,6 +168,17 @@ def test_a_spreadsheet_cell_is_never_a_formula(served):
     assert "\"'=HYPERLINK(\"\"x\"\")\"" in text(csv)
 
 
+def test_each_place_that_calls_the_list_faults_in_the_law_says_there_that_they_are_only_possible(served):
+    are = "Dette er mulige feil, ikke bekreftede feil."
+    for page in ("mulige-feil.html", "mulige-feil-provedepartementet.html"):
+        written = (served[1] / "les" / page).read_text("utf-8")
+        assert "Feil i lovverket" in re.search(r"<h1[^>]*>(.*?)</h1>", written)[1] and written.index("</h1>") < written.index(are) < written.index("Fra kilden: «")
+    script, front = ((ROOT / "site/portal/src" / name).read_text("utf-8") for name in ("faults.js", "front.js"))
+    assert f'const FAULTS_ARE_POSSIBLE = "{are}";' in script and script.count('"Feil i lovverket"), faultsPossible(), ') == 1 and script.count("name), faultsPossible(), ") == 1
+    assert "Dette er en mulig feil, ikke en bekreftet feil." in script and re.search(r'title: "Feil i lovverket"[^\n]*\n\s*limits: "' + re.escape(are), front)
+    assert '["Feil i lovverket" + (name ? ", " + name : ""), FAULTS_ARE_POSSIBLE' in script   # the list as it is copied
+
+
 def test_the_page_and_the_ordinary_pages_use_the_same_words():
     script = (ROOT / "site/portal/src/faults.js").read_text("utf-8")
     first = lambda name: re.search(rf"const {name} = \{{(.*?)\}};", script, re.DOTALL)[1]  # noqa: E731

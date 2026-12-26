@@ -18,7 +18,7 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
     les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html,
-    les/om-prosjektet.html
+    les/om-prosjektet.html, les/slik-er-det-bygget.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
 does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
@@ -106,7 +106,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
 VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types")
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "produksjon", "service-areas", "service-types", "slik-er-det-bygget")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -286,7 +286,8 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>',
+            f'<link rel="icon" href="{"../" * (here.count("/") + 1)}favicon.svg" type="image/svg+xml">', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
             "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
@@ -299,6 +300,16 @@ class _Pages:
                        if urldefrag(there)[0] not in self.anchors or (urldefrag(there)[1] and urldefrag(there)[1] not in self.anchors[urldefrag(there)[0]])})
         if lost:
             raise PlainPageError(f"{len(lost)} link(s) between the plain pages lead nowhere: " + "; ".join(lost[:10]))
+
+
+def _names_line(pages: Any, document: dict[str, Any], row: dict[str, Any]) -> list[str]:
+    """Where a name is taken out of the text: that it is, why, and where to read the whole, in the words of the portal's own page (issue #546)."""
+    if not row.get("names_left_out"):
+        return []
+    address = row.get("lovdata_url") or document.get("eli")
+    return [p(("Et navn er tatt ut av teksten her, fordi det kan tilhøre en privatperson." if row["names_left_out"] == 1
+               else "Navn er tatt ut av teksten her, fordi de kan tilhøre privatpersoner.") + " Der står det «[navn utelatt]». ",
+              pages.web(address, "Les hele teksten hos Lovdata") if address else "Hele teksten står hos Lovdata.")]
 
 
 def _document_page(document_id: str) -> str:
@@ -427,7 +438,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 def to_list(list_id: str, here: str = here, spot: dict[str, str] = spot, entry: str = key.replace(":", "-")) -> str:
                     return pages.to(here, f"{here}#{spot.get(list_id, entry)}", "Se listen")
                 words = [x for o in outside for x in ([f"<h3{at.get(o['id'], '')}>{escape(o['title'])}</h3>"] if o["title"] else [])
-                         + _picture_line(pages, whole["document"], o) + _later_lines(o, to_list)
+                         + _picture_line(pages, whole["document"], o) + _names_line(pages, whole["document"], o) + _later_lines(o, to_list)
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]
@@ -1248,7 +1259,7 @@ def _fault(pages: _Pages, here: str, r: dict[str, Any]) -> str:
 
 def _rule_faults(pages: _Pages) -> None:
     """The possible faults in the rules: those that matter most on the first page, and one page for each body that can see to a correction."""
-    here, title, rows = "mulige-feil.html", "Mulige feil i regelverket", pages.data("rule_faults.json", [])
+    here, title, rows = "mulige-feil.html", "Feil i lovverket", pages.data("rule_faults.json", [])
     if not rows:
         pages.write(here, title, [p("Dette bygget har ingen slik liste.")], ["section"])
         return
@@ -1256,15 +1267,15 @@ def _rule_faults(pages: _Pages) -> None:
     first, names = [r for r in still if r["weight"] == 1], sorted({name for r in rows for name in r["responsible"]})
     of = {name: [r for r in rows if name in r["responsible"]] for name in names}
     pages.write(here, title, [
-        p(f"KI har funnet {number(len(still))} steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. {number(len(first))} av dem kan gi feil svar til den som følger teksten. "
+        p(f"<strong>Dette er mulige feil, ikke bekreftede feil.</strong> KI har funnet {number(len(still))} steder der teksten i norske regler ser ut til å være feil eller ikke passer med en annen regel. {number(len(first))} av dem kan gi feil svar til den som følger teksten. "
           "Ingen jurist og ingen av de ansvarlige har kontrollert listen. Det er de som avgjør om noe er feil."),
         "<h2>Hvem kan rette dem</h2>\n" + ul(pages.to(here, f"mulige-feil-{body_slug(name)}.html", name) + f" ({number(len(of[name]))})" for name in names),
         "<h2>De som kan gi feil svar</h2>\n" + ul(_fault(pages, here, r) for r in first) if first else "",
         "<h2>Rettet</h2>\n" + ul(_fault(pages, here, r) for r in rows if r["state"] == "fixed") if any(r["state"] == "fixed" for r in rows) else ""], says, "mulige-feil", files)
     for name in names:
         page = f"mulige-feil-{body_slug(name)}.html"
-        pages.write(page, f"Mulige feil i regelverket: {name}", [
-            p(f"{number(len(of[name]))} funnet av KI i regler og veiledning som {escape(name)} kan se på. En lov må endres av Stortinget, og departementet lager forslaget. ", pages.to(page, here, "Hva listen er, og alle de andre"), "."),
+        pages.write(page, f"Feil i lovverket: {name}", [
+            p(f"<strong>Dette er mulige feil, ikke bekreftede feil.</strong> {number(len(of[name]))} funnet av KI i regler og veiledning som {escape(name)} kan se på. En lov må endres av Stortinget, og departementet lager forslaget. ", pages.to(page, here, "Hva listen er, og alle de andre"), "."),
             ul(_fault(pages, page, r) for r in of[name])], says, "mulige-feil/hos/" + quote(name, safe=""), files)
 
 
@@ -1283,10 +1294,11 @@ WAYS_IN = [
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
     ("kommende-endringer.html", "Kommende endringer", "vedtatte regelendringer som berører mulige kommuneplikter, etter dato"),
-    ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
+    ("mulige-feil.html", "Feil i lovverket", "mulige feil: steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
     ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
+    ("slik-er-det-bygget.html", "Slik er det bygget", "delene portalen består av, og hvorfor vi valgte dem"),
 ]
 
 
@@ -1313,6 +1325,7 @@ def _index(pages: _Pages) -> None:
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
     _project(pages)
+    _built(pages)
 
 
 def _project(pages: _Pages) -> None:
@@ -1337,6 +1350,28 @@ def _project(pages: _Pages) -> None:
             a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"])], (), "om-prosjektet")
 
 
+def _built(pages: _Pages) -> None:
+    """How the portal is built and why: a shorter form of built.js, which holds the whole text. AI's words, and marked so."""
+    docs = "https://github.com/yazzamanz/opengovernancelab/blob/main/docs"
+    pages.write("slik-er-det-bygget.html", "Slik er det bygget", [
+        p("Skrevet av KI (Claude Opus 5.6, 26.12.2026). Ikke validert."),
+        p("Åpne data går inn. Et program kobler sammen lover, tjenester, mennesker og penger. Ut kommer et raskt nettsted som verken trenger en database eller KI mens du leser."),
+        "<h2>Fra kilde til skjerm</h2>",
+        ul(["Kildene: Lovdata, Stortinget, SSB og flere. Hver kilde har sitt eget lille program som henter dataene.",
+            "Python leser lovene, finner henvisningene og kobler alt sammen. Tekster KI har skrevet på forhånd, legges inn med merke.",
+            "Kontrollene: Feiler en av dem, stopper byggingen. Da blir den forrige utgaven liggende.",
+            "SQLite er en database i én fil. Den lages på nytt hver gang og endres aldri etterpå.",
+            "Databasen skrives ut som ferdige filer. Nettleseren henter dem og viser dem med HTML og JavaScript."]),
+        "<h2>Hvorfor Python?</h2>",
+        p("Oppgaven vår er å lese, koble sammen og kontrollere åpne data. Det er Python godt egnet til. Vi har valgt det enkleste som virker, og vi vet hva som kommer når vi vokser ut av det."),
+        p("Python er tregere enn mange andre språk. Det betyr lite her, for arbeidet er gjort før du kommer. Løsningen passer ikke til innlogging, saksbehandling eller data som endrer seg hvert sekund."),
+        p("Koden er ung, og KI har skrevet det meste. Vi kjenner ikke til at uavhengige utviklere har gått gjennom den. Svaret vårt er åpen kode, over 7 000 automatiske tester og en egen tester."),
+        "<h2>Det som kan komme senere</h2>",
+        p("Verken PostgreSQL eller Oxigraph er i bruk i dag. PostgreSQL trenger vi når portalen skal ta vare på noe som flere skriver inn, for eksempel fagfolks godkjenning, lagrede simuleringer eller historikk. "
+          "Oxigraph trenger vi når andre skal stille sine egne spørsmål til lovgrafen fra sine systemer. Den bruker de åpne standardene RDF og SPARQL. PostgreSQL skal ta vare på dataene, og Oxigraph få en kopi som andre kan spørre i."),
+        ul([a(f"{docs}/architecture.md", "Teknisk beskrivelse, med testen av databasene") + " (på engelsk)", a("https://github.com/yazzamanz/opengovernancelab", "Koden på GitHub")])], (), "slik-er-det-bygget")
+
+
 def front(page: str) -> str:
     """The portal page with the way to the plain pages in its own markup, where a tool that runs no script finds it."""
     head = (f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n'
@@ -1357,7 +1392,7 @@ def not_found() -> str:
             (f"/{FOLDER}/index.html", "Alt innholdet som vanlige sider", "lister over lover, kommuner, tjenester og skjemaer"), ("/#feedback", "Si fra om lenken", "hvis den sto på portalen")]
     return "\n".join([
         "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
-        "<title>Vi fant ikke siden – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", "Forvaltningstvilling Norge") + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', "<title>Vi fant ikke siden – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", "Forvaltningstvilling Norge") + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
         p("Adressen finnes ikke på portalen. Den kan være skrevet feil, eller siden kan ha fått en ny adresse."), ul(a(there, name) + f": {what}" for there, name, what in ways),
         "</main>", "</body>", "</html>", ""])
 

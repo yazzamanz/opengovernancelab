@@ -6,6 +6,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,8 @@ import pytest
 from kudos import bills, people, remarks
 from kudos.__main__ import Fetcher, Site, SourceError, run_bills
 from kudos.pdf import NotRead, lines
+from ogl_publish.steps.legalsources import held_back
+from stortinget import recommendations
 
 UUID = "00000000-0000-4000-8000-{:012d}"
 HEADS = ("uuid", "type", "title", "abstract", "language", "external_public_url", "publish_date", "file_urls", "publishers", "owners")
@@ -153,7 +156,7 @@ def test_a_private_party_in_a_case_is_a_person_in_each_form_a_case_is_cited_in(t
     "Jf. saken A mot Norge.", "I.M. mot Frankrike og M.S.S.-dommen.", "Sak C-20/12, Departementet mener.", "Dom C-49/11 av 5. juli 2012.", "Se sak C-215/01. I denne saken var det et foretak.",
     "Direktiv 2005/36/EF og Rådsdirektiv 98/30/EF.", "Rådsforordning 384/96 av 22. desember 1995.", "Se retningslinjer 2002/C 165/03 Markedsanalyser.", "Rundskriv T-2/09 kapittel 2.3.", "Uttrykket «Eiendommen kan bare deles» er nytt.",
     "Regler for Finnmarkseiendommen.", "Når saken er avgjort, og Voldgiftsdommen foreligger.", "I saken mot én aktør kan det komme frem.", "Søksmål i saken mellom Datatilsynet og Statens vegvesen.",
-    "Aarbakke m.fl.: Aksjeloven og allmennaksjeloven.", "In this case, the Court finds that it is so.",
+    "In this case, the Court finds that it is so.",
     "Jf. Rt. 2001 s. 1 (Skattedirektoratet).", "Jf. Rt. 2001 side 1 (Staten).", "Se HR-2020-1-A (Danske Bank).", "Se Rt-2001-1 (Henkel).", "Se Rt. 2001 s. 1 (Fusa-dommen).", "Se Rt. 2001 s. 1 (A).",
     "Se Rt. 2001 s. 1 (dissens 3–2).", "Se Rt. 2001 s. 1 (se omtalen i kapittel 5)."])
 def test_a_body_a_company_a_mark_a_place_or_a_letter_in_a_case_is_no_person(text):
@@ -398,3 +401,65 @@ def test_every_record_without_a_remark_says_why_also_one_kept_from_before_and_th
     before = [{**whole[0], "passages": [], "headings_elsewhere": 0, "headings_that_name_a_person": 0}]  # as the copy of 25 Dec 2026 holds it
     manifest, records = run(tmp_path / "c", server(ROWS[:1])[0], before=before)
     assert [r["no_remarks"] for r in records] == ["no_section_headings"] and manifest["without_remarks"] == {"no_section_headings": 1}
+
+
+# An author cited by surname alone (issue #656). The names are made up, but for those on the list of allowed names.
+@pytest.mark.parametrize("text", [
+    "Se Testesen (2010) s. 400.", "Jf. Testesen og Prøvesen: Arverett (2017) side 400.", "Jf. Testesen: Tilbakekall (2009) side 100.", "Se Testesen: Personretten (Oslo, 1959) side 69.",
+    "Jf. Testesen, Obligasjonsrett, 2. utgave på side 350.", "Jf. Testesen s. 111.", "Se Testesen mfl. s. 795.", "Jf. Testesen/Prøvesen, Kjøpsloven 1988, 1995, s. 97.",
+    "Se Testesen «Konkurs» 2009 side 231.", "Se Testesen og Prøvesen Adopsjonsloven med kommentarer s. 348.", "Se Testesen m.fl. Inkassoloven Kommentarutgave.", "Jf. Testesen: Personretten.",
+    "Professorene Testesen (DN, 12. mai 2016) hevder dette.", "Jf. Lødrup og Testesen: Arverett (2017) side 400."])
+def test_a_surname_with_a_year_or_a_work_is_held_back_until_someone_has_read_it(text):
+    assert people.authors(text) and people.names_a_person(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Jf. Utvalget (2010) og Departementet (2012).", "Se Losloven (2014) og Ot.prp. nr. 90 (2003-2004) side 432.", "Avgjørelsen i Rt. 1985 side 475 viser det.", "Jf. NOU 2001: 32 Bind A s. 579.",
+    "Av meldingen på s. 387 fremgår det.", "Kystverket (2009) har sagt det.", "Jf. Lundutvalget side 98.", "Jf. Straffelovkommentaren I side 396.",
+    "Veileder: Hvordan kommunene kan bygge boliger (2026)", "Modell: Tilgjengelige boliger for eldre (2022)"])
+def test_a_law_a_report_a_body_or_an_opening_word_is_no_author(text):
+    assert not people.authors(text) and not people.names_a_person(text)
+
+
+# The three remarks of issue #656 (Prop. 107 L (2017–2018), pages 290, 298 and 304), as far as the citations go.
+PROP_107 = {"series": "prop", "number": 107, "letters": "L", "session": "2017-2018"}
+
+
+@pytest.mark.parametrize("text, names", [
+    ("jf. blant annet Lødrup og Asland: Arverett (2017) side 400.", {"Lødrup", "Asland"}),
+    ("jf. Hambro: Tilbakekall (2009) side 100.", {"Hambro"}),
+    ("Se om dette blant annet Lødrup og Asland: Arverett (2017) side 231–235.", {"Lødrup", "Asland"})])
+def test_the_authors_a_bill_cites_that_someone_has_read_stand_in_that_bill(text, names):
+    assert people.authors(text) == names and not people.names_a_person(text, document=people.document_of(PROP_107))
+    kept = {"heading": "Til § 24", "under": [], "page": 1, "text": text, "paragraphs_left_out": 0}
+    [only] = bills.cleaned({"id": "x", **PROP_107, "passages": [kept], "headings_that_name_a_person": 0})["passages"]
+    assert only["text"] == text and only["paragraphs_left_out"] == 0
+
+
+def test_another_author_with_a_surname_read_elsewhere_is_held_back_until_read():
+    """Issue #656, point 3: a line opens for the document it was read in, so a new author with the same surname does not get through."""
+    second = "Jf. Hambro: Arbeidsretten (2024) side 7."
+    assert people.names_a_person(second) and people.names_a_person(second, document="prop:1 L (2024-2025)")
+    kept = {"heading": "Til § 1", "under": [], "page": 1, "text": second, "paragraphs_left_out": 0}
+    [only] = bills.cleaned({"id": "x", "series": "prop", "number": 1, "letters": "L", "session": "2024-2025", "passages": [kept], "headings_that_name_a_person": 0})["passages"]
+    assert only["text"] == "" and only["paragraphs_left_out"] == 1
+
+
+def test_an_author_with_no_year_is_held_back_where_nobody_has_read_the_name():
+    text = "Aarbakke m.fl.: Aksjeloven og allmennaksjeloven."
+    assert people.names_a_person(text) and not people.names_a_person(text, document="ot_prp:55 (2005-2006)")
+
+
+def test_a_recommendation_has_its_own_line():
+    innst = {"kind": "innst", "number": 270, "session": "2018-2019", "passages": [{"heading": None, "text": "Se Bergsåker, Kjøp av fast eiendom, 5. utgave 2013 side 84."}]}
+    assert recommendations.cleaned(innst, None)["passages"] == innst["passages"]
+    assert not held_back(innst["passages"][0], people.document_of(innst)) and held_back(innst["passages"][0], "innst:1 (2018-2019)")
+
+
+def test_a_read_name_does_not_open_for_another_form_of_it():
+    here = people.document_of(PROP_107)
+    assert people.names_a_person("Jf. saken Hambro mot Norge.", document=here) and people.names_a_person("Se Kari Hambro (2009).", document=here)
+
+
+def test_a_name_that_is_allowed_is_not_asked_for_as_an_author():
+    assert not people.names_a_person("Se Testesen (2010).", re.compile("Testesen"))

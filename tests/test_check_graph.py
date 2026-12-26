@@ -69,6 +69,9 @@ def test_each_fault_is_found_and_named(graph):
     listed = {"id": "outside_text:law:2001-01-01-1:vedlegg-1", "type": "outside_text", "law_id": "law:2001-01-01-1", "ordinal": 1, "after_sections": 2, "text": "N.N. | Date of birth: 1 January 1900"}
     assert broken(graph, lambda g: g["nodes"].append(listed)) == [f"1 texts outside the sections are about private persons and are not held back; first: ['{listed['id']}']"]
     assert broken(graph, lambda g: g["nodes"].append({**listed, "text": None, "withheld": "private_persons"})) == []
+    masked = {**listed, "text": "Anlegg 1 | [navn utelatt] | Oslo", "names_left_out": 1}   # issue #546
+    assert broken(graph, lambda g: g["nodes"].append(masked)) == []
+    assert broken(graph, lambda g: g["nodes"].append({**masked, "names_left_out": 2})) == [f"1 texts outside the sections have a name taken out and do not say where; first: ['{listed['id']}']"]
 
     def twice(g):
         first = max((n for n in g["nodes"] if n["type"] == "paragraph" and n["section_id"] == section["id"]), key=lambda n: n["ordinal"])

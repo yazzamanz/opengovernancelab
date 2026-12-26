@@ -14,7 +14,7 @@ kommuner in the group are above. A group with fewer than ``FEWEST_TO_COMPARE`` f
 limit. A zero where a zero cannot be is treated as a figure that was not given.
 
 **What this project works out itself** is marked ``own_arithmetic``: net operating expenditure per resident on the topic's KOSTRA functions, and
-the counts SSB does not divide by residents. SSB's own key figures are written down as they are.
+the counts SSB does not divide by residents, and the shares of one figure in another (``share_of``). SSB's own key figures are written down as they are.
 """
 
 from __future__ import annotations
@@ -54,9 +54,10 @@ TOPIC_FIGURE = Table(
     columns=(
         Column("id", nullable=False), Column("ordinal", "integer", nullable=False), Column("topic_id", nullable=False), Column("label", nullable=False, description="our words for the figure"),
         Column("unit", nullable=False), Column("decimals", "integer", nullable=False),
-        Column("table_number", nullable=False, description="the number of SSB's table"), Column("contents_code", nullable=False, description="SSB's code for the figure, or for what it is worked out from"),
-        Column("dimension_value", description="the value of the table's own variable, where it has one"),
-        Column("own_arithmetic", "boolean", nullable=False, description="whether this project divided the figure by the residents"),
+        Column("table_number", nullable=False, description="the number of SSB's table"), Column("contents_code", nullable=False, description="SSB's code for the figure, or for what it is worked out from; two with a comma between where one is divided by the other"),
+        Column("choice", "json", nullable=False, description="`VARIABLE=value,value` for each variable the table has of its own: the rows the figure is made of"),
+        Column("own_arithmetic", "boolean", nullable=False, description="whether this project worked the figure out from SSB's"),
+        Column("divided_by", description="residents, or whole where the figure is one of SSB's figures as a percentage of another; empty when it is SSB's own"),
         Column("year", nullable=False, description="the latest year most kommuner have a figure for"), Column("country", "real", description="the figure for the whole country that year; empty when there is none"),
         Column("country_years", "json", nullable=False, description="year to figure for the whole country, as far back as the figure of a kommune goes"),
         Column("kommuner", "integer", nullable=False, description="how many kommuner have a figure that year, the doubtful ones not counted"),
@@ -94,6 +95,11 @@ def limits_of(values: Sequence[float]) -> tuple[float, ...] | None:
 def place_of(value: float, limits: Sequence[float]) -> str:
     tenth, quarter, _, three_quarters, nine_tenths = limits
     return "lowest" if value < tenth else "low" if value < quarter else "highest" if value > nine_tenths else "high" if value > three_quarters else "middle"
+
+
+def share(part: Mapping[str, float], whole: Mapping[str, float], decimals: int) -> dict[str, float]:
+    """The part as a percentage of the whole, for the years both have; a whole of nothing gives no share."""
+    return {year: round(value / whole[year] * 100, decimals) for year, value in part.items() if whole.get(year)}
 
 
 def _latest(years: Mapping[str, Mapping[str, float]]) -> str | None:
@@ -150,21 +156,24 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         for code, kommune in kommuner.items():
             given = ((kommune.get("topics") or {}).get("figures") or {}).get(f.cell) or {}
             values[code] = {year: value for year, value in given.items() if value or not f.zero_is_missing}
+            if f.share_of:
+                values[code] = share(values[code], (kommune["topics"]["figures"] if kommune.get("topics") else {}).get(f.share_of) or {}, f.decimals)
+        if f.share_of:
+            country = share(country, first["country"].get(f.share_of) or {}, f.decimals)
         if f.per_residents:   # only the latest year: the build has the residents of one year
             last = _latest({y: {c: v[y] for c, v in values.items() if y in v} for y in {y for v in values.values() for y in v}})
             everyone = sum(residents.values())
             values = {code: {last: round(v[last] / residents[code] * f.per_residents, f.decimals)} for code, v in values.items() if last in v and residents.get(code)}
             country = {last: round(country[last] / everyone * f.per_residents, f.decimals)} if last in country and everyone else {}
-        table, contents, *dimension = f.cell.split(":")
-        add({"id": f.id, "topic_id": f.topic, "label": f.label, "unit": f.unit, "decimals": f.decimals, "table_number": table, "contents_code": contents, "dimension_value": dimension[0] if dimension else None,
-             "own_arithmetic": bool(f.per_residents), "table_updated": first["tables_updated"].get(table)}, values, f.possible, country)
+        add({"id": f.id, "topic_id": f.topic, "label": f.label, "unit": f.unit, "decimals": f.decimals, "table_number": f.table, "contents_code": ",".join(f.contents), "choice": [f"{name}={','.join(values)}" for name, values in f.choices.items()],
+             "own_arithmetic": bool(f.per_residents or f.share_of), "divided_by": "residents" if f.per_residents else "whole" if f.share_of else None, "table_updated": first["tables_updated"].get(f.table)}, values, f.possible, country)
     for t in topics:
         if not t.functions or t.id in FEES or not spent:
             continue
         year = next(iter(next(iter(spent.values())).values()))["year"]
         sums = {code: sum(of[f]["net"] for f in t.functions if f in of) for code, of in spent.items() if residents.get(code) and any(f in of for f in t.functions) and all(of[f]["net"] is not None for f in t.functions if f in of)}
         add({"id": SPENT + t.id, "topic_id": t.id, "label": f"Kommunens netto driftsutgifter til {t.label[0].lower() + t.label[1:]} per innbygger", "unit": "kroner", "decimals": 0, "table_number": "12367", "contents_code": "KOSbelop0000",
-             "dimension_value": None, "own_arithmetic": True, "table_updated": None},
+             "choice": [], "own_arithmetic": True, "divided_by": "residents", "table_updated": None},
             {code: {year: round(net * 1000 / residents[code])} for code, net in sums.items()}, lambda value: True,
             {year: round(sum(sums.values()) * 1000 / sum(residents[c] for c in sums))} if sums else {})
     build.add(TOPIC_FIGURE, figures)

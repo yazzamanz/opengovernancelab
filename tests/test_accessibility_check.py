@@ -160,7 +160,7 @@ def test_every_planted_fault_is_found(tmp_path: Path):
         said = [f["check"] + ": " + f["text"] for f in r["faults"]]
         for words in ("lang: lang is «en»", "h1: 2 headings", "width: the page is", "keyboard: no visible focus on a «Uten fokus»", "keyboard: outside the window when it has focus: a «Utenfor»",
                       "keyboard: covered when it has focus: a «Dekket», by div#over", "keyboard: taken out of the keyboard's order: button «Tatt ut»", "keyboard: the keyboard is caught at button#trap", "keyboard: 1 controls not reached with Tab: a «Etter fellen»",
-                      "keyboard: the search field is not reached", "keyboard: «Vis som» is not reached", "table: table «Uten hode» has no header cell", "table: table «Uten scope»: 1 of 1 header cells have no scope",
+                      "keyboard: the search field is not reached", "keyboard: «Rolle» is not reached", "table: table «Uten hode» has no header cell", "table: table «Uten scope»: 1 of 1 header cells have no scope",
                       "requests: the page asks another host: http://other.invalid", "picture: svg", "picture: img"):
             assert any(s.startswith(words) for s in said), (words, said)
 
@@ -221,7 +221,7 @@ def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is
 def test_the_faults_the_first_run_found_stay_away():
     explore, services = (SRC / "explore.js").read_text("utf-8"), (SRC / "services.js").read_text("utf-8")
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
-    assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
+    assert '<a class="brand" href="#utforsk">' in (SRC / "page.html").read_text("utf-8")
     assert '$("tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
 
 

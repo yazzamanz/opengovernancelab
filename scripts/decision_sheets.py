@@ -14,6 +14,9 @@ read again beside the sections as they now stand, and only the one who has done 
 
 **check** is for the build script. ``LIVE_FOLDER`` holds ``decision_sheets.json`` from the site that is live. It warns about every
 sheet the new build leaves out, and with ``--stop`` it exits 1 when one that is live now is lost because of a section it cites.
+It does the same for the AI summary of the whole country: ``build.json`` of the live site says whether it is shown there and on which
+figures. The summary rests on this project's own counts, so a pull request that adds to what is counted can take it off the page. With
+``--stop`` that exits 1 and names the counts; when only SSB's figures changed it warns, since no pull request did that.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from ogl_publish import countrybrief
 from ogl_publish.decisionsheet import KIND, cited_sections, form_faults, sections_fingerprint
 from ogl_publish.modeltext import Sources
 from ogl_publish.store import manifest_of
@@ -32,6 +36,8 @@ from ogl_publish.store import manifest_of
 DRAFTS = Path(__file__).resolve().parents[1] / "core" / "publish" / "drafts" / "model_drafts.jsonl"
 # Reasons that come from the figures or the service areas. Every other reason comes from the law a sheet cites.
 NOT_THE_LAW = frozenset({"figures_changed", "figure_not_in_build", "figure_without_a_year_or_a_source", "table_not_in_build", "not_the_key_of_the_table", "service_area_not_in_build"})
+
+OWN_COUNTS = frozenset({"rules", "services"})   # figures of the country's summary that this project counts or ties itself (ogl_publish.countrybrief)
 
 
 def opened(database: Path) -> sqlite3.Connection:
@@ -89,7 +95,39 @@ def lost(refused: list[dict[str, Any]], live: set[str]) -> list[str]:
     return [r["id"] for r in refused if r["id"] in live and any(why.split(":")[0] not in NOT_THE_LAW for why in r["reasons"])]
 
 
+def counts_that_moved(new: dict[str, Any], live: dict[str, Any]) -> list[str]:
+    """This project's own counts that the country's summary rests on and that read otherwise than in the build that is live."""
+    was, now = live.get("figures") or {}, new.get("figures") or {}
+    return [f"{n} {was[n]} -> {now[n]}" for n in now if n in was and n.split(":")[0] in OWN_COUNTS and countrybrief.as_read(n, was[n]) != countrybrief.as_read(n, now[n])]
+
+
+def check_summary(args: argparse.Namespace) -> int:
+    """The summary of the whole country: 1 when it is live and this build loses it to one of the project's own counts, or to its own form."""
+    new = manifest_of(opened(args.database))["notes"].get(countrybrief.KIND) or {}
+    if not new.get("refused"):
+        return 0
+    why = "; ".join(reason for r in new["refused"] for reason in r["reasons"])
+    try:
+        live = json.loads((args.live / "build.json").read_text("utf-8"))["notes"].get(countrybrief.KIND) or {}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        live = None
+    where = "not compared with the live site" if live is None else "ON THE LIVE SITE NOW" if live.get("shown") else "not on the live site either"
+    moved = counts_that_moved(new, live or {})
+    print(f"[summary] WARNING: the AI summary of the whole country (#landet) is left out ({where}): {why}" + (f". Counts that moved: {', '.join(moved)}" if moved else ""), file=sys.stderr)
+    form = any(reason.split(":")[0] != "figures_changed" for r in new["refused"] for reason in r["reasons"])
+    if not (live and live.get("shown") and (moved or form)):
+        return 0
+    print("[summary] Read the summary again beside the new figures, change what no longer holds, and write the checksum above in figures_sha256 of country_brief-EAK in "
+          f"{DRAFTS.name}: \"When the country's summary goes out\" in docs/contract/CONTRACT.md", file=sys.stderr)
+    return 1
+
+
 def check(args: argparse.Namespace) -> int:
+    summary, sheets = check_summary(args), check_sheets(args)
+    return 1 if args.stop and (summary or sheets) else 0
+
+
+def check_sheets(args: argparse.Namespace) -> int:
     refused = refused_in(args.database)
     if not refused:
         print("[sheets] no decision sheet is left out")
@@ -105,7 +143,7 @@ def check(args: argparse.Namespace) -> int:
     if gone:
         print(f"[sheets] a section cited by {', '.join(gone)} reads otherwise than when the sheet was written. Read the sections again, then renew the sheet: "
               "scripts/decision_sheets.py list, and \"When a cited section's text changes\" in docs/contract/CONTRACT.md", file=sys.stderr)
-    return 1 if gone and args.stop else 0
+    return 1 if gone else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -118,8 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     lister.set_defaults(run=list_)
     checker = commands.add_parser("check", help="warn about sheets the new build leaves out")
     checker.add_argument("database", type=Path)
-    checker.add_argument("live", type=Path, help="the folder with decision_sheets.json from the live site")
-    checker.add_argument("--stop", action="store_true", help="exit 1 when a sheet that is live is lost because of a section it cites")
+    checker.add_argument("live", type=Path, help="the folder with decision_sheets.json and build.json from the live site")
+    checker.add_argument("--stop", action="store_true", help="exit 1 when a sheet that is live is lost because of a section it cites, or the country's summary because of a count of our own")
     checker.set_defaults(run=check)
     args = parser.parse_args(argv)
     return args.run(args)

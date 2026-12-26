@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from .errors import InputError
 from .eu_markers import without_markers
 from .own_numbers import names_no_other_document
-from .private_persons import PRIVATE_PERSONS, is_about_private_persons
+from .private_persons import PRIVATE_PERSONS, is_about_private_persons, without_held_names
 from .validate import assert_valid, load_schema
 
 AGENT_NAME = "law_graph_agent"
@@ -1694,7 +1694,8 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
     under one heading: a heading or a section that comes between divides it. A heading with nothing under it is a node with no text.
     ``after_sections`` says how many of the document's sections come before it. The words are compared with the file.
 
-    A text about private persons (``private_persons``) is not carried: its node has ``withheld`` and no text. It is compared all the same.
+    A text about private persons (``private_persons``) is not carried: its node has ``withheld`` and no text. A name that was read and
+    may not be shown is taken out, and ``names_left_out`` says in how many places. Both are compared with the source's own words all the same.
     A table has one line per row, with " | " between the cells. The file's tree is taken apart here, so this is read last.
     """
     main = soup.find("main", class_="documentBody")
@@ -1779,8 +1780,11 @@ def _outside_texts(soup: BeautifulSoup, in_sections: set[int], document_id: str)
             **({"pictures": pictures} if pictures else {}),
             **({"lovdata_url": address, "lovdata_url_built_by": "connector"} if address else {}),
         })
-        if is_about_private_persons(titles[id(container)], text, len(tables), nodes[-1]["id"]):
+        shown, places = without_held_names(text, nodes[-1]["id"])
+        if is_about_private_persons(titles[id(container)], shown, len(tables), nodes[-1]["id"]):
             nodes[-1].update(text=None, tables=0, withheld=PRIVATE_PERSONS)
+        elif places:
+            nodes[-1].update(text=shown, names_left_out=places)
         # each heading once, where it first stands; one over sections is no part of what is compared
         said += [titles[id(e)] for e in [*above, container] if id(e) not in told and not over_sections[id(e)]]
         told.update(id(e) for e in [*above, container])
