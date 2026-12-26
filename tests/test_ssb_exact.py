@@ -172,7 +172,13 @@ def test_the_check_of_a_sentence_told_in_words_asks_only_that_there_are_figures(
 
 
 def test_a_topics_figure_is_asked_for_in_the_last_five_years_ssb_has():
-    of = lambda *years: ssbexact.topic_figure("5026", "14019", "KOSantbu180000", None, years)  # noqa: E731
+    of = lambda *years: ssbexact.topic_figure("5026", "14019", "KOSantbu180000", {}, years)  # noqa: E731
     assert of("2025", "2022", "2024", "2023")["url"].endswith("=2022,2023,2024,2025") and of("2023", "2022")["rows"] == 2
     assert of(*(str(y) for y in range(2015, 2026)))["url"].endswith("=2021,2022,2023,2024,2025")
     assert of("2025")["label"] == "Tallet for 2025" and of("2024", "2025")["label"] == "Tallet de siste årene, til 2025"
+
+
+def test_a_topics_figure_outside_kostra_and_a_share_of_two_figures_ask_with_the_tables_own_names():
+    part = ssbexact.topic_figure("1103", "13472", "SysselEtterArbste", {"NACE2007": ["00-99"], "Sektor": ["A+B+D+E.0-1+9", "ALLE"]}, ["2025"])
+    assert "valueCodes%5BRegion%5D=1103&" in part["url"] and "A%2BB%2BD%2BE.0-1%2B9,ALLE" in part["url"] and part["rows"] == 2
+    assert ssbexact.topic_country("SysselEtterArbste") == "0" and ssbexact.topic_country("KOSandelA0000") == "EAK"

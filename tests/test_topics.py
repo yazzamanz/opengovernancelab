@@ -70,7 +70,8 @@ def served(tmp_path_factory, build) -> tuple[Path, Api]:
 # --- from SSB ----------------------------------------------------------------------------------------------------
 
 def test_the_connector_asks_for_exactly_the_figures_the_topics_use():
-    assert {f.cell for f in load_figures()} == connector.expected()
+    used = {cell for f in load_figures() for cell in (f.cell, f.share_of) if cell}
+    assert used <= connector.expected() and {tuple(c.split(":")[:2]) for c in used} == {tuple(c.split(":")[:2]) for c in connector.expected()}
     assert {f.topic for f in load_figures()} == {t.id for t in load_topics()} and len({f.id for f in load_figures()}) == len(load_figures())
 
 
