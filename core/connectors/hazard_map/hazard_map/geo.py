@@ -36,6 +36,27 @@ def inside(place: Point, rings: Iterable[Ring]) -> bool:
     return within
 
 
+def facing(rings: Iterable[Ring], box: Box) -> list[tuple[Point, Point]]:
+    """The sides of the rings that a line out of a place in the box, to the right, can cross. With these, many places in one box are asked for quickly."""
+    out = []
+    for ring in rings:
+        a = ring[-1]
+        for b in ring:
+            if (a[1] >= box[1] or b[1] >= box[1]) and (a[1] <= box[3] or b[1] <= box[3]) and (a[0] >= box[0] or b[0] >= box[0]):
+                out.append((a, b))
+            a = b
+    return out
+
+
+def crossed(place: Point, sides: Iterable[tuple[Point, Point]]) -> bool:
+    x, y = place
+    within = False
+    for (ax, ay), (bx, by) in sides:
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+            within = not within
+    return within
+
+
 def distance(place: Point, rings: Iterable[Ring]) -> float:
     """Metres from the place to the nearest line of the rings, also when the place is inside."""
     x, y = place
@@ -126,6 +147,12 @@ class Index:
         found = {n for i in range(int((x - margin) // self.cell), int((x + margin) // self.cell) + 1)
                  for j in range(int((y - margin) // self.cell), int((y + margin) // self.cell) + 1) for n in self.cells.get((i, j), ())}
         return [self.items[n][1:] for n in sorted(found) if meet(self.items[n][0], (x, y, x, y), margin)]
+
+    def meeting(self, box: Box) -> list[tuple[Sequence[Ring], Any]]:
+        """The areas whose own box meets this one: all that can hold a point in it."""
+        found = {n for i in range(int(box[0] // self.cell), int(box[2] // self.cell) + 1)
+                 for j in range(int(box[1] // self.cell), int(box[3] // self.cell) + 1) for n in self.cells.get((i, j), ())}
+        return [self.items[n][1:] for n in sorted(found) if meet(self.items[n][0], box)]
 
     def holding(self, place: Point, wanted: Callable[[Any], bool] = lambda _: True) -> list[Any]:
         return [about for rings, about in self.near(place) if wanted(about) and inside(place, rings)]
