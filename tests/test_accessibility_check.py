@@ -141,6 +141,18 @@ def test_a_front_page_that_draws_late_is_measured_when_it_is_there(tmp_path: Pat
 
 
 @needs_browser
+def test_only_the_part_that_a_scrolling_box_shows_can_be_covered(tmp_path: Path):
+    """An element longer than its box has points in the window that lie over other things: they are out of sight, and something over the box itself is still found."""
+    box = '<div tabindex="0" style="height:150px;overflow:auto;position:relative"><div tabindex="0" aria-label="Lang" style="height:2500px">x</div></div><p style="height:900px">Under</p>'
+    lid = '<div id="lid" style="position:absolute;inset:0;background:#fff;z-index:9"></div>'
+    page = lambda extra: CLEAN.replace("</main>", f'<div style="position:relative">{box}{extra}</div></main>')
+    said = lambda out: [f["text"] for r in out["results"] for f in r["faults"] if "«Lang»" in f["text"] and "covered" in f["text"]]
+    assert said(_run(tmp_path / "box", page(""), "--only", "front")[1]) == []
+    found = said(_run(tmp_path / "lid", page(lid), "--only", "front")[1])
+    assert len(found) == 6 and all("by div#lid" in f for f in found)
+
+
+@needs_browser
 def test_every_planted_fault_is_found(tmp_path: Path):
     done, out = _run(tmp_path / "faulty", FAULTY, "--only", "front")
     assert done.returncode == 1
