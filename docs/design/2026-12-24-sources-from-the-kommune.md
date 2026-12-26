@@ -63,10 +63,10 @@ The owner asked on 26 December 2026 that the sakslister themselves are used, and
 | What a program met | Kommuner |
 |---|---|
 | A calendar with agendas on the kommune's own site (Acos' website module) | 59 |
-| The address is in a closed system | 82 |
+| The address is in a closed system | 79 |
 | The page can be read, but it links to a closed system | 58 |
 | The kommune's own robots.txt closes the page | 21 |
-| No list recognised, a link to eInnsyn only, or no answer | 29 |
+| No list recognised, eInnsyn only, or no answer | 32 |
 
 **How the 59 are read.** By the connector `kommune_outlook`, source `meetings`, at most once a day, under its own name. It reads robots.txt first and stops at a no. The list answers only a visitor who has opened the page, through a cookie the page gives everyone. The connector opens the page and keeps that cookie for the visit. It does not send the site's `X-Anti-CSRF` header or pretend to be a browser. If a kommune or Acos says that programs are not wanted there, the kommune comes off the list.
 
