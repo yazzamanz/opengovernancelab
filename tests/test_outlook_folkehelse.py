@@ -57,7 +57,7 @@ def test_a_sign_the_bank_does_not_explain_stops_the_run():
 
 
 STAND_IN = """
-const el = (tag, attrs, ...children) => ({ children }), outside = (to, words) => words, link = outside, enc = x => x, number = String, docName = (t, s) => s || t, notReviewed = () => "[Ikke validert]";
+const el = (tag, attrs, ...children) => ({ children }), outside = (to, words) => words, link = outside, enc = x => x, number = String, docName = (t, s) => s || t, sectionHead = n => "§ " + n, notReviewed = () => "[Ikke validert]", kiTag = () => "[Forslag fra KI]", aiWrote = rows => rows.map(r => r.generated_by.model + " " + r.generated_by.version + ", " + r.drafted).join();
 const flat = n => n === null || n === undefined ? "" : Array.isArray(n) ? n.map(flat).join("") : typeof n === "object" ? flat(n.children) + "\\n" : String(n);
 """
 
@@ -82,12 +82,13 @@ def test_the_page_says_first_what_is_a_fifth_away_and_on_which_side():
     assert text.index("fh-flu-vaccine") < text.index("fh-neet"), "the one furthest from the country first"
     assert re.search(r"på den andre siden: \s*fh-loneliness\.", text)
     assert "Skjult" in text and "Setning 5." in text and "Setning 6." in text and "[Ikke validert]" in text
+    assert text.index("forslag fra KI (Claude Opus 5.6, 2026-12-25). [Ikke validert]") < text.index("[Forslag fra KI] Spør: "), "who wrote the questions is said before the first"
 
 
 @needs_node
 def test_an_old_survey_is_not_something_to_act_on_and_few_figures_are_said_so():
     text = shown(measured("fh-loneliness", 30, period="2019"), measured("fh-neet", None))
-    assert "Det finnes for få tall om Bergen" in text and "Spørsmål å ta med" not in text and "30 prosent" in text
+    assert "Det finnes for få tall om Bergen" in text and "Spør: " not in text and "forslag fra KI" not in text and "30 prosent" in text
 
 
 def test_every_measure_has_a_question():

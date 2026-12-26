@@ -10,7 +10,8 @@ function apart(m) {
   if (!land || lastYear(m.country[m.country.length - 1][0]) - lastYear(now.period) > SURVEY_YEARS) return null;
   return (now.value - land) / land * (m.attention === "lower" ? -1 : 1);
 }
-// One question to bring to those who know the field. It is a question, not a finding.
+// One question to bring to those who know the field. It is a question, not a finding. AI wrote them, and the page says so before the first (AGENTS.md rule 4).
+const ASKED_BY = { generated_by: { model: "Claude Opus", version: "5.6" }, drafted: "2026-12-25" };
 const ASK_HEALTH = {
   "fh-low-income-children": "Når alle barn i kommunen de tilbudene dere har for familier med lite penger, også fritid og ferie?",
   "fh-bullying": "Hva gjør skolene med lavest tall annerledes, og kan de andre skolene ta det i bruk?",
@@ -30,7 +31,7 @@ function healthOf(outlook, name) {
   const item = m => { const had = withValue(m), now = had[had.length - 1], [first] = had;
     return el("li", {}, el("h3", {}, m.label), el("p", {}, name + ": ", el("strong", {}, amount(m, now.value)), " (" + now.period + "). Landet: " + amount(m, inCountry(m, now.period)) + ".",
       had.length > 2 ? " I " + first.period + " var tallet " + amount(m, first.value) + " hos dere." : null, " ", outside(m.page, "Åpne hos kilden"), " og velg kommunen der."),
-      el("p", {}, el("strong", {}, "Spørsmål å ta med: "), ASK_HEALTH[m.id])); };
+      el("p", {}, kiTag("forslag"), " Spør: ", ASK_HEALTH[m.id])); };
   const row = m => { const now = withValue(m).pop();
     return el("tr", {}, el("th", { scope: "row" }, outside(m.page, m.label), el("div", { class: "soft" }, m.asked + "."), el("div", { class: "soft" }, m.note)),
       el("td", { "data-head": name }, now ? [amount(m, now.value), el("div", { class: "soft" }, now.period)] : m.figures[m.figures.length - 1].mark), el("td", { "data-head": "Landet" }, now && inCountry(m, now.period) !== null ? amount(m, inCountry(m, now.period)) : "–")); };
@@ -38,7 +39,7 @@ function healthOf(outlook, name) {
     : known.length ? [el("strong", {}, "Ingen av tallene vi har, ligger en femtedel eller mer på den tunge siden av landet."), " Det kan likevel være store forskjeller innad i kommunen."]
     : [el("strong", {}, "Det finnes for få tall om " + name + " her til å si noe."), " Bruk det kommunens egne tjenester vet."];
   return el("section", { class: "o-sec", id: "k-folkehelse", tabindex: "-1" }, el("h2", {}, "Hvordan har folk det?"), el("p", { class: "lead" }, lead),
-    look.length ? el("ul", { class: "ready" }, look.map(item)) : null,
+    look.length ? [el("p", { class: "soft" }, "Spørsmålene under er forslag fra KI (" + aiWrote([ASKED_BY]) + "). ", notReviewed()), el("ul", { class: "ready" }, look.map(item))] : null,
     lighter.length ? el("p", {}, el("strong", {}, "Her ligger dere minst en femtedel på den andre siden: "), lighter.map(m => m.label.toLowerCase()).join(", ") + ". Det kan være godt nytt. For hjelp og tjenester kan et lavt tall også bety at noen ikke får det de trenger.") : null,
     overview && strategy ? [el("h3", { class: "small" }, "Hva dere må bestemme"),
       el("p", {}, "Kommunen skal ha en skriftlig oversikt over folkehelsen, og den skal ligge til grunn når kommunestyret vedtar planstrategien etter valget i 2027. Tallene her er en start. Årsakene og tiltakene må dere finne selv."),
