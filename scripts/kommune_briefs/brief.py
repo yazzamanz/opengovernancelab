@@ -171,7 +171,57 @@ def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[s
         r = live(code)["robek"]
         facts["robek"] = {"source": "robek", "statement": f"{own['name']} sto i ROBEK, registeret over kommuner i økonomisk ubalanse, {_day(r['as_of'])}."}
         sources["robek"] = {"publisher": r["read_from"], "title": "Kommuner i ROBEK, gjengitt etter departementets register", "url": r["read_from_url"], "read_on": r["read_on"]}
+    for r in answers(code):
+        facts[r["id"]] = {"source": "dsb", "statement": f"{own['name']} svarte selv i {r['period']} på spørsmålet «{r['asked']}»: {r['text']}."}
+    for r in climate(code):
+        facts[r["id"]] = {"source": r["id"], "statement": r["statement"]}
+        sources[r["id"]] = {"publisher": r["publisher"], "title": f"Klimaprofil for {own['name']}", "url": r["url"], "read_on": date.today().isoformat()}
+        behind[r["id"]] = r["behind"]
     return facts, sources, behind
+
+
+def answers(code: str) -> list[dict[str, Any]]:
+    """What the kommune itself answered DSB about preparedness, as the build has it (#733). A question it did not answer is not here: that is never a no."""
+    return [{"id": r["id"], "asked": r["asked"], "period": f["period"], "text": f["text"], "note": r.get("note"), "ties": r.get("ties") or []}
+            for r in live(code).get("outlook") or [] if r.get("basis") == "self_reported" and r["publisher"].endswith("(DSB)") for f in r["figures"][:1] if f.get("text")]
+
+
+HIGH = "Norsk klimaservicesenter har beregnet, for et scenario med høye utslipp, at"
+ADVICE = "Norsk klimaservicesenter anbefaler å legge et påslag på dagens tall for"
+
+
+def _ends(figure: Mapping[str, Any]) -> tuple[float, float]:
+    """The lowest and the highest of a figure that may be a span ("6–12 dager per år")."""
+    found = [float(n.replace(",", ".")) for n in re.findall(r"\d+(?:,\d+)?", figure["text"])] if figure.get("text") else [float(figure["value"])]
+    return found[0], found[-1]
+
+
+CLIMATE = {   # what each figure says in words; None where the figure points no way worth telling. The figure itself is for the writer, never to be written
+    "climate-rain-allowance": lambda f: f"{ADVICE} kraftig regn når overvann planlegges. Rådet er likt i hele landet.",
+    "climate-flood-allowance": lambda f: f"{ADVICE} flom i elver og bekker. Hvor stort det skal være, avhenger av elva.",
+    "climate-storm-surge-200": lambda f: "Norsk klimaservicesenter oppgir hvilken stormflo vanlige bygg langs kysten i kommunen bør planlegges for.",
+    "climate-storm-surge-upper": lambda f: "Norsk klimaservicesenter oppgir hvilken stormflo bygg som er avgjørende for beredskapen, bør planlegges for.",
+    "climate-sea-level": lambda f: f"{HIGH} havet i kommunen {'stiger' if f[-1]['value'] > 0 else 'ikke stiger'} fram mot 2100. Usikkerheten er stor." if f[-1].get("value") is not None else None,
+    "climate-precipitation": lambda f: f"{HIGH} nedbøren over året {'øker' if f[-1]['value'] > 0 else 'ikke øker'} mot slutten av århundret." if f[-1].get("value") is not None else None,
+    "climate-temperature": lambda f: f"{HIGH} det blir varmere mot slutten av århundret." if (f[-1].get("value") or 0) > 0 else None,
+    "climate-heavy-rain-days": lambda f: f"{HIGH} det blir flere døgn med kraftig nedbør mot slutten av århundret."
+    if len(f) == 2 and all(after > before for before, after in zip(_ends(f[0]), _ends(f[1]))) else None,
+    "climate-landslide": lambda f: f"Norsk klimaservicesenter vurderer skred i et endret klima slik: «{f[-1]['text']}»" if f[-1].get("text") else None,
+    "climate-drought": lambda f: f"Norsk klimaservicesenter skriver om sommeren, for et scenario med høye utslipp: «{f[-1]['text']}»" if f[-1].get("text") else None,
+    "climate-snow-season": lambda f: f"{HIGH} skisesongen blir kortere mot slutten av århundret." if (f[-1].get("text") or "").endswith(("måned", "måneder")) else None,
+}
+
+
+def climate(code: str) -> list[dict[str, Any]]:
+    """What Norsk klimaservicesenter has computed for the kommune (#636), told in words. ``behind`` has the figures."""
+    out = []
+    for r in live(code).get("outlook") or []:
+        figures = sorted((f for f in r["figures"] if f.get("text") or f.get("value") is not None), key=lambda f: f["period"])
+        if r["id"] in CLIMATE and figures and (statement := CLIMATE[r["id"]](figures)):
+            unit = f" {r['unit']}" if r.get("unit") else ""
+            behind = "; ".join(f"{f['period']}: {f['text'] or str(f['value']) + unit}" for f in figures)
+            out.append({"id": r["id"], "statement": statement, "publisher": r["publisher"], "url": figures[-1].get("url") or r["page"], "behind": behind, "note": r.get("note")})
+    return out
 
 
 def _day(iso: str) -> str:
@@ -438,9 +488,22 @@ def sheet(code: str, everything: Mapping[str, Any]) -> None:
     for name in names:
         if f := figures.of(name, code):
             print(f"{name}: {f.statement} -> «{f.text}»")
+    told = {r["id"]: r for r in answers(code)}
     print("\n## National facts (id: statement ## the numbers behind, for you, never to be written)")
     for name, fact in facts.items():
-        print(f"{name}: {fact['statement']}" + (f" ## {behind[name]}" if name in behind else ""))
+        if name not in told and name not in CLIMATE:
+            print(f"{name}: {fact['statement']}" + (f" ## {behind[name]}" if name in behind else ""))
+    if told:
+        print("\n## The kommune's own answers to DSB on preparedness (id: statement ## what the rules or DSB say; AI made the tie, unreviewed)\n"
+              "Told as what the kommune answered, never as what is so, and never as a breach of a rule. A question that is missing was not answered: that is not a no.")
+        for name, r in told.items():
+            says = "; ".join(f"{t['document_short_title']} § {t['section_number']}: «{t['quote']}»" if t["kind"] == "law" else f"DSB's advice: «{t['quote']}»" for t in r["ties"] if r["text"] in t["answers"])
+            print(f"{name}: {facts[name]['statement']}" + (f" ({r['note']})" if r["note"] else "") + (f" ## {says}" if says else ""))
+    if weather := climate(code):
+        print("\n## The climate, computed for a scenario with high emissions (id: statement ## the figures, for you, never to be written)\n"
+              "Not measured, and not a forecast for a year. The rise of the sea is very uncertain. The allowance for heavy rain is the same in the whole country: it says nothing special about this kommune.")
+        for r in weather:
+            print(f"{r['id']}: {r['statement']} ## {r['behind']}" + (f" ({r['note']})" if r["note"] else ""))
     if g := whole.get("state_grants"):
         print(f"\n## The state's general grant in 2027 (1 000 kr; for you, never to be written)\nproposed in October {g['proposed']}, after Stortinget's vote {g['rammetilskudd']}, change {g['change']}, "
               f"of it for new tasks and lower tax {g['change'] - g['per_resident'] - g['schools'] - g['correction']}")

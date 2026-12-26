@@ -1,0 +1,482 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Barnehagen blir for liten, mens pengene fra oppdrett er ventet å falle kraftig i 2027.",
+  "facts": [
+   "b-tak",
+   "b-havbruk"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Barnehagen når taket for antall barn i løpet av våren, står det i budsjettforslaget. En sak om hvordan den skal bygges om, kommer i 2027.",
+   "facts": [
+    "b-tak",
+    "b-sak"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren regnet med under halvparten så mye fra Havbruksfondet i 2027 som i 2026. Slike penger har reddet årsresultatet flere ganger.",
+   "facts": [
+    "b-havbruk",
+    "b-redda"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har god buffer. Bruk tiden til å velge hva dere vil betale for hvert år, før et svakt år velger for dere.",
+   "facts": [
+    "key:free_reserve:2025",
+    "b-kutt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere ansatte og ombygging i barnehagen",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Budsjettet for 2027 har penger til flere ansatte fordi det er blitt flere barn. Barnehagen skal også bygges om innvendig.",
+    "facts": [
+     "b-vedtak",
+     "b-bemann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Pengene til bygget holder ikke nødvendigvis hvis barnetallet øker mer. Be om å få se hva hvert alternativ gir av plasser.",
+    "facts": [
+     "b-omfang",
+     "b-sak"
+    ]
+   }
+  },
+  {
+   "title": "Balansen hviler på salg av sykehjemsplasser",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren regnet med å selge litt over tre plasser til andre kommuner for å få budsjettet i balanse. Det er litt flere enn i dag.",
+    "facts": [
+     "b-plass"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Trenger deres egne innbyggere plassene, faller en inntekt bort samtidig som utgiftene øker. Følg med på dette gjennom året.",
+    "facts": [
+     "b-plass",
+     "b-eigne"
+    ]
+   }
+  },
+  {
+   "title": "IT-driften kan gå til Haugaland IKT",
+   "when": "Starter i 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Fra nyttår har dere ikke egen IKT-sjef. Kommunen har snakket med Haugaland IKT om å ta over driften.",
+    "facts": [
+     "b-ikt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Avklar hvem som har ansvaret for sikkerheten i overgangen. Å bli medeier tar tid, for flere kommunestyrer må si ja.",
+    "facts": [
+     "b-ikt"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "SSB venter vekst, men folketallet kan ha snudd",
+   "kind": "analyse",
+   "text": "SSB venter {pop:all:2030} innbyggere i 2030, mot {pop:all:2026} i 2026. Kommunens egne tall tyder på en liten nedgang i 2026. Veksten kom mest fra flyktninger. Test planene mot begge utviklinger.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2030",
+    "b-folk"
+   ]
+  },
+  {
+   "title": "Plassene dere selger, kan dere få bruk for selv",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere på 80 år og eldre er nesten det samme i 2030 som nå. Så stiger det til {pop:80+:2040} i 2040, fra {pop:80+:2026} i 2026. Salget kan passe nå, men neppe like godt senere.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "b-plass"
+   ]
+  },
+  {
+   "title": "God buffer, men svakere drift enn målet",
+   "kind": "analyse",
+   "text": "Sparepengene var {key:free_reserve:2025} prosent av inntektene i 2025, mot {land:free_reserve:2025} i landet. Men det som er igjen når drift, renter og avdrag er betalt, lå i forslaget for 2027 under deres eget mål.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "b-mal"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stor skal barnehagen bli?",
+   "when": "2027, når saken legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} nå, og {pop:1-5:2040} i 2040. Toppen kan bli kort.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "pop:1-5:2040",
+     "b-sak"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Gjør kjøkkenet om til lekeareal",
+     "gives": "Flere plasser innenfor veggene dere har.",
+     "costs": "Matlagingen må løses på en annen måte.",
+     "facts": [
+      "b-tak"
+     ]
+    },
+    {
+     "field": "Oppvekst",
+     "title": "Planlegg barnehage og barneskole sammen",
+     "gives": "Rom kan deles når årskullene svinger.",
+     "costs": "Tar lengre tid, og barnehagen er snart full.",
+     "facts": [
+      "b-skule",
+      "b-tak"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Spør nabokommunene om ledige plasser i en overgang",
+     "gives": "Dere slipper å bygge for en kort topp.",
+     "costs": "Lengre vei for familiene, og mindre fellesskap i bygda.",
+     "facts": [
+      "b-omfang"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere fortsette med når loven ikke krever det?",
+   "when": "Våren 2027, før neste budsjett",
+   "why": {
+    "kind": "analyse",
+    "text": "Forslaget kuttet ingen tjenester, men varslet at valget må tas. Oppdrettspengene svinger for mye til å betale faste utgifter.",
+    "facts": [
+     "b-kutt",
+     "b-havbruk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La oppdrettspengene gå til engangstiltak, som etterslep på vei og bygg",
+     "gives": "Et dårlig år rammer ikke tjenestene.",
+     "costs": "Driften må klare seg med mindre.",
+     "facts": [
+      "b-havbruk",
+      "b-veg"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Lag en liste med pris på hver oppgave, og spør innbyggerne",
+     "gives": "Kuttene blir lettere å forstå og forklare.",
+     "costs": "Det skaper uro om tilbud mange er glad i.",
+     "facts": [
+      "b-kutt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal dere møte flere eldre etter 2030?",
+   "when": "Før neste avtale om salg av plasser",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} i yrkesaktiv alder. I 2040 er det {per80:2040}, venter SSB.",
+    "facts": [
+     "per80:2026",
+     "per80:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Avtaler",
+     "title": "Selg plasser på korte avtaler med mulighet til å si opp",
+     "gives": "Dere får inntekten nå og kan ta plassene tilbake.",
+     "costs": "Kjøperne kan velge en tryggere avtale et annet sted.",
+     "facts": [
+      "b-plass",
+      "b-eigne"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv kameratilsyn om natten, med klare regler for personvern",
+     "gives": "Færre forstyrres i søvnen, og ansatte får tid til andre.",
+     "costs": "Noen vil oppleve det som overvåking.",
+     "facts": [
+      "b-kamera"
+     ]
+    },
+    {
+     "field": "Helse",
+     "title": "Gi trening og kvardagsrehabilitering fast plass",
+     "gives": "Flere kan klare seg hjemme lenger.",
+     "costs": "Virkningen kommer sent og er vanskelig å måle.",
+     "facts": [
+      "b-fore"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Arsvågen bli når fergen slutter?",
+   "when": "2027, når forprosjektet er ferdig",
+   "why": {
+    "kind": "analyse",
+    "text": "Rogfast er ventet å åpne i 2033. Velger dere tidlig, rekker dere å få på plass plan, vann og avløp.",
+    "facts": [
+     "b-rogfast",
+     "b-kai",
+     "b-va"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Sett av kaien til bedrifter som trenger sjø og vei",
+     "gives": "Kan gi arbeidsplasser i bygda.",
+     "costs": "Dere tar risiko før dere vet hvem som kommer.",
+     "facts": [
+      "b-kai"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Hold området åpent til trafikken og behovet er kjent",
+     "gives": "Dere låser dere ikke til feil bruk.",
+     "costs": "Andre steder langs veien kan komme først.",
+     "facts": [
+      "b-kai",
+      "b-rogfast"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag og ordførerens omtale av vedtaket 8. desember 2026, men ikke selve vedtaket. Tallene kan være endret.",
+  "Hvor mye som kommer fra Havbruksfondet i 2027, er et anslag i forslaget.",
+  "Bokn er liten. Noen få familier kan endre barnetallet og framskrivingene mye."
+ ],
+ "own_facts": {
+  "b-vedtak": {
+   "source": "b-jul",
+   "statement": "Kommunestyret vedtok budsjettet for 2027 og økonomiplanen den 8. desember 2026. Ordføreren skriver at kommuneøkonomien blir mer krevende.",
+   "quotes": [
+    "Kommunestyret vedtok i årets siste kommunestyremøte, 8. desember, budsjettet for 2027",
+    "Sjølv om kommuneøkonomien blir meir krevjande"
+   ]
+  },
+  "b-bemann": {
+   "source": "b-jul",
+   "statement": "I 2027 er det lagt inn penger til flere ansatte i barnehagen fordi det er blitt flere barn. Det er også planlagt å bygge om og oppgradere barnehagen innvendig.",
+   "quotes": [
+    "I 2027 er det lagt inn midlar til auka bemanning i barnehagen som følgje av fleire barn.",
+    "Det er òg planlagt arbeid med ombygging og oppgradering innvendig av barnehagen"
+   ]
+  },
+  "b-tak": {
+   "source": "b-bud",
+   "statement": "I budsjettforslaget står det at barnehagen når taket for hvor mange barn den kan ha, i løpet av våren. Bygges kjøkkenarealet om til lekeareal, blir det plass til flere.",
+   "quotes": [
+    "I barnehagen vil det i dag vera eit tak",
+    "på 53 born noko ein passerer i løpet av våren.",
+    "om til leikeareal vil taket vera på 68 born."
+   ]
+  },
+  "b-skule": {
+   "source": "b-bud",
+   "statement": "Rommene på barneskolen er ikke store nok til gruppene som er ventet om få år.",
+   "quotes": [
+    "Det er ikkje romma på barneskulen store nok til."
+   ]
+  },
+  "b-omfang": {
+   "source": "b-bud",
+   "statement": "Pengene som er satt av til å pusse opp barnehagen, dekker ikke nødvendigvis en videre vekst i barnetallet. Kommunestyret må vurdere hvor mye som skal gjøres.",
+   "quotes": [
+    "Kommunestyret må vurdere omfang då ei nødvendig renovering innan avsett beløp ikkje",
+    "nødvendigvis møter ei vidare auke i barnetal."
+   ]
+  },
+  "b-sak": {
+   "source": "b-bud",
+   "statement": "En sak med alternativer for barnehagebygget skal legges fram i løpet av 2027.",
+   "quotes": [
+    "I løpet av 2027 skal det leggjast fram ei sak med alternativ for gjennomføringa av"
+   ]
+  },
+  "b-havbruk": {
+   "source": "b-bud",
+   "statement": "Kommunedirektøren regnet med under halvparten så mye fra Havbruksfondet i 2027 som i 2026. Auksjonspengene kommer normalt bare annethvert år.",
+   "quotes": [
+    "Havbruksfond kr  6 770 000 kr  3 760 000 kr  9 543 766 kr  3 571 863 kr  14 200 000 kr  8 337 447 kr  9 100 000 kr  3 900 000",
+    "Havbruksfondet. Auksjon av lokalitets-biomasse er ei hending som normalt skjer annakvart år, og"
+   ]
+  },
+  "b-redda": {
+   "source": "b-bud",
+   "statement": "Årsresultatet er flere ganger blitt reddet av inntekter kommunen ikke hadde regnet med, som Havbruksfondet eller høyere skatt enn ventet.",
+   "quotes": [
+    "vart årsresultatet til kommunen gjentatte gonger redda av uventa inntekter frå blant anna",
+    "havbruksfond eller høgare skatteinntekt enn venta."
+   ]
+  },
+  "b-mal": {
+   "source": "b-bud",
+   "statement": "Forslaget ga et netto driftsresultat for 2027 under kommunens eget mål.",
+   "quotes": [
+    "Netto driftsresultat i prosent av driftsinntektene meir enn 1,75 %",
+    "Netto driftsresultat  4 005  2 274  2 121  1 984  1 882  1 884"
+   ]
+  },
+  "b-kutt": {
+   "source": "b-bud",
+   "statement": "Kommunedirektøren foreslo ingen kutt i tjenestene, men skriver at det er vanskelig å lage et forsvarlig budsjett uten å se nærmere på oppgaver loven ikke krever.",
+   "quotes": [
+    "Det vart ikkje føreslått innskrenkingar frå dagens tenestenivå.",
+    "vanskeleg å laga eit forsvarleg budsjett utan å sjå nærare på kostnader til ikkje-lovfesta oppgåver."
+   ]
+  },
+  "b-folk": {
+   "source": "b-bud",
+   "statement": "Tall fra midten av 2026 tyder på en liten nedgang i folketallet, for første gang på lenge. Veksten de siste årene kom i all hovedsak av at Bokn tok imot flyktninger.",
+   "quotes": [
+    "I 2.kvartal 2026 hadde Bokn kommune 903 innbyggarar. For første gong på lengre tid tyder dette ein",
+    "liten nedgang i folketalet. Veksten dei siste åra kom i all hovudsak av at Bokn har teke imot"
+   ]
+  },
+  "b-plass": {
+   "source": "b-bud",
+   "statement": "For å få budsjettet for 2027 i balanse regnet kommunedirektøren med å selge mer enn tre sykehjemsplasser til andre kommuner, litt flere enn i dag.",
+   "quotes": [
+    "For å oppnå budsjettbalanse i 2027 må det leggjast til grunn sal av",
+    "omsorgsplassar tilsvarande 3,41 heilårsplassar. Dette inneber at dagens sal av tre plassar blir"
+   ]
+  },
+  "b-eigne": {
+   "source": "b-bud",
+   "statement": "Salget av plasser forutsetter at kommunen til enhver tid har nok plasser til egne innbyggere.",
+   "quotes": [
+    "Kommunen må til kvar tid sikre tilstrekkeleg kapasitet til eigne innbyggjarar og"
+   ]
+  },
+  "b-kamera": {
+   "source": "b-bud",
+   "statement": "Kommunen ønsker kameratilsyn på alle pasientrom på sykehjemmet. Det krever utstyr, opplæring og gode rutiner for personvern.",
+   "quotes": [
+    "Kommunen ønskjer å innføre kameraovervaking på alle pasientrom ved institusjonen.",
+    "Tiltaket krev investering i nødvendig teknologi, opplæring av tilsette og gode rutinar"
+   ]
+  },
+  "b-fore": {
+   "source": "b-bud",
+   "statement": "Kvardagsrehabilitering, balansegrupper og hjemmebesøk til eldre skal føres videre i 2027.",
+   "quotes": [
+    "Følgjande tiltak blir prioriterte og vidareførte i 2027:",
+    "Balansegrupper og trening for eldre",
+    "Kvardagsrehabiliteringsteam"
+   ]
+  },
+  "b-ikt": {
+   "source": "b-bud",
+   "statement": "Fra nyttår har kommunen ikke egen IKT-sjef. Kommunen har snakket med Haugaland IKT om å overføre IT-driften. Skal Bokn bli medeier, må kommunestyrene i alle kommunene som er med, behandle saken.",
+   "quotes": [
+    "No står me i ein situasjon der me frå nyttår ikkje har IKT-sjef, og me har gjennom 2026",
+    "vore i dialog med Haugaland IKT for å sjå om me kan overføre IT-drifta til dei.",
+    "IKT, må kommunestyret i alle involverte kommunar handsame sak om ny eigarstruktur i Haugaland"
+   ]
+  },
+  "b-kai": {
+   "source": "b-bud",
+   "statement": "Et forprosjekt om hva Arsvågen fergekai skal brukes til, skal avsluttes i 2027. Karmsund havn er med.",
+   "quotes": [
+    "Basert på ein moglegheitsstudie har Bokn kommune starta eit forprosjekt om etterbruk av Arsvågen",
+    "vart vunnen som samarbeidspartnar for prosjektet, som skal vidareførast og avsluttast i 2027."
+   ]
+  },
+  "b-rogfast": {
+   "source": "b-rog",
+   "statement": "Statens vegvesen skriver at Rogfast åpner i 2033 dersom alt går etter planen.",
+   "quotes": [
+    "Dersom alt går etter planen vil Rogfast åpne i 2033."
+   ]
+  },
+  "b-va": {
+   "source": "b-bud",
+   "statement": "Store investeringer i vann og avløp krever både penger og folk, og påvirker hva kommunen ellers kan bygge.",
+   "quotes": [
+    "Store investeringar i vatn og avløp vil påverke handlingsrommet for andre investeringar og krev både",
+    "økonomiske og administrative ressursar."
+   ]
+  },
+  "b-veg": {
+   "source": "b-bud",
+   "statement": "Bokn bruker langt mindre på kommunale veier enn nabokommunene og har et stort etterslep. Også eldre kommunale bygg har etterslep.",
+   "quotes": [
+    "Bokn kommune brukar langt mindre midlar til drift og vedlikehald av kommunale vegar enn",
+    "Dei eldre kommunale bygningane i Bokn er prega av eit vedlikehaldsetterslep."
+   ]
+  }
+ },
+ "own_sources": {
+  "b-bud": {
+   "publisher": "Bokn kommune",
+   "title": "Budsjett 2027 og økonomiplan 2028–2030, kommunedirektørens forslag",
+   "url": "https://www.bokn.kommune.no/_f/p1/iac7c2ade-6150-4683-9a6a-54e359e07c34/budsjett-og-plan-2027-bokn-kommune.pdf",
+   "read_on": "2026-12-24"
+  },
+  "b-jul": {
+   "publisher": "Bokn kommune",
+   "title": "Julehelsing frå ordføraren",
+   "url": "https://www.bokn.kommune.no/nyhende-2/julehelsing-fra-ordforaren.30665.aspx",
+   "read_on": "2026-12-24"
+  },
+  "b-rog": {
+   "publisher": "Statens vegvesen",
+   "title": "E39 Rogfast",
+   "url": "https://www.vegvesen.no/vegprosjekter/europaveg/e39rogfast/",
+   "read_on": "2026-12-24"
+  }
+ }
+}
