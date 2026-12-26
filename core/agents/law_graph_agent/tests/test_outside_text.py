@@ -176,6 +176,7 @@ def test_a_name_that_was_read_and_may_not_be_shown_is_taken_out(held, text, show
     "Kari Prøvesen og Ola Prøvemann.",                                   # a name nobody has read
     "Etter en søknad fra Kari Prøvesen og Etnavn Prøvemann, inngitt",    # an applicant nobody has read, with a given name the rule does not know
     "Kari Prøvesen. Senere skrev Prøvesen til dem.",                     # the surname stands alone in what is left
+    "Kari Prøvesen. Senere skrev Kari til dem.",                         # and the given name (issue #843)
     "Kari Prøvesen, født 1. januar 1900",
     "Kari Prøvesen. Passport no. A1234567",
 ])
@@ -185,10 +186,28 @@ def test_the_whole_text_is_still_held_back_when_more_than_the_name_is_in_it(held
     assert is_about_private_persons("Vedlegg", without_held_names(text, HELD_IN + "-1")[0], 0, HELD_IN + "-1")
 
 
+@pytest.mark.parametrize("cell, held", [
+    ("Etnavn Prøvemann, Veien 1, Oslo", True),                           # a given name the name rule does not know
+    ("Etnavn Prøvemann, 1 rue de Paris, 75001 Paris, France", True),     # what shows an organisation stands in the address alone
+    ("Et Selskap SA, Veien 1, Oslo og Etnavn Prøvemann, Veien 2, Oslo", True),
+    ("Et Selskap SA, Veien 1, Oslo, og Etnavn Prøvemann, Veien 2, Oslo", True),
+    ("Et Selskap SA og Etnavn Prøvemann, Veien 1, Oslo", True),
+    ("Et Selskap SA, Veien 1, Oslo", False), ("Danone, Veien 1, Oslo", False), ("", False),
+])
+def test_an_applicant_in_a_table_that_may_be_a_person_holds_it_back(cell, held):   # issue #843
+    for heading in ("Søker – adresse", "Søkjar – adresse", "Søker"):
+        table = f"Søknad | {heading} | Påstand\nArtikkel 14 | {cell} | En påstand"
+        assert is_about_private_persons("Vedlegg", table, 1, HELD_IN) is held, heading
+    other = f"Søknad | Påstand | Søker\nArtikkel 14 | {cell} | Danone"   # not in the applicant's column
+    assert not is_about_private_persons("Vedlegg", other, 1, HELD_IN)
+    assert not is_about_private_persons("Vedlegg", f"Søknad | Søker\n1 | Danone\nNy tabell\nVare | Sted\n1 | {cell}", 2, HELD_IN)   # another table
+
+
 def test_an_applicant_in_a_table_is_taken_out_as_in_the_recital(monkeypatch):   # numbers 5 and 37 in #834
     text = "Søknad | Søker – adresse | Påstand\nArtikkel 14 | Firma Int og Firma Holland, Veien 26, Oslo | En påstand"
     assert without_held_names(text, HELD_IN) == (text, 0)
     monkeypatch.setitem(NAMES_HELD, HELD_IN, ("an applicant no register has under that name", mark_of("Firma Int")))
+    monkeypatch.setitem(NAMES_READ, HELD_IN, ("n: a word in a company's name that is shown", mark_of("Firma")))
     shown = text.replace("Firma Int", NAME_LEFT_OUT)
     assert without_held_names(text, HELD_IN) == (shown, 1) and not is_about_private_persons("Vedlegg", shown, 1, HELD_IN)
     more = text + "\nArtikkel 14 | Kari Prøvesen, Oslo | En påstand"   # a name nobody has read holds the whole table back
