@@ -690,6 +690,7 @@ async function staticApi(path, params) {
     return envelope(await file("kostra_functions.json").catch(missing("Dette bygget har ingen KOSTRA-funksjoner")), "kostra_functions");
   }
   // The topics a member of a kommunestyre can choose: all of them, one kommune by kommune, or one kommune topic by topic.
+  if (parts[0] === "scenario-laws") return envelope(await file("scenario_laws.json").catch(missing("Dette bygget har ingen valg fra simulatoren")), "scenario_laws");
   if (parts[0] === "budget-ties") return envelope(await file("budget_ties.json").catch(missing("Dette bygget har ingen koblinger mellom lov og statsbudsjett")), "budget_ties");
   if (parts[0] === "topics" && !parts[1]) return envelope(await file("topics.json").catch(missing("Dette bygget har ikke tall for temaene")), "topics");
   if (parts[0] === "topics" && parts[2] === "kommuner") return envelope(await file("topics/" + encodeURIComponent(parts[1]) + ".json").catch(missing("Dette bygget har ikke temaet " + parts[1])), "topic_kommuner");

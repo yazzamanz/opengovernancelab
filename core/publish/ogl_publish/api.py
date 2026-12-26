@@ -2408,11 +2408,14 @@ TOPIC_TEXTS_ARE = ("What kommunestyret decides, the questions beside a figure, a
                    "No way is ranked or called the best. People decide.")
 BUDGET_TIES_ARE = ("An AI model paired laws, chapters of laws and sections with the posts of the state budget that pay for what they are about. The pairs are unreviewed. The money of a post is for the whole post and never the cost of a section. "
                    "Most laws have no pair, which does not mean that they cost nothing. A pair is left out when the newest budget has given the post another title.")
+SCENARIO_LAWS_ARE = ("The choices are the simulator's. An AI model read which sections a choice touches, and whether the law must change, allows it today, leaves it to the Storting each year, or is bound by an international agreement. "
+                     "The ties are unreviewed and not complete: a section that is not named can still be touched, and regulations are not read yet. No legal advice.")
+SCENARIO_LAW_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "meaning": "ties between a choice in the simulator and a section, made by an AI model; generated_by names it"}
 BUDGET_TIE_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "meaning": "pairs of law and state budget made by an AI model; generated_by names it"}
 
 
 def budget_ties_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
-    return [{**row, "posts": json.loads(row["posts"]) if row["posts"] else None} for row in map(dict, db.execute('SELECT * FROM "budget_tie" ORDER BY document_id, id'))]
+    return [{**row, "posts": json.loads(row["posts"]) if row["posts"] else None, "generated_by": json.loads(row["generated_by"])} for row in map(dict, db.execute('SELECT * FROM "budget_tie" ORDER BY document_id, id'))]
 
 
 def budget_ties(request: Request) -> Answer:
@@ -2420,6 +2423,22 @@ def budget_ties(request: Request) -> Answer:
     if not _has_table(request.db, "budget_tie"):
         raise ApiError(404, "this build has no pairs of law and state budget")
     return Answer(budget_ties_of(request.db), ("budget_tie",), statements=BUDGET_TIE_STATEMENTS, caveats=(BUDGET_TIES_ARE,))
+
+
+def scenario_laws_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Each choice in the simulator with the sections it touches, as the ties stand in the file."""
+    ties: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in map(dict, db.execute('SELECT l.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title '
+                                    'FROM "scenario_law" l JOIN "section" s ON s.id = l.section_id JOIN "document" d ON d.id = l.document_id ORDER BY l.ordinal')):
+        ties.setdefault((row["world"], row["choice"]), []).append({**{k: v for k, v in row.items() if k not in ("world", "choice", "ordinal")}, "generated_by": json.loads(row["generated_by"])})
+    return [{**{k: v for k, v in row.items() if k != "ordinal"}, "laws": ties.get((row["world"], row["choice"]), [])} for row in map(dict, db.execute('SELECT * FROM "scenario_choice" ORDER BY ordinal'))]
+
+
+def scenario_laws(request: Request) -> Answer:
+    """What a choice in the simulator touches in the law, for the scenarios in Lovlab."""
+    if not _has_table(request.db, "scenario_choice"):
+        raise ApiError(404, "this build has no choices from the simulator")
+    return Answer(scenario_laws_of(request.db), ("scenario_choice", "scenario_law", "section", "document"), statements=SCENARIO_LAW_STATEMENTS, caveats=(SCENARIO_LAWS_ARE,))
 
 
 TOPIC_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables on topics this project has defined; the texts are a language model's, carry their own mark and are unreviewed"}
@@ -3631,6 +3650,8 @@ NORWEGIAN: dict[str, str] = {
     BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                            "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
                            "Det er mennesker som bestemmer."),
+    SCENARIO_LAWS_ARE: ("Valgene er simulatorens. KI har lest hvilke paragrafer et valg berører, og om loven må endres, åpner for det i dag, lar Stortinget bestemme det hvert år eller er bundet av en internasjonal avtale. "
+                        "Ingen har validert koblingene, og de er ikke komplette: En paragraf som ikke er nevnt, kan likevel bli berørt, og forskrifter er ikke lest ennå. Dette er ikke juridisk rådgivning."),
     BUDGET_TIES_ARE: ("KI har koblet lover, kapitler i lover og paragrafer til de postene i statsbudsjettet som betaler for det de handler om. Ingen har validert koblingene. Beløpet gjelder hele posten og er aldri det en paragraf koster. "
                       "De fleste lovene er ikke koblet, og det betyr ikke at de er gratis. En kobling er utelatt når posten har fått et annet navn i det nyeste budsjettet."),
     TOPICS_ARE: ("Temaene er prosjektets egen inndeling av KOSTRA-funksjoner og lover. Tallene er SSBs nøkkeltall (KOSTRA), som kommunene selv rapporterer. Der det står at vi har regnet, har vi delt tallet på antall innbyggere. "
@@ -4129,6 +4150,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     BACKGROUND_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI og ikke validert av noen.",
+    SCENARIO_LAWS_ARE: "Koblingen mellom valg og paragraf er laget av KI, er ikke validert og er ikke komplett.",
     BUDGET_TIES_ARE: "Koblingen mellom lov og statsbudsjett er laget av KI og er ikke validert, og beløpet gjelder hele posten.",
     TOPICS_ARE: "Tallene er SSBs, størrelsesgruppene er prosjektets, og høyt eller lavt er ingen dom over kommunen.",
     TOPIC_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI for alle kommuner og ikke validert av noen.",
@@ -4299,6 +4321,7 @@ ROUTES: tuple[Route, ...] = (
           kommuner, (), SIDE_BY_SIDE_TABLES),
     Route("/v1/kommuner/{code}", "One kommune as a whole: SSB's key figures of its economy beside the country's, and its residents today and projected",
           kommune, (), KOMMUNE_TABLES),
+    Route("/v1/scenario-laws", "The choices in the simulator, each with the sections it touches and how: an AI model's ties, unreviewed", scenario_laws, (), ("scenario_choice", "scenario_law")),
     Route("/v1/budget-ties", "Which posts of the state budget pay for what a law, a chapter of it or a section is about: an AI model's pairs, unreviewed", budget_ties, (), ("budget_tie",)),
     Route("/v1/topics", "The topics a member of a kommunestyre can choose: SSB's key figures for the country and for kommuner of each size, the laws, and what a language model asks and proposes, "
           "unreviewed (issue #753)", topics, (), TOPIC_TABLES),

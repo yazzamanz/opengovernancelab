@@ -12,15 +12,15 @@ import pytest
 from ogl_publish.api import Api
 from ogl_publish.build import Input, sha256_of
 from ogl_publish.export import export
-from ogl_publish.steps import budgetties
+from ogl_publish.steps import budgetties, modeltext
 from ogl_publish.store import load
 
 from test_publish import get, make_build
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "site" / "portal" / "src" / "lab_money.js").read_text("utf-8")
-SOURCE = json.loads(budgetties.FILE.read_text("utf-8"))
-TIE = {"id": "budget-tie:t", "document_id": "law:2001-01-01-1", "law_chapter": None, "section_number": None, "side": "spending", "budget_chapter": "0100", "chapter_title": "Tiltak", "posts": [{"post": 1, "title": "Drift"}], "why": "Begge gjelder tiltak."}
+TIES = [d for d in map(json.loads, (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()) if d["kind"] == budgetties.KIND]
+TIE = {"id": "budget-tie-t", "kind": budgetties.KIND, "written_on": "2026-12-26", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed", "document_id": "law:2001-01-01-1", "law_chapter": None, "section_number": None, "side": "spending", "budget_chapter": "0100", "chapter_title": "Tiltak", "posts": [{"post": 1, "title": "Drift"}], "why": "Begge gjelder tiltak."}
 
 
 @pytest.fixture(scope="module")
@@ -55,8 +55,8 @@ def test_the_arithmetic(told):
 
 
 def test_every_pair_in_the_file_names_its_model_is_unreviewed_and_is_for_a_law_of_its_own():
-    about, ties = SOURCE["about"], SOURCE["ties"]
-    assert about["generated_by"] and about["review_status"] == "unreviewed" and len({t["id"] for t in ties}) == len(ties) >= 50
+    ties = TIES
+    assert [t["id"] for t in ties if budgetties.made_wrong(t)] == [] and len({t["id"] for t in ties}) == len(ties) >= 50
     assert all(t["why"].endswith(".") and len(t["budget_chapter"]) == 4 and not (t["law_chapter"] and t["section_number"]) for t in ties)
     assert not any(ch.isdigit() and " kr" in t["why"] for t in ties for ch in t["why"])   # no amount is written into the file: amounts are the budget's
     sfo = next(t for t in ties if t["section_number"] == "4-5")
@@ -64,21 +64,21 @@ def test_every_pair_in_the_file_names_its_model_is_unreviewed_and_is_for_a_law_o
     assert "betaler ikke de gratis timene" in sfo["why"] and sfo["posts"][0]["title"] == "Tilskudd til SFO i levekårsutsatte områder"
 
 
-def built(folder: Path, *ties: dict, about: dict = SOURCE["about"], budget: list[dict] | None = None):
+def built(folder: Path, *ties: dict, budget: list[dict] | None = None):
     build = make_build(folder)
     if budget is not None:
         build.tables[budgetties.BUDGET], build._rows[budgetties.BUDGET] = None, budget
-    path = folder / "ties.json"
-    path.write_text(json.dumps({"about": about, "ties": list(ties)}), "utf-8")
-    build.inputs.append(Input(name=budgetties.INPUT, path=str(path), source=budgetties.SOURCE, licence="Apache-2.0", licence_verified=False, attribution=budgetties.ATTRIBUTION))
-    build.input_sha256[budgetties.INPUT] = sha256_of(path)
+    path = folder / "drafts.jsonl"
+    path.write_text("\n".join(map(json.dumps, ties)), "utf-8")
+    build.inputs.append(Input(name=modeltext.INPUT, path=str(path), source="drafts", licence="Apache-2.0", licence_verified=False, attribution="utkast"))
+    build.input_sha256[modeltext.INPUT] = sha256_of(path)
     budgetties.run(build, {})
     return build
 
 
 def test_a_law_the_build_does_not_have_is_left_out_and_noted_and_the_answers_are_the_same_from_both(tmp_path: Path):
-    build = built(tmp_path, TIE, {**TIE, "id": "budget-tie:gone", "document_id": "law:1900-01-01-1"})
-    assert build.notes["budget_ties"] == {"pairs": 1, "law_or_section_not_in_the_build": ["budget-tie:gone"], "the_budget_has_other_titles": []}
+    build = built(tmp_path, TIE, {**TIE, "id": "budget-tie-gone", "document_id": "law:1900-01-01-1"})
+    assert build.notes["budget_ties"] == {"pairs": 1, "law_or_section_not_in_the_build": ["budget-tie-gone"], "the_budget_has_other_titles": []}
     served = load(build.write(tmp_path / "builds"), tmp_path / "served")
     body = get(Api(served), "/v1/budget-ties")
     export(served, tmp_path / "dist", ROOT / "site" / "portal")
@@ -87,8 +87,14 @@ def test_a_law_the_build_does_not_have_is_left_out_and_noted_and_the_answers_are
 
 
 def test_a_pair_without_its_mark_stops_the_build(tmp_path: Path):
-    build = built(tmp_path, TIE, about={**SOURCE["about"], "review_status": "reviewed"})
-    assert any(c["check"] == budgetties.MARKING and not c["passed"] for c in build.checks)
+    build = built(tmp_path, {**TIE, "review_status": "reviewed"})
+    assert any(c["check"].startswith("budget ties") and not c["passed"] for c in build.checks)
+
+
+def test_the_pairs_pass_the_guard_for_text_a_model_wrote(tmp_path: Path):
+    build = built(tmp_path, TIE)
+    modeltext.guard(build, {})
+    assert [c["check"] for c in build.checks if not c["passed"]] == []
 
 
 def test_a_pair_is_left_out_when_the_number_of_the_post_is_used_for_something_else():

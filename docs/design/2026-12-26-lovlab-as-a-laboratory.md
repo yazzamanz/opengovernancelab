@@ -80,3 +80,9 @@ The owner asked for the lab to use the same money figures as the pyramid. Step 4
 None of the three is the cost of a section. The lab does not guess what a change of the text costs: the percent is the reader's own.
 
 A trap found on the way: the older pairs in `core/ontology/ogl_ontology/budget/data/state_budget_links.csv` tie opplæringslova § 4-5 to chapter 225 post 62 as free half days in SFO. In the budgets for 2026 and 2027 that post is a grant to SFO in areas with poor living conditions, and the free hours are paid through the general grant. So each new pair names the titles it was made for, and the build drops it when the titles change.
+
+## Scenarios
+
+The owner on 26 December 2026: "integrate it with lovlab to make it possible to explore scenarios and what laws and regulations must change". The page `#lab/scenario/<code>` takes a set of choices from the simulator and shows, for each, the sections an AI model tied to it, in four groups: the law must change, an international agreement sets limits, the Storting decides it each year, and the law allows it today. Each section opens in the lab, where the reader writes a new wording. Without a code the page lists the choices, so it can be used before the simulator is on the portal.
+
+Lovlab never turns a wording into a number, and the simulator never turns a number into a wording: the reader does both. The ties are unreviewed. Regulations are not in the first file. The link back to the simulator comes with the simulator's own page.

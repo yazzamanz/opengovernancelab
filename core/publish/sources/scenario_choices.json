@@ -1,0 +1,234 @@
+{
+ "choices": [
+  {
+   "world": "n",
+   "choice": "oil",
+   "title": "Olje og gass",
+   "unit": "ganger dagens tempo",
+   "goal": "resources",
+   "today": 1,
+   "least": 0,
+   "most": 2
+  },
+  {
+   "world": "n",
+   "choice": "catch",
+   "title": "Fiske etter torsk og sild",
+   "unit": "ganger rådet fra forskerne",
+   "goal": "environment",
+   "today": 1.05,
+   "least": 0.6,
+   "most": 1.8
+  },
+  {
+   "world": "n",
+   "choice": "fish",
+   "title": "Fiskeoppdrett",
+   "unit": "% vekst i året",
+   "goal": "value",
+   "today": 1.5,
+   "least": 0,
+   "most": 5
+  },
+  {
+   "world": "n",
+   "choice": "farm",
+   "title": "Mat fra norske gårder",
+   "unit": "% vekst i året",
+   "goal": "needs",
+   "today": 0.5,
+   "least": -1,
+   "most": 3
+  },
+  {
+   "world": "n",
+   "choice": "power",
+   "title": "Ny kraft",
+   "unit": "TWh i året",
+   "goal": "needs",
+   "today": 2.4,
+   "least": 0,
+   "most": 6
+  },
+  {
+   "world": "n",
+   "choice": "industry",
+   "title": "Ny kraftkrevende industri",
+   "unit": "TWh i året",
+   "goal": "value",
+   "today": 2,
+   "least": 0,
+   "most": 5
+  },
+  {
+   "world": "n",
+   "choice": "climate",
+   "title": "Kutt i klimagasser",
+   "unit": "% i året",
+   "goal": "environment",
+   "today": 2,
+   "least": 0,
+   "most": 8
+  },
+  {
+   "world": "n",
+   "choice": "protect",
+   "title": "Sikring mot flom og skred",
+   "unit": "mrd. kr i året",
+   "goal": "environment",
+   "today": 0,
+   "least": 0,
+   "most": 6
+  },
+  {
+   "world": "n",
+   "choice": "tollFood",
+   "title": "Ekstra toll på mat",
+   "unit": "%",
+   "goal": "trade",
+   "today": 0,
+   "least": 0,
+   "most": 40
+  },
+  {
+   "world": "n",
+   "choice": "tollGoods",
+   "title": "Ekstra toll på biler, klær og andre ferdige varer",
+   "unit": "%",
+   "goal": "trade",
+   "today": 0,
+   "least": 0,
+   "most": 25
+  },
+  {
+   "world": "n",
+   "choice": "tollInput",
+   "title": "Ekstra toll på maskiner og materialer",
+   "unit": "%",
+   "goal": "trade",
+   "today": 0,
+   "least": 0,
+   "most": 25
+  },
+  {
+   "world": "n",
+   "choice": "tax",
+   "title": "Skatter",
+   "unit": "% av økonomien, mot i dag",
+   "goal": "resources",
+   "today": 0,
+   "least": -6,
+   "most": 10
+  },
+  {
+   "world": "n",
+   "choice": "pension",
+   "title": "Senere pensjon",
+   "unit": "år",
+   "goal": "resources",
+   "today": 0,
+   "least": 0,
+   "most": 4
+  },
+  {
+   "world": "n",
+   "choice": "tech",
+   "title": "KI og digitale hjelpemidler i omsorgen",
+   "unit": "% spart tid i året",
+   "goal": "needs",
+   "today": 0.2,
+   "least": 0,
+   "most": 1.5
+  },
+  {
+   "world": "n",
+   "choice": "migration",
+   "title": "Netto innvandring",
+   "unit": "ganger SSBs hovedalternativ",
+   "goal": "resources",
+   "today": 1,
+   "least": 0,
+   "most": 2
+  },
+  {
+   "world": "k",
+   "choice": "sfo4",
+   "title": "Gratis SFO på 4. trinn i de mindre sentrale kommunene",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "sfoall",
+   "title": "Gratis SFO på 4. trinn i hele landet",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "sfo0",
+   "title": "Ta bort gratis SFO på 1. til 3. trinn",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "kin200",
+   "title": "Barnehage 200 kroner billigere i måneden",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "kin0",
+   "title": "Gratis barnehage for alle",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "homework",
+   "title": "Ta bort plikten til å tilby leksehjelp",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "small",
+   "title": "Plikt til små grupper for de yngste elevene",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  },
+  {
+   "world": "k",
+   "choice": "master",
+   "title": "Tilbake til det strenge utdanningskravet i barnevernet",
+   "unit": null,
+   "goal": "needs",
+   "today": 0,
+   "least": 0,
+   "most": 1
+  }
+ ]
+}
