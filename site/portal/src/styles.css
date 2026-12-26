@@ -97,14 +97,13 @@
      something in it, and the button with the magnifying glass. The list of suggestions opens under it. In the header the
      label is for a screen reader and the field says what it is for. */
   .finder { position: relative; min-width: 0; }
-  .finder .bar { display: flex; align-items: center; height: 44px; border: 1px solid var(--soft); border-radius: 22px; background: var(--bg); }
-  .finder .bar:hover { border-color: var(--accent); }
-  .finder .bar input[type=search] { flex: 1 1 0; width: 0; min-width: 0; min-height: 0; height: 100%; border: 0; border-radius: 22px 0 0 22px; background: none; padding: 0 4px 0 18px; font-size: 1rem; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+  .finder .bar { position: relative; height: 44px; }
+  .finder .bar input[type=search] { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 22px; padding: 0 40px 0 18px; font-size: 1rem; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+  .finder .bar input[type=search]:not(:placeholder-shown) { padding-right: 84px; } .finder .bar input:hover { border-color: var(--accent); } .finder .bar input:focus-visible { border-radius: 22px; box-shadow: none; }
   .finder input[type=search]::-webkit-search-cancel-button { display: none; }
   .finder input[type=search]::placeholder { font-size: .92rem; color: var(--soft); opacity: 1; }
-  .finder .bar:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; } .finder .bar input:focus-visible { outline: 0; box-shadow: none; }
-  .finder .bar button { flex: none; display: grid; place-items: center; width: 44px; height: 42px; min-height: 0; padding: 0; border: 0; border-radius: 0 21px 21px 0; background: none; color: var(--link); }
-  .finder .bar button:hover { background: var(--tint); } .finder .bar .clear { width: 36px; border-radius: 21px; color: var(--soft); } .finder .bar input:placeholder-shown ~ .clear { display: none; }
+  .finder .bar button { position: absolute; right: 1px; top: 1px; display: grid; place-items: center; width: 44px; height: 42px; min-height: 0; padding: 0; border: 0; border-radius: 0 21px 21px 0; background: none; color: var(--link); }
+  .finder .bar button:hover { background: var(--tint); } .finder .bar .clear { right: 45px; width: 36px; border-radius: 21px; color: var(--soft); } .finder .bar input:placeholder-shown ~ .clear { display: none; }
   .finder .clear::before, .finder .clear::after { content: ""; grid-row: 1; grid-column: 1; width: 16px; border-top: 2px solid currentColor; transform: rotate(45deg); } .finder .clear::after { transform: rotate(-45deg); }
   .glass { position: relative; width: 20px; height: 20px; } .glass::before { content: ""; box-sizing: border-box; position: absolute; left: 1px; top: 1px; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 50%; }
   .glass::after { content: ""; position: absolute; left: 13px; top: 12px; width: 8px; border-top: 2px solid currentColor; transform-origin: 0 0; transform: rotate(45deg); }
@@ -171,7 +170,7 @@
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; } .top.open #meny .home a { display: flex; } .top.open #meny .home span { position: static; width: auto; height: auto; clip-path: none; }
     nav li.tool.first { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); }
-    #search { flex: 1 1 calc(100% - 58px); } .finder .bar input[type=search] { padding-left: 14px; padding-right: 0; } #search input[type=search]::placeholder { font-size: .84rem; } #search .suggest { right: -58px; }   /* the list is as wide as the row, also under the role */
+    #search { flex: 1 1 calc(100% - 58px); } .finder .bar input[type=search] { padding-left: 14px; } #search input[type=search]::placeholder { font-size: .82rem; } #search .suggest { right: -58px; }   /* the list is as wide as the row, also under the role */
     .top .lens .rolename, .top .lens .chevron { display: none; } .lens #vis-som { width: 46px; padding: 0; justify-content: center; }
     .tools #tema, .about-row nav { display: none; } .top.open .tools #tema { display: inline-flex; } .top.open .about-row nav { display: revert; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
@@ -262,7 +261,8 @@
   details.roles { margin: 10px 0 0; } details.roles > div { margin-top: 10px; }
   .roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch { max-width: 44rem; margin: 18px 0 8px; } .startsearch label { display: block; font-weight: 500; margin-bottom: 6px; }
-  .startsearch .bar { height: 52px; border-radius: 26px; } .startsearch .bar button { height: 50px; width: 52px; border-radius: 0 25px 25px 0; } .startsearch .bar .clear { width: 40px; border-radius: 25px; } .startsearch .bar input[type=search] { font-size: 1.1rem; }
+  .startsearch .bar { height: 52px; } .startsearch .bar button { height: 50px; width: 52px; border-radius: 0 25px 25px 0; } .startsearch .bar .clear { right: 53px; width: 40px; border-radius: 25px; }
+  .startsearch .bar input[type=search], .startsearch .bar input:focus-visible { border-radius: 26px; } .startsearch .bar input[type=search] { font-size: 1.1rem; padding-right: 54px; } .startsearch .bar input[type=search]:not(:placeholder-shown) { padding-right: 96px; }
   .examples { margin: 0 0 8px; }
   .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
   @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
