@@ -48,12 +48,12 @@ ASKED = (
            "Barn i familier med lav inntekt", "Barn og unge under 18 år i husholdninger med inntekt under 60 prosent av medianen i landet, over tre år", "higher",
            "Hva det koster å bo, varierer mye mellom kommunene. Tallet er derfor ikke et enkelt mål på velferd.", ties=(OVERVIEW, STRATEGY)),
     _asked(806, "i3N0KFT6BnAVWmKSPDB4z7rKNSNlzW-dI5lQLURfrCE", {"KJONN": "0", "SPM_ID": "479", "TRINN": "7", "MEASURE_TYPE": "MEIS"}, "bullying",
-           "Elever i 7. trinn som blir mobbet", "Elever på 7. trinn som har opplevd mobbing fra andre elever de siste månedene, snitt av tre skoleår", "higher",
+           "Elever i 7. trinn som blir mobbet", "Elever på 7. trinn som har opplevd mobbing fra andre elever de siste månedene, snitt av tre skoleår (standardisert)", "higher",
            "Tallet er elevenes egne svar i Elevundersøkelsen. " + SMALL, basis="survey"),
     _asked(348, "TJ2C40t6vUWQoE1Hkb6aCHgVxcKi_FIsx1kDkPGkplU", {"KJONN": "0", "ALDER": "1_6", "NIVA_PLAGET": "ganske_veldigmyeplaget", "SOES": "0", "MEASURE_TYPE": "MEIS"}, "loneliness",
-           "Ungdommer som er mye plaget av ensomhet", "Elever på ungdomsskolen som svarer at de har vært ganske eller veldig mye plaget av å føle seg ensomme siste uke", "higher", PUPILS, basis="survey"),
+           "Ungdommer som er mye plaget av ensomhet", "Elever på ungdomsskolen som svarer at de har vært ganske eller veldig mye plaget av å føle seg ensomme siste uke (standardisert)", "higher", PUPILS, basis="survey"),
     _asked(375, "9kTwiAUHExdmpCeHdEb25CNwCqYyhXKZio-PrwP7YbQ", {"KJONN": "0", "ALDER": "1_6", "LOKALTILBUD": "svaertnoksabra", "SOES": "0", "MEASURE_TYPE": "MEIS"}, "meeting-places",
-           "Ungdommer som er fornøyd med steder å møtes", "Elever på ungdomsskolen som synes tilbudet av lokaler for å treffe andre unge på fritida er svært eller nokså bra", "lower", PUPILS, basis="survey"),
+           "Ungdommer som er fornøyd med steder å møtes", "Elever på ungdomsskolen som synes tilbudet av lokaler for å treffe andre unge på fritida er svært eller nokså bra (standardisert)", "lower", PUPILS, basis="survey"),
     _asked(370, "FEh3FmY9SjEIMKlfUdTVsYEpvPANOd8zuBYrEh1pBhU", {"KJONN": "0", "ALDER": "15_24", "KODEGRUPPE": "P01_P29ogP70_P99", "MEASURE_TYPE": "MEIS"}, "mental-health-young",
            "Unge som har søkt hjelp for psykiske plager", "Innbyggere mellom 15 og 24 år som har vært hos fastlege eller legevakt med psykiske symptomer og lidelser i løpet av året, per 1000 (standardisert)", "higher",
            "Et høyt tall kan bety at flere har det vanskelig, men også at det er lett å få time hos legen.", unit="per 1000"),
@@ -92,7 +92,8 @@ def rows_of(name: str, dataset: dict[str, Any]) -> tuple[list[Row], tuple[tuple[
         have = [y for y in sorted(by_year) if not isinstance(by_year[y], str)][-YEARS:]
         last = max(by_year)
         out += [Row(name, code, years[y], value=round(by_year[y], 1)) for y in have]
-        if not have:
+        # The newest period is hidden or missing: said, also when an older figure stands, so that nobody takes that one for the newest.
+        if isinstance(by_year[last], str) and (not have or not isinstance(given.get("0", {}).get(last, ""), str)):
             out.append(Row(name, code, years[last], mark=MARKS[by_year[last]]))
     country = tuple((years[y], round(v, 1)) for y, v in sorted(given.get("0", {}).items()) if not isinstance(v, str))
     if not country:
@@ -114,5 +115,6 @@ def read(get: Callable[..., Any] = http_json) -> Found:
         rows += found
         measures.append(Measure(**{**vars(a.measure), "country": country}))
     return Found(source="folkehelse", read_from=[f"{API}{a.table}/data" for a in ASKED], licence=None, licence_verified=False,
-                 licence_evidence="No licence is stated on the pages of the statistics bank or in its API (read on 2026-12-25). It is a public body's own statistics.",
+                 licence_evidence="The API's own description (https://statistikk-data.fhi.no/swagger/OpenApi_v1/swagger.json, info.license, read on 2026-12-26) names NLOD 2.0. "
+                 "It does not say whether that covers the figures too, and no page of the bank was found that does. It is a public body's own statistics.",
                  attribution="Kilde: Helsedirektoratet, Folkehelsestatistikk", measures=measures, rows=rows)

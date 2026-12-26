@@ -630,10 +630,11 @@ def _health(outlook: list[dict[str, Any]], name: str) -> list[str]:
     """How people in the kommune are doing, beside the country, from Helsedirektoratet's statistics."""
     rows = []
     for m in (m for m in outlook if m["topic"] == "health"):
-        now, country = m["figures"][-1], dict(m["country"])
+        last, country = m["figures"][-1], dict(m["country"])
+        now = next((f for f in reversed(m["figures"]) if f["value"] is not None), last)   # a newer period without a figure is said beside it
         beside = country.get(now["period"])
         rows.append([f'<a href="{escape(m["page"])}">{escape(m["label"])}</a><br>{escape(m["asked"])}. {escape(m["note"] or "")}', escape(now["mark"]) if now["value"] is None else f'{number(now["value"])} {escape(m["unit"])}',
-                     "–" if beside is None or now["value"] is None else f'{number(beside)} {escape(m["unit"])}', escape(now["period"])])
+                     "–" if beside is None or now["value"] is None else f'{number(beside)} {escape(m["unit"])}', escape(now["period"]) + ("" if last is now else f'<br>{escape(last["period"])}: {escape(last["mark"])}')])
     return rows and ['<h2 id="folkehelse">Hvordan folk har det</h2>', table("Helsedirektoratets folkehelsestatistikk", ["Hva som er målt", name, "Landet", "Når"], rows),
                      p("Et tall sier ikke hvorfor det er slik, og ikke om tjenestene er gode eller dårlige. I små kommuner kan tallene svinge mye. Kommunen skal ha en skriftlig oversikt over folkehelsen (folkehelseloven § 5).")]
 
