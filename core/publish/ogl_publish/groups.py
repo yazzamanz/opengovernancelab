@@ -8,6 +8,8 @@ A tie says that a law or a service concerns a group, and in which way:
 - ``regulated``: the law puts a duty or a limit on the group.
 - ``receives``: the law or the service gives the group a right, a service or money.
 
+A service is ``regulated`` for the group it checks or has report to the kommune, such as inspection of solariums.
+
 A language model read which, before the build, as lines of kind ``group_tie`` in the files given with ``--model-drafts``. Each
 rests on words in one section of the law, or in what our list of services says about who gets the service, and the build looks
 those words up. **What the check cannot see**: whether the words mean what the model took them to mean, and what the law says
@@ -37,20 +39,21 @@ def _group(key: str, of: str, name: str, short: str, *counts: str) -> dict[str, 
     return {"id": key, "of": of, "name": name, "short": short, "counts": counts}
 
 
+# No count larger than the group is used: those aged 67 or more are not those with a pension, and those aged 19 to 44 are not those called up.
 # ``counts`` are ids in ``ministry.LINES``: the figures a ministry's own page shows, so one figure has one source in the portal.
 GROUPS: tuple[dict[str, Any], ...] = (
     _group("everyone", PEOPLE, "Alle innbyggere", "Alle", "innbyggere"),
     _group("children", PEOPLE, "Barn, unge og foreldre", "Barn", "barnetrygd"),
     _group("pupils", PEOPLE, "Elever og studenter", "Elever", "grunnskole", "studenter"),
     _group("patients", PEOPLE, "Pasienter og folk som trenger omsorg", "Pasienter", "sykehus"),
-    _group("benefits", PEOPLE, "Folk med pensjon, stønad eller erstatning", "Stønad", "alderspensjon", "ufoeretrygd", "aap"),
+    _group("benefits", PEOPLE, "Folk med pensjon, stønad eller erstatning", "Stønad", "ufoeretrygd", "aap"),
     _group("employees", PEOPLE, "Arbeidstakere", "Ansatte"),
     _group("consumers", PEOPLE, "Forbrukere, kunder og reisende", "Forbrukere"),
     _group("property", PEOPLE, "Eiere, leiere og naboer", "Eiere"),
     _group("taxpayers", PEOPLE, "Skattytere og andre som skylder staten penger", "Skattytere", "skattepliktige"),
     _group("immigrants", PEOPLE, "Innvandrere og flyktninger", "Innvandrere"),
     _group("justice", PEOPLE, "Siktede, dømte, ofre og vitner", "Straffesaker"),
-    _group("conscripts", PEOPLE, "Vernepliktige og militære", "Vernepliktige", "vernepliktige"),
+    _group("conscripts", PEOPLE, "Vernepliktige og militære", "Vernepliktige"),
     _group("businesses", ORGANISATIONS, "Bedrifter og næringsdrivende", "Bedrifter", "bedrifter"),
     _group("kommuner", ORGANISATIONS, "Kommuner og fylkeskommuner", "Kommuner", KOMMUNER),
     _group("employers", ORGANISATIONS, "Arbeidsgivere", "Arbeidsgivere"),
@@ -84,8 +87,8 @@ def check(tie: Mapping[str, Any], laws: Mapping[str, Any], sections: Mapping[str
     if tie["role"] not in ROLES:
         reasons.append("role_not_known")
     if tie["about"] in recipients:
-        if tie["role"] != RECEIVES or tie["section_id"] is not None:
-            reasons.append("a_service_is_received")
+        if tie["section_id"] is not None:
+            reasons.append("a_service_has_no_section")
         if tie["quote"] not in plain(recipients[tie["about"]] or ""):
             reasons.append("words_not_there")
     elif tie["about"] in laws:

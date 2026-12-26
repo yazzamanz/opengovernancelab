@@ -69,7 +69,7 @@ const pyramidGroups = (() => {
     const part = (role, words, ties) => ties.length ? [el("h2", {}, dot(role), " ", `${words} (${count(ties.length)})`), rows(ties)] : null;
     return [el("h3", { id: "xp-pname", tabindex: "-1" }, g.name), el("p", { class: "kind" }, g.of === "people" ? "Gruppe av folk" : "Gruppe av virksomheter", " ", notReviewed()), figures(g),
       spread.length > 1 ? el("p", {}, `Lovene KI har koblet til gruppen, ligger hos ${count(spread.length)} departementer. Flest ligger hos ${spread[0][0]} (${count(spread[0][1])} av ${count(laws.length)}).`) : null,
-      marked(), part(REGULATED, "Lover som gir plikter eller setter grenser", law(REGULATED)), part(RECEIVES, "Lover som gir en rett, en tjeneste eller penger", law(RECEIVES)), part(RECEIVES, "Tjenester i kommunen", services),
+      marked(), part(REGULATED, "Lover som gir plikter eller setter grenser", law(REGULATED)), part(RECEIVES, "Lover som gir en rett, en tjeneste eller penger", law(RECEIVES)), part(RECEIVES, "Tjenester i kommunen", services.filter(t => t.role === RECEIVES)), part(REGULATED, "Kontroll og meldeplikt i kommunen", services.filter(t => t.role === REGULATED)),
       el("p", { class: "xnote" }, "Listene er ikke komplette. Flere lover kan gjelde gruppen, og hver lov kan si mer enn det som står her.")];
   }
   // Whom one law or service is about. In the window (`still`) the groups are words; in the panel they open the group.
@@ -87,7 +87,7 @@ const pyramidGroups = (() => {
       el("p", {}, "Boblene rundt pyramiden er grupper av folk (til venstre) og virksomheter (til høyre). Velg en i bildet eller tabellen for å se lovene og tjenestene. På en liten skjerm er det ikke plass til alle i bildet."),
       el("p", { class: "xnote" }, "En større boble er en større gruppe, etter det største tallet vi har på den, men ikke i rett forhold. Grupper uten tall er like store. Fargene viser hvor mange av koblingene som er plikter, og hvor mange som er retter og tjenester. De sier ikke hvor viktig gruppen er, eller hvor mye pliktene eller rettene betyr for den."),
       el("table", {}, el("thead", {}, el("tr", {}, ["Gruppe", "Plikter", "Retter", "Tjenester"].map((h, i) => el("th", { scope: "col", class: i ? "num" : null }, h)))),
-        el("tbody", {}, all.map(g => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-pg": g.i }, g.name)), el("td", { class: "num" }, sum(g, t => t.role === REGULATED)), el("td", { class: "num" }, sum(g, t => t.role === RECEIVES && t.section)), el("td", { class: "num" }, sum(g, t => !t.section)))))),
+        el("tbody", {}, all.map(g => el("tr", {}, el("td", {}, el("button", { type: "button", class: "lnk", "data-pg": g.i }, g.name)), el("td", { class: "num" }, sum(g, t => t.role === REGULATED && t.section)), el("td", { class: "num" }, sum(g, t => t.role === RECEIVES && t.section)), el("td", { class: "num" }, sum(g, t => !t.section)))))),
       el("p", { class: "xnote" }, `Tallene er antall lover og tjenester KI har koblet til gruppen. ${count(data.laws_read)} av ${count(laws)} lover er koblet til minst én gruppe. Statens egne organer er ikke med, fordi nesten alle lover gir dem oppgaver.`), marked()];
   }
   const legend = () => data ? [REGULATED, RECEIVES].map(role => el("li", {}, dot(role), ["Får plikter", "Får rett eller tjeneste"][role])) : [];

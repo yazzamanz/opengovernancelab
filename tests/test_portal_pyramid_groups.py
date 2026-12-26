@@ -70,9 +70,10 @@ def test_a_tie_whose_words_are_not_there_is_left_out(tmp_path: Path, change: dic
     assert not build.rows(groups.KIND) and reason in build.notes[groups.KIND]["refused"][0]["reasons"]
 
 
-def test_a_service_is_something_the_group_receives():
+def test_a_service_gives_something_or_checks_the_group_and_names_no_section():
     assert groups.check(tie(about="s", section_id=None, quote="Barn"), {}, {}, {"s": "Barn fra ett år"}) == []
-    assert groups.check(tie(about="s", section_id=None, quote="Barn", role="regulated"), {}, {}, {"s": "Barn fra ett år"}) == ["a_service_is_received"]
+    assert groups.check(tie(about="s", section_id=None, quote="Barn", role="regulated"), {}, {}, {"s": "Barn fra ett år"}) == []
+    assert groups.check(tie(about="s", quote="Barn"), {}, {}, {"s": "Barn fra ett år"}) == ["a_service_has_no_section"]
 
 
 def test_a_repealed_section_carries_no_tie():
