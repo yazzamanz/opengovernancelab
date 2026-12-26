@@ -537,15 +537,35 @@ step "plain files"
 # OGL_LIVE_URL is the site that is live; on Netlify that is URL. With no address (a build on a desk) there is nothing
 # to compare with and the script goes on. With an address, a build that could not be compared is stopped, unless
 # OGL_FIRST_BUILD=1 says this is the first build to a new site.
+# When the portal's own domain does not answer (issue #729), the live site is read at this Netlify address of the same site
+# instead: the branch address of main. The older forvaltningstvilling.netlify.app forwards to the domain, so it would not help.
 step "against the build that is live (stops here if much is gone)"
 LIVE="${OGL_LIVE_URL:-${URL:-}}"
 rm -rf "$WORK/live" && mkdir -p "$WORK/live"
+live_why=""  # why the live build.json could not be fetched, a clause for each address that was tried
 if [ -n "$LIVE" ]; then
-  curl -fsSL --retry 2 -o "$WORK/live/build.json" "$LIVE/data/build.json" || rm -f "$WORK/live/build.json"
-  curl -fsSL --retry 2 -o "$WORK/live/section_ids.txt" "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
-  curl -fsSL --retry 2 -o "$WORK/live/decision_sheets.json" "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
+  fetch_live() { curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$WORK/live/${1##*/}" "$1"; }
+  if ! said=$(fetch_live "$LIVE/data/build.json" 2>&1); then
+    live_why="$LIVE/data/build.json (${said##*$'\n'})"
+    if [ "${LIVE%/}" = "https://forvaltningstvilling.no" ]; then
+      LIVE="https://main--forvaltningstvilling.netlify.app"
+      if said=$(fetch_live "$LIVE/data/build.json" 2>&1); then
+        echo "could not fetch $live_why; the live site is read at $LIVE instead" >&2
+        live_why=""
+      else
+        live_why="$live_why, nor $LIVE/data/build.json (${said##*$'\n'})"
+      fi
+    fi
+  fi
+  [ -z "$live_why" ] || rm -f "$WORK/live/build.json"
+  fetch_live "$LIVE/data/section_ids.txt" || rm -f "$WORK/live/section_ids.txt"
+  fetch_live "$LIVE/data/decision_sheets.json" || rm -f "$WORK/live/decision_sheets.json"
 fi
-"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE"
+"$PYTHON" scripts/check_against_live.py "$WORK/served/$build.sqlite" "$WORK/live" "$LIVE" || {
+  code=$?
+  [ -z "$live_why" ] || echo "the live site could not be read: could not fetch $live_why" >&2
+  exit "$code"
+}
 
 # A decision sheet whose cited sections read otherwise is left out of the build (issue #520). A deploy preview stops when it loses
 # one that is live, so the pull request that changed how the law is read shows it. The build of the live site only warns: there it
