@@ -1,0 +1,70 @@
+---
+title: "Lovlab as a laboratory: write a change, see what it hits, judge it, and let your own AI look too"
+type: design
+date: 2026-12-26
+status: proposed
+source: "the owner's request in the project thread, 26 Dec 2026 (a better workflow for the interconnections, what a change hits, and a way to connect one's own AI); worked out by an AI session (Claude Opus 5.6) on the live portal's data"
+related:
+  issues: [18, 161, 165, 306, 460]
+  prs: []
+sources:
+  - id: leximpact
+    title: "From Paris: Inside LexImpact's Digital Toolbox for Lawmakers"
+    url: https://modparl.substack.com/p/leximpact
+    kind: independent
+  - id: leos-poc
+    title: "Interoperable Europe: proof of concept on context-aware legal verification in LEOS, final report"
+    url: https://interoperable-europe.ec.europa.eu/sites/default/files/document/2025-06/poc-context-aware-legal-verification-final-report_0.pdf
+    kind: government
+  - id: webmcp
+    title: "WebMCP browser support, read 26 Dec 2026"
+    url: https://webmcpinspector.com/webmcp-browser-support/
+    kind: independent
+---
+
+# Lovlab as a laboratory
+
+Status: **proposed**. What the page does and why, and what is left.
+
+## What was wrong
+
+The lab was a column of counts. It could not say which part of a section a link names, it had no place to write the change, and it gave the same answer whatever the change was. A laboratory has a loop: look, try, observe, judge, compare.
+
+## The five steps
+
+1. **See.** The section stands in the middle of tiers like those of the law pyramid: what it builds on is above, and laws, regulations, guidance, services and forms are below. Each place opens with its own words. "Følg trådene tre steg ut" goes on from place to place and names the way back.
+2. **Try.** The text is edited ledd by ledd. The map answers while the reader writes.
+3. **Judge.** Each link gets one of four states, and the reader writes a judgement beside it.
+4. **Ask your own AI.** The reader copies a package (the change, the linked texts, the task, the format of the answer) to any AI and pastes the answer back.
+5. **Compare.** Up to six tries side by side, and the change written the way an amending act writes it.
+
+## What the program can say
+
+| State | When |
+| --- | --- |
+| Må rettes | The link names a ledd, a point or the section, and that is gone or has another number; or the sentence a regulation is made under no longer stands |
+| Må leses | The link names a ledd that is changed, or the linked text repeats words or a number that are taken out |
+| Kan være berørt | It is linked to the section, and the program sees nothing more |
+| Står likt | It names a ledd that is as it was |
+
+It rests on three things already in the build: Lovdata's own link address names the ledd ("lov/2023-06-09-30/§4-5/ledd/2"), the sentence that gives the power is found by `ogl_publish.rulepower`, and the texts themselves. When the ledd cannot be counted as the source counts them, no reference to a ledd is judged, and the page says so. In six documents (five laws and one regulation), 1,096 of 1,101 sections with text could be counted.
+
+**An example on real data.** Change "12 timar" to "15 timar" in opplæringslova § 4-5 second ledd. The lab points to opplæringsforskrifta § 2-2, which names that ledd and says "dei tolv timane" with the number as a word.
+
+## The reader's own AI
+
+- The portal still calls no model. The reader carries the text, or an AI in the reader's own browser fetches it.
+- An answer passes one gate (`labModel.readAnswer`): each finding names a source in the package and quotes words that stand in it. What does not is held outside and named with the reason. A quote that is found shows that the words stand there, not that the AI is right, and the page says that.
+- Everything from an AI is marked "Fra din KI" or "Forslag fra KI" with the model as it names itself, the day and "Ikke validert". It is shown as text only.
+- **WebMCP** is a draft standard that lets a page offer tools to an AI in the browser. On 26 December 2026 it was in ChatGPT's desktop app and Opera, on trial in Chrome and Edge, and not in Firefox or Safari [webmcp]. The page registers two tools where the browser has it. This has been tried with a stand-in in the tests and not with a real assistant. In Chrome it also needs a trial token, which is the owner's to ask for.
+
+## What others do
+
+LexImpact, for the French parliament, lets members change figures in tax and benefit law and see the effect in money, and keeps the core free of AI [leximpact]. A trial in the Commission's drafting tool LEOS suggests references and definitions in a side panel, where the drafter confirms or discards them [leos-poc]. The lab takes from the first that the core is counted and can be repeated, and from the second that each suggestion is the reader's to keep or drop.
+
+## What is left
+
+- A try across several sections at once, for a change that moves a duty from one law to another.
+- A link that carries a try to another person. Today it is copied as text.
+- An MCP server, so that an assistant outside the browser can ask the lab. It needs a function on the host, and that is the owner's decision.
+- Places that build on a section without naming it are not found, and local regulations are not in the data.

@@ -264,9 +264,10 @@ def test_the_portals_own_address_for_a_document_is_a_page_that_is_there(folder):
     share = (SITE / "src" / "share.js").read_text("utf-8")
     script = """const document = { getElementById: () => ({}) }, location = { origin: "", pathname: "/" };
 const view = { querySelector: s => s.includes("2001-01-01-1") ? {} : null };\n""" + share[share.index("const PLAIN_LISTS"):share.index("// The document a section's page")] + """
-console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3"].map(h => plainAddress(h, null))));"""
-    whole, bare = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+console.log(JSON.stringify(["#document/law%3A2001-01-01-1", "#document/forskrift%3A2003-03-03-3", "#screening-doc/law%3A2001-01-01-1/regulations_under"].map(h => plainAddress(h, null))));"""
+    whole, bare, counted = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert (folder / whole.lstrip("/")).is_file()
+    assert counted == whole   # what is counted stands after the document in the address and is no part of the page's name
     file, anchor = bare.lstrip("/").split("#")
     assert f'id="{anchor}"' in (folder / file).read_text("utf-8")
 
@@ -370,3 +371,14 @@ def test_a_section_under_a_list_links_to_where_the_documents_last_page_names_the
                     '<a href="../dokument/x-3.html#utenfor-paragrafene">Listen står blant tekstene utenfor paragrafene</a>.</p>')
     assert pages.links == [("dokument/x.html", "dokument/x-3.html#utenfor-paragrafene")]   # the export checks that the address is there
     assert plainpages._later_lines({**row, "id": "outside_text:x:kapittel-1"}, lambda _: "never asked") == []
+
+
+def test_every_page_names_an_icon_that_is_there(folder):
+    """Without one a browser asks for /favicon.ico, which the folder does not hold. An SVG is text, so the privacy check can read it."""
+    pages = [folder / "index.html", *(folder / "les").rglob("*.html")]
+    assert len(pages) > 5
+    for path in pages:
+        icon = re.search(r'<link rel="icon" href="([^"]+)"', path.read_text("utf-8"))
+        assert icon and (path.parent / icon[1]).resolve() == (folder / "favicon.svg").resolve(), path
+    assert (folder / "favicon.svg").read_text("utf-8").startswith("<svg ")
+    assert '<link rel="icon" href="/favicon.svg"' in (folder / "404.html").read_text("utf-8")
