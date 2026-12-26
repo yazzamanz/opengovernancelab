@@ -15,7 +15,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
 ];
 const SENT = [   // [the field; what the reader is told]
-  ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["message", "teksten du skrev"],
+  ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["kommune", "nummeret på kommunen, hvis du sto på siden til en kommune"], ["message", "teksten du skrev"],
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
   ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],

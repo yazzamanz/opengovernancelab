@@ -387,6 +387,7 @@ async function kommuneView(asked) {
       changes,
       overview,
       folded,
+      whole ? ownSources(chosen.name, whole.data.own_sources) : null,
       notKnown(chosen.name, !!said),
       caveats(types));
     if (picture) outlook.draw(picture, { whole: whole.data, lines: withFigures.flatMap(a => own[a.id] || []), name: chosen.name, code: chosen.code, robek, state, economy, jumps });

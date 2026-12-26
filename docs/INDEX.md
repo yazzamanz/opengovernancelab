@@ -14,6 +14,7 @@ Path, type, status, date, and related issues and pull requests. The convention i
 | [docs/design/2026-12-21-ui-concept-personas.md](design/2026-12-21-ui-concept-personas.md) | design | proposed | 2026-12-21 | issues #159, #160, #161, #162, #163, #164, #181, #185, #201, #202, #226, #256, #257, #266, #267, #281, #296, #297, #298, #299, #300, #301, #302, #303, #304, #305, #306, #307, #308, #316, #318 |
 | [docs/design/2026-12-22-persona-workbenches.md](design/2026-12-22-persona-workbenches.md) | design | proposed | 2026-12-22 | issues #160, #161, #162, #163, #164, #166, #307, #409; PR #413 |
 | [docs/design/2026-12-24-first-principles-until-the-beta.md](design/2026-12-24-first-principles-until-the-beta.md) | design | proposed | 2026-12-24 | issues #160, #161, #464, #470, #583, #584, #585, #590; PRs #552, #586, #589 |
+| [docs/design/2026-12-24-sources-from-the-kommune.md](design/2026-12-24-sources-from-the-kommune.md) | design | proposed | 2026-12-24 | issues #605, #536, #131, #171, #160 |
 | [docs/design/2026-12-25-faults-in-the-rules.md](design/2026-12-25-faults-in-the-rules.md) | design | proposed | 2026-12-25 | issues #554, #559, #697 |
 | [docs/design/2026-12-26-triage-of-reports.md](design/2026-12-26-triage-of-reports.md) | design | proposed | 2026-12-26 | issues #131, #536, #605, #609, #773 |
 | [docs/design/2026-12-26-lovlab-as-a-laboratory.md](design/2026-12-26-lovlab-as-a-laboratory.md) | design | proposed | 2026-12-26 | issues #18, #161, #165, #306, #460 |
