@@ -67,12 +67,12 @@ def _guidance(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
         # Known by title and address only. A document that is there already, with the sections it names, is not drawn twice.
         there = {_address(g["node"]["url"]) for g in found.values()} | {(g["node"]["issuer"], g["node"]["name"].casefold()) for g in found.values()}
         for r in db.execute('SELECT * FROM "published_guidance" ORDER BY id'):
-            issuers, laws = _json(r["issuers"]), _json(r["laws"])
+            issuers, names = _json(r["issuers"]), [*_json(r["laws"]), *_json(r["regulations"])]
             if {_address(r["url"]), _address(r["publisher_url"]) or "", *((i, r["title"].casefold()) for i in issuers)} & there:
                 continue
-            found[f"guidance:{r['id']}"] = {"names": Counter(laws), "ministries": _json(r["ministries"]), "node": {
+            found[f"guidance:{r['id']}"] = {"names": Counter(names), "ministries": _json(r["ministries"]), "node": {
                 "t": "guidance", "name": r["title"], "url": r["url"], "kind": r["kind"], "issuer": ", ".join(issuers), "published": r["published"], "listed_in": r["listed_in"], "placed_by": r["placed_by"],
-                "tied_by_program": True if laws else None, "unreviewed": True if laws else None}}
+                "tied_by_program": True if names else None, "named_in": _json(r["named_in"]) or None, "unreviewed": True if names else None}}
     return found
 
 
