@@ -21,7 +21,7 @@ EXPLORE = (SRC / "explore.js").read_text("utf-8")
 def test_utforsk_opens_on_the_pyramid_with_the_table_beside_it():
     joined = page(ROOT / "site" / "portal")
     assert joined.index("const exploreView") < joined.index("const pyramidView") < joined.index("function route()")
-    assert 'const PICTURES = [["utforsk", "Pyramide"], ["utforsk/tabell", "Tabell"]];' in EXPLORE
+    assert 'const PICTURES = [["utforsk", "Pyramide"], ["utforsk/budsjett", "Budsjett"], ["utforsk/tabell", "Tabell"]];' in EXPLORE
     assert "pyramidView.open(" in EXPLORE and "pyramidView.items()" in EXPLORE and "pyramidView.sources()" in EXPLORE
 
 

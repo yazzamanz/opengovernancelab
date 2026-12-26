@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import http.client
 import json
+import math
 import time
 import urllib.error
 import urllib.parse
@@ -34,6 +36,27 @@ def fetch(address: str, data: Mapping[str, Any] | bytes | None = None, headers: 
                 raise SourceError(f"{address[:200]} could not be read: {type(error).__name__}: {error}") from error
             sleep(2.0 * (TRIES - left) * (5 if code == 429 else 1))
     raise AssertionError("not reached")
+
+
+def save(address: str, file: Path, timeout: float = 120.0, sleep: Callable[[float], None] = time.sleep, until: float = math.inf) -> None:
+    """Fetch a file that is too large to hold in memory. One that breaks off is fetched again from the start. Nothing is fetched after ``until`` (``time.time()``)."""
+    request = urllib.request.Request(address, headers={"User-Agent": AGENT})
+    for left in reversed(range(TRIES)):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as answer, file.open("wb") as out:
+                while block := answer.read(1 << 20):
+                    if time.time() > until:
+                        raise SourceError(f"{address[:200]} had not come when the time was up")
+                    out.write(block)
+                whole = answer.headers.get("Content-Length")
+            if whole is not None and file.stat().st_size != int(whole):
+                raise ConnectionError(f"{file.stat().st_size} of {whole} bytes came")
+            return
+        except (urllib.error.URLError, http.client.HTTPException, OSError) as error:
+            code = getattr(error, "code", None)
+            if not left or (code is not None and 400 <= code < 500 and code != 429):
+                raise SourceError(f"{address[:200]} could not be read: {type(error).__name__}: {error}") from error
+            sleep(10.0 * (TRIES - left))
 
 
 def fetch_json(address: str, data: Mapping[str, Any] | None = None, **more: Any) -> Any:

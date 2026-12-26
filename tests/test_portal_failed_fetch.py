@@ -115,7 +115,8 @@ def test_no_view_turns_a_failed_request_into_nothing_there():
     # The button that finds the reader's kommune from the place: without the map it is not shown, and nothing is said about the data.
     place = {("kommune.js", 'if (navigator.geolocation && window.isSecureContext) fetch("data/kommunegrenser.json"'[:60]), ("lab.js", "if (!home && !asked) placeAllowed().then(yes => { if (yes && picker.isConnected)"[:60])}
     assert place <= silent
-    assert {name for name, _ in silent - place} == {"share.js", "accessibility.js", "privacy.js", "about.js", "built.js", "explorer.js"}, silent
+    # teller.js: the page then says that the counts could not be read ("Tallene kunne ikke hentes nå").
+    assert {name for name, _ in silent - place} == {"share.js", "accessibility.js", "privacy.js", "about.js", "built.js", "explorer.js", "teller.js"}, silent
 
 
 def test_the_labs_list_of_kommuner_tells_only_a_lost_request_as_lost():

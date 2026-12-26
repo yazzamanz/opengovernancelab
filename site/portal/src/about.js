@@ -11,7 +11,7 @@ async function projectView() {
   const first = (words, ...rest) => [el("strong", {}, words), ...rest];
   show(el("p", { class: "overline" }, "Open Governance Lab"), el("h1", { class: "small" }, "Om prosjektet"),
     el("p", { class: "lead" }, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),
-    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + ABOUT_TEXT.model + ", " + day(ABOUT_TEXT.written) + ". Jan Eivind ba meg fortelle det med mine egne ord."),
+    el("p", { class: "soft" }, el("span", { class: "tag draft" }, "Skrevet av KI"), " " + ABOUT_TEXT.model + ", " + day(ABOUT_TEXT.written) + ". Ikke validert. Jan Eivind ba meg fortelle det med mine egne ord."),
     part("SimCity for demokratiet",
       el("p", {}, "Ideen er Jan Eivinds. I SimCity ser du hva som skjer med byen når du endrer noe. Han vil gi demokratiet noe som ligner: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt."),
       el("p", {}, "Portalen er den første delen. Den het Lovgraf Norge da vi begynte. Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen. Vi vil vise hvordan KI kan hjelpe demokratiet og de offentlige tjenestene, til nytte for alle innbyggere.")),

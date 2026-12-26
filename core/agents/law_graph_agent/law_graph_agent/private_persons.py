@@ -33,7 +33,33 @@ def _applicants_that_may_be_persons(text: str) -> set[str]:
     out: set[str] = set()
     for found in _APPLICANT.finditer(text):
         who = re.split(r"\s+(?:sende|som|inn\w+|om|i|til|på|send|ble|vart|for|ved|med)\b|, |\(", found[1])[0].strip(" .,")
-        out |= {one for one in re.split(r"\s+(?:og|and)\s+", who) if len(one.split()) > 1 and not _ORG.search(one)}
+        out |= _not_shown_to_be_organisations(who)
+    return out
+
+
+def _not_shown_to_be_organisations(who: str) -> set[str]:
+    return {one for one in re.split(r"\s+(?:og|and)\s+", who) if len(one.split()) > 1 and one != NAME_LEFT_OUT and not _ORG.search(one)}
+
+
+_APPLICANT_COLUMN = re.compile(r"(?:Søker|Søkjar|Søkar|Applicant)\b(?!.{60})", re.IGNORECASE)
+
+
+def _applicants_in_tables_that_may_be_persons(text: str) -> set[str]:
+    """The same, for the applicants a table lists in a column headed "Søker" or "Søker – adresse" (issue #843).
+
+    The name is what stands before the first comma, and again after each "og", since a cell can have more than one with an address. What
+    comes after is the address, and a word in it such as "France" says nothing of who the applicant is.
+    """
+    out: set[str] = set()
+    column = None
+    for line in text.split("\n"):
+        cells = [cell.strip() for cell in re.split(r"(?:^| )\|(?: |$)", line)]
+        heading = next((n for n, cell in enumerate(cells) if _APPLICANT_COLUMN.match(cell)), None) if len(cells) > 1 else None
+        if heading is not None or len(cells) == 1:
+            column = heading   # a line that is no row ends the table
+        elif column is not None and column < len(cells):
+            for part in re.split(r",?\s+og\s+", cells[column]):
+                out |= _not_shown_to_be_organisations(part.split(",")[0].strip(" ."))
     return out
 
 
@@ -185,6 +211,8 @@ NAMES_READ: dict[str, tuple[str, str]] = {
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-1": ("n: a street", "f1e2d552"),
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-2": ("n: a place in the USA", "c9b5857e"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-4-kapittel-1": ("n: a company", "ffed2004"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1": ("n: a word in the names of two companies that are shown", "b83382a9"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1-kapittel-1": ("n: a word in the names of two companies that are shown", "b83382a9"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-7-kapittel-1": ("n: a company", "0a23590c"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-23-kapittel-1": ("n: a company", "4d3accee"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("n: the name of a product, which is a word of a name that is taken out", "a75224dc"),
@@ -221,7 +249,7 @@ def mark_of(name: str) -> str:
 
 def names_to_read(text: str) -> set[str]:
     """Every name in the text that someone must read before the text is shown."""
-    return names_in(text) | _applicants_that_may_be_persons(text)
+    return names_in(text) | _applicants_that_may_be_persons(text) | _applicants_in_tables_that_may_be_persons(text)
 
 
 def _marks(names: dict[str, tuple[str, str]], text_id: str) -> set[str]:
@@ -232,24 +260,18 @@ def _has_a_name_nobody_read(text: str, text_id: str) -> bool:
     return not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_READ, text_id)
 
 
-def _first_in_cells(text: str) -> set[str]:
-    """What stands before the first comma in each cell of a table, one by one where "og" is between: where an annex names an applicant with
-    an address. The rules above do not read a table's columns (issue #843), so this only finds a name that is in ``NAMES_HELD``."""
-    cells = (cell.strip() for line in text.split("\n") if " | " in line for cell in line.split(" | "))
-    return {one.strip() for cell in cells for one in re.split(r"\s+(?:og|and)\s+", cell.split(", ")[0]) if one.strip()}
-
-
 def names_held_in(text: str, text_id: str) -> set[str]:
     """The names in the text that are in ``NAMES_HELD``."""
     held = _marks(NAMES_HELD, text_id)
-    return {name for name in names_to_read(text) | _first_in_cells(text) if mark_of(name) in held} if held else set()
+    return {name for name in names_to_read(text) if mark_of(name) in held} if held else set()
 
 
 def without_held_names(text: str, text_id: str) -> tuple[str, int]:
     """The text with NAME_LEFT_OUT in the place of each name in ``NAMES_HELD``, and in how many places.
 
     The text comes back as it was, and is then held back whole by ``is_about_private_persons``, when it also has a name nobody has
-    read, or when the last word of a name that was taken out (a surname) still stands in what is left, unless that word is read too.
+    read, or when a word of a name that was taken out still stands in what is left, unless that word is read too. The last word (a
+    surname) is looked for in small and capital letters alike; the others as written, since "Hans" is also a word.
     """
     taken = sorted(names_held_in(text, text_id), key=len, reverse=True)
     if not taken or not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_HELD, text_id) | _marks(NAMES_READ, text_id):
@@ -258,9 +280,11 @@ def without_held_names(text: str, text_id: str) -> tuple[str, int]:
     for name in taken:
         out, times = re.subn(rf"(?<![\w-]){re.escape(name)}(?![\w-])", NAME_LEFT_OUT, out)
         places += times
-    left = {name.split()[-1] for name in taken if mark_of(name.split()[-1]) not in _marks(NAMES_READ, text_id)}
-    if any(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", out, re.IGNORECASE) for word in left):
-        return text, 0
+    for name in taken:
+        *first, last = name.split()
+        words = [(word, 0) for word in first if len(word) > 2 and word[0].isupper()] + [(last, re.IGNORECASE)]
+        if any(mark_of(word) not in _marks(NAMES_READ, text_id) and re.search(rf"(?<!\w){re.escape(word)}(?!\w)", out, how) for word, how in words):
+            return text, 0
     return out, places
 
 

@@ -29,7 +29,7 @@ from ogl_ontology.checklists import DOUBT, READING
 from ogl_ontology.groups.topics import load_figures, load_topics
 from ogl_ontology.services import REASONING_ID
 
-from .. import countrybrief, decisionsheet, groups, kommunebrief, ministrybrief, rolebrief, serviceideas
+from .. import countrybrief, decisionsheet, groups, kommunebrief, ministrybrief, perspectives, rolebrief, serviceideas
 from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, HAZARD_QUESTION_ID, HAZARD_QUESTIONS, HAZARD_WAY_ID, HAZARD_WAYS, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS, TOPIC_ASK_ID, TOPIC_DECIDES_ID, TOPIC_ID, TOPIC_SIDES, TOPIC_WAY_ID, TOPIC_WAY_PARTS, TOPIC_WAYS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
@@ -39,7 +39,7 @@ from .topics import SPENT
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
-OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND,
+OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommunebrief.KIND, countrybrief.KIND: countrybrief.KIND, ministrybrief.KIND: ministrybrief.KIND, rolebrief.KIND: rolebrief.KIND, serviceideas.KIND: serviceideas.KIND, groups.KIND: groups.KIND, perspectives.TIE: perspectives.TIE, perspectives.BRIEF: perspectives.BRIEF,
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
@@ -97,6 +97,10 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                        "of the law goes through check_claim, and steps/serviceideas.py holds every row unreviewed, with model, version and day.",
     groups.KIND: "which groups a law or a service is about: ids and the source's own words, no sentence a model wrote. steps/groups.py looks the words up and holds every row "
                  "unreviewed, with model, version and day.",
+    perspectives.TIE: "which laws carry a theme of the Twin: ids and the law's own words, no sentence a model wrote. steps/perspectives.py looks the words up and holds every row "
+                      "unreviewed, with model, version and day.",
+    perspectives.BRIEF: "what a model makes of SSB's figures for one perspective of the Twin: it rests on figures and not on law, so it has a gate of its own, "
+                        "ogl_publish.perspectives. steps/perspectives.py holds every row unreviewed, with model, version and day.",
     "service_type_description": "which sentences say what a service is (issue #527): the words are a law's or a public body's, looked up in the source, and a model "
                                 "only picked them. steps/services.py holds every line unreviewed, with model, version and day.",
     "service_type_catalogue_service": "which service types a registered service is read as (issue #527): ids and no sentence. steps/services.py holds every line "
@@ -136,6 +140,8 @@ MARKS_HELD_BY: dict[str, str] = {
     rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     groups.KIND: "group ties: every row carries generated_by, review_status unreviewed and the AI mark",
+    perspectives.TIE: "perspective ties: every row carries generated_by, review_status unreviewed and the AI mark",
+    perspectives.BRIEF: "perspective briefs: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
     "change_text": "change texts: every row carries generated_by, review_status unreviewed and the AI mark",
     "duty_service": dutyservices.MARKING,
