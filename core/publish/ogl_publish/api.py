@@ -1177,13 +1177,15 @@ KOMMUNE_IS = ("The key figures are SSB's own (KOSTRA table 12143, the kommune wi
               "accounts (table 12051), beside the country without Oslo, and the area (table 11906). It does not say what state the buildings are in. The residents are SSB's: registered today, and projected in three alternatives. The "
               "projection of a small kommune is uncertain. Nothing here says whether the kommune's economy is good or bad, or whether it meets the law. "
               "The brief, for the kommuner that have one, is written by a language model from these figures and from named public sources, and nobody has "
-              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on.")
+              "reviewed it: each statement says whether it is a fact, an analysis or a proposal, and names what it rests on. The outlook is what named "
+              "publishers say of the kommune: basis tells how each figure is known, and self_reported is the kommune's own answer, not a finding from "
+              "supervision. A sentence of law beside an answer is this project's tie, not reviewed, and does not say that the law is broken.")
 ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it controls (kommuneloven chapter 28). The list is one edition of the ministry's page, with its day beside it, read from a copy that is named. A kommune can "
             "have come in or gone out since. SSB's figure for overspending counts the kommune with its enterprises, and the law counts the kommune's own accounts alone, so the figure does not decide whether a kommune belongs in the register.")
 STATE_GRANTS_ARE = ("The amounts are the ministry's own (KDD), in 1,000 kroner, from annex 1 to its circular after Stortinget voted the budget. The general grant is money the kommune decides on itself; tax comes besides and is not here. "
                     "The proposal is the government's of October. The ministry then found an error in it, and the correction is a line of its own. What the state hands out during the year is not in the amounts. "
                     "The grant is not compared with this year's, since tasks and tax may have changed.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1196,7 +1198,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "robek": None, "state_grants": None, "key_figures": [], "population": [], "buildings": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "robek": None, "state_grants": None, "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_buildings"):
         for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
@@ -1210,6 +1212,19 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
             if row["region_code"] in found:
                 found[row["region_code"]]["brief"] = {**{f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF},
                                                       "council_unread": json.loads(row["council_unread"]) if row["council_unread"] else None}
+    if _has_table(db, "kommune_outlook_figure"):
+        ties: dict[str, list[dict[str, Any]]] = {}
+        for row in db.execute('SELECT t.*, d.title AS document_title, d.short_title AS document_short_title FROM "kommune_outlook_tie" AS t LEFT JOIN "document" AS d ON d.id = t.document_id ORDER BY t.ordinal'):
+            ties.setdefault(row["measure_id"], []).append({**{f: row[f] for f in ("kind", "quote", "document_id", "document_title", "document_short_title", "section_id", "section_number", "url", "review_status")}, "answers": json.loads(row["answers"])})
+        measures = {row["id"]: {f: json.loads(row[f]) if f == "answers" else row[f] for f in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers", "answers")}
+                    for row in db.execute('SELECT * FROM "kommune_outlook_measure" ORDER BY ordinal')}
+        for row in db.execute(f'SELECT f.* FROM "kommune_outlook_figure" AS f JOIN "kommune_outlook_measure" AS m ON m.id = f.measure_id {where.replace("region_code", "f.region_code")} ORDER BY f.region_code, m.ordinal, f.period', args):
+            if row["region_code"] not in found:
+                continue
+            outlook, measure = found[row["region_code"]]["outlook"], measures[row["measure_id"]]
+            if not outlook or outlook[-1]["id"] != measure["id"]:
+                outlook.append({**measure, "figures": [], "ties": ties.get(measure["id"], [])})
+            outlook[-1]["figures"].append({f: row[f] for f in ("period", "value", "text", "mark", "url")})
     if _has_table(db, "robek_register") and _has_table(db, "robek_kommune"):
         register = {k: v for k, v in dict(db.execute('SELECT * FROM "robek_register"').fetchone()).items() if k != "id"}
         listed = {row["region_code"]: row for row in db.execute('SELECT * FROM "robek_kommune"')}
@@ -2007,6 +2022,12 @@ def _two_sided(db: sqlite3.Connection, start: str, kinds: tuple[str, ...]) -> li
             for kind in kinds if kind + "-for" in texts and kind + "-against" in texts]
 
 
+def _questions(db: sqlite3.Connection, start: str, kinds: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Each question with the sections it cites, in the order given. A draft of a question has one claim: steps/modeltext.py holds it."""
+    texts = _drafts_named(db, start)
+    return [{"id": kind, **texts[kind]["claims"][0], **texts[kind]["marked"]} for kind in kinds if kind in texts]
+
+
 def change_alternatives_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
     """Each kind of alternative with both its sides, in a fixed order that is no ranking; every claim with the sections it cites."""
     return _two_sided(db, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES)
@@ -2188,9 +2209,7 @@ def has_background_texts(db: sqlite3.Connection) -> bool:
 
 def background_texts_of(db: sqlite3.Connection) -> dict[str, Any]:
     """The ways forward with both their sides, and the questions, each in a fixed order that is no ranking."""
-    questions = _drafts_named(db, BACKGROUND_QUESTION_ID)
-    return {"ways": _two_sided(db, BACKGROUND_WAY_ID, BACKGROUND_WAYS),
-            "questions": [{"id": kind, **questions[kind]["claims"][0], **questions[kind]["marked"]} for kind in BACKGROUND_QUESTIONS if kind in questions]}
+    return {"ways": _two_sided(db, BACKGROUND_WAY_ID, BACKGROUND_WAYS), "questions": _questions(db, BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS)}
 
 
 def background_texts(request: Request) -> Answer:
@@ -2198,6 +2217,33 @@ def background_texts(request: Request) -> Answer:
     if not has_background_texts(request.db):
         raise ApiError(404, "this build has no text for a background note")
     return Answer(background_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=BACKGROUND_TEXTS_SAY, caveats=(BACKGROUND_TEXTS_ARE,))
+
+
+# What an adviser of businesses can do when a section a reporting form rests on is changed, and what they can ask the agency (issue #163). Drafts of kind
+# proposal in model_text, as above: notice-way-<kind>-<for|against> and notice-question-<kind>.
+NOTICE_WAY_ID, NOTICE_QUESTION_ID = "notice-way-", "notice-question-"
+NOTICE_WAYS = ("warn", "wait", "ask", "simplify")
+NOTICE_QUESTIONS = ("form", "who", "first")
+NOTICE_TEXTS_ARE = ("What speaks for and against each way to go when a section a reporting form rests on is changed, and the questions to the agency, are written by a language model before the "
+                    "build, on the sections they cite, and are not reviewed by anyone. They are the same for every change. None of it stands in the notice to a client, and it does not say what a client "
+                    "must do. No way is ranked or called the best. People decide.")
+NOTICE_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
+
+
+def has_notice_texts(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', ("notice-%",)).fetchone() is not None
+
+
+def notice_texts_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The ways to go with both their sides, and the questions to the agency, each in a fixed order that is no ranking."""
+    return {"ways": _two_sided(db, NOTICE_WAY_ID, NOTICE_WAYS), "questions": _questions(db, NOTICE_QUESTION_ID, NOTICE_QUESTIONS)}
+
+
+def notice_texts(request: Request) -> Answer:
+    """What a language model says for and against each way to go when a section a form rests on is changed, and questions to the agency (issue #163)."""
+    if not has_notice_texts(request.db):
+        raise ApiError(404, "this build has no text for a notice to clients")
+    return Answer(notice_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=NOTICE_TEXTS_SAY, caveats=(NOTICE_TEXTS_ARE,))
 
 
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
@@ -3301,6 +3347,8 @@ NORWEGIAN: dict[str, str] = {
     BACKGROUND_TEXTS_ARE: ("Spørsmålene til statsråden, og hva som taler for og mot hver handlemåte, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. Ingen har validert det. "
                            "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
                            "Det er mennesker som bestemmer."),
+    NOTICE_TEXTS_ARE: ("Hva som taler for og mot hver handlemåte når en paragraf bak et skjema er endret, og spørsmålene til etaten, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
+                       "Ingen har validert det. Teksten er den samme for alle endringer. Den er ikke med i varselet til kunden og sier ikke hva en kunde må gjøre. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
                           "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
@@ -3757,6 +3805,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     SERVICE_IDEAS_ARE: "Ideene er skrevet av KI og ikke validert, og det som virket ett sted, trenger ikke å virke et annet.",
     CHANGE_ALTERNATIVES_ARE: "Hva som taler for og mot alternativene, er skrevet av KI og ikke validert av noen.",
     BACKGROUND_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI og ikke validert av noen.",
+    NOTICE_TEXTS_ARE: "Hva som taler for og mot, og spørsmålene til etaten, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
@@ -3886,6 +3935,8 @@ ROUTES: tuple[Route, ...] = (
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/background-texts", "What a language model says for and against each thing Stortinget can do about a section, and questions to the minister, unreviewed, each with the "
           "sections it cites (issue #163)", background_texts, (), CHANGE_ALTERNATIVE_TABLES),
+    Route("/v1/notice-texts", "What a language model says for and against each way to go when a section a reporting form rests on is changed, and questions to the agency, unreviewed, "
+          "each with the sections it cites (issue #163)", notice_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "

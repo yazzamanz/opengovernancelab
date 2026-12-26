@@ -344,6 +344,7 @@ const workbench = (() => {
     if (code === "skjema") return formBench(matter);
     if (code === "paragraf") return sectionBench(matter);
     if (code === "stortinget") return backgroundBench(matter);
+    if (code === "naering") return noticeBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all, sheets, others] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere), api("/service-ideas").catch(notThere)]);
