@@ -204,6 +204,7 @@ const SOURCE_PAGES = [
   ["kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"],
   ["dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
+  ["klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"],
   ["dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"],
   ["folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"],
   // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.

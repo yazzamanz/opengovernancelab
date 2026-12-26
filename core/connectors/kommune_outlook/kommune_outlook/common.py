@@ -42,6 +42,7 @@ class Tie:
     """A sentence that bears on a measure, word for word: of a law or regulation, or of the publisher's own advice.
 
     ``answers`` are the answers the sentence speaks to: a kommune that gave one of them is shown the sentence beside its answer.
+    With no answers it bears on the measure whatever the figure is, and every kommune is shown it.
     Which sentence bears on which answer is this project's reading and is not reviewed by anyone.
     """
 
