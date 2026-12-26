@@ -13,7 +13,8 @@ import pytest
 from law_graph_agent import parser
 from law_graph_agent.parser import parse_law_html
 from law_graph_agent.private_persons import (
-    NAME_LEFT_OUT, NAMES_HELD, NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in, names_to_read, without_held_names)
+    NAME_LEFT_OUT, NAMES_HELD, NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_held_in, names_in, names_to_read,
+    without_held_names)
 from test_corpus_regression import nlod_pack  # noqa: F401 - the fixture
 from test_nested_lists import li, p
 
@@ -184,6 +185,16 @@ def test_the_whole_text_is_still_held_back_when_more_than_the_name_is_in_it(held
     assert is_about_private_persons("Vedlegg", without_held_names(text, HELD_IN + "-1")[0], 0, HELD_IN + "-1")
 
 
+def test_an_applicant_in_a_table_is_taken_out_as_in_the_recital(monkeypatch):   # numbers 5 and 37 in #834
+    text = "Søknad | Søker – adresse | Påstand\nArtikkel 14 | Firma Int og Firma Holland, Veien 26, Oslo | En påstand"
+    assert without_held_names(text, HELD_IN) == (text, 0)
+    monkeypatch.setitem(NAMES_HELD, HELD_IN, ("an applicant no register has under that name", mark_of("Firma Int")))
+    shown = text.replace("Firma Int", NAME_LEFT_OUT)
+    assert without_held_names(text, HELD_IN) == (shown, 1) and not is_about_private_persons("Vedlegg", shown, 1, HELD_IN)
+    more = text + "\nArtikkel 14 | Kari Prøvesen, Oslo | En påstand"   # a name nobody has read holds the whole table back
+    assert is_about_private_persons("Vedlegg", without_held_names(more, HELD_IN)[0], 1, HELD_IN)
+
+
 def test_a_word_of_the_name_may_stand_when_it_was_read_as_something_else(held, monkeypatch):
     text = "Kari Prøvesen lager snacks (Prøvesen-produkt)."
     assert without_held_names(text, HELD_IN) == (text, 0)
@@ -235,12 +246,15 @@ def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:
     name, raw = item
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(parser, "is_about_private_persons", lambda *_: False)
+        patch.setattr(parser, "without_held_names", lambda text, _: (text, 0))   # the source's own words
         found = [n for n in parse_law_html(raw, source=name, validate=False)["nodes"] if n["type"] == "outside_text" and n["text"]]
     out = []
     for n in found:
         key, words = n["id"].removeprefix("outside_text:"), (n["title"] or "", n["text"], n["tables"])
         read = " ".join(names.get(key, ("", ""))[1] for names in (NAMES_READ, NAMES_HELD)).split()
         new = [mark_of(who) for who in sorted(names_to_read(n["text"])) if mark_of(who) not in read]
+        gone = sorted(set(NAMES_HELD.get(key, ("", ""))[1].split()) - {mark_of(who) for who in names_held_in(n["text"], key)})
+        out += [f"{key}: held and not found: {' '.join(gone)}"] if gone else []   # the source writes the name in another way now: read it again
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr("law_graph_agent.private_persons._has_a_name_nobody_read", lambda *_: False)
             other = is_about_private_persons(*words)

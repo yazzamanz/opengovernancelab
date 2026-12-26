@@ -164,8 +164,10 @@ NAMES_HELD: dict[str, tuple[str, str]] = {
     "forskrift:2010-02-17-187:kapittel-1-kapittel-22-kapittel-1": ("two living persons who applied for a health claim", "a4e1cacd d1b0c0be"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-3-kapittel-1": ("an applicant under a name that no public register has for a company", "f995dd2a"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1": ("an applicant under a name that no public register has for a company", "be8dd808"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1-kapittel-1": ("the same applicant, in the table of the annex", "be8dd808"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("an applicant under a name that no public register has for a company", "e93beca3"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1": ("an applicant under a name that no public register has for a company", "da622e75"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1-kapittel-1": ("the same applicant, in the table of the annex", "da622e75"),
     "forskrift:2010-02-17-187:kapittel-1-kapittel-64-kapittel-1": ("an applicant under a name that no public register has for a company", "c00a0ff4"),
 }
 NAME_LEFT_OUT = "[navn utelatt]"
@@ -193,15 +195,27 @@ def _has_a_name_nobody_read(text: str, text_id: str) -> bool:
     return not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_READ, text_id)
 
 
+def _first_in_cells(text: str) -> set[str]:
+    """What stands before the first comma in each cell of a table, one by one where "og" is between: where an annex names an applicant with
+    an address. The rules above do not read a table's columns (issue #843), so this only finds a name that is in ``NAMES_HELD``."""
+    cells = (cell.strip() for line in text.split("\n") if " | " in line for cell in line.split(" | "))
+    return {one.strip() for cell in cells for one in re.split(r"\s+(?:og|and)\s+", cell.split(", ")[0]) if one.strip()}
+
+
+def names_held_in(text: str, text_id: str) -> set[str]:
+    """The names in the text that are in ``NAMES_HELD``."""
+    held = _marks(NAMES_HELD, text_id)
+    return {name for name in names_to_read(text) | _first_in_cells(text) if mark_of(name) in held} if held else set()
+
+
 def without_held_names(text: str, text_id: str) -> tuple[str, int]:
     """The text with NAME_LEFT_OUT in the place of each name in ``NAMES_HELD``, and in how many places.
 
     The text comes back as it was, and is then held back whole by ``is_about_private_persons``, when it also has a name nobody has
     read, or when the last word of a name that was taken out (a surname) still stands in what is left, unless that word is read too.
     """
-    held, names = _marks(NAMES_HELD, text_id), names_to_read(text)
-    taken = sorted((name for name in names if mark_of(name) in held), key=len, reverse=True)
-    if not taken or not {mark_of(name) for name in names} <= held | _marks(NAMES_READ, text_id):
+    taken = sorted(names_held_in(text, text_id), key=len, reverse=True)
+    if not taken or not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_HELD, text_id) | _marks(NAMES_READ, text_id):
         return text, 0
     out, places = text, 0
     for name in taken:
