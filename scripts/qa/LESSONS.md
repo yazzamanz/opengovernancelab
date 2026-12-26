@@ -386,3 +386,13 @@ A merge queue started at 02:20 with `setsid nohup` died at about 02:37. `dmesg` 
 ## 26 Dec 2026: stopping a waiter also stopped the queue it had started
 To swap a PR in the queue, I stopped the waiter task, which had already started queue.sh as its child. That killed the batch Y27b at 47% of the chain, so #573, #833 and #826 had to start again.
 **Check:** start queue.sh with `nohup setsid … &`, so that it doesn't belong to the waiter. Before stopping a waiter, run `ps -eo args | grep "[b]atch.sh"` to see whether its queue is already running. If it is, leave the waiter and queue the change in a new batch after it.
+
+## 26 Dec 2026: a head that moves during a queued batch wastes the whole batch
+
+#854's head moved (a merge of main) while its batch Y27h was running. batch.sh refuses to merge any PR in a batch whose heads moved, so #849 would not have merged either.
+
+**Check:** at each round, compare every queued `PR:SHA` with the PR's current head. If one moved:
+1. Read the PR's own lines again, apart from main merges.
+2. Stop the queue that holds it, by its process group. It was started with setsid, so kill `-PGID`.
+3. Remove its worktree.
+4. Requeue the batches with the new heads.
