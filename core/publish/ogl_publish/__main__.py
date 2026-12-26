@@ -31,6 +31,7 @@ LOVDATA = "Inneholder data under Norsk lisens for offentlige data (NLOD 2.0) til
 def _build(args: argparse.Namespace) -> int:
     # The steps read the sources and need the parser; loading and serving a build do not, so they are imported here.
     from .steps import (  # one to a line, in alphabetical order (issue #620)
+        budgetties,
         buildbasis,
         changedsections,
         changes,
@@ -70,6 +71,7 @@ def _build(args: argparse.Namespace) -> int:
         rolebrief,
         rulepower,
         rundskrivcomments,
+        scenariolaws,
         screening,
         servicecosts,
         serviceideas,
@@ -333,7 +335,10 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(rolebrief.run)  # after the law graph, which its quotes are looked up in
         steps.append(serviceideas.run)  # after the service areas, which an idea names
         steps.append(groups.run)  # after the law graph and the services, which its words are looked up in
+        steps.append(budgetties.run)  # after the state budget, whose titles it checks
         steps.append(perspectives.run)  # after the law graph; SSB's figures come from an input
+        inputs.append(Input(name=scenariolaws.CHOICES, path=str(scenariolaws.FILE), source=scenariolaws.SOURCE, licence="Apache-2.0", licence_verified=False, attribution=scenariolaws.ATTRIBUTION))
+        steps.append(scenariolaws.run)  # after the law graph, which its words are looked up in
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
         from .steps import circularrequirements
 
