@@ -23,6 +23,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/farekart.json         the schools and nursing homes in flood, landslide and storm surge zones, counted for each kommune, when the export is given the hazard map;
                                data/farekart/<code>.json has the map of one kommune
     data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
+    data/service_production.json  what each service costs the kommuner to run, apart from payouts, against how much it delivers
+    data/service_production/<fylke>.json  the same for each kommune whose number starts with these two digits, by its number
     data/kommuner.json         every kommune beside the others: residents today and in 2040, and what each line of cost came to
     data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, its residents today and projected, and what other publishers say it should see coming
     data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
@@ -30,6 +32,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
     data/explore.json          the slice Utforsk reads its latest changes and services' sections from: service types, their sections and laws, regulations, references, latest changes
     data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
+    data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
     data/catalogue_services.json  the services registered in Felles datakatalog
     data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
@@ -85,7 +88,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from . import address, api, buildbasis, outsidelinks, plainpages, privacy, pyramid, sectionhistory
+from . import address, api, buildbasis, ministry, outsidelinks, plainpages, privacy, pyramid, sectionhistory, statebudget
 from .store import manifest_of, open_readonly
 
 MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
@@ -496,6 +499,14 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     kommuner = api.kommuner_of(db)
     for code, whole in kommuner.items():
         writer.write(f"data/kommune/{code}.json", whole)
+    has_production = api._has_table(db, "service_production")
+    if has_production:
+        writer.write("data/service_production.json", api.service_production_of(db))
+        of_fylke: dict[str, dict[str, Any]] = defaultdict(dict)   # one file per fylke: a file per kommune would take the folder over MAX_FILES
+        for code, own in api.service_production_kommuner_of(db).items():
+            of_fylke[code[:2]][code] = own
+        for fylke, those in of_fylke.items():
+            writer.write(f"data/service_production/{fylke}.json", those)
 
     # --- service types (the project's draft) and the catalogue's services (only when the build has them) -------------------
     has_services = api._has_table(db, "service_type")
@@ -512,6 +523,10 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
     writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
+    # The shared figures of the state budget: asked for by the pyramid's money view, Lovlab and the simulators.
+    budget = statebudget.of(ministry.rows_of(db)(statebudget.TABLE))
+    if budget:
+        writer.write("data/state_budget.json", budget)
 
     # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
     has_build_basis = api._has_table(db, "service_build_basis")
@@ -715,6 +730,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "kommune": [api.KOMMUNE_IS, *([api.ROBEK_IS] if api._has_table(db, "robek_register") else []), *([api.STATE_GRANTS_ARE] if api._has_table(db, "state_grant_year") else [])] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
         "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.DUTIES_ARE] if has_duties else []),
         "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.DUTIES_ARE] if has_duties else []),
+        **({name: [api.PRODUCTION_IS, api.PRODUCTION_COMPARED] for name in ("service_production", "service_production_kommune")} if has_production else {}),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
         "ministries": list(api.ministry_caveats(db)),
@@ -734,7 +750,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS],
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
-        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
+        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
@@ -777,6 +794,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
                        **({"kommune": provenance(*api.KOMMUNE_TABLES)} if kommuner else {}),
                        **({"kommuner": provenance(*api.SIDE_BY_SIDE_TABLES)} if has_side_by_side else {}),
+                       **({name: provenance(*api.PRODUCTION_TABLES) for name in ("service_production", "service_production_kommune")} if has_production else {}),
                        "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance(*api.law_decision_tables(db)),
                        "ministries": provenance(*api.ministry_tables(db)),
                        "country": provenance(*api.country_tables(db)),
@@ -793,6 +811,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
                        "pyramid": provenance(*pyramid.tables(db)),
+                       **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
                        **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
                        **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
@@ -853,8 +872,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
-                       "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
+                       "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_production": api.PRODUCTION_STATEMENTS, "service_production_kommune": api.PRODUCTION_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS, "state_budget": api.STATE_BUDGET_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,
                        "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,

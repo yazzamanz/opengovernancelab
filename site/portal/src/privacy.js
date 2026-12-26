@@ -5,12 +5,13 @@
 const PRIVACY = { written: "2026-12-26", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
-  [["rolle"], "rollen du har valgt under «Vis som»"],
+  [["rolle"], "rollen du har valgt under «Rolle»"],
   [["kommune", "kommune-navn", "lagret", "fant"], "kommunen du har valgt"],
   [["folger"], "tjenesteområdene du følger"],
   [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
   [["endringer-vindu", "siste-lovdag"], "hvor langt tilbake du vil se endringer, og hvor nye lovdataene var sist du så på dem"],
   [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
+  [["lab."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
 ];
 const SENT = [   // [the field; what the reader is told]
@@ -34,7 +35,7 @@ function forgetButton() {   // asked twice, since a draft in a workbench is gone
   no.addEventListener("click", () => open(false));
   sure.addEventListener("click", () => {
     forgetAll(); trail = []; for (const key of Object.keys(kept)) delete kept[key];   // also what the page itself remembers during the visit
-    document.getElementById("vis-som").value = ""; delete document.documentElement.dataset.theme; theme.paint(document.getElementById("tema"));
+    showRole(""); delete document.documentElement.dataset.theme; theme.paint(document.getElementById("tema"));
     open(false); says.textContent = "Alt er slettet fra denne nettleseren.";
   });
   return el("div", {}, el("p", {}, first), ask, says);
@@ -62,6 +63,7 @@ async function privacyView() {
     el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
     part("I nettleseren din",
       el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Lagringen sender ingenting til oss."),
+      el("p", {}, "Har nettleseren din en innebygd KI som støtter WebMCP, kan den hente forsøket ditt i Lovlab, målet du har skrevet og tekstene som er koblet til paragrafen. Den kan også levere et svar på siden. Vi sender ingenting til den. Leverandøren av KI-en bestemmer hva som skjer med teksten."),
       items(KEPT.map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
     part("Når du åpner en side",

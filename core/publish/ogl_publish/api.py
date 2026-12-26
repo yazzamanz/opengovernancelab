@@ -31,7 +31,7 @@ from ogl_ontology.ids.citation import chapter_key, chapter_number, cite_names, m
 
 from . import VERSION, citedin, country, countrybrief, ssbexact
 from . import ministry as ministry_figures
-from . import ministrybrief
+from . import ministrybrief, statebudget
 from .rulefaults import STATES as RULE_FAULT_STATES
 from .rulepower import passes_on
 from .steps import stategrants
@@ -1285,7 +1285,7 @@ ROBEK_IS = ("ROBEK is the state's register of kommuner whose budget and loans it
 STATE_GRANTS_ARE = ("The amounts are the ministry's own (KDD), in 1,000 kroner, from annex 1 to its circular after Stortinget voted the budget. The general grant is money the kommune decides on itself; tax comes besides and is not here. "
                     "The proposal is the government's of October. The ministry then found an error in it, and the correction is a line of its own. What the state hands out during the year is not in the amounts. "
                     "The grant is not compared with this year's, since tasks and tax may have changed.")
-KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune", "kommune_source")
+KOMMUNE_TABLES = ("kommune_key_figure", "kommune_population", "kommune_buildings", "kommune_brief", "kommune_outlook_measure", "kommune_outlook_figure", "kommune_outlook_tie", "robek_register", "robek_kommune", "state_grant_year", "state_grant_kommune", "kommune_source", "kommune_meeting")
 _BRIEF = ("written_on", "generated_by", "review_status", "mark", "headline", "summary", "changes", "patterns", "decisions", "unsure", "facts")
 KOMMUNE_STATEMENTS = {"link_class": "asserted", "review_status": None, "meaning": "figures as SSB gives them; ages are added together to groups by this project. The brief is a language model's and carries its own mark"}
 
@@ -1298,7 +1298,7 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
         if not _has_table(db, table):
             continue
         for row in db.execute(f'SELECT * FROM "{table}" {where} ORDER BY region_code, {", ".join(fields[:-1])}', args):
-            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "robek": None, "state_grants": None, "own_sources": [], "key_figures": [], "population": [], "buildings": []})
+            kommune = found.setdefault(row["region_code"], {"region_code": row["region_code"], "region_name": row["region_name"], "brief": None, "outlook": [], "robek": None, "state_grants": None, "own_sources": [], "meetings": [], "key_figures": [], "population": [], "buildings": []})
             kommune[name].append({f: row[f] for f in fields})
     if _has_table(db, "kommune_buildings"):
         for row in db.execute(f'SELECT * FROM "kommune_buildings" {where} ORDER BY region_code, year', args):
@@ -1341,7 +1341,11 @@ def kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, di
     if _has_table(db, "kommune_source"):
         for row in db.execute(f'SELECT * FROM "kommune_source" {where} ORDER BY region_code, kind', args):
             if row["region_code"] in found:
-                found[row["region_code"]]["own_sources"].append({**{f: row[f] for f in ("kind", "url", "found_on", "read_on", "review_status")}, "closed_to_programs": bool(row["closed_to_programs"])})
+                found[row["region_code"]]["own_sources"].append({f: row[f] for f in ("kind", "url", "found_on", "read_on", "stopped_by", "review_status")})
+    if _has_table(db, "kommune_meeting"):
+        for row in db.execute(f'SELECT * FROM "kommune_meeting" {where} ORDER BY region_code, ordinal', args):
+            if row["region_code"] in found:
+                found[row["region_code"]]["meetings"].append({**{f: row[f] for f in ("kind", "body", "held_on", "starts_at", "url", "matters_listed", "read_on")}, "matters": json.loads(row["matters"])})
     return found
 
 
@@ -1385,7 +1389,8 @@ def country_of(db: sqlite3.Connection) -> dict[str, Any]:
     """The whole country: what ``ogl_publish.country`` adds up, and the summary a model wrote of it, or None."""
     row = db.execute(f'SELECT * FROM "{countrybrief.KIND}"').fetchone() if _has_table(db, countrybrief.KIND) else None
     brief = {f: row[f] if f in ("written_on", "review_status", "mark") else json.loads(row[f]) for f in _BRIEF} if row else None
-    return {"brief": brief, **country.country_of(country.rows_of(db))}
+    refused = (manifest_of(db)["notes"].get(countrybrief.KIND) or {}).get("refused")
+    return {"brief": brief, "brief_left_out": bool(refused) and brief is None, **country.country_of(country.rows_of(db))}
 
 
 def whole_country(request: Request) -> Answer:
@@ -1436,6 +1441,60 @@ def kommuner(request: Request) -> Answer:
     """Every kommune beside the others, in the order of its number."""
     whole = side_by_side_of(request.db)
     return Answer(whole.pop("kommuner"), SIDE_BY_SIDE_TABLES, page=whole, statements=COUNTED_FROM_SSB, caveats=(SIDE_BY_SIDE_IS,))
+
+
+PRODUCTION_IS = ("Running cost is what the kommune spent on producing the service in the accounting year: its own production and what it bought in place of it "
+                 "(SSB's KOSTRA, table 12367, the kommune with its enterprises). Payouts to people stand apart and are not in it. Which KOSTRA functions make "
+                 "up a service, what is a payout and what is counted, is this project's own list, and nobody who knows the field has reviewed it. The "
+                 "cost of administration is shown by itself and is not spread over the services, so what a service costs in full is higher. The "
+                 "national figure is the sum of the kommuner whose payouts are known.")
+PRODUCTION_COMPARED = ("Kroner per unit is running cost divided by what SSB counts. It says nothing of whether the service is good, whether people got what "
+                       "they have a right to, or how long they waited. It moves with what the users need, with how the kommune books its costs and with how small "
+                       "it is. The comparison is the middle half of the kommuner of about the same size (under 5 000, 5 000 to 19 999, and 20 000 residents "
+                       "or more) that have at least 20 units; nothing is ranked, and a lower figure is not a saving anyone has found.")
+PRODUCTION_TABLES = ("service_production", "service_production_kommune", "service_production_spread")
+PRODUCTION_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "method": "written by the project (ogl_ontology.groups.production)",
+                         "meaning": "the figures are SSB's; what belongs to a service, what is a payout and what is counted is this project's own and is not reviewed"}
+
+
+def service_production_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Every service in the list's order, with the comparison for each size of kommune beside it."""
+    spread: dict[str, dict[str, Any]] = {}
+    for row in map(dict, db.execute('SELECT * FROM "service_production_spread" ORDER BY production_id, size')):
+        spread.setdefault(row.pop("production_id"), {})[row.pop("size")] = row
+    return [dict(r, functions=json.loads(r["functions"]), tables=json.loads(r["tables"]), spread=spread.get(r["id"], {}))
+            for r in map(dict, db.execute('SELECT * FROM "service_production" ORDER BY ordinal'))]
+
+
+def service_production_kommuner_of(db: sqlite3.Connection, code: str | None = None) -> dict[str, dict[str, Any]]:
+    where, args = ("WHERE k.region_code = ?", (code,)) if code is not None else ("", ())
+    found: dict[str, dict[str, Any]] = {}
+    for row in map(dict, db.execute('SELECT k.* FROM "service_production_kommune" AS k JOIN "service_production" AS s ON s.id = k.production_id '
+                                    f"{where} ORDER BY k.region_code, s.ordinal", args)):
+        code, name, size = row.pop("region_code"), row.pop("region_name"), row.pop("size")
+        found.setdefault(code, {"region_code": code, "region_name": name, "size": size, "lines": []})["lines"].append(row)
+    return found
+
+
+def _has_production(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "service_production"):
+        raise ApiError(404, "this build has no figures for what services cost to run")
+
+
+def service_production(request: Request) -> Answer:
+    """What each service costs the kommuner to run, apart from what they pay out, against how much it delivers."""
+    _has_production(request.db)
+    return Answer(service_production_of(request.db), PRODUCTION_TABLES, statements=PRODUCTION_STATEMENTS, caveats=(PRODUCTION_IS, PRODUCTION_COMPARED))
+
+
+def service_production_kommune(request: Request) -> Answer:
+    """The same for one kommune."""
+    _has_production(request.db)
+    code = request.path_args["code"]
+    found = service_production_kommuner_of(request.db, code)
+    if code not in found:
+        raise ApiError(404, f"no kommune {code!r} has figures for what its services cost to run in this build")
+    return Answer(found[code], PRODUCTION_TABLES, statements=PRODUCTION_STATEMENTS, caveats=(PRODUCTION_IS, PRODUCTION_COMPARED))
 
 
 COUNTED_FROM_SSB = {"link_class": "asserted", "review_status": None, "meaning": "figures from SSB's KOSTRA tables, put on the lines of cost the project has defined from KOSTRA functions"}
@@ -1922,6 +1981,21 @@ def explore(request: Request) -> Answer:
     return Answer(graph, (*EXPLORE_TABLES, *tables), statements=EXPLORE_STATEMENTS, caveats=(*said, EXPLORE_IS, SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
+STATE_BUDGET_IS = ("The state budget is as Stortinget adopted it in December before each year: from DFØ, or from Stortinget's own decisions for a year DFØ does not have yet. Changes made during the year are not in it, and the "
+                   "amounts are not adjusted for prices. The total that shares are taken of leaves out the transfer to the oil fund and loans and capital (posts 90-99). Petroleum income goes into the oil fund and is shown apart; "
+                   "what is taken out of the fund is counted. Which income goes in which group is this project's sorting, by chapter and post. DFØ's file does not have the state's new debt (chapter 5999), so loans do not balance for a year read from it.")
+STATE_BUDGET_STATEMENTS = {"link_class": "asserted", "review_status": None,
+                           "meaning": "the amounts are Stortinget's and the ministry of a chapter is DFØ's; the groups of income, the sums and the shares are this project's arithmetic"}
+
+
+def state_budget(request: Request) -> Answer:
+    """Spending and income of the state by chapter and post, this year and the next, with the sums the portal shows."""
+    found = statebudget.of(ministry_figures.rows_of(request.db)(statebudget.TABLE))
+    if found is None:
+        raise ApiError(404, "this build has no state budget")
+    return Answer(found, (statebudget.TABLE,), statements=STATE_BUDGET_STATEMENTS, caveats=(STATE_BUDGET_IS,))
+
+
 PYRAMID_IS = ("The pyramid is every law and central regulation in the build, with the guidance, services and forms tied to them, in four layers with one side per ministry. The ministry of a law or "
               "regulation is the one Lovdata's header names; one that names several stands with the first on the picture and is given all in the data. Services and forms stand with the "
               "ministry of the documents they name most, which this project works out; guidance stands with the ministry that published it or that its publisher belongs to in the state budget for 2026, "
@@ -1942,7 +2016,7 @@ def pyramid(request: Request) -> Answer:
     from . import pyramid as whole
     found = whole.of(request.db, decrees_in_force(request.db))
     tables, said = _decrees_said(any(n.get("in_force_decree") for n in found["nodes"]))
-    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), *((PYRAMID_GROUPS_ARE,) if found["groups"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
+    return Answer(found, (*whole.tables(request.db), *tables), statements=PYRAMID_STATEMENTS, caveats=(*said, PYRAMID_IS, *((MINISTRY_BUDGET_IS,) if found["budget"] else ()), *((STATE_BUDGET_IS,) if found["budget"] and found["budget"]["income"] else ()), *((PYRAMID_GROUPS_ARE,) if found["groups"] else ()), SERVICE_TYPES_ARE, CURRENT_LAW_ONLY))
 
 
 CATALOGUE_TABLES = ("catalogue_service", "service_type_catalogue_service", "service_type")
@@ -3657,10 +3731,13 @@ NORWEGIAN: dict[str, str] = {
                   "trådte i kraft, eller før paragrafen fikk nummeret sitt, er ikke koblet til den. Noter under forskrifter er ikke lest, så for en forskrift er et "
                   "endret nummer ikke fanget opp. I en trukket prøve fra Udirs dokumenter fant to KI-lesere 38 av 40 koblinger riktige. Hva slags dokument det er, sier ikke om det er bindende. "
                   "Sitatet er et avsnitt på siden som nevner paragrafen, med organets egne ord og i hele setninger. Er det ikke noe sitat, kunne ingen setning vises slik; det betyr ikke at siden ikke sier noe."),
-    EXPLORE_IS: ("Utforsk viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
+    EXPLORE_IS: ("Tvillingen viser et utsnitt av bygget som ett bilde: prosjektets utkast til tjenestetyper, paragrafene hver av dem bygger på, lovene "
                  "paragrafene står i, forskriftene som sier at de er gitt med hjemmel i en av disse paragrafene, henvisningene fra én av disse lovene til en "
                  "annen, og dokumentene med de siste endringene, med det hver forskrift blant dem er gitt med hjemmel i. Hver kobling er en som bygget har; "
                  "tallene er byggets egne tellinger. Ingenting er vurdert eller rangert. Tjenestetypene er utkast som ingen har validert."),
+    STATE_BUDGET_IS: ("Statsbudsjettet er slik Stortinget vedtok det i desember før hvert år: fra DFØ, eller fra Stortingets egne vedtak for et år DFØ ikke har ennå. Endringer gjennom året er ikke med, og beløpene er ikke justert for "
+                      "prisstigning. Summen som andelene er regnet av, er uten overføringen til oljefondet og uten lån og kapital (postene 90–99). Inntektene fra olje og gass går inn i oljefondet og står for seg; det staten henter ut av fondet, "
+                      "er regnet med. Vi har sortert inntektene i grupper etter kapittel og post. DFØs fil har ikke statens nye gjeld (kapittel 5999), så lånene går ikke opp for et år som er hentet derfra."),
     PYRAMID_GROUPS_ARE: ("Boblene rundt pyramiden viser hvilke grupper av folk og virksomheter en lov gir plikter eller rettigheter, og hvem en tjeneste er for, slik KI har lest det før siden ble bygd. Hver kobling bygger på ord "
                          "i én paragraf, eller i det tjenestelisten vår sier om hvem som får tjenesten, og et program har sjekket at ordene står der. Ingen har validert koblingene. En lov uten kobling kan gjelde en gruppe "
                          "likevel, og en lov kan si mer om gruppen enn ordene som vises. Tallet på en gruppe er SSBs tall for dem som er nevnt ved siden av, og det er ikke alltid hele gruppen."),
@@ -3863,6 +3940,15 @@ NORWEGIAN: dict[str, str] = {
     STATE_GRANTS_ARE: ("Beløpene er departementets egne, i 1 000 kroner, fra vedlegg 1 til rundskrivet som kom etter at Stortinget vedtok budsjettet. Rammetilskuddet er penger kommunen selv bestemmer over. Skatten kommer i tillegg og er ikke med her. "
                        "Forslaget er regjeringens fra oktober. Departementet fant senere en feil i det, og rettelsen står på en egen linje. Penger staten deler ut i løpet av året, er ikke med. "
                        "Tilskuddet er ikke sammenlignet med årets, fordi oppgaver og skatt kan ha endret seg."),
+    PRODUCTION_IS: ("Drift er det kommunen brukte på å lage tjenesten i regnskapsåret: det den gjorde selv, og det den kjøpte i stedet (SSBs KOSTRA, tabell "
+                    "12367, kommunen med foretakene sine). Det som er betalt ut til folk, står for seg og er ikke med i driften. Hvilke regnskapsposter som hører til en "
+                    "tjeneste, hva som er utbetaling, og hva som er talt, er vårt eget oppsett. Ingen som kjenner fagfeltet, har gått gjennom det. "
+                    "Administrasjonen vises for seg og er ikke fordelt på tjenestene, så den fulle kostnaden for en tjeneste er høyere. Tallet for landet er "
+                    "summen av kommunene der utbetalingen er kjent."),
+    PRODUCTION_COMPARED: ("Kroner per sak eller bruker er driften delt på det SSB teller. Tallet sier ikke om tjenesten er god, om folk fikk det de har rett på, "
+                          "eller hvor lenge de ventet. Det varierer med hva brukerne trenger, hvordan kommunen fører regnskapet, og hvor liten den er. Vi "
+                          "sammenligner med den midterste halvdelen av kommunene på omtrent samme størrelse (under 5 000, 5 000 til 19 999, og 20 000 "
+                          "innbyggere eller flere) som har minst 20 saker eller brukere. Ingen er rangert, og et lavere tall er ikke en innsparing noen har funnet."),
     KOMMUNE_IS: ("Nøkkeltallene er SSBs egne (KOSTRA, tabell 12143, kommunen med foretakene sine), i prosent av brutto driftsinntekter, for inntil fem år, "
                  "ved siden av SSBs tall for kommunene i hele landet. Et år uten tall er et år SSB ikke oppgir: en kommune som har fått nytt nummer, har "
                  "ingen tall for årene før. Innbyggertallene er SSBs: registrert i dag, og framskrevet i tre alternativer. Framskrivingen for en liten "
@@ -4033,6 +4119,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     OUTDATED_MISSES: "Listen er ikke fullstendig: henvisninger uten lenke hos Lovdata mangler.",
     MINISTRIES_ARE: "Departementet er det Lovdata oppgir; det sier ikke hvem reglene gjelder for.",
     MINISTRY_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember, uten inntekter, lån og overføringen til oljefondet.",
+    STATE_BUDGET_IS: "Budsjettet er det Stortinget vedtok i desember; olje og gass, overføringen til oljefondet og lån står for seg.",
     MINISTRY_LINES_ARE: "Tallene er eksempler vi har valgt, og tallene framover er regnestykker, ikke prognoser.",
     MINISTRY_STAFF_IS: "Årsverkene er SSBs, uten sykehus, statlige selskaper og kommuner.",
     MINISTRY_AUDITS_ARE: "Funnene er komiteens gjengivelse av Riksrevisjonens rapporter; hva departementet har gjort siden, står ikke her.",
@@ -4107,6 +4194,8 @@ NORWEGIAN_SHORT: dict[str, str] = {
     COUNTRY_BRIEF_IS: "Oppsummeringen er skrevet av KI og ikke validert.",
     SIDE_BY_SIDE_IS: "Grensene for hvem som ligner, er prosjektets, ikke SSBs, og ulik utgift er verken sløsing eller kvalitet.",
     ROBEK_IS: "ROBEK-listen er én datert utgave, og kommuner kan ha kommet til eller gått ut siden.",
+    PRODUCTION_IS: "Tallene er SSBs, men hva som hører til hver tjeneste, er vårt oppsett, som ingen fagperson har gått gjennom.",
+    PRODUCTION_COMPARED: "Et lavt tall betyr ikke at tjenesten er god, og det er ikke en innsparing.",
     KOMMUNE_IS: "Nøkkeltallene er SSBs egne og sier ikke om økonomien er god; oppsummeringen er skrevet av KI og ikke validert.",
     STATE_GRANTS_ARE: "Beløpene er rammetilskuddet etter Stortingets vedtak; skatt og penger som deles ut i løpet av året, er ikke med.",
     REGELIDE_IS: "Ifølge Regel-IDE selv et maskinelt forslag, kontrollert av KI og ikke av mennesker; ikke et offentlig register.",
@@ -4121,6 +4210,7 @@ ROUTES: tuple[Route, ...] = (
           ministries, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND)),
     Route("/v1/ministries/{name}", "One ministry: its state budget, its staff, the people its services are for and what the ages alone will bring, what Riksrevisjonen found, an AI summary, and its laws and regulations",
           ministry, (), ("document", "duty_candidate", *ministry_figures.TABLES, ministrybrief.KIND, "in_force_decree")),
+    Route("/v1/state-budget", "The state budget by chapter and post, spending and income, for this year and the next, with the sums per ministry and per source of income", state_budget, (), (statebudget.TABLE,)),
     Route("/v1/documents/{id}", "One law or regulation", document,
           (Param("brief", "a reader of plain files may answer from its list of documents; the API answers the same either way"),), ("document", "in_force_decree")),
     Route("/v1/documents/{id}/sections", "The sections of a document", document_sections, PAGING, ("section",)),
@@ -4264,6 +4354,9 @@ ROUTES: tuple[Route, ...] = (
           "unreviewed (issue #753)", topics, (), TOPIC_TABLES),
     Route("/v1/topics/{id}/kommuner", "One topic, kommune by kommune: each figure and where it stands among kommuner of the same size, which is no ranking (issue #753)", topic_kommuner, (), TOPIC_TABLES),
     Route("/v1/kommuner/{code}/topics", "Every topic's figures for one kommune, five years where SSB has them (issue #753)", kommune_topics, (), TOPIC_TABLES),
+    Route("/v1/service-production", "What each service costs the kommuner to run, apart from what they pay out, against the cases, applications, children or users SSB "
+          "counts: SSB's figures, on the project's unreviewed list of services", service_production, (), PRODUCTION_TABLES),
+    Route("/v1/service-production/{code}", "The same for one kommune", service_production_kommune, (), PRODUCTION_TABLES),
     Route("/v1/sections/{id}/service-areas", "The service areas the project has linked from a section", section_service_areas, (), SERVICE_TABLES),
     Route("/v1/law-decisions", "The law decisions named by the cases of the sessions read from Stortinget, newest first (value case 8)", law_decisions, PAGING,
           ("storting_case_decision", "storting_case")),

@@ -126,3 +126,39 @@ def test_the_build_script_stops_only_a_deploy_preview(context, stops):
 def test_the_build_script_fetches_the_live_sheets_first_and_checks_before_it_writes_the_site():
     script = SCRIPT.read_text("utf-8")
     assert script.index('"$LIVE/data/decision_sheets.json"') < script.index("scripts/decision_sheets.py check") < script.index("-m ogl_publish export")
+
+
+def summary(tmp_path: Path, monkeypatch, live_note: dict | None, new_note: dict) -> int:
+    """What ``check --stop`` answers for the country's summary, with every decision sheet in place."""
+    folder = live(tmp_path, "care-4032")
+    if live_note is not None:
+        (folder / "build.json").write_text(json.dumps({"notes": {"country_brief": live_note}}), "utf-8")
+    monkeypatch.setattr(decision_sheets, "opened", lambda path: None)
+    monkeypatch.setattr(decision_sheets, "manifest_of", lambda db: {"notes": {"country_brief": new_note}})
+    return decision_sheets.main(["check", "new.sqlite", str(folder), "--stop"])
+
+
+SHOWN = {"shown": 1, "refused": [], "figures": {"rules:circular_requirements": 1005, "pop:80+:2040": 462112}}
+OUT = {"shown": 0, "refused": [{"region_code": "EAK", "reasons": ["figures_changed: abc"]}]}
+
+
+def test_a_preview_stops_when_our_own_count_takes_the_countrys_summary_off_the_live_site(tmp_path, monkeypatch, capsys):
+    assert summary(tmp_path, monkeypatch, SHOWN, {**OUT, "figures": {"rules:circular_requirements": 1850, "pop:80+:2040": 462112}}) == 1
+    said = capsys.readouterr().err
+    assert "ON THE LIVE SITE NOW" in said and "rules:circular_requirements 1005 -> 1850" in said and "figures_changed: abc" in said and "When the country's summary goes out" in said
+
+
+def test_a_preview_stops_when_the_summary_is_lost_to_its_own_form(tmp_path, monkeypatch):
+    assert summary(tmp_path, monkeypatch, SHOWN, {"shown": 0, "refused": [{"region_code": "EAK", "reasons": ["fact_not_held: rules:x"]}], "figures": {}}) == 1
+
+
+@pytest.mark.parametrize("live_note, new_note, words", [
+    (SHOWN, {**OUT, "figures": {"rules:circular_requirements": 1009, "pop:80+:2040": 470000}}, "ON THE LIVE SITE NOW"),   # only SSB's figure moved
+    ({**OUT, "figures": {"rules:circular_requirements": 1005}}, {**OUT, "figures": {"rules:circular_requirements": 1850}}, "not on the live site either"),
+    (None, {**OUT, "figures": {"rules:circular_requirements": 1850}}, "not compared with the live site")])
+def test_a_summary_lost_to_ssb_or_not_live_warns_and_never_stops(tmp_path, monkeypatch, capsys, live_note, new_note, words):
+    assert summary(tmp_path, monkeypatch, live_note, new_note) == 0 and words in capsys.readouterr().err
+
+
+def test_a_summary_that_is_shown_says_nothing(tmp_path, monkeypatch, capsys):
+    assert summary(tmp_path, monkeypatch, SHOWN, SHOWN) == 0 and capsys.readouterr().err == ""

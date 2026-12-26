@@ -22,7 +22,7 @@ HOME = FRONT[FRONT.index("const taskItem"):FRONT.index("// ---- about the data")
 
 def test_every_task_names_the_thing_it_is_about_and_none_carries_the_projects_own_milestone_name():
     things = re.findall(r'\{ thing: "([a-z]+)", title: "', NOW)
-    assert len(things) == NOW.count("title:") == 20 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "horinger", "skjemaer", "verktoy"}
+    assert len(things) == NOW.count("title:") == 21 and set(things) == {"lover", "tjenester", "kommune", "stortinget", "horinger", "skjemaer", "verktoy"}
     assert "Verdieksempel" not in NOW and "Verdieksempel" not in HOME and "over:" not in NOW
 
 
@@ -79,7 +79,7 @@ def pages(tmp_path_factory) -> dict:
         pytest.skip("node is not installed")
     tmp = tmp_path_factory.mktemp("start")
     script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "brief.js", "roles.js", "front.js", "history.js", "hearings.js"))
-    (tmp / "run.js").write_text(STAND_IN + script + RUN, "utf-8")
+    (tmp / "run.js").write_text(STAND_IN + "const suggestFor = () => {};\n" + script + RUN, "utf-8")
     done = subprocess.run([NODE, str(tmp / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
     return json.loads(done.stdout)
@@ -107,7 +107,7 @@ def test_before_a_role_is_chosen_every_persona_stands_with_its_challenge_and_wha
 
 def test_every_task_keeps_its_mark_and_its_limits_on_the_start_page(pages: dict):
     page = pages["alle"]
-    assert len(page["tags"]) == page["limits"] == 21 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
+    assert len(page["tags"]) == page["limits"] == 22 and set(page["tags"]) == {"Kan brukes", "Første utkast"}
     assert page["tags"].count("Første utkast") == NOW.count("draft: true") + 1
 
 
@@ -130,7 +130,7 @@ def test_a_roles_thing_stands_first_among_the_groups_when_tasks_are_left_in_it()
 
 def test_the_start_search_is_wired_through_the_page_and_no_part_hands_el_a_handler_it_does_not_wire():
     """``el`` wires ``onclick`` only; any other ``on…`` would become a dead attribute and the form would leave the page."""
-    assert 'form.addEventListener("submit", event => { event.preventDefault();' in HOME
+    assert "suggestFor(form, field, id);" in HOME and 'form.addEventListener("submit", event => { event.preventDefault();' in (SRC / "suggest.js").read_text("utf-8")
     for part in SRC.glob("*.js"):
         assert not re.findall(r"\bon(?!click\b)[a-z]+: (?:event|\(\)|async|[a-z]+ =>)", part.read_text("utf-8")), part.name
 
@@ -156,8 +156,8 @@ def test_the_count_on_the_laws_page_is_not_called_in_force():
 
 
 def test_the_pages_search_field_has_a_name_of_its_own():
-    """The header's field and the page's field stand on one screen and do not work alike, so they are not
-    given one name."""
+    """The header's field and the page's field stand on one screen, so a screen reader must be able to tell
+    them apart by name."""
     header = re.search(r'<label for="q">([^<]+)</label>', (SRC / "page.html").read_text("utf-8")).group(1)
     page = re.search(r'el\("label", \{ for: id \}, "([^"]+)"\)', FRONT).group(1)
-    assert page != header and page == "Finn en lov, en paragraf eller et ord"
+    assert page != header and page == "Finn en lov, en paragraf, en tjeneste eller en kommune"

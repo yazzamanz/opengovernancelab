@@ -33,6 +33,9 @@ owns. All three are SSB's own figures.
 ``functions`` is the kommune's net and gross expenditure on every KOSTRA function,
 carried along as SSB gives it. A function without a figure is not there.
 
+``production`` is what it costs to run each service, apart from what is paid
+out, against how much is delivered: ``ogl_ontology.groups.production``.
+
 Amounts are in 1000 kroner, as SSB publishes them. Per resident and per user
 are in kroner. These are accounts for one year, not budgets.
 """
@@ -42,7 +45,7 @@ from __future__ import annotations
 from typing import Any, Iterable, Mapping, Sequence
 
 from ..ids.builders import region_id
-from . import _rows, load_service_areas, source_details
+from . import _rows, load_service_areas, production, source_details
 
 RECORD_TYPE = "kommune_service_costs"
 ACCOUNTS_TABLE = "ssb:table:12367"
@@ -127,6 +130,9 @@ def kommune_costs(
     accounts, user_observations = list(accounts), list(user_observations)
     topics = {r["region_code"]: {"figures": r["figures"], "country": r["country"], "tables_updated": r["tables_updated"], "retrieved_at": r["provenance"]["retrieved_at"]} for r in accounts if r.get("type") == TOPIC_FIGURES}
     accounts = [r for r in accounts if r.get("type") != TOPIC_FIGURES]
+    produced = {r["region_code"]: r for r in accounts if r.get("type") == production.RECORD_TYPE}   # one record per kommune, not one per cell
+    accounts = [r for r in accounts if r.get("type") != production.RECORD_TYPE]
+    services = production.load_services() if produced else []
     tables = {d["table"]: d for d in source_details([*accounts, *user_observations])}
     amounts: dict[str, dict[tuple[str, str], Any]] = {}
     financing: dict[str, dict[str, Any]] = {}
@@ -169,6 +175,12 @@ def kommune_costs(
     for record in user_observations:
         cell = ";".join(f"{name}={value}" for name, value in sorted(record["dimensions"].items()))
         users[(record["region_code"], record["table"], record["contents_code"], cell)] = _year_value(record)
+
+    users_of: dict[str, list[Mapping[str, Any]]] = {}
+    for record in user_observations if produced else ():
+        users_of.setdefault(record["region_code"], []).append(record)
+    if any(r["year"] != year for r in produced.values() for year in years):
+        raise ValueError("the production records are from another year than the accounts")
 
     out = []
     for code in sorted(regions):
@@ -234,6 +246,8 @@ def kommune_costs(
             "population": populations.get(code),
             "functions": functions.get(code, {}),
             **({"topics": topics[code]} if code in topics else {}),   # accounts kept from before the connector read them have none
+            "production": production.lines(produced[code], users_of.get(code, ()), next((g["registered"] for g in (populations.get(code) or {"groups": []})["groups"] if g["group_id"] == WHOLE), None),
+                                           services) if code in produced else [],
             "lines": out_lines,
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
             "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | (set(BUILDINGS) if code in buildings else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
