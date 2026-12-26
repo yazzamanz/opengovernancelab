@@ -18,7 +18,8 @@
 //             that stays at the top), and the keyboard is never caught.
 //   tables    every table has header cells, and every header cell has scope.
 //   pictures  every image and every drawing has a text or is hidden from a screen reader.
-//   page      lang is nb, one h1, and nothing makes the page wider than the window.
+//   page      lang is nb, one h1, and nothing makes the page wider than the window. At the narrowest width the window is
+//             then set to 320 px, the width WCAG 1.4.10 (reflow) asks for, and the page's width is measured once more (issue #705).
 //   requests  the page asks no other host than ADDRESS for anything; such a request is stopped and is a fault.
 //   axe       axe-core's rules for WCAG 2.1 A and AA, contrast among them, with what is folded together opened first.
 //   contrast  where axe cannot say what a text stands on (a drawing, a gradient, something lying over it), the text is
@@ -128,6 +129,10 @@ export const ROUTES = [
 export const MODES = [1920, 2560, 375].flatMap(width => ["light", "dark"].map(theme => ({ width, theme })));
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const HEIGHT = { 1920: 1080, 2560: 1440, 375: 812 };
+// The width WCAG 1.4.10 asks a page to fit without scrolling sideways. It is no way of looking of its own: only the page's
+// width is measured there, in the narrowest of the ways above, so the size of the battery is as before (issue #705).
+export const REFLOW = 320;
+const NARROWEST = Math.min(...MODES.map(m => m.width));
 const MOST_STOPS = 3000;
 
 // ---- run in the page ------------------------------------------------------------------------------------------
@@ -381,6 +386,15 @@ async function measure(context, address, route, at, axe) {
     await page.evaluate(() => { document.activeElement.blur(); for (const d of document.querySelectorAll("details")) d.open = true; });
     await page.waitForTimeout(100);
     faults.push(...await page.evaluate(() => window.battery.look()));
+    const window_ = page.viewportSize();
+    if (window_.width === NARROWEST) {
+      await page.setViewportSize({ width: REFLOW, height: window_.height });
+      await page.waitForTimeout(100);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (wide > 1) faults.push({ check: "width", text: `at ${REFLOW} px the page is ${wide} px wider than the window` });
+      await page.setViewportSize(window_);
+      await page.waitForTimeout(100);
+    }
     for (const origin of page.outside) faults.push({ check: "requests", text: "the page asks another host: " + origin });
     let looked = null;
     if (axe) {

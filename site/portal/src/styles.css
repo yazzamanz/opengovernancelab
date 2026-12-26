@@ -168,7 +168,8 @@
   button.primary:hover, #search button:hover, #feedback-form button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   button[disabled] { opacity: .6; cursor: default; }
 
-  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; }
+  /* break-word: a word longer than its line ("merverdiavgiftskompensasjonsloven" in a list at 320 px) is broken and does not widen the page (issue #705) */
+  main.wrap { padding-top: 28px; padding-bottom: 8px; min-height: 40vh; overflow-wrap: break-word; }
   .hero { padding: 12px 0 8px; }
   .lens { font-size: .92rem; color: var(--soft); display:inline-flex; align-items:center; gap: 8px; }
   .lens select { min-height: 44px; padding: 6px 10px; max-width: 12rem; }
@@ -239,7 +240,8 @@
   .startsearch button { min-height: 56px; padding-left: 26px; padding-right: 26px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .startsearch button:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   .examples { margin: 0 0 8px; }
-  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
+  /* min(100%, …): a column is never wider than the page, so nothing scrolls sideways at 320 px (WCAG 1.4.10, issue #705) */
+  .groups { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px; margin: 16px 0 0; align-items: start; }
   @media (min-width: 110rem) and (max-width: 150rem) { .groups { grid-template-columns: repeat(4, 1fr); } }   /* seven groups: four and three, not five and two; wider than this the lines would grow too long */
   /* Only the start page's groups: "section.group" is also the name of the lists on a section page, in the KOSTRA view and in Lovlab. */
   .groups .group { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 6px; background: var(--bg); }
@@ -247,7 +249,7 @@
   .groups .group h3 { margin: 0 0 4px; font-size: 1.25rem; } .groups .group h3 a { color: var(--ink); }
   .groups + p { margin-top: 20px; }
   .groups .group ul, ul.tasks { list-style: none; margin: 0; padding: 0; }
-  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 32px; margin-top: 8px; }
+  ul.tasks { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 32px; margin-top: 8px; }
   .task { padding: 12px 0; border-top: 1px solid var(--line); } .groups .group .task:first-child { border-top: 0; }
   .task h4 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 500; } .task h4 .tag { margin: 0 0 0 4px; vertical-align: 1px; }
   .task p { margin: 0; max-width: none; } .task .go { font-weight: 500; } .task .limits { font-size: .86rem; color: var(--soft); margin-top: 4px; }
@@ -404,13 +406,13 @@
   .impact { border: 1px solid var(--infoline); background: var(--infobg); border-radius: 8px; padding: 18px 20px; }
   .impact h3 { margin: 4px 0 8px; font-size: 1.25rem; }
   .layers { list-style: none; margin: 12px 0 0; padding: 0; display:grid; gap: 10px; }
-  .layers li { display:grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .layers li { display:grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 12px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
   .figure { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
   .layers.around { gap: 0; margin-bottom: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
-  .layers.around li { grid-template-columns: 3rem 1fr; align-items: start; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 14px; }
-  .layers.around li:first-child { border-top: 0; } .layers.around li.wide { grid-template-columns: 1fr; gap: 2px; }
+  .layers.around li { grid-template-columns: 3rem minmax(0, 1fr); align-items: start; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 14px; }
+  .layers.around li:first-child { border-top: 0; } .layers.around li.wide { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .layers.around .figure { font-size: 1.25rem; line-height: 1.5rem; }
-  .layers button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 24px; }
+  .layers button.jump { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--link); text-underline-offset: 3px; text-decoration: underline; text-align: left; cursor: pointer; min-height: 24px; max-width: 100%; overflow-wrap: break-word; }
   .figure.inline { font-size: 1.35rem; }
   .labresult { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
   .takeaway { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 36px 0 18px; }   /* stands last on the page */
