@@ -152,7 +152,7 @@ The method is the same: Claude Fable 5.2 read each circular whole beside the law
 
 ## A third reading of 87 rows from the health circular, 25 December 2026
 
-In issue #706 an outside agent (Claude Fable 5.2, the same model as the first reader, which did not see its answers) read again the 87 rows where the first reader said that the health circular goes further than the law's words. All 87 quotes stood on the page that day. It agreed on 70, disagreed on 16 and could not tell on one. Claude Opus 5.6 looked at the 17 beside the law's text, knowing all the answers, and changed five to "the law says the same" (`settled_by`):
+In issue #706 an outside agent (Claude Fable 5.2, the same model as the first reader, which did not see its answers) read again the 87 rows where the first reader said that the health circular goes further than the law's words ([its note](2026-12-25-third-reading-health-circular-sharper.md)). All 87 quotes stood on the page that day. It agreed on 70, disagreed on 16 and could not tell on one. Claude Opus 5.6 looked at the 17 beside the law's text, knowing all the answers, and changed five to "the law says the same" (`settled_by`):
 
 | Row | Where the law says it |
 |---|---|
