@@ -11,6 +11,7 @@ const copied = async text => { let got = null; Object.defineProperty(frame.conte
 async function run() {
   localStorage.clear();
   await open("#lab/felt"); await wait(() => at("#felt-lov"), "the start page"); out.start = words(at("#view"));
+  await open(at('#view a[href*="lab/felt/"]').getAttribute("href")); await wait(() => at("#felt-finn"), "the example"); out.example = words(at("#view"));   // the build has none of the six: the page says so, and still who picked them
   await field(); out.fresh = words(at("#view")); out.wide = frame.contentDocument.documentElement.scrollWidth;
   tell(at("#felt-ord"), "WORD"); at("#felt-finn form").requestSubmit(); await wait(() => at("#felt-finn form ~ div li"), "the hits");
   every("#felt-finn button").find(b => words(b).startsWith("Ta med")).click(); await wait(() => at(".field-section textarea"), "the words");

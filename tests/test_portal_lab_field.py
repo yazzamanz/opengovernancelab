@@ -114,6 +114,17 @@ def test_the_example_says_that_an_ai_picked_the_laws(used):
     assert "KI (Claude Opus 5.6, 26.12.2026) har valgt dem ut. Ikke validert" in used["start"] and "lab/felt" in " ".join(used["home"])
 
 
+def test_the_examples_own_page_also_names_the_model_and_the_day(used):
+    assert "KI (Claude Opus 5.6, 26.12.2026) har valgt ut disse seks. Det kan mangle noen. Ikke validert" in used["example"]
+
+
+def test_the_page_claims_only_that_the_words_are_alike():
+    """The program counts words. It does not know that two rules are about the same thing, or that they ought to be seen together."""
+    said = "".join((ROOT / p).read_text("utf-8") for p in ("site/portal/src/lab_field.js", "core/publish/ogl_publish/plainpages.py"))
+    assert not [w for w in ("sier nesten det samme", "om det samme", "bør ses sammen") if w in said]
+    assert said.count("skrevet nesten likt, med ulike tall") >= 5
+
+
 def test_a_change_is_followed_and_goes_with_the_package(used):
     assert "1 paragraf er endret" in used["edited"] and "Noe nytt." in used["wording"] and "FORSØKET MITT SÅ LANGT" in used["pack"] and "Noe nytt." in used["pack"]
 
