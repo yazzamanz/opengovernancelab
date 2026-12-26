@@ -169,3 +169,10 @@ def test_the_check_of_a_sentence_told_in_words_asks_only_that_there_are_figures(
     part = ssbexact.looked_at(LOOK, PAGE)
     assert exact_figures.differs(part, lambda address: b'"region","2024","2025"\n"1508","5277","6087"\n') is None
     assert exact_figures.differs(part, lambda address: b'"region","2024","2025"\n"1508","5277",".."\n') == "SSB gives no figure there"
+
+
+def test_a_topics_figure_is_asked_for_in_the_last_five_years_ssb_has():
+    of = lambda *years: ssbexact.topic_figure("5026", "14019", "KOSantbu180000", None, years)  # noqa: E731
+    assert of("2025", "2022", "2024", "2023")["url"].endswith("=2022,2023,2024,2025") and of("2023", "2022")["rows"] == 2
+    assert of(*(str(y) for y in range(2015, 2026)))["url"].endswith("=2021,2022,2023,2024,2025")
+    assert of("2025")["label"] == "Tallet for 2025" and of("2024", "2025")["label"] == "Tallet de siste årene, til 2025"

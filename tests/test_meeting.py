@@ -18,7 +18,7 @@ from test_rundskriv_comments_portal import find, needs_node, render, text
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site" / "portal" / "src"
 NAMED = "model text: every draft on a meeting is for before, during or after it, is an answer, and quotes the law in every claim"
-MARKED = {"generated_by": {"model": "Prøvemodell", "version": "1"}, "written_on": "2026-12-24", "review_status": "unreviewed", "mark": "Svar fra KI (Prøvemodell 1, 2026-12-24). Ikke validert."}
+MARKED = {"generated_by": {"model": "Prøvemodell", "version": "1"}, "written_on": "2026-12-24", "review_status": "unreviewed", "mark": "Svar fra KI (Prøvemodell 1, 24.12.2026). Ikke validert."}
 SECTION = {"section_id": "section:x", "section_number": "11-3", "section_title": "Innkalling", "document_id": "law:x", "document_title": "Lov om prøving", "document_short_title": "Prøveloven", "quote": "Saken skal prøves."}
 STEPS = [{"id": when, "steps": [{"text": "Gjør " + when + ".", "sections": [SECTION]}], **MARKED} for when in MEETING_STEPS]
 

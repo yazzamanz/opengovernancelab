@@ -536,9 +536,14 @@ def marking_faults(draft: Mapping[str, Any]) -> list[str]:
     return faults
 
 
+def day_nb(iso: str) -> str:
+    """A day as the portal writes it everywhere: 24.12.2026."""
+    return ".".join(str(int(part)) for part in reversed(iso.split("-")))
+
+
 def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
     """The words that stand beside the text: that AI wrote it, which model, when, and that nobody has checked it."""
-    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {written_on}). Ikke validert."
+    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}). Ikke validert."
 
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:

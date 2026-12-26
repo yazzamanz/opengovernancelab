@@ -443,7 +443,7 @@ def test_the_build_keeps_what_passes_and_logs_the_rest_without_its_words(tmp_pat
     assert failed(build) == []
     row, = build.rows("model_text")
     assert row["review_status"] == "unreviewed" and row["generated_by"] == {"model": "testmodell", "version": "1"}
-    assert row["mark"] == f"Svar fra KI (testmodell 1, {DAY}). Ikke validert."
+    assert row["mark"] == "Svar fra KI (testmodell 1, 21.12.2026). Ikke validert."
     assert build.notes["model_text"]["refused"] == [{"id": "d-2", "reasons": ["section_not_in_build"]}]
     assert "Hemmelig" not in json.dumps(build.notes) + json.dumps(build.checks)
     build.write(tmp_path / "builds")

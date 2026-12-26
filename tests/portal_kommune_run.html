@@ -49,7 +49,7 @@ async function run() {
   const roles = () => ({ pressed: all(".roles button").filter(b => b.getAttribute("aria-pressed") === "true").map(words), header: at("#vis-som").value, focus: doc().activeElement.id, banner: words(at(".workspace .overline")) });
   out.roles = { names: all(".roles button").map(words), before: before(at(".roles"), at(".startsearch")), start: roles() };
   at("#rolle-kommuneleder").click(); await wait(() => at(".workspace"), "the role's start page"); out.roles.chosen = roles(); out.open = words(at(".workspace a.open"));
-  await open("kommune/0301", () => at("#k-tjenester")); out.banner = words(at(".kommunehode .overline"));
+  await open("kommune/0301", () => at("#k-tjenester")); out.banner = words(at(".kommunehode .overline")); out.draftBesideTheName = !!at(".kommunehode h1").parentElement.querySelector(".merke-utkast");
   all(".kommunevalg button").find(b => /^Glem/.test(words(b))).click(); out.forgotten = ["kommune", "kommune-navn", "folger"].map(k => frame.contentWindow.localStorage.getItem("lovgraf." + k));
   // The outlook needs every one of its services, which the small build does not have: a made-up kommune is drawn on the same page.
   const w = frame.contentWindow, box = doc().createElement("div"); box.className = "outlook"; at("#view").replaceChildren(box);

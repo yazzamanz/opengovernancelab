@@ -158,6 +158,7 @@ def test_the_field_opens_the_groups_with_a_hit_and_says_when_there_is_none(used:
 @needs_chrome
 def test_the_banner_is_the_kommuneleders_own(used: dict):
     assert used["banner"] == "Kommuneleder · din kommune"
+    assert used["draftBesideTheName"]   # the mark stands with the name it is about, not loose beside the buttons (#764)
 
 
 @needs_chrome
@@ -269,7 +270,7 @@ def test_what_ai_wrote_stands_first_says_so_and_leads_to_its_sources(used: dict)
     # what each claim rests on: one press away in the summary, open inside a part the reader has unfolded (issue #583)
     assert ki["grounds"][0].startswith("Se grunnlaget (2)") and "Står i kilden: Innbyggere 80 år og eldre i 2026: 90. Se tallet hos SSB." in ki["grounds"][0] and not ki["firstOpen"]
     assert re.match("Gjengitt av KI|Står i kilden|Regnet ut av oss", ki["inside"])
-    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 2026-12-22)" in used["note"]
+    assert "[Gjengitt av KI] Det er 90 innbyggere over 80 år" in used["note"] and "[Forslag fra KI]" in used["note"] and "Oppsummert av KI (Prøvemodell 1, 22.12.2026)" in used["note"]
     assert used["other"]["ki"] is False   # Alstahaug has no brief, and the page says what is missing instead
 
 

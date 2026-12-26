@@ -144,6 +144,13 @@ def test_what_the_project_divides_by_the_residents_says_so_and_what_fees_pay_for
 
 # --- the texts ---------------------------------------------------------------------------------------------------
 
+def test_a_kommune_without_a_net_figure_on_one_function_gets_no_sum_and_no_zero(tmp_path: Path):
+    records = [record(n) for n in range(1, 14)]
+    records[1]["functions"]["215"]["net"] = None   # Prøve 2, one of the functions of the schools
+    without = rows(made(tmp_path, records=records), "brukt-skole")
+    assert without.get("Prøve 2", {"value": None})["value"] is None and without["Prøve 3"]["value"]
+
+
 def test_every_topic_has_what_is_decided_and_ways_with_both_sides_and_no_text_has_a_figure(build: Build):
     ids = {d["id"] for d in DRAFTS}
     for topic in load_topics():
@@ -177,7 +184,9 @@ def test_the_routes_and_the_files_give_the_same(served):
     assert all(c in NORWEGIAN and c in NORWEGIAN_SHORT for c in (TOPICS_ARE, TOPIC_TEXTS_ARE))
     water = next(t for t in whole["topics"] if t["id"] == "vann-og-avfall")
     loss = next(f for f in water["figures"] if f["id"] == "lekkasje")
-    assert loss["exact"].count("{code}") == 1 and "2021,2022,2023,2024,2025" in loss["exact"] and loss["ask"]["high"]["review_status"] == "unreviewed" and "low" not in loss["ask"]
+    assert loss["exact"].count("{code}") == 1 and loss["exact"].endswith("=2024,2025") and loss["ask"]["high"]["review_status"] == "unreviewed" and "low" not in loss["ask"]
+    # SSB answers 400 to a year the table does not have (#801), so the link asks for no year the build has no figure for.
+    assert all(set(f["exact"].rsplit("=", 1)[1].split(",")) <= {"2024", "2025"} for t in whole["topics"] for f in t["figures"])
     assert [w["id"] for w in water["ways"]] == ["anew", "together", "money"] and all(w["what"] and w["for"] and w["against"] for w in water["ways"])
     assert [k["region_code"] for k in bodies[1]["data"]["kommuner"]] == sorted(k["region_code"] for k in bodies[1]["data"]["kommuner"])   # in the order of the number, never of a figure
     assert bodies[2]["data"]["figures"]["lekkasje"]["place"] == "highest"
