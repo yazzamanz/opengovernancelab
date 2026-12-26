@@ -65,6 +65,8 @@ export const ROUTES = [
   { name: "service-area-kommune", from: "service-area" },
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
+  { name: "produksjon", at: "produksjon" },
+  { name: "produksjon-kommune", at: "produksjon/0301" },
   { name: "krav", from: "kommune-chosen" },
   { name: "decision", from: "kommune-chosen" },
   { name: "folkevalgt", at: "folkevalgt" },
@@ -91,6 +93,8 @@ export const ROUTES = [
   { name: "arbeidsbenk-varsel", from: "arbeidsbenk-naering", address: "arbeidsbenk", kind: "arbeidsbenk/naering" },
   { name: "arbeidsbenk-motet", at: "arbeidsbenk/motet" },
   { name: "arbeidsbenk-sjekk", at: "arbeidsbenk/motet/5601" },
+  { name: "arbeidsbenk-jurist", at: "arbeidsbenk/jurist" },
+  { name: "arbeidsbenk-plikter", from: "arbeidsbenk-jurist", address: "arbeidsbenk", kind: "arbeidsbenk/jurist" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
@@ -137,10 +141,13 @@ function inPage() {
   const seen = e => e.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true });
   const drawn = e => { const s = getComputedStyle(e); return { outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 && !/^rgba\(.*, 0\)$|^transparent$/.test(s.outlineColor), shadow: s.boxShadow }; };
   // Whether something else lies over the whole of an element: of five points in each of its boxes, none in the window reaches it.
+  // Of an element that is longer than the box it scrolls in, only the part that box shows is asked: the rest is out of sight, not covered.
   // What lies around it or in it, or its own label, does not cover it.
   const covered = e => {
     if (getComputedStyle(e).pointerEvents === "none") return false;
-    const points = [...e.getClientRects()].flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
+    const boxes = []; for (let up = e.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowY !== "visible") boxes.push(up.getBoundingClientRect());
+    const part = r => { const left = Math.max(r.left, ...boxes.map(b => b.left)), top = Math.max(r.top, ...boxes.map(b => b.top)), width = Math.min(r.right, ...boxes.map(b => b.right)) - left, height = Math.min(r.bottom, ...boxes.map(b => b.bottom)) - top; return width > 0 && height > 0 ? { left, top, width, height } : r; };
+    const points = [...e.getClientRects()].map(part).flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
       .filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight);
     const over = points.map(([x, y]) => document.elementFromPoint(x, y));
     return over.length > 0 && over.every(o => o && !o.contains(e) && !e.contains(o) && !(e.labels && [...e.labels].some(l => l.contains(o)))) && name(over[0]);
