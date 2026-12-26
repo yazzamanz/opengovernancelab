@@ -14,13 +14,13 @@ const kommuneStatus = (() => {
     const mine = k.figures, given = id => { const f = figureOf(whole, id); return has(f, mine) ? f : null; }, value = f => say(mine[f.id].value, f);
     const middle = f => { const m = groupOf(f, k.size).median; return m === null || m === undefined ? "" : " (midten " + plain(m, f) + ")"; };
     const before = f => { const y = String(Number(f.year) - 1), v = mine[f.id].years[y]; return v === undefined ? "" : ", mot " + plain(v, f) + " i " + y; };
-    const rows = [], result = given("driftsresultat"), saved = given("sparepenger"), debt = given("gjeld"), robek = page && page.robek;
+    const rows = [], result = given("driftsresultat"), saved = given("sparepenger"), debt = given("gjeld"), robek = page && page.robek && page.robek.listed ? page.robek : null;   // only a kommune that is in the register is told of it (the owner, 26 Dec 2026)
     if (result || robek) {
       const n = result ? mine[result.id].value : null;
       rows.push(["Økonomien", result ? (n < 0 ? "Underskudd" : "Overskudd") + " på driften: " + plain(Math.abs(n), result) + " prosent av inntektene i " + result.year + "." : null,
         [result && mine[result.id].years[String(Number(result.year) - 1)] !== undefined ? "Året før var netto driftsresultat " + say(mine[result.id].years[String(Number(result.year) - 1)], result) + ". " : "",
           saved ? "Sparepengene er " + value(saved) + " av inntektene" + middle(saved) + (debt ? ", og gjelden er " + value(debt) + middle(debt) : "") + ". " : "",
-          robek ? (robek.listed ? "Kommunen sto i ROBEK, statens register over kommuner med økonomi i ubalanse, " : "Kommunen sto ikke i ROBEK, statens register over kommuner med økonomi i ubalanse, ") + day(robek.as_of) + ". " : ""],
+          robek ? "Kommunen sto i ROBEK, statens register over kommuner med økonomi i ubalanse, " + day(robek.as_of) + ". " : ""],
         [result ? cell(result, code) : null, robek ? outside(robek.register_url, "Se registeret") : null, link(at(code, "okonomi"), "Mer om økonomien")]]);
     }
     const people = (...which) => peopleOf(page, ...which);

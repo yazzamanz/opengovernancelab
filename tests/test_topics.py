@@ -269,3 +269,8 @@ def test_a_share_is_one_figure_of_the_table_divided_by_another_for_the_years_bot
     assert topics.share({"2024": 50, "2025": 91148, "2026": 3}, {"2024": 0, "2025": 79635}, 0) == {"2025": 114}
     jobs = next(f for f in load_figures() if f.id == "arbeidsplasser")
     assert jobs.contents == ["SysselEtterArbste", "SysselEtterBoste"] and jobs.choices == {"NACE2007": ["00-99"], "Sektor": ["ALLE"]} and jobs.cell == "13472:SysselEtterArbste:00-99:ALLE"
+
+
+def test_no_space_is_used_to_say_that_a_kommune_is_not_in_the_register():
+    source = (ROOT / "site/portal/src/status.js").read_text("utf-8")
+    assert "sto i ROBEK" in source and "ikke i ROBEK" not in source and "page.robek.listed ? page.robek : null" in source
