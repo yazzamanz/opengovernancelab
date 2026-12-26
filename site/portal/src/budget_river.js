@@ -160,7 +160,7 @@ const budgetRiver = (() => {
       el("p", {}, `${kr(r.now)} i ${paid.year}, mot ${kr(r.before)} i ${paid.year_before}. Endringen er ${change(r.now, r.before)}. Det er ${part(r.now, all("now"))} av ${from ? "alt som kommer inn" : "utgiftene"}.`), r.own.map(noted),
       paysToo ? el("p", {}, `${paysToo} betaler også arbeidsgiveravgift til staten. Budsjettet sier ikke hvor mye.`) : null,
       r.who ? el("p", {}, el("button", { type: "button", class: "btn", "data-rwho": r.who }, `Se begge veier: ${WHO[r.who].title.toLowerCase()}`)) : null,
-      el("h3", {}, "Hva det består av"), parts(r), el("p", { class: "xnote" }, "Lenken på hvert beløp går til vedtaket eller datasettet det er hentet fra. Tallene er det Stortinget vedtok, ikke det som faktisk ble betalt."), from ? null : sorting(), SOURCES());
+      el("h3", {}, "Hva det består av"), parts(r), el("p", { class: "xnote" }, "Lenken på hvert beløp går til Stortingets vedtak, eller til DFØs statsregnskap, der hele datasettet kan lastes ned. Tallene er det Stortinget vedtok, ikke det som faktisk ble betalt."), from ? null : sorting(), SOURCES());
   }
   // One group both ways: what it pays in and what it gets, on one scale. The two are not subtracted: the budget does not say who bears a tax or uses a service.
   function both(id) {
