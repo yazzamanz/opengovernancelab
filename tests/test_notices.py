@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 node = shutil.which("node")
-ADDRESS = "kari@fyresdal.kommune.no"
+ADDRESS = "leser@example.no"
 
 
 @pytest.fixture(scope="module")
@@ -73,7 +73,9 @@ def test_live_is_said_only_of_our_own_merged_change_that_the_site_has(out):
 def test_a_question_goes_only_to_one_who_said_yes_and_says_that_ai_wrote_it(out):
     first, [mail], again, more = out["asked"]
     assert (first, again, more) == ("sent", "same", 0)
-    assert "skrevet av KI" in mail["text"] and "Hvilken plan mener du?" in mail["text"]
+    by = "Skrevet av KI (Prøvemodell 1.0, 25.12.2026)"   # the day in Norway
+    assert by in mail["text"] and by in out["questionPage"]["html"] and "Hvilken plan mener du?" in mail["text"]
+    assert "modell?" not in mail["text"]   # one that does not name its model is not sent
     assert "fremmed" not in mail["text"] and "Generated" not in mail["text"]   # a stranger's comment is not passed on
     assert "&#60;b&#62;" in out["questionPage"]["html"] and "<b>" not in out["questionPage"]["html"]
     assert out["notAsked"] == ["same", 0]
@@ -102,6 +104,14 @@ def test_a_mail_that_failed_is_tried_again_and_one_stopped_meanwhile_is_not_sent
 
 def test_addresses_do_not_stay(out):
     assert out["old"] == [{"expired": 1}, 0] and out["year"] == [{"expired": 1}, 0]
+
+
+def test_an_address_can_be_deleted_and_runs_out_also_when_the_mailbox_is_taken_away(out):
+    said = out["noMailbox"]
+    assert (out["offMailbox"]["body"]["notice"], out["offMailbox"]["kept"]) == ("unavailable", 0)   # and no new one is kept
+    assert said["young"] == {"expired": 0} and "Varsler er slått av" in said["page"]["html"] and "Slett adressen min" in said["page"]["html"]
+    assert "Varsler er slått av" in said["confirm"]["html"] and said["calls"] == 0
+    assert said["stop"]["status"] == 200 and said["kept"] == [] and out["noMailboxOld"] == [{"expired": 1}, 0]
 
 
 def test_a_preview_or_a_site_without_the_mailbox_offers_nothing(out):

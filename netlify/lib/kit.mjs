@@ -5,7 +5,7 @@
 //   NOTICE_SMTP_USER       the mailbox the notices are sent from
 //   NOTICE_SMTP_PASSWORD   an app password for it. It is the owner's to make. It is never in the repository.
 //   NOTICE_SMTP_HOST       optional; default smtp.gmail.com
-// Without them, or outside production, notices are off and the page does not offer them. A deploy preview shares the
+// Without them, or outside production, notices are off, nothing is sent and the page does not offer them. A deploy preview shares the
 // store with production, and it runs code nobody has approved yet: it must never have these.
 export const DEFAULT_REPO = "yazzamanz/opengovernancelab";
 export const repoOf = env => (/^[\w.-]+\/[\w.-]+$/.test(env.FEEDBACK_REPO || "") ? env.FEEDBACK_REPO : DEFAULT_REPO);
@@ -18,14 +18,18 @@ export const githubOf = (env, fetcher = fetch) => async (path, init = {}) => {
   return answer.status === 204 ? null : answer.json();
 };
 
+/**
+ * The store and GitHub, on the published site only, and with a mailbox also `send`. When the mailbox has been taken away the rest is
+ * still there, so that a person can stop the notices and an address that is too old is deleted. `on` says which it is.
+ */
 export async function kitOf(env, context) {
-  if (!noticesOn(env, context)) return null;
-  const [{ getStore }, { default: nodemailer }] = await Promise.all([import("@netlify/blobs"), import("nodemailer")]);
+  if (context?.deploy?.context !== "production" || !env.URL) return null;
+  const on = noticesOn(env, context), { getStore } = await import("@netlify/blobs");
   const blobs = getStore({ name: "notices", region: "eu-central-1", consistency: "strong" });   // Frankfurt; without the region it is the USA
-  const post = nodemailer.createTransport({ host: env.NOTICE_SMTP_HOST || "smtp.gmail.com", port: 465, secure: true,
+  const post = on && (await import("nodemailer")).default.createTransport({ host: env.NOTICE_SMTP_HOST || "smtp.gmail.com", port: 465, secure: true,
     auth: { user: env.NOTICE_SMTP_USER, pass: env.NOTICE_SMTP_PASSWORD }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000 });
   return {
-    site: env.URL.replace(/\/$/, ""), repo: repoOf(env), github: githubOf(env),
+    on, site: env.URL.replace(/\/$/, ""), repo: repoOf(env), github: githubOf(env),
     store: {
       get: async key => { const found = await blobs.getWithMetadata(key, { type: "json" }); return found ? { value: found.data, etag: found.etag } : null; },
       // With an etag it writes only over that version. Answers with the new etag, or null when somebody was there first:
@@ -37,7 +41,7 @@ export async function kitOf(env, context) {
       drop: key => blobs.delete(key),
       keys: async prefix => (await blobs.list({ prefix })).blobs.map(blob => blob.key),
     },
-    send: ({ to, subject, text, stop }) => post.sendMail({ from: { name: "Forvaltningstvilling Norge", address: env.NOTICE_SMTP_USER }, to, subject, text,
-      headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click", "Auto-Submitted": "auto-generated" } }),
+    send: on ? ({ to, subject, text, stop }) => post.sendMail({ from: { name: "Forvaltningstvilling Norge", address: env.NOTICE_SMTP_USER }, to, subject, text,
+      headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click", "Auto-Submitted": "auto-generated" } }) : null,
   };
 }

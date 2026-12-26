@@ -3,7 +3,7 @@
 // Without a case in the address it answers { on }, so that the portal offers notices only where they work.
 import { fenced } from "./feedback.mjs";
 import { kitOf, noticesOn } from "../lib/kit.mjs";
-import { MAX_ANSWERS, MAY_ASK, isToken, keyOf } from "../lib/notices.mjs";
+import { MAX_ANSWERS, MAY_ASK, isToken, keyOf, writtenBy } from "../lib/notices.mjs";
 
 const MAX_ANSWER = 4000;
 const safe = text => String(text).replace(/[&<>"']/g, sign => `&#${sign.charCodeAt(0)};`);
@@ -21,7 +21,7 @@ function show(token, record, kit, said = "") {
   if (!record.confirmed) return page(200, "Vil du ha varsel om saken?", `<p>Du får e-post når ${caseLink(kit, record)} endrer status, og når endringen er live.${record.questions ? " Du har også sagt ja til oppklarende spørsmål skrevet av KI, høyst tre." : ""}</p>`,
     "<p>Adressen brukes bare til dette og vises ikke i saken. Den slettes fra varslingslisten når saken er ferdig, og senest etter ett år. E-poster vi har sendt deg, kan bli liggende i postkassen vår.</p>", button(token, "confirm", "Ja, send meg varsel"), button(token, "stop", "Nei, slett adressen min", true));
   return page(200, said || "Varsel om saken din", `<p>Du får varsel om ${caseLink(kit, record)}.</p>`,
-    record.question ? `<h2>Et spørsmål til deg</h2><p>Skrevet av KI:</p><blockquote>${safe(record.question)}</blockquote>
+    record.question ? `<h2>Et spørsmål til deg</h2><p>${safe(writtenBy(record.question))}:</p><blockquote>${safe(record.question.text)}</blockquote>
 <form method="post"><input type="hidden" name="n" value="${token}"><input type="hidden" name="action" value="answer"><label for="svar">Svaret ditt. Det blir <strong>offentlig</strong> i saken, så ikke skriv navn eller andre personopplysninger.</label><textarea id="svar" name="answer" rows="6" maxlength="${MAX_ANSWER}" required></textarea><button>Send svaret</button></form>` : "",
     button(token, "stop", STOP, true));
 }
@@ -40,6 +40,8 @@ export async function handle(request, kit) {
   const held = await kit.store.get(keyOf(token));
   if (!held) return gone();
   const record = held.value, action = form.get("List-Unsubscribe") === "One-Click" ? "stop" : form.get("action");
+  // The mailbox has been taken away: nothing more is sent, and the one thing left to do is to have the address deleted.
+  if (!kit.on && (request.method === "GET" || action !== "stop")) return page(200, "Varsler er slått av", `<p>Vi sender ikke e-post om ${caseLink(kit, record)} nå. Adressen din ligger fortsatt i varslingslisten til du sletter den eller tiden går ut.</p>`, button(token, "stop", "Slett adressen min"));
   if (request.method === "GET" || !action) return show(token, record, kit);
   const labels = `/repos/${kit.repo}/issues/${record.issue}/labels`;
   if (action === "stop") {
@@ -75,7 +77,6 @@ export default async (request, context) => {
   const on = noticesOn(process.env, context);
   if (request.method === "GET" && !new URL(request.url).searchParams.has("n"))
     return new Response(JSON.stringify({ on }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-  if (!on) return gone();
-  try { return await handle(request, await kitOf(process.env, context)); } catch { return page(502, "Noe gikk galt hos oss", "<p>Prøv igjen senere.</p>"); }
+  try { const kit = await kitOf(process.env, context); return kit ? await handle(request, kit) : gone(); } catch { return page(502, "Noe gikk galt hos oss", "<p>Prøv igjen senere.</p>"); }
 };
 export const config = { path: "/api/varsel" };

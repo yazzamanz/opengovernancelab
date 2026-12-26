@@ -11,13 +11,16 @@
 // - The store is the only place the address is deleted from: a copy of each mail can stay in the mailbox it is sent from, and the
 //   words to the person say so. "feedback-notice" and { on } are also read by the page #personvern (issue #640).
 // - Every mail has a link that stops the notices and deletes the address. After the last notice of a case it is deleted anyway.
-// - A question written by AI is sent only to a person who said yes to that, and says that AI wrote it.
+// - A question written by AI is sent only to a person who said yes to that, and says which model wrote it and when. A comment
+//   that does not name the model is not sent.
+// - An address that is too old is deleted also when the mailbox has been taken away (expire).
 import { createHash, randomBytes } from "node:crypto";
 
 export const MAILS_AN_ADDRESS = 3, MAILS_A_DAY = 100, MAX_QUESTIONS = 3, MAX_ANSWERS = 10;
 export const UNCONFIRMED_DAYS = 7, LONGEST_DAYS = 365;
 export const WORKING = "status:in-progress", MAY_ASK = "reporter:questions";
-export const QUESTION_MARK = "<!-- question-to-reporter -->";   // a comment that starts with this is sent to the reporter
+// A comment that starts with this is sent to the reporter: <!-- question-to-reporter model="Claude Opus 5.6" -->
+const QUESTION_MARK = /^<!-- question-to-reporter model="([\p{L}\p{N}][\p{L}\p{N} ._()-]{1,59})" -->/u;
 const TRUSTED = ["OWNER", "MEMBER", "COLLABORATOR"];   // anyone may comment on a public issue; only these may write to the reporter
 const DAY = 86400000;
 
@@ -98,15 +101,41 @@ const SAID = {
 };
 const LAST = ["live", "closed"];
 
-/** The words of a question, as they stand in a mail: without the mark, other comments in the markup, and the line that says a program posted it. */
-export const questionText = body => String(body).slice(QUESTION_MARK.length).split(/\n---\s*\n/)[0].replace(/<!--[\s\S]*?-->/g, "").trim().slice(0, 1500);
+/**
+ * The question in a comment, with the model that wrote it and the day, or null when it is not one. The words are as they stand in a
+ * mail: without the mark, other comments in the markup, and the line that says a program posted it.
+ */
+export function questionOf(comment) {
+  const body = String(comment.body ?? ""), mark = QUESTION_MARK.exec(body);
+  if (!mark) return null;
+  const text = body.slice(mark[0].length).split(/\n---\s*\n/)[0].replace(/<!--[\s\S]*?-->/g, "").trim().slice(0, 1500), written = new Date(comment.created_at ?? NaN);
+  if (!text || Number.isNaN(written.getTime())) return null;
+  const [year, month, day] = written.toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" }).split("-").map(Number);
+  return { text, model: mark[1].trim(), written: `${day}.${month}.${year}` };
+}
+/** The words that say who wrote a question, the same in the mail and on the page. */
+export const writtenBy = question => `Skrevet av KI (${question.model}, ${question.written})`;
+
+const tooOld = (record, now) => (now - new Date(record.made)) / DAY > (record.confirmed ? LONGEST_DAYS : UNCONFIRMED_DAYS);
+
+/** Deletes what is too old and sends nothing. For a site whose mailbox has been taken away: the addresses must not stay for that. */
+export async function expire({ store, now = new Date() }) {
+  const today = now.toISOString().slice(0, 10);
+  let expired = 0;
+  for (const key of await store.keys("day/")) if (!key.startsWith(`day/${today}/`)) await store.drop(key);
+  for (const key of await store.keys("case/")) {
+    const held = await store.get(key);
+    if (held && tooOld(held.value, now)) { await store.drop(key); expired += 1; }
+  }
+  return { expired };
+}
 
 /** One case looked at once: sends what is new, and keeps or deletes the record. */
 export async function look(token, { store, send, github, site, repo, deployed, now = new Date() }) {
   const held = await store.get(keyOf(token));
   if (!held) return "gone";
-  const record = held.value, age = (now - new Date(record.made)) / DAY, to = { site, repo };
-  if (age > (record.confirmed ? LONGEST_DAYS : UNCONFIRMED_DAYS)) { await store.drop(keyOf(token)); return "expired"; }
+  const record = held.value, to = { site, repo };
+  if (tooOld(record, now)) { await store.drop(keyOf(token)); return "expired"; }
   if (!record.confirmed) return "waits";
   const issue = await github(`/repos/${repo}/issues/${record.issue}`);
   const next = { ...record, checked: now.toISOString() }, letters = [];
@@ -118,12 +147,12 @@ export async function look(token, { store, send, github, site, repo, deployed, n
   }
   if (record.questions && issue.state === "open" && record.asked.length < MAX_QUESTIONS && issue.comments) {
     const pages = Math.ceil(issue.comments / 100), comments = await github(`/repos/${repo}/issues/${record.issue}/comments?per_page=100&page=${pages}`);
-    const asked = comments.filter(c => String(c.body).startsWith(QUESTION_MARK) && TRUSTED.includes(c.author_association) && !record.asked.includes(c.id) && questionText(c.body));
-    for (const c of asked.slice(0, MAX_QUESTIONS - record.asked.length)) {
-      letters.push(letter(record, token, to, "et spørsmål om saken din", ["Vi trenger å vite litt mer for å gå videre med saken. Spørsmålet er skrevet av KI:", "", questionText(c.body), "",
+    const asked = comments.filter(c => TRUSTED.includes(c.author_association) && !record.asked.includes(c.id)).map(c => ({ id: c.id, ...questionOf(c) })).filter(q => q.text);
+    for (const { id, ...question } of asked.slice(0, MAX_QUESTIONS - record.asked.length)) {
+      letters.push(letter(record, token, to, "et spørsmål om saken din", ["Vi trenger å vite litt mer for å gå videre med saken.", "", `${writtenBy(question)}:`, "", question.text, "",
         `Svar her: ${linkTo(site, token)}`, "Svaret blir offentlig i saken. Ikke skriv navn eller andre personopplysninger."]));
-      next.asked = [...next.asked, c.id];
-      next.question = questionText(c.body);
+      next.asked = [...next.asked, id];
+      next.question = question;
     }
   }
   // Written before it is sent, and only when nobody has changed or deleted it meanwhile: a person who has just stopped the

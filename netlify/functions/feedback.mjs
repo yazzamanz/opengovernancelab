@@ -181,7 +181,7 @@ export async function handle(request, env = process.env, fetcher = fetch, notice
   let notice;
   if (email) try {
     const kit = await notices();
-    notice = kit ? await subscribe({ email, questions: report.questions === "ja", issue: made.number }, kit) : "unavailable";
+    notice = kit?.on ? await subscribe({ email, questions: report.questions === "ja", issue: made.number }, kit) : "unavailable";
   } catch { notice = "unavailable"; }
   return json(201, { number: made.number, url: made.html_url, ...(notice ? { notice } : {}) });
 }
