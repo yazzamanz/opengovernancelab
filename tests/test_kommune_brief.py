@@ -302,7 +302,12 @@ def test_a_brief_that_tells_it_in_another_form_is_refused(figures: Figures, told
     ("Vedtatt budsjett 2027", "2027-06-01", True), ("Vedtatt budsjett 2027", "2027-11-20", False),
     ("Økonomiplan 2027–2029 og årsbudsjett 2026, vedtatt 11. desember 2025", "2026-12-25", False),   # issue #779: a year old, and it names 2027
     ("Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030", "2026-12-25", False), ("Budsjett 2027, formannskapets vedtak", "2026-12-25", False),
-    ("Budsjett 2027: Hovedtallene i budsjettet", "2026-12-25", False), ("Møteprotokoll, kommunestyret 11. desember 2025", "2026-12-25", False)])
+    ("Budsjett 2027: Hovedtallene i budsjettet", "2026-12-25", False), ("Møteprotokoll, kommunestyret 11. desember 2025", "2026-12-25", False),
+    ("Budsjett 2027 – til vedtak i kommunestyret", "2026-12-26", False), ("Budsjett 2027, kommunedirektørens budsjett, til vedtak", "2026-12-26", False),   # QA on #789: a proposal that speaks of the decision to come
+    ("Kommunedirektørens budsjett 2027 – vedtak skjer 10. desember", "2026-12-26", False), ("Rådmannens budsjett 2027 og plan for vedtak", "2026-12-26", False),
+    ("Vedtatt kommuneplan 2027–2039", "2026-12-26", False), ("Vedtatt boligsosial handlingsplan 2027–2030", "2026-12-26", False),   # a plan, and not the budget
+    ("Budsjettvedtak 2027", "2026-12-26", True), ("Vedtatt økonomi- og handlingsplan 2027–2030", "2026-12-26", True), ("Møtebok kommunestyret 10. desember 2026", "2026-12-26", True),
+    ("Protokoll Kommunestyre 10.12.2026", "2026-12-26", True), ("Protokoll Kommunestyre 10.09.2026", "2026-12-26", False)])
 def test_what_title_names_the_councils_decision(title, written_on, named):
     assert names_council_decision(title, written_on) is named
 

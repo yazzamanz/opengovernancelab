@@ -417,11 +417,20 @@
  "for_all": {
   "sfo": {
    "source": "innst",
-   "statement": "Budsjettet for 2027 har penger til noen timer gratis SFO også på fjerde trinn fra 1. august 2027, i kommuner i de tre minst sentrale av seks klasser. Det var et forslag fra flertallet i kommunalkomiteen. Om det blir en plikt i loven, er ikke avgjort: flertallet vil vurdere det senere."
+   "statement": "Flertallet i kommunal- og forvaltningskomiteen foreslo å øke innbyggertilskuddet for å gi tolv timer gratis SFO på fjerde trinn i de tre minst sentrale sonene fra 1. august. Flertallet understreker at pengene skal brukes til dette, og vil senere vurdere behovet for lovfesting eller andre virkemidler.",
+   "passages": [
+    "På denne bakgrunn foreslås bevilgningen på kap. 571 post 60 økt med 328,3 mill. kroner til 12 timer gratis SFO på 4. trinn i sentralitetssone 4, 5 og 6 fra 1. august i forhold til regjeringens forslag.",
+    "Flertallet understreker at bevilgningen skal benyttes til å sikre et gratis SFO-tilbud på 12 timer for elever på 4. trinn i kommuner i sentralitetsklasse 4, 5 og 6.",
+    "Flertallet vil vurdere behovet for lovfesting eller andre virkemidler i forbindelse med fremtidige budsjettprosesser, for å sikre at dette også blir gjennomført i praksis."
+   ]
   },
   "sfo-vedtak": {
    "source": "referat",
-   "statement": "Stortinget vedtok 15. desember 2026 det kommunalkomiteen tilrådde om rammetilskudd til kommunene i 2027."
+   "statement": "Stortinget vedtok 15. desember 2026 det komiteen tilrådde, også innbyggertilskuddet til kommunene.",
+   "passages": [
+    "Innbyggertilskudd 214 243 977 000",
+    "Tilrådinga frå komiteen vart vedteken med 53 mot 49 røyster."
+   ]
   },
   "valg": {
    "source": "valg",
@@ -481,8 +490,8 @@
   },
   "referat": {
    "publisher": "Stortinget",
-   "title": "Referat fra møtet 15. desember 2026",
-   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/?all=true",
+   "title": "Referat fra Stortinget 15. desember 2026, voteringer",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2026-2027/refs-202627-12-15/voteringer",
    "read_on": "2026-12-25"
   }
  },
