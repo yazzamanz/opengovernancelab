@@ -20,6 +20,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
+    data/farekart.json         the schools and nursing homes in flood, landslide and storm surge zones, counted for each kommune, when the export is given the hazard map;
+                               data/farekart/<code>.json has the map of one kommune
     data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
     data/kommuner.json         every kommune beside the others: residents today and in 2040, and what each line of cost came to
     data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, its residents today and projected, and what other publishers say it should see coming
@@ -41,6 +43,7 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/rule_faults.json      possible faults in laws, regulations, circulars and registers, each with its proof and a proposed correction (unreviewed)
     data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
     data/background_texts.json  what a language model says for and against each thing Stortinget can do about a section, and questions to the minister (unreviewed)
+    data/hazard_texts.json     what a language model says for and against each thing a kommune can do about a building in a hazard zone (unreviewed)
     data/notice_texts.json     what a language model says for and against each way to warn clients of a change, and questions to the agency (unreviewed)
     data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
@@ -70,6 +73,7 @@ would hold more than ``MAX_FILES`` files.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
@@ -232,7 +236,18 @@ def _outside_index(writer: _Writer, db: sqlite3.Connection, position: Mapping[st
     writer.write("data/search/outside.json", {"files": {key: f"o-{key}.json" for key in sorted(found)}, "texts": len(texts), "texts_per_file": SECTIONS_PER_FILE})
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None) -> dict[str, Any]:
+def _hazard_files(packed: Path, writer: Any) -> None:
+    """``hazard_map.jsonl.gz`` from the connector ``hazard_map``, one file for the country and one for each kommune. The last line is the connector's own notes for its next run."""
+    lines = [json.loads(line) for line in gzip.decompress(packed.read_bytes()).decode("utf-8").splitlines()]
+    country, kommuner = lines[0], lines[1:-1]
+    if [k["code"] for k in country["kommuner"]] != [k["code"] for k in kommuner] or not all(re.fullmatch(r"\d{4}", k["code"]) for k in kommuner):
+        raise ExportError(f"{packed.name} does not have one line for each kommune it names")
+    writer.write("data/farekart.json", country)
+    for k in kommuner:
+        writer.write(f"data/farekart/{k['code']}.json", {**k, **{name: country[name] for name in ("read_on", "sources", "near_metres")}})
+
+
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None, hazard_map: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
 
     ``kommune_borders`` is ``kommunegrenser.json`` from the connector ``kartverket``, copied as it is. It is no part of the build:
@@ -531,6 +546,9 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_background = api.has_background_texts(db)
     if has_background:
         writer.write("data/background_texts.json", api.background_texts_of(db))
+    has_hazard_texts = api.has_hazard_texts(db)
+    if has_hazard_texts:
+        writer.write("data/hazard_texts.json", api.hazard_texts_of(db))
     has_notice = api.has_notice_texts(db)
     if has_notice:
         writer.write("data/notice_texts.json", api.notice_texts_of(db))
@@ -685,6 +703,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
         "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
         "background_texts": ([api.BACKGROUND_TEXTS_ARE] if has_background else []),
+        "hazard_texts": ([api.HAZARD_TEXTS_ARE] if has_hazard_texts else []),
         **({"topics": list(api.topic_caveats(db)), "topic_kommuner": [api.TOPICS_ARE], "kommune_topics": [api.TOPICS_ARE]} if has_topics else {}),
         "notice_texts": ([api.NOTICE_TEXTS_ARE] if has_notice else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
@@ -745,6 +764,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
                        **({"background_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_background else {}),
+                       **({"hazard_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_hazard_texts else {}),
                        **({key: provenance(*api.topic_tables(db)) for key in ("topics", "topic_kommuner", "kommune_topics")} if has_topics else {}),
                        **({"notice_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_notice else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
@@ -810,6 +830,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_service_prototypes": has_prototypes,
         "has_change_alternatives": has_alternatives,
         "has_background_texts": has_background,
+        "has_hazard_texts": has_hazard_texts,
         "has_notice_texts": has_notice,
         "has_topics": has_topics,
         "has_kostra_functions": has_kostra,
@@ -829,7 +850,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
                        "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
@@ -852,6 +873,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             feeds.append(f"feed/{name}")
     if kommune_borders is not None:
         shutil.copyfile(kommune_borders, out / "data" / "kommunegrenser.json")
+    if hazard_map is not None:
+        _hazard_files(hazard_map, writer)
     # The main content as ordinary pages, for a reader that runs no script. They are made from the files above.
     plain = plainpages.write(out, site_url)
     if writer.files + plain > MAX_FILES:

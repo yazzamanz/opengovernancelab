@@ -533,6 +533,14 @@ fi
 step "plain files"
 "$PYTHON" -m ogl_publish load "$WORK/builds/$build" --out "$WORK/served"
 
+# The schools and nursing homes in the hazard zones (issue #769), read once a week by the workflow hazard-map. It is a map beside the build and no
+# part of it: when the file is not there, is too old or cannot be read, the site is published without it and the page says so.
+step "the hazard map from the weekly job"
+hazards=()
+HAZARDDIR="${OGL_HAZARD_MAP_DIR:-$WORK/hazard-map}"
+if [ ! -s "$HAZARDDIR/hazard_map.jsonl.gz" ]; then "$PYTHON" -m hazard_map read --out "$HAZARDDIR" || echo "NO HAZARD MAP in this build."; fi
+if [ -s "$HAZARDDIR/hazard_map.jsonl.gz" ]; then hazards=(--hazard-map "$HAZARDDIR/hazard_map.jsonl.gz"); fi
+
 # Has the new build quietly lost something that the live one has? The live site's own files are fetched and compared.
 # OGL_LIVE_URL is the site that is live; on Netlify that is URL. With no address (a build on a desk) there is nothing
 # to compare with and the script goes on. With an address, a build that could not be compared is stopped, unless
@@ -568,7 +576,7 @@ if [ "${OGL_FIRST_BUILD:-}" = "1" ]; then first=(--first); fi
 # The feeds of last changes need the address the folder is served at. On Netlify that is URL, the main site's address;
 # OGL_SITE_URL says it elsewhere. With neither there is no feed, and the page shows no link to one.
 SITE_URL="${OGL_SITE_URL:-${URL:-}}"
-"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"}
+"$PYTHON" -m ogl_publish export "$WORK/served/$build.sqlite" --out dist --site site/portal --section-history "$WORK/section_history.json" ${SITE_URL:+--site-url "$SITE_URL"} ${borders[@]+"${borders[@]}"} ${hazards[@]+"${hazards[@]}"}
 
 step "the page's own reader, run over the folder, against the database (stops here if they differ)"
 "$PYTHON" scripts/check_export.py "$WORK/served/$build.sqlite" dist

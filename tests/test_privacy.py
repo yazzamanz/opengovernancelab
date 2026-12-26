@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from pathlib import Path
@@ -214,7 +215,10 @@ def test_the_contract_names_the_same_fields_places_and_size_as_the_code():
 def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: Path):
     """An exception nothing needs is a door left open."""
     folder = tmp_path / "dist"
-    export(database, folder, None, "https://portal.example")
+    kommune = {"code": "4032", "name": "Fyresdal"}
+    lines = [{"read_on": "2026-12-26", "sources": [], "near_metres": 50, "kommuner": [kommune]}, {**kommune, "base": {"names": [[1, 1, 1, "Prøvebygda"]]}, "places": []}, {"coarse": {}}]
+    (tmp_path / "hazard_map.jsonl.gz").write_bytes(gzip.compress("\n".join(map(json.dumps, lines)).encode()))
+    export(database, folder, None, "https://portal.example", hazard_map=tmp_path / "hazard_map.jsonl.gz")
     manifest = json.loads(next((database.parent.parent / "builds").glob("b*/build.json")).read_text("utf-8"))
     there = {(f"table {t['table']}", c["name"]) for t in manifest["tables"] for c in t["columns"]}
     # A field can stand inside a json column too (regelide_service.authorities holds {"name": ...}); the build's check reads those.
