@@ -180,6 +180,7 @@
   .workspace p { margin: 4px 0; }
   .tabs { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .tabs button { min-height: 44px; padding: 8px 14px; border-radius: 999px; }
+  .tabs a.open { min-height: 44px; padding: 8px 14px; border-radius: 999px; }   /* a way to another page, in the same row and of the same size as the jumps */
   /* the kommune page (issue #303): the choice of kommune, the field that finds a service, and the folded groups */
   .kommunevalg { display:flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0; }
   .kommunevalg label { font-weight: 500; } .kommunevalg input { flex: 0 1 18rem; min-width: 0; } .kommunevalg p { flex-basis: 100%; margin: 0; } .kommunevalg p:empty { display: none; }
@@ -198,7 +199,7 @@
   .figures th div.soft, .figures td div.soft { font-size: .84rem; }
   @media (max-width: 60rem) { table.rows.areas thead th { white-space: normal; } table.rows.areas th, table.rows.areas td { padding: 10px 6px; } }   /* a tablet: the heads fold before the page grows wider than the screen */
   @media (max-width: 46rem) {
-    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row button { flex: none; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
+    .tabs.row { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 3px 20px 6px 3px; } .tabs.row > * { flex: none; white-space: nowrap; } .figures th, .figures td { padding: 6px 4px; } .figures { font-size: .88rem; } .figures th[scope=row] { overflow-wrap: anywhere; hyphens: auto; } .figures thead th:not(:first-child) { white-space: normal; }
     table.areas tbody td.law { display: inline-block; margin-right: 14px; line-height: 44px; vertical-align: top; } table.areas tbody th a { font-size: 1.15rem; }
     table.areas .law a { min-height: 44px; min-width: 44px; line-height: 44px; }
   }

@@ -44,8 +44,7 @@ def test_everything_the_feedback_form_sends_is_told():
     told = set(re.findall(r'^  \["(\w+)"|, \["(\w+)"', _list("SENT"), re.M))
     told = {a or b for a, b in told}
     assert "message" in fields
-    # "website" is a trap no person sees. The other two come with #609 and are told in the part about notices. The kommune
-    # field that comes with #605 is not told yet: whoever adds it adds a line to SENT.
+    # "website" is a trap no person sees. The other two come with #609 and are told in the part about notices.
     assert fields - {"website", "email", "questions"} == told
 
 

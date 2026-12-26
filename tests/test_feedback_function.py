@@ -260,7 +260,7 @@ def test_an_experts_view_of_a_draft_is_a_kind_of_its_own_and_validates_nothing(t
     assert "does not take code from senders without an account" in agents
 
 
-@pytest.mark.parametrize("kind", ["feil", "vurdering"])
+@pytest.mark.parametrize("kind", ["feil", "vurdering", "kilde"])
 @pytest.mark.parametrize(("fields", "words"), [
     ({"source": None}, "Legg ved en lenke til kilden"),
     ({"source": " \u200b "}, "Legg ved en lenke til kilden"),
@@ -330,6 +330,16 @@ def test_the_page_and_the_function_ask_for_a_source_for_the_same_kinds():
     assert set(re.findall(r'name="kind" value="([a-z]+)"', form)) == set(re.findall(r"(\w+): \"", re.search(r"KINDS = \{(.*?)\};", function).group(1)))
     errors = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feil.yml").read_text("utf-8")
     assert "required: true" in errors[errors.index("id: bevis"):errors.index("id: onske")]
+
+
+def test_a_tip_about_a_kommunes_own_source_says_which_kommune_and_that_the_sender_is_unknown(tmp_path):
+    """Issue #605: the link is what is checked, not who sent it."""
+    tip = {**GOOD, "kind": "kilde", "area": "kommune", "source": "https://www.voss.herad.no/politikk/moteplan", "says": "Her ligger møteplan og sakslister."}
+    got, wrong = run(tmp_path, [{"report": {**tip, "kommune": "4621"}}, {"report": {**tip, "kommune": "4621 @noen #1"}}])
+    before, _, _ = block_of(got["issue"]["body"])
+    assert got["issue"]["labels"] == ["feedback", "feedback:kilde", "source:official"]
+    assert "- Kommunenummer: 4621" in before and "Hvem som har sendt det, er ikke kjent" in before
+    assert wrong["status"] == 201 and "Kommunenummer" not in wrong["issue"]["body"] and "@noen" not in wrong["issue"]["body"]
 
 
 def test_a_reader_is_anonymous_unless_they_say_otherwise_and_no_name_is_taken(tmp_path):
