@@ -62,8 +62,22 @@ def test_about_the_project_says_who_made_it_and_that_no_public_body_did_and_the_
     assert '<a href="#om-prosjektet">' in PAGE[PAGE.index("<footer>"):PAGE.index("</footer>")]
     for words in ("eg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget", "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen.", "Jan Eivind fikk ideen og driver prosjektet.",
                   "erken Digdir eller andre myndigheter står bak innholdet", "Ingen jurist har kontrollert innholdet", "i har ikke testet portalen med folk i kommuner og departementer ennå", "en kan ikke forutsi hva en lovendring vil føre til",
-                  "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "Skrevet av KI"):
+                  "https://www.linkedin.com/in/danielsenconsulting", "https://www.youtube.com/watch?v=VBG6SRoD7wg", "Skrevet av KI",
+                  "ortalen kjører uten KI"):
         assert words in page and words in plain, words
+
+
+# Hosts and packages of language models. The page about the project says that the portal, and the build that makes it, run without AI.
+AI_SERVICES = re.compile(r"api\.anthropic\.com|api\.openai\.com|api\.mistral\.ai|generativelanguage\.googleapis|openrouter\.ai|huggingface\.co|/v1/messages\b|/chat/completions"
+                         r"|^\s*(?:import|from)\s+(?:anthropic|openai|mistralai|litellm|langchain\w*|transformers|torch|ollama)\b|@anthropic-ai/|[\"'](?:anthropic|openai|mistralai|litellm|langchain|transformers|torch|ollama)\s*[\[<>=~\"']", re.M)
+
+
+def test_nothing_the_portal_or_the_build_runs_calls_a_language_model():
+    kinds = {".py", ".js", ".mjs", ".sh", ".toml", ".html", ".yml"}
+    files = [f for part in ("site", "netlify", "core", "scripts", ".github") for f in (ROOT / part).rglob("*") if f.suffix in kinds] + [ROOT / "pyproject.toml", ROOT / "netlify.toml"]
+    assert len(files) > 100
+    assert [str(f.relative_to(ROOT)) for f in files if AI_SERVICES.search(f.read_text("utf-8", "replace"))] == []
+    assert AI_SERVICES.search("import anthropic") and AI_SERVICES.search('"openai>=1"') and AI_SERVICES.search("https://api.anthropic.com/")   # and it would be found
 
 
 RUN = """

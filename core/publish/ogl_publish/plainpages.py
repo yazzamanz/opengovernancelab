@@ -1162,6 +1162,8 @@ def _project(pages: _Pages) -> None:
         p("Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
           "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+        p("Portalen kjører uten KI. KI har bygget den, men det du bruker, er vanlig kode og ferdige filer. Mange av tekstene er skrevet av KI på forhånd, og de er merket. "
+          "Alle kan lese koden, kontrollere den og kjøre den der de vil, uten noen KI."),
         p("KI-laget er en bygger, en tester, en designer og meg. Testeren sier ja eller nei til hver endring før den blir lagt ut."),
         p("Jan Eivind fikk ideen og driver prosjektet. Han har bestemt retningen og prinsippene, hjulpet oss når vi sto fast, og prøvd portalen på sin egen telefon. "
           "Han er Senior Principal Advisor i Cognite og har arbeidet i mange år med digitale tvillinger i industrien. "
