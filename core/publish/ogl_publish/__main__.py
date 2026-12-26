@@ -46,6 +46,7 @@ def _build(args: argparse.Namespace) -> int:
         hearings,
         inforcedecrees,
         kommunebrief,
+        kommunemeetings,
         kommuneoutlook,
         kommunesources,
         kor,
@@ -159,13 +160,23 @@ def _build(args: argparse.Namespace) -> int:
             print("--kommune-outlook needs --kommune-costs: the figures stand on the page of a kommune that has figures of its own", file=sys.stderr)
             return 2
         # What a kommune should see coming (issue #636), one file per source. The licence flag is the connector's: true only when the publisher states it for these data.
+        # The kommuner's coming meetings (issue #822) are read by the same connector and come in the same way, in a shape of their own.
+        figures = 0
         for path in args.kommune_outlook:
             found = kommuneoutlook.document(path)
             terms = found["licence"]
+            if found["type"] == kommunemeetings.TYPE:
+                inputs.append(Input(name=kommunemeetings.INPUT, path=str(path), source=kommunemeetings.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
+                                    attribution=terms["attribution"], retrieved_at=found["retrieved_at"][:10],
+                                    content_sha256=kommuneoutlook.records_sha256(path), sha256_covers=kommuneoutlook.COVERS))
+                steps.append(kommunemeetings.run)
+                continue
+            figures += 1
             inputs.append(Input(name=kommuneoutlook.INPUT + found["source"], path=str(path), source=kommuneoutlook.SOURCES[found["source"]], licence=terms["claimed"], licence_verified=terms["verified"],
                                 reuse_basis=None if terms["claimed"] else OPEN_DOCUMENTS, attribution=terms["attribution"], retrieved_at=found["retrieved_at"][:10],
                                 content_sha256=kommuneoutlook.records_sha256(path), sha256_covers=kommuneoutlook.COVERS))
-        steps.append(kommuneoutlook.run)
+        if figures:
+            steps.append(kommuneoutlook.run)
     if args.service_guides and not args.service_types:
         print("--service-guides needs --service-types: the pages say what a service type is", file=sys.stderr)
         return 2

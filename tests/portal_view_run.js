@@ -49,6 +49,7 @@ const code = [
   "checklists.js",
   "prototypes.js",
   "kommune.js",
+  "meetings.js",
   "storting.js",
   "hearings.js",
   "workbench_hearing.js",
