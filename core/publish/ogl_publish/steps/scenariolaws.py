@@ -30,7 +30,7 @@ ATTRIBUTION = "Valgene er prosjektets egne."
 FIELDS = {"id", "kind", "written_on", "generated_by", "review_status", "world", "choice", "direction", "law_group", "section_id", "quote", "why"}
 MARKING = "scenario laws: every tie names the model that made it, is unreviewed and says why"
 WORLDS, GROUPS, DIRECTIONS = ("n", "k"), ("change", "today", "yearly", "treaty"), ("up", "down")
-GOALS = ("needs", "resources", "environment", "trade", "value")
+GOALS = ("needs", "resources", "environment", "trade", "value", "tools")   # the last serves all five
 
 CHOICE = Table(
     name="scenario_choice", sources=(CHOICES,),
@@ -39,8 +39,9 @@ CHOICE = Table(
     columns=(
         Column("world", nullable=False, description="n for Norway, k for a kommune"), Column("choice", nullable=False), Column("ordinal", "integer", nullable=False),
         Column("title", nullable=False, description="in Norwegian"), Column("unit", description="in Norwegian; empty for a choice that is only on or off"),
-        Column("goal", description="one of the owner's five goals: " + ", ".join(GOALS)),
+        Column("goal", description="one of the owner's five goals, or tools for what serves all of them: " + ", ".join(GOALS)),
         Column("today", "real", nullable=False), Column("least", "real", nullable=False), Column("most", "real", nullable=False),
+        Column("course", "json", description="today's course for each term, when it changes by itself; empty when it stays as it is today"),
     ))
 LAW = Table(
     name=KIND, sources=(INPUT, "law_graph"),

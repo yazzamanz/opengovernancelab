@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "site" / "portal" / "src" / "lab_scenario.js").read_text("utf-8")
 CHOICES = json.loads(scenariolaws.FILE.read_text("utf-8"))["choices"]
 TIES = [d for d in map(json.loads, (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()) if d["kind"] == scenariolaws.KIND]
-CHOICE = {"world": "n", "choice": "x", "title": "Noe", "unit": "%", "goal": "needs", "today": 1, "least": 0, "most": 2}
+CHOICE = {"world": "n", "choice": "x", "title": "Noe", "unit": "%", "goal": "needs", "today": 1, "least": 0, "most": 2, "course": None}
 TIE = {"id": "scenario-law-t", "kind": scenariolaws.KIND, "written_on": "2026-12-26", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed", "world": "n", "choice": "x", "direction": "up", "law_group": "change", "section_id": S1, "why": "Grensen står her."}
 
 
@@ -40,6 +40,10 @@ def test_the_code_is_read_and_anything_else_is_no_code(told):
 def test_the_value_furthest_from_today_counts_and_a_plan_that_goes_both_ways_brings_both(told):
     assert told["terms"]["known"] == [["pension", 1.5, ["s1", "s2"]]] and told["both"]["known"] == [["oil", 2, ["s3", "s4"]]]
     assert told["today"]["known"] == [] and told["kommune"]["known"] == [["sfo4", 1, ["s1"]]]
+
+
+def test_a_choice_that_falls_by_itself_is_held_against_its_course(told):
+    assert told["held"]["known"] == [["power", 2.4, ["s5"]]] and told["course"]["known"] == []
 
 
 def test_what_the_page_does_not_know_is_named_and_not_dropped_in_silence(told):
@@ -85,4 +89,4 @@ def test_a_missing_mark_an_unknown_choice_and_a_wrong_range_stop_the_build(tmp_p
 
 
 def test_the_page_marks_the_ties_and_does_not_promise_more_than_it_has():
-    assert "notReviewed()" in JS and "Loven sier: «" in JS and '"KI: "' in JS and "Listen er ikke komplett" in JS and "Det betyr ikke at loven åpner for det." in JS and "fetch(" not in JS
+    assert "notReviewed()" in JS and " sier: «" in JS and "Vedtatt, men gjelder ikke ennå" in JS and '"KI: "' in JS and "Listen er ikke komplett" in JS and "Det betyr ikke at reglene åpner for det." in JS and "fetch(" not in JS

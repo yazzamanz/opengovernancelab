@@ -2409,7 +2409,7 @@ TOPIC_TEXTS_ARE = ("What kommunestyret decides, the questions beside a figure, a
 BUDGET_TIES_ARE = ("An AI model paired laws, chapters of laws and sections with the posts of the state budget that pay for what they are about. The pairs are unreviewed. The money of a post is for the whole post and never the cost of a section. "
                    "Most laws have no pair, which does not mean that they cost nothing. A pair is left out when the newest budget has given the post another title.")
 SCENARIO_LAWS_ARE = ("The choices are the simulator's. An AI model read which sections a choice touches, and whether the law must change, allows it today, leaves it to the Storting each year, or is bound by an international agreement. "
-                     "The ties are unreviewed and not complete: a section that is not named can still be touched, and regulations are not read yet. No legal advice.")
+                     "The ties are unreviewed and not complete: a section that is not named can still be touched, in a law or a regulation. No legal advice.")
 SCENARIO_LAW_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "meaning": "ties between a choice in the simulator and a section, made by an AI model; generated_by names it"}
 BUDGET_TIE_STATEMENTS = {"link_class": "curated", "review_status": "unreviewed", "meaning": "pairs of law and state budget made by an AI model; generated_by names it"}
 
@@ -2428,10 +2428,10 @@ def budget_ties(request: Request) -> Answer:
 def scenario_laws_of(db: sqlite3.Connection) -> list[dict[str, Any]]:
     """Each choice in the simulator with the sections it touches, as the ties stand in the file."""
     ties: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    for row in map(dict, db.execute('SELECT l.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title '
+    for row in map(dict, db.execute('SELECT l.*, s.number AS section_number, s.title AS section_title, d.title AS document_title, d.short_title AS document_short_title, d.kind AS document_kind, d.in_force_state '
                                     'FROM "scenario_law" l JOIN "section" s ON s.id = l.section_id JOIN "document" d ON d.id = l.document_id ORDER BY l.ordinal')):
         ties.setdefault((row["world"], row["choice"]), []).append({**{k: v for k, v in row.items() if k not in ("world", "choice", "ordinal")}, "generated_by": json.loads(row["generated_by"])})
-    return [{**{k: v for k, v in row.items() if k != "ordinal"}, "laws": ties.get((row["world"], row["choice"]), [])} for row in map(dict, db.execute('SELECT * FROM "scenario_choice" ORDER BY ordinal'))]
+    return [{**{k: v for k, v in row.items() if k != "ordinal"}, "course": json.loads(row["course"]) if row["course"] else None, "laws": ties.get((row["world"], row["choice"]), [])} for row in map(dict, db.execute('SELECT * FROM "scenario_choice" ORDER BY ordinal'))]
 
 
 def scenario_laws(request: Request) -> Answer:
@@ -3651,7 +3651,7 @@ NORWEGIAN: dict[str, str] = {
                            "Teksten er den samme for alle paragrafer. Et spørsmål blir bare foreslått ved siden av det dataene ikke sier om paragrafen. Rekkefølgen er ikke en rangering, og ingen partier får råd. "
                            "Det er mennesker som bestemmer."),
     SCENARIO_LAWS_ARE: ("Valgene er simulatorens. KI har lest hvilke paragrafer et valg berører, og om loven må endres, åpner for det i dag, lar Stortinget bestemme det hvert år eller er bundet av en internasjonal avtale. "
-                        "Ingen har validert koblingene, og de er ikke komplette: En paragraf som ikke er nevnt, kan likevel bli berørt, og forskrifter er ikke lest ennå. Dette er ikke juridisk rådgivning."),
+                        "Ingen har validert koblingene, og de er ikke komplette: En paragraf som ikke er nevnt, kan likevel bli berørt. Dette er ikke juridisk rådgivning."),
     BUDGET_TIES_ARE: ("KI har koblet lover, kapitler i lover og paragrafer til de postene i statsbudsjettet som betaler for det de handler om. Ingen har validert koblingene. Beløpet gjelder hele posten og er aldri det en paragraf koster. "
                       "De fleste lovene er ikke koblet, og det betyr ikke at de er gratis. En kobling er utelatt når posten har fått et annet navn i det nyeste budsjettet."),
     TOPICS_ARE: ("Temaene er prosjektets egen inndeling av KOSTRA-funksjoner og lover. Tallene er SSBs nøkkeltall (KOSTRA), som kommunene selv rapporterer. Der det står at vi har regnet, har vi delt tallet på antall innbyggere. "

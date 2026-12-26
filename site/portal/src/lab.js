@@ -22,7 +22,7 @@ async function labHome() {
     el("p", { class: "lead" }, "Lovlab er en prøvebenk for lover og forskrifter. Du skriver en endring, og laben viser med en gang hva i regelverket noen må se på."),
     el("ol", { class: "lab-steps" }, steps.map(([head, rest]) => el("li", {}, el("strong", {}, head), " " + rest))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Finn en paragraf"), form, el("p", { class: "soft" }, "Åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben».")),
-    el("section", { class: "group" }, el("h2", { class: "small" }, "Eller start med det du vil oppnå"), el("p", {}, link("lab/scenario", "Velg en endring for landet eller kommunene, og se hvilke lover som må endres"))),
+    el("section", { class: "group" }, el("h2", { class: "small" }, "Eller start med det du vil oppnå"), el("p", {}, link("lab/scenario", "Velg en endring for landet eller kommunene, og se hvilke lover og forskrifter som må endres"))),
     kept.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Forsøkene dine"), el("ul", { class: "list" }, kept.map(k => el("li", {}, link("lab/" + enc(k.id), k.title || k.id), " (" + number(k.tries) + " forsøk)"))), el("p", { class: "soft" }, "De er bare lagret i denne nettleseren.")) : null,
     starts.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Eller start med en av disse"),
       el("p", { class: "soft" }, "Disse paragrafene er koblet til et tjenesteområde med brukertall og regnskap, så du kan regne på kostnaden også. Koblingene er ikke validert."),
