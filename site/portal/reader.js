@@ -91,13 +91,13 @@ function restTogether(held, sections, places, known) {
   for (const id of sections) {
     const h = held[id] || {};
     for (const level of h.levels || []) duties[level] += 1;
-    for (const [service, by, model, version, written_on] of h.services || []) direct.set(service, [...(direct.get(service) || []), { section_id: id, by, generated_by: { model, version }, written_on }]);
+    for (const [service, by, model, version, written_on] of h.services || []) direct.set(service, [...(direct.get(service) || []), { section_id: id, by, generated_by: { model, version }, written_on, review_status: "unreviewed" }]);
     for (const r of h.regulations || []) regulations.add(r);
     for (const f of h.forms || []) forms.add(f);
   }
   for (const id of sections) for (const [service, how, links, through_document_id, through_section_id, model, version, written_on] of (held[id] || {}).further || []) {
     if (direct.has(service)) continue;
-    const nearest = { how, through_document_id, through_section_id, generated_by: { model, version }, written_on }, row = further.get(service) || { links: 0, ...nearest };
+    const nearest = { how, through_document_id, through_section_id, generated_by: { model, version }, written_on, review_status: "unreviewed" }, row = further.get(service) || { links: 0, ...nearest };
     row.links += links;
     if (HOW.indexOf(how) < HOW.indexOf(row.how)) Object.assign(row, nearest);
     further.set(service, row);

@@ -140,14 +140,14 @@ def answer_of(parts: Mapping[str, Mapping[str, Any]], sections: list[str], place
         for level in held.get("levels", ()):
             levels[level] += 1
         for service, by, model, version, on in held.get("services", ()):
-            direct.setdefault(service, []).append({"section_id": section, "by": by, "generated_by": {"model": model, "version": version}, "written_on": on})
+            direct.setdefault(service, []).append({"section_id": section, "by": by, "generated_by": {"model": model, "version": version}, "written_on": on, "review_status": "unreviewed"})
         regulations.update(held.get("regulations", ()))
         forms.update(held.get("forms", ()))
     for section in sections:
         for service, how, links, document, through, model, version, on in parts.get(section, {}).get("further", ()):
             if service in direct:
                 continue
-            nearest = {"how": how, "through_document_id": document, "through_section_id": through, "generated_by": {"model": model, "version": version}, "written_on": on}
+            nearest = {"how": how, "through_document_id": document, "through_section_id": through, "generated_by": {"model": model, "version": version}, "written_on": on, "review_status": "unreviewed"}
             row = further.setdefault(service, {"links": 0, **nearest})
             row["links"] += links
             if HOW.index(how) < HOW.index(row["how"]):
