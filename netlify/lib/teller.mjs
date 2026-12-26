@@ -20,7 +20,7 @@
 export const PAGES = ["front", "accuracy", "arbeidsbenk", "assistant", "bidra", "build-basis", "catalogue", "changed-doc", "changed-sections", "changes",
   "decision", "departementer", "document", "duties", "duties-doc", "duty-services", "eu-act", "farekart", "folkevalgt", "form", "formotet", "forms",
   "forms-outside", "horinger", "kommende-endringer", "kommune", "kor-duty", "kostra-functions", "krav", "lab", "landet", "law-decision", "law-decisions",
-  "lesertall", "lover", "more-duties", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "personvern", "regelide", "reporting",
+  "lesertall", "lover", "more-duties", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "personvern", "produksjon", "regelide", "reporting",
   "screening", "screening-doc", "screening-forskrift", "screening-law", "search", "section", "service-area", "service-area-kommune", "service-areas",
   "service-type", "service-types", "supervision", "tilgjengelighet", "utforsk",
   ...["kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"].map(role => "for/" + role),

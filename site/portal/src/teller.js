@@ -7,7 +7,7 @@
 // Nor from any other address than the live site, from a browser a program drives, from one that asks not to be tracked, or
 // from one where the reader has said no on the page "Personvern".
 const NO_COUNT = "ikke-tell", LIVE_SITE = "forvaltningstvilling.no";
-const KOMMUNE_PAGES = ["arbeidsbenk", "farekart", "folkevalgt", "kommune", "krav", "service-area-kommune"];   // those whose address can hold a kommune's number
+const KOMMUNE_PAGES = ["arbeidsbenk", "farekart", "folkevalgt", "kommune", "krav", "produksjon", "service-area-kommune"];   // those whose address can hold a kommune's number
 const COUNTED_PARTS = { "for": Object.keys(ROLES), arbeidsbenk: ["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist"] };
 const teller = (() => {
   const told = new Set();   // each page once while the site is open, so that going back and forth is not many views
@@ -48,7 +48,7 @@ const PAGE_WORDS = {
   farekart: "Farekartet", folkevalgt: "Kommunen, for folkevalgte", form: "Et skjema", formotet: "Før møtet i kommunestyret", forms: "Skjemaer", "forms-outside": "Skjemaer med hjemmel utenfor dataene",
   horinger: "Høringer", "kommende-endringer": "Kommende regelendringer", kommune: "En kommunes side", "kor-duty": "En rapporteringsplikt", "kostra-functions": "KOSTRA-funksjoner", krav: "Lovkrav til et tjenesteområde",
   lab: "Lovlab", landet: "Hele landet", "law-decision": "Et lovvedtak", "law-decisions": "Stortingets lovvedtak", lesertall: "Hva leses mest", lover: "Lover", "more-duties": "Flere mulige plikter",
-  "mulige-feil": "Mulige feil i regelverket", "om-dataene": "Om dataene", "om-prosjektet": "Om prosjektet", "outdated-references": "Mulige utdaterte henvisninger", personvern: "Personvern",
+  "mulige-feil": "Mulige feil i regelverket", "om-dataene": "Om dataene", "om-prosjektet": "Om prosjektet", "outdated-references": "Mulige utdaterte henvisninger", personvern: "Personvern", produksjon: "Hva tjenestene koster å drive",
   regelide: "Tjenester i Regel-IDE", reporting: "Rapportering", screening: "Hva som viser til lover og forskrifter", "screening-doc": "Hva som viser til ett dokument", "screening-forskrift": "Hva som viser til forskrifter",
   "screening-law": "Hva som viser til lover", search: "Søk", section: "En paragraf", "service-area": "Et tjenesteområde", "service-area-kommune": "Et tjenesteområde i én kommune", "service-areas": "Tjenesteområder",
   "service-type": "En tjeneste", "service-types": "Tjenester", supervision: "Tilsyn", tilgjengelighet: "Tilgjengelighetserklæring", utforsk: "Utforsk",
