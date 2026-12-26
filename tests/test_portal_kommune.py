@@ -55,6 +55,7 @@ def test_the_choice_of_kommune_stands_first_and_the_groups_are_folded(used: dict
     start = used["start"]
     assert start["first"] and start["names"] == ["Alstahaug", "Oslo"] and start["h1"].startswith("Hva må en kommune levere")
     assert start["hash"] == "#kommune" and not start["banner"]   # no role is chosen, so no role's banner
+    assert start["draftBesideTheName"]   # the mark stands with the name it is about, not loose beside the buttons (#764)
     assert start["groups"] == [{"head": "Prøving (1)", "open": False, "shown": ["Prøving for barn"]}, {"head": "Andre tjenester (1)", "open": False, "shown": ["Eldre prøving"]}]
 
 
