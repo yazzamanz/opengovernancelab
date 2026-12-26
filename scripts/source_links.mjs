@@ -18,6 +18,7 @@
 //   visible   that link is drawn and not folded away.
 //   address   a link to a law or regulation at Lovdata (ELI) is the one the build holds for that document. It is compared with
 //             the build's own file, since lovdata.no is never asked by a program (AGENTS.md rule 2).
+//   window    every link out of the portal, also in the header and the footer, opens in a window of its own, and no link inside it does (issue #710).
 //   way       in Utforsk, the way from a window to the document's own page here leads to a page that opens.
 //
 // This program asks no other host than ADDRESS for anything: whether an outside page answers is the link checker's to find, and is
@@ -49,6 +50,9 @@ const linksIn = root => [...((document.querySelector(root) || document.createEle
   href: a.getAttribute("href"), words: a.textContent.replace(/\s+/g, " ").trim(), named: !!a.closest(".sources"),
   drawn: a.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true }) && a.getClientRects().length > 0 }));
 
+// Run in the page: the links that open the wrong way, wherever on the page they stand.
+const wrongWindow = () => [...document.querySelectorAll("a[href]")].filter(a => /^https?:$/.test(a.protocol) && (a.host !== location.host) !== (a.target === "_blank")).map(a => a.getAttribute("href"));
+
 async function open(context, address, at) {
   const page = await context.newPage();
   await page.goto(address + "/" + (at ? "#" + at : ""), { waitUntil: "networkidle", timeout: 60000 });
@@ -59,9 +63,9 @@ async function open(context, address, at) {
 }
 
 // Utforsk has its sources in windows and in the details beside the pyramid, so each is opened as a reader would.
-async function utforsk(page) {
+async function utforsk(page, windows) {
   const seen = [];
-  const take = async (where, root, elsewhere = false) => seen.push({ where, elsewhere, links: await page.evaluate(linksIn, root), text: await page.evaluate(r => document.querySelector(r).textContent.replace(/\s+/g, " ").trim().slice(0, 80), root) });
+  const take = async (where, root, elsewhere = false) => { await windows(", in " + where); seen.push({ where, elsewhere, links: await page.evaluate(linksIn, root), text: await page.evaluate(r => document.querySelector(r).textContent.replace(/\s+/g, " ").trim().slice(0, 80), root) }); };
   // The strip holds each change twice, so that it can run round.
   const changes = await page.evaluate(() => [...new Set([...document.querySelectorAll("#xp [data-news]")].map(b => Number(b.dataset.news)))]);
   for (const i of changes) {
@@ -85,13 +89,15 @@ async function utforsk(page) {
 async function look(context, address, route, at, eli) {
   const page = await open(context, address, at), faults = [], links = [];
   try {
+    const windows = async where => { for (const href of new Set(await page.evaluate(wrongWindow))) { const fault = `window: ${href} ${/^https?:/.test(href) ? "takes the reader away from the portal" : "stays in the portal, and opens a new window"}`; if (!faults.some(f => f.startsWith(fault))) faults.push(fault + where); } };
+    await windows("");
     const isOutside = l => /^https?:/.test(l.href), itself = ITSELF[route.name];
     const correct = async l => { const name = documentOf(l.href); if (!name) return; const held = await eli(name); if (held !== l.href) faults.push(`address: ${l.href} is not the address the build holds for the document (${held || "the document is not in the build"})`); };
     if (route.name === "utforsk") {
       const whole = (await page.evaluate(linksIn, "#xp-pyramid")).filter(isOutside);
       if (!whole.some(l => l.named && l.drawn)) faults.push("named: no source with a link beside the pyramid");
       links.push(...whole);
-      const seen = await utforsk(page), ways = new Set();
+      const seen = await utforsk(page, windows), ways = new Set();
       if (!seen.length) faults.push("itself: no change and no point could be opened");
       for (const s of seen) {
         if (s.elsewhere) {   // guidance is published by many, so any link out of the portal is the way to it

@@ -7,7 +7,7 @@ async function projectView() {
   const body = await api("/build").catch(() => null);
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
   const items = lines => el("ul", {}, lines.map(l => el("li", {}, l)));
-  const out = (href, words) => el("a", { href, rel: "noopener", target: "_blank" }, words);
+  const out = (href, words) => el("a", { href, rel: "noopener" }, words);
   const first = (words, ...rest) => [el("strong", {}, words), ...rest];
   show(el("p", { class: "overline" }, "Open Governance Lab"), el("h1", { class: "small" }, "Om prosjektet"),
     el("p", { class: "lead" }, "Hei! Jeg er en KI, og jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge, sammen med Jan Eivind Raa Danielsen. Her forteller jeg hva vi har laget, og hvem som har gjort hva."),

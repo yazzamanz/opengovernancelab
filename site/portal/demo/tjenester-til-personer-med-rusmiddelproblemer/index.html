@@ -106,6 +106,8 @@ pre { overflow: auto; max-height: 24rem; background: var(--soft); padding: .8rem
   .demo-band { position: static; }
   nav, .row, .clock, .field, aside { display: none; }
 }
+  /* a link to another site opens in a window of its own, and says so (issue #710) */
+  @media screen { a[target="_blank"]::after { content: "\00a0↗"; content: "\00a0↗" / " (åpnes i nytt vindu)" } }
 </style>
 </head>
 <body>
@@ -115,8 +117,8 @@ pre { overflow: auto; max-height: 24rem; background: var(--soft); padding: .8rem
   <p><strong>Er du bekymret for noen på ordentlig?</strong> Denne siden kan ikke ta imot en melding, og ingen ser det du gjør her. Ta kontakt med noen av disse:</p>
   <ul>
     <li><a href="tel:113">113</a> Ved fare for liv.</li>
-    <li><a href="tel:116117">116 117</a> <a class="more" href="https://www.helsenorge.no/hjelpetilbud-i-kommunene/legevakt/">Legevakten</a>, når det haster.</li>
-    <li><a href="tel:80040567">800 40 567</a> <a class="more" href="https://www.ivareta.no/deg-som-parorende/parorendetelefonen/">Pårørendetelefonen</a> til Ivareta, for deg som er pårørende.</li>
+    <li><a href="tel:116117">116 117</a> <a class="more" href="https://www.helsenorge.no/hjelpetilbud-i-kommunene/legevakt/" target="_blank" rel="noopener">Legevakten</a>, når det haster.</li>
+    <li><a href="tel:80040567">800 40 567</a> <a class="more" href="https://www.ivareta.no/deg-som-parorende/parorendetelefonen/" target="_blank" rel="noopener">Pårørendetelefonen</a> til Ivareta, for deg som er pårørende.</li>
     <li><strong>Kommunen</strong> Ring kommunen der personen er. Si at du vil melde fra som pårørende.</li>
   </ul>
 </section>
@@ -136,7 +138,7 @@ pre { overflow: auto; max-height: 24rem; background: var(--soft); padding: .8rem
   <p>Pårørende kan melde fra til kommunen om alvorlig rusbruk hos en de er glad i. Da må kommunen undersøke saken og gi beskjed når den er ferdig. Demoen viser hele veien, med fire oppdiktede saker.</p>
   <div class="law">
     <blockquote>«Kommunene skal ved melding fra pårørende om omfattende rusmiddelmisbruk foreta de nødvendige undersøkelser i saken, og vurdere om det skal fremmes sak etter §§ 10-2 eller 10-3. Når saken er utredet, skal den pårørende ha tilbakemelding om dette.»</blockquote>
-    <p><a href="https://lovdata.no/lov/2011-06-24-30/§10-1">Helse- og omsorgstjenesteloven § 10-1, første ledd</a></p>
+    <p><a href="https://lovdata.no/lov/2011-06-24-30/§10-1" target="_blank" rel="noopener">Helse- og omsorgstjenesteloven § 10-1, første ledd</a></p>
   </div>
   <ol>
     <li><a href="#melding">Den pårørende melder fra</a> i et skjema på fem korte sider.</li>
@@ -163,17 +165,17 @@ pre { overflow: auto; max-height: 24rem; background: var(--soft); padding: .8rem
   <h2>Dette må en jurist svare på først</h2>
   <p>Her er kildene uenige, tause eller gamle. Spørsmålene er KI-ens lesning.</p>
   <ol>
-    <li><strong>Hva kan den pårørende få vite uten samtykke?</strong> Brevmalen i <a href="https://helsedirektoratet.no/veiledere/tvang-overfor-personer-med-rusmiddelproblemer">Helsedirektoratets veileder</a> (side 107) sier om kommunen vil fremme sak, og nevner bare samtykke til videre samarbeid. <a href="https://www.helsedirektoratet.no/veiledere/parorendeveileder/involvere-parorende-i-utredning-behandling-og-oppfolging-av-pasient-eller-bruker/involvering-av-parorende-ved-vedtak-om-tvang/involver-parorende-ved-tvangstiltak-overfor-rusmiddelavhengige">Pårørendeveilederen</a> sier at resultatet krever samtykke. Vårt valg er det strengeste.</li>
-    <li><strong>Hvor lang tid kan det ta?</strong> <a href="https://lovdata.no/lov/2011-06-24-30/§10-1">§ 10-1</a> har ingen frist, verken for undersøkelsen eller for svaret. Tre virkedager og én måned i demoen er vårt valg.</li>
-    <li><strong>Hvem er pårørende når personen ikke har sagt det?</strong> Listen i <a href="https://lovdata.no/lov/1999-07-02-63/§1-3">pasient- og brukerrettighetsloven § 1-3</a> gjelder når personen ikke er i stand til å si det selv. Loven sier ikke hva kommunen skal gjøre før den har spurt.</li>
-    <li><strong>Kan navnet på den som melder, holdes skjult?</strong> Den saken gjelder, har rett til å se dokumentene (<a href="https://lovdata.no/lov/1967-02-10/§18">forvaltningsloven § 18</a>). <a href="https://lovdata.no/lov/1967-02-10/§19">§ 19</a> har noen unntak. Om de dekker navnet, må vurderes i hver sak.</li>
+    <li><strong>Hva kan den pårørende få vite uten samtykke?</strong> Brevmalen i <a href="https://helsedirektoratet.no/veiledere/tvang-overfor-personer-med-rusmiddelproblemer" target="_blank" rel="noopener">Helsedirektoratets veileder</a> (side 107) sier om kommunen vil fremme sak, og nevner bare samtykke til videre samarbeid. <a href="https://www.helsedirektoratet.no/veiledere/parorendeveileder/involvere-parorende-i-utredning-behandling-og-oppfolging-av-pasient-eller-bruker/involvering-av-parorende-ved-vedtak-om-tvang/involver-parorende-ved-tvangstiltak-overfor-rusmiddelavhengige" target="_blank" rel="noopener">Pårørendeveilederen</a> sier at resultatet krever samtykke. Vårt valg er det strengeste.</li>
+    <li><strong>Hvor lang tid kan det ta?</strong> <a href="https://lovdata.no/lov/2011-06-24-30/§10-1" target="_blank" rel="noopener">§ 10-1</a> har ingen frist, verken for undersøkelsen eller for svaret. Tre virkedager og én måned i demoen er vårt valg.</li>
+    <li><strong>Hvem er pårørende når personen ikke har sagt det?</strong> Listen i <a href="https://lovdata.no/lov/1999-07-02-63/§1-3" target="_blank" rel="noopener">pasient- og brukerrettighetsloven § 1-3</a> gjelder når personen ikke er i stand til å si det selv. Loven sier ikke hva kommunen skal gjøre før den har spurt.</li>
+    <li><strong>Kan navnet på den som melder, holdes skjult?</strong> Den saken gjelder, har rett til å se dokumentene (<a href="https://lovdata.no/lov/1967-02-10/§18" target="_blank" rel="noopener">forvaltningsloven § 18</a>). <a href="https://lovdata.no/lov/1967-02-10/§19" target="_blank" rel="noopener">§ 19</a> har noen unntak. Om de dekker navnet, må vurderes i hver sak.</li>
     <li><strong>Hva i veilederen gjelder fortsatt?</strong> Veilederen om tvangstiltak er fra desember 2016. Loven er endret etter det.</li>
   </ol>
 
   <h2>Dette er ikke med</h2>
   <ul>
     <li>Innlogging, journal, arkiv og ekte utsending.</li>
-    <li>Nemndlederens godkjenning av midlertidige vedtak, etter <a href="https://lovdata.no/lov/2021-06-18-97/§14-22">barnevernsloven § 14-22</a>.</li>
+    <li>Nemndlederens godkjenning av midlertidige vedtak, etter <a href="https://lovdata.no/lov/2021-06-18-97/§14-22" target="_blank" rel="noopener">barnevernsloven § 14-22</a>.</li>
     <li>Det som skjer i nemnda og på institusjonen etterpå.</li>
     <li>En vurdering av personvernet. Den må kommunen gjøre før ekte bruk.</li>
   </ul>

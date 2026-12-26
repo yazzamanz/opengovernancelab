@@ -55,7 +55,7 @@ def seen(text: str) -> str:
 def ki_lines_without_a_source(text: str) -> list[str]:
     """The lines marked as KI's own that neither name a source with a link nor say that KI has not found this out (issue #701)."""
     lines = re.findall(r"<(?:p|li)>(?:<strong>)?(\[(?:Gjengitt av KI|Analyse fra KI|Forslag fra KI)\] .*?)(?:</strong>)?</(?:p|li)>", text, re.S)
-    return [line for line in lines if not re.search(r'\(Kilde: <a href="[^"]+">', line) and not line.endswith(plainpages.NO_SOURCE)]
+    return [line for line in lines if not re.search(r'\(Kilde: <a href="[^"]+"[^>]*>', line) and not line.endswith(plainpages.NO_SOURCE)]
 
 
 def ssb_tables_without_a_link(text: str) -> list[str]:
@@ -119,6 +119,13 @@ def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
     assert "ikke en budsjettprognose" in text and "Tallene sier ikke hva loven krever." in text and "Et lavere tall er ikke en innsparing" in text
 
 
+def test_every_link_to_another_site_opens_in_its_own_window_and_no_other_link_does(folder: Path):
+    """Issue #710, on every page the export writes."""
+    links = [(page.name, link) for page in (*(folder / "les").rglob("*.html"), folder / "404.html") for link in re.findall(r"<a [^>]*>", page.read_text("utf-8"))]
+    outside = [x for x in links if re.search(r'href="https?://', x[1])]
+    assert len(outside) > 20 and [x for x in links if ('target="_blank" rel="noopener"' in x[1]) != (x in outside)] == []
+
+
 def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement(tmp_path):
     """AGENTS.md rule 4: the model, the day, "Ikke validert", the kind of each statement, and a link to what it rests on."""
     export(load(with_briefs(tmp_path, held()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", SITE)
@@ -126,7 +133,7 @@ def test_a_kommunes_page_opens_with_what_ai_wrote_and_says_so_at_every_statement
     text = (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
     own = text[text.index('<h2 id="ki">'):text.index("<h2>Tjenestene kort</h2>")]
     assert text.index("<h2") == text.index('<h2 id="ki">') and own.count("Prøvemodell 1, 22.12.2026") == 2 and own.count("[Ikke validert]") == 2
-    links = {f["id"]: f'<a href="{html.escape(f["url"])}">' for f in brief["facts"]}
+    links = {f["id"]: plainpages.outward(f'<a href="{html.escape(f["url"])}">') for f in brief["facts"]}
     statements = [brief["headline"], *brief["summary"], *(c[k] for c in brief["changes"] for k in ("fact", "here")), *(d["why"] for d in brief["decisions"])]
     for s in statements:
         after = own[own.index(f"[{plainpages.KI_STATEMENTS[s['kind']]}] {html.escape(s['text'])} (Kilde: "):].split("\n")[0].split("</li>")[0]
@@ -159,7 +166,7 @@ def test_a_kommunes_page_has_its_key_figures_and_residents(folder):
     economy, residents = text[text.index('<h2 id="okonomi">'):].split("</table>")[0], text[text.index('<h2 id="innbyggere">'):].split("</table>")[0]
     assert whole["key_figures"] and whole["population"]
     # Issue #701: each SSB table named is a link to that table.
-    table = lambda n: f'(<a href="https://www.ssb.no/statbank/table/{n}">SSB, tabell {n}</a>'
+    table = lambda n: f'(<a href="https://www.ssb.no/statbank/table/{n}" target="_blank" rel="noopener">SSB, tabell {n}</a>'
     assert table("12143") + ")</caption>" in economy and table("14746") + ")</caption>" in residents
     assert table("12051") + ")</caption>" in text and table("11906") + ")." in text
     assert ssb_tables_without_a_link(text) == []

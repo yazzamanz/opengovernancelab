@@ -62,7 +62,7 @@
   const longDate = day => new Date(day).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const schoolYear = starts => `${starts.slice(0, 4)}/${Number(starts.slice(0, 4)) + 1}`;
   const capital = text => text[0].toUpperCase() + text.slice(1);
-  const link = source => `<a href="${source.url}">${source.name}</a>`;
+  const link = source => `<a href="${source.url}" target="_blank" rel="noopener">${source.name}</a>`;
   const ruleRef = id => `<strong>${id}</strong> ${RULES[id].title}. Kilde: ${RULES[id].sources.map(link).join(', ')}.`;
   const choice = id => `<details class="choice"><summary>Vårt valg ${id}: ${CHOICES[id].title}</summary><p>${CHOICES[id].text}</p><p>Kildene sier ikke hva som er riktig.</p></details>`;
 

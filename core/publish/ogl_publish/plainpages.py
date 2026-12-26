@@ -111,7 +111,8 @@ TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
 STYLE = ("body{font:1rem/1.6 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color-scheme:light dark}table{border-collapse:collapse}"
-         "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li{overflow-wrap:anywhere}")
+         "th,td{border:1px solid;padding:.25rem .5rem;text-align:left;vertical-align:top}.wide{overflow-x:auto}a,p,li{overflow-wrap:anywhere}"
+         'a[target="_blank"]::after{content:"\\00a0↗";content:"\\00a0↗" / " (åpnes i nytt vindu)"}')
 
 
 class PlainPageError(RuntimeError):
@@ -162,6 +163,11 @@ def in_force_words(state: str | None, following: str | None, kind: str, decree: 
         begins = following or (decree.get("date") if decree.get("state") == "ahead" else None)
         return ("Vedtatt, ikke i kraft" if kind == "law" else "Ikke i kraft") + (f" før {day(begins)}" if begins else "")
     return "Bare delvis i kraft" if state == "in_force_in_part" else ""
+
+
+def outward(page: str) -> str:
+    """The page with every link to another site opening in a window of its own, as core.js ``outward`` does in the portal (issue #710)."""
+    return re.sub(r'<a (href="https?://[^"]*")>', r'<a \1 target="_blank" rel="noopener">', page)
 
 
 def a(href: str, words: str) -> str:
@@ -292,7 +298,7 @@ class _Pages:
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, "utf-8")
+        path.write_text(outward(text), "utf-8")
 
     def check(self) -> None:
         lost = sorted({f"{here} -> {there}" for here, there in self.links

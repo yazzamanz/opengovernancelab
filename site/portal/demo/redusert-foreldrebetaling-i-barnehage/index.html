@@ -86,6 +86,8 @@ input[type=date],input[type=number],select{font:inherit;color:inherit;background
 @media(min-width:60rem){.columns{grid-template-columns:19rem minmax(0,1fr)}.letter{padding:2.5rem 3rem}}
 @media(max-width:30rem){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:.5rem}h1{font-size:1.5rem}.demo-band{font-size:.9rem;padding:.4rem .75rem}}
 @media print{.demo-band{position:static}main::before{content:"Demo. Oppdiktet sak.";font-weight:700}header,.no-print{display:none}body{background:#fff}.letter{border:0;padding:0}}
+  /* a link to another site opens in a window of its own, and says so (issue #710) */
+  @media screen { a[target="_blank"]::after { content: "\00a0↗"; content: "\00a0↗" / " (åpnes i nytt vindu)" } }
 </style>
 </head>
 <body>
@@ -130,7 +132,7 @@ input[type=date],input[type=number],select{font:inherit;color:inherit;background
   <p>Dette er et utkast fra KI (Claude Opus 5.6, 22. desember 2026). <strong>Ikke validert.</strong> Lenkene går til kildene, så du kan kontrollere teksten selv.</p>
   <h2>Satser</h2>
   <div id="rates"><p>Satsene vises bare når JavaScript er på.</p></div>
-  <p class="sources">Kilder: <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, <a href="https://www.regjeringen.no/no/tema/familie-og-barn/barnehager/artikler/maksprisen-i-barnehagen/id2344788/">Kunnskapsdepartementet: Finansiering av barnehager</a></p>
+  <p class="sources">Kilder: <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/" target="_blank" rel="noopener">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, <a href="https://www.regjeringen.no/no/tema/familie-og-barn/barnehager/artikler/maksprisen-i-barnehagen/id2344788/" target="_blank" rel="noopener">Kunnskapsdepartementet: Finansiering av barnehager</a></p>
   <h2>Våre valg</h2>
   <p>Her sier kildene ikke hva som gjelder. KI har foreslått en løsning. Dette er ikke regler.</p>
   <details id="regel-V1">
@@ -219,174 +221,174 @@ input[type=date],input[type=number],select{font:inherit;color:inherit;background
     <summary>R01 <span class="title">Hvilken kommune behandler saken</span> <span class="tag">Systemet</span></summary>
     <p>Kommunen der barnet er folkeregistrert, behandler søknaden og dekker reduksjonen. Det gjelder også når barnehagen ligger i en annen kommune.</p>
     <p class="sources">Kilder: 
-      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157900">Utdanningsdirektoratet: Tolkningsuttalelse: barnehage i en annen kommune</a></p>
+      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/" target="_blank" rel="noopener">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157900" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: barnehage i en annen kommune</a></p>
   </details>
   <details id="regel-R02">
     <summary>R02 <span class="title">Hvem inntekten regnes for</span> <span class="tag">Systemet</span></summary>
     <p>Ta med søkeren og ektefelle, registrert partner eller samboer. En samboer uten felles barn regnes med bare når de har bodd sammen i minst 12 av de siste 18 månedene. Tell månedene på søknadsdatoen (valg V6).</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d">Forskriften §&nbsp;3&nbsp;d</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;d</a></p>
   </details>
   <details id="regel-R03">
     <summary>R03 <span class="title">Delt bosted</span> <span class="tag">Systemet</span></summary>
     <p>Bor barnet fast hos begge foreldrene, brukes inntekten til husholdningen til den forelderen barnet har samme folkeregistrerte adresse som. Søker den andre forelderen, må saken til en saksbehandler, for da mangler riktig inntekt (valg V13).</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d">Forskriften §&nbsp;3&nbsp;d</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;d</a></p>
   </details>
   <details id="regel-R04">
     <summary>R04 <span class="title">Inntekten</span> <span class="tag">Systemet</span></summary>
     <p>Legg sammen personinntekt og skattepliktig kapitalinntekt for hele husholdningen i kalenderåret før barnehageåret starter. For barnehageåret 2026/2027 er det 2025. Trekk ikke fra utgifter. Barnepensjon er ikke med fra inntektsåret 2024. Etterlønn og etterpensjon skal ikke regnes med når inntekten var under 1,5 ganger folketrygdens grunnbeløp da personen døde. Det må en saksbehandler se på. Vi har ikke funnet hvilken post i svaret fra Fiks som viser det, så søknaden spør.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d">Forskriften §&nbsp;3&nbsp;d</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157898">Utdanningsdirektoratet: Tolkningsuttalelse: skattepliktige kapitalinntekter</a>, 
-      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
-      <a href="https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/veileder-redusert-foreldrebetaling/">KS Digital: Veileder for oppslag, redusert foreldrebetaling</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;d</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157898" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: skattepliktige kapitalinntekter</a>, 
+      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/" target="_blank" rel="noopener">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
+      <a href="https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/veileder-redusert-foreldrebetaling/" target="_blank" rel="noopener">KS Digital: Veileder for oppslag, redusert foreldrebetaling</a></p>
   </details>
   <details id="regel-R05">
     <summary>R05 <span class="title">Seks prosent av inntekten</span> <span class="tag">Systemet</span></summary>
     <p>Er maksprisen for barnehageåret mer enn seks prosent av inntekten, settes prisen ned til seks prosent, fordelt på elleve måneder. Endres maksprisen i løpet av året, brukes summen av prisene i de elleve månedene. Ellers betaler husholdningen barnehagens pris, høyst maksprisen.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3b">Forskriften §&nbsp;3&nbsp;b</a>, 
-      <a href="https://www.udir.no/contentassets/f71d2f763c2c42e1ac94d7b32785a62d/regneeksempel_makspris_2025.xlsx">Utdanningsdirektoratet: Regneeksempel for foreldrebetaling (Excel)</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157906">Utdanningsdirektoratet: Tolkningsuttalelse: hvilken inntekt gir krav på moderasjon</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3b" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;b</a>, 
+      <a href="https://www.udir.no/contentassets/f71d2f763c2c42e1ac94d7b32785a62d/regneeksempel_makspris_2025.xlsx" target="_blank" rel="noopener">Utdanningsdirektoratet: Regneeksempel for foreldrebetaling (Excel)</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157906" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: hvilken inntekt gir krav på moderasjon</a></p>
   </details>
   <details id="regel-R06">
     <summary>R06 <span class="title">Søskenmoderasjon etterpå</span> <span class="tag">Systemet</span></summary>
     <p>Sorter barna etter fødselsdato, eldst først, uansett rekkefølge i søknaden. For tvillinger gjelder valg V11. Barn nummer to betaler høyst 70 prosent av sin grunnpris. Barn nummer tre og yngre er gratis. Søsknene må bo fast sammen og gå i barnehager i samme kommune. Stesøsken regnes ikke som søsken, så en husholdning kan ha to søskenflokker. To barn med minst én felles forelder er i samme flokk. Er barna ikke søsken alle sammen, avgjør en saksbehandler. Søskenmoderasjonen gjelder også uten søknad om lav inntekt.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3a">Forskriften §&nbsp;3&nbsp;a</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3a" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;a</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a></p>
   </details>
   <details id="regel-R07">
     <summary>R07 <span class="title">Gratis kjernetid</span> <span class="tag">Systemet</span></summary>
     <p>Er inntekten lavere enn Stortingets grense, trekkes 20 timer i uka fra prisen. Det gjelder fra 1. august i året barnet fyller to, og fram til skolestart. Et barn som fyller seks i året barnehageåret starter, begynner normalt på skolen i august. Er ikke utsatt skolestart bekreftet, går hele saken til en saksbehandler. Begynner barnet på skolen, tas det ut av søskenflokken, og de andre får ny rekkefølge. For en full plass regner Udir 25 av 45 timer. Er nedgangen i inntekten varig (R09), er det den nye inntekten som sammenlignes med grensen.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3c">Forskriften §&nbsp;3&nbsp;c</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a>, 
-      <a href="https://www.udir.no/contentassets/f71d2f763c2c42e1ac94d7b32785a62d/regneeksempel_makspris_2025.xlsx">Utdanningsdirektoratet: Regneeksempel for foreldrebetaling (Excel)</a>, 
-      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3c" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;c</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a>, 
+      <a href="https://www.udir.no/contentassets/f71d2f763c2c42e1ac94d7b32785a62d/regneeksempel_makspris_2025.xlsx" target="_blank" rel="noopener">Utdanningsdirektoratet: Regneeksempel for foreldrebetaling (Excel)</a>, 
+      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/" target="_blank" rel="noopener">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a></p>
   </details>
   <details id="regel-R08">
     <summary>R08 <span class="title">Deltidsplass som er gratis</span> <span class="tag">Systemet</span></summary>
     <p>Er plassen på 20 timer eller mindre, og barnet har rett til kjernetid, er den gratis. En deltidsplass er også gratis når heltidsprisen blir null, for eksempel for barn nummer tre eller i tiltakssonen. Da trengs ingen lokal regel.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3a">Forskriften §&nbsp;3&nbsp;a</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3a" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;a</a></p>
   </details>
   <details id="regel-R21">
     <summary>R21 <span class="title">Andre deltidsplasser</span> <span class="tag">Et menneske</span></summary>
     <p>Prisen for deltid skal være lavere enn for heltid, men forskriften sier ikke hvor mye. Regn først heltidsprisen etter R05, trekk så fra kjernetiden, og sett deretter prisen lavere etter kommunens egen regel. Har kommunen ingen fast regel, setter en saksbehandler prisen. Heltidsprisen etter R05 til R07 er taket. Demoen bruker valg V12.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§2">Forskriften §&nbsp;2</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a>, 
-      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157896">Utdanningsdirektoratet: Tolkningsuttalelse: betaling for deltidsplass i privat barnehage</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§2" target="_blank" rel="noopener">Forskriften §&nbsp;2</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a>, 
+      <a href="https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/" target="_blank" rel="noopener">Utdanningsdirektoratet: Foreldrebetaling for barnehageplass og moderasjonsordninger</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157896" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: betaling for deltidsplass i privat barnehage</a></p>
   </details>
   <details id="regel-R09">
     <summary>R09 <span class="title">Varig nedgang i inntekten</span> <span class="tag">Et menneske</span></summary>
     <p>Har inntekten falt varig i år, brukes den nye inntekten i både R05 og R07. Den nye inntekten må være lavere enn inntekten siste år, ellers brukes den gamle. Mangler den gamle, eller er den null (R10), regnes prisen av den nye. En saksbehandler vurderer om nedgangen er varig ut fra dokumentasjonen, og om det er mer sannsynlig enn ikke. Bergen ber om de tre siste lønnsslippene, vedtak fra Nav eller bekreftelse på studier. En økning i inntekten er ikke en grunn til å endre vedtaket.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3b">Forskriften §&nbsp;3&nbsp;b</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157895">Utdanningsdirektoratet: Tolkningsuttalelse: moderasjon og endring i inntekt</a>, 
-      <a href="https://www.bergen.kommune.no/innbyggerhjelpen/barnehage-og-skole/barnehage/betale-for-barnehageplass/soke-om-redusert-foreldrebetaling-i-barnehage-og-sfo">Bergen kommune: Søke om redusert foreldrebetaling i barnehage og SFO</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3b" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;b</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157895" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: moderasjon og endring i inntekt</a>, 
+      <a href="https://www.bergen.kommune.no/innbyggerhjelpen/barnehage-og-skole/barnehage/betale-for-barnehageplass/soke-om-redusert-foreldrebetaling-i-barnehage-og-sfo" target="_blank" rel="noopener">Bergen kommune: Søke om redusert foreldrebetaling i barnehage og SFO</a></p>
   </details>
   <details id="regel-R10">
     <summary>R10 <span class="title">Når skattedata mangler</span> <span class="tag">Et menneske</span></summary>
     <p>Saken går til en saksbehandler når inntekten mangler for én eller flere i husholdningen, når summen for husholdningen er null kroner, eller når personen er skjermet i registeret. I svaret fra Fiks har hver person et stadie: OPPGJOER er skatteoppgjøret, UTKAST er skattemeldingen og kan brukes foreløpig, og UKJENT betyr at tall mangler. Null kan bety ingen inntekt, ny i landet uten skatteoppgjør, eller underskudd. Kan ikke Skatteetaten levere tallene, og kommunen derfor ikke rekker å fatte vedtak før 1. august, skal kommunen be søkeren om siste skattemelding og inntekt som ikke er forhåndsutfylt. Oppgir søkeren samtidig varig nedgang, kan prisen regnes av den nye inntekten, men en saksbehandler avgjør.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e">Forskriften §&nbsp;3&nbsp;e</a>, 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a>, 
-      <a href="https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/veileder-redusert-foreldrebetaling/">KS Digital: Veileder for oppslag, redusert foreldrebetaling</a>, 
-      <a href="https://developers.fiks.ks.no/api/register-skatteoginntektsopplysninger-beregning-api-v1.json">KS Digital: OpenAPI-spesifikasjon for beregning av skatte- og inntektsopplysninger</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;e</a>, 
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a>, 
+      <a href="https://ksdigital.no/tjenestene/fiks-register/fiks-skatte-og-inntektsopplysninger/veileder-redusert-foreldrebetaling/" target="_blank" rel="noopener">KS Digital: Veileder for oppslag, redusert foreldrebetaling</a>, 
+      <a href="https://developers.fiks.ks.no/api/register-skatteoginntektsopplysninger-beregning-api-v1.json" target="_blank" rel="noopener">KS Digital: OpenAPI-spesifikasjon for beregning av skatte- og inntektsopplysninger</a></p>
   </details>
   <details id="regel-R11">
     <summary>R11 <span class="title">Når vedtaket gjelder fra</span> <span class="tag">Systemet</span></summary>
     <p>Søknad til og med 1. august gir vedtak fra 1. august (dagen selv er valg V3). Søknad etter 1. august gir vedtak fra første hele måned etter søknaden. En søknad 1. september gjelder altså fra 1. oktober. Vedtaket gjelder ut barnehageåret, til 31. juli. Er det ingen hel måned igjen, gjelder søknaden neste barnehageår.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d">Forskriften §&nbsp;3&nbsp;d</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3d" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;d</a></p>
   </details>
   <details id="regel-R12">
     <summary>R12 <span class="title">Kommunen glemte å informere</span> <span class="tag">Et menneske</span></summary>
     <p>Søker husholdningen sent fordi kommunen ikke har informert om ordningen, bør vedtaket gjelde fra 1. august.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478">Merknadene til forskriften</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478" target="_blank" rel="noopener">Merknadene til forskriften</a></p>
   </details>
   <details id="regel-R13">
     <summary>R13 <span class="title">Nytt vedtak hvert år uten ny søknad</span> <span class="tag">Systemet</span></summary>
     <p>Gjelder søknaden for hele tiden barnet har plass, kan kommunen hente nye opplysninger og fatte nytt vedtak hvert år uten at familien søker på nytt.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e">Forskriften §&nbsp;3&nbsp;e</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;e</a></p>
   </details>
   <details id="regel-R14">
     <summary>R14 <span class="title">Automatisk vedtak</span> <span class="tag">Systemet</span></summary>
     <p>Et system kan fatte vedtaket når ingen av vilkårene krever skjønn, eller når utfallet er utvilsomt. R09, R10, R12, R17 og R21 går til en saksbehandler. Det gjør også R03 når feil forelder har søkt, R04 ved etterlønn eller etterpensjon, og R07 når et barn fyller seks og skolestarten ikke er avklart. Systemet kan vise prisen for de barna den kan regnes for, men hele vedtaket venter på saksbehandleren. Er prisen null uansett inntekt, som i tiltakssonen, er utfallet utvilsomt.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e">Forskriften §&nbsp;3&nbsp;e</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3e" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;e</a></p>
   </details>
   <details id="regel-R15">
     <summary>R15 <span class="title">Vedtaket står når inntekten øker</span> <span class="tag">Systemet</span></summary>
     <p>Vedtaket gjelder hele barnehageåret. Kommunen kan ikke ta forbehold om å endre det fordi inntekten går opp, og skal ikke fatte nye vedtak bare fordi maksprisen endres. Feil opplysninger fra søkeren er noe annet.</p>
     <p class="sources">Kilder: 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157899">Utdanningsdirektoratet: Tolkningsuttalelse: endret inntekt i løpet av året</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157902">Utdanningsdirektoratet: Tolkningsuttalelse: redusert betaling når maksprisen endres</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157895">Utdanningsdirektoratet: Tolkningsuttalelse: moderasjon og endring i inntekt</a></p>
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157899" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: endret inntekt i løpet av året</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157902" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: redusert betaling når maksprisen endres</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157895" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: moderasjon og endring i inntekt</a></p>
   </details>
   <details id="regel-R16">
     <summary>R16 <span class="title">Oppgjør med barnehageeieren</span> <span class="tag">Systemet</span></summary>
     <p>Kommunen dekker hele reduksjonen for eieren, også i private barnehager og også søskenmoderasjonen. Barnehagen trenger prisen, ikke inntekten.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3f">Forskriften §&nbsp;3&nbsp;f</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157896">Utdanningsdirektoratet: Tolkningsuttalelse: betaling for deltidsplass i privat barnehage</a></p>
+      <a href="https://lovdata.no/forskrift/2005-12-16-1478/§3f" target="_blank" rel="noopener">Forskriften §&nbsp;3&nbsp;f</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157896" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: betaling for deltidsplass i privat barnehage</a></p>
   </details>
   <details id="regel-R17">
     <summary>R17 <span class="title">Én plass per barn</span> <span class="tag">Et menneske</span></summary>
     <p>Kommunen må bare gi reduksjon for én plass per barn, også i oppsigelsestiden når familien bytter barnehage. Kilden sier ikke hvilken plass som skal ha reduksjonen, så en saksbehandler velger.</p>
     <p class="sources">Kilder: 
-      <a href="https://www.udir.no/contentassets/b915fbdd9c294aeabeb638bf14c291bf/redusert-foreldrebetaling_barnehage-002.pdf">Utdanningsdirektoratet: Brev: redusert betaling i oppsigelsestiden</a></p>
+      <a href="https://www.udir.no/contentassets/b915fbdd9c294aeabeb638bf14c291bf/redusert-foreldrebetaling_barnehage-002.pdf" target="_blank" rel="noopener">Utdanningsdirektoratet: Brev: redusert betaling i oppsigelsestiden</a></p>
   </details>
   <details id="regel-R18">
     <summary>R18 <span class="title">Begrunnelse og melding</span> <span class="tag">Systemet</span></summary>
     <p>Søkeren får skriftlig melding med regler, tallene som er brukt, hvordan prisen er regnet ut, og hvordan man klager.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§24">Forvaltningsloven §&nbsp;24</a>, 
-      <a href="https://lovdata.no/lov/1967-02-10/§27">Forvaltningsloven §&nbsp;27</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§24" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;24</a>, 
+      <a href="https://lovdata.no/lov/1967-02-10/§27" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;27</a></p>
   </details>
   <details id="regel-R19">
     <summary>R19 <span class="title">Foreløpig svar</span> <span class="tag">Systemet</span></summary>
     <p>Kan ikke søknaden besvares innen en måned, skal søkeren få et foreløpig svar.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§11a">Forvaltningsloven §&nbsp;11&nbsp;a</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§11a" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;11&nbsp;a</a></p>
   </details>
   <details id="regel-R20">
     <summary>R20 <span class="title">Klage</span> <span class="tag">Et menneske</span></summary>
     <p>Klagefristen er tre uker fra søkeren fikk vedtaket. Et digitalt vedtak regnes som mottatt når det er gjort tilgjengelig og varselet er sendt. Fristen slutter på samme ukedag tre uker senere. Er det en lørdag, søndag eller helligdag, flyttes den til neste virkedag. En saksbehandler ser på saken på nytt. Hvem som avgjør klagen etterpå, er ikke avklart: forskriften nevner statsforvalteren, og Udir skrev i 2017 at det er kommunens egen klageinstans. Kommunens jurist må bestemme hvilken som skal stå i brevet.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§29">Forvaltningsloven §&nbsp;29</a>, 
-      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157897">Utdanningsdirektoratet: Tolkningsuttalelse: klager på vedtak om moderasjon</a>, 
-      <a href="https://lovdata.no/forskrift/2004-06-25-988/§11">eForvaltningsforskriften §&nbsp;11</a>, 
-      <a href="https://lovdata.no/lov/1967-02-10/§30">Forvaltningsloven §&nbsp;30</a>, 
-      <a href="https://lovdata.no/lov/1915-08-13-5/§149">Domstolloven §&nbsp;149</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§29" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;29</a>, 
+      <a href="https://udir.no/api/PdfApi/PrintPageAsPdfDocument/157897" target="_blank" rel="noopener">Utdanningsdirektoratet: Tolkningsuttalelse: klager på vedtak om moderasjon</a>, 
+      <a href="https://lovdata.no/forskrift/2004-06-25-988/§11" target="_blank" rel="noopener">eForvaltningsforskriften §&nbsp;11</a>, 
+      <a href="https://lovdata.no/lov/1967-02-10/§30" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;30</a>, 
+      <a href="https://lovdata.no/lov/1915-08-13-5/§149" target="_blank" rel="noopener">Domstolloven §&nbsp;149</a></p>
   </details>
   <details id="regel-R22">
     <summary>R22 <span class="title">Saken skal være godt opplyst</span> <span class="tag">Et menneske</span></summary>
     <p>Kommunen skal ha det den trenger før den bestemmer noe. Får den opplysninger om søkeren fra andre, skal søkeren som hovedregel få se dem og svare. Systemet viser hva som er hentet, hvor det kom fra og hva som mangler. Et menneske avgjør om det er nok når noe er uklart.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§17">Forvaltningsloven §&nbsp;17</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§17" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;17</a></p>
   </details>
   <details id="regel-R23">
     <summary>R23 <span class="title">Veiled den som søker</span> <span class="tag">Systemet</span></summary>
     <p>Forklar reglene, hva som trengs og hva søkeren har rett til, på et språk folk forstår. Oppgi hvem som kan svare på spørsmål. Har noen kommet til feil kommune eller etat, vis dem til den rette.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§11">Forvaltningsloven §&nbsp;11</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§11" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;11</a></p>
   </details>
   <details id="regel-R24">
     <summary>R24 <span class="title">Vis reglene bak hvert svar</span> <span class="tag">Systemet</span></summary>
     <p>Hver sak skal ha en samsvarslogg: reglene som er brukt, paragrafene bak dem, opplysningene, regnestykket og hvem som avgjorde. Loven krever at vedtaket viser til reglene og fakta. At det gjøres som en logg som et annet system kan kontrollere, er KI-ens forslag. Den nye forvaltningsloven, som ikke er i kraft ennå, vil kreve at reglene i automatiske systemer dokumenteres og offentliggjøres.</p>
     <p class="sources">Kilder: 
-      <a href="https://lovdata.no/lov/1967-02-10/§25">Forvaltningsloven §&nbsp;25</a>, 
-      <a href="https://lovdata.no/lov/2025-06-20-81/§13">Ny forvaltningslov (ikke i kraft) §&nbsp;13</a></p>
+      <a href="https://lovdata.no/lov/1967-02-10/§25" target="_blank" rel="noopener">Forvaltningsloven §&nbsp;25</a>, 
+      <a href="https://lovdata.no/lov/2025-06-20-81/§13" target="_blank" rel="noopener">Ny forvaltningslov (ikke i kraft) §&nbsp;13</a></p>
   </details>
 </section>
 </main>

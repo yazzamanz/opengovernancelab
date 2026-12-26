@@ -106,6 +106,8 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
   body { background: #fff; }
   .demo-band { position: static; }
 }
+  /* a link to another site opens in a window of its own, and says so (issue #710) */
+  @media screen { a[target="_blank"]::after { content: "\00a0↗"; content: "\00a0↗" / " (åpnes i nytt vindu)" } }
 </style>
 </head>
 <body>
@@ -193,7 +195,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="request-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Bevillingen gis til den som driver stedet for egen regning. Den kan gjelde gruppe 1, gruppe 1 og 2 eller alle tre. Den varer i høyst fire år, og ikke lenger enn til 30. september året etter at et nytt kommunestyre har startet.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-4b">alkoholloven § 1-4b</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5">alkoholloven § 4-5</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-4b" target="_blank" rel="noopener">alkoholloven § 1-4b</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2" target="_blank" rel="noopener">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5" target="_blank" rel="noopener">alkoholloven § 4-5</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6" target="_blank" rel="noopener">alkoholloven § 1-6</a>.</p></details>
   </div>
 
   <div class="card" data-show="lasting">
@@ -210,7 +212,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     </div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Bevillingen gjelder bare det lokalet og den driften som står i den. Stedet må også ha serveringsbevilling, og eierne må ha uklanderlig vandel. Det siste vurderer et menneske.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b">alkoholloven § 1-7b</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A73">serveringsloven § 3</a> og <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A75">serveringsloven § 5</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-2" target="_blank" rel="noopener">alkoholloven § 4-2</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b" target="_blank" rel="noopener">alkoholloven § 1-7b</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A73" target="_blank" rel="noopener">serveringsloven § 3</a> og <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A75" target="_blank" rel="noopener">serveringsloven § 5</a>.</p></details>
   </div>
 
   <div class="card" data-show="one-time">
@@ -219,7 +221,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>For én anledning og ambulerende bevilling holder det med hvem, hvor, hva, når og en ansvarlig person.</p>
       <p><span class="own">Vårt valg</span> Hvilke opplysninger som trengs, er satt sammen av KI. Loven har ingen liste.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5">alkoholloven § 4-5</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger">Helsedirektoratets rundskriv, kapittel 4</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-5" target="_blank" rel="noopener">alkoholloven § 4-5</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 4</a>.</p></details>
   </div>
 
   <div class="card">
@@ -247,7 +249,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Begge må være over 20 år, jobbe på stedet og ha bestått kunnskapsprøven. Styreren må bestemme over skjenkingen. Prøven kreves ikke for én anledning og ambulerende bevilling. Den koster 400 kroner per forsøk. Et menneske avgjør om stedet kan slippe stedfortreder.</p>
       <p><span class="own">Vårt valg</span> «Over 20 år» regnes som fylt 20 år den dagen de skal begynne.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1">alkoholforskriften § 5-1</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-6">alkoholforskriften § 5-6</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c" target="_blank" rel="noopener">alkoholloven § 1-7c</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1" target="_blank" rel="noopener">alkoholforskriften § 5-1</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-6" target="_blank" rel="noopener">alkoholforskriften § 5-6</a>.</p></details>
   </div>
 
   <div class="card" data-show="not-ambulatory">
@@ -268,8 +270,8 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="application-deadlines"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Kommunen har fire måneder på seg, regnet fra søknaden er komplett. Går fristen ut, har stedet likevel ikke fått bevilling. Serveringsbevillingen har sin egen frist på 60 dager.</p>
-      <p><span class="own">Vårt valg</span> Listen over hva som må være med, er KI-ens sammenstilling av det <a href="https://www.oslo.kommune.no/skatt-og-naring/salg-servering-og-skjenking/soke-bevilling-eller-gjore-endringer/skjenkebevilling/">Oslo kommune</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/naring-og-skatt/naring/bevilling-og-tillatelser/skjenkebevilling-for-alkohol">Bergen kommune</a> ber om. Måneder regnes til samme dato i måneden der fristen ender.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-11">alkoholloven § 1-11</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A710">serveringsloven § 10</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A711">forvaltningsloven § 11</a>.</p></details>
+      <p><span class="own">Vårt valg</span> Listen over hva som må være med, er KI-ens sammenstilling av det <a href="https://www.oslo.kommune.no/skatt-og-naring/salg-servering-og-skjenking/soke-bevilling-eller-gjore-endringer/skjenkebevilling/" target="_blank" rel="noopener">Oslo kommune</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/naring-og-skatt/naring/bevilling-og-tillatelser/skjenkebevilling-for-alkohol" target="_blank" rel="noopener">Bergen kommune</a> ber om. Måneder regnes til samme dato i måneden der fristen ender.</p>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7" target="_blank" rel="noopener">alkoholloven § 1-7</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-11" target="_blank" rel="noopener">alkoholloven § 1-11</a>, <a href="https://lovdata.no/lov/1997-06-13-55/%C2%A710" target="_blank" rel="noopener">serveringsloven § 10</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A711" target="_blank" rel="noopener">forvaltningsloven § 11</a>.</p></details>
   </div>
   <p class="steps"><a href="#start">Forrige</a><a class="next" href="#tider">Neste: skjenketidene</a></p>
 </section>
@@ -283,7 +285,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="hours-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>De vanlige tidene er 08 til 01 for gruppe 1 og 2, og 13 til 24 for gruppe 3. Kommunen kan endre dem, men aldri tillate gruppe 1 og 2 mellom 03 og 06, eller gruppe 3 mellom 03 og 13. Gruppe 3 kan ikke skjenkes lenger enn gruppe 1 og 2. Glassene må være tomme 30 minutter etter at tiden er ute.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4">alkoholloven § 4-4</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4" target="_blank" rel="noopener">alkoholloven § 4-4</a>.</p></details>
     <p class="hint">En kommune kan ha ulike tider inne og ute og for hver ukedag. Demoen har ett sett tider.</p>
   </div>
   <div class="card">
@@ -298,7 +300,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Gjester som overnatter, kan få gruppe 1 og 2 hele døgnet, men ikke gruppe 3.</p>
       <p><span class="own">Vårt valg</span> Skjenking er lov fra og med åpningstiden, og ikke lov fra det klokkeslettet tiden er ute.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4">alkoholloven § 4-4</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-4" target="_blank" rel="noopener">alkoholloven § 4-4</a>.</p></details>
   </div>
   <div class="card">
     <h3>Natten klokka stilles</h3>
@@ -310,7 +312,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="clocks-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Når klokka stilles fram, må stedet slutte klokka 02. Når den stilles tilbake, får stedet ikke en ekstra time.</p>
-      <p class="source">Kilde: <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger">Helsedirektoratets rundskriv, kapittel 4</a>, avsnitt 4.4.3.</p></details>
+      <p class="source">Kilde: <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-4-kommunale-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 4</a>, avsnitt 4.4.3.</p></details>
   </div>
   <p class="steps"><a href="#soknad">Forrige</a><a class="next" href="#uttalelser">Neste: uttalelsene</a></p>
 </section>
@@ -325,7 +327,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Politiet og sosialtjenesten skal uttale seg. Har kommunen en militær øvingsplass, skal den militære avdelingen også gjøre det. Skattemyndighetene kan spørres. Ambulerende bevilling krever ingen uttalelser.</p>
       <p><span class="own">Vårt valg</span> Alle får fire uker, og en påminnelse etter tre. Mangler et svar som må være der, går saken til en leder. Den avgjøres ikke uten.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7" target="_blank" rel="noopener">alkoholloven § 1-7</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
   </div>
   <div class="card">
     <h3>Svarene</h3>
@@ -343,14 +345,14 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
       </select></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Når noen skriver noe om søkeren som kan få betydning, skal søkeren få se det og svare før vedtaket.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A717">forvaltningsloven § 17</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-15">alkoholloven § 1-15</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A717" target="_blank" rel="noopener">forvaltningsloven § 17</a> og <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-15" target="_blank" rel="noopener">alkoholloven § 1-15</a>.</p></details>
   </div>
   <div class="card">
     <h3>Styrer og stedfortreder</h3>
     <div id="people-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Systemet sjekker alder, stilling og prøve. Har politiet merknader, eller har det ikke svart, må et menneske se på det.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1">alkoholforskriften § 5-1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c" target="_blank" rel="noopener">alkoholloven § 1-7c</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A75-1" target="_blank" rel="noopener">alkoholforskriften § 5-1</a>.</p></details>
   </div>
   <p class="steps"><a href="#tider">Forrige</a><a class="next" href="#vedtak">Neste: vurdering og vedtak</a></p>
 </section>
@@ -371,7 +373,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Kommunen kan bestemme hvor mange bevillinger det skal være. Er det flere søkere enn plasser, må den velge og skrive hvorfor. Den kan ikke trekke lodd.</p>
       <p><span class="own">Vårt valg</span> At et tak ikke fritar kommunen for å se på den enkelte saken, er KI-ens lesning.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a">alkoholloven § 1-7a</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a" target="_blank" rel="noopener">alkoholloven § 1-7a</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
   </div>
   <div class="card" data-show="remarks">
     <h3>Et menneske vurderer merknadene</h3>
@@ -383,7 +385,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
       </select></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Et brudd gir ikke avslag av seg selv, for vandel er en samlet vurdering. Forhold som er eldre enn ti år, kan ikke brukes.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b">alkoholloven § 1-7b</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7b" target="_blank" rel="noopener">alkoholloven § 1-7b</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
   </div>
   <div class="card" data-show="exemption">
     <h3>Kan stedet slippe stedfortreder?</h3>
@@ -391,7 +393,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
       <select id="exemption-answer"><option value="">Ikke vurdert ennå</option><option value="yes">Ja, et krav om to er urimelig</option><option value="no">Nei, stedet må ha en stedfortreder</option></select></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Kommunen kan gjøre unntak når det er urimelig å kreve en stedfortreder.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c" target="_blank" rel="noopener">alkoholloven § 1-7c</a>.</p></details>
   </div>
   <div class="card">
     <h3>Vedtaket</h3>
@@ -428,7 +430,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Ingen har krav på skjenkebevilling. Kommunen kan legge vekt på hvor mange steder som finnes, hva slags sted det er, hvor det ligger, hvem det er for, trafikk og ro, næringsliv og nærmiljø. Vilkår må henge sammen med lovens formål. Vedtaket skal ha en begrunnelse.</p>
       <p><span class="own">Vårt valg</span> Systemet viser ikke hvor sannsynlig et ja er, og rangerer ikke søkere.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a">alkoholloven § 1-7a</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-3">alkoholloven § 4-3</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A724">forvaltningsloven § 24</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7a" target="_blank" rel="noopener">alkoholloven § 1-7a</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A74-3" target="_blank" rel="noopener">alkoholloven § 4-3</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6" target="_blank" rel="noopener">alkoholloven § 1-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A724" target="_blank" rel="noopener">forvaltningsloven § 24</a>.</p></details>
   </div>
   <p class="steps"><a href="#uttalelser">Forrige</a><a class="next" href="#brev">Neste: brevet</a></p>
 </section>
@@ -443,14 +445,14 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Fristen er tre uker fra beskjeden kom fram. Klagen sendes til kommunen. Endrer ikke kommunen vedtaket, avgjør statsforvalteren. Statsforvalteren ser på om vedtaket er lovlig, ikke på om det var klokt.</p>
       <p><span class="own">Vårt valg</span> Bare klagefristen flyttes til neste virkedag når den ender i en helg eller på en helligdag. Kommunens egne frister flyttes ikke.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A729">forvaltningsloven § 29</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-16">alkoholloven § 1-16</a>, <a href="https://lovdata.no/lov/1915-08-13-5/%C2%A7149">domstolloven § 149</a>, <a href="https://lovdata.no/lov/1995-02-24-12/%C2%A72">helligdagsloven § 2</a> og <a href="https://lovdata.no/lov/1947-04-26-1/%C2%A71">lov om 1. og 17. mai § 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1967-02-10/%C2%A729" target="_blank" rel="noopener">forvaltningsloven § 29</a>, <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-16" target="_blank" rel="noopener">alkoholloven § 1-16</a>, <a href="https://lovdata.no/lov/1915-08-13-5/%C2%A7149" target="_blank" rel="noopener">domstolloven § 149</a>, <a href="https://lovdata.no/lov/1995-02-24-12/%C2%A72" target="_blank" rel="noopener">helligdagsloven § 2</a> og <a href="https://lovdata.no/lov/1947-04-26-1/%C2%A71" target="_blank" rel="noopener">lov om 1. og 17. mai § 1</a>.</p></details>
   </div>
   <div class="card" data-show="granted">
     <h3>Hvem får beskjed?</h3>
     <p id="register-result"></p>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Politiet og skattemyndighetene får melding om bevillingen. Vanlige bevillinger føres i det nasjonale registeret, uten navn på styrer og eiere. Bevilling for én anledning og ambulerende bevilling føres ikke der.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-3">alkoholforskriften § 13-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-4">alkoholforskriften § 13-4</a> og <a href="https://www.helsedirektoratet.no/tema/alkohol/bevillingsregisteret">Bevillingsregisteret</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7" target="_blank" rel="noopener">alkoholloven § 1-7</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-3" target="_blank" rel="noopener">alkoholforskriften § 13-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A713-4" target="_blank" rel="noopener">alkoholforskriften § 13-4</a> og <a href="https://www.helsedirektoratet.no/tema/alkohol/bevillingsregisteret" target="_blank" rel="noopener">Bevillingsregisteret</a>.</p></details>
   </div>
   <p class="steps"><a href="#vedtak">Forrige</a><a class="next" href="#gebyr">Neste: gebyret</a></p>
 </section>
@@ -471,7 +473,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Gebyret er antall liter i hver gruppe ganger satsen, og aldri lavere enn minstegebyret. Kommunen kan sette det lavere i særlige tilfeller, men har ikke plikt til det. Ambulerende bevilling har en fast pris per gang, opp til en grense.</p>
       <p><span class="own">Vårt valg</span> Regn uten avrunding, og rund ned til hele kroner til slutt. Hele minstegebyret gjelder også når bevillingen bare varer en del av året. Mangler oppgaven, anslår et menneske antall liter. Er kommunens pris for høy, brukes grensen i forskriften.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-1">alkoholforskriften § 6-1</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2">alkoholforskriften § 6-2</a>, <a href="https://lovdata.no/dokument/LTI/forskrift/2026-12-09-2725">endringen fra 1. januar 2027</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-1" target="_blank" rel="noopener">alkoholforskriften § 6-1</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2" target="_blank" rel="noopener">alkoholforskriften § 6-2</a>, <a href="https://lovdata.no/dokument/LTI/forskrift/2026-12-09-2725" target="_blank" rel="noopener">endringen fra 1. januar 2027</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr" target="_blank" rel="noopener">Helsedirektoratet om gebyret</a>.</p></details>
   </div>
   <div class="card" data-show="not-ambulatory">
     <h3>Oppgjør når året er slutt</h3>
@@ -485,7 +487,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="settlement-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Kommunen kan regne gebyret på nytt når den vet hva som ble solgt. Gjør den det, må det gjelde alle, både de som skylder og de som skal ha penger igjen.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-3">alkoholforskriften § 6-3</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-3" target="_blank" rel="noopener">alkoholforskriften § 6-3</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr" target="_blank" rel="noopener">Helsedirektoratet om gebyret</a>.</p></details>
   </div>
   <p class="steps"><a href="#brev">Forrige</a><a class="next" href="#kontroll">Neste: kontroll og prikker</a></p>
 </section>
@@ -505,7 +507,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <button type="button" id="add-control">Legg til kontrollen</button>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Hvert brudd gir åtte, fire, to eller én prikk. Flere like brudd i samme kontroll teller som ett. Stedet skal ha rapporten innen en uke, og har to uker på å svare.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-3">alkoholforskriften § 10-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-6">alkoholforskriften § 9-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-3" target="_blank" rel="noopener">alkoholforskriften § 10-3</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2" target="_blank" rel="noopener">alkoholforskriften § 10-2</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-6" target="_blank" rel="noopener">alkoholforskriften § 9-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratet om inndragning</a>.</p></details>
   </div>
   <div class="card" data-show="lasting">
     <h3>Kontroller av <span data-text="place"></span></h3>
@@ -513,7 +515,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Stedet skal varsles og få svare før det får prikker. Et menneske avgjør om bruddet er bevist. Det kan gi flere eller færre prikker når noe er svært skjerpende eller svært formildende, med egen begrunnelse. Demoen regner bare det vanlige antallet.</p>
       <p><span class="own">Vårt valg</span> Fristen for å svare på et varsel er to uker, som for kontrollrapporten.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-4">alkoholforskriften § 10-4</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-5">alkoholforskriften § 10-5</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716">forvaltningsloven § 16</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-4" target="_blank" rel="noopener">alkoholforskriften § 10-4</a>, <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-5" target="_blank" rel="noopener">alkoholforskriften § 10-5</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716" target="_blank" rel="noopener">forvaltningsloven § 16</a>.</p></details>
   </div>
   <div class="card" data-show="lasting">
     <h3>Prikkene de siste to årene</h3>
@@ -528,7 +530,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Tolv prikker på to år gir en uke uten bevilling. Flere prikker gir flere dager. Det er datoen for bruddet som teller, ikke datoen for vedtaket. Bare prikker som er vedtatt, teller. Tellingen starter på nytt når stedet får ny eier, og etter en sak om inndragning.</p>
       <p><span class="own">Vårt valg</span> Et brudd på samme dato to år tidligere er ikke med. Over 24 prikker begynner tabellen på nytt for hver tolvte prikk.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2" target="_blank" rel="noopener">alkoholforskriften § 10-2</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratet om inndragning</a>.</p></details>
   </div>
   <div class="card" data-show="withdrawal">
     <h3>Inndragning</h3>
@@ -541,7 +543,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="more"><summary>Se varselet om inndragning</summary><div id="withdrawal-letter"></div></details>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Kommunestyret, eller den som har fullmakt, vedtar inndragningen. Den bør settes i verk innen fire uker.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-6">alkoholforskriften § 10-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716">forvaltningsloven § 16</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-6" target="_blank" rel="noopener">alkoholforskriften § 10-6</a> og <a href="https://lovdata.no/lov/1967-02-10/%C2%A716" target="_blank" rel="noopener">forvaltningsloven § 16</a>.</p></details>
   </div>
   <div class="card">
     <h3>Er det gjort nok kontroller i kommunen?</h3>
@@ -556,7 +558,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="controls-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Hvert sted skal kontrolleres minst én gang i året. Til sammen skal kommunen gjøre minst tre ganger så mange kontroller som den har steder. Butikker som selger alkohol, teller også. To kontrollører går sammen.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-7">alkoholforskriften § 9-7</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-5">alkoholforskriften § 9-5</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-7" target="_blank" rel="noopener">alkoholforskriften § 9-7</a> og <a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A79-5" target="_blank" rel="noopener">alkoholforskriften § 9-5</a>.</p></details>
   </div>
   <p class="steps"><a href="#gebyr">Forrige</a><a class="next" href="#endringer">Neste: fornyelse og endringer</a></p>
 </section>
@@ -576,7 +578,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Har stedet søkt i tide, gjelder den gamle bevillingen ut måneden vedtaket kommer, enten svaret er ja eller nei. Den gjelder ikke lenger enn 30. desember. Søker stedet for sent, stopper den 30. september.</p>
       <p><span class="own">Vårt valg</span> Loven sier tre måneder. Vi bruker 30. desember, slik Helsedirektoratet skriver. Loven kan også leses som 31. desember.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6" target="_blank" rel="noopener">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
   </div>
   <div class="card">
     <h3>Kommunen vil la bevillingen løpe videre uten søknad</h3>
@@ -587,7 +589,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>Alle tre må være på plass. Den nye perioden varer i høyst fire år.</p>
       <p><span class="own">Vårt valg</span> Skrevne kriterier kreves her alltid. Kilden krever dem bare når noen av stedene må søke og andre slipper.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6" target="_blank" rel="noopener">alkoholloven § 1-6</a> og <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>.</p></details>
   </div>
   <div class="card">
     <h3>Stedet får ny eier</h3>
@@ -602,7 +604,7 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
     <div id="transfer-result" class="result" aria-live="polite"></div>
     <details class="rule"><summary>Regelen og kilden</summary>
       <p>En ny eier kan fortsette i tre måneder når kommunen har fått beskjed og søknaden kommer raskt, senest etter 30 dager. Kommunen kan gi én måned til. Dør innehaveren, kan boet fortsette i tre måneder. Ved konkurs stopper skjenkingen.</p>
-      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-10">alkoholloven § 1-10</a>.</p></details>
+      <p class="source">Kilde: <a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-10" target="_blank" rel="noopener">alkoholloven § 1-10</a>.</p></details>
   </div>
   <div class="card">
     <h3>Noe annet skjer</h3>
@@ -643,12 +645,12 @@ td.number, th.number { text-align: right; padding-right: 0; padding-left: .5rem;
   <div class="card">
     <h3>Dette må en fagperson avklare</h3>
     <ol>
-      <li><strong>Når er en styrer gammel nok?</strong> Loven sier «over 20 år». Demoen godtar den som har fylt 20. Det kan også bety fylt 21. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c">alkoholloven § 1-7c</a>)</li>
-      <li><strong>Er siste dag 30. eller 31. desember</strong> når fornyelsen ikke er ferdig? Helsedirektoratet skriver 30. desember. Loven kan leses begge veier, og nyttårsaften er en dag det betyr noe. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6">alkoholloven § 1-6</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser">Helsedirektoratets rundskriv, kapittel 1</a>)</li>
-      <li><strong>Hva skal skje når politiet ikke svarer?</strong> Loven krever uttalelsen, men sier ikke hvor lenge kommunen må vente. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7">alkoholloven § 1-7</a>)</li>
-      <li><strong>Teller et brudd som skjedde på samme dato for to år siden?</strong> Demoen sier nei. Det kan avgjøre om et sted når tolv prikker. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2">alkoholforskriften § 10-2</a>)</li>
-      <li><strong>Hvor mange dager gir mer enn 24 prikker?</strong> Tabellen til Helsedirektoratet stopper der. (<a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger">Helsedirektoratet om inndragning</a>)</li>
-      <li><strong>Skal et sted betale hele minstegebyret</strong> når en vanlig bevilling starter midt i året? Demoen sier ja. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2">alkoholforskriften § 6-2</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr">Helsedirektoratet om gebyret</a>)</li>
+      <li><strong>Når er en styrer gammel nok?</strong> Loven sier «over 20 år». Demoen godtar den som har fylt 20. Det kan også bety fylt 21. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7c" target="_blank" rel="noopener">alkoholloven § 1-7c</a>)</li>
+      <li><strong>Er siste dag 30. eller 31. desember</strong> når fornyelsen ikke er ferdig? Helsedirektoratet skriver 30. desember. Loven kan leses begge veier, og nyttårsaften er en dag det betyr noe. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-6" target="_blank" rel="noopener">alkoholloven § 1-6</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser" target="_blank" rel="noopener">Helsedirektoratets rundskriv, kapittel 1</a>)</li>
+      <li><strong>Hva skal skje når politiet ikke svarer?</strong> Loven krever uttalelsen, men sier ikke hvor lenge kommunen må vente. (<a href="https://lovdata.no/lov/1989-06-02-27/%C2%A71-7" target="_blank" rel="noopener">alkoholloven § 1-7</a>)</li>
+      <li><strong>Teller et brudd som skjedde på samme dato for to år siden?</strong> Demoen sier nei. Det kan avgjøre om et sted når tolv prikker. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A710-2" target="_blank" rel="noopener">alkoholforskriften § 10-2</a>)</li>
+      <li><strong>Hvor mange dager gir mer enn 24 prikker?</strong> Tabellen til Helsedirektoratet stopper der. (<a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-10-inndragning-av-salgs-og-skjenkebevillinger" target="_blank" rel="noopener">Helsedirektoratet om inndragning</a>)</li>
+      <li><strong>Skal et sted betale hele minstegebyret</strong> når en vanlig bevilling starter midt i året? Demoen sier ja. (<a href="https://lovdata.no/forskrift/2005-06-08-538/%C2%A76-2" target="_blank" rel="noopener">alkoholforskriften § 6-2</a>, <a href="https://www.helsedirektoratet.no/rundskriv/alkoholforskriften-med-kommentarer/kapittel-6-bevillingsgebyr" target="_blank" rel="noopener">Helsedirektoratet om gebyret</a>)</li>
     </ol>
   </div>
   <div class="card">

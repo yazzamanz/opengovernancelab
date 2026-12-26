@@ -161,7 +161,7 @@ def test_a_link_without_a_clear_answer_is_still_a_link_with_a_note(answer, words
 @pytest.mark.parametrize("address", ["https://etat.example.no/a", "https://etat.example.no/d", "https://ny.example.no/ikke-sjekket"])
 def test_a_link_that_worked_or_was_refused_or_not_checked_is_a_plain_link(address):
     page = shown("formPage", {**A_FORM, "web_address": address, "register_page": None})
-    assert [a["attrs"] for a in find(page, "a")] == [{"href": address, "rel": "noopener"}] and text(page) == "Skjemaets side hos etaten"
+    assert [a["attrs"] for a in find(page, "a")] == [{"href": address, "target": "_blank", "rel": "noopener"}] and text(page) == "Skjemaets side hos etaten"
 
 
 @needs_node

@@ -82,7 +82,7 @@ The batteries do not depend on each other. Give each to its own subagent with th
 - For each route (kommune page, section page, lab, forms, search): keyboard-only walk, visible focus, table headers with scope, text for icons, `lang="nb"`, contrast; run axe-core in the browser session and report the count per route.
   `node scripts/accessibility_check.mjs ADDRESS --axe axe.min.js` does this for every route (#257). Contrast that axe-core cannot decide is measured from the picture the browser draws (#390); a person still has to look at what it lists as "to look at".
 - Every source can be opened (the owner's standing order, 22 Dec 2026): run on **every** pull request that touches the page, and after every deploy.
-  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched.
+  `node scripts/source_links.mjs ADDRESS --links links.json` looks at every route and opens the windows in Utforsk. `links.json` is the input of the link checker; give its result back with `--status FILE`, and a dead link shown as working is a fault. Links to lovdata.no are compared with the build's own addresses and never fetched. A link out of the portal that opens in the same window is a fault too (issue #710).
 - Scan rendered text for ids (`law:`, `section:`, `kommune_duty:`), all-caps codes and underscores (#224, #226).
 
 **B-8 No person exposed** (F-17, F-18). Repository and live portal.

@@ -690,3 +690,8 @@
   .fault-part{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;max-width:76ch} .fault-analyse{border-left-style:dashed} .fault-forslag{border-left-style:dotted;border-left-color:var(--ink)} .fault-part blockquote{margin:6px 0 14px}
   .fault-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center} .fault-kinds{display:grid;gap:8px 48px} @media (min-width:60rem){.fault-kinds{grid-template-columns:1fr 1fr;align-items:start}}
   @media (max-width:47.99rem){.fault-card{padding-left:0}.fault-bar select,.fault-bar input[type=search]{width:100%}}
+
+  /* A link that leaves the portal opens in a window of its own (core.js outward, issue #710). The words after the stroke are what a
+     screen reader says for the arrow; a browser that does not know them takes the line before. The small numbered references have
+     no room for an arrow and say it in their aria-label. Not on paper, where nothing opens. */
+  @media screen{a[target="_blank"]::after{content:"\00a0↗";content:"\00a0↗" / " (åpnes i nytt vindu)"} .ki-refs a[target="_blank"]::after{content:none}}

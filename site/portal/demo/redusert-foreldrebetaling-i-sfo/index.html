@@ -88,6 +88,8 @@ th, td { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px so
   nav button { padding: .6rem .5rem; }
 }
 @media print { .demo-band { position: static; } nav, form, .button { display: none; } }
+  /* a link to another site opens in a window of its own, and says so (issue #710) */
+  @media screen { a[target="_blank"]::after { content: "\00a0↗"; content: "\00a0↗" / " (åpnes i nytt vindu)" } }
 </style>
 </head>
 <body>
@@ -110,7 +112,7 @@ th, td { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px so
       <p>Regnemotoren ga riktig svar på 68 av 68 testtilfeller da vi kjørte dem 24. desember 2026. Tre av dem er Utdanningsdirektoratets egne eksempler. Resten er regnet ut av KI etter samme utkast, så de viser at koden følger utkastet, ikke at utkastet er riktig. <a href="tests.json">Se testtilfellene</a>.</p>
       <h3>Dette må en fagperson avgjøre</h3>
       <ol>
-        <li><strong>Rekkefølgen.</strong> Skal de seks prosentene regnes av prisen før de tolv gratis timene er trukket fra? Utdanningsdirektoratet skriver det, men inntektsgrensene Bergen oppgir, ser ut til å være regnet etterpå. Se <a href="https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-skolefritidsordninga/finansiering-av-skolefritidsordninga/">rundskrivet</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/barnehage-og-skole/barnehage/betale-for-barnehageplass/soke-om-redusert-foreldrebetaling-i-barnehage-og-sfo">Bergens side</a>.</li>
+        <li><strong>Rekkefølgen.</strong> Skal de seks prosentene regnes av prisen før de tolv gratis timene er trukket fra? Utdanningsdirektoratet skriver det, men inntektsgrensene Bergen oppgir, ser ut til å være regnet etterpå. Se <a href="https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/rundskriv-om-skolefritidsordninga/finansiering-av-skolefritidsordninga/" target="_blank" rel="noopener">rundskrivet</a> og <a href="https://www.bergen.kommune.no/innbyggerhjelpen/barnehage-og-skole/barnehage/betale-for-barnehageplass/soke-om-redusert-foreldrebetaling-i-barnehage-og-sfo" target="_blank" rel="noopener">Bergens side</a>.</li>
         <li><strong>Hva tolv timer er verdt i kroner.</strong> Demoen trekker fra samme andel som kommunen trekker fra full pris. Trekkes hele kronebeløpet fra, blir plassen gratis for mange flere.</li>
         <li><strong>Inntekten etter en varig nedgang.</strong> Er det årets sum som teller, eller det nye nivået over tolv måneder?</li>
         <li><strong>Vedtak midt i skoleåret.</strong> Skal månedsprisen regnes med elleve måneder også når vedtaket bare gjelder noen av dem?</li>

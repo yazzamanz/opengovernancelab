@@ -58,7 +58,7 @@ def test_the_ordinary_page_for_visiting_ais_has_the_link(tmp_path: Path):
     root = Path(__file__).resolve().parents[1]
     export(load(make_build(tmp_path / "build").write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", root / "site" / "portal")
     line = next(line for line in LINES if line["region_code"] == "0301")
-    assert f'<a href="{line["url"]}">Politiske møter og sakspapirer i Oslo</a>' in (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
+    assert f'<a href="{line["url"]}" target="_blank" rel="noopener">Politiske møter og sakspapirer i Oslo</a>' in (tmp_path / "dist" / "les" / "kommune" / "0301.html").read_text("utf-8")
     found = {line["region_code"] for line in LINES}
     pages = {page.stem: "Vi har ikke funnet hvor" in page.read_text("utf-8") for page in (tmp_path / "dist" / "les" / "kommune").glob("*.html")}
     assert pages == {code: code not in found for code in pages} and len(pages) > 1

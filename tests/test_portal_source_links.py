@@ -80,9 +80,14 @@ const view = document.getElementById("view"); addEventListener("hashchange", sho
 HERE = '<a href="#document/forskrift:2002-02-02-2">Åpne</a>'
 
 
+def _outward(value):
+    """Links out of the page open in a window of their own, as core.js ``outward`` makes them, but for one that is made wrong on purpose."""
+    return {k: _outward(v) for k, v in value.items()} if isinstance(value, dict) else re.sub(r'<a (href="https://)', r'<a target="_blank" \1', value)
+
+
 def _run(folder: Path, views: dict, window: str, details: str, *more: str) -> tuple[int, dict, str]:
     (folder / "data" / "doc").mkdir(parents=True)
-    (folder / "index.html").write_text(PAGE % tuple(json.dumps(x, ensure_ascii=False) for x in (views, window, details)), "utf-8")
+    (folder / "index.html").write_text(_outward(PAGE) % tuple(json.dumps(_outward(x), ensure_ascii=False) for x in (views, window, details)), "utf-8")
     (folder / "data" / "doc" / "forskrift-2002-02-02-2.json").write_text(json.dumps({"document": {"eli": REG}}), "utf-8")
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -128,3 +133,14 @@ def test_each_way_a_source_can_be_out_of_reach_is_a_fault(tmp_path: Path):
     assert f"address: {wrong}" in faults["document"] and "not in the build" in faults["document"]
     assert faults["duties"].startswith("dead: https://example.org/borte")
     assert "itself: the window over change 1 has no link to the document at Lovdata" in faults["utforsk"] and "way: #document/borte did not open" in faults["utforsk"]
+
+
+@needs_browser
+def test_a_source_that_takes_the_reader_away_from_the_portal_is_a_fault(tmp_path: Path):
+    """The owner met it on 26 Dec 2026, on a guide in the details beside the pyramid (issue #710)."""
+    away, inside = '<a  href="https://example.org/bort">Åpne dokumentet</a>', '<a target="_blank" href="#section/a">§ 1</a>'
+    code, out, said = _run(tmp_path / "away", {**GOOD, "duties": VIEW + away, "section/a": VIEW + LAW_LINK + HERE + inside}, LAW_LINK + HERE, LAW_LINK + HERE + away)
+    assert code == 1 and out["search"]["faults"] == out["document"]["faults"] == [], said
+    assert out["duties"]["faults"] == ["window: https://example.org/bort takes the reader away from the portal"]
+    assert out["section"]["faults"] == ["window: #section/a stays in the portal, and opens a new window"]
+    assert out["utforsk"]["faults"] == ["window: https://example.org/bort takes the reader away from the portal, in the details of a «Forskrift»"]
