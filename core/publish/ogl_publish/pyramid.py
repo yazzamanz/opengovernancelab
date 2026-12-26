@@ -16,7 +16,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
-from . import groups, ministry, statebudget
+from . import groups, ministry, perspectives, statebudget
 
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
@@ -26,7 +26,7 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
+    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)), *perspectives.tables(lambda t: _has(db, t)))
 
 
 def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
@@ -153,5 +153,5 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
     place = {m: i for i, m in enumerate(ministries)}
     for node in nodes:
         node["m"] = [place[m] for m in named[node["id"]]]
-    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
+    return {"ministries": ministries, "nodes": nodes, "links": [list(pair) for pair in sorted(links)], "budget": _budget(db, ministries), "groups": groups.of(db, at, lambda t: _has(db, t)), "perspectives": perspectives.of(db, at, lambda t: _has(db, t)), "left_out": {"forms": left_out["form"], "services": left_out["service"], "guidance": left_out["guidance"]},
             "without_a_ministry": sum(not n["m"] for n in nodes)}

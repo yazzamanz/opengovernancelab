@@ -165,6 +165,7 @@ const exploreView = (() => {
       if (asTable && ok && !tabled) { table(); tabled = true; }
       else if (asTable && !ok) $("table").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente tabellen. ", el("a", { href: "#" }, "Tilbake til forsiden")));
       if (asRiver) { if (ok) budgetRiver.open($("river")); else $("river").replaceChildren(el("p", { class: "error xfail", role: "alert" }, "Det gikk ikke å hente budsjettet. ", el("a", { href: "#" }, "Tilbake til forsiden"))); }
+      if (picture && !kind && ok) pyramidView.perspective(picture);
       if (opened || changed || want) arrive();
     });
     return ready;

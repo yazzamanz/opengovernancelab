@@ -66,8 +66,8 @@ def test_the_words_come_first_and_the_data_after():
     assert re.search(r"\.fpyr canvas \{[^}]*height: \d+px", CSS) and re.search(r"\.fpyr \.more \{ min-height: 44px", CSS)   # the place is kept, so nothing below it moves
 
 
-def test_it_can_be_stopped_and_stands_still_when_asked_and_out_of_sight():
-    assert "prefers-reduced-motion: reduce" in JS and "moving = !still()" in JS and '"Stopp bevegelsen"' in JS and '"Start bevegelsen"' in JS
+def test_it_stands_still_when_asked_out_of_sight_and_while_someone_is_on_it():
+    assert "prefers-reduced-motion: reduce" in JS and "moving = !still()" in JS and "bevegelsen" not in JS and all(f'"{on}"' in JS for on in ("pointerenter", "pointerleave", "focusin", "focusout"))
     assert "moving && seen && !document.hidden && !canvas.closest(\"[inert]\")" in JS and "if (!canvas.isConnected) { left(); return; }" in JS
 
 

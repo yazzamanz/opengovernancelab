@@ -182,7 +182,6 @@
   .fpyr .says b { display: block; font-weight: 600; }
   .fpyr .more { min-height: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: .92rem; }
   .fpyr .more p { margin: 0; }
-  .fpyr .more button { min-height: 44px; padding: 6px 12px; font-size: .92rem; }
   @media (prefers-reduced-motion: reduce) { .fpyr canvas { transition: none; } }
   @media (min-width: 1000px) {
     .hero.beside { display: grid; grid-template-columns: minmax(0, 60ch) minmax(300px, 1fr); column-gap: 40px; align-content: start; }

@@ -4,7 +4,8 @@
 // pyramid itself. The points, their places and the connections are those of the pyramid (pyramid.js), read from the same answer,
 // and which are shown follows from counts of Lovdata's own headers: nothing is picked by hand, scored or ranked.
 // The text comes first: the data is asked for when the page is at rest and the picture is near the screen. It stands still for a
-// reader who has asked for less motion, when it is out of sight, and when the reader stops it.
+// reader who has asked for less motion, when it is out of sight, and while the pointer or the keyboard is on it. There is no button
+// to stop it: the owner took it away (26 December 2026).
 const frontPyramid = (() => {
   const TURN = Math.PI * 2, ROUND = 100, EACH = 7, TILT = 0.36, WIDE = "(min-width: 1000px)";   // seconds for a whole turn, and for each connection
   const count = n => n.toLocaleString("nb-NO"), still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,7 +26,7 @@ const frontPyramid = (() => {
   // The next one is among those that turn towards the reader, the one that was shown longest ago.
   const next = (shown, facing) => shown.map((h, k) => ({ h, k })).sort((a, b) => a.h.last - b.h.last || facing(b.h) - facing(a.h)).slice(0, Math.max(1, shown.length >> 1)).sort((a, b) => facing(b.h) - facing(a.h))[0].k;
 
-  function run(box, canvas, says, stop) {
+  function run(box, canvas, says, more) {
     const m = pyramidView.model(), { nodes, folds, corner, BANDS } = m, list = highlights(m).map(h => ({ ...h, last: -1 })), g = canvas.getContext("2d");
     if (!list.length) { box.remove(); return; }
     let W = 0, H = 0, colour = {}, turn = folds[0].from, now = -1, since = 0, round = 0, before = 0, frame = 0, cost = 0, seen = true, moving = !still();
@@ -74,30 +75,30 @@ const frontPyramid = (() => {
       frame = requestAnimationFrame(tick);
     }
     const go = () => { if (!canvas.isConnected) left(); else if (!frame && may()) { before = performance.now(); frame = requestAnimationFrame(tick); } };
-    const said = () => { stop.textContent = moving ? "Stopp bevegelsen" : "Start bevegelsen"; };
-    stop.addEventListener("click", () => { moving = !moving; if (moving) since = Math.min(since, EACH - 1); said(); draw(); go(); });
+    // Held still while someone points at it or has the keyboard on it.
+    const on = { pointer: false, keys: false }, hold = (what, held) => () => { on[what] = held; moving = !still() && !on.pointer && !on.keys; go(); };
+    box.addEventListener("pointerenter", hold("pointer", true)); box.addEventListener("pointerleave", hold("pointer", false)); box.addEventListener("focusin", hold("keys", true)); box.addEventListener("focusout", hold("keys", false));
     const recolour = () => { colours(); draw(); }, night = matchMedia("(prefers-color-scheme: dark)"), sight = new IntersectionObserver(rows => { seen = rows.at(-1).isIntersecting; go(); }), size = new ResizeObserver(() => { W = canvas.clientWidth; H = canvas.clientHeight; draw(); });
     const theme = new MutationObserver(recolour), cover = new MutationObserver(go);   // `inert` is set on the page while Utforsk lies over it
     function left() { sight.disconnect(); size.disconnect(); theme.disconnect(); cover.disconnect(); night.removeEventListener("change", recolour); document.removeEventListener("visibilitychange", go); }
     sight.observe(canvas); size.observe(canvas); night.addEventListener("change", recolour); document.addEventListener("visibilitychange", go);
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); for (const part of document.body.children) cover.observe(part, { attributes: true, attributeFilter: ["inert"] });
-    colours(); W = canvas.clientWidth; H = canvas.clientHeight; pick(); said(); stop.hidden = false; draw(); box.classList.add("on"); go();
-    const from = openableSources(m.sources.filter(p => /^lovdata/.test(p.source || ""))); if (from) stop.before(from);
+    colours(); W = canvas.clientWidth; H = canvas.clientHeight; pick(); draw(); box.classList.add("on"); go();
+    const from = openableSources(m.sources.filter(p => /^lovdata/.test(p.source || ""))); if (from) more.append(from);
   }
 
   // The place for it in the page. It keeps its height while the data is fetched, so that nothing below it moves.
   function part() {
-    const canvas = el("canvas", { "aria-hidden": "true" }), says = el("p", { class: "says" }), stop = el("button", { type: "button", hidden: "" }, "Stopp bevegelsen");
-    const box = el("div", { class: "fpyr not-in-note", role: "group", "aria-label": "Lovpyramiden" }, el("a", { href: "#utforsk", "aria-label": "Åpne Tvillingen: lovpyramiden med alle lover og forskrifter, og hva som bygger på hva" }, canvas), says,
-      el("div", { class: "more" }, el("p", {}, el("a", { href: "#utforsk" }, "Åpne Tvillingen")), stop));
+    const canvas = el("canvas", { "aria-hidden": "true" }), says = el("p", { class: "says" }), more = el("div", { class: "more" }, el("p", {}, el("a", { href: "#utforsk" }, "Åpne Tvillingen")));
+    const box = el("div", { class: "fpyr not-in-note", role: "group", "aria-label": "Lovpyramiden" }, el("a", { href: "#utforsk", "aria-label": "Åpne Tvillingen: lovpyramiden med alle lover og forskrifter, og hva som bygger på hva" }, canvas), says, more);
     // Beside the words where there is room. On a phone it stands under the role cards, so that the choice of role is still on the first screen.
-    const wide = matchMedia(WIDE); setTimeout(() => start(box, canvas, says, stop, wide)); return { box, beside: wide.matches };
+    const wide = matchMedia(WIDE); setTimeout(() => start(box, canvas, says, more, wide)); return { box, beside: wide.matches };
   }
-  function start(box, canvas, says, stop, wide) {
+  function start(box, canvas, says, more, wide) {
     const hero = document.querySelector(".hero"), roles = document.querySelector(".roles"); if (!box.isConnected || !hero) return;
     const stand = () => { if (!box.isConnected) { wide.removeEventListener("change", stand); return; } hero.classList.toggle("beside", wide.matches); if (wide.matches) hero.append(box); else if (roles) roles.after(box); };
     wide.addEventListener("change", stand);
-    const fetch_ = () => { if (box.isConnected) pyramidView.load().then(() => { if (box.isConnected) run(box, canvas, says, stop); }).catch(() => box.remove()); };   // a picture that did not come is no loss: the menu leads to the pyramid
+    const fetch_ = () => { if (box.isConnected) pyramidView.load().then(() => { if (box.isConnected) run(box, canvas, says, more); }).catch(() => box.remove()); };   // a picture that did not come is no loss: the menu leads to the pyramid
     const near = new IntersectionObserver(rows => { if (!rows.some(r => r.isIntersecting)) return; near.disconnect(); if (window.requestIdleCallback) requestIdleCallback(fetch_, { timeout: 3000 }); else setTimeout(fetch_, 600); }, { rootMargin: "200px" });
     near.observe(box);
   }

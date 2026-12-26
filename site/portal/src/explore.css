@@ -142,6 +142,23 @@
   #xp .pchip[aria-pressed=false]{border-style:dashed;background:var(--bg2);color:var(--soft)}
   #xp .pchip[aria-pressed=false] .xdot{background:transparent;box-shadow:none}
   #xp .pcount{color:var(--soft)}
+  #xp .pviews{margin-bottom:6px}
+  #xp .pviews .pchip{font-weight:600;border:1px solid var(--accent)}
+  #xp .pviews .pchip[aria-pressed=false]{border-style:solid;background:var(--solid);color:var(--ink)}
+  #xp .pviews .pchip[aria-pressed=true]{background:var(--accent);color:var(--solid)}
+  #xp .pthemes,#xp .pthemes ul,#xp .pdoors ul{list-style:none;margin:0;padding:0}
+  #xp .pthemes>li{padding:8px 0;border-top:1px solid var(--line)}
+  #xp .pfig{padding:4px 0 8px}
+  #xp .pfig b{font-size:20px;font-variant-numeric:tabular-nums}
+  #xp .pfig small{display:block;color:var(--soft);font-size:13px}
+  #xp .pspark{width:120px;height:32px;vertical-align:middle;fill:none;stroke:var(--accent);stroke-width:2}
+  #xp .pspark .ahead{stroke-dasharray:4 4}
+  #xp .pspark circle{fill:var(--accent);stroke:none}
+  #xp .pbrief{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--bg2)}
+  #xp .pbrief ul{margin:8px 0;padding-left:18px}
+  #xp .pbrief li{margin:8px 0}
+  #xp .pdoors li{margin:10px 0}
+  #xp .pdoors p{margin:4px 0 0}
   #xp #xp-pkey{display:flex;flex-wrap:wrap;gap:0 14px;margin:2px 0 0;padding:0 4px;list-style:none;font-size:13px}
   #xp #xp-pkey li{display:flex;align-items:center;gap:6px;min-height:22px}
   #xp .xdot.more{background:var(--accent)}

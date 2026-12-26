@@ -33,6 +33,9 @@ const MEASURED_APART = [
   { route: "produksjon", what: "siden om hva det koster kommunene å drive tjenestene", day: "2026-12-26", build: "b7a9ad5e084e51864", faults: 0, open: 9, left: 2 },
   { route: "produksjon-kommune", what: "det samme for én kommune", day: "2026-12-26", build: "b7a9ad5e084e51864", faults: 0, open: 9, left: 2 },
   { route: "utforsk-budsjett", what: "statsbudsjettet i Tvillingen", day: "2026-12-26", build: "b005975424a204bce", faults: 0, open: 376, left: 0 },
+  { route: "utforsk-helse", what: "helsen og tryggheten vår i Tvillingen", day: "2026-12-26", build: "b005975424a204bce", faults: 0, open: 124, left: 0 },
+  { route: "utforsk-ressurser", what: "ressursene våre i Tvillingen", day: "2026-12-26", build: "b005975424a204bce", faults: 0, open: 120, left: 0 },
+  { route: "utforsk-verdier", what: "evnen vår til å skape verdier i Tvillingen", day: "2026-12-26", build: "b005975424a204bce", faults: 0, open: 112, left: 0 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);
@@ -64,6 +67,7 @@ async function accessibilityView() {
         "Vi har ingen test med brukere med funksjonsnedsettelse å vise til.",
         "Målingen åpnet ett eksempel på hver type side. Andre lover, kommuner og skjemaer kan ha innhold som gir feil vi ikke har sett.",
         "Målingen ble gjort med nettleserens innstilling for mindre bevegelse. Båndet med siste endringer i Utforsk sto da stille.",
+        "Den lille pyramiden på forsiden snur seg uten at du har bedt om det, og har ingen stoppknapp. Den står stille når du peker på den eller har tastaturet på den, og når nettleseren er satt til mindre bevegelse.",
         "Det som vises først når du trykker på noe, for eksempel vinduer i Utforsk og svar fra skjemaet, er ikke målt.",
         "Lovtekstene er gjengitt slik Lovdata har dem. Vi har ikke vurdert om språket i dem er lett å forstå.",
         "Nettsider vi lenker til, er ikke med.")),

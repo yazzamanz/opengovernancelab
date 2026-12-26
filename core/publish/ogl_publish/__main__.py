@@ -62,6 +62,7 @@ def _build(args: argparse.Namespace) -> int:
         moreduties,
         origin,
         outdatedreferences,
+        perspectives,
         publishedguidance,
         regelide,
         reporting,
@@ -219,6 +220,8 @@ def _build(args: argparse.Namespace) -> int:
                                 retrieved_at=kostrafunctions.read_on(path), content_sha256=kostrafunctions.records_sha256(path), sha256_covers=kostrafunctions.COVERS))
     if args.state_budget or args.state_services or args.storting_audits:
         steps.append(ministries.run)
+    if args.state_services and not args.model_drafts:
+        steps.append(perspectives.run)
     if args.regelide:
         # Regel-IDE's open service catalogue (issue #209), read by the connector at a pinned commit. The catalogue states NLOD 2.0 in its
         # own data, so the licence is verified; the step checks the statement again. The owner said yes to the source on 21 December 2026.
@@ -330,6 +333,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(rolebrief.run)  # after the law graph, which its quotes are looked up in
         steps.append(serviceideas.run)  # after the service areas, which an idea names
         steps.append(groups.run)  # after the law graph and the services, which its words are looked up in
+        steps.append(perspectives.run)  # after the law graph; SSB's figures come from an input
         steps.append(decisionsheet.run)  # after the steps with figures: a sheet takes its figures from their tables
         from .steps import circularrequirements
 
