@@ -104,7 +104,7 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
-VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
+VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "konsekvens", "kostra-functions", "lab", "law-decisions",
          "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')

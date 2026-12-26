@@ -35,7 +35,7 @@ pytestmark = pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), rea
 # could not be made has a heading too.
 ROUTER = (SRC / "share.js").read_text("utf-8")
 NAMES = sorted(set(re.findall(r'name === "([a-z-]+)"', ROUTER)) - {"utforsk", "feedback"})
-ARGS = {"for": "utreder", "search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "changed-doc": LAW, "duties-doc": LAW,
+ARGS = {"for": "utreder", "search": "section/barnehage*", "section": S1, "document": LAW, "eu-act": "32016r0679", "lab": S1, "kommune": "0301", "konsekvens": S1, "changed-doc": LAW, "duties-doc": LAW,
         "service-type": "service_type:proving", "service-area": "service_area:proving", "service-area-kommune": "service_area:proving/0301", "law-decision": "vedtak-202627-001",
         "screening-doc": f"{LAW}/regulations_under", "form": "service:brreg:1", "screening": "forms"}
 WITH_DUTY = "section/" + S2   # a section the build has a duty candidate on: its page lists the candidate

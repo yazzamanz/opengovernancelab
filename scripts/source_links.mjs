@@ -32,7 +32,7 @@ import { ROUTES } from "./accessibility_check.mjs";
 const LOVDATA = /^https:\/\/lovdata\.no\/(eli|dokument|lov|forskrift)\//;
 // The pages about one thing, and what a link to that very thing looks like.
 export const ITSELF = {
-  section: LOVDATA, document: LOVDATA, "changed-doc": LOVDATA, "screening-doc": LOVDATA, "duties-doc": LOVDATA,
+  "konsekvens-paragraf": LOVDATA, section: LOVDATA, document: LOVDATA, "changed-doc": LOVDATA, "screening-doc": LOVDATA, "duties-doc": LOVDATA,
   "eu-act": /^https:\/\/eur-lex\.europa\.eu\//, "law-decision": /^https:\/\/www\.stortinget\.no\//, form: /^https:\/\/(?!data\.brreg\.no\/oppgaveregisteret\/oppslag\/$)/,
   "kor-duty": /^https:\/\/data\.brreg\.no\/kommunalt-rapporteringsregister\/oppslag\/rapporteringsplikter\/./,
 };
