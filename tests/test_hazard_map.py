@@ -9,6 +9,7 @@ from __future__ import annotations
 import functools
 import gzip
 import html
+import http.client
 import io
 import json
 import os
@@ -328,6 +329,21 @@ def test_a_source_that_is_down_for_some_minutes_does_not_stop_the_run():
     with pytest.raises(web.SourceError, match="gone"):   # and one that stays away does
         web.again(get)
     assert len(answers) == 1
+
+
+def test_an_answer_that_breaks_off_half_way_is_asked_for_again(monkeypatch):
+    class Answer(io.BytesIO):
+        def read(self, *_):
+            body = parts.pop(0)
+            if body is None:
+                raise http.client.IncompleteRead(b"half")
+            return body
+    monkeypatch.setattr(web.urllib.request, "urlopen", lambda request, timeout: Answer())
+    waited, parts = [], [None, b"whole"]
+    assert web.fetch("https://example.org/roads", sleep=waited.append) == b"whole" and len(waited) == 1
+    parts[:] = [None] * web.TRIES
+    with pytest.raises(web.SourceError, match="IncompleteRead"):
+        web.fetch("https://example.org/roads", sleep=waited.append)
 
 
 def test_a_large_file_that_breaks_off_is_fetched_again(tmp_path: Path, monkeypatch):

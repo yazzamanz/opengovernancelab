@@ -33,7 +33,7 @@ def fetch(address: str, data: Mapping[str, Any] | bytes | None = None, headers: 
         try:
             with urllib.request.urlopen(request, timeout=timeout) as answer:
                 return answer.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
+        except (OSError, http.client.HTTPException) as error:  # an answer that breaks off half way is an HTTPException, not an OSError
             code = getattr(error, "code", None)
             if not left or (code is not None and 400 <= code < 500 and code != 429):
                 raise SourceError(f"{address[:200]} could not be read: {type(error).__name__}: {error}") from error
