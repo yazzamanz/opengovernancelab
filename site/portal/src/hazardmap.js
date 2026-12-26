@@ -17,9 +17,9 @@ const several = (n, kind) => number(n) + " " + KINDS[kind][n === 1 ? 0 : 1], bot
 const words = list => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " og " + list.at(-1);
 
 async function data(path) {
-  const answer = await fetch("data/" + path).catch(() => ({ ok: false, status: 0 }));
-  if (answer.status === 404) return null;
   const lost = () => Object.assign(new Error("Vi fikk ikke hentet farekartet."), { failed: true });
+  const answer = await fetch("data/" + path).catch(() => { throw lost(); });
+  if (answer.status === 404) return null;
   if (!answer.ok) throw lost();
   if (!(answer.headers.get("content-type") || "").includes("json")) return null;   // a host that answers an unknown address with the front page
   return answer.json().catch(() => { throw lost(); });
@@ -43,6 +43,8 @@ function said(hazard, h, kind) {
   if (h.state === "unknown") return ["Ikke kartlagt nøye, og vi fikk ikke svar fra NVEs grove kart. Vi vet altså ikke."];
   return [hazard === "surge" ? "Utenfor sonene Kartverket har regnet ut for hele kysten." : hazard === "clay" ? "NVE har sett på stedet og ikke funnet fare for et stort kvikkleireskred." : "Kartlagt, og utenfor sonene for det nye " + (kind === "school" ? "skoler" : "sykehjem") + " må tåle."];
 }
+// Which of flood and landslide nobody has looked into in full at this place. Storm surge is worked out for the whole coast, and quick clay can be anywhere.
+const unmapped = p => ["flood", "slide"].filter(h => ["open", "coarse", "unknown"].includes(p.hazards[h].state)).map(h => HAZARDS[h].toLowerCase());
 const tags = p => Object.entries(HAZARDS).filter(([k]) => ["in", ...LOOK_INTO].includes(p.hazards[k].state)).map(([k, name]) => el("span", { class: "tag " + (p.hazards[k].state === "in" ? "strong" : "") }, el("span", { class: "fk-swatch fk-" + k, "aria-hidden": "true" }), name + ": " + SHORT[p.hazards[k].state]));
 
 const twoTraps = () => el("div", { class: "fk-traps" },
@@ -141,7 +143,7 @@ function kommuneMap(k, pressed) {
     m.append(svg("title", {}, p.name + ", " + KINDS[p.kind][0])); m.addEventListener("click", () => pressed(p)); return m; }).sort((a, b) => a.order - b.order);
   // Each building of a place is held against the zones, so the others stand on the map too, as small dots.
   const others = k.places.flatMap(p => p.at.slice(1).map(at => { const m = svg("g", {}, svg("circle", { r: 3, class: "fk-other" })); m.at = at; return m; }));
-  const names = k.base.names.map(([x, y, size, text]) => { const t = svg("text", { class: "fk-name", "text-anchor": "middle" }, text); t.at = [x, y]; t.size = size; return t; });
+  const names = k.base.names.map(([x, y, size, text]) => { const t = svg("text", { class: "fk-name", "text-anchor": "middle" }, text); t.at = [x, y]; t.size = size; return t; }).sort((a, b) => a.size - b.size);
   const picture = svg("svg", { role: "img", "aria-label": "Kart over " + k.name + " med faresoner, skoler og sykehjem. Det samme står i listen under kartet." }, hatch.defs, svg("clipPath", { id: "fk-edge" }, svg("rect", { x: 0, y: 0, width: wide, height: high })),
     svg("rect", { x: 0, y: 0, width: wide, height: high, class: "fk-land" }), area(k.base.built, "fk-built"), area(k.base.sea, "fk-water"), area(k.base.lakes, "fk-water"),
     svg("g", { class: "fk-roads", "clip-path": "url(#fk-edge)" }, k.base.roads.F.map(r => svg("path", { d: line(r, high), class: "fk-road" })), k.base.roads.E.map(r => svg("path", { d: line(r, high), class: "fk-road fk-main" }))),
@@ -149,12 +151,12 @@ function kommuneMap(k, pressed) {
   const map = movable(picture, [0, 0, wide, high], "kartet over " + k.name, metres => {
     hatch.scale(metres);
     for (const m of [...others, ...marks]) m.setAttribute("transform", `translate(${m.at[0]} ${high - m.at[1]}) scale(${metres})`);
-    // The large names first; a name that would lie on one that is there already is left out until the reader comes closer.
-    const taken = [];
-    for (const t of [...names].sort((a, b) => a.size - b.size)) {
-      const x = t.at[0] / metres, y = (high - t.at[1]) / metres, half = t.textContent.length * 3.6, free = !taken.some(([a, b, w]) => Math.abs(a - x) < w + half && Math.abs(b - y) < 16);
-      t.style.display = free ? "" : "none"; if (free) taken.push([x, y, half]);
-      t.setAttribute("transform", `translate(${t.at[0]} ${high - t.at[1]}) scale(${metres})`);
+    // The large names first. A name stands at its place, or a little above or below when a mark or another name is there; with no room it waits until the reader comes closer.
+    const taken = marks.map(m => [m.at[0] / metres, (high - m.at[1]) / metres, 9, 9]);
+    for (const t of names) {
+      const x = t.at[0] / metres, y = (high - t.at[1]) / metres - 4, half = t.textContent.length * 3.7, up = [0, -14, 14, -26, 26].find(d => !taken.some(([a, b, w, h]) => Math.abs(a - x) < w + half && Math.abs(b - y - d) < h + 8));
+      t.style.display = up === undefined ? "none" : ""; if (up !== undefined) taken.push([x, y + up, half, 8]);
+      t.setAttribute("transform", `translate(${t.at[0]} ${high - t.at[1] + (up || 0) * metres}) scale(${metres})`);
     }
   });
   const swatch = name => el("span", { class: "fk-swatch fk-" + name, "aria-hidden": "true" });
@@ -167,18 +169,19 @@ function kommuneMap(k, pressed) {
 
 // ---- one kommune ----------------------------------------------------------------------------------------------
 function kommuneSummary(k) {
-  const t = k.tally, hits = Object.keys(HAZARDS).filter(h => k.places.some(p => p.hazards[h].state === "in")), inside = both(t, "in_any"), look = both(t, "look_into"), all = both(t, "all");
+  const t = k.tally, hits = Object.keys(HAZARDS).filter(h => k.places.some(p => p.hazards[h].state === "in")), inside = both(t, "in_any"), blank = k.places.filter(p => unmapped(p).length).length, look = both(t, "look_into"), all = both(t, "all");
   if (!all) return [el("p", { class: "lead" }, "Vi finner ingen skoler eller sykehjem i " + k.name + " i registrene.")];
   const parts = ["school", "nursing_home"].filter(kind => t[kind].in_any).map(kind => several(t[kind].in_any, kind));
   return [el("p", { class: "lead" }, inside ? words(parts) + " i " + k.name + " ligger i en faresone for " + words(hits.map(h => HAZARDS[h].toLowerCase())) + "." : "Ingen av skolene eller sykehjemmene i " + k.name + " ligger i en sone som er kartlagt nøye."),
     el("p", {}, t.school.pupils_in ? "Skolene i sone har til sammen " + number(t.school.pupils_in) + " elever. " : "", look ? number(look) + (inside ? " til" : "") + " bør noen se nærmere på. " : "",
-      both(t, "not_surveyed") ? "For " + number(both(t, "not_surveyed")) + " av " + number(all) + " sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye." : ""),
-    el("p", {}, el("strong", {}, "Dette må kommunen ta stilling til: "), inside ? "Er stedene vurdert, og finnes det en plan for å få alle ut?" : look ? "Skal stedene kartlegges nøyere?" : "Er dere enige i det kartene viser?")];
+      both(t, "not_surveyed") ? "For " + number(both(t, "not_surveyed")) + " av " + number(all) + " sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye. " : "",
+      blank ? (blank === all ? (all === 1 ? "Stedet" : "Ingen av stedene") + (all === 1 ? " er ikke" : " er") : number(blank) + " av " + number(all) + " er ikke") + " kartlagt nøye for både flom og skred, så vi vet ikke om " + (blank === 1 ? "det er trygt." : "de er trygge.") : ""),
+    el("p", {}, el("strong", {}, "Dette må kommunen ta stilling til: "), inside ? "Er stedene vurdert, og finnes det en plan for å få alle ut?" : look || blank ? "Skal stedene kartlegges nøyere?" : "Er dere enige i det kartene viser?")];
 }
 const GROUPS = [["I faresone", "Bygget står i en sone for noe et nytt bygg av samme type må tåle."], ["Nær en faresone, eller i sone for noe mer sjeldent", "Her kan små forskjeller i terrenget avgjøre."],
   ["Kan være utsatt, men ikke kartlagt nøye", "Et grovt kart sier at det kan være fare. En nøye kartlegging kan vise at det går bra, eller at det ikke gjør det."], ["Vi fant ingen fare på kartene", "Det betyr ikke at stedet er trygt. Se på hvert sted om det er kartlagt."]];
 function placeLine(p, onMap) {
-  return openingLine("fk-" + p.id, p.name, KINDS[p.kind][2] + (p.pupils ? ", " + number(p.pupils) + " elever" : ""), [tags(p).length ? el("div", { class: "fk-tags" }, tags(p)) : el("span", { class: "soft" }, "Ingen sone funnet")], () => el("div", {},
+  return openingLine("fk-" + p.id, p.name, KINDS[p.kind][2] + (p.pupils ? ", " + number(p.pupils) + " elever" : ""), [tags(p).length ? el("div", { class: "fk-tags" }, tags(p)) : el("span", { class: "soft" }, unmapped(p).length ? "Ikke kartlagt nøye for " + words(unmapped(p)) : "Kartlagt for flom og skred, utenfor sonene")], () => el("div", {},
     el("ul", { class: "list" }, Object.entries(HAZARDS).map(([h, name]) => el("li", {}, el("strong", {}, name + ": "), said(h, p.hazards[h], p.kind), p.hazards[h].url ? [" ", outside(p.hazards[h].url, "Les NVEs rapport om stedet")] : null))),
     el("p", { class: "soft" }, p.from_building ? "Sett fra " + (p.at.length === 1 ? "ett bygg" : number(p.at.length) + " bygg") + " i Matrikkelen." : "Vi fant ikke bygget i Matrikkelen og brukte adressen. Plasseringen er derfor mindre sikker.", p.others ? " " + number(p.others) + (p.others === 1 ? " enhet til" : " enheter til") + " er registrert på samme adresse." : ""),
     el("p", {}, el("button", { type: "button", onclick: () => onMap(p) }, "Vis på kartet"))));

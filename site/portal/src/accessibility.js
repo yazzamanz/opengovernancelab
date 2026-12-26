@@ -15,6 +15,8 @@ const MEASURED_APART = [
   { route: "arbeidsbenk-stortinget", what: "siden der arbeidsbenken for Stortinget finner paragrafen", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 11, left: 0 },
   { route: "arbeidsbenk-varsel", what: "arbeidsbenken for næringsrådgiveren, med ett varsel", day: "2026-12-25", build: "b011b64edff8b72c2", faults: 0, open: 59, left: 0 },
   { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
+  { route: "farekart", what: "kartet over landet med skoler og sykehjem i faresoner", day: "2026-12-26", build: "bfed23f82355e581d", faults: 0, open: 81, left: 36 },
+  { route: "farekart-kommune", what: "farekartet for én kommune", day: "2026-12-26", build: "bfed23f82355e581d", faults: 0, open: 291, left: 36 },
   { route: "mulige-feil", what: "siden om mulige feil i regelverket", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
   { route: "mulige-feil-hos", what: "de mulige feilene hos én ansvarlig", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
 ];

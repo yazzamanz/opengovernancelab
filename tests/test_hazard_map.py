@@ -19,9 +19,10 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+import yaml
 
 from hazard_map import geo, registers, web, zones
-from hazard_map.__main__ import FILE, HAZARDS, assemble, checks, judge_all, pack, read, tally, unpack
+from hazard_map.__main__ import FILE, HAZARDS, STORED, assemble, checks, judge_all, pack, read, tally, unpack
 from ogl_publish.export import ExportError, _hazard_files, _Writer, export
 from ogl_publish.store import load
 from test_kommune_brief import with_briefs
@@ -203,7 +204,29 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
         server.shutdown()
         server.server_close()
     assert "1 skole i Fyresdal ligger i en faresone for flom og stormflo." in one and "«Ikke kartlagt» betyr ikke trygt." in one and "«I sone» er ikke et bevis på fare." in one
-    assert "Vi fant ingen fare på kartene (1)" in one and "Det betyr ikke at stedet er trygt." in one
+    assert "Vi fant ingen fare på kartene (1)" in one and "Det betyr ikke at stedet er trygt." in one and "Ikke kartlagt nøye for flom og skred" in one
+    assert "1 av 2 er ikke kartlagt nøye for både flom og skred, så vi vet ikke om det er trygt." in one
     assert one.count("Forslag fra KI") >= 2 and "Ikke validert" in one and "Taler for" in one and "Taler mot" in one
     assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
+
+
+def test_a_night_without_the_hazard_map_still_publishes(tmp_path: Path):
+    script = (ROOT / "scripts/netlify_build.sh").read_text("utf-8")
+    part = script[script.index('step "the hazard map from the weekly job"'):script.index("# Has the new build quietly lost something")]
+    run = 'set -euo pipefail\nstep() { :; }\n' + part + 'echo "ARGS" ${hazards[@]+"${hazards[@]}"}\n'
+    env = {"PATH": os.environ["PATH"], "WORK": str(tmp_path), "PYTHON": "false"}
+    without = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert without.returncode == 0 and without.stdout.splitlines() == ["NO HAZARD MAP in this build.", "ARGS"]
+    (tmp_path / "hazard-map").mkdir()
+    (tmp_path / "hazard-map" / FILE).write_bytes(b"x")
+    given = subprocess.run(["bash", "-c", run], env=env, capture_output=True, text=True, timeout=30)
+    assert given.returncode == 0 and given.stdout.splitlines() == [f"ARGS --hazard-map {tmp_path}/hazard-map/{FILE}"]
+
+
+def test_the_workflow_reads_other_sites_without_a_token_that_can_write():
+    flow = yaml.safe_load((ROOT / ".github/workflows/hazard-map.yml").read_text("utf-8"))
+    assert flow["permissions"] == {"contents": "read"} and "permissions" not in flow["jobs"]["make"] and flow["jobs"]["keep"]["permissions"] == {"contents": "write"}
+    assert "default_branch" in flow["jobs"]["make"]["if"] and flow["jobs"]["keep"]["needs"] == "make" and not any("actions/checkout" in s.get("uses", "") for s in flow["jobs"]["keep"]["steps"])
+    steps = flow["jobs"]["make"]["steps"] + flow["jobs"]["keep"]["steps"]
+    assert all(re.search(r"@[0-9a-f]{40}$", s["uses"]) for s in steps if "uses" in s) and f"/hazard-map/{FILE}" in STORED
