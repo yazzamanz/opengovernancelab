@@ -39,6 +39,19 @@ def test_the_band_over_the_header_says_how_far_the_portal_has_come_and_the_heade
     assert "<strong>Forvaltningstvilling Norge</strong>" in PAGE and "Lovgraf Norge" not in PAGE
 
 
+def test_the_logo_is_drawn_in_the_page_and_the_tab_has_the_same_drawing_as_a_phone():
+    mark = PAGE[PAGE.index('<span class="mark"'):PAGE.index("<strong>Forvaltningstvilling Norge</strong>")]
+    icon = (ROOT / "site" / "portal" / "favicon.svg").read_text("utf-8")
+    shapes = lambda svg: re.findall(r'<(?:path|circle|rect)[^>]*?((?: (?:d|cx|cy|r|rx)="[^"]+")+)', svg)  # noqa: E731
+    small = mark[mark.index('<svg class="small"'):]
+    assert mark.count("<svg") == 2 and 'aria-hidden="true"' in mark and "href" not in mark   # nothing is fetched for it
+    assert shapes(small) == shapes(icon) and len(shapes(icon)) == 7
+    ids = re.findall(r'id="([^"]+)"', mark)
+    assert sorted(ids) == sorted(re.findall(r"url\(#([^)]+)\)", mark)) == ["logo-s", "logo-w"]
+    styles = (SRC / "styles.css").read_text("utf-8")
+    assert all(styles.count(f"--logo-{n}:") == 3 for n in (1, 2, 3))   # light, dark by the system, dark by the reader's choice
+
+
 RUN = """
 <!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
 const wait = ms => new Promise(r => setTimeout(r, ms));

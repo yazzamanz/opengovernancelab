@@ -42,7 +42,8 @@ def folder(tmp_path_factory) -> Path:
     # issue #544: a list of acts at the top of the letter, and text from one of them under it
     graph["nodes"] += [{**letter, "id": f"outside_text:{LETTER}:kapittel-1", "ordinal": 3, "title": "Konsolidert forordning", "source_anchor": "kapittel-1",
                         "text": "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)\n►MZ Forordning (EU) 2026/196"},
-                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"}]
+                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-2", "ordinal": 5, "title": "Vedlegg 2", "source_anchor": "vedlegg-2", "text": "Anlegg 7 | [navn utelatt]", "names_left_out": 1}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -90,10 +91,11 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
-def test_the_page_about_the_project_has_the_model_and_the_day_of_the_view(folder):
-    """Issue #802: the plain page is a shorter form of about.js, and its AI mark says the same, with the day as everywhere else."""
-    written, model = re.search(r'ABOUT_TEXT = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src/about.js").read_text("utf-8")).groups()
-    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / "om-prosjektet.html").read_text("utf-8")
+@pytest.mark.parametrize("part, name, page", [("about.js", "ABOUT_TEXT", "om-prosjektet.html"), ("built.js", "BUILT_TEXT", "slik-er-det-bygget.html")])
+def test_a_page_about_the_project_has_the_model_and_the_day_of_the_view(folder, part, name, page):
+    """Issue #802: the plain page is a shorter form of the view, and its AI mark says the same, with the day as everywhere else."""
+    written, model = re.search(name + r' = \{ written: "([\d-]+)", model: "([^"]+)" \}', (ROOT / "site/portal/src" / part).read_text("utf-8")).groups()
+    assert f"Skrevet av KI ({model}, {day_nb(written)})." in (folder / "les" / page).read_text("utf-8")
 
 
 def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):
@@ -255,6 +257,7 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
     own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
     assert own.count("som ikke vises her") == 1   # not on the text that is held back
+    assert own.count("Et navn er tatt ut av teksten her") == 1 and re.search(r'<h3>Vedlegg 2</h3>\n<p>Et navn er tatt ut .{0,120}<a href="https://lovdata.no/eli/forskrift/2003/04/04/4"[^>]*>Les hele teksten hos Lovdata</a></p>\n<p>Anlegg 7 \| \[navn utelatt\]</p>', own)   # issue #546
     assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 
@@ -294,7 +297,7 @@ def test_every_page_with_data_names_an_openable_source_and_the_day(folder):
     for path in (folder / "les").rglob("*.html"):
         text = path.read_text("utf-8")
         assert "Lover per " in text and text.count("<h1>") == 1 and "undefined" not in text and ">None<" not in text
-        if path.name not in ("index.html", "om-prosjektet.html"):   # the page about the project shows nothing from a source
+        if path.name not in ("index.html", "om-prosjektet.html", "slik-er-det-bygget.html"):   # the pages about the project show nothing from a source
             assert "Åpne kilden: " in text, path
     core = (SITE / "src" / "core.js").read_text("utf-8")
     listed = re.findall(r'^  \["([^"]+)", "([^"]+)", "([^"]+)"\],$', core[core.index("const SOURCE_PAGES"):core.index("const sourcePage")], re.M)
