@@ -1,0 +1,448 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til økonomiplan for 2027 til 2030",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Nytt sykehjem åpner i 2027 mens flyktningpengene som har hjulpet driften, krymper",
+  "facts": [
+   "gj-hjem",
+   "gj-skifte"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Statlige tilskudd som har hjulpet driften, faller med mer enn halvparten fra 2025 til 2029. Samtidig stiger renter og avdrag, blant annet på grunn av nytt sykehjem.",
+   "facts": [
+    "gj-skifte",
+    "gj-rente"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere starter fra et godt sted, med overskudd og sparepenger over eget mål. Det gir tid til å velge i ro, men ikke tid til å la være.",
+   "facts": [
+    "gj-fond",
+    "gj-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Planen viser at 2029 blir det tyngste året. Da er netto driftsresultat negativt: når drift, renter og avdrag er betalt, mangler det penger.",
+   "facts": [
+    "gj-res"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt sykehjem med plass til flere enn dere trenger nå",
+   "when": "Planlagt åpning 1. februar 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sykehjemmet får flere plasser enn det gamle. Nitten av dem er etter planen leid ut til Kristiansund og Tingvoll. Husbanken betaler tilskuddet først når alle plassene er i bruk.",
+    "facts": [
+     "gj-hjem",
+     "gj-husbank"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "En tom plass kan derfor koste dere både leie og tid: tilskuddet drøyer. Formannskapet ba om et kortsiktig lån for å dekke ventetiden.",
+    "facts": [
+     "gj-husbank",
+     "gj-hjem"
+    ]
+   }
+  },
+  {
+   "title": "To barnehager blir én",
+   "when": "Barnehageåret 2027/2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Astaddalen og Solsida barnehager er planlagt slått sammen. Det gir færre plasser i Batnfjordsøra, og nye søkere kan få tilbud i andre deler av kommunen.",
+    "facts": [
+     "gj-bhg"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I Angvik er planen motsatt: et nytt barnehagebygg i 2028. De to sakene bør ses som én.",
+    "facts": [
+     "gj-bhg",
+     "gj-angvik"
+    ]
+   }
+  },
+  {
+   "title": "Gjennomgang av barnehage og skole",
+   "when": "Sammen med første tertialrapport 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet vil ha en vurdering av hvordan barnehage og grunnskole er organisert, og hva som kan endres.",
+    "facts": [
+     "gj-gjennom"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Rapporten kommer få måneder før valget 13. september 2027. Avtal tidlig hvilke spørsmål den skal svare på.",
+    "facts": [
+     "gj-gjennom",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Plassene dere leier ut, kan dere trenge selv",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} allerede i 2030. Utleien gir inntekt nå, men avtalene bør kunne trappes ned i takt med egne behov.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "gj-hjem"
+   ]
+  },
+  {
+   "title": "Færre barnehageplasser når det fødes flere",
+   "kind": "analyse",
+   "text": "Kommunen ventet klart flere fødsler i 2026 enn i årene før. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} nå. Tallene er små, men de peker ikke ned.",
+   "facts": [
+    "gj-fodt",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "gj-bhg"
+   ]
+  },
+  {
+   "title": "Gjelden går over målet mens inntektene faller",
+   "kind": "analyse",
+   "text": "SSB viser at netto lånegjeld i 2025 var lavere enn i landet. Med sykehjemmet går den godt over kommunens eget mål, og holder seg der til 2030. Høyere rente treffer dere da hardere enn før.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "gj-gjeld"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor lenge skal dere leie ut sykehjemsplasser?",
+   "when": "Før avtalene fornyes",
+   "why": {
+    "kind": "analyse",
+    "text": "Utleien gjør at dere beholder fagfolk og får betalt for ledige plasser. Men antallet eldre vokser raskt.",
+    "facts": [
+     "gj-behold",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Avtal en trinnvis nedtrapping med nabokommunene",
+     "gives": "Forutsigbart for alle parter.",
+     "costs": "Leieinntekten blir mindre år for år.",
+     "facts": [
+      "gj-hjem"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og låser slik at flere kan bo hjemme",
+     "gives": "Behovet for egne plasser kan komme senere.",
+     "costs": "Krever opplæring samtidig med nytt journalsystem.",
+     "facts": [
+      "gj-tekno"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Styrk opptrening etter sykdom og fall",
+     "gives": "Flere kan klare seg selv lenger.",
+     "costs": "Virkningen kommer sent og er vanskelig å måle.",
+     "facts": [
+      "gj-fysio"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal barnehagene se ut om fem år?",
+   "when": "Når gjennomgangen er klar i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere tar bort plasser ett sted og planlegger nytt bygg et annet. Fødselstallene svinger, så løsningen bør tåle begge deler.",
+    "facts": [
+     "gj-bhg",
+     "gj-angvik",
+     "gj-fodt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Tegn bygget i Angvik slik at det kan deles eller utvides",
+     "gives": "Rommene kan brukes til mer enn barnehage.",
+     "costs": "Kan bli dyrere å bygge.",
+     "facts": [
+      "gj-angvik"
+     ]
+    },
+    {
+     "field": "Tidsplan",
+     "title": "Vent med å gi slipp på lokalene som blir ledige",
+     "gives": "Dere har plass hvis det kommer flere barn.",
+     "costs": "Tomme lokaler koster også penger.",
+     "facts": [
+      "gj-bhg",
+      "gj-fodt"
+     ]
+    },
+    {
+     "field": "Medvirkning",
+     "title": "Spør foreldre og ansatte hvor de helst vil ha plass",
+     "gives": "Dere vet mer om behovet før dere bygger.",
+     "costs": "Svarene kan sprike.",
+     "facts": [
+      "gj-bhg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan møter dere det tyngste året, 2029?",
+   "when": "I arbeidet med planen for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at tilskuddene har utsatt omstillingen. Sparepengene kan dekke ett svakt år, men ikke et varig hull.",
+    "facts": [
+     "gj-utsatt",
+     "gj-res",
+     "gj-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem nå hvor mye av sparepengene som kan brukes, og hvor lenge",
+     "gives": "Gir ro til å endre tjenestene ordentlig.",
+     "costs": "Mindre å gå på hvis noe uventet skjer.",
+     "facts": [
+      "gj-fond"
+     ]
+    },
+    {
+     "field": "Arbeidsmåter",
+     "title": "La KI og enklere skjemaer ta mer av papirarbeidet",
+     "gives": "Små fagmiljøer får mer tid til folk.",
+     "costs": "Må læres og kontrolleres.",
+     "facts": [
+      "gj-tekno"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagstillinger med naboene",
+     "gives": "Mindre sårbart når noen er syke.",
+     "costs": "Lengre reisevei og delt styring.",
+     "facts": [
+      "gj-psyk"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet kommunestyrets vedtak fra 15. desember 2026. Teksten bygger på økonomiplanen og formannskapets innstilling, og noe kan være endret.",
+  "Vi vet ikke om sykehjemmet er ferdig til datoen i planen.",
+  "Gjemnes er en liten kommune. Noen få familier kan endre barnetallet, og SSBs tall er framskrivinger."
+ ],
+ "own_facts": {
+  "gj-hjem": {
+   "source": "gj-helse",
+   "statement": "Nytt sykehjem er planlagt åpnet 1. februar 2027 med ni flere plasser enn i dag. Etter planen leies nitten av plassene ut til Kristiansund og Tingvoll, og alle plassene tas i bruk ved innflytting.",
+   "quotes": [
+    "Nytt sykehjem er planlagt åpnet 1 februar 2027. Bygget er dimensjonert for framtiden og inneholder 44 sykehjemsplasser",
+    "Planen for 2027 er at alle plassene ved sykehjemmet skal tas i bruk ved innflytting. Det vil si at det er inngått avtale om at Gjemnes kommunen leier ut til sammen 19 plasser til Kristiansund og Tingvoll kommune.",
+    "Antallet sykehjemsplasser økes fra 35 til 44"
+   ]
+  },
+  "gj-husbank": {
+   "source": "gj-prot",
+   "statement": "Formannskapet foreslo et kortsiktig lån (likviditetslån) fordi tilskuddet fra Husbanken til sykehjemmet først blir betalt ut når alle plassene er tatt i bruk.",
+   "quotes": [
+    "for å dekke finansieringsgapet som oppstår mellom ferdigstillingen av sykehjemmet og\n    tidspunktet for utbetaling av tilskudd fra Husbanken, som først utløses når alle plassene\n    er tatt i bruk."
+   ]
+  },
+  "gj-skifte": {
+   "source": "gj-samm",
+   "statement": "Integreringstilskudd og andre statlige tilskudd utenom skatt og rammetilskudd er ventet å falle med mer enn halvparten fra 2025 til 2029. Integreringstilskuddet har i flere år betalt for deler av den vanlige driften.",
+   "quotes": [
+    "Summen av disse overføringene var i 2025 47 mill. kroner, mens vi i 2029 antar å motta 19. mill. kroner.",
+    "Integreringstilskuddet har i flere år bidratt til å finansiere deler av den ordinære driften."
+   ]
+  },
+  "gj-rente": {
+   "source": "gj-samm",
+   "statement": "Renter og avdrag er ventet å øke med nær halvparten fra 2025 til 2029, blant annet på grunn av nytt sykehjem og ny barnehage i Angvik.",
+   "quotes": [
+    "Kostnadene til renter og avdrag øker fra 30 mill. kroner i 2025 til 44 mill. kroner i 2029.",
+    "For det første medfører investeringene i nytt sykehjem økte rente- og avdragsutgifter."
+   ]
+  },
+  "gj-utsatt": {
+   "source": "gj-samm",
+   "statement": "Kommunen skriver at integreringstilskuddet er en midlertidig inntekt, og at deler av omstillingen derfor er blitt utsatt.",
+   "quotes": [
+    "Samtidig har dette medført at deler av omstillingsbehovet er blitt utsatt. Integreringstilskuddet er en midlertidig inntekt, mens store deler av utgiftene kommunen finansierer er varige."
+   ]
+  },
+  "gj-res": {
+   "source": "gj-utv",
+   "statement": "Netto driftsresultat er positivt i 2027, 2028 og 2030, men negativt i 2029. Det er under kommunens eget mål i alle fire årene.",
+   "quotes": [
+    "Gjemnes | 1,7 % | 5,4 % | 3,0 % | 3,7 % | 0,8 % | 1,6 % | 1,0 % | -1,1 % | 1,1 %\nHandlingsregel | 1,8 % | 1,8 %"
+   ]
+  },
+  "gj-fond": {
+   "source": "gj-utv",
+   "statement": "Disposisjonsfondet, kommunens sparepenger, ligger over kommunens eget mål i hele planen fram til 2030.",
+   "quotes": [
+    "Gjemnes | 8,7 % | 13,0 % | 15,5 % | 18,0 % | 19,1 % | 19,5 % | 20,9 % | 20,3 % | 21,2 %\nHandlingsregel | 14,0 %"
+   ]
+  },
+  "gj-gjeld": {
+   "source": "gj-utv",
+   "statement": "Netto lånegjeld går over kommunens eget mål fra 2026 og er over målet hvert år til 2030.",
+   "quotes": [
+    "Gjemnes | 68,1 % | 58,5 % | 60,3 % | 61,9 % | 104,7 % | 94,3 % | 101,6 % | 104,1 % | 100,5 %\nHandlingsregel | 80,0 %",
+    "Fra 2026 ligger gjeldsnivået over denne grensen"
+   ]
+  },
+  "gj-bhg": {
+   "source": "gj-opp",
+   "statement": "Astaddalen og Solsida barnehager er planlagt slått sammen fra barnehageåret 2027/2028. Det gir færre barnehageplasser i Batnfjordsøra, og nye søkere kan måtte få plass i andre barnehager i kommunen.",
+   "quotes": [
+    "planlegges Astaddalen museums- og friluftsbarnehage og Solsida barnehage sammenslått fra barnehageåret 2027/2028",
+    "vil samtidig redusere barnehagekapasiteten i Batnfjordsøra og kunne medføre at nye søkere må tilbys plass i andre barnehager i kommunen"
+   ]
+  },
+  "gj-angvik": {
+   "source": "gj-inv",
+   "statement": "Ny barnehage i Angvik er ført opp i investeringsplanen, med det meste av pengene i 2028.",
+   "quotes": [
+    "Angvik barnehageLenke åpnes i Sprettoppvindu | 1 800 | 40 000 | 0 | 0 | 41 800"
+   ]
+  },
+  "gj-fodt": {
+   "source": "gj-opp",
+   "statement": "Kommunen ventet klart flere fødte barn i 2026 enn i de siste årene, og skriver at behovet for plasser i barnehage og skole er usikkert.",
+   "quotes": [
+    "Mens årskullene de siste årene har ligget på om lag 20 barn, er det forventet 32 fødte barn i 2026."
+   ]
+  },
+  "gj-gjennom": {
+   "source": "gj-prot",
+   "statement": "Formannskapet foreslo at kommunedirektøren går gjennom barnehage og grunnskole og vurderer organiseringen. Vurderingen skal legges fram sammen med første tertialrapport 2027.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren gjennomgå den samlede virksomheten innen\n    barnehage og grunnskole og vurdere tjenestenes organisering",
+    "Vurderingen legges fram sammen med første tertialrapport 2027"
+   ]
+  },
+  "gj-behold": {
+   "source": "gj-syk",
+   "statement": "Kommunen skriver at den selger plasser fordi den har flere enn den trenger i dag, og for å beholde fagfolk.",
+   "quotes": [
+    "Kommunen selger sykehjemsplasser til andre kommuner på grunn av at kommunen pr. i dag har flere sykehjemsplasser enn det er behov for. Målet er å beholde fagpersonell."
+   ]
+  },
+  "gj-tekno": {
+   "source": "gj-helse",
+   "statement": "Helse og omsorg har i liten grad tatt i bruk helseteknologi og skal satse på det og på kunstig intelligens i 2027. Et nytt journalsystem skal innføres høsten 2027.",
+   "quotes": [
+    "Helse- og omsorgstjenesten har i liten grad tatt i bruk helseteknologi som kan bedre tjenestetilbudet til brukerne.",
+    "Det samme gjelde for bruk av kunstig intelligens. Helse- og omsorgssektoren skal derfor satse på utvikling av disse områdene i 2027.",
+    "I løpet av høsten 2027 skal helse og omsorg innføre nytt journalsystem, Aidn"
+   ]
+  },
+  "gj-fysio": {
+   "source": "gj-prot",
+   "statement": "Formannskapet tok ut et foreslått kutt på ett årsverk i fysioterapi. Kostnaden skal dekkes innenfor rammen til helse og omsorg.",
+   "quotes": [
+    "Drift: Reduksjon av ett årsverk fysioterapi fra 1. april 2027 tas ut."
+   ]
+  },
+  "gj-psyk": {
+   "source": "gj-forb",
+   "statement": "Kommunen skriver at den har flere små fagmiljøer som er sårbare ved sykefravær, og at samarbeid med andre kommuner kan være aktuelt.",
+   "quotes": [
+    "Helse og forebygging består av flere små fagmiljø",
+    "Det vil i planperioden være aktuelt å vurdere samarbeid med andre kommuner"
+   ]
+  }
+ },
+ "own_sources": {
+  "gj-prot": {
+   "publisher": "Gjemnes kommune",
+   "title": "Formannskapets behandling 17. november 2026, sak 69/26 (saksprotokoll)",
+   "url": "https://www.gjemnes.kommune.no/_f/p1/i1c6f9aa9-3391-4053-98a2-e314a1ba99a2/26_01881-4-saksprotokoll-17112026-sak-69_26-okonomi-og-handlingsplan-2027-2030-med-arsbuds-414517_1_1.pdf",
+   "read_on": "2026-12-24"
+  },
+  "gj-samm": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "gj-utv": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "gj-inv": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "gj-helse": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "gj-opp": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "gj-syk": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Gjemnes sykehjem",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/orgstructuremain/30/3100",
+   "read_on": "2026-12-24"
+  },
+  "gj-forb": {
+   "publisher": "Gjemnes kommune",
+   "title": "Økonomiplan 2027–2030: Helse og forebygging",
+   "url": "https://pub.framsikt.net/2027/gjemnes/bm-2027-op2027#/generic/orgstructuremain/30/3200",
+   "read_on": "2026-12-24"
+  }
+ }
+}

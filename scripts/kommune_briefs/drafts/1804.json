@@ -1,0 +1,556 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere vet hvor mye som må spares. Nå må bystyret peke på hvor.",
+  "facts": [
+   "kutt",
+   "pek"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren la 6. november 2026 fram et budsjett der det meste av innsparingen ikke er knyttet til konkrete tiltak. Kravet nesten dobles fra 2027 til 2030, mest fordi et nytt sykehjem skal drives.",
+   "facts": [
+    "kutt",
+    "sprang",
+    "lagt"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Prognosen for 2026 gikk fra minus til pluss på netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt. Tjenestene lå likevel an til å bruke mer enn budsjettert. I forslaget er resultatet under eget mål fra 2028, mens sparepengene vokser.",
+   "facts": [
+    "fond",
+    "maal",
+    "t2",
+    "t1"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Penger er bare halve oppgaven. Dere skal også finne folk til et sykehjem og en legevakt som alt mangler folk.",
+   "facts": [
+    "folk",
+    "vakt"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Gratis SFO legges om, og noen kan få penger tilbake",
+   "when": "Fra 1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bystyret vedtok 10. desember 2026 en ny forskrift for SFO. Kommunen mener at gratistimene før ikke ble praktisert riktig, og skal i januar kontakte alle som kan ha rett på tilbakebetaling.",
+    "facts": [
+     "sfo-ny"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Alle foreldre med SFO-plass må inngå ny avtale tidlig i januar, samtidig som gamle krav skal vurderes ett for ett. Be om et anslag på hva dette koster.",
+    "facts": [
+     "sfo-ny",
+     "sfo-krav"
+    ]
+   }
+  },
+  {
+   "title": "Nytt sykehjem",
+   "when": "Byggestart 2027, ferdig 2029 etter planen",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Sykehjemmet er en av de to største investeringene i planen og koster mer enn en milliard kroner. Forslaget til reguleringsplan er på høring til 8. januar 2027.",
+    "facts": [
+     "sykehjem",
+     "storst",
+     "hoering"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Gjelden var på vei ned, men passerer ett års inntekter mot slutten av planen, langt over deres eget mål. Høyere rente merkes da raskt.",
+    "facts": [
+     "gjeld",
+     "rente"
+    ]
+   }
+  },
+  {
+   "title": "Lettelsen i eiendomsskatten mangler penger fra 2028",
+   "when": "Fra 2028",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bystyret innførte i februar 2026 et bunnfradrag i eiendomsskatten. Kommunedirektøren foreslo å beholde det i 2027, men fant ikke penger til det i årene etter.",
+    "facts": [
+     "bunn"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Uten nye penger betyr det høyere skatt for huseierne fra 2028. Avklar det før valget, så velgerne vet hva som gjelder.",
+    "facts": [
+     "bunn",
+     "valg"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolene er låst, mens elevene blir færre",
+   "kind": "analyse",
+   "text": "Tallet på barn fra 6 til 15 år er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Bystyret har samtidig vedtatt uendret skolestruktur i fem år. Da må løsningen ligge i hvordan byggene brukes og holdes ved like, ikke i hvor mange de er.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "skole",
+    "areal"
+   ]
+  },
+  {
+   "title": "Nye hender trengs når det blir færre av dem",
+   "kind": "analyse",
+   "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre i dag, og SSB venter {per80:2040} i 2040. Kommunen anslår selv at helse og omsorg trenger om lag tre hundre nye årsverk fram mot 2030.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "folk"
+   ]
+  },
+  {
+   "title": "Legevakten kan skifte eier mens dere bygger den opp",
+   "kind": "analyse",
+   "text": "Kommunen skriver at legevakten bruker så mye overtid at arbeidsmiljøloven brytes. Et statlig utvalg anbefaler at staten tar over legevakt. Det dere gjør nå, bør hjelpe de ansatte uansett hvem som eier den senere.",
+   "facts": [
+    "vakt",
+    "nou12",
+    "nou-frist"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor skal innsparingen tas?",
+   "when": "Første halvår 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren la ikke fram nye kutt, men ba bystyret peke ut områdene. Omstillingsprosjektet dekker bare en liten del av kravet i 2030.",
+    "facts": [
+     "pek",
+     "liten"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Ta innkjøp først, og følg gevinsten i regnskapet",
+     "gives": "Den største gevinsten som alt er regnet ut, og den krever ikke at et tilbud legges ned.",
+     "costs": "Dekker bare litt av kravet, og alle avdelinger må holde seg til avtalene.",
+     "facts": [
+      "innkjop"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Flytt tjenester fra leide lokaler til egne bygg når avtalene går ut",
+     "gives": "Bruker ledig plass uten å endre skolestrukturen.",
+     "costs": "Ombygging koster først, og byggene har stort etterslep på vedlikehold.",
+     "facts": [
+      "leie",
+      "areal"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Velg noen få store områder sammen, og la fagfolkene utrede dem",
+     "gives": "Tydelig retning og færre omkamper.",
+     "costs": "Vanskelige valg må tas i et valgår.",
+     "facts": [
+      "pek",
+      "valg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvem skal arbeide på det nye sykehjemmet?",
+   "when": "Før byggestart",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren anslår at sykehjemmet alene trenger om lag to hundre og femti ansatte.",
+    "facts": [
+     "ansatte"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La andre enn helsefagfolk ta mat, renhold og varer",
+     "gives": "Fagfolk får mer tid til pasientene.",
+     "costs": "Krever ny opplæring og klare ansvar mellom gruppene.",
+     "facts": [
+      "drift"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv varsling og roboter i dagens sykehjem før flytting",
+     "gives": "Feil oppdages før det nye bygget tas i bruk.",
+     "costs": "Opplæring tar tid fra en presset hverdag.",
+     "facts": [
+      "drift"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Utvid hjelpen hjemme sammen med Nordlandssykehuset",
+     "gives": "Flere kan få trygg oppfølging uten å flytte.",
+     "costs": "Prosjektet er nytt, så virkningen er ikke vist ennå.",
+     "facts": [
+      "hjemme"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med legevakten nå?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Forsøk på å få folk til små helgestillinger har ikke lyktes.",
+    "facts": [
+     "vakt",
+     "vakt-still"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Gjør små helgestillinger om til større, faste stillinger",
+     "gives": "Lettere å få folk, og mindre overtid.",
+     "costs": "Faste utgifter øker før overtiden går ned.",
+     "facts": [
+      "vakt-still"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Be nabokommuner og sykehuset om felles vakter",
+     "gives": "Flere å dele helgene på.",
+     "costs": "Reisevei og ansvar må avklares, og staten kan endre ordningen.",
+     "facts": [
+      "vakt",
+      "nou12",
+      "nou-frist"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet bystyrets endelige budsjettvedtak for 2027 på nett. Teksten bygger på kommunedirektørens forslag og kommunens egne nyheter. Bystyret kan ha endret kutt, skatt og investeringer.",
+  "Hvor mange som får igjen penger for SFO, og hvor mye, er ikke avklart.",
+  "Tallene for befolkningen og for behovet for ansatte er framskrivinger."
+ ],
+ "own_facts": {
+  "kutt": {
+   "source": "press",
+   "statement": "I budsjettforslaget for 2027 er det meste av omstillingskravet, flere hundre millioner kroner, ikke knyttet til konkrete tiltak. Kravet er nesten dobbelt så stort i 2030.",
+   "quotes": [
+    "For 2027 er om lag 280 millioner kroner ennå ikke knyttet til konkrete tiltak. Beløpet øker til 540 millioner kroner i 2030."
+   ]
+  },
+  "lagt": {
+   "source": "press",
+   "statement": "Kommunedirektøren la fram forslaget til budsjett for 2027 og økonomiplan for 2027–2030 fredag 6. november 2026.",
+   "quotes": [
+    "Fredag 6. november la kommunedirektøren fram sitt forslag til budsjett for 2027 og økonomiplan for 2027–2030"
+   ]
+  },
+  "sprang": {
+   "source": "vurd",
+   "statement": "Hovedårsaken til at omstillingskravet øker så mye i 2030, er drifts- og finanskostnader for det nye sykehjemmet.",
+   "quotes": [
+    "Hovedårsaken til den store økningen i 2030 er at det er lagt inn helårseffekt av drifts- og finanskostnader for nytt sykehjem."
+   ]
+  },
+  "pek": {
+   "source": "vurd",
+   "statement": "Kommunedirektøren legger ikke fram nye kutt utover spesifiserte tiltak, og ber bystyret peke på hvilke områder det vil vedta kutt på.",
+   "quotes": [
+    "Kommunedirektøren vil derfor denne gangen be bystyret peke på hvilke områder de ønsker å vedta nødvendige kutt på",
+    "Kommunedirektøren legger likevel ikke frem nye kutt denne gangen utover de spesifiserte tiltak som driften i 2026 gir grunnlag til."
+   ]
+  },
+  "fond": {
+   "source": "lys",
+   "statement": "Fondsgraden, som sier hvor store sparepengene er, øker fra regnskapet for 2025 og hvert år til 2030 i forslaget. Den er godt over kommunens mål.",
+   "quotes": [
+    "Fondsgrad                 3,00 %           4,46 %            7,31 %             9,33 %          10,63 %          11,73 %         13,04 %          14,34 %"
+   ]
+  },
+  "maal": {
+   "source": "lys",
+   "statement": "Netto driftsresultat er på kommunens eget mål i 2027 og under målet i 2028, 2029 og 2030 i forslaget.",
+   "quotes": [
+    "Netto driftsresultat*     1,75 %           -0,87 %           3,85 %             1,74 %           1,75 %           1,19 %          1,29 %           1,30 %"
+   ]
+  },
+  "t1": {
+   "source": "t1",
+   "statement": "Etter fire måneder av 2026 var prognosen for netto driftsresultat et stort minus.",
+   "quotes": [
+    "til en justert prognose på minus på 84 millioner kroner"
+   ]
+  },
+  "t2": {
+   "source": "t2",
+   "statement": "Etter åtte måneder av 2026 styrte kommunen mot et positivt netto driftsresultat, men tjenestene lå an til å bruke mer enn budsjettert.",
+   "quotes": [
+    "Tjenesteområdene har nå en samlet prognose på 144,9 millioner kroner i merforbruk.",
+    "styrer Bodø kommune mot et positivt netto driftsresultat på 36,3 millioner kroner for 2026. Samtidig viser prognosen et samlet merforbruk på 94,2 millioner kroner"
+   ]
+  },
+  "folk": {
+   "source": "vurd",
+   "statement": "Et foreløpig anslag viser at helse og omsorg trenger om lag tre hundre nye årsverk fram mot 2030, det nye sykehjemmet medregnet.",
+   "quotes": [
+    "ha behov for om lag 300 nye årsverk inkludert det nye sykehjemmet frem mot 2030. Folk vi i dag ikke har."
+   ]
+  },
+  "ansatte": {
+   "source": "press",
+   "statement": "Det nye sykehjemmet vil trenge anslagsvis to hundre og femti ansatte, sier kommunedirektøren.",
+   "quotes": [
+    "Bare til det nye sykehjemmet vil vi trenge anslagsvis 250 ansatte"
+   ]
+  },
+  "vakt": {
+   "source": "helse",
+   "statement": "Grunnbemanningen på legevakten er for lav. Det gir omfattende overtid og brudd på arbeidsmiljølovens regler om arbeidstid og overtid, skriver kommunen.",
+   "quotes": [
+    "Dette medfører omfattende bruk av overtid, og legevakten har i dag en driftssituasjon som innebærer brudd på arbeidsmiljølovens bestemmelser om arbeidstid og overtid."
+   ]
+  },
+  "vakt-still": {
+   "source": "helse",
+   "statement": "Legevakten har gjentatte ganger forsøkt å få folk til små helgestillinger uten å lykkes. Kommunedirektøren foreslår å gjøre tre stillinger større.",
+   "quotes": [
+    "Bodø legevakt har behov for å øke 3 20% helgestillinger til 75% for å sikre forsvarlig og stabil bemanning",
+    "Det er gjort gjentatte forsøk på å rekruttere til små helgestillinger uten at dette har lyktes."
+   ]
+  },
+  "sfo-ny": {
+   "source": "sfo",
+   "statement": "Bystyret vedtok 10. desember 2026 ny forskrift for SFO fra 1. januar 2027. Foresatte må inngå nye avtaler. Kommunen mener den tidligere ordningen ikke var praktisert korrekt, og skal i januar kontakte alle som kan ha rett på tilbakebetaling.",
+   "quotes": [
+    "Bystyret i Bodø kommune har 10.desember 2026 vedtatt ny forskrift for skolefritidsordning (SFO).",
+    "Dette innebærer at foresatte må inngå nye avtaler om SFO plass tidlig i januar.",
+    "Bodø kommune har vurdert at tidligere ordning med gratis SFO timer ikke har vært praktisert korrekt. I tråd med vedtak i Bystyret vil Bodø kommune i løpet av januar kontakte alle som kan ha rett på tilbakebetaling."
+   ]
+  },
+  "sfo-krav": {
+   "source": "sfo2",
+   "statement": "Krav om tilbakebetaling må etter kommunens syn trolig vurderes for hver familie.",
+   "quotes": [
+    "Dette er en individuell bevisvurdering som mest sannsynlig ikke kan avgjøres generelt, men må vurderes opp mot det enkelte krav."
+   ]
+  },
+  "sykehjem": {
+   "source": "inv",
+   "statement": "Nytt sykehjem er foreslått med byggestart i 2027 og ferdigstillelse i 2029. Utgiften i planperioden er mer enn en milliard kroner.",
+   "quotes": [
+    "Nytt sykehjemLenke åpnes i Sprettoppvindu | 100 000 | 630 000 | 625 925 | 50 000 | 1 405 925",
+    "Det foreslås å bygge nytt sykehjem med byggestart i 2027 og planlagt ferdigstillelse i 2029."
+   ]
+  },
+  "storst": {
+   "source": "press",
+   "statement": "De to største investeringene i perioden er nytt sykehjem og Ny bydel.",
+   "quotes": [
+    "er å bygge nytt sykehjem og investere i Ny bydel"
+   ]
+  },
+  "hoering": {
+   "source": "plan",
+   "statement": "Forslaget til reguleringsplan for nytt sykehjem i Hålogalandsgata er på høring med frist 8. januar 2027.",
+   "quotes": [
+    "Frist for å gi uttalelse til planforslaget er 8.januar 2027"
+   ]
+  },
+  "gjeld": {
+   "source": "okon",
+   "statement": "Gjelden øker i planperioden og er større enn ett års inntekter i 2029 og 2030. Den er over kommunens mål hele veien. Økningen skyldes i stor grad nytt sykehjem.",
+   "quotes": [
+    "2028: 96,02 %\n2029: 101,8 % \n2030: 102,07 %",
+    "Økning i gjeldsgrad i økonomiplanperioden er i stor grad på grunn av investering i nytt sykehjem.",
+    "Bodø har vedtatt et måltall på 85 %."
+   ]
+  },
+  "rente": {
+   "source": "vurd",
+   "statement": "Kommunen har redusert gjelden flere år på rad. Går renten opp med ett prosentpoeng, øker kostnaden med flere titalls millioner kroner i året.",
+   "quotes": [
+    "Vi har også klart i flere år på rad å redusere vår lånegjeld",
+    "Dersom renten går opp med en prosent gir det en økning på om lag 40 millioner kroner."
+   ]
+  },
+  "bunn": {
+   "source": "vurd",
+   "statement": "Bystyret vedtok i februar 2026 et bunnfradrag i eiendomsskatten som ikke var finansiert videre i økonomiplanen. Kommunedirektøren viderefører det i 2027, men har ikke funnet penger til det i resten av perioden.",
+   "quotes": [
+    "I tillegg vedtok bystyret i februar i år å innføre et bunnfradrag på 50 millioner kroner på eiendomsskatten i 2026 som ikke var finansiert for i resten av økonomiplanperioden.",
+    "har kommunedirektøren videreført økningen fra februar 2026 også i 2027, men har ikke klart å finne penger til det i resten av økonomiplanperioden"
+   ]
+  },
+  "skole": {
+   "source": "vurd",
+   "statement": "Bystyret har vedtatt at skolestrukturen skal ligge fast i fem år.",
+   "quotes": [
+    "Med bystyrets vedtak om at skolestrukturen skal ligge fast i fem år er mulighetene for å redusere areal betydelig svekket."
+   ]
+  },
+  "areal": {
+   "source": "vurd",
+   "statement": "To rapporter viser at Bodø har langt mer skoleareal enn sammenlignbare kommuner. Etterslepet på vedlikehold av skolebygg er på mer enn en milliard kroner.",
+   "quotes": [
+    "viser at Bodø kommune har for mye areal til formålsbygg og langt mer enn sammenlignbare kommuner på skolebygg",
+    "skolebygg den klart største utfordringen med et etterslep på 1,2 milliarder kroner"
+   ]
+  },
+  "liten": {
+   "source": "omst",
+   "statement": "Prosjektet Bærekraftig omstilling er anslått å kunne dekke bare en liten del av det samlede kravet i 2030. Prosjektet kan ikke lukke gapet alene, skriver kommunen.",
+   "quotes": [
+    "Prosjektet Bærekraftig omstilling er kommunens viktigste verktøy for å lukke gapet, men kan ikke lukke det alene.",
+    "Sum omstillingskrav i økonomiplanperioden | -283 593\n | -306 634\n | -324 142\n | -537 378",
+    "I 2030 estimeres de prioriterte pakkene til 72,3 mill. kr i året i lavere utgifter."
+   ]
+  },
+  "innkjop": {
+   "source": "omst",
+   "statement": "Innkjøp og anskaffelser er den omstillingspakken med størst anslått gevinst i 2030.",
+   "quotes": [
+    "Innkjøpsanalyse og anskaffelser - drift | 16,5\n | 29,5\n | 43,0\n | 45,0"
+   ]
+  },
+  "leie": {
+   "source": "omst",
+   "statement": "Kommunen har leieavtaler som løper ut mellom 2027 og 2032, og skriver at det lønner seg å flytte tjenester fra leide lokaler til eide bygg.",
+   "quotes": [
+    "Det er økonomisk gunstig å flytte tjenester fra leide arealer til eide bygg, og kommunen har leieavtaler som løper ut i tidsrommet 2027-2032."
+   ]
+  },
+  "drift": {
+   "source": "helse",
+   "statement": "Et eget prosjekt skal anbefale en ny måte å drive sykehjem på, med velferdsteknologi og roboter, og med en egen avdeling for service og logistikk.",
+   "quotes": [
+    "OU-prosjektet skal anbefale en ny driftsmodell med fokus på effektiv drift gjennom OBAK, velferdsteknologi og robotisering.",
+    "mens øvrige logistikk og serviceoppgaver ivaretas av en egen facility/serviceavdeling"
+   ]
+  },
+  "hjemme": {
+   "source": "31m",
+   "statement": "Bodø kommune og Nordlandssykehuset har fått penger til et prosjekt som skal gi eldre med sammensatte helseproblemer helsehjelp hjemme.",
+   "quotes": [
+    "Det største prosjektet, HomeCare+, får 11,3 millioner kroner.",
+    "Målet er å gi eldre innbyggere med sammensatte helseutfordringer trygg og koordinert helsehjelp hjemme."
+   ]
+  }
+ },
+ "own_sources": {
+  "press": {
+   "publisher": "Bodø kommune",
+   "title": "Økte oppgaver krever nye løsninger, 6. november 2026",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/okte-oppgaver-krever-nye-losninger.21889.aspx",
+   "read_on": "2026-12-24"
+  },
+  "vurd": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: Kommunedirektørens vurderinger",
+   "url": "https://pub.framsikt.net/2027/bod%C3%B8/bm-2027-hp27-30#/generic/summary/introduction/e0ae4896-f209-412d-b5c2-e41dd3f52d4b-cn",
+   "read_on": "2026-12-24"
+  },
+  "okon": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: Økonomiske utviklingstrekk",
+   "url": "https://pub.framsikt.net/2027/bod%C3%B8/bm-2027-hp27-30#/generic/summary/7a2a20ce-b538-4130-b0d7-18d81e7e3010-cn",
+   "read_on": "2026-12-24"
+  },
+  "omst": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: Bærekraftig omstilling",
+   "url": "https://pub.framsikt.net/2027/bod%C3%B8/bm-2027-hp27-30#/generic/summary/introduction/77cdb37b-3180-421b-b242-064cb7ce1942-cn",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: Helse- og omsorgsavdelingen",
+   "url": "https://pub.framsikt.net/2027/bod%C3%B8/bm-2027-hp27-30#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens forslag til økonomiplan 2027–2030: Investeringer",
+   "url": "https://pub.framsikt.net/2027/bod%C3%B8/bm-2027-hp27-30#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "lys": {
+   "publisher": "Bodø kommune",
+   "title": "Kommunedirektørens lysbilder om budsjett og økonomiplan 2027–2030",
+   "url": "https://bodo.kommune.no/_f/p1/iaa66bc22-118c-4032-b9c4-cd05c0bea423/kommunedirektorens-forslag-til-budsjett-og-okonomiplan-2027-2030.pdf",
+   "read_on": "2026-12-24"
+  },
+  "t1": {
+   "publisher": "Bodø kommune",
+   "title": "Fortsatt behov for stram styring, 29. mai 2026",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/fortsatt-behov-for-stram-styring.19697.aspx",
+   "read_on": "2026-12-24"
+  },
+  "t2": {
+   "publisher": "Bodø kommune",
+   "title": "Økonomien går i riktig retning, 2. oktober 2026",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/okonomien-gar-i-riktig-retning.21409.aspx",
+   "read_on": "2026-12-24"
+  },
+  "sfo": {
+   "publisher": "Bodø kommune",
+   "title": "Endringer i ordningen med gratis SFO, 17. desember 2026",
+   "url": "https://www.bodo.kommune.no/aktuelt/nyheter/endringer-i-ordningen-med-gratis-sfo.22744.aspx",
+   "read_on": "2026-12-24"
+  },
+  "sfo2": {
+   "publisher": "Bodø kommune",
+   "title": "Ber bystyret om fullmakt i SFO-sak, desember 2026",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/ber-bystyret-om-fullmakt-i-sfo-sak.22555.aspx",
+   "read_on": "2026-12-24"
+  },
+  "plan": {
+   "publisher": "Bodø kommune",
+   "title": "Høring: Detaljregulering for nytt sykehjem",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/horing-og-offentlig-ettersyn-detaljregulering-for-nytt-sykehjem.22253.aspx",
+   "read_on": "2026-12-24"
+  },
+  "31m": {
+   "publisher": "Bodø kommune",
+   "title": "Bodø kommune og Nordlandssykehuset får penger til nye helsetjenester",
+   "url": "https://bodo.kommune.no/aktuelt/nyheter/bodo-kommune-og-nordlandssykehuset-far-31-millioner-kroner-til-nye-helsetjenester.19606.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -171,7 +171,15 @@ def national(code: str, everything: Mapping[str, Any]) -> tuple[dict[str, dict[s
         r = live(code)["robek"]
         facts["robek"] = {"source": "robek", "statement": f"{own['name']} sto i ROBEK, registeret over kommuner i økonomisk ubalanse, {_day(r['as_of'])}."}
         sources["robek"] = {"publisher": r["read_from"], "title": "Kommuner i ROBEK, gjengitt etter departementets register", "url": r["read_from_url"], "read_on": r["read_on"]}
+    for r in answers(code):
+        facts[r["id"]] = {"source": "dsb", "statement": f"{own['name']} svarte selv i {r['period']} på spørsmålet «{r['asked']}»: {r['text']}."}
     return facts, sources, behind
+
+
+def answers(code: str) -> list[dict[str, Any]]:
+    """What the kommune itself answered DSB about preparedness, as the build has it (#733). A question it did not answer is not here: that is never a no."""
+    return [{"id": r["id"], "asked": r["asked"], "period": f["period"], "text": f["text"], "note": r.get("note"), "ties": r.get("ties") or []}
+            for r in live(code).get("outlook") or [] if r.get("basis") == "self_reported" and r["publisher"].endswith("(DSB)") for f in r["figures"][:1] if f.get("text")]
 
 
 def _day(iso: str) -> str:
@@ -438,9 +446,17 @@ def sheet(code: str, everything: Mapping[str, Any]) -> None:
     for name in names:
         if f := figures.of(name, code):
             print(f"{name}: {f.statement} -> «{f.text}»")
+    told = {r["id"]: r for r in answers(code)}
     print("\n## National facts (id: statement ## the numbers behind, for you, never to be written)")
     for name, fact in facts.items():
-        print(f"{name}: {fact['statement']}" + (f" ## {behind[name]}" if name in behind else ""))
+        if name not in told:
+            print(f"{name}: {fact['statement']}" + (f" ## {behind[name]}" if name in behind else ""))
+    if told:
+        print("\n## The kommune's own answers to DSB on preparedness (id: statement ## what the rules or DSB say; AI made the tie, unreviewed)\n"
+              "Told as what the kommune answered, never as what is so, and never as a breach of a rule. A question that is missing was not answered: that is not a no.")
+        for name, r in told.items():
+            says = "; ".join(f"{t['document_short_title']} § {t['section_number']}: «{t['quote']}»" if t["kind"] == "law" else f"DSB's advice: «{t['quote']}»" for t in r["ties"] if r["text"] in t["answers"])
+            print(f"{name}: {facts[name]['statement']}" + (f" ({r['note']})" if r["note"] else "") + (f" ## {says}" if says else ""))
     if g := whole.get("state_grants"):
         print(f"\n## The state's general grant in 2027 (1 000 kr; for you, never to be written)\nproposed in October {g['proposed']}, after Stortinget's vote {g['rammetilskudd']}, change {g['change']}, "
               f"of it for new tasks and lower tax {g['change'] - g['per_resident'] - g['schools'] - g['correction']}")

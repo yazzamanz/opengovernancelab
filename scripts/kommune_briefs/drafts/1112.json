@@ -1,0 +1,466 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag og formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-24"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Tre store bygg på tre år. Sparepengene mer enn halveres og faller under målet.",
+  "facts": [
+   "lu-bygg",
+   "lu-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Planen har nytt skolebygg og oppussing av rådhuset i 2028 og arbeid på omsorgssenteret i 2030. Sparepengene, disposisjonsfondet, mer enn halveres fra 2027 til 2030 og ender under kommunens eget mål.",
+   "facts": [
+    "lu-bygg",
+    "lu-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er positivt i 2027, men negativt i 2028 og 2029. Målet for resultatet nås ikke noe år.",
+   "facts": [
+    "lu-res"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Tilskuddet for bosatte flyktninger er ventet å bli mer enn halvert fra 2027 til 2030. Følger ikke utgiftene med ned, må den vanlige driften ta resten.",
+   "facts": [
+    "lu-flykt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Gjelden er lav, så dere har noe å gå på. Det som mangler, er overskudd i driften og folk til å gjøre jobben.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "lu-res",
+    "lu-folk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nytt skolebygg på Nygård",
+   "when": "Riving sommeren 2028, klart høsten 2029",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et gammelt bygg på Nygård barneskole skal rives og erstattes. Kulturskolen skal flytte inn på samme sted.",
+    "facts": [
+     "lu-nygard"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tallet på barn fra 6 til 15 år i Lund er ventet å gå fra {pop:6-15:2026} til {pop:6-15:2030} i 2030 og {pop:6-15:2040} i 2040. Størrelsen på bygget bør tåle det.",
+    "facts": [
+     "pop:6-15:2026",
+     "pop:6-15:2030",
+     "pop:6-15:2040",
+     "lu-nygard"
+    ]
+   }
+  },
+  {
+   "title": "Høyere gebyr for vann og avløp",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Gebyrene øker med rundt en tidel i 2027, og det er lagt opp til mer hvert år til 2030. Kommunen har pålegg om et nytt renseanlegg, men tidsplanen er ikke satt.",
+    "facts": [
+     "lu-gebyr",
+     "lu-rense"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Økningene dekker tidligere underskudd og planlegging. Når selve anlegget skal betales, må gebyret for avløp opp igjen. Si det til innbyggerne nå.",
+    "facts": [
+     "lu-gebyr",
+     "lu-rense"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for bruk av arealene",
+   "when": "Gjelder 2027–2039",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vedtok arealdelen 10. desember 2026. Forslag om nye utbyggingsområder må begrunnes tydeligere, og områder som blir liggende ubrukt, kan bli tatt ut.",
+    "facts": [
+     "lu-areal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Finn ut hvilke tomter som faktisk blir bygget på. Det trengs også når flere eldre vil ha en lettstelt bolig.",
+    "facts": [
+     "lu-areal",
+     "pop:80+:2040"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "De eldre kommer før bygget er klart",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030. Først det året er arbeidet på omsorgssenteret planlagt å starte. Veksten må altså møtes i dagens bygg og i folks egne hjem.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "lu-omsorg"
+   ]
+  },
+  {
+   "title": "Færre å ansette, og høyt sykefravær",
+   "kind": "analyse",
+   "text": "I dag er det {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre. I 2040 er det {per80:2040}. Kommunen sliter alt med å få søkere til noen stillinger, og sykefraværet er over målet. Hver ansatt som blir, teller mer.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "lu-folk",
+    "lu-syk"
+   ]
+  },
+  {
+   "title": "Avløp koster alt mer enn i landet",
+   "kind": "analyse",
+   "text": "SSB viser at avløpsgebyret er høyere enn i landet, og at ikke noe av avløpsnettet er fornyet. Regningen for nytt renseanlegg kommer på toppen av det. Rør og anlegg bør planlegges sammen.",
+   "facts": [
+    "gebyr",
+    "ror",
+    "lu-rense"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor mange elever skal det nye skolebygget romme?",
+   "when": "Før prosjekteringen i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at skole er svært dyrt i Lund, og at en omlegging av strukturen kan senke utgiftene vesentlig. Svaret påvirker hvor stort bygget må være.",
+    "facts": [
+     "lu-skole",
+     "lu-nygard"
+    ]
+   },
+   "options": [
+    {
+     "field": "Skole",
+     "title": "Avklar hvilke skoler dere skal ha, før bygget tegnes",
+     "gives": "Dere bygger i riktig størrelse.",
+     "costs": "Saken vekker sterke følelser og kan forsinke byggestarten.",
+     "facts": [
+      "lu-skole",
+      "pop:6-15:2040"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Lag rom som skole, kulturskole og lag kan dele",
+     "gives": "Rommene brukes hele dagen, også når elevtallet faller.",
+     "costs": "Deling krever faste avtaler, renhold og tilsyn.",
+     "facts": [
+      "lu-nygard"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "La små skoler dele lærere på skjerm i noen fag",
+     "gives": "Kan gi elevene fagfolk som er vanskelige å få tak i.",
+     "costs": "Passer bare for deler av undervisningen.",
+     "facts": [
+      "lu-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor lavt kan sparepengene gå?",
+   "when": "Før rådhuset lyses ut",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet vil starte på rådhuset tidlig i 2028 bare hvis økonomien og tilbudene tilsier det. Da trengs en grense dere er enige om.",
+    "facts": [
+     "lu-radhus",
+     "lu-fond"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem en nedre grense for fondet før kontrakter skrives",
+     "gives": "Gir et klart ja eller nei når prisene kommer.",
+     "costs": "Et prosjekt kan bli stanset sent.",
+     "facts": [
+      "lu-fond"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Del rådhuset i to: sikkerhet først, resten senere",
+     "gives": "Brannvarsling og luft kommer på plass uansett.",
+     "costs": "To runder kan bli dyrere enn én.",
+     "facts": [
+      "lu-radhus2"
+     ]
+    },
+    {
+     "field": "Klima",
+     "title": "Søk støtte til å spare energi i de samme byggene",
+     "gives": "Lavere strømregning og mindre lån.",
+     "costs": "Søknader tar tid, og svaret er usikkert.",
+     "facts": [
+      "lu-energi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan klarer omsorgen seg fram til 2030?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Formannskapet kaller behovet for større fellesstue på omsorgssenteret presserende og vil vite om den kan komme før.",
+    "facts": [
+     "lu-stua",
+     "lu-omsorg"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn når nattevaktene samles i ett team",
+     "gives": "Færre faste runder og mer ro for dem som sover.",
+     "costs": "Utstyret må virke hver natt, og noen må rykke ut.",
+     "facts": [
+      "lu-natt"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi trening hjemme tidlig, sammen med frisklivstilbudet",
+     "gives": "Flere kan klare seg selv lenger.",
+     "costs": "Virkningen på utgiftene er usikker.",
+     "facts": [
+      "lu-frisk"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Lær opp folk utenfor arbeidslivet til enkle oppgaver i omsorgen",
+     "gives": "Avlaster fagfolk og gir flere en jobb.",
+     "costs": "Krever veiledere og tid i starten.",
+     "facts": [
+      "lu-arbeid"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag og formannskapets vedtak av 24. november 2026, men ikke funnet kommunestyrets budsjettvedtak. Møtet var satt til 10. desember.",
+  "Etter 2027 er inntektene i planen holdt fast. Tallene for 2028 til 2030 er derfor usikre.",
+  "Rådhuset, skolen og omsorgssenteret har foreløpige priser.",
+  "Lund er liten, så noen få familier kan endre barnetallet."
+ ],
+ "own_facts": {
+  "lu-bygg": {
+   "source": "lu-plan",
+   "statement": "Investeringsplanen har rådhuset og nytt bygg på Nygård barneskole i 2028 og oppgradering av omsorgssenteret i 2030. De tre er de klart største prosjektene.",
+   "quotes": [
+    "Hovedprosjekt Nygård barneskole – bygg 75",
+    "Oppgradering rådhuset",
+    "Det legges opp til planlegging og prosjektering av nødvendige tiltak ved omsorgssenteret",
+    "Det foreslås blant annet betydelige investeringer i 2028 og"
+   ]
+  },
+  "lu-fond": {
+   "source": "lu-plan",
+   "statement": "Disposisjonsfondet er ventet å bli mer enn halvert fra 2027 til 2030 og er da under kommunens eget mål.",
+   "quotes": [
+    "Disposisjonsfond* 7% 11,72 % 7,34 % 7,17 % 5,04 %",
+    "Disposisjonsfond i mill. kr* variabelt 47,7 29,8 28,9 20,3"
+   ]
+  },
+  "lu-res": {
+   "source": "lu-plan",
+   "statement": "Netto driftsresultat er positivt i 2027 og negativt i 2028 og 2029. Kommunens mål nås ikke noe år i planen.",
+   "quotes": [
+    "Netto driftsresultat 1,75 % 1,19 % -0,67 % -0,19 % 0,39 %",
+    "Måltallet på 1,75 % nås ikke i noen av årene i planperioden"
+   ]
+  },
+  "lu-nygard": {
+   "source": "lu-plan",
+   "statement": "Et gammelt bygg på Nygård barneskole skal rives fra sommeren 2028. Et nytt skolebygg skal stå klart til skolestart høsten 2029, og kulturskolen flyttes dit.",
+   "quotes": [
+    "Bygg 75 rives og erstattes med et nytt skolebygg.",
+    "skoleferien sommeren 2028, med en estimert byggetid på om lag 14 måneder. Målet er at",
+    "det nye bygget skal stå klart til skolestart høsten 2029.",
+    "samlokaliseres med Nygård barneskole ved at virksomheten flyttes fra Huset."
+   ]
+  },
+  "lu-gebyr": {
+   "source": "lu-plan",
+   "statement": "Gebyrene for vann og avløp er foreslått økt med rundt en tidel i 2027, og videre hvert år til 2030. Tidligere underskudd skal dekkes, og planlegging fra 2028 er en viktig årsak.",
+   "quotes": [
+    "Gebyrer for vann: økes 10 %",
+    "Gebyrer for avløp: økes 10 %",
+    "følgende satser: 10 % 10 % 10 % 10 %",
+    "driftskostnader i planperioden og er en viktig årsak til den foreslåtte gebyrutviklingen.",
+    "Kommunen har ved inngangen til planperioden fremførbare underskudd på"
+   ]
+  },
+  "lu-rense": {
+   "source": "lu-plan",
+   "statement": "Kommunen har pålegg om å bygge nytt renseanlegg for avløp. Tidsplanen er ikke fastsatt. Når det bygges, må gebyrene for avløp øke for å dekke kostnadene.",
+   "quotes": [
+    "Kommunedirektøren vurderer pålegget om å bygge nytt kloakkrenseanlegg som et absolutt",
+    "krav fra myndighetenes side. Det er ikke fastsatt noe konkret mht. tidsplan.",
+    "må økes for å dekke inn de økte kostnadene."
+   ]
+  },
+  "lu-areal": {
+   "source": "lu-areal",
+   "statement": "Kommunestyret vedtok kommuneplanens arealdel 10. desember 2026. Nye utbyggingsområder må begrunnes tydeligere, og områder som ikke lenger er nødvendige, kan bli tilbakeført.",
+   "quotes": [
+    "Lund kommunestyre vedtok 10. desember 2026 kommuneplanens arealdel for perioden 2027–2039.",
+    "Samtidig vil framtidige forslag om nye utbyggingsområder måtte begrunnes tydeligere.",
+    "Områder som ikke lenger er nødvendige eller egnet for utbygging, kan bli vurdert tilbakeført til landbruks-, natur- og friluftsformål."
+   ]
+  },
+  "lu-omsorg": {
+   "source": "lu-plan",
+   "statement": "Tiltakene på omsorgssenteret skal planlegges fram mot 2030, med mål om byggestart det året.",
+   "quotes": [
+    "frem mot 2030, med mål om byggestart samme år."
+   ]
+  },
+  "lu-folk": {
+   "source": "lu-plan",
+   "statement": "Kommunen har utfordringer med å få nok kvalifiserte søkere i skole, barnehage og helse og omsorg. Noen faste stillinger er dekket midlertidig fordi få søkte.",
+   "quotes": [
+    "opplever enkelte utfordringer innen skole, barnehage og helse- og omsorgssektoren.",
+    "resultat av få søkere med rett kompetanse er stillingene dekket med"
+   ]
+  },
+  "lu-syk": {
+   "source": "lu-plan",
+   "statement": "Sykefraværet har vært jevnt høyt de siste årene og er høyere enn kommunens mål.",
+   "quotes": [
+    "Sykefraværet har vært jevnt høyt de siste årene, og er høyere enn kommunens målsetting"
+   ]
+  },
+  "lu-flykt": {
+   "source": "lu-plan",
+   "statement": "Tilskuddet for bosatte flyktninger er budsjettert til under halvparten i 2030 av det det er i 2027. Utgiftene må følge etter, skriver kommunen.",
+   "quotes": [
+    "TNOK 9 500 6 200 4 600 4 400",
+    "Dersom utgiftene ikke reduseres i takt med bortfallet av integreringstilskudd, vil dette",
+    "medføre en økende netto belastning på kommunens ordinære driftsramme."
+   ]
+  },
+  "lu-skole": {
+   "source": "lu-plan",
+   "statement": "Kommunedirektøren foreslo ingen vesentlige endringer i skolen for 2027, men skriver at området er svært dyrt og at en omlegging av strukturen kan senke utgiftene vesentlig.",
+   "quotes": [
+    "Kommunedirektøren har ikke lagt opp til vesentlige endringer innenfor skole i sitt forslag til",
+    "kostnadskrevende område der kommunen kan redusere sine driftsutgifter i vesentlig grad",
+    "ved strukturelle omlegginger."
+   ]
+  },
+  "lu-radhus": {
+   "source": "lu-flertall",
+   "statement": "Forslaget som fikk flertall i formannskapet, vil lyse ut rådhuset i 2027 og starte tidlig i 2028 dersom økonomirapporten og tilbudene viser at det er forsvarlig.",
+   "quotes": [
+    "gjennomføres i 2027, med mulighet for oppstart tidlig i 2028 dersom",
+    "økonomirapporten for 2. tertial og innkomne tilbud tilsier at dette er"
+   ]
+  },
+  "lu-radhus2": {
+   "source": "lu-plan",
+   "statement": "Deler av rådhuset oppfyller ikke krav til sikkerhet og arbeidsmiljø. Brannvarsling mangler, og ventilasjonen virker ikke godt nok.",
+   "quotes": [
+    "bygget tilfredsstiller ikke grunnleggende krav til sikkerhet og arbeidsmiljø, blant annet som",
+    "følge av manglende brannvarslingsanlegg og ventilasjon som ikke fungerer"
+   ]
+  },
+  "lu-energi": {
+   "source": "lu-flertall",
+   "statement": "Flertallet i formannskapet ber om en plan for å spare energi i kommunens bygg. Prosjekter som kan få støtte utenfra, skal komme først.",
+   "quotes": [
+    "Kommunedirektøren bes utrede og fremme en handlingsplan for",
+    "HØP 2028-2031. Prosjekter som kan utløse eksterne tilskudd skal prioriteres."
+   ]
+  },
+  "lu-stua": {
+   "source": "lu-flertall",
+   "statement": "Flertallet i formannskapet kaller behovet for å utvide «Stua» ved omsorgssenteret presserende og ber om en utredning av om det kan skje tidligere.",
+   "quotes": [
+    "Behovet for utvidelse av «Stua» ved Omsorgssenteret er presserende.",
+    "Kommunedirektøren bes snarest utrede om utvidelsen eventuelt kan"
+   ]
+  },
+  "lu-natt": {
+   "source": "lu-plan",
+   "statement": "Nattevaktene skal organiseres i ett team med tre baser. Kommunen vil bruke mer velferdsteknologi.",
+   "quotes": [
+    "Nattevaktene skal organiseres i ett team, med tre baser: Sykehjem, Haukland og",
+    "Bruken av velferdsteknologi skal økes i årene som kommer"
+   ]
+  },
+  "lu-frisk": {
+   "source": "lu-flertall",
+   "statement": "Flertallet i formannskapet vil styrke folkehelse- og frisklivsarbeidet.",
+   "quotes": [
+    "Den overførte ressursen benyttes til å styrke kommunens folkehelse- og"
+   ]
+  },
+  "lu-arbeid": {
+   "source": "lu-plan",
+   "statement": "Kommunen har et eget prosjekt, «Flere i arbeid», for innbyggere som står utenfor arbeidslivet.",
+   "quotes": [
+    "også igangsatt et prosjekt for å få innbyggere som står utenfor arbeidslivet, inn i jobb.",
+    "Gjennom kommunens eget prosjekt «Flere i arbeid» har det nå startet opp to"
+   ]
+  }
+ },
+ "own_sources": {
+  "lu-plan": {
+   "publisher": "Lund kommune",
+   "title": "Handlings- og økonomiplan 2027–2030 med årsbudsjett 2027, kommunedirektørens forslag",
+   "url": "https://www.lund.kommune.no/getfile.php/5513571.2704.nmakp7jk7lllam/HANDLINGS+OG+%C3%98KONOMIPLAN+2027-2030+MED+%C3%85RSBUDSJETT+2027+Lund+kommune+11.11.pdf",
+   "read_on": "2026-12-24"
+  },
+  "lu-flertall": {
+   "publisher": "Lund kommune",
+   "title": "Forslag fra Ap, KrF, Sp og en uavhengig representant, vedtatt i formannskapet 24. november 2026",
+   "url": "https://www.lund.kommune.no/getfile.php/5514636.2704.bia7ptjkabq7tl/formannskapet.pdf",
+   "read_on": "2026-12-24"
+  },
+  "lu-areal": {
+   "publisher": "Lund kommune",
+   "title": "Ny kommuneplan vedtatt, 10. desember 2026",
+   "url": "https://www.lund.kommune.no/ny-kommuneplan-vedtatt-oekt-fokus-paa-hvordan-vi-bruker-arealene-vaare.6758799-515633.html",
+   "read_on": "2026-12-24"
+  }
+ }
+}

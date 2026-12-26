@@ -175,3 +175,12 @@ def test_a_pdf_is_kept_as_it_lies_and_column_by_column_so_that_a_quote_from_a_pa
     brief.fetch("4032", "https://example.no/plan.pdf")
     texts = brief.pages("4032")[brief.address("https://example.no/plan.pdf")]
     assert len(texts) == 2 and brief.find("Kommunen skal spare penger.", texts) and brief.find("Kommunen skal Andre ord", texts)
+
+
+def test_what_the_kommune_answered_is_told_as_its_answer_and_a_question_without_one_is_left_out(monkeypatch):   # issue #733
+    def asked(name: str, **figure: str | None) -> dict:
+        return {"id": name, "asked": "Har kommunen øvd?", "basis": "self_reported", "publisher": "Direktoratet for samfunnssikkerhet og beredskap (DSB)", "figures": [{"period": "2026", "text": None, "mark": None, **figure}], "ties": []}
+    monkeypatch.setattr(brief, "live", lambda code: {"outlook": [asked("dsb-ku-a", text="Nei"), asked("dsb-ku-b", mark="Ikke besvart"), {**asked("else", text="Ja"), "basis": "measured"}]})
+    monkeypatch.setattr(brief, "_kostra", lambda table: {})
+    facts = brief.national("4032", brief.listed())[0]
+    assert facts["dsb-ku-a"]["statement"] == "Fyresdal svarte selv i 2026 på spørsmålet «Har kommunen øvd?»: Nei." and not {"dsb-ku-b", "else"} & set(facts)
