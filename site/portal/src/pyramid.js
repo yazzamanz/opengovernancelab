@@ -162,7 +162,7 @@ const pyramidView = (() => {
         if (j === chosen) { g.strokeStyle = colour.ink; g.lineWidth = 2.5; g.stroke(); } }
       label(cut(nodes[chosen].name, 44) + (nodes[chosen].unreviewed ? " · ikke validert" : ""), from[0] + 12, from[1] - 10, { bold: true, size: 15, always: true });
     }
-    const feet = faces.filter(f => f.front).map(f => { const part = f.parts[f.parts.length >> 1], middle = (f.parts[0].from + f.parts.at(-1).to) / 2; return [f, see(corner(part, 1.14, middle))]; }).sort((a, b) => a[0].s.widened - b[0].s.widened || b[1][1] - a[1][1]);  // the nearest side gets its name first, and the narrowest sides last
+    const feet = faces.filter(f => f.front).map(f => { const part = f.parts[f.parts.length >> 1], middle = (f.parts[0].from + f.parts.at(-1).to) / 2; return [f, see(corner(part, 1.14, middle))]; }).sort((a, b) => (b[0].s.i === side) - (a[0].s.i === side) || a[0].s.widened - b[0].s.widened || b[1][1] - a[1][1]);  // the chosen side gets its name first, then the nearest, and the narrowest sides last
     for (const [f, p] of feet) {
       const low = f.q[3], end = low[f.parts.length], size = W < 500 ? 12 : 14;
       if (side !== f.s.i && Math.hypot(low[0][0] - end[0], low[0][1] - end[1]) < (f.s.widened ? 9 : 26)) continue;
@@ -285,10 +285,10 @@ const pyramidView = (() => {
   const shareOf = s => (Math.round(s.share * 1000) / 10).toLocaleString("nb-NO", { minimumFractionDigits: 1 }) + " %";
   // What the width of a side means, what is counted, and which sides are drawn wider than their share.
   function widthWords() {
-    const paid = body.data.budget, all = sides.filter(s => s.amount !== null), thin = all.filter(s => s.widened), none = sides.filter(s => s.amount === null && body.data.ministries.includes(s.whole)), names = some => some.map(s => s.name).join(", ").replace(/, ([^,]*)$/, " og $1");
+    const paid = body.data.budget, all = sides.filter(s => s.amount !== null), thin = all.filter(s => s.widened), none = sides.filter(s => s.amount === null && body.data.ministries.includes(s.whole)), loose = sides.find(s => !body.data.ministries.includes(s.whole)), names = some => some.map(s => s.name).join(", ").replace(/, ([^,]*)$/, " og $1");
     if (!paid) return el("p", { class: "xnote" }, "Vi fikk ikke hentet statsbudsjettet. Bredden på hver side følger derfor hvor mye som ligger på den.");
-    return [el("p", {}, `Bredden på hver side viser hvor stor del av statsbudsjettet for ${paid.year} departementet har. Budsjettet er på ${kroner(all.reduce((sum, s) => sum + s.amount, 0) / 1000)}. Pensjoner og andre utgifter i folketrygden er med. Lån og overføringen til oljefondet er ikke med.`),
-      thin.length || none.length ? el("p", { class: "xnote" }, thin.length ? `${names(thin)} er tegnet bredere enn andelen sin, så de kan ses og trykkes på.` : "", none.length ? ` ${names(none)} har ikke eget tall her, og er tegnet like smalt. Utgiftene står hos Finansdepartementet i statsregnskapet.` : "") : null];
+    return [el("p", {}, `Bredden på hver side viser hvor stor del av statsbudsjettet for ${paid.year} departementet har. Budsjettet er på ${kroner(all.reduce((sum, s) => sum + s.amount, 0) / 1000)}. Pensjoner og andre utgifter i folketrygden er med. Lån og overføringen til oljefondet er ikke med. Bredden sier bare hvor mye penger departementet har på budsjettet. Den sier ikke hvor viktig departementet er, eller hvor mye regelverk det har.`),
+      thin.length || none.length || loose ? el("p", { class: "xnote" }, thin.length ? `${names(thin)} er tegnet bredere enn andelen sin, så de kan ses og trykkes på.` : "", none.length ? ` ${names(none)} har ikke eget tall her, og er tegnet like smalt. Utgiftene står hos Finansdepartementet i statsregnskapet.` : "", loose ? ` «${loose.name}» er ikke et departement, og er også tegnet like smalt.` : "") : null];
   }
   function crossingWords() {
     const on = nodes.filter(n => n.onLaw).length, cross = nodes.filter(n => n.crosses).length;

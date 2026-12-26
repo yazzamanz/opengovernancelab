@@ -47,6 +47,8 @@ def test_without_a_budget_the_width_follows_what_stands_on_the_side():
 def test_the_page_says_what_the_width_means_and_what_is_left_out():
     assert "Bredden på hver side viser hvor stor del av statsbudsjettet" in JS and "Lån og overføringen til oljefondet er ikke med." in JS and "folketrygden er med" in JS
     assert "er tegnet bredere enn andelen sin" in JS and "Vi fikk ikke hentet statsbudsjettet." in JS and "Utgiftene står hos Finansdepartementet i statsregnskapet." in JS
+    assert "Bredden sier bare hvor mye penger departementet har på budsjettet. Den sier ikke hvor viktig departementet er, eller hvor mye regelverk det har." in JS
+    assert "er ikke et departement, og er også tegnet like smalt." in JS and "(b[0].s.i === side) - (a[0].s.i === side)" in JS   # the chosen side keeps its name on a small screen
     assert re.search(r'"#departementer/" \+ enc\(s\.whole\) \+ "/budsjett"', JS)
 
 
