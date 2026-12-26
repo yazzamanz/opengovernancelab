@@ -98,7 +98,8 @@ _NAME_RE = re.compile(
 _NO_NAME_RE = re.compile(r"Jan Mayen|Bouvetøya, Peter|Peter Is?\b|Joseph II\b|Otto DF|Karl Fischer|Pedro Xim|Henri Bouschet|Victor (?:Conibear|Rat)|Per Second|Edward Island|Lise Diplomasi|Louis Joseph")
 # Texts where an AI session read each of the names the rule finds (23 December 2026), by the ruling on what may be shown in
 # #535: the reason, and a mark of each name (``mark_of``), so that no name stands here. A name that is not marked holds the
-# text back, and so does a name in a text that has no line here.
+# text back, and so does a name in a text that has no line here. This is the one list of names that may be shown; the lines
+# for bills and recommendations are read by ``kudos.people``.
 NAMES_READ: dict[str, tuple[str, str]] = {
     # (a) long dead, named in the regulation's own history
     "forskrift:2005-11-22-1468:kapittel-1": ("a: the history of a protected designation", "217ea1fd 319507f6"),
@@ -118,6 +119,42 @@ NAMES_READ: dict[str, tuple[str, str]] = {
     "forskrift:2012-10-17-976:kapittel-1": ("b: an author of a cited work", "34f34510 70eb8113 268b2720"),
     "forskrift:2013-04-08-391:kapittel-7-kapittel-4-kapittel-1-kapittel-1": ("b: the publisher and an author of cited works", "8d1c1981 61bf8ed9"),
     "forskrift:2017-12-22-2384:kapittel-15-kapittel-2": ("b: the authors of a textbook", "f19870c0 661529ff f6733e1a 7d165412"),
+    # Surnames cited with a year or a work in a government's bill or a Storting recommendation (issue #656): the marks are of the surname.
+    # The key is the document (``kudos.people.document_of``), and a line opens for that document only.
+    "prop:107 L (2017-2018)": ("b: author of a published work cited in Prop. 107 L (2017–2018)", "1e6cf748 8034659e 08d4d60b"),
+    "ot_prp:44 (2001-2002)": ("b: author of a published work cited in Ot.prp. nr. 44 (2001–2002)", "09d89058 a3a190b0 5290f81c"),
+    "ot_prp:58 (2001-2002)": ("b: author of a published work cited in Ot.prp. nr. 58 (2001–2002)", "bd84c662"),
+    "ot_prp:52 (2002-2003)": ("b: author of a published work cited in Ot.prp. nr. 52 (2002–2003)", "f496956c 80be11ea"),
+    "ot_prp:27 (2003-2004)": ("b: author of a published work cited in Ot.prp. nr. 27 (2003–2004)", "a18a36d2"),
+    "ot_prp:90 (2003-2004)": ("b: author of a published work cited in Ot.prp. nr. 90 (2003–2004)", "4b044bab"),
+    "ot_prp:55 (2005-2006)": ("b: author of a published work cited in Ot.prp. nr. 55 (2005–2006)", "c3762dfa"),
+    "ot_prp:74 (2005-2006)": ("b: author of a published work cited in Ot.prp. nr. 74 (2005–2006)", "cd710727 16c183a3"),
+    "ot_prp:55 (2006-2007)": ("b: author of a published work cited in Ot.prp. nr. 55 (2006–2007)", "53138cab 3d0f7786"),
+    "ot_prp:8 (2007-2008)": ("b: author of a published work cited in Ot.prp. nr. 8 (2007–2008)", "e0f41fac ad4a2db0"),
+    "ot_prp:110 (2008-2009)": ("b: author of a published work cited in Ot.prp. nr. 110 (2008–2009)", "e91fa1ac 1e6cf748"),
+    "prop:65 L (2009-2010)": ("o: members of a government-appointed law committee, whose proposal Prop. 65 L (2009–2010) cites", "0e4cc8e4 32d28579 946418c4 e19cd51d"),
+    "prop:102 LS (2014-2015)": ("b: author of a published work cited in Prop. 102 LS (2014–2015)", "bf3a2e25"),
+    "prop:88 L (2015-2016)": ("b: author of a published work cited in Prop. 88 L (2015–2016)", "a6200945 7dafd7bc 4f3f581c 4b044bab"),
+    "prop:6 L (2016-2017)": ("b: author of a published work cited in Prop. 6 L (2016–2017)", "664a238f"),
+    "prop:88 L (2016-2017)": ("b: author of a published work cited in Prop. 88 L (2016–2017)", "a3193679 f75685fe"),
+    "prop:44 L (2018-2019)": ("b: author of a published work cited in Prop. 44 L (2018–2019)", "5d9f7063 0152bf97 af738b19 f273c1b5"),
+    "prop:142 L (2018-2019)": ("b: author of a published work cited in Prop. 142 L (2018–2019)", "30dd5ff3 f496956c 80be11ea"),
+    "prop:75 L (2019-2020)": ("b: author of a published work cited in Prop. 75 L (2019–2020)", "0df386de 14cb78d8"),
+    "prop:234 L (2020-2021)": ("b: author of a published work cited in Prop. 234 L (2020–2021)", "9ae3a6d9"),
+    "prop:66 LS (2021-2022)": ("b: author of a published work cited in Prop. 66 LS (2021–2022)", "1207bbe0"),
+    "prop:117 L (2024-2025)": ("b: author of a published work cited in Prop. 117 L (2024–2025)", "c8ed08ef"),
+    "prop:3 L (2025-2026)": ("b: author of a published work cited in Prop. 3 L (2025–2026)", "fb68dd9d"),
+    "prop:56 L (2025-2026)": ("b: author of a published work cited in Prop. 56 L (2025–2026)", "37380791 0df386de 14cb78d8"),
+    "innst:92 (2016-2017)": ("b: professors cited in Innst. 92 L (2016–2017): for newspaper statements, and for a page of a work", "6b1ac832 df0d4363 9f542590 4b044bab"),
+    "innst:270 (2018-2019)": ("b: author of a published work cited in Innst. 270 L (2018–2019)", "3da80cb3 af738b19"),
+    "innst:461 (2012-2013)": ("b: author of a published work cited in Innst. 461 L (2012–2013)", "c8ed08ef"),
+    "innst:347 (2015-2016)": ("b: author of a published work cited in Innst. 347 L (2015–2016)", "4b044bab"),
+    "ot_prp:22 (2008-2009)": ("b: author of a published work cited in Ot.prp. nr. 22 (2008–2009)", "e0f41fac ad4a2db0"),
+    "ot_prp:46 (2008-2009)": ("b: author of a published work cited in Ot.prp. nr. 46 (2008–2009)", "c3762dfa"),
+    "prop:82 L (2017-2018)": ("b: author of a published work cited in Prop. 82 L (2017–2018)", "bf3a2e25"),
+    "prop:135 L (2018-2019)": ("b: author of a published work cited in Prop. 135 L (2018–2019)", "c3762dfa"),
+    "prop:146 L (2020-2021)": ("b: author of a published work cited in Prop. 146 L (2020–2021)", "80be11ea"),
+    "prop:61 L (2025-2026)": ("b: author of a published work cited in Prop. 61 L (2025–2026)", "bf3a2e25"),
     # (c) a plainly invented name
     "forskrift:2009-12-21-1743:kapittel-12": ("c: the master in a sample message, by the names lawyers use in examples", "d3a6ee79 2023bb90"),
     # (o) named in an official role in an official text (contract, rule 7 on names)

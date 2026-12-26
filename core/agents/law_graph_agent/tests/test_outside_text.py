@@ -238,7 +238,7 @@ def test_every_line_of_the_list_says_why():
         assert len(why) > 20 and re.fullmatch(r"[0-9a-f]{8}(?: [0-9a-f]{8})*", marks) and key.startswith(("law:", "forskrift:")), key
         assert not set(marks.split()) & set(NAMES_READ.get(key, ("", ""))[1].split()), key   # a name is shown or it is not
     for key, (why, marks) in NAMES_READ.items():
-        assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:")), key
+        assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:", "prop:", "ot_prp:", "innst:")), key
 
 
 def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:
