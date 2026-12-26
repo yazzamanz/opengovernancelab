@@ -12,9 +12,11 @@ header of fields (``<dd class="...">``):
   hjemmel i lov ...``.
 
 Only what the header says is kept. **Who made it** is the words after "Fastsatt av" (or "Fastsett av", "Vedtatt av")
-up to the date, as written; a regulation made "ved kgl.res." has none. **The level** is ``kommune`` or
+up to the date, as written; where several bodies share one date, all of them are kept. A regulation made "ved
+kgl.res." has none. **The level** is ``kommune`` or
 ``fylkeskommune`` only when those words hold the name of one of their bodies (kommunestyre, bystyre, fylkesting and
-the like, see ``LEVEL``); anything else, a directorate or a Statsforvalter, is left empty. **The kommune** is the
+the like, see ``LEVEL``); anything else, a directorate or a Statsforvalter, is left empty, and so is a line that
+names a body of the state first. **The kommune** is the
 name in "Gjelder for" when that names exactly one kommune and the level is ``kommune``. The pack gives no kommune
 number, and none is made here.
 """
@@ -66,12 +68,21 @@ def issuer(line: str | None) -> str | None:
     return _WITH_BASIS.sub("", found.group("who")).strip(" ,") if found else None
 
 
+# A body of the state. Where one is named before any body of a kommune or fylkeskommune, the regulation is not counted to them.
+_STATE = re.compile(r"fylkesmann|statsforvalt|direktorat|departement|\bstatens\b|mattilsynet|kystverket", re.IGNORECASE)
+
+
 def level(who: str | None) -> str | None:
-    """``fylkeskommune`` or ``kommune`` when the words name one of their bodies; None otherwise."""
-    for name, pattern in LEVEL:
-        if who and pattern.search(who):
-            return name
-    return None
+    """``fylkeskommune`` or ``kommune`` when the words name one of their bodies; None otherwise.
+
+    None too when a body of the state is named before the first such body: "Statsforvalteren i Innlandet i samråd med
+    Viken fylkeskommune" was not made by the fylkeskommune alone, if at all.
+    """
+    found = {name: match.start() for name, pattern in LEVEL if (match := pattern.search(who or ""))}
+    state = _STATE.search(who or "")
+    if not found or (state and state.start() < min(found.values())):
+        return None
+    return next(iter(found))  # LEVEL's order: a fylkeskommune first
 
 
 def basis(href: str) -> dict[str, Any]:

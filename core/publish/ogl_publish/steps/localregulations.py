@@ -19,7 +19,8 @@ year's pack, or one that a later regulation changes, is not thereby repealed; th
 **Counts only.** Nothing here ranks a kommune or a regulation.
 
 **Licence.** The packs are from Lovdata's open data. Lovdata's list of the files names no licence for them, so the
-input has ``licence_verified: false``, as for avd. I. The owner said on 21 December 2026 to use api.lovdata.no.
+input has ``licence_verified: false``, as for avd. I. The owner said yes on 26 December 2026 to these packs
+from api.lovdata.no.
 """
 
 from __future__ import annotations
@@ -59,9 +60,11 @@ LOCAL_REGULATION = Table(
         Column("published", description="when Lovtidend announced it, as the header writes it"),
         Column("date_in_force_raw", description="the header's 'I kraft fra', as written"),
         Column("applies_to", description="the header's 'Gjelder for', as written: a kommune, several, or a county"),
-        Column("issued_by", description="the words after 'Fastsatt av' up to the first date in the header's line (where several bodies made it, "
-                                        "the first named); empty for 'ved kgl.res.' and any line of another shape"),
-        Column("issuer_level", description="kommune or fylkeskommune when issued_by names one of their bodies; empty for a state body and anything else"),
+        Column("issued_by", description="the words after 'Fastsatt av' in the header's line, as written, up to the first date written as day, month name "
+                                        "and year (a date written another way stays in); where several bodies share that date, all of them; "
+                                        "empty for 'ved kgl.res.' and any line of another shape"),
+        Column("issuer_level", description="kommune or fylkeskommune when issued_by names one of their bodies; empty for a state body and anything else, "
+                                           "and when issued_by names a state body before the first of theirs"),
         Column("kommune_name", description="the kommune 'Gjelder for' names, when it names exactly one and the issuer is a kommune body; as the pack names it, with no number"),
         Column("kommune_county", description="the county 'Gjelder for' names with that kommune, as written then"),
         Column("legal_basis_text", description="the header's line on who made it and under which law, as written"),
@@ -154,8 +157,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     if newest:
         build.state(INPUT, as_of=newest)
 
-    build.check("local regulations: the packs of Lovtidend avd. II were read whole", len(regulations) >= FEWEST_REGULATIONS,
-                f"{len(regulations)} regulations; at least {FEWEST_REGULATIONS}")
+    build.check("local regulations: the packs of Lovtidend avd. II were read whole", len(regulations) >= options.get("fewest_local_regulations", FEWEST_REGULATIONS),
+                f"{len(regulations)} regulations; at least {options.get('fewest_local_regulations', FEWEST_REGULATIONS)}")
     build.check_none("local regulations: every id is a regulation's, dated 2001 or later, and agrees with its date",
                      [r["id"] for r in regulations if not (found := _ID.match(r["id"])) or int(found.group(1)) < FIRST_YEAR
                       or r["id"][10:20] != r["date"]])

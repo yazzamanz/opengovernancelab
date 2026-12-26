@@ -67,9 +67,23 @@ def test_a_regulation_a_state_body_made_has_no_level_and_no_kommune():
     ("Ullensaker herredstyre", "kommune"), ("Kvam heradsstyre", "kommune"), ("byrådet i Oslo kommune", "kommune"),
     ("Vestland fylkeskommune", "fylkeskommune"), ("Akershus fylkesting", "fylkeskommune"),
     ("Fylkesmannen i Nordland", None), ("Statsforvalteren i Agder", None), ("Kommunal- og distriktsdepartementet", None), (None, None),
+    # Real words from the packs: a body of the state named first, and one that only a kommune's officer is named with.
+    ("Fylkesmannen i Hedmark og Hedmark Fylkeskommune", None),
+    ("Fylkesmannen i Oslo og Akershus, Fylkesmannen i Østfold, Akershus fylkeskommune og Østfold fylkeskommune", None),
+    ("smittevernlegen i samråd med KKL i Bjørnafjorden kommune", "kommune"),
 ])
 def test_the_level_is_set_only_when_the_words_name_a_body_of_a_kommune_or_fylkeskommune(words, level):
     assert local.level(words) == level
+
+
+# lf-20210301-0608 from lovtidend-avd2-2001-2025 (26 December 2026), its header cut to the fields read here.
+STATE_WITH_ADVICE = '<header class="documentHeader" id="hode"><dl class="data-document-key-info"><dt class="legacyID">Datokode</dt><dd class="legacyID">FOR-2021-03-01-608</dd><dt class="dokid">DokumentID</dt><dd class="dokid">LTII/forskrift/2021-03-01-608</dd><dt class="appliesTo">Gjelder for</dt><dd class="appliesTo">Rendalen og Åmot kommuner, Innlandet</dd><dt class="miscInformation">Annet om dokumentet</dt><dd class="miscInformation"><strong>Hjemmel:</strong> Fastsatt av Statsforvalteren i Innlandet i samråd med Innlandet fylkeskommune 1. mars 2021 med hjemmel i forskrift 26. juni 2009 nr. 851 om fiske etter innlandsfisk mv. og fangst av kreps (innlandsfiskeforskriften) § 4, jf. lov 15. mai 1992 nr. 47 om laksefisk og innlandsfisk mv. (lakse- og innlandsfiskloven) § 34.</dd></dl></header>'
+
+
+def test_a_regulation_a_state_body_made_after_asking_a_fylkeskommune_is_not_counted_to_the_fylkeskommune():
+    r = local.read("ltii/2021/lf-20210301-0608.xml", page(STATE_WITH_ADVICE))
+    assert r["issued_by"] == "Statsforvalteren i Innlandet i samråd med Innlandet fylkeskommune"  # as written, both of them
+    assert (r["issuer_level"], r["kommune_name"]) == (None, None)
 
 
 def test_a_regulation_made_by_royal_decree_has_no_issuer_read():

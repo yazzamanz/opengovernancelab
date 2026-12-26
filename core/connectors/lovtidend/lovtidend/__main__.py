@@ -222,7 +222,7 @@ def run_local(out: Path, packs: list[Path], retrieved_at: str | None = None) -> 
         "legal_basis_links": len(bases), "legal_basis_links_to_a_section": sum(1 for b in bases if b["section_number"]),
         "legal_basis_links_not_read": sorted({b["href"] for b in bases if not b["read"]}),
         "how_the_issuer_is_read": "the words after \"Fastsatt av\" (or \"Fastsett av\", \"Vedtatt av\") up to the first date in the "
-                                  "header's line; the level only when those words name a body of a kommune or fylkeskommune",
+                                  "header's line; the level only when those words name a body of a kommune or fylkeskommune, and no body of the state before it",
         "not_covered": LOCAL_NOT_COVERED, "licence": LICENCE,
         "outputs": {"local_regulations.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
         "failures": failures, "ok": not failures,

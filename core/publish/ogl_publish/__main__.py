@@ -310,7 +310,7 @@ def _build(args: argparse.Namespace) -> int:
         steps.append(rundskrivcomments.run)  # one table for all of them
     if args.local_regulations:
         # Lovdata's open packs of Norsk Lovtidend avd. II, the local regulations (issue #276). As for avd. I, Lovdata's list of the
-        # files names no licence for them, so the licence is not marked as verified. The owner said on 21 December 2026 to use them.
+        # files names no licence for them, so the licence is not marked as verified. The owner said yes to them on 26 December 2026.
         inputs.append(Input(name=localregulations.INPUT, path=str(args.local_regulations), source="lovdata-lovtidend",
                             licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False, reuse_basis=NOT_PROTECTED, attribution=LOVTIDEND_II,
                             content_sha256=localregulations.records_sha256(args.local_regulations), sha256_covers=localregulations.COVERS))
