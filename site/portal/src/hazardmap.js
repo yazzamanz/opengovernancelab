@@ -46,6 +46,9 @@ function level(hazard, h) {
     : (hazard === "surge" ? "som en stormflo kan nå" : "som en flom kan nå") + " omtrent én gang på " + years + " år" + (climate ? ", med klimaet vi venter i år 2100" : "");
 }
 const SHORT = { in: "i sone", beyond: "i sone for noe mer sjeldent", near: "nær en sone", coarse: "kan være utsatt, ikke kartlagt nøye", open: "ikke kartlagt", unknown: "fikk ikke svar", clear: "utenfor sonene" };
+// The counties whose storm surge could not be read last time (issue #850). A place there is not known to be outside, and it is said wherever storm surge is.
+const surgeGap = c => (c.surge_missing || []).length ? "Stormflo kunne ikke leses for " + words(c.surge_missing.map(m => m.name)) + " (" + day(c.surge_missing[0].on) + ")." : null;
+const short = (hazard, h) => hazard === "surge" && h.state === "unknown" ? "ikke kjent" : SHORT[h.state];
 function said(hazard, h, kind) {
   const name = HAZARDS[hazard].toLowerCase(), asked = hazard === "clay" ? "" : " Det er mer sjeldent enn det nye " + KINDS[kind][1] + " må tåle.";
   if (h.state === "in") return [hazard === "clay" ? "Ligger i en kvikkleiresone. " + level(hazard, h) + "." : "Ligger i en sone " + level(hazard, h) + ".", h.points > 1 ? " Det gjelder " + number(h.points) + " av byggene." : ""];
@@ -53,12 +56,13 @@ function said(hazard, h, kind) {
   if (h.state === "near") return ["Ligger utenfor, men bare " + number(h.metres) + " meter fra en sone. Vi måler fra ett punkt i bygget, så en vegg kan stå nærmere."];
   if (h.state === "coarse") return ["Stedet er ikke kartlagt nøye. NVEs grove kart sier at det kan være fare for " + words(h.maps.map(m => COARSE_MAPS[m])) + ". Noen bør se nærmere på det."];
   if (h.state === "open") return [hazard === "clay" ? "Ikke i en kjent sone. Det kan likevel være kvikkleire her, for NVE har ikke funnet alt." : "Ingen har kartlagt faren for " + name + " nøye her. NVEs grove kart viser ingen fare. Det betyr ikke at stedet er trygt."];
+  if (h.state === "unknown" && hazard === "surge") return ["Ikke kjent. Kartverkets fil med stormflo for fylket kunne ikke leses, så vi vet ikke om stedet ligger i en sone."];
   if (h.state === "unknown") return ["Ikke kartlagt nøye, og vi fikk ikke svar fra NVEs grove kart. Vi vet altså ikke."];
   return [hazard === "surge" ? "Utenfor sonene Kartverket har regnet ut for hele kysten." : hazard === "clay" ? "NVE har sett på stedet og ikke funnet fare for et stort kvikkleireskred." : "Kartlagt, og utenfor sonene for det nye " + KINDS[kind][1] + " må tåle."];
 }
 // Which of flood and landslide nobody has looked into in full at this place. Storm surge is worked out for the whole coast, and quick clay can be anywhere.
 const unmapped = p => ["flood", "slide"].filter(h => ["open", "coarse", "unknown"].includes(p.hazards[h].state)).map(h => HAZARDS[h].toLowerCase());
-const tags = p => Object.entries(HAZARDS).filter(([k]) => ["in", ...LOOK_INTO].includes(p.hazards[k].state)).map(([k, name]) => el("span", { class: "tag " + (p.hazards[k].state === "in" ? "strong" : "") }, el("span", { class: "fk-swatch fk-" + k, "aria-hidden": "true" }), name + ": " + SHORT[p.hazards[k].state]));
+const tags = p => Object.entries(HAZARDS).filter(([k]) => ["in", ...LOOK_INTO, ...(k === "surge" ? ["unknown"] : [])].includes(p.hazards[k].state)).map(([k, name]) => el("span", { class: "tag " + (p.hazards[k].state === "in" ? "strong" : "") }, el("span", { class: "fk-swatch fk-" + k, "aria-hidden": "true" }), name + ": " + short(k, p.hazards[k])));
 
 const twoTraps = () => el("div", { class: "fk-traps" },
   el("p", {}, el("strong", {}, "«Ikke kartlagt» betyr ikke trygt."), " Store deler av landet er ikke kartlagt nøye. Mangler det en sone på kartet, kan det være fordi ingen har sett etter."),
@@ -180,7 +184,7 @@ function kommuneMap(k, pressed) {
   });
   const swatch = name => el("span", { class: "fk-swatch fk-" + name, "aria-hidden": "true" });
   const choose = (name, label, about) => el("label", {}, el("input", { type: "checkbox", checked: "", "data-layer": name }), swatch(name), el("span", {}, el("strong", {}, label), about ? el("span", { class: "soft" }, " " + about) : null));
-  const choices = el("fieldset", { class: "fk-choices" }, el("legend", {}, "Vis på kartet"), LEGEND.map(([name, label, about]) => choose(name, label, about)), choose("mapped", "Kartlagt nøye", "Stiplet linje rundt stedene NVE har kartlagt for flom eller skred. Utenfor linjen vet vi lite."),
+  const choices = el("fieldset", { class: "fk-choices" }, el("legend", {}, "Vis på kartet"), LEGEND.map(([name, label, about]) => choose(name, label, name === "surge" && surgeGap(k) ? about + " " + surgeGap(k) : about)), choose("mapped", "Kartlagt nøye", "Stiplet linje rundt stedene NVE har kartlagt for flom eller skred. Utenfor linjen vet vi lite."),
     (k.exposed || []).length ? choose("net", "Vei og bane i sone", "Jernbane, europavei og riksvei som ligger i en sone. Tunneler er ikke med.") : null);
   choices.addEventListener("change", event => { layers[event.target.dataset.layer].style.display = event.target.checked ? "" : "none"; });
   const key = el("ul", { class: "fk-key" }, markKey("school", "other", "Skole"), markKey("nursing_home", "other", "Sykehjem"), k.network ? markKey("hospital", "other", "Sykehus, brannstasjon, politi, rådhus eller flyplass") : null, markKey("school", "in", "Stort og fylt: i sone"), markKey("school", "look", "Stort med prikk: se nærmere på"),
@@ -210,6 +214,7 @@ function kommuneSummary(k) {
   if (!all) return [el("p", { class: "lead" }, "Vi har ikke fått plassert noen skoler eller sykehjem i " + k.name + " på kartet."), readySummary(k)];
   const parts = ["school", "nursing_home"].filter(kind => t[kind].in_any).map(kind => several(t[kind].in_any, kind));
   return [el("p", { class: "lead" }, inside ? words(parts) + " i " + k.name + " ligger i en faresone for " + words(hits.map(h => HAZARDS[h].toLowerCase())) + "." : "Ingen av skolene eller sykehjemmene i " + k.name + " ligger i en sone som er kartlagt nøye."),
+    surgeGap(k) ? el("p", {}, el("strong", {}, surgeGap(k)), " Vi vet derfor ikke om stedene i " + k.name + " kan nås av stormflo.") : null,
     el("p", {}, t.school.pupils_in ? "Skolene i sone har til sammen minst " + number(t.school.pupils_in) + " elever. " : "", look ? number(look) + (inside ? " til" : "") + " bør noen se nærmere på. " : "",
       both(t, "not_surveyed") ? "For " + number(both(t, "not_surveyed")) + " av " + number(all) + " sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye. " : "",
       blank ? (blank === all ? (all === 1 ? "Stedet" : "Ingen av stedene") + (all === 1 ? " er ikke" : " er") : number(blank) + " av " + number(all) + " er ikke") + " kartlagt nøye for både flom og skred, så vi vet ikke om " + (blank === 1 ? "det er trygt." : "de er trygge.") : ""),
@@ -301,9 +306,10 @@ async function all(says) {
     foot(build); return;
   }
   const t = country.tally, lost = country.without_place.school + country.without_place.nursing_home, sites = both(t, "all");
-  const by = Object.keys(HAZARDS).map(h => el("li", {}, el("strong", {}, HAZARDS[h] + ": "), words([...CARE.map(kind => several(t[kind][h].in || 0, kind)), ...(country.network ? READY.filter(kind => t[kind][h].in).map(kind => several(t[kind][h].in, kind)) : []), ...(LINE_HAZARDS.includes(h) ? roadsAndRail(country.network, h) : [])]) + "."));
+  const by = Object.keys(HAZARDS).map(h => el("li", {}, el("strong", {}, HAZARDS[h] + ": "), words([...CARE.map(kind => several(t[kind][h].in || 0, kind)), ...(country.network ? READY.filter(kind => t[kind][h].in).map(kind => several(t[kind][h].in, kind)) : []), ...(LINE_HAZARDS.includes(h) ? roadsAndRail(country.network, h) : [])]) + ".", h === "surge" && surgeGap(country) ? " " + surgeGap(country) + " Tallet gjelder resten av landet." : null));
   show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, (country.network ? "Skoler, sykehjem og viktig infrastruktur i faresoner" : "Skoler og sykehjem i faresoner for flom, skred og stormflo")), sourceLine(country),
     el("p", { class: "lead" }, several(t.school.in_any, "school") + " og " + several(t.nursing_home.in_any, "nursing_home") + " i Norge ligger i en faresone." + (t.school.pupils_in ? " Skolene har til sammen minst " + number(t.school.pupils_in) + " elever." : "")),
+    surgeGap(country) ? el("p", {}, el("strong", {}, surgeGap(country)), " Der vet vi ikke om stedene ligger i en sone for stormflo.") : null,
     el("p", {}, "For " + number(both(t, "not_surveyed")) + " av " + number(sites) + " skoler og sykehjem sier et grovt kart at det kan være fare, men ingen har kartlagt stedet nøye."),
     country.network ? el("p", {}, el("strong", {}, "Viktig infrastruktur: "), words([...some(t, "in_any", READY), ...roadsAndRail(country.network)]) + " ligger også i en kartlagt faresone.") : null,
     el("p", {}, el("strong", {}, "Dette må hver kommune ta stilling til: "), "Er stedene vurdert, finnes det en plan for å få alle ut, virker beredskapen når veien er stengt, og hva bør kartlegges nøyere?"),
