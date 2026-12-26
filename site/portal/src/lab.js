@@ -351,7 +351,7 @@ async function kommuneView(asked) {
     const alike = side ? sameFuture(side, chosen) : null, ready = whole ? preparednessOf(whole.data.outlook, chosen.name) : null, climate = whole ? climateOf(whole.data.outlook, chosen.name, whole.provenance) : null, health = whole ? healthOf(whole.data.outlook, chosen.name) : null;
     const jumps = el("p", { class: "tabs row" },
       whole ? el("a", { class: "open", href: "#" + workbench.address(chosen.code) }, "Lag en sak") : null,
-      el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Skoler og sykehjem i faresoner"),
+      el("a", { class: "open", href: "#farekart/" + enc(chosen.code) }, "Farekart"),
       whole ? jump("k-varsel", "Vær oppmerksom på") : null,
       robek ? jump("k-robek", "ROBEK") : null,
       state ? jump("k-stat", "Pengene fra staten") : null,

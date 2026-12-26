@@ -58,6 +58,8 @@ SEARCH_LANGUAGE = ("Bokmål and nynorsk: every law and regulation in the build i
                    "its bokmål form, or the other way round (\"kommunar\" does not find \"kommuner\"), and æ, ø and å are not matched with ae, oe "
                    "and aa. The Constitution is searched in bokmål only: the pack has it in bokmål and nynorsk under one id, and the build keeps "
                    "the bokmål file.")
+SEARCH_OUTSIDE = ("The texts outside the sections are searched by themselves: annexes, EU acts, remarks and what else stands in a document but in no section. "
+                  "A text that is held back because it may be about private persons is not searched, neither its words nor its heading.")
 SEARCH_SIGN = ("The sign § is not searched for, and a number is found wherever it stands in the text. "
                "To find a section by its number use /v1/lookup with the document and the number.")
 CITE_READS = ("A citation is read as a document's name and the sign § with a section number, or \"kapittel\" with a chapter number. The name is the document's title, the title without the name in "
@@ -308,19 +310,19 @@ MINISTRY_PARTS = ("budget", "staff", "lines", "audits", "brief")
 def ministry_pages(db: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     """What a ministry's page shows beside its laws (issue #634), by ministry: budget, staff, lines, audits and the brief a model wrote. A part the build lacks is None."""
     rows = ministry_figures.rows_of(db)
-    briefs = {r["ministry"]: {f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)}
+    briefs = {r["ministry"]: {f: r[f] if f in ("written_on", "review_status", "mark") else json.loads(r[f]) for f in (*_BRIEF, *ministrybrief.MORE)} | {"edited_on": r["edited_on"]}
               for r in db.execute(f'SELECT * FROM "{ministrybrief.KIND}"')} if _has_table(db, ministrybrief.KIND) else {}
     held = {name: rows(name) for name in ministry_figures.TABLES}   # read once for all sixteen
     return {m: {**ministry_figures.landing_of(held.get, m), "brief": briefs.get(m)} for m in ministry_figures.MINISTRIES}
 
 
 def ministry_in_short(page: Mapping[str, Any] | None) -> dict[str, Any]:
-    """What the list of ministries says of one: the budget, the staff, the strongest grade of criticism, and the headline of the brief."""
+    """What the list of ministries says of one: the budget, the staff, the number of audits, and the headline of the brief. No grade: that is the audit's."""
     if page is None:
         return {"budget": None, "fte": None, "audits": None, "headline": None}
     budget, staff, audits, brief = page["budget"], page["staff"], page["audits"], page["brief"]
     return {"budget": budget and {k: budget[k] for k in ("year_before", "year", "before", "now")}, "fte": staff and staff["fte"][max(staff["fte"])],
-            "audits": None if audits is None else {"read": len(audits), "sharpest": sum("sterkt kritikkverdig" in a["own_grades"] for a in audits)},
+            "audits": None if audits is None else {"read": len(audits)},
             "headline": brief and {**brief["headline"], "mark": brief["mark"]}}
 
 
@@ -549,19 +551,24 @@ def search(request: Request) -> Answer:
     match = " ".join(f'"{w.rstrip("*")}"*' if w.endswith("*") else f'"{w}"' for w in words[:12])
     notes = [SEARCH_SIGN] if "§" in query else []
     table = request.get("in") or "section"
-    if table not in ("section", "document"):
-        raise ApiError(400, "in must be section or document")
-    fields = SECTION_FIELDS if table == "section" else "id, kind, lov_id, title, short_title, eli, in_force_state"
-    column = 1 if table == "section" else 0
-    titles = ', d.title AS document_title, d.short_title AS document_short_title, d.in_force_state AS document_in_force_state' if table == "section" else ""
-    join = ' JOIN "document" AS d ON d.id = t.document_id' if table == "section" else ""
+    if table not in ("section", "document", "outside_text"):
+        raise ApiError(400, "in must be section, document or outside_text")
+    part = table != "document"   # of a document, so the answer names the document it stands in
+    fields = {"section": SECTION_FIELDS, "outside_text": "id, document_id, ordinal, after_sections, title, headings_above, part"}.get(table, "id, kind, lov_id, title, short_title, eli, in_force_state")
+    column = 1 if part else 0
+    titles = ', d.title AS document_title, d.short_title AS document_short_title, d.in_force_state AS document_in_force_state' if part else ""
+    join = ' JOIN "document" AS d ON d.id = t.document_id' if part else ""
+    shown = " AND t.withheld IS NULL" if table == "outside_text" else ""   # the heading of a text held back is in the word index, and is no hit
     rows = request.rows(
         f'SELECT {", ".join("t." + f.strip() for f in fields.split(","))}{titles}, '
         f"snippet({table}_fts, {column}, '[', ']', ' … ', 24) AS snippet FROM {table}_fts "
-        f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ? ORDER BY bm25({table}_fts), t.id LIMIT ?',
+        f'JOIN "{table}" AS t ON t.rowid = {table}_fts.rowid{join} WHERE {table}_fts MATCH ?{shown} ORDER BY bm25({table}_fts), t.id LIMIT ?',
         (match, request.limit))
     decrees = decrees_in_force(request.db)
-    prefix, key = ("document_", "document_id") if table == "section" else ("", "id")
+    prefix, key = ("document_", "document_id") if part else ("", "id")
+    if table == "outside_text":
+        rows = [{**r, "headings_above": json.loads(r["headings_above"])} for r in rows]
+        notes.append(SEARCH_OUTSIDE)
     rows = [{**r, prefix + "in_force_decree": brief_decree(decrees, r[key])} for r in rows]
     tables, said = _decrees_said(any(r[prefix + "in_force_decree"] for r in rows))
     return Answer(rows, (table, *tables), caveats=(*said, SEARCH_WORDS, SEARCH_LANGUAGE, *notes, CURRENT_LAW_ONLY))
@@ -2350,8 +2357,8 @@ def notice_texts(request: Request) -> Answer:
 # do about a building in a zone, and what it can ask itself first. Drafts of kind proposal in model_text, as above: hazard-way-<kind>-<for|against> and hazard-question-<kind>.
 HAZARD_WAY_ID, HAZARD_QUESTION_ID = "hazard-way-", "hazard-question-"
 HAZARD_WAYS = ("plan", "survey", "protect", "move")
-HAZARD_QUESTIONS = ("known", "plan", "measure")
-HAZARD_TEXTS_ARE = ("What speaks for and against each thing a kommune can do about a school or a nursing home in a hazard zone, and the questions to ask first, are written by a language model before the build, "
+HAZARD_QUESTIONS = ("known", "plan", "measure", "critical", "cutoff")
+HAZARD_TEXTS_ARE = ("What speaks for and against each thing a kommune can do about a school, a nursing home or another place in a hazard zone, and the questions to ask first, are written by a language model before the build, "
                     "on the sections they cite, and are not reviewed by anyone. They are the same for every kommune and say nothing about one building. No way is ranked or called the best. People decide.")
 HAZARD_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
 
@@ -3602,7 +3609,7 @@ NORWEGIAN: dict[str, str] = {
                       "Rekkefølgen er ikke en rangering, og ingen vei er pekt ut som best. Det er mennesker som bestemmer."),
     NOTICE_TEXTS_ARE: ("Hva som taler for og mot hver handlemåte når en paragraf bak et skjema er endret, og spørsmålene til etaten, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle endringer. Den er ikke med i varselet til kunden og sier ikke hva en kunde må gjøre. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
-    HAZARD_TEXTS_ARE: ("Hva som taler for og mot hvert tiltak når en skole eller et sykehjem ligger i en faresone, og spørsmålene kommunen kan stille først, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
+    HAZARD_TEXTS_ARE: ("Hva som taler for og mot hvert tiltak når en skole, et sykehjem eller et annet viktig sted ligger i en faresone, og spørsmålene kommunen kan stille først, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle kommuner og sier ikke noe om ett bestemt bygg. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
@@ -3967,6 +3974,8 @@ NORWEGIAN: dict[str, str] = {
                       "norsk; bygget tar ikke vare på hvilken. Et ord finnes i den formen teksten har det: et nynorskord finner ikke bokmålsformen, "
                       "eller omvendt («kommunar» finner ikke «kommuner»), og æ, ø og å blir ikke likestilt med ae, oe og aa. Grunnloven søkes bare "
                       "på bokmål: filene har den på bokmål og nynorsk under samme id, og bygget beholder bokmålsfilen."),
+    SEARCH_OUTSIDE: ("Tekstene utenfor paragrafene søkes for seg: vedlegg, EU-rettsakter, merknader og annet som står i loven eller forskriften, men ikke i en paragraf. "
+                     "En tekst vi holder tilbake fordi den kan gjelde privatpersoner, søkes det ikke i, verken i ordene eller i overskriften."),
     SEARCH_SIGN: ("Tegnet § søkes det ikke etter, og et tall finnes hvor som helst i teksten. "
                   "For å finne en paragraf etter nummer, slå opp på dokument og nummer."),
     CITE_READS: ("En henvisning leses som et dokuments navn og tegnet § med et paragrafnummer, eller «kapittel» med et kapittelnummer. Navnet er dokumentets tittel, tittelen uten navnet i parentes til "
@@ -4061,6 +4070,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     FORMS_HOURS: "Timene er regnet ut av etatens egne anslag og kan ikke legges sammen på tvers av lover.",
     SEARCH_WORDS: "Søket finner ord slik de er skrevet og vet ikke at to ord betyr det samme.",
     SEARCH_LANGUAGE: "Et nynorskord finner ikke bokmålsformen eller omvendt, og Grunnloven søkes bare på bokmål.",
+    SEARCH_OUTSIDE: "Tekst utenfor paragrafene søkes for seg, og tekst som kan gjelde privatpersoner, er ikke med.",
     SEARCH_SIGN: "Tegnet § søkes det ikke etter; slå opp paragrafen på dokument og nummer.",
     CITE_READS: "Henvisningen leses med faste regler; et ukjent dokumentnavn gir ikke noe svar.",
     KOSTRA_INDICATORS_ARE: "Tallene har kommunene selv rapportert til SSB; et tall viser ikke om en plikt er oppfylt eller brutt.",
@@ -4218,7 +4228,7 @@ ROUTES: tuple[Route, ...] = (
           "cites (issues #161, #202)", change_alternatives, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/background-texts", "What a language model says for and against each thing Stortinget can do about a section, and questions to the minister, unreviewed, each with the "
           "sections it cites (issue #163)", background_texts, (), CHANGE_ALTERNATIVE_TABLES),
-    Route("/v1/hazard-texts", "What a language model says for and against each thing a kommune can do about a school or a nursing home in a hazard zone, and questions to ask first, "
+    Route("/v1/hazard-texts", "What a language model says for and against each thing a kommune can do about a school, a nursing home or another place in a hazard zone, and questions to ask first, "
           "unreviewed, each with the sections it cites (issue #769)", hazard_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/notice-texts", "What a language model says for and against each way to go when a section a reporting form rests on is changed, and questions to the agency, unreviewed, "
           "each with the sections it cites (issue #163)", notice_texts, (), CHANGE_ALTERNATIVE_TABLES),
@@ -4277,8 +4287,8 @@ ROUTES: tuple[Route, ...] = (
           (Param("document", "document id", True), Param("number", "section number as in the field number", True)), ("section",)),
     Route("/v1/cite", "A citation such as \"matloven § 7\" read as the sections and chapters it names; none when it is not read as one (issues #223, #323)", cite,
           (Param("q", "a document's name or id, and the sign § with a section number or \"kapittel\" with a chapter number", True),), ("document", "section", "chapter", "in_force_decree")),
-    Route("/v1/search", "Word search in section text or document titles (value case 12, first step)", search,
-          (Param("q", "words to find", True), Param("in", "section (default) or document"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document", "in_force_decree")),
+    Route("/v1/search", "Word search in section text, in document titles, or in the texts outside the sections, such as annexes (value case 12, first step; issue #619)", search,
+          (Param("q", "words to find", True), Param("in", "section (default), document or outside_text"), Param("limit", f"1 to {MAX_LIMIT}")), ("section", "document", "outside_text", "in_force_decree")),
 )
 
 
