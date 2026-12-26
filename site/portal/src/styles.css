@@ -170,7 +170,7 @@
     .top nav.fold { display: none; flex-basis: 100%; } .top.open nav.fold { display: block; }
     .top.open #meny { flex-direction: column; gap: 0; } .top.open #meny a { display: block; padding: 12px 2px; } .top.open #meny .home a { display: flex; } .top.open #meny .home span { position: static; width: auto; height: auto; clip-path: none; }
     nav li.tool.first { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); }
-    #search { flex: 1 1 calc(100% - 58px); } .finder .bar input[type=search] { padding-left: 14px; } #search input[type=search]::placeholder { font-size: .82rem; } #search .suggest { right: -58px; }   /* the list is as wide as the row, also under the role */
+    #search { flex: 1 1 calc(100% - 58px); } .finder .bar input[type=search] { padding-left: 14px; } #search input[type=search]::placeholder { font-size: .88rem; } #search .suggest { right: -58px; }   /* the list is as wide as the row, also under the role */
     .top .lens .rolename, .top .lens .chevron { display: none; } .lens #vis-som { width: 46px; padding: 0; justify-content: center; }
     .tools #tema, .about-row nav { display: none; } .top.open .tools #tema { display: inline-flex; } .top.open .about-row nav { display: revert; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
