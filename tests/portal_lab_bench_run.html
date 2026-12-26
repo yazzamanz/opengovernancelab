@@ -6,6 +6,7 @@ const at = s => frame.contentDocument && frame.contentDocument.querySelector(s),
 const press = text => { const b = every("#view button").find(x => words(x).startsWith(text)); if (!b) throw new Error("no button " + text); b.click(); };
 const tell = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
 const tools = {}, open = async () => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#LAB"; document.body.append(frame); frame.contentDocument; }); await wait(() => at(".lab-map .lab-heart"), "the map"); await wait(() => !words(at(".lab-sum")).includes("henter"), "the texts"); };
+const copied = async text => { let got = null; Object.defineProperty(frame.contentWindow.navigator, "clipboard", { configurable: true, value: { writeText: t => { got = t; return Promise.resolve(); } } }); press(text); await wait(() => got !== null, "the copy of " + text); return got; };
 const now = () => ({ sum: words(at(".lab-sum")), effects: every(".lab-effects li").map(words), chips: every(".lab-chip").map(b => b.getAttribute("aria-label")), tries: every(".lab-tries button[aria-pressed]").map(words), wide: frame.contentDocument.documentElement.scrollWidth });
 async function run() {
   localStorage.clear();
@@ -15,6 +16,10 @@ async function run() {
   const said = { paragraf: decodeURIComponent("#LAB".split("/")[1]), modell: "<b>Modell</b> 1", funn: [{ kilde: "K1", sitat: "FIRST", virkning: "<img src=x onerror=alert(1)> Noe skjer." }, { kilde: "K1", sitat: "dette står ingen steder", virkning: "Oppdiktet." }], forslag: [{ navn: "Et forslag", ledd: ["Kommunen skal gjøre dette."], kilder: ["K1"] }] };
   tell(at("#lab-svar"), JSON.stringify(said)); press("Les svaret inn"); out.told = words(at("#lab-ki details")); out.findings = every(".lab-finding").map(words); out.images = every(".lab-finding img").length;
   press("Prøv denne"); out.tried = now(); out.compare = words(at("#lab-sammen table"));
+  const marks = () => ({ editor: words(at(".lab-origin")), button: words(at(".lab-tries button[aria-pressed=true]")), wording: words(at("#lab-sammen")) });
+  out.ai = marks(); out.aiPaper = await copied("Kopier forsøket"); out.aiPack = await copied("1. Kopier pakken");
+  tell(at("#lab-ledd-0"), "Kommunen skal gjøre dette og mer."); out.aiEdited = marks(); press("Kopi av dette"); out.aiCopy = marks(); press("Slett");
+  every(".lab-tries button")[0].click(); out.own = marks(); every(".lab-tries button")[1].click();
   const pick = at(".lab-judge select"); pick.value = "change"; pick.dispatchEvent(new frame.contentWindow.Event("change", { bubbles: true })); out.judged = words(at(".lab-sum"));
   await open(); out.again = now(); out.judgedAgain = words(at(".lab-sum")); out.kept = Object.keys(localStorage).filter(k => k.startsWith("lovgraf.lab."));
   const w = frame.contentWindow; w.document.modelContext = { registerTool: t => { tools[t.name] = t; return Promise.resolve(); } };

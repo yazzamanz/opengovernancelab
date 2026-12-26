@@ -74,7 +74,7 @@ const NOW = [
     text: "Se et lovvedtak sammen med forslaget, komiteens innstilling, behandlingen dato for dato og voteringene med tall, slik Stortinget oppgir dem.",
     go: ["law-decisions", "Se lovvedtakene, nyeste først"],
     limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og departementets høring før forslaget er ikke koblet på ennå." },
-  { thing: "verktoy", title: "Hva skjer hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans", "departement"], draft: true,
+  { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans", "departement"], draft: true,
     text: "Skriv en endring rett i lovteksten og se med en gang hvilke forskrifter, henvisninger, veiledere og tjenester den treffer. Vurder hver av dem, la din egen KI se på det, og sammenlign flere forsøk. Der det finnes regnskap, kan du regne på kostnaden også.",
     go: ["lab", "Åpne lovlaben"],
     limits: "Laben viser hva noen må se på, og avgjør ikke hva endringen vil bety. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },

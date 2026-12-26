@@ -64,6 +64,12 @@ const labBench = (() => {
 
   const press = (words, on, attrs) => el("button", { type: "button", ...(attrs || {}), onclick: on }, words);
   const area = (attrs, value) => { const box = el("textarea", attrs); box.value = value; const fit = () => { box.style.height = "auto"; if (box.scrollHeight) box.style.height = box.scrollHeight + 2 + "px"; }; box.addEventListener("input", fit); requestAnimationFrame(fit); return box; };
+  // Who wrote the words of a try. A wording that an AI wrote keeps its mark wherever it stands or is copied to, also after the reader has changed it.
+  const wordsIn = rows => rows.map(r => r.words.trim()).filter(Boolean).join("\n");
+  const writtenBy = t => t.by ? "Forslag fra KI, " + t.by.model + ", " + day(t.by.on) : "";
+  const changedSince = t => Boolean(t.by) && t.by.words !== wordsIn(t.rows);
+  const plainMark = t => t.by ? writtenBy(t) + ", ikke validert." + (changedSince(t) ? " Et menneske har endret ordlyden etterpå." : "") : "";
+  const originLine = t => el("p", {}, el("strong", {}, writtenBy(t)), " ", notReviewed(), changedSince(t) ? " Du har endret ordlyden etterpå." : "");
   const changedWords = (before, after) => M.diff(before, after).map(([kind, w]) => kind === "same" ? w : el(kind === "gone" ? "del" : "ins", {}, w));
   const byWeight = (a, b) => M.RANK[b.verdict.state] - M.RANK[a.verdict.state] || b.echo - a.echo;   // what is wrong first, then what repeats words that are gone
   const fill = (node, ...kids) => node.replaceChildren(...kids.flat(9).filter(k => k !== null && k !== undefined && k !== false && k !== ""));
@@ -170,7 +176,7 @@ const labBench = (() => {
       });
       out.push(...missing(n => n > last));
       const all = text => { rows.forEach(r => { r.words = text(r.words); }); drawEditor(); touch(); };
-      editor.replaceChildren(el("p", { class: "lab-quick" }, press("Gjør «skal» til «kan»", () => all(w => w.replace(/(?<![\p{L}])skal(?![\p{L}])/gu, "kan").replace(/(?<![\p{L}])Skal(?![\p{L}])/gu, "Kan"))), press("Opphev hele paragrafen", () => { t.rows = []; drawEditor(); touch(); }), press("Tilbake til dagens tekst", () => { t.rows = fresh(base, "").rows; drawEditor(); touch(); })),
+      editor.replaceChildren(el("p", { class: "lab-quick" }, press("Gjør «skal» til «kan»", () => all(w => w.replace(/(?<![\p{L}])skal(?![\p{L}])/gu, "kan").replace(/(?<![\p{L}])Skal(?![\p{L}])/gu, "Kan"))), press("Opphev hele paragrafen", () => { t.rows = []; delete t.by; drawEditor(); touch(); }), press("Tilbake til dagens tekst", () => { t.rows = fresh(base, "").rows; delete t.by; drawEditor(); touch(); })),
         ...(rows.length ? [] : [el("p", {}, el("strong", {}, "Hele paragrafen er opphevet i dette forsøket."))]), ...out, ...(rows.length ? [] : [el("p", {}, press("Skriv et nytt ledd", () => { rows.push({ from: null, words: "" }); drawEditor(0); touch(); }))]));
       if (focus !== undefined) { const box = document.getElementById("lab-ledd-" + focus); if (box) box.focus(); }
     }
@@ -213,14 +219,16 @@ const labBench = (() => {
     const swap = i => { st.now = i; open = null; unfolded.clear(); filter = "all"; save(); reckon(); goal.value = now().goal; drawEditor(); drawMap(); drawEffects(); drawSigns(); drawTries(); };
     const addTry = t => { if (st.tries.length >= MOST_TRIES) return false; st.tries.push(t); swap(st.tries.length - 1); return true; };
     const nextName = () => { let n = st.tries.length + 1; while (st.tries.some(t => t.name === "Forsøk " + n)) n++; return "Forsøk " + n; };
+    const origin = el("div", { class: "lab-origin" });
     function drawTries() {
-      wording.replaceChildren(...(change.any ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), el("p", { class: "soft" }, "Satt sammen av et program ut fra det du har skrevet. ", notReviewed()), el("div", { class: "text" }, M.amendment(name, change))] : []));
+      origin.replaceChildren(...(now().by ? [originLine(now())] : []));
+      wording.replaceChildren(...(change.any ? [el("h3", {}, now().name + ", skrevet som i en endringslov"), ...(now().by ? [originLine(now()), el("p", { class: "soft" }, "Et program har satt KI-ens ordlyd inn i formen til en endringslov.")] : [el("p", { class: "soft" }, "Satt sammen av et program ut fra det du har skrevet. ", notReviewed())]), el("div", { class: "text" }, M.amendment(name, change))] : []));
       const full = st.tries.length >= MOST_TRIES;
-      tries.replaceChildren(...st.tries.map((t, i) => press(t.name, () => swap(i), { "aria-pressed": String(i === st.now) })), press("+ Nytt forsøk", () => addTry(fresh(base, nextName())), { disabled: full ? "" : null }), press("Kopi av dette", () => addTry({ ...JSON.parse(JSON.stringify(now())), name: nextName() }), { disabled: full ? "" : null }),
+      tries.replaceChildren(...st.tries.map((t, i) => press(t.by ? [t.name, " ", el("span", { class: "lab-ai" }, "fra KI")] : t.name, () => swap(i), { "aria-pressed": String(i === st.now) })), press("+ Nytt forsøk", () => addTry(fresh(base, nextName())), { disabled: full ? "" : null }), press("Kopi av dette", () => addTry({ ...JSON.parse(JSON.stringify(now())), name: nextName() }), { disabled: full ? "" : null }),
         st.tries.length > 1 ? press("Slett " + now().name, () => { st.tries.splice(st.now, 1); swap(Math.max(0, st.now - 1)); }) : "");
       if (st.tries.length < 2) { compare.replaceChildren(); return; }
       const all = st.tries.map(t => ({ t, ...verdicts(t) })), n = (x, state) => number(x.list.filter(l => l.verdict.state === state).length), line = (head, cell) => el("tr", {}, el("th", { scope: "row" }, head), all.map(x => el("td", {}, cell(x))));
-      compare.replaceChildren(el("h3", {}, "Forsøkene side om side"), el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, ""), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "tag" }, "Forslag fra KI")] : null)))),
+      compare.replaceChildren(el("h3", {}, "Forsøkene side om side"), el("div", { class: "lab-wide" }, el("table", { class: "rows plain" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, ""), all.map(x => el("th", { scope: "col" }, x.t.name, x.t.by ? [" ", el("span", { class: "tag" }, "Forslag fra KI"), el("span", { class: "lab-tried" }, x.t.by.model + ", " + day(x.t.by.on)), notReviewed()] : null)))),
         el("tbody", {}, line("Endringen", x => !x.c.any ? "ingen ennå" : x.c.repealed ? "opphevet" : [x.c.ledd.filter(l => l.state === "changed").length && x.c.ledd.filter(l => l.state === "changed").length + " ledd endret", x.c.added.length && x.c.added.length + " nye", x.c.ledd.filter(l => l.state === "gone").length && x.c.ledd.filter(l => l.state === "gone").length + " fjernet"].filter(Boolean).join(", ") || "ledd flyttet"),
           line("Må rettes", x => n(x, "break")), line("Må leses", x => n(x, "read")), line("Kan være berørt", x => n(x, "maybe")), line("Du har vurdert", x => number(Object.values(x.t.judged).filter(j => j.v).length)), line("Funn fra KI", x => number(x.t.ai.length))))), el("p", { class: "soft" }, "Tallene teller koblinger. De sier ikke hvilket forsøk som er best."));
     }
@@ -229,7 +237,7 @@ const labBench = (() => {
     const goal = area({ id: "lab-maal", rows: "2", maxlength: "600", placeholder: "For eksempel: flere barn skal kunne gå på SFO uten at kommunen får mer papirarbeid" }, now().goal);
     goal.addEventListener("input", () => { now().goal = goal.value; save(); });
     const sourcesNow = () => M.numbered(whole, base, links.filter(l => l.kind !== "up"));
-    const packed = () => { const sources = sourcesNow(); return M.pack({ section: s.id, name: whole, task, goal: now().goal.trim(), base, change, amended: M.amendment(name, change), sources, links: judged, unread: down.length - (sources.length - 1), date: new Date().toLocaleDateString("nb-NO") }); };
+    const packed = () => { const sources = sourcesNow(); return M.pack({ section: s.id, name: whole, task, goal: now().goal.trim(), base, change, writtenBy: plainMark(now()), amended: M.amendment(name, change), sources, links: judged, unread: down.length - (sources.length - 1), date: new Date().toLocaleDateString("nb-NO") }); };
     const told = el("div", { role: "status" }), answer = el("textarea", { id: "lab-svar", rows: "5", placeholder: "Lim inn svaret her" }), byHand = el("textarea", { rows: "8", readonly: "", hidden: "", "aria-label": "Pakken til KI-en" });
     function takeIn(text) {
       const got = M.readAnswer(text, s.id, sourcesNow());
@@ -238,7 +246,7 @@ const labBench = (() => {
       now().ai.push(...added); touch();
       fill(told, el("p", {}, el("strong", {}, plural(added.length, "funn", "funn") + " er lagt inn ved koblingene de gjelder" + (got.ideas.length ? ", og " + plural(got.ideas.length, "forslag", "forslag") + " kan prøves" : "") + ". "), "Laben har sjekket at sitatene står i kildene. Den kan ikke sjekke om KI-en har forstått dem riktig. Det må du."),
         got.ideas.map(p => kiFromReader("Forslag fra KI: " + p.name, got.model, on, "", el("div", { class: "text" }, p.ledd.join("\n")), p.pro ? el("p", {}, el("strong", {}, "For: "), p.pro) : null, p.con ? el("p", {}, el("strong", {}, "Mot: "), p.con) : null, el("p", { class: "soft" }, "Bygger på: " + p.rests.join("; ") + "."),
-          press("Prøv denne i laben", event => { const ok = addTry({ ...fresh(base, short(p.name, 30)), goal: now().goal, rows: M.align(base, p.ledd), by: { model: got.model, on } }); if (ok) { event.target.disabled = true; event.target.textContent = "Lagt inn som eget forsøk"; document.getElementById("lab-endre").scrollIntoView(); } else event.target.after(" Du har " + MOST_TRIES + " forsøk. Slett ett først."); }))),
+          press("Prøv denne i laben", event => { const rows = M.align(base, p.ledd), ok = addTry({ ...fresh(base, short(p.name, 30)), goal: now().goal, rows, by: { model: got.model, on, words: wordsIn(rows) } }); if (ok) { event.target.disabled = true; event.target.textContent = "Lagt inn som eget forsøk"; document.getElementById("lab-endre").scrollIntoView(); } else event.target.after(" Du har " + MOST_TRIES + " forsøk. Slett ett først."); }))),
         got.missing.length ? el("div", {}, el("p", {}, el("strong", {}, "Dette fant den ikke svar på:")), el("ul", {}, got.missing.map(m => el("li", {}, m)))) : "",
         got.held.length ? el("details", {}, el("summary", {}, plural(got.held.length, "punkt", "punkter") + " er holdt utenfor"), el("ul", {}, got.held.map(h => el("li", {}, "«" + short(h.what, 200) + "»: " + h.why + ".")))) : "");
       return got;
@@ -275,7 +283,7 @@ const labBench = (() => {
       if (map.isConnected) { reckon(); drawMap(); drawEffects(); drawSigns(); drawTries(); }
     }
     const taken = el("p", { role: "status" });
-    const paper = () => { const t = now(); return ["Forsøk i Lovlab: " + t.name + ", " + whole, "", t.goal ? "Mål: " + t.goal + "\n" : null, "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", M.amendment(name, change) || "Ingen endring.", "", "Det som må vurderes:", ...dueNow().map(l => { const j = judgementOf(l.key); return "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.sub ? ", " + l.sub : "") + (l.draft ? " [Ikke validert]" : "") + ". " + l.verdict.why.join(" ") + (j.v ? " Min vurdering: " + JUDGED.find(x => x[0] === j.v)[1] + (j.note ? ". " + j.note : "") + "." : "") + fromAi(l.key).map(f => "\n  Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " Sitat: «" + f.quote + "»").join(""); }), ...fromAi(null).map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect), "", sourceLine()].filter(l => l !== null).join("\n"); };
+    const paper = () => { const t = now(); return ["Forsøk i Lovlab: " + t.name + ", " + whole, t.by ? plainMark(t) : null, "", t.goal ? "Mål: " + t.goal + "\n" : null, t.by ? "Endringen, foreslått av KI og skrevet som i en endringslov (ikke validert):" : "Endringen, skrevet som i en endringslov (utkast, ikke validert):", "", M.amendment(name, change) || "Ingen endring.", "", "Det som må vurderes:", ...dueNow().map(l => { const j = judgementOf(l.key); return "- " + STATE[l.verdict.state][1] + ": " + l.label + (l.sub ? ", " + l.sub : "") + (l.draft ? " [Ikke validert]" : "") + ". " + l.verdict.why.join(" ") + (j.v ? " Min vurdering: " + JUDGED.find(x => x[0] === j.v)[1] + (j.note ? ". " + j.note : "") + "." : "") + fromAi(l.key).map(f => "\n  Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect + " Sitat: «" + f.quote + "»").join(""); }), ...fromAi(null).map(f => "- Fra KI (" + f.model + ", " + day(f.on) + ", ikke validert): " + f.effect), "", sourceLine()].filter(l => l !== null).join("\n"); };
 
     reckon();
     const node = [
@@ -284,7 +292,7 @@ const labBench = (() => {
         el("section", { class: "group", id: "lab-kart" }, el("h2", { class: "small" }, "1. Se hva den henger sammen med"), el("p", { class: "soft" }, "Paragrafen står i midten. Det den bygger på, er over, og det som bygger på den, er under. Trykk på noe for å lese det og gå et steg videre."), map, panel, el("p", { class: "not-in-note" }, follow), reach,
           el("ul", { class: "lab-legend soft", "aria-label": "Tegnforklaring" }, ["break", "read", "maybe", "clear"].map(k => el("li", {}, mark(k), " " + STATE[k][1]))),
           links.length ? null : el("p", {}, "Vi fant ingen koblinger til denne paragrafen i dataene.")),
-        el("section", { class: "group not-in-note", id: "lab-endre" }, el("h2", { class: "small" }, "2. Prøv en endring"), el("p", { class: "soft" }, "Skriv rett i teksten. Kartet endrer seg mens du skriver. Det du skriver, blir bare lagret i nettleseren din."), tries, base.length ? editor : el("p", {}, "Vi har ikke teksten til denne paragrafen, så den kan ikke endres her."), signsBox,
+        el("section", { class: "group not-in-note", id: "lab-endre" }, el("h2", { class: "small" }, "2. Prøv en endring"), el("p", { class: "soft" }, "Skriv rett i teksten. Kartet endrer seg mens du skriver. Det du skriver, blir bare lagret i nettleseren din."), tries, origin, base.length ? editor : el("p", {}, "Vi har ikke teksten til denne paragrafen, så den kan ikke endres her."), signsBox,
           sure || !base.length ? null : el("p", { class: "soft" }, "Vi kan ikke telle leddene i denne paragrafen sikkert. Laben sier derfor ikke om en henvisning treffer feil ledd."))),
       el("section", { class: "group", id: "lab-folger" }, el("h2", { class: "small" }, "3. Vurder det som berøres"), sum, effects, el("p", { class: "soft" }, "«Må rettes» betyr at noe koblingen oppgir, ikke stemmer lenger: leddet, paragrafen eller setningen er borte eller flyttet. Hva endringen betyr i praksis, er det du som vurderer.")),
       ki,

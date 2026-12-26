@@ -130,7 +130,22 @@ def test_an_ai_answer_is_marked_and_shown_as_text_and_what_is_held_out_is_told(u
 
 
 def test_a_suggestion_becomes_a_try_beside_the_readers_own(used):
-    assert used["tried"]["tries"] == ["Forsøk 1", "Et forslag"] and "Forslag fra KI" in used["compare"]
+    assert used["tried"]["tries"] == ["Forsøk 1", "Et forslag fra KI"] and "Forslag fra KI" in used["compare"]
+
+
+def test_an_ai_wording_keeps_its_mark_wherever_it_stands_or_is_copied(used):
+    mark, ai = "Forslag fra KI, <b>Modell</b> 1, ", used["ai"]
+    assert mark in ai["editor"] and "Ikke validert" in ai["editor"] and "fra KI" in ai["button"]
+    assert mark in ai["wording"] and "det du har skrevet" not in ai["wording"]
+    assert "Forslag fra KI" in used["compare"] and "<b>Modell</b> 1, " in used["compare"] and "Ikke validert" in used["compare"]
+    for text in (used["aiPaper"], used["aiPack"]):
+        assert mark in text and "ikke validert" in text
+
+
+def test_the_mark_stays_when_the_reader_changes_or_copies_the_ai_wording_and_is_not_on_the_readers_own(used):
+    assert "Du har endret ordlyden" not in used["ai"]["editor"] and "Du har endret ordlyden" in used["aiEdited"]["editor"]
+    assert "Forslag fra KI" in used["aiCopy"]["editor"] and "Forslag fra KI" in used["aiCopy"]["wording"]
+    assert used["own"]["editor"] == "" and "det du har skrevet" in used["own"]["wording"]
 
 
 def test_tries_and_judgements_are_kept_in_the_browser(used):

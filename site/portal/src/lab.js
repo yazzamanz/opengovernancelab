@@ -18,8 +18,8 @@ async function labHome() {
   const kept = labBench.keptSections();
   const steps = [["Se", "hva paragrafen henger sammen med, over og under i lovpyramiden"], ["Prøv", "en ny ordlyd, ledd for ledd, og se hvilke koblinger som slår ut"], ["Vurder", "hver kobling: må den endres, eller kan den stå?"], ["Spør din egen KI", "om det programmet ikke ser, og få svaret sjekket mot kildene"], ["Sammenlign", "forsøkene dine, og ta dem med videre"]];
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
-    el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva skjer hvis en paragraf endres?"),
-    el("p", { class: "lead" }, "Lovlab er en prøvebenk for lover og forskrifter. Du skriver en endring, og laben viser med en gang hva i regelverket den treffer."),
+    el("p", { class: "overline" }, "Lovlab · prøv en endring"), el("h1", { class: "small" }, "Hva berøres hvis en paragraf endres?"),
+    el("p", { class: "lead" }, "Lovlab er en prøvebenk for lover og forskrifter. Du skriver en endring, og laben viser med en gang hva i regelverket noen må se på."),
     el("ol", { class: "lab-steps" }, steps.map(([head, rest]) => el("li", {}, el("strong", {}, head), " " + rest))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Finn en paragraf"), form, el("p", { class: "soft" }, "Åpne paragrafen i treffene, og velg «Prøv en endring i lovlaben».")),
     kept.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "Forsøkene dine"), el("ul", { class: "list" }, kept.map(k => el("li", {}, link("lab/" + enc(k.id), k.title || k.id), " (" + number(k.tries) + " forsøk)"))), el("p", { class: "soft" }, "De er bare lagret i denne nettleseren.")) : null,
@@ -126,16 +126,16 @@ async function labView(id, asked) {
   const bench = labBench.bench({ section: s, incoming: incoming.data, outgoing: outgoing.data, acts: acts.data, forms: forms && forms.data, types: types && types.data, comments, circulars, rulings });
   show(trailBar(), el("p", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast")),
     el("p", { class: "crumbs" }, link("lab", "Lovlab"), " › ", link("section/" + enc(s.id), law + " " + name)),
-    el("h1", { class: "small" }, "Lovlab: hva skjer hvis " + name + " i " + law + " endres?"),
+    el("h1", { class: "small" }, "Lovlab: hva berøres hvis " + name + " i " + law + " endres?"),
     s.status !== "in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Paragrafen er merket som opphevet i kilden")) : null,
-    el("p", { class: "lead" }, "Skriv en endring og se hva den treffer. Laben sier hva noen må se på, og du vurderer hva det betyr."),
+    el("p", { class: "lead" }, "Skriv en endring. Laben viser hva noen må se på, og du vurderer hva det betyr."),
     pictureNote(d, s), bench.node,
     el("details", { class: "lawtext", "data-in-full": "" }, el("summary", {}, "Paragrafens tekst i dag"), sectionText(d, s, "Vi har ikke teksten til denne paragrafen.")),
     el("details", { class: "lawtext" }, el("summary", {}, "Alt vi vet om koblingene, lag for lag"), list,
       el("p", {}, link("section/" + enc(s.id), "Se hver liste på paragrafens side"), " · ", link("document/" + enc(d.id), "Se hele " + law))),
     el("p", {}, link("arbeidsbenk/paragraf/" + enc(id), "Lag et utkast til konsekvenskapittel om paragrafen")),
     lines.length ? labAssumption(lines, "lab/" + enc(id), asked) : el("p", { class: "soft" }, (areas && areas.data.length ? "Tjenesteområdet paragrafen er koblet til, har ingen regnskapstall her" : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall") + ", så det er ikke noe å regne på. ", link("lab", "Se paragrafene som har tall")),
-    el("p", { class: "soft" }, "Ikke med: lokale forskrifter, dommer fra andre domstoler enn Høyesterett, forarbeider og statens utgifter. Steder som bygger på paragrafen uten å vise til den, finner laben ikke."),
+    el("p", { class: "soft" }, "Ikke med: lokale forskrifter, avgjørelser fra Høyesterett før november 2021, dommer fra andre domstoler, forarbeider og statens utgifter. Steder som bygger på paragrafen uten å vise til den, finner laben ikke."),
     caveats(incoming), areas && areas.data.length ? caveats(areas) : null);
   bench.start();
   foot(body, forms, areas && areas.data.length ? areas : null);
