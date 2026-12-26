@@ -160,4 +160,4 @@ def test_services_that_could_not_be_fetched_are_told_as_that_and_a_new_try_shows
 
 
 def test_lovdata_is_named_as_the_source_of_the_word_hits_and_not_of_the_services():
-    assert "near ? openableSources(body.provenance) : null" in FRONT
+    assert "near || names ? openableSources(body.provenance) : null" in FRONT

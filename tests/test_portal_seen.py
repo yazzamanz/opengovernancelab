@@ -48,7 +48,7 @@ def seen(tmp_path_factory) -> dict:
         pytest.skip("node is not installed")
     tmp = tmp_path_factory.mktemp("seen")
     script = "\n;\n".join((SRC / part).read_text("utf-8") for part in ("core.js", "explorer.js", "front.js", "history.js", "hearings.js"))
-    (tmp / "run.js").write_text(STAND_IN + script + RUN, "utf-8")
+    (tmp / "run.js").write_text(STAND_IN + "const suggestFor = () => {};\n" + script + RUN, "utf-8")
     done = subprocess.run([NODE, str(tmp / "run.js")], capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr[-3000:]
     return json.loads(done.stdout)
