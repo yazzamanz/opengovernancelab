@@ -1,4 +1,4 @@
-"""What a kommune should see coming, per kommune, from open sources: its preparedness and the climate it is to plan for (issue #636).
+"""What a kommune should see coming, per kommune, from open sources: its preparedness and the climate it is to plan for (issue #636), and how its people are doing (issue #676).
 
 The input is one file per source from ``python -m kommune_outlook``: what was measured, one row per kommune, and the sentences of
 law or of the publisher's advice that bear on a measure. ``basis`` says how a figure came to be known, and the page says it in words.
@@ -26,9 +26,9 @@ from ..tables import Column, Table
 
 INPUT = "kommune_outlook_"   # and the name of the source: kommune_outlook_dsb
 # The connector's name for a source, and the name the pages know it by (SOURCE_PAGES in core.js and plainpages.py).
-SOURCES = {"dsb": "dsb-kommuneundersokelsen", "climate": "klimaservicesenter"}
+SOURCES = {"dsb": "dsb-kommuneundersokelsen", "climate": "klimaservicesenter", "folkehelse": "folkehelsestatistikk"}
 COVERS = "the measures, the rows and the licence; not when they were fetched"
-BASES = ("self_reported", "registered", "modelled", "warnings")
+BASES = ("self_reported", "survey", "registered", "modelled", "warnings")
 FEWEST_KOMMUNER = 300   # fewer, and the measure must say why
 
 
@@ -49,9 +49,11 @@ def tables(sources: tuple[str, ...]) -> tuple[Table, Table, Table]:
               columns=(
                   Column("id", nullable=False), Column("ordinal", "integer", nullable=False, description="the order of the source"), Column("topic", nullable=False),
                   Column("label", nullable=False, description="a short name, by this project"), Column("asked", nullable=False, description="the publisher's own words: the question or the statistic"),
-                  Column("basis", nullable=False, description="self_reported (the kommune's own answer), registered, modelled, or warnings (sent out, not events)"),
+                  Column("basis", nullable=False, description="self_reported (the kommune's own answer), survey (what people answered), registered, modelled, or warnings (sent out, not events)"),
                   Column("publisher", nullable=False), Column("page", nullable=False, description="where a person can open it"), Column("unit"),
                   Column("note", description="what the figure does not say"), Column("covers", description="why not every kommune has a row, when so"),
+                  Column("country", "json", nullable=False, description="the same figure for the whole country as the publisher gives it: a list of [period, figure]; empty when there is none"),
+                  Column("attention", description="higher or lower: on which side of the country a kommune should look closer; this project's reading, not the publisher's"),
                   Column("answers", "json", nullable=False, description="how many kommuner gave each answer, counted by this project; empty for a measure in figures"),
               )),
         Table(name="kommune_outlook_figure", sources=inputs, key=("measure_id", "region_code", "period"), indexes=(("region_code", "measure_id"),),
@@ -96,7 +98,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                 counts[r["measure"]][r["text"]] += 1
         for m in whole["measures"]:
             measures.append({**{k: m[k] for k in ("id", "topic", "label", "asked", "basis", "publisher", "page", "unit", "note", "covers")},
-                             "ordinal": len(measures), "answers": dict(sorted(counts[m["id"]].items()))})
+                             "country": m.get("country") or [], "attention": m.get("attention"), "ordinal": len(measures), "answers": dict(sorted(counts[m["id"]].items()))})
             for tie in m["ties"]:
                 row = {"measure_id": m["id"], "ordinal": len(ties), "kind": tie["kind"], "quote": tie["quote"], "document_id": None, "section_id": None, "section_number": None,
                        "url": tie["url"], "answers": tie["answers"], "link_class": "curated", "review_status": "unreviewed"}
