@@ -20,8 +20,8 @@ from pathlib import Path
 
 from . import common
 
-# Each is a module here with read() -> common.Found.
-SOURCES = ("dsb", "climate", "folkehelse")
+# Each is a module here with read() -> common.Found. One whose answer is of another shape has its own document() too.
+SOURCES = ("dsb", "climate", "folkehelse", "meetings")
 FAULTS = (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
 
 
@@ -66,7 +66,7 @@ def run(source: str, out: Path, retrieved_at: str | None = None) -> dict:
         found = held
     else:
         try:
-            found = common.document(module.read(), retrieved_at or now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            found = getattr(module, "document", common.document)(module.read(), retrieved_at or now.strftime("%Y-%m-%dT%H:%M:%SZ"))
             if not found["ok"]:
                 raise common.SourceError("the answer did not pass the checks: " + "; ".join(found["failures"][:5]))
         except FAULTS as error:

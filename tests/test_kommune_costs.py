@@ -156,7 +156,7 @@ def test_a_function_cannot_be_counted_twice(monkeypatch):
 def test_connector_writes_accounts(tmp_path):
     manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
     per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING) + len(accounts.KEY_FIGURES)
-    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 2 + 1 + 1)   # the two of the buildings, one record with every function, and one with the figures of the topics
+    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 2 + 1 + 1 + 1)   # the two of the buildings, one record with every function, one with the figures of the topics, and one with what its services cost to run
     assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
     lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
     first = json.loads(lines[0])
