@@ -132,6 +132,15 @@ def test_only_tables_after_bevilges_under_are_read_and_the_first_kroner_column_i
     assert records.appropriations("<p>ingen tabell</p>") == ([], 0, 0)
 
 
+@pytest.mark.parametrize("last, found", [("-20 000 000", [("2470", "24", -20000000), ("2470", "45", 165037000)]), ("-19 000 000", [("2470", "45", 165037000)])])
+def test_the_result_of_a_state_enterprise_is_read_under_its_row_when_the_parts_add_up(last, found):
+    row = lambda *cells: "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+    markup = "<p>På statsbudsjettet for 2027 bevilges under:</p><table>" + row("Kap.", "Post", "Formål", "", "Kroner", "Kroner") + row("2470", "", "Statens pensjonskasse", "", "", "") + row("", "24", "Driftsresultat:", "", "", "") \
+        + row("", "", "1 Driftsinntekter", "-900 000 000", "", "") + row("", "", "2 Driftsutgifter", "880 000 000", last, "") + row("", "45", "Utstyr", "", "165 037 000", "") + "</table>"
+    rows, _, without_amount = records.appropriations(markup)
+    assert [(r["kapittel"], r["post"], r["amount"]) for r in rows] == found and without_amount == 2 - len(found)
+
+
 def test_the_run_writes_both_files_and_a_manifest(tmp_path):
     manifest = run(tmp_path, SESSION, get=fake_get, retrieved_at="2026-12-19T00:00:00Z")
     assert manifest["ok"] is True and manifest["cases"] == 4 and manifest["decisions"] == 4
@@ -277,3 +286,17 @@ def test_grunnloven_is_found_by_name_in_both_languages_whichever_file_the_graph_
         assert {(m["name_in_text"].lower(), m["match"], m["law"]) for m in mentions} == {
             ("grunnloven", "unique", "law:1814-05-17-0"), ("grunnlovens", "unique", "law:1814-05-17-0")}
         assert names.find("Stortinget ber regjeringa følgje Grunnlova.")[0]["law"] == "law:1814-05-17-0"
+
+
+def test_a_redirect_to_another_host_is_not_read_as_stortingets_answer(monkeypatch):
+    from public_services.http import RedirectRefused
+    asked = []
+
+    def refused(request, timeout):
+        asked.append(request.full_url)
+        raise RedirectRefused("not fetched (redirect to https://elsewhere.org)")
+
+    monkeypatch.setattr(api, "OPEN", refused)
+    with pytest.raises(api.SourceError, match="elsewhere.org"):
+        api.http_get(api.url("sesjoner"))
+    assert len(asked) == 1   # and it is not asked again

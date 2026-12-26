@@ -39,7 +39,8 @@ from ogl_ontology.ids.legal import law_graph_id, parse_document_ref, section_at,
 
 from .inforce import read as read_in_force
 
-MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI"}
+MARKS = {"answer": "Svar fra KI", "proposal": "Forslag fra KI", "summary": "Oppsummert av KI", "description": "Skrevet av KI",
+         "reasoning": "Begrunnelse skrevet av KI"}
 OUTCOMES = ("answered", "premise_corrected", "declined")
 REVIEW_STATUS = "unreviewed"
 DRAFT_FIELDS = {"id", "kind", "question", "written_on", "generated_by", "review_status", "outcome", "claims"}
@@ -156,7 +157,7 @@ class Mention:
     """A law, or a section of one, named in running text. ``documents`` is empty when no document of the build has the name."""
 
     start: int
-    end: int
+    end: int                   # where the reading stopped; ``text`` goes on past it for a letter after a space ("§ 14 a")
     text: str
     documents: tuple[str, ...]
     law: str = ""              # the name as written, without the section
@@ -252,7 +253,8 @@ class Sources:
             stop = next((s.start() for s in _SIGN.finditer(text, sign.end())), len(text)) if sign.group() == "§" else len(text)
             piece = text[sign.start():stop]
             # Read in the whole text: a bracket opened before the § says whether the one after "§ 8 a)" closes it (issue #350).
-            number = (section_at(text, sign.start()) or section_number(piece))[0]
+            read = section_at(text, sign.start())
+            number = (read or section_number(piece))[0]
             listed = read_places(text, sign.start(), ("section",)) if sign.group() == "§§" else None
             numbers = [_compact(number)] if number else []
             if number and listed:
@@ -278,7 +280,10 @@ class Sources:
             if named:
                 taken.add((law[0], law[1]))
             start, reach = min(law[0], sign.start()) if named else sign.start(), max(end, law[1] if named else end)
-            out.append(Mention(start, reach, _spaces(text[start:reach]).strip(_EDGE), law[2] if law else (),
+            # "§ 14 a": the words go on to where the number ends, past a letter that stands alone (issue #384). ``end`` stays
+            # where it was, since readers go on from it, and what they find there decides what they tie.
+            words = max(reach, read[1]) if read else reach
+            out.append(Mention(start, reach, _spaces(text[start:words]).strip(_EDGE), law[2] if law else (),
                                _spaces(text[law[0]:law[1]]).strip(_EDGE) if named else "", tuple(numbers), named, readable and whole and bool(numbers)))
         out += [Mention(a, b, _spaces(text[a:b]).strip(_EDGE), d, _spaces(text[a:b]).strip(_EDGE)) for a, b, d in dict.fromkeys(laws) if (a, b) not in taken]
         return sorted(out, key=lambda m: (m.start, m.end))
@@ -437,6 +442,45 @@ def _stands_in(quote: Any, sections: Iterable[Mapping[str, Any]]) -> bool:
     return isinstance(quote, str) and bool(re.search(r"\w", quote)) and any(_spaces(quote) in _spaces(s["text"] or "") for s in sections)
 
 
+def text_faults(text: str, cited: Mapping[str, Mapping[str, Any]], sources: Sources, outside: bool = False) -> list[str]:
+    """What the words of a claim say of the law that the sections it cites do not hold.
+
+    ``outside`` is for a claim that also names a source outside the build (``ogl_publish.decisionsheet``): its words may
+    name that source, and a quote may be that source's, which nothing here can look up.
+    """
+    reasons: list[str] = []
+    quotes = quotes_in(text)
+    if quotes is None:
+        reasons.append("quote_not_closed")
+    elif not outside and any(not _stands_in(q, cited.values()) for q in quotes):
+        reasons.append("quote_not_in_section")
+    if not outside and _OUTSIDE.search(text):
+        reasons.append("names_a_source_outside_the_build")
+    if _CHAPTER.search(text):
+        reasons.append("names_a_chapter")  # a claim cites sections; what a chapter holds is not looked up
+    if any(not any(re.search(rf"(?<!\d){n}$", s["number"]) for s in cited.values()) for n in _ARTICLE.findall(text)):
+        reasons.append("names_a_section_it_does_not_cite")
+    signed = _with_signs(text)
+    mentions = sources.mentions(signed)
+    documents = {s["document_id"] for s in cited.values()}
+    for m in mentions:
+        if not m.readable:
+            reasons.append("section_in_text_not_read")
+        elif m.named and not m.documents:
+            reasons.append("document_not_in_build")
+        elif m.named and not documents & set(m.documents):
+            reasons.append("names_a_law_it_does_not_cite")
+        else:
+            within = documents & set(m.documents) if m.named else documents
+            if any(not any(s["document_id"] in within and _compact(s["number"]) == n for s in cited.values()) for n in m.numbers):
+                reasons.append("names_a_section_it_does_not_cite")
+    if _lacks_ledd(signed, cited.values()):
+        reasons.append("ledd_not_in_section")
+    if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
+        reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
+    return reasons
+
+
 def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] | None, list[str]]:
     """The claim with its citations looked up, and the reasons it fails (none when it passes)."""
     if not isinstance(claim, Mapping) or set(claim) != CLAIM_FIELDS or not isinstance(claim["text"], str) or not claim["text"].strip() \
@@ -470,35 +514,7 @@ def check_claim(claim: Any, sources: Sources, day: str) -> tuple[dict[str, Any] 
         if "quote" in citation and not _stands_in(citation["quote"], own):
             reasons.append("quote_not_in_section")
     text = claim["text"]
-    quotes = quotes_in(text)
-    if quotes is None:
-        reasons.append("quote_not_closed")
-    elif any(not _stands_in(q, cited.values()) for q in quotes):
-        reasons.append("quote_not_in_section")
-    if _OUTSIDE.search(text):
-        reasons.append("names_a_source_outside_the_build")
-    if _CHAPTER.search(text):
-        reasons.append("names_a_chapter")  # a claim cites sections; what a chapter holds is not looked up
-    if any(not any(re.search(rf"(?<!\d){n}$", s["number"]) for s in cited.values()) for n in _ARTICLE.findall(text)):
-        reasons.append("names_a_section_it_does_not_cite")
-    signed = _with_signs(text)
-    mentions = sources.mentions(signed)
-    documents = {s["document_id"] for s in cited.values()}
-    for m in mentions:
-        if not m.readable:
-            reasons.append("section_in_text_not_read")
-        elif m.named and not m.documents:
-            reasons.append("document_not_in_build")
-        elif m.named and not documents & set(m.documents):
-            reasons.append("names_a_law_it_does_not_cite")
-        else:
-            within = documents & set(m.documents) if m.named else documents
-            if any(not any(s["document_id"] in within and _compact(s["number"]) == n for s in cited.values()) for n in m.numbers):
-                reasons.append("names_a_section_it_does_not_cite")
-    if _lacks_ledd(signed, cited.values()):
-        reasons.append("ledd_not_in_section")
-    if _said_gone(signed, mentions, _REPEAL_IN_CLAIM):
-        reasons.append("says_repealed_what_stands")  # what a claim cites is in the build and not repealed, or it failed above
+    reasons += text_faults(text, cited, sources)
     return {"text": _spaces(text), "citations": rows}, list(dict.fromkeys(reasons))
 
 
@@ -520,9 +536,15 @@ def marking_faults(draft: Mapping[str, Any]) -> list[str]:
     return faults
 
 
-def mark(kind: str, generated_by: Mapping[str, str], written_on: str) -> str:
-    """The words that stand beside the text: that AI wrote it, which model, when, and that nobody has checked it."""
-    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {written_on}). Ikke validert."
+def day_nb(iso: str) -> str:
+    """A day as the portal writes it everywhere: 24.12.2026."""
+    return ".".join(str(int(part)) for part in reversed(iso.split("-")))
+
+
+def mark(kind: str, generated_by: Mapping[str, str], written_on: str, edited_on: str | None = None) -> str:
+    """The words that stand beside the text: that AI wrote it, which model, when, when AI changed it after that, and that nobody has checked it."""
+    edited = f", endret av KI {day_nb(edited_on)}" if edited_on else ""
+    return f"{MARKS[kind]} ({generated_by['model']} {generated_by['version']}, {day_nb(written_on)}){edited}. Ikke validert."
 
 
 def check_draft(draft: Mapping[str, Any], sources: Sources) -> tuple[dict[str, Any] | None, list[str]]:

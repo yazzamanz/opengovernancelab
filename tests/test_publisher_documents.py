@@ -5,21 +5,25 @@ No network but a server on this machine.
 
 from __future__ import annotations
 
+import dataclasses
+import hashlib
 import http.server
 import importlib.util
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import threading
 from pathlib import Path
 
 import pytest
 
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -69,6 +73,8 @@ def test_the_words_of_a_citation_are_tied_as_the_whole_text_is(citation: str):
     ("Hun viser til taushetsplikten i forvaltningsloven (§ 13), som gjelder.", "forvaltningsloven (§ 13"),
     ("Dette følger av Lov om barnehager (barnehageloven) § 16 for barnet.", "Lov om barnehager (barnehageloven) § 16"),
     ("Kravene i § 19 i barnehageloven og flere av dem gjelder barnet.", "§ 19 i barnehageloven"),
+    ("Det følger av § 5 i forskrift om fosterhjem at jenta skal bo hos tanten.", "§ 5 i forskrift om fosterhjem"),
+    ("Etter § 5 i forskrift om rettigheter i institusjon (rettighetsforskriften) for gutten på 14.", "§ 5 i forskrift om rettigheter i institusjon (rettighetsforskriften)"),
     ("Rutinene i barnehageloven § 10 a-e er fulgt.", "barnehageloven § 10 a-e"),
     ("Kommunen avslo etter § 4 i forskriften fordi mannen ikke bodde der.", "§ 4 i forskriften"),
 ])
@@ -85,6 +91,32 @@ def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentenc
     assert kept["passages"] == [{"heading": "C", "anchor": "c", "text": "", "links": record["passages"][2]["links"]}]
     assert "muligheter" not in json.dumps(kept)
     assert pd.stored_record(record, letters=True)["binding_words"] is None   # the build publishes none from a letter
+
+
+def test_a_page_that_was_not_read_is_kept_whole_and_not_counted():
+    line = {"id": "bufdir:x:y", "document_url": "u", "document_title": None, "left_out": "no_answer"}
+    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "left_out": 1, "lines": 1, "documents": 0, "section_signs": 0}
+
+
+def test_the_counts_of_the_index_add_up_to_the_lines_of_the_file(tmp_path):
+    not_read = {"id": "bufdir:x", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, _, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]))
+    counted = now["bufdir_documents"]["counts"]
+    written = len(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines())
+    assert (counted["records"], counted["left_out"], counted["lines"]) == (230, 1, written)
+    assert "230 records and 1 listed and not read, fetched" in "\n".join(pd.report(pd.unpack(copy)[0], "2026-12-27"))
+
+
+def test_a_connector_that_writes_two_sources_is_run_once_also_when_it_fails():
+    asked, runs = pd.Asked(), []
+
+    def refuse():
+        runs.append(1)
+        raise pd.Refused("403")
+    for _ in range(2):
+        with pytest.raises(pd.Refused):
+            asked.once("bufdir", refuse)
+    assert runs == [1]
 
 
 # --- when the copy from before is kept --------------------------------------------------------------------------------
@@ -144,12 +176,140 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} == set(pd.FEWEST)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS) | {billremarks.BILLS}
+    assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
+
+
+def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_connector_wrote_it(tmp_path):
+    seen = []
+
+    def read(out, cache, asked, before):
+        seen.append(before)
+        rows = [{"id": str(n), "page_url": f"https://x/{n}", "document_url": f"https://x/{n}", "summary": ["Domstolens egne ord."], "passages": [], "published": "2026-01-01", "provenance": {"retrieved_at": "2026-12-22T00:00:00Z"}}
+                for n in range(120)]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "court_decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+        return {"ok": True, "failures": [], "retrieved_at": "2026-12-22T00:00:00Z", "connector": "domstol", "connector_version": "0", "attribution": "Kilde: Høyesterett, domstol.no."}
+
+    whole = pd.Source("court_decisions", "https://www.domstol.no", read, whole=True)
+    first = run(tmp_path / "a", None, whole)[0]
+    run(tmp_path / "b", first, whole)
+    assert seen[0] == [] and len(seen[1]) == 120 and seen[1][0]["summary"] == ["Domstolens egne ord."]
+
+
+def test_the_bills_are_packed_on_their_own_so_that_the_copy_stays_small_when_it_is_unpacked(tmp_path, monkeypatch):
+    remark = "Bestemmelsen viderefører gjeldende rett. " * 2000
+    bills = [{"id": f"kudos:{n}", "page_url": f"https://kudos.dfo.no/dokument/{n}", "document_url": f"https://kudos.dfo.no/dokument/{n}", "passages": [{"heading": "Til § 1", "text": remark}],
+              "provenance": {"retrieved_at": "2026-12-24T00:00:00Z"}} for n in range(120)]
+    packed = pd.Source(pd.billremarks.BILLS, "https://kudos.dfo.no", lambda out, cache, asked, before: source(pd.billremarks.BILLS, bills).read(out, cache, asked), whole=True, packed=True)
+    copy = run(tmp_path, None, packed, source("nav_statements", records(233)))[0]
+    with tarfile.open(fileobj=io.BytesIO(copy), mode="r:gz") as tar:
+        sizes = {member.name: member.size for member in tar}
+    assert "bill_remarks.jsonl" not in sizes and sizes["bill_remarks.jsonl.gz"] < 200_000
+    read = pd.unpack(copy)[1]
+    assert [json.loads(line)["id"] for line in read["bill_remarks.jsonl"].splitlines()] == [b["id"] for b in bills] and "nav_statements.jsonl" in read
+    monkeypatch.setattr(pd, "MOST_SOURCE_BYTES", 1000)
+    with pytest.raises(pd.NotWhole, match="more than 1000 bytes"):
+        pd.unpack(copy)
 
 
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):
     with pytest.raises(pd.NotWhole):
         run(tmp_path / "now", before[: len(before) // 2], source("udir_guidance", records(230, 30)))
+
+
+# --- only what changed is asked for (issue #432) ----------------------------------------------------------------------------
+
+def delta_source(rows: list[dict], unchanged: tuple[str, ...] = (), day: str = "2026-12-27", told: list | None = None):
+    """A connector that can be told what is known. ``unchanged`` are the pages it gives back as it was told them."""
+    plain = source("udir_guidance", rows, day=day)
+
+    def read(out: Path, cache: Path, asked, known) -> dict:
+        if told is not None:
+            told.append(known)
+        manifest = plain.read(out, cache, asked)
+        kept = [known[r["page_url"]]["record"] if r["page_url"] in unchanged else r for r in rows]
+        (out / "udir_guidance.jsonl").write_text("".join(json.dumps(r) + "\n" for r in kept), "utf-8")
+        return {**manifest, "pages_unchanged": list(unchanged), "page_facts": {r["page_url"]: {"listed_change": "T1", "listed_under": "u", "chapters": []} for r in rows}}
+    return pd.Source("udir_guidance", "https://www.udir.no", read, delta=("udir.guidance",))
+
+
+def pages(day: str, text: str = "Kommunen må se barnehageloven § 30 først.") -> list[dict]:
+    return [dict(r, page_url=f"https://www.udir.no/p{n}/", provenance={"retrieved_at": day + "T01:00:00Z"}, passages=[{"heading": "H", "anchor": None, "text": text}])
+            for n, r in enumerate(records(230, 30))]
+
+
+def test_the_connector_is_told_what_is_known_and_an_unchanged_page_keeps_its_record_and_its_day(tmp_path):
+    told: list = []
+    first = pd.fetch(None, tmp_path / "1", "2026-12-20", (delta_source(pages("2026-12-20"), day="2026-12-20", told=told),), object())[0]
+    now = pages("2026-12-27")
+    now[1]["passages"][0]["text"] = "Se barnehageloven § 31."
+    unchanged = tuple(r["page_url"] for r in now[2:])
+    second = pd.fetch(first, tmp_path / "2", "2026-12-27", (delta_source(now, unchanged, told=told),), object())[0]
+    assert told[0] == {} and len(told[1]) == 230 and told[1]["https://www.udir.no/p5/"]["listed_change"] == "T1"
+    (index, files), old = pd.unpack(second), pd.unpack(first)[1]["udir_guidance.jsonl"].splitlines()
+    entry, lines = index["sources"]["udir_guidance"], files["udir_guidance.jsonl"].splitlines()
+    assert lines[2:] == old[2:] and "§ 31" in lines[1].decode("utf-8")
+    day = {n: (entry["pages"][f"https://www.udir.no/p{n}/"]["fetched_on"], entry["pages"][f"https://www.udir.no/p{n}/"]["changed_on"]) for n in range(3)}
+    assert day == {0: ("2026-12-27", "2026-12-20"), 1: ("2026-12-27", "2026-12-27"), 2: ("2026-12-20", "2026-12-20")}
+    assert entry["pages_not_asked_for"] == 228 and entry["full_read_on"] == "2026-12-20" and entry["fetched_on"] == "2026-12-27"
+    assert "228 pages had not changed" in pd.report(index, "2026-12-27")[0]
+
+
+@pytest.mark.parametrize("today, rules, known", [("2027-01-10", None, 230), ("2027-01-17", None, 0), ("2026-12-27", "a line of the reader changed", 0)])
+def test_every_page_is_read_every_fourth_week_and_when_the_reader_has_changed(tmp_path, monkeypatch, today, rules, known):
+    told: list = []
+    first = pd.fetch(None, tmp_path / "1", "2026-12-20", (delta_source(pages("2026-12-20"), day="2026-12-20"),), object())[0]
+    if rules:
+        monkeypatch.setattr(pd, "rules_sha256", lambda modules: rules)
+    copy = pd.fetch(first, tmp_path / "2", today, (delta_source(pages(today), day=today, told=told),), object())[0]
+    assert len(told[0]) == known and pd.unpack(copy)[0]["sources"]["udir_guidance"]["full_read_on"] == today
+
+
+def test_a_copy_from_before_this_was_kept_page_by_page_is_read_and_every_page_is_asked_for(tmp_path, before):
+    told: list = []
+    copy, not_read = pd.fetch(before, tmp_path / "now", "2026-12-27", (delta_source(pages("2026-12-27"), told=told),), object())
+    assert told == [{}] and not_read == {} and copy is not None
+
+
+def test_a_page_that_was_listed_and_not_read_has_no_day_and_does_not_stop_the_run(tmp_path):
+    """Bufdir's connector writes such a record, with ``left_out`` and no word on when it was fetched: it was not."""
+    not_read = {"id": "bufdir:x", "list": "veileder", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, why, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]), source("nav_statements", records(233)))
+    assert why == {} and set(now) == {"bufdir_documents", "nav_statements"}
+    assert len(now["bufdir_documents"]["pages"]) == 230 and not_read["document_url"] not in now["bufdir_documents"]["pages"]
+    assert json.loads(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines()[-1]) == not_read
+
+
+def test_a_source_whose_pages_cannot_be_dated_is_kept_from_before_and_the_others_are_read(tmp_path, before):
+    undated = [{k: v for k, v in r.items() if k != "provenance"} for r in records(230, 30)]
+    _, why, now = run(tmp_path / "now", before, source("udir_guidance", undated), source("nav_statements", records(233)))
+    assert "KeyError" in why["udir_guidance"] and now["udir_guidance"]["fetched_on"] == "2026-12-20" and now["nav_statements"]["fetched_on"] == "2026-12-27"
+
+
+def test_the_rules_are_the_connectors_and_the_cut_that_follows_it(tmp_path, monkeypatch):
+    now = pd.rules_sha256(("udir.guidance",))
+    assert now != pd.rules_sha256(("udir.guidance", "udir.__main__"))
+    other = tmp_path / "citedin.py"
+    other.write_text("another reader", "utf-8")
+    monkeypatch.setattr(pd.citedin, "__file__", str(other))
+    assert pd.rules_sha256(("udir.guidance",)) != now
+
+
+def test_the_rules_are_also_what_may_be_quoted_so_that_a_change_there_reads_every_page_anew(tmp_path, monkeypatch):
+    """A page kept from before has the quotes of the day it was read; without this a changed rule would not reach it for weeks (issue #456)."""
+    now = pd.rules_sha256(("udir.guidance",))
+    with monkeypatch.context() as patch:
+        other = tmp_path / "quoting.py"
+        other.write_text("other rules", "utf-8")
+        patch.setattr(pd.quoting, "__file__", str(other))
+        assert pd.rules_sha256(("udir.guidance",)) != now
+    assert pd.rules_sha256(("udir.guidance",)) == now
+    for flag in ("letters", "from_pdf", "paragraphs"):
+        with monkeypatch.context() as patch:
+            udir = pd.PUBLISHERS["udir_guidance"]
+            patch.setitem(pd.PUBLISHERS, "udir_guidance", dataclasses.replace(udir, **{flag: not getattr(udir, flag)}))
+            assert pd.rules_sha256(("udir.guidance",)) != now, flag
 
 
 class _Connector:
@@ -182,6 +342,11 @@ def test_a_site_without_robots_txt_has_no_rule_and_one_that_refuses_it_is_not_re
     assert (fetcher.http("https://www.nav.no/x"), fetcher.pause) == ("page", 3.0)
     with pytest.raises(pd.Refused, match="403"):
         pd.Asked(lambda address, agent: (403, "")).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
+
+
+def test_a_byte_order_mark_does_not_hide_the_first_rule():
+    rules = pd.Asked(lambda address, agent: (200, "\ufeffUser-agent: *\nDisallow: /")).rules_of("https://www.nav.no", "a")
+    assert not rules.can_fetch("a", "https://www.nav.no/b")
 
 
 def test_robots_txt_is_not_followed_to_another_address(server, no_wait):
@@ -264,14 +429,19 @@ def test_the_same_content_gives_the_same_file(before):
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-@pytest.mark.parametrize(("stored", "optional"), [(True, ""), (False, ""), (False, "1")])
+@pytest.mark.parametrize(("stored", "optional"), [(True, ""), ("bills", ""), (False, ""), (False, "1")])
 def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_else(server, before, tmp_path, stored, optional):
     """The step itself, cut out of the script and run with a real Python against a server on this machine."""
     folder, address = server
     if stored:
+        index, files = pd.unpack(before)
+        if stored == "bills":   # the copy as it is once the bills are read
+            body = b'{"id": "kudos:1"}\n'
+            index["sources"]["bill_remarks"] = {**index["sources"]["nav_statements"], "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "records": 1}
+            before = pd.pack(index, {**files, "bill_remarks.jsonl": body})
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
-    step = script[script.index('step "the documents of Udir and Nav (the stored copy)"'):script.index("# The law cases asked for at the start.")]
+    step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# What the outside links answered")]
     # A 404 is asked again after a wait; the test does not wait.
     step = step.replace("scripts/publisher_documents.py read", "-c 'import sys, time; time.sleep = lambda s: None; sys.path.insert(0, \"scripts\"); import publisher_documents as p; "
                         "p.download.__defaults__ = (2, 0.0, lambda s: None); raise SystemExit(p.main(sys.argv[1:]))' read")
@@ -285,8 +455,8 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
         return
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
-    assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 3 sources go into the build" if stored else "0 of 3 sources go into the build") in done.stdout
+    assert given == (["--udir-guidance", "--nav-statements"] if stored else []) + (["--bill-remarks"] if stored == "bills" else [])
+    assert f"{len(given)} of 8 sources go into the build" in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

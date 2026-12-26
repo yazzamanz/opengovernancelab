@@ -16,12 +16,12 @@ import argparse
 import hashlib
 import json
 import sys
-import urllib.error
-import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
+
+from public_services import http
 
 from . import __version__, forms
 
@@ -40,12 +40,12 @@ class SourceError(RuntimeError):
 
 
 def http_json(address: str, timeout: float = 60.0) -> dict:
-    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-oppgaveregisteret/{__version__}",
-                                                       "Accept": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8-sig"))
-    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as error:
+        status, body = http.read(address, f"opengovernancelab-oppgaveregisteret/{__version__}", "application/json", timeout)
+        if status != 200:
+            raise SourceError(f"{address} could not be read: HTTP {status}")
+        return json.loads(body.decode("utf-8-sig"))
+    except (http.SourceError, ValueError) as error:
         raise SourceError(f"{address} could not be read: {type(error).__name__}: {error}") from error
 
 
@@ -108,6 +108,8 @@ def run(out: Path, get: Callable[[str], dict] = http_json, retrieved_at: str | N
         "legal_links_by_pattern": dict(sorted(Counter(l["pattern"] for l in links).items())),
         "law_links_with_a_section": sum("/§" in (l["target_url"] or "") for l in laws),
         "law_links_without_a_section": sum("/§" not in (l["target_url"] or "") for l in laws),
+        "forms_with_hours": sum(r["content"]["hours_per_year"] is not None for r in records),
+        "hours_per_year": round(sum(r["content"]["hours_per_year"] or 0 for r in records)),
         "links_whose_reference_may_be_a_span": sum(l["reference_may_be_a_span"] for l in links),
         "links_whose_reference_has_a_span": sum(bool(l["spans_as_written"]) for l in links),
         "links_to_a_section_between_the_ends_of_a_span": sum(l["section_between_the_ends_of_a_span"] for l in links),

@@ -135,3 +135,52 @@ For each proposition the law cases name, it reads the proposition chapter by cha
 For the 70 propositions sampled for the test: 802 chapters read, 171 statements in 62 propositions, and 9 propositions with a sentence saying something was not consulted.
 
 A statement is what the proposition says. It can name a consultation the proposal rests on, one it only refers to, or one that another body sent. Which page of the consultation index it means is a separate question; see `core/ontology/README.md`.
+
+## The newest consultations, from the RSS feed (issue #121)
+
+```bash
+python -m regjeringen consultation-feed --out data/derived/regjeringen
+```
+
+One request to `robots.txt`, and then at most one to the feed regjeringen.no offers for consultations. It writes `consultation_feed.jsonl`, one `ministry_consultation` per item: `id` (the same id as in the full list), `page_id`, `url`, `title`, `summary` and `published`.
+
+- **100 newest only, and no deadline.** The deadline is on the consultation's page, which refuses programs. It is not read, and no way around the refusal is tried.
+- **The address of the feed is close to what robots.txt asks programs to leave alone.** The feed's parameter is `documentType`; robots.txt names `documenttype`. The owner said yes to the feed on 22 December 2026, and the project manager decided on 23 December that robots.txt is read first and that this difference in case counts as a disallow. So the feed is asked for only when robots.txt answers 200 and no rule matches the address, without regard to case. An `Allow` does not open what a `Disallow` closes. A 403, a challenge page, a redirect or no answer means no request.
+- **Today the feed is not read.** On 23 December 2026 `robots.txt` answered 403 with a challenge page from a cloud session. The portal then says that the ministries' consultations could not be fetched.
+- **Licence.** The feed states none, so `licence_verified` is false. The build names the ground on which the short texts are quoted (`reuse_basis`, issue #456).
+- **An answer that is not the feed stops the command** (`FeedError`). It is never read as "no consultations".
+
+## The list of consultations, saved by a person (issue #576)
+
+```bash
+python -m regjeringen saved-list ~/Downloads/list.csv --saved-on 2026-12-25 --out data/derived/regjeringen
+```
+
+The site refuses programs the list of all consultations, but anyone can open it in a browser and save it: `https://www.regjeringen.no/no/dokument/hoyringar/oversyn-over-hoyringssaker/id546535/ExportAll/`. This command reads such a file and asks for nothing. It writes `consultation_list.jsonl`, in the shape of the feed's rows, with four fields the feed lacks: `ministry`, `deadline`, `status_as_written` and `list_saved`. `summary` is null, since the list has no text about each.
+
+- **Kept:** consultations sent, or with a deadline, in the 365 days before the day the file was saved, or later. The manifest says how many rows the list had, and names those left out because they have no date sent.
+- **The list is as old as the day it was saved** (`list_saved`). A consultation sent later is not in it, and a deadline moved since is not seen. A page that shows the rows says which day.
+- **A file that is not the list stops the command** (exit code 2), a challenge page saved by mistake among them.
+- **How it reaches the portal.** The file is kept as it was saved, but for one row whose title names a private person, in `core/connectors/regjeringen/saved/`, named by the day (`2026-12-25.csv`). It is a source for the build, not made by it. The build script reads the newest; the feed is asked for only when there is none or it cannot be read. To renew it: save the list again, take out the rows of `NAMES_A_PERSON` in `__main__.py` (and look for new titles that name a private person), add it under the new day's name and remove the old one. The command leaves those rows out in any case.
+- **On 25 December 2026:** 5,088 rows as saved, 335 kept, 75 of them with a deadline that day or later, from 16 ministries.
+- **When the site opens, nobody has to save it.** `python -m regjeringen fetch-list --out FOLDER` asks for the same file, only when `robots.txt` answers 200 and closes nothing that matches. The build tries it first and uses the saved copy until then. On 25 December 2026 `robots.txt` answered 403, so the list was not asked for.
+
+## The ministries' circulars (rundskriv), when the site lets this client in
+
+```bash
+pip install -e .
+python -m regjeringen circulars --out ~/rundskriv --id id3198347 --id id3197990
+python -m regjeringen circulars --out ~/rundskriv --most 50
+```
+
+It runs only where regjeringen.no lets this client in, as it is. On 25 December 2026 the site answered this project's cloud with 403. That is the site's no to this program. **Nobody runs it from another machine or network to get past that no**, even though robots.txt allows the addresses and the program is slow (rule 2 in AGENTS.md, as read by the builder and project manager session on [#731](https://github.com/yazzamanz/opengovernancelab/pull/731)). So today it stops at its first request. It is part of no build and no workflow. Until the site opens, the ways to a circular are an open source that has it, or access or an export from those who run the site, which the owner asks for.
+
+- **The first refusal ends the run.** robots.txt that is not given, or that closes the address for every program, for this one or for AI agents by name (`AI_AGENTS`); any answer but 200; a robot check; a redirect to anything but the same document; a document page with no title or no date where the reader looks for them, since its layout is then unknown. No address is asked again and no other name is tried. What was read before is kept, and the exit code is 2.
+- **One request at a time**, three seconds apart, or longer when robots.txt has a `Crawl-delay`.
+- **Only what is new or changed** since the last run in the same folder: a document is due when its row in the list is new or not the same. The list must hold as many rows as it states, and at least four fifths of the last one.
+- **Only the document's own files.** The site keeps a document's files in one folder under `/contentassets/`. When a page links to several folders, only the folder with more than half of the files is taken as the document's own; the rest are listed in `files_not_fetched`, and so is every file after the first 20 (`MOST_FILES`). Tried on 21 saved pages on 25 December 2026: right for all but A-1/2026, whose one file is another document's guide. So the files' names are for a person to read too.
+- **The folder** has `circulars_list.jsonl`, `circulars.jsonl` (one record per document: title, number, date, ministry, files with checksums, `look_at`) and `documents/<id>/`. Keep it outside the repository.
+- **A fetched page is outside data.** `look_at` names what a person must see to before it is used: a title that is not the list's, no number, files left out, or a text that may name a private person. A list of given names cannot find every name.
+- **What the list does not say:** whether a circular still applies.
+
+How it comes into the project: the chosen documents, looked through, as a pull request, with the robots.txt of the run. Nothing fetched past a refusal comes in. Before that a person has looked for private persons' names, and each row says on what basis the text is reused (`reuse_basis`, #456).

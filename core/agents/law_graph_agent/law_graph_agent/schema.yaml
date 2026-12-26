@@ -31,6 +31,7 @@ node_types:
         valid_from,
         valid_to,
         date_in_force_raw,
+        ministries,  # the names in the header's "Departement", as written, in its order; absent when it names none
       ]
     parent_fields: []
   forskrift:
@@ -45,6 +46,7 @@ node_types:
         valid_from,
         valid_to,
         date_in_force_raw,
+        ministries,  # the names in the header's "Departement", as written, in its order; absent when it names none
       ]
     parent_fields: []
   chapter:
@@ -56,12 +58,24 @@ node_types:
     required: [id, type, law_id, chapter_id, number, title]
     # lovdata_url: the section's address at Lovdata, built from what the pack file states (issue #411). Absent when
     # sections share it. lovdata_url_built_by is then "connector".
-    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, valid_from, valid_to]
+    # pictures: how many pictures the section has in the source. They are not carried (issue #516). Absent when none.
+    # ledd_inside_parts: true when the section is divided into numbered parts that are not ledd themselves (issue #522). Absent otherwise.
+    optional: [status, source_anchor, lovdata_url, lovdata_url_built_by, number_first, number_last, pictures, ledd_inside_parts, valid_from, valid_to]
     parent_fields: [law_id, chapter_id]
   paragraph:
     required: [id, type, section_id, ordinal, text]
     optional: [kind, valid_from, valid_to]
     parent_fields: [section_id]
+  # Text of a document that stands outside its sections: an annex, an EU act, remarks, words between the sections (issue #515).
+  # One node per run of text under one heading. It is not a section: no count of sections and no reference uses it.
+  outside_text:
+    required: [id, type, law_id, ordinal, after_sections]
+    # headings_above: the headings it stands under, outermost first. part: 2 and up when a section or a heading divides the text of
+    # one heading. text is null for a heading with nothing under it. tables: how many tables the text has, one line per row.
+    # withheld: why the text is not carried; private_persons is the only reason so far.
+    # names_left_out: in how many places "[navn utelatt]" stands for a name that may be a private person's (issue #546). Absent when none is.
+    optional: [title, headings_above, part, text, tables, pictures, withheld, names_left_out, source_anchor, lovdata_url, lovdata_url_built_by]
+    parent_fields: [law_id]
   condition:
     required: [id, type, parent_id, text]
     optional: [trigger, valid_from, valid_to]
@@ -133,6 +147,8 @@ id_conventions:
   chapter: "chapter:{law_id}:{number}"
   section: "section:{law_id}:{number}"
   paragraph: "paragraph:{section_id}:{ordinal}"
+  # {document id} is law:{lov_id} or forskrift:{lov_id}; a second run of text under the same heading ends in "--2".
+  outside_text: "outside_text:{document id}:{source_anchor}"
   condition: "condition:{parent_id}:{ordinal}"
   # In a graph of several documents: "{document id}|reference:{slug}", so that the
   # same slug in two documents is two nodes (benchmarks/build_corpus_graph.py).

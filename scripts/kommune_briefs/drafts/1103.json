@@ -1,0 +1,505 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "flertallets forslag til budsjett for 2027, som kommunen skriver ble vedtatt",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Boligskatten kuttes nå. I 2029 er overskuddet under deres eget mål.",
+  "facts": [
+   "s-skatt",
+   "s-ndr"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Bystyret vedtok budsjettet 14. desember 2026. Eiendomsskatten på boliger og fritidsboliger avvikles. Inntekten fra eiendomsskatt blir mer enn halvert fra 2026 til 2027.",
+   "facts": [
+    "s-vedtak",
+    "s-skatt",
+    "s-skatt26"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Mye av tapet dekkes av høyere utbytte. Det ekstra utbyttet er langt mindre fra 2028, mens skatten er borte hvert år. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er under målet i 2029, men over de andre årene. Tjenestene brukte fortsatt klart mer enn budsjettet i 2026.",
+   "facts": [
+    "s-utbytte",
+    "s-skatt",
+    "s-ndr",
+    "s-merfor"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig sa bystyret nei til å avvikle sykehjemsplasser og satte av mindre til det nye sykehjemmet i Jåttåvågen. Dere må avklare hvor de neste plassene skal komme.",
+   "facts": [
+    "s-privat",
+    "s-jatta"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Mindre penger til nytt sykehjem i Jåttåvågen",
+   "when": "2027–2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren ville bygge raskere og være ferdig i 2030. Bystyret satte av mindre hvert år og tok ut pengene til drift i 2030.",
+    "facts": [
+     "s-jatta",
+     "s-jattakd"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det tyder på at sykehjemmet åpner senere. SSB venter {diff:80+:2026:2030} flere innbyggere på 80 år og eldre allerede fram til 2030.",
+    "facts": [
+     "s-jatta",
+     "diff:80+:2026:2030"
+    ]
+   }
+  },
+  {
+   "title": "Sykehjemsplassene på Finnøy og i to private sykehjem beholdes",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren ville ha færre plasser på Finnøy og si opp avtalene med to små private sykehjem. Bystyret strøk begge kuttene.",
+    "facts": [
+     "s-privat"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det gir pusterom. Men små sykehjem koster mer å drive og er mer sårbare for fravær, skrev kommunedirektøren. Den kostnaden må dekkes.",
+    "facts": [
+     "s-privat",
+     "s-smaa"
+    ]
+   }
+  },
+  {
+   "title": "Flere barn per voksen i SFO",
+   "when": "Skoleåret 2027/2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bystyret strøk økningen i SFO-prisen. Kuttet i bemanningen ble stående: normen går fra tolv til femten barn per ansatt.",
+    "facts": [
+     "s-sfopris",
+     "s-sfonorm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Foreldrene slipper høyere pris, men barna får færre voksne. Det bør dere si tydelig fra om før skolestart.",
+    "facts": [
+     "s-sfopris",
+     "s-sfonorm"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere små barn, men et barnehagebygg er tatt ut",
+   "kind": "analyse",
+   "text": "SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i dag. Bystyret gir penger til lavere pris og mer fleksibelt opptak. Det kan gi flere søkere. Samtidig er pengene til Stokkadalen barnehage strøket.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "s-bhg",
+    "s-stokka"
+   ]
+  },
+  {
+   "title": "Innsparingen fra nytt journalsystem er alt regnet inn",
+   "kind": "analyse",
+   "text": "Bystyret regner med større innsparing fra det nye journalsystemet enn kommunedirektøren gjorde, og mest i 2030. Kommer den senere, mangler pengene i helse og velferd mens tallet på innbyggere på 80 år og eldre vokser til {pop:80+:2030}.",
+   "facts": [
+    "s-epj",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Folk blir en større mangelvare enn penger",
+   "kind": "analyse",
+   "text": "Telemarksforsking venter at kommunens behov for ansatte vokser mye mer enn tallet på folk i arbeid. Kommunen skriver selv at den mangler en samlet oversikt over hvor mange og hvem den trenger.",
+   "facts": [
+    "tf",
+    "s-folk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere når utbyttet blir mindre?",
+   "when": "Tredje kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Bystyret har bedt om en sak om en egen handlingsregel for ekstra inntekter. Gjelden er høyere enn målet i hele perioden.",
+    "facts": [
+     "s-regel",
+     "s-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La ekstra utbytte gå til gjeld eller sparepenger, og hold det utenfor fast drift",
+     "gives": "Driften tåler et dårlig år for selskapene.",
+     "costs": "Dere må finne andre penger til faste utgifter nå.",
+     "facts": [
+      "s-regel",
+      "s-utbytte"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Velg ut de viktigste av de mange omstillingstiltakene og stans resten",
+     "gives": "Ledere får tid til å fullføre det som monner.",
+     "costs": "Noen fagmiljøer mister prosjekter de tror på.",
+     "facts": [
+      "s-tiltak"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål hvert kvartal hva det nye journalsystemet faktisk sparer",
+     "gives": "Dere ser tidlig om planen holder.",
+     "costs": "Målingen tar tid fra tjenestene.",
+     "facts": [
+      "s-epj"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de neste sykehjemsplassene komme?",
+   "when": "Fjerde kvartal 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Bystyret har bedt om en sak om å bygge ut dagens sykehjem og vil ha planen for omsorgsbygg endret i 2027. Tallet på innbyggere på 80 år og eldre er ventet å nå {pop:80+:2040} i 2040.",
+    "facts": [
+     "s-tilbygg",
+     "pop:80+:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg på der det alt er kjøkken, vaktrom og folk",
+     "gives": "Kan gi plasser raskere og til lavere pris.",
+     "costs": "Beboerne må leve med byggestøy, og ikke alle tomter passer.",
+     "facts": [
+      "s-tilbygg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg flere boliger med felles stue og hjelp døgnet rundt",
+     "gives": "Flere kan klare seg uten sykehjem.",
+     "costs": "Passer ikke for dem som er sykest.",
+     "facts": [
+      "s-omsorgpluss"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Gi hjemmetrening og sensorer før folk trenger fast hjelp",
+     "gives": "Kan utsette behovet for plass.",
+     "costs": "Virkningen på kostnadene er ikke vist, og det krever fagfolk.",
+     "facts": [
+      "s-team"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan holder dere SFO trygt med færre voksne?",
+   "when": "Før august 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Den nye normen gjelder fra skoleåret 2027/2028. Bystyret har også bedt om saker om lønnede jobber for pensjonister og unge.",
+    "facts": [
+     "s-sfonorm",
+     "s-pensj",
+     "s-unge"
+    ]
+   },
+   "options": [
+    {
+     "field": "Arbeid",
+     "title": "Prøv pensjonister og unge som ekstra hender på noen skoler",
+     "gives": "Barna får flere voksne rundt seg.",
+     "costs": "De skal komme i tillegg til de faste, så det koster penger.",
+     "facts": [
+      "s-pensj",
+      "s-unge"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "La kulturskole og idrettslag holde faste økter i SFO-tiden",
+     "gives": "Mer variert tilbud og færre barn i hver gruppe.",
+     "costs": "Lagene trenger avtaler og folk på dagtid.",
+     "facts": [
+      "s-sfonorm"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Bystyrets ferdige budsjettdokument er ikke lagt ut ennå. Vi har lest flertallets forslag, som kommunen skriver ble vedtatt.",
+  "Vi har ikke funnet en ny åpningsdato for sykehjemmet i Jåttåvågen.",
+  "At SFO-normen står, leser vi av at den ikke er blant endringene, og at summene stemmer med det.",
+  "Utbytte og befolkning er anslag og kan bli annerledes."
+ ],
+ "own_facts": {
+  "s-vedtak": {
+   "source": "side",
+   "statement": "Bystyret fattet endelig vedtak 14. desember 2026. Forslaget fra Høyre, Frp, KrF, Pensjonistpartiet, Senterpartiet og Venstre fikk flertall.",
+   "quotes": [
+    "Endelig vedtak ble fattet i bystyret 14. desember.",
+    "Les budsjettforslag fra Høyre, Frp, KrF, Pensjonistpartiet, Senterpartiet og Venstre (forslaget ble vedtatt)"
+   ]
+  },
+  "s-skatt": {
+   "source": "fl",
+   "statement": "Flertallet avvikler eiendomsskatten på boliger og fritidsboliger. Inntekten fra eiendomsskatt er like mye lavere hvert år fra 2027 til 2030.",
+   "quotes": [
+    "å avvikle eiendomsskatten på boliger og fritidsboliger",
+    "-214 500\t131 000\t-83 500\t-214 500\t131 000\t-83 500\t-214 500\t131 000\t-83 500\t-214 500\t131 000\t-83 500"
+   ]
+  },
+  "s-skatt26": {
+   "source": "ramme",
+   "statement": "Inntekten fra eiendomsskatt i budsjettet for 2026 var mer enn dobbelt så stor som det som nå er vedtatt for 2027.",
+   "quotes": [
+    "Eiendomsskatt | -209 600 | -214 500 | -214 500 | -214 500 | -214 500"
+   ]
+  },
+  "s-utbytte": {
+   "source": "fl",
+   "statement": "Flertallet regner med mer utbytte enn kommunedirektøren gjorde. Det ekstra beløpet er mer enn dobbelt så stort i 2027 som i hvert av de neste årene.",
+   "quotes": [
+    "-430 500\t-192 800\t-623 300\t-450 800\t-70 876\t-521 676\t-446 100\t-70 870\t-516 970\t-464 400\t-70 870\t-535 270"
+   ]
+  },
+  "s-ndr": {
+   "source": "fl",
+   "statement": "Netto driftsresultat er over kommunens mål i 2027, 2028 og 2030, men under målet i 2029. Snittet for perioden er over målet.",
+   "quotes": [
+    "|3,0 %|2,2 %|1,7 %|2,5 %|2,4 %|",
+    "Netto driftsresultat i prosent av driftsinntektene"
+   ]
+  },
+  "s-merfor": {
+   "source": "utf",
+   "statement": "Tjenestene brukte mer enn budsjettet også i 2026. Merforbruket gikk ned gjennom året, men var fortsatt høyt etter andre tertial.",
+   "quotes": [
+    "Selv om det samlede merforbruk til tjenesteområdene er vesentlig redusert fra første tertial, er det fortsatt høyt per andre tertial."
+   ]
+  },
+  "s-gjeld": {
+   "source": "fl",
+   "statement": "Gjelden, regnet mot inntektene, er over kommunens eget mål i alle år fra 2027 til 2030 og øker noe.",
+   "quotes": [
+    "Gjeldsgrad, brutto lånegjeld (ekskl. startlån) i prosent av driftsinntektene",
+    "|68 %|69 %|70 %|72 %|70 %|"
+   ]
+  },
+  "s-jatta": {
+   "source": "fl",
+   "statement": "Bystyret satte av mindre til nytt sykehjem og bofellesskap i Jåttåvågen enn kommunedirektøren foreslo, i hvert år fra 2027 til 2030. Pengene til drift av sykehjemmet i 2030 er strøket.",
+   "quotes": [
+    "Nytt sykehjem (144 plasser) og bofellesskap (16 plasser) Jåttåvågen\t34 000\t-17 000\t17 000\t380 000\t-173 000\t207 000\t460 000\t-40 000\t420 000\t649 200\t-94 600\t554 600",
+    "|0|0|0|0|0|0|0|0|0|6 800|-6 800|0"
+   ]
+  },
+  "s-jattakd": {
+   "source": "drift",
+   "statement": "Kommunedirektøren foreslo å bygge sykehjemmet raskere, med ferdig bygg i 2030.",
+   "quotes": [
+    "samtidig som ferdigstillelsen av Jåttå sykehjem fremskyndes",
+    "Jåttå sykehjem er planlagt ferdigstilt i 2030."
+   ]
+  },
+  "s-privat": {
+   "source": "fl",
+   "statement": "Bystyret strøk forslagene om færre plasser på Finnøy helse- og omsorgssenter og om å si opp avtalene med to private sykehjem.",
+   "quotes": [
+    "Samarbeidspartiene vil opprettholde sykehjemsplassene ved Finnøy sykehjem.",
+    "Alders- og sykehjem: Si opp avtalen med to private sykehjem",
+    "|0|0|0|0|0|0|-40 240|40 240|0|-40 240|40 240|0"
+   ]
+  },
+  "s-smaa": {
+   "source": "drift",
+   "statement": "Kommunedirektøren skrev at mindre sykehjem har høyere driftskostnader og er mer sårbare når det gjelder bemanning.",
+   "quotes": [
+    "Mindre sykehjem har høyere driftskostnader enn mellomstore og store sykehjem, og de er i tillegg mer sårbare i driften med tanke på bemanning og nødvendig kompetanse."
+   ]
+  },
+  "s-sfopris": {
+   "source": "fl",
+   "statement": "Bystyret strøk den foreslåtte økningen i foreldrebetalingen i SFO. Endringene for grunnskolen gjelder bare SFO-prisen og penger til trykte læremidler.",
+   "quotes": [
+    "|-6 000|6 000|0|-16 000|16 000|0|-16 000|16 000|0|-16 000|16 000|0",
+    "Sum Oppvekst og utdanning - grunnskole|-6 000|12 600|6 600|-16 000|22 600|6 600|-16 000|22 600|6 600|-16 000|22 600|6 600"
+   ]
+  },
+  "s-sfonorm": {
+   "source": "drift",
+   "statement": "Kommunedirektøren foreslo å endre normen i SFO fra tolv til femten barn per ansatt fra skoleåret 2027/2028. Forslaget er ikke blant det bystyret endret.",
+   "quotes": [
+    "Den lokale bemanningsnormen i SFO foreslås endret fra 12 til 15 barn per ansatt fra skoleåret 2027/2028"
+   ]
+  },
+  "s-bhg": {
+   "source": "fl",
+   "statement": "Bystyret setter av penger til lavere foreldrebetaling i barnehagen og til fleksibelt opptak. Beløpet til opptak øker mye fra 2027 til 2030.",
+   "quotes": [
+    "Gjeninnføring av fleksibelt barnehageopptak",
+    "|0|7 440|7 440|0|24 800|24 800|0|24 800|24 800|0|37 200|37 200",
+    "Redusert foreldrebetaling, barnehage"
+   ]
+  },
+  "s-stokka": {
+   "source": "fl",
+   "statement": "Bystyret strøk pengene til å utvikle og bygge Stokkadalen barnehage i 2027 til 2030.",
+   "quotes": [
+    "Stokkadalen barnehage (8-10 avdelinger, prosjektutvikling)",
+    "|3 000|-3 000|0|10 000|-10 000|0|100 000|-100 000|0|79 600|-79 600|0"
+   ]
+  },
+  "s-epj": {
+   "source": "fl",
+   "statement": "Bystyret regner med større innsparing fra ny elektronisk pasientjournal enn kommunedirektøren foreslo, i alle år. Beløpet øker hvert år til 2030.",
+   "quotes": [
+    "Elektronisk pasientjournal (EPJ), gevinster ved mer effektive arbeidsprosesser",
+    "|0|-1 000|-1 000|-6 000|-4 000|-10 000|-18 500|-6 500|-25 000|-31 000|-9 000|-40 000"
+   ]
+  },
+  "s-folk": {
+   "source": "org",
+   "statement": "Kommunen skriver at den mangler en samlet oversikt over framtidig behov for ansatte og kompetanse.",
+   "quotes": [
+    "Kommunen mangler en samlet oversikt over framtidige bemannings- og kompetansebehov, noe som gjør langsiktig planlegging og samordning mer krevende."
+   ]
+  },
+  "s-tiltak": {
+   "source": "org",
+   "statement": "Et stort antall omstillingstiltak pågår i kommunen. En samlet plan for dem kommer til politisk behandling i andre kvartal 2027.",
+   "quotes": [
+    "mens nærmere 70 mindre og større tiltak er under gjennomføring",
+    "Planen legges fram for politisk behandling i 2. kvartal 2027."
+   ]
+  },
+  "s-regel": {
+   "source": "fl",
+   "statement": "Bystyret ba om en sak til formannskapet i tredje kvartal 2027 om en kommunal handlingsregel. Den skal vise hvordan ekstraordinære inntekter kan gå til nedbetaling av gjeld og til disposisjonsfond.",
+   "quotes": [
+    "bes det om en sak til formannskapet i 3. kvartal i 2027 for innføring av en kommunal handlingsregel"
+   ]
+  },
+  "s-tilbygg": {
+   "source": "fl",
+   "statement": "Bystyret ba om en sak innen fjerde kvartal 2027 om flere plasser ved tilbygg, påbygg eller nye bygg på tomtene til dagens sykehjem. Planen for omsorgsbygg skal endres i 2027.",
+   "quotes": [
+    "mulighetene for å etablere flere sykehjemsplasser gjennom tilbygg, påbygg eller frittstående bygg på tomtene til eksisterende sykehjem",
+    "Saken legges frem for relevante utvalg innen 4. kvartal 2027. Flertallspartiene ber om at Plan for omsorgsbygg blir revidert i 2027."
+   ]
+  },
+  "s-omsorgpluss": {
+   "source": "inv",
+   "statement": "Kommunen vil ha flere Omsorg+-boliger. De har fellesarealer og ansatte hele døgnet og er for folk som ikke trenger sykehjem.",
+   "quotes": [
+    "Stavanger kommune vil etablere flere Omsorg+-boliger.",
+    "I en omsorg+- bolig har beboerne tilgang til fellesarealer, kafé og døgnbemanning"
+   ]
+  },
+  "s-team": {
+   "source": "helse",
+   "statement": "Kommunen legger om hjemmetjenesten til team som skal bruke mer velferdsteknologi og mer trening og forebygging.",
+   "quotes": [
+    "økt bruk av velferdsteknologi og mer rehabiliterende og forebyggende arbeidsformer"
+   ]
+  },
+  "s-pensj": {
+   "source": "fl",
+   "statement": "Bystyret ba om en sak om en prøveordning med lønnede jobber for pensjonister, først i barnehager. SFO skal også vurderes. De skal ikke erstatte vanlig bemanning.",
+   "quotes": [
+    "Saken skal også vurdere muligheten for å utvide ordningen til SFO, sykehjem og andre kommunale tjenester. Pensjonistene skal være en ekstra ressurs og ikke erstatte ordinær bemanning."
+   ]
+  },
+  "s-unge": {
+   "source": "fl",
+   "statement": "Bystyret ba om en sak om flere tilrettelagte jobber og deltidsjobber for unge i helse og oppvekst.",
+   "quotes": [
+    "etablere flere tilrettelagte arbeidsplasser og deltidsjobber for unge innen helse- og oppvekstsektoren"
+   ]
+  }
+ },
+ "own_sources": {
+  "side": {
+   "title": "Handlings- og økonomiplan, oppdatert 16. desember 2026",
+   "url": "https://www.stavanger.kommune.no/samfunnsutvikling/planer/handlings--og-okonomiplan-med-budsjett/",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "fl": {
+   "title": "Fellesbudsjett fra samarbeidspartiene i bystyret 2027–2030 (vedtatt)",
+   "url": "https://pub.framsikt.net/2027/stavanger/ps-2027-fellesbudsjett_samarbeidspartiene_-_etter_endringe/#/polsim/politicalsimulation/",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "ramme": {
+   "title": "Kommunedirektørens forslag 2027–2030: Økonomiske rammebetingelser",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/generic/summary/budsum",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "drift": {
+   "title": "Kommunedirektørens forslag 2027–2030: Forslag til drift",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/generic/summary/prfrev",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "org": {
+   "title": "Kommunedirektørens forslag 2027–2030: Økonomi og organisasjon",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/budsa/orgstructuremain/90",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "title": "Kommunedirektørens forslag 2027–2030: Langsiktig investeringsanalyse",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/generic/summary/11600da8-6c98-4672-936a-82e4ecc137fb-cn",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "title": "Kommunedirektørens forslag 2027–2030: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/budsa/orgstructuremain/40",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  },
+  "utf": {
+   "title": "Kommunedirektørens forslag 2027–2030: Utfordringer",
+   "url": "https://pub.framsikt.net/2027/stavanger/bm-2027-hop_27-30#/generic/summary/introduction/e6c5e5ae-30e3-437c-9a0e-643ce2858c4e-cn",
+   "publisher": "Stavanger kommune",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -17,7 +17,12 @@ sources:
     title: "Cloudflare Pages: limits"
     url: https://developers.cloudflare.com/pages/platform/limits/
     kind: vendor
-    note: "20,000 files per site and 25 MiB per file on the free plan, as the builder remembers the page; not read again on 20 Dec 2026"
+    note: "20,000 files per site on the free plan, 100,000 on a paid one, and 25 MiB per file; read on 26 Dec 2026"
+  - id: netlify-file-limit
+    title: "Netlify's support on its forum: the limit of 54,000 files is per directory"
+    url: https://answers.netlify.com/t/is-there-a-storage-or-file-count-limit-for-business-plan-hosting/118172
+    kind: vendor
+    note: "An answer of 9 May 2024; read on 26 Dec 2026"
   - id: measured
     title: "Our own export of the build of the pinned packs, 20 Dec 2026"
     url: https://github.com/yazzamanz/opengovernancelab/tree/main/core/publish
@@ -42,7 +47,10 @@ ADR 0002 gives a build, a database file per build, and a read API [adr-0002]. Th
 | File | What it holds |
 | --- | --- |
 | `index.html` | the portal page |
+| `favicon.svg` | the icon in the browser's tab. Every page names it, so no browser asks for `/favicon.ico` |
 | `_headers` | cache and safety headers, in the form both Cloudflare Pages and Netlify read |
+| `_redirects` | only when the folder is built for `https://forvaltningstvilling.no`: the earlier address, `forvaltningstvilling.netlify.app`, forwards each page to the same page there; `/api/*` is not forwarded, so «Si fra» also works from the earlier address |
+| `404.html` | what the host shows for an address the folder does not have: in Norwegian, with ways on. Netlify and Cloudflare Pages both use a file of this name |
 | `data/build.json` | the build id, the sources with licence and licence flag, and the caveats every view shows |
 | `data/documents.json` | every law and regulation: id, kind, titles, counts |
 | `data/doc/<id>.json` | one document whole: sections with text, headings, what refers to it, what it refers to, EU acts |
@@ -56,7 +64,7 @@ Deploying is uploading the folder. No build runs on the host.
 ## Why this shape
 
 - **One build, three ways to read it.** The files are read from the build's database file, not computed anew, and carry the build id. A comparison on the full build found no difference between the files and the API (below).
-- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 18,000 files, which keeps it inside Cloudflare Pages' limits as I know them [cloudflare-pages-limits].
+- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 30,000 files. The limit was 18,000 until 26 Dec 2026, inside Cloudflare Pages' free plan [cloudflare-pages-limits]; the portal had by then grown to about 17,800 files, and Netlify, where it is, takes more [netlify-file-limit]. Past 20,000 files, moving to Cloudflare Pages would need a paid plan.
 - **It scales with readers at no cost in servers.** Every request is a file from a content network. A reader who opens a section fetches one document file.
 - **It scales with value cases the same way as ADR 0002.** A case adds its tables in a step; the export adds them to the document file or writes a file of its own.
 - **No third-party code.** The page and the search are our own, with no library to load.
@@ -98,9 +106,19 @@ The owner linked the repository to a Netlify project on 20 December 2026 and wan
 
 The script is not tied to Netlify. Cloudflare Pages takes the same command and the same folder.
 
-**The nightly run is the owner's to set up on Netlify:** a build hook for the project, called once a night (Netlify's scheduled functions can do that). Lovdata's packs carry times around 02:30 UTC.
+**The nightly run** (issue #611) is the workflow `.github/workflows/nightly-build.yml`. At 03:11 UTC it calls a build hook on Netlify, waits, and is red unless a production build was published (`scripts/nightly_build.py`). The owner makes the hook on Netlify and keeps its address in the repository secret `NETLIFY_BUILD_HOOK`. Lovdata's packs carry times around 02:30 UTC. Until 24 December 2026 there was no nightly run: the portal was built only when something was merged.
 
 **Time, measured on 22 December 2026** (issue #432), on a cloud machine with four cores, from an empty folder and without the publishers' own pages: 11 min 56 s with the sources asked one after another, of which about 220 seconds were spent waiting for answers. The sources are therefore asked beside the rest, one job per publisher, and each is waited for in the step that needs it: 10 min 3 s, with the same files byte for byte. The issue has the time of each step.
+
+**Stortinget is asked once a day, not in every build** (issue #432). It takes about 300 calls one after another, longer than all the computing before the build, and the service does not say which cases have changed. The nightly build asks for every case. A build by day takes the answers an earlier build got the same day in UTC, and never older ones (`scripts/same_day.py`). The portal says on which day Stortinget was read. That day is a part of the build, so builds of different days have different ids.
+
+**When a source does not answer** (issue #432). Oppgaveregisteret, KOR, Regel-IDE and Helsedirektoratet are asked again at most twice, after 15 and 60 seconds or as long as they ask for in `Retry-After`, and only when there was no answer or it was 429 or 5xx. A refusal is never asked again. If Helsedirektoratet's comments still cannot be read, those of an earlier build are used, at most 14 days old, and the portal shows the day they were read. **SSB** is asked once more after a 400, which it at times answers to a request that is right, and the same holds for its figures: those of an earlier build are used, at most 14 days old, and the portal shows the day (issue #547). A 401 or 403 from SSB stops the build. Any other source that cannot be read stops the build at the next step, and the live site stays as it is. The last line of the log gives the step, the exit code, the memory the container says was used, and the source.
+
+**When the portal's own domain does not answer** (issue #729), the build reads the live site at `main--forvaltningstvilling.netlify.app`, the branch address of `main`. The older `forvaltningstvilling.netlify.app` forwards to the domain, so it cannot stand in for it. If neither answers, the last line before the build stops names both addresses and why.
+
+**What the build before made is taken again when nothing it rests on has changed** (issue #432). Each step that only computes is run through `scripts/step_store.py`, which records every file the step opens and every folder it lists, and keeps the output with their checksums. A missing or damaged store gives a full build and never another result; the checks, the build itself and everything that asks a source always run. The log says for each step whether it was reused or why it was run, and in one line how many were (`[store] reused 7 of 10 steps`). The published `data/store.json` says the same, for those who cannot read the host's log. On Netlify the store is in the build cache, which needs no token. `OGL_STORE_DIR=` (empty) builds everything anew.
+
+**On a night when a few files in the packs changed, only those are read** (issue #432). What a reader found in one file is kept by a checksum of the file and of the reader's rules (`law_graph_agent.kept`), in the same store. The rules are the reader's source and the versions of Python and of every installed package, so a changed line reads every file again.
 
 **Time.** In a clean copy with a new Python environment and the packs already on disk, the whole script took 1 minute on a desk machine with 20 cores. The law graph is read in as many processes as the machine has; the graph is the same byte for byte whatever the number (checked against the graph QA built: same checksum). On one core that step takes about a minute and a half of processor time. Netlify's build limit as I know it is 15 minutes.
 

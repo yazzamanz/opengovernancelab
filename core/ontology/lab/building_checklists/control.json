@@ -1,0 +1,2663 @@
+{
+ "what_this_is": "The control of 21 Dec 2026: two AI readers that were not given our readings, the figures or each other's answers. No lawyer has checked anything here.",
+ "generated_by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-21",
+  "how": "two separate readers, both the same model, so they can share a mistake"
+ },
+ "review_status": "unreviewed",
+ "reviewed_by": null,
+ "reader_1_what_the_words_name": [
+  {
+   "owner": "974760223",
+   "id": "14.7",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 tredje ledd bokstav a",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "29-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.6",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 andre og fjerde ledd",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "29-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 6-3",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "6-3"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.6",
+   "basis": [
+    {
+     "as_written": "Vegloven § 29",
+     "cites": [
+      {
+       "document": "law:1963-06-21-23",
+       "section": "29"
+      }
+     ],
+     "link_differs": true
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.1",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav g",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 29-5",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "29-5"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 28-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 6-4 ",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.109",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-1 (1) bokstav c",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "20-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 20-5 (1) bokstav f",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "20-5"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.9",
+   "basis": [
+    {
+     "as_written": "TEK17 § 6-4, pbl. § 29-4 andre ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "6-4"
+      },
+      {
+       "document": "law:2008-06-27-71",
+       "section": "29-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.6",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, femte ledd, andre punktum, bokstav c)",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "§ 20-2 bokstav c",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "20-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.7",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7 tiende punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "12-7"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.44",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2 andre ledd",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-2"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 1-8",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "1-8"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1 andre ledd andre punktum fjerde ledd.",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "27-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.12",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "18-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 21-4",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 21-4 femte ledd første punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.11",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5, første ledd tredje punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-5"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.93",
+   "basis": [
+    {
+     "as_written": "Matrikkellova § 27",
+     "cites": [
+      {
+       "document": "law:2005-06-17-101",
+       "section": "27"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.8",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-5"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.24",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.22",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.3",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.28",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3 første ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-3"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 7-4 første ledd bokstav a og b",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.31",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-4 annet ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.1",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav c",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, 4.ledd, 1.punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.82",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav h",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": true
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.23",
+   "basis": [
+    {
+     "as_written": "pbl § 18-1 tredje ledd",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "18-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.12",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-8",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "9-8"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.98",
+   "basis": [
+    {
+     "as_written": "pbl. § 31-4",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "31-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.19",
+   "basis": [
+    {
+     "as_written": "og TEK17 § 6-4 første ledd bokstav a, b og d.",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": true
+    },
+    {
+     "as_written": "jf. SAK10 § 6-3",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-3"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "§ 29-4 første ledd første punktum og fjerde ledd",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "29-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.4",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-8",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-8"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 9-9",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "9-9"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "9-6"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 8-1 fjerde ledd",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "8-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.43",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.40",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-2-1",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.14",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.35",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav q",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.57",
+   "basis": [
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "cites": [
+      {
+       "what": "outside"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 6-2",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "6-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.15",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "jf. pbl. § 28-8",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-8"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 9-4 bokstav a",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "9-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "jf. Naturmangfoldloven-nml § 52",
+     "cites": [
+      {
+       "document": "law:2009-06-19-100",
+       "section": "52"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "og Naturmangfoldloven-nml § 53",
+     "cites": [
+      {
+       "document": "law:2009-06-19-100",
+       "section": "53"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.6",
+   "basis": [
+    {
+     "as_written": "TEK 17 §9-9",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "9-9"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.33",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-4 første ledd bokstav g",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 18-1 bokstav d",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "18-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 28.10",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-10"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.26",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-2, A",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "3-2"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 3-2, B",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "3-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.5",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-1"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "TEK17 § 7-2",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.15",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 L.2",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "8-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.64",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 37",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "12.19",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 8",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.19",
+   "basis": [
+    {
+     "as_written": "pbl. § 11-6",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "11-6"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.15",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-6",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-6"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.11",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "18-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.20",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-2"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "5.12",
+   "basis": [
+    {
+     "as_written": "Kulml § 25.Meldeplikt for offentlige organer.",
+     "cites": [
+      {
+       "document": "law:1978-06-09-50",
+       "section": "25"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "12.18",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.7",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.5",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 første ledd andre punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "21-5"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.15",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd andre punktum",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "18-1"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.59",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "12-7"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 11-9 ",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "11-9"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.24",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-4, B.e",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "20-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.4",
+   "basis": [
+    {
+     "as_written": "TEK17 § 8-4 første og fjerde ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "8-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "pbl. § 28-7 andre ledd første punktum og fjerde ledd",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "28-7"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.13",
+   "basis": [
+    {
+     "as_written": "SAK10 § 15-3",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "15-3"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.10",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd,bokstav a",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-4"
+      }
+     ],
+     "link_differs": false
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b og c",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "5-4"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.24",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3, første ledd",
+     "cites": [
+      {
+       "document": "forskrift:2017-06-19-840",
+       "section": "7-3"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.23",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.5",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.114",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-8"
+      }
+     ],
+     "link_differs": true
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "11.52",
+   "basis": [
+    {
+     "as_written": "KPA § 1-10",
+     "cites": [
+      {
+       "what": "local"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "cites": [
+      {
+       "document": "forskrift:2010-03-26-488",
+       "section": "6-8"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.25",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "cites": [
+      {
+       "document": "law:2008-06-27-71",
+       "section": "19-2"
+      }
+     ],
+     "link_differs": false
+    }
+   ]
+  }
+ ],
+ "reader_2_does_the_text_fit_the_point": [
+  {
+   "owner": "974760223",
+   "id": "14.7",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 tredje ledd bokstav a",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.6",
+   "basis": [
+    {
+     "as_written": "pbl. § 29-4 andre og fjerde ledd",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "TEK17 § 6-3",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.6",
+   "basis": [
+    {
+     "as_written": "Vegloven § 29",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.1",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav g",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 29-5",
+     "verdict": "supports",
+     "reason": "General technical safety rule (sikkerhet ... vern av liv og materielle verdier); flood is not named."
+    },
+    {
+     "as_written": "pbl. § 28-1",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 6-4 ",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.109",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-1 (1) bokstav c",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 20-5 (1) bokstav f",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.9",
+   "basis": [
+    {
+     "as_written": "TEK17 § 6-4, pbl. § 29-4 andre ledd",
+     "verdict": "section_ok_part_wrong",
+     "reason": "TEK17 § 6-4 fits, but § 29-4 andre ledd is the 4-metre rule; garages are in tredje ledd bokstav b: \"ved oppføring av frittliggende garasje, uthus og lignende mindre tiltak\"."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.6",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, femte ledd, andre punktum, bokstav c)",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Femte ledd is now notice of the decision (\"Kommunen skal straks gi skriftlig underretning\"); the condition is in sjette ledd bokstav c: \"tiltakshaver varsler kommunen når midlertidige tiltak ... fjernes\"."
+    },
+    {
+     "as_written": "§ 20-2 bokstav c",
+     "verdict": "does_not_support",
+     "reason": "§ 20-2 bokstav c is \"tiltak som er unntatt fra søknadsplikt\"; temporary works are in § 20-4 bokstav c."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.7",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7 tiende punktum",
+     "verdict": "section_ok_part_wrong",
+     "reason": "No tenth sentence; the rule is nr. 10: \"krav om særskilt rekkefølge for gjennomføring av tiltak etter planen\"."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.44",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2 andre ledd",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 1-8",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "9.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 27-1 andre ledd andre punktum fjerde ledd.",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.12",
+   "basis": [
+    {
+     "as_written": "pbl. § 18-1",
+     "verdict": "does_not_support",
+     "reason": "§ 18-1 is about building roads, water, sewage and stormwater mains (\"Krav til opparbeidelse av veg, hovedledning\"), not oppmålingsforretning."
+    },
+    {
+     "as_written": "pbl. § 21-4",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 21-4 femte ledd første punktum",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Femte ledd is now notice of the decision; the condition is in sjette ledd bokstav a: \"det blir holdt oppmålingsforretning\"."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.11",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5, første ledd tredje punktum",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Tredje punktum is the duty to \"forelegge saken\"; the reservation in a rammetillatelse is andre punktum: \"med forbehold om at igangsettingstillatelse ikke vil bli gitt\"."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.93",
+   "basis": [
+    {
+     "as_written": "Matrikkellova § 27",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.8",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.24",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.22",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.3",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.28",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3 første ledd",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "TEK17 § 7-4 første ledd bokstav a og b",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.31",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-4 annet ledd",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.1",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd bokstav c",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav e",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-4, 4.ledd, 1.punktum",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.82",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "jf. pbl. § 6-4 første ledd bokstav h",
+     "verdict": "does_not_support",
+     "reason": "The words name pbl. § 6-4, which is \"Statlig arealplan\"; the link goes to SAK10 § 6-4, whose bokstav h fits (\"behovet for, og eventuelt søknad om, dispensasjon\"). Wrong law named."
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.23",
+   "basis": [
+    {
+     "as_written": "pbl § 18-1 tredje ledd",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.12",
+   "basis": [
+    {
+     "as_written": "TEK17 § 9-8",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.98",
+   "basis": [
+    {
+     "as_written": "pbl. § 31-4",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.19",
+   "basis": [
+    {
+     "as_written": "og TEK17 § 6-4 første ledd bokstav a, b og d.",
+     "verdict": "does_not_support",
+     "reason": "The words name TEK17 § 6-4, which is \"Areal\" (50 m2) and has no letters; the link goes to SAK10 § 6-4, whose a, b and d fit better. Wrong regulation named."
+    },
+    {
+     "as_written": "jf. SAK10 § 6-3",
+     "verdict": "cannot_tell",
+     "reason": "Text speaks only of \"tiltakets plassering, jf. § 29-4\"; whether that includes height rests on § 29-4 (\"herunder høydeplassering\")."
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b, c, d, i og m",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "§ 29-4 første ledd første punktum og fjerde ledd",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.4",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-8",
+     "verdict": "cannot_tell",
+     "reason": "Only an enabling provision: \"Departementet gir forskrifter for ivaretakelse av miljø\"; says nothing of the survey itself."
+    },
+    {
+     "as_written": "TEK17 § 9-9",
+     "verdict": "does_not_support",
+     "reason": "§ 9-9 is now \"Sluttrapport for faktisk disponering av avfall\"; SAK10 § 8-1 fjerde ledd points to § 9-6 and § 9-7 for avfallsplan and miljøkartlegging (§ 9-7 text is not in the file)."
+    },
+    {
+     "as_written": "jf. § TEK17 9-6 første ledd",
+     "verdict": "does_not_support",
+     "reason": "§ 9-6 første ledd is about \"en avfallsplan\", not miljøsaneringsbeskrivelse or miljøkartlegging."
+    },
+    {
+     "as_written": "SAK10 § 8-1 fjerde ledd",
+     "verdict": "does_not_support",
+     "reason": "Fjerde ledd mentions the report but requires a \"sluttrapport\" with the application for ferdigattest; it does not say when a miljøkartlegging report must be made."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.43",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.40",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-2-1",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.14",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "verdict": "does_not_support",
+     "reason": "§ 19-2 is the conditions for the decision; the requirement for reasons is in § 19-1: \"Dispensasjon krever grunngitt søknad.\""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "14.17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav i",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.35",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav q",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Bokstav q is \"erklæringer om ansvarsrett\"; \"gjennomføringsplan\" is bokstav p."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.57",
+   "basis": [
+    {
+     "as_written": "Veileder for grad av utnytting",
+     "verdict": "cannot_tell",
+     "reason": "Guide; text not in the file."
+    },
+    {
+     "as_written": "TEK17 § 6-2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.15",
+   "basis": [
+    {
+     "as_written": "SAK10 § 5-4",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "13.3",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-1",
+     "verdict": "does_not_support",
+     "reason": "§ 21-1 is \"Forhåndskonferanse\"."
+    },
+    {
+     "as_written": "jf. pbl. § 28-8",
+     "verdict": "cannot_tell",
+     "reason": "Only an enabling provision: \"Departementet gir forskrifter for ivaretakelse av miljø, herunder naturmangfold\"."
+    },
+    {
+     "as_written": "TEK17 § 9-4 bokstav a",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "jf. Naturmangfoldloven-nml § 52",
+     "verdict": "cannot_tell",
+     "reason": "§ 52 is about designating naturtyper (\"angir bestemte naturtyper som utvalgte\"); the deterioration test is in § 53. Relevant only as background."
+    },
+    {
+     "as_written": "og Naturmangfoldloven-nml § 53",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "4.6",
+   "basis": [
+    {
+     "as_written": "TEK 17 §9-9",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.33",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-4 første ledd bokstav g",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav j",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 18-1 bokstav d",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 28.10",
+     "verdict": "cannot_tell",
+     "reason": "§ 28-10 is about handling stormwater \"på eiendommen\" by the tiltakshaver, not the main installation up to the property; relevance needs judgement."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.26",
+   "basis": [
+    {
+     "as_written": "SAK10 § 3-2, A",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 3-2, B",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Bokstav b is \"Tilbygg til driftsbygning\", not a free-standing building; bokstav a fits."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.5",
+   "basis": [
+    {
+     "as_written": "pbl. § 28-1",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "TEK17 § 7-2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.15",
+   "basis": [
+    {
+     "as_written": "SAK10 § 8-1 L.2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "3.64",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 37",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "3212",
+   "id": "12.19",
+   "basis": [
+    {
+     "as_written": "Kommuneplanens arealdel § 8",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.19",
+   "basis": [
+    {
+     "as_written": "pbl. § 11-6",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.15",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-6",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.11",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd fjerde punktum",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.20",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-2 første ledd punktum 3",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav k",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 19-1",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "971526920",
+   "id": "5.12",
+   "basis": [
+    {
+     "as_written": "Kulml § 25.Meldeplikt for offentlige organer.",
+     "verdict": "cannot_tell",
+     "reason": "§ 25 is a duty to notify (\"plikt til å sende melding\"); første ledd may reach protected buildings, but andre ledd is about \"ikke fredet byggverk\", and the section does not say what is protected."
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "12.18",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.7",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "5.5",
+   "basis": [
+    {
+     "as_written": "pbl. § 21-5 første ledd andre punktum",
+     "verdict": "section_ok_part_wrong",
+     "reason": "Waiting is første punktum: \"kan kommunen vente med å avgjøre saken\"; andre punktum is rammetillatelse with a reservation."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "6.15",
+   "basis": [
+    {
+     "as_written": "pbl. 18-1 tredje ledd andre punktum",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.59",
+   "basis": [
+    {
+     "as_written": "pbl. § 12-7",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "pbl. § 11-9 ",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.24",
+   "basis": [
+    {
+     "as_written": "pbl. § 20-4, B.e",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "12.4",
+   "basis": [
+    {
+     "as_written": "TEK17 § 8-4 første og fjerde ledd",
+     "verdict": "does_not_support",
+     "reason": "§ 8-4 is now \"Generelle krav til gangatkomst og ganglinjer\" and has only two ledd; uteoppholdsareal is in § 8-3."
+    },
+    {
+     "as_written": "pbl. § 28-7 andre ledd første punktum og fjerde ledd",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "18.13",
+   "basis": [
+    {
+     "as_written": "SAK10 § 15-3",
+     "verdict": "does_not_support",
+     "reason": "§ 15-3 has no rule: \"(ikke gitt)\"."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.10",
+   "basis": [
+    {
+     "as_written": "jf. § 6-4 første ledd,bokstav a",
+     "verdict": "supports",
+     "reason": ""
+    },
+    {
+     "as_written": "SAK10 § 5-4 tredje ledd bokstav b og c",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "11.24",
+   "basis": [
+    {
+     "as_written": "TEK17 § 7-3, første ledd",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "14.23",
+   "basis": [
+    {
+     "as_written": "KPA § 2-2.1.5",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "1.114",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "verdict": "supports",
+     "reason": "§ 6-8 fits; note that the link anchor points to § 6-9."
+    }
+   ]
+  },
+  {
+   "owner": "3205",
+   "id": "11.52",
+   "basis": [
+    {
+     "as_written": "KPA § 1-10",
+     "verdict": "cannot_tell",
+     "reason": "Local plan provision; text not in the file."
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "17.17",
+   "basis": [
+    {
+     "as_written": "SAK10 § 6-8",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "owner": "974760223",
+   "id": "3.25",
+   "basis": [
+    {
+     "as_written": "pbl. § 19-2",
+     "verdict": "supports",
+     "reason": ""
+    }
+   ]
+  }
+ ],
+ "duty_on_a_kommune": [
+  {
+   "document": "law:1963-06-21-23",
+   "section": "29",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "skal vedkomande kommune få høve til å seie si meining",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:1963-06-21-23",
+   "section": "40",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:1967-02-10-0",
+   "section": "35",
+   "reader_1": "unsure",
+   "reader_2": "no",
+   "quote": "må i så fall sendes ham innen tre uker",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:1967-02-10-0",
+   "section": "41",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "passive"
+  },
+  {
+   "document": "law:1978-06-09-50",
+   "section": "25",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen plikter å sende søknad om riving",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:1993-06-11-100",
+   "section": "10",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2005-06-17-101",
+   "section": "25",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen skal tildele bygningsnummer",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2005-06-17-101",
+   "section": "27",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2005-06-17-62",
+   "section": "18-9",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "1-8",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal kommunen i kommuneplanens arealdel etter § 11-11 nr. 5 vurdere å fastsette grense",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "11-6",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "skal kommuneplanens arealdel følges ved avgjørelse av søknad om tillatelse",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "11-7",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "Kommuneplanens arealdel skal i nødvendig utstrekning vise arealformål",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "11-8",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal kommunen vurdere om reguleringsplanene er i samsvar med nasjonale og regionale interesser",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "11-9",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "12-14",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal saken forelegges berørte myndigheter",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "12-5",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "For hele planområdet skal det angis arealformål",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "12-6",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "skal legges til grunn for utarbeiding av reguleringsplan",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "12-7",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "13-1",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen skal la slikt vedtak tinglyse",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "18-1",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Anlegget skal deretter holdes ved like av kommunen",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "18-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "19-1",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "skal få mulighet til å uttale seg før det gis dispensasjon",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "19-2",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Dispensasjon kan ikke gis dersom",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "20-1",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "20-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "20-4",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "20-5",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-1",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "Forhåndskonferanse kan kreves av tiltakshaver",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-10",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal kommunen gi pålegg om ferdigstillelse",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-3",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-4",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen skal straks gi skriftlig underretning om vedtaket",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-5",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen skal i tilfeller som nevnt forelegge saken",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-6",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal bygningsmyndighetene ikke ta stilling til privatrettslige forhold",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "21-7",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal kommunen tilbakebetale byggesaksgebyret",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "23-1",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "27-1",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "27-2",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "Før oppføring av bygning blir godkjent, skal avledning av grunn- og drensvann være sikret",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "27-4",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "skal byggetomta enten være sikret lovlig atkomst",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "27-5",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-1",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "skal kommunen om nødvendig nedlegge forbud",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-10",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-3",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-7",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Innbetalte beløp kan bare benyttes til opparbeiding av offentlige parkeringsanlegg",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "28-8",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-1",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-10",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-11",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "Det kan ikke gis tillatelse til tiltak",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-3",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-4",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Kommunen skal påse at veglovas bestemmelser om byggegrense og frisikt blir fulgt",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-5",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "29-9",
+   "reader_1": "unsure",
+   "reader_2": "yes",
+   "quote": "skal den som utfører sikkerhetskontrollen, straks sette anlegget ut av drift",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "30-1",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "30-3",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "30-5",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "31-2",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "31-4",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Ved vurderingen skal kommunen legge vekt på følgende",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "32-8",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Den ansvarlige skal varsles særskilt før overtredelsesgebyr vedtas",
+   "form": "passive"
+  },
+  {
+   "document": "law:2008-06-27-71",
+   "section": "6-4",
+   "reader_1": "yes",
+   "reader_2": "yes",
+   "quote": "Vedkommende kommune plikter å gi departementet nødvendig bistand",
+   "form": "names_kommune"
+  },
+  {
+   "document": "law:2009-06-19-100",
+   "section": "52",
+   "reader_1": "no",
+   "reader_2": "no",
+   "quote": "",
+   "form": "names_other_body"
+  },
+  {
+   "document": "law:2009-06-19-100",
+   "section": "53",
+   "reader_1": "unsure",
+   "reader_2": "unsure",
+   "quote": "Ved utøving av offentlig myndighet",
+   "form": "passive"
+  }
+ ]
+}

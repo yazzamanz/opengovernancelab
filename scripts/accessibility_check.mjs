@@ -13,7 +13,7 @@
 // --json  write everything that was found. --log appends one line with the counts per route, to follow them over time.
 //
 // Each route is opened at 1920, 2560 and 375 px, by day and by night. On each one:
-//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Vis som" among
+//   keyboard  Tab from the top of the page to its end: every visible control is reached, the search and "Rolle" among
 //             them, each shows that it has focus, is inside the window then and is not covered by something else (a header
 //             that stays at the top), and the keyboard is never caught.
 //   tables    every table has header cells, and every header cell has scope.
@@ -46,6 +46,8 @@ export const ROUTES = [
   { name: "document", from: "section" },
   { name: "eu-act", from: "front" },
   { name: "changes", at: "changes" },
+  { name: "kommende-endringer", at: "kommende-endringer" },
+  { name: "kommende-endringer-alle", at: "kommende-endringer/alle", address: "kommende-endringer" },
   { name: "changed-sections", at: "changed-sections/service-types" },
   { name: "changed-doc", from: "changed-sections", kind: "document" },
   { name: "screening", at: "screening/regulations_under" },
@@ -53,29 +55,79 @@ export const ROUTES = [
   { name: "screening-forskrift", at: "screening-forskrift/regulations_under" },
   { name: "screening-doc", from: "screening" },
   { name: "service-types", at: "service-types" },
-  { name: "service-type", from: "service-types" },
+  { name: "service-type", from: "build-basis" },
+  { name: "build-basis", at: "build-basis" },
   { name: "catalogue", at: "catalogue" },
+  { name: "regelide", at: "regelide" },
   { name: "kostra-functions", at: "kostra-functions" },
   { name: "service-areas", at: "service-areas" },
   { name: "service-area", from: "service-areas" },
   { name: "service-area-kommune", from: "service-area" },
   { name: "kommune", at: "kommune" },
   { name: "kommune-chosen", at: "kommune/0301" },
+  { name: "produksjon", at: "produksjon" },
+  { name: "produksjon-kommune", at: "produksjon/0301" },
+  { name: "krav", from: "kommune-chosen" },
+  { name: "decision", from: "kommune-chosen" },
+  { name: "folkevalgt", at: "folkevalgt" },
+  { name: "folkevalgt-kommune", at: "folkevalgt/0301" },
+  { name: "folkevalgt-landet", at: "folkevalgt/landet/skole" },
+  { name: "folkevalgt-tema", at: "folkevalgt/0301/skole" },
+  { name: "formotet", at: "formotet" },
+  { name: "formotet-sak", from: "formotet", address: "formotet", kind: "formotet" },
+  { name: "arbeidsbenk", at: "arbeidsbenk/0301" },
+  { name: "arbeidsbenk-sak", from: "arbeidsbenk", address: "arbeidsbenk", kind: "arbeidsbenk" },
+  { name: "arbeidsbenk-svar", from: "horinger", address: "arbeidsbenk", kind: "arbeidsbenk" },
+  { name: "arbeidsbenk-skjemaer", at: "arbeidsbenk/skjema/etat-974760673" },
+  { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
+  { name: "arbeidsbenk-paragrafer", at: "arbeidsbenk/paragraf" },
+  { name: "arbeidsbenk-utredning", from: "arbeidsbenk-paragrafer", address: "arbeidsbenk", kind: "arbeidsbenk/paragraf" },
+  { name: "farekart", at: "farekart" },
+  { name: "farekart-kommune", at: "farekart/4601" },
+  { name: "for", at: "for/utreder" },
+  { name: "for-skjemaeier", at: "for/skjemaeier" },
+  { name: "for-departement", at: "for/departement" },
+  { name: "arbeidsbenk-stortinget", at: "arbeidsbenk/stortinget" },
+  { name: "arbeidsbenk-bakgrunn", from: "arbeidsbenk-stortinget", address: "arbeidsbenk", kind: "arbeidsbenk/stortinget" },
+  { name: "arbeidsbenk-naering", at: "arbeidsbenk/naering" },
+  { name: "arbeidsbenk-varsel", from: "arbeidsbenk-naering", address: "arbeidsbenk", kind: "arbeidsbenk/naering" },
+  { name: "arbeidsbenk-motet", at: "arbeidsbenk/motet" },
+  { name: "arbeidsbenk-sjekk", at: "arbeidsbenk/motet/5601" },
+  { name: "arbeidsbenk-jurist", at: "arbeidsbenk/jurist" },
+  { name: "arbeidsbenk-plikter", from: "arbeidsbenk-jurist", address: "arbeidsbenk", kind: "arbeidsbenk/jurist" },
   { name: "duties", at: "duties" },
   { name: "duties-forskrift", at: "duties/forskrift" },
   { name: "duties-doc", from: "duties" },
+  { name: "more-duties", at: "more-duties" },
+  { name: "duty-services", at: "duty-services" },
   { name: "supervision", at: "supervision" },
+  { name: "mulige-feil", at: "mulige-feil" },
+  { name: "mulige-feil-hos", at: "mulige-feil/hos/" + encodeURIComponent("Kommunal- og distriktsdepartementet") },
+  { name: "outdated-references", at: "outdated-references" },
+  { name: "reporting", at: "reporting" },
+  { name: "kor-duty", from: "reporting" },
+  { name: "landet", at: "landet" },
+  { name: "departementer", at: "departementer" },
+  { name: "departement", at: "departementer/Kunnskapsdepartementet" },
   { name: "law-decisions", at: "law-decisions" },
   { name: "law-decision", from: "law-decisions" },
+  { name: "horinger", at: "horinger" },
+  { name: "horinger-kommune", at: "horinger/kommune" },
   { name: "forms", at: "forms" },
   { name: "forms-outside", at: "forms-outside" },
   { name: "form", from: "forms" },
   { name: "lab", at: "lab" },
   { name: "lab-chosen", from: "lab", address: "lab", kind: "lab" },
   { name: "utforsk", at: "utforsk", over: true },   // lies over the whole page, so the header's controls are out of reach
+  { name: "utforsk-tabell", at: "utforsk/tabell", over: true },
   { name: "assistant", at: "assistant" },
   { name: "om-dataene", at: "om-dataene" },
+  { name: "om-prosjektet", at: "om-prosjektet" },
+  { name: "slik-er-det-bygget", at: "slik-er-det-bygget" },
+  { name: "accuracy", at: "accuracy" },
   { name: "tilgjengelighet", at: "tilgjengelighet" },
+  { name: "personvern", at: "personvern" },
+  { name: "lesertall", at: "lesertall" },
   { name: "bidra", at: "bidra" },
   { name: "feedback", at: "feedback" },
 ];
@@ -90,10 +142,13 @@ function inPage() {
   const seen = e => e.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true });
   const drawn = e => { const s = getComputedStyle(e); return { outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 && !/^rgba\(.*, 0\)$|^transparent$/.test(s.outlineColor), shadow: s.boxShadow }; };
   // Whether something else lies over the whole of an element: of five points in each of its boxes, none in the window reaches it.
+  // Of an element that is longer than the box it scrolls in, only the part that box shows is asked: the rest is out of sight, not covered.
   // What lies around it or in it, or its own label, does not cover it.
   const covered = e => {
     if (getComputedStyle(e).pointerEvents === "none") return false;
-    const points = [...e.getClientRects()].flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
+    const boxes = []; for (let up = e.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowY !== "visible") boxes.push(up.getBoundingClientRect());
+    const part = r => { const left = Math.max(r.left, ...boxes.map(b => b.left)), top = Math.max(r.top, ...boxes.map(b => b.top)), width = Math.min(r.right, ...boxes.map(b => b.right)) - left, height = Math.min(r.bottom, ...boxes.map(b => b.bottom)) - top; return width > 0 && height > 0 ? { left, top, width, height } : r; };
+    const points = [...e.getClientRects()].map(part).flatMap(r => [[.5, .5], [.1, .2], [.9, .2], [.1, .8], [.9, .8]].map(([x, y]) => [r.left + r.width * x, r.top + r.height * y]))
       .filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight);
     const over = points.map(([x, y]) => document.elementFromPoint(x, y));
     return over.length > 0 && over.every(o => o && !o.contains(e) && !e.contains(o) && !(e.labels && [...e.labels].some(l => l.contains(o)))) && name(over[0]);
@@ -172,7 +227,7 @@ async function walk(page, route) {
   for (let n = 0; n < count; n++) if (!reached.has(n)) missed.push(await page.evaluate(i => window.battery.name(i), n));
   if (missed.length) say(missed.length + " controls not reached with Tab: " + missed.slice(0, 5).join(", "));
   if (!route.over) {
-    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Vis som»", "#vis-som"]]) {
+    for (const [what, selector] of [["the search field", "[role=search] input"], ["«Rolle»", "#vis-som"]]) {
       if (!reached.has(await page.evaluate(s => window.battery.numberOf(s), selector))) say(what + " is not reached with Tab");
     }
   }
@@ -186,6 +241,19 @@ async function open(context, address, at) {
   try {
     await page.goto(address + "/" + (at ? "#" + at : ""), { waitUntil: "networkidle", timeout: 60000 });
     await page.waitForFunction(() => ![...document.querySelectorAll("#view [role=status], .xnote")].some(e => e.textContent.startsWith("Henter …")), null, { timeout: 60000 });
+    // A view may put away "Henter …" before it has all it waits for (the laws wait for /build); the route is settled when it
+    // has moved the keyboard to the top of the view. Without this the Tab walk can start before that, on a busy machine.
+    // #utforsk and #feedback put the focus elsewhere. A view that never takes it is left to the walk to report.
+    if (at && !/^(utforsk|feedback)(\/|$)/.test(at))
+      await page.waitForFunction(() => document.activeElement && document.activeElement.id === "view", null, { timeout: 15000 }).catch(() => {});
+    // The front page never takes the focus, and #feedback and #utforsk lie under and over a view, so the wait above says nothing
+    // of them. A page is there when it has its heading, says "Henter …" nowhere, and its text has stood still for half a second.
+    await page.waitForFunction(() => {
+      const waits = [...document.querySelectorAll("p")].some(p => p.textContent.startsWith("Henter …") && p.getClientRects().length);
+      const size = document.querySelector("h1") && !waits ? document.body.textContent.length : -1;
+      if (size !== window.__size) { window.__size = size; window.__since = performance.now(); }
+      return size >= 0 && performance.now() - window.__since > 500;
+    }, null, { timeout: 15000, polling: 100 }).catch(() => {});
     await page.evaluate(inPage);
     return page;
   } catch (error) { await page.close(); throw error; }

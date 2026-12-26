@@ -129,6 +129,7 @@ class Linker:
                             self.former[change["document_id"], number].add(day)
         self.not_tied: Counter[str] = Counter()
         self.refused: list[tuple[str, str, str, str | None]] = []
+        self.places: dict[str, list[tuple[str, Mapping[str, Any]]]] = defaultdict(list)  # section -> where the last page read names it
 
     def _moment(self, section: str, page_day: str) -> tuple[str | None, str | None]:
         """Why a page last changed on ``page_day`` cannot be tied to the section, or the day the section was last changed after it."""
@@ -199,9 +200,11 @@ class Linker:
     def tie(self, passages: Iterable[Mapping[str, Any]], page_day: str | None, names: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
         """One row for each section the page names: the first place it does, and the publisher's own link before a citation.
 
-        ``names`` holds what the publisher means by a name that another document of the build carries.
+        ``names`` holds what the publisher means by a name that another document of the build carries. After it,
+        ``self.places`` has every place the page names each of them, as (the words of the citation, the passage), in the page's order.
         """
         found: dict[str, dict[str, Any]] = {}
+        self.places.clear()
         for passage in passages:
             for basis, document, numbers, words in self._named(passage, names or {}):
                 for number in numbers:
@@ -224,4 +227,5 @@ class Linker:
                     if at[0] not in found or (basis == "publisher_link" and found[at[0]]["link_basis"] != basis):
                         found[at[0]] = {"section_id": at[0], "document_id": document, "link_basis": basis, "cited_as": words, "section_changed_since": changed,
                                         "heading": passage["heading"], "anchor": passage["anchor"]}
+                    self.places[at[0]].append((words, passage))
         return list(found.values())

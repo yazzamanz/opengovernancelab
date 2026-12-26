@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from pathlib import Path
@@ -15,8 +16,11 @@ from ogl_publish.steps import kostraindicators
 from ogl_publish.store import load
 from ogl_publish.tables import Column, Table
 
+from test_checklists_portal import READINGS, with_points
 from test_kostra_indicators import number_of, records, tie, with_indicators
 from test_publish import S1, make_build
+from test_robek import with_register
+from test_state_grants import with_grants
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,9 +150,13 @@ def database(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("privacy")
     fewest, kostraindicators.FEWEST_KOMMUNER = kostraindicators.FEWEST_KOMMUNER, 1   # the bound is for the country whole
     try:
-        build = with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records())
+        build = with_register(with_indicators(folder, [tie("kostra_indicator:a", number_of(S1, folder), "X")], records()), folder)
+        with_grants(build, folder)
     finally:
         kostraindicators.FEWEST_KOMMUNER = fewest
+    with (folder / "drafts.jsonl").open("a", encoding="utf-8") as drafts:
+        drafts.writelines(json.dumps(line) + "\n" for line in READINGS)
+    with_points(build, folder)   # the checklists, whose points and owners are in the list of names
     return load(build.write(folder / "builds"), folder / "served")
 
 
@@ -207,11 +215,22 @@ def test_the_contract_names_the_same_fields_places_and_size_as_the_code():
 def test_every_exception_is_used_by_a_table_or_a_file(database: Path, tmp_path: Path):
     """An exception nothing needs is a door left open."""
     folder = tmp_path / "dist"
-    export(database, folder, None, "https://portal.example")
+    kommune = {"code": "4032", "name": "Fyresdal"}
+    lines = [{"read_on": "2026-12-26", "sources": [], "near_metres": 50, "kommuner": [kommune]}, {**kommune, "base": {"names": [[1, 1, 1, "Prøvebygda"]]}, "places": []}, {"coarse": {}}]
+    (tmp_path / "hazard_map.jsonl.gz").write_bytes(gzip.compress("\n".join(map(json.dumps, lines)).encode()))
+    export(database, folder, None, "https://portal.example", hazard_map=tmp_path / "hazard_map.jsonl.gz")
     manifest = json.loads(next((database.parent.parent / "builds").glob("b*/build.json")).read_text("utf-8"))
     there = {(f"table {t['table']}", c["name"]) for t in manifest["tables"] for c in t["columns"]}
+    # A field can stand inside a json column too (regelide_service.authorities holds {"name": ...}); the build's check reads those.
+    build_folder = next((database.parent.parent / "builds").glob("b*/build.json")).parent
+    for t in manifest["tables"]:
+        text = (build_folder / t["file"]).read_text("utf-8")
+        there |= {(where, field) for (where, field) in privacy.NAMED if where == f"table {t['table']}" and f'"{field}":' in text}
     for path in folder.rglob("*"):
         if path.is_file():
             place, text = privacy.place_of(path.relative_to(folder).as_posix()), path.read_text("utf-8")
             there |= {(place, field) for (where, field) in privacy.NAMED if where == place and re.search(f'"{field}":|<{field}>', text)}
+    for path in (Path(__file__).resolve().parents[1] / "site/portal/demo").glob("*/tests.json"):   # an export with a site copies these
+        place, text = privacy.place_of(f"demo/{path.parent.name}/tests.json"), path.read_text("utf-8")
+        there |= {(place, field) for (where, field) in privacy.NAMED if where == place and f'"{field}":' in text}
     assert set(privacy.NAMED) <= there

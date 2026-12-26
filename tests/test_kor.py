@@ -143,7 +143,9 @@ def test_finding_no_body_at_all_and_a_duty_with_no_owner_are_failures(tmp_path: 
 def test_only_not_found_is_read_as_not_there(monkeypatch: pytest.MonkeyPatch, code: int, error: type):
     def answer(request, timeout):
         raise urllib.error.HTTPError(request.full_url, code, "no", {}, None)
-    monkeypatch.setattr(urllib.request, "urlopen", answer)
+    monkeypatch.setattr("public_services.http.same_site_opener", lambda site: answer)
+    monkeypatch.setattr("public_services.http.WAITS", ())
+    monkeypatch.setattr("public_services.http.time.sleep", lambda seconds: None)
     with pytest.raises(SourceError) as raised:
         http_json("https://example.org/1")
     assert type(raised.value) is error
@@ -196,7 +198,7 @@ def test_a_register_that_was_not_read_whole_stops_the_build(tmp_path: Path, monk
 
 
 @pytest.mark.parametrize("verified", [True, False])
-def test_the_attribution_says_so_when_the_licence_was_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: bool):
+def test_the_flag_says_so_when_the_licence_was_not_read_and_the_attribution_warns_of_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: bool):
     """The command line sets the inputs; the build is stopped as soon as it has them."""
     from ogl_publish import __main__ as cli
     seen: list = []
@@ -214,7 +216,7 @@ def test_the_attribution_says_so_when_the_licence_was_not_read(tmp_path: Path, m
     with pytest.raises(KeyboardInterrupt):
         cli.main(["build", *(part for option, name in given.items() for part in (option, str(tmp_path / name))), "--out", str(tmp_path / "builds")])
     of_kor = [i for i in seen if i.name in kor.INPUTS]
-    assert len(of_kor) == 2 and all(i.licence_verified is verified and ("ikke bekreftet" in i.attribution) is not verified for i in of_kor)
+    assert len(of_kor) == 2 and all(i.licence_verified is verified and "isens" not in i.attribution for i in of_kor)
 
 
 def test_a_licence_flag_the_records_do_not_carry_stops_the_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -227,3 +229,15 @@ def test_a_licence_flag_the_records_do_not_carry_stops_the_build(tmp_path: Path,
 def test_the_build_script_reads_the_register_before_the_build():
     script = (ROOT / "scripts/netlify_build.sh").read_text("utf-8")
     assert script.index("-m kor duties") < script.index("kor-links\" \"$PACKS") < script.index("-m ogl_publish build")
+
+
+def test_deadlines_content_and_the_registers_own_words_are_kept(tmp_path: Path):
+    run(tmp_path, source([item(
+        rapporteringstyper={"periodisk": {"rapporteringshyppighet": 4.0, "tidsfrister": [{"maaned": 4, "dag": 22}, {"maaned": 1, "dag": 22}], "beskrivelse": "Kvartalsvis"}},
+        rapporteringsinnhold={"innhold": [{"kode": "OKONOMI", "beskrivelse": "Økonomi"}], "annetInnhold": "Data om prøving"}, vedleggskrav="Rapport",
+        datakilde={"_embedded": {"datakilder": [{"dataeier": "Kommunen", "datasett": "Regnskap"}, {"dataeier": "Kommunen"}]}},
+        medium={"kode": "ELEKTRONISK", "beskrivelse": "Elektronisk"}, nettadresser=["example.org/skjema"])]))
+    (duty,) = lines(tmp_path / "kor_duties.jsonl")
+    assert (duty["deadlines"], duty["timing_as_written"], duty["asks_for"], duty["asks_for_as_written"]) == (["01-22", "04-22"], "Kvartalsvis", ["Økonomi"], "Data om prøving")
+    assert (duty["attachments_as_written"], duty["reuses"], duty["medium"]) == ("Rapport", ["Regnskap", "Kommunen"], "Elektronisk")
+    assert duty["web_addresses"] == ["https://example.org/skjema"] and duty["register_page"].endswith("/oppslag/rapporteringsplikter/u-1")

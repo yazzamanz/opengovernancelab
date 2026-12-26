@@ -3,14 +3,49 @@
 const number = n => Number(n).toLocaleString("nb-NO");
 const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 // "2026-11" is a source that gives the month and no day: "november 2026".
+// ---- links that lead out (issue #424) ------------------------------------------------------------------------
+// Every link to another site is made here. One that answered 404 or 410 when the project last asked is not offered as a link:
+// the words stand as text, with the answer, the day, and the address as the source gives it. One that gave no clear answer is
+// still a link, with a note of what was seen: a reader may well get through. Nothing more is said: a dead link does not say
+// that a page or a form is withdrawn. A build without the check, or an address it has not seen, gives a plain link.
+const linksNoted = new Map();
+async function readLinkStatus() {
+  try { for (const row of (await everyRow("/link-status", { verdict: "noted" })).data) linksNoted.set(row.url, row); } catch (error) { /* no check in this build */ }
+}
+const isWebAddress = address => /^https?:\/\/[^\s/]+\S*$/i.test(address || "");
+// A source may leave out https:// ("www.altinn.no"); a browser would then read the address as a page of this site.
+const whole = address => /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([/?#]\S*)?$/i.test(address || "") ? "https://" + address : address;
+// What is to be said of an address: the words, and whether it is still a link. Null when there is nothing to say.
+function linkNote(address) {
+  if (!isWebAddress(whole(address))) return { link: false, words: "Kilden oppgir ikke en hel nettadresse, så dette er ikke en lenke." };
+  const row = linksNoted.get(address);
+  if (!row) return null;
+  const on = " da vi sjekket den " + day(row.checked_on) + ".", status = row.http_status;
+  if (row.verdict === "dead") return { link: false, words: "Lenken svarte " + status + on };
+  if (row.verdict === "moved_home") return { link: true, words: "Lenken førte til forsiden av et nettsted" + on };
+  if (row.verdict === "unclear") return { link: true, words: status >= 400 ? "Lenken svarte " + status + on : "Det var uklart om lenken førte til riktig side" + on };
+  return { link: true, words: status >= 500 ? "Nettstedet svarte med feil " + status + on.replace("den", "lenken") : "Vi kom ikke fram til siden" + on.replace("den", "lenken") };
+}
+// The link alone, or the words where the address was dead. Who calls this says the note in its own place: the workbench's copied text does.
+const linkUnlessDead = (address, words, note = linkNote(address)) => note && !note.link ? words : el("a", { href: whole(address), rel: "noopener" }, words);
+function outside(address, words) {
+  if (!address) return words;
+  const note = linkNote(address);
+  const shown = linkUnlessDead(address, words, note);
+  return note ? el("span", {}, shown, ". ", el("span", { class: "soft linknote" }, note.words, note.link ? null : [" Adressen er ", el("code", {}, address)])) : shown;
+}
 const day = text => { const m = /^(\d{4})-(\d{2})(?:-(\d{2})|$)/.exec(text || ""); return !m ? "ukjent dato" : m[3] ? Number(m[3]) + "." + Number(m[2]) + "." + m[1] : MONTH_NAMES[Number(m[2]) - 1] + " " + m[1]; };
 const REPO = "https://github.com/yazzamanz/opengovernancelab";
 const ISSUES = REPO + "/issues/";
 const NOW = [
+  { thing: "stortinget", title: "Hva krever staten av kommunene, og har de økonomi til det?", roles: ["storting", "utreder"], draft: true,
+    text: "Se kravene i lover, forskrifter og noen rundskriv sammen med økonomien i alle kommunene, og hva som skjer fram til 2050. Øverst står en kort oppsummering fra KI med valg Stortinget står foran.",
+    go: ["landet", "Se bildet for hele landet"],
+    limits: "Pliktene er funnet av et program og KI og er ikke validert. Et antall sier ikke hvor tungt et krav er. Hva kravene koster, har ingen regnet ut." },
   { thing: "lover", title: "Hva viser til en paragraf?", roles: ["utreder", "jurist"],
     text: "Velg en paragraf og se hvilke forskrifter som har hjemmel i den, og hvilke andre bestemmelser som viser til den.",
     go: ["section/" + encodeURIComponent("section:1967-02-10-0:kapittel-6-paragraf-1"), "Se eksempel: forvaltningsloven § 28"],
-    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er ikke med." },
+    limits: "Dekker gjeldende lover og sentrale forskrifter. Rundskriv, rettsavgjørelser og forarbeider er bare delvis med, og står på siden til hver paragraf." },
   { thing: "lover", title: "Hvilke EU-rettsakter nevner regelverket?", roles: ["utreder"],
     text: "Se hvilke lover og forskrifter som lenker til en EU-rettsakt, og hvilke av dem som selv sier at de gjennomfører den. De fleste lenkene bare nevner rettsakten.",
     go: ["eu-act/32016r0679", "Se eksempel: personvernforordningen"],
@@ -24,92 +59,134 @@ const NOW = [
     go: ["section/" + encodeURIComponent("section:2005-06-17-64:kapittel-4-paragraf-6"), "Se eksempel: barnehageloven § 16"],
     limits: "Gjelder lover, ikke forskrifter. Hva hver endring gikk ut på, er ikke med. Stortingets vedtak er med for lover kunngjort fra 2001, slik Lovdata oppgir det; saken og voteringene er med for de to nyeste sesjonene." },
   { thing: "tjenester", title: "Hvilke tjenester yter kommunen, og hvor står det i loven?", roles: ["kommuneleder", "jurist"], draft: true,
-    text: "Et utkast: tjenester kommuner og fylkeskommuner yter, hver med paragrafene den er lest ut av. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
+    text: "Et utkast: tjenester kommuner og fylkeskommuner yter, hver med paragrafene den bygger på. I tillegg tjenestene offentlige organer selv har registrert i Felles datakatalog.",
     go: ["service-types", "Se tjenestene og paragrafene"],
-    limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. I Felles datakatalog oppgir nesten ingen tjenester en lovhjemmel." },
-  { thing: "tjenester", title: "Hvor mange bruker tjenesten, og hva koster den?", roles: ["kommuneleder", "utreder"], draft: true,
+    limits: "Listen er skrevet av KI og er ikke validert av noen som kjenner fagfeltet. Modell og dato står ved listen. Den er ikke fullstendig. I Felles datakatalog oppgir nesten ingen tjenester en lovhjemmel." },
+  { thing: "tjenester", title: "Hvor mange bruker tjenesten, og hva koster den?", roles: ["kommuneleder", "utreder", "departement"], draft: true,
     text: "For sju tjenesteområder, som barnehage, grunnskole og barnevern: en paragraf prosjektet har koblet tjenesten til, hvor mange brukere SSB teller, og hva kommunene brukte i regnskapet, for landet og kommune for kommune.",
     go: ["service-areas", "Se tjenesteområdene"],
     limits: "Koblingen fra paragraf til tjenesteområde er prosjektets egen og er ikke validert. Tallene gjelder hele tjenesteområdet, ikke paragrafen. Statens utgifter er ikke med." },
+  { thing: "horinger", title: "Hvilke høringer kan jeg svare på nå?", roles: ["horingsinstans", "kommuneleder", "storting"], draft: true,
+    text: "Høringene i Stortingets komiteer og fra departementene, med den nærmeste fristen først. Høringer som kan angå kommuner, er merket med ordene merket bygger på.",
+    go: ["horinger", "Se høringene"],
+    limits: "Departementenes høringer hentes ikke hver dag, så de nyeste kan mangle. Merket for kommuner er prosjektets egen leting etter ord og er ikke validert. Høringer fra direktorater er ikke med." },
   { thing: "stortinget", title: "Hva skjedde med loven i Stortinget?", roles: ["storting", "horingsinstans"],
     text: "Se et lovvedtak sammen med forslaget, komiteens innstilling, behandlingen dato for dato og voteringene med tall, slik Stortinget oppgir dem.",
     go: ["law-decisions", "Se lovvedtakene, nyeste først"],
-    limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og høringen før forslaget er ikke koblet på ennå." },
-  { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans"], draft: true,
-    text: "Velg en paragraf og se lag for lag hva som er koblet til den: forskrifter, henvisninger, skjemaer, kommunenes tjenester, brukere og kostnad. Sett inn din egen forutsetning og se hva den utgjør i kroner, for landet og for én kommune.",
+    limits: "Bare de to nyeste sesjonene er lest. Hvem som stemte hva, er ikke med, og departementets høring før forslaget er ikke koblet på ennå." },
+  { thing: "verktoy", title: "Hva berøres hvis en paragraf endres eller oppheves?", roles: ["utreder", "kommuneleder", "horingsinstans", "departement"], draft: true,
+    text: "Skriv en endring rett i lovteksten og se med en gang hvilke forskrifter, henvisninger, veiledere og tjenester den treffer. Vurder hver av dem, la din egen KI se på det, og sammenlign flere forsøk. Der det finnes regnskap, kan du regne på kostnaden også.",
     go: ["lab", "Åpne lovlaben"],
-    limits: "Laben regner ikke ut hva en lovendring vil bety, og foreslår ingen endring. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
+    limits: "Laben viser hva noen må se på, og avgjør ikke hva endringen vil bety. Prosenten er din egen. Regnskapstall finnes for sju tjenesteområder, og gjelder området, ikke paragrafen." },
+  { thing: "kommune", title: "Hva bør jeg spørre om før kommunestyret stemmer?", roles: ["folkevalgt"], draft: true,
+    text: "Én sak om gangen: hva som skal avgjøres, det som ikke er vurdert, hva som er åpent for dere, og hva du kan gjøre før, i og etter møtet. To sider å skrive ut, med kilder.",
+    go: ["formotet", "Gjør deg klar til møtet"],
+    limits: "Sakene er skrevet av KI og ikke validert. Vi har dem bare for noen få kommuner ennå. Kommunen kan ha egne regler for møtet." },
   { thing: "kommune", title: "Hva må kommunen levere, hvordan og hvorfor?", roles: ["kommuneleder", "jurist"], draft: true,
-    text: "Tjenestene prosjektet har lest ut av lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
+    text: "Tjenestene vi har funnet i lovene, hver med hva den er, paragrafene som gir retten eller plikten, og paragrafene om saksbehandlingen. Velg din kommune og se hva den brukte, og hvordan tjenesten er løst.",
     go: ["kommune", "Se kommunens oppgaver"],
-    limits: "Listen er skrevet av en KI-økt og er ikke validert av noen som kjenner fagfeltet. Den er ikke fullstendig. Forskrifter, rundskriv og veiledere er ikke lest." },
+    limits: "Listen er skrevet av KI og er ikke validert av noen som kjenner fagfeltet. Modell og dato står ved listen. Den er ikke fullstendig. Forskrifter, rundskriv og veiledere er ikke lest." },
+  { thing: "kommune", title: "Hva koster det å drive tjenestene?", roles: ["kommuneleder", "storting", "utreder"], draft: true,
+    text: "Se hva kommunen bruker på å behandle saker, uten det den betaler ut, og hva det blir per sak, elev eller bruker. Sammenlign med kommuner på samme størrelse, og prøv hva det betyr om arbeidet tar mindre tid.",
+    go: ["produksjon", "Se driften, tjeneste for tjeneste"],
+    limits: "Tallene er SSBs, men hva som hører til hver tjeneste, er vårt oppsett og ikke validert. De sier ikke om tjenesten er god. For seks av tjenestene passer ikke antallet hos SSB, og da viser vi bare driften." },
   { thing: "verktoy", title: "Kopier en side som notat, eller til KI-assistenten din",
     text: "Hver side kan kopieres med overskrifter, tabeller, forbehold og kilde, til Word eller saken du arbeider med. Eller som et utdrag med regler og oppgave til Copilot, Gemini, ChatGPT eller en annen assistent.",
     go: ["assistant", "Se hvordan"],
-    limits: "Lovgraf Norge sender ingenting til noen assistent og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden." },
-  { thing: "lover", title: "Hva er endret sist?", roles: ["horingsinstans", "naering", "kommuneleder"],
+    limits: "Forvaltningstvilling Norge sender ingenting til noen assistent og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden." },
+  { thing: "lover", title: "Hva er endret sist?", roles: ["horingsinstans", "naering", "kommuneleder", "departement"],
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
     limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Listen kan følges som feed." },
+  { thing: "kommune", title: "Hvilke regler endres framover?", roles: ["kommuneleder", "horingsinstans"],
+    text: "Se endringer som er vedtatt og ennå ikke gjelder, etter dato, og hvilke som berører paragrafer som kan gi kommunen en plikt. For flere av dem har KI skrevet hva kommunen bør avklare.",
+    go: ["kommende-endringer", "Se regelendringene"],
+    limits: "Bygger på Lovdatas noter. En endring som er vedtatt uten at Lovdata har skrevet note om den, er ikke med. KI-tekstene er ikke validert." },
   { thing: "lover", title: "Hvilke paragrafer nevner lovens siste endring, og hva hviler på dem?", roles: ["naering", "skjemaeier", "utreder"],
     text: "Se paragrafene der Lovdatas note nevner lovens siste endring, og hvilke skjemaer som oppgir akkurat den paragrafen som lovhjemmel.",
     go: ["changed-sections", "Se paragrafene"],
     limits: "Leser Lovdatas noter i filene fra én dag; to dager er ikke sammenlignet. Bare lover, og bare siste endring. En paragraf som er opphevet helt, kan mangle. Hva endringen gikk ut på, står ikke der." },
   { thing: "skjemaer", title: "Hvilke skjemaer hviler på en lov?", roles: ["naering", "skjemaeier"],
-    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke er i datagrunnlaget.",
+    text: "Se hvilke rapporteringsskjemaer fra statlige etater som oppgir en paragraf eller en lov som hjemmel, og hvilke som oppgir en hjemmel som ikke finnes i dataene våre.",
     go: ["forms", "Se skjemaene og lovhjemlene de oppgir"],
-    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret. Lisensen for registerets data er ikke bekreftet av Brønnøysundregistrene." },
+    limits: "Gjelder skjemaer til næringslivet i Oppgaveregisteret." },
   { thing: "kommune", title: "Hvilke paragrafer kan legge en plikt på kommunen?", roles: ["jurist", "kommuneleder"], draft: true,
     text: "Et utkast: paragrafer i lover og sentrale forskrifter der et program har funnet «kommunen skal», «kommunestyret skal» og lignende, dokument for dokument, med setningen det reagerte på.",
     go: ["duties", "Se utkastet, lov for lov"],
-    limits: "Ingen paragraf er validert av en person. I tester var omtrent 9 av 10 merkede paragrafer riktige. Mange plikter mangler: I forskrifter fant programmet under halvparten av paragrafene med en plikt." },
-  { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting"], draft: true,
+    limits: "Ingen paragraf er validert av en person. I en prøve der KI leste, var omtrent 9 av 10 merkede paragrafer riktige. Målingen står på siden. Den første listen mangler mange: I forskrifter har den under halvparten av paragrafene med en plikt. Flere, også funnet av KI, står på en egen liste." },
+  { thing: "stortinget", title: "Hva bør hvert departement gjøre bedre?", roles: ["departement", "storting", "utreder", "kommuneleder"], draft: true,
+    text: "Én side for hvert departement: statsbudsjettet, hvem tjenestene er for, hvor mange det kan bli i 2035, hva Riksrevisjonen har funnet, og ideer til hvordan KI og digitalisering kan hjelpe. Der står også lovene, og hvilke av dem som kan gi kommunen plikter.",
+    go: ["departementer", "Velg et departement"],
+    limits: "Oppsummeringen og ideene er skrevet av KI og ikke validert. Tallene framover er regnestykker, ikke prognoser. Siden sier ikke hva departementet har gjort etter kritikken." },
+  { thing: "lover", title: "Hva henger det mest på?", roles: ["utreder", "storting", "departement"], draft: true,
     text: "Se hvilke lover og paragrafer som har flest forskrifter under seg, flest dokumenter som viser til dem, flest endringslover nevnt i notene og flest skjemaer. En liste til faglig vurdering.",
     go: ["screening", "Se tellingene per lov"],
     limits: "Bare tellinger av lenker i dataene. Ingen poengsum og ingen forslag: om noe kan forenkles, må en som kjenner fagfeltet vurdere. Plikter og kostnader er ikke med." },
 ];
-const LATER = [
-  { title: "Tjenester og lovhjemler, videre", text: "Første utkast er lagt ut: tjenestetyper for kommunene. Det som gjenstår: validering av en som kjenner fagfeltet, flere lover, og lovhjemler for statlige tjenester, som katalogen nesten ikke oppgir.", issue: 23, part: true },
-  { title: "Varsel når en lov endres", text: "Si fra til dem som eier et skjema eller en tjeneste når lovgrunnlaget endres. Lagt ut: listen over sist endrede dokumenter, som kan følges som feed, og paragrafene som Lovdatas noter knytter til siste endring. Det som gjenstår: forskrifter, paragrafer som er opphevet helt, og å sammenligne filene fra dag til dag.", issue: 120, part: true },
-  { title: "Fra høring til vedtak", text: "Koble høringen til lovforslaget den førte til. Forslaget, saken, vedtaket og voteringene i Stortinget er lagt ut for de to nyeste sesjonene; høringen og eldre sesjoner gjenstår.", issue: 121, part: true },
-  { title: "Kostnad og brukere, videre", text: "Første utkast er lagt ut for sju tjenesteområder. Det som gjenstår: validering av koblingene, flere tjenesteområder, statens utgifter og fylkeskommunene.", issue: 18, part: true },
-];
+// "Dette arbeider vi med" (issue #645): the words are in the issues with the label "portal", and how far each has come is read from
+// GitHub when the portal is built (scripts/on_the_way.py). Nothing about progress is written here, since it goes out of date.
+const ON_THE_WAY = { waiting: ["tag draft", "Venter på kontroll"], partly: ["tag draft", "Delvis lagt ut"], planned: ["tag", "Ikke bygget ennå"] };
+const issueLink = (number, words) => el("a", { href: ISSUES + number, rel: "noopener" }, words);
+async function onTheWay(place) {
+  const all = el("a", { href: REPO + "/issues", rel: "noopener" }, "alle sakene på GitHub");
+  let list = null;
+  try { const r = await fetch("data/on_the_way.json"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) list = await r.json(); } catch (error) { /* said below */ }
+  if (!list || !list.cards.length) return place.replaceChildren(el("p", {}, "Listen kunne ikke hentes nå. Se ", all, "."));
+  const live = list.cards.filter(c => c.state === "live");
+  place.replaceChildren(
+    el("p", { class: "soft" }, "Hentet fra sakene våre på GitHub " + day(list.read_on) + ". «Venter på kontroll» betyr at det er bygget og blir prøvd før det legges ut. Se også ", all, "."),
+    el("ul", { class: "cards" }, list.cards.filter(c => c.state !== "live").map(c => el("li", { class: "card later" },
+      el("span", { class: ON_THE_WAY[c.state][0] }, ON_THE_WAY[c.state][1]), el("h3", {}, c.title), el("p", {}, c.text),
+      el("p", { class: "limits" }, issueLink(c.issue, "Følg arbeidet i sak " + c.issue + " på GitHub"))))),
+    live.length ? el("h3", {}, "Ferdig de siste 30 dagene") : "",
+    live.length ? el("ul", {}, live.map(c => el("li", {}, c.title + ", " + day(c.closed_on) + ". ", issueLink(c.issue, "Sak " + c.issue)))) : "");
+}
 // ---- the lens (issue #159): the reader's role puts its tasks first. Nothing is hidden from any role, and the way in is the task.
 // The choice is kept in the reader's own browser, where the browser allows it; the site has no accounts.
 const kept = {};   // what a browser that keeps nothing holds until the page is closed
 const keep = { get(key) { try { return localStorage.getItem("lovgraf." + key); } catch (error) { return kept[key] || null; } },
                set(key, value) { kept[key] = value; try { value ? localStorage.setItem("lovgraf." + key, value) : localStorage.removeItem("lovgraf." + key); } catch (error) { /* kept for this visit only */ } } };
+// The kommune the reader has chosen as their own, or null (kommune.js has the rest).
+const mineKommune = () => keep.get("kommune") ? { code: keep.get("kommune"), name: keep.get("kommune-navn") || "" } : null;
 const ROLES = {
-  kommuneleder: { letter: "K", name: "Kommuneleder", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Åpne kommunens oppgaver"],
-    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: tjenestene prosjektet har lest ut av lovene (utkast, ikke validert), paragrafene bak, regnskapet ved siden av, og SSBs framskriving for din kommune." },
-  utreder: { letter: "U", name: "Utreder", title: "Hva berøres av en endring i regelverket?", start: () => ["lab", "Åpne lovlaben"],
+  kommuneleder: { letter: "K", name: "Kommuneleder", issue: "Budsjettet skal legges uten ett sted som viser hva loven krever, hva det koster, og hva som er på vei.", choice: "Hva dere gjør når behovene endrer seg raskere enn budsjettet", title: "Hva må kommunen levere, og hva koster det?", start: () => ["kommune" + (keep.get("kommune") ? "/" + enc(keep.get("kommune")) : ""), "Finn kommunen din"],
+    text: "For den som legger budsjett og økonomiplan eller leder et tjenesteområde: økonomien, befolkningen og lovkravene for din egen kommune på én side. Lovkravene er et utkast, ikke validert." },
+  folkevalgt: { letter: "F", name: "Folkevalgt", issue: "Administrasjonen styrer budsjettarbeidet i de fleste kommuner, men kommunestyret skal selv vedta budsjettet.", choice: "Hva du skal spørre om, foreslå og stemme for", title: "Hva skal avgjøres, og hva bør jeg spørre om?", start: () => ["formotet", "Gjør deg klar til møtet"],
+    text: "For deg som sitter i kommunestyret: saken kort, spørsmål å ta med, hva som er åpent, og hva loven lar deg gjøre før, i og etter møtet." },
+  departement: { letter: "D", name: "Departementsleder", issue: "Etatene skal gi mer for pengene, men departementet mangler oversikt over hva pengene gir.", choice: "Hva etatene skal prioritere og vise, og hvilke regler og krav som kan bli enklere", title: "Hva skal etatene prioritere, og hva kan bli enklere?", start: () => ["departementer", "Velg departementet ditt"],
+    text: "For den som leder et departement eller en avdeling i det: lovene departementet har ansvar for, hva de krever av kommunene, og hva Stortinget og Riksrevisjonen venter av styringen." },
+  utreder: { letter: "U", name: "Utreder", issue: "Regelen skal skrives på kort tid, og alternativene rekker ofte ikke å bli utredet.", choice: "Hvilke alternativer som skal utredes, og hvem de berører", title: "Hvilke alternativer skal utredes, og hvem berører de?", start: () => ["arbeidsbenk/paragraf", "Utred en regelendring"],
     text: "For den som skriver forskrift eller lov og må beskrive konsekvensene: hva som er gitt med hjemmel i en paragraf, hva som viser til den, skjemaer og tjenester som hviler på den, og brukere og kostnad i kommunene." },
-  horingsinstans: { letter: "H", name: "Høringsinstans", title: "Hva hviler forslaget på, og hva ble det til?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
-    text: "For den som svarer på høringer: hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget. Høringene selv er ikke koblet på ennå." },
-  storting: { letter: "S", name: "Stortingsrådgiver", title: "Hva er bakgrunnen for bestemmelsen?", start: () => ["law-decisions", "Se lovvedtakene, nyeste først"],
+  horingsinstans: { letter: "H", name: "Høringsinstans", issue: "Fristene kan være korte, og bare et mindretall av innbyggerne tror at innspill blir tatt hensyn til.", choice: "Hvilke høringer som er verdt et svar, og hva dere skal foreslå", title: "Hvilke høringer er verdt et svar, og hva skal dere foreslå?", start: () => ["horinger", "Se høringene du kan svare på"],
+    text: "For den som svarer på høringer: høringene som er åpne, hva som henger på paragrafene et forslag gjelder, og veien fra forslag til vedtak i Stortinget." },
+  storting: { letter: "S", name: "Stortingsrådgiver", issue: "Et forslag skal skrives på kort tid, uten utredningen som følger regjeringens forslag.", choice: "Hva dere skal spørre om, foreslå eller støtte", title: "Hva bør dere spørre om, foreslå eller støtte?", start: () => ["arbeidsbenk/stortinget", "Lag et bakgrunnsnotat"],
     text: "For rådgivere og representanter: hva som har endret en paragraf, proposisjonen, innstillingen og vedtaket, saken og voteringene med tall for de to nyeste sesjonene, og hvor mye som henger på en lov." },
-  naering: { letter: "N", name: "Næringsrådgiver", title: "Hvilke skjemaer hviler på loven, og hva er endret?", start: () => ["forms", "Se skjemaene og lovhjemlene"],
+  naering: { letter: "N", name: "Næringsrådgiver", issue: "En ny plikt må oppdages i tide for mange kunder samtidig.", choice: "Hvem som skal varsles, om hva, og når", title: "Hvem må varsles, om hva, og når?", start: () => ["arbeidsbenk/naering", "Lag et kundevarsel om en endring"],
     text: "For regnskapsførere, bransjeorganisasjoner og andre som følger pliktene til næringslivet: rapporteringsskjemaene per lovhjemmel, og endringene i lovene de hviler på." },
-  jurist: { letter: "J", name: "Kommunejurist", title: "Hvilke plikter legger loven på kommunen?", start: () => ["duties", "Se kandidatene, lov for lov"],
+  jurist: { letter: "J", name: "Kommunejurist", issue: "Kommunen skal sikre at lover følges, men staten har ikke en samlet oversikt over kravene.", choice: "Hvilke plikter dere kontrollerer først, og hvem som følger dem opp", title: "Hvilke plikter må kontrolleres først, og hvem følger dem opp?", start: () => ["arbeidsbenk/jurist", "Gå gjennom pliktene i en lov"],
     text: "For jurister og dem som har internkontrollen: paragrafene der et program har funnet «kommunen skal», og tjenestene prosjektet har lest ut av lovene. Alt er utkast, merket «Ikke validert»." },
-  skjemaeier: { letter: "E", name: "Skjemaeier", title: "Oppgir skjemaet en hjemmel som finnes?", start: () => ["forms-outside", "Se skjemaene med en hjemmel som ikke er i dataene"],
-    text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke er i datagrunnlaget." },
+  skjemaeier: { letter: "E", name: "Skjemaeier", issue: "Flere etater kan spørre om det samme, og hjemmelen kan være utdatert.", choice: "Om skjemaet skal rettes, forenkles, slås sammen eller avvikles", title: "Skal skjemaet rettes, forenkles, slås sammen eller avvikles?", start: () => ["arbeidsbenk/skjema", "Finn skjemaene til etaten din"],
+    text: "For den som eier et rapporteringsskjema eller forvalter Oppgaveregisteret: hjemlene skjemaene oppgir, og de som peker på noe som ikke finnes i dataene våre." },
 };
+const ISSUES_BY = "Utfordringene er skrevet av KI (Claude Opus 5.6, 24.12.2026) ut fra offentlige rapporter. Ikke validert.";   // stands wherever `issue` and `choice` do
 const lens = () => (ROLES[keep.get("rolle")] ? keep.get("rolle") : "");
-{
-  const pick = document.getElementById("vis-som");
-  pick.append(el("option", { value: "" }, "alle"), ...Object.entries(ROLES).map(([key, r]) => el("option", { value: key }, r.name)));
-  pick.value = lens();
-  pick.addEventListener("change", () => { keep.set("rolle", pick.value); if (location.hash.replace(/^#/, "") === "") route(); else location.hash = ""; });
-}
-// The roles as buttons on the start page. On a phone "Vis som" lies behind "Meny", and a reader who did not open the menu never
-// saw that there are roles (the owner, 22 Dec 2026). The buttons and "Vis som" are one choice; the keyboard stays on the button pressed.
-function roleChoice() {
-  const now = lens(), choose = key => { keep.set("rolle", key); document.getElementById("vis-som").value = key; route(); const b = document.getElementById("rolle-" + (key || "alle")); if (b) b.focus({ preventScroll: true }); };
+// The roles on the start page. On a phone the choice of role lay behind "Meny", and a reader who did not open the menu never saw that there
+// are roles (the owner, 22 Dec 2026). The owner still did not see the personas and their challenges (24 Dec), so before a role is chosen
+// each stands with what makes the work hard and what has to be decided. Once one is chosen the others lie one press away, so that
+// the page opens with what it says to that role. The buttons and the menu "Rolle" (rolemenu.js) are one choice, and the keyboard stays on what was pressed.
+function roleChoice(now) {
+  const choose = key => { keep.set("rolle", key); showRole(key);
+    if (location.hash) history.pushState(null, "", location.pathname);   // from #for/<role> to the start page, which shows the role chosen now
+    route(); const b = document.getElementById("rolle-" + (key || "alle")), at = b && b.closest("details:not([open])") ? document.getElementById("rolle-bytt") : b; if (at) at.focus({ preventScroll: true }); };
+  const button = (key, name) => el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name), roles = Object.entries(ROLES);
+  if (now) { const all = el("div", { role: "group", "aria-label": "Velg rolle" }, button("", "Alle"), roles.map(([key, r]) => button(key, r.name)));
+    return now === "kommuneleder" ? el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"), all)
+      : el("details", { class: "roles bytt not-in-note" }, el("summary", { id: "rolle-bytt" }, "Bytt rolle"), all); }
   return el("section", { class: "roles", "aria-labelledby": "roller-tittel" }, el("h2", { class: "small", id: "roller-tittel" }, "Hvem er du?"),
-    el("p", { class: "soft" }, "Velg en rolle, så står oppgavene dine først. Ingenting blir skjult."),
-    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, [["", "Alle"], ...Object.entries(ROLES).map(([key, r]) => [key, r.name])].map(([key, name]) =>
-      el("button", { type: "button", id: "rolle-" + (key || "alle"), "aria-pressed": String(key === now), onclick: () => choose(key) }, name))));
+    el("p", { class: "soft" }, "Velg en rolle og se hva som er på vei, hva du må ta stilling til, og hvilke alternativer som finnes. Ingenting blir skjult. ", ISSUES_BY),
+    el("div", { role: "group", "aria-labelledby": "roller-tittel" }, button("", "Alle")),
+    el("ul", { class: "rolecards" }, roles.map(([key, r]) => el("li", {}, button(key, r.name), el("p", {}, r.issue), el("p", {}, el("strong", {}, "Du må velge: "), r.choice[0].toLowerCase() + r.choice.slice(1) + ".")))),
+    el("p", { class: "soft" }, "Kildene til utfordringene står på siden til hver rolle. Vi har ikke intervjuet noen i rollene."));
 }
 // A task as the start page shows it (issue #299): what the reader wants to do, whether it can be used or is a first draft,
 // the way in, and what it does not cover. The limits stand with the task, so nothing is promised that the page behind does not hold.
@@ -117,27 +194,28 @@ const taskItem = c => el("li", { class: "task" }, el("h4", {}, c.title, " ", c.d
   el("p", { class: "go" }, link(c.go[0], c.go[1])), el("p", { class: "limits" }, c.limits));
 // The five things the data holds, as the menu names them, and the tools. Each group's heading leads to that thing's own start.
 const THINGS = [["lover", "Lover", "lover"], ["tjenester", "Tjenester", "service-types"], ["kommune", "Kommune", "kommune"], ["stortinget", "Stortinget", "law-decisions"],
-  ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
-const FIRST_THING = { kommuneleder: "kommune", utreder: "lover", horingsinstans: "stortinget", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
+  ["horinger", "Høringer", "horinger"], ["skjemaer", "Skjemaer", "forms"], ["verktoy", "Verktøy", null]];
+const FIRST_THING = { kommuneleder: "kommune", folkevalgt: "kommune", departement: "stortinget", utreder: "lover", horingsinstans: "horinger", storting: "stortinget", naering: "skjemaer", jurist: "kommune", skjemaeier: "skjemaer" };
 const REPORT = { thing: "verktoy", title: "Si fra om feil, og kom med ideer", draft: true, go: ["feedback", "Gå til skjemaet"],
-  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det tar et minutt og krever ingen konto." };
+  limits: "Det du skriver, blir en offentlig sak på GitHub. Ikke skriv personopplysninger. Det krever ingen konto. Er noe i innholdet feil, trenger vi en lenke til kilden som viser det." };
 function taskGroups(tasks, first) {
   const order = [...THINGS].sort((x, y) => (y[0] === first) - (x[0] === first));   // the role's thing first; the rest keep their order
   return el("div", { class: "groups" }, order.map(([key, name, start]) => { const mine = tasks.filter(c => c.thing === key);
     return mine.length ? el("section", { class: "group" + (key === first ? " first" : ""), "aria-labelledby": "gruppe-" + key },
       el("h3", { id: "gruppe-" + key }, start ? link(start, name) : name), el("ul", {}, mine.map(taskItem))) : null; }));
 }
-// The search as the start page's main act. It sends the words to the same search as the field in the header.
+// The search as the start page's main act: the same bar as in the header, with the same suggestions (suggest.js).
 function startSearch(id, examples) {
-  const field = el("input", { type: "search", id, autocomplete: "off", required: "", placeholder: "Søk i lover og forskrifter" });
-  const form = el("form", { class: "startsearch", role: "search", "aria-label": "Søk fra denne siden" },
-    el("label", { for: id }, "Finn en lov, en paragraf eller et ord"), field, el("button", { type: "submit" }, "Søk"));
-  form.addEventListener("submit", event => { event.preventDefault(); if (field.value.trim()) location.hash = "search/section/" + enc(field.value.trim()); });
+  const field = el("input", { type: "search", id, autocomplete: "off", autocapitalize: "none", spellcheck: "false", enterkeyhint: "search", placeholder: "Søk lov, tjeneste, kommune" });
+  const form = el("form", { class: "startsearch finder", role: "search", "aria-label": "Søk fra denne siden" },
+    el("label", { for: id }, "Finn en lov, en paragraf, en tjeneste eller en kommune"),
+    el("div", { class: "bar" }, field, el("button", { type: "button", class: "clear", "aria-label": "Tøm søkefeltet" }), el("button", { type: "submit", class: "go", "aria-label": "Søk" }, el("span", { class: "glass", "aria-hidden": "true" }))));
+  suggestFor(form, field, id);
   return [form,
     el("p", { class: "soft examples" }, "Prøv: ", examples.map(([hash, words], i) => [i ? " · " : "", link(hash, words)]))];
 }
-const EXAMPLES = [["search/section/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/section/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
-  ["search/document/" + encodeURIComponent("barnehageloven"), "barnehageloven, i titler"]];
+const EXAMPLES = [["search/alt/" + encodeURIComponent("matloven § 7"), "matloven § 7"], ["search/alt/" + encodeURIComponent("rett til plass i barnehage"), "rett til plass i barnehage"],
+  ["search/alt/" + encodeURIComponent("barnehageloven"), "barnehageloven"]];
 // "Sist sett": the pages the reader has looked at, newest first, from their own browser. Shown only when there are any, and the
 // reader can empty the list. It is the reader's history and nothing else: no count, and nothing from the data.
 function seenList() {
@@ -152,30 +230,39 @@ function seenList() {
         forgetSeen(); box.replaceChildren(box.firstChild, done); done.focus(); } }, "Tøm listen")));
   return box;
 }
-async function home() {
-  const role = lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+async function home(asked) {   // asked: the role in the address #for/<role>, shown without being kept
+  const role = asked || lens(), as = ROLES[role], mine = as ? NOW.filter(c => (c.roles || []).includes(role)) : [], rest = [...NOW.filter(c => !mine.includes(c)), REPORT];
+  const own = as ? rolePage.parts(role) : null;
+  const answer = el("div", {});   // the hearings that can be answered now, when they are there
+  const since = el("div", {});   // what has changed since the reader was here, when the answers are there
   show(
     as ? el("section", { class: "workspace", "aria-label": "Arbeidsflate for " + as.name }, el("span", { class: "mark not-in-note", "aria-hidden": "true" }, as.letter),
-      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, as.text),
-        el("p", {}, link(as.start()[0], as.start()[1])),
-        el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
+      el("div", {}, el("p", { class: "overline" }, as.name + " · arbeidsflate"), el("h1", { class: "small" }, as.title), el("p", {}, own ? as.issue : as.text), own ? el("p", { class: "soft" }, ISSUES_BY) : null,
+        role === "kommuneleder" && mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : el("p", {}, el("a", { class: role === "kommuneleder" ? "open" : null, href: "#" + as.start()[0] }, as.start()[1])),
+        own ? roleChoice(role) : el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
+    own ? own.nodes : null,
     as ? null : el("div", { class: "hero" },
-      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
-      el("h1", {}, "Se hva en lovbestemmelse henger sammen med."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler gjeldende lover og sentrale forskrifter sammen, paragraf for paragraf. Alt er lest fra åpne kilder, og hver side viser hvor opplysningene kommer fra.")),
-    roleChoice(),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
+      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
+      el("h1", {}, "Se hva som er på vei, og hva du må ta stilling til."),
+      el("p", { class: "lead" }, "Forvaltningstvilling Norge kobler lover og sentrale forskrifter med tjenester, tall og høringer. KI peker på det viktige og foreslår alternativer. Du ser kildene og bestemmer selv."),
+      mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null),
+    own ? null : roleChoice(role),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
-    seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
+    since, seenList(),   // straight after the search, where a reader who comes back sees it without scrolling
+    answer,
     as ? el("section", { class: "block", id: "bruk", "aria-labelledby": "mine-tittel" }, el("p", { class: "overline" }, "For " + as.name.toLowerCase()), el("h2", { id: "mine-tittel" }, "Oppgavene dine først"),
       el("ul", { class: "tasks" }, mine.map(taskItem))) : null,
     el("section", { class: "block", id: as ? "annet" : "bruk", "aria-labelledby": "bruk-tittel" },
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
-    el("p", { class: "soft" }, "Tallene fra datagrunnlaget, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."));
+    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), ". Hvem som har laget portalen, og hvorfor, står under ", link("om-prosjektet", "Om prosjektet"), "."), own ? null : el("div", { "data-sources-here": "" }));
+  if (role !== "horingsinstans") hearingsNow(answer, FIRST_THING[role] === "kommune").catch(error => { if (!error || !error.failed) throw error; });   // that role's own list holds them; the menu still leads there
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   foot(body);
+  if (own) await own.done;
+  sinceLast(since, body).catch(error => { if (!error || !error.failed) throw error; });   // a list that did not come is no list; nothing is claimed
   return body;
 }
 
@@ -189,6 +276,10 @@ async function lawsView() {
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
   if (body) { const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
+    if (rows.rule_fault !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Feil i lovverket", draft: true, go: ["mulige-feil", "Se feilene og hvem som kan rette dem"],
+      limits: "Dette er mulige feil, ikke bekreftede feil. KI har funnet steder der lover, forskrifter og rundskriv ser ut til å ikke passe sammen, vise til noe som er borte, eller være skrevet feil. Ingen jurist har kontrollert dem." }));
+    if (rows.outdated_reference !== undefined) view.querySelector(".tasks").append(taskItem({ title: "Hjelp til med å finne utdaterte henvisninger", draft: true, go: ["outdated-references", "Se listen og si hva som er riktig"],
+      limits: "Et program har funnet henvisninger som kan vise til opphevede regler. Det er mulige feil, ikke påviste. Du trenger ingen konto, men en lenke til kilden." }));
     counts.replaceChildren(number(rows.document) + " lover og sentrale forskrifter med " + number(rows.section) + " paragrafer, lest fra Lovdatas åpne datasett. Tallet er alle dokumentene i datagrunnlaget, også de som er vedtatt og ikke trådt i kraft; det står på dokumentet. Et dokument som ikke er her, er ikke dermed opphevet."); }
   foot(body);
 }
@@ -196,34 +287,33 @@ async function lawsView() {
 // ---- about the data (issue #297): the counts, the sources and what is on its way, on an address of their own ----
 async function aboutView() {
   const stats = el("ul", { class: "stats", "aria-label": "Nøkkeltall fra datagrunnlaget" });
-  const about = el("ul", {});
+  const about = el("ul", {}), way = el("div", { "aria-live": "polite" }, el("p", { class: "soft" }, "Henter listen …"));
   show(el("p", { class: "overline" }, "Om dataene"), el("h1", { class: "small" }, "Hvor opplysningene kommer fra"),
     stats, el("div", { class: "about" }, about),
     el("section", { class: "block", "aria-labelledby": "merker-tittel" }, el("h2", { id: "merker-tittel" }, "Slik leser du merkene"),
-      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller en KI-økt har laget ut over det, har et merke med ord og farge, og de fleste steder et tegn. Kilden står nederst på hver side."),
+      el("p", { class: "soft" }, "Det som ikke har noe merke, er lest fra kilden eller talt opp fra den: lovtekst, regnskap, registre og antall lenker. Det et program eller KI har laget ut over det, har et merke med ord og farge, og de fleste steder et tegn. Kilden står nederst på hver side."),
       el("ul", { class: "legend" },
         el("li", {}, el("span", { class: "tag ok merke-ok" }, "Kan brukes"), "Bygger på kilden og på tellinger av den. Kan brukes som oppslag."),
         el("li", {}, el("span", { class: "tag draft merke-utkast" }, "Første utkast"), "En første versjon. Innholdet kan mangle noe og kan endres."),
-        el("li", {}, el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert"), "Laget av et program eller en KI-økt. Ingen som kjenner fagfeltet, har gått gjennom det."))),
+        el("li", {}, el("span", { class: "tag warn merke-ikke-validert" }, "Ikke validert"), "Laget av et program eller KI. Ingen som kjenner fagfeltet, har gått gjennom det."))),
     el("section", { class: "block", id: "pa-vei", "aria-labelledby": "senere-tittel" },
       el("p", { class: "overline" }, "På vei"),
       el("h2", { id: "senere-tittel" }, "Dette arbeider vi med"),
-      el("p", { class: "soft" }, "Hvert kort sier hva som er lagt ut, og hva som gjenstår. Resten står i saken det lenkes til."),
-      el("ul", { class: "cards" }, LATER.map(c => el("li", { class: "card later" },
-        c.part ? el("span", { class: "tag draft" }, "Delvis lagt ut") : el("span", { class: "tag" }, "Ikke bygget ennå"), el("h3", {}, c.title), el("p", {}, c.text),
-        el("p", { class: "limits" }, el("a", { href: ISSUES + c.issue, rel: "noopener" }, "Følg arbeidet i sak " + c.issue + " på GitHub")))))));
+      way));
+  onTheWay(way);
   let body = null;
   try { body = await api("/build"); } catch (error) { stats.replaceChildren(el("li", { class: "stat" }, el("div", { class: "label" }, "Nøkkeltall"), el("div", { class: "sub error" }, "Kunne ikke hentes: " + error.message))); }
   const dates = body ? body.build.law_data_as_of || {} : {};
   about.append(
     el("li", {}, "Kilden er Lovdatas åpne datasett for gjeldende lover og sentrale forskrifter, under Norsk lisens for offentlige data (NLOD 2.0)."),
     el("li", {}, body ? "Lovdata endret sist lovene " + day(dates.laws) + " og forskriftene " + day(dates.regulations) + ". Portalen følger ikke med før et nytt bygg er lagt ut." : "Datoen for lovdataene kunne ikke hentes."),
-    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene. Lisensen for de dataene er ikke bekreftet av utgiveren, og de vises med det forbeholdet."),
+    el("li", {}, "Skjemaene er fra Oppgaveregisteret hos Brønnøysundregistrene."),
+    el("li", {}, "Det norske offentlige organer selv har skrevet og publisert, er åpent innhold, og vi viser det med kilde og lenke også når utgiveren ikke oppgir noen lisens. Se ", link("section/" + enc("section:2018-06-15-40:kapittel-1-paragraf-14"), "åndsverkloven § 14"), " og ", link("section/" + enc("section:2006-05-19-16:kapittel-2-paragraf-5"), "offentleglova § 7"), ". " + OUR_READING + " Bilder, andres rapporter og personopplysninger gjengir vi ikke."),
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
+    body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
-    el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
-    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen, som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
-    el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
+    el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel. Ferdig versjon er planlagt til andre halvår 2027. Portalen het Lovgraf Norge til desember 2026."),
+    el("li", {}, "Forvaltningstvilling Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
     const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));
@@ -235,8 +325,11 @@ async function aboutView() {
       stat("Paragrafer", rows.section, "i lover og forskrifter"),
       stat("Henvisninger", rows.reference, placed === null ? "som dokumentene selv oppgir" : number(placed) + " av dem peker på et dokument eller en paragraf i datagrunnlaget"),
       stat("Lenker til EU-rettsakter", rows.eu_act_mention, "i lover og forskrifter"),
-      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler · lisens ikke bekreftet") : null].filter(Boolean));
+      rows.form ? stat("Skjemaer", rows.form, number(rows.form_link) + " oppgitte lovhjemler") : null].filter(Boolean));
   }
+  const links = body && (body.data.notes || {}).link_status;
+  if (links) about.append(el("li", {}, "Lenkene ut av portalen ble sist kontrollert " + (links.oldest_checked_on === links.checked_on ? "" : "mellom " + day(links.oldest_checked_on) + " og ") + day(links.checked_on) + ". " + number(links.not_offered_as_links) + " av " + number(links.addresses - links.verdicts.skipped) +
+    " adresser svarte 404 eller 410 (ikke funnet), og vises som tekst med dato. " + number(links.links_with_a_note) + " ga ikke noe klart svar, og er fortsatt lenker, med et notat om hva vi så. Lenkene til Lovdata er ikke prøvd av et program. ", el("a", { href: "data/link_status.json" }, "Se hele kontrollen (rådata)"), "."));
   // The page shows a figure from the register, so its footer names the register and its licence too.
   let register = null;
   if (body && body.data.tables.some(t => t.table === "form")) { try { register = await api("/forms", { limit: 1 }); } catch (error) { register = null; } }
@@ -323,20 +416,69 @@ function citationBlock(cite) {
     el("p", { class: "soft" }, "Lest som en henvisning til " + readAs + ". Treffene under er fra ordsøket."));
 }
 
-async function search(where, q) {
-  document.getElementById("q").value = q; document.getElementById("in").value = where;
-  // A citation is looked up beside the word search; an answer without one, or an error from it, leaves the word hits alone.
-  const citing = CITES.test(q) ? api("/cite", { q }).catch(() => null) : null;
+const hitCount = rows => rows.length + (rows.length === 50 ? " første treff" : " treff");
+// The hits in the texts outside the sections (issue #619): each says in which law or regulation it stands, and under which headings.
+function outsideHits(body) {
+  if (!body.data.length) return null;
+  const item = t => el("li", {}, link("section/" + enc(t.id), outsideName(t)), inForceTag(t.document_in_force_state, null, kindOfId(t.document_id), t.document_in_force_decree),
+    t.snippet ? el("div", { class: "soft" }, marked(t.snippet)) : null,
+    el("div", { class: "crumbs" }, "Står i ", link("document/" + enc(t.document_id), docName(t.document_title, t.document_short_title)), t.headings_above.map(h => [" › ", short(h, 80)])));
+  const rest = body.data.slice(FEW);
+  return el("section", { id: "funn-utenfor", tabindex: "-1", "aria-label": "Treff utenfor paragrafene" }, el("h2", {}, hitCount(body.data) + " utenfor paragrafene"),
+    el("p", { class: "soft" }, "Vedlegg, EU-rettsakter, merknader og annet som står i loven eller forskriften, men ikke i en paragraf. Tekst som kan gjelde privatpersoner, er ikke med."),
+    el("ul", { class: "list" }, body.data.slice(0, FEW).map(item)), rest.length ? el("details", {}, el("summary", {}, "Vis " + number(rest.length) + " til"), el("ul", { class: "list" }, rest.map(item))) : null);
+}
+// The laws and regulations with the words in their names, above the hits in the text when everything is searched.
+function nameHits(found, q) {
+  if (!found.data.length) return null;
+  return el("section", { "aria-labelledby": "funn-navn" }, el("h2", { id: "funn-navn" }, "Lover og forskrifter"),
+    el("ul", { class: "list" }, found.data.map(r => el("li", {}, el("span", { class: "tag" }, KIND[r.kind] || r.kind), link("document/" + enc(r.id), r.title), " ", inForceTag(r.in_force_state, null, r.kind, r.in_force_decree)))),
+    found.more ? el("p", {}, link("search/document/" + enc(halfWritten(q)), "Se alle med disse ordene i navnet")) : null);
+}
+// Where the hits come from is chosen here, on the page with the hits, and not in the bar before the search.
+const SEARCHED = [["alt", "Alt"], ["document", "Navn på lover og forskrifter"], ["section", "Lovteksten"]];
+const searchKinds = (where, q) => el("nav", { class: "searchkinds", "aria-label": "Hva søket viser" }, el("ul", {}, SEARCHED.map(([key, name]) =>
+  el("li", {}, el("a", { href: "#search/" + key + "/" + enc(q), "aria-current": key === where ? "true" : null }, name)))));
+async function search(asked, q) {   // asked: "alt" (everything), "section" (the text) or "document" (the names)
+  const all = asked !== "section" && asked !== "document", where = asked === "document" ? "document" : "section", shown = all ? "alt" : where;
+  document.getElementById("q").value = q;
+  // A citation is looked up beside the word search; an answer without one leaves the word hits alone. A lookup that did not
+  // get through says so in its own place, with a button that asks again (issue #449), and the word hits still stand.
+  const lookUp = () => api("/cite", { q }).catch(error => error && error.failed ? { failed: true } : null);
+  const block = answer => { if (!answer || !answer.failed) return citationBlock((answer || {}).data);
+    const node = notFetched("paragrafen du søkte etter", async () => { const now = block(await lookUp()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const citing = CITES.test(q) ? lookUp() : null;
+  // Kommuner and services stand above the word hits (issue #462). A citation has said which section it wants, and gets none.
+  const lookThere = () => lookBeside().catch(error => error && error.failed ? { failed: true } : null);
+  const beside = found => { if (!found || !found.failed) return found ? besideBlock(found, q) : null;
+    const node = notFetched("tjenestene og kommunene", async () => { const now = beside(await lookThere()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const looking = citing ? null : lookThere();
+  // The texts outside the sections are searched beside the sections and stand in a list of their own (issue #619). null: a build that cannot search them.
+  const lookOutside = () => api("/search", { q, in: "outside_text", limit: 50 }).catch(error => error && error.failed ? { failed: true } : null);
+  const asideOf = found => { if (!found || !found.failed) return found ? outsideHits(found) : null;
+    const node = notFetched("treffene utenfor paragrafene", async () => { const now = asideOf(await lookOutside()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const lookingOutside = where === "section" ? lookOutside() : null;
+  // The names, when everything is searched. A citation has said which law it wants, and gets no list of names.
+  const lookNames = () => lawNames(q, FEW).catch(error => error && error.failed ? { failed: true } : null);
+  const namesOf = found => { if (!found || !found.failed) return found ? nameHits(found, q) : null;
+    const node = notFetched("lovene og forskriftene med disse ordene i navnet", async () => { const now = namesOf(await lookNames()); now ? node.replaceWith(now) : node.remove(); }); return node; };
+  const lookingNames = all && !citing ? lookNames() : null;
   const body = await api("/search", { q, in: where, limit: 50 });
-  const cited = citing ? citationBlock((await citing || {}).data) : null;
+  const cited = citing ? block(await citing) : null;
+  const found = looking ? await looking : null, near = beside(found), named = await lookingNames, names = namesOf(named), apart = await lookingOutside, aside = asideOf(apart), many = apart && apart.data ? apart.data.length : 0;
   const items = body.data.map(row => where === "section"
     ? el("li", {}, link("section/" + enc(row.id), sectionLabel(row.number, row.title)),
          row.status && row.status !== "in_force" ? el("span", { class: "tag" }, "opphevet paragraf") : null, inForceTag(row.document_in_force_state, null, kindOfId(row.document_id), row.document_in_force_decree),
          el("div", { class: "soft" }, marked(row.snippet)), el("div", { class: "crumbs" }, link("document/" + enc(row.document_id), docName(row.document_title, row.document_short_title))))
     : el("li", {}, el("span", { class: "tag" }, KIND[row.kind] || row.kind), link("document/" + enc(row.id), row.title), " ", inForceTag(row.in_force_state, null, row.kind, row.in_force_decree)));
-  show(cited, el("h1", { class: "small" }, body.data.length + (body.data.length === 50 ? " første treff" : " treff") + " på «" + q + "»"),
-    body.data.length ? el("ul", { class: "list" }, items) : el("p", {}, "Ingen treff. Søket finner ord slik de er skrevet i teksten, på bokmål eller nynorsk, og gjetter ikke på andre former. En stjerne til slutt finner ord som begynner slik."), caveats(body));
-  foot(body);
+  const count = body.data.length ? hitCount(body.data) : where === "section" && many ? "Ingen treff" : "0 treff", split = near || names || many;
+  show(searchKinds(shown, q), cited, el("h1", { class: "small" }, split ? "Søk på «" + q + "»" : count + " på «" + q + "»"), named && named.named ? [names, near] : [near, names],   // the law that is called what was asked for stands first
+    split ? el("h2", {}, count + (where === "section" ? " i paragrafene" : " blant navnene på lover og forskrifter")) : null,
+    many && body.data.length ? el("p", {}, el("button", { type: "button", class: "jump", onclick: () => { aside.scrollIntoView(); aside.focus({ preventScroll: true }); } }, "Se også " + hitCount(apart.data) + " i vedlegg og annen tekst utenfor paragrafene")) : null,
+    !near && found && body.data.length && found.types.length ? nothingBeside() : null,
+    near || names ? openableSources(body.provenance) : null,   // Lovdata is the source of the word hits, not of the services above them
+    body.data.length ? el("ul", { class: "list" }, items) : many ? null : noHits(shown, q, (found && found.areas) || [], near || names, where === "section" && !(apart && apart.data)), aside, caveats(body));
+  foot(body, apart && apart.data ? apart : null);
 }
 
 function referenceItem(row, incoming) {

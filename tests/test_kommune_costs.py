@@ -10,7 +10,7 @@ from ogl_ontology import groups
 from ogl_ontology.groups import costs
 from ssb_pxweb import accounts, users
 from ssb_pxweb.__main__ import ACCOUNTS_FILE, ACCOUNTS_MANIFEST, run_accounts
-from test_ssb_service_users import FakeSsb
+from test_ssb_service_users import FakeSsb, number
 
 BASE = {"region_klass": 131, "region_name": "Testvik", "region_valid_from": "2024-01-01", "status": {}}
 
@@ -155,8 +155,8 @@ def test_a_function_cannot_be_counted_twice(monkeypatch):
 
 def test_connector_writes_accounts(tmp_path):
     manifest = run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
-    per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING)
-    assert manifest["ok"] and manifest["records"] == 2 * per_kommune
+    per_kommune = len(accounts.FUNCTIONS) * len(accounts.ARTS) + len(accounts.FINANCING) + len(accounts.KEY_FIGURES)
+    assert manifest["ok"] and manifest["records"] == 2 * (per_kommune + 2 + 1 + 1 + 1)   # the two of the buildings, one record with every function, one with the figures of the topics, and one with what its services cost to run
     assert manifest["tables"]["12367"]["cells_expected_per_kommune"] == 128
     lines = (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()
     first = json.loads(lines[0])
@@ -164,6 +164,64 @@ def test_connector_writes_accounts(tmp_path):
     assert json.loads((tmp_path / ACCOUNTS_MANIFEST).read_text())["klass_date"] == "2026-01-01"
     records = costs.kommune_costs([json.loads(l) for l in lines])
     assert len(records) == 2 and all(l["gross"] is not None for r in records for l in r["lines"])
+
+
+def spending(*cells):
+    """An answer from SSB on table 12367 with the cells given, as (region, function, art, value)."""
+    axes = [sorted({c[i] for c in cells}) for i in range(3)]
+    at = {c[:3]: c[3] for c in cells}
+    return {"id": ["KOKkommuneregion0000", "KOKfunksjon0000", "KOKart0000", "Tid"], "size": [*map(len, axes), 1], "updated": "2026-06-15T06:00:00Z",
+            "value": [at.get((r, f, a)) for r in axes[0] for f in axes[1] for a in axes[2]],
+            "dimension": {n: {"category": {"index": {c: i for i, c in enumerate(codes)}}} for n, codes in zip(("KOKkommuneregion0000", "KOKfunksjon0000", "KOKart0000", "Tid"), [*axes, ["2025"]])}}
+
+
+def test_every_function_is_one_record_per_kommune_and_no_figure_is_not_zero():
+    answer = spending(("3101", "202", "AGD2", 90), ("3101", "202", "AGD10", 100), ("3101", "254", "AGD2", None), ("3101", "FGK9", "AGD2", 500), ("0101", "202", "AGD2", 7), ("EAK", "202", "AGD2", 90))
+    (record,) = accounts.function_spending(answer, [{"code": "3101", "name": "Testvik", "valid_from": "2024-01-01"}], "2026-12-24T08:00:00Z")
+    assert record["functions"] == {"202": {"net": 90, "gross": 100}} and (record["region_code"], record["year"], record["type"]) == ("3101", "2025", costs.FUNCTION_SPENDING)
+    (kommune,) = costs.kommune_costs([*barnehage("3101"), record])
+    assert kommune["functions"] == record["functions"] and kommune["lines"][0]["gross"] == 1150
+    assert costs.kommune_costs(barnehage("3101"))[0]["functions"] == {}   # accounts kept from before have none
+    with pytest.raises(ValueError):
+        costs.kommune_costs([*barnehage("3101"), {**record, "year": "2024"}])
+
+
+def test_key_figures_keep_every_year_beside_the_country_and_a_missing_year_is_not_zero(tmp_path):
+    run_accounts(tmp_path, "2026-01-01", "2026-12-19T12:00:00Z", FakeSsb())
+    rows = [json.loads(line) for line in (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()]
+    for row in rows:   # SSB has no figure for the years before a kommune got its number
+        if row["table"] == costs.KEY_FIGURES_TABLE and row["region_code"] == "3101":
+            row["years"]["2024"] = None
+    records = {r["region_code"]: r for r in costs.kommune_costs(rows)}
+    assert set(costs.KEY_FIGURES.values()) == set(accounts.KEY_FIGURES)
+    assert records["3101"]["year"] == "2025"   # the accounts are still of one year
+    for figure in records["3101"]["key_figures"]:
+        assert figure["years"]["2024"]["value"] is None and figure["years"]["2024"]["country"] is not None and figure["years"]["2025"]["value"] is not None
+    assert costs.KEY_FIGURES_TABLE in records["0301"]["sources"] and records["0301"]["population"] is None
+
+
+def test_the_buildings_are_kept_year_by_year_beside_the_country_without_oslo(tmp_path):
+    ssb = FakeSsb()
+    run_accounts(tmp_path, "2026-01-01", "2026-12-25T12:00:00Z", ssb)
+    rows = [json.loads(line) for line in (tmp_path / ACCOUNTS_FILE).read_text(encoding="utf-8").splitlines()]
+    fetched = {r["table"]: r for r in rows if r["table"] in costs.BUILDINGS and r["region_code"] == "3101"}
+    assert fetched["ssb:table:11906"]["dimensions"] == {"KOKeieform0000": "eid", "KOKfunksjon0000": "FGK6"} and "country_years" not in fetched["ssb:table:11906"]
+    fetched["ssb:table:12051"]["years"]["2024"] = None   # SSB has no figure for the year
+    record = next(r for r in costs.kommune_costs(rows) if r["region_code"] == "3101")
+    without_oslo = number("12051", "EAKUO", accounts.MAINTENANCE, [])
+    assert without_oslo != number("12051", "EAK", accounts.MAINTENANCE, [])
+    assert record["buildings"]["2024"]["maintenance_per_m2"] is None and list(record["buildings"]) == ["2024", "2025"]
+    assert record["buildings"]["2025"] == {"maintenance_per_m2": number("12051", "3101", accounts.MAINTENANCE, []), "maintenance_per_m2_without_oslo": without_oslo,
+                                           "owned_m2": number("11906", "3101", accounts.OWNED_AREA, ["KOKeieform0000=eid", "KOKfunksjon0000=FGK6"])}
+    assert record["year"] == "2025" and set(costs.BUILDINGS) <= set(record["sources"])
+    assert costs.kommune_costs(barnehage("3101"))[0]["buildings"] == {}   # accounts kept from before have none
+
+
+def test_the_whole_kommune_is_every_age_once():
+    (record,) = costs.kommune_costs(barnehage("3101"), profile("3101", 2))
+    groups = {g["group_id"]: g["registered"] for g in record["population"]["groups"]}
+    assert groups[costs.WHOLE] == 212 and groups["group:age:80+"] == 52
+    assert sum(n for g, n in groups.items() if g != costs.WHOLE) == 210   # all but the children under one year
 
 
 def care(code):

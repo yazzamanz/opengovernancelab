@@ -15,7 +15,7 @@ import pytest
 
 from lovtidend import local
 from lovtidend.__main__ import main, run_local
-from ogl_publish.build import Build, BuildFailed, Input
+from ogl_publish.build import Build, BuildFailed, Input, NOT_PROTECTED
 from ogl_publish.steps import lawgraph, localregulations
 
 from test_publish import pack, small_graph
@@ -128,7 +128,7 @@ def graph() -> dict:
 
 
 LOVTIDEND_II = dict(source="lovdata-lovtidend", licence="NLOD-2.0 (not stated for these files by the publisher)", licence_verified=False,
-                    attribution="Kilde: Lovdata, Norsk Lovtidend avd. II")
+                    attribution="Kilde: Lovdata, Norsk Lovtidend avd. II", reuse_basis=NOT_PROTECTED)
 
 
 def make(tmp_path: Path, records: list[dict] | None = None, law_graph: dict | None = None) -> Build:

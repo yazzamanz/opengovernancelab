@@ -21,6 +21,7 @@ from nav_no import __main__ as cli  # noqa: E402
 from nav_no import guides, pdftext, statements  # noqa: E402
 
 from ogl_publish.citedin import Linker  # noqa: E402
+from ogl_publish.quoting import quotable  # noqa: E402
 from ogl_publish.steps import rundskrivcomments  # noqa: E402
 
 P17 = "/_/attachment/inline/cb7cf144-4462-4df6-82cb-2fbff6919597:9ae20cf3725f9bf44c57ef48cbe428682f9bae02/veileder-sosialtjenesteloven-17-om-opplysning-rad-og-veiledning-oppdatert%20november%202026.pdf"
@@ -214,7 +215,7 @@ def test_a_file_that_costs_far_more_than_its_size_is_read_or_refused_in_little_t
     assert done.stdout.strip() in (b"read", b"refused"), done.stderr.decode()[-500:]
 
 
-def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch):
+def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch, tmp_path):
     good = pdf([["Økt råd"]], links=["https://lovdata.no/x"])
     assert pdftext.read_apart(good) == pdftext.read_pdf(good)
     with pytest.raises(pdftext.NotReadable, match="not a PDF"):
@@ -222,8 +223,11 @@ def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(
     monkeypatch.setattr(pdftext, "MOST_MEMORY", 60_000_000)                      # whatever the budget misses
     with pytest.raises(pdftext.NotReadable):
         pdftext.read_apart(COSTLY["one unpacked stream on very many pages"]())
-    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.001)
-    with pytest.raises(pdftext.NotReadable, match="took more than 0.001 seconds"):
+    # A reader that does not end by itself: a quick one could be done before the timer here goes off (issue #848).
+    (tmp_path / "reader.py").write_text("import time; time.sleep(60)", "utf-8")
+    monkeypatch.setattr(pdftext, "__file__", str(tmp_path / "reader.py"))
+    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.2)
+    with pytest.raises(pdftext.NotReadable, match="took more than 0.2 seconds"):
         pdftext.read_apart(good)
 
 
@@ -447,17 +451,20 @@ def _built_statements(tmp_path: Path) -> tuple[list[dict], _Build]:
     return rows, build
 
 
-def test_no_sentence_of_a_letter_is_in_the_table_also_when_it_says_what_binds(tmp_path):
+def test_a_letters_sentence_is_in_the_table_only_as_a_quote_on_the_law_in_general(tmp_path):
     rows, build = _built_statements(tmp_path)
     kept = [p["text"] for line in build.path.read_text("utf-8").splitlines() for p in json.loads(line)["passages"]]
     assert any("ikke bindende" in sentence for sentence in kept)                              # the sentence is read ...
     assert rows and all(r["binding_words"] is None for r in rows)                             # ... and not published
-    assert not any(sentence in json.dumps([rows, build.notes], ensure_ascii=False) for sentence in kept)
+    quotes = {r["quote"] for r in rows if r["quote"]}
+    assert quotes and quotes <= set(kept) and all(quotable({"text": q}, letters=True) == [q] for q in quotes)
+    without = json.dumps([[{**r, "quote": None} for r in rows], build.notes], ensure_ascii=False)
+    assert not any(sentence in without for sentence in kept)
     assert build.notes["guidance"]["nav_statements"]["documents_that_say_whether_they_bind"] == [] and build.failed == []
     assert {r["rundskriv"] for r in rows} == {"tolkning-sosialtjenesteloven"}
 
 
-@pytest.mark.parametrize("field, words", [("binding_words", "Rundskrivet er ikke bindende."), ("comment", "En setning."), ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad."),
+@pytest.mark.parametrize("field, words", [("binding_words", "Rundskrivet er ikke bindende."), ("comment", "En setning."), ("quote", "Hun har søkt om stønad etter sosialtjenesteloven § 18 for seg og barna."), ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad."),
                                           ("cited_as", "Saken gjelder [NAVN], som har søkt om stønad etter sosialtjenesteloven § 18")])
 def test_a_hard_check_stops_a_build_that_would_publish_a_letters_words(tmp_path, field, words):
     rows, _ = _built_statements(tmp_path)
@@ -480,7 +487,7 @@ def test_the_section_lists_the_newest_statements_and_folds_the_older():
 
     shown = render("commentsBlock", _statement_rows(7))
     [block] = find(shown, "section")
-    assert "Tolkningsuttalelser som nevner paragrafen (7)" in text(block) and "Ikke validert" in text(block) and "Lisens ikke bekreftet" in text(block)
+    assert "Tolkningsuttalelser som nevner paragrafen (7)" in text(block) and "Ikke validert" in text(block) and "ikke bekreftet" not in text(block)
     assert [text(a) for a in find(block, "a")] == [f"Om sak {n}" for n in range(6, -1, -1)]
     [older] = find(block, "details")
     assert "Vis 2 eldre uttalelser" in text(older) and "Paragrafen er endret etter det (1.1.2021)" in text(older) and "Om sak 1 · 2.1.2011 · nevner «sotjl. § 18»" in text(older)

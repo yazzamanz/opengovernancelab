@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import re
 import time
 import urllib.error
@@ -9,6 +10,8 @@ import urllib.request
 from collections.abc import Callable
 from html.parser import HTMLParser
 from typing import Any
+
+from public_services.http import RedirectRefused, same_site_opener
 
 from . import __version__
 
@@ -20,6 +23,7 @@ REPORTS = {
 }
 MAX_CHAPTERS = 60
 PAUSE_SECONDS = 0.5
+OPEN = same_site_opener("regjeringen.no")  # a redirect to another site is not read as the ministry's page (issue #519)
 
 _SESSION_RE = re.compile(r"(\d{4})\s*[–−-]+\s*(\d{4})")  # the report writes the dash three ways, once doubled
 _NUMBER_RE = re.compile(r"^(\d+)(?:[-.](\d+))?$")  # "35-31" and "35.20" are point 31 and 20 of request 35
@@ -29,6 +33,7 @@ _BOUNDARIES = {"p", "li", "ul", "ol", "td", "th", "tr", "table", "thead", "tbody
 _HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
 Get = Callable[[str], "bytes | None"]
+AGENT = f"opengovernancelab-regjeringen/{__version__}"
 
 
 class SourceError(RuntimeError):
@@ -56,21 +61,40 @@ def chapter_url(report_url: str, chapter: int) -> str:
 
 def http_get(address: str, attempts: int = 3, timeout: float = 120.0) -> bytes | None:
     """The page, or None when the site answers that it does not exist (that is how the last chapter is found)."""
-    request = urllib.request.Request(address, headers={"User-Agent": f"opengovernancelab-regjeringen/{__version__}"})
+    request = urllib.request.Request(address, headers={"User-Agent": AGENT})
     last = "no attempt made"
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with OPEN(request, timeout) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 return None
             last = f"HTTP {error.code}"
+        except RedirectRefused as error:
+            raise SourceError(str(error)) from error
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             last = f"{type(error).__name__}: {error}"
         if attempt + 1 < attempts:
             time.sleep(2 * (attempt + 1))
     raise SourceError(f"gave up on {address} after {attempts} attempts; last problem: {last}")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        return None
+
+
+def robots_get(address: str, timeout: float = 60.0) -> tuple[int | None, bytes]:
+    """The status and the body of robots.txt, asked for once. A redirect is not followed, and no answer is None."""
+    request = urllib.request.Request(address, headers={"User-Agent": AGENT})
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(request, timeout=timeout) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as error:
+        return error.code, b""
+    except (OSError, http.client.HTTPException):
+        return None, b""
 
 
 class _Reader(HTMLParser):

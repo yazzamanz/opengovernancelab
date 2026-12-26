@@ -1,0 +1,542 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "økonomiplanen kommunestyret vedtok for 2026 til 2029",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sparepengene tar snart slutt. Nå må én skole og én barnehage gi det de skal.",
+  "facts": [
+   "fond",
+   "tertial",
+   "skole",
+   "effekt"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, har vært negativt i tre år. I 2025 var det {key:net_operating_result:2025} prosent av inntektene.",
+   "facts": [
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Underskuddet i 2025 ble dekket med sparepenger. Våren 2026 ventet kommunen at fondet ville bli mer enn halvert i løpet av året.",
+   "facts": [
+    "fond",
+    "tertial"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Skole og barnehage samles for å spare. Det gir mest fra 2027, men planen har fortsatt minus det året. Dere trenger flere grep, og de må velges mens det ennå er litt å gå på.",
+   "facts": [
+    "skole",
+    "effekt",
+    "plan27"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Én skole og én barnehage",
+   "when": "Fra høsten 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Alle elevene skal gå på Vik skole, og barnehagen samles i skolebygget på Berg. Planen er at hele innsparingen kommer først fra 2027.",
+    "facts": [
+     "skole",
+     "barnehage",
+     "effekt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Familier sør i kommunen får lengre vei til barnehagen. Følg med på både pengene og hvordan barna har det det første året.",
+    "facts": [
+     "barnehage",
+     "effekt"
+    ]
+   }
+  },
+  {
+   "title": "Nye regler for SFO og barnehage",
+   "when": "Fra 1. januar 2027",
+   "status": "uavklart",
+   "until": "2027-01-01",
+   "fact": {
+    "kind": "fakta",
+    "text": "Forslagene skulle til kommunestyret i desember 2026. Reglene for SFO nevner gratis tid for første til tredje trinn.",
+    "facts": [
+     "sforegler",
+     "bhgregler"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fra august 2027 blir deler av SFO gratis også på fjerde trinn i de minst sentrale kommunene, og Sømna er en av dem. Regn med flere barn, og si det tidlig til foreldrene.",
+    "facts": [
+     "sfo",
+     "tf",
+     "sforegler"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for hvor det kan bygges",
+   "when": "Vedtatt 22. oktober 2026",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Arealdelen for 2026 til 2038 gjelder nå. Den erstatter en plan fra 2006.",
+    "facts": [
+     "areal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "En ny plan hjelper lite hvis søknadene blir liggende. Byggesøknader med lang frist tar lengre tid enn i landet ellers, og to ansatte deler arbeidet med byggesak, oppmåling og fradeling.",
+    "facts": [
+     "byggtid12",
+     "byggesak",
+     "areal"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Skolen samles fordi barna er færre, men tallet kan stige",
+   "kind": "analyse",
+   "text": "Elevtallet falt i de to årene før planen ble laget. SSB venter likevel at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2040} i 2040. Sjekk at Vik skole har plass til flere før dere selger bygg.",
+   "facts": [
+    "elevtall",
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "skole"
+   ]
+  },
+  {
+   "title": "Sykehjemmet er blitt mindre mens flere blir gamle",
+   "kind": "analyse",
+   "text": "Tallet på senger er satt ned to ganger, og i 2025 var det til tider flere pasienter enn senger. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} alt i 2030.",
+   "facts": [
+    "senger",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "To inntekter dere ikke styrer, faller samtidig i 2027",
+   "kind": "analyse",
+   "text": "Planen venter mye mindre fra Havbruksfondet i 2027 enn i 2026. Tilskuddet for bosatte flyktninger faller hvert år, og i 2029 er det lite igjen. Våren 2026 var også årets penger fra fondet usikre.",
+   "facts": [
+    "inntekter",
+    "usikker"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan slutter dere å leve av sparepengene?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at fondet går tomt, og at den havner på ROBEK, statens liste over kommuner i økonomisk ubalanse, om utviklingen ikke snur.",
+    "facts": [
+     "robek"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bestem hvor lite det kan stå på fondet før nye tiltak settes i gang",
+     "gives": "Alle vet når dere må handle.",
+     "costs": "Kan gi raske kutt etter ett dårlig år.",
+     "facts": [
+      "robek",
+      "tertial"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Gå gjennom kommunale boliger og tomme bygg for salg",
+     "gives": "Engangspenger og mindre vedlikehold.",
+     "costs": "Et solgt bygg er borte hvis flere barn eller nye ansatte trenger plass.",
+     "facts": [
+      "boliger",
+      "byggsalg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Avtal med naboene hva de felles tjenestene skal koste",
+     "gives": "Kan gi lavere regninger uten å miste fagfolk.",
+     "costs": "Tar tid, og alle må bli enige.",
+     "facts": [
+      "regionalt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal de eldste få hjelp når sengene er fulle?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Andelen på 80 år og eldre på institusjon er høyere enn i landet, og det er vanskelig å få tak i sykepleiere.",
+    "facts": [
+     "inst",
+     "sykepleiere"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Åpne dagsenteret flere dager i uken",
+     "gives": "Gir mat, trim og selskap, og avlaster familien.",
+     "costs": "Trenger ansatte og skyss flere dager.",
+     "facts": [
+      "dagsenter"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Ta i bruk mer teknologi i hjemmet",
+     "gives": "Flere kan klare seg lenger hjemme.",
+     "costs": "Koster penger og opplæring først.",
+     "facts": [
+      "teknologi"
+     ]
+    },
+    {
+     "field": "Arbeidsmiljø",
+     "title": "Fortsett arbeidet med arbeidsmiljøet når prosjektet er over",
+     "gives": "Færre slutter, og flere vakter dekkes av egne folk.",
+     "costs": "Tar ledertid i flere år.",
+     "facts": [
+      "miljo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre først med avløpet?",
+   "when": "Når planen for avløp er klar",
+   "why": {
+    "kind": "analyse",
+    "text": "Andelen innbyggere på anlegg der rensekravet ikke er oppfylt, har økt og er høyere enn i landet. Kommunen skulle starte på en ny plan i 2026, men vil samtidig holde lånene nede.",
+    "facts": [
+     "ikkerens",
+     "avlopsplan",
+     "lan"
+    ]
+   },
+   "options": [
+    {
+     "field": "Miljø",
+     "title": "Start med utslippene som gjør mest skade",
+     "gives": "Pengene gjør mest nytte først.",
+     "costs": "Noen anlegg må vente.",
+     "facts": [
+      "avlopsplan",
+      "ikkerens"
+     ]
+    },
+    {
+     "field": "Gebyr",
+     "title": "Vis innbyggerne hva hvert steg betyr for gebyret",
+     "gives": "Ingen blir overrasket over regningen.",
+     "costs": "Gebyret er lavt i dag, så økningen kan kjennes stor.",
+     "facts": [
+      "gebyr",
+      "avlopsplan"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 på nett. Teksten bygger på planen kommunestyret vedtok for 2026 til 2029, og på kommunens rapport fra våren 2026.",
+  "Kommunestyret hadde møte 17. desember 2026. Vi har ikke sett hva det vedtok.",
+  "Vi har ikke sett om flyttingen av skole og barnehage er helt ferdig.",
+  "Sømna er liten. Noen få familier kan endre tallene for barn."
+ ],
+ "own_facts": {
+  "fond": {
+   "source": "arsrap",
+   "statement": "I 2025 ble det brukt nær to tredeler av disposisjonsfondet for å dekke underskuddet.",
+   "quotes": [
+    "For å komme i balanse ble det brukt 19,718 millioner. Disposisjonsfondet ble dermed redusert fra 32,8 millioner til 13,1 millioner."
+   ]
+  },
+  "tertial": {
+   "source": "t1",
+   "statement": "Etter april 2026 ventet kommunen at disposisjonsfondet ville være mer enn halvert ved utgangen av året.",
+   "quotes": [
+    "Disposisjonsfondet var kr 13 140 570 ved inngangen av året, og forventet saldo ved utgangen av året blir om lag kr 6 144 570"
+   ]
+  },
+  "robek": {
+   "source": "utv",
+   "statement": "Langvarige underskudd er ikke til å leve med, skriver kommunen. Snur ikke utviklingen, går fondet tomt, og kommunen havner på ROBEK.",
+   "quotes": [
+    "Langvarige negative netto driftsresultat er ikke bærekraftige, og kommunen er nødt til å snu denne utviklingen. Om ikke vil fondet gå tomt, og kommunen vil havne på ROBEK."
+   ]
+  },
+  "plan27": {
+   "source": "drift",
+   "statement": "Den vedtatte planen har negativt netto driftsresultat i 2026 og et mindre minus i 2027. Tiltakene får virkning for hele året først i 2027.",
+   "quotes": [
+    "Av de planlagte tiltakene forventes helårseffekt først i 2027, da budsjettet viser et negativt netto driftsresultat på 2,442 millioner kroner."
+   ]
+  },
+  "skole": {
+   "source": "opp",
+   "statement": "Den vedtatte planen bygger på én skole for alle barn i Sømna, i Vik skole.",
+   "quotes": [
+    "En skole for alle barn i Sømna, lokalisert i Vik skole vil få flere ulike konsekvenser.",
+    "Tiltakspakke grunnskole som følge av ny struktur."
+   ]
+  },
+  "barnehage": {
+   "source": "opp",
+   "statement": "Planen har en felles kommunal barnehage i skolebygget på Berg. Den gir større avstand for foreldre sør i kommunen.",
+   "quotes": [
+    "En felles kommunal barnehage lokalisert i skolebygget på Berg vil føre til lavere kostnader for kommunen.",
+    "også større avstand for foreldre bosatt sør i kommunen med tanke på levering og henting"
+   ]
+  },
+  "effekt": {
+   "source": "innl",
+   "statement": "Skoler og barnehager slås sammen fra august 2026. Hele innsparingen kommer ikke før i 2027.",
+   "quotes": [
+    "Med sammenslåing av skoler og barnehager fra august 2026 vil vi ikke få full innsparingseffekt før i 2027."
+   ]
+  },
+  "elevtall": {
+   "source": "opp",
+   "statement": "Elevtallet hadde falt de siste to årene da planen ble laget.",
+   "quotes": [
+    "Elevtallet har de siste to årene blitt redusert med i overkant av 40 elever"
+   ]
+  },
+  "sforegler": {
+   "source": "sfof",
+   "statement": "Forslaget til ny forskrift for SFO sier at elever på første til tredje trinn har rett til gratis tid hver uke. Den skulle fastsettes av kommunestyret 17. desember 2026 og gjelde fra 1. januar 2027.",
+   "quotes": [
+    "Lokal forskrift fastsettes av kommunestyret 17.12.2026",
+    "Elever på 1.–3. årstrinn har rett til 12 timer gratis\nskolefritidsordning per uke.",
+    "Forskriften om skolefritidsordningen trer i kraft 1. januar 2027."
+   ]
+  },
+  "bhgregler": {
+   "source": "bhgv",
+   "statement": "Forslaget til nye vedtekter for Sømna barnehage skulle behandles i kommunestyret i desember 2026 og gjelde fra 1. januar 2027.",
+   "quotes": [
+    "Behandles i Sømna kommunestyre desember 2026.",
+    "Vedtektene gjelder fra 01.01.2027"
+   ]
+  },
+  "areal": {
+   "source": "arealv",
+   "statement": "Kommunestyret vedtok kommuneplanens arealdel for 2026 til 2038 den 22. oktober 2026. Den erstatter planen fra 2006.",
+   "quotes": [
+    "Kommuneplanens arealdel 2026–2038 for Sømna kommune (planID 202601) i møte 22.10.2026",
+    "Planen trer i kraft fra vedtaksdato, og erstatter tidligere kommuneplan fra 2006."
+   ]
+  },
+  "byggesak": {
+   "source": "tek",
+   "statement": "To ansatte arbeider med byggesak, oppmåling og fradeling.",
+   "quotes": [
+    "Avdelingen har 1,6 årsverk fordelt på 2 ansatte. Det er høy aktivitet, med mellom 70 og 100 saker innen byggesak, oppmåling og fradeling."
+   ]
+  },
+  "senger": {
+   "source": "helse",
+   "statement": "Tallet på senger på sykehjemmet ble satt ned i 2021 og igjen i 2025. I 2025 var det til tider flere inneliggende enn senger.",
+   "quotes": [
+    "Antallet senger på sykehjem ble i 2021 redusert fra 35 til 27 plasser. I 2025 ble antall senger på sykehjem ytterligere redusert til 24, for å tilpasse seg til estimert behov. I 2025 har det til tider vært 28 inneliggende brukere"
+   ]
+  },
+  "sykepleiere": {
+   "source": "helse",
+   "statement": "Det har vært vanskelig, til dels umulig, å ansette sykepleiere i ledige stillinger.",
+   "quotes": [
+    "Det har også vært vanskelig, til dels umulig, å ansette sykepleiere i ledige stillinger."
+   ]
+  },
+  "miljo": {
+   "source": "helse",
+   "statement": "Et toårig prosjekt for bedre arbeidsmiljø i pleie og omsorg startet på slutten av 2024 og har begynt å virke. Arbeidet vil ta flere år.",
+   "quotes": [
+    "I slutten av 2024 ble det derfor etablert et toårig prosjekt for å forbedre arbeidsmiljøet",
+    "Prosjektet har begynt å vise god effekt",
+    "Dette arbeidet vil ta flere år og være en ekstra belastning for lederne på alle nivå"
+   ]
+  },
+  "teknologi": {
+   "source": "helse",
+   "statement": "Ny velferdsteknologi kan trolig dempe presset på pleie og omsorg litt, men krever investering og god opplæring først.",
+   "quotes": [
+    "Det innføres nye velferdsteknologiske løsninger som trolig vil kunne dempe presset på pleie og omsorg litt, men det krever også en investering og god opplæring før hele potensialet kan nyttes."
+   ]
+  },
+  "dagsenter": {
+   "source": "dag",
+   "statement": "Dagsenteret for eldre som bor hjemme gir plass én dag i uken våren 2027, med mat, trim og skyss.",
+   "quotes": [
+    "VÅR 2027 – TIRSDAGER – KLOKKEN 10-14.30",
+    "Plass på dagsenter en dag i uken.",
+    "Alle som har behov for det blir hentet og kjørt hjem."
+   ]
+  },
+  "inntekter": {
+   "source": "drift",
+   "statement": "I planen er pengene fra Havbruksfondet under en tredel så store i 2027 som i 2026. Integreringstilskuddet faller hvert år og er i 2029 en liten del av det det er i 2026.",
+   "quotes": [
+    "Havbruksfond | -7 590 | -2 000 | -8 100 | -2 500 | -9 300 | -2 700",
+    "Integreringstilskudd | -20 342 | -10 772 | -12 180 | -7 082 | -4 256 | -1 363"
+   ]
+  },
+  "usikker": {
+   "source": "t1",
+   "statement": "I rapporten etter april 2026 var inntekten fra Havbruksfondet for 2026 ført opp som usikker. En ny prognose skulle komme i august.",
+   "quotes": [
+    "Det er budsjettert med inntekt fra Havbruksfondet på kr 8 100 000 i 2026. Ny prognose foreligger i august, og endelig vurdering av eventuelle avvik kan først gjøres da."
+   ]
+  },
+  "boliger": {
+   "source": "opf",
+   "statement": "Kommunestyret har bedt om en gjennomgang av kommunale boliger med tanke på salg. Arbeidet var i gang våren 2026.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren sette i gang en gjennomgang av kommunale boliger med tanke på eventuelle salg | I arbeid"
+   ]
+  },
+  "byggsalg": {
+   "source": "invt",
+   "statement": "Berg barnehage skal gjøres klar for salg når den nye barnehagen på Berg skole er ferdig.",
+   "quotes": [
+    "Barnehagen vil bli tømt og ryddet og klargjort for salg etter at ny barnehage på Berg skole står ferdig til høsten."
+   ]
+  },
+  "regionalt": {
+   "source": "opf",
+   "statement": "Kommunen går gjennom kostnader og størrelse på de regionale samarbeidene for å finne steder å spare.",
+   "quotes": [
+    "Gjennomgår kostnader og dimensjonering av regionale samarbeid med mål om å finne muligheter for reduksjon og for å sikre gode og helhetlige tjenester."
+   ]
+  },
+  "avlopsplan": {
+   "source": "tek",
+   "statement": "Arbeidet med en hovedplan for avløp skulle starte i 2026. Den skal vise status og tiltak for å møte nasjonale krav og nye EU-krav.",
+   "quotes": [
+    "Arbeidet med hovedplan for avløp igangsettes i 2026. Planen skal gi en samlet oversikt over status og tiltak for å møte både nasjonale krav og nye EU-direktiv om avløpshåndtering."
+   ]
+  },
+  "lan": {
+   "source": "utv",
+   "statement": "Planen har svært små investeringer, med mål om at lånegjelden gradvis skal ned.",
+   "quotes": [
+    "I kommunestyrets vedtak er det lagt opp til minimale investeringer i økonomiplanperioden, med mål om gradvis reduksjon av lånegjelden."
+   ]
+  }
+ },
+ "own_sources": {
+  "arsrap": {
+   "publisher": "Sømna kommune",
+   "title": "Årsberetning 2025: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2025/somna/mr-202512-artsomna25#/generic/summary/0aee2f6a-7d27-4775-b765-c1e135c759ee-cn",
+   "read_on": "2026-12-24"
+  },
+  "t1": {
+   "publisher": "Sømna kommune",
+   "title": "Rapport for januar til april 2026: Kommunedirektørens kommentar",
+   "url": "https://pub.framsikt.net/2026/somna/mr-202604-1tertialsom26#/generic/summary/f88bef31-f7ab-4145-8210-5bba37b165ee-cn",
+   "read_on": "2026-12-24"
+  },
+  "opf": {
+   "publisher": "Sømna kommune",
+   "title": "Rapport for januar til april 2026: Oppfølging av vedtak og oppdrag",
+   "url": "https://pub.framsikt.net/2026/somna/mr-202604-1tertialsom26#/generic/summary/assgnsmainchap",
+   "read_on": "2026-12-24"
+  },
+  "invt": {
+   "publisher": "Sømna kommune",
+   "title": "Rapport for januar til april 2026: Investeringer",
+   "url": "https://pub.framsikt.net/2026/somna/mr-202604-1tertialsom26#/generic/summary/invstmainchap",
+   "read_on": "2026-12-24"
+  },
+  "innl": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/generic/summary/introduction/378c211a-3d13-4e73-970c-fec334bf780b-cn",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "drift": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Driftsbudsjettet",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Helse og velferd",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "tek": {
+   "publisher": "Sømna kommune",
+   "title": "Handlingsdel med økonomiplan 2026–2029, vedtatt: Teknisk, landbruk og næring",
+   "url": "https://pub.framsikt.net/2026/somna/bm-2026-komstyre_vedtak_handlingsdel_og_okoplan_26-29#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  },
+  "sfof": {
+   "publisher": "Sømna kommune",
+   "title": "Forslag til ny lokal forskrift for skolefritidsordningen, 2026",
+   "url": "https://www.somna.kommune.no/_f/p1/i31dd080d-ffe3-43be-bc54-0061435d1326/forslag-pa-ny-lokal-forskrift-for-skolefritidsordningen-i-somnaskolen.pdf",
+   "read_on": "2026-12-24"
+  },
+  "bhgv": {
+   "publisher": "Sømna kommune",
+   "title": "Forslag til nye vedtekter for Sømna barnehage, 2026",
+   "url": "https://www.somna.kommune.no/_f/p1/ic2ce12ab-71cb-400e-ad5b-d0e4b8227bea/forslag-pa-nye-vedtekter-for-somna-barnehage.pdf",
+   "read_on": "2026-12-24"
+  },
+  "arealv": {
+   "publisher": "Sømna kommune",
+   "title": "Kommuneplanens arealdel 2026–2038 er vedtatt",
+   "url": "https://www.somna.kommune.no/aktuelt/kommuneplanens-arealdel-2026-2038-for-somna-kommune-er-vedtatt.8981.aspx",
+   "read_on": "2026-12-24"
+  },
+  "dag": {
+   "publisher": "Sømna kommune",
+   "title": "Dagsenter for hjemmeboende eldre, november 2026",
+   "url": "https://www.somna.kommune.no/aktuelt/dagsenter-for-hjemmeboende-eldre.8989.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -22,6 +22,10 @@ reads Norsk Lovtidend avd. II, the local regulations, and writes ``local_regulat
 
 reads the regulations that set a law in force, and writes ``in_force_decrees.jsonl`` and ``in_force_decrees.manifest.json``.
 
+    python -m lovtidend repeals --pack … --pack … --out data/derived/lovtidend
+
+reads which laws and regulations each act says it repeals whole, and writes ``repeals.jsonl`` and ``repeals.manifest.json``.
+
 Exit codes: 0 all hard checks pass; 1 a hard check failed (files are still
 written, with ``ok: false``); 2 a pack could not be read (nothing is written).
 """
@@ -37,7 +41,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, changes, inforce, local, records
+from . import __version__, changes, inforce, local, records, repeals
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 LICENCE = {
@@ -262,6 +266,40 @@ def run_in_force(out: Path, packs: list[Path], retrieved_at: str | None = None) 
     return manifest
 
 
+def run_repeals(out: Path, packs: list[Path], retrieved_at: str | None = None) -> dict:
+    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+    rows, pack_facts = [], []
+    for pack in packs:
+        try:
+            built, facts = repeals.build(pack, retrieved_at)
+        except (tarfile.TarError, EOFError) as error:
+            raise records.PackError(f"{pack} is not a readable pack: {type(error).__name__}: {error}") from error
+        rows += built
+        pack_facts.append(facts)
+    rows.sort(key=lambda r: (r["act"], r["document"]))
+    failures = []
+    if not rows:
+        failures.append("no_repeals")
+    if len({r["id"] for r in rows}) != len(rows):
+        failures.append("duplicate_ids")
+    if any(f["files_without_a_readable_id"] for f in pack_facts):
+        failures.append("file_without_a_readable_id")
+    out.mkdir(parents=True, exist_ok=True)
+    body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
+    (out / "repeals.jsonl").write_bytes(body)
+    manifest = {
+        "connector": "lovtidend", "connector_version": __version__, "retrieved_at": retrieved_at, "packs": pack_facts,
+        "repeals": len(rows), "documents_repealed": len({r["document"] for r in rows}), "acts": len({r["act"] for r in rows}),
+        "by_how": dict(sorted(Counter(r["how"] for r in rows).items())),
+        "coverage_note": "Read from Lovdata's markings and from the words of each act. A document without a record is not thereby in force, and a "
+                         "record does not say that the repeal has taken effect. The packs begin in 2001.",
+        "licence": LICENCE, "outputs": {"repeals.jsonl": {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}},
+        "failures": failures, "ok": not failures,
+    }
+    (out / "repeals.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lovtidend", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -281,10 +319,13 @@ def main(argv: list[str] | None = None) -> int:
     decrees.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
     decrees.add_argument("--out", type=Path, required=True)
     decrees.add_argument("--retrieved-at")
+    whole = commands.add_parser("repeals", help="which laws and regulations each act says it repeals whole")
+    whole.add_argument("--pack", type=Path, action="append", required=True, help="a Lovtidend avd. I pack; give it once per pack")
+    whole.add_argument("--out", type=Path, required=True)
+    whole.add_argument("--retrieved-at")
     args = parser.parse_args(argv)
-    command = {"origin": run, "changes": run_changes, "in-force": run_in_force, "local": run_local}[args.command]
     try:
-        manifest = command(args.out, args.pack, args.retrieved_at)
+        manifest = {"origin": run, "changes": run_changes, "in-force": run_in_force, "local": run_local, "repeals": run_repeals}[args.command](args.out, args.pack, args.retrieved_at)
     except (records.PackError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

@@ -1,0 +1,453 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere mister Liabygda og inntektene der, rett før dere skal velge nytt sykehjem.",
+  "facts": [
+   "st-liab",
+   "st-dato",
+   "st-sjuk2"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Fra 1. januar 2027 hører Liabygda til Fjord. Dere mister havbruksinntekter, skatt og rammetilskudd, mens utgiftene bare går litt ned.",
+   "facts": [
+    "st-liab",
+    "st-dato"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "For å få balanse foreslo kommunedirektøren å bruke av sparepengene. Det går ikke i lengden, og gjelden er allerede svært høy.",
+   "facts": [
+    "st-fond2",
+    "st-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Samtidig venter de største valgene: et nytt sykehjem, salg av kraftaksjer og hvordan helsetjenestene skal være bygd opp.",
+   "facts": [
+    "st-sjuk2",
+    "st-tussa",
+    "st-struktur"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Liabygda går over til Fjord",
+   "when": "1. januar 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Inntektene faller fra første dag. Budsjettforslaget regner ikke med noe oppgjør fra Fjord.",
+    "facts": [
+     "st-liab",
+     "st-dato",
+     "st-oppgjor"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Et oppgjør kan gjøre at dere bruker mindre av sparepengene, men det er engangspenger. Skatten og tilskuddet kommer ikke tilbake.",
+    "facts": [
+     "st-oppgjor",
+     "st-fond2",
+     "st-liab"
+    ]
+   }
+  },
+  {
+   "title": "Aksjer i Tussa kan bli solgt",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo å legge A-aksjene ut for salg. Planen regner allerede med lavere renter og avdrag fra 2028.",
+    "facts": [
+     "st-tussa",
+     "st-tussa2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Salget er altså brukt i regnestykket før det er bestemt. Sier dere nei, eller blir budene lave, må planen for 2028 gjøres om.",
+    "facts": [
+     "st-tussa",
+     "st-tussa2"
+    ]
+   }
+  },
+  {
+   "title": "Nye kart for fjellskred",
+   "when": "Fra desember 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Om lag halvparten så mange husstander rundt Storfjorden må evakueres ved et skred fra Åkneset eller Hegguraksla. Kommunene oppdaterer planene.",
+    "facts": [
+     "st-aknes"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Folk må få vite om de er inne i den nye sonen eller ute av den. Faren er ikke borte, men kartet er mer nøyaktig.",
+    "facts": [
+     "st-aknes"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Høy gjeld møter det største bygget",
+   "kind": "analyse",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Sykehjemmet er den største posten i planen. Utgiftene kommer for fullt først når bygget er ferdig, etter at valget i 2027 er over.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "st-sjuk",
+    "st-sjuk2",
+    "valg"
+   ]
+  },
+  {
+   "title": "Færre ansatte i barnehagen, men flere barn i vente",
+   "kind": "analyse",
+   "text": "Barnehagene skal ha færre årsverk fra august 2027. SSB venter likevel at tallet på barn fra 1 til 5 år går fra {pop:1-5:2026} til {pop:1-5:2030} i 2030. Kuttene bør kunne gjøres om hvis barna kommer.",
+   "facts": [
+    "st-barn",
+    "pop:1-5:2026",
+    "pop:1-5:2030"
+   ]
+  },
+  {
+   "title": "Skredvarsling hviler på telefon og nett",
+   "kind": "analyse",
+   "text": "Planene for fjellskred skrives på nytt nå. Dere har oppgitt til DSB at dere ikke har øvd på å varsle uten vanlig telefon og nett. Det er et godt tidspunkt å gjøre det.",
+   "facts": [
+    "st-aknes",
+    "dsb"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva slags sykehjem har dere råd til å drive?",
+   "when": "Når saken legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Dagens bygg passer dårlig, og vaktene er vanskelige å fylle. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040.",
+    "facts": [
+     "st-bygg",
+     "st-vakt",
+     "pop:80+:2026",
+     "pop:80+:2040"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Bygg i trinn, med rom som kan utvides senere",
+     "gives": "Mindre lån i starten og tid til å se behovet.",
+     "costs": "Kan bli dyrere til sammen, og byggeperioden varer lenger.",
+     "facts": [
+      "st-sjuk",
+      "st-gjeld"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Bestem først hvordan tjenestene i bygdene skal være, så størrelsen",
+     "gives": "Bygget passer til det dere faktisk skal drive.",
+     "costs": "Krever vanskelige valg om små enheter før byggestart.",
+     "facts": [
+      "st-struktur",
+      "st-sjuk2"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv nattsensorer og digitale tilsyn i dagens bygg",
+     "gives": "Dere lærer hva som virker før dere tegner det nye.",
+     "costs": "Utstyr og opplæring koster noe med en gang.",
+     "facts": [
+      "st-bygg",
+      "st-vakt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skal dere selge A-aksjene i Tussa?",
+   "when": "Når budene kommer i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dere bytter framtidig utbytte mot lavere gjeld nå. Hva som lønner seg, avhenger av renten og av hvordan det går med selskapet.",
+    "facts": [
+     "st-tussa2",
+     "st-utbytte"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Selg, og betal ned gjeld",
+     "gives": "Lavere renter og avdrag hvert år.",
+     "costs": "Aksjene og utbyttet av dem er borte for godt.",
+     "facts": [
+      "st-tussa2",
+      "st-utbytte"
+     ]
+    },
+    {
+     "field": "Eierskap",
+     "title": "Behold, og finn innsparingen for 2028 på annen måte",
+     "gives": "Dere er fortsatt med som eier og får utbytte.",
+     "costs": "Hullet i 2028 må fylles, og gjelden blir stående.",
+     "facts": [
+      "st-tussa",
+      "st-tussa2"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan dekker dere tapet etter Liabygda?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Tapet kommer hvert år. Fondet er bare en overgang.",
+    "facts": [
+     "st-liab",
+     "st-fond",
+     "st-fond2"
+    ]
+   },
+   "options": [
+    {
+     "field": "Samarbeid",
+     "title": "Få et skriftlig oppgjør med Fjord, og avtal delte tjenester samtidig",
+     "gives": "Raskere avklaring og felles bruk av fagfolk.",
+     "costs": "Fjord kan se annerledes på summen.",
+     "facts": [
+      "st-oppgjor"
+     ]
+    },
+    {
+     "field": "Reiseliv",
+     "title": "Søk om besøksbidrag til drift i Geiranger",
+     "gives": "Gjestene kan betale noe av slitasjen.",
+     "costs": "Det er ikke sikkert dere får pengene, og de løser bare en liten del.",
+     "facts": [
+      "st-besok"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har bare lest kommunedirektørens forslag fra november 2026, ikke kommunestyrets vedtak.",
+  "Vi har ikke funnet saken om sykehjemmet. Beløpet i planen er gammelt og kan bli endret.",
+  "SSBs folketall for 2026 har Liabygda med. Tallene er små, så noen få familier kan endre bildet for barna."
+ ],
+ "own_facts": {
+  "st-liab": {
+   "source": "i",
+   "statement": "Liabygda går over til Fjord kommune. Stranda mister havbruksinntektene, mer enn ti millioner kroner i skatt og rammetilskudd, og noe eiendomsskatt. Utgiftene går bare litt ned.",
+   "quotes": [
+    "Dette blir redusert til 0 i 2027 når Liabygda ikkje lenger blir ein del av Stranda kommune.",
+    "eigedomsskatt i Liabygda bli redusert med omlag 1 mill. kroner (inkl. e-skatt på havbruk), og skatt/rammetilskot bli redusert med omlag 13,5 mill. kroner",
+    "har vore litt utgiftsreduksjon som følge av at Liabygda blir overført til Fjord kommune"
+   ]
+  },
+  "st-dato": {
+   "source": "r",
+   "statement": "Innbyggerne i Liabygda går over til Fjord kommune 1. januar 2027.",
+   "quotes": [
+    "med fråtrekk av innbyggjarar frå Liabygda som går over til Fjord kommune 01.01.27"
+   ]
+  },
+  "st-oppgjor": {
+   "source": "i",
+   "statement": "Budsjettforslaget regner ikke med oppgjør eller erstatning fra Fjord kommune, men kommunedirektøren venter at det kommer.",
+   "quotes": [
+    "Det er ikkje lagt inn føresetnad om økonomisk sluttoppgjer/erstatning frå Fjord kommune, men det er ei klar forventning om at det skal skje"
+   ]
+  },
+  "st-fond": {
+   "source": "r",
+   "statement": "Forslaget bruker av disposisjonsfondet i 2027 og 2030 og sparer noe i årene mellom.",
+   "quotes": [
+    "har vi lagt inn bruk av disposisjonsfondet med 6,5 mill. kroner i 2027 og 8 mill. kroner i 2030. Det er lagt inn 1,5 mill. kroner i avsetting til disposisjonsfondet i 2028, og 3,65 mill. kroner i 2029."
+   ]
+  },
+  "st-fond2": {
+   "source": "i",
+   "statement": "Kommunedirektøren skriver at det var nødvendig å bruke disposisjonsfondet for å få balanse, og at dette ikke kan fortsette lenge.",
+   "quotes": [
+    "har det vore naudsynt å nytte disposisjonsfond for å kome i balanse. Dette kan ikkje fortsette over lang tid."
+   ]
+  },
+  "st-gjeld": {
+   "source": "i",
+   "statement": "Stranda har svært høy gjeld, og høyere rente slår hardt ut.",
+   "quotes": [
+    "Rentenivået har auka i staden for å gå ned, og det slår hardt ut for Stranda kommune som har særs høg gjeld."
+   ]
+  },
+  "st-sjuk": {
+   "source": "n",
+   "statement": "Nytt sykehjem er den største enkeltposten i investeringsplanen, med penger lagt inn fra 2027 til 2029. Beløpet er uendret fra før og må rettes når saken om sykehjemmet er avgjort.",
+   "quotes": [
+    "Sjukeheim StrandaLenke åpnes i Sprettoppvindu | 100 000 | 120 000 | 50 000 | 0 | 270 000",
+    "Uendra i høve til tidlegare. Må korrigerast ved konklusjon i sak om bygging av sjukeheim."
+   ]
+  },
+  "st-sjuk2": {
+   "source": "i",
+   "statement": "En egen sak om nytt sykehjem skulle legges fram etter kort tid. Kommunedirektøren skriver at bygging blir krevende økonomisk, og at kommunen samtidig må velge hvordan tjenestene skal være bygd opp. Renteutgiftene kommer først når sykehjemmet er ferdig.",
+   "quotes": [
+    "ikkje renteutgifter knytt til eventuell ny sjukeheim slå inn før etter at sjukeheimen er ferdigstilt",
+    "det blir i løpet av kort tid lagt fram eigen sak om denne investeringa",
+    "Eventuell bygging av ny sjukeheim vil vere krevjande økonomisk, og ein må i perioden gjennomføre ein debatt og gjere konkrete val om strukturen i tenestene"
+   ]
+  },
+  "st-struktur": {
+   "source": "h",
+   "statement": "Kommunen skriver at endringer i helse og omsorg må gjennomføres snarest. Deler av ressursene er bundet i små enheter som koster mye, og det fører til bruk av vikarbyrå.",
+   "quotes": [
+    "må nødvendige strukturendringar gjennomførast snarast",
+    "Delar av ressursane er bundne opp i små, kostnadskrevjande einingar. Konsekvensen er bruk av vikarbyrå"
+   ]
+  },
+  "st-bygg": {
+   "source": "s",
+   "statement": "Sykehjemmet er ikke godt nok tilpasset dagens krav. Flere rom mangler moderne hjelpemidler for å flytte pasienter.",
+   "quotes": [
+    "Bygget er ikkje tilstrekkeleg tilpassa dagens krav til pleie og behandling. Mellom anna manglar fleire rom moderne hjelpemiddel for pasientforflytting."
+   ]
+  },
+  "st-vakt": {
+   "source": "s",
+   "statement": "Sykehjemmet har vansker med å dekke vakter ved sykefravær, i ferier og i helger.",
+   "quotes": [
+    "Sjukeheimen har utfordringar med å dekkje vakter ved sjukefråvær, ferieavvikling og i helgane."
+   ]
+  },
+  "st-tussa": {
+   "source": "b",
+   "statement": "Kommunedirektøren foreslo å legge kommunens A-aksjer i Tussa Kraft ut for salg i 2027. Kommunestyret skal ta endelig stilling når bud foreligger.",
+   "quotes": [
+    "legge Stranda kommune sine A-aksjar i Tussa Kraft AS ut for sal i 2027. Kommunestyret vil ta endeleg stilling til eventuelt sal av aksjane når bod frå moglege kjøparar ligg føre."
+   ]
+  },
+  "st-tussa2": {
+   "source": "i",
+   "statement": "Planen regner allerede med lavere utgifter til renter og avdrag fra 2028 fordi aksjesalget skal betale ned gjeld.",
+   "quotes": [
+    "inntekter frå eit eventuelt sal blir nytta til nedbetaling av gjeld og medfører reduserte rente- og avdragsutgifter i 2028. Netto redusert utgift i 2028 som følgje av dette tiltaket er lagt inn med 5,1 mill. kroner."
+   ]
+  },
+  "st-utbytte": {
+   "source": "r",
+   "statement": "Tussa Kraft betaler utbytte etter resultatet de siste tre årene. Kommunen beholder B-aksjene og vil fortsatt få utbytte av dem.",
+   "quotes": [
+    "Utbytte frå Tussa Kraft AS blir rekna ut frå resultat dei siste 3 åra",
+    "Vi vil fortsatt få utbytte på dei resterande 154 B-aksjane i Tussa"
+   ]
+  },
+  "st-barn": {
+   "source": "o",
+   "statement": "Forslaget kutter årsverk i barnehagene på Stranda og i Sunnylven fra august 2027. I Sunnylven er grunnen færre barn.",
+   "quotes": [
+    "Reduksjon av 1,5 årsverk frå august 2027",
+    "Reduksjon av 1 årsverk frå august 2027 knytt til nedgang i barnetal"
+   ]
+  },
+  "st-besok": {
+   "source": "t",
+   "statement": "Kommunen håper å bruke penger fra ordningen med besøksbidrag til felles drift av parker og uteområder i Geiranger.",
+   "quotes": [
+    "Dersom ein kan få midlar frå besøksbidragordninga bør ein arbeide vidare med etablering av “felles parkdrift” for Geiranger."
+   ]
+  },
+  "st-aknes": {
+   "source": "k",
+   "statement": "Nye kart halverer tallet på husstander som må evakueres ved et fjellskred fra Åkneset eller Hegguraksla. Kommunene rundt Storfjorden oppdaterer nå beredskapsplanene. Det er ingen tegn til økt aktivitet i fjellet.",
+   "quotes": [
+    "blir redusert frå om lag 2 000 til 1 000",
+    "Kommunane rundt Storfjorden samarbeider no med Statsforvaltaren og regionale aktørar om å oppdatere og forenkle planverket",
+    "ingen indikasjonar på unormal eller auka aktivitet i fjellpartia"
+   ]
+  }
+ },
+ "own_sources": {
+  "i": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Innledning",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/generic/summary/introduction/3dfd2a62-2bb3-462c-80a2-e4e38cd1eb2c-cn",
+   "read_on": "2026-12-24"
+  },
+  "b": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Budsjettvedtak (tilråding)",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "r": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Status og rammevilkår",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/generic/summary/f034b0e8-70e0-494f-8a4d-b5684bd0c2d1-cn",
+   "read_on": "2026-12-24"
+  },
+  "n": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Investeringar i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "h": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Helse, pleie, omsorg",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "s": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Stranda distrikt, Sjukeheimen",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/generic/orgstructuremain/30/3011",
+   "read_on": "2026-12-24"
+  },
+  "o": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "t": {
+   "publisher": "Stranda kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens forslag: Næring og teknisk",
+   "url": "https://pub.framsikt.net/2027/stranda/bm-2027-okplan26_dir#/budsa/orgstructuremain/50",
+   "read_on": "2026-12-24"
+  },
+  "k": {
+   "publisher": "Stranda kommune",
+   "title": "Færre må evakuere ved fjellskred frå Åkneset og Hegguraksla, publisert 10. desember 2026",
+   "url": "https://www.stranda.kommune.no/nyheiter-pa-framsida-aktuelt/ny-kunnskap-farre-ma-evakuere-ved-fjellskred-fra-akneset-og-hegguraksla.14215.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

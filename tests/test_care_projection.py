@@ -41,7 +41,7 @@ def built(tmp_path_factory) -> tuple[servicecosts.Build, Api]:
     tmp = tmp_path_factory.mktemp("care")
     build = make_build(tmp)
     build.checks.clear()
-    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune"):
+    for name in ("service_area_link", "service_area_cost", "service_area_cost_kommune", "service_area_forecast_kommune", "kommune_key_figure", "kommune_buildings", "kommune_population"):
         build.tables.pop(name)
     (tmp / "area_links.jsonl").write_text("".join(json.dumps(c) + "\n" for c in AREA_LINKS + PLANNING), "utf-8")
     (tmp / "kommune_costs.jsonl").write_text("".join(json.dumps(eldest(c)) + "\n" for c in KOMMUNE_COSTS), "utf-8")
@@ -82,7 +82,9 @@ def test_the_page_says_next_to_the_projection_that_80_and_over_is_the_projects_c
     _, api = built
     area = get(api, f"/v1/service-areas/{AREA}")["data"]
     lines = {l["cost_id"]: l for l in get(api, f"/v1/service-areas/{AREA}/kommuner/0301")["data"]["lines"]}
-    care = text(render("forecastOfLine", {"__args": [lines["cost:proving-annet"], "Oslo", area["links"]]}))
+    node = render("forecastOfLine", {"__args": [lines["cost:proving-annet"], "Oslo", area["links"]]})
+    care = text(node)
+    assert "prosjektets eget valg av planleggingsgruppe" in node["attrs"]["data-short"]   # the short note says it too (QA on PR 480)
     assert "I 2040 venter SSB 12 innbyggere 80 år og eldre i Oslo" in care and "hovedalternativet" in care
     assert "Loven setter ingen aldersgrense for disse tjenestene. 80 år og eldre er prosjektets eget valg av planleggingsgruppe" in care
     assert "også yngre mottar tjenestene" in care and "innsparing" not in care

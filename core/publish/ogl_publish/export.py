@@ -5,46 +5,94 @@ API answers from is also written as a folder of JSON files, shaped by what the p
 
     data/build.json            the build, its sources and licences, and the caveats every view shows
     data/documents.json        every law and regulation: id, kind, titles, counts
+    data/country.json         the whole country: rules on kommuner by ministry, the economy of all of them, and an AI summary
+    data/ministries.json       each ministry Lovdata's headers name, with counts, and the duty candidates by document
+    data/ministry/*.json       one file per ministry: budget, staff, whom the services are for, Riksrevisjonen's findings, and an AI summary
     data/doc/<id>.json         one document whole: its sections with text, the headings, what refers to it,
                                what it refers to, the EU acts it links, where it and the acts it names came from,
                                and a directorate's own comments to its sections, in the directorate's words
+    data/outside_text/<id>.json  the words that stand outside the sections of one document, such as its annexes; only for documents that have some (issue #515)
+    data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
+    data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/coming_changes.json  the laws and regulations that are about to change, by document, act and day, and what a language model has written about some of them
+    data/coming_words.json     the new words of each coming change, by the change's id
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
+    data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
+    data/farekart.json         the schools and nursing homes in flood, landslide and storm surge zones, counted for each kommune, when the export is given the hazard map;
+                               data/farekart/<code>.json has the map of one kommune
+    data/kommunegrenser.json   the outline of each kommune from Kartverket, when the export is given it
+    data/service_production.json  what each service costs the kommuner to run, apart from payouts, against how much it delivers
+    data/service_production/<fylke>.json  the same for each kommune whose number starts with these two digits, by its number
+    data/kommuner.json         every kommune beside the others: residents today and in 2040, and what each line of cost came to
+    data/kommune/<code>.json   one kommune as a whole: SSB's key figures of its economy, its residents today and projected, and what other publishers say it should see coming
+    data/build_basis.json      what the build has and misses for building each service, and known systems (an unreviewed AI draft)
+    data/build_basis/{service}.json and .md   everything for building one service, and the same as a Markdown brief
     data/service_types.json    the project's draft list of the services of kommuner, each with its legal basis (unreviewed)
-    data/explore.json          the slice the Explore view draws: service types, their sections and laws, regulations, references, latest changes
+    data/explore.json          the slice Utforsk reads its latest changes and services' sections from: service types, their sections and laws, regulations, references, latest changes
+    data/pyramid.json          every law and regulation with what stands under it, by layer and ministry, for the pyramid in Utforsk
+    data/state_budget.json     the state budget by chapter and post, spending and income, this year and the next; only when the build has it
     data/catalogue_services.json  the services registered in Felles datakatalog
+    data/regelide_services.json   Regel-IDE's open service catalogue, each service with the sections it names (a machine proposal)
+    data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
+    data/meeting_steps.json    what a member of a kommunestyre can do before, in and after the meeting, by a language model (unreviewed)
+    data/role_briefs.json        what is going on for each role and what it has to decide, by a language model (unreviewed)
+    data/topics.json            the topics a member of a kommunestyre can choose, with SSB's figures for the country and per group of size, and what a language model asks and proposes (unreviewed)
+    data/topics/<id>.json       one topic, kommune by kommune; data/kommune_topics/<code>.json is one kommune, topic by topic
+    data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
+    data/building_checklists.json  DiBK's checklists for building permits, with the places in the law each point names (read by a language model, unreviewed)
+    data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
+    data/rule_faults.json      possible faults in laws, regulations, circulars and registers, each with its proof and a proposed correction (unreviewed)
+    data/change_alternatives.json  what a language model says for and against each kind of alternative to a change in the law (unreviewed)
+    data/background_texts.json  what a language model says for and against each thing Stortinget can do about a section, and questions to the minister (unreviewed)
+    data/hazard_texts.json     what a language model says for and against each thing a kommune can do about a building in a hazard zone (unreviewed)
+    data/notice_texts.json     what a language model says for and against each way to warn clients of a change, and questions to the agency (unreviewed)
+    data/accuracy.json          how often the graph is right, counted on a drawn sample, with every row the figures are counted from
     data/kostra_functions.json  SSB's whole-country spending per KOSTRA function, each with the draft service types that name it; SSB's groups apart
+    data/link_status.json      what each outside link answered when it was last asked, with the day and where the portal carries it
+    data/links_noted.json      those of them the portal says something of, dead or without a clear answer; the page reads this one
     data/section_kostra_indicators.json  figures from SSB's KOSTRA beside the section each bears on (unreviewed ties), whole and per kommune
     data/service_areas.json    service areas linked to sections (unreviewed), with users and cost per area and per kommune
+    data/hearings.json         the hearings of Stortinget's committees and the ministries' newest consultations
     data/law_decisions.json    the law decisions of the sessions read from Stortinget, each with its acts, cases, events and votes
+    data/outside_links.json    every outside address in the files but Lovdata's, with where it stands: what the link check asks for
     data/search/index.json     which file holds the words that begin with a given two or three letters
     data/search/w-*.json       word -> the sections it stands in
     data/search/s-*.json       the sections by number: id, document, number, title
+    data/search/outside.json, o-*.json, t-*.json  the same for the texts outside the sections, by the first letter (issue #619); none that is held back
+    les/                       the main content as ordinary pages, for a reader that runs no script (plainpages.py)
+    robots.txt, sitemap.xml    where those pages are; the map needs ``site_url``
+    404.html                   what a host shows for an address the folder does not have (issue #761)
+    _redirects                 the earlier address forwards to the portal's own; only when ``site_url`` is that one
 
 Nothing in the files is computed differently from the API: each is read from the build's database file, and
 the folder carries the build's id. The folder is made anew for each build; nothing in it is changed by hand.
 
-Limits the hosts set, and how the folder keeps them: Cloudflare Pages takes at most 20,000 files of at most
-25 MB each. The export stops with an error if a file would be larger than ``MAX_FILE_BYTES`` or the folder
+Limits the hosts set, and how the folder keeps them: Netlify, where the portal is, takes about 54,000 files in one
+folder and names no limit for the whole site; Cloudflare Pages takes 20,000 files on its free plan and 100,000 on a
+paid one, of at most 25 MB each. The export stops with an error if a file would be larger than ``MAX_FILE_BYTES`` or the folder
 would hold more than ``MAX_FILES`` files.
 """
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import re
 import shutil
 import sqlite3
 from collections import defaultdict
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from . import api, privacy
+from . import address, api, buildbasis, ministry, outsidelinks, plainpages, privacy, pyramid, sectionhistory, statebudget
 from .store import manifest_of, open_readonly
 
-MAX_FILE_BYTES = 20 * 1024 * 1024
-MAX_FILES = 18_000
+MAX_FILE_BYTES = 15 * 1024 * 1024  # for every file of the folder; the largest today is about 3 MB
+MAX_FILES = 30_000  # about 17,800 on 26 Dec 2026, and some 360 more for each kind of file per kommune; past 20,000 Cloudflare Pages' free plan is no longer a way out
 SECTIONS_PER_FILE = 2_000
 SPLIT_WORD_FILE_AT = 1_500_000  # bytes; a two-letter file larger than this is split by the third letter
 WORD = re.compile(r"\w+", re.UNICODE)
@@ -70,6 +118,59 @@ class ExportError(RuntimeError):
     """The folder would not fit a static host, or the build is not one to publish."""
 
 
+def _by_section(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        out.setdefault(row["section_id"], []).append(row)
+    return out
+
+
+_PASSAGE = ("place", "heading", "passage")
+_OF_THE_ROW = ("id", "section_id", "document_id")
+
+
+_OF_THE_CIRCULAR = ("circular_title", "circular_number", "circular_kind", "issuer", "edition", "edition_is", "saved_on", "publisher_url", "held_against", "generated_by", "checked_by", "review_status")
+
+
+def _circulars_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Requirements of circulars by section, with what is the same for every row of a circular said once in ``circulars``."""
+    circulars = {row["circular_id"]: {k: row[k] for k in _OF_THE_CIRCULAR} for row in rows}
+    return {"circulars": circulars, "sections": _by_section([{k: v for k, v in row.items() if k not in _OF_THE_CIRCULAR} for row in rows])}
+
+
+def _remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Preparatory works of one document with each act and each paragraph once: ``sections`` has [row id, act, paragraph] by section."""
+    acts: dict[str, int] = {}
+    passages: dict[str, int] = {}
+    sections: dict[str, list[list[Any]]] = {}
+    for row in rows:
+        said = json.dumps({k: row[k] for k in _PASSAGE}, ensure_ascii=False)
+        act = json.dumps({k: v for k, v in row.items() if k not in _PASSAGE and k not in _OF_THE_ROW}, ensure_ascii=False)
+        sections.setdefault(row["section_id"], []).append([row["id"], acts.setdefault(act, len(acts)), passages.setdefault(said, len(passages))])
+    return {"acts": [json.loads(a) for a in acts], "passages": [json.loads(p) for p in passages], "sections": sections}
+
+
+_OF_THE_REMARK = ("page", "place", "heading", "under", "remark", "paragraphs_left_out")
+_OF_THE_TIE = ("law_named", "number_in_the_bill", "section_changed_since")
+
+
+def _bill_remarks_once(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The ministry's remarks of one document with each bill and each remark once: ``sections`` has [row id, bill, remark, and the tie's own fields] by section."""
+    bills: dict[str, int] = {}
+    remarks: dict[str, int] = {}
+    sections: dict[str, list[list[Any]]] = {}
+    for row in rows:
+        said = json.dumps({k: row[k] for k in ("url", *_OF_THE_REMARK)}, ensure_ascii=False)
+        bill = json.dumps({k: v for k, v in row.items() if k not in _OF_THE_REMARK + _OF_THE_TIE + _OF_THE_ROW}, ensure_ascii=False)
+        sections.setdefault(row["section_id"], []).append([row["id"], bills.setdefault(bill, len(bills)), remarks.setdefault(said, len(remarks)), *(row[k] for k in _OF_THE_TIE)])
+    return {"bills": [json.loads(b) for b in bills], "remarks": [{k: v for k, v in json.loads(r).items() if k != "url"} for r in remarks], "sections": sections}
+
+
+def _law_power_once(answer: dict[str, Any], law_power: list[dict[str, Any]]) -> dict[str, Any]:
+    """Who can change a document, without the words that are the same for every law: those stand once, in ``build.json``."""
+    return {k: v for k, v in answer.items() if k != "basis"} if law_power and answer["basis"] == law_power else answer
+
+
 def file_name(document_id: str) -> str:
     """``law:2005-06-17-64`` -> ``law-2005-06-17-64``. Document ids hold only letters, digits, ``:`` and ``-``."""
     name = document_id.replace(":", "-")
@@ -83,12 +184,20 @@ def word_key(word: str, length: int) -> str:
     return key if re.fullmatch(r"[a-z0-9æøå]+", key) else "_"
 
 
+def packed(found: list[int]) -> list[int]:
+    """Each number as the step from the one before; the list is in rising order."""
+    return [n - (found[i - 1] if i else 0) for i, n in enumerate(found)]
+
+
 class _Writer:
     def __init__(self, root: Path) -> None:
         self.root, self.files, self.bytes = root, 0, 0
 
     def write(self, relative: str, value: Any) -> int:
-        data = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return self.write_text(relative, json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+    def write_text(self, relative: str, text: str) -> int:
+        data = text.encode("utf-8")
         if len(data) > MAX_FILE_BYTES:
             raise ExportError(f"{relative} would be {len(data)} bytes; the limit is {MAX_FILE_BYTES}")
         path = self.root / relative
@@ -113,11 +222,46 @@ def _rows(db: sqlite3.Connection, sql: str, args: tuple[Any, ...] = ()) -> list[
     return db.execute(sql, args).fetchall()
 
 
-def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None) -> dict[str, Any]:
+def _outside_index(writer: _Writer, db: sqlite3.Connection, position: Mapping[str, int]) -> None:
+    """The texts outside the sections and the words in them, by themselves (issue #619): the index for the sections is then no slower to fetch.
+
+    It is small enough for one file per first letter, and no word is left out. A text that is held back is not here at all, not even by its heading.
+    """
+    texts: list[list[Any]] = []
+    found: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for number, row in enumerate(db.execute('SELECT id, document_id, title, part, headings_above, text FROM "outside_text" WHERE withheld IS NULL ORDER BY document_id, ordinal')):
+        texts.append([row["id"], position[row["document_id"]], row["title"], row["part"], json.loads(row["headings_above"])])
+        for word in {w.lower() for w in WORD.findall(f"{row['title'] or ''} {row['text'] or ''}")}:
+            found[word_key(word, 1)][word].append(number)
+    for start in range(0, len(texts), SECTIONS_PER_FILE):
+        writer.write(f"data/search/t-{start // SECTIONS_PER_FILE}.json", texts[start:start + SECTIONS_PER_FILE])
+    for key, words in sorted(found.items()):
+        writer.write(f"data/search/o-{key}.json", {word: packed(numbers) for word, numbers in words.items()})
+    writer.write("data/search/outside.json", {"files": {key: f"o-{key}.json" for key in sorted(found)}, "texts": len(texts), "texts_per_file": SECTIONS_PER_FILE})
+
+
+def _hazard_files(packed: Path, writer: Any) -> None:
+    """``hazard_map.jsonl.gz`` from the connector ``hazard_map``, one file for the country and one for each kommune. The last line is the connector's own notes for its next run."""
+    lines = [json.loads(line) for line in gzip.decompress(packed.read_bytes()).decode("utf-8").splitlines()]
+    country, kommuner = lines[0], lines[1:-1]
+    if [k["code"] for k in country["kommuner"]] != [k["code"] for k in kommuner] or not all(re.fullmatch(r"\d{4}", k["code"]) for k in kommuner):
+        raise ExportError(f"{packed.name} does not have one line for each kommune it names")
+    writer.write("data/farekart.json", country)
+    for k in kommuner:
+        writer.write(f"data/farekart/{k['code']}.json", {**k, **{name: country[name] for name in ("read_on", "sources", "near_metres")}})
+
+
+def export(database: Path, out: Path, site: Path | None = None, site_url: str | None = None, section_history: Path | None = None, kommune_borders: Path | None = None, hazard_map: Path | None = None) -> dict[str, Any]:
     """Write the folder for one build. ``site`` is the portal's own files, copied to the top of the folder.
+
+    ``kommune_borders`` is ``kommunegrenser.json`` from the connector ``kartverket``, copied as it is. It is no part of the build:
+    it is a map the page finds a kommune with, and holds its own source and licence.
 
     ``site_url`` is the address the folder will be served at. With it the feeds of last changes are written
     (``feed/``); a feed needs whole addresses, so without it there is none.
+
+    ``section_history`` is the file ``sectionhistory.advance`` made: the earlier wordings of sections. It is no part of the
+    build, whose id rests on tonight's sources alone; it is carried from the site that is live.
     """
     db = open_readonly(database)
     manifest = manifest_of(db)
@@ -132,7 +276,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
 
     def provenance(*tables: str) -> list[dict[str, Any]]:
         names = sorted({name for table in tables for name in sources.get(table, ())})
-        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "attribution", "as_of", "retrieved_at", "sha256")}}
+        return [{"input": n, **{k: inputs[n].get(k) for k in ("source", "licence", "licence_verified", "reuse_basis", "reuse_note", "attribution", "as_of", "retrieved_at", "sha256")}}
                 for n in names]
 
     # --- documents -----------------------------------------------------------------------------------------
@@ -141,7 +285,15 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     decrees = api.decrees_in_force(db)  # what Lovtidend's decrees say of a law the field does not call wholly in force (issue #283)
     writer.write("data/documents.json", [[d["id"], d["kind"], d["lov_id"], d["title"], d["short_title"], d["sections"], d["referred_by"],
                                            d["referred_by_all"], d["referred_by_others"], d["in_force_state"], d["in_force_next"],
-                                           api.brief_decree(decrees, d["id"])] for d in documents])
+                                           api.brief_decree(decrees, d["id"]), json.loads(d["ministries"]) if d["ministries"] else None] for d in documents])
+    # Each ministry with its counts, and the duty candidates by document; the reader joins the titles from documents.json.
+    # What stands on a ministry's own page beside its laws is in a file for each (issue #634).
+    pages = {m: page for m, page in api.ministry_pages(db).items() if any(page[part] is not None for part in api.MINISTRY_PARTS)}
+    files = {m: "ministry/" + re.sub(r"[^a-z]+", "-", m.lower().translate(str.maketrans({"æ": "ae", "ø": "o", "å": "a"}))) + ".json" for m in pages}
+    for m, page in pages.items():
+        writer.write(f"data/{files[m]}", page)
+    writer.write("data/ministries.json", {**api.ministries_of(db), "files": [{"ministry": m, "file": f} for m, f in files.items()]})   # not by name: the privacy check reads "helse" in a field as a trait
+    writer.write("data/country.json", api.country_of(db))
 
     # --- sections by number, for search results --------------------------------------------------------------
     order: dict[str, int] = {}
@@ -165,9 +317,6 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     for word in too_common:
         del postings[word]
 
-    def packed(found: list[int]) -> list[int]:  # each number as the step from the one before; the list is in rising order
-        return [n - (found[i - 1] if i else 0) for i, n in enumerate(found)]
-
     by_two: dict[str, dict[str, list[int]]] = defaultdict(dict)
     for word, found in postings.items():
         by_two[word_key(word, 2)][word] = packed(found)
@@ -189,21 +338,28 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     writer.write("data/search/index.json", {"files": word_files, "sections": len(catalogue), "sections_per_file": SECTIONS_PER_FILE,
                                             "too_common": too_common, "too_common_above": TOO_COMMON, "words": len(postings)})
 
+    _outside_index(writer, db, position)
+
     has_screening = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'document_indicator'"))
     has_origin = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'act_origin'"))
     has_markings = api.has_markings(db)
+    has_power = api._has_table(db, "rule_power")
+    law_power = api.law_power(db) if has_power else []
     marked_from = api.every_act_marked_from(db) if has_markings else None
     # Where an act came from, by act: a document's file carries those of the acts it names and its own.
     origins = {r["act_id"]: api._origin(dict(r)) for r in db.execute(api.origin_select(db))} if has_origin else {}
     has_cases = api._has_table(db, "storting_case")
     origin_tables = ("act_origin",) + (("storting_case_decision",) if has_cases else ())
     has_comments = api._has_table(db, "rundskriv_comment")
+    legal_sources = {name: rows for name, table, rows in (("court_decisions", "court_decision_section", api.RULING_ROWS), ("preparatory_works", "preparatory_remark", api.REMARK_ROWS),
+                                                           ("circular_requirements", "circular_requirement", api.REQUIREMENT_ROWS), ("bill_remarks", "bill_remark", api.BILL_ROWS))
+                     if api._has_table(db, table)}
     # --- one file per document -------------------------------------------------------------------------------
     largest = ("", 0)
     for document in documents:
         key = document["id"]
         chapters = _rows(db, 'SELECT id, parent_chapter_id, number, title FROM "chapter" WHERE document_id = ? ORDER BY id', (key,))
-        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, referred_by '
+        sections = _rows(db, 'SELECT id, ordinal, chapter_id, number, number_first, number_last, title, status, source_anchor, lovdata_url, lovdata_url_built_by, text, eu_markers_removed, only_eu_markers, later_acts, ledd, pictures, referred_by '
                              'FROM "section" WHERE document_id = ? ORDER BY ordinal', (key,))  # the order of the source
         incoming = _rows(db, 'SELECT r.id, r.type, r.from_document_id, r.from_section_id, s.number AS from_section_number, r.to_id, r.evidence, r.own_section_number, r.place '
                              'FROM "reference" AS r LEFT JOIN "section" AS s ON s.id = r.from_section_id WHERE r.to_document_id = ? ORDER BY r.id', (key,))
@@ -248,13 +404,33 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         if has_comments:
             for row in db.execute('SELECT c.* FROM "rundskriv_comment" AS c JOIN "section" AS s ON s.id = c.section_id WHERE c.document_id = ? '
                                   'ORDER BY s.ordinal, c.issuer, c.rundskriv, c.id', (key,)):
-                comments[row["section_id"]].append(dict(row))
+                comments[row["section_id"]].append(api.comment_row(dict(row)))
+        # Court decisions and preparatory works have a file of their own, which only a section's page fetches (issues #153 and #151).
+        legal: dict[str, Any] = {}
+        for name, query in legal_sources.items():
+            of_document = "section_document_id" if name == "circular_requirements" else "document_id"
+            if rows := [dict(row) for row in db.execute(query.format(of_document), (key,))]:
+                if name == "circular_requirements":
+                    rows = [api.requirement_row(r) for r in rows]
+                    legal["circular_requirements_by_section"] = api.requirements_by_section(rows, sections)
+                legal[name] = {"preparatory_works": _remarks_once, "circular_requirements": _circulars_once, "bill_remarks": _bill_remarks_once}.get(name, _by_section)(rows)
+        # The ministry's remarks are whole pages of text, so they stand apart and the rest does not wait for them (issue #574).
+        for folder, held in (("legal_sources", {k: v for k, v in legal.items() if k != "bill_remarks"}), ("bill_remarks", {k: v for k, v in legal.items() if k == "bill_remarks"})):
+            if held:
+                writer.write(f"data/{folder}/{file_name(key)}.json", {"build": manifest["build_id"], **held})
+        # Text outside the sections: what there is stands in the document's file, the words in a file of their own. Annexes can be a
+        # hundred times as long as the sections, and most pages that read the document's file do not show them.
+        outside = [api._outside_text_row(dict(r)) for r in _rows(db, f'SELECT {api.OUTSIDE_TEXT_FIELDS} FROM "outside_text" WHERE document_id = ? ORDER BY ordinal', (key,))]
+        if outside:
+            writer.write(f"data/outside_text/{file_name(key)}.json", {"build": manifest["build_id"], "texts": {
+                r["id"]: r["text"] for r in _rows(db, 'SELECT id, text FROM "outside_text" WHERE document_id = ? AND text IS NOT NULL', (key,))}})
         named_here = {key, *(r["act_id"] for r in last_change), *(r["act_id"] for of_section in history.values() for r in of_section["rows"])}
         size = writer.write(f"data/doc/{file_name(key)}.json", {
             "build": manifest["build_id"],  # every document file names its build, so one kept by a cache from an older build is seen
             "document": api.document_with_decrees(dict(document), decrees),
             "chapters": [list(c) for c in chapters],
-            "sections": [dict(s) for s in sections],
+            "sections": [api.marks_row(dict(s)) for s in sections],
+            **({"outside_texts": outside} if outside else {}),  # annexes and other text outside the sections, without the words, in the order of the source
             "referred_by": [[r["type"], r["from_document_id"], r["from_section_id"], r["from_section_number"], r["to_id"], r["evidence"], *_marks(r)] for r in incoming],
             "refers_to": [[r["type"], r["from_section_id"], r["to_id"], r["to_kind"], r["to_document_id"], r["to_section_number"], r["citation"],
                            r["href"], r["evidence"], *_marks(r)] for r in outgoing],
@@ -264,6 +440,8 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
             **({"section_indicators": indicators} if has_screening else {}),  # the sections with a count, in the order of the source
             "last_change": last_change,
             **({"section_comments": comments} if has_comments else {}),  # section id -> the directorates' comments to it; only sections that have one
+            **({"who_can_change": _law_power_once(api.who_can_change_of(db, dict(document)), law_power)} if has_power else {}),  # the body that can change it, with the law's sentence (issue #593)
+            **({"legal_sources": sorted(legal)} if legal_sources else {}),  # what data/legal_sources has for this document
             **({"origins": {act: origins[act] for act in sorted(a for a in named_here if a in origins)}} if has_origin else {}),  # act id -> where it came from
         })
         if size > largest[1]:
@@ -279,7 +457,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_forms = bool(_rows(db, "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'form'"))
     forms_on: dict[str, int] = {}
     if has_forms:
-        writer.write("data/forms.json", [dict(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
+        writer.write("data/forms.json", [api.form_of(r) for r in db.execute('SELECT * FROM "form" ORDER BY id')])
         writer.write("data/form_links.json", [dict(r) for r in db.execute(api.FORM_LINK_ROW + " ORDER BY l.id")])
         forms_on = {r[0]: r[1] for r in db.execute('SELECT to_document_id, COUNT(DISTINCT form_id) FROM "form_link" WHERE to_document_id IS NOT NULL GROUP BY to_document_id')}
 
@@ -287,6 +465,11 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_cases:
         keys = [r[0] for r in db.execute('SELECT DISTINCT law_decision_id FROM "storting_case_decision" ORDER BY law_decision_id DESC')]
         writer.write("data/law_decisions.json", {"sessions_read": api._sessions_read(db), "decisions": [api.law_decision_of(db, key) for key in keys]})
+
+    # --- hearings and consultations, whole (only when the build has them) ---
+    has_hearings = api._has_table(db, "storting_hearing")
+    if has_hearings:
+        writer.write("data/hearings.json", api.hearings_of(db))
 
     # --- service areas with users and cost: the areas whole, and each line of cost kommune by kommune (only when the build has them) ---
     has_service_areas = api._has_table(db, "service_area_link")
@@ -301,19 +484,122 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for (cost_id, code), rows in api.kommune_forecasts_of(db).items():
             forecasts[cost_id][code] = [[r["alternative"], r["year"], r["residents"], r["net_at_unchanged_cost_per_resident"], r["net_change"]] for r in rows]
         writer.write("data/service_area_forecasts.json", forecasts)
+    # One small file per kommune, so that a kommune's page fetches its own and no other.
+    has_side_by_side = has_service_areas and api._has_table(db, "kommune_population")
+    if has_side_by_side:  # every kommune beside the others, in one file
+        writer.write("data/kommuner.json", api.side_by_side_of(db))
+    has_topics = api.has_topics(db)   # what a member of a kommunestyre can choose, with SSB's figures: the topics, each kommune by kommune, and each kommune topic by topic
+    if has_topics:
+        found = api.topics_of(db)
+        writer.write("data/topics.json", found)
+        for topic in found["topics"]:
+            writer.write(f"data/topics/{topic['id']}.json", api.topic_kommuner_of(db, topic["id"]))
+        for code, row in api.kommune_topics_of(db).items():
+            writer.write(f"data/kommune_topics/{code}.json", row)
+    kommuner = api.kommuner_of(db)
+    for code, whole in kommuner.items():
+        writer.write(f"data/kommune/{code}.json", whole)
+    has_production = api._has_table(db, "service_production")
+    if has_production:
+        writer.write("data/service_production.json", api.service_production_of(db))
+        of_fylke: dict[str, dict[str, Any]] = defaultdict(dict)   # one file per fylke: a file per kommune would take the folder over MAX_FILES
+        for code, own in api.service_production_kommuner_of(db).items():
+            of_fylke[code[:2]][code] = own
+        for fylke, those in of_fylke.items():
+            writer.write(f"data/service_production/{fylke}.json", those)
 
     # --- service types (the project's draft) and the catalogue's services (only when the build has them) -------------------
     has_services = api._has_table(db, "service_type")
     if has_services:
         writer.write("data/service_types.json", api.service_types_of(db))
+        # Each section's services: the services once, the ties once, and per section the places of its ties in that list.
+        around = api.section_services_of(db)
+        ties: dict[str, int] = {}
+        places = {section: [ties.setdefault(json.dumps(t, sort_keys=True, ensure_ascii=False), len(ties)) for t in rows] for section, rows in sorted(around["sections"].items())}
+        writer.write("data/section_services.json", {"through_chapters": around["through_chapters"], "services": around["services"], "ties": [json.loads(t) for t in ties], "sections": places})
         writer.write("data/catalogue_services.json", api.catalogue_services_of(db))
-        # The slice the Explore view draws (issue #185): the same function the API's /v1/explore answers with.
+        # The slice Utforsk reads its latest changes from (issue #185): the same function the API's /v1/explore answers with.
         writer.write("data/explore.json", {"build": manifest["build_id"], **api.explore_graph(db)})
+
+    # What the pyramid in Utforsk draws (issue #497): a file of its own, asked for only when a reader opens it.
+    writer.write("data/pyramid.json", {"build": manifest["build_id"], **pyramid.of(db, api.decrees_in_force(db))})
+    # The shared figures of the state budget: asked for by the pyramid's money view, Lovlab and the simulators.
+    budget = statebudget.of(ministry.rows_of(db)(statebudget.TABLE))
+    if budget:
+        writer.write("data/state_budget.json", budget)
+
+    # --- what the build has for building each service, and the brief for a team or an AI agent (only when the build has them) ---
+    has_build_basis = api._has_table(db, "service_build_basis")
+    if has_build_basis:
+        found = buildbasis.overview(db)
+        writer.write("data/build_basis.json", found)
+        for service in found["services"]:
+            whole = buildbasis.whole(db, service["id"])
+            writer.write(f"data/build_basis/{buildbasis.slug(service['id'])}.json", whole)
+            writer.write_text(f"data/build_basis/{buildbasis.slug(service['id'])}.md", whole["brief"])
+    # --- Regel-IDE's open service catalogue: a machine proposal, each service with the sections it names (only when the build has it) ---
+    has_regelide = api._has_table(db, "regelide_service")
+    if has_regelide:
+        writer.write("data/regelide_services.json", api.regelide_services_of(db))
 
     # --- SSB's spending per KOSTRA function, with the service types that name each (only when the build has it) ------------
     has_kostra = api._has_table(db, "kostra_function")
     if has_kostra:
         writer.write("data/kostra_functions.json", api.kostra_functions_of(db))
+
+    # --- decision sheets a language model wrote, whole (only when the build was given drafts) --------------------------------
+    has_sheets = api._has_table(db, "decision_sheet")
+    if has_sheets:
+        writer.write("data/decision_sheets.json", {"sheets": api.decision_sheets_of(db), "left_out": api.decision_sheets_left_out(db)})
+
+    # --- what a language model says for and against each kind of alternative to a change in the law (only when the build was given it) ---
+    has_meeting = api.has_meeting_steps(db)   # what can be done around a meeting, by a language model (issue #585)
+    if has_meeting:
+        writer.write("data/meeting_steps.json", api.meeting_steps_of(db))
+    has_alternatives = api.has_change_alternatives(db)
+    if has_alternatives:
+        writer.write("data/change_alternatives.json", api.change_alternatives_of(db))
+    has_background = api.has_background_texts(db)
+    if has_background:
+        writer.write("data/background_texts.json", api.background_texts_of(db))
+    has_hazard_texts = api.has_hazard_texts(db)
+    if has_hazard_texts:
+        writer.write("data/hazard_texts.json", api.hazard_texts_of(db))
+    has_notice = api.has_notice_texts(db)
+    if has_notice:
+        writer.write("data/notice_texts.json", api.notice_texts_of(db))
+
+    # --- what is going on for each role, by a language model (only when the build was given it) ---
+    has_role_briefs = api._has_table(db, "role_brief")
+    if has_role_briefs:
+        writer.write("data/role_briefs.json", api.role_briefs_of(db))
+
+    # --- ideas for giving a service in another way, by a language model (only when the build was given them) ---
+    has_ideas = api._has_table(db, "service_idea")
+    if has_ideas:
+        writer.write("data/service_ideas.json", api.service_ideas_of(db))
+
+    # --- DiBK's checklists for building permits, and the demos of services (only when the build was given the drafts for them) ---
+    has_checklists = api._has_table(db, "checklist_point")
+    if has_checklists:
+        writer.write("data/building_checklists.json", api.building_checklists_of(db))
+    has_prototypes = api._has_table(db, "service_prototype")
+    if has_prototypes:
+        prototypes = api.service_prototypes_of(db)
+        writer.write("data/service_prototypes.json", prototypes)
+        if site is not None and (without := [p["path"] for p in prototypes if not (site / p["path"] / "index.html").is_file()]):
+            raise ExportError(f"the build names {len(without)} demo(s) the site's folder does not have: " + ", ".join(without))
+
+    # --- what the outside links answered when they were last asked (only when the build has the check) ----------------------
+    has_links = api._has_table(db, "link_status")
+    if has_links:
+        writer.write("data/link_status.json", api.link_status_of(db))
+        writer.write("data/links_noted.json", api.link_status_of(db, "noted"))
+
+    # --- how often the graph is right, counted on a drawn sample (only when the build has it) ----------------------------
+    has_accuracy = api._has_table(db, "accuracy_figure")
+    if has_accuracy:
+        writer.write("data/accuracy.json", api.accuracy_of(db))
 
     # --- what KOSTRA counts for the duty in a section, with the figure of each kommune (only when the build has it) -----------
     has_indicators = api._has_table(db, "section_kostra_indicator")
@@ -326,9 +612,15 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         writer.write("data/duties.json", [api._duty(dict(r)) for r in db.execute(api.DUTY_ROW + " ORDER BY c.document_id, s.ordinal")])
 
     # --- sections that ask a kommune to report, document or keep a register: every row, those of laws first (only when the build has them) ---
+    has_more_duties = api._has_table(db, "more_duty")
+    if has_more_duties:
+        writer.write("data/more_duties.json", [api._more_duty(dict(r)) for r in db.execute(api.MORE_DUTY_ROW + " ORDER BY m.document_id, s.ordinal")])
+    has_duty_services = api._has_table(db, "duty_service")
+    if has_duty_services:
+        writer.write("data/duty_services.json", api._duty_service(db, db.execute(api.DUTY_SERVICE_ROW + api.DUTY_SERVICE_ORDER)))
     has_reporting = api._has_table(db, "reporting_duty")
     if has_reporting:
-        writer.write("data/reporting_duties.json", [api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)])
+        writer.write("data/reporting_duties.json", api.with_law_decree((api._reporting(dict(r)) for r in db.execute(api.REPORTING_ROW + api.REPORTING_ORDER)), decrees))
 
     # --- the reporting duties KOR states, each with its legal bases (only when the build has them) ---
     has_kor = api._has_table(db, "kor_duty")
@@ -338,7 +630,18 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     # --- supervision and sanctions a kommune can meet: every row, those over a kommune first (only when the build has them) ---
     has_supervision = api._has_table(db, "supervision_power")
     if has_supervision:
-        writer.write("data/supervision_powers.json", [api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)])
+        writer.write("data/supervision_powers.json", api.with_law_decree((api._supervision(dict(r)) for r in db.execute(api.SUPERVISION_ROW + api.SUPERVISION_ORDER)), decrees))
+
+    # --- possible outdated references, each with the checks made of it: every row the words do not explain (only when the build has them) ---
+    has_outdated = api._has_table(db, "outdated_reference")
+    if has_outdated:
+        checks = api.outdated_checks(db)
+        writer.write("data/outdated_references.json", [api.outdated_reference(dict(r), checks) for r in db.execute(api.OUTDATED_ROW + api.OUTDATED_ORDER)])
+
+    # --- possible faults in the rules, each with its proof and a proposed correction, by a language model (only when the build was given them) ---
+    has_rule_faults = api._has_table(db, "rule_fault")
+    if has_rule_faults:
+        writer.write("data/rule_faults.json", [api.rule_fault(dict(r)) for r in db.execute('SELECT * FROM "rule_fault"' + api.RULE_FAULT_ORDER)])
 
     # --- counts for screening: one row per document that has at least one count (only when the build has them) ------
     if has_screening:
@@ -357,6 +660,19 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_changed:
         writer.write("data/changed_sections.json", {"totals": api.changed_totals(db), "rows": api.changed_sections_of(db)})
 
+    # What is about to change, and the acts' own words in a file of their own, since most readers never open them (issue #568).
+    has_coming = api._has_table(db, "coming_change")
+    if has_coming:
+        coming = api.coming_changes_of(db)
+        writer.write("data/coming_changes.json", {"totals": api.coming_totals(coming), "patterns": api.coming_patterns_of(db), "rows": coming})
+        writer.write("data/coming_words.json", api.coming_words_of(db))
+
+    # --- what sections said before they changed (only when the export is given it) --------------------------------------------
+    if section_history is not None:
+        for name, value in sectionhistory.files(json.loads(section_history.read_text("utf-8"))).items():
+            writer.write(name, value)
+    history_sha256 = hashlib.sha256((out / sectionhistory.FILE).read_bytes()).hexdigest() if section_history is not None else None
+
     # --- the build, its sources, and what every view must say ------------------------------------------------
     # The words left out are named, so a reader knows before searching which words the files cannot find. A search
     # with one of them and other words is answered by the other words.
@@ -364,43 +680,83 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         f": {', '.join(too_common)}. In a search with other words, the other words decide." if too_common else "; no word in this build does.")
     local = {too_common_en: f"Et ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter" + (
         f": {', '.join(too_common)}. I et søk med andre ord er det de andre ordene som avgjør." if too_common else "; ingen ord i dette bygget gjør det.")}
+    local_short = {too_common_en: f"Ord som står i mer enn {TOO_COMMON} paragrafer, søkes det ikke etter."}
+    comments_not_read = api.comments_not_read(db)  # pages on a publisher's lists that this build could not read (issue #152)
+    local.update(comments_not_read)
+    local_short.update(api.comments_not_read_short(db))
     history_is = api.marking_caveat(marked_from)[0] if has_markings else api.NOTE_NOT_COMPLETE
     if has_markings:
-        local[history_is] = api.marking_caveat(marked_from)[1]
+        local[history_is], local_short[history_is] = api.marking_caveat(marked_from)[1:]
     duty_marks = (("law", ""), ("forskrift", "_in_regulations"))  # reader.js names what it asks for with these
     caveats = {
         "section": [api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
+        "outside_texts": [api.OUTSIDE_TEXT_IS, api.CURRENT_LAW_ONLY],
+        "outside_text": [api.OUTSIDE_TEXT_IS, api.NOT_LEGAL_ADVICE, api.CURRENT_LAW_ONLY],
         "references": [api.REFERENCES_COVER, api.CURRENT_LAW_ONLY],
         "eu_acts": [api.EU_MENTION, api.EU_RELATION, api.EU_MEASURED, api.CURRENT_LAW_ONLY],
         "search": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, too_common_en, api.CURRENT_LAW_ONLY],
+        "search_outside": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.SEARCH_OUTSIDE, api.CURRENT_LAW_ONLY],
         "search_titles": [api.SEARCH_WORDS, api.SEARCH_LANGUAGE, api.CURRENT_LAW_ONLY],  # titles are read from documents.json, not the word index
         "cite": [api.CITE_READS, api.CURRENT_LAW_ONLY],  # a citation read against documents.json and the document's own file (issue #223)
-        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []),
+        "changes": [api.CHANGES_ARE, api.CHANGES_REACH, api.CURRENT_LAW_ONLY],
         "section_changes": [api.CHANGES_ARE, history_is] + ([api.ORIGIN_IS] if has_origin else []) + [api.CURRENT_LAW_ONLY],
         "document_changes": [api.CHANGES_ARE] + ([api.ORIGIN_IS] if has_origin else []),
         "document_origin": [api.ORIGIN_IS],
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
+        **({name: list(api.coming_caveats(db)) for name in ("coming_changes", "document_coming_changes")} if has_coming else {}),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
-        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "catalogue_services": [api.CATALOGUE_IS],
+        "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
+        "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "section_services": list(api.section_services_caveats(db)),
+        "build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.SERVICE_TYPES_ARE], "service_build_basis": [api.BUILD_BASIS_IS, api.SOLUTIONS_ARE, api.NOT_LEGAL_ADVICE], "catalogue_services": [api.CATALOGUE_IS],
+        "regelide_services": [api.REGELIDE_IS, api.CURRENT_LAW_ONLY], "regelide_section": [api.REGELIDE_IS],
+        "decision_sheets": ([api.DECISION_SHEETS_ARE] if has_sheets else []),
+        "document_who_can_change": ([api.WHO_CAN_CHANGE_IS] if has_power else []),
+        "meeting_steps": ([api.MEETING_STEPS_ARE] if has_meeting else []),
+        "role_briefs": ([api.ROLE_BRIEFS_ARE] if has_role_briefs else []),
+        "service_ideas": ([api.SERVICE_IDEAS_ARE] if has_ideas else []),
+        **({name: [api.CHECKLIST_POINTS_ARE, api.CHECKLIST_READINGS_ARE, api.CHECKLIST_DOUBTS_ARE] for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
+        **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
+        "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
+        "background_texts": ([api.BACKGROUND_TEXTS_ARE] if has_background else []),
+        "hazard_texts": ([api.HAZARD_TEXTS_ARE] if has_hazard_texts else []),
+        **({"topics": list(api.topic_caveats(db)), "topic_kommuner": [api.TOPICS_ARE], "kommune_topics": [api.TOPICS_ARE]} if has_topics else {}),
+        "notice_texts": ([api.NOTICE_TEXTS_ARE] if has_notice else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
+        "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
         "section_kostra_indicators": ([api.KOSTRA_INDICATORS_ARE, api.KOSTRA_INDICATOR_TIES_ARE, api.KOSTRA_INDICATOR_GAPS] if has_indicators else []),
         "service_areas": list(api._area_caveats(db, api.CURRENT_LAW_ONLY)), "service_area": list(api._area_caveats(db)),
         "service_area_kommuner": [api.SERVICE_FIGURES], "service_area_kommune": [api.FORECAST_IS, api.COST_ELEMENTS, api.SERVICE_FIGURES],
-        "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
-        "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.FORMS_LICENCE] if has_forms else []) + ([api.DUTIES_ARE] if has_duties else []),
+        "kommune": [api.KOMMUNE_IS, *([api.ROBEK_IS] if api._has_table(db, "robek_register") else []), *([api.STATE_GRANTS_ARE] if api._has_table(db, "state_grant_year") else [])] if kommuner else [], "kommuner": [api.SIDE_BY_SIDE_IS] if has_side_by_side else [],
+        "screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS, api.CURRENT_LAW_ONLY] + ([api.DUTIES_ARE] if has_duties else []),
+        "document_screening": [api.SCREENING_IS, api.SCREENING_OVERLAP, api.SCREENING_LIMITS] + ([api.DUTIES_ARE] if has_duties else []),
+        **({name: [api.PRODUCTION_IS, api.PRODUCTION_COMPARED] for name in ("service_production", "service_production_kommune")} if has_production else {}),
         **{"duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE, api.DUTIES_COMPARED, api.CURRENT_LAW_ONLY] for kind, mark in duty_marks},
         **{"document_duties" + mark: [api.DUTIES_ARE, api.DUTIES_BY_KIND[kind][1], api.DUTY_KINDS_ARE] for kind, mark in duty_marks},
+        "ministries": list(api.ministry_caveats(db)),
+        "country": list(api.country_caveats(db)),
+        "more_duties": ([*api.more_duties_say(db), api.CURRENT_LAW_ONLY] if has_more_duties else []),
+        "document_more_duties": ([*api.more_duties_say(db)] if has_more_duties else []),
+        "duty_services": list(api.DUTY_SERVICE_CAVEATS) if has_duty_services else [],
         "reporting_duties": ([api.REPORTING_IS, api.REPORTING_MEASURED, api.CURRENT_LAW_ONLY] if has_reporting else []),
         "kor_duties": ([api.KOR_IS, api.KOR_FIGURES, api.FORMS_NOT_IN_PACK] if has_kor else []),
+        "outdated_references": ([api.OUTDATED_IS, api.OUTDATED_CHECKS, api.OUTDATED_MISSES, api.CURRENT_LAW_ONLY] if has_outdated else []),
+        "rule_faults": (list(api.RULE_FAULT_CAVEATS) if has_rule_faults else []),
         "supervision_powers": ([api.SUPERVISION_IS, api.SUPERVISION_MEASURED, api.CURRENT_LAW_ONLY] if has_supervision else []),
-        "forms": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "forms_list": [api.FORMS_ARE, api.FORMS_LICENCE],
-        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
-        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_LICENCE],
-        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_LICENCE],
+        "link_status": ([api.LINKS_ARE] if has_links else []),
+        "forms": [api.FORMS_ARE, api.FORMS_HOURS],
+        "forms_list": [api.FORMS_ARE, api.FORMS_HOURS],
+        "form": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
+        "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS],
+        "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
-        "section_comments": (list(api.comments_say(db)[1]) if has_comments else []),
+        **({"state_budget": [api.STATE_BUDGET_IS]} if budget else {}),
+        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), *([api.STATE_BUDGET_IS] if budget else []), *([api.PYRAMID_GROUPS_ARE] if "group_tie" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
+        **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
+        **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
+        **({"section_bill_remarks": [api.BILLS_ARE]} if "bill_remarks" in legal_sources else {}),
+        **({"circular_requirements": [api.REQUIREMENTS_ARE]} if "circular_requirements" in legal_sources else {}),
         "in_force_decrees": [api.DECREES_ARE],  # said beside an answer that holds a decree
     }
     writer.write("data/build.json", {
@@ -410,52 +766,119 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
-                       "service_types": provenance(*api.SERVICE_TYPE_TABLES), "service_type": provenance(*api.SERVICE_TYPE_TABLES),
+                       **({name: provenance(*api.coming_tables(db)) for name in ("coming_changes", "document_coming_changes")} if has_coming else {}),
+                       "service_types": provenance(*api.service_type_tables(db)), "service_type": provenance(*api.service_type_tables(db)),
+                       **({"section_services": provenance(*api.section_services_tables(db))} if has_services else {}),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
+                       **({name: provenance(*buildbasis.tables(db)) for name in ("build_basis", "service_build_basis")} if has_build_basis else {}),
+                       **({"regelide_services": provenance(*api.REGELIDE_TABLES), "regelide_section": provenance(*api.REGELIDE_TABLES)} if has_regelide else {}),
+                       **({"decision_sheets": provenance(*api.DECISION_SHEET_TABLES)} if has_sheets else {}),
+                       **({"document_who_can_change": provenance(*api.WHO_CAN_CHANGE_TABLES)} if has_power else {}),
+                       **({"meeting_steps": provenance(*api.MEETING_STEP_TABLES)} if has_meeting else {}),
+                       **({"role_briefs": provenance(*api.ROLE_BRIEF_TABLES)} if has_role_briefs else {}),
+                       **({"service_ideas": provenance(*api.SERVICE_IDEA_TABLES)} if has_ideas else {}),
+                       **({"rule_faults": provenance(*api.RULE_FAULT_TABLES)} if has_rule_faults else {}),
+                       **({name: provenance(*api.CHECKLIST_TABLES) for name in ("building_checklists", "section_checklist_points")} if has_checklists else {}),
+                       **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
+                       **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
+                       **({"background_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_background else {}),
+                       **({"hazard_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_hazard_texts else {}),
+                       **({key: provenance(*api.topic_tables(db)) for key in ("topics", "topic_kommuner", "kommune_topics")} if has_topics else {}),
+                       **({"notice_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_notice else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
+                       **({"link_status": provenance("link_status")} if has_links else {}),
+                       **({"accuracy": provenance(*api.ACCURACY_TABLES)} if has_accuracy else {}),
                        **({"section_kostra_indicators": provenance(*api.KOSTRA_INDICATOR_TABLES)} if has_indicators else {}),
                        "service_areas": provenance(*api.area_tables(db)), "service_area": provenance(*api.area_tables(db)),
                        "service_area_kommuner": provenance("service_area_cost_kommune"),
                        **({"service_area_kommune": provenance(*api.FORECAST_TABLES)} if has_service_areas and api._has_table(db, "service_area_forecast_kommune") else {}),
-                       "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance("storting_case_decision", "storting_case", "storting_vote"),
+                       **({"kommune": provenance(*api.KOMMUNE_TABLES)} if kommuner else {}),
+                       **({"kommuner": provenance(*api.SIDE_BY_SIDE_TABLES)} if has_side_by_side else {}),
+                       **({name: provenance(*api.PRODUCTION_TABLES) for name in ("service_production", "service_production_kommune")} if has_production else {}),
+                       "law_decisions": provenance("storting_case_decision", "storting_case"), "law_decision": provenance(*api.law_decision_tables(db)),
+                       "ministries": provenance(*api.ministry_tables(db)),
+                       "country": provenance(*api.country_tables(db)),
+                       **({"hearings": provenance(*api.hearing_tables(db))} if has_hearings else {}),
                        **{"duties" + mark: provenance("duty_candidate", "document") for _, mark in duty_marks},
                        **{"document_duties" + mark: provenance("duty_candidate", "section") for _, mark in duty_marks},
+                       **({"more_duties": provenance("more_duty", "document"), "document_more_duties": provenance("more_duty", "section")} if has_more_duties else {}),
+                       **({"duty_services": provenance("duty_service", "section")} if has_duty_services else {}),
                        **({"reporting_duties": provenance("reporting_duty", "section")} if has_reporting else {}),
                        **({"kor_duties": provenance("kor_duty", "kor_link")} if has_kor else {}),
+                       **({"outdated_references": provenance(*api.OUTDATED_TABLES, *(("outdated_reference_check",) if api._has_table(db, "outdated_reference_check") else ()))} if has_outdated else {}),
                        **({"supervision_powers": provenance("supervision_power", "section")} if has_supervision else {}),
                        "screening": provenance("document_indicator", "document"), "document_screening": provenance("section_indicator", "section"), "forms_list": provenance("form"),
                        "forms": provenance("form_link", "form"), "form": provenance("form", "form_link"), "forms_outside": provenance("form_link", "form"), "form_links": provenance("form_link", "form"),
                        "explore": provenance(*api.EXPLORE_TABLES),
+                       "pyramid": provenance(*pyramid.tables(db)),
+                       **({"state_budget": provenance(statebudget.TABLE)} if budget else {}),
                        **({"section_comments": provenance("rundskriv_comment")} if has_comments else {}),
+                       **({"section_court_decisions": provenance("court_decision_section")} if "court_decisions" in legal_sources else {}),
+                       **({"section_preparatory_works": provenance("preparatory_remark")} if "preparatory_works" in legal_sources else {}),
+                       **({"section_bill_remarks": provenance("bill_remark")} if "bill_remarks" in legal_sources else {}),
+                       **({"circular_requirements": provenance("circular_requirement")} if "circular_requirements" in legal_sources else {}),
                        **({"in_force_decrees": provenance("in_force_decree")} if api._has_table(db, "in_force_decree") else {})},
         "has_forms": has_forms,
         "feeds": (["feed/changes.xml"] + (["feed/changes-with-forms.xml"] if has_forms else [])) if site_url else [],
+        sectionhistory.FLAG: section_history is not None,
+        sectionhistory.CHECKSUM: history_sha256,
         "has_screening": has_screening,
         "has_duties": has_duties,
         "duty_kinds_tested": {k: {"right_in_test": sorted(v[:2]), "read_in_test": v[2]} for k, v in api.DUTY_KINDS_TESTED.items()} if has_duties else None,
         "duty_outside_counts": api.DUTY_OUTSIDE_COUNTS if has_duties else None,
+        "has_more_duties": has_more_duties,
+        "has_duty_services": has_duty_services,
         "has_reporting_duties": has_reporting,
         "has_kor_duties": has_kor,
         "has_supervision_powers": has_supervision,
+        "has_outdated_references": has_outdated,
+        "has_rule_faults": has_rule_faults,
         "has_origin": has_origin,
         "has_law_cases": has_cases,
+        "has_hearings": has_hearings,
         "has_service_areas": has_service_areas,
         "has_services": has_services,
+        "has_build_basis": has_build_basis,
+        "has_regelide": has_regelide,
+        "has_decision_sheets": has_sheets,
+        "has_who_can_change": has_power,
+        **({"who_can_change_a_law": law_power} if has_power else {}),  # the same for every law, so it stands here once
+        "has_meeting_steps": has_meeting,
+        "has_role_briefs": has_role_briefs,
+        "has_service_ideas": has_ideas,
+        "checklist_documents": api.checklist_documents_of(db) if has_checklists else None,  # only sections of these can have checklist points, so the page asks for the file only there
+        "has_service_prototypes": has_prototypes,
+        "has_change_alternatives": has_alternatives,
+        "has_background_texts": has_background,
+        "has_hazard_texts": has_hazard_texts,
+        "has_notice_texts": has_notice,
+        "has_topics": has_topics,
         "has_kostra_functions": has_kostra,
+        "has_link_status": has_links,
+        "has_accuracy": has_accuracy,
         "has_section_kostra_indicators": has_indicators,
         "has_changed_sections": has_changed,
+        "has_coming_changes": has_coming,
         "has_rundskriv_comments": has_comments,
+        "legal_sources": sorted(legal_sources),
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
         "has_markings": has_markings,
         "every_act_marked_from": marked_from,  # read by the build from the connector's manifest; null without markings
         "caveats": caveats,
         "caveats_nb": {kind: [api.NORWEGIAN.get(c) or local.get(c) or c for c in lines] for kind, lines in caveats.items()},
+        "caveats_nb_short": {kind: [api.NORWEGIAN_SHORT.get(c) or local_short.get(c) or c for c in lines] for kind, lines in caveats.items()},
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
-                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "kostra_functions": api.KOSTRA_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
-                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS,
-                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
+                       "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
+                       "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
+                       "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
+                       "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_production": api.PRODUCTION_STATEMENTS, "service_production_kommune": api.PRODUCTION_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS, "state_budget": api.STATE_BUDGET_STATEMENTS,
+                       "ministries": api.MINISTRY_STATEMENTS,
+                       "country": api.COUNTRY_STATEMENTS,
+                       "section_comments": api.comments_say(db)[0] if has_comments else api.ASSERTED, "section_court_decisions": api.FOUND_BY_CITATION, "section_preparatory_works": api.FOUND_BY_ACT, "section_bill_remarks": api.FOUND_BY_HEADING, "circular_requirements": api.FOUND_BY_TWO_MODELS,
+                       "rule_faults": api.RULE_FAULTS_SAY,
+                       "outdated_references": api.OUTDATED_SUGGESTED, "supervision_powers": api.SUPERVISION_SUGGESTED, "more_duties": api.MORE_DUTIES_SUGGESTED, "document_more_duties": api.MORE_DUTIES_SUGGESTED, "duty_services": api.DUTY_SERVICES_SUGGESTED, "reporting_duties": api.REPORTING_SUGGESTED, "kor_duties": api.KOR_STATEMENTS,
                        **{name + mark: api.DUTIES_BY_KIND[kind][0] for name in ("duties", "document_duties") for kind, mark in duty_marks}},
         "notes": manifest["notes"],
         "tables": [{k: t[k] for k in ("table", "rows", "sha256")} for t in manifest["tables"]],
@@ -468,17 +891,36 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         for name, only in (("changes.xml", False), *((("changes-with-forms.xml", True),) if has_forms else ())):
             (out / "feed" / name).write_text(feed.atom(db, site_url, only_with_forms=only), "utf-8")
             feeds.append(f"feed/{name}")
+    if kommune_borders is not None:
+        shutil.copyfile(kommune_borders, out / "data" / "kommunegrenser.json")
+    if hazard_map is not None:
+        _hazard_files(hazard_map, writer)
+    # The main content as ordinary pages, for a reader that runs no script. They are made from the files above.
+    plain = plainpages.write(out, site_url)
+    if writer.files + plain > MAX_FILES:
+        raise ExportError(f"the folder would hold more than {MAX_FILES} files")
     (out / "_headers").write_text(HEADERS, "utf-8")
+    if forward := address.redirects(site_url):
+        (out / "_redirects").write_text(forward, "utf-8")
     if site is not None:
         from .portal import page
         for path in sorted(site.iterdir()):
             if path.is_file():
                 shutil.copy2(path, out / path.name)
-        (out / "index.html").write_text(page(site), "utf-8")  # joined from site/src when the parts are there (issue #179)
+        for path in sorted((site / "demo").glob("*/*")):  # the demos of services (issue #638): each a folder of its own, and nothing but pages, scripts and data
+            if path.is_file() and path.suffix in (".html", ".js", ".json"):
+                (out / "demo" / path.parent.name).mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, out / "demo" / path.parent.name / path.name)
+        (out / "index.html").write_text(plainpages.front(page(site)), "utf-8")  # joined from site/src when the parts are there (issue #179)
     db.close()
+    links = outsidelinks.rows(outsidelinks.collect(out))  # after the site's own files, whose links count too
+    writer.write(outsidelinks.FILE, links)
+    large = [f"{p.relative_to(out).as_posix()} is {p.stat().st_size} bytes" for p in sorted(out.rglob("*")) if p.is_file() and p.stat().st_size > MAX_FILE_BYTES]
+    if large:  # the site's own files and the feeds too, which the writer has not seen
+        raise ExportError(f"the limit is {MAX_FILE_BYTES} bytes for a file: " + "; ".join(large))
     found = privacy.folder_faults(out)  # every file of the folder, the site's own too (issue #258)
     if found:
         raise ExportError(f"{len(found)} privacy fault(s) in the folder, which is not to be published: " + "; ".join(found[:20]))
     return {"build": manifest["build_id"], "folder": str(out), "files": writer.files, "bytes": writer.bytes, "documents": len(documents),
-            "sections": len(catalogue), "feeds": feeds, "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
+            "sections": len(catalogue), "feeds": feeds, "plain_pages": plain, "outside_links": len(links), "words": len(postings), "words_too_common": len(too_common), "word_files": sum(1 for v in word_files.values() if v),
             "largest_document_file": {"document": largest[0], "bytes": largest[1]}}

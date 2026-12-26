@@ -20,7 +20,9 @@ REGION = "KOKkommuneregion0000"
 NATIONAL = "EAK"  # "Landet" in the KOSTRA tables
 LATEST = "top(1)"
 
-# table -> contents codes and the value codes of every other variable.
+# table -> contents codes and the value codes of every other variable. A table may say which years (``tid``; the latest
+# when not given) and that each record also carries SSB's figure for the whole country (``country_beside``: True, or the code
+# of another of SSB's regions to set beside it).
 TABLES: dict[str, dict[str, Any]] = {
     "14522": {"contents": ["KOSbhgbarn0000"],
               "select": {"KOKalder0000": ["F001-005"], "KOKeierforhold0000": ["0"], "KOKoppholdstid0000": ["0000"]}},
@@ -53,7 +55,7 @@ def build(
     facts: dict[str, Any] = {"kommuner": len(kommuner), "tables": {}}
     for table, spec in tables.items():
         dataset = pxweb.fetch(
-            table, {REGION: "*", **spec["select"], "ContentsCode": spec["contents"], "Tid": LATEST}, get
+            table, {REGION: "*", **spec["select"], "ContentsCode": spec["contents"], "Tid": spec.get("tid", LATEST)}, get
         )
         order = dataset["id"]
         years = pxweb.codes(dataset, "Tid")
@@ -62,12 +64,17 @@ def build(
         others = [name for name in order if name not in (REGION, "ContentsCode", "Tid")]
         found: dict[tuple, dict[str, Any]] = {}
         national: dict[str, Any] = {}
+        country: dict[tuple, dict[str, Any]] = {}
+        beside = spec.get("country_beside")
+        beside = NATIONAL if beside is True else beside
         for position, (key, value) in enumerate(pxweb.cells(dataset)):
             cell = dict(zip(order, key))
             dims = {name: cell[name] for name in others}
             slot = (cell[REGION], cell["ContentsCode"], cell_key(dims))
             if cell[REGION] == NATIONAL:
                 national[f"{cell['ContentsCode']}:{cell_key(dims)}"] = value
+            if beside and cell[REGION] == beside:
+                country.setdefault(slot[1:], {})[cell["Tid"]] = value
             if cell[REGION] in wanted:
                 entry = found.setdefault(slot, {"dims": dims, "years": {}, "status": {}})
                 entry["years"][cell["Tid"]] = value
@@ -96,6 +103,7 @@ def build(
                 "region_valid_from": kommune["valid_from"],
                 "years": entry["years"],
                 "status": entry["status"],
+                **({"country_years": country.get((contents, cell_key(entry["dims"])), {})} if beside else {}),
                 "provenance": provenance,
             })
         new = records[before:]

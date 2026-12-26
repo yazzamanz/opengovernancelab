@@ -68,3 +68,58 @@ def test_a_section_without_an_address_or_with_anything_else_in_the_field_keeps_o
 
 def test_neither_address_gives_no_line():
     assert render(BOTH, {"__args": [{"kind": "law", "eli": None}, {"lovdata_url": None}]})["tag"] == "nothing"
+
+
+def test_a_section_the_marks_of_an_eu_act_are_taken_out_of_says_so_and_another_does_not():
+    """Issue #502: the operator's decision asks for this line under the text, with a link to the section."""
+    either = '((d, s) => marksTakenOut(d, s) || document.createElement("nothing"))'
+    section = {"text": "Ord.", "lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5", "eu_markers_removed": True}
+    line = render(either, {"__args": [DOC, section]})
+    assert text(line).startswith("Teksten er satt sammen av flere EØS-rettsakter. Merkene for hvilken rettsakt som endret teksten, er tatt bort her.")
+    assert [(a["attrs"]["href"], text(a)) for a in find(line, "a")] == [("https://lovdata.no/lov/2001-01-01-1/a5", "Se paragrafen hos Lovdata")]
+    assert [text(a) for a in find(render(either, {"__args": [DOC, {"eu_markers_removed": True}]}), "a")] == ["Se hele loven hos Lovdata"]
+    assert render(either, {"__args": [DOC, {**section, "eu_markers_removed": False}]})["tag"] == "nothing"
+    for part in ("explorer.js", "lab.js", "services.js"):
+        assert "sectionText(" in (SRC / part).read_text("utf-8"), part
+
+
+def test_a_section_with_nothing_but_a_mark_is_not_said_to_lack_text_we_should_have():
+    """forskrift 2005-11-30-1347 artikkel 1 is "► M7 M7 ◄" in the pack: no words are missing here (QA on #540)."""
+    both = '((d, s) => { const box = document.createElement("div"); box.append(...sectionText(d, s, "Ingen tekst i datagrunnlaget.").filter(Boolean)); return box; })'
+    address = {"lovdata_url": "https://lovdata.no/lov/2001-01-01-1/a5"}
+    only_a_mark = render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": True}]})
+    assert text(only_a_mark) == ("Denne paragrafen har ingen ord i Lovdatas datasett, bare merket for en EØS-rettsakt som har endret den. Merket er tatt bort her. Se paragrafen hos Lovdata")
+    assert text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": False}]})) == "Ingen tekst i datagrunnlaget."
+    # "►M1 Vedlegg VII (opphevet) ◄M1" with nothing under it: the mark was in the heading, and that is what the page says
+    title_only = text(render(both, {"__args": [DOC, {**address, "text": None, "eu_markers_removed": True, "only_eu_markers": False}]}))
+    assert title_only == "Ingen tekst i datagrunnlaget.Overskriften hadde et merke for en EØS-rettsakt. Merket er tatt bort her. Se overskriften hos Lovdata"
+    assert text(render(both, {"__args": [DOC, {**address, "text": "Ord.", "eu_markers_removed": True}]})).startswith("Ord.Teksten er satt sammen av flere")
+
+
+def test_a_text_to_be_followed_only_from_a_later_date_has_a_hint_beside_the_mark():
+    """forskrift 2015-07-03-870 artikkel 10: its own list says that MX is an act to be followed from 1 January 2028 (issues #502 and #544)."""
+    note = '(s => { const said = laterTextNote(s), box = document.createElement(said ? "div" : "nothing"); if (said) box.append(...said.filter(Boolean)); return box; })'
+    said = "►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato. Listen over rettsakter i forskriften viser hvilken rettsakt det er."
+    for words in ("1. ► MX Næringsmidler kan omsettes ◄ MX", "►MZ | E 407 | 300 | ◄MZ"):
+        assert text(render(note, {"__args": [{"text": words}]})) == said
+    for words in ("Kjøretøy i klasse M1", "►EØS Norge ◄EØS", None):
+        assert render(note, {"__args": [{"text": words}]})["tag"] == "nothing"
+    assert "laterTextNote(t)" in EXPLORER
+
+
+def test_the_note_names_the_act_and_the_date_the_list_gives_and_links_to_the_list():
+    """The words of the lists in forskrift 2011-06-06-668: one gives a date for MX, another gives none (issue #544)."""
+    note = '(s => { const said = laterTextNote(s), box = document.createElement(said ? "div" : "nothing"); if (said) box.append(...said.filter(Boolean)); return box; })'
+    dated = {"mark": "MX", "act": "Forordning (EU) 2025/666", "followed_from": "2027-04-27", "list_id": "outside_text:forskrift:2011-06-06-668:kapittel-2-kapittel-1"}
+    row = {"id": "x", "text": "►MX NB: For E 466 ◄MX\n►MZ | E 407 | ◄MZ"}
+    shown = render(note, {"__args": [{**row, "later_acts": [dated, {**dated, "mark": "MZ", "act": "Forordning (EU) 2026/196", "followed_from": None}]}]})
+    assert [text(p) for p in find(shown, "p")] == [
+        "►MX viser tekst fra forordning (EU) 2025/666. Den skal følges i EØS fra 27.4.2027, etter listen over rettsakter i forskriften. Se listen",
+        "►MZ viser tekst fra forordning (EU) 2026/196. Listen over rettsakter i forskriften sier ikke fra hvilken dato den skal følges i EØS. Se listen"]
+    assert find(shown, "a")[0]["attrs"]["href"] == "#section/outside_text%3Aforskrift%3A2011-06-06-668%3Akapittel-2-kapittel-1"
+    half = [text(p) for p in find(render(note, {"__args": [{**row, "later_acts": [dated]}]}), "p")]   # MZ is not in the list: the general words
+    assert len(half) == 2 and half[1].startswith("►MX og ►MZ viser tekst fra en EØS-rettsakt som kan gjelde først fra en senere dato.")
+    # On the list itself the note is left out, since the list says the same (issue #628): a mark the list explains gives no words at all.
+    listed = {"id": dated["list_id"], "text": "►MX Forordning (EU) 2025/666 (skal gjelde / må følges i EØS fra 27. april 2027)", "later_acts": [dated]}
+    assert find(render(note, {"__args": [listed]}), "p") == []
+    assert [text(p)[:20] for p in find(render(note, {"__args": [{**listed, "text": listed["text"] + "\n►MZ Ukjent"}]}), "p")] == ["►MX og ►MZ viser tek"]   # a mark it does not explain: the general words

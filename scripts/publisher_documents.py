@@ -4,7 +4,7 @@
     python scripts/publisher_documents.py fetch --before FOLDER --out FOLDER --work FOLDER
     python scripts/publisher_documents.py read --out FOLDER [--address URL]
 
-**fetch** is run by the workflow ``publisher-documents``. It runs the connectors for Udir and Nav, one after the
+**fetch** is run by the workflow ``publisher-documents``. It runs the connectors for Udir, Nav and Bufdir, one after the
 other and each at its own pace, and writes one file, ``publisher-documents.tar.gz``, for the release of the same name.
 **read** is run by ``scripts/netlify_build.sh``. It fetches that file, checks it and unpacks it. It asks no publisher for
 anything.
@@ -17,11 +17,22 @@ shorter list through, for the run after a person has looked.
 **robots.txt is asked first**, each time, with the name the connector asks with. A page it disallows is not asked for. A site
 that has none (404) has no rule; one that will not say (any other answer) is not read.
 
-**The page's text is not in the copy.** The release is public, and no licence is stated for these pages. The connectors'
-files hold the text so that citations can be read in it. Here each passage is cut to its citations (``excerpt``): the name
-of the law and the section numbers, and no sentence around them. That also keeps what a letter says of a person's case out
-of the release (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it. The rows are the same as from the
+**Only passages that can be quoted under a section are in the copy, never a whole page** (issue #456). The release is public.
+Each passage is cut to its citations (``excerpt``): the name of the law and the section numbers. Beside them, ``quotes`` has the
+whole sentences that cite, as ``quoting.quotable`` lets them in: a public body's own words, never a third party's, and of a
+letter only sentences on the law in general, so that what it says of a person's case stays out (AGENTS.md rule 3). The one sentence in which a document says whether it is binding is kept as it is; the build publishes it.
+Three sources are kept whole, since what the build shows of them is their own words: the title and summary the court itself gives a decision (issue #153),
+the paragraphs of a committee's recommendation that name a section (issue #151), and the ministry's remarks to each section in the government's bills, read at
+Kudos (issue #574). Their connectors have already left out what is not to be shown.
+For these three a document that is in the copy from before is not asked for again, and one run asks for a bounded number, so the first copy is whole after a few runs.
+The rows are the same as from the
 connectors' own files; docs/lab/2026-12-22-stored-publisher-documents.md has the count.
+
+**Only what changed is asked for, where the publisher says what did** (issue #432). Udir's site has no ETag and no
+Last-Modified, but its sitemap has the time each page was last changed. A page with the same time as when it was read is not
+asked for again, and its record is taken from the copy before. Every page is read anew when the reader's code or the rules for what is quoted have changed, and
+at least every fourth week (``FULL_READ_DAYS``), in case a page changed without its time. The pages of Nav
+and Bufdir are read each time. The index says of every page when it was last fetched and when what it says was last seen to change.
 
 Exit codes of fetch: 0 every source was read anew; 1 a source was kept from before, or is missing. The file is written in
 both cases. Exit codes of read: 0 unpacked; 1 the copy is not there, could not be fetched or is not whole.
@@ -34,6 +45,8 @@ import argparse
 import gzip
 import hashlib
 import http.client
+import importlib
+import importlib.metadata
 import io
 import json
 import os
@@ -51,16 +64,18 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ogl_publish import citedin, modeltext
-from ogl_publish.steps import rundskrivcomments
+from ogl_publish import citedin, modeltext, quoting
+from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
 
 COPY = "publisher-documents.tar.gz"
 INDEX = "index.json"
 ADDRESS = f"https://github.com/yazzamanz/opengovernancelab/releases/download/publisher-documents/{COPY}"
 FORMAT = 1
 LEAST_KEPT = 0.8  # of the copy from before: fewer than this and the list is taken to be short, not the publisher's work gone
+FULL_READ_DAYS = 27  # the fourth weekly run after a full one is a full one
 OLD_DAYS = 21  # three weekly runs have then not read the source
-MOST_BYTES = 50_000_000
+MOST_BYTES = 100_000_000
+MOST_SOURCE_BYTES = 250_000_000  # of one source that is packed on its own; the bills were 52 million on 24 Dec 2026
 MOST_ROBOTS = 1_000_000  # bytes; those of 22 Dec 2026 are under a thousand
 
 # --- the words of a citation ----------------------------------------------------------------------------------------
@@ -76,8 +91,12 @@ _NUMBERS = re.compile(rf"(?:[\s,]*(?:§§?\s*)?(?:{modeltext._PART}|{citedin._JO
                       re.IGNORECASE)
 _GLUED = re.compile(r"[^\s().,;:]*")  # what is written on to the number: "§ 10 a-e", "§ 7om"
 _LAW_AFTER = re.compile(r"\s*(?:i|av)\s+", re.IGNORECASE)
+# Words that go on with the sentence and not with a title: "§ 5 i forskrift om fosterhjem at alle ...".
+_NOT_TITLE = re.compile(r"\W*(?:at|skal|kan|må|bør|vil|er|var|har|hadde|blir|ble|som|når|dersom|hvis|fordi|slik|ikke|gjelder|sier|står|fremgår|framgår|følger|fremkommer"
+                        r"|stiller|gir|viser|regulerer|bestemmer|jfr?|jf\.)\b", re.IGNORECASE)
 _ENDS_JOINED = re.compile(r"(?:,|[–—-]|(?<!\w)(?:og|eller|samt|til|jfr?\.?))\s*$", re.IGNORECASE)
 _BRACKET = re.compile(r"\([^()§]*\s[^()§]*\)(?!\s*,?\s*§)")  # "(stønad til bedring av funksjonsevnen)", but not a name before a sign
+_PART_OF_SECTION = re.compile(modeltext._PART, re.IGNORECASE)
 CUT = " … "
 
 
@@ -122,7 +141,8 @@ def _span(text: str, sign: re.Match[str]) -> tuple[int, int]:
         while n + 1 < len(words) and not _NAME_WORD.search(text[slice(*words[n])]) and _joined(text, words, n + 1):
             n += 1
         if words and _TITLE.match(text, words[0][0]):
-            end = words[-1][1]
+            words = words[:next((n for n, (at, _) in enumerate(words) if _NOT_TITLE.match(text, at)), len(words))]
+            end = next((to for at, to in words if text[at] == "(" and text[slice(at, to)].rstrip(".,;:").endswith(")")), words[-1][1])  # "(rettighetsforskriften)" ends it
         elif words and _NAME_WORD.search(text[slice(*words[n])]):
             end = words[n][1]
     elif _ENDS_JOINED.search(text, sign.end(), end) and (words := _words(text, end, len(text))):
@@ -144,16 +164,38 @@ def excerpt(text: str) -> str:
     return _BRACKET.sub("(…)", CUT.join(text[a:b].strip() for a, b in spans))
 
 
-def stored_record(record: Mapping[str, Any], letters: bool = False) -> dict[str, Any]:
-    """A connector's record as the copy holds it: what the document is, and its citations without the text around them.
+def _new_quotes(passage: Mapping[str, Any], quotes: list[str], seen: set[str]) -> list[str]:
+    """Those of a passage's quotes that the build could show: it shows one for each section a page names, the first. So a quote is
+    kept when it cites a law by name, or has the publisher's link, in words no quote before it on the page has."""
+    kept = []
+    for quote in quotes:
+        names = (c for c in excerpt(quote).split(CUT) if _NAME_WORD.search(c) or re.search(r"[a-zæøå]{3}", c.partition("§")[0], re.IGNORECASE))
+        cited = {" ".join(_PART_OF_SECTION.sub(" ", c).lower().split()) for c in names}  # "§ 4-1 første ledd" and "§ 4-1" are one section
+        cited |= {link["text"].lower() for link in passage.get("links", ()) if link["text"] and link["text"] in quote}
+        if cited - seen:
+            kept.append(quote)
+            seen |= cited
+    return kept
+
+
+def stored_record(record: Mapping[str, Any], letters: bool = False, from_pdf: bool = False, paragraphs: bool = True) -> dict[str, Any]:
+    """A connector's record as the copy holds it: what the document is, its citations, and the passages that can be quoted.
+
+    A record of a page that was not read (``left_out``) has no text and is kept whole: the build says what is missing.
 
     A letter's own words on whether it binds are not kept, since the build does not publish them."""
-    passages = []
+    if record.get("left_out"):
+        return dict(record)
+    passages: list[dict[str, Any]] = []
+    seen: set[str] = set()
     for passage in record["passages"]:
         words = excerpt(passage["text"])
         if words or passage.get("links"):
-            passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {})})
+            passages.append({"heading": passage["heading"], "anchor": passage["anchor"], "text": words, **({"links": passage["links"]} if passage.get("links") else {}),
+                             **({"quotes": quotes, **({"quotes_whole": True} if quoting.is_whole(passage, quotes, paragraphs) else {})} if (quotes := _new_quotes(passage, quoting.quotable(passage, letters, from_pdf), seen)) else {})})
     kept = {k: v for k, v in record.items() if k != "passages"}
+    if "names" in kept:  # the words before "(rettighetsforskriften)": as many as a title and its date can have (ogl_publish.ownnames)
+        kept["names"] = [{**n, "before": " ".join(n["before"].split(" ")[-LONGEST_NAME - 6:])} if "before" in n else n for n in kept["names"]]
     return {**kept, "passages": passages, "binding_words": None if letters else citedin.binding_words(record["passages"])}
 
 
@@ -166,7 +208,11 @@ class Source:
 
     input: str
     site: str
-    read: Callable[[Path, Path, Asked], Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest
+    read: Callable[..., Mapping[str, Any]]  # (out, cache, asked) -> the connector's manifest; with ``whole``, also the records from before
+    whole: bool = False  # kept as the connector wrote it, and a document read before is not asked for again
+    # The modules that decide what the connector finds, when it can be told what is known already (``known=`` in read).
+    delta: tuple[str, ...] = ()
+    packed: bool = False  # its file is packed on its own inside the copy, so that a script that does not know the source still reads the rest
 
 
 class Refused(RuntimeError):
@@ -178,6 +224,19 @@ class Asked:
 
     def __init__(self, get: Callable[[str, str], tuple[int, str]] | None = None, sleep: Callable[[float], None] = time.sleep):
         self.get, self.sleep, self.rules = get or _robots_txt, sleep, {}
+        self.runs: dict[str, Mapping[str, Any] | Exception] = {}
+
+    def once(self, name: str, run: Callable[[], Mapping[str, Any]]) -> Mapping[str, Any]:
+        """One run of a connector that writes two sources: the second is not asked for again, and fails when the first did."""
+        if name not in self.runs:
+            try:
+                self.runs[name] = run()
+            except Exception as error:
+                self.runs[name] = error
+        found = self.runs[name]
+        if isinstance(found, Exception):
+            raise found
+        return found
 
     def rules_of(self, site: str, agent: str) -> urllib.robotparser.RobotFileParser:
         if (site, agent) not in self.rules:
@@ -185,7 +244,7 @@ class Asked:
             if status not in (200, 404, 410):
                 raise Refused(f"{site}/robots.txt answered {status}")
             rules = urllib.robotparser.RobotFileParser()
-            rules.parse(text.splitlines() if status == 200 else [])
+            rules.parse(text.removeprefix("\ufeff").splitlines() if status == 200 else [])   # a byte order mark first would hide the first rule
             self.rules[site, agent] = rules
         return self.rules[site, agent]
 
@@ -225,12 +284,12 @@ def _robots_txt(address: str, agent: str) -> tuple[int, str]:
         raise Refused(f"{address} could not be fetched: {type(error).__name__}: {error}") from error
 
 
-UDIR, NAV = "https://www.udir.no", "https://www.nav.no"
+UDIR, NAV, BUFDIR = "https://www.udir.no", "https://www.nav.no", "https://www.bufdir.no"
 
 
-def _udir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+def _udir(out: Path, cache: Path, asked: Asked, known: Mapping[str, Any]) -> Mapping[str, Any]:
     from udir import __main__ as connector
-    return connector.run_guidance(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-udir", UDIR, cache, connector.http_page))
+    return connector.run_guidance(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-udir", UDIR, cache, connector.http_page), known=known)
 
 
 def _nav_guides(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
@@ -243,9 +302,39 @@ def _nav_statements(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
     return connector.run_statements(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-nav", NAV, cache, connector.http_get))
 
 
-SOURCES = (Source("udir_guidance", UDIR, _udir), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements))
+def _bufdir(out: Path, cache: Path, asked: Asked) -> Mapping[str, Any]:
+    from bufdir import __main__ as connector
+    return asked.once("bufdir", lambda: connector.run_documents(
+        out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-bufdir", BUFDIR, cache, connector.http_page)))
+
+
+def _court_decisions(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from domstol import __main__ as connector
+    return connector.run_decisions(out, cache, fetcher=asked.fetcher(connector, "opengovernancelab-domstol", DOMSTOL, cache, connector.http_get), before=before)
+
+
+def _recommendations(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from stortinget import __main__ as connector
+    from stortinget import api
+    if not asked.rules_of(STORTINGET, "opengovernancelab-stortinget").can_fetch("opengovernancelab-stortinget", f"{api.BASE}/publikasjon"):
+        raise Refused(f"robots.txt disallows {api.BASE}")
+    return connector.run_recommendations(out, before=before)
+
+
+def _bill_remarks(out: Path, cache: Path, asked: Asked, before: list[dict[str, Any]]) -> Mapping[str, Any]:
+    from kudos import __main__ as connector
+    return connector.run_bills(out, fetcher=asked.fetcher(connector, "opengovernancelab-kudos", KUDOS, cache, connector.http_get), before=before)
+
+
+DOMSTOL, STORTINGET, KUDOS = "https://www.domstol.no", "https://data.stortinget.no", "https://kudos.dfo.no"
+SOURCES = (Source("udir_guidance", UDIR, _udir, delta=("udir", "udir.guidance", "udir.__main__")), Source("nav_guides", NAV, _nav_guides), Source("nav_statements", NAV, _nav_statements),
+           Source("bufdir_documents", BUFDIR, _bufdir), Source("bufdir_statements", BUFDIR, _bufdir),
+           Source(legalsources.RECOMMENDATIONS, STORTINGET, _recommendations, whole=True), Source(legalsources.RULINGS, DOMSTOL, _court_decisions, whole=True),
+           Source(billremarks.BILLS, KUDOS, _bill_remarks, whole=True, packed=True))
+PACKED = frozenset(f"{s.input}.jsonl" for s in SOURCES if s.packed)
+REUSE_BASIS = {**legalsources.REUSE_BASIS, billremarks.BILLS: billremarks.REUSE_BASIS}
 PUBLISHERS = {p.input: p for p in rundskrivcomments.DOCUMENTS}
-FEWEST = {name: p.fewest_pages for name, p in PUBLISHERS.items()}  # the build stops at fewer, so the copy never holds fewer
+FEWEST = {**{name: p.fewest_pages for name, p in PUBLISHERS.items()}, **legalsources.FEWEST, billremarks.BILLS: billremarks.FEWEST}  # the build stops at fewer, so the copy never holds fewer
 
 
 # --- the copy ---------------------------------------------------------------------------------------------------------
@@ -255,8 +344,9 @@ class NotWhole(ValueError):
     """A file that is not a copy this script wrote, or not all of it."""
 
 
-def counts(records: list[Mapping[str, Any]]) -> dict[str, int]:
-    return {"records": len(records), "documents": len({r["document_url"] for r in records}),
+def counts(lines: list[Mapping[str, Any]]) -> dict[str, int]:
+    records = [r for r in lines if not r.get("left_out")]  # a page that was not read does not count as one that was
+    return {"records": len(records), "left_out": len(lines) - len(records), "lines": len(lines), "documents": len({r["document_url"] for r in records}),
             "section_signs": sum(p["text"].count("§") for r in records for p in r["passages"])}
 
 
@@ -264,8 +354,48 @@ def too_short(name: str, now: Mapping[str, int], before: Mapping[str, int] | Non
     """Why a list is taken to be short, or None. Fewer than four fifths of what the copy from before holds is short."""
     if now["records"] < FEWEST[name]:
         return f"{now['records']} records; the build needs at least {FEWEST[name]}"
-    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in now if now[k] < LEAST_KEPT * before[k]] if before else []
+    fell = [f"{now[k]} {k.replace('_', ' ')}, {before[k]} before" for k in ("records", "documents", "section_signs") if now[k] < LEAST_KEPT * before[k]] if before else []
     return "far fewer than before: " + "; ".join(fell) if fell else None
+
+
+def rules_sha256(modules: tuple[str, ...]) -> str:
+    """A checksum of the code that makes a record of a page: the connector's, the cut above, the citation reader it follows,
+    and what may be quoted (issue #456): those rules, and what each publisher's documents are to them."""
+    digest = hashlib.sha256(importlib.metadata.version("beautifulsoup4").encode("utf-8"))
+    for path in [Path(__file__), Path(citedin.__file__), Path(modeltext.__file__), Path(quoting.__file__), *(Path(str(importlib.import_module(m).__file__)) for m in modules)]:
+        digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    digest.update(repr([(p.input, p.letters, p.from_pdf, p.paragraphs) for p in PUBLISHERS.values()]).encode("utf-8"))
+    return digest.hexdigest()
+
+
+def known_pages(entry: Mapping[str, Any] | None, body: bytes | None, rules: str, today: str) -> dict[str, dict[str, Any]]:
+    """What the copy from before knows of each page. Nothing when it was read by other rules, or every page is due to be read."""
+    if not entry or not body or entry.get("rules") != rules or "full_read_on" not in entry:
+        return {}
+    if (date.fromisoformat(today) - date.fromisoformat(entry["full_read_on"])).days >= FULL_READ_DAYS:
+        return {}
+    records = {r["page_url"]: r for r in map(json.loads, body.decode("utf-8").splitlines())}
+    return {address: {**page, "record": records[address]} for address, page in entry["pages"].items() if address in records}
+
+
+def page_days(records: list[Mapping[str, Any]], before: bytes | None, had: Mapping[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """For each page, the day it was last fetched, and the day a fetch first gave what it says now. A page that was listed and
+    not read (``left_out``) has neither."""
+    def says(record: Mapping[str, Any]) -> dict[str, Any]:
+        return {k: v for k, v in record.items() if k != "provenance"}
+
+    old = {_page(r): says(r) for r in map(json.loads, (before or b"").decode("utf-8").splitlines())}
+    old_days = (had or {}).get("pages", {})
+    days = {}
+    for record in (r for r in records if not r.get("left_out")):
+        address, fetched = _page(record), record["provenance"]["retrieved_at"][:10]
+        same = address in old and old[address] == says(record)
+        days[address] = {"fetched_on": fetched, "changed_on": (old_days.get(address, {}).get("changed_on") or (had or {})["fetched_on"]) if same else fetched}
+    return days
+
+
+def _page(record: Mapping[str, Any]) -> str:
+    return record.get("page_url") or record["document_url"]
 
 
 def _lines(records: list[Mapping[str, Any]]) -> bytes:
@@ -277,10 +407,20 @@ def pack(index: Mapping[str, Any], files: Mapping[str, bytes]) -> bytes:
     inner = io.BytesIO()
     with tarfile.open(fileobj=inner, mode="w", format=tarfile.USTAR_FORMAT) as tar:
         for name, body in {INDEX: (json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"), **files}.items():
+            if name in PACKED:
+                name, body = f"{name}.gz", gzip.compress(body, mtime=0)
             entry = tarfile.TarInfo(name)
             entry.size = len(body)
             tar.addfile(entry, io.BytesIO(body))
     return gzip.compress(inner.getvalue(), mtime=0)
+
+
+def _whole(packed: bytes) -> bytes:
+    with gzip.GzipFile(fileobj=io.BytesIO(packed)) as whole:
+        found = whole.read(MOST_SOURCE_BYTES + 1)
+    if len(found) > MOST_SOURCE_BYTES:
+        raise NotWhole(f"a source of the copy unpacks to more than {MOST_SOURCE_BYTES} bytes")
+    return found
 
 
 def unpack(packed: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
@@ -303,7 +443,7 @@ def unpack(packed: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
             files = {}
             for source in SOURCES:
                 if entry := index["sources"].get(source.input):
-                    found = body(f"{source.input}.jsonl")
+                    found = _whole(body(f"{source.input}.jsonl.gz")) if source.packed else body(f"{source.input}.jsonl")
                     if (len(found), hashlib.sha256(found).hexdigest()) != (entry["bytes"], entry["sha256"]):
                         raise NotWhole(f"{source.input}.jsonl does not have the size and checksum the index gives")
                     date.fromisoformat(entry["fetched_on"])
@@ -326,13 +466,21 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
     for source in sources:
         name, file, had = source.input, f"{source.input}.jsonl", old["sources"].get(source.input)
         try:
-            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked)
+            earlier = ([json.loads(line) for line in old_files[file].decode("utf-8").splitlines()] if had else [],) if source.whole else ()
+            rules = rules_sha256(source.delta) if source.delta else None
+            known = known_pages(had, old_files.get(file), rules, today) if rules else {}
+            manifest = source.read(work / "full", work / "cache" / source.site.split("//")[1], asked, *earlier, **({"known": known} if rules else {}))
             if not manifest["ok"]:
                 raise Refused("a check of the connector failed: " + "; ".join(manifest["failures"]))
-            records = [stored_record(json.loads(line), PUBLISHERS[name].letters) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            full = [json.loads(line) for line in (work / "full" / file).read_text("utf-8").splitlines()]
+            unchanged = set(manifest.get("pages_unchanged", ()))  # these are records of the copy, cut already
+            records = [r if source.whole or _page(r) in unchanged else stored_record(r, PUBLISHERS[name].letters, PUBLISHERS[name].from_pdf, PUBLISHERS[name].paragraphs) for r in full]
             now = counts(records)
             if (why := too_short(name, now, None if accept == name else had and had["counts"])) is not None:
                 raise Refused(why)
+            pages = page_days(records, old_files.get(file), had)
+            if rules:
+                pages = {address: {**days, **manifest["page_facts"][address]} for address, days in pages.items()}
         except Exception as error:  # whatever went wrong, the copy from before stands, and the other sources are still read
             index["not_read"][name] = " ".join(f"{type(error).__name__}: {error}".split())[:300]
             if had:
@@ -340,7 +488,11 @@ def fetch(before: bytes | None, work: Path, today: str, sources: tuple[Source, .
             continue
         body = _lines(records)
         index["sources"][name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "counts": now, "fetched_on": manifest["retrieved_at"][:10],
-                                  "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"]}
+                                  "connector": f"{manifest['connector']} {manifest['connector_version']}", "attribution": manifest["attribution"],
+                                  "reuse_basis": PUBLISHERS[name].reuse_basis if name in PUBLISHERS else REUSE_BASIS[name]}
+        if rules:
+            index["sources"][name] |= {"rules": rules, "full_read_on": had["full_read_on"] if had and unchanged else today}
+        index["sources"][name] |= {"pages": pages, "pages_not_asked_for": len(unchanged)}
         files[file] = body
     return (pack(index, files) if files else None), index["not_read"]
 
@@ -375,7 +527,9 @@ def report(index: Mapping[str, Any], today: str) -> list[str]:
             lines.append(f"{source.input}: NOT IN THE COPY; the build is made without it" + (f" ({why})" if why else ""))
             continue
         days = (date.fromisoformat(today) - date.fromisoformat(entry["fetched_on"])).days
-        lines.append(f"{source.input}: {entry['counts']['records']} records, fetched {entry['fetched_on']}, {days} days ago"
+        not_read = entry["counts"].get("left_out")  # a copy from before issue #694 does not say
+        lines.append(f"{source.input}: {entry['counts']['records']} records" + (f" and {not_read} listed and not read" if not_read else "") + f", fetched {entry['fetched_on']}, {days} days ago"
+                     + (f"; {entry['pages_not_asked_for']} pages had not changed and were not asked for" if entry.get("pages_not_asked_for") else "")
                      + (f"; OLD: more than {OLD_DAYS} days" if days > OLD_DAYS else "") + (f"; the last run kept it from before ({why})" if why else ""))
     return lines
 

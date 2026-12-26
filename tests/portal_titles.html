@@ -17,8 +17,8 @@ async function one(hash) {
   for (let i = 0; i < 100 && (!view.childElementCount || /^Henter/.test(view.innerText)); i++) await wait(50);
   await wait(100);
   const named = view.getAttribute("aria-labelledby"), h1 = [...view.querySelectorAll("h1")];
-  const out = { hash, title: doc.title, h1: h1.map(h => h.textContent), named: named ? doc.getElementById(named).textContent : null, live: view.getAttribute("aria-live"),
-    focus: doc.activeElement === view ? "view" : doc.activeElement.tagName.toLowerCase(), q: doc.getElementById("q").value, duty: !!doc.getElementById("liste-plikt") };
+  const out = { hash, after: h1[0] && h1[0].nextElementSibling ? h1[0].nextElementSibling.textContent : null, listFrom: (view.querySelector(".ready .sources") || {}).textContent || null, title: doc.title, h1: h1.map(h => h.textContent), named: named ? doc.getElementById(named).textContent : null, live: view.getAttribute("aria-live"),
+    focus: doc.activeElement === view ? "view" : doc.activeElement.tagName.toLowerCase(), q: doc.getElementById("q").value, caveat: (doc.getElementById("ikke-minstenivaa") || {}).textContent || null, decisions: doc.querySelectorAll("[data-vedtak]").length, duty: !!doc.getElementById("liste-plikt") };
   frame.remove();
   return out;
 }
@@ -45,8 +45,18 @@ async function one(hash) {
   frame.contentWindow.location.hash = "search/section/barnehage*"; await wait(800);
   frame.contentWindow.location.hash = "feedback"; await wait(500);
   const form = { q: doc.getElementById("q").value, h1: doc.querySelector("#view h1").textContent };
+  // What a report says of the page: the one where "Si fra" was pressed or the text begun, never the form's own address. Nothing is sent.
+  const sent = [], inside = frame.contentWindow, real = inside.fetch.bind(inside), fields = doc.getElementById("feedback-form");
+  inside.fetch = (url, init) => url === "/api/feedback" ? (sent.push(JSON.parse(init.body)), Promise.resolve(new Response('{"number":1,"url":"https://github.com/"}', { status: 201 }))) : real(url, init);
+  const go = async hash => { inside.location.hash = hash; await wait(800); }, press = async () => { doc.querySelector('nav.second a[href="#feedback"]').click(); await wait(500); };
+  const start = () => { fields.elements.message.dispatchEvent(new FocusEvent("focusin", { bubbles: true })); fields.elements.message.value = "En melding fra testen"; };
+  const send = async () => { fields.elements.kind.value = "forslag"; fields.dispatchEvent(new Event("change")); fields.requestSubmit(); await wait(200); };
+  await go("bidra"); await press(); start(); await send();                                   // pressed on a page
+  await go("om-dataene"); start(); await send();                                            // written in the form at the foot of a page
+  await go("lover"); await press(); start(); await go("bidra"); start(); await send();       // begun on one page, sent from another
+  await go("utforsk"); await press(); start(); await send();                                // pressed in the view that lies over the page
   const failed = await one("form/finnes-ikke-i-bygget");
-  rows.push({ hash: "__walk", before, after, home, anchor, about, form, failed });
+  rows.push({ hash: "__walk", before, after, home, anchor, about, form, sent, failed });
   document.getElementById("found").textContent = JSON.stringify(rows);
 })();
 </script>

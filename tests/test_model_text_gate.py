@@ -66,7 +66,7 @@ def law_build(tmp_path: Path, drafts: list | None = None) -> Build:
     if drafts is not None:
         lines = tmp_path / "drafts.jsonl"
         lines.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts), "utf-8")
-        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence=None, licence_verified=False, attribution=""))
+        inputs.append(Input(name=modeltext.INPUT, path=str(lines), source="drafts", licence="Apache-2.0", licence_verified=False, attribution=""))
     build = Build(inputs)
     lawgraph.run(build, {})
     if drafts is not None:
@@ -176,6 +176,29 @@ def test_a_list_point_is_not_a_part_of_the_section_number(sources: Sources):
     assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven § 1 a).")] == [("1a",)]
     assert [m.numbers for m in sources.mentions("Etter prøveloven §§ 1 a), 2 og 4 b) skal kommunen sikre prøving.")] == [("1", "2", "4")]
     assert [m.numbers for m in sources.mentions("Kommunen skal sikre prøving (prøveloven §§ 1 og 2 a).")] == [("1", "2a")]
+
+
+def test_the_words_of_a_citation_end_where_its_number_does(sources: Sources):
+    """"§ 1 a" was tied to § 1a and quoted as "§ 1": the words stopped at the space before the letter (issue #384)."""
+    def read(text: str) -> list[tuple[str, tuple[str, ...]]]:
+        return [(m.text, m.numbers) for m in sources.mentions(text)]
+
+    assert read("kravet i prøveloven § 1 a står omtalt") == [("prøveloven § 1 a", ("1a",))]
+    assert read("kravet i prøveloven § 1a står omtalt") == [("prøveloven § 1a", ("1a",))]
+    assert read("kravet i prøveloven §§ 2 og 2 a står omtalt") == [("prøveloven §§ 2 og 2 a", ("2", "2a"))]
+    assert read("kravet i § 1 a står omtalt") == [("§ 1 a", ("1a",))]
+    # A letter in the chapter's place, written after a space, is part of the number too.
+    assert read("kravet i prøveloven § 4 A-2 står omtalt") == [("prøveloven § 4 A-2", ("4a-2",))]
+    # A word, or a point in a list, after the number is not: the words end as before.
+    assert read("kravet i prøveloven § 1 i dag") == [("prøveloven § 1", ("1",))]
+    assert read("Etter prøveloven § 1 a) skal kommunen sikre prøving.") == [("prøveloven § 1", ("1",))]
+
+
+def test_only_the_words_of_a_citation_reach_past_the_letter(sources: Sources):
+    """The place a reader goes on from is where it was, so nothing is tied that was not tied before (issue #384)."""
+    text = "kravet i prøveloven § 1 a står omtalt"
+    [found] = sources.mentions(text)
+    assert text[found.start:found.end] == "prøveloven § 1" and found.text == "prøveloven § 1 a"
 
 
 def test_a_long_run_of_parts_is_read_in_a_moment():
@@ -336,11 +359,55 @@ def test_a_ledd_of_a_section_divided_by_numbers_is_not_said_to_be_missing(tmp_pa
     assert check_draft(draft(claim("X.", "LOV-1946-12-13-22 § 6 sjette ledd"), question="Hva gjelder?"), real) == (None, ["ledd_not_in_section"])
 
 
+def test_the_ledd_of_a_section_numbered_in_the_margin_are_not_counted(tmp_path: Path):
+    """As in forskrift 2003-03-07-287 part II, which was said to have 1 ledd (QA on #517)."""
+    for part in ("1.", "a."):
+        margin = (f'<article class="marginIdArticle"><span class="data-marginOriginalId">{part}</span><article class="legalP">Første.</article>'
+                  '<article class="legalP">Andre.</article></article>')
+        start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+        html = WAR_PENSIONS[:start] + '<article class="legalP">Innledning.</article>' + margin + WAR_PENSIONS[start:].replace("numberedLegalP", "defaultP")
+        assert [s["ledd"] for s in real_law(tmp_path, html).sections.values()] == [0]
+
+
 def test_a_part_written_in_brackets_is_a_ledd(tmp_path: Path):
     bracketed = WAR_PENSIONS
     for n in "1234":
         bracketed = bracketed.replace(f">{n}. ", f">({n}) ")
     assert [s["ledd"] for s in real_law(tmp_path, bracketed).sections.values()] == [4]
+
+
+def in_parts(tmp_path: Path, *parts: str) -> list[int]:
+    """The ledd counted in a section with these numbered parts. A "|" starts a ``legalP`` inside the part."""
+    def part(text: str) -> str:
+        own, *inside = text.split("|")
+        return '<article class="numberedLegalP">' + own + "".join(f'<article class="legalP">{one}</article>' for one in inside) + "</article>"
+    start = WAR_PENSIONS.index('<article class="numberedLegalP"')
+    html = WAR_PENSIONS[:start] + "".join(map(part, parts)) + "</article></main></body></html>"
+    return [s["ledd"] for s in real_law(tmp_path, html).sections.values()]
+
+
+@pytest.mark.parametrize("parts", [
+    ("5.1 Stedsutvikling: Det skal legges til rette for boliger.",),                      # forskrift 2025-01-24-69 part 5
+    ("2. Partene skal sikre dette.", "3. Partene skal sikre mer."),
+    ("A. Er bare en del godkjent, skjer samordning.", "B. Ved samordning gjelder dette."),   # forskrift 1966-12-31-4089 § 1
+    ("«3. I tilfelle av alvorlig risiko skal myndigheten varsle.",),
+    ("(1) (Feriepengegrunnlaget)|Feriepenger beregnes av vederlaget.|Følgende inngår ikke.", "(2) (Den alminnelige prosentsats)|Arbeidstaker har rett til feriepenger."),   # ferieloven § 10
+    ("(1) Generelt|Bokstavene skal være like høye.", "(2) Luftfartøy lettere enn luft"),  # forskrift 2002-11-23-1332 § 4
+])
+def test_parts_with_another_number_or_a_heading_are_not_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
+    """The ledd stand inside such parts, and the count is not known (issue #522)."""
+    assert in_parts(tmp_path, *parts) == [0]
+
+
+@pytest.mark.parametrize("parts", [
+    ("(1) Navnet må ikke forveksles.|Når særlige grunner foreligger, kan navnet nektes.", "(2) Kongen kan gi forskrift."),   # partiloven § 3
+    ("(1) Banen skal merkes.", "*(2) Lysene skal være røde."),                           # an asterisk, forskrift 2006-07-06-968
+    ("(1) Styret oppnevner nemnda.", "2) Klagen skal være skriftlig."),                  # a bracket left out, forskrift 2024-10-24-3634 § 6-1
+    ("(1) Som selvstendig bolig regnes kun hus som<ul><li>innlagt vann</li></ul>|I boenhet der det bor flere, settes kravet til 20 kvadratmeter.", "(2) Bolig skal ha vann."),   # words before a list, forskrift 1999-11-19-1158 § 3-1-4
+    ("(1) Utregningene skal utføres.", "(2) Godkjenning av stabilitet:|Beregningene skal sendes inn."),   # one heading among ledd, forskrift 2011-02-08-130 § 9
+])
+def test_parts_in_brackets_are_still_counted_as_ledd(tmp_path: Path, parts: tuple[str, ...]):
+    assert in_parts(tmp_path, *parts) == [2]
 
 
 def test_a_law_that_is_not_in_the_data_is_never_called_repealed(sources: Sources):
@@ -376,7 +443,7 @@ def test_the_build_keeps_what_passes_and_logs_the_rest_without_its_words(tmp_pat
     assert failed(build) == []
     row, = build.rows("model_text")
     assert row["review_status"] == "unreviewed" and row["generated_by"] == {"model": "testmodell", "version": "1"}
-    assert row["mark"] == f"Svar fra KI (testmodell 1, {DAY}). Ikke validert."
+    assert row["mark"] == "Svar fra KI (testmodell 1, 21.12.2026). Ikke validert."
     assert build.notes["model_text"]["refused"] == [{"id": "d-2", "reasons": ["section_not_in_build"]}]
     assert "Hemmelig" not in json.dumps(build.notes) + json.dumps(build.checks)
     build.write(tmp_path / "builds")
@@ -401,14 +468,42 @@ def test_no_other_table_may_carry_model_text(tmp_path: Path):
     assert failed(build) == []
     build.add(Table(name="proposal", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
     modeltext.guard(build, {})
-    assert failed(build) == ["model text: no table but model_text carries generated_by, so none goes past the gate"]
+    assert failed(build) == ["model text: no table but model_text and those NOT_THROUGH_THE_GATE names carries generated_by, so none goes past the gate"]
+
+
+def test_the_gates_exceptions_are_one_list_with_a_reason_each_and_the_contract_has_it():
+    contract = (ROOT / "docs" / "contract" / "CONTRACT.md").read_text("utf-8")
+    for name, reason in modeltext.NOT_THROUGH_THE_GATE.items():
+        assert reason.strip() and f"`{name}` is named in `NOT_THROUGH_THE_GATE`" in contract, name
+    assert set(modeltext.OTHER_KINDS.values()) <= set(modeltext.NOT_THROUGH_THE_GATE) == set(modeltext.MARKS_HELD_BY)
+
+
+def test_every_table_of_every_step_that_carries_generated_by_is_through_the_gate_or_in_the_list():
+    import importlib
+    import pkgutil
+
+    from ogl_publish import steps
+
+    tables = {t.name: t for m in pkgutil.iter_modules(steps.__path__) for t in getattr(importlib.import_module(f"ogl_publish.steps.{m.name}"), "TABLES", ())}
+    marked = {name for name, t in tables.items() if any(c.name == "generated_by" for c in t.columns)}
+    assert marked == {"model_text", *modeltext.NOT_THROUGH_THE_GATE}
+
+
+@pytest.mark.parametrize("own_check, stopped", [(None, True), (False, True), (True, False)])
+def test_the_list_of_systems_may_say_which_model_wrote_it_only_while_its_own_check_passes(tmp_path: Path, own_check, stopped: bool):
+    build = law_build(tmp_path)
+    build.add(Table(name="service_solution", description="", key=("id",), columns=(Column("id"), Column("generated_by", "json"))), [])
+    if own_check is not None:
+        build.check(modeltext.MARKS_HELD_BY["service_solution"], own_check)
+    modeltext.guard(build, {})
+    assert any(name.startswith("model text: no table but") for name in failed(build)) is stopped
 
 
 def test_the_command_runs_the_gate_and_the_guard(tmp_path: Path, monkeypatch, capsys):
     """The steps that read the packs are left out; what is tested is that --model-drafts reaches the gate and the guard is always run."""
-    from ogl_publish.steps import changedsections, changes, euacts, screening
+    from ogl_publish.steps import changedsections, changes, changetexts, comingchanges, euacts, screening
 
-    for step in (changedsections, changes, euacts, screening):
+    for step in (changedsections, changes, changetexts, comingchanges, euacts, screening):
         monkeypatch.setattr(step, "run", lambda build, options: None)
     law_build(tmp_path, [draft(), draft(claim("X.", "prøveloven § 99"), id="d-2")])
     base = ["build", "--corpus-graph", str(tmp_path / "graph.json"), "--laws", str(tmp_path / "graph.json"), "--forskrifter", str(tmp_path / "graph.json"),

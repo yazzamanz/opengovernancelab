@@ -1,0 +1,294 @@
+"""The build basis of a service, put together for a reader or an AI agent: one object, and the same as a Markdown brief.
+
+The step ``steps.buildbasis`` says what the build has for each service. Here the words are fetched: the sections in full,
+the regulations, the rundskriv that name them, SSB's figures and the known systems. ``brief`` writes all of it as one text
+a person can hand to a team or to an AI agent. It is the same text for every reader and is made by code from the
+same object; no model is called. A service nobody has written a basis for gets a brief that says so and asks for the
+rules to be written first, with sources, before anything is built.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from collections.abc import Mapping
+from typing import Any
+
+from ogl_ontology.services.build_basis import LEGAL
+from ogl_ontology.services.compliance import FORMAT, WHAT, fingerprint
+
+from .api import BUILD_BASIS_TABLES, ApiError, _has_table, section_head
+from .modeltext import day_nb
+
+OPTIONAL = ("kostra_function", "rundskriv_comment")
+PART_NB = {"definition": "Hva tjenesten er", "sections": "Lovtekst", "regulations": "Forskrifter", "guidance": "Rundskriv og veiledning", "rules": "Forretningsregler",
+           "data_needed": "Data og registre", "process": "Saksgang", "costs": "Kostnad", "solutions": "Løsninger som finnes", "tests": "Testtilfeller med fasit"}
+STATE_NB = {"have": "har", "partly": "delvis", "none_found": "ikke funnet", "missing": "mangler"}
+KIND_NB = {"open_source": "åpen kildekode", "source_available": "koden er offentlig, lisensen er ikke lest", "shared_public": "felles offentlig løsning", "commercial": "kommersielt"}
+ORIGIN_NB = {"official": "fasit fra {source}", "worked_out": "regnet ut av KI-en etter reglene"}
+OUTSIDE_NB = {"other_matter": "gjelder en annen sak eller tjeneste", "organisation": "plikt for kommunen som ikke kan sjekkes i én sak", "other_body": "gjelder et annet organ",
+              "data_protection": "står under personvern", "wording": "innledning eller overskrift, ikke et krav"}
+FIRST = "service_type:redusert-foreldrebetaling-i-barnehage"   # the one to follow as a pattern
+
+
+def tables(db: sqlite3.Connection) -> tuple[str, ...]:
+    return BUILD_BASIS_TABLES + tuple(t for t in OPTIONAL if _has_table(db, t))
+
+
+def has(db: sqlite3.Connection) -> None:
+    if not _has_table(db, "service_build_basis"):
+        raise ApiError(404, "this build has no build basis for services")
+
+
+def slug(id_: str) -> str:
+    return id_.removeprefix("service_type:")
+
+
+def _solutions(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    return [dict(r, service_types=json.loads(r["service_types"]), generated_by=json.loads(r["generated_by"])) for r in map(dict, db.execute('SELECT * FROM "service_solution" ORDER BY place, ordinal'))]
+
+
+def overview(db: sqlite3.Connection) -> dict[str, Any]:
+    """Every service with the parts we have and miss, and every known system and catalogue."""
+    labels = {r["id"]: r for r in map(dict, db.execute('SELECT id, label, level, generated_by, drafted FROM "service_type"'))}
+    services = [{"id": r["service_type_id"], "label": labels[r["service_type_id"]]["label"], "level": labels[r["service_type_id"]]["level"], "parts": json.loads(r["parts"]),
+                 "has_basis": r["basis"] is not None, "quotes": r["quotes"], "quotes_not_found": len(json.loads(r["quotes_not_found"])),
+                 "generated_by": json.loads(r["basis"])["generated_by"] if r["basis"] else None, "review_status": r["review_status"],
+                 "service_type_generated_by": json.loads(labels[r["service_type_id"]]["generated_by"]), "service_type_drafted": labels[r["service_type_id"]]["drafted"]}
+                for r in map(dict, db.execute('SELECT * FROM "service_build_basis" ORDER BY service_type_id'))]
+    everything = _solutions(db)
+    return {"services": services, **{name: [s for s in everything if s["place"] == place] for name, place in (("solutions", "solution"), ("shared_parts", "shared_part"), ("catalogues", "catalogue"))}}
+
+
+def _in_order(db: sqlite3.Connection, sql: str, ids: list[str]) -> list[dict[str, Any]]:
+    found = {r["id"]: r for r in map(dict, db.execute(sql.format(", ".join("?" * len(ids))), ids))} if ids else {}
+    return [found[i] for i in ids if i in found]
+
+
+def whole(db: sqlite3.Connection, id_: str) -> dict[str, Any] | None:
+    """Everything the build has for building one service, with the brief; None when there is no such service."""
+    row = db.execute('SELECT b.*, t.label, t.level, t.recipients, t.generated_by AS type_by, t.drafted FROM "service_build_basis" AS b JOIN "service_type" AS t ON t.id = b.service_type_id WHERE b.service_type_id = ?', (id_,)).fetchone()
+    if row is None:
+        return None
+    row = dict(row)
+    roles: dict[str, list[str]] = {}
+    for b in map(dict, db.execute('SELECT section_id, role FROM "service_type_basis" WHERE service_type_id = ? ORDER BY ordinal', (id_,))):
+        if b["section_id"] and b["role"] not in roles.setdefault(b["section_id"], []):
+            roles[b["section_id"]].append(b["role"])
+    section_ids = json.loads(row["section_ids"])
+    sections = [dict(s, roles=roles.get(s["id"], []), text_version=fingerprint(s["text"])) for s in _in_order(db, 'SELECT s.id, s.number, s.title, s.text, s.lovdata_url, s.document_id, d.title AS document_title, d.short_title AS document_short_title, '
+                                                                             'd.in_force_state FROM "section" AS s JOIN "document" AS d ON d.id = s.document_id WHERE s.id IN ({})', section_ids)]
+    regulations = _in_order(db, 'SELECT id, title, short_title FROM "document" WHERE id IN ({})', json.loads(row["regulation_ids"]))
+    guidance = []
+    if _has_table(db, "rundskriv_comment") and section_ids:
+        marks = ", ".join("?" * len(section_ids))
+        guidance = [dict(r) for r in db.execute(f'SELECT section_id, issuer, rundskriv_title, document_kind, heading, section_url, last_changed, link_class, comment_characters FROM "rundskriv_comment" '
+                                                f'WHERE section_id IN ({marks}) ORDER BY issuer, rundskriv_title, id', section_ids)]
+    everything = _solutions(db)
+    basis = json.loads(row["basis"]) if row["basis"] else None
+    data = {"id": id_, "label": row["label"], "level": row["level"], "recipients": row["recipients"], "service_type_generated_by": json.loads(row["type_by"]), "service_type_drafted": row["drafted"], "review_status": row["review_status"], "parts": json.loads(row["parts"]),
+            "sections": sections, "regulations": regulations, "guidance": guidance, "functions": json.loads(row["functions"]), "basis": basis,
+            "quotes": row["quotes"], "quotes_not_found": json.loads(row["quotes_not_found"]),
+            "requirements_not_placed": json.loads(row["requirements_not_placed"]), "basis_version": fingerprint(basis) if basis else None,
+            "solutions": [s for s in everything if s["place"] == "solution" and id_ in s["service_types"]],
+            "shared_parts": [s for s in everything if s["place"] == "shared_part"], "catalogues": [s for s in everything if s["place"] == "catalogue"]}
+    return {**data, "brief": brief(data)}
+
+
+def _number(value: float | int) -> str:
+    text = f"{value:,.2f}".rstrip("0").rstrip(".") if isinstance(value, float) else f"{value:,}"
+    return text.replace(",", " ").replace(".", ",")
+
+
+def _cell(text: Any) -> str:
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def _document(s: Mapping[str, Any]) -> str:
+    return s["document_short_title"] or s["document_title"] or s["document_id"]
+
+
+def _sources(basis: Mapping[str, Any], rests_on: list[Mapping[str, Any]], lost: set[tuple[str, str]]) -> str:
+    """The sources of one claim: a law with its section and words, any other source by its number in the list at the end."""
+    order = {s["id"]: n for n, s in enumerate(basis["sources"], 1)}
+    out = []
+    for b in rests_on:
+        words = f"«{b['quote']}»" if b.get("quote") else b.get("note") or ""
+        gone = " **Sitatet står ikke lenger i paragrafen. Les den på nytt.**" if (b["source"], b.get("quote", "")) in lost else ""
+        out.append(f"[{order[b['source']]}]" + (f" {section_head(b['section'])}" if b.get("section") else "") + (f": {words}" if words else "") + gone)
+    return "; ".join(out)
+
+
+def _task(data: Mapping[str, Any]) -> list[str]:
+    start = ["## Oppdraget", ""]
+    if data["basis"]:
+        return start + [
+            "Du er en KI-agent eller et team som skal lage en prototype av tjenesten. Alt du trenger for å begynne, står under.", "",
+            "1. Bygg regnemotoren først. Hver regel har et nummer. Bruk nummeret i koden, så en jurist kan finne igjen regelen.",
+            "2. Legg satsene inn som data med datoer, ikke i koden.",
+            "3. Kjør alle testtilfellene. Alle må gi riktig svar før du lager skjermbilder.",
+            "4. Send saken til en saksbehandler der regelen sier det. Ikke la systemet avgjøre skjønn.",
+            "5. Bruk bare syntetiske personer. Ikke koble til ekte registre i en prototype.",
+            "6. Vis regnestykket og kilden for hvert vedtak.",
+            "7. Se på løsningene som finnes før du bygger nytt.",
+            "8. Er kildene tause, bruk valgene V1, V2 og videre i en prototype, og vis i løsningen at det er et valg. Er noe annet uklart, skriv det ned og spør den som ga deg oppdraget. Ikke finn på regler.",
+            "9. Skriv ned det du manglet i grunnlaget, så det kan rettes.",
+            "10. La systemet skrive en samsvarslogg for hver sak, slik det står under «Samsvarsloggen». En annen agent enn deg skal kontrollere den.", ""]
+    return start + [
+        "**Denne tjenesten kan ikke bygges ennå.** Ingen har skrevet ned forretningsreglene. Første oppdrag til en KI-agent eller et team er å skrive grunnlaget, ikke koden.", "",
+        "1. Les lovteksten, forskriftene og veiledningen under.",
+        f"2. Skriv reglene i samme format som mønstertjenesten: `build_basis/{slug(FIRST)}.json`.",
+        "3. Gi hver regel en kilde, og ordrett sitat når kilden er en lov eller forskrift.",
+        "4. Finn satser med dato, registrene dataene ligger i, og hvem som avgjør.",
+        "5. Lag testtilfeller. Bruk offentlige regneeksempler som fasit der de finnes. Prøv å bryte hver regel: gir en feil i regelen fortsatt riktig svar på alle testene, mangler det en test.",
+        "6. Skriv feltene i søknaden, statusene i en sak, innholdet i brevet, hvem som skal uttale seg, det kommunen selv må bestemme, og eksempeldata, også for feil og manglende svar.",
+        "7. Skriv ned det kildene er uenige om, og det du ikke fant. Må en prototype velge noe der kildene er tause, skriv valget, grunnen og hvem som avgjør.",
+        "8. La en fagperson lese grunnlaget før noe bygges.", ""]
+
+
+def _basis_text(data: Mapping[str, Any]) -> list[str]:
+    b = data["basis"]
+    lost = {(q["source"], q["quote"]) for q in data["quotes_not_found"]}
+    src = lambda item: _sources(b, item["basis"], lost)   # noqa: E731
+    d = b["definition"]
+    out = ["## Hva tjenesten er", "", b["summary"], "", f"- **Formål:** {d['purpose']}", f"- **Hvem får den:** {d['recipients']}", f"- **Starter når:** {d['starts_when']}",
+           f"- **Slutter med:** {d['ends_with']}", f"- **Ikke med:** {d['not_included']}", "", "## Ord", ""]
+    out += [f"- **{t['term']}:** {t['meaning']} Kilde: {src(t)}" for t in b["terms"]] + ["", "## Satser", "", "| Sats | Id | Verdi | Enhet | Gjelder | Kilde |", "|---|---|---|---|---|---|"]
+    for p in b["parameters"]:
+        for v in p["values"]:
+            when = (f"fra {v['from']}" if v.get("from") else "alltid") + (f" til {v['to']}" if v.get("to") else "")
+            out.append("| " + " | ".join(_cell(c) for c in (p["label"], f"`{p['id']}`", _number(v["value"]), p["unit"], when, src(p))) + " |")
+    out += ["", "## Data tjenesten trenger", ""]
+    out += [f"- **{x['label']}.** Hentes fra: {x['from_where']}. Tilgang: {x['access'].rstrip('.')}. Brukes i {', '.join(x['used_by'])}. Kilde: {src(x)}" for x in b["data_needed"]]
+    out += ["", "## Forretningsregler", "", "Reglene står i den rekkefølgen de brukes. «System» betyr at regelen kan kjøres automatisk. «Person» betyr at en saksbehandler avgjør.", ""]
+    for r in b["rules"]:
+        out += [f"### {r['id']} {r['title']} ({'person' if r['decided_by'] == 'person' else 'system'})", "", r["text"], ""]
+        if r.get("formula"):
+            out += [f"`{r['formula']}`", ""]
+        out += [f"Kilde: {src(r)}", "", f"Kontroll: {r['control']['ask']}" + (f" Systemet må vise: {', '.join(f'`{e}`' for e in r['control']['evidence'])}." if r["control"]["evidence"] else "")
+                + (" Fristen kontrolleres mot datoen i `done_on`." if r["control"].get("on_time") else ""), "", f"Tester: {', '.join(t['id'] for t in b['tests'] if r['id'] in t['rules']) or 'ingen. Regelen prøves bare med kontrollen.'}", ""]
+    out += _requirements(data) + ["## Saksgang", ""] + [f"{s['step']}. **{s['title']}** ({s['who']}). {s['does']} Regler: {', '.join(s['rules'])}." for s in b["process"]]
+    out += ["", "## Søknaden", "", "| Felt | Id | Type | Må fylles ut | Hentes fra | Regler | Merk |", "|---|---|---|---|---|---|---|"]
+    out += ["| " + " | ".join(_cell(c) for c in (f["label"], f"`{f['id']}`", f["type"], "ja" if f["required"] else "nei", f["filled_from"], ", ".join(f["rules"]), f.get("note") or "")) + " |" for f in b["application"]]
+    label = {s["id"]: s["label"] for s in b["statuses"]}
+    out += ["", "## Statusene i en sak", "", "| Status | Id | Hvem | Hva skjer | Kan gå til |", "|---|---|---|---|---|"]
+    out += ["| " + " | ".join(_cell(c) for c in (s["label"], f"`{s['id']}`", s["who"], s["does"], ", ".join(label[n] for n in s["next"]) or "slutt")) + " |" for s in b["statuses"]]
+    out += ["", "## Brevet", ""] + [f"- {'Må med' if x['required'] else 'Når det passer'}: {x['text']} Kilde: {src(x)}" for x in b["letter"]]
+    if b["statements"]:
+        out += ["", "## Hvem som skal uttale seg", "", "| Hvem | Id | Må høres | Når | Frist | Om hva | Regler | Kilde |", "|---|---|---|---|---|---|---|---|"]
+        out += ["| " + " | ".join(_cell(c) for c in (x["who"], f"`{x['id']}`", "ja" if x["required"] else "nei", x["when"], x["deadline"], x["asks_about"], ", ".join(x["rules"]), src(x))) + " |" for x in b["statements"]]
+    if b["local_settings"]:
+        out += ["", "## Dette må kommunen selv bestemme", "", "Legg dette inn som innstillinger per kommune, med dato, ikke i koden.", ""]
+        out += [f"- **{x['label']}** (`{x['id']}`, {'må settes før start' if x['needed'] else 'kan settes'}). Til kommunen har bestemt: {x['default']} Brukes i {', '.join(x['rules'])}. Kilde: {src(x)}" for x in b["local_settings"]]
+    out += ["", "## Dette avgjør mennesker", ""] + [f"- {x}" for x in b["human_decisions"]]
+    out += ["", "## Personvern og krav til automatisering", ""] + [f"- {x['text']} Kilde: {src(x)}" for x in b["data_protection"]]
+    out += ["", "## Der kildene er uenige", ""]
+    for c in b["conflicts"]:
+        out += [f"### {c['title']}", "", c["text"], "", f"Forslag fra KI: {c['suggestion']} Avgjøres av: {c['who_decides']} Kilde: {src(c)}", ""]
+    out += ["## Valg en prototype kan bruke", "", "Kildene sier ikke noe om dette. Valgene er KI-ens forslag, ikke regler. De må avgjøres før tjenesten brukes på ordentlig.", ""]
+    out += [f"- **{c['id']} {c['title']}.** {c['choice']} Hvorfor: {c['because']} Avgjøres av: {c['who_decides']} Gjelder {', '.join(c['rules'])}." for c in b["choices"]] + [""]
+    out += ["## KI-ens innspill på tvers av kildene", ""] + [f"- **{i['title']}.** {i['text']} Kilde: {src(i)}" for i in b["insights"]]
+    out += ["", "## Dette mangler", ""] + [f"- {m}" for m in b["missing"]]
+    titles = {s["id"]: s["title"] for s in b["sources"]}
+    out += ["", "## Oppslag", ""] if b["lookups"] else [""]
+    for x in b["lookups"]:
+        out += [f"### {x['label']} (`{x['id']}`, per {x['as_of']})", "", x["text"], ""]
+        out += [f"- `{g['value']}`: {g['label']}" + (f" ({len(g['codes'])}). Kommunenummer: {', '.join(g['codes'])}" if g["codes"] else "") for g in x["groups"]] + ["", f"Kilde: {src(x)}", ""]
+    out += ["## Eksempeldata", "", "Alt er oppdiktet. Bruk disse svarene i stedet for ekte registre.", ""]
+    for x in b["sample_data"]:
+        whose = "Formatet følger utgiverens spesifikasjon." if x["format"] == "official" else ""
+        out += [f"### {x['system']}: {x['case']}", "", f"{x['means']} {whose}".strip(), "", "```json", json.dumps({"request": x["request"], "response": x["response"]}, ensure_ascii=False), "```", "", f"Kilde: {src(x)}", ""]
+    out += ["## Feltene i testene", ""] + [f"- `{x['field']}`: {x['means']}" for x in b["test_format"]]
+    out += ["", "## Testtilfeller", "", "`kind` sier hvilken regel testen prøver, og hvilke felt den har.", "", "| Id | Test | `kind` | Gitt | Forventet | Fasit | Regler |", "|---|---|---|---|---|---|---|"]
+    for t in b["tests"]:
+        origin = ORIGIN_NB[t["origin"]].format(source=titles.get(t.get("source")))
+        out.append("| " + " | ".join(_cell(c) for c in (t["id"], t["title"], f"`{t['kind']}`", f"`{json.dumps(t['given'], ensure_ascii=False)}`", f"`{json.dumps(t['expect'], ensure_ascii=False)}`", origin, ", ".join(t["rules"]))) + " |")
+    return out + [""] + _log(data)
+
+
+def _requirements(data: Mapping[str, Any]) -> list[str]:
+    """What the sources require, each with the rules that carry it or why none does."""
+    b, order = data["basis"], {s["id"]: n for n, s in enumerate(data["basis"]["sources"], 1)}
+    out = ["## Krav i kildene", "", "Hver setning med et ord som «skal», «må» eller «senest» i paragrafene grunnlaget viser til, og det rundskriv, veiledere og håndbøker krever. "
+           "Fra lov står ordene i loven. Fra andre kilder står KI-ens korte versjon først og så kildens egne ord. Er de uenige, gjelder kilden.", "", "| Kilde | Krav | Regler |", "|---|---|---|"]
+    for q in b["requirements"]:
+        where = f"[{order[q['source']]}]" + (f" {section_head(q['section'])}" if q.get("section") else "")
+        out.append(f"| {where} | {_cell(q.get('quote') or q['says'] + ''.join(f' «{w}»' for w in q.get('words', [])))} | {', '.join(q['rules']) if q.get('rules') else 'Utenfor: ' + OUTSIDE_NB[q['outside']]} |")
+    if data["requirements_not_placed"]:
+        out += ["", "**Disse setningene i loven er ikke plassert ennå. Les dem før du bygger:**", ""] + [f"- {x['sentence']} (`{x['section_id']}`)" for x in data["requirements_not_placed"]]
+    return out + [""]
+
+
+def _log(data: Mapping[str, Any]) -> list[str]:
+    """The compliance log a system must write, with one record made from this basis, and what the check looks for."""
+    b = data["basis"]
+    rule = next((r for r in b["rules"] if r["decided_by"] == "system" and any(r["id"] in t["rules"] for t in b["tests"])), b["rules"][0])
+    test = next((t for t in b["tests"] if rule["id"] in t["rules"]), b["tests"][0])
+    legal = {s["id"] for s in b["sources"] if s["kind"] in LEGAL}
+    record = {
+        "record_format": FORMAT, "id": "SYNTETISK-SAK-1", "system": {"name": "navnet på systemet", "version": "1.0"}, "service_type": data["id"], "basis_version": data["basis_version"], "happened_on": "2027-01-15",
+        "steps": [next(s["step"] for s in b["process"] if rule["id"] in s["rules"])],
+        "rules": [{"rule": rule["id"], "result": "applied", "decided_by": "system", "calculation": 0, "facts": ["navnet på en opplysning"], "evidence": {e: "det systemet viser" for e in rule["control"]["evidence"]},
+                   "basis": [{"source": x["source"], **({"section": x["section"], "text": "text_version for paragrafen i JSON-filen"} if x["source"] in legal else {})} for x in rule["basis"][:1]]}],
+        "calculations": [{"kind": test["kind"], "given": test["given"], "result": test["expect"]}],
+        "facts": [{"name": "navnet på en opplysning", "from": "registeret eller personen den kom fra", "fetched_on": "2027-01-15"}], "previous": None, "hash": "fingeravtrykket av posten uten dette feltet"}
+    return ["## Samsvarsloggen", "", "Systemet skriver én post for hver gang noe avgjøres, regnes ut eller sendes. Posten sier hvilke regler som er brukt, hvilken paragraf som ligger bak, hvilke opplysninger som er brukt, "
+            "hva som gikk inn i regnestykket og hva som kom ut, og hvem som avgjorde. Prosjektets kontroll leser loggen, regner alt ut på nytt og skriver samsvarsrapporten. Systemet kontrollerer altså ikke seg selv.", "",
+            "**En grønn rapport beviser ikke at loven er fulgt.** Den viser at sakene følger reglene i dette grunnlaget, og reglene er ikke validert av en fagperson.", "",
+            "- `steps` er stegene i saksgangen posten gjelder. Alle reglene i stegene skal være med.",
+            "- `result` er `applied` når regelen er brukt, `not_relevant` når den ikke gjelder saken (skriv hvorfor i `reason`), og `sent_to_person` når systemet stoppet og sendte saken videre.",
+            "- `decided_by` er `system` eller `person`. For `person` skal `role` og `reason` være med. Skriv rollen, aldri navnet.",
+            "- `basis` er kildene bak regelen med samme navn som i grunnlaget. Vis bare til regler som gjaldt den dagen. `text` er `text_version` fra paragrafen i JSON-filen, så det synes hvilken utgave av loven systemet brukte.",
+            "- `calculation` er nummeret i `calculations`, fra 0. `kind`, `given` og `result` har samme form som testene over.",
+            "- `evidence` er det kontrollen av regelen ber systemet vise.",
+            "- Sier et svar `allowed`, `may_be_decided` eller `told_in_time` er `false`, skal saken stoppe. Sett `stopped` til `true` på regelen.",
+            "- `hash` er SHA-256 av posten uten `hash`, skrevet som JSON med nøklene i alfabetisk rekkefølge, uten mellomrom, og med hele tall uten desimaler. `previous` er `hash` fra posten før. Da synes det hvis én post er endret eller fjernet. Den som kan skrive hele loggen på nytt, kan skjule en endring. Lagre derfor den siste `hash` hver dag et sted systemet ikke kan skrive.",
+            "- `basis_version` står øverst i JSON-filen. Loggen skal ikke ha navn eller fødselsnummer. Den kan ha inntekt og annet om en person, så den blir i kommunen. Rapporten har ikke tallene fra sakene, unntatt der et svar er feil.", "",
+            "```json", json.dumps(record, ensure_ascii=False, indent=1), "```", "", "Kontrollen kan finne dette:", ""] + [f"- `{code}` ({'brudd' if grade == 'breach' else 'ikke vist'}): {words}." for code, (grade, words) in WHAT.items()] + [""]
+
+
+def brief(data: Mapping[str, Any]) -> str:
+    """The whole basis as one Markdown text."""
+    b = data["basis"]
+    out = [f"# {data['label']}: grunnlag for å bygge tjenesten", ""]
+    if b:
+        out += [f"> **Utkast fra KI, ikke validert.** Skrevet av {b['generated_by']['model']} {b['generated_by']['version']}. Ingen fagperson eller jurist har lest det. "
+                f"{data['quotes'] - len(data['quotes_not_found'])} av {data['quotes']} sitater fra lov og forskrift er funnet ordrett i Lovdatas tekst i dette bygget.", ""]
+    else:
+        out += ["> **Utkast, ikke validert.** Satt sammen av et program fra det portalen har om tjenesten. Reglene er ikke skrevet ennå.", ""]
+    out += _task(data) + ["## Hva vi har, og hva som mangler", "", "| Del | Status | Antall |", "|---|---|---|"]
+    out += [f"| {PART_NB[p['part']]} | {STATE_NB[p['state']]} | {p['count'] if p['part'] != 'definition' else ''} |" for p in data["parts"]] + [""]
+    if b:
+        out += _basis_text(data)
+    else:
+        out += ["## Hva tjenesten er", "", f"{data['label']}. For: {data['recipients'] or 'ikke skrevet ned'}. Ytes av: {data['level']}.", "",
+                f"Navnet, mottakerne og paragrafene er skrevet av KI ({data['service_type_generated_by']['model']} {data['service_type_generated_by']['version']}, {day_nb(data['service_type_drafted'])}). Ikke validert.", ""]
+    out += ["## Kostnad", ""]
+    if b:
+        lost = {(q["source"], q["quote"]) for q in data["quotes_not_found"]}
+        out += [f"- {c['text']}" + (f" Kilde: {_sources(b, c['basis'], lost)}" if c["basis"] else "") for c in b["costs"]]
+    out += [f"- KOSTRA-funksjon {f['code']} {f['label']}: kommunene brukte {_number(round(f['net_operating_expenditure'] / 1000))} mill. kroner netto i {f['year']}. Tallet gjelder hele funksjonen, ikke bare denne tjenesten. Kilde: SSB, tabell 12367."
+            for f in data["functions"]] or ([] if b else ["Ingen tall funnet."])
+    listed = data["solutions"] + data["shared_parts"] + data["catalogues"]
+    written = sorted({f"{s['generated_by']['model']} {s['generated_by']['version']}" for s in listed})
+    out += ["", "## Løsninger som finnes", ""] + ([f"Utkast fra KI, ikke validert. Listen er skrevet av {', '.join(written)} og er ikke fullstendig.", ""] if listed else [])
+    out += [f"- **{s['title']}** ({s['owner']}, {KIND_NB[s['kind']]}{', ' + s['licence'] if s['licence'] else ''}). {s['does']}{' ' + s['note'] if s['note'] else ''} {s['url']}" for s in data["solutions"]] or ["Ingen funnet ennå. Det betyr ikke at det ikke finnes noen."]
+    if b and b.get("in_use"):
+        out += ["", b["in_use"]["text"], ""] + [f"- {name}: {n} kommuner" for name, n in b["in_use"]["counted"]]
+    out += ["", "Byggeklosser alle tjenester kan bruke:", ""] + [f"- **{s['title']}** ({s['owner']}). {s['does']} {s['url']}" for s in data["shared_parts"]]
+    out += ["", "Kataloger å lete videre i:", ""] + [f"- **{s['title']}** ({s['owner']}, {s['country']}). {s['does']}{' ' + s['note'] if s['note'] else ''} {s['url']}" for s in data["catalogues"]]
+    out += ["", "## Lovteksten", "", "Ordrett fra Lovdatas åpne filer."]
+    for s in data["sections"]:
+        out += ["", f"### {_document(s)} {section_head(s['number'])}" + (f" {s['title']}" if s["title"] and not s["title"].startswith("§") else ""), ""]
+        if s["in_force_state"] == "not_in_force":
+            out += ["**Ikke satt i kraft.**", ""]
+        out += [s["text"] or "Teksten er ikke i datagrunnlaget."] + (["", f"Adresse: {s['lovdata_url']}"] if s["lovdata_url"] else [])
+    out += ["", "## Forskrifter til paragrafene", ""] + ([f"- {r['title'] or r['id']} (`{r['id']}`)" for r in data["regulations"]] or ["Ingen funnet."])
+    out += ["", "## Rundskriv og veiledning som nevner paragrafene", ""]
+    seen = dict.fromkeys(f"- {g['issuer']}: {g['rundskriv_title'] or g['heading']}, «{g['heading']}»{' (' + g['last_changed'] + ')' if g['last_changed'] else ''}. {g['section_url']}" for g in data["guidance"])
+    out += list(seen) or ["Ingen funnet i kildene portalen leser." + (" De KI-en har lest, står i kildelisten under." if b else "")]
+    if b:
+        out += ["", "## Kilder", ""]
+        for n, s in enumerate(b["sources"], 1):
+            out.append(f"[{n}] {s['title']}. {s['publisher']}{', ' + s['dated'] if s.get('dated') else ''}. {s.get('url') or s['document']}. Lest {s['read_on']}.{' ' + s['state_note'] if s.get('state_note') else ''}\n")
+    return "\n".join(out).rstrip() + "\n"

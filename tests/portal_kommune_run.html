@@ -7,28 +7,69 @@ const open = async (hash, test) => { frame.contentWindow.location.hash = hash; a
 const type = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
 const groups = () => all("#k-tjenester details.servicegroup").filter(d => !d.hidden && words(d.querySelector("summary")) !== "Slik er listen laget")
   .map(d => ({ head: words(d.querySelector("summary")), open: d.open, shown: [...d.querySelectorAll("li")].filter(l => !l.hidden).map(l => words(l.querySelector("strong"))) }));
-const submit = () => at(".kommunevalg button").click();
+const submit = () => at(".kommunevalg button[type=submit]").click();
 async function run() {
   await new Promise(r => { frame.onload = r; frame.src = "index.html#kommune"; document.body.append(frame); });
   await wait(() => at("#kommune-velg") && at("#tjeneste-finn"), "the kommune page");
   const before = (a, b) => !!(a.compareDocumentPosition(b) & 4);
-  out.start = { h1: words(at("h1")), names: all("#kommune-navn option").map(o => o.value), first: before(at("#kommune-velg"), at(".stats")), banner: !!at(".workspace"), groups: groups(), hash: frame.contentWindow.location.hash };
+  out.start = { tiles: all(".stats .stat").map(t => words(t)), h1: words(at("h1")), names: all("#kommune-navn option").map(o => o.value), first: before(at("#kommune-velg"), at(".stats")), banner: !!at(".workspace"), groups: groups(), hash: frame.contentWindow.location.hash };
   out.together = { heads: all("#k-regnskap thead th").map(words), rows: all("#k-regnskap tbody tr").map(words) };
-  type(at("#kommune-velg"), "finnes ikke"); submit(); out.unknown = words(at(".kommunevalg [role=status]"));
-  type(at("#kommune-velg"), "osl"); submit(); await wait(() => /^Oslo/.test(words(at("h1")) || ""), "Oslo");
-  out.oslo = { hash: frame.contentWindow.location.hash, heads: all("#k-regnskap thead th").map(words), rows: all("#k-regnskap tbody tr").map(tr => [...tr.children].map(words)), link: at("#k-regnskap tbody a").getAttribute("href") };
+  type(at("#kommune-velg"), "finnes ikke"); submit(); out.unknown = words(at(".kommunevalg > [role=status]"));
+  type(at("#kommune-velg"), "osl"); submit(); await wait(() => words(at("h1")) === "Oslo", "Oslo");
+  const own = () => ({ heads: all("table.areas thead tr:last-child th").map(words), rows: all("table.areas tbody tr").map(tr => [...tr.children].map(words)), links: all("table.areas tbody a").map(a => a.getAttribute("href")) });
+  out.oslo = { hash: frame.contentWindow.location.hash, ...own(), sections: all("#view h2").filter(h => !h.closest("#k-alle-tjenester")).map(words), economy: all(".o-eco li").map(words), noWay: words(at("#k-veien")), warned: all(".o-watch li").map(words), folded: !at("#k-alle-tjenester").open, tables: all("#k-framover table").map(t => [...t.querySelectorAll("tbody tr")].map(tr => [...tr.children].map(words))) };
+  out.deadSource = await frame.contentWindow.eval(`(async () => { const held = (await api("/kommuner/0301")).data.brief, url = held.facts.find(f => /budsjett/.test(f.url)).url;
+    linksNoted.set(url, { verdict: "dead", http_status: 404, checked_on: "2026-12-22" }); const box = brief.draw(held, "Oslo"); linksNoted.delete(url);
+    return { links: [...box.querySelectorAll("a")].filter(a => a.href === url).length, said: box.querySelector(".ki-facts").textContent, marks: [...box.querySelectorAll(".ki-refs > span")].map(n => n.title) }; })()`);
+  out.shortNote = frame.contentWindow.eval("shortText()");
+  out.ki = { head: words(at(".ki-head")), foot: words(at(".ki-foot")), first: before(at(".ki"), at("table.areas")), kinds: all(".ki-points .ki-kind").map(words), options: all(".ki-options li > p:first-child").map(words),
+    links: all(".ki-refs a").map(a => a.href), unlinked: all(".ki-body .ki-kind").filter(k => !k.parentElement.querySelector(".ki-refs a")).length, buttons: all(".ki button").length, folds: all(".ki details:not(.proof-fold) > summary").map(words), grounds: all(".ki-points > li").map(li => words(li.querySelector("details.proof-fold"))), inside: words(at(".ki-in .proof")), firstOpen: !!at(".ki-points > li > ul.proof") };
+  out.saved = words(at("#view > [role=status]")); out.note = frame.contentWindow.eval("noteText()");
   await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
-  await open("kommune", () => /^Oslo/.test(words(at("h1")) || "")); out.remembered = frame.contentWindow.location.hash;
+  await open("kommune", () => words(at("h1")) === "Oslo"); out.remembered = frame.contentWindow.location.hash;
   type(at("#tjeneste-finn"), "eldre"); out.byName = { groups: groups(), says: words(at("#k-tjenester [role=status]")) };
   type(at("#tjeneste-finn"), "§ 2"); out.bySection = groups();
   type(at("#tjeneste-finn"), "romferd"); out.none = { groups: groups(), says: words(at("#k-tjenester [role=status]")), link: at("#k-tjenester a[href^='#search/']").getAttribute("href") };
   type(at("#tjeneste-finn"), ""); out.emptied = groups();
-  await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.forgotten = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
+  at(".follow").click(); out.follow = { pressed: at(".follow").getAttribute("aria-pressed"), says: words(at("#k-omrader [role=status]")), kept: frame.contentWindow.localStorage.getItem("lovgraf.folger") };
+  type(at("#kommune-velg"), "alsta"); submit(); await wait(() => words(at("h1")) === "Alstahaug", "Alstahaug");
+  out.other = { ki: !!at(".ki"), sections: all("#view h2").map(words), note: words(at("#view > .note")), kept: frame.contentWindow.localStorage.getItem("lovgraf.kommune"), economy: all(".o-eco li").map(words), gap: words(at("#k-okonomi details")), filter: at("#endringer-folger") && at("#endringer-folger").checked, followed: at(".follow").getAttribute("aria-pressed") === "true" };
+  out.otherShort = frame.contentWindow.eval("shortText()"); out.otherNote = frame.contentWindow.eval("noteText()");
+  // On a day when one of the build's hearings is open, what stands above the kommune's own picture.
+  const real = frame.contentWindow.Date.now; frame.contentWindow.Date.now = () => Date.parse("2020-04-01T12:00:00Z"); await open("service-types", () => /Tjenester kommunene/.test(words(at("h1")) || ""));
+  await open("kommune/1820", () => words(at("h1")) === "Alstahaug" && at("#k-horinger"));
+  out.openDay = { hearings: words(at("#k-horinger")), above: all("#view > *").filter(n => before(n, at(".outlook")) && !n.contains(at(".outlook"))).map(words).join(" "), button: all(".tabs button").map(words).find(w => /^Høringer/.test(w)) };
+  frame.contentWindow.Date.now = real;
+  await open("krav/service_area:proving", () => /hva ber loven/.test(words(at("h1")) || "")); out.demands = { h2: all("#view h2").map(words), h3: all("#view h3").map(words), duties: at("#view a[href^='#duties-doc/']") && words(at("#view a[href^='#duties-doc/']")) };
+  await open("kommune/alle", () => /^Hva må en kommune/.test(words(at("h1")) || "")); out.stillMine = frame.contentWindow.localStorage.getItem("lovgraf.kommune");
+  await open("kommune/9999", () => /9999/.test(words(at("h1")) || "")); out.notFound = { h1: words(at("h1")), choose: !!at("#kommune-velg"), tables: all("#view table, #view .stats, #view .ki").length, text: words(at("#view")) };
+  type(at("#kommune-velg"), "Ingensteds"); submit(); out.notFound.says = words(at("#kommune-velg").closest("form").querySelector(":scope > p[role=status]"));
+  type(at("#kommune-velg"), "alsta"); submit(); await wait(() => words(at("h1")) === "Alstahaug", "Alstahaug from the page that found nothing"); out.notFound.then = frame.contentWindow.location.hash;
   await open("", () => at("#rolle-kommuneleder"));
   const roles = () => ({ pressed: all(".roles button").filter(b => b.getAttribute("aria-pressed") === "true").map(words), header: at("#vis-som").value, focus: doc().activeElement.id, banner: words(at(".workspace .overline")) });
   out.roles = { names: all(".roles button").map(words), before: before(at(".roles"), at(".startsearch")), start: roles() };
-  at("#rolle-kommuneleder").click(); await wait(() => at(".workspace"), "the role's start page"); out.roles.chosen = roles();
-  await open("kommune/0301", () => at("#k-tjenester")); out.banner = words(at(".workspace .overline"));
+  at("#rolle-kommuneleder").click(); await wait(() => at(".workspace"), "the role's start page"); out.roles.chosen = roles(); out.open = words(at(".workspace a.open"));
+  await open("kommune/0301", () => at("#k-tjenester")); out.banner = words(at(".kommunehode .overline")); out.draftBesideTheName = !!at(".kommunehode h1").parentElement.querySelector(".merke-utkast");
+  all(".kommunevalg button").find(b => /^Glem/.test(words(b))).click(); out.forgotten = ["kommune", "kommune-navn", "folger"].map(k => frame.contentWindow.localStorage.getItem("lovgraf." + k));
+  // The row of ways to the parts of the page, on a phone: one line of words, not tall boxes.
+  frame.style.width = "375px"; const row = at(".tabs.row"); out.phoneRow = { heights: [...row.children].map(n => n.offsetHeight), sideways: doc().documentElement.scrollWidth - doc().documentElement.clientWidth }; frame.style.width = "1400px";
+  // The outlook needs every one of its services, which the small build does not have: a made-up kommune is drawn on the same page.
+  const w = frame.contentWindow, box = doc().createElement("div"); box.className = "outlook"; at("#view").replaceChildren(box);
+  const ages = { "1-5": 100, "6-15": 100, "16-18": 100, "19-66": 1000, "67-79": 100, "80+": 100 }, ahead = ["LLML", "MMMM", "HHMH"].flatMap(alternative => ["2030", "2040", "2050"].map(year => ({ alternative, year })));
+  const population = Object.entries(ages).flatMap(([g, n]) => [{ group_id: "group:age:" + g, series: "registered", year: "2026", residents: n }, ...ahead.map(f => ({ group_id: "group:age:" + g, series: f.alternative, year: f.year, residents: g === "80+" && f.year > "2030" ? n * 2 : n }))]);
+  const lines = ["barnevern", "helsestasjon-skolehelse", "barnehage", "grunnskole", "skolefritidsordning", "omsorg-aktivisering", "omsorg-hjemme", "omsorg-institusjon"].map(l => ({ cost_id: "cost:" + l, forecast: ahead.map(f => { const more = /omsorg/.test(l) && f.year > "2030" ? 1000 : 0; return { ...f, net_at_unchanged_cost_per_resident: 1000 + more, net_change: more }; }) }));
+  w.made = { whole: { population, key_figures: [] }, lines, name: "Oslo", code: "0301" }; w.eval("outlook.draw(document.querySelector('.outlook'), made)");
+  const head = () => words(at(".o-verdict h2")), way = out.outlook = { start: head(), warned: all(".o-watch h3").map(words), link: at(".o-watch a[href]").getAttribute("href"), note: w.eval("noteText()") };
+  // The box with figures over a picture: a tap or a resting mouse shows it, and it never stays behind when the reader moves on.
+  const boxed = () => !at(".o-tip").hidden, over = at(".outlook svg[aria-label*=' i dag, ']"), pointer = (node, kind, pointerType) => node.dispatchEvent(new w.PointerEvent(kind, { pointerType, bubbles: /down|up/.test(kind) }));
+  const tapped = () => { pointer(over, "pointerenter", "touch"); pointer(over, "pointerdown", "touch"); pointer(over, "pointerup", "touch"); pointer(over, "pointerleave", "touch"); return boxed(); };
+  const tip = out.tip = { tapped: tapped() }; w.dispatchEvent(new w.Event("scroll")); tip.scrolled = boxed();
+  tapped(); pointer(at("#view"), "pointerdown", "touch"); tip.elsewhere = boxed();
+  tapped(); doc().body.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); tip.escaped = boxed();
+  pointer(over, "pointerenter", "mouse"); tip.mouse = boxed(); pointer(over, "pointerleave", "mouse"); tip.left = boxed();
+  at(".o-years input[value='2030']").click(); way.year = head(); at(".o-years input[value='2040']").click();
+  at(".o-pack button").click(); way.packed = words(at(".o-result strong")); way.lead = words(at(".o-verdict .lead")); way.table = words(at("#k-veien caption"));
+  at(".o-reset").click(); way.reset = words(at(".o-result strong")); frame.style.width = "375px"; await new Promise(r => setTimeout(r, 100)); way.wide = doc().documentElement.scrollWidth - w.innerWidth; frame.style.width = "1400px";
   await open("service-area/service_area:proving", () => at("#kommune-filter"));
   out.area = { heads: all("table.rows thead th").map(words), rows: all("table.rows tbody tr").map(tr => [...tr.children].map(words)), link: at("table.rows tbody a").getAttribute("href") };
 }

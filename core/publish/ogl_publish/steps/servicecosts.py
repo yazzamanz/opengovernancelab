@@ -133,7 +133,51 @@ SERVICE_AREA_FORECAST_KOMMUNE = Table(
         Column("net_change", "integer", description="that figure less the net expenditure of the accounting year; below zero when the group shrinks"),
     ))
 
-TABLES = (SERVICE_AREA_LINK, SERVICE_AREA_COST, SERVICE_AREA_COST_KOMMUNE, SERVICE_AREA_FORECAST_KOMMUNE)
+KOMMUNE_KEY_FIGURE = Table(
+    name="kommune_key_figure", sources=(COSTS,),
+    description="Key figures of a kommune's economy as SSB works them out (KOSTRA table 12143), per year, beside SSB's figure for the whole country.",
+    key=("region_code", "figure", "year"),
+    columns=(
+        Column("region_code", nullable=False), Column("region_name", nullable=False),
+        Column("figure", nullable=False, description="net_operating_result, free_reserve, net_loan_debt, uncovered_overspending (below zero when the kommune has any, as SSB writes it) or net_interest"),
+        Column("year", nullable=False, description="the accounting year"),
+        Column("value", "real", description="per cent of the kommune's gross operating income; empty when SSB gives none, for example for the years before the kommune got its number"),
+        Column("country", "real", description="the same figure for the kommuner of the whole country, as SSB gives it"),
+    ))
+
+KOMMUNE_POPULATION = Table(
+    name="kommune_population", sources=(COSTS,),
+    description="A kommune's residents, whole and per age group: registered today and as SSB projects them.",
+    key=("region_code", "group_id", "series", "year"),
+    columns=(
+        Column("region_code", nullable=False), Column("region_name", nullable=False),
+        Column("group_id", nullable=False, description="group:age:all for the whole kommune, or an age group; the groups shown leave out children under one year, who are in the whole"),
+        Column("series", nullable=False, description="registered, or SSB's alternative: MMMM (main), LLML (low national growth), HHMH (high national growth)"),
+        Column("year", nullable=False), Column("residents", "integer", nullable=False),
+    ))
+
+TABLES = (SERVICE_AREA_LINK, SERVICE_AREA_COST, SERVICE_AREA_COST_KOMMUNE, SERVICE_AREA_FORECAST_KOMMUNE, KOMMUNE_KEY_FIGURE, KOMMUNE_POPULATION)
+KOMMUNE_FUNCTION_SPENDING = Table(
+    name="kommune_function_spending", sources=(COSTS,),
+    description="What one kommune spent on one KOSTRA function in the accounting year (SSB table 12367, the kommune with its own enterprises). SSB's groups of functions are not here.",
+    key=("region_code", "function"), indexes=(("function", "region_code"),),
+    columns=(
+        Column("region_code", nullable=False), Column("function", nullable=False, description="SSB's three-digit code; its name is in kostra_function"),
+        Column("year", nullable=False, description="the accounting year"),
+        Column("net", "integer", description="net operating expenditure, 1000 kr (AGD2)"), Column("gross", "integer", description="gross operating expenditure, 1000 kr (AGD10)"),
+    ))
+KOMMUNE_BUILDINGS = Table(
+    name="kommune_buildings", sources=(COSTS,),
+    description="What a kommune spends on maintaining the buildings it owns, per year, as SSB gives it (KOSTRA tables 12051 and 11906): offices, barnehager, schools, institutions, sports and culture.",
+    key=("region_code", "year"),
+    columns=(
+        Column("region_code", nullable=False), Column("region_name", nullable=False), Column("year", nullable=False, description="the accounting year"),
+        Column("maintenance_per_m2", "integer", description="kroner per square metre the kommune owns, in the operating accounts; empty when SSB gives none"),
+        Column("maintenance_per_m2_without_oslo", "integer", description="the same figure for the kommuner of the country without Oslo, as SSB gives it"),
+        Column("owned_m2", "integer", description="square metres the kommune owns; what it rents is not in it"),
+    ))
+KEY_FIGURES = ("net_operating_result", "free_reserve", "net_loan_debt", "uncovered_overspending", "net_interest")
+WHOLE = "group:age:all"
 
 
 def _lines(path: str | Path) -> list[dict[str, Any]]:
@@ -146,6 +190,48 @@ def records_sha256(path: str | Path) -> str:
     for record in _lines(path):
         digest.update(json.dumps({k: v for k, v in record.items() if k not in ("source_details", "provenance")}, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
     return digest.hexdigest()
+
+
+def read_on(path: str | Path) -> str | None:
+    """The day SSB's figures were read, in UTC: the earliest among the tables. The page shows it: a build can use an earlier copy (issue #547)."""
+    return min((source["retrieved_at"][:10] for record in _lines(path) for source in record.get("source_details") or () if source.get("retrieved_at")), default=None)
+
+
+def _whole_kommune(build: Build, kommuner: list[dict[str, Any]]) -> None:
+    """The kommune as a whole: SSB's key figures of its economy, and its residents today and projected. Nothing is worked out here."""
+    figures, people = [], []
+    for kommune in kommuner:
+        who = {"region_code": kommune["region_code"], "region_name": kommune["region_name"]}
+        for figure in kommune.get("key_figures") or []:
+            figures += [{**who, "figure": figure["figure"], "year": year, "value": v["value"], "country": v["country"]} for year, v in sorted(figure["years"].items())]
+        population = kommune.get("population") or {"groups": []}
+        for group in population["groups"]:
+            if group["registered"] is not None:
+                people.append({**who, "group_id": group["group_id"], "series": "registered", "year": population["year"], "residents": group["registered"]})
+            people += [{**who, "group_id": group["group_id"], "series": alternative, "year": year, "residents": residents}
+                       for alternative, years in sorted(group["projected"].items()) for year, residents in sorted(years.items()) if residents is not None]
+    build.add(KOMMUNE_KEY_FIGURE, figures)
+    houses = [{"region_code": kommune["region_code"], "region_name": kommune["region_name"], "year": year,
+               **{f: v.get(f) for f in ("maintenance_per_m2", "maintenance_per_m2_without_oslo", "owned_m2")}}
+              for kommune in kommuner for year, v in sorted((kommune.get("buildings") or {}).items())]
+    if houses:   # accounts kept from a run before the connector read the buildings have none, as with the functions below
+        build.add(KOMMUNE_BUILDINGS, houses)
+        build.check_none("kommune: no figure for the buildings is below zero",
+                         [f"{r['region_code']} {r['year']}" for r in houses if min(r["maintenance_per_m2"] or 0, r["owned_m2"] or 0) < 0])
+    spending = [{"region_code": kommune["region_code"], "function": code, "year": kommune["year"], "net": v.get("net"), "gross": v.get("gross")}
+                for kommune in kommuner for code, v in sorted((kommune.get("functions") or {}).items())]
+    if spending:   # accounts kept from a run before the connector read every function have none, and the build then has no such table
+        build.add(KOMMUNE_FUNCTION_SPENDING, spending)
+    build.add(KOMMUNE_POPULATION, people)
+    build.check_none("kommune: every key figure is one the step knows", sorted({r["figure"] for r in figures} - set(KEY_FIGURES)))
+    build.check_none("kommune: every projection is one of SSB's alternatives the step knows", sorted({r["series"] for r in people} - set(ALTERNATIVES) - {"registered"}))
+    whole = {(r["region_code"], r["series"], r["year"]): r["residents"] for r in people if r["group_id"] == WHOLE}
+    parts: Counter = Counter()
+    for r in people:
+        if r["group_id"] != WHOLE:
+            parts[(r["region_code"], r["series"], r["year"])] += r["residents"]
+    # The groups do not overlap, and only children under one year are outside them.
+    build.check_none("kommune: the age groups shown are never more than the whole kommune", sorted(str(k) for k, n in parts.items() if n > whole.get(k, -1)))
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
@@ -195,6 +281,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                                      "year": str(year), "residents": residents, "net_at_unchanged_cost_per_resident": net,
                                      "net_change": net - line["net"] if net is not None else None})
     build.add(SERVICE_AREA_FORECAST_KOMMUNE, forecast)
+    _whole_kommune(build, kommuner)
 
     cost_rows = []
     for cost_id, pairs in sorted(by_line.items()):

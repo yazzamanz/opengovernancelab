@@ -96,6 +96,21 @@ It writes `in_force_decrees.jsonl` (2 MB) and `in_force_decrees.manifest.json`: 
 
 On the packs of 19 December 2026: 2,136 decrees (36 of them changes) on 1,866 laws; 11 have no date.
 
+## Which laws and regulations an act repeals whole (issue #554)
+
+```bash
+python -m lovtidend repeals --pack lovtidend-avd1-2001-2025.tar.bz2 --pack lovtidend-avd1-2026.tar.bz2 \
+    --out data/derived/lovtidend
+```
+
+It writes `repeals.jsonl` (5 MB) and `repeals.manifest.json`. A law that is not in the pack of current law has not thereby been repealed; the sentence in the act that repeals it is the evidence, and each record holds it.
+
+- **Read from Lovdata's marking** (`data-repeal-part` with a whole document) and from the words: "Fra samme tid oppheves lov X", "Forskrift Y … oppheves", and items under "Følgende lover oppheves:".
+- **Only whole documents.** "§ 3 i lov X", "lov X § 3", "med unntak av" and "for så vidt gjelder" give nothing, and neither does a law the sentence names on the way.
+- **A record does not say the repeal has taken effect.** Some name a later date, and 73 of the documents repealed were still in the pack of current law.
+
+On the packs of 23 December 2026: 5,789 repeals.
+
 ## When the run fails
 
 `ok: false` and exit code 1 when there is no law, an id occurs twice (the same law in two packs), a law has no origin line, a law's line names no law decision, or a law decision has years that are not one session. For `local`: no regulation, or one id twice (the same regulation in two packs). Exit code 2 means a pack could not be read, or a file has no id of the form `FOR-…-N`, and nothing was written.

@@ -62,6 +62,35 @@ def test_no_address_when_the_file_does_not_state_every_part_or_they_disagree(pat
     assert addresses(document("NL/lov/2001-01-01-1", article(path, "§1", "paragraf-1"), **more)) == [None]
 
 
+def part(path: str | None, anchor: str, heading: str, inside: str = "") -> str:
+    """A chapter or a part of an act without section markup: its words stand in ledd right under its heading."""
+    own = f' data-lovdata-URL="{path}"' if path else ""
+    return f'<section class="section"{own} id="{anchor}"><h2>{heading}</h2><article class="legalP" id="{anchor}-ledd-1">Tekst.</article>{inside}</section>'
+
+
+def test_a_section_made_from_a_chapter_or_a_part_has_the_address_the_file_states_for_it():
+    """Issue #580. A chapter inside a chapter has its own, and one the file gives no path has none."""
+    act = "SF/forskrift/2002-02-02-2"
+    inner = part(f"{act}/KAPITTEL_1-3", "kapittel-1-kapittel-3", "Kapittel 3. Kart")
+    assert addresses(document(act, part(f"{act}/KAPITTEL_1", "kapittel-1", "Kapittel 1. Mål", inner), part(None, "kapittel-2", "Kapittel 2. Rest"))) == [
+        "https://lovdata.no/forskrift/2002-02-02-2/KAPITTEL_1", "https://lovdata.no/forskrift/2002-02-02-2/KAPITTEL_1-3", None]
+
+
+def test_an_address_two_parts_share_is_given_to_neither_also_when_one_of_them_becomes_no_section():
+    act = "SF/forskrift/2002-02-02-2"
+    two = part(f"{act}/KAPITTEL_1", "del-1-kapittel-1", "Kapittel 1. Mål") + part(f"{act}/KAPITTEL_1", "del-2-kapittel-1", "Kapittel 1. Kart")
+    assert addresses(document(act, two, part(f"{act}/KAPITTEL_2", "kapittel-2", "Kapittel 2. Rest"))) == [None, None, "https://lovdata.no/forskrift/2002-02-02-2/KAPITTEL_2"]
+    empty = f'<section class="section" data-lovdata-URL="{act}/KAPITTEL_1" id="tom"><h2>Kapittel 1. (Opphevet)</h2></section>'  # no words: no section is made of it
+    assert addresses(document(act, part(f"{act}/KAPITTEL_1", "kapittel-1", "Kapittel 1. Mål"), empty)) == [None]
+
+
+def test_a_section_with_its_own_markup_has_the_same_address_with_a_chapter_around_it():
+    """The chapter's address is not given to the section in it, and the section keeps its own."""
+    law = "NL/lov/2001-01-01-1"
+    around = f'<section class="section" data-lovdata-URL="{law}/KAPITTEL_1" id="kapittel-1"><h2>Kapittel 1. Mål</h2>{article(f"{law}/§6", "§6", "paragraf-6")}</section>'
+    assert addresses(document(law, around)) == addresses(document(law, article(f"{law}/§6", "§6", "paragraf-6"))) == ["https://lovdata.no/lov/2001-01-01-1/§6"]
+
+
 def test_the_form_is_the_one_the_laws_pack_links_to_its_own_sections_by():
     """RefID and the article's place, put together, are the packs' own links to sections: thousands of them, letters too."""
     pack = Path(os.environ.get("NLOD_PACK") or "/tmp/nlod/gjeldende-lover.tar.bz2")

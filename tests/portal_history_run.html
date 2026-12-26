@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Comes back to the portal after a change in the law (issue #466) and writes what the start page and the section's page say.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:1400px;height:900px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const open = async address => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + address; document.body.append(frame); }); };
+const newVisit = day => { sessionStorage.clear(); day ? localStorage.setItem("lovgraf.siste-lovdag", day) : localStorage.removeItem("lovgraf.siste-lovdag"); };
+const S = "section/" + encodeURIComponent("SECTION");
+async function run() {
+  localStorage.clear(); sessionStorage.clear();
+  await open(""); await wait(() => at("#foot p, footer p") && at("#view .sources"), "the start page"); await new Promise(r => setTimeout(r, 400));
+  out.first = { since: words(at(".since")), remembered: localStorage.getItem("lovgraf.siste-lovdag") };
+  await open("#" + S); await wait(() => at(".earlier"), "the earlier wording");
+  out.section = { summary: words(at(".earlier summary")), all: words(at(".earlier")), del: [...frame.contentDocument.querySelectorAll(".difftext del")].map(words), ins: [...frame.contentDocument.querySelectorAll(".difftext ins")].map(words), note: frame.contentWindow.noteText() };
+  newVisit("2001-01-01"); await open(""); await wait(() => at(".since"), "since last"); out.back = words(at(".since")); out.links = [...frame.contentDocument.querySelectorAll(".since a")].map(a => a.getAttribute("href"));
+  await open("#lover"); await open(""); await wait(() => at(".since"), "since last, again in the same visit"); out.sameVisit = words(at(".since"));
+  newVisit("2999-01-01"); await open(""); await wait(() => at(".since"), "nothing new"); out.nothing = words(at(".since"));
+}
+run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>
