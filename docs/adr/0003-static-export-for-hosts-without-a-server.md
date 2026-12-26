@@ -17,7 +17,12 @@ sources:
     title: "Cloudflare Pages: limits"
     url: https://developers.cloudflare.com/pages/platform/limits/
     kind: vendor
-    note: "20,000 files per site and 25 MiB per file on the free plan, as the builder remembers the page; not read again on 20 Dec 2026"
+    note: "20,000 files per site on the free plan, 100,000 on a paid one, and 25 MiB per file; read on 26 Dec 2026"
+  - id: netlify-file-limit
+    title: "Netlify's support on its forum: the limit of 54,000 files is per directory"
+    url: https://answers.netlify.com/t/is-there-a-storage-or-file-count-limit-for-business-plan-hosting/118172
+    kind: vendor
+    note: "An answer of 9 May 2024; read on 26 Dec 2026"
   - id: measured
     title: "Our own export of the build of the pinned packs, 20 Dec 2026"
     url: https://github.com/yazzamanz/opengovernancelab/tree/main/core/publish
@@ -58,7 +63,7 @@ Deploying is uploading the folder. No build runs on the host.
 ## Why this shape
 
 - **One build, three ways to read it.** The files are read from the build's database file, not computed anew, and carry the build id. A comparison on the full build found no difference between the files and the API (below).
-- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 18,000 files, which keeps it inside Cloudflare Pages' limits as I know them [cloudflare-pages-limits].
+- **It fits any static host.** 7,276 files, the largest 1.2 MB. The export stops with an error if a file would pass 20 MB or the folder 30,000 files. The limit was 18,000 until 26 Dec 2026, inside Cloudflare Pages' free plan [cloudflare-pages-limits]; the portal had by then grown to about 17,800 files, and Netlify, where it is, takes more [netlify-file-limit]. Past 20,000 files, moving to Cloudflare Pages would need a paid plan.
 - **It scales with readers at no cost in servers.** Every request is a file from a content network. A reader who opens a section fetches one document file.
 - **It scales with value cases the same way as ADR 0002.** A case adds its tables in a step; the export adds them to the document file or writes a file of its own.
 - **No third-party code.** The page and the search are our own, with no library to load.
