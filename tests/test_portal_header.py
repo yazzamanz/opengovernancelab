@@ -70,7 +70,8 @@ async function at(width, steps, font, date) {
   // The field's own words, when they do not fit in it.
   function cut() {
     const wide = (words, like, part) => { const c = d.createElement("canvas").getContext("2d"), s = w.getComputedStyle(like), size = part ? w.getComputedStyle(like, part).fontSize : s.fontSize; c.font = s.fontWeight + " " + size + " " + s.fontFamily; return c.measureText(words).width; };
-    const room = (node, extra) => { const s = w.getComputedStyle(node); return node.offsetWidth - ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, side) => n + parseFloat(s[side]), 0) - extra;   // clientWidth of a search field leaves its padding out in Chrome };
+    // clientWidth of a search field leaves its padding out in Chrome, so the room is measured from the outer width.
+    const room = (node, extra) => { const s = w.getComputedStyle(node); return node.offsetWidth - ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, side) => n + parseFloat(s[side]), 0) - extra; };
     const q = d.getElementById("q");
     return [wide(q.placeholder, q, "::placeholder") > room(q, 0) ? "field" : null].filter(Boolean);
   }
