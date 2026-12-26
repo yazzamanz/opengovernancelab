@@ -1,0 +1,9 @@
+{
+  "name": "opengovernancelab-functions",
+  "private": true,
+  "description": "The package the functions in netlify/ use to keep the counts of page views. The portal page itself uses none.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

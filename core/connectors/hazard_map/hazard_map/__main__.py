@@ -29,7 +29,7 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any, Callable, Collection, Mapping, Sequence
 
 from . import __version__, base, geo, infrastructure, registers, web, zones
 
@@ -68,8 +68,11 @@ SOURCES = [
 
 
 def judge_all(places: Sequence[dict[str, Any]], judge: zones.Judge, before: Mapping[str, Any], today: str, minutes: float, query: zones.Query = zones.ask,
-              clock: Callable[[], float] = time.monotonic, say: Callable[[str], None] = lambda _: None) -> dict[str, Any]:
-    """Set ``hazards`` on every place, and give back what the coarse maps have answered, with the day of each answer."""
+              clock: Callable[[], float] = time.monotonic, say: Callable[[str], None] = lambda _: None, surge_missing: Collection[str] = ()) -> dict[str, Any]:
+    """Set ``hazards`` on every place, and give back what the coarse maps have answered, with the day of each answer.
+
+    ``surge_missing``: the counties whose storm surge could not be read. A place there is never said to be outside.
+    """
     until = clock() + minutes * 60
     answers: dict[str, Any] = {}
     jobs = []
@@ -77,6 +80,8 @@ def judge_all(places: Sequence[dict[str, Any]], judge: zones.Judge, before: Mapp
         p["hazards"] = {}
         for hazard in HAZARDS:
             found, open_ = judge.zoned(hazard, p["kind"], p["points"])
+            if hazard == "surge" and found["state"] != "in" and p["kommune"][:2] in surge_missing:
+                found = {"state": "unknown"}
             p["hazards"][hazard] = found
             for name, at in (zones.COARSE.get(hazard, {}).items() if open_ else ()):
                 key, points = f"{p['id']}/{name}", [[round(x), round(y)] for x, y in sorted(open_)]
@@ -162,7 +167,8 @@ def assemble(whole: Mapping[str, Any], places: Sequence[Mapping[str, Any]], nve:
                       "base": {**base.of_kommune(whole, box), "rail": [geo.flat(line, origin) for at, line in network["rail"] if geo.meet(at, box)]},
                       "network": rows_of.get(code, []), "exposed": [[kind, hazard, geo.flat(line, origin)] for kind, hazard, line in exposed_of.get(code, [])], "zones": {name: cut(rows) for name, rows in drawn.items()}, "mapped": {name: cut(rows) for name, rows in mapped.items()},
                       "places": [{"id": p["id"], "kind": p["kind"], "name": p["name"], "others": p["others"], "pupils": p.get("pupils"), "from_building": p["from_building"], "at": [[round(x - box[0]), round(y - box[1])] for x, y in sorted(p["points"])],
-                                  "hazards": p["hazards"]} for p in sorted(own, key=lambda p: (p["kind"], p["name"], p["id"]))], "tally": tally(own), "lost": [{"kind": p["kind"], "name": p["name"]} for p in lost if p["kommune"] == code]})
+                                  "hazards": p["hazards"]} for p in sorted(own, key=lambda p: (p["kind"], p["name"], p["id"]))], "tally": tally(own), "lost": [{"kind": p["kind"], "name": p["name"]} for p in lost if p["kommune"] == code],
+                      "surge_missing": [gap for gap in meta.get("surge_missing", ()) if gap["county"] == code[:2]]})
     country = {**meta, "without_place": {kind: sum(p["kind"] == kind for p in lost) for kind in KINDS}, "tally": tally(places), "kommuner": [{"code": line["code"], "name": line["name"], "at": [line["origin"][0] + line["size"][0] // 2, line["origin"][1] + line["size"][1] // 2], "tally": line["tally"],
                "network_in": {kind: sum(row["any"] for row in line["network"] if row["kind"] == kind) for kind in infrastructure.LINES}} for line in lines],
                "network": whole_lines(network["rows"]), "power": network["power"],
@@ -181,7 +187,7 @@ def checks(lines: Sequence[Mapping[str, Any]], before: Mapping[str, Any] | None)
     for kind, least in LEAST.items():
         if country["tally"][kind]["all"] < least:
             wrong.append(f"only {country['tally'][kind]['all']} of {kind}")
-    if country["tally"]["school"]["in_any"] == 0 or any(not country["tally"]["school"][h].get("in") for h in HAZARDS):
+    if country["tally"]["school"]["in_any"] == 0 or any(not country["tally"]["school"][h].get("in") for h in HAZARDS if h != "surge" or not country.get("surge_missing")):
         wrong.append("a hazard with no school in any zone: the zones were not read")
     for kind, least_km in LEAST_KM.items():
         if (km := sum(row["metres"] for row in country["network"] if row["kind"] == kind) / 1000) < least_km:
@@ -189,7 +195,7 @@ def checks(lines: Sequence[Mapping[str, Any]], before: Mapping[str, Any] | None)
     if not country["power"] or country["power"]["all"] < 1000:
         wrong.append("the transformer stations were not read")
     everyone = sum(country["tally"][k]["all"] for k in KINDS)
-    silent = sum(country["tally"][k][h].get("unknown", 0) for k in KINDS for h in HAZARDS)
+    silent = sum(country["tally"][k][h].get("unknown", 0) for k in KINDS for h in zones.COARSE)
     if silent > everyone * 0.1:
         wrong.append(f"the coarse maps did not answer {silent} times")
     if len({p["id"] for line in kommuner for p in line["places"]}) != everyone:
@@ -252,14 +258,16 @@ def make(out: Path, before: Path | None, cache: Path | None, minutes: float, tod
     alone = registers.give_buildings(places, stock)
     say(f"{len(stock)} buildings, {alone} of them near no school or nursing home in the registers; {len(whole['kommuner'])} kommuner")
     nve = zones.read_nve(cache=cache)
-    surge = zones.read_surge([p for place in places for p in place["points"]])
+    surge, surge_missing = zones.read_surge([p for place in places for p in place["points"]], base.county_names(), today)
     say(f"zones read; {sum(map(len, surge.values()))} storm surge areas hold a building")
+    for gap in surge_missing:
+        say(f"STORM SURGE NOT READ for {gap['name']}: {gap['reason']}")
     network = read_network(whole, nve, cache)
     say(f"railway and roads: {len(network['exposed'])} stretches in a zone")
     # Last, since it is the only step that can stop half way: what is not asked today is asked next week.
-    known = judge_all(places, zones.Judge(nve, surge), answers, today, max(COARSE_LEAST, minutes - (time.monotonic() - started) / 60), say=say)
+    known = judge_all(places, zones.Judge(nve, surge), answers, today, max(COARSE_LEAST, minutes - (time.monotonic() - started) / 60), say=say, surge_missing={gap["county"] for gap in surge_missing})
     meta = {"read_on": today, "made_by": f"hazard_map {__version__}", "sources": SOURCES, "near_metres": zones.NEAR, "reach_metres": registers.REACH, "drawn_metres": DRAWN,
-            "buildings_alone": alone}
+            "buildings_alone": alone, "surge_missing": surge_missing}
     lines = assemble(whole, places, nve, surge, meta, [*lost_schools, *lost_homes, *lost_hospitals, *lost_police, *lost_halls], network)
     if wrong := checks(lines, first):
         print("error: " + "; ".join(wrong) + ". Nothing is written.", file=sys.stderr)

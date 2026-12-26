@@ -10,19 +10,23 @@ Two kinds of maps are kept apart all the way to the reader:
 
 from __future__ import annotations
 
-import io
 import json
+import math
 import re
+import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
+import zipfile
+from bisect import bisect_left, bisect_right
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from typing import IO, Any, Callable, Iterable, Mapping, Sequence
 from urllib.parse import urlencode
 
-from . import geo, gml, web
+from . import base, geo, web
 
 NVE = "https://kart.nve.no/enterprise/rest/services"
-SURGE = "https://wfs.geonorge.no/skwms1/wfs.stormflo_havniva"
+SURGE = "fbb95c67-623f-430a-9fa5-9cfcea8366b3"  # Kartverket's dataset "Stormflo og havnivå" at Geonorge
+SURGE_FILE = "https://nedlasting.geonorge.no/geonorge/Samfunnssikkerhet/StormfloHavniva/GML/{name}"
 PAGE = 1000
 ACCURACY = 1  # metres a zone's line may be moved by when NVE thins it for us; the zones themselves are less exact than this
 
@@ -31,7 +35,6 @@ FLOOD = {"20": ("Flomsoner2", 14), "200": ("Flomsoner2", 17), "200k": ("Flomsone
 SLIDE = {"100": ("Skredfaresoner3", 6), "1000": ("Skredfaresoner3", 7), "5000": ("Skredfaresoner3", 8)}
 FLOOD_MAPPED, SLIDE_MAPPED, CLAY = ("Flomsoner2", 0), ("Skredfaresoner3", 0), ("SkredKvikkleire2", 0)
 SURGE_LAYERS = {"200": "Stormflo200År_KlimaÅrNå", "200k": "Stormflo200År_KlimaÅr2100", "1000": "Stormflo1000År_KlimaÅrNå", "1000k": "Stormflo1000År_KlimaÅr2100"}
-SURGE_NAMESPACE = "https://skjema.geonorge.no/SOSI/produktspesifikasjon/StormfloHavniva/20240220"
 # The coarse maps, by the hazard each bears on. For avalanches it is the layer NVE made for safety class S3, the class of schools and nursing homes.
 COARSE = {"flood": {"flom": ("Flomaktsomhet", 1)}, "clay": {"kvikkleire": ("KvikkleireskredAktsomhet", 0)},
           "slide": {"snoskred": ("SnoskredAktsomhet", 1), "steinsprang": ("SkredSteinAktR", 2), "jordskred": ("JordFlomskredAktsomhet", 1)}}
@@ -97,52 +100,72 @@ def link(address: str | None) -> str | None:
     return address if re.fullmatch(r"https?://[^\s<>\"]+", address) else None
 
 
-def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fetch, at_once: int = 2, sleep: Callable[[float], None] = time.sleep,
-               minutes: float = 40, clock: Callable[[], float] = time.monotonic) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
-    """The storm surge areas that hold one of the points, for each level. The whole country is four gigabytes, so only these are asked for.
+def surge_in(stream: IO[bytes], points: Sequence[geo.Point]) -> dict[str, dict[str, list[geo.Ring]]]:
+    """The storm surge areas in one of Kartverket's files that hold one of the points, by level and by Kartverket's id.
 
-    The service stops answering a program that asks for much at once (seen twice on 26 December 2026, after some 1,400 questions). So it is asked by two at a
-    time, and not for what is known: a place outside the 1000 year level is outside the 200 year level of the same climate too, and only the others are asked for that.
-    When it has not answered everything in ``minutes``, the run stops: a file without some of the areas would call places clear that are not.
+    A county is up to eight gigabytes unpacked, and most of it is levels we do not use. So the features are told apart by their name before anything
+    is read out of them. Whatever is not as expected is an error: an area that is passed over would call a school clear that is not.
     """
-    batch, until = 20, clock() + minutes * 60
+    named = {f"<app:{layer} ".encode(): level for level, layer in SURGE_LAYERS.items()}
+    ordered, found, seen = sorted(set(points)), {level: {} for level in SURGE_LAYERS}, 0
+    rest, end = b"", b"</gml:featureMember>"
+    while block := stream.read(1 << 22):
+        *features, rest = (rest + block).split(end) if end in rest[-len(end):] + block else (rest + block,)
+        for feature in features:
+            seen += 1
+            level = next((level for name, level in named.items() if name in feature[:400]), None)
+            if level is None:
+                continue
+            rings = [[(float(x), float(y)) for x, y in zip(numbers[::2], numbers[1::2])] for text in re.findall(rb"<gml:posList[^>]*>([^<]*)<", feature) if (numbers := text.split())]
+            name = re.search(rb"<app:lokalId>([^<]+)<", feature)
+            if not rings or not name:
+                raise web.SourceError("a storm surge area without an id or a border")
+            x0, y0, x1, y1 = geo.box_of(rings)
+            if any(y0 <= y <= y1 and geo.inside((x, y), rings) for x, y in ordered[bisect_left(ordered, (x0, -math.inf)):bisect_right(ordered, (x1, math.inf))]):
+                found[level][name[1].decode()] = rings
+    if not seen or b"</gml:FeatureCollection>" not in rest:
+        raise web.SourceError("a storm surge file that is not whole, or is made in another way than before")
+    return found
 
-    def requests(level: str, some: Sequence[geo.Point]) -> list[bytes]:
-        """The answer. When there is none, the service is given time; and a question it runs out of time on is then asked in halves."""
-        for pause in (60, 180, None):
-            if clock() > until:
-                raise web.SourceError(f"{SURGE} had not answered everything after {minutes:.0f} minutes")
-            try:
-                return [request(level, some)]
-            except web.SourceError as error:
-                if pause is not None:
-                    sleep(pause)
-                elif len(some) == 1 or "timed out" not in str(error):
-                    raise
-        half = len(some) // 2
-        return [*requests(level, some[:half]), *requests(level, some[half:])]
 
-    def request(level: str, some: Sequence[geo.Point]) -> bytes:
-        holds = "".join(f'<fes:Intersects><fes:ValueReference>app:område</fes:ValueReference><gml:Point gml:id="p{i}" srsName="urn:ogc:def:crs:EPSG::25833"><gml:pos>{x:.1f} {y:.1f}</gml:pos></gml:Point></fes:Intersects>'
-                        for i, (x, y) in enumerate(some))
-        rule = f'<fes:Filter xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:app="{SURGE_NAMESPACE}">{f"<fes:Or>{holds}</fes:Or>" if len(some) > 1 else holds}</fes:Filter>'
-        answer = fetch(f"{SURGE}?{urlencode({'service': 'WFS', 'version': '2.0.0', 'request': 'GetFeature', 'typeNames': 'app:' + SURGE_LAYERS[level], 'srsName': 'urn:ogc:def:crs:EPSG::25833', 'FILTER': rule})}")
-        if b"FeatureCollection" not in answer[:4000]:
-            raise web.SourceError(f"{SURGE} did not answer with areas: {answer[:200]!r}")
-        return answer
-    found: dict[str, dict[str, Any]] = {level: {} for level in SURGE_LAYERS}
-    asked = sorted(set(points))  # neighbours are asked for together
-    with ThreadPoolExecutor(at_once) as pool:
-        for rare, often in (("1000", "200"), ("1000k", "200k")):
-            for level, ordered in ((rare, asked), (often, None)):
-                if ordered is None:
-                    held = geo.Index(found[rare].values())
-                    ordered = [p for p in asked if held.holding(p)]
-                for answers in pool.map(lambda some: requests(level, some), [ordered[i:i + batch] for i in range(0, len(ordered), batch)]):
-                    for answer in answers:
-                        for node in gml.features(io.BytesIO(answer), frozenset({SURGE_LAYERS[level]})):
-                            found[level][gml.word(node, "lokalId")] = (gml.lines(node), {})
-    return {level: [rows[name] for name in sorted(rows)] for level, rows in found.items()}
+def _surge_county(job: tuple[str, Sequence[geo.Point], float]) -> dict[str, dict[str, list[geo.Ring]]]:
+    code, points, until = job
+    with tempfile.TemporaryDirectory() as folder:
+        packed = Path(folder) / "county.zip"
+        web.save(SURGE_FILE.format(name=base.file_name(SURGE, code)), packed, until=until)
+        with zipfile.ZipFile(packed) as archive:
+            files = [name for name in archive.namelist() if name.endswith(".gml")]
+            if len(files) != 1:
+                raise web.SourceError(f"{len(files)} files with storm surge, not one")
+            with archive.open(files[0]) as stream:
+                return surge_in(stream, points)
+
+
+def read_surge(points: Sequence[geo.Point], counties: Mapping[str, str], today: str, read: Callable[[tuple[str, Sequence[geo.Point], float]], Any] = _surge_county, pool: Any = ProcessPoolExecutor,
+               sleep: Callable[[float], None] = time.sleep, minutes: float = 40) -> tuple[dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]], list[dict[str, str]]]:
+    """The storm surge areas that hold one of the points, for each level, and the counties that could not be read, with the reason and the day (issue #850).
+
+    Kartverket has one file for each county, four gigabytes in all. They are read as they come and not kept. Each stands alone: one that fails is
+    tried once more when the others are done, and is then said to be missing. The map service can be asked for one place at a time, but it stopped
+    answering the weekly job three times on 26 December 2026.
+    """
+    until, parts, why = time.time() + minutes * 60, {}, dict.fromkeys(counties, "")
+    for pause in (0, 60):
+        if not why:
+            break
+        sleep(pause)
+        with pool(3) as workers:
+            asked = {code: workers.submit(read, (code, points, until)) for code in why}
+            for code, answer in asked.items():
+                try:
+                    parts[code] = answer.result()
+                    del why[code]
+                except Exception as error:  # whatever is wrong with one county, the others are kept, and this one is told of
+                    why[code] = f"{type(error).__name__}: {error}"[:300]
+    found = {level: [(rings, {}) for code in sorted(parts) for _, rings in sorted(parts[code][level].items())] for level in SURGE_LAYERS}  # an area can lie in two counties, with a part in each file
+    if not why and (empty := [level for level, rows in found.items() if not rows]):  # every file was read, and not one place in the country is in this level: the layer has another name now
+        found, why = {level: [] for level in SURGE_LAYERS}, dict.fromkeys(counties, f"no place in any area for {', '.join(empty)}: the files are made in another way than before")
+    return found, [{"county": code, "name": counties[code], "reason": reason, "on": today} for code, reason in sorted(why.items())]
 
 
 def in_coarse(at: tuple[str, int], points: Sequence[geo.Point], query: Query = ask) -> bool | None:
@@ -161,7 +184,7 @@ class Judge:
 
     ``state``: ``in`` a zone of the kind its yardstick asks about; ``beyond`` only in the zone of a rarer event; ``near`` a zone (within ``NEAR`` metres);
     ``coarse`` not mapped in full, and in a coarse map; ``open`` not mapped in full, and not in a coarse map; ``unknown`` the coarse map did
-    not answer; ``clear`` mapped at the level asked for, and outside. With several buildings the first of these that fits one of them is said.
+    not answer, or the storm surge file for the county could not be read; ``clear`` mapped at the level asked for, and outside. With several buildings the first of these that fits one of them is said.
     """
 
     def __init__(self, nve: Mapping[str, Any], surge: Mapping[str, Any]) -> None:

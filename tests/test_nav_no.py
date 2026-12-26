@@ -215,7 +215,7 @@ def test_a_file_that_costs_far_more_than_its_size_is_read_or_refused_in_little_t
     assert done.stdout.strip() in (b"read", b"refused"), done.stderr.decode()[-500:]
 
 
-def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch):
+def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(monkeypatch, tmp_path):
     good = pdf([["Økt råd"]], links=["https://lovdata.no/x"])
     assert pdftext.read_apart(good) == pdftext.read_pdf(good)
     with pytest.raises(pdftext.NotReadable, match="not a PDF"):
@@ -223,8 +223,11 @@ def test_a_file_from_the_net_is_read_in_a_process_that_is_stopped_at_its_limits(
     monkeypatch.setattr(pdftext, "MOST_MEMORY", 60_000_000)                      # whatever the budget misses
     with pytest.raises(pdftext.NotReadable):
         pdftext.read_apart(COSTLY["one unpacked stream on very many pages"]())
-    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.001)
-    with pytest.raises(pdftext.NotReadable, match="took more than 0.001 seconds"):
+    # A reader that does not end by itself: a quick one could be done before the timer here goes off (issue #848).
+    (tmp_path / "reader.py").write_text("import time; time.sleep(60)", "utf-8")
+    monkeypatch.setattr(pdftext, "__file__", str(tmp_path / "reader.py"))
+    monkeypatch.setattr(pdftext, "MOST_SECONDS", 0.2)
+    with pytest.raises(pdftext.NotReadable, match="took more than 0.2 seconds"):
         pdftext.read_apart(good)
 
 
