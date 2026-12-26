@@ -80,6 +80,7 @@ SOURCE_PAGES = [
     ("brreg-oppgaveregisteret", "Oppgaveregisteret", "https://data.brreg.no/oppgaveregisteret/oppslag/"),
     ("brreg-kor", "Kommunalt rapporteringsregister", "https://data.brreg.no/kommunalt-rapporteringsregister/oppslag/rapporteringsplikter"),
     ("ssb-kostra", "SSB, KOSTRA", "https://www.ssb.no/offentlig-sektor/kostra"),
+    ("kdd-kostra-veileder", "Veileder til kontoplanen i KOSTRA", "https://www.regjeringen.no/contentassets/42f1f4bc92904f65abf65a7a355d7d57/veileder-til-kontoplanen-i-kostra-for-2025.docx"),
     ("ssb", "SSB, Statistikkbanken", "https://www.ssb.no/statbank"),
     ("stortinget", "Stortinget", "https://data.stortinget.no/"),
     ("dfo", "DFØ, statsregnskapet", "https://statsregnskapet.dfo.no/"),

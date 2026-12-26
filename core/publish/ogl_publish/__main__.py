@@ -16,7 +16,7 @@ KOR = "Kilde: Brønnøysundregistrene, Kommunalt rapporteringsregister"
 BRREG = "Kilde: Brønnøysundregistrene, Oppgaveregisteret."
 LOVTIDEND = "Kilde: Lovdata, Norsk Lovtidend avd. I (Lovdatas åpne data)."
 STORTINGET = "Kilde: Stortinget, data.stortinget.no (NLOD)."
-SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523) og befolkning."
+SSB = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 12367, 12368, 12364, 12143, 14522, 11980, 12275, 12003, 11758, 11970, 11975, 12160, 12269, 12292, 12596, 12597, 12870, 13995, 14523, 05973, 11974, 11995, 11996, 12183, 12216, 12559, 12905) og befolkning."
 REGJERINGEN = "Kilde: regjeringen.no"
 SSB_STATE = "Kilde: Statistisk sentralbyrå (statens ansatte, brukere av statlige tjenester, folkemengde og framskriving)."
 SSB_INDICATORS = "Kilde: Statistisk sentralbyrå, KOSTRA (tabell 13124)."
@@ -52,6 +52,7 @@ def _build(args: argparse.Namespace) -> int:
         kor,
         kostrafunctions,
         kostraindicators,
+        kostraparts,
         lawcases,
         lawgraph,
         linkstatus,
@@ -205,6 +206,9 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=kostrafunctions.INPUT, path=str(args.kostra_functions), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=kostrafunctions.read_on(args.kostra_functions), content_sha256=kostrafunctions.records_sha256(args.kostra_functions), sha256_covers=kostrafunctions.COVERS))
         steps.append(kostrafunctions.run)  # after services: it names the service types of each function
+        # What each function contains, in the words of the ministry's guide to the accounts, kept in the repository with its edition and address.
+        inputs.append(Input(name=kostraparts.GUIDE, path=str(kostraparts.GUIDE_FILE), source="kdd-kostra-veileder", licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=kostraparts.GUIDE_ATTRIBUTION))
+        steps.append(kostraparts.run)  # after the functions: it takes each of them apart
     if args.storting_budget and not args.state_budget:
         print("--storting-budget needs --state-budget: DFØ says which ministry a chapter belongs to", file=sys.stderr)
         return 2

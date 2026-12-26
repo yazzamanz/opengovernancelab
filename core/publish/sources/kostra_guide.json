@@ -1,0 +1,2387 @@
+{
+ "edition": "2025",
+ "title": "Veileder til kontoplanen i KOSTRA for 2025",
+ "publisher": "Kommunal- og distriktsdepartementet",
+ "url": "https://www.regjeringen.no/contentassets/42f1f4bc92904f65abf65a7a355d7d57/veileder-til-kontoplanen-i-kostra-for-2025.docx",
+ "read_on": "2026-12-26",
+ "functions": [
+  {
+   "function": "100",
+   "label": "Politisk styring",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Godtgjørelse til folkevalgte, inkl. utgifter som følger med møteavvikling, representasjonsutgifter, befaringer/høringer m.m. arrangert av folkevalgte organer (utvalg/nemnder/komiteer), partistøtte og utgifter til valgavvikling."
+    },
+    {
+     "level": 1,
+     "text": "Godtgjørelser til folkevalgte oppnevnt/valgt av bystyret/kommunestyret, eksempelvis byråd/kommunalråd og byrådssekretær, føres under funksjon 100."
+    },
+    {
+     "level": 1,
+     "text": "Borgerlige vigsler som utføres av ordfører, varaordfører og folkevalgte."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til interkommunale politiske råd og kommunale oppgavefellesskap, med mindre slike er entydig knyttet til bestemte funksjoner (f.eks. regional næringsutvikling som føres på funksjon 325 ”Tilrettelegging og bistand for næringslivet”)."
+    }
+   ]
+  },
+  {
+   "function": "110",
+   "label": "Kontroll og revisjon",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til kommunens kontrollutvalg etter kommuneloven kapittel 23 og revisjon etter kommuneloven kapittel 24. Herunder møtegodtgjørelser og andre utgifter knyttet til møteavvikling i kontrollutvalget, utgifter knyttet til kontrollutvalgssekretariatet, og utgifter knyttet til regnskapsrevisjon og forvaltningsrevisjon."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter ikke administrative internkontrollsystemer som er underlagt administrasjonssjefen."
+    },
+    {
+     "level": 1,
+     "text": "Kommunal kontroll i henhold til alkoholloven føres på funksjon 242 med mindre kommunen har lagt disse kontrolloppgavene til kontrollutvalget."
+    },
+    {
+     "level": 1,
+     "text": "Se også funksjon 180 vedrørende kommunale råd mv."
+    }
+   ]
+  },
+  {
+   "function": "120",
+   "label": "Administrasjon",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "(1) Administrativ ledelse"
+    },
+    {
+     "level": 1,
+     "text": "Til funksjon 120 skal det henføres lederressurser som etter KOSTRA er definert å være administrative ledere, og som leder andre administrative ledere. Administrative ledere er definert til å være ledere som har både økonomiske og administrative fullmakter. For å bli definert som administrativ leder, må disse fullmaktene minst omfatte:"
+    },
+    {
+     "level": 2,
+     "text": "Økonomiske fullmakter"
+    },
+    {
+     "level": 1,
+     "text": "Delegert budsjettmyndighet i samsvar med et vedtatt reglement eller etter videredelegert myndighet."
+    },
+    {
+     "level": 1,
+     "text": "Disponeringsfullmakt."
+    },
+    {
+     "level": 2,
+     "text": "Administrative fullmakter"
+    },
+    {
+     "level": 1,
+     "text": "Personalansvar med instruksjonsmyndighet, herunder medarbeideroppfølging/ medarbeidersamtaler."
+    },
+    {
+     "level": 1,
+     "text": "Innstillings- eller beslutningsmyndighet i:"
+    },
+    {
+     "level": 1,
+     "text": "Ansettelsessaker"
+    },
+    {
+     "level": 1,
+     "text": "Oppsigelses- eller avskjedigelsessaker"
+    },
+    {
+     "level": 1,
+     "text": "Permisjonssaker"
+    },
+    {
+     "level": 1,
+     "text": "En lederfunksjon vil normalt ha flere funksjoner enn innholdet i denne definisjonen. Eksempelvis er faglig ansvar ikke et krav for å bli definert som administrativ leder."
+    },
+    {
+     "level": 1,
+     "text": "I den hierarkiske kjeden av ledere, skal leder på laveste nivå som tilfredsstiller kravene til å bli definert som administrativ leder, henføres til respektiv tjenestefunksjon, mens dennes overordnede administrative ledere skal henføres til funksjon 120. Gjennom dette oppfylles kravet om at administrative ledere som leder andre administrative ledere, blir henført til funksjon 120."
+    },
+    {
+     "level": 1,
+     "text": "Prinsippet om definisjon av administrative ledere gjelder tilsvarende for organisering av kommunale tjenester i foretak, interkommunale samarbeid eller interkommunale selskaper."
+    },
+    {
+     "level": 1,
+     "text": "Dersom en administrativ leder har videredelegert deler av fullmaktene til underordnede ledere, vil ikke disse underordnede lederne betraktes som administrative ledere i KOSTRA. Slike ledere kan være avdelingsledere, teamledere, gruppeledere og lignende. Disse skal henføres til tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Illustrasjoner:"
+    },
+    {
+     "level": 2,
+     "text": "Organisasjon etter 2-nivå modell med stab/støtte (lederne tilfredsstiller kravene til administrative ledere i KOSTRA):"
+    },
+    {
+     "level": 2,
+     "text": "I dette eksemplet vil kommunedirektøren, eventuelt et kommunedirektørteam, være eneste ledernivå som leder andre ledere. Kommunedirektøren henføres til funksjon 120, mens tjenestelederne henføres til sine respektive tjenestefunksjoner."
+    },
+    {
+     "level": 2,
+     "text": "Organisasjon etter 3-nivå modell med stab/støtte (lederne tilfredsstiller kravene til administrative ledere i KOSTRA):"
+    },
+    {
+     "level": 2,
+     "text": "I dette eksemplet vil kommunedirektøren og kommunalsjefene være ledere som leder andre ledere, og som henføres til funksjon 120. Tjenestelederne henføres til sine respektive tjenestefunksjoner."
+    },
+    {
+     "level": 1,
+     "text": "(2) Fordeling av andel lederstilling"
+    },
+    {
+     "level": 1,
+     "text": "Dersom en administrativ leder på funksjon 120 yter tjenester for ett eller flere tjenesteområder, og dette utgjør 20 % av stillingen eller mer, skal denne andelen fordeles til tjenestenivået. Det vises til prinsippene for fordeling av stillinger i KOSTRA-veilederen. En stilling er i denne sammenheng definert som et årsverk."
+    },
+    {
+     "level": 1,
+     "text": "Dersom administrative ledere på laveste nivå yter stabs/støttetjenester for overordnet ledelse, skal stillingen fordeles til funksjon 120 dersom ytelsen utgjør 20 % eller mer av stillingen."
+    },
+    {
+     "level": 1,
+     "text": "Illustrasjoner:"
+    },
+    {
+     "level": 2,
+     "text": "Fordeling av andel laveste nivå til funksjon 120:"
+    },
+    {
+     "level": 2,
+     "text": "I dette eksemplet yter tjenesteleder på det laveste administrative ledernivå, tjenester for stab/støtte eller for overordnet leder i et omfang som utgjør minst 20 % av stillingen. Da skal denne andelen fordeles til funksjon 120."
+    },
+    {
+     "level": 2,
+     "text": "Fordeling av andel laveste nivå til funksjon 120:"
+    },
+    {
+     "level": 2,
+     "text": "Dersom administrativ leder innenfor funksjon 120 utfører tjenester for administrativ leder på laveste nivå eller for tjenesteområdet(ene) i et omfang på minst 20 %, skal denne andelen fordels til tjenestefunksjonen(e). Dette kan dog ikke være oppgaver knyttet til oppfølging av administrativ leder på laveste nivå."
+    },
+    {
+     "level": 1,
+     "text": "Eksempler:"
+    },
+    {
+     "level": 2,
+     "text": "En leder for tekniske tjenester som er definert å være administrativ leder på funksjon 120, skal fordele andel av sin stilling dersom vedkommende også ivaretar oppgave som brannsjef og inngår i en beredskapsvakt, gitt at disse oppgavene til sammen utgjør minst 20 % av stillingen. Dersom leder for tekniske tjenester er laveste administrative ledernivå, skal hele funksjonen på tjenesteytende funksjoner, men kan også ha fordeling til flere funksjoner avhengig av oppgavene som utføres."
+    },
+    {
+     "level": 2,
+     "text": "Et annet eksempel kan være en kommunalsjef som er administrativ leder på funksjon 120, også er bestyrer på ett av kommunens sykehjem. Dersom denne oppgaven utgjør mer enn 20 % av kommunalsjefens stilling, skal det foretas fordeling til funksjonen for sykehjemmet."
+    },
+    {
+     "level": 2,
+     "text": "En leder av et servicetorg som er definert som laveste ledernivå, skal henføres til tjenestefunksjon(er). Servicetorget ivaretar fellesfunksjoner som er definert som funksjon 120 i KOSTRA, samt at det ytes brukerrettede tjenester (eksempelvis råd og veiledning knyttet til plan-, bygg- og oppmålingssaker eller saksbehandling knyttet til søknader om pleie- og omsorgstjenester). Dersom servicetorget yter brukerrettede tjenester på minst 20 % av samlet ressursbruk, skal leder av servicetorget også fordele sin andel av stillingen tilsvarende denne andelen. Den resterende andel av stillingen blir henført til funksjon 120 som følge av at disse tjenestene er fellesfunksjoner og definert som funksjon 120."
+    },
+    {
+     "level": 2,
+     "text": "Et eksempel kan også være en IKT-leder som betjener både fellessystemer og fagsystemer. Arbeid som vedrører felles IKT løsninger for hele kommunen føres på funksjon 120. Andel av arbeid vedrørende fagsystemer som utgjør minimum 20 % skal henføres til respektive funksjoner"
+    },
+    {
+     "level": 1,
+     "text": "(3) Stab-/støttefunksjoner"
+    },
+    {
+     "level": 1,
+     "text": "Stabs-/støttefunksjoner knyttet til planlegging, oppfølging og styring av hele kommunen eller av et administrativt ledernivå knyttet til funksjon 120, er i utgangspunktet en del av funksjon 120. Dette omfatter blant annet oppgaver knyttet til økonomiforvaltning, personalforvaltning, informasjonsarbeid, kommuneadvokat/-jurist, utvikling av lokalsamfunn og næring, samt arbeid knyttet til organisasjonen eller organisasjonsutvikling."
+    },
+    {
+     "level": 1,
+     "text": "Prinsippet om fordeling av andel av oppgaver som utgjør minst 20 % av én stilling gjelder også for disse stab-/støttefunksjonene. På den måten vil stabs-/støttefunksjonens oppgaver for det laveste administrative ledernivå eller direkte for tjenesten bli henført til tjenestefunksjonen"
+    },
+    {
+     "level": 1,
+     "text": "Overordnet planarbeid, hvor planen dekker mer enn et enkelt tjenesteområde, føres på funksjon 120. Unntatt fra dette er arbeid med kommuneplan (både samfunnsdelen og arealdelen) som skal føres på funksjon 301."
+    },
+    {
+     "level": 2,
+     "text": "Stab-/støttefunksjon for administrative ledere og for tjenesteledere/ tjenestefunksjoner:"
+    },
+    {
+     "level": 2,
+     "text": "Stab-/støttefunksjon er oftest eller primært for administrativ ledelse, og henføres til funksjon 120. Dersom andelen av støttefunksjon for laveste ledernivå og/eller for tjenestefunksjonene minimum utgjør 20 % av én stilling, skal dette fordeles til tjenestefunksjon. Det er summen av arbeid som stab/-støttefunksjonen yter som skal vurderes i forhold til én stilling, ikke hver enkelt stillings andel."
+    },
+    {
+     "level": 1,
+     "text": "Eksempler:"
+    },
+    {
+     "level": 2,
+     "text": "Kommunen har rådgivere i stab-/støttefunksjonen som hovedsakelig (mer enn 50 % av stilling) yter tjenester for tjenesteenhetene. Denne andelen blir henført til tjenestefunksjonene. Kommunen omorganiserer virksomheten, og rådgiverne blir kommunalsjefer som et mellomledernivå mellom kommunedirektøren og tjenestelederne. Kommunalsjefene får også utvidede fullmakter slik at de blir definert som administrative ledere som leder andre ledere som henføres til funksjon 120. Dersom disse kommunalsjefene fortsatt hovedsakelig yter tjenester for tjenesteenhetene, skal fortsatt denne andelen henføres til tjenestefunksjonene dersom andelen er minst 20 %. Eksemplet viser at i begge tilfellene blir en større eller mindre andel av stillingene henført til tjenestefunksjonene, men det kan bli lavere når det innføres et nytt ledernivå . Omorganiseringen har trolig sammenheng med økt behov for administrativ ledelse i kommunen, og dermed vil denne organisering også medføre økte utgifter til funksjon 120."
+    },
+    {
+     "level": 2,
+     "text": "Kommunen har tre økonomirådgivere i stab-/støttefunksjonen. Disse bruker 10 % av sine stillinger hver til økonomirådgivning ovenfor tjenesteområdene. I sum bruker disse rådgiverne 30 % av én stilling, og skal fordeles. Fordelingen skjer med den andelen på tjenesteområdet som ytelsen representerer, eksempelvis en andel til pleie- og omsorg, til skole og til tekniske tjenester."
+    },
+    {
+     "level": 2,
+     "text": "Et annet eksempel er at kommunen inngår i et interkommunalt selskap (IKS) om regnskapstjenester, dvs. en fellesfunksjon som skal henføres til funksjon 120. Dersom IKSet utfører regnskapstjenester for andre tjenestefunksjoner, skal prinsippet om fordeling av utgifter på tjenestefunksjoner benyttes, dersom andelen minst er på 20 % av en stilling. Likeledes skal inntektene (kommunenes betaling for regnskapstjenestene) fordeles tilsvarende utgiftsfordelingen (administrasjon og tjenestefunksjoner). Dette medfører at IKSet må spesifisere på fakturaen til kommunen hvor mye som skal henføres til de ulike tjenestefunksjonene, og inntektsføre dette på art 780 i IKSet. Kommunene skal utgiftsføre beløpene fra IKSet på tilsvarende funksjoner, men benytte art 380.Tilsvarende gjelder dersom regnskapstjenestene var organisert i eget kommunalt foretak."
+    },
+    {
+     "level": 2,
+     "text": "Kommuneplanen består av både en arealdel og samfunnsdel. Arealdelen utarbeides av teknisk ”etat”, mens samfunnsdelen hovedsakelig utarbeides kommunedirektørens stab. Staben, som i utgangspunktet er henført til funksjon 120, må derfor henføre arbeidet med samfunnsdelen til funksjon 301."
+    },
+    {
+     "level": 2,
+     "text": "Borgerlige vigsler som utføres av ansatte i kommunen."
+    },
+    {
+     "level": 2,
+     "text": "Enkle notarialforretninger."
+    },
+    {
+     "level": 1,
+     "text": "(4) Fellesfunksjoner"
+    },
+    {
+     "level": 1,
+     "text": "Fellesfunksjonene skal i utgangspunktet føres på funksjon 120, men skal fordeles dersom ledelse og medarbeidere yter tjenestespesifikke oppgaver som samlet utgjør minst 20 % av én stilling til tjenesteledere (laveste administrative ledernivå) eller direkte til tjenestefunksjonene. Se også eksemplet nedenfor."
+    },
+    {
+     "level": 1,
+     "text": "Fellesfunksjoner er:"
+    },
+    {
+     "level": 1,
+     "text": "Funksjoner for administrative ledere/medarbeidere som er knyttet til funksjonene 100 Politisk styring eller 120 Administrasjon, slik som resepsjon, sentralbord og andre velferdstiltak."
+    },
+    {
+     "level": 1,
+     "text": "Felles post‐ og arkivfunksjon. Tjenestespesifikke post- og arkivfunksjoner skal henføres til tjenestefunksjonen."
+    },
+    {
+     "level": 1,
+     "text": "Felles lønns- og regnskapsfunksjon, herunder fakturering og innfordring. Lønns- og regnskapsfunksjoner som ivaretar overordnete oppgaver for hele kommunen føres på funksjon 120. Lønns- og regnskapsoppgaver som gjelder tjenestested henføres til tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Hustrykkeri. Innkjøp av papir/kontormateriell som hustrykkeriet foretar for tjenestefunksjonene/-enhetene, belastes de aktuelle tjenestefunksjonene."
+    },
+    {
+     "level": 1,
+     "text": "Felles IKT-løsninger for hele kommunen. Dette inkluderer anskaffelse, drift og vedlikehold inkludert brukerstøtte til fellessystemer. Utgifter knyttet til ”fagsystemer” (pleie- og omsorgssystemer, sosialsystemer, system for barnehageopptak, geografiske informasjonssystemer til reguleringsplanlegging og forvaltning av eiendommer og anlegg m.m.) henføres til de funksjonene som systemene betjener. Også arbeid knyttet til ”fagsystemer” som samlet utgjør minst 20 % av én stilling, skal fordeles."
+    },
+    {
+     "level": 1,
+     "text": "Har kommunen organisert støttefunksjoner vedrørende IKT i eget kommunalt foretak, skal samme fordeling mellom funksjon 120 og tjenestefunksjonene gjøres når det gjelder fellessystemer og fagsystemer."
+    },
+    {
+     "level": 1,
+     "text": "Har kommunen organisert IKT-tjenesten i samarbeid med andre kommuner (for eksempel i interkommunalt selskap eller kommunalt oppgavefellesskap), skal kommunens andel som vedrører fellessystemer, eksempelvis lønns- og regnskapssystem, til funksjon 120. Kommunens andel som vedrører fagsystemer, skal til tjenestefunksjon. Kommunens andel er nettoutgiften i samarbeidsløsningen som vedrører kommunen."
+    },
+    {
+     "level": 2,
+     "text": "Fellesfunksjoner og servicetorg med fordeling:"
+    },
+    {
+     "level": 2,
+     "text": "Illustrasjonen viser at kommunen har organisert sine fellesfunksjoner i en enhet (servicetorg, kundetorg). Fellesfunksjoner for administrativ ledelse og stab/støtte henføres til funksjon 120, mens fellesfunksjonen IKTs utgifter til ”fagsystemer”, som utgjør minst 20 % av én stilling, skal henføres til tjenestefunksjonene for fagsystemene. Ressurser på servicetorget som ivaretar tjenesterettede funksjoner, dvs. ikke fellesfunksjoner, skal i sin helhet henføres til tjenestefunksjonene. Dette kan være råd og veiledning knyttet til plan-, bygg- og oppmålingstjenestene."
+    },
+    {
+     "level": 1,
+     "text": "(5) Fellesutgifter"
+    },
+    {
+     "level": 1,
+     "text": "Fellesutgifter som føres på funksjon 120, er bla :"
+    },
+    {
+     "level": 1,
+     "text": "Kantine (nettoutgift)."
+    },
+    {
+     "level": 1,
+     "text": "Sekretariat for politisk ledelse."
+    },
+    {
+     "level": 1,
+     "text": "Bedriftshelsetjeneste for kommunens ansatte"
+    },
+    {
+     "level": 1,
+     "text": "Overordnet HMS‐arbeid."
+    },
+    {
+     "level": 1,
+     "text": "Kontingent til KS"
+    },
+    {
+     "level": 1,
+     "text": "Frikjøp av hovedtillitsvalgte. Frikjøp av tillitsvalgte på tjenestestedene føres på aktuell tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til innføring og administrasjon av eiendomsskatt."
+    },
+    {
+     "level": 1,
+     "text": "Administrasjon av lærlingordningen når kommunen opptrer som lærebedrift/tilbyder av lærlingplasser."
+    },
+    {
+     "level": 1,
+     "text": "Kontingent til Opplysnings- og utviklingsfondet («OU-kontingent»)"
+    }
+   ]
+  },
+  {
+   "function": "121",
+   "label": "Forvaltningsutgifter i eiendomsforvaltningen",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Her føres utgifter knyttet til forvaltning av kommunens bygg og eiendom (forvaltning av alle typer bygg og eiendom). Dette omfatter alle utgifter til aktiviteter som defineres som forvaltning, det vil si utgifter knyttet til aktiviteter som ligger i kostnadsklassifikasjon 23 i NS3454 (2000) om livssykluskostnader for bygg. Dette omfatter aktiviteter i eiendomsforvaltningen knyttet til eiendomsledelse og administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til bygg, og som typisk er forbruksuavhengig av om bygg er i drift eller ikke."
+    },
+    {
+     "level": 1,
+     "text": "Skatter og avgifter som inngår her er typisk eiendomsskatt, eller andre pålagte offentlige (forbruksuavhengige) avgifter som man har også når bygg ikke er i bruk. Årsgebyrer for VAR inngår ikke her, men føres på relevant byggfunksjon (regnes som driftsutgifter også når gebyrene er fast utmålt for eksempel etter areal), jf. NS3454 (2000)."
+    },
+    {
+     "level": 1,
+     "text": "Forsikringer som inngår her er skade-, brann- og innbruddsforsikringer på bygg, og forsikringer av utstyr knyttet til drift av bygg og eiendom (for eksempel driftsutstyr og renholdsutstyr). Forsikring av tekniske anlegg på VAR-området føres på respektive VAR-funksjon, jf. NS3454 (2000)."
+    },
+    {
+     "level": 1,
+     "text": "Videre omfattes utgifter til eiendomsledelse og administrasjon, eksempelvis administrasjon av leieforhold (unntatt boligforvaltning som skal føres på funksjon 283), husleie og de arealer som forvaltningsavdeling og driftsavdeling benytter, administrasjon av fagsystemer, service/brukerkontakt, markedsføring, forretningsførsel, internkontroll mv, jf. NS3454 (2000). Utgifter knyttet til aktiviteter som ligger i kostnadsklassifikasjon 23 i NS3454 (2000) føres her, og ikke på funksjon 120, eksempelvis administrativ leder (som leder andre ledere) i eiendomsforvaltningen og stab/støttefunksjoner."
+    }
+   ]
+  },
+  {
+   "function": "130",
+   "label": "Administrasjonslokaler",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av lokaler (med tilhørende tekniske anlegg og utendørsanlegg) som benyttes til oppgaver under funksjonene 100, 110, 120 og 121. (Dette betyr at utgifter til fellesbygg må fordeles - f.eks. må sosialkontorets andel av utgiftene til kontorlokaler i rådhuset knyttes til den aktuelle funksjonen - 242). Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til administrasjonslokaler. Avskrivninger av egne bygg omfattes også."
+    },
+    {
+     "level": 1,
+     "text": "Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til administrasjonslokaler (administrasjon, forsikring av slike bygg og pålagte skatter og avgifter knyttet til administrasjonsbygg) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av administrasjonslokaler."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av administrasjonslokaler/bygninger. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo og løsøre) knyttet til tjenesteproduksjon under funksjon 100, 110, 120 og 121 føres ikke her, men henføres til aktuell funksjon."
+    },
+    {
+     "level": 1,
+     "text": "170 Årets premieavvik"
+    },
+    {
+     "level": 1,
+     "text": "Inntektsføring/utgiftsføring av beregnet premieavvik for året samt beregnet arbeidsgiveravgift av premieavviket."
+    }
+   ]
+  },
+  {
+   "function": "171",
+   "label": "Amortisering av tidligere års premieavvik",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Resultatføring (amortisering) av premieavvik fra tidligere år knyttes til funksjon 171."
+    }
+   ]
+  },
+  {
+   "function": "172",
+   "label": "Pensjon",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Følgende utgifter knyttet til pensjon føres på funksjon 172 (også arbeidsgiveravgift knyttet til utgiftene skal føres på funksjon 172)"
+    },
+    {
+     "level": 2,
+     "text": "Tilskudd/kontingent til pensjonskontoret (art 195)"
+    },
+    {
+     "level": 2,
+     "text": "Sikringsordningstilskudd (art 090) og administrasjonstilskudd iht. overføringsavtalen (art 185)"
+    },
+    {
+     "level": 2,
+     "text": "Utgifter til egenkapitalinnskudd KLP eller egen pensjonskasse (art 529). Tilbakebetaling av egenkapitalinnskudd (art 929)"
+    },
+    {
+     "level": 1,
+     "text": "Øvrige pensjonsutgifter (ordinære premier, reguleringspremier, andre engangspremier, AFP) føres ikke på funksjon 172, men fordeles og utgiftsføres på tjenestefunksjonene. Det er bruttopremie før fratrekk for bruk av premiefond, som skal fordeles på tjenestefunksjonene."
+    }
+   ]
+  },
+  {
+   "function": "173",
+   "label": "Premiefond",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Bruk av premiefond krediteres funksjon 173 (art 090)."
+    }
+   ]
+  },
+  {
+   "function": "180",
+   "label": "Diverse fellesutgifter",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Funksjon 180 skal ikke brukes for å unngå fordeling av utgifter som hører hjemme i andre funksjoner."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter eldreråd, ungdomsråd, forliksråd, kommunalt råd for mennesker med nedsatt funksjonsevne sivilforsvaret, tilfluktsrom, politi og rettspleie, tiltak til styrking av samisk språk og kultur."
+    },
+    {
+     "level": 1,
+     "text": "Utbetaling av erstatninger/forsikringer/regresskrav knyttet til brukere eller egne ansatte føres på funksjon 180, med mindre utgiftene med rimelighet kan knyttes til utførelse av de oppgaver som inngår i aktuell tjenestefunksjon. Erstatningsordninger barnehjemsbarn føres på funksjon 285."
+    },
+    {
+     "level": 1,
+     "text": "Etterbetaling av lønn til ansatte for tidligere år føres ikke på funksjon 180 men på aktuell funksjon der den ansatte hadde tilknytning."
+    }
+   ]
+  },
+  {
+   "function": "201",
+   "label": "Barnehage",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Aktivitet i barnehager basert på grunnbemanning («basistilbud»), ordinære driftsutgifter (inkl. utgifter til turer, mat, leker osv.). Inventar og utstyr. Administrasjon av den enkelte virksomhet/barnehage (styrer/daglig leder)."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til drift av ikke-kommunale barnehager føres på art 370."
+    },
+    {
+     "level": 1,
+     "text": "Funksjon 201 omfatter ikke tiltak som er knyttet til integrering av barn med spesielle behov og tiltak for å tilrettelegge tilbudet til spesielle barnegrupper (jf. funksjon 211)."
+    }
+   ]
+  },
+  {
+   "function": "202",
+   "label": "Grunnskole",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Undervisning i grunnskolen (all undervisning, inkl. delingstimer, spesialundervisning, vikarer m.m., jf. GSI: årstimer)."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter videre:"
+    },
+    {
+     "level": 2,
+     "text": "administrasjon på den enkelte virksomhet/skole, rådgiver på ungdomstrinnet, kontaktlærer, samlingsstyrer og etterutdanning for lærere og avtalefestede ytelser (redusert leseplikt, virkemiddelordninger mv.),"
+    },
+    {
+     "level": 2,
+     "text": "pedagogisk-psykologisk tjeneste (ekskl. PPTs innsats i barnehager og voksenopplæring), assistenter, morsmålundervisning, skolebibliotekar, kontorteknisk personale/kontordrift. Funksjonen omfatter også assistenter som utfører praktisk bistand for elever med nedsatt funksjonsevne der vedtak har hjemmel i opplæringsloven. Funksjon 258 benyttes om vedtaket har hjemmel i helselovgivningen."
+    },
+    {
+     "level": 2,
+     "text": "skolemateriell, undervisningsmateriell og -utstyr m.m"
+    },
+    {
+     "level": 2,
+     "text": "utgifter til ekskursjoner som ledd i undervisning,"
+    },
+    {
+     "level": 2,
+     "text": "transportutgifter til og fra aktiviteter"
+    },
+    {
+     "level": 2,
+     "text": "leksehjelp, fysisk aktivitet"
+    },
+    {
+     "level": 2,
+     "text": "utgifter og inntekter knyttet til aktiviteter i forbindelse med den kulturelle skolesekken som foregår som en del av det pedagogiske opplegget innenfor den ordinære grunnskoleundervisningen,"
+    },
+    {
+     "level": 2,
+     "text": "bredbåndsutgifter (abonnement, drifts- og serviceavtaler)."
+    },
+    {
+     "level": 2,
+     "text": "samtlige utgifter knyttet til spesialundervisning ved skoler som har forsterket avdeling for spesialundervisning, samt evt. utgifter til elever i statlige kompetansesentre"
+    },
+    {
+     "level": 1,
+     "text": "Skoleskyss (transport mellom hjem og skole) føres på funksjon 223."
+    }
+   ]
+  },
+  {
+   "function": "211",
+   "label": "Styrket tilbud til førskolebarn",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tilbud til funksjonshemmede (inkl. skyss, der dette er en del av tilretteleggingen av tilbudet til barnet), spesialtilbud (inkl. PPT), særskilt språkstimulering eller minoritetsspråklige barn, materiell anskaffet til enkeltbarn eller grupper. Utgifter og inntekter som gjelder styrket tilbud for barn i mottaksbarnehage for asylsøkere/flyktninger. Funksjonen omfatter også barn som mottar tiltak, men som ikke har plass i barnehage."
+    }
+   ]
+  },
+  {
+   "function": "213",
+   "label": "Voksenopplæring",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Opplæring for innvandrere (inkl. norskopplæring for deltakerne i introduksjonsprogrammet)."
+    },
+    {
+     "level": 1,
+     "text": "Grunnskoleopplæring for innvandrere 16-20 år."
+    },
+    {
+     "level": 1,
+     "text": "Grunnskoleopplæring for voksne."
+    },
+    {
+     "level": 1,
+     "text": "Spesialundervisning for voksne."
+    },
+    {
+     "level": 1,
+     "text": "Voksenopplæring etter opplæringsloven (ekskl. grunnskoleopplæring til personer over 15 år i spesialskoler). Inklusive. evt. styrkingstilbud til disse elevene (spesialundervisning, PPT mv.)."
+    },
+    {
+     "level": 1,
+     "text": "Lokaler til voksenopplæring"
+    },
+    {
+     "level": 1,
+     "text": "Skyssutgifter til voksenopplæring føres også på funksjon 213"
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til opplæring i norsk og samfunnskunnskap for voksne innvandrere føres på funksjon 213"
+    }
+   ]
+  },
+  {
+   "function": "215",
+   "label": "Skolefritidstilbud",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Skolefritidsordninger, fritidshjem. Utgifter til lokaler føres på funksjon 222."
+    }
+   ]
+  },
+  {
+   "function": "221",
+   "label": "Barnehagelokaler og skyss",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av barnehagelokaler (med tilhørende tekniske anlegg og utendørsanlegg/lekeareal). Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til barnehagelokaler. Dessuten avskrivninger av egne bygg. Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til barnehagelokaler (administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til barnehagelokaler) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av barnehagelokaler."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av barnehagelokaler/bygninger. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo/løsøre) knyttet til aktiviteten i barnehagen inngår ikke her, men føres på funksjon 201 eller 211."
+    },
+    {
+     "level": 1,
+     "text": "Skyss av barnehagebarn (ekskl. skyss som er del av tilrettelegging av tilbudet for funksjonshemmede barn) inngår i funksjonen."
+    }
+   ]
+  },
+  {
+   "function": "222",
+   "label": "Skolelokaler",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av skolelokaler, SFO-lokaler, leirskole og internatbygninger (med tilhørende tekniske anlegg og utendørsanlegg/skolegård). Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til skolelokaler. Dessuten avskrivninger av egne bygg. Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til skolelokaler (administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til skolelokaler) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av skolelokaler."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av skolelokaler/bygninger. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo/løsøre) knyttet til undervisningen i skolen eller SFO-tilbudet inngår ikke her, men føres på funksjon 202, 213 eller 215. Investeringer, drift og vedlikehold av infrastruktur (faste tekniske installasjoner) knyttet til IKT inngår imidlertid på funksjon 222."
+    },
+    {
+     "level": 1,
+     "text": "Skyss av skolebarn inngår ikke i funksjonen, men skal føres på funksjon 223."
+    }
+   ]
+  },
+  {
+   "function": "223",
+   "label": "Skoleskyss",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til skoleskyss mellom hjem og skole (inkl. skyss som er del av tilrettelegging av tilbudet for funksjonshemmede barn). Utgifter til skoleskyss for elever i kommunens skoler skal alltid føres på art 170. Transportutgifter vedrørende aktiviteter i grunnskolen føres under funksjon 202."
+    }
+   ]
+  },
+  {
+   "function": "231",
+   "label": "Aktivitetstilbud til barn og unge",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tiltak som i hovedsak er orientert til barn og unge. Omfatter bla. barneparker, fritidsklubber, barne- og ungdomsorganisasjoner, kor, korps, klubber og festivaler. Omfatter både virksomhet i kommunal regi og tilskudd til andre. Omfatter ikke drift av og investeringer i kommunale bygg, som føres på funksjon 386."
+    }
+   ]
+  },
+  {
+   "function": "232",
+   "label": "Helsestasjons- og skolehelsetjeneste",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Helsestasjonstjeneste for barn 0 til 5 år, helsestasjon for ungdom, og all skolehelsetjeneste (grunn- og videregående skole). Dette omfatter foreldreveiledningsgrupper, annen grupperettet helsestasjonstjeneste, jordmortjeneste og svangerskapskontroll samt barselomsorg, jf. helse- og omsorgstjenesteloven § 3-2 første ledd nr. 1 og 2."
+    },
+    {
+     "level": 1,
+     "text": "Vaksiner på helsestasjon og skolehelsetjenesten (som gis til barn og unge som del av ordinært vaksineprogram). Innholdet i tjenesten beskrives i Helsedirektoratets retningslinjer for helsestasjons- og skolehelsetjenesten: https://www.helsedirektoratet.no/retningslinjer/helsestasjons-og-skolehelsetjenesten"
+    }
+   ]
+  },
+  {
+   "function": "233",
+   "label": "Annet forebyggende helsearbeid",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Annet forebyggende helsearbeid enn helsestasjons- og skolehelsetjeneste:"
+    },
+    {
+     "level": 2,
+     "text": "Miljørettet helsevern, bedriftshelsetjeneste og annet forebyggende arbeid etter helse- og omsorgsloven § 3-3 og folkehelseloven § 8."
+    },
+    {
+     "level": 2,
+     "text": "Programmer/kontroller (screening), teknisk/hygienisk personell, opplysning/kampanjer."
+    },
+    {
+     "level": 2,
+     "text": "Smittevernberedskap og tiltak som f.eks. smittesporing, kjøp av smittevernutstyr, testing, karantenehotell (lagt til 15.12.20) og telefontjeneste. Utgifter til isolering føres på den funksjonen isoleringen skjer, ev. på funksjon 256 for nyopprettet isolasjonsavdeling."
+    },
+    {
+     "level": 2,
+     "text": "Reisevaksiner og andre vaksiner som folkehelseinstituttet mv. anbefaler til befolkningen eller utsatte grupper av befolkningen."
+    },
+    {
+     "level": 2,
+     "text": "Helsestasjon og tilsvarende helsefremmende og forebyggende lavterskeltilbud for eldre."
+    },
+    {
+     "level": 2,
+     "text": "Innledende helseundersøkelser for innvandrere, asylsøkere, flyktninger og familiegjenforente (for eksempel undersøkelse for tuberkulose, tidlig helsekartlegging og identifisering av oppfølgingsbehov, vaksinasjon innen tre måneder, helseundersøkelse ved tre måneder etter ankomst)."
+    },
+    {
+     "level": 2,
+     "text": "Frisklivssentraler og tilsvarende helsefremmende lavterskeltilbud."
+    },
+    {
+     "level": 2,
+     "text": "For punkt a til g gjelder følgende: Annet forebyggende arbeid (enn det som inngår i funksjon 232 Helsestasjons- og skolehelsetjenesten) utført i den kommunale helse- og omsorgstjenesten skal føres på funksjon 233."
+    },
+    {
+     "level": 1,
+     "text": "Bedriftshelsetjeneste: Utgifter og inntekter for kommunalt organisert bedriftshelsetjeneste som gjelder andre arbeidstakere enn kommunens eget personale føres under funksjon 233. Bruk av bedriftshelsetjenesten til kommunens eget personale belastes funksjon 120. Dersom bedriftshelsetjenesten bare brukes til kommunale arbeidstakere, føres alle utgifter på funksjon 120."
+    }
+   ]
+  },
+  {
+   "function": "234",
+   "label": "Aktiviserings- og servicetjenester til eldre og personer med funksjonsnedsettelser mv.",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Aktiviserings- og servicetjenester til eldre, personer med funksjonsnedsettelser, psykiske lidelser, utviklingshemming, personer med rusproblemer mv.:"
+    },
+    {
+     "level": 2,
+     "text": "Eldresentre og dagsentre for hjemmeboende,"
+    },
+    {
+     "level": 2,
+     "text": "aktivitetssentre for personer med utviklingshemming m.m"
+    },
+    {
+     "level": 2,
+     "text": "aktivisering av barn med funksjonsnedsettelse utover aktivisering i forbindelse med grunnskoleundervisning,"
+    },
+    {
+     "level": 2,
+     "text": "andre dagaktivitetstilbud"
+    },
+    {
+     "level": 2,
+     "text": "transporttjenester,"
+    },
+    {
+     "level": 2,
+     "text": "støttekontakt,"
+    },
+    {
+     "level": 2,
+     "text": "mat til hjemmeboende, herunder utkjøring og matombringing,"
+    },
+    {
+     "level": 2,
+     "text": "velferdsteknologiske innretninger som trygghetsalarm, lokaliseringsteknologi (GPS), elektronisk medisineringsstøtte og digitalt tilsyn (kjøp, installering, vedlikehold og drift av teknologien, men ikke utgifter som er knyttet til utrykninger, som føres på funksjon 258 ),"
+    },
+    {
+     "level": 2,
+     "text": "vaktmester,"
+    },
+    {
+     "level": 2,
+     "text": "vask av tøy for hjemmeboende utført av institusjon eller privat foretak,"
+    },
+    {
+     "level": 2,
+     "text": "ferietilbud og andre velferdstiltak for eldre og personer med funksjonsnedsettelser,"
+    },
+    {
+     "level": 2,
+     "text": "frisør og fotpleie til eldre og personer med funksjonsnedsettelser."
+    },
+    {
+     "level": 1,
+     "text": "Eldresentre/dagsentre er aktivitetstilbud der brukerbetaling ikke er hjemlet i forskrift om egenandel for kommunale helse- og omsorgstjenester. Utgifter til dagopphold på institusjon, dvs. tjenester innvilget ved enkeltvedtak, med betaling/egenandel hjemlet i denne forskriften kapittel 1 om egenandeler for kommunale helse- og omsorgstjenester i institusjon mv. føres på funksjon 253."
+    },
+    {
+     "level": 1,
+     "text": "Vertskommunetilskudd HVPU skal inntektsføres på funksjon 840."
+    }
+   ]
+  },
+  {
+   "function": "241",
+   "label": "Diagnose, behandling, habilitering og rehabilitering",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til allmennmedisin:"
+    },
+    {
+     "level": 2,
+     "text": "Basistilskudd fastleger per capita tilskudd"
+    },
+    {
+     "level": 2,
+     "text": "eventuelle kommunale legekontor inkludert sykepleiere og annet personell på helsesenter/legekontor"
+    },
+    {
+     "level": 2,
+     "text": "legevakt"
+    },
+    {
+     "level": 2,
+     "text": "fengselshelsetjenesten"
+    },
+    {
+     "level": 2,
+     "text": "turnusleger (for eksempel tilskudd og utgifter til veiledning)"
+    },
+    {
+     "level": 2,
+     "text": "fysioterapi (med avtale og kommunalt ansatte i fysioterapipraksis)"
+    },
+    {
+     "level": 2,
+     "text": "ergoterapi"
+    },
+    {
+     "level": 2,
+     "text": "hjelpefunksjoner til fysioterapeuter og ergoterapeuter."
+    },
+    {
+     "level": 2,
+     "text": "formidling av hjelpemidler (ekskl. arbeidsinnsats knyttet til vurdering/utplassering av hjelpemidler som utføres av personell knyttet til funksjonene 234, 253, 257 eller 258)"
+    },
+    {
+     "level": 2,
+     "text": "tilskudd til Norsk Pasientskadeerstatning"
+    },
+    {
+     "level": 1,
+     "text": "For fysioterapeuter eller ergoterapeuter som arbeider med en bestemt målgruppe f.eks. i helsestasjon eller aldersinstitusjon, benyttes relevant funksjon, jf. punkt 5.3 om fordeling. Tilsvarende vil legers arbeidstid tilknyttet offentlige tilsynsoppgaver høre hjemme på respektive funksjoner (f.eks.232, 253 osv.). Merk dog at utgifter og årsverksinnsats knyttet til re-/habilitering for hjemmeboende brukere, av leger, fysioterapeuter, ergoterapeuter og andre personellgrupper hvis brukere ikke rapporteres med antall timer per uke til Kommunalt Pasient- og brukerregister (KPR), skal føres i sin helhet på funksjon 241, og ikke på funksjon 257 eller 258. Praksiskompensasjon*, reiseutgifter og ev. husleietilskudd som er avtalt med den enkelte lege, føres på samme funksjon som legens lønn. De samfunnsmedisinske oppgavene legene ivaretar som f.eks. miljørettet helsevern vil i stor grad høre hjemme på funksjon 233. *) Den kompensasjon legen tildeles som følge av tapt arbeidsfortjeneste ved å utføre en offentlig oppgave framfor å være i egen privat praksis."
+    }
+   ]
+  },
+  {
+   "function": "242",
+   "label": "Råd, veiledning og sosialt forebyggende arbeid",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Sosialkontortjeneste."
+    },
+    {
+     "level": 1,
+     "text": "Informasjonstiltak."
+    },
+    {
+     "level": 1,
+     "text": "Gjeldsrådgivning"
+    },
+    {
+     "level": 1,
+     "text": "Hjemkonsulent."
+    },
+    {
+     "level": 1,
+     "text": "Flyktningkonsulent, koordinering av flyktningebosetting og -integrering."
+    },
+    {
+     "level": 1,
+     "text": "Sosialt forebyggende arbeid (som bevillingsfunksjon/skjenkekontroll, forebyggende rusmiddelarbeid, krisesenter)."
+    },
+    {
+     "level": 1,
+     "text": "Lønn til ansatte i utekontakten (og annen oppsøkende virksomhet) som arbeider med administrative oppgaver, skal føres på funksjon 242."
+    },
+    {
+     "level": 1,
+     "text": "Sosialkontortjeneste inkluderer også personellets arbeidsinnsats i forbindelse med utbetaling av økonomisk sosialhjelp."
+    },
+    {
+     "level": 1,
+     "text": "Delte stillinger som arbeider med oppgaver relatert til flere funksjoner skal fordeles, eksempelvis delte stillinger på sosialkontor- og barneverntjenesten fordeles mellom funksjonene 242 og 244."
+    },
+    {
+     "level": 1,
+     "text": "Stillinger i sosialtjenesten som er knyttet til etablering og opprettholdelse av bolig skal føres på funksjon 283. Drift og vedlikehold av boliger skal føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "Koordinering av bosetting og integrering av flyktninger: Bare selve koordineringsfunksjonen (f.eks. flyktningkonsulent) føres på funksjon 242. De enkelte tiltakene som brukes i integreringsarbeidet føres under de respektive funksjonene der tiltaket hører hjemme."
+    },
+    {
+     "level": 1,
+     "text": "Ansatte som arbeider med direkte klientrettet virksomhet i utekontakten (uavhengig av hvilke etat i kommunen som har ansvar for tjenestene) skal føres på 243 Tilbud til personer med rusproblemer."
+    },
+    {
+     "level": 1,
+     "text": "Tiltak hjemlet i helse- og omsorgstjenesteloven føres på en av de andre relevante funksjonene i KOSTRA."
+    },
+    {
+     "level": 1,
+     "text": "Pleie- og omsorgstjenester som ytes beboerne føres på funksjon 257 eller 258."
+    },
+    {
+     "level": 1,
+     "text": "Alle lønnsutgifter tilknyttet introduksjonsordningen for innvandrere og kvalifiseringsordningen skal føres på henholdsvis funksjon 275 og 276."
+    }
+   ]
+  },
+  {
+   "function": "243",
+   "label": "Tilbud til personer med rusproblemer",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til tiltak for rusmiddelmisbrukere, bl.a."
+    },
+    {
+     "level": 2,
+     "text": "Institusjonsopphold, kommunale og private"
+    },
+    {
+     "level": 2,
+     "text": "behandlingstiltak for rusmisbrukere,"
+    },
+    {
+     "level": 2,
+     "text": "ettervern"
+    },
+    {
+     "level": 2,
+     "text": "Institusjon med heldøgns helse- og omsorgstjenester for rusmiddelavhengige"
+    },
+    {
+     "level": 1,
+     "text": "Inkludert stillinger i sosialtjenesten med ansvar for oppfølging av rusmisbrukere, samt tilsvarende stillinger ved NAV-kontoret dersom disse er lønnet av kommunen."
+    },
+    {
+     "level": 1,
+     "text": "Direkte klientrettet virksomhet i utekontakten. Administrative årsverk i utekontakten føres derimot på funksjon 242."
+    },
+    {
+     "level": 1,
+     "text": "Årsverk (lønnsutgifter) og utgifter til hjemmetjenester skal føres på funksjon 257 eller 258."
+    },
+    {
+     "level": 1,
+     "text": "For rusmisbrukere som bor i egen eller kommunalt tildelt bolig («hjemmeboende»), skal tiltak som faller inn under helsetjenenster i hjemmet, praktisk bistand og avlastning registreres under funksjon 257 eller 258. Det minnes om rapportering til Kommunalt pasient- og brukerregister (KPR) av brukere som får hjemmetjeneste i egen bolig. Utgifter til støttekontakt skal føres på funksjon 234. Aktiviserings- og servicetjenester for personer med rusproblemer skal føres på funksjon 234."
+    },
+    {
+     "level": 1,
+     "text": "Utskrivningsklare sykehuspasienter (somatikk, psykisk helsevern og spesialisert behandling av rusavhengighet), føres på funksjon 253 Helse- og omsorgsinstitusjoner, og art 300."
+    }
+   ]
+  },
+  {
+   "function": "244",
+   "label": "Barneverntjeneste",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Drift av barnevernstjenesten"
+    },
+    {
+     "level": 1,
+     "text": "Saksbehandling som gjennomføres av ansatte eller personell engasjert i barnevernstjenesten"
+    },
+    {
+     "level": 1,
+     "text": "Barnevernsberedskap/barnevernsvakt."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til sakkyndig bistand/advokat til utredning og saksbehandling."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til tolk"
+    },
+    {
+     "level": 1,
+     "text": "Bruk av kommuneadvokat i forbindelse med saker i fylkesnemnda uttrykkes ved fordeling av utgifter."
+    },
+    {
+     "level": 1,
+     "text": "Dersom barnevernstjenesten og andre tjenester har felles kontor og stillinger skal utgiftene fordeles mellom aktuelle funksjoner."
+    }
+   ]
+  },
+  {
+   "function": "251",
+   "label": "Barneverntiltak når barnet ikke er plassert av barnevernet",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter til tiltak når det er vedtak etter barnevernloven, når barnet ikke er plassert av barnevernet, herunder:"
+    },
+    {
+     "level": 2,
+     "text": "Utgifter til hjelpetiltak for barn og familier"
+    },
+    {
+     "level": 2,
+     "text": "Utgifter til plasser i sentre for foreldre og barn"
+    },
+    {
+     "level": 2,
+     "text": "Tiltaksstillinger i barnevernstjenesten"
+    }
+   ]
+  },
+  {
+   "function": "252",
+   "label": "Barneverntiltak når barnet er plassert av barnevernet",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter til tiltak når det er vedtak etter barnevernloven, når barnet har plasseringstiltak fra barnevernet, herunder:"
+    },
+    {
+     "level": 2,
+     "text": "Utgifter til tiltak som fosterhjem, akuttplasseringer, institusjon, bofellesskap. Det vil si hovedtiltakskategoriene 1-Institusjon, 2-Fosterhjem, samt tiltakskategori 8.2 Bolig med oppfølging (inkluderer også bofellesskap) i KOSTRA-statistikken for barnevern (skjema 15 Barnevern)."
+    },
+    {
+     "level": 2,
+     "text": "Utgifter til hjelpetiltak iverksatt i tillegg til plassering"
+    },
+    {
+     "level": 2,
+     "text": "Tilsynsfører i fosterhjem"
+    }
+   ]
+  },
+  {
+   "function": "253",
+   "label": "Helse- og omsorgstjenester i institusjon",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Direkte brukerrettede oppgaver i forbindelse helse- og omsorgstjenester i institusjon, jf. helse- og omsorgstjenesteloven §3-2 første ledd nr. 6 bokstav c) og forskrift om kommunal helse- og omsorgsinstitusjon § 1 bokstavene a, c og d (institusjon med heldøgns helse- og omsorgstjenester for barn og unge under 18 år som bor utenfor foreldrehjemmet som følge av behov for tjenester (barnebolig), herunder avlastningsbolig, aldershjem og sykehjem)."
+    },
+    {
+     "level": 1,
+     "text": "Inntekter fra egenandel for kommunale helse- og omsorgstjenester i institusjon, jf. forskrift om egenandel for kommunale helse- og omsorgstjenester kapittel 1."
+    },
+    {
+     "level": 1,
+     "text": "I tillegg til døgnopphold inkluderer dette også dag- og nattopphold, samt tidsbegrenset opphold på slike institusjoner, f.eks. re-/habilitering og avlastning. Omfatter også servicefunksjoner som:"
+    },
+    {
+     "level": 2,
+     "text": "husøkonom,"
+    },
+    {
+     "level": 2,
+     "text": "kjøkken,"
+    },
+    {
+     "level": 2,
+     "text": "kantine/kiosk,"
+    },
+    {
+     "level": 2,
+     "text": "vaskeri,"
+    },
+    {
+     "level": 2,
+     "text": "aktivitør."
+    },
+    {
+     "level": 1,
+     "text": "Dersom institusjonens servicefunksjoner (for eksempel kjøkken og vaskeri) yter tjenester overfor hjemmeboende, skal disse utgiftene fordeles mellom funksjon 253 og funksjon 234. Utgifter og inntekter til mat overfor hjemmeboende, herunder brukere i bofellesskap, personer innunder tjenestetilbud for rus, personer med tjenestetilbud innen psykiatri, mv. skal føres på funksjon 234. Renhold, drift og vedlikehold av institusjonslokaler føres på funksjon 261."
+    },
+    {
+     "level": 1,
+     "text": "Utskrivningsklare sykehuspasienter (somatikk, psykisk helsevern og spesialisert behandling av rusavhengighet), føres på funksjon 253, art 300."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter videre:"
+    },
+    {
+     "level": 2,
+     "text": "medisinske forbruksvarer,"
+    },
+    {
+     "level": 2,
+     "text": "tekniske hjelpemidler,"
+    },
+    {
+     "level": 2,
+     "text": "inventar og utstyr,"
+    },
+    {
+     "level": 2,
+     "text": "administrasjon/ledelse av institusjonen (forutsetningen er at eventuelle ledere ved avdelinger/poster ikke har fullstendig lederansvar),"
+    },
+    {
+     "level": 2,
+     "text": "inntekter av oppholdsbetaling,"
+    },
+    {
+     "level": 2,
+     "text": "utgifter til hjelp i og betjening av avlastningsboliger,"
+    },
+    {
+     "level": 2,
+     "text": "betalinger utskrivningsklare sykehuspasienter."
+    },
+    {
+     "level": 1,
+     "text": "Kommunale institusjoner knyttet til rusomsorg føres på funksjon 243."
+    },
+    {
+     "level": 1,
+     "text": "For bokstavene b og e i forskrift om kommunal helse- og omsorgsinstitusjon gjelder følgende:"
+    },
+    {
+     "level": 2,
+     "text": "Bokstav b: Institusjon med heldøgns helse- og omsorgstjenester for rusmiddelavhengige føres på funksjon 243."
+    },
+    {
+     "level": 2,
+     "text": "Bokstav e: Døgnplasser som kommunen oppretter for å sørge for tilbud om døgnopphold for øyeblikkelig hjelp føres på funksjon 256."
+    }
+   ]
+  },
+  {
+   "function": "256",
+   "label": "Øyeblikkelig hjelp døgntilbud",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til tilbud om øyeblikkelig hjelp døgnopphold i kommunene iht. helse- og omsorgstjenesteloven § 3-5. Funksjonen omfatter hjelp til brukere med somatisk sykdom og sykdom innenfor psykisk helse- og rusområdet, jf. forskrift om kommunenes plikt til å sørge for øyeblikkelig hjelp døgntilbud § 2 andre ledd."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen inkluderer aktiviteter knyttet til beredskapshensyn når kommuner oppretter egne avdelinger for å ta imot personer som trenger å bli innlagt, herunder isolasjonsavdeling."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av lokaler for akutt døgnopphold føres på funksjon 261."
+    }
+   ]
+  },
+  {
+   "function": "257",
+   "label": "Hjemmetjenester – personellbase knyttet til bofellesskap/samlokaliserte omsorgsboliger",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Helse- og omsorgstjenester fra personellbase til brukere i bofellesskap eller samlokaliserte omsorgsboliger, der personellbasen og omsorgsboligen er lokalisert på samme sted."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen kan omfatte følgende hjemmetjenester:"
+    },
+    {
+     "level": 1,
+     "text": "Helsetjenester i hjemmet, herunder sykepleie (hjemmesykepleie) og psykisk helse- og rusarbeid"
+    },
+    {
+     "level": 1,
+     "text": "Praktisk bistand og opplæring"
+    },
+    {
+     "level": 1,
+     "text": "Brukerstyrt personlig assistanse (BPA)"
+    },
+    {
+     "level": 1,
+     "text": "Avlastning utenfor institusjon"
+    },
+    {
+     "level": 1,
+     "text": "Presiseringer:"
+    },
+    {
+     "level": 1,
+     "text": "Dersom en personellbase gir hjemmetjenester til brukere utenfor de tilknyttede samlokaliserte omsorgsboligene/bofellesskapet, skal utgiftene knyttet til dette føres på funksjon 258."
+    },
+    {
+     "level": 1,
+     "text": "Dersom brukere i bofellesskap eller samlokaliserte omsorgsboliger med personellbase mottar hjemmetjenester fra andre virksomheter enn den tilknyttede personellbasen, skal utgiftene knyttet til dette føres på funksjon 258."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til hjemmetjenester fra en personellbase som er opprettet for én enkelt bruker (som er 18 år eller eldre), skal føres på funksjon 258."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til heldøgns helse- og omsorgstjenestetilbud utenfor foreldrehjemmet for barn og unge som har behov for tjenester på grunn av funksjonshemminger, skal føres på funksjon 253."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til bygningsdrift og vedlikehold av kommunalt disponerte boliger og tilhørende fasiliteter, der det er en leiekontrakt mellom brukeren og kommunen, skal føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "Husleieinntekter fra beboere i kommunalt disponerte boliger skal føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til virksomheter som gir tjenester både til brukere i omsorgsboliger som er lokalisert samme sted som personellbasen og til brukere utenfor disse omsorgsboligene, skal fordeles forholdsmessig mellom henholdsvis funksjon 257 og funksjon 258."
+    },
+    {
+     "level": 1,
+     "text": "Merk at utgifter og årsverksinnsats knyttet til re-/habilitering for hjemmeboende brukere, av leger, fysioterapeuter, ergoterapeuter og andre personellgrupper hvis brukere rapporteres til Kommunalt Pasient- og brukerregister (KPR), skal føres i sin helhet på funksjon 257 eller 258, ikke på funksjon 241. Dette inkluderer hverdagsrehabilitering med vedtak."
+    }
+   ]
+  },
+  {
+   "function": "258",
+   "label": "Hjemmetjenester – ambulerende virksomhet med mer",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Helse- og omsorgstjenester til hjemmeboende brukere, der tjenesten gis fra personellbase som ikke er lokalisert på samme sted som brukerens bolig."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen kan omfatte følgende hjemmetjenester:"
+    },
+    {
+     "level": 1,
+     "text": "Helsetjenester i hjemmet, herunder sykepleie (hjemmesykepleie) og psykisk helse- og rusarbeid"
+    },
+    {
+     "level": 1,
+     "text": "Praktisk bistand og opplæring"
+    },
+    {
+     "level": 1,
+     "text": "Brukerstyrt personlig assistanse (BPA)"
+    },
+    {
+     "level": 1,
+     "text": "Avlastning utenfor institusjon"
+    },
+    {
+     "level": 1,
+     "text": "Omsorgsstønad"
+    },
+    {
+     "level": 1,
+     "text": "Hjemmetjenester fra en personellbase som er opprettet for én enkelt bruker (som er 18 år eller eldre)."
+    },
+    {
+     "level": 1,
+     "text": "Presiseringer:"
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til hjemmetjenester fra personellbase til brukere i et bofellesskap eller samlokaliserte omsorgsboliger, som er lokalisert samme sted som personellbasen, skal føres på funksjon 257."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til virksomheter som gir tjenester både til brukere i omsorgsboliger som er lokalisert samme sted som personellbasen og til brukere utenfor disse omsorgsboligene, skal fordeles forholdsmessig mellom henholdsvis funksjon 257 og funksjon F258."
+    },
+    {
+     "level": 1,
+     "text": "Merk at utgifter og årsverksinnsats knyttet til re-/habilitering for hjemmeboende brukere, av leger, fysioterapeuter, ergoterapeuter og andre personellgrupper hvis brukere rapporteres til Kommunalt Pasient- og brukerregister (KPR), skal føres i sin helhet på funksjon 257 eller 258, ikke på funksjon 241. Dette inkluderer hverdagsrehabilitering med vedtak."
+    }
+   ]
+  },
+  {
+   "function": "261",
+   "label": "Institusjonslokaler",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av institusjoner (hjemlet i helse- og omsorgstjenesteloven, jf. funksjon 253 og forskrift om kommunale helse- og omsorgsinstitusjoner) med tilhørende tekniske anlegg og utendørsanlegg. Driftsutgifter for boliger vedrørende tjenester regulert etter ovennevnte lov skal føres under funksjon 261 uavhengig av valgt løsning på boform. Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til institusjonslokaler. Dessuten avskrivninger av egne bygg. Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Renhold av institusjonslokaler (dette føres ikke lenger på funksjon 253). Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no"
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til institusjonslokaler (administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til institusjonslokaler) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av institusjonslokaler."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av institusjonslokaler. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo/løsøre) knyttet til pleie- og omsorgstilbudet inngår ikke her, men føres på funksjon 253."
+    }
+   ]
+  },
+  {
+   "function": "265",
+   "label": "Kommunalt disponerte boliger",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til bygningsdrift og vedlikehold av kommunalt disponerte boliger der det inngås leiekontrakt, inkludert omsorgsboliger og andre boliger til pleie- og omsorgsformål, boliger til flyktninger (også mindreårige), personalboliger, gjennomgangsboliger mv (med tilhørende tekniske anlegg og utendørsanlegg."
+    },
+    {
+     "level": 1,
+     "text": "Driftsutgifter for institusjoner regulert etter helse- og omsorgstjenestelovens § 3-2 første ledd nr. 6 bokstav c, føres ikke her, men under funksjon 261. Jf. også forskrift om kommunal helse- og omsorgsinstitusjon § 1."
+    },
+    {
+     "level": 1,
+     "text": "Boliger der det inngås husleiekontrakt med beboer, skal rapporteres som bolig i skjema 13, med tilhørende regnskapsføring av bygningsdrift og vedlikehold på funksjon 265, selv om boligen har døgnkontinuerlig bemanning. Beboere i slike boliger rapporteres som mottakere av tjenesten \"bolig som kommunen disponerer til helse og omsorgsformål\" til Kommunalt pasient- og brukerregister (KPR).Her angis også bemanningsgraden. Utgifter til bygningsdrift og vedlikehold av kommunalt disponerte boliger omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til boligene. Dessuten avskrivninger av egne bygg. Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no"
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til boligene (administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til byggene) føres på funksjon 121. Funksjon 121 er knyttet til den overordnede eiendomsforvaltningen i kommunen. Utgifter til forvaltning av virkemidler i forbindelse med bistand til etablering og opprettholdelse av egen bolig skal ikke føres på funksjon 121, men på funksjon 283."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av boligene."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av lokaler/boliger. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til framskaffelse av kommunalt disponerte boliger. Vedlikehold og tilrettelegging av privat bolig (tilskudd, hjelpemidler og utbedring)."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til tjenester ytt i boligene skal ikke føres på funksjon 265, men på funksjon hvor tiltaket hører hjemme, eksempelvis 258 Hjemmetjenester – ambulerende virksomhet med mer. Inventar og utstyr (innbo/løsøre) knyttet til pleie- og omsorgstilbudet inngår ikke her, men føres på funksjon 257 eller 258. Klientbaserte utgifter/støtte til hospits og liknende som er hjemlet i lov om sosiale tjenester i NAV skal føres på funksjon 281 Ytelse til livsopphold. Dersom kommunen selv drifter hospits og har bygningsrelaterte utgifter (investeringer, drift og vedlikehold) eller inntekter til dette formålet skal utgiftene føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "273 Arbeidsrettede tiltak i kommunal regi"
+    },
+    {
+     "level": 1,
+     "text": "Organisering av sysselsettingstiltak for arbeidsledige og for yrkes- og utviklingshemmede."
+    },
+    {
+     "level": 1,
+     "text": "Praksisplasser, tilskudd til bedrifter (inkl. ASVO-bedrifter)."
+    },
+    {
+     "level": 1,
+     "text": "Direkte tiltaksutgifter belastes den funksjonen som sysselsettingsplassene brukes til. Funksjonen omfatter tiltak organisert av kommunen selv eller der hvor kommunen er bidragsyter enten med bevilgninger/tilskudd eller bemanning. Dette omfatter arbeidstreningstiltak, tiltak rettet mot mennesker med fysisk og psykisk funksjonshemming og eventuelt andre rent kommunale sysselsettingstiltak. I en del tilfeller har kommunen samarbeid med andre enn NAV om sysselsettingstiltak, det kan eksempelvis være foreninger eller organisasjoner som AOF. Funksjon 273 omfatter også tiltaket ”Jobbsjansen”."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til lærlinger føres på den funksjonen som lærlingens tjenestested tilhører. Inntektsføring av refusjoner fordeles tilsvarende."
+    },
+    {
+     "level": 1,
+     "text": "Norskopplæringen for deltakerne i introduksjonsordningen knyttes til funksjon 213 Voksenopplæring."
+    }
+   ]
+  },
+  {
+   "function": "275",
+   "label": "Introduksjonsordningen",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter som er knyttet til introduksjonsloven, med unntak av utgifter til norskopplæring. Norskopplæringen for deltakerne i introduksjonsordningen knyttes til funksjon 213 Voksenopplæring. I tillegg til selve stønaden, vil dette være kommunens utgifter til organisering, tilrettelegging, utbetaling og oppfølging av introduksjonsordningen."
+    },
+    {
+     "level": 1,
+     "text": "Tjenesten kan være ulikt organisert fra kommune til kommune. Alle kommunale stillinger som arbeider med organisering, tilrettelegging, utbetaling og oppfølging av ordningen knyttes til funksjon 275."
+    },
+    {
+     "level": 1,
+     "text": "Selve stønaden som utbetales til deltakerne i ordningen knyttes til art 089 Trekkpliktig, opplysningspliktig, ikke arbeidsgiveravgiftspliktig lønn."
+    },
+    {
+     "level": 1,
+     "text": "Økonomisk stønad til personer som ikke er hjemlet i introduksjonsloven skal ikke føres på denne funksjonen."
+    }
+   ]
+  },
+  {
+   "function": "276",
+   "label": "Kvalifiseringsordningen",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter som er knyttet til §§ 29 og 35 i lov om sosiale tjenester i NAV. I tillegg til selve kvalifiseringsstønaden som utbetales til deltakerne av kvalifiseringsprogrammet, vil inntekter og utgifter knyttet til programmet være kommunens utgifter til organisering, tilrettelegging, utbetaling, tiltaks- og oppfølgingsutgifter."
+    },
+    {
+     "level": 1,
+     "text": "Programmet er lagt inn under NAV-kontoret. Kommunale stillinger som arbeider med organisering, tilrettelegging, utbetaling, tiltaks- og oppfølgingsutgifter, samt personell som driver med råd og veiledning, knyttes til denne funksjonen."
+    },
+    {
+     "level": 1,
+     "text": "Selve kvalifiseringsstønaden som utbetales til deltakerne i programmet knyttes til art 089 Trekkpliktig, opplysningspliktig, ikke arbeidsgiveravgiftspliktig lønn."
+    },
+    {
+     "level": 1,
+     "text": "Økonomisk stønad til personer som ikke er hjemlet i lovens §§ 29 og 35 skal ikke føres på denne funksjonen."
+    }
+   ]
+  },
+  {
+   "function": "281",
+   "label": "Ytelse til livsopphold",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Alle utgifter til økonomisk sosialhjelp (lån og bidrag) som er hjemlet i lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19 føres på funksjon 281. Dette omfatter kontantytelser og andre ytelser etter §§ 18 og 19, herunder ytelser som gis i form av reduserte brukerbetalinger eller gratis tjenester der det er brukerbetaling. Dekning av utgifter til husleie, barnehage, SFO etc. vises som utgift (art 470) under funksjon 281 når utgiftsdekningen er vedtatt etter §§ 18 og 19. Den ”selgende” tjenesten (barnehage, boligkontor mv.) inntektsfører bidraget fra sosialkontoret."
+    },
+    {
+     "level": 1,
+     "text": "Ytelser til livsopphold som gis etter kommunalt reglement, der mottaker ville hatt rett på tilsvarende ytelser etter lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19 skal utgiftsføres under funksjon 281."
+    },
+    {
+     "level": 1,
+     "text": "Forskudd i påvente av vedtak om stønad fra NAV. Forskuddet til mottaker føres på art 520, og tilbakebetalingen (direkte fra mottaker eller fra NAV etter refusjon/motregning) føres på art 920."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til §§ 29 og 35 i lov om sosiale tjenester i arbeids og velferdsforvaltningen (kvalifiseringsordningen) føres på funksjon 276."
+    },
+    {
+     "level": 1,
+     "text": "Andre utgifter til flyktninger (og ev. andre grupper) enn hva som følger av dette begrepet livsopphold, skal ikke føres på F281."
+    },
+    {
+     "level": 1,
+     "text": "Personell på sosialkontoret som driver med råd, veiledning og utbetalinger av økonomisk hjelp føres under funksjon 242."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til rusomsorg skal føres på 243, utgifter til sosialkontortjenester (råd, veiledning og sosialt forebyggende arbeid) skal føres på funksjon 242."
+    },
+    {
+     "level": 1,
+     "text": "Klientbaserte utgifter/støtte til bolig som er hjemlet i §§ 18 og 19, eller tilsvarende utgifter/støtte til bolig som er hjemlet etter kommunalt reglement, der mottaker ville hatt rett på tilsvarende ytelser etter lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19, skal føres på 281, mens driftsutgifter o.l. til bolig skal føres på funksjon 265 Kommunalt disponerte boliger."
+    },
+    {
+     "level": 1,
+     "text": "Introduksjonsstønad knyttes til funksjon 275 Introduksjonsordningen. Kvalifiseringsstønad knyttes til funksjon 276."
+    }
+   ]
+  },
+  {
+   "function": "283",
+   "label": "Bistand til etablering og opprettholdelse av egen bolig mv.",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Boligformidling og bostøtteordninger."
+    },
+    {
+     "level": 1,
+     "text": "Botilskudd til pensjonister, kommunal tilleggstrygd, kommunale boligtilskudd og subsidiering av kommunale avgifter, telefon m.m. for pensjonister."
+    },
+    {
+     "level": 1,
+     "text": "Husbankens virkemidler, for eksempel etableringslån, formidlingslån, bostøtte, tilskudd til utbedring av bolig og lignende."
+    },
+    {
+     "level": 1,
+     "text": "Lån til videreutlån, videreutlån, avdrag på lån til videreutlån og mottatte avdrag på lån til videreutlån med hjemmel i kommuneloven § 14-17 første ledd, samt renteutgifter og renteinntekter tilknyttet formidlingslån. Føres på artene 512 Avdrag på lån til videreutlån, art 522 Videreutlån, art 912 Bruk av lån til videreutlån og art 922 Mottatte avdrag på videreutlån."
+    },
+    {
+     "level": 1,
+     "text": "Behandling av søknader om kommunal bolig, samt annen boligformidling."
+    },
+    {
+     "level": 1,
+     "text": "Stillinger i sosialtjenesten som er knyttet til etablering og opprettholdelse av bolig. Drift og vedlikehold av kommunalt disponerte boliger skal føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter knyttet til forvaltning av virkemidler ifbm. bistand til etablering og opprettholdelse av egen bolig, eksempelvis lønnsutgifter knyttet formidling av startlån."
+    },
+    {
+     "level": 1,
+     "text": "Planarbeid knyttet til funksjonen føres også her, for eksempel utarbeidelse av lokale boligsosiale handlingsplaner."
+    },
+    {
+     "level": 1,
+     "text": "Bomiljøarbeid"
+    },
+    {
+     "level": 1,
+     "text": "Funksjon 283 har blitt utvidet til å gjelde alle som får bistand til bolig, både kommunal og statlig. Men omfatter ikke støtte til boutgifter gitt ved vedtak fra sosialkontor, hjemlet i lov om sosiale tjenester i arbeids- og velferdsforvaltningen §§ 18 og 19, dette føres som vanlig på funksjon 281 Ytelse til livsopphold."
+    }
+   ]
+  },
+  {
+   "function": "285",
+   "label": "Tjenester utenfor ordinært kommunalt ansvarsområde",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tjenester som ikke inngår i det ordinære kommunale ansvarsområdet, f.eks. dersom kommunen driver fylkeskommunale eller statlige tiltak (barnevern- eller rusmisbrukerinstitusjoner, psykiatriske 2.linjetjenester/institusjoner mv.) etter avtale med fylkeskommune/stat eller andre. Refusjon fra annen forvaltningsenhet føres på art 700, 730, osv."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til drift av asylmottak i kommunene. Tilskudd til kommunenes drift av asylmottak er refusjon og føres på art 700. Øvrig kommunal tjenesteproduksjon for beboere på asylmottak knyttes til aktuell tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i fylkeskommunal vei eller riksvei, jf. omtale under funksjon 332."
+    },
+    {
+     "level": 1,
+     "text": "Forskutteringer vedrørende fylkeskommunal vei eller riksvei der kommunen har krav på tilbakebetaling føres i investeringsregnskapet som et utlån, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til veilys på riks- eller fylkesveier som er satt opp av hensyn til trafikksikkerheten, inkludert tilfeller der stat eller fylke tilbakebetaler refusjon for disse utgiftene."
+    },
+    {
+     "level": 1,
+     "text": "Egenkapitalinnskudd i bompengeselskap som gjelder fylkesvei/riksvei."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til opparbeiding /vedlikehold av privat vei."
+    },
+    {
+     "level": 1,
+     "text": "Utbetaling av erstatninger til tidligere barnehjemsbarn og fosterbarn som har opplevd overgrep etc., samt utgifter knyttet til administrasjon av erstatningsordningen."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer, drift og vedlikehold av bredbånd eller energiforsyningsanlegg (eksempelvis gassrørledninger) til kommunens innbyggere. Investeringer, drift og vedlikehold av bredbånd eller energiforsyningsanlegg til kommunenes egen tjenesteproduksjon føres på funksjon 180 (”hovedledning”) og på aktuell tjenestefunksjon (”stikkledning”)."
+    },
+    {
+     "level": 1,
+     "text": "Bidrag til innsamlingsaksjoner."
+    },
+    {
+     "level": 1,
+     "text": "Kommunens utlegg for statlig andel av utgifter til drift av felles NAV-kontor, og statlig refusjon for kommunens utlegg (art 700)."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter til kommunal kontantstøtte."
+    },
+    {
+     "level": 1,
+     "text": "Statlige forsøksordninger"
+    },
+    {
+     "level": 1,
+     "text": "Kommunal aktivitet som kommunen selv har det ordinære ansvaret for, skal ikke knyttes til funksjon 285. Dette gjelder uavhengig av om aktiviteten som utføres er sjelden, og av beløpenes størrelse."
+    }
+   ]
+  },
+  {
+   "function": "290",
+   "label": "Interkommunale samarbeid",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Funksjonen anbefales benyttet av kontorkommunen for samlet føring av alle utgifter og inntekter knyttet til interkommunale poliske råd etter kommuneloven § 18-1 og kommunale oppgavefellesskap etter kommuneloven § 19-1 som ikke skal utarbeide eget årsregnskap, men som skal inngå i kontorkommunens årsregnskap, jf. budsjett- og regnskapsforskriften § 8-3. Funksjonen anbefales benyttet tilsvarende av kommunalt foretak som fungerer som kontorkommune for nevnte samarbeid."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen anbefales benyttet tilsvarende av vertskommunen for samlet føring av alle utgifter og inntekter knyttet til vertskommunesamarbeid etter kommuneloven § 20-1."
+    },
+    {
+     "level": 1,
+     "text": "Finansieringsbidrag fra samarbeidskommuner inntektsføres som refusjon (art 750) på funksjon 290."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter tilsvarende finansieringsbidraget fra kontorkommunen fordeles fra funksjon 290 til korrekt funksjon på korrekt arter (artene 010..285) samtidig som funksjon 290 krediteres for intern fordeling av utgifter (jf. punkt 5.2 og 5.3 om fordeling)."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen skal «gå i null». Det vil si at utgifter og avsetninger mv. (artene 010…590) som rapporteres på funksjonen skal være lik inntekter og bruk av avsetninger mv. (artene 600…990) som rapporteres på funksjonen. Både driftsregnskapet og investeringsregnskapet skal «gå i null» hver for seg."
+    }
+   ]
+  },
+  {
+   "function": "301",
+   "label": "Plansaksbehandling",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utarbeiding, behandling, kontroll og konsekvensutredninger av planer etter plan- og bygningsloven. Gjelder både arbeid med reguleringsplan, kommuneplanens samfunnsdel og arealdel."
+    }
+   ]
+  },
+  {
+   "function": "302",
+   "label": "Byggesaksbehandling, opprettelse og endring av eiendom og eierseksjonering",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Saksbehandling og kontroll knyttet til søknader om tiltak etter plan- og bygningsloven (byggesaksbehandling), herunder"
+    },
+    {
+     "level": 2,
+     "text": "behandling av søknader som krever dispensasjon fra byggesaksreglene,"
+    },
+    {
+     "level": 2,
+     "text": "behandling av søknader om oppretting eller endring av eiendom (delingstillatelse),"
+    },
+    {
+     "level": 2,
+     "text": "ekspropriasjon,"
+    },
+    {
+     "level": 2,
+     "text": "behandling av søknader om ansvarsrett og klagesaksbehandling"
+    },
+    {
+     "level": 1,
+     "text": "Saksbehandling etter lov om eierseksjoner."
+    },
+    {
+     "level": 1,
+     "text": "Saksbehandling av tillatelse og kontrolltiltak etter forurensningsloven § 52 a."
+    },
+    {
+     "level": 1,
+     "text": "Behandle søknad og gi konsesjon til bygging av små vannkraftverk inntil 1 MW, i ikke vernede vassdrag."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter føring av opplysninger i matrikkelen som skjer som ledd i kommunens saksbehandling av byggesak eller eierseksjonering."
+    }
+   ]
+  },
+  {
+   "function": "303",
+   "label": "Kart og oppmåling",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Etablering og drift av kommunens kartgrunnlag og geodetiske grunnlag."
+    },
+    {
+     "level": 1,
+     "text": "Føring av matrikkelen."
+    },
+    {
+     "level": 1,
+     "text": "Oppmålingsforretninger etter matrikkelloven."
+    },
+    {
+     "level": 1,
+     "text": "Adresseforvaltning og annen saksbehandling etter matrikkellova, med følgende unntak:"
+    },
+    {
+     "level": 2,
+     "text": "føring av opplysninger i matrikkelen som skjer som ledd i kommunens saksbehandling av byggesak eller eierseksjonering"
+    },
+    {
+     "level": 2,
+     "text": "forvaltning av geografisk informasjon for bestemte tjenester, f.eks. ledningskart for vann og avløp (funksjon 345 og 353), som føres under aktuell funksjon"
+    },
+    {
+     "level": 2,
+     "text": "oppmålingsarbeid i forbindelse med bestemte tjenester, f.eks. utstikning av kommunal vei (funksjon 332) som føres under aktuell funksjon."
+    }
+   ]
+  },
+  {
+   "function": "315",
+   "label": "Boligbygging og fysiske bomiljøtiltak",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utbyggingsområder/utgifter til boligformål og fysiske bomiljøtiltak, for eksempel"
+    },
+    {
+     "level": 2,
+     "text": "kommunal egenandel knyttet til boligkvalitetstilskudd,"
+    },
+    {
+     "level": 2,
+     "text": "byfornyelse og lignende,"
+    },
+    {
+     "level": 2,
+     "text": "samt ordinære tilskudd/lån til boligbygging fra Husbanken som forblir i kommunen (ikke videreformidling)."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer. Investeringer i boliger som planlegges videresolgt."
+    },
+    {
+     "level": 1,
+     "text": "Inntekter festeavgifter boligtomter."
+    },
+    {
+     "level": 1,
+     "text": "Vern av boligbebyggelse, f.eks. rassikring, elveforebygging, snøskjermer e.l."
+    }
+   ]
+  },
+  {
+   "function": "320",
+   "label": "Kommunal næringsvirksomhet",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter som er knyttet til kommunal næringsvirksomhet."
+    },
+    {
+     "level": 1,
+     "text": "Drift av kommunale jordbrukseiendommer, kommunale skoger, el-forsyning."
+    },
+    {
+     "level": 1,
+     "text": "Kommunal innsamling og behandling av næringsavfall. Innkjøp og salg av søppeldunker, kompostbinger ol. til husholdningsabonnenter er å regne som kommunal næringsvirksomhet dersom søppeldunkene etc. eies av abonnentene selv, og skal føres på denne funksjonen."
+    },
+    {
+     "level": 1,
+     "text": "Felleskjøkken – andel av utgifter og inntekter i felleskjøkkenet som er knyttet til ”cateringvirksomhet”/leveranser til andre enn egne institusjoner, dvs. mva-pliktig omsetning."
+    },
+    {
+     "level": 1,
+     "text": "Investering i selskap (kjøp av aksjer/eierandeler) med sikte på langsiktig eierskap (aksjer/andeler klassifisert som finansielle anleggsmidler iht. god kommunal regnskapsskikk), samt utbytte av aksjer/andeler klassifisert som finansielle anleggsmidler."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet kommunalt eide lokaler hvor lokalene eies og leies ut primært med formål om økonomisk gevinst for kommunen. Utgifter og inntekter knyttet til kommunalt eide utleielokaler som ikke benyttes til opprinnelig tiltenkt formål, eksempelvis utleie av skolebygg eller institusjonslokaler som kommunen ikke lenger benytter i egen tjenesteproduksjon. Inntektene fra utleie av lokaler som primært ellers benyttes til kommunens egen tjenesteproduksjon knyttes til den funksjonen som disponerer og bærer utgiftene på bygget. Leieinntekter fra et skolebygg (i bruk) vil eksempelvis føres på funksjon 222. Dersom kommunen leier ut en kommunalt disponert bolig, vil utgifter og inntekter knyttet til disse måtte føres på funksjon 265."
+    },
+    {
+     "level": 1,
+     "text": "Skatt på næringsinntekt. Skatt på næringsinntekt knyttet til konsesjonskraft, kraftrettigheter eller annen kraft føres under funksjon 321."
+    },
+    {
+     "level": 1,
+     "text": "En rekke kommunale tiltak kan ha næringskarakter. Dette gjelder eksempelvis kino eller havnevesen. (Områder som er knyttet til kommunal infrastruktur (samferdsel) eller som innebærer tjenesteyting (eksempelvis under kulturfunksjonene) som inngår i andre kommunale funksjoner skal ikke tas med her)."
+    }
+   ]
+  },
+  {
+   "function": "321",
+   "label": "Konsesjonskraft, kraftrettigheter og annen kraft for videresalg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter knyttet til henholdsvis konsesjonskraft, kraftrettighet, hjemfallsavgift eller annen kraft for videresalg. Konsesjonsavgifter som er bundet til næringsformål føres under funksjon 325."
+    },
+    {
+     "level": 1,
+     "text": "Konsesjonskraftsinntekter, som kan benyttes fritt til dekning av kommunale utgifter."
+    },
+    {
+     "level": 1,
+     "text": "Kontingent til LVK (Landssamanslutninga av vasskraftkommunar)."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter for konsesjonskraft, kraftrettigheter og annen kraft som benyttes i kommunens egne bygninger og anlegg føres ikke på 321, men henføres til bygg-/tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Skatt på næringsinntekt knyttet til konsesjonskraft, kraftrettigheter eller annen kraft."
+    }
+   ]
+  },
+  {
+   "function": "322",
+   "label": "Produksjon, distribusjon og omsetning av kraft",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til produksjon, distribusjon og omsetning av (elektrisk) kraft."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen benyttes ikke for konsesjonskraft mv. som skal rapporteres på funksjon 321."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen benyttes ikke for annen næringsvirksomhet. Annen næringsvirksomhet, eksempelvis fiber og fjernvarme, rapporteres på funksjon 320."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen benyttes heller ikke for øvrig virksomhet knyttet til andre kommunale tjenestefunksjoner."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen er primært aktuell for inntekter og utgifter i kommunale foretak som er som er rapporteringspliktig etter forskrift 11. mars 1999 nr. 302 om økonomisk og teknisk rapportering, inntektsramme for nettvirksomheten og tariffer § 2-1."
+    }
+   ]
+  },
+  {
+   "function": "325",
+   "label": "Tilrettelegging og bistand for næringslivet",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utbyggingsområder for næringsvirksomhet."
+    },
+    {
+     "level": 1,
+     "text": "Drift/tilskudd til utleielokaler for næringsvirksomhet. Utgifter og inntekter knyttet til kommunalt eide utleielokaler hvor formålet primært er tilrettelegging/bistand for næringsvirksomhet"
+    },
+    {
+     "level": 1,
+     "text": "Direkte næringsstøtte/tilskudd til andre med kommersielt formål, bl.a. næringsfond og konsesjonsavgifter som er bundet (avsetninger og disponering av fond), tiltaksarbeid. Utlån og avdrag til næringsfond. Renteinntekter næringsfond."
+    },
+    {
+     "level": 1,
+     "text": "Råd/veiledning og servicetjenester for næringslivet (tiltaksarbeid, turistinformasjon m.m.)."
+    },
+    {
+     "level": 1,
+     "text": "Inntekter festeavgifter næringstomter."
+    },
+    {
+     "level": 1,
+     "text": "Elveforebygging/sikring av næringsareal."
+    },
+    {
+     "level": 1,
+     "text": "Kontingent Industrikommunene"
+    }
+   ]
+  },
+  {
+   "function": "329",
+   "label": "Landbruksforvaltning og landbruksbasert næringsutvikling",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Saksbehandling, kontroll og veiledning etter jordlov, konsesjonslov, skogbrukslov, odelslov, forpaktingslov og andre landbruksrelaterte lover, samt viltloven (høstbare viltressurser)."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltning og kontroll av de økonomiske virkemidlene i landbruket, herunder produksjonstilskudd, miljøvirkemidler, tilskudd til tiltak i beiteområder, skogfond, nærings- og miljøtiltakstilskudd i skogbruket, utvalgte kulturlandskap i jordbruket og verdensarvområdene Vegaøyan og Vestnorsk fjordlandskap, velferds- og erstatningsordninger mv."
+    },
+    {
+     "level": 1,
+     "text": "Arbeid knyttet til landbruk og jordvern i saker etter plan- og bygningsloven."
+    },
+    {
+     "level": 1,
+     "text": "Saksbehandling og veiledning knyttet til landbruksrelatert miljø- og klimaarbeid."
+    },
+    {
+     "level": 1,
+     "text": "Førstelinje for næringsutvikling knyttet til investeringer i landbruk og landbruksbaserte næringer (for eksempel lokal matproduksjon, grønt reiseliv, bioenergi, Inn på tunet og annen landbruksbasert tjeneste produksjon)."
+    },
+    {
+     "level": 1,
+     "text": "Plan-, utviklings- og tilretteleggingsarbeid for landbruk og landbruksbasert næringsvirksomhet, herunder jord- og skogbruk og økologisk landbruk, samt landbruksbaserte næringer. Planarbeid som er hjemlet i plan- og bygningsloven skal føres under funksjon 301."
+    },
+    {
+     "level": 1,
+     "text": "Arbeid knyttet til sikring av en tilfredsstillende tilgang på tjenester fra dyrehelsepersonell, herunder klinisk veterinærvakt. Godtgjøring veterinærvakt."
+    }
+   ]
+  },
+  {
+   "function": "330",
+   "label": "Samferdsel og transporttiltak",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Havnevesen."
+    },
+    {
+     "level": 1,
+     "text": "Kaier og brygger til transportformål (jf. imidlertid småbåthavner under funksjon 360)."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd eller drift av lokale transporttiltak (lokale ruter), ferger m.m."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til flyplasser/flyruter."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter også utgifter og inntekter knyttet til parkeringshus og parkeringsanlegg, og ladestasjoner for el-biler når ladestasjoner er oppført på offentlige parkeringsplasser, ved offentlig vei, eller andre steder som er åpne for allmenheten. Utgifter og inntekter knyttet til ladestasjoner for el-biler som er oppført utenfor kommunale bygg føres på aktuell bygg- eller tjenestefunksjon."
+    },
+    {
+     "level": 1,
+     "text": "Finansiering og organisering av transporttiltak for spesielle grupper føres ikke her. Jf. skoleskyss som skal føres under 223, mens transporttjenester for eldre og funksjonshemmede er plassert under funksjon 234."
+    }
+   ]
+  },
+  {
+   "function": "332",
+   "label": "Kommunale veier",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til drift, vedlikehold, påkostning og anlegging av kommunale veilenker, gang- og sykkelstier, vei- og gatelys, samt andre tiltak/konstruksjoner for kjørende og tiltak/konstruksjoner for å ivareta miljø og trygghet for mye trafikanter. Herunder planlegging, prosjektering, forvaltning og administrasjon."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter kun tiltak som vedrører kommunal vei. Tiltak som vedrører riksveier, fylkesveier og private veier plasseres under funksjon 285. Avgrensningen mellom kommunale veier og andre typer veier er gitt i veglova.Dersom kommunen har utgifter til veilys på riks- eller fylkesveier som er satt opp av hensyn til trafikksikkerheten skal dette føres på funksjon 285. I tilfeller der stat eller fylke tilbakebetaler refusjon for disse utgiftene skal dette også føres på funksjon 285."
+    },
+    {
+     "level": 1,
+     "text": "Ved investeringer i vei som kommunen foretar, er det en forutsetning for aktivering som varig driftsmiddel, at investeringen er vesentlig og til kommunens varige eie, jf. budsjett- og regnskapsforskriften § 3-1. Kun investeringer som er definert som kommunens vei gir grunnlag for aktivering og avskrivninger som skal komme til uttrykk under funksjon 332. Dersom veien ikke er i kommunens eie, skal kommunens utgifter til dette komme fram på funksjon 285."
+    },
+    {
+     "level": 1,
+     "text": "Dersom det er inngått avtale om full refusjon når kommunen foretar investering i fylkesvei eller riksvei, føres dette i investeringsregnskapet som utlån under funksjon 285. Dersom det ikke er inngått avtale om full refusjon, regnes investeringsutgiftene som tilskudd til andre som skal føres i driftsregnskapet, se www.gkrs.no. Regnskapsføringen foretas under funksjon 285."
+    },
+    {
+     "level": 1,
+     "text": "Mottatt forskuttering fra fylkeskommune eller stat, til investering i kommunal vei, der det er inngått avtale om full refusjon, behandles som opptak av lån. Om det ikke er inngått avtale om full refusjon regnes inntekten som tilskudd fra andre som etter bruttoprinsippet skal inntektsføres, se www.gkrs.no."
+    }
+   ]
+  },
+  {
+   "function": "335",
+   "label": "Rekreasjon i tettsted",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Opparbeidelse, drift og vedlikehold av offentlige plasser og torg, parker/grøntanlegg og turveier i bebygde strøk, samt offentlige toaletter."
+    }
+   ]
+  },
+  {
+   "function": "338",
+   "label": "Forebygging av branner og andre ulykker",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Feiervesen."
+    },
+    {
+     "level": 1,
+     "text": "Andre tiltak som skal forebygge brann, samt brann og eksplosjonsartede ulykker."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til forebygging og beredskap skal fordeles på henholdsvis funksjon 338 og 339. Funksjonen skal ikke omfatte utgifter knyttet til beredskap. Slike utgifter føres på funksjon 339."
+    }
+   ]
+  },
+  {
+   "function": "339",
+   "label": "Beredskap mot branner og andre ulykker",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Brannvesen, oljevernberedskap, samt annen beredskap mot brann- og eksplosjonsrelaterte ulykker mv."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til forebygging og beredskap skal fordeles på henholdsvis funksjon 338 og 339. Funksjonen skal ikke omfatte utgifter knyttet til forebygging. Slike utgifter skal føres på funksjon 338."
+    }
+   ]
+  },
+  {
+   "function": "340",
+   "label": "Produksjon av vann",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Vanninntak, filtrering/rensing"
+    },
+    {
+     "level": 1,
+     "text": "Eventuelt kjøp av vann"
+    },
+    {
+     "level": 1,
+     "text": "Filtrering/rensing"
+    },
+    {
+     "level": 1,
+     "text": "Vannprøver"
+    }
+   ]
+  },
+  {
+   "function": "345",
+   "label": "Distribusjon av vann",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Pumpestasjoner"
+    },
+    {
+     "level": 1,
+     "text": "Trykkbassenger"
+    },
+    {
+     "level": 1,
+     "text": "Ledningsnett"
+    },
+    {
+     "level": 1,
+     "text": "Gebyrer for kommunal vannforsyning"
+    }
+   ]
+  },
+  {
+   "function": "350",
+   "label": "Avløpsrensing",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Renseanlegg og utløp"
+    },
+    {
+     "level": 1,
+     "text": "Vannprøver av avløpsvannet (på- og/eller utslipp)"
+    },
+    {
+     "level": 1,
+     "text": "Håndtering av restprodukter (slam og vann)."
+    },
+    {
+     "level": 1,
+     "text": "Eventuelt kjøp av rensing"
+    },
+    {
+     "level": 1,
+     "text": "NB! Kostnadene med behandling av septik skal føres på funksjon 354 og ikke under funksjon 350. Dersom septik/slam fra privat avløpsanlegg leveres kommunens eget renseanlegg, skal inntektene føres på funksjon 350 og kostnadene på funksjon 354."
+    }
+   ]
+  },
+  {
+   "function": "353",
+   "label": "Avløpsnett og innsamling av avløpsvann",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Pumpestasjoner"
+    },
+    {
+     "level": 1,
+     "text": "Regnvannsoverløp"
+    },
+    {
+     "level": 1,
+     "text": "Ledningsnett (spill- og overvannsnett)"
+    },
+    {
+     "level": 1,
+     "text": "Gebyrinntekter på kommunal avløpstjeneste"
+    }
+   ]
+  },
+  {
+   "function": "354",
+   "label": "Tømming av slamavskillere, septiktanker o.l. på små avløpsanlegg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tømming og behandling av slam fra av slamavskillere (septiktank)"
+    },
+    {
+     "level": 1,
+     "text": "Samlekummer for avslamming av sanitært avløpsvann og overvann"
+    },
+    {
+     "level": 1,
+     "text": "Oppsamlingstanker med ubehandlet sanitært avløpsvann"
+    },
+    {
+     "level": 1,
+     "text": "Privet i tettbygde og spredtbygde strøk"
+    },
+    {
+     "level": 1,
+     "text": "Anlegg for tømming av avløpsvann fra bobiler, fritidsbåter m.m."
+    },
+    {
+     "level": 1,
+     "text": "Tømmegebyr for små avløpsanlegg"
+    }
+   ]
+  },
+  {
+   "function": "355",
+   "label": "Innsamling , gjenvinning og sluttbehandling av husholdningsavfall",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Oppsamlingsordninger, innsamling/henting av avfall. Avfallsgebyrer (renovasjonsgebyrer). Innkjøp av søppeldunker etc. til kommunalt eie. Sortering, gjenvinning, forbrenning (med og uten energiutnytting), eksport og deponering av husholdningsavfall."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen omfatter kun husholdningsavfall, dvs. kun inntekter og utgifter knyttet til selvkostområdet for husholdningsavfall. Næringsavfall, gjenvinning og sluttbehandling av næringsavfall føres under funksjon 320."
+    }
+   ]
+  },
+  {
+   "function": "360",
+   "label": "Naturforvaltning og friluftsliv",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Funksjoner knyttet til koordinering av miljøvernarbeidet og naturressursforvaltning i kommunen."
+    },
+    {
+     "level": 1,
+     "text": "Sikring, opparbeiding og forvaltning av frilufts- og utmarksområder som skal være tilgjengelig for allmennheten, inkl. badeplasser, rasteplasser, småbåthavner, fortøynings- og bryggeplasser, elveforebygging, bekkeåpninger, blågrønne infrastrukturer osv., samt andre tiltak rettet mot utøvelse av friluftslivet."
+    },
+    {
+     "level": 1,
+     "text": "Fisk- og viltforvaltning, viltnemd."
+    },
+    {
+     "level": 1,
+     "text": "Prosjekter som går ut over løpende forvaltnings-, verne- og tilretteleggingsoppgaver (f.eks. miljøbyprosjekt, lokale byggeskikkprosjekter ut over kulturminneområdet m.m.)"
+    },
+    {
+     "level": 1,
+     "text": "Kartlegging av naturmangfold etter gjeldende kartleggingsmetodikk."
+    },
+    {
+     "level": 1,
+     "text": "Tiltak for å opprettholde naturverdier i kartlagte områder."
+    },
+    {
+     "level": 1,
+     "text": "Sikring, forvaltning, tilrettelegging og skjøtsel av områder vernet til naturvernformål etter plan- og bygningsloven § 12-5 andre ledd. Forvaltning av kulturmiljøer føres under 365."
+    },
+    {
+     "level": 1,
+     "text": "Saker knyttet til støy fra motorsportbaner, skytebaner og vindmøller, som primært gir lokale miljøvirkninger."
+    },
+    {
+     "level": 1,
+     "text": "Vilt- og innlandsfiskforvaltning. Myndighet til å fastsette utvidet jakttid for enkelte fremmede arter, og til å kunne forby fiske av arter i henhold til innlandsfiskeforskriften."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltning av motorferdselslov og tilhørende forskrift."
+    },
+    {
+     "level": 1,
+     "text": "Kontingent Utmarksskommunenes Sammenslutning (USS)"
+    }
+   ]
+  },
+  {
+   "function": "365",
+   "label": "Kulturminneforvaltning",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Forvaltning og tiltak knyttet til faste kulturminner og kulturmiljøer som er"
+    },
+    {
+     "level": 1,
+     "text": "regulert til hensynssone bevaring, jf. plan- og bygningsloven § 12-5 andre ledd."
+    },
+    {
+     "level": 1,
+     "text": "Tiltak for å bevare spor etter menneskelig aktivitet eller tidligere tiders byggeskikk/levesett (for eksempel gamle steinbruer, murer, veifar, kaiområde og lignende som ikke er regulert)."
+    }
+   ]
+  },
+  {
+   "function": "370",
+   "label": "Bibliotek",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til folkebibliotek og annen lovhjemlet bibliotekvirksomhet."
+    }
+   ]
+  },
+  {
+   "function": "373",
+   "label": "Kino",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Kommunal kinovirksomhet, tilskudd til framvisning av film."
+    }
+   ]
+  },
+  {
+   "function": "375",
+   "label": "Muséer",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tilskudd til museer og samlinger, og til kulturvernarbeid. Omfatter tilskudd til profesjonelle og frivillige, til kystkultur og til lokalhistoriske publikasjoner, bygdebøker og stedsnavn. Kulturvernkonsulent. Avgrenses mot kulturminnevernoppgaver som føres på funksjon 365."
+    }
+   ]
+  },
+  {
+   "function": "377",
+   "label": "Kunstformidling",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tilskudd til kunstnerisk virksomhet på profesjonelt nivå, og til formidling av slik virksomhet. Omfatter bla. scenekunst, musikk, billedkunst, kunsthåndverk, film, kunstmuseer og kunstgallerier og kulturbasert næring. Tilskudd til kulturhus og arena omfattes ikke av funksjonen. Innkjøp av kunst til kommunale kunstsamlinger og utstillinger etc. føres her. Innkjøp av kunst til utsmykking av bygg føres på aktuell byggfunksjon."
+    }
+   ]
+  },
+  {
+   "function": "380",
+   "label": "Idrett og tilskudd til andres idrettsanlegg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til idrettsaktiviteter i kommunal regi, herunder utgifter til inventar og utstyr som benyttes til aktivitetene."
+    },
+    {
+     "level": 1,
+     "text": "Drifts- og anleggsstøtte til idrettsorganisasjoner."
+    },
+    {
+     "level": 2,
+     "text": "Støtte til drift, vedlikehold og investeringer i idrettsanlegg eid av andre,"
+    },
+    {
+     "level": 2,
+     "text": "støtte til idrettsarrangementer."
+    },
+    {
+     "level": 1,
+     "text": "Alle utgifter til drift, vedlikehold og påkostning av kommunale idrettsanlegg føres på funksjon 381"
+    }
+   ]
+  },
+  {
+   "function": "381",
+   "label": "Kommunale idrettsbygg og idrettsanlegg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av kommunale idrettsbygg og idrettsanlegg (inklusive tilhørende tekniske anlegg og utendørs idrettsanlegg). Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til idrettsbygg og idrettsanlegg. Dessuten avskrivninger av egne bygg og anlegg. Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til idrettsbygg og idrettsanlegg (administrasjon, forsikringer av bygg/anlegg og pålagte skatter og avgifter knyttet til bygg/anlegg) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av idrettsbygg og idrettsanlegg."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av idrettsbygg/-anlegg. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo/løsøre) knyttet til idrettsbygg og idrettsanlegg inngår ikke her, men føres på relevant tjenestefunksjon."
+    }
+   ]
+  },
+  {
+   "function": "383",
+   "label": "Kulturskole",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Drift av kommunale kulturskoler. Her føres også utgifter og inntekter knyttet til kulturskoletimen."
+    }
+   ]
+  },
+  {
+   "function": "385",
+   "label": "Andre kulturaktiviteter og tilskudd til andres kulturbygg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter knyttet til kulturaktiviteter i kommunal regi, herunder utgifter til inventar og utstyr som benyttes til kulturaktivitetene."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til organisasjoner, aktiviteter, markeringer, kulturdager og hendelser som drives av eller baseres på frivillighet, inkludert frivilligsentraler"
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til drift/vedlikehold av og investeringer i andres kulturbygg."
+    },
+    {
+     "level": 1,
+     "text": "Kulturkonsulent/kulturkontor (funksjoner som i hovedsak arbeider utadrettet mot kommunens kulturorganisasjoner og kulturtiltak)."
+    },
+    {
+     "level": 1,
+     "text": "Fagkonsulenter som hører inn under andre kulturfunksjoner føres der (idrett, kunstformidling, kulturvern osv)."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd til kulturaktiviteter som er rettet mot barn og unge føres på funksjon 231 Aktivitetstilbud barn og unge."
+    },
+    {
+     "level": 1,
+     "text": "Funksjonen avgrenses også mot funksjon 377 Kunstformidling."
+    },
+    {
+     "level": 1,
+     "text": "Alle utgifter til drift, vedlikehold og påkostning av kommunale bygg føres på funksjon 386, herunder utgifter til kommunale kino-, museums- og bibliotekbygg."
+    }
+   ]
+  },
+  {
+   "function": "386",
+   "label": "Kommunale kulturbygg",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter til drift og vedlikehold av kommunale kulturbygg (med tilhørende tekniske anlegg og utendørsanlegg), herunder kino-, museums- og bibliotekbygg. Dersom musikk- og kulturskoler holder til i egne bygg regnes disse som kulturbygg under denne funksjonen. Dette omfatter lønn mv. til eget drifts-/vedlikeholdspersonell, innkjøp av materiell og utstyr til drift og vedlikehold, og kjøp av drifts-/vedlikeholdstjenester (eksempelvis vaktmestertjenester, snøryddingsavtaler, renholdsavtaler, serviceavtaler på tekniske anlegg, avtaler om vakthold og tilsyn mv.) som er knyttet til kulturbygg. Dessuten avskrivninger av egne bygg . Som driftsaktiviteter regnes løpende drift, renhold, vakthold, sikring, energi og vann, avløp og renovasjon. Skillet mellom vedlikeholdsutgifter og utgifter til påkostning/investering er beskrevet i Kommunal regnskapsstandard (F) nr. 4 Avgrensningen mellom driftsregnskapet og investeringsregnskapet, se www.gkrs.no."
+    },
+    {
+     "level": 1,
+     "text": "Inventar/utstyr/anlegg som er innleid/midlertidig anskaffet i forbindelse med et arrangement føres ikke her, men på aktuell tjenestefunksjon, eksempelvis funksjon 385."
+    },
+    {
+     "level": 1,
+     "text": "Forvaltningsutgifter knyttet til kulturbygg (administrasjon, forsikringer av bygg og pålagte skatter og avgifter knyttet til byggene) føres på funksjon 121."
+    },
+    {
+     "level": 1,
+     "text": "Investeringer i og påkostning av kulturbygg."
+    },
+    {
+     "level": 1,
+     "text": "Husleieutgifter og -inntekter ved leie/utleie av kulturbygg, herunder leie av kino-, museums- og bibliotekbygg samt lokaler til musikk- og kulturskoler. Se art 190 og punkt 5.5.3, samt punkt 6.5 og 6.6, om bruk av art for leieutgifter og leieinntekter."
+    },
+    {
+     "level": 1,
+     "text": "Inventar og utstyr (innbo/løsøre) knyttet til kulturtilbudet inngår ikke her, men føres på relevant tjenestefunksjon."
+    }
+   ]
+  },
+  {
+   "function": "390",
+   "label": "Den norske kirke",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Inntekter og utgifter vedrørende presteboliger."
+    },
+    {
+     "level": 1,
+     "text": "Kommunens overføringer til kirken, jf. § 15 i kirkeloven . Drifts- og investeringstilskudd føres på art 470 (tilskudd til kirkelig fellesråd) i henholdsvis drifts- og investeringsregnskapet. Driftstilskudd til kirkelig fellesråd som skal dekke renter og avdrag på lån tatt opp av Kirkelig fellesråd føres på funksjon 390, art 470."
+    },
+    {
+     "level": 1,
+     "text": "Kommunens utgifter når det er inngått tjenesteytingsavtale mellom kommunen og fellesrådet, i stedet for en finansiell bevilgning/pengeoverføring jf. kirkeloven § 15 fjerde ledd. Utgiftene føres på art 470."
+    },
+    {
+     "level": 1,
+     "text": "Tilskudd eller andel av tjenesteytingsavtale til kirkelig fellesråd som gjelder gravplasser mv føres på funksjon 393 . Det samme gjelder om tilskuddet er til dekning av renter og avdrag på låneopptak foretatt av kirkelig fellesråd som er knyttet til gravplasser."
+    }
+   ]
+  },
+  {
+   "function": "392",
+   "label": "Tilskudd til tros- og livssynssamfunn",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Tilskudd til livssynsorganisasjoner."
+    }
+   ]
+  },
+  {
+   "function": "393",
+   "label": "Gravplasser og krematorier",
+   "paragraphs": [
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter der forvaltnings- og driftsansvaret på området er overført fra fellesrådet til kommunen etter avtale med kirkelig fellesråd og etter godkjenning av departementet, jf. gravferdsloven § 23."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter og inntekter der kommunen har driftsansvar for gravplasser selv om kommunen ikke formelt har overtatt forvaltningsansvaret etter gravferdsloven § 23."
+    },
+    {
+     "level": 1,
+     "text": "En andel av kommunens tilskudd til kirkelig fellesråd eller andel av tjenesteytingsavtale til kirkelig fellesråd som gjelder utgifter til gravplasser mv. Driftstilskudd til kirkelig fellesråd som skal dekke renter og avdrag på lån tatt opp av kirkelig fellesråd knyttet til gravplasser mv. føres her. Utgiftene føres på art 470."
+    },
+    {
+     "level": 1,
+     "text": "Utgifter når kommunen har plikt til å besørge gravferd etter gravferdsloven § 9, 5. ledd."
+    }
+   ]
+  }
+ ]
+}

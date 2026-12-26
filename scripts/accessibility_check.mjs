@@ -59,6 +59,7 @@ export const ROUTES = [
   { name: "build-basis", at: "build-basis" },
   { name: "catalogue", at: "catalogue" },
   { name: "regelide", at: "regelide" },
+  { name: "kostra-function", at: "kostra-functions/222" },
   { name: "kostra-functions", at: "kostra-functions" },
   { name: "service-areas", at: "service-areas" },
   { name: "service-area", from: "service-areas" },

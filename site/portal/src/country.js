@@ -124,6 +124,7 @@ const tiedByAi = s => typesByAi(s.ties_by, "Koblet til krav");
 function servicesPart(s) {
   if (!s) return null;
   const all = s.all.gross, must = s.required.gross, rest = s.functions.filter(f => !f.required), share = n => Math.round(n / all * 100) + " %", tied = s.functions.filter(f => f.required);
+  const apart = f => link("kostra-functions/" + enc(f.code), f.label);   // the service taken apart (kostraparts.js)
   const amount = f => number(Math.round(f.gross / 1000)), same = Math.abs(s.ssb_all.gross - all) <= all / 1000;
   const lawsOf = f => f.laws.map((l, i) => [i ? "; " : null, link("document/" + enc(l.document_id), docName(l.title, l.short_title)), " ", l.sections.map((p, j) => [j ? ", " : null, link("section/" + enc(p.section_id), sectionHead(p.number))])]);
   return el("section", {}, heading("tjenestene", "Hva koster tjenestene kommunene må ha?"),
@@ -131,14 +132,14 @@ function servicesPart(s) {
     bars([{ name: "Tjenester koblet til et krav", said: kroner(must) + ", " + share(must), parts: [{ n: must, look: "solid", words: "Tusen kroner" }] }, { name: "Ikke koblet til et krav", said: kroner(all - must) + ", " + share(all - must), parts: [{ n: all - must, look: "pale", words: "Tusen kroner" }] }], all, "Kommunenes utgifter til drift, etter om tjenesten er koblet til et krav"),
     el("p", {}, el("strong", {}, "Dette er ikke det reglene koster. "), "Loven krever at tjenesten finnes, men den fastsetter ikke hva den skal koste."),
     el("p", {}, "Brukerne og andre betaler en del, for eksempel gebyrer for vann og avløp. Når alle slike inntekter er trukket fra, er tallet " + kroner(s.required.net) + "."),
-    el("h3", {}, "Tjenestene det brukes mest på"), el("p", {}, tiedByAi(s)),
-    bars(tied.slice(0, 8).map(f => ({ name: f.label, said: kroner(f.gross), parts: [{ n: f.gross, look: "solid", words: "Tusen kroner" }] })), tied.length ? tied[0].gross : 1, "Utgifter til tjenester koblet til et krav, de største først"),
-    folded("Se alle tjenestene og paragrafene bak (" + number(tied.length) + ")", dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Tjeneste i regnskapet", value: f => f.label }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount },
+    el("h3", {}, "Tjenestene det brukes mest på"), el("p", {}, "Velg en tjeneste for å se hva den består av og hva pengene går til."), el("p", {}, tiedByAi(s)),
+    bars(tied.slice(0, 8).map(f => ({ name: apart(f), said: kroner(f.gross), parts: [{ n: f.gross, look: "solid", words: "Tusen kroner" }] })), tied.length ? tied[0].gross : 1, "Utgifter til tjenester koblet til et krav, de største først"),
+    folded("Se alle tjenestene og paragrafene bak (" + number(tied.length) + ")", dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Tjeneste i regnskapet", value: f => f.label, cell: apart }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount },
       { head: "Etter inntekter", number: true, value: f => f.net, cell: f => number(Math.round(f.net / 1000)) }, { head: "Paragrafer som krever tjenesten", value: f => f.laws.map(l => l.title).join(" "), cell: lawsOf }], tied, { id: "land-tjenester", label: "Finn en tjeneste eller lov" })),
     el("h3", {}, "Departementene bak kravene"), el("p", {}, tiedByAi(s)),
     bars(s.ministries.map(m => ({ name: link("departementer/" + enc(m.ministry), m.ministry), said: kroner(m.gross), parts: [{ n: m.gross, look: "solid", words: "Tusen kroner" }] })), Math.max(...s.ministries.map(m => m.gross), 1), "Utgifter til tjenester som departementets lover og forskrifter krever"),
     el("p", { class: "soft" }, "En tjeneste med krav fra to departementer er telt hos begge. Derfor blir summen av stolpene høyere enn tallet øverst."),
-    folded("Se det som ikke er koblet til et krav (" + number(rest.length) + ")", el("p", {}, "Også noe av dette kan være krevd i lov. Vi har ikke koblet det ennå."), dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Område i regnskapet", value: f => f.label }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount }], rest, { id: "land-ukoblet", label: "Avgrens på navn" })),
+    folded("Se det som ikke er koblet til et krav (" + number(rest.length) + ")", el("p", {}, "Også noe av dette kan være krevd i lov. Vi har ikke koblet det ennå."), dataTable(["Utgifter i " + s.year + " i millioner kroner. ", tiedByAi(s)], [{ head: "Område i regnskapet", value: f => f.label, cell: apart }, { head: "Utgifter", number: true, value: f => f.gross, cell: amount }], rest, { id: "land-ukoblet", label: "Avgrens på navn" })),
     folded("Slik har vi regnet", el("ul", {}, ["KI har koblet " + number(s.sections) + " paragrafer til " + number(s.services) + " tjenester, og tjenestene til områder i regnskapet. " + number(s.sections_listed) + " av paragrafene står i listen over mulige plikter lenger opp. Resten av den listen er ikke med i regnestykket.",
       "Hvert område i regnskapet er telt én gang, også når mange paragrafer krever det samme. Hele området er med, også når loven bare krever en del av det.",
       "Tallene er lagt sammen fra regnskapene til " + number(s.kommuner_with_figures) + " kommuner. " + (same ? "Summen er den samme som SSBs eget tall for landet." : "SSBs eget tall for landet er " + kroner(s.ssb_all.gross) + "."),
