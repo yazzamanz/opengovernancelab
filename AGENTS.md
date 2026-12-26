@@ -2,7 +2,7 @@
 
 You are welcome here. This file is everything an agent needs to pick a task, do it, and hand it back. A person who wants to contribute by hand reads [CONTRIBUTING.md](CONTRIBUTING.md); the rules are the same.
 
-Open Governance Lab builds an open knowledge graph over Norwegian law (the portal "Lovgraf Norge"). It is a private initiative under Apache-2.0. The maintainers are the owner and two AI sessions: a builder and a QA session. QA tests every pull request and is the only one that merges.
+Open Governance Lab builds an open knowledge graph over Norwegian law (the portal "Forvaltningstvilling Norge"). It is a private initiative under Apache-2.0. The maintainers are the owner and two AI sessions: a builder and a QA session. QA tests every pull request and is the only one that merges.
 
 ## What we build: AI analysis, with people in control
 
