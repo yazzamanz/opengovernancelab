@@ -98,10 +98,10 @@ const pyramidView = (() => {
   }
   function lens() {
     const ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt), ca = Math.cos(cam.turn), sa = Math.sin(cam.turn);
-    const over = $("players").offsetHeight, room = H - $("ptools").offsetHeight - 22 - over - strip(), unit = Math.min(W / 2.75, room / 2.5) * cam.zoom;
+    const over = $("players").offsetHeight, room = H - $("ptools").offsetHeight - 22 - over - strip(), rimmed = money && strip() ? 1 : 0, unit = Math.min(W / 2.75, room / (2.5 + 0.35 * rimmed)) * cam.zoom;  // the rim needs its own room above the sources of income
     return p => {
       const x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, near = 4 / (4 - (p.y * st + z * ct)) * unit;
-      return [W / 2 + x * near, over + room / 2 + 4 + (z * st - p.y * ct - 0.17 * ct * ct) * near];
+      return [W / 2 + x * near, over + room * (0.5 - 0.035 * rimmed) + 4 + (z * st - p.y * ct - 0.17 * ct * ct) * near];
     };
   }
   const strip = () => income ? pyramidMoney.high(W) : 0;  // the height the sources of income take under the pyramid

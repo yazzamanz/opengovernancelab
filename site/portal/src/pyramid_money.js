@@ -95,15 +95,15 @@ const pyramidMoney = (() => {
       off().map(b => el("p", { class: "xnote" }, `Tallene for ${b.year} går ikke opp: inntekter og utgifter skulle vært like store. Noe mangler i det vi har hentet.`))];
   }
   // What has to be known to read a change right, with the decisions it is taken from.
-  const noted = (b, alone) => b.note ? el("p", { class: "xnote" }, alone ? null : el("b", {}, b.title + ": "), b.note.text, " ", b.note.links.map((l, k) => [k ? " · " : "", outside(l.url, l.words)])) : null;
+  const noted = (b, alone) => b.note ? el("p", { class: "xnote" }, alone ? null : el("b", {}, b.title + ": "), b.note.text, " ", b.note.links.map((l, k) => [k ? " · " : "", outside(l.url, l.words)]), ` Skrevet av KI (${b.note.generated_by.model} ${b.note.generated_by.version}, ${b.note.written_on.split("-").reverse().join(".")}). Ikke validert.`) : null;
   // The parts of one source, asked for the first time a reader opens one.
   function parts(b) {
     const inside = el("div", {}, el("p", { class: "xnote", role: "status" }, "Henter …"));
     const fill = () => { asked = asked || api("/state-budget"); asked.then(answer => {
       const own = answer.data.income_lines.filter(l => l.income_group === b.id), whole = own.length > 14, held = new Map();
-      for (const l of own) { const at = whole ? l.chapter : l.chapter + "." + l.post, o = held.get(at) || { words: whole ? l.chapter_title : own.filter(k => k.chapter === l.chapter).length > 1 ? l.post_title : l.chapter_title, url: l.source_url, before: 0, now: 0 }; o.before += l.before; o.now += l.now; held.set(at, o); }
-      const rows = [...held.values()].sort((x, y) => y.now - x.now || y.before - x.before), item = r => el("li", {}, outside(r.url, r.words), el("small", {}, `${paid.year_before}: ${kr(r.before)} · ${paid.year}: ${kr(r.now)}`)), ul = el("ul", { class: "psources" }, rows.slice(0, 10).map(item)), more = el("button", { type: "button", class: "btn" }, "Vis alle " + rows.length);
-      more.addEventListener("click", () => { ul.append(...rows.slice(10).map(item)); more.remove(); ul.children[10].querySelector("a").focus(); });
+      for (const l of own) { const at = whole ? l.chapter : l.chapter + "." + l.post, o = held.get(at) || { words: whole ? l.chapter_title : own.filter(k => k.chapter === l.chapter).length > 1 ? l.post_title : l.chapter_title, url: null, was: null, before: 0, now: 0 }; o.url = o.url || (l.now ? l.source_url : null); o.was = o.was || l.source_url_before; o.before += l.before; o.now += l.now; held.set(at, o); }
+      const rows = [...held.values()].sort((x, y) => y.now - x.now || y.before - x.before), from = (url, words) => url ? outside(url, words) : words, item = r => el("li", {}, r.words, el("small", {}, from(r.was, `${paid.year_before}: ${kr(r.before)}`), " · ", from(r.url, `${paid.year}: ${kr(r.now)}`))), ul = el("ul", { class: "psources" }, rows.slice(0, 10).map(item)), more = el("button", { type: "button", class: "btn" }, "Vis alle " + rows.length);
+      more.addEventListener("click", () => { ul.append(...rows.slice(10).map(item)); more.remove(); (ul.children[10].querySelector("a") || ul).focus(); });
       inside.replaceChildren(ul, ...(rows.length > 10 ? [more] : []));
     }).catch(() => { asked = null; inside.replaceChildren(notFetched("postene i budsjettet", fill)); }); };
     fill(); return inside;
@@ -113,7 +113,7 @@ const pyramidMoney = (() => {
     return [el("h3", { id: "xp-pname", tabindex: "-1" }, b.title), el("p", { class: "kind" }, "Inntekt i statsbudsjettet"), el("p", {}, b.what),
       el("p", {}, `${kr(b.now)} i ${paid.year}. I ${paid.year_before} var det ${kr(b.before)}. Endringen er ${change(b.now, b.before)}.`), noted(b, true),
       el("p", {}, b.counted ? `Det er ${part(b.now, all)} av pengene staten bruker i ${paid.year}, når investeringene i olje og gass er holdt utenfor.` : "Pengene er ikke med i summen av inntektene. De går inn i oljefondet, og staten henter ut en egen sum derfra."),
-      el("h2", {}, "Hva den består av"), parts(b), el("p", { class: "xnote" }, "Lenkene går til vedtaket eller datasettet tallet er hentet fra. Tallene er det Stortinget regnet med da budsjettet ble vedtatt, ikke det som faktisk kom inn."), SOURCES()];
+      el("h2", {}, "Hva den består av"), parts(b), el("p", { class: "xnote" }, "Lenken på hvert beløp går til vedtaket eller datasettet det er hentet fra. Tallene er det Stortinget regnet med da budsjettet ble vedtatt, ikke det som faktisk kom inn."), SOURCES()];
   }
   // What one ministry got this year, for the panel of its side.
   const wasWords = (i, now) => paid && before(i) !== null && now !== null ? `I ${paid.year_before} var det ${kr(before(i))}. Endringen er ${change(now, before(i))}. ` : "";

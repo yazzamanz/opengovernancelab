@@ -43,8 +43,9 @@ GROUPS: tuple[tuple[str, str, str], ...] = (
     ("petroleum", "Olje og gass", "Skatt fra oljeselskapene, statens egne andeler i feltene, CO₂-avgift på sokkelen og utbytte fra Equinor. Pengene går inn i oljefondet."),
 )
 
-# What a reader has to know to read a change right, for one year only. Written by this project from Stortinget's own tax decisions, which are linked; a new year needs its own.
+# What a reader has to know to read a change right, for one year only. Written by a language model from Stortinget's own tax decisions, which are linked; a new year needs its own.
 _VEDTAK = "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?did="
+_WRITTEN = {"generated_by": {"model": "Claude Opus", "version": "5.6"}, "written_on": "2026-12-26", "review_status": "unreviewed"}
 NOTES: dict[tuple[int, str], dict[str, Any]] = {
     (2027, "tax_people"): {
         "text": "Nedgangen betyr ikke at skattesatsen for folk går ned like mye. Staten tar 5,75 prosent av alminnelig inntekt i 2027, mot 8,25 prosent i 2026. Samtidig øker den høyeste satsen for kommunene fra 11,35 til 13,40 prosent, "
@@ -151,7 +152,7 @@ def of(rows: Iterable[Mapping[str, Any]] | None) -> dict[str, Any] | None:
     def line(held: list[Mapping[str, Any]]) -> dict[str, Any]:
         newest = max(held, key=lambda r: r["year"])
         kind = "income_group" if newest["side"] == INCOME else "post_group"
-        return {**{k: newest[k] for k in ("chapter", "post", "chapter_title", "post_title", "ministry", kind, "part")}, **both(held), "source": newest["source"], "source_url": newest["source_url"]}
+        return {**{k: newest[k] for k in ("chapter", "post", "chapter_title", "post_title", "ministry", kind, "part")}, **both(held), "source": newest["source"], "source_url": newest["source_url"], "source_url_before": next((r["source_url"] for r in held if r["year"] == before), None)}
 
     def side(which: str) -> list[dict[str, Any]]:
         return [line(posts[k]) for k in sorted(posts) if posts[k][0]["side"] == which]
@@ -159,7 +160,7 @@ def of(rows: Iterable[Mapping[str, Any]] | None) -> dict[str, Any] | None:
     return {
         "year_before": before, "year": now, "unit": "kroner", "status": "adopted", "adopted_by": next(r["source"] for r in rows if r["year"] == now), "total": both(counted),
         "ministries": [{"ministry": m, **both(r for r in counted if r["ministry"] == m)} for m in sorted({r["ministry"] for r in counted if r["ministry"]})],
-        "income": [{"id": key, "title": title, "what": what, "counted": key != "petroleum", **both(r for r in rows if r["income_group"] == key), "note": NOTES.get((now, key))} for key, title, what in GROUPS],
+        "income": [{"id": key, "title": title, "what": what, "counted": key != "petroleum", **both(r for r in rows if r["income_group"] == key), "note": {**NOTES[now, key], **_WRITTEN} if (now, key) in NOTES else None} for key, title, what in GROUPS],
         "balance": [{"year": year, **balance(r for r in rows if r["year"] == year)} for year in (before, now)],
         "spending_lines": side(SPENDING), "income_lines": side(INCOME),
     }
