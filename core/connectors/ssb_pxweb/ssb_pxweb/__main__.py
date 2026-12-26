@@ -18,7 +18,7 @@ country's net and gross expenditure on every KOSTRA function, latest year (issue
 ``duty-indicators`` writes ``ssb_duty_indicators.jsonl`` and ``ssb_duty_indicators.manifest.json``: the KOSTRA cells that
 speak to a duty of the kommuner, latest year (issue #233).
 ``state-services`` writes ``ssb_state_services.jsonl`` and ``ssb_state_services.manifest.json``: whom the state's own services reach,
-the state's staff per ministry, and the residents of every age, registered and projected (issue #634).
+the state's staff per ministry, the residents of every age, registered and projected (issue #634), and what SIM Norge starts from.
 ``regions`` writes ``regions.jsonl``, ``region_changes.jsonl`` and ``ssb_regions.manifest.json``.
 ``tables`` writes ``tables.jsonl``, ``variables.jsonl`` and ``ssb_tables.manifest.json``.
 
@@ -43,7 +43,7 @@ from pathlib import Path
 from public_services import last_good
 from public_services.http import Refused, SourceError
 
-from . import __version__, accounts, catalogue, counts, indicators, klass, population, production, pxweb, regions, state_services, topics, users
+from . import __version__, accounts, catalogue, counts, indicators, klass, population, production, pxweb, regions, simulation, state_services, topics, users
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 RECORDS_FILE = "ssb_population_by_age.jsonl"
@@ -225,7 +225,14 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     """What a ministry's page needs from SSB, for the whole country (issue #634): see ``state_services``."""
     retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
     lines, staff, ages = state_services.series(retrieved_at, get), state_services.staff(retrieved_at, get), state_services.ages(retrieved_at, get)
-    records = [*lines, *staff, *ages]
+    # What SIM Norge starts from travels in the same file. A table SSB has changed there leaves the simulator without its figures, and never the ministries without theirs.
+    start, people, simulation_failed = [], [], None
+    try:
+        start, people = simulation.figures(retrieved_at, get), simulation.ages(retrieved_at, get)
+    except SourceError as error:
+        start, people, simulation_failed = [], [], str(error)
+        print(f"[figures] SIM Norge has no figures from SSB in this run: {error}", file=sys.stderr)
+    records = [*lines, *staff, *ages, *start, *people]
     failures = []
     if len({r["id"] for r in records}) != len(records):
         failures.append("duplicate_ids")
@@ -238,7 +245,7 @@ def run_state_services(out: Path, retrieved_at: str | None = None, get=pxweb.ask
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records).encode()
     manifest = {
         "connector": "ssb_pxweb", "connector_version": __version__, "retrieved_at": retrieved_at, "records": len(records), "lines": len(state_services.SERIES), "lines_without_a_figure": empty,
-        "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages),
+        "newest_year_by_line": {r["line"]: max((y for y, v in r["years"].items() if v is not None), default=None) for r in lines}, "staff_units": len(staff), "ages": len(ages), "simulation_figures": len(start), "simulation_ages": len(people), "simulation_failed": simulation_failed,
         "licence": population.LICENCE, "outputs": {STATE_FILE: {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}}, "failures": failures, "ok": not failures,
     }
     out.mkdir(parents=True, exist_ok=True)
