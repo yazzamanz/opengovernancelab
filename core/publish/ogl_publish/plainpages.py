@@ -615,8 +615,9 @@ def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str)
     asked = [m for m in outlook if m["topic"] == "climate"]
     if not asked:
         return []
+    read = next((s["retrieved_at"] for s in pages.build["provenance"].get("kommune", []) if s["source"] == "klimaservicesenter" and s.get("retrieved_at")), None)
     said = lambda m, f: escape(number(f["value"]) + (f" {m['unit']}" if m["unit"] else "") if f["value"] is not None else f["text"] or f["mark"])  # noqa: E731
-    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
+    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
                                 "De er ikke målt, og de sier ikke hvordan været blir et bestemt år."),
             ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(f['period'])})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
             p(f"Dette skal kommunen gjøre med det. KI har valgt ut setningene {DRAFT}."),

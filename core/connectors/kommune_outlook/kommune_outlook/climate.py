@@ -29,6 +29,7 @@ SITE = "https://klimaservicesenter.no/kss/klimaprofiler"
 PAGE = f"{SITE}/kommunevise-klimaprofiler"
 ALLOWANCES = "https://klimaservicesenter.no/kss/laer-mer/klimapaslag"
 AT_ONCE = 4
+KEPT_DAYS = 7   # the site is built many times a day and these figures change every few years: 358 requests a week, not in every build
 # What the state's guidelines ask the kommune to do with these figures. They bear on every kommune and on all the figures, so they name no
 # answer and stand on the first measure alone.
 GUIDELINES, CHAPTER = "FOR-2024-12-20-3359", "kap5.3"

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -105,10 +106,46 @@ def test_the_page_says_what_to_plan_for_and_that_it_is_computed():
     measures = [{**vars(m), "ties": [{**vars(t), "document_title": "Retningslinjer", "document_short_title": None, "section_id": "s", "section_number": t.section} for t in m.ties]} for m in found.measures]
     outlook = lambda code: [{**m, "figures": f} for m in measures if (f := [vars(r) for r in found.rows if (r.region_code, r.measure) == (code, m["id"])])]  # noqa: E731
     parts = "".join((Path(__file__).resolve().parents[1] / "site/portal/src" / name).read_text("utf-8") for name in ("prepared.js", "climate.js"))
-    code = SHOWN + parts + f"\nconsole.log(JSON.stringify([{json.dumps(outlook('4601'))}, {json.dumps(outlook('4032'))}, []].map(o => {{ const n = climateOf(o, 'Kommunen'); return n && flat(n); }})));"
+    code = SHOWN + "const day = d => d;" + parts + f"\nconsole.log(JSON.stringify([{json.dumps(outlook('4601'))}, {json.dumps(outlook('4032'))}, []].map(o => {{ const n = climateOf(o, 'Kommunen', [{{source: 'klimaservicesenter', retrieved_at: '2026-12-26'}}]); return n && flat(n); }})));"
     coast, inland, nothing = json.loads(subprocess.run([NODE, "-e", code], capture_output=True, text=True, check=True, timeout=30).stdout)
     assert "Mot slutten av århundret kan det bli 3 grader varmere i Kommunen, og falle 11 prosent mer nedbør i året." in inland and "Havet" not in inland.split("Alle klimatallene")[0]
     assert "Havet kan stige 60 centimeter fram mot 2100, men det er svært usikkert hvor mye." in coast and "210–230 cm" in coast
     for text in (coast, inland):
-        assert "De er ikke målt" in text and "beregnet for høye utslipp" in text and "skal høye alternativer" in text and "[Ikke validert]" in text and "undefined" not in text
+        assert ", hentet 2026-12-26. De er" in text and "De er ikke målt" in text and "beregnet for høye utslipp" in text and "skal høye alternativer" in text and "[Ikke validert]" in text and "undefined" not in text
     assert nothing is None
+
+
+def test_the_figures_are_kept_for_seven_days_and_used_with_their_date_when_the_source_is_down(tmp_path, monkeypatch, capsys):
+    from kommune_outlook import __main__ as command
+
+    asked, answer = [], read()
+    monkeypatch.setattr(common, "failures", lambda found: [])   # the few kommuner here are fewer than the checks ask for
+    monkeypatch.setattr(climate, "read", lambda: asked.append(1) or answer)
+    monkeypatch.setenv("OGL_KEPT_DIR", str(tmp_path / "kept"))
+    ago = lambda days: (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    out, store = tmp_path / "out", tmp_path / "kept/kommune_outlook/outlook_climate.json"
+    written = lambda: json.loads((out / "outlook_climate.json").read_text("utf-8"))["retrieved_at"]  # noqa: E731
+
+    command.run("climate", out, ago(6))
+    command.run("climate", out)
+    assert len(asked) == 1 and written()[:10] == ago(6)[:10] and "not asked" in capsys.readouterr().out
+    held = json.loads(store.read_text("utf-8"))
+    store.write_text(json.dumps({**held, "found": {**held["found"], "retrieved_at": ago(8)}}), "utf-8")
+
+    def down():
+        raise common.SourceError("no answer")
+
+    monkeypatch.setattr(climate, "read", down)
+    command.run("climate", out)
+    assert written()[:10] == ago(8)[:10] and "could not be read, the figures fetched" in capsys.readouterr().out
+    for damaged in ("{", json.dumps({**held, "rules": "other code"})):   # neither is used, and then the fault is the source's own
+        store.write_text(damaged, "utf-8")
+        with pytest.raises(common.SourceError):
+            command.run("climate", out)
+        assert not (out / "outlook_climate.json").exists()
+    monkeypatch.setattr(climate, "read", lambda: asked.append(1) or answer)
+    command.run("climate", out)
+    assert len(asked) == 2 and written()[:10] == ago(0)[:10] and json.loads(store.read_text("utf-8"))["found"]["retrieved_at"] == written()
+    monkeypatch.delenv("OGL_KEPT_DIR")
+    command.run("climate", out)
+    assert len(asked) == 3

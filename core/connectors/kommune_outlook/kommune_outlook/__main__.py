@@ -11,26 +11,76 @@ Exit codes: 0 every source asked for was written; 1 at least one was not (the ot
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
-from datetime import datetime, timezone
+import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import common
 
 # Each is a module here with read() -> common.Found.
 SOURCES = ("dsb", "climate")
+FAULTS = (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError)
+
+
+def rules(source: str) -> str:
+    """A checksum of the code that reads a source: an answer read by other code is not used again."""
+    here = Path(__file__).resolve().parent
+    return hashlib.sha256(b"\0".join((here / name).read_bytes() for name in ("common.py", f"{source}.py"))).hexdigest()
+
+
+def kept(path: Path | None, source: str) -> dict | None:
+    """What an earlier run read, or None when there is none, it is damaged, or other code read it."""
+    try:
+        held = json.loads(path.read_text("utf-8")) if path else {}
+        found = held["found"] if held.get("rules") == rules(source) else {}
+        return found if found.get("ok") is True and found["source"] == source and _at(found) else None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def _at(found: dict) -> datetime:
+    return datetime.fromisoformat(found["retrieved_at"].replace("Z", "+00:00"))
+
+
+def _write(path: Path, content: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    half = path.with_name(path.name + f".{os.getpid()}")   # never half a file under the name itself
+    half.write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+    half.replace(path)
 
 
 def run(source: str, out: Path, retrieved_at: str | None = None) -> dict:
-    retrieved_at = retrieved_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    """Read one source and write its file. A source with ``KEPT_DAYS`` is asked again only when what the folder OGL_KEPT_DIR holds is older
+    than that. When it then cannot be read, what is held is used: ``retrieved_at`` is always the day the figures were fetched."""
+    module, now = importlib.import_module(f".{source}", __package__), datetime.now(timezone.utc)
     path = out / f"outlook_{source}.json"
     path.unlink(missing_ok=True)  # an earlier run's answer is never taken for this one's
-    found = common.document(importlib.import_module(f".{source}", __package__).read(), retrieved_at)
-    if not found["ok"]:
-        raise common.SourceError("the answer did not pass the checks: " + "; ".join(found["failures"][:5]))
-    out.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+    days, folder = getattr(module, "KEPT_DAYS", None), os.environ.get("OGL_KEPT_DIR")
+    store = Path(folder) / "kommune_outlook" / path.name if days and folder else None
+    held = kept(store, source)
+    if held and timedelta(0) <= now - _at(held) < timedelta(days=days):
+        print(f"[outlook] {source}: not asked, the figures fetched {held['retrieved_at'][:10]} are used")
+        found = held
+    else:
+        try:
+            found = common.document(module.read(), retrieved_at or now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            if not found["ok"]:
+                raise common.SourceError("the answer did not pass the checks: " + "; ".join(found["failures"][:5]))
+        except FAULTS as error:
+            if not held:
+                raise
+            print(f"[outlook] {source} could not be read, the figures fetched {held['retrieved_at'][:10]} are used: {type(error).__name__}: {error}")
+            found = held
+        else:
+            if store:
+                try:
+                    _write(store, {"rules": rules(source), "found": found})
+                except OSError as error:   # what was read is there; only the next build goes without
+                    print(f"[outlook] {source} was read but not kept: {error}")
+    _write(path, found)
     return found
 
 
@@ -44,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             found = run(source, args.out)
             print(f"[outlook] {source}: {len(found['measures'])} measures, {len(found['rows'])} rows, {len({r['region_code'] for r in found['rows']})} kommuner")
-        except (common.SourceError, OSError, KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
+        except FAULTS as error:
             missed += 1
             print(f"[outlook] {source} could not be read: {type(error).__name__}: {error}")   # the build's log keeps the lines that start like this
     return 1 if missed else 0
