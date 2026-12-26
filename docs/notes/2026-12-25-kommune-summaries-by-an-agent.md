@@ -56,7 +56,7 @@ To keep the cost down: one agent takes three or four kommuner; it reads `show`, 
 
 - `{"read": "formannskapets innstilling til budsjett for 2027", "dated": "2026-11-24"}`: what was read instead, in 10 to 160 letters without a figure, and its day or null. The page writes it after "KI har i stedet lest".
 - `{"read": null, "dated": null}`: no budget was read (`rests_on` is `none`).
-- Left out when the text rests on the council's decision. `add` refuses any other text without it.
+- Left out when the text rests on the council's decision. `add` refuses any other text without it, and so does the build (#779): one source must then have a title that says it is the decision on the 2027 budget, such as "Budsjett 2027 og økonomiplan 2027–2030, kommunestyrets vedtak 10. desember 2026" or "Møteprotokoll, kommunestyret 10. desember 2026". Write such a title only for a document that is the decision. A plan from last December is `older`, however well it reads.
 
 No proposal is told as decided.
 
