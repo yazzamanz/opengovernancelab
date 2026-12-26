@@ -148,7 +148,7 @@ async function toClipboard(text, html) {   // rich text where the browser allows
   try { await navigator.clipboard.writeText(text); return true; } catch (error) { return false; }
 }
 function takeAway(name) {
-  if (name === "tilgjengelighet" || name === "personvern" || name === "om-prosjektet" || name === "slik-er-det-bygget" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
+  if (name === "tilgjengelighet" || name === "personvern" || name === "lesertall" || name === "om-prosjektet" || name === "slik-er-det-bygget" || name === "arbeidsbenk" || !view.querySelector("h1") || view.querySelector(".takeaway")) return;
   const said = el("p", { class: "soft", role: "status", "aria-live": "polite" });
   const byHand = el("textarea", { rows: "8", readonly: "", "aria-label": "Teksten som skulle kopieres", hidden: "" });
   const done = (ok, text, words) => {   // where the browser will not copy, the text is put in a box the reader can copy from
@@ -300,6 +300,7 @@ const MENU_OF = {
   landet: "stortinget",
   "law-decision": "stortinget",
   "law-decisions": "stortinget",
+  lesertall: "om",
   lover: "lover",
   "more-duties": "kommune",
   "mulige-feil": "feil",
@@ -367,12 +368,15 @@ async function plainInAddress() {
   const there = await fetch(page.split("#")[0], { method: "HEAD" }).then(r => r.ok, () => false);
   if (there && location.hash === hash) inBar(page.split("#")[0] + hash);
 }
+let turns = 0;
 function route() {
   ownAddress();
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
   if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", motet: "kommune", jurist: "duties", departement: "departementer", paragraf: "lab" }[args[0]] || name : name);
+  const turn = ++turns;   // a view the reader has already left when it is ready is not counted
+  if (name === "utforsk") teller.opened(name, args);
   if (name === "utforsk") { exploreView.open(args[0]); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {
@@ -423,6 +427,7 @@ function route() {
     : name === "landet" ? country.open(args[0])
     : name === "law-decision" ? lawDecisionView(args[0])
     : name === "law-decisions" ? lawDecisionsView()
+    : name === "lesertall" ? readersView()
     : name === "lover" ? lawsView()
     : name === "more-duties" ? moreDutiesView(args[0])
     : name === "mulige-feil" ? faultsView(...args)
@@ -448,7 +453,7 @@ function route() {
     : name === "supervision" ? supervisionView()
     : name === "tilgjengelighet" ? accessibilityView()
     : (shown = "", home());   // an address the page does not know shows the front page, and is named as it
-  go.then(() => { if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); plainInAddress(); })
+  go.then(() => { if (turn === turns) teller.opened(shown, args); if (name && name !== "search" && name !== "assistant" && name !== "bidra" && name !== "om-dataene" && name !== "lover") takeAway(name); arrived(shown); if (name) view.focus({ preventScroll: true }); plainInAddress(); })
     .catch(error => { fail(error); arrived(shown); if (name) view.focus({ preventScroll: true }); });  // after a change of view, the keyboard and a screen reader start at its top
   window.scrollTo(0, 0);
 }
