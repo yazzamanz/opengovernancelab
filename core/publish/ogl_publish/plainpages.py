@@ -598,6 +598,29 @@ def _brief(pages: _Pages, brief: dict[str, Any], name: str, who: str = "kommunen
     return body
 
 
+STOPPED = {
+    "system": "Systemet som kommunen bruker til møter og saker, stenger for programmer.",
+    "leads_on": "Kommunens møteside fører videre til et system som stenger for programmer.",
+    "own_site": "Kommunens nettsted stenger møtesiden for programmer.",
+}
+
+
+def _meetings(whole: dict[str, Any], name: str) -> list[str]:
+    """The kommune's political meetings (issue #822), or in words that programs are turned away. Days are as they stood when the calendar was read."""
+    rows = whole.get("meetings") or []
+    stopped = next((own["stopped_by"] for own in whole.get("own_sources", []) if own["kind"] == "meetings" and own.get("stopped_by")), None)
+    if not rows:
+        return [p(f"{STOPPED[stopped]} Derfor kan vi ikke vise hvilke saker som kommer opp i {escape(name)}.")] if stopped else []
+
+    def line(m: dict[str, Any]) -> str:
+        count = f" {m['matters_listed']} {'sak' if m['matters_listed'] == 1 else 'saker'} på sakslisten." if m["matters_listed"] else ""
+        few = f" {len(m['matters'])} av dem vises her: " + escape("; ".join(m["matters"])) + "." if m["matters"] else ""
+        return f'<a href="{escape(m["url"])}">{escape(m["body"])}</a>, {m["held_on"]}{" kl. " + m["starts_at"].replace(":", ".") if m["starts_at"] else ""}.{count}{few}'
+    coming, held = [m for m in rows if m["kind"] == "coming"], [m for m in rows if m["kind"] == "held" and m["matters"]]
+    return [f'<h2 id="moter">Politiske møter i {escape(name)}</h2>', p(f"Lest i kommunens egen møtekalender {rows[0]['read_on']}. Møter kan være flyttet siden. Et program velger hvilke saker som vises {DRAFT}."),
+            *([p("Neste møter:"), ul([line(m) for m in coming])] if coming else []), *([p("Nylig behandlet:"), ul([line(m) for m in held])] if held else [])]
+
+
 def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
     """What the kommune answered DSB on preparedness, and the sentence of law or advice the build ties to an answer (issue #636)."""
     asked = [m for m in outlook if m["topic"] == "preparedness"]
@@ -757,6 +780,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
               for own in whole.get("own_sources", []) if own["kind"] == "meetings"),
             *([p(f"Vi har ikke funnet hvor {escape(names[code])} legger ut møteplan og sakspapirer. Det betyr ikke at de mangler.")]
               if whole and not any(own["kind"] == "meetings" for own in whole.get("own_sources", [])) else []),
+            *_meetings(whole or {}, names[code]),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
             *_climate(pages, here, whole.get("outlook") or [], names[code]),
