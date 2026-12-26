@@ -1282,8 +1282,19 @@ def front(page: str) -> str:
     return page.replace(HEAD_MARK, head).replace(MAIN_MARK, MAIN_MARK.replace("></main>", f">{main}</main>"))
 
 
+def not_found() -> str:
+    """The page a host shows for an address the folder does not have (issue #761). It may stand at any depth, so its links start at the root."""
+    ways = [("/", "Forsiden", "søk i lover og forskrifter, og velg rolle"), ("/#kommune", "Finn kommunen din", "oppgaver, økonomi og befolkning"),
+            (f"/{FOLDER}/index.html", "Alt innholdet som vanlige sider", "lister over lover, kommuner, tjenester og skjemaer"), ("/#feedback", "Si fra om lenken", "hvis den sto på portalen")]
+    return "\n".join([
+        "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="robots" content="noindex">',
+        "<title>Vi fant ikke siden – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>", "<nav>" + a("/", "Forvaltningstvilling Norge") + "</nav>", "<main>", "<h1>Vi fant ikke siden</h1>",
+        p("Adressen finnes ikke på portalen. Den kan være skrevet feil, eller siden kan ha fått en ny adresse."), ul(a(there, name) + f": {what}" for there, name, what in ways),
+        "</main>", "</body>", "</html>", ""])
+
+
 def write(out: Path, site_url: str | None = None) -> int:
-    """Write ``les/``, ``robots.txt`` and, with an address, ``sitemap.xml`` in a folder that has ``data/``. Gives the number of files."""
+    """Write ``les/``, ``404.html``, ``robots.txt`` and, with an address, ``sitemap.xml`` in a folder that has ``data/``. Gives the number of files."""
     pages = _Pages(out)
     documents = pages.data("documents.json")
     services = pages.data("service_areas.json", {"areas": [], "kommuner": {}})
@@ -1313,4 +1324,5 @@ def write(out: Path, site_url: str | None = None) -> int:
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"<url><loc>{escape(x)}</loc></url>\n" for x in places) + "</urlset>\n", "utf-8")
     (out / "robots.txt").write_text(robots, "utf-8")
-    return len(pages.anchors) + 2 + bool(site_url)
+    (out / "404.html").write_text(not_found(), "utf-8")
+    return len(pages.anchors) + 3 + bool(site_url)

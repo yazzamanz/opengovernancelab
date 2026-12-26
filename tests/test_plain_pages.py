@@ -89,6 +89,16 @@ def test_every_page_is_reached_from_the_front_page_by_links_alone(folder):
     assert (folder / "robots.txt").read_text("utf-8") == "User-agent: *\nAllow: /\nDisallow: /demo/\n\nSitemap: https://example.org/sitemap.xml\n"
 
 
+def test_an_address_the_site_does_not_have_answers_in_norwegian_with_ways_on(folder):
+    """Issue #761. The host shows 404.html at any depth, so every link starts at the root and leads to a page that is there."""
+    text = (folder / "404.html").read_text("utf-8")
+    assert '<html lang="nb">' in text and "<h1>Vi fant ikke siden</h1>" in text and 'content="noindex"' in text
+    links = re.findall(r'<a [^>]*?href="([^"]+)"', text)
+    assert {"/", "/les/index.html"} <= set(links) and all(link.startswith("/") for link in links)
+    assert all((folder / (urldefrag(link)[0].lstrip("/") or "index.html")).is_file() for link in links)
+    assert "404" not in (folder / "sitemap.xml").read_text("utf-8")
+
+
 def test_a_kommunes_page_has_the_figures_of_the_data_files(folder):
     services, forecasts = data(folder, "service_areas.json"), data(folder, "service_area_forecasts.json")
     for line, rows in services["kommuner"].items():

@@ -44,6 +44,7 @@ ADR 0002 gives a build, a database file per build, and a read API [adr-0002]. Th
 | `index.html` | the portal page |
 | `_headers` | cache and safety headers, in the form both Cloudflare Pages and Netlify read |
 | `_redirects` | only when the folder is built for `https://forvaltningstvilling.no`: the earlier address, `forvaltningstvilling.netlify.app`, forwards each page to the same page there |
+| `404.html` | what the host shows for an address the folder does not have: in Norwegian, with ways on. Netlify and Cloudflare Pages both use a file of this name |
 | `data/build.json` | the build id, the sources with licence and licence flag, and the caveats every view shows |
 | `data/documents.json` | every law and regulation: id, kind, titles, counts |
 | `data/doc/<id>.json` | one document whole: sections with text, headings, what refers to it, what it refers to, EU acts |
