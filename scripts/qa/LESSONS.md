@@ -382,3 +382,7 @@ The merge queue ran as a background task of the QA session, which is stopped aft
 
 A merge queue started at 02:20 with `setsid nohup` died at about 02:37. `dmesg` showed a fresh boot, and nothing was running. The files under the scratchpad survived, but no process did, so the batch for #759 and #758 was lost halfway through its test run.
 **Check:** each hourly round, and whenever a batch takes longer than 40 minutes, check `ps` for batch.sh and the age of `$S/logs/q<label>-full.log`. If nothing runs, look at `uptime`, then start the queue again from the first PR that did not merge.
+
+## 26 Dec 2026: stopping a waiter also stopped the queue it had started
+To swap a PR in the queue, I stopped the waiter task, which had already started queue.sh as its child. That killed the batch Y27b at 47% of the chain, so #573, #833 and #826 had to start again.
+**Check:** start queue.sh with `nohup setsid … &`, so that it doesn't belong to the waiter. Before stopping a waiter, run `ps -eo args | grep "[b]atch.sh"` to see whether its queue is already running. If it is, leave the waiter and queue the change in a new batch after it.
