@@ -419,7 +419,7 @@ function route() {
     : name === "kor-duty" ? korDutyView(args.join("/"))
     : name === "kostra-functions" ? kostraFunctionsView(args[0])
     : name === "krav" ? demandsView(args[0], args[1], args[2])
-    : name === "lab" ? (args[0] === "scenario" ? labScenario.open(args[1]) : args.length ? labView(args[0], args.slice(1)) : labHome())
+    : name === "lab" ? (args[0] === "scenario" ? labScenario.open(args[1]) : args[0] === "felt" ? labField.open(args[1]) : args.length ? labView(args[0], args.slice(1)) : labHome())
     : name === "landet" ? country.open(args[0])
     : name === "law-decision" ? lawDecisionView(args[0])
     : name === "law-decisions" ? lawDecisionsView()

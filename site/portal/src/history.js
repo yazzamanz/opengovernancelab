@@ -78,7 +78,7 @@ function sinceWhen(lawDay) {
 function lookedAt(pages, types) {
   const sections = new Map(), documents = new Map(), plainly = text => { try { return decodeURIComponent(text); } catch (error) { return ""; } };
   for (const p of pages) { const [name, first] = p.hash.slice(1).split("/"), id = plainly(first || "");
-    if ((name === "section" || name === "lab" && id !== "scenario") && !sections.has(id)) sections.set(id, { label: p.label.replace(/^Lab: /, ""), why: null });
+    if ((name === "section" || name === "lab" && id !== "scenario" && id !== "felt") && !sections.has(id)) sections.set(id, { label: p.label.replace(/^Lab: /, ""), why: null });
     if ((name === "document" || name === "duties-doc") && !documents.has(id)) documents.set(id, { label: p.label });
     if (name === "service-type") for (const t of types.filter(x => x.id === id)) for (const b of t.legal_basis) if (b.section_id && !sections.has(b.section_id))
       sections.set(b.section_id, { label: sectionHead(b.section_number) + " " + docName(b.document_title, b.document_short_title), why: t.label, by: t }); }

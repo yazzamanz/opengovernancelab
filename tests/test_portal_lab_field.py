@@ -1,0 +1,143 @@
+"""Several laws at once in Lovlab: rules that are written alike with different numbers are found, one try covers several laws, and one
+pasted answer is shared out on the right sections.
+
+The reckoning runs in node on sentences as they read in the law; the page is used in Chrome on a small exported build. No network."""
+
+from __future__ import annotations
+
+import functools
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from ogl_publish.export import export
+from ogl_publish.store import load
+
+from test_portal_layout import CHROME, Quiet
+from test_publish import make_build
+
+ROOT = Path(__file__).resolve().parents[1]
+NODE = shutil.which("node")
+FIELD = "law:2001-01-01-1+forskrift:2002-02-02-2+law:1900-01-01-1"   # the last one is not in the build
+
+
+@pytest.fixture(scope="module")
+def told() -> dict:
+    if NODE is None and not os.environ.get("CI"):
+        pytest.skip("node is needed to run the page's reckoning")
+    done = subprocess.run([NODE, str(ROOT / "tests" / "portal_lab_field_run.js")], capture_output=True, text=True, check=True)
+    return json.loads(done.stdout)
+
+
+def test_a_number_is_read_as_a_figure_or_a_word_and_a_place_in_the_law_is_no_number(told):
+    assert told["numbers"] == [[], ["2", "4,7", "22"], [], ["20"]]
+
+
+def test_rules_that_are_written_alike_are_found_across_laws_and_a_difference_in_numbers_is_told(told):
+    assert told["pairs"] == [["a1", "b1", True, True, ["10"], ["5"]], ["a1", "a2", False, False, ["10"], ["10"]], ["a2", "b1", True, True, ["10"], ["5"]]]
+
+
+def test_a_rule_that_is_left_behind_is_told_apart_from_one_that_now_agrees(told):
+    assert told["left_five"] == [{"at": "b1", "now": ["5"], "agrees": True}, {"at": "a2", "now": ["5"], "agrees": False}]
+    assert told["left_other"] == []                                                    # another ledd was changed, not the one that is alike
+    assert [x["at"] for x in told["left_gone"]] == ["b1", "a2"] and not any(x["agrees"] for x in told["left_gone"])
+    assert [x["at"] for x in told["left_both"]] == ["b1"]                              # what is changed in the same try is not left behind
+
+
+def test_a_word_is_found_in_every_law_and_two_words_must_stand_in_the_same_ledd(told):
+    assert told["find"] == ["a1", "a2", "b1"] and told["find_two"] == ["b2"] and told["find_none"] == []
+
+
+def test_the_change_is_written_with_one_part_for_each_law(told):
+    assert told["one"].startswith("I lov A gjøres følgende endringer:\n\n§ a1 andre ledd skal lyde:") and told["none"] == ""
+    assert told["two"].startswith("I\n\nI lov A gjøres") and told["two"].endswith("II\n\nI lov B gjøres følgende endringer:\n\n§ b1 oppheves.")
+
+
+def test_the_package_has_every_section_the_goal_and_who_wrote_the_try(told):
+    assert told["pack"] == {"goal": True, "mark": True, "all": True, "names": ["[K1] A a1", "[K2] A a2", "[K3] B b1", "[K4] B b2"]}
+
+
+def test_one_answer_is_shared_out_on_several_sections(told):
+    good = told["good"]
+    assert [f["section"] for f in good["found"]] == ["b1"] and good["held"] == [] and good["missing"] == ["Antall saker"]
+    assert [(c["section"], c["ledd"]) for c in good["ideas"][0]["changes"]] == [("a1", ["Nytt første.", "Nytt andre."]), ("b2", [])]
+
+
+def test_a_quote_that_is_not_there_and_half_a_solution_are_held_outside_with_the_reason(told):
+    bad = told["bad"]
+    assert bad["found"] == [] and bad["ideas"] == [] and len(bad["held"]) == 8
+    why = {h["what"]: h["why"] for h in bad["held"]}
+    assert "sitatet står ikke i" in why["Oppdiktet"] and "ikke er i pakken" in why["Ukjent kilde"] and "for kort" in why["Kort"]
+    assert "ikke er i pakken" in why["Halvt"] and "mangler ny ordlyd" in why["Uten tekst"] and "to ganger" in why["To ganger"] and "ingen paragraf" in why["Ingenting"]
+    assert all(told["wrong"]) and "gjelder én paragraf" in told["wrong"][3]
+
+
+@pytest.fixture(scope="module")
+def used(tmp_path_factory) -> dict:
+    if CHROME is None and not os.environ.get("CI"):
+        pytest.skip("Chrome or Chromium is needed to use the page")
+    tmp = tmp_path_factory.mktemp("field")
+    export(load(make_build(tmp).write(tmp / "builds"), tmp / "served"), tmp / "dist", ROOT / "site" / "portal")
+    law = json.loads((tmp / "dist" / "data" / "doc" / "law-2001-01-01-1.json").read_text("utf-8"))
+    word = next(w for s in law["sections"] if s["text"] for w in re.findall(r"[^\W\d_]{5,}", s["text"]))
+    page = (ROOT / "tests" / "portal_lab_field_run.html").read_text("utf-8").replace("#FIELD", "#lab/felt/" + FIELD.replace(":", "%3A").replace("+", "%2B")).replace('"WORD"', json.dumps(word))
+    (tmp / "dist" / "run.html").write_text(page, "utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp / "dist")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp / 'profile'}",
+                               "--virtual-time-budget=60000", "--dump-dom", f"http://127.0.0.1:{server.server_port}/run.html"], capture_output=True, text=True, timeout=120)
+    finally:
+        server.shutdown()
+        server.server_close()
+    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
+    assert found, done.stderr[-2000:]
+    out = json.loads(html.unescape(found.group(1)))
+    assert "error" not in out, out["error"]
+    return out
+
+
+def test_the_page_opens_with_the_laws_and_names_one_that_is_not_in_the_data(used):
+    assert "2 lover og forskrifter samtidig" in used["fresh"] and "Vi fant ikke dette i dataene, så det er ikke med: law:1900-01-01-1" in used["fresh"]
+    assert used["wide"] <= 375 and used["wide_after"] <= 375
+
+
+def test_the_example_says_that_an_ai_picked_the_laws(used):
+    assert "KI (Claude Opus 5.6, 26.12.2026) har valgt dem ut. Ikke validert" in used["start"] and "lab/felt" in " ".join(used["home"])
+
+
+def test_the_examples_own_page_also_names_the_model_and_the_day(used):
+    assert "KI (Claude Opus 5.6, 26.12.2026) har valgt ut disse seks. Det kan mangle noen. Ikke validert" in used["example"]
+
+
+def test_the_page_claims_only_that_the_words_are_alike():
+    """The program counts words. It does not know that two rules are about the same thing, or that they ought to be seen together."""
+    said = "".join((ROOT / p).read_text("utf-8") for p in ("site/portal/src/lab_field.js", "core/publish/ogl_publish/plainpages.py"))
+    assert not [w for w in ("sier nesten det samme", "om det samme", "bør ses sammen") if w in said]
+    assert said.count("skrevet nesten likt, med ulike tall") >= 5
+
+
+def test_a_change_is_followed_and_goes_with_the_package(used):
+    assert "1 paragraf er endret" in used["edited"] and "Noe nytt." in used["wording"] and "FORSØKET MITT SÅ LANGT" in used["pack"] and "Noe nytt." in used["pack"]
+
+
+def test_an_answer_is_shown_as_text_and_marked(used):
+    assert used["injected"] == 0 and "<img" in used["ai"] and "Fra din KI" in used["ai"] and "Forslag fra KI" in used["ai"] and "«Oppdiktet.»: sitatet står ikke i" in used["ai"]
+
+
+def test_an_ai_wording_keeps_its_mark_in_the_try_the_table_and_the_copy_also_after_a_person_changes_it(used):
+    assert "Forslag fra KI, <b>Modell</b> 1" in used["tried"] and "Ikke validert" in used["tried"] and "Forslag fra KI" in used["compared"]
+    assert "Forslag fra KI, <b>Modell</b> 1" in used["paper"] and "Endringen, foreslått av KI" in used["paper"] and "Et menneske har endret" not in used["paper"]
+    assert "Du har endret ordlyden etterpå." in used["after"] and "Et menneske har endret ordlyden etterpå." in used["paper_after"]
+
+
+def test_the_tries_are_there_when_the_reader_comes_back(used):
+    assert used["kept"] == ["Forsøk 1", "Et forslag fra KI"]

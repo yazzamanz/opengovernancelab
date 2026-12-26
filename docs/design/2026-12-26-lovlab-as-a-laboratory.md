@@ -64,7 +64,6 @@ LexImpact, for the French parliament, lets members change figures in tax and ben
 
 ## What is left
 
-- A try across several sections at once, for a change that moves a duty from one law to another.
 - A link that carries a try to another person. Today it is copied as text.
 - An MCP server, so that an assistant outside the browser can ask the lab. It needs a function on the host, and that is the owner's decision.
 - Places that build on a section without naming it are not found, and local regulations are not in the data.
@@ -86,3 +85,15 @@ A trap found on the way: the older pairs in `core/ontology/ogl_ontology/budget/d
 The owner on 26 December 2026: "integrate it with lovlab to make it possible to explore scenarios and what laws and regulations must change". The page `#lab/scenario/<code>` takes a set of choices from the simulator and shows, for each, the sections an AI model tied to it, in five groups, each headed as the model's reading: the law must change, it may have to change, an international agreement sets limits, the Storting decides it each year, and the law allows it today. Each section opens in the lab, where the reader writes a new wording. Without a code the page lists the choices, so it can be used before the simulator is on the portal.
 
 Lovlab never turns a wording into a number, and the simulator never turns a number into a wording: the reader does both. The ties are unreviewed. Regulations are among them, and an adopted law that does not apply yet is marked so. The choices, their names and ranges are the simulator's. The link back to the simulator comes with the simulator's own page.
+
+## Several laws at once (added 26 December 2026)
+
+The owner asked on 26 December 2026 whether the lab could carry a study like the one Helsedirektoratet has made of the alcohol rules, and whether people could take a package to their own chatbot, develop ideas there and bring them back. A trial on the live portal showed what was missing: a change of the ten years in alkoholloven § 1-7b said nothing of § 1-7c (ten years) or serveringsloven § 6 (five years), because no link in the data joins them.
+
+The page `#lab/felt/<document id>+<document id>` takes up to twelve laws and regulations. The address is the whole selection, so no file or route is added.
+
+- **Alike, with different numbers.** Every sentence is set beside every other. Two are alike when they share at least half of their words, where a rare word weighs more than a common one. Numbers that name a place (a section, a ledd, a chapter) are left out. In the six alcohol documents this gives 9 places between two documents and 33 within one. It is a count of words: it finds no rules that say the same in other words, the limits (half, five words) are chosen by looking at these six documents and have not been measured, and it never says that a difference is a fault.
+- **One try over all of them.** The effects are the links of each changed section, judged as in the lab for one section, and the sentences that are like a changed one and stand as they did.
+- **One package, one paste.** The package has the chosen sections (at most 40) and a way to work step by step. The answer names its sources by number, and those numbers are kept, so the reader can take in more sections before the answer comes back. A finding needs a quote that stands in its source. A proposal comes in whole or not at all.
+
+An AI model picked the six alcohol documents, and the page says so. The regulation on excise duties from 2001 is left out because the new one replaces it on 1 January 2027. The older money and scenario steps are not on this page yet, and neither is the reader's own judgement of each link.
