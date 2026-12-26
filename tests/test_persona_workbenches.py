@@ -595,3 +595,12 @@ def test_a_right_without_a_section_in_the_build_or_without_ais_mark_is_left_out(
         {"text": "Uten.", "sections": [{"section_id": "s2", "section_number": "2", "document_id": "law:x", "document_title": "Prøveloven", "document_short_title": None}]}]}
     said = paper(f'caseCheck.stepsOf({json.dumps([row, {**row, "mark": None}])}, new Map([["s1", "https://lovdata.no/x"]]), () => "I dag").map(r => r.rows.map(x => [x.text, x.refs.length]))')
     assert said == [[["Med.", 1]]]
+
+
+def test_a_phone_hides_the_number_of_a_step_from_the_eye_only():
+    """The four steps share one line on a phone; their names, read aloud, keep the number."""
+    source = Path(__file__).resolve().parents[1] / "site" / "portal" / "src"
+    assert 'class: "wb-n" }, n), name)' in (source / "workbench.js").read_text(encoding="utf-8")
+    phone = next(line for line in (source / "styles.css").read_text(encoding="utf-8").splitlines() if ".wb-steps .wb-n{" in line)
+    rule = phone.split(".wb-steps .wb-n{")[1].split("}")[0]
+    assert "max-width:30rem" in phone and "clip-path" in rule and "display:none" not in rule

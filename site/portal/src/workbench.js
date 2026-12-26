@@ -326,7 +326,7 @@ const workbench = (() => {
     const fill = () => { for (const c of controls) c(); if (o.filled) o.filled(ui); const had = s.area; loadArea().then(() => { if (had === s.area) draw(); }); };
 
     // --- the page
-    const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
+    const step = (id, words) => { const [, n, name] = /^(\d\. )(.*)$/.exec(words), go = el("button", { type: "button" }, el("span", { class: "wb-n" }, n), name); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
     const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + steps[i], nodes));
     const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
@@ -385,7 +385,7 @@ const workbench = (() => {
       tidy: s => { if (about) s.area = about.id; const known = ["same", ...m.options.map(o => slug(o.title))]; s.out = s.out.filter(x => known.includes(x)); if (s.choice && !alternativesOf(m, s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
       redraw: (ui, at) => { if (["alt-own", "alternativer"].includes(at)) drawChoice(ui); }, filled: ui => { choiceSays.textContent = ""; drawChoice(ui); }, parts: partsOf, visited: (decision ? "Sak foreslått av KI: " : "Sak: ") + short(m.title, 24), bodies: [whole, all, others, sheet ? sheets : null].filter(Boolean),
       onArea: ui => { drawIdeas(ui); drawChoice(ui); },
-      heads: stored => [el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
+      heads: stored => [el("p", {}, link("kommune/" + enc(code), name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
         rewritten(stored) ? el("p", { class: "note" }, (sheet ? "Forslaget fra KI" : "KI-oppsummeringen") + " er skrevet på nytt siden sist. Det du skrev, er beholdt. Se over valgene dine.") : null] });
     function partsOf(ui) {
       const { field, tick, ownPart, areaPick, costBox, dutyBox, sameBox } = ui;
