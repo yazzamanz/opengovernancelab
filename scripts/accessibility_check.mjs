@@ -46,6 +46,8 @@ export const ROUTES = [
   { name: "document", from: "section" },
   { name: "eu-act", from: "front" },
   { name: "changes", at: "changes" },
+  { name: "kommende-endringer", at: "kommende-endringer" },
+  { name: "kommende-endringer-alle", at: "kommende-endringer/alle", address: "kommende-endringer" },
   { name: "changed-sections", at: "changed-sections/service-types" },
   { name: "changed-doc", from: "changed-sections", kind: "document" },
   { name: "screening", at: "screening/regulations_under" },

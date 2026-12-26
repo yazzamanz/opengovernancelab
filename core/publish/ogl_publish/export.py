@@ -15,6 +15,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/section_history.json  every earlier wording kept, and a checksum of each document: what the next build reads (issue #466)
     data/section_versions.json  which sections changed in our copy, day by day; data/section_versions/<document>.json has their earlier wordings
     data/eu_acts.json          every EU act linked, with the documents that link it
+    data/coming_changes.json  the laws and regulations that are about to change, by document, act and day, and what a language model has written about some of them
+    data/coming_words.json     the new words of each coming change, by the change's id
     data/changed_sections.json  the sections of laws whose note names the act that changed the law last, with what rests on each
     data/service_area_forecasts.json  SSB's projection of each line's age group per kommune, with the cost carried forward
     data/section_services.json  for each section the services it is about, by itself or by its chapter or document (unreviewed), with SSB's spending and users
@@ -617,6 +619,13 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     if has_changed:
         writer.write("data/changed_sections.json", {"totals": api.changed_totals(db), "rows": api.changed_sections_of(db)})
 
+    # What is about to change, and the acts' own words in a file of their own, since most readers never open them (issue #568).
+    has_coming = api._has_table(db, "coming_change")
+    if has_coming:
+        coming = api.coming_changes_of(db)
+        writer.write("data/coming_changes.json", {"totals": api.coming_totals(coming), "patterns": api.coming_patterns_of(db), "rows": coming})
+        writer.write("data/coming_words.json", api.coming_words_of(db))
+
     # --- what sections said before they changed (only when the export is given it) --------------------------------------------
     if section_history is not None:
         for name, value in sectionhistory.files(json.loads(section_history.read_text("utf-8"))).items():
@@ -653,6 +662,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "document_origin": [api.ORIGIN_IS],
         "changed_sections": ([*api._changed_caveats(db), api.CURRENT_LAW_ONLY] if has_changed else []),
         "document_changed_sections": (list(api._changed_caveats(db)) if has_changed else []),
+        **({name: list(api.coming_caveats(db)) for name in ("coming_changes", "document_coming_changes")} if has_coming else {}),
         "law_decisions": [api.LAW_CASES_ARE, api.ORIGIN_IS], "law_decision": [api.LAW_CASES_ARE, api.ORIGIN_IS],
         "hearings": ([api.HEARINGS_ARE, api.HEARINGS_READING] if has_hearings else []),
         "service_types": [api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY], "service_type": [api.SERVICE_TYPES_ARE], "section_services": list(api.section_services_caveats(db)),
@@ -712,6 +722,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "document_changes": provenance("document_change", *(origin_tables if has_origin else ())),
                        "document_origin": provenance(*origin_tables, "document"),
                        **({"changed_sections": provenance(*api.CHANGED_TABLES), "document_changed_sections": provenance(*api.CHANGED_TABLES)} if has_changed else {}),
+                       **({name: provenance(*api.coming_tables(db)) for name in ("coming_changes", "document_coming_changes")} if has_coming else {}),
                        "service_types": provenance(*api.service_type_tables(db)), "service_type": provenance(*api.service_type_tables(db)),
                        **({"section_services": provenance(*api.section_services_tables(db))} if has_services else {}),
                        "catalogue_services": provenance(*api.CATALOGUE_TABLES),
@@ -801,6 +812,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_accuracy": has_accuracy,
         "has_section_kostra_indicators": has_indicators,
         "has_changed_sections": has_changed,
+        "has_coming_changes": has_coming,
         "has_rundskriv_comments": has_comments,
         "legal_sources": sorted(legal_sources),
         "origin_known_from": api.ORIGIN_FIRST_YEAR if has_origin else None,
@@ -812,7 +824,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "statements": {"references": api.ASSERTED, "eu_acts": api.EU_STATEMENTS, "changes": api.ASSERTED, "section_changes": api.ASSERTED,
                        "document_changes": api.ASSERTED, "document_origin": api.ASSERTED, "law_decisions": api.ASSERTED, "law_decision": api.ASSERTED, "hearings": api.HEARINGS_STATEMENTS, "service_areas": api.CURATED, "service_area": api.CURATED, "service_types": api.CURATED_TYPES, "service_type": api.CURATED_TYPES, "section_services": api.CURATED_TYPES,
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
-                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
+                       "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "hazard_texts": api.HAZARD_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS, "coming_changes": api.COMING_STATEMENTS, "document_coming_changes": api.COMING_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
                        "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,

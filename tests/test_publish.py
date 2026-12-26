@@ -19,7 +19,7 @@ from ogl_publish.__main__ import DRAFTS_LICENCE
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, services, supervision, topics
+from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, services, supervision, topics
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -521,6 +521,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     hearings.run(build, {})
     rundskrivcomments.run(build, {"fewest_rundskriv_comments": 1})
     buildbasis.run(build, {})
+    comingchanges.run(build, {})
     rulepower.run(build, {})
     changedsections.run(build, {})
     screening.run(build, {})
@@ -586,7 +587,7 @@ def test_a_build_from_the_readers_store_is_the_same_build(tmp_path: Path, monkey
     second = make_build(tmp_path / "c").write(tmp_path / "second")
     assert len(read) == 2  # neither file was read again
     assert without.name == first.name == second.name and files(without) == files(first) == files(second)
-    assert sorted(p.name for p in (tmp_path / "store").iterdir()) == ["eu-acts-laws-pack.sqlite", "eu-acts-regulations-pack.sqlite", "section-notes.sqlite"]
+    assert sorted(p.name for p in (tmp_path / "store").iterdir()) == ["coming-changes-laws-pack.sqlite", "coming-changes-regulations-pack.sqlite", "eu-acts-laws-pack.sqlite", "eu-acts-regulations-pack.sqlite", "section-notes.sqlite"]
 
 
 def test_a_build_that_fails_a_check_is_written_and_not_published(tmp_path: Path):

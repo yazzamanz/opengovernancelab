@@ -131,6 +131,37 @@ def test_the_two_readers_must_agree_before_a_row_says_where_a_requirement_stands
     assert build.notes["circular_requirements"]["the_two_models_agree"] == 5
 
 
+def test_a_later_reading_decides_the_row_and_the_two_models_answers_stay(tmp_path, monkeypatch, records):
+    law = {k: records[0][k] for k in ("law_section_id", "law_quote")}
+    later = {"stands_in": "law", **law, "generated_by": OPUS, "read_on": "2026-12-25"}
+    records += [reading(7, "sharper", law=(S1, "ord fra et sted leseren så først"), later_reading=later), reading(8, "sharper", second="circular", law=(law["law_section_id"], law["law_quote"]), later_reading=later)]
+    build = built_with(tmp_path, monkeypatch, records)
+    rows = {r["id"].split(":")[1]: r for r in build.rows("circular_requirement")}
+    assert failed(build) == [] and [(rows[n]["stands_in"], rows[n]["first_reading"], rows[n]["second_reading"], rows[n]["difference"]) for n in "78"] == [("law", "sharper", "sharper", None), ("law", "sharper", "circular", None)]
+    assert rows["7"]["law_quote"] == law["law_quote"] and rows["7"]["later_reading"] == {"stands_in": "law", "generated_by": OPUS, "read_on": "2026-12-25"} and rows["1"]["later_reading"] is None
+
+
+@pytest.mark.parametrize("wrong", [{"generated_by": None}, {"read_on": None}, {"read_on": "2026-12-01"}, {"law_quote": None}, {"stands_in": "sharper"}])
+def test_a_later_reading_without_its_model_its_day_or_the_laws_words_stops_the_build(tmp_path, monkeypatch, records, wrong):
+    later = {"stands_in": "law", **{k: records[0][k] for k in ("law_section_id", "law_quote")}, "generated_by": OPUS, "read_on": "2026-12-25"}
+    build = built_with(tmp_path, monkeypatch, [*records, reading(7, "circular", later_reading={**later, **wrong})])
+    assert failed(build) == ["circular requirements: a later reading names its model and its day, and has the law's own words"]
+
+
+def test_the_five_rows_read_again_keep_what_the_two_models_answered():
+    again = {r["id"].split(":", 1)[1]: (r["stands_in"], r["second_reading"]) for r in READINGS if r.get("later_reading")}
+    assert again == {"384:2": ("sharper", "sharper"), "504:1": ("sharper", "sharper"), "572:1": ("sharper", "sharper"), "605:1": ("sharper", "law"), "608:1": ("sharper", "law")}
+
+
+@needs_node
+def test_the_page_says_that_a_requirement_was_read_again_by_whom_and_what_was_answered_before(tmp_path, monkeypatch, records):
+    later = {"stands_in": "law", **{k: records[0][k] for k in ("law_section_id", "law_quote")}, "generated_by": OPUS, "read_on": "2026-12-25"}
+    build = built_with(tmp_path, monkeypatch, [reading(7, "sharper", law=(later["law_section_id"], later["law_quote"]), later_reading=later)])
+    asked = get(Api(load(build.write(tmp_path / "builds"), tmp_path / "served")), f"/v1/sections/{S1}/circular-requirements")
+    assert asked["data"][0]["later_reading"]["generated_by"] == OPUS
+    assert "Lest på nytt av Claude Opus 5.6 25.12.2026, mot mer av loven: står også i loven. Før det svarte første modell: går lenger enn loven, og andre modell: går lenger enn loven." in text(render("requirementsBlock", asked))
+
+
 def test_a_requirement_is_left_out_when_the_law_has_got_other_words_or_the_section_is_gone(tmp_path, monkeypatch, records):
     records += [reading(7, "law", law=(S1, "ord som ikke står i loven lenger")), reading(8, "circular", about="section:1900-01-01-1:paragraf-1")]
     build = built_with(tmp_path, monkeypatch, records)

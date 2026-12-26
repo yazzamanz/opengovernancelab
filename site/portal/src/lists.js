@@ -815,6 +815,7 @@ function requirementItem(r) {
     r.law_quote ? el("p", {}, "Loven sier: ", el("q", {}, r.law_quote), " ", link("section/" + enc(r.law_section_id), sectionName(r.law_section_number) + (r.law_document_id === r.section_document_id ? "" : " i " + short(r.law_document_title, 40)))) : null,
     r.elsewhere ? el("p", { class: "soft" }, "Annen kilde, notert av KI: " + r.elsewhere) : null,
     r.stands_in === "models_differ" ? el("p", { class: "soft" }, "Første modell: " + READING[r.first_reading] + ". Andre modell: " + READING[r.second_reading] + ".") : null,
+    r.later_reading ? el("p", { class: "soft" }, "Lest på nytt av " + modelName(r.later_reading.generated_by) + " " + day(r.later_reading.read_on) + ", mot mer av loven: " + READING[r.later_reading.stands_in] + ". Før det svarte første modell: " + READING[r.first_reading] + ", og andre modell: " + READING[r.second_reading] + ".") : null,
     r.difference ? el("p", { class: "soft" }, "KI om forskjellen: " + r.difference) : null,
     r.raised_by_ks ? el("p", {}, el("span", { class: "tag strong" }, "KS-rapport foreslår endring"), " ", outside(r.raised_by_ks.url, KS_ASKS[r.raised_by_ks.proposes] + " (punkt " + r.raised_by_ks.code + ")")) : null);
 }
