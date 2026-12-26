@@ -367,3 +367,8 @@ A waiter that ran `while pgrep -f "qa/batch.sh Y24t"` matched its own shell, bec
 
 The build after #748 ended in "error" 14 seconds after it started, with no message. That is before the build script runs, as at 18:30. So the live site kept a person's remark that #748 took out (rule 3).
 **Check:** after every merge that should deploy, a script waits for live `build.json` to change and then checks the changed data (for #748: `$S/qa/live748.py`). If no new build comes within 30 minutes, QA starts the next passed batch so that a new build runs. If a second one stops early too, QA tells operations, and the owner must read Netlify's build log, since QA has no Netlify access.
+
+## 26 Dec 2026: a merge queue holds heads, and heads move
+
+A queue of batches started at 23:35 named each PR by its head. Two PRs got new heads while it ran (#746 and #757). batch.sh rightly leaves a moved PR out, but a batch of only that PR would then stop the whole queue.
+**Check:** each hourly round, compare the queue's heads with the open PRs. Re-read a moved PR's delta and post a verdict. Stop the queue's own shell (`kill` its pid, which leaves a running batch.sh to finish), then start a new queue behind that batch.
