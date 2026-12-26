@@ -15,6 +15,7 @@ import re
 import subprocess
 import threading
 import urllib.error
+import urllib.parse
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -235,18 +236,37 @@ def test_a_piece_of_railway_belongs_to_its_line():
     assert [infrastructure.rail_name(n) for n in ("Rørosbanen spor mot Solørbanen", "Østfoldbanen vestre linje spor mot østre linje", "Flåmsbana", "Oslo S mot Follobanen", None)] == ["Rørosbanen", "Østfoldbanen vestre linje", "Flåmsbana", "Spor ved Oslo S og Alnabru", "Andre spor"]
 
 
-def test_a_storm_surge_question_that_runs_out_of_time_is_asked_in_halves():
+def surge_answer(address: str, *sides: float) -> bytes:
+    name = urllib.parse.parse_qs(address.split("?")[1])["typeNames"][0].removeprefix("app:")
+    areas = "".join(f'<wfs:member><app:{name} xmlns:app="x"><app:lokalId>{i}</app:lokalId><gml:posList>0 -1 {side} -1 {side} 1 0 1 0 -1</gml:posList></app:{name}></wfs:member>' for i, side in enumerate(sides))
+    return f'<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">{areas}</wfs:FeatureCollection>'.encode()
+
+
+def test_only_places_in_the_rarest_storm_surge_are_asked_for_in_the_more_frequent_one():
     asked = []
 
     def fetch(address: str) -> bytes:
+        asked.append((re.search(r"Stormflo(\d+)", address)[1], address.count("gml%3APoint+")))
+        return surge_answer(address, 2.5)
+    found = zones.read_surge([(i + 0.5, 0.0) for i in range(12)], fetch, 1)
+    assert asked == [("1000", 12), ("200", 2)] * 2 and all(len(rows) == 1 for rows in found.values())
+
+
+def test_a_storm_surge_service_that_stops_is_given_time_and_a_question_too_large_for_it_is_asked_in_halves():
+    asked, waited = [], []
+
+    def fetch(address: str, why: str) -> bytes:
         asked.append(address.count("gml%3APoint+"))
         if asked[-1] > 5:
-            raise web.SourceError("timed out")
-        return b"<wfs:FeatureCollection xmlns:wfs='http://www.opengis.net/wfs/2.0'/>"
-    assert zones.read_surge([(float(i), 0.0) for i in range(12)], fetch, 1) == {level: [] for level in zones.SURGE_LAYERS}
-    assert max(asked) == 12 and asked.count(3) == 4 * 4
-    with pytest.raises(web.SourceError):
-        zones.read_surge([(0.0, 0.0)], lambda address: (_ for _ in ()).throw(web.SourceError("down")), 1)
+            raise web.SourceError(why)
+        return surge_answer(address)
+    places = [(float(i), 0.0) for i in range(12)]
+    assert zones.read_surge(places, lambda a: fetch(a, "timed out"), 1, waited.append) == {level: [] for level in zones.SURGE_LAYERS}
+    assert asked.count(12) == 3 * 2 and asked.count(3) == 4 * 2 and waited[:2] == [60, 180]
+    asked.clear()
+    with pytest.raises(web.SourceError):   # a service that refuses is not asked more questions than before
+        zones.read_surge(places, lambda a: fetch(a, "Connection refused"), 1, waited.append)
+    assert asked == [12, 12, 12]
 
 
 def test_what_must_work_in_a_crisis_is_held_against_the_rarer_flood_and_a_town_hall_is_an_office():
@@ -290,7 +310,7 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     assert "1 av 2 er ikke kartlagt nøye for både flom og skred, så vi vet ikke om det er trygt." in one
     assert one.count("Forslag fra KI") >= 2 and "Ikke validert" in one and "Taler for" in one and "Taler mot" in one
     assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
-    assert "Mangler på kartet" in one and "Hjemmet uten adresse (sykehjem)" in one and "1 skoler og sykehjem er ikke med" in country
+    assert "Mangler på kartet" in one and "Hjemmet uten adresse (sykehjem)" in one and "1 skoler og sykehjem og 0 politistasjoner, rådhus og sykehus er ikke med" in country
     assert "Viktig infrastruktur: 1 brannstasjon og 0,2 km jernbane ligger i en kartlagt faresone." in one and "Vei og jernbane i faresoner" in one and "tallene er et minstemål" in one
     assert "Kraftforsyning 3 av 7 transformatorstasjoner Vi sier ikke hvilke eller hvor." in country and "Elektroniske kommunikasjonsnett og -tjenester Vises ikke." in country and "Hva de nasjonale risikoanalysene sier" in country
     assert "1 skole i Fyresdal ligger i en faresone" in old and "Viktig infrastruktur" not in old + old_country and "1 skole og 0 sykehjem i Norge" in old_country

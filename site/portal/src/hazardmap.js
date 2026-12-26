@@ -148,7 +148,7 @@ const mark = (kind, state) => svg("g", { class: "fk-mark fk-is-" + state }, svg(
 const markKey = (kind, state, text) => el("li", {}, (() => { const s = svg("svg", { viewBox: "-10 -10 20 20", width: 20, height: 20, "aria-hidden": "true" }, mark(kind, state)); return s; })(), text);
 
 // The stretches of railway and main road that are in a zone: a dark line with the colour of the hazard in it, so that it is seen on the hatching too.
-const exposed = (rows, draw) => rows.flatMap(row => { const [hazard, r] = row.slice(-2), d = draw(r); return [svg("path", { d, class: "fk-hit" }), svg("path", { d, class: "fk-hit fk-in fk-" + hazard })]; });
+const exposed = (rows, draw) => ["fk-hit", "fk-hit fk-in fk-"].flatMap((cls, i) => rows.map(row => { const [hazard, r] = row.slice(-2); return svg("path", { d: draw(r), class: i ? cls + hazard : cls }); }));
 const lineKey = (cls, text) => el("li", {}, svg("svg", { viewBox: "0 0 26 20", width: 26, height: 20, "aria-hidden": "true" }, cls.map(c => svg("path", { d: "M1 10H25", class: c }))), text);
 
 function kommuneMap(k, pressed) {
@@ -310,7 +310,7 @@ async function all(says) {
       { head: "Flere å se nærmere på", number: true, value: k => both(k.tally, "look_into") }, { head: "Kan være utsatt, ikke kartlagt nøye", number: true, value: k => both(k.tally, "not_surveyed") }, { head: "Skoler og sykehjem i alt", number: true, value: k => both(k.tally, "all") }],
       country.kommuner, { id: "farekart", label: "Finn en kommune", hint: "Skriv navnet", sort: 0 })),
     netTable(country.network, "Jernbane og hovedveier, strekning for strekning", "Mye av veien og banen er ikke kartlagt nøye. Tallene er derfor et minstemål, og de kan ikke brukes til å si hvor det er tryggest."),
-    yardstick(), lost ? el("p", { class: "soft" }, number(lost) + " skoler og sykehjem er ikke med, fordi vi ikke fant adressen på kartet. De står på siden for kommunen.") : null, sourceList(country));
+    yardstick(), lost ? el("p", { class: "soft" }, number(lost) + (country.network ? " skoler og sykehjem og " + number(READY.reduce((sum, kind) => sum + country.without_place[kind], 0)) + " politistasjoner, rådhus og sykehus" : " skoler og sykehjem") + " er ikke med, fordi vi ikke fant adressen på kartet. De står på siden for kommunen.") : null, sourceList(country));
   foot(build, texts, sourcesAsProvenance(country));
 }
 const sourcesAsProvenance = c => ({ provenance: c.sources.map(s => ({ attribution: s.publisher + ", " + s.title, licence: s.licence, licence_verified: Boolean(s.licence), reuse_basis: s.licence ? null : "offentleglova/vidarebruk", page: [s.id, s.publisher + ", " + s.title, s.url] })) });
