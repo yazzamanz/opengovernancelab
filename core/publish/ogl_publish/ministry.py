@@ -27,6 +27,7 @@ AHEAD = ("2030", "2035", "2040")
 MAIN, LOW, HIGH = "MMM", "LLL", "HHH"
 STATBANK = "https://www.ssb.no/statbank/table/"
 RIGHT, USE, OTHER = "right", "use", "other"
+DFO_PAGE = "https://statsregnskapet.dfo.no/"
 TABLES = ("ministry_budget", "ministry_staff", "ministry_line", "ministry_audit")
 
 
@@ -122,16 +123,16 @@ def budget_rows(dfo: Iterable[Mapping[str, Any]], decisions: Iterable[Mapping[st
 
     for r in lines:
         if r["year"] in (last, last - 1) and r["adopted_rows"]:
-            put(r["year"], r["kapittel"], r["kapittel_name"], r["post_group"], r["adopted"], "dfo", "https://statsregnskapet.dfo.no/")
+            put(r["year"], r["kapittel"], r["kapittel_name"], r["post_group"], r["adopted"], "dfo", DFO_PAGE)
     if last > newest:
         for d, a in adopted:
-            put(last, a["kapittel"], a["kapittel_name"], _group(int(a["post"])), a["amount"], "stortinget", d["provenance"]["source_page"])
+            put(last, a["kapittel"], a["kapittel_name"], group_of(int(a["post"])), a["amount"], "stortinget", d["provenance"]["source_page"])
     rows = [found[k] for k in sorted(found)]
     without = sorted({r["chapter"] for r in rows if r["ministry"] is None})
     return [r for r in rows if r["ministry"]], {"years": [last - 1, last], "chapters_without_a_ministry": without, "chapters_tied_by_their_neighbours": sorted({r["chapter"] for r in rows if r["ministry_from"] == "neighbours"})}
 
 
-def _group(post: int) -> str:
+def group_of(post: int) -> str:
     return GROUPS[0] if post < 30 else GROUPS[1] if post < 50 else GROUPS[2] if post < 60 else GROUPS[3] if post < 70 else GROUPS[4] if post < 90 else APART
 
 
@@ -237,7 +238,7 @@ def rows_of(db: sqlite3.Connection) -> Callable[[str], list[dict[str, Any]] | No
     return rows
 
 
-_JSON = {"years", "bands", "ahead", "cost", "fte", "employees", "conclusions", "grades", "grades_of", "graded_sentences", "advice", "ministries"}
+_JSON = {"years", "bands", "ahead", "cost", "fte", "employees", "conclusions", "grades", "grades_of", "graded_sentences", "advice", "ministries", "overall"}
 
 
 def budget_of(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any] | None:
@@ -275,7 +276,13 @@ def landing_of(rows: Callable[[str], Iterable[Mapping[str, Any]] | None], minist
 
 
 def _audit_of(row: Mapping[str, Any], ministry: str) -> dict[str, Any]:
-    """An audit as one ministry's page has it: the grades and passages that are about this ministry, and apart from them the passages that do not name it."""
-    own = next((g for g in row["grades_of"] if g["ministry"] == ministry), {"grades": [], "sentences": []})
-    return {**{k: v for k, v in row.items() if k != "grades_of"}, "own_grades": own["grades"], "graded_sentences": [row["graded_sentences"][n] for n in own["sentences"]],
-            "other_graded_sentences": [s for n, s in enumerate(row["graded_sentences"]) if n not in own["sentences"]]}
+    """An audit as one ministry's page has it: the passages that are about this ministry, apart from them those that do not name it, and the audit's overall grade.
+
+    A grade belongs to the audit, never to a ministry (issue #709). So nothing here is this ministry's grade, and the overall grade is there only
+    with Riksrevisjonen's own sentence that names the ministry as responsible; without one, the passages that give it are left out too."""
+    own = next((g["sentences"] for g in row["grades_of"] if g["ministry"] == ministry), [])
+    overall = row.get("overall") or {"sentences": [], "responsible": []}
+    graded, summed, responsible = row["graded_sentences"], overall["sentences"], next((r["sentence"] for r in overall["responsible"] if r["ministry"] == ministry), None)
+    return {**{k: v for k, v in row.items() if k not in ("grades", "grades_of", "overall")},
+            "overall": {"grade": overall["grade"], "passages": [graded[n] for n in summed], "responsible": responsible} if responsible else None,
+            "graded_sentences": [graded[n] for n in own if n not in summed], "other_graded_sentences": [s for n, s in enumerate(graded) if n not in own and n not in summed]}

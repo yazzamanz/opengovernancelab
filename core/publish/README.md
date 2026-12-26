@@ -64,7 +64,7 @@ The login is the account owner's to do. The two tools are the hosts' own and are
 
 **Netlify builds it itself.** `netlify.toml` names `bash scripts/netlify_build.sh` as the build command and `dist` as the folder to publish. The script fetches Lovdata's two packs of current law and its packs of Norsk Lovtidend, asks Stortinget for the law cases of the two newest sessions SSB for the figures of the service areas and Felles datakatalog for its services, builds the graph and the build (a failed hard check fails the script), and writes the plain files. A push that changes what the portal is made from starts a build; a build hook starts one whenever it is called, which is how the nightly run is done. To run it on your own machine: `OGL_PACKS_DIR=<folder with the two packs> bash scripts/netlify_build.sh`.
 
-On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 15 MB or the folder 18,000 files.
+On the pinned packs: 7,276 files, 178 MB, the largest 1.2 MB; the export takes seconds. It stops with an error if a file would pass 15 MB or the folder 30,000 files.
 
 ## The front page and its look
 
@@ -225,6 +225,10 @@ For a line of cost with an age group, the build also has `service_area_forecast_
 Hard checks: SSB's projection has no alternative the step does not know; a projection stands on a line the kommune has residents for; a projected cost is there exactly when the group has a resident today and the line has a net amount; cost over residents is the same in the projection as today, to the rounding.
 
 Route: `/v1/service-areas/{id}/kommuner/{code}` gives the kommune's lines in the area, each with today's figures and `forecast`. Its statements say `link_class: derived`. The export writes `data/service_area_forecasts.json`. The page has a view per kommune, reached from the list of kommuner: per line a sentence on the last year, two line charts (residents, and net expenditure at an unchanged amount per resident; the main alternative as a line, low to high as a band, each scale from zero) and the same figures as a table. On 20 December 2026: 16,065 rows, five lines, 357 kommuner.
+
+### What a service costs to run
+
+`#produksjon/<code>` shows, for one kommune, what it costs to run each service apart from what is paid out, how much that is per case, pupil or user, and where that lies against the middle half of the kommuner of about its size. `#produksjon/alle` shows the country. The reader can put in their own guess at how much working time better systems could free; the page works out what that time costs and says what it leaves out. Cases and applications, administration, and work done with people stand apart. The page ranks nothing and calls no lower figure a saving.
 
 ### One kommune's own page (issue #160)
 

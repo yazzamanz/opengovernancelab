@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forvaltningstvilling Norge – se hva en lovbestemmelse henger sammen med</title>
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- plain pages: head -->
 <style>
 <!-- include: styles.css -->
@@ -38,7 +39,7 @@
       <label for="q">Søk i gjeldende lover og sentrale forskrifter</label>
       <input id="q" type="search" name="q" autocomplete="off" required aria-describedby="q-hint" placeholder="Lov, forskrift">
       <select id="in" aria-label="Hvor det søkes">
-        <option value="section">i paragrafer</option>
+        <option value="section">i teksten</option>
         <option value="document">i titler</option>
       </select>
       <button type="submit">Søk</button>
@@ -86,6 +87,7 @@
       <label><input type="radio" name="kind" value="forslag"> Forslag til forbedring</label>
       <label><input type="radio" name="kind" value="ide"> Idé til ny bruk av dataene</label>
       <label><input type="radio" name="kind" value="vurdering"> Faglig vurdering av et utkast merket «Ikke validert»</label>
+      <label><input type="radio" name="kind" value="kilde"> Tips om en kilde fra kommunen, for eksempel sakslister, budsjett eller en plan</label>
       <label><input type="radio" name="kind" value="annet"> Annet, eller et spørsmål uten kilde</label>
     </fieldset>
     <div id="feedback-where">
@@ -110,7 +112,8 @@
     <label for="feedback-message" class="soft">Beskriv det med egne ord (minst noen ord, høyst 4000 tegn)</label>
     <textarea id="feedback-message" name="message" rows="6" maxlength="4000" required></textarea>
     <div id="feedback-source" class="proof">
-      <p><strong>Vis hvor det står.</strong> Vi endrer ikke innholdet uten en kilde som viser hva som er riktig.</p>
+      <p id="feedback-why"><strong>Vis hvor det står.</strong> Vi endrer ikke innholdet uten en kilde som viser hva som er riktig.</p>
+      <p id="feedback-why-own" hidden><strong>Lenk til kommunens eget nettsted.</strong> Da kan alle se at det er kommunen selv som har publisert det, og vi trenger ikke vite hvem du er. Ligger kilden et annet sted, lenk til siden hos kommunen som viser dit. Lenk til selve siden, ikke til forsiden, og ikke til dokumenter som navngir privatpersoner.</p>
       <label for="feedback-link" class="soft">Lenke til kilden (må fylles ut)</label>
       <input type="url" id="feedback-link" name="source" maxlength="1000" autocomplete="off" aria-describedby="feedback-link-help" required>
       <p class="soft" id="feedback-link-help">Helst en offisiell kilde: loven, et rundskriv, en rapport eller statistikk. Lenk til selve siden eller PDF-en, ikke til forsiden.</p>
@@ -149,6 +152,7 @@
 <!-- include: explore.js -->
 <!-- include: pyramid_window.js -->
 <!-- include: pyramid_groups.js -->
+<!-- include: pyramid_money.js -->
 <!-- include: pyramid.js -->
 <!-- include: services.js -->
 <!-- include: buildbasis.js -->
@@ -166,6 +170,7 @@
 <!-- include: kept.js -->
 <!-- include: meeting.js -->
 <!-- include: kommune.js -->
+<!-- include: meetings.js -->
 <!-- include: prepared.js -->
 <!-- include: climate.js -->
 <!-- include: health.js -->
@@ -173,6 +178,7 @@
 <!-- include: topics.js -->
 <!-- include: ministry.js -->
 <!-- include: hazardmap.js -->
+<!-- include: production.js -->
 <!-- include: workbench.js -->
 <!-- include: workbench_hearing.js -->
 <!-- include: workbench_form.js -->
@@ -180,6 +186,9 @@
 <!-- include: workbench_storting.js -->
 <!-- include: workbench_notice.js -->
 <!-- include: workbench_case.js -->
+<!-- include: lab_model.js -->
+<!-- include: lab_view.js -->
+<!-- include: workbench_duties.js -->
 <!-- include: lab.js -->
 <!-- include: accessibility.js -->
 <!-- include: privacy.js -->

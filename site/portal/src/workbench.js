@@ -167,12 +167,15 @@ const workbench = (() => {
   const marks = b => b.refs && b.refs.length ? " " + b.refs.map(n => "[" + n + "]").join(" ") : "";
   // What the project's own check of links saw at a source's address goes with it into the text, and a dead one is not a link (issue #424).
   const seen = b => { const note = linkNote(b.url); return note ? " " + note.words : ""; };
-  const words = b => b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date + seen(b) : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
+  // A table is one block: its cells with a tab between them in the plain text, so that a spreadsheet takes them as columns.
+  const words = b => b.kind === "table" ? [b.head, ...b.rows].map(r => r.join("\t")).join("\n") : b.kind === "source" ? "[" + b.n + "] " + b.text + " " + b.url + " . " + b.date + seen(b) : (b.label ? b.label + ": " : "") + b.text + marks(b);   // a space before the full stop, so that it is not read into the address
   const plainOf = blocks => blocks.map((b, i) => (i && ["part", "sub"].includes(b.kind) ? "\n" : "") + words(b)).join("\n");
   const wordsIn = blocks => plainOf(blocks.filter(b => b.kind !== "source" && b.text !== "KILDER")).split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
   const TAG = { kind: "p", title: "h2", part: "h3", sub: "h4", p: "p", source: "p" };
   // The same words as elements. `on` is the preview on the page; without it, what goes to the clipboard: no class, no style.
-  const drawn = (blocks, on) => blocks.map(b => el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
+  // Each cell ends in a space, so that the words of two cells do not run together where the table is taken as text.
+  const tableOf = (b, on) => el("table", on ? {} : { border: "1" }, el("thead", {}, el("tr", {}, b.head.map(h => el("th", { scope: "col" }, h + " ")))), el("tbody", {}, b.rows.map(r => el("tr", {}, r.map(c => el("td", {}, c + " "))))));
+  const drawn = (blocks, on) => blocks.map(b => b.kind === "table" ? on ? el("div", { class: "wb-table", "data-at": b.at || null, tabindex: "0", role: "region", "aria-label": "Tabell: " + b.about }, tableOf(b, on)) : tableOf(b) : el(on ? { ...TAG, title: "h3", part: "h4", sub: "h5" }[b.kind] : TAG[b.kind], on ? { "data-at": b.at || null, class: b.kind === "kind" ? "wb-kind" : null } : {},
     b.kind === "source" ? ["[" + b.n + "] " + b.text + " ", linkUnlessDead(b.url, b.url), " . " + b.date + seen(b)] : [b.label ? el("strong", {}, b.label + ":") : null, (b.label ? " " : "") + b.text + marks(b)]));
   const richOf = blocks => { const writer = new XMLSerializer(); return drawn(blocks, false).map(n => writer.serializeToString(n)).join(""); };
 
@@ -326,7 +329,7 @@ const workbench = (() => {
     const fill = () => { for (const c of controls) c(); if (o.filled) o.filled(ui); const had = s.area; loadArea().then(() => { if (had === s.area) draw(); }); };
 
     // --- the page
-    const step = (id, words) => { const go = el("button", { type: "button" }, words); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
+    const step = (id, words) => { const [, n, name] = /^(\d\. )(.*)$/.exec(words), go = el("button", { type: "button" }, el("span", { class: "wb-n" }, n), name); go.addEventListener("click", () => { const h = document.querySelector("#" + id + " h2"); h.scrollIntoView(); h.focus({ preventScroll: true }); }); return go; };
     const part = (id, words, ...nodes) => el("section", { id, class: id === "wb-teksten" ? "wb-text" : null }, el("h2", { tabindex: "-1" }, words), nodes);
     const [saken, analysen, alternativene] = o.parts(ui).map((nodes, i) => part(["wb-saken", "wb-analysen", "wb-alternativene"][i], (i + 1) + ". " + steps[i], nodes));
     const teksten = part("wb-teksten", "4. " + steps[3], missing, size, el("p", { class: "wb-copy" }, copy), says, byHand, storeSays, preview,
@@ -346,6 +349,7 @@ const workbench = (() => {
     if (code === "stortinget") return backgroundBench(matter);
     if (code === "naering") return noticeBench(matter);
     if (code === "motet") return caseBench(matter);
+    if (code === "jurist") return dutyBench(matter);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all, sheets, others] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere), api("/service-ideas").catch(notThere)]);
@@ -385,7 +389,7 @@ const workbench = (() => {
       tidy: s => { if (about) s.area = about.id; const known = ["same", ...m.options.map(o => slug(o.title))]; s.out = s.out.filter(x => known.includes(x)); if (s.choice && !alternativesOf(m, s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
       redraw: (ui, at) => { if (["alt-own", "alternativer"].includes(at)) drawChoice(ui); }, filled: ui => { choiceSays.textContent = ""; drawChoice(ui); }, parts: partsOf, visited: (decision ? "Sak foreslått av KI: " : "Sak: ") + short(m.title, 24), bodies: [whole, all, others, sheet ? sheets : null].filter(Boolean),
       onArea: ui => { drawIdeas(ui); drawChoice(ui); },
-      heads: stored => [el("p", {}, link("kommune/" + enc(code), "Tilbake til " + name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene side om side")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
+      heads: stored => [el("p", {}, link("kommune/" + enc(code), name), " · ", link(address(code), "Alle saker"), sheet ? [" · ", link("decision/" + enc(sheet.id), "Sammenlign valgene")] : null), el("p", { class: "overline" }, "Arbeidsbenk · " + name), el("h1", { class: "small" }, decision ? "Sak foreslått av KI" : m.title),   // the title AI proposed stands in the KI block under it
         rewritten(stored) ? el("p", { class: "note" }, (sheet ? "Forslaget fra KI" : "KI-oppsummeringen") + " er skrevet på nytt siden sist. Det du skrev, er beholdt. Se over valgene dine.") : null] });
     function partsOf(ui) {
       const { field, tick, ownPart, areaPick, costBox, dutyBox, sameBox } = ui;

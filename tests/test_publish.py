@@ -14,12 +14,13 @@ from urllib.parse import quote
 
 import pytest
 
+from ogl_ontology.groups.production import lines as production_lines
 from ogl_ontology.services.build_basis import basis_lines, solution_lines
 from ogl_publish.__main__ import DRAFTS_LICENCE
 from ogl_publish.api import MINISTRIES_ARE, MINISTRY_DUTIES_ARE, ROUTES, Api, openapi
 from ogl_publish.build import NOT_PROTECTED, OPEN_DOCUMENTS, PUBLIC_STATEMENTS, Build, BuildFailed, Input, licence_stated, publish
 from ogl_publish.portal import page as portal_page
-from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, services, supervision, topics
+from ogl_publish.steps import buildbasis, changedsections, changes, comingchanges, duties, euacts, forms, hearings, kommunesources, kor, lawcases, lawgraph, moreduties, origin, regelide, reporting, rulepower, rundskrivcomments, screening, servicecosts, serviceproduction, services, supervision, topics
 from ogl_publish.store import load, open_readonly
 from ogl_publish.tables import Column, Table, TableError, write_table
 
@@ -331,6 +332,9 @@ def kommune_costs(code: str, name: str, gross: int, net: int, users: int | None,
 AREA_LINKS = [area_link(1, AREA, "Prøving", "kommune", "group:age:1-5", S2), area_link(2, AREA_FYLKE, "Vidaregåande prøving", "fylkeskommune", "group:age:16-18", S1)]
 # the second kommune has no count of users: SSB withholds small counts
 KOMMUNE_COSTS = [kommune_costs("0301", "Oslo", 1000, 900, 30, 45), kommune_costs("1820", "Alstahaug", 200, 150, None, 5)]
+for _record in KOMMUNE_COSTS:   # what its services cost to run: building applications have figures, the rest none (tests/test_service_production.py has the whole of it)
+    _counts = {"12597:KOSbyggesokalleb0000": 30, "12597:KOSoppretgruneie0000": 15, "12597:KOSeierseksjoner0000": 5}
+    _record["production"] = production_lines({"year": "2025", "amounts": {"302": {"own": 900, "bought": 100, "transfers": 0, "wages": 500}}, "counts": _counts, "count_years": dict.fromkeys(_counts, "2025")})
 SSB = dict(source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)", licence_verified=False, attribution="Kilde: Statistisk sentralbyrå")
 lawcases.FEWEST_CASES = 1   # the bound is for a session whole
 hearings.FEWEST_HEARINGS = 1   # likewise
@@ -493,6 +497,7 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
                    Input(name="service_area_links", path=str(tmp_path / "area_links.jsonl"), **lovdata),
                    Input(name="kommune_service_costs", path=str(tmp_path / "kommune_costs.jsonl"), **SSB, content_sha256=servicecosts.records_sha256(tmp_path / "kommune_costs.jsonl"),
                          sha256_covers=servicecosts.COVERS),
+                   Input(name=kommunesources.INPUT, path=str(kommunesources.FILE), source=kommunesources.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=kommunesources.ATTRIBUTION),
                    Input(name="service_types", path=str(tmp_path / "service_types.jsonl"), **lovdata),
                    Input(name="model_drafts", path=str(tmp_path / "drafts.jsonl"), source="this project's drafts by a language model", licence=DRAFTS_LICENCE, licence_verified=False,
                          reuse_basis=PUBLIC_STATEMENTS, attribution=""),
@@ -510,8 +515,10 @@ def make_build(tmp_path: Path, graph: dict | None = None, drafts: list[dict] | N
     origin.run(build, {})
     lawcases.run(build, {})
     servicecosts.run(build, {})
+    kommunesources.run(build, {})
     topics.run(build, {})
     services.run(build, {})
+    serviceproduction.run(build, {})
     regelide.run(build, {})
     duties.run(build, {})
     moreduties.run(build, {})
@@ -652,7 +659,7 @@ def test_every_route_answers_with_the_envelope(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/rule-faults", "/v1/service-prototypes", "/v1/background-texts", "/v1/notice-texts", "/v1/hazard-texts", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_rule_faults.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
+        if route.path in ("/v1/state-budget", "/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/rule-faults", "/v1/service-prototypes", "/v1/background-texts", "/v1/notice-texts", "/v1/hazard-texts", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_rule_faults.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the envelope
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("topics/{id}", "topics/skole").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))
@@ -670,6 +677,8 @@ def test_every_route_answers_with_the_envelope(api: Api):
                     assert entry["source"] == "fdk" and entry["licence_verified"] is False and "CC0" in entry["licence"]
                 elif entry["input"] == "kommune_service_costs":   # SSB: the contract does not mark its licence as verified, and every answer built on it says so
                     assert entry["source"] == "ssb-kostra" and entry["licence_verified"] is False and "CC-BY-4.0" in entry["licence"]
+                elif entry["input"] == "kommune_sources":   # addresses this project collected from the kommuner's own sites; nobody states a licence for them
+                    assert entry["source"] == "kommune_own_sites" and entry["licence"] is None and entry["licence_verified"] is False
                 elif entry["input"] == "ministry_consultations":   # regjeringen.no states no licence for text
                     assert entry["source"] == "regjeringen.no" and entry["licence"] is None and entry["licence_verified"] is False
                 elif entry["input"] in ("storting_law_cases", "storting_hearings"):   # Stortinget's data service states NLOD in its terms
@@ -2494,7 +2503,7 @@ def test_every_caveat_a_route_gives_has_its_norwegian_sentence(api: Api):
     for route in ROUTES:
         if route.path in LEGAL_SOURCES:   # tests/test_legal_sources.py and test_circular_requirements.py
             continue
-        if route.path in ("/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/rule-faults", "/v1/service-prototypes", "/v1/background-texts", "/v1/notice-texts", "/v1/hazard-texts", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_rule_faults.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
+        if route.path in ("/v1/state-budget", "/v1/building-checklists", "/v1/sections/{id}/checklist-points", "/v1/rule-faults", "/v1/service-prototypes", "/v1/background-texts", "/v1/notice-texts", "/v1/hazard-texts", "/v1/change-alternatives", "/v1/meeting-steps", "/v1/role-briefs", "/v1/service-ideas", "/v1/decision-sheets", "/v1/kostra-functions", "/v1/accuracy", "/v1/sections/{id}/kostra-indicators", "/v1/link-status", "/v1/outdated-references", "/v1/duty-services", "/v1/sections/{id}/duty-service"):   # this build has no such table; tests/test_checklists_portal.py, test_rule_faults.py, test_prototypes.py, test_change_alternatives.py, test_meeting.py, test_role_briefs.py, test_service_ideas.py, test_decision_sheet.py, test_kostra_portal.py, test_graph_accuracy.py, test_kostra_indicators.py, test_link_status_portal.py and test_portal_outdated.py check the caveats
             continue
         path = route.path.replace("{name}", "Kunnskapsdepartementet").replace("topics/{id}", "topics/skole").replace("{id}", S1 if "/sections/" in route.path else OUT if route.path == "/v1/outside-texts/{id}" else FORM if route.path == "/v1/forms/{id}" else DECISION if "law-decisions" in route.path else AREA if "service-areas" in route.path else TYPE if "service-types" in route.path else LAW).replace("{act}", "32009l0103").replace("{code}", "0301")
         body = get(api, path, queries.get(route.path, ""))

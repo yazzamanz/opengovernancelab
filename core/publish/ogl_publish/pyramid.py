@@ -16,7 +16,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
-from . import groups, ministry
+from . import groups, ministry, statebudget
 
 LAYERS = ("law", "forskrift", "guidance", "service", "form")
 
@@ -26,16 +26,18 @@ def _has(db: sqlite3.Connection, table: str) -> bool:
 
 
 def tables(db: sqlite3.Connection) -> tuple[str, ...]:
-    return ("document", "reference", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget") if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
+    return ("document", "reference", "section", "outside_text", *(t for t in ("document_change", "rundskriv_comment", "circular_requirement", "published_guidance", "service_type", "service_type_basis", "form", "form_link", "ministry_budget", statebudget.TABLE) if _has(db, t)), *groups.tables(lambda t: _has(db, t)))
 
 
 def _budget(db: sqlite3.Connection, ministries: list[str]) -> dict[str, Any] | None:
-    """What Stortinget granted each ministry for the newest year, in the order of ``ministries``: the same total as on the ministry's own page. None when the
+    """What Stortinget granted each ministry for the newest year and the one before it, in the order of ``ministries``, and where the income comes from: the same total as on the ministry's own page. None when the
     build has no budget; a ministry with no total of its own (Statsministerens kontor and Stortinget) has None."""
     held = {m: budget for m, rows in _by_ministry(db).items() if (budget := ministry.budget_of(rows))}
     if not held:
         return None
-    return {"year": max(b["year"] for b in held.values()), "amounts": [held[m]["now"] if m in held else None for m in ministries]}
+    first, whole = next(iter(held.values())), statebudget.of(ministry.rows_of(db)(statebudget.TABLE)) or {}
+    return {"year": first["year"], "year_before": first["year_before"], "amounts": [held[m]["now"] if m in held else None for m in ministries], "amounts_before": [held[m]["before"] if m in held else None for m in ministries],
+            "income": whole.get("income", []), "balance": whole.get("balance", [])}
 
 
 def _by_ministry(db: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
@@ -105,11 +107,15 @@ def of(db: sqlite3.Connection, decrees: Mapping[str, Any]) -> dict[str, Any]:
         at[key], named[key] = len(nodes), ministries
         nodes.append({"id": key, **{k: v for k, v in node.items() if v is not None}})
 
+    # What the source has as a picture is not carried, and the window over the document says so (issues #516 and #619). One in a text held back is not told of.
+    pictures = dict(db.execute('SELECT document_id, SUM(pictures) FROM (SELECT document_id, pictures FROM "section" UNION ALL SELECT document_id, pictures FROM "outside_text" WHERE withheld IS NULL) '
+                               'GROUP BY document_id HAVING SUM(pictures) > 0'))
     documents = db.execute('SELECT id, kind, title, short_title, ministries, eli, in_force_state, in_force_next FROM "document" ORDER BY kind != \'law\', id').fetchall()
     changed = dict(db.execute('SELECT document_id, MAX(in_force) FROM "document_change" GROUP BY document_id')) if _has(db, "document_change") else {}
     for d in documents:
         waits = {} if d["in_force_state"] == "in_force" else {"in_force_state": d["in_force_state"], "in_force_next": d["in_force_next"], "in_force_decree": api.brief_decree(decrees, d["id"])}
-        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits)
+        add(d["id"], json.loads(d["ministries"]) if d["ministries"] else [], t=d["kind"], name=api.docName(d["title"], d["short_title"]), eli=d["eli"], changed=changed.get(d["id"]), **waits,
+            **({"pictures": pictures[d["id"]]} if d["id"] in pictures else {}))
     links = {(at[r[0]], at[r[1]]) for r in db.execute('SELECT DISTINCT from_document_id, to_document_id FROM "reference" WHERE type = \'HJEMLER\' AND to_document_id IS NOT NULL '
                                                      "AND from_document_id <> to_document_id") if r[0] in at and r[1] in at}
     left_out = Counter()

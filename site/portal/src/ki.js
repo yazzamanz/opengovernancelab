@@ -59,11 +59,17 @@ const SSB_TABLES = { "07459": "innbyggere i dag", 14746: "framskriving", 12367: 
 const ssbTables = (...numbers) => el("p", { class: "soft source" }, "Kilde: SSB, ", numbers.map((n, i) => [i ? (i === numbers.length - 1 ? " og " : ", ") : "", outside("https://www.ssb.no/statbank/table/" + n, "tabell " + n), " (" + (SSB_TABLES[n] || "brukere") + ")"]), ".");
 // The same for one statement of a brief or a comparison where it stands in a list away from its own page: a law's section opens here.
 const kiGrounds = (whole, ids) => kiProofs(ids.map(id => whole.facts.find(f => f.id === id)).filter(Boolean).map(f => [f, (f.sections || []).length ? "#section/" + enc(f.sections[0].section_id) : null]), false);
+// Who wrote it and when; a text AI changed after that says when too (issue #709). The head of the box and a copied text both use this.
+const kiMade = row => row.generated_by.model + " " + row.generated_by.version + ", " + day(row.written_on) + (row.edited_on ? ", endret av KI " + day(row.edited_on) : "");
 function kiBlock(kind, row, options, ...body) {
   if (!KI_KINDS[kind] || !kiMarked(row)) return null;
-  const o = options || {}, made = row.generated_by.model + " " + row.generated_by.version + ", " + day(row.written_on);
+  const o = options || {}, made = kiMade(row);
   const box = el("section", { class: "ki", id: o.id || null, tabindex: o.id ? "-1" : null, "data-short": o.short || null, "aria-label": KI_KINDS[kind] + (o.about ? " " + o.about : "") + ", ikke validert" },
     el("p", { class: "ki-head" }, el("strong", {}, KI_KINDS[kind]), " ", el("span", {}, made), " ", notReviewed()),
     el("div", { class: "ki-body" }, body, el("p", { class: "ki-foot soft" }, row.mark || KI_KINDS[kind] + " (" + made + "). Ikke validert.")));
   return kiLinked(box) ? box : null;
 }
+// What the reader's own AI has answered, pasted into the page by the reader (Lovlab). It is not a row of the build: the model is the name the AI gives itself,
+// and what it rests on is a quote the page has found in the source. The mark is the same, and always there.
+const kiFromReader = (head, model, on, extra, ...body) => el("section", { class: "ki" + (extra ? " " + extra : ""), "aria-label": head + ", ikke validert" },
+  el("p", { class: "ki-head" }, el("strong", {}, head), " ", el("span", {}, model + ", " + day(on)), " ", notReviewed()), el("div", { class: "ki-body" }, body));

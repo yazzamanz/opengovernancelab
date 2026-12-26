@@ -14,7 +14,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from .. import ministry
+from .. import ministry, statebudget
 from ..build import Build
 from ..tables import Column, Table
 
@@ -30,6 +30,19 @@ MINISTRY_BUDGET = Table(
         Column("ministry", nullable=False), Column("ministry_from", nullable=False, description="dfo: DFØ names the ministry of the chapter; neighbours: the chapter is new, and the chapters on both sides of it in the same series are this ministry's"),
         Column("amount", "integer", nullable=False, description="kroner, as adopted in December before the year; later changes are not in it"),
         Column("source", nullable=False, description="dfo (Bevilgninger, DFØ) or stortinget (the budget decision itself, for a year DFØ does not have yet)"), Column("source_url", nullable=False),
+    ))
+STATE_BUDGET_POST = Table(
+    name=statebudget.TABLE, sources=(BUDGET, DECISIONS),
+    description="One post of the state budget, spending or income, as Stortinget adopted it, for the newest budget and the one before it.",
+    key=("year", "chapter", "post"), indexes=(("ministry", "year"), ("income_group", "year")),
+    columns=(
+        Column("year", "integer", nullable=False), Column("chapter", nullable=False, description="four digits; income from 3000"), Column("post", "integer", nullable=False), Column("side", nullable=False, description="spending or income"),
+        Column("chapter_title", nullable=False), Column("post_title", nullable=False), Column("post_group", description="for spending, as in ministry_budget"),
+        Column("ministry", description="as in ministry_budget for spending, and as DFØ has it for income; empty for a chapter that is new and could not be placed"),
+        Column("income_group", description="for income, where the money comes from, sorted by this project: " + ", ".join(key for key, _, _ in statebudget.GROUPS) + "; empty for posts 90-99"),
+        Column("part", nullable=False, description="ordinary; petroleum (what the state earns on oil and gas and puts into the fields); oil_fund (to or from the fund); loans_and_capital (posts 90-99)"),
+        Column("amount", "integer", nullable=False, description="kroner, as adopted in December before the year; income is positive"),
+        Column("source", nullable=False, description="dfo or stortinget, as in ministry_budget"), Column("source_url", nullable=False),
     ))
 MINISTRY_STAFF = Table(
     name="ministry_staff", sources=(SSB,), description="How many work in a ministry and everything under it, as SSB counts the state's employees (table 12623).", key=("ministry",),
@@ -59,9 +72,10 @@ MINISTRY_AUDIT = Table(
         Column("ministries", "json", nullable=False, description="those the assessment, the advice or the conclusions name"), Column("ministries_from"),
         Column("grades", "json", nullable=False, description="Riksrevisjonen's own grades of criticism, the strongest first"), Column("graded_sentences", "json", nullable=False, description="text and items: the passages where Riksrevisjonen gives a grade, with what they lean on; items is the list a passage leads"),
         Column("grades_of", "json", nullable=False, description="ministry, grades and sentences (places in graded_sentences): those that name it, or all when the audit is of it alone. Empty lists: no graded passage names it"), Column("conclusions", "json", nullable=False),
+        Column("overall", "json", description="the audit's overall grade: grade, sentences (places in graded_sentences) and responsible (ministry and sentence: Riksrevisjonen's own that names it as responsible). Null when the text does not say which grade it is"),
         Column("advice", "json", nullable=False, description="kind (paragraph or item) and text"), Column("document_url", nullable=False), Column("recommendation_url"), Column("case_url", nullable=False),
     ))
-TABLES = (MINISTRY_BUDGET, MINISTRY_STAFF, MINISTRY_LINE, MINISTRY_AUDIT)
+TABLES = (MINISTRY_BUDGET, STATE_BUDGET_POST, MINISTRY_STAFF, MINISTRY_LINE, MINISTRY_AUDIT)
 
 
 def _lines(build: Build, name: str) -> list[dict[str, Any]]:
@@ -81,6 +95,12 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         before = said["years"][0]
         whole = sum(r["adopted"] for r in dfo if r["year"] == before and r["side"] == "expenditure")
         build.check_none("ministry budget: the chapters add up to what DFØ has for the year", [] if sum(r["amount"] for r in budget if r["year"] == before) == whole else [before])
+        posts = statebudget.post_rows(dfo, decisions, {r["chapter"]: r["ministry"] for r in budget})
+        build.add(STATE_BUDGET_POST, posts)
+        taken = -sum(r["adopted"] for r in dfo if r["year"] == before and r["side"] == "income")
+        build.check_none("state budget: the income posts add up to what DFØ has for the year", [] if sum(r["amount"] for r in posts if r["year"] == before and r["side"] == statebudget.INCOME) == taken else [before])
+        # Stortinget's budget balances to the krone. A year that does not is said on the page and stands in the note, and does not stop the build: in December the committees' decisions come one by one.
+        build.notes[statebudget.TABLE] = {str(y): statebudget.balance(r for r in posts if r["year"] == y) for y in said["years"]}
         build.check_none("ministry budget: at most five chapters lack a ministry", said["chapters_without_a_ministry"] if len(said["chapters_without_a_ministry"]) > 5 else [])
     if SSB in held:
         records = _lines(build, SSB)
@@ -91,7 +111,7 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.check_none("ministry lines: every line has its figures", sorted({line["id"] for line in ministry.LINES} - {r["id"] for r in lines}))
         build.check_none("ministry lines: a line without ages is not carried forward", [r["id"] for r in lines if r["ahead"] and not r["bands"]])
     if AUDITS in held:
-        audits = [{k: r[k] for k in (c.name for c in MINISTRY_AUDIT.columns)} for r in _lines(build, AUDITS)]
+        audits = [{k: r.get(k) if k == "overall" else r[k] for k in (c.name for c in MINISTRY_AUDIT.columns)} for r in _lines(build, AUDITS)]
         build.add(MINISTRY_AUDIT, audits)
         build.check_none("ministry audits: findings only where the text was read, and always with its address", [r["id"] for r in audits if (r["conclusions"] or r["advice"] or r["grades"]) and not (r["read"] and r["recommendation_url"])])
         build.check_none("ministry audits: every ministry has today's name", [r["id"] for r in audits if set(r["ministries"]) - set(ministry.MINISTRIES)])

@@ -11,10 +11,11 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
   [["endringer-vindu", "siste-lovdag"], "hvor langt tilbake du vil se endringer, og hvor nye lovdataene var sist du så på dem"],
   [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
+  [["lab."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
 ];
 const SENT = [   // [the field; what the reader is told]
-  ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["message", "teksten du skrev"],
+  ["kind", "hva slags melding det er"], ["area", "området du valgte"], ["kommune", "nummeret på kommunen, hvis du sto på siden til en kommune"], ["message", "teksten du skrev"],
   ["source", "lenken til kilden"], ["says", "det du skrev at kilden sier"],
   ["page", "adressen til siden du sto på"], ["view", "overskriften på siden. Sto du på et søk, står søkeordene dine i adressen og kan stå i overskriften, og da blir de offentlige"], ["build", "hvilken utgave av dataene du så"],
   ["row", "henvisningen meldingen gjelder, hvis du kom fra listen over mulige utdaterte henvisninger"], ["answer", "svaret ditt om den"],
@@ -62,6 +63,7 @@ async function privacyView() {
     el("div", { class: "note", role: "note" }, el("strong", {}, "Skrevet av KI. "), "Teksten er skrevet av " + PRIVACY.model + " " + day(PRIVACY.written) + " ut fra hvordan koden virker. Ingen jurist har kontrollert den."),
     part("I nettleseren din",
       el("p", {}, "Dette kan bli lagret i nettleseren på enheten du bruker. Noe lagres bare ved at du åpner en side: de siste sidene du så på, og hvor nye lovdataene var. Kommunen din kan også bli lagret når siden finner den med posisjonen, se «Når du åpner en side». Resten lagres når du velger eller skriver noe. Lagringen sender ingenting til oss."),
+      el("p", {}, "Har nettleseren din en innebygd KI som støtter WebMCP, kan den hente forsøket ditt i Lovlab, målet du har skrevet og tekstene som er koblet til paragrafen. Den kan også levere et svar på siden. Vi sender ingenting til den. Leverandøren av KI-en bestemmer hva som skjer med teksten."),
       items(KEPT.map(([, words]) => words)),
       el("p", {}, "Det ligger der til du sletter det. Bruker du en felles maskin, bør du slette det når du er ferdig."), forgetButton()),
     part("Når du åpner en side",

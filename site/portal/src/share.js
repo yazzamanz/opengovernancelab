@@ -62,6 +62,7 @@ const PLAIN_LISTS = {
   "om-dataene": "om-dataene",
   "om-prosjektet": "om-prosjektet",
   "outdated-references": "utdaterte-henvisninger",
+  produksjon: "drift",
   "service-areas": "tjenesteomrader",
   "service-types": "tjenester",
 };
@@ -73,12 +74,13 @@ function plainAddress(hash, documentId) {
   if (!document.getElementById("plain-pages")) return null;
   const [name, ...rest] = hash.replace(/^#/, "").split("/"), args = rest.map(decodeURIComponent);
   const file = id => id.replace(/^[^:]*:/, "").replace(/[^A-Za-z0-9_-]+/g, "-"), whole = id => "dokument/" + id.replace(/:/g, "-");
-  const code = name === "kommune" ? args[0] : name === "service-area-kommune" ? args[1] : null;
+  const code = name === "kommune" || name === "produksjon" ? args[0] : name === "service-area-kommune" ? args[1] : null;
   const page = /^\d{4}$/.test(code || "") ? "kommune/" + code
     : name === "departementer" && args[0] ? ministryPage(args[0])
     : name === "mulige-feil" && args[0] === "hos" && args[1] ? "mulige-feil-" + faultSlug(args.slice(1).join("/"))
     : name === "service-area" && args[0] ? "tjenesteomrade/" + file(args[0]) : name === "service-type" && args[0] ? "tjeneste/" + file(args[0])
-    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : ["document", "duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args.join("/"))
+    : name === "law-decision" && args[0] ? "lovvedtak/" + file(args[0]) : name === "document" && args[0] ? whole(args.join("/"))
+    : ["duties-doc", "changed-doc", "screening-doc"].includes(name) && args[0] ? whole(args[0])
     : (name === "section" || name === "lab") && args[0] ? (documentId ? whole(documentId) : null) : PLAIN_LISTS[name];
   // A document that shows no section of its own has none, and stands on one page with the others of its year.
   const date = name === "document" ? (args[0] || "").split(":")[1] || "" : "", bare = date && !view.querySelector("a[href^='#section/section%3A" + date + "%3A']");
@@ -125,6 +127,7 @@ const ASSISTANT_TASKS = {
   kommune: ["Skriv et utkast til et notat til kommunestyret om tjenestene kommunen yter etter loven og hva de kostet, med forbeholdene.", "Lag en tabell over tjenestene med paragraf, hvem tjenesten gjelder, og kostnad der den står.", "Hvilke spørsmål bør jeg stille fagleder for hvert tjenesteområde?"],
   landet: ["Skriv et utkast til et notat til en stortingskomité om kravene til kommunene og økonomien deres, med forbeholdene.", "Lag fem spørsmål til statsråden ut fra tallene, og si hva utdraget ikke gir svar på.", "Hvilke av alternativene i oppsummeringen kan virke sammen, og hva taler mot hvert av dem?"],
   "service-area-kommune": ["Forklar regnskapstallene og framskrivingen i klart språk til et saksframlegg, med forutsetningene.", "Lag tre spørsmål økonomiplanen bør svare på ut fra tallene."],
+  produksjon: ["Skriv et avsnitt til økonomiplanen om hva det koster å drive tjenestene, med drift og utbetaling hver for seg og forbeholdene.", "Hvilke spørsmål bør vi stille om tjenestene som skiller seg fra like store kommuner?"],
   "service-type": ["Hvilke deler av tjenesten kan automatiseres, og hvilke må en saksbehandler ta?", "Skriv et notat til ledelsen: hva tjenesten er, hva vi må avklare, og hvilke løsninger som finnes."],
   "service-area": ["Forklar hva tjenesteområdet er, og hva tallene viser og ikke viser, i klart språk.", "Lag en tabell jeg kan lime inn i et notat."],
   section: ["Lag en liste over forskrifter og bestemmelser som må gås gjennom hvis paragrafen endres, slik de står i utdraget.", "Forklar i klart språk hva paragrafen henger sammen med, uten å tolke innholdet i loven."],
@@ -302,6 +305,7 @@ const MENU_OF = {
   "om-prosjektet": "prosjektet",
   "outdated-references": "lover",
   personvern: "om",
+  produksjon: "kommune",
   regelide: "tjenester",
   reporting: "kommune",
   screening: "lover",
@@ -365,7 +369,7 @@ function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
-  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", motet: "kommune", paragraf: "lab" }[args[0]] || name : name);
+  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", motet: "kommune", jurist: "duties", paragraf: "lab" }[args[0]] || name : name);
   if (name === "utforsk") { exploreView.open(args[0]); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {
@@ -423,6 +427,7 @@ function route() {
     : name === "om-prosjektet" ? projectView()
     : name === "outdated-references" ? outdatedView(args.join("/"))
     : name === "personvern" ? privacyView()
+    : name === "produksjon" ? productionView(args[0])
     : name === "regelide" ? regelideView()
     : name === "reporting" ? reportingView()
     : name === "screening" ? screeningView(args[0], null)
@@ -491,6 +496,7 @@ const AREA_OF = {
   "more-duties": "kommune",
   "mulige-feil": "paragraf",
   "outdated-references": "paragraf",
+  produksjon: "kostnad",
   regelide: "kommune",
   screening: "paragraf",
   search: "sok",
@@ -518,7 +524,7 @@ const AREA_OF = {
   // A report that the content is right or wrong needs a source; the other kinds do not (issue #536). The function that
   // takes the report holds the same rule. A field that is not shown is turned off, so that it cannot stop the form.
   const form = document.getElementById("feedback-form"), proof = document.getElementById("feedback-source"), address = form.elements.source;
-  const ask = () => { const needed = ["feil", "vurdering"].includes(form.elements.kind.value); proof.hidden = !needed; address.disabled = form.elements.says.disabled = !needed; };
+  const ask = () => { const needed = ["feil", "vurdering", "kilde"].includes(form.elements.kind.value), own = form.elements.kind.value === "kilde"; proof.hidden = !needed; for (const id of ["feedback-why", "feedback-link-help"]) document.getElementById(id).hidden = own; document.getElementById("feedback-why-own").hidden = !own; address.disabled = form.elements.says.disabled = !needed; };
   form.addEventListener("change", ask); ask();
   form.addEventListener("focusin", () => { if (!begun || !form.elements.message.value.trim()) begun = whereNow(); });   // begun on one page and sent from another: the first is kept
   aboutReference(null);
@@ -562,8 +568,10 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
   event.preventDefault();
   const form = event.target, result = document.getElementById("feedback-result"), button = form.querySelector("button[type=submit]");
   const from = begun || whereNow();
+  const at = /^#kommune\/(\d{4})$/.exec(from.page);   // which kommune a tip is about, when it is sent from the kommune's own page
   const report = { kind: form.elements.kind.value, area: form.elements.area.value, message: form.elements.message.value, website: form.elements.website.value,
                    page: from.page, view: from.view || whereNow().view, build: (document.querySelector("#foot code") || {}).textContent || "",
+                   ...(at ? { kommune: at[1] } : {}),
                    ...(form.elements.row.value ? { row: form.elements.row.value, answer: form.elements.answer.value, page: "#outdated-references/" + form.elements.row.value } : {}),
                    ...(form.elements.source.disabled ? {} : { source: form.elements.source.value, says: form.elements.says.value }),
                    ...(form.elements.credit.checked ? { credit: "yes" } : {}), ...(form.elements.kudos.checked ? { kudos: "yes" } : {}) };
@@ -585,7 +593,7 @@ document.getElementById("feedback-form").addEventListener("submit", async event 
     } else throw new Error(body.error || "ikke tilgjengelig");
   } catch (error) {
     const title = "[Portalen] " + report.message.replace(/\s+/g, " ").slice(0, 70);
-    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
+    const text = "Side: " + report.page + "\nBygg: " + report.build + (report.kommune ? "\nKommunenummer: " + report.kommune : "") + (report.row ? "\nRad: " + report.row + "\nSvar: " + (CHECKED[report.answer] || "") : "") + (report.source ? "\nKilde: " + report.source + "\nKilden sier: " + report.says : "") + (wishes ? "\nSier ja til " + wishes : "") + "\n\n" + report.message;
     result.replaceChildren("Meldingen kunne ikke sendes herfra. Du kan legge den inn selv: ",
       el("a", { href: REPOSITORY + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text), rel: "noopener" }, "åpne en ny sak på GitHub med teksten ferdig utfylt"),
       " (krever en GitHub-konto).");

@@ -79,6 +79,7 @@ def main(argv: list[str]) -> int:
         (f"/eu-acts/{act}", {"limit": 200}), ("/changes", {"limit": 200}),
         ("/search", {"q": word, "limit": 200}), ("/search", {"q": word[:4] + "*", "limit": 200}),
         ("/search", {"q": word, "in": "document", "limit": 200}),
+        ("/search", {"q": word, "in": "outside_text", "limit": 200}), ("/search", {"q": word[:4] + "*", "in": "outside_text", "limit": 200}),
     ]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'form_link'").fetchone():
         with_forms = db.execute('SELECT to_id FROM "form_link" WHERE to_kind = \'section\' AND to_id IS NOT NULL GROUP BY to_id ORDER BY COUNT(*) DESC, to_id LIMIT 1').fetchone()[0]
@@ -135,6 +136,8 @@ def main(argv: list[str]) -> int:
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'kommune_population'").fetchone():
             whole += [(f"/kommuner/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "kommune_population" ORDER BY region_code LIMIT 3')]
             whole += [("/kommuner", {})]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_production'").fetchone():
+            whole += [("/service-production", {}), *((f"/service-production/{row[0]}", {}) for row in db.execute('SELECT DISTINCT region_code FROM "service_production_kommune" ORDER BY region_code LIMIT 3'))]
         if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_type'").fetchone():
             a_type, on = db.execute('SELECT service_type_id, section_id FROM "service_type_basis" WHERE section_id IS NOT NULL ORDER BY section_id LIMIT 1').fetchone()
             body = db.execute('SELECT authority_name FROM "catalogue_service" WHERE authority_name IS NOT NULL GROUP BY authority_name ORDER BY COUNT(*) DESC, authority_name LIMIT 1').fetchone()[0]
@@ -259,9 +262,10 @@ def main(argv: list[str]) -> int:
                 if key in theirs["data"] and mine["data"].get(key) != theirs["data"][key]:
                     wrong.append(f"{route}: {key} differs")
         elif route == "/search":
-            table = "document" if params.get("in") == "document" else "section"
+            table = params.get("in") or "section"
             match = " ".join(f'"{w.rstrip("*")}"*' if w.endswith("*") else f'"{w}"' for w in params["q"].split())
-            true = db.execute(f"SELECT COUNT(*) FROM {table}_fts WHERE {table}_fts MATCH ?", (match,)).fetchone()[0]
+            shown = ' AND rowid IN (SELECT rowid FROM "outside_text" WHERE withheld IS NULL)' if table == "outside_text" else ""   # what is held back is no hit
+            true = db.execute(f"SELECT COUNT(*) FROM {table}_fts WHERE {table}_fts MATCH ?{shown}", (match,)).fetchone()[0]
             if mine.get("total") != true:
                 wrong.append(f"search {params}: the folder says {mine.get('total')} and the database {true}")
         else:
