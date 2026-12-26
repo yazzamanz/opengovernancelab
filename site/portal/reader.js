@@ -652,6 +652,9 @@ async function staticApi(path, params) {
     const { build, ...data } = await sameBuild(await file("pyramid.json"), "pyramid.json");
     return withDecrees(await envelope(data, "pyramid"), data.nodes.some(n => n.in_force_decree));
   }
+  if (parts[0] === "state-budget") {  // spending and income of the state by chapter and post, this year and the next
+    return envelope(await file("state_budget.json").catch(missing("Dette bygget har ikke statsbudsjettet")), "state_budget");
+  }
   if (parts[0] === "service-types") {  // the project's draft list of the services of kommuner, each with its legal basis
     const all = await file("service_types.json");
     if (!parts[1]) return envelope(all, "service_types");
@@ -696,6 +699,14 @@ async function staticApi(path, params) {
   }
   if (parts[0] === "kommuner" && /^\d{4}$/.test(parts[1] || "")) {  // one kommune as a whole: key figures of its economy, and its residents
     return envelope(await file("kommune/" + parts[1] + ".json").catch(missing("Dette bygget har ingen tall for kommunen " + parts[1] + " som helhet")), "kommune");
+  }
+  if (parts[0] === "service-production") {  // what each service costs to run, apart from payouts, against how much it delivers: the country, or one kommune
+    if (parts[1] && !/^\d{4}$/.test(parts[1])) throw new Error("En kommune har et nummer med fire sifre");
+    if (parts[1]) {   // one file holds the kommuner of a fylke, by number
+      const none = missing("Vi har ingen tall for hva tjenestene koster å drive i kommunen " + parts[1]);
+      return envelope((await file("service_production/" + parts[1].slice(0, 2) + ".json").catch(none))[parts[1]] || none(), "service_production_kommune");
+    }
+    return envelope(await file("service_production.json").catch(missing("Vi har ingen tall for hva tjenestene koster å drive")), "service_production");
   }
   if (parts[0] === "accuracy") {  // how often the graph is right, counted on a drawn sample
     return envelope(await file("accuracy.json").catch(() => { throw new Error("Dette bygget har ingen telling av hvor godt lovgrafen treffer"); }), "accuracy");

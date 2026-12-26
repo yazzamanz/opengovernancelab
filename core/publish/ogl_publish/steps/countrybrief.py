@@ -12,9 +12,10 @@ from typing import Any
 from ..build import Build
 from ..country import country_of
 from ..countrybrief import KIND, CountryFigures
+from ..kommunebrief import fact_ids
 from ..tables import Table
 from .kommunebrief import BRIEF_COLUMNS, FIGURES, let_in
-from .modeltext import INPUT
+from .modeltext import INPUT, drafts_of
 
 COUNTRY_BRIEF = Table(
     name=KIND, sources=(INPUT, "law_graph", "kommune_service_costs"),
@@ -25,4 +26,7 @@ TABLES = (COUNTRY_BRIEF,)
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
     held = all(t in build.tables for t in (*FIGURES, "duty_candidate"))
-    let_in(build, COUNTRY_BRIEF, "country brief", CountryFigures(country_of(lambda name: build.rows(name) if name in build.tables else None)) if held else None)
+    figures = CountryFigures(country_of(lambda name: build.rows(name) if name in build.tables else None)) if held else None
+    let_in(build, COUNTRY_BRIEF, "country brief", figures)
+    if figures:   # so that the next build can say which figure moved when the summary goes out (scripts/decision_sheets.py)
+        build.notes[KIND]["figures"] = {n: f.value for b in drafts_of(build, KIND) for n in fact_ids(b) if n not in b["facts"] and (f := figures.of(n))}

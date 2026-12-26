@@ -467,7 +467,7 @@ def test_the_role_is_a_lens_over_the_same_pages_and_hides_nothing():
     import re
 
     page = portal_page(ROOT / "site" / "portal")
-    assert '<label class="lens" for="vis-som">Vis som <select id="vis-som"></select></label>' in page
+    assert '<button type="button" id="vis-som" aria-haspopup="menu" aria-expanded="false" aria-controls="rolle-meny"></button>' in page
     for name in ("Kommuneleder", "Utreder", "Høringsinstans", "Stortingsrådgiver", "Næringsrådgiver", "Kommunejurist", "Skjemaeier"):
         assert f'name: "{name}"' in page
     # The role's tasks and the rest are all of NOW: the rest is every task the role's list does not hold, and both are shown (issue #299).
