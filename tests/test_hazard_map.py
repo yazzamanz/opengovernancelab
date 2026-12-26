@@ -14,7 +14,9 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
+import zipfile
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -48,8 +50,8 @@ NVE = {
 SURGE = {"200": [(square(0, 0, 50), {})], "200k": [], "1000": [], "1000k": []}
 
 
-def place(id: str, *points: tuple[float, float], kind: str = "school") -> dict:
-    return {"id": id, "kind": kind, "name": id, "kommune": "4032", "place": points[0], "points": list(points), "others": 0, "pupils": 10 if kind == "school" else None, "from_building": True}
+def place(id: str, *points: tuple[float, float], kind: str = "school", kommune: str = "4032") -> dict:
+    return {"id": id, "kind": kind, "name": id, "kommune": kommune, "place": points[0], "points": list(points), "others": 0, "pupils": 10 if kind == "school" else None, "from_building": True}
 
 
 def judged(*places: dict, coarse=lambda address, fields: {"count": 0}) -> tuple[list[dict], dict]:
@@ -264,12 +266,46 @@ def test_a_storm_surge_file_that_is_cut_short_or_made_in_another_way_is_an_error
             zones.surge_in(io.BytesIO(broken), [(1.0, 0.0)])
 
 
-def test_an_area_in_two_counties_keeps_both_parts_and_a_level_without_any_place_stops_the_run():
+def read_counties(read, counties=("31", "32"), waited=None):
+    return zones.read_surge([(0.0, 0.0)], {code: f"Fylke {code}" for code in counties}, "2026-12-26", read, ThreadPoolExecutor, (waited if waited is not None else []).append)
+
+
+def test_an_area_in_two_counties_keeps_both_parts_and_a_layer_that_is_gone_makes_storm_surge_unknown_everywhere():
     part = {level: {"a": [square(0, 0, 5)[0]]} for level in zones.SURGE_LAYERS}
-    found = zones.read_surge([(0.0, 0.0)], ["31", "32"], lambda job: part, ThreadPoolExecutor)
+    found, missing = read_counties(lambda job: part)
+    assert all(len(rows) == 2 for rows in found.values()) and missing == []
+    found, missing = read_counties(lambda job: {**part, "200k": {}})
+    assert not any(found.values()) and [m["county"] for m in missing] == ["31", "32"] and "200k" in missing[0]["reason"]
+
+
+def test_a_county_that_cannot_be_read_is_tried_again_and_then_named_and_the_others_are_kept():
+    part, asked, waited = {level: {"a": [square(0, 0, 5)[0]]} for level in zones.SURGE_LAYERS}, [], []
+
+    def read(job):
+        asked.append(job[0])
+        if job[0] == "46" or (job[0] == "32" and asked.count("32") == 1):
+            raise zipfile.BadZipFile("cut short") if job[0] == "46" else web.SourceError("Connection refused")
+        return part
+    found, missing = read_counties(read, ("31", "32", "46"), waited)
+    assert sorted(asked) == ["31", "32", "32", "46", "46"] and waited == [0, 60]
     assert all(len(rows) == 2 for rows in found.values())
-    with pytest.raises(web.SourceError, match="200k"):
-        zones.read_surge([(0.0, 0.0)], ["31"], lambda job: {**part, "200k": {}}, ThreadPoolExecutor)
+    assert missing == [{"county": "46", "name": "Fylke 46", "reason": "BadZipFile: cut short", "on": "2026-12-26"}]
+
+
+def test_a_place_in_a_county_whose_storm_surge_was_not_read_is_unknown_and_never_clear():
+    here, other, hit = place("Skolen", (3000, 3000), kommune="4601"), place("Skolen i et annet fylke", (3000, 3000)), place("Skolen i sonen", (10, 10), kommune="4601")
+    judge_all([here, other, hit], zones.Judge(NVE, SURGE), {}, "2026-12-26", 1, lambda *_: {"count": 0}, surge_missing={"46"})
+    assert [p["hazards"]["surge"]["state"] for p in (here, other, hit)] == ["unknown", "clear", "in"]
+    assert here["hazards"]["flood"]["state"] == other["hazards"]["flood"]["state"] != "unknown"
+
+
+def test_a_run_without_storm_surge_for_a_county_is_kept_and_one_without_any_zones_is_not():
+    lines = file_of(judged(place("Skolen", (3000, 3000)))[0])
+    said = "a hazard with no school in any zone"
+    lines[0]["tally"]["school"] = {**lines[0]["tally"]["school"], "in_any": 1, "flood": {"in": 1}, "slide": {"in": 1}, "clay": {"in": 1}, "surge": {"unknown": 1}}
+    assert any(said in w for w in checks(lines, None))
+    lines[0]["surge_missing"] = [{"county": "40", "name": "Telemark", "reason": "x", "on": "2026-12-26"}]
+    assert not any(said in w or "coarse maps" in w for w in checks(lines, None))
 
 
 def test_a_large_file_that_breaks_off_is_fetched_again(tmp_path: Path, monkeypatch):
@@ -304,7 +340,7 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
     def shown(address: str) -> str:
-        done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp_path / 'profile'}", "--virtual-time-budget=20000", "--dump-dom",
+        done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tempfile.mkdtemp(dir=tmp_path)}", "--virtual-time-budget=20000", "--dump-dom",
                                f"http://127.0.0.1:{server.server_port}/#{address}"], capture_output=True, text=True, timeout=60)
         main = done.stdout[done.stdout.index('id="view"'):]
         return main[:main.index("</main>")]
@@ -313,6 +349,15 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
         return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", shown(address))))
     try:
         one, country = words("farekart/4032"), words("farekart")
+        kept = {name: (tmp_path / "dist/data" / name).read_text("utf-8") for name in ("farekart.json", "farekart/4032.json")}
+        for name, text in kept.items():   # Telemark's storm surge could not be read
+            gap = {**json.loads(text), "surge_missing": [{"county": "40", "name": "Telemark", "reason": "BadZipFile", "on": "2026-12-26"}]}
+            for p in gap.get("places", []):
+                p["hazards"]["surge"] = {"state": "unknown"}
+            (tmp_path / "dist/data" / name).write_text(json.dumps(gap), "utf-8")
+        gap_one, gap_country = words("farekart/4032"), words("farekart")
+        for name, text in kept.items():
+            (tmp_path / "dist/data" / name).write_text(text, "utf-8")
         page = tmp_path / "dist/index.html"
         page.write_text(page.read_text("utf-8").replace(POWER_LAW[0], "section:2001-01-01-1:paragraf-1").replace(POWER_LAW[1], "Loven skal sikre prøving."), "utf-8")
         with_law = shown("farekart")
@@ -339,6 +384,8 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     said = with_law[with_law.index("Hva de nasjonale risikoanalysene sier"):].split("</section>")[0]
     assert said.count("<blockquote") == 5 == len(re.findall(r'href="https://[^"]*dsb\.no/[^"]*\.pdf#page=\d+"', said)) and re.sub(r"<blockquote.*?</blockquote>|<h3>.*?</h3>|<[^>]+>", "", said) == "Hva de nasjonale risikoanalysene sierDette er DSBs egne ord."
     assert "1 skole i Fyresdal ligger i en faresone" in old and "Viktig infrastruktur" not in old + old_country and "1 skole og 0 sykehjem i Norge" in old_country
+    assert gap_one.count("Stormflo kunne ikke leses for Telemark (26.12.2026).") == 2 and gap_country.count("Stormflo kunne ikke leses for Telemark (26.12.2026).") == 2   # in the summary, and next to the layer
+    assert gap_one.count("Stormflo: ikke kjent") == 3 and "Stormflo kunne ikke leses" not in one + country and "Stormflo: ikke kjent" not in one
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
 
 

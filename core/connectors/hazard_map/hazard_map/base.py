@@ -25,8 +25,13 @@ NAMES = {"by": 1, "tettsted": 1, "tettbebyggelse": 2, "bydel": 2, "bygdelagBygd"
 WATER = {"Havflate": "sea", "Innsjø": "lakes", "InnsjøRegulert": "lakes", "Elv": "lakes", "Tettbebyggelse": "built", "BymessigBebyggelse": "built"}
 
 
+def county_names(get: Callable[[str], Any] = web.fetch_json) -> dict[str, str]:
+    """The Norwegian name of each county: Geonorge has "Nordland – Nordlánnda" and the like."""
+    return {a["code"]: a["name"].split(" – ")[0] for a in sorted(get(ORDER), key=lambda a: a["code"]) if a["type"] == "fylke"}
+
+
 def counties(get: Callable[[str], Any] = web.fetch_json) -> list[str]:
-    return sorted(a["code"] for a in get(ORDER) if a["type"] == "fylke")
+    return list(county_names(get))
 
 
 def file_name(dataset: str, code: str, fetch: Callable[..., bytes] = web.fetch) -> str:

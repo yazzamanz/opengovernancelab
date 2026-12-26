@@ -14,6 +14,7 @@ import json
 import math
 import re
 import tempfile
+import time
 import zipfile
 from bisect import bisect_left, bisect_right
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -127,34 +128,44 @@ def surge_in(stream: IO[bytes], points: Sequence[geo.Point]) -> dict[str, dict[s
     return found
 
 
-def _surge_county(job: tuple[str, Sequence[geo.Point]]) -> dict[str, dict[str, list[geo.Ring]]]:
-    code, points = job
+def _surge_county(job: tuple[str, Sequence[geo.Point], float]) -> dict[str, dict[str, list[geo.Ring]]]:
+    code, points, until = job
     with tempfile.TemporaryDirectory() as folder:
         packed = Path(folder) / "county.zip"
-        web.save(SURGE_FILE.format(name=base.file_name(SURGE, code)), packed)
+        web.save(SURGE_FILE.format(name=base.file_name(SURGE, code)), packed, until=until)
         with zipfile.ZipFile(packed) as archive:
             files = [name for name in archive.namelist() if name.endswith(".gml")]
             if len(files) != 1:
-                raise web.SourceError(f"{len(files)} files with storm surge for county {code}, not one")
+                raise web.SourceError(f"{len(files)} files with storm surge, not one")
             with archive.open(files[0]) as stream:
                 return surge_in(stream, points)
 
 
-def read_surge(points: Sequence[geo.Point], counties: Sequence[str] | None = None, read: Callable[[tuple[str, Sequence[geo.Point]]], Any] = _surge_county, pool: Any = ProcessPoolExecutor) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
-    """The storm surge areas that hold one of the points, for each level, from the files Kartverket has for each county.
+def read_surge(points: Sequence[geo.Point], counties: Mapping[str, str], today: str, read: Callable[[tuple[str, Sequence[geo.Point], float]], Any] = _surge_county, pool: Any = ProcessPoolExecutor,
+               sleep: Callable[[float], None] = time.sleep, minutes: float = 40) -> tuple[dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]], list[dict[str, str]]]:
+    """The storm surge areas that hold one of the points, for each level, and the counties that could not be read, with the reason and the day (issue #850).
 
-    They are four gigabytes, and are read as they come and not kept. Kartverket's map service can be asked for one place at a time, but it stopped
+    Kartverket has one file for each county, four gigabytes in all. They are read as they come and not kept. Each stands alone: one that fails is
+    tried once more when the others are done, and is then said to be missing. The map service can be asked for one place at a time, but it stopped
     answering the weekly job three times on 26 December 2026.
     """
-    found: dict[str, dict[str, list[geo.Ring]]] = {level: {} for level in SURGE_LAYERS}
-    with pool(3) as workers:
-        codes = base.counties() if counties is None else counties
-        for code, part in zip(codes, workers.map(read, [(code, points) for code in codes])):
-            for level, rows in part.items():
-                found[level].update({f"{code}/{name}": rings for name, rings in rows.items()})  # an area can lie in two counties, with a part in each file
-    if missing := [level for level, rows in found.items() if not rows]:
-        raise web.SourceError(f"no place at all in the storm surge areas for {', '.join(missing)}: the files are made in another way than before")
-    return {level: [(rows[name], {}) for name in sorted(rows)] for level, rows in found.items()}
+    until, parts, why = time.time() + minutes * 60, {}, dict.fromkeys(counties, "")
+    for pause in (0, 60):
+        if not why:
+            break
+        sleep(pause)
+        with pool(3) as workers:
+            asked = {code: workers.submit(read, (code, points, until)) for code in why}
+            for code, answer in asked.items():
+                try:
+                    parts[code] = answer.result()
+                    del why[code]
+                except Exception as error:  # whatever is wrong with one county, the others are kept, and this one is told of
+                    why[code] = f"{type(error).__name__}: {error}"[:300]
+    found = {level: [(rings, {}) for code in sorted(parts) for _, rings in sorted(parts[code][level].items())] for level in SURGE_LAYERS}  # an area can lie in two counties, with a part in each file
+    if not why and (empty := [level for level, rows in found.items() if not rows]):  # every file was read, and not one place in the country is in this level: the layer has another name now
+        found, why = {level: [] for level in SURGE_LAYERS}, dict.fromkeys(counties, f"no place in any area for {', '.join(empty)}: the files are made in another way than before")
+    return found, [{"county": code, "name": counties[code], "reason": reason, "on": today} for code, reason in sorted(why.items())]
 
 
 def in_coarse(at: tuple[str, int], points: Sequence[geo.Point], query: Query = ask) -> bool | None:
@@ -173,7 +184,7 @@ class Judge:
 
     ``state``: ``in`` a zone of the kind its yardstick asks about; ``beyond`` only in the zone of a rarer event; ``near`` a zone (within ``NEAR`` metres);
     ``coarse`` not mapped in full, and in a coarse map; ``open`` not mapped in full, and not in a coarse map; ``unknown`` the coarse map did
-    not answer; ``clear`` mapped at the level asked for, and outside. With several buildings the first of these that fits one of them is said.
+    not answer, or the storm surge file for the county could not be read; ``clear`` mapped at the level asked for, and outside. With several buildings the first of these that fits one of them is said.
     """
 
     def __init__(self, nve: Mapping[str, Any], surge: Mapping[str, Any]) -> None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import http.client
 import json
-import shutil
+import math
 import time
 import urllib.error
 import urllib.parse
@@ -38,13 +38,16 @@ def fetch(address: str, data: Mapping[str, Any] | bytes | None = None, headers: 
     raise AssertionError("not reached")
 
 
-def save(address: str, file: Path, timeout: float = 120.0, sleep: Callable[[float], None] = time.sleep) -> None:
-    """Fetch a file that is too large to hold in memory. One that breaks off is fetched again from the start."""
+def save(address: str, file: Path, timeout: float = 120.0, sleep: Callable[[float], None] = time.sleep, until: float = math.inf) -> None:
+    """Fetch a file that is too large to hold in memory. One that breaks off is fetched again from the start. Nothing is fetched after ``until`` (``time.time()``)."""
     request = urllib.request.Request(address, headers={"User-Agent": AGENT})
     for left in reversed(range(TRIES)):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as answer, file.open("wb") as out:
-                shutil.copyfileobj(answer, out, 1 << 20)
+                while block := answer.read(1 << 20):
+                    if time.time() > until:
+                        raise SourceError(f"{address[:200]} had not come when the time was up")
+                    out.write(block)
                 whole = answer.headers.get("Content-Length")
             if whole is not None and file.stat().st_size != int(whole):
                 raise ConnectionError(f"{file.stat().st_size} of {whole} bytes came")
