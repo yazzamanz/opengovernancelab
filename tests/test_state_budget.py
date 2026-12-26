@@ -11,9 +11,11 @@ from pathlib import Path
 import pytest
 
 from ogl_publish import statebudget
+from ogl_publish.api import STATE_BUDGET_STATEMENTS
+from ogl_publish.modeltext import marking_faults
 
 from test_accessibility_check import NODE
-from test_ministry import served  # noqa: F401  (a small build with a budget)
+from test_ministry import built as made, served  # noqa: F401  (a small build with a budget)
 from test_portal_reader import run_reader
 from test_publish import get
 
@@ -177,6 +179,18 @@ def test_the_river_calls_no_other_site_and_every_name_in_it_is_a_button():
     ("2440", 30, "investment", "Energidepartementet", None), ("2800", 50, "transfers_within_state", "Finansdepartementet", None), ("2410", 90, "loans_and_capital", "Kunnskapsdepartementet", None)])
 def test_who_gets_the_money_first(chapter, post, group, name, to):
     assert statebudget.receiver(chapter, post, group, name) == to
+
+
+def test_every_receiver_carries_the_mark_and_a_build_where_one_does_not_is_stopped(tmp_path, monkeypatch):
+    found = statebudget.of(statebudget.post_rows(OLD, NEW))
+    assert found["receivers"] and all(not marking_faults(r) and r["generated_by"] == found["receivers_by"]["generated_by"] for r in found["receivers"])
+    assert (STATE_BUDGET_STATEMENTS["link_class"], STATE_BUDGET_STATEMENTS["review_status"]) == ("mixed", "unreviewed")
+    failed = lambda build: [c["check"] for c in build.checks if not c["passed"] and "who gets the money first" in c["check"]]  # noqa: E731
+    for name in ("marked", "unmarked"):
+        (tmp_path / name).mkdir()
+    assert not failed(made(tmp_path / "marked"))
+    monkeypatch.setattr(statebudget, "RECEIVERS_BY", {**statebudget.RECEIVERS_BY, "review_status": "reviewed"})
+    assert failed(made(tmp_path / "unmarked"))
 
 
 def test_the_receivers_add_up_to_what_the_state_spends():

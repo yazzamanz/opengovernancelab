@@ -228,7 +228,7 @@ def of(rows: Iterable[Mapping[str, Any]] | None) -> dict[str, Any] | None:
         "year_before": before, "year": now, "unit": "kroner", "status": "adopted", "adopted_by": next(r["source"] for r in rows if r["year"] == now), "total": both(counted),
         "ministries": [{"ministry": m, **both(r for r in counted if r["ministry"] == m)} for m in sorted({r["ministry"] for r in counted if r["ministry"]})],
         "income": [{"id": key, "title": title, "what": what, "counted": key != "petroleum", **both(r for r in rows if r["income_group"] == key), "note": {**NOTES[now, key], **_WRITTEN} if (now, key) in NOTES else None} for key, title, what in GROUPS],
-        "receivers": [{"id": key, "title": title, "what": what, **{year: sum(r[year] for r in spent if r["receiver"] == key) for year in ("before", "now")}} for key, title, what in RECEIVERS], "receivers_by": RECEIVERS_BY,
+        "receivers": [{"id": key, "title": title, "what": what, **{year: sum(r[year] for r in spent if r["receiver"] == key) for year in ("before", "now")}, **RECEIVERS_BY} for key, title, what in RECEIVERS], "receivers_by": RECEIVERS_BY,
         "balance": [{"year": year, **balance(r for r in rows if r["year"] == year)} for year in (before, now)],
         "spending_lines": spent, "income_lines": side(INCOME),
     }

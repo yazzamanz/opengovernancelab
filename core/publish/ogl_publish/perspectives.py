@@ -47,7 +47,7 @@ def _theme(key: str, name: str, says: str, *figures: dict[str, Any], gap: str | 
 PERSPECTIVES: tuple[dict[str, Any], ...] = (
     {"id": "ressurser", "name": "Ressursene våre", "short": "Ressurser", "asks": "Hva landet har av folk, penger, energi, mat, boliger, kunnskap og natur, hva vi bruker dem på, og hva som er igjen.", "themes": (
         _theme("folk", "Folk", "innbyggere", _figure("innbyggere", "Innbyggere", "millioner", factor=1e-6, decimals=2, ages="residents"), _figure("sysselsatte", "Folk i arbeid", "millioner", factor=1e-3, decimals=2)),
-        _theme("penger", "Penger", "spart, uten gjeld", _figure("offentlig-formue", "Det stat og kommuner eier i penger og verdipapirer, uten gjeld", "mrd. kr", factor=1e-3, note="Oljefondet er med. Bygg, veier og annen eiendom er ikke med."),
+        _theme("penger", "Penger", "spart, minus gjeld", _figure("offentlig-formue", "Det stat og kommuner eier i penger og verdipapirer, etter at gjelden er trukket fra", "mrd. kr", factor=1e-3, note="Oljefondet er med. Prisstigningen er ikke trukket fra. Bygg, veier og annen eiendom er ikke med."),
                _figure("offentlige-utgifter", "Det stat og kommuner bruker på et år", "mrd. kr", factor=1e-3)),
         _theme("energi", "Energi", "strøm laget", _figure("kraft-laget", "Strøm laget i Norge", "TWh", factor=1e-3), _figure("kraft-brukt", "Strøm brukt i Norge", "TWh", factor=1e-3, note="Tap i nettet er ikke med.")),
         _theme("mat", "Mat", "korn høstet", _figure("korn", "Korn høstet i Norge", "tusen tonn"), _figure("jordbruksareal", "Jord i bruk", "millioner dekar", factor=1e-6, decimals=2),

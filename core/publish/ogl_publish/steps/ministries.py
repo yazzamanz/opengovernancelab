@@ -16,6 +16,7 @@ from typing import Any
 
 from .. import ministry, statebudget
 from ..build import Build
+from ..modeltext import marking_faults
 from ..tables import Column, Table
 
 BUDGET, DECISIONS, SSB, AUDITS = "state_budget", "storting_budget", "ssb_state_services", "storting_audits"
@@ -99,6 +100,9 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
         build.add(STATE_BUDGET_POST, posts)
         taken = -sum(r["adopted"] for r in dfo if r["year"] == before and r["side"] == "income")
         build.check_none("state budget: the income posts add up to what DFØ has for the year", [] if sum(r["amount"] for r in posts if r["year"] == before and r["side"] == statebudget.INCOME) == taken else [before])
+        found = statebudget.of(posts) or {"receivers": [], "receivers_by": {}}
+        build.check_none("state budget: who gets the money first is a model's sorting, and every receiver says which model, which day and that it is unreviewed",
+                         [str(r.get("id")) for r in (*found["receivers"], {"id": "receivers-by", **found["receivers_by"]}) if marking_faults(r)])
         # Stortinget's budget balances to the krone. A year that does not is said on the page and stands in the note, and does not stop the build: in December the committees' decisions come one by one.
         build.notes[statebudget.TABLE] = {str(y): statebudget.balance(r for r in posts if r["year"] == y) for y in said["years"]}
         build.check_none("ministry budget: at most five chapters lack a ministry", said["chapters_without_a_ministry"] if len(said["chapters_without_a_ministry"]) > 5 else [])

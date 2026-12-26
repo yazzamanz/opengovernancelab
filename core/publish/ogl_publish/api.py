@@ -1984,7 +1984,7 @@ def explore(request: Request) -> Answer:
 STATE_BUDGET_IS = ("The state budget is as Stortinget adopted it in December before each year: from DFØ, or from Stortinget's own decisions for a year DFØ does not have yet. Changes made during the year are not in it, and the "
                    "amounts are not adjusted for prices. The total that shares are taken of leaves out the transfer to the oil fund and loans and capital (posts 90-99). Petroleum income goes into the oil fund and is shown apart; "
                    "what is taken out of the fund is counted. Which income goes in which group is this project's sorting, by chapter and post. Who gets the money first is sorted by a language model and is not validated; a krone is counted once, with the first who gets it. DFØ's file does not have the state's new debt (chapter 5999), so loans do not balance for a year read from it.")
-STATE_BUDGET_STATEMENTS = {"link_class": "asserted", "review_status": None,
+STATE_BUDGET_STATEMENTS = {"link_class": "mixed", "review_status": "unreviewed",
                            "meaning": "the amounts are Stortinget's and the ministry of a chapter is DFØ's; the groups of income, the sums and the shares are this project's arithmetic; the sorting of spending by receiver is a language model's, unreviewed"}
 
 
