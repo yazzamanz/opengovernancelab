@@ -1,0 +1,453 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "økonomiplanen for 2026 til 2029",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Tunnelen kommer i 2033. Da kan dere miste statstilskudd mens skolen skal betales.",
+  "facts": [
+   "k-rogfast",
+   "k-tilskudd",
+   "k-gjeld"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Rogfast er ventet å åpne i 2033. Kommunedirektøren skriver at store deler av småkommunetillegget kan falle bort når dere blir landfaste.",
+   "facts": [
+    "k-rogfast",
+    "k-tilskudd"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Gjelden går fra knapt halvparten av inntektene i 2025 til mer enn ett års inntekter i 2029. Ny skole er hovedgrunnen.",
+   "facts": [
+    "k-gjeld",
+    "k-skole",
+    "k-renter"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere har penger fra salget av Lyse-aksjene. Hvordan de brukes, kan avgjøre hvor godt rustet dere er når tunnelen åpner.",
+   "facts": [
+    "k-lyse",
+    "k-lysesak",
+    "k-rogfast"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skolen flytter inn, og regningen kommer etterpå",
+   "when": "Innflytting 2027, full virkning 2029",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Skolen skal etter planen flytte inn i nye lokaler i 2027. Renter og avdrag slår fullt inn i 2029, og da er overskuddet ventet under eget mål.",
+    "facts": [
+     "k-flytt",
+     "k-renter"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De første årene kan se bedre ut enn det som venter. Lag budsjettet for 2028 med 2029 for øye.",
+    "facts": [
+     "k-renter"
+    ]
+   }
+  },
+  {
+   "title": "Inntektene fra oppdrett er usikre",
+   "when": "Lav inntekt i 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Havbruksfondet gir mye det ene året og lite det neste. Litt under halvparten kan falle bort hvis tillatelsen til Eime ikke kommer tilbake.",
+    "facts": [
+     "k-havbruk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Disse pengene bør ikke betale faste utgifter. Sjekk hvordan klagesaken står, før dere regner med dem.",
+    "facts": [
+     "k-havbruk"
+    ]
+   }
+  },
+  {
+   "title": "Fastlandsforbindelse",
+   "when": "Ventet i 2033",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Rogfast får en arm til Kvitsøy. Det var ikke kjent hvor bomstasjonene skal stå da kommunen laget økonomiplanen.",
+    "facts": [
+     "k-rogfast",
+     "k-bom"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Bompengene kan få mye å si for hvem som bor, jobber og driver næring hos dere. Si tidlig fra om hva dere trenger.",
+    "facts": [
+     "k-bom"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Det dere lykkes med, kan koste tilskudd",
+   "kind": "analyse",
+   "text": "SSB venter at folketallet går fra {pop:all:2026} til {pop:all:2040} i 2040. Vekst gir flere hender og mer skatt. Men den gjør også at staten kan regne dere som mindre utsatt, og da kan tilskuddet synke.",
+   "facts": [
+    "pop:all:2026",
+    "pop:all:2040",
+    "k-vekst",
+    "k-indeks",
+    "k-tilskudd"
+   ]
+  },
+  {
+   "title": "Liten buffer, stor engangssum",
+   "kind": "analyse",
+   "text": "Sparepengene til drift skal etter planen falle til rundt en tidel av inntektene i 2027. Samtidig er rundt hundre millioner kroner fra aksjesalget satt av til investeringer. De bør vurderes sammen.",
+   "facts": [
+    "k-fond",
+    "k-lyse"
+   ]
+  },
+  {
+   "title": "Tilflytting kommer ikke av seg selv",
+   "kind": "analyse",
+   "text": "Veksten i SSBs tall hviler på at folk flytter til. I 2025 fikk noen tilbud om prøvebo, men ingen takket ja. Finn ut hvorfor før neste tildeling.",
+   "facts": [
+    "pop:all:2040",
+    "k-provenei",
+    "k-prove"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal pengene fra Lyse-aksjene brukes til?",
+   "when": "2027, hvis det ikke alt er vedtatt",
+   "why": {
+    "kind": "analyse",
+    "text": "Pengene kan bare brukes én gang. Skolelån, helsebygg og brannstasjon venter alle på en løsning.",
+    "facts": [
+     "k-lyse",
+     "k-lysesak",
+     "k-rom",
+     "k-helse"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La pengene stå, og bruk bare avkastningen",
+     "gives": "Dere har noe å møte 2033 med.",
+     "costs": "Nye bygg må betales med mer lån.",
+     "facts": [
+      "k-lyse",
+      "k-tilskudd"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Bruk en del i stedet for nye lån",
+     "gives": "Lavere renter og avdrag i mange år.",
+     "costs": "Avkastningen til driften blir mindre.",
+     "facts": [
+      "k-gjeld",
+      "k-lyse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke helsetjenester skal dere ha selv på øya?",
+   "when": "Når helseprosjektet er klart",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere fra 67 til 79 år går fra {pop:67-79:2026} til {pop:67-79:2040} i 2040. Dere bør vite hva tunnelen endrer, før dere bygger for dem.",
+    "facts": [
+     "pop:67-79:2026",
+     "pop:67-79:2040",
+     "k-helse",
+     "k-rogfast"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Ta bare det nødvendige på Kombisenteret fram til tunnelen åpner",
+     "gives": "Dere binder dere ikke til feil størrelse.",
+     "costs": "Ansatte og brukere må leve lenger med gamle løsninger.",
+     "facts": [
+      "k-kombi",
+      "k-rogfast"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Avtal alt nå hva som skal deles med kommuner på fastlandet etter 2033",
+     "gives": "Større fagmiljø og mindre sårbart ved sykdom.",
+     "costs": "Mindre styring selv, og noen får lengre vei.",
+     "facts": [
+      "k-samarb",
+      "k-rogfast"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk digitalt tilsyn og måling hjemme",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Noen få ansatte må lære mye nytt.",
+     "facts": [
+      "k-helse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan forbereder dere øya på 2033?",
+   "when": "Før valget i september 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Valget er 13. september 2027. Det neste kommunestyret får mange av årene som er igjen før tunnelen er ventet å åpne.",
+    "facts": [
+     "valg",
+     "k-rogfast"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Avgjør hva Krågøy skal brukes til, og hvem som får plass",
+     "gives": "Arbeidsplasser på øya når veien åpner.",
+     "costs": "Areal er knapt, og natur kan gå tapt.",
+     "facts": [
+      "k-krag"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Lag et budsjett for et år uten den usikre delen av tilskuddet",
+     "gives": "Dere ser hva som må endres mens det er god tid.",
+     "costs": "Regnestykket bygger på regler som kan bli endret.",
+     "facts": [
+      "k-tilskudd"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har ikke funnet budsjettet for 2027 på nett. Teksten bygger på økonomiplanen for 2026–2029 og årsmeldingen for 2025. Tallene kan være endret.",
+  "Økonomiplanen gjengir i hovedsak kommunedirektørens forslag. Sidene med selve vedtaket kunne vi ikke lese.",
+  "Vi vet ikke hvordan klagen om Eime har gått, eller hva som er bestemt om Lyse-pengene i 2026.",
+  "Kvitsøy er liten. Noen få familier kan endre framskrivingene mye."
+ ],
+ "own_facts": {
+  "k-rogfast": {
+   "source": "k-rog",
+   "statement": "Statens vegvesen skriver at Rogfast åpner i 2033 dersom alt går etter planen. Tunnelen får en arm til Kvitsøy.",
+   "quotes": [
+    "Dersom alt går etter planen vil Rogfast åpne i 2033.",
+    "Tunnel fra Harestad i Randaberg til Arsvågen i Bokn, med arm til Kvitsøy."
+   ]
+  },
+  "k-tilskudd": {
+   "source": "k-plan",
+   "statement": "Kommunedirektøren skriver at store deler av småkommunetillegget kan falle bort når Kvitsøy får fastlandsforbindelse, og at kommunen må ta høyde for det. En del av tillegget er sikret så lenge kommunen har få innbyggere.",
+   "quotes": [
+    "dette tilskuddet kan bortfalle som inntekt når Kvitsøy kommune får fastlandsforbindelse. Dette",
+    "må det tas høyde for i årene som kommer.",
+    "prosent av landsgjennomsnittet er kommunen sikret småkommunetillegg på 3,5 millioner,"
+   ]
+  },
+  "k-indeks": {
+   "source": "k-plan",
+   "statement": "Folkevekst teller med når staten regner ut hvor store distriktsutfordringer en kommune har. Jo høyere tall på denne målestokken, jo mindre tilskudd over en viss grense.",
+   "quotes": [
+    "Befolkningsvekst (vektes 40%)",
+    "kommunen over 45 i distriktsindeks vil tilskuddet reduseres."
+   ]
+  },
+  "k-bom": {
+   "source": "k-plan",
+   "statement": "Det er ikke kjent hvordan bomstasjonene blir plassert når tunnelen åpner. Det gjør det vanskelig å forutse bosetting, næring og rekruttering.",
+   "quotes": [
+    "Mye av dette blir ikke enkelt å forutse når vi ikke vet",
+    "hvordan innretning og plassering av bomstasjoner blir."
+   ]
+  },
+  "k-skole": {
+   "source": "k-aars",
+   "statement": "Ny skole og bibliotek er den største enkeltinvesteringen kommunen har gjennomført. Rammen er godt over hundre millioner kroner.",
+   "quotes": [
+    "ble totalkostnadsrammen økt til 141 millioner kroner, og prosjektet gikk ut på nytt",
+    "anbud. Dette er den største enkeltinvesteringen kommunen noen gang har"
+   ]
+  },
+  "k-flytt": {
+   "source": "k-plan",
+   "statement": "Skolen skal etter planen flytte inn i nye lokaler i 2027.",
+   "quotes": [
+    "I 2027 står Kvitsøy skole foran innflytting i nye lokaler."
+   ]
+  },
+  "k-gjeld": {
+   "source": "k-aars",
+   "statement": "Gjelden var knapt halvparten av inntektene i 2025. Etter vedtatt økonomiplan er den større enn ett års inntekter i 2029. Målet for gjeld ventes ikke nådd før 2030.",
+   "quotes": [
+    "Netto lånegjeld utgjør, i 2025, 47,7 % av netto driftsinntekter.",
+    "2026–2029 forventes gjeldsgraden å øke til 109 % ved utgangen av",
+    "grunn for planperioden, forventes imidlertid ikke måltallene å nås i perioden frem"
+   ]
+  },
+  "k-renter": {
+   "source": "k-plan",
+   "statement": "Renter og avdrag for skolen gir full virkning i 2029. Da er netto driftsresultat ventet under kommunens eget mål.",
+   "quotes": [
+    "av finansutgiftene knyttet til investeringen vises i resultatet for budsjettåret 2029, med et netto",
+    "driftsresultat på 0,9 %. Risikoen for merforbruk i årene som kommer vil dermed variere sammen",
+    "bør være større enn 1%, som er vedtatt måltall i Kvitsøy."
+   ]
+  },
+  "k-fond": {
+   "source": "k-plan",
+   "statement": "Disposisjonsfondet skal være med på å betale skolen. I planen faller det til rett under en tidel av inntektene i 2027, og bygges så opp igjen. Kommunedirektøren anbefaler et høyere nivå enn det.",
+   "quotes": [
+    "planperioden. Disposisjonsfondet vil reduseres til rett under 10% i 2027, men på bakgrunn i",
+    "over 15% av driftsinntektene."
+   ]
+  },
+  "k-lyse": {
+   "source": "k-aars",
+   "statement": "Kommunen solgte aksjene i Lyse og fikk et stort engangsbeløp, rundt hundre millioner kroner, rett før nyttår 2025. Pengene er satt av til investeringer.",
+   "quotes": [
+    "nyttår fikk Kvitsøy kommune 100 millioner kroner inn på konto.",
+    "inntektsført i investeringsregnskapet og avsatt til ubundet investeringsfond."
+   ]
+  },
+  "k-lysesak": {
+   "source": "k-plan",
+   "statement": "Kommunestyret har bedt om en egen sak om hvordan pengene fra aksjesalget skal forvaltes og brukes.",
+   "quotes": [
+    "Kommunestyret ba i sak 58/25, behandlet i kommunestyret 30.09.2025, om at det legges frem",
+    "en egen sak for forvaltning og bruk av midlene som samsvarer med Kvitsøy kommunes"
+   ]
+  },
+  "k-havbruk": {
+   "source": "k-plan",
+   "statement": "Inntektene fra Havbruksfondet svinger mye og er lave annethvert år, også i 2027. Statsforvalteren har trukket tilbake utslippstillatelsen til oppdrettsstedet Eime. Selskapet har klaget. Står vedtaket, kan litt under halvparten av disse inntektene falle bort.",
+   "quotes": [
+    "Kvitsøy har gode inntekter fra havbruksfondet, men inntektene varierer mye fra år til år.",
+    "forvente at litt under 50 % av inntektene fra havbruksfondet faller bort.",
+    "utslippstillatelsen til lokalitet Eime i Kvitsøy kommune.",
+    "Norway AS har påklaget vedtaket til Statsforvalteren.",
+    "for henholdsvis 2026, 2027, 2028 og 2029."
+   ]
+  },
+  "k-helse": {
+   "source": "k-aars",
+   "statement": "Prosjektet Fremtidig dimensjonering av helse skal vise hvordan helsetjenestene bør organiseres, og hvilke investeringer som trengs.",
+   "quotes": [
+    "startet prosjektet Fremtidig dimensjonering av helse, som skal se på",
+    "grunnlaget for hvilke investeringer innen helse som bør tas i de kommende"
+   ]
+  },
+  "k-kombi": {
+   "source": "k-aars",
+   "statement": "En rapport om tilstanden på Kombisenteret peker på tiltak som måtte gjøres i 2026, og på tiltak lenger fram.",
+   "quotes": [
+    "Kombisenteret ble levert høsten 2025. Her skisseres det både tiltak som må",
+    "iverksettes i 2026 og lengre frem i tid."
+   ]
+  },
+  "k-rom": {
+   "source": "k-plan",
+   "statement": "Kommunedirektøren skriver at det er svært lite rom for flere investeringer. Kommunale bygg, brannstasjon og kirkestue kan ikke anbefales uten store kutt eller høyere inntekter.",
+   "quotes": [
+    "vurderes derfor handlingsrommet for flere investeringstiltak som svært begrenset.",
+    "bygg, brannstasjon og kirkestue ikke kunne anbefales uten at utgifter reduseres kraftig eller at"
+   ]
+  },
+  "k-vekst": {
+   "source": "k-aars",
+   "statement": "Kvitsøy har hatt merkbar folkevekst de siste årene.",
+   "quotes": [
+    "distriktskommuner ved at vi har hatt en merkbar folkevekst de siste årene, noe"
+   ]
+  },
+  "k-provenei": {
+   "source": "k-aars",
+   "statement": "I 2025 ble prøvebo tildelt, men ingen takket ja.",
+   "quotes": [
+    "Prøvebo - tildelt, men ingen takket ja"
+   ]
+  },
+  "k-prove": {
+   "source": "k-prove",
+   "statement": "Prøvebo lar familier leie rimelig bolig i ett år, med mulighet for ett til. Søknadsfristen er 1. mars 2027.",
+   "quotes": [
+    "Prøvebo innebærer at man får leie rimelig bolig i ett år, med mulighet for ett års forlengelse.",
+    "Søknadsfrist er 1. mars 2027, tildeling skjer senest 15. april."
+   ]
+  },
+  "k-samarb": {
+   "source": "k-aars",
+   "statement": "Kvitsøy er med i flere titalls samarbeid med andre kommuner.",
+   "quotes": [
+    "utfordringer. Vi har godt over 30 interkommunale samarbeid med andre"
+   ]
+  },
+  "k-krag": {
+   "source": "k-aars",
+   "statement": "En arbeidsgruppe har sett på næringsområdet på Krågøy, med mål om å utvide arealet og legge fram en rapport i 2026.",
+   "quotes": [
+    "på Krågøy, med mål om å utvide arealet og legge fram en rapport for"
+   ]
+  }
+ },
+ "own_sources": {
+  "k-plan": {
+   "publisher": "Kvitsøy kommune",
+   "title": "Budsjett 2026, handlings- og økonomiplan 2026–2029",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/b1cb9ba9-8a3a-4272-bfd9-22ed213e19ee.pdf",
+   "read_on": "2026-12-24"
+  },
+  "k-aars": {
+   "publisher": "Kvitsøy kommune",
+   "title": "Årsmelding 2025",
+   "url": "https://aimblob.blob.core.windows.net/aimfiles/70838a1b-ab98-48b9-9f05-473b99344166.pdf",
+   "read_on": "2026-12-24"
+  },
+  "k-rog": {
+   "publisher": "Statens vegvesen",
+   "title": "E39 Rogfast",
+   "url": "https://www.vegvesen.no/vegprosjekter/europaveg/e39rogfast/",
+   "read_on": "2026-12-24"
+  },
+  "k-prove": {
+   "publisher": "Kvitsøy kommune",
+   "title": "Nå kan du søke om prøvebo på Kvitsøy",
+   "url": "https://www.kvitsoy.kommune.no/nyhet/f7ccbd95-e3e6-47a4-b3e1-4eb01f929e43",
+   "read_on": "2026-12-24"
+  }
+ }
+}

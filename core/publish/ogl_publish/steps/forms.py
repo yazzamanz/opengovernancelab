@@ -7,8 +7,8 @@ is the register's own statement, and no link is made from a form's name or purpo
 
 **Licence.** The register's data is published by Brønnøysundregistrene, which publishes its open data under NLOD;
 the terms for this API have not been confirmed by the publisher. The input is therefore marked
-``licence_verified: false``, every answer built on it carries that, and the page says "lisens ikke bekreftet".
-The owner decided on 20 December 2026 that it is published so marked.
+``licence_verified: false``, and ``reuse_basis`` names the ground on which it is used. The owner decided on 22 December
+2026 that what a public body has published needs no licence, so no page warns that none is confirmed (AGENTS.md rule 6).
 
 **A basis that is not in the packs is never called repealed.** The packs hold current laws and central regulations.
 A local regulation was never in them, and a law may have been replaced; the register may also be out of date.
@@ -176,8 +176,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [r["id"] for r in rows if r["target_status"] != "current" and r["to_id"] and not r["in_build"]])
     build.check("forms: the register is not empty", len(forms) >= FEWEST_FORMS and len(rows) >= FEWEST_FORMS,
                 f"{len(forms)} forms, {len(rows)} stated bases; fewer than {FEWEST_FORMS} is not the register whole")
-    build.check("forms: the licence is marked as not confirmed", not any(build.input(n).licence_verified for n in INPUTS),
-                "the publisher has not confirmed the terms for this API; the mark may be lifted only on the publisher's written word")
+    build.check("forms: the licence is not said to be the publisher's own word", not any(build.input(n).licence_verified for n in INPUTS),
+                "the publisher has not confirmed the terms for this API; licence_verified may be true only on the publisher's written word. The ground for reuse is reuse_basis (AGENTS.md rule 6)")
     build.notes["forms"] = {
         "forms": len(forms), "bodies": len({(f.get("owner") or {}).get("name") for f in forms}), "stated_bases": len(rows),
         "by_status": dict(Counter(r["target_status"] for r in rows)), "landing_on_a_section": sum(1 for r in rows if r["to_kind"] == "section" and r["to_id"]),

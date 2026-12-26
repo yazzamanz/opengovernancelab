@@ -6,21 +6,24 @@ No network but a server on this machine.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import http.server
 import importlib.util
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import threading
 from pathlib import Path
 
 import pytest
 
 from ogl_publish.citedin import Linker, binding_words
-from ogl_publish.steps import legalsources, rundskrivcomments
+from ogl_publish.steps import billremarks, legalsources, rundskrivcomments
 
 from test_citedin import CHANGES, DOCUMENTS, SECTIONS
 
@@ -92,7 +95,16 @@ def test_a_passage_that_cites_nothing_is_not_in_the_copy_and_the_binding_sentenc
 
 def test_a_page_that_was_not_read_is_kept_whole_and_not_counted():
     line = {"id": "bufdir:x:y", "document_url": "u", "document_title": None, "left_out": "no_answer"}
-    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "documents": 0, "section_signs": 0}
+    assert pd.stored_record(line) == line and pd.counts([line]) == {"records": 0, "left_out": 1, "lines": 1, "documents": 0, "section_signs": 0}
+
+
+def test_the_counts_of_the_index_add_up_to_the_lines_of_the_file(tmp_path):
+    not_read = {"id": "bufdir:x", "document_url": "https://www.bufdir.no/x/", "document_title": None, "left_out": "no_answer"}
+    copy, _, now = run(tmp_path, None, source("bufdir_documents", [*records(230), not_read]))
+    counted = now["bufdir_documents"]["counts"]
+    written = len(pd.unpack(copy)[1]["bufdir_documents.jsonl"].splitlines())
+    assert (counted["records"], counted["left_out"], counted["lines"]) == (230, 1, written)
+    assert "230 records and 1 listed and not read, fetched" in "\n".join(pd.report(pd.unpack(copy)[0], "2026-12-27"))
 
 
 def test_a_connector_that_writes_two_sources_is_run_once_also_when_it_fails():
@@ -164,7 +176,7 @@ def test_a_list_the_build_would_stop_at_is_never_kept_not_even_the_first_time(tm
 
 
 def test_every_source_is_an_input_of_the_build():
-    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS)
+    assert {s.input for s in pd.SOURCES} == {p.input for p in rundskrivcomments.DOCUMENTS} | set(legalsources.INPUTS) | {billremarks.BILLS}
     assert {s.input for s in pd.SOURCES} <= set(pd.FEWEST)   # the ministries' circulars travel with the code and are read by no program
 
 
@@ -183,6 +195,22 @@ def test_a_source_kept_whole_is_given_what_was_read_before_and_stands_as_the_con
     first = run(tmp_path / "a", None, whole)[0]
     run(tmp_path / "b", first, whole)
     assert seen[0] == [] and len(seen[1]) == 120 and seen[1][0]["summary"] == ["Domstolens egne ord."]
+
+
+def test_the_bills_are_packed_on_their_own_so_that_the_copy_stays_small_when_it_is_unpacked(tmp_path, monkeypatch):
+    remark = "Bestemmelsen viderefører gjeldende rett. " * 2000
+    bills = [{"id": f"kudos:{n}", "page_url": f"https://kudos.dfo.no/dokument/{n}", "document_url": f"https://kudos.dfo.no/dokument/{n}", "passages": [{"heading": "Til § 1", "text": remark}],
+              "provenance": {"retrieved_at": "2026-12-24T00:00:00Z"}} for n in range(120)]
+    packed = pd.Source(pd.billremarks.BILLS, "https://kudos.dfo.no", lambda out, cache, asked, before: source(pd.billremarks.BILLS, bills).read(out, cache, asked), whole=True, packed=True)
+    copy = run(tmp_path, None, packed, source("nav_statements", records(233)))[0]
+    with tarfile.open(fileobj=io.BytesIO(copy), mode="r:gz") as tar:
+        sizes = {member.name: member.size for member in tar}
+    assert "bill_remarks.jsonl" not in sizes and sizes["bill_remarks.jsonl.gz"] < 200_000
+    read = pd.unpack(copy)[1]
+    assert [json.loads(line)["id"] for line in read["bill_remarks.jsonl"].splitlines()] == [b["id"] for b in bills] and "nav_statements.jsonl" in read
+    monkeypatch.setattr(pd, "MOST_SOURCE_BYTES", 1000)
+    with pytest.raises(pd.NotWhole, match="more than 1000 bytes"):
+        pd.unpack(copy)
 
 
 def test_a_damaged_copy_from_before_stops_the_run_and_does_not_count_as_none(tmp_path, before):
@@ -316,6 +344,11 @@ def test_a_site_without_robots_txt_has_no_rule_and_one_that_refuses_it_is_not_re
         pd.Asked(lambda address, agent: (403, "")).fetcher(_Connector, "a", "https://www.nav.no", tmp_path, lambda address: "page")
 
 
+def test_a_byte_order_mark_does_not_hide_the_first_rule():
+    rules = pd.Asked(lambda address, agent: (200, "\ufeffUser-agent: *\nDisallow: /")).rules_of("https://www.nav.no", "a")
+    assert not rules.can_fetch("a", "https://www.nav.no/b")
+
+
 def test_robots_txt_is_not_followed_to_another_address(server, no_wait):
     folder, address = server
     (folder / "elsewhere").mkdir()   # the server answers 301 to the same address with a slash
@@ -396,11 +429,16 @@ def test_the_same_content_gives_the_same_file(before):
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-@pytest.mark.parametrize(("stored", "optional"), [(True, ""), (False, ""), (False, "1")])
+@pytest.mark.parametrize(("stored", "optional"), [(True, ""), ("bills", ""), (False, ""), (False, "1")])
 def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_else(server, before, tmp_path, stored, optional):
     """The step itself, cut out of the script and run with a real Python against a server on this machine."""
     folder, address = server
     if stored:
+        index, files = pd.unpack(before)
+        if stored == "bills":   # the copy as it is once the bills are read
+            body = b'{"id": "kudos:1"}\n'
+            index["sources"]["bill_remarks"] = {**index["sources"]["nav_statements"], "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "records": 1}
+            before = pd.pack(index, {**files, "bill_remarks.jsonl": body})
         (folder / pd.COPY).write_bytes(before)
     script = SCRIPT.read_text("utf-8")
     step = script[script.index('step "the documents of Udir, Nav and Bufdir (the stored copy)"'):script.index("# What the outside links answered")]
@@ -417,8 +455,8 @@ def test_the_step_of_the_build_script_passes_on_what_is_in_the_copy_and_nothing_
         return
     assert done.returncode == 0, done.stderr
     given = re.findall(r"^ARG (--\S+)", done.stdout, re.MULTILINE)
-    assert given == (["--udir-guidance", "--nav-statements"] if stored else [])
-    assert ("2 of 7 sources go into the build" if stored else "0 of 7 sources go into the build") in done.stdout
+    assert given == (["--udir-guidance", "--nav-statements"] if stored else []) + (["--bill-remarks"] if stored == "bills" else [])
+    assert f"{len(given)} of 8 sources go into the build" in done.stdout
 
 
 def test_the_build_script_never_asks_a_publisher():

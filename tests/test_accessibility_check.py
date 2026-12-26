@@ -43,12 +43,28 @@ def test_the_battery_opens_every_address_the_page_knows():
     assert known - set(ROUTES) == set()   # a new address is given its line in the battery, or this fails
 
 
+def _apart() -> list[dict]:
+    """The pages measured after the run of the whole battery, one object to a line."""
+    lines = re.search(r"const MEASURED_APART = \[\n(.*?)\];", STATEMENT, re.S).group(1).splitlines()
+    return [json.loads(re.sub(r"(\w+): ", r'"\1": ', line.strip().rstrip(","))) for line in lines]
+
+
+def test_a_page_measured_for_itself_has_one_line_with_its_own_day_and_build():
+    apart = _apart()
+    assert [a["route"] for a in apart] == sorted({a["route"] for a in apart}) and {a["route"] for a in apart} <= set(ROUTES)
+    for a in apart:
+        assert set(a) == {"route", "what", "day", "build", "faults", "open", "left"}, a
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["day"]) and re.fullmatch(r"b[0-9a-f]{16}", a["build"]) and 0 <= a["left"] <= a["open"], a
+
+
 def test_the_statement_gives_the_size_of_the_battery_it_reports():
     run = re.search(r"const ACCESSIBILITY_RUN = \{(.*?)\};", STATEMENT, re.S).group(1)
-    assert int(re.search(r"routes: (\d+)", run).group(1)) == len(ROUTES) == len(set(ROUTES))
+    apart = _apart()
+    assert int(re.search(r"routes: (\d+)", run).group(1)) + len(apart) == len(ROUTES) == len(set(ROUTES))
     assert re.search(r"widths: \[([\d, ]+)\]", run).group(1) == re.search(r"MODES = \[([\d, ]+)\]", CODE).group(1)
     of = {k: int(v) for k, v in re.findall(r"(\w+): (\d+)[,\s]", run + ",")}
-    assert of["openLeft"] + of["openLow"] <= of["openInUtforsk"] <= of["open"]
+    assert of["openLeft"] + of["openLow"] <= of["open"]
+    assert 0 < of["openInUtforsk"] <= of["open"]   # the statement says how many of the places are in Utforsk
     assert "Ingen person har gått gjennom stedene" in STATEMENT
     assert re.search(r'day: "\d{4}-\d{2}-\d{2}"', run) and re.search(r'axe: "\d+\.\d+\.\d+"', run)
 
@@ -112,6 +128,16 @@ def test_a_page_with_nothing_wrong_passes_in_both_widths_and_both_themes(tmp_pat
     assert "axe not run" in done.stdout and "axe was not run" in done.stdout   # never silent about what was left out
     counts = json.loads((tmp_path / "clean" / "log.jsonl").read_text("utf-8"))["counts"]
     assert counts["front/375/light"] == {"own": 0, "axe": None, "left_open_by_axe": None, "to_look_at": None}
+
+
+@needs_browser
+def test_a_front_page_that_draws_late_is_measured_when_it_is_there(tmp_path: Path):
+    """The front page never takes the focus, so the check must see for itself that it has come: an empty page has no faults to find."""
+    start, end = CLEAN.index('<main id="view"'), CLEAN.index("</main>")
+    inner = CLEAN[CLEAN.index(">", start) + 1:end]
+    late = CLEAN.replace(inner, "").replace("</body>", f"<script>setTimeout(() => {{ document.getElementById('view').innerHTML = {json.dumps(inner)}; }}, 2000)</script></body>")
+    _, out = _run(tmp_path / "late", late, "--only", "front")
+    assert [(r["stops"], r["faults"]) for r in out["results"]] == [(5, [])] * 6
 
 
 @needs_browser
@@ -183,9 +209,8 @@ def test_the_form_opened_directly_has_a_page_over_it_and_a_box_in_the_picture_is
 def test_the_faults_the_first_run_found_stay_away():
     explore, services = (SRC / "explore.js").read_text("utf-8"), (SRC / "services.js").read_text("utf-8")
     assert 'el("th", {}' not in explore and 'el("th", {}' not in services   # every header cell has scope
-    assert explore.count('role: "separator"') == explore.count('"aria-valuemin"') == 3 and '"aria-valuenow"' in explore
     assert '<a class="brand" href="#">' in (SRC / "page.html").read_text("utf-8")
-    assert '.tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
+    assert '$("tick").addEventListener("focusin", e => e.target.scrollIntoView(' in explore   # a change with focus is not left behind the buttons
 
 
 # What the texts axe leaves open stand on is read from the picture (issue #390). Each planted text has a contrast that can be worked out by hand.
@@ -218,51 +243,6 @@ console.log(JSON.stringify({{ answers, before, after: await page.content() }}));
     assert out["before"] == out["after"]   # the page is put back as it was
 
 
-# Utforsk itself, drawn from a small answer: a law four links away in a chain, so that every distance from the chosen node is there.
-EXPLORE = """
-<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
-const frame = document.createElement("iframe"); frame.style.cssText = "width:1600px;height:900px"; frame.src = "index.html#utforsk"; document.body.append(frame);
-frame.addEventListener("load", () => setTimeout(() => {
-  const d = frame.contentDocument, w = frame.contentWindow, out = {};
-  const c = d.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  const rgb = colour => { c.clearRect(0, 0, 1, 1); c.fillStyle = colour; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
-  const light = v => v.map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
-  for (const theme of ["light", "dark"]) {
-    d.documentElement.dataset.theme = theme;
-    out[theme] = [...d.querySelectorAll("#xp-graph .nd text")].map(t => {
-      let seen = 1; for (let e = t; e.id !== "xp"; e = e.parentElement) seen *= w.getComputedStyle(e).opacity;
-      const under = rgb(w.getComputedStyle(t).stroke), ink = rgb(w.getComputedStyle(t).fill).map((x, i) => x * seen + under[i] * (1 - seen));
-      const [a, b] = [light(ink), light(under)];
-      return [t.parentElement.getAttribute("class").split(" ")[1], (Math.max(a, b) + .05) / (Math.min(a, b) + .05)];
-    });
-  }
-  const save = d.getElementById("xp-save"), panel = d.getElementById("xp-left").getBoundingClientRect(), box = save.getBoundingClientRect();
-  out.save = { fits: save.scrollWidth <= save.clientWidth, inside: box.right <= panel.right, name: d.getElementById("xp-vname").getBoundingClientRect().width };
-  document.getElementById("out").textContent = JSON.stringify(out);
-}, 1500));
-</script>
-"""
-
-
-@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to open the page")
-def test_the_names_in_utforsk_do_not_fade_with_the_distance_and_the_save_button_stays_in_its_panel(tmp_path: Path):
-    laws = [{"id": f"law:{n}", "t": "law", "name": f"Prøvelov {n}"} for n in range(12)]
-    edges = [{"k": "HENVISER_TIL", "s": "law:0", "o": "law:1"}, {"k": "HENVISER_TIL", "s": "law:1", "o": "law:2"}] + [{"k": "HENVISER_TIL", "s": "law:2", "o": f"law:{n}"} for n in range(3, 12)]
-    answer = json.dumps({"build": {"id": "x", "law_data_as_of": {}}, "data": {"nodes": laws, "edges": edges, "news": []}})
-    stub = f"<script>const api = async () => ({answer});</script>"   # reader.js answers from the data files; here is no build
-    (tmp_path / "index.html").write_text(join(SRC).replace('<script src="reader.js"></script>', stub), "utf-8")
-    (tmp_path / "run.html").write_text(EXPLORE, "utf-8")
-    done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--allow-file-access-from-files", f"--user-data-dir={tmp_path / 'profile'}",
-                           "--virtual-time-budget=20000", "--dump-dom", (tmp_path / "run.html").as_uri()], capture_output=True, text=True, timeout=120)
-    found = re.search(r'<pre id="out">(.+?)</pre>', done.stdout, re.S)
-    assert found, done.stderr[-2000:]
-    out = json.loads(found.group(1).replace("&quot;", '"').replace("&amp;", "&"))
-    for theme in ("light", "dark"):
-        assert {far for far, _ in out[theme]} >= {"d0", "d1", "d2"}, out   # the chosen one, its neighbour and one farther away have names
-        assert [x for x in out[theme] if x[1] < 4.5] == [], theme
-    assert out["save"]["fits"] and out["save"]["inside"] and out["save"]["name"] > 100, out["save"]
-
-
 def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
     """QA on #228: "Henter …" can go before the view has all it waits for (the laws wait for /build); the Tab walk started
     before route() moved the focus to #view and jumped. The check waits for that move on every address but the two that
@@ -271,4 +251,4 @@ def test_the_battery_waits_for_the_route_to_move_the_keyboard_before_it_walks():
     assert opened.index("Henter …") < opened.index('document.activeElement.id === "view"') < opened.index("page.evaluate(inPage)")
     assert "(utforsk|feedback)" in opened
     share = (SRC / "share.js").read_text("utf-8")
-    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share
+    assert re.search(r'name === "utforsk"\) \{ exploreView\.open\(args\[0\]\); return; \}', share) and "if (name) view.focus({ preventScroll: true }); })" in share

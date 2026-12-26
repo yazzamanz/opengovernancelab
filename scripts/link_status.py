@@ -84,6 +84,7 @@ from ogl_publish.outsidelinks import Link, host_of, is_under, read  # noqa: E402
 AGENT = "opengovernancelab-linkcheck"
 USER_AGENT = f"{AGENT}/1.0 (+https://github.com/yazzamanz/opengovernancelab)"
 PAUSE_SECONDS = 1.0
+SLOWER_SITES = {"data.ssb.no": 2.1}  # seconds: SSB's open API takes 30 requests a minute (issue #582)
 LONGEST_DELAY = 30.0  # a Crawl-delay above this is held to this; the check would not end otherwise
 TIMEOUT_SECONDS = 25.0
 HOSTS_AT_ONCE = 16
@@ -133,7 +134,7 @@ class Rules:
         groups: dict[str, dict[str, Any]] = {}
         named: list[str] = []
         reading_names = False
-        for line in text.splitlines():
+        for line in text.removeprefix("\ufeff").splitlines():   # a byte order mark first would hide the first rule, often the one that closes the site
             key, colon, value = line.split("#", 1)[0].partition(":")
             key, value = key.strip().lower(), value.strip()
             if not colon:
@@ -254,7 +255,7 @@ class Asker:
                     host.delay = LONGEST_DELAY  # it asks us to slow down
                 return reply
             finally:
-                host.free_at = self.clock() + max(self.pause, host.delay)
+                host.free_at = self.clock() + max(self.pause, host.delay, SLOWER_SITES.get(name, 0.0))
 
     def first_method(self, url: str) -> str:
         return "GET" if host_of(url) in self.needs_get and not _FILE.search(urllib.parse.urlsplit(url).path) else "HEAD"

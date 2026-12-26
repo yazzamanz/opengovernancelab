@@ -1,0 +1,506 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Sykehjemmet kan stå ferdig i 2028, men pengene til de nye plassene kommer først i 2029",
+  "facts": [
+   "ve-ferdig",
+   "ve-drift"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 i desember. Det går så vidt i pluss, etter tre år med minus. Kommunen nådde ingen av sine egne økonomiske mål i 2025.",
+   "facts": [
+    "ve-pluss",
+    "ve-minus",
+    "ve-regler"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Rentene tar mer av pengene, og planen regner med at renten ikke skal opp. Det har slått feil to år på rad.",
+   "facts": [
+    "ve-renter",
+    "ve-rentetro"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Nybygget på Fredlundskogen hjelper, men er ikke nok. Kommunen regner med færre sykehjemsplasser per innbygger på 80 år og eldre i 2030 enn nå.",
+   "facts": [
+    "ve-dekning"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Utbyggingen på Fredlundskogen er i gang",
+   "when": "Ferdig våren 2028 eller 2029",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Det bygges nye sykehjemsplasser og en avdeling med dagplasser. Kommunens nettside venter at bygget er ferdig våren 2028. Økonomiplanen regner med bruk fra 2029, og først da kommer penger til åtte flere plasser enn i dag.",
+    "facts": [
+     "ve-ferdig",
+     "ve-drift"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De fleste plassene er flytting fra andre avdelinger. Få avklart hvilket år som gjelder, så ansatte og pårørende vet det.",
+    "facts": [
+     "ve-flytt",
+     "ve-ferdig",
+     "ve-drift"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt for næring og kraft",
+   "when": "Fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Satsen for næringseiendom, kraftproduksjon og kraftnett går opp med én promille i 2027. Etter planen skal den videre opp til lovens høyeste sats. Satsen for boliger og hytter er den samme.",
+    "facts": [
+     "ve-skatt",
+     "ve-skattopp",
+     "ve-bolig"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Når satsen er på topp, kan dere ikke heve den mer. Da må neste hull dekkes på en annen måte.",
+    "facts": [
+     "ve-skattopp"
+    ]
+   }
+  },
+  {
+   "title": "Gymnaset skal få nytt innhold",
+   "when": "Forprosjekt i 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret vil ha et forprosjekt om å flytte bibliotek, kulturskole og voksenopplæring dit. Kjøpet er planlagt betalt med lån. Planen har bare satt av et minste anslag for strøm og forsikring på et tomt bygg.",
+    "facts": [
+     "ve-gym",
+     "ve-gymkjop",
+     "ve-gymdrift"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Den virkelige driftskostnaden er altså ukjent. Den bør på bordet før dere bestemmer hva huset skal fylles med.",
+    "facts": [
+     "ve-gymdrift"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Flere plasser, men enda flere eldre",
+   "kind": "analyse",
+   "text": "SSB venter {pop:80+:2030} innbyggere på 80 år og eldre i 2030, mot {pop:80+:2026} nå. Kommunens egen tabell viser at dekningen synker fram til da, også med nybygget. Neste økning ligger først etter 2030. Årene imellom må hjelp hjemme bære mer.",
+   "facts": [
+    "ve-dekning",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Dere har funnet veier til fagfolk som virker",
+   "kind": "analyse",
+   "text": "Innleide leger koster nær tjue millioner kroner i 2026. Men legevaktstillinger der legen jobber i perioder, ga mange søkere. Kommunen er også med i Menn i helse, som gir fagbrev til arbeidssøkende. Det trengs: tallet på sysselsatte er ventet å falle.",
+   "facts": [
+    "ve-leger",
+    "ve-turnus",
+    "ve-menn",
+    "tf"
+   ]
+  },
+  {
+   "title": "Gjeld bygges fortere enn hus kan holdes ved like",
+   "kind": "analyse",
+   "text": "Gjelden er {key:net_loan_debt:2025} prosent av inntektene, mot {land:net_loan_debt:2025} i landet. Samtidig venter kommunen at etterslepet på bygg og veier øker. Nye bygg konkurrerer altså med de gamle om de samme driftspengene.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "ve-etterslep",
+    "ve-veg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal skje om Fredlundskogen er ferdig før pengene kommer?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Nettsiden sier våren 2028, planen sier 2029. Et ferdig bygg som venter, koster penger uten å hjelpe noen.",
+    "facts": [
+     "ve-ferdig",
+     "ve-drift"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Regn ut hva det koster å åpne de nye plassene i 2028",
+     "gives": "Dere kan velge med tallene foran dere.",
+     "costs": "Overskuddet er lite, så det må finnes dekning.",
+     "facts": [
+      "ve-pluss",
+      "ve-drift"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Flytt dagens plasser først, og start oppussingen av Vefsn sykehjem tidligere",
+     "gives": "Bygget brukes, og neste trinn kan komme før.",
+     "costs": "Flere lån tidligere enn planlagt.",
+     "facts": [
+      "ve-flytt",
+      "ve-tiar"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Begynn å rekruttere og lære opp folk alt i 2027",
+     "gives": "Folk er på plass når døren åpner.",
+     "costs": "Lønn løper før plassene er i bruk.",
+     "facts": [
+      "ve-menn",
+      "ve-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal Gymnaset koste i drift, og hva kan dere gi slipp på?",
+   "when": "Når forprosjektet legges fram",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunestyret vil vite hva samling kan spare, og hvilke arealer som kan selges. Det avgjør om huset letter eller tynger budsjettet.",
+    "facts": [
+     "ve-gymmandat",
+     "ve-gymdrift"
+    ]
+   },
+   "options": [
+    {
+     "field": "Kultur",
+     "title": "Åpne aulaen og ett tilbud først",
+     "gives": "Liv i sentrum tidlig, og dere lærer underveis.",
+     "costs": "Det meste av huset står tomt lenger.",
+     "facts": [
+      "ve-gymmandat"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Bind hver flytting til at et annet lokale selges eller sies opp",
+     "gives": "Færre bygg å varme og holde ved like.",
+     "costs": "Noen mister et sted de er glad i.",
+     "facts": [
+      "ve-gymmandat",
+      "ve-etterslep"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "La lag og foreninger være med på å planlegge og drive",
+     "gives": "Flere eier huset, og det brukes på kveldstid.",
+     "costs": "Avhenger av at folk orker over tid.",
+     "facts": [
+      "ve-gymmandat"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ny taksering av alle eiendommer, eller justering av de gamle takstene?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Dagens takster gjelder til og med 2028. Kommunen lover en egen sak i 2027.",
+    "facts": [
+     "ve-takst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Juster takstene fra kontoret",
+     "gives": "Raskt og billig.",
+     "costs": "Gamle feil blir med videre.",
+     "facts": [
+      "ve-takst"
+     ]
+    },
+    {
+     "field": "Rettferd",
+     "title": "Takser alt på nytt",
+     "gives": "Like hus får likere skatt.",
+     "costs": "Koster mer, og noen får en høyere regning.",
+     "facts": [
+      "ve-takst"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Vis bedriftene samlet hva sats og takst gjør med regningen før dere velger",
+     "gives": "Færre overraskelser når satsen også øker.",
+     "costs": "Tar tid i et travelt valgår.",
+     "facts": [
+      "ve-takst",
+      "ve-skattopp",
+      "valg"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyrets liste over kutt ligger som et bilde i dokumentet. Vi har lest den, men programmet vårt kan ikke kontrollere den. Der står fortsatt to årsverk mindre i sykehjem og legetjeneste, mens kuttet i hjemmetjenesten ikke står der.",
+  "Vi vet ikke om våren 2028 eller 2029 er riktig for Fredlundskogen. Kommunens egne sider sier ulikt."
+ ],
+ "own_facts": {
+  "ve-ferdig": {
+   "source": "ve-nytt",
+   "statement": "Kommunens nettside skriver i desember 2026 at utbyggingen på Fredlundskogen er i gang, og at den er ventet ferdig våren 2028.",
+   "quotes": [
+    "Prosjektet er ventet å være ferdig til våren i 2028, og for et par uker siden startet arbeidet på tomta opp.",
+    "omfatter 48 nye sykehjemsplasser og en avdeling med dagtilbud for 25 daglige brukere"
+   ]
+  },
+  "ve-drift": {
+   "source": "ve-plan",
+   "statement": "Planen regner med at utvidelsen er klar til bruk i 2029, og gir fra da driftsmidler til åtte flere plasser enn i dag.",
+   "quotes": [
+    "dette året bevilges driftsmidler til 8 nye",
+    "skal være klar til bruk i 2029 og fra og med"
+   ]
+  },
+  "ve-flytt": {
+   "source": "ve-plan",
+   "statement": "Planen er å flytte avdelinger fra Vefsn sykehjem og Parken til Fredlundskogen, og så pusse opp rommene som blir ledige.",
+   "quotes": [
+    "er at avdelinger flyttes fra avdelinger ved",
+    "planmessig oppgradering av beboerrom i"
+   ]
+  },
+  "ve-dekning": {
+   "source": "ve-plan",
+   "statement": "Kommunens framskriving viser lavere sykehjemsdekning for innbyggere over 80 år i 2030 enn i 2026, også når åtte nye plasser er regnet med. Neste økning kommer i 2031.",
+   "quotes": [
+    "2029 Fredlundskogen tas i bruk, 8",
+    "2030  131  1 059  12,37 %",
+    "Tabell 7.3b Sykehjems dekning.  2026  123  900  13,67 %",
+    "2031 Nyeste rom PBS 3. etg tas i"
+   ]
+  },
+  "ve-folk": {
+   "source": "ve-plan",
+   "statement": "Kommunen skriver at det vanskeligste med flere plasser er å betale driften og å rekruttere ansatte med riktig kompetanse.",
+   "quotes": [
+    "låneopptak, men den største utfordringen",
+    "er å finansiere driften og å rekruttere"
+   ]
+  },
+  "ve-tiar": {
+   "source": "ve-plan",
+   "statement": "Tiårsplanen har oppussing og utvidelse av Vefsn sykehjem i tre trinn, med lån etter 2030.",
+   "quotes": [
+    "Vefsn sykehjem i tre trinn. De to første er",
+    "renovering av eksisterende del og sist er"
+   ]
+  },
+  "ve-pluss": {
+   "source": "ve-plan",
+   "statement": "Kommunestyret vedtok budsjettet i desember 2026. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er et lite pluss i 2027.",
+   "quotes": [
+    "Kommunestyres behandling av sak 130/2026 i møte 16.12.2026",
+    "ND i %  -0,67 %  0,24 %  0,21 %  0,36 %  0,86 %  1,04 %"
+   ]
+  },
+  "ve-minus": {
+   "source": "ve-plan",
+   "statement": "Kommunen har hatt negative regnskapsresultater de siste tre årene, og prognosen for 2026 peker mot underskudd.",
+   "quotes": [
+    "Kommunen har i de tre siste årene hatt",
+    "negative regnskapsresultater og",
+    "prognosene for 2026 peker i retning av"
+   ]
+  },
+  "ve-regler": {
+   "source": "ve-pres",
+   "statement": "Ved utgangen av 2025 var ingen av kommunens økonomiske måltall der de skulle være.",
+   "quotes": [
+    "Ved utgangen av 2025 er ingen av måltallene der de skal være."
+   ]
+  },
+  "ve-renter": {
+   "source": "ve-plan",
+   "statement": "Renteutgiftene øker med om lag en firedel fra budsjettet for 2026 til budsjettet for 2027.",
+   "quotes": [
+    "Renteutgifter  107 316  105 869  132 484  137 870  134 544  132 524"
+   ]
+  },
+  "ve-rentetro": {
+   "source": "ve-plan",
+   "statement": "Planen bygger på at renten ikke skal opp. Den samme forutsetningen har feilet de to siste årene.",
+   "quotes": [
+    "innebærer at denne planen bygger på at",
+    "renten ikke skal opp i perioden. De to siste",
+    "årene har imidlertid denne forutsetningen"
+   ]
+  },
+  "ve-skatt": {
+   "source": "ve-plan",
+   "statement": "Kommunestyret vedtok høyere generell sats for eiendomsskatt i 2027 enn i 2026. Den gjelder blant annet næringseiendom, kraftproduksjon og kraftnett.",
+   "quotes": [
+    "Skatten skrives ut generelt med 5,6 promille",
+    "Den generelle eiendomsskatten er 4,6",
+    "næringseiendom, kraftproduksjon,"
+   ]
+  },
+  "ve-skattopp": {
+   "source": "ve-plan",
+   "statement": "Satsen skal opp med inntil én promille hvert år til den når lovens høyeste sats.",
+   "quotes": [
+    "skal med en promille for hvert år opp til",
+    "lovens høyeste sats på 7 promille. Dette gir"
+   ]
+  },
+  "ve-bolig": {
+   "source": "ve-plan",
+   "statement": "For boliger og fritidsboliger er satsen og bunnfradraget uendret.",
+   "quotes": [
+    "For boliger og fritidsboliger foreslås ingen",
+    "Skatten skrives ut med 4,0 promillen for (bebygde) boliger og fritidsboliger"
+   ]
+  },
+  "ve-takst": {
+   "source": "ve-plan",
+   "statement": "Dagens takster gjelder for 2019 til 2028. I 2027 kommer en egen sak om ny taksering, der kommunen også vurderer å justere dagens takster i stedet.",
+   "quotes": [
+    "Dagens takster gjelder for perioden 2019-",
+    "2029. Det vil i løpet av 2027 komme en",
+    "Vurdering om kontorjustering av",
+    "istedenfor ny taksering."
+   ]
+  },
+  "ve-gym": {
+   "source": "ve-plan",
+   "statement": "Kommunestyret ber om et forprosjekt for Kulturgymnaset, med bibliotek, kulturskole og voksenopplæring.",
+   "quotes": [
+    "Kommunestyret ber kommunedirektøren igangsette et forprosjekt for etablering av",
+    "flytte biblioteket til Gymnaset",
+    "flytte kulturskolen til musikkbygget",
+    "flytte voksenopplæringen til Gymnaset"
+   ]
+  },
+  "ve-gymmandat": {
+   "source": "ve-plan",
+   "statement": "Forprosjektet skal se på trinnvis utvikling, bruk av aulaen, frivillige, driftskostnader, gevinster ved samling og salg av andre arealer.",
+   "quotes": [
+    "mulighetene for en trinnvis utvikling av Kulturgymnaset",
+    "nødvendige investeringer og fremtidige driftskostnader",
+    "mulighetene for frigjøring og salg av andre kommunale arealer",
+    "legge til rette for involvering av frivillige i alle aldre",
+    "ta i bruk aulaen som arena"
+   ]
+  },
+  "ve-gymkjop": {
+   "source": "ve-plan",
+   "statement": "Kommunestyret har vedtatt å kjøpe Mosjøen videregående skole, og kjøpet er foreslått betalt med lån.",
+   "quotes": [
+    "Kommunestyret fattet i sak 94/26 vedtak",
+    "om å erverve Mosjøen videregående skole",
+    "foreslås i sin helhet finansier med lån."
+   ]
+  },
+  "ve-gymdrift": {
+   "source": "ve-plan",
+   "statement": "Driftskostnaden for gymnaset i planen er et minste anslag for strøm og forsikring på et tomt bygg, og er svært usikker.",
+   "quotes": [
+    "Mosjøen gymnas er et minimums anslag",
+    "på strøm og forsikring på et tomt bygg og",
+    "er beheftet med stor usikkerhet."
+   ]
+  },
+  "ve-leger": {
+   "source": "ve-plan",
+   "statement": "Kommunen venter å bruke om lag nitten millioner kroner på innleide leger i 2026.",
+   "quotes": [
+    "2026  16 219 000  2 944 000  19 163 000"
+   ]
+  },
+  "ve-turnus": {
+   "source": "ve-plan",
+   "statement": "Legevaktsleger i intervallturnus, der de jobber i perioder, har gitt gode erfaringer og mange søkere.",
+   "quotes": [
+    "Erfaringene så langt er gode, og ordningen",
+    "resultert i et høyt antall søkere med god"
+   ]
+  },
+  "ve-menn": {
+   "source": "ve-menn",
+   "statement": "Menn i helse Nordland søker sammen med kommunen etter arbeidssøkende menn som vil ta fagbrev som helsefagarbeider. Infomøtet er 3. februar 2027.",
+   "quotes": [
+    "søker nå etter arbeidssøkende menn som tilbys en unik mulighet til å ta fagbrev som helsefagarbeider",
+    "infomøte på Nav Vefsn 3. februar 2027"
+   ]
+  },
+  "ve-etterslep": {
+   "source": "ve-plan",
+   "statement": "Med dagens budsjett venter kommunen at etterslepet på vedlikehold av bygg øker.",
+   "quotes": [
+    "forventes vedlikeholdsetterslepet å øke og"
+   ]
+  },
+  "ve-veg": {
+   "source": "ve-plan",
+   "statement": "Etterslepet på veier, bruer og annet er betydelig, og ventes å øke.",
+   "quotes": [
+    "Vedlikeholdsetterslepet på veger, bruer,",
+    "ramme forventes etterslepet å øke."
+   ]
+  }
+ },
+ "own_sources": {
+  "ve-plan": {
+   "publisher": "Vefsn kommune",
+   "title": "Økonomiplanen 2027–2030, vedtatt av kommunestyret 16. desember 2026",
+   "url": "https://www.vefsn.kommune.no/download/18.8a840121a27429f01712b0/1797588662894/%C3%98konomiplanen%202027-2030%20-%20vedtatt%20KST%20sak%20130%20%C3%A5r%202026.pdf",
+   "read_on": "2026-12-24"
+  },
+  "ve-pres": {
+   "publisher": "Vefsn kommune",
+   "title": "Økonomiplan 2027–2030, kommunedirektørens presentasjon",
+   "url": "https://www.vefsn.kommune.no/download/18.8b0af3e1a1a1a222c124ab/1793960277334/%C3%98konomiplan%202027-2030%20presentasjon%20K%20dir.pptx",
+   "read_on": "2026-12-24"
+  },
+  "ve-nytt": {
+   "publisher": "Vefsn kommune",
+   "title": "I full gang på Fredlundskogen, 15. desember 2026",
+   "url": "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-15-i-full-gang-pa-fredlundskogen",
+   "read_on": "2026-12-24"
+  },
+  "ve-menn": {
+   "publisher": "Vefsn kommune",
+   "title": "Menn søkes, 16. desember 2026",
+   "url": "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-16-menn-sokes",
+   "read_on": "2026-12-24"
+  }
+ }
+}

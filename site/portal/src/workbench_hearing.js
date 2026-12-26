@@ -8,14 +8,14 @@ const hearingAnswer = (() => {
   const FACT = "Fakta", OWN = "Vår tekst";
   // The consultation in the same few fields, whether it is a committee's or a ministry's. `now` is the reader's own clock.
   function matterOf(h, now) {
-    const storting = !!h.cases, title = storting ? h.cases[0].title : h.title, ref = { publisher: storting ? "Stortinget" : "regjeringen.no", title: storting ? "Høring i " + lowerFirst(h.committee || "komiteen") + ": " + title : title, url: h.url, date: (storting ? "" : "Lagt ut " + day(h.published) + ". ") + NOT_DATED };
+    const storting = !!h.cases, title = storting ? h.cases[0].title : h.title, ref = { publisher: storting ? "Stortinget" : "regjeringen.no", title: storting ? "Høring i " + lowerFirst(h.committee || "komiteen") + ": " + title : title, url: h.url, date: (storting ? "" : "Lagt ut " + day(h.published) + ". ") + (h.list_saved ? "Fra listen hos regjeringen.no, lagret " + day(h.list_saved) : NOT_DATED) };
     const facts = storting ? [h.cases.map((c, i) => (i ? "Høringen gjelder også: " : (h.committee || "En komité i Stortinget") + (h.written ? " ber om skriftlige innspill til: " : " holder muntlig høring om: ")) + "«" + c.title + "»" + (c.reference ? ", " + c.reference : "") + "."),
       !h.written && h.start ? ["Høringen holdes " + day(h.start) + "." + (h.request_deadline ? (Date.parse(h.request_deadline) >= now ? " Fristen for å be om å delta er " : " Fristen for å be om å delta var ") + dayAndHour(h.request_deadline) + "." : "")] : []].flat()
-      : [h.summary ? "Om høringen, med avsenderens egne ord: «" + h.summary + "»" : "Høringen «" + h.title + "» er lagt ut på regjeringen.no."];
-    const end = storting ? hearingEnd(h) : null, late = !!end && Date.parse(end) < now;
+      : [h.summary ? "Om høringen, med avsenderens egne ord: «" + h.summary + "»" : h.ministry ? h.ministry + " har sendt ut høringen «" + h.title + "»." : "Høringen «" + h.title + "» er lagt ut på regjeringen.no."];
+    const end = hearingEnd(h), late = !!end && endIsOver(end, now), answers = h.written || !storting;
     // The day an oral hearing is held is not a deadline, and is never called one.
-    const whenIs = !end || h.written ? "Frist" : h.input_deadline ? "Frist for skriftlig innspill" : late ? "Høringen ble holdt" : "Høringen holdes";
-    return { whenIs, title, facts: facts.map(text => ({ label: FACT, text, refs: [ref] })), end: end ? { label: FACT, text: (h.input_deadline ? (h.written ? "Fristen for innspill" : "Fristen for skriftlig innspill") : "Dagen for høringen") + (late ? " var " : " er ") + dayAndHour(end) + ".", refs: [ref] } : null, late, cancelled: !!h.cancelled, url: h.url, laws: (h.laws || []).filter(l => l.duty_sections), storting };
+    const whenIs = !end || answers ? "Frist" : h.input_deadline ? "Frist for skriftlig innspill" : late ? "Høringen ble holdt" : "Høringen holdes";
+    return { whenIs, title, facts: facts.map(text => ({ label: FACT, text, refs: [ref] })), end: end ? { label: FACT, text: (h.input_deadline || !storting ? (answers ? "Fristen for innspill" : "Fristen for skriftlig innspill") : "Dagen for høringen") + (late ? " var " : " er ") + dayAndHour(end) + ".", refs: [ref] } : null, late, cancelled: !!h.cancelled, url: h.url, laws: (h.laws || []).filter(l => l.duty_sections), storting };
   }
   const empty = () => ({ v: 1, area: "", kommune: "", duties: [], from: "", when: "", answer: "", partners: "", why: "", view: "", gives: "", costs: "", changes: "" });
   const missingOf = (m, s) => [s.answer ? null : "Dere har ikke valgt om dere vil svare.", m.end || s.when.trim() ? null : "Fristen er ikke fylt ut.", s.from.trim() ? null : "Avsender er ikke fylt ut.", s.answer === "no" ? null : !s.view ? "Dere har ikke valgt hva dere mener." : null].filter(Boolean);
@@ -42,7 +42,7 @@ const hearingAnswer = (() => {
     duties(s, workbench.lawNames(m), s.area || m.laws.length ? "Vi har ikke lest etter mulige plikter i lovene." : "Tjenesteområde er ikke valgt, så mulige plikter i loven er ikke med.");
     head("USIKKERHET");
     if (m.figures) p("Framskrivingen av innbyggere er usikker, mest for små kommuner.");
-    p("Selve høringsnotatet er ikke lest av Lovgraf Norge. Kontroller mot det før svaret sendes.");
+    p("Selve høringsnotatet er ikke lest av Forvaltningstvilling Norge. Kontroller mot det før svaret sendes.");
     p("Opplysninger kan mangle eller være endret. Kontroller kildene før svaret sendes.");
     return list();
   }

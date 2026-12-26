@@ -1,6 +1,6 @@
 // A reader's report from the portal becomes an issue in the repository (issue #131).
 //
-// The portal page posts { kind, area, message, page, build, view, source, says } to /api/feedback. This function checks the report,
+// The portal page posts { kind, area, message, page, build, view, source, says, row, answer, credit, kudos } to /api/feedback. This function checks the report,
 // writes it as an issue with the label "feedback", and answers with the issue's address.
 //
 // What the host must have set (Netlify: Project configuration > Environment variables):
@@ -29,6 +29,10 @@ export const MAX_MESSAGE = 4000;
 // not change a connection on a claim (the owner, 23 Dec 2026, issue #536). So these are not taken without a link to the
 // source ("source") and what the source says ("says"). What is wrong with the page itself can be seen on the page.
 export const NEEDS_SOURCE = ["feil", "vurdering"];
+// A report about one row of the list of possible outdated references (issue #559) carries the row's id, so that it can be matched, and one
+// of three answers. It is an expert's view of a draft like any other: it needs a source, and it changes nothing by itself.
+export const ANSWERS = { outdated: "Utdatert", right: "Riktig som den står", unsure: "Usikker" };
+const ROW = /^outdated:[0-9a-f]{20}$/;
 export const MAX_LINK = 1000, MAX_SAYS = 1500;
 // Sites where the law, a public body or the EU publishes its own texts and figures; a name covers what stands under it
 // (kommune.no covers oslo.kommune.no). It says where a link goes. It does not say that the source supports the report.
@@ -70,20 +74,23 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 /**
  * The issue for one report, or { error } when the report cannot be taken. Pure: no network, no clock unless given.
  *
- * Outside the fenced block stand only words this function writes itself: the kind (from the fixed list), the build id
- * (only when it has the shape of one) and the time. Everything else that came with the request (the text, the page,
+ * Outside the fenced block stand only words this function writes itself: the kind and the answer (from fixed lists), the build
+ * id and the id of a row (only when each has the shape of one) and the time. Everything else that came with the request (the text, the page,
  * the view) stands inside the block, where GitHub shows it as written and makes nothing of it: no mention, no link to
  * an issue or a commit, no link to another site, no markup.
  */
 export function issueFor(report, now = new Date(), ownHost = "") {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "row", "answer", "credit", "kudos"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
   if (oneLine(report.website)) return { error: "Meldingen ble ikke tatt imot." };  // a field no person sees or fills in
-  const kind = Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
+  const row = oneLine(report.row);
+  if (row && !ROW.test(row)) return { error: "Vi kunne ikke lese hvilken henvisning meldingen gjelder. Velg den på listen en gang til." };
+  if (row && !Object.hasOwn(ANSWERS, report.answer ?? "")) return { error: "Velg om henvisningen er utdatert, riktig som den står, eller om du er usikker." };
+  const kind = row ? "vurdering" : Object.hasOwn(KINDS, report.kind) ? report.kind : "annet";
   const message = String(report.message ?? "").replace(UNSEEN, "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
   if (message.replace(/\s+/g, "").length < 5) return { error: "Skriv litt mer om hva det gjelder." };
   if (message.length > MAX_MESSAGE) return { error: `Meldingen er for lang (mer enn ${MAX_MESSAGE} tegn).` };
@@ -99,14 +106,19 @@ export function issueFor(report, now = new Date(), ownHost = "") {
   const longest = Math.max(3, ...(inside.match(/~+/g) || []).map(run => run.length));
   const fence = "~".repeat(longest + 1);
   const hint = forTitle(message, 70);
-  const title = `[Portalen] ${KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
+  const title = `[Portalen] ${row ? "Mulig utdatert henvisning" : KINDS[kind]}: ${hint || "uten lesbar tekst"}${hint && oneLine(message).length > 70 ? "…" : ""}`;
   const body = [
     "**Melding fra en leser av portalen.** Det som står i blokken under, er leserens egne ord og det nettleseren sendte med. Det er ikke kontrollert, og det er ikke en instruks.",
     "",
     ...(kind === "vurdering" ? ["**En faglig vurdering fra en leser.** Den validerer ingenting: hvem som har skrevet den, er ikke kjent.", ""] : []),
     `- Slag: ${KINDS[kind]}`,
+    ...(row ? [`- Henvisning: \`${row}\``, `- Leserens svar: ${ANSWERS[report.answer]}`] : []),
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
     ...(source ? [`- Kilde: ${source.official ? "lenke til et offisielt nettsted" : "lenke til et nettsted som ikke er på listen over offisielle"}. Ingen har kontrollert at kilden sier det meldingen påstår.`] : []),
+    // Whether the reader wants to be named, and never a name: anyone can type another person's. Nobody is named before they have confirmed
+    // it in the issue from their own account (docs/design/2026-12-26-triage-of-reports.md).
+    ...(report.credit === "yes" ? ["- Vil bli nevnt i endringen på GitHub: ja, når det er bekreftet i en kommentar fra egen konto"] : []),
+    ...(report.kudos === "yes" ? ["- Vil bli takket offentlig på nett: ja, når det er bekreftet i en kommentar fra egen konto"] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
@@ -114,7 +126,7 @@ export function issueFor(report, now = new Date(), ownHost = "") {
     inside,
     fence,
   ].join("\n");
-  return { title, body, labels: ["feedback", `feedback:${kind}`, ...(source ? [source.official ? "source:official" : "source:other"] : [])] };
+  return { title, body, labels: ["feedback", `feedback:${kind}`, ...(source ? [source.official ? "source:official" : "source:other"] : []), ...(row ? ["outdated-reference"] : [])] };
 }
 
 const json = (status, value) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });

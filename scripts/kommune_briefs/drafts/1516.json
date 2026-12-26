@@ -1,0 +1,553 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Økonomien er på bedring, men sparepengene når trolig ikke målet deres før 2030.",
+  "facts": [
+   "ul-fond",
+   "ul-prognose"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen ventet i høst å styrke disposisjonsfondet, kommunens sparepenger, med om lag femten millioner kroner i 2026. Det er likevel ikke nok til å nå målet i løpet av planen.",
+   "facts": [
+    "ul-prognose",
+    "ul-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto lånegjeld var {key:net_loan_debt:2025} prosent av inntektene i 2025, mot {land:net_loan_debt:2025} i landet. Mye av gjelden er sikret mot høyere rente.",
+   "facts": [
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025",
+    "ul-rente"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "11. februar 2027 velger dere om Ulstein skal forhandle om en ny kommune med Herøy og Sande. Svaret virker inn på planene om nytt rådhus.",
+   "facts": [
+    "ul-feb",
+    "ul-radhus"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ny barnehage",
+   "when": "2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Gravingen på Sundgotmarka startet høsten 2026. Barnehagen skal erstatte Hasund barnehage. Kontrakt for selve bygget er planlagt rundt januar 2027.",
+    "facts": [
+     "ul-bhg",
+     "ul-bhgstart"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det er den største enkeltinvesteringen i planen. Prisen på kontrakten avgjør om den vedtatte rammen holder.",
+    "facts": [
+     "ul-bhgtab",
+     "ul-bhg"
+    ]
+   }
+  },
+  {
+   "title": "Høyere eiendomsskatt",
+   "when": "Fra 2028",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren foreslo samme sats i 2027 som i 2026, og en høyere sats fra 2028.",
+    "facts": [
+     "ul-skatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Planen regner alt med de ekstra pengene. Sier dere nei senere, må dere finne beløpet et annet sted.",
+    "facts": [
+     "ul-skatt",
+     "ul-skattinn"
+    ]
+   }
+  },
+  {
+   "title": "Felles økonomikontor",
+   "when": "Fra 1. januar 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Ulstein skal være vertskommune for økonomiarbeidet i Herøy, Sande og Ulstein. Hareid skal bli med fra 2028. Alle fire må godkjenne avtalen.",
+    "facts": [
+     "ul-okkontor"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere får et større fagmiljø, men også ansvar for at naboene får tall i tide. Avtal hva som går først når det haster.",
+    "facts": [
+     "ul-okkontor",
+     "ul-vert"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Et nytt rådhus kan bli tegnet for feil kommune",
+   "kind": "analyse",
+   "text": "Planen har penger til oppstart av nytt rådhus i 2030. Før sommeren 2027 kan det være avgjort om Ulstein skal bli del av en ny kommune. Da kan behovet for kontorer bli et annet.",
+   "facts": [
+    "ul-radhus",
+    "ul-faser"
+   ]
+  },
+  {
+   "title": "Få sykehjemsplasser gjør dere avhengige av folk",
+   "kind": "analyse",
+   "text": "En mindre andel på 80 år og eldre bor på institusjon enn i landet, og flere får hjelp hjemme. Det krever fast bemanning. Samtidig er det ventet at færre sysselsatte vil bo i kommunen.",
+   "facts": [
+    "inst",
+    "hjemme",
+    "ul-bolig",
+    "tf"
+   ]
+  },
+  {
+   "title": "Flere små barn nå, men ikke nødvendigvis senere",
+   "kind": "analyse",
+   "text": "Kommunen talte flere barn i barnehagealder i 2026 enn året før. SSB venter {pop:1-5:2030} barn fra 1 til 5 år i 2030, mot {pop:1-5:2026} i 2026. Rom som kan brukes til mer, gjør dere tryggere.",
+   "facts": [
+    "ul-barn",
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "ul-bhg"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Vil dere forhandle om en ny kommune?",
+   "when": "11. februar 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Rapporten gir ingen konklusjon. En ny kommune får et eget tilskudd i mange år, men overtar gjelden i alle tre kommunene.",
+    "facts": [
+     "ul-konkl",
+     "ul-tilskudd",
+     "ul-gjeldny"
+    ]
+   },
+   "options": [
+    {
+     "field": "Styring",
+     "title": "Forhandle, og si tidlig hva som er viktigst for Ulstein",
+     "gives": "Folk får en konkret avtale å stemme over.",
+     "costs": "Tar tid fra ledere som også skal starte felles økonomikontor.",
+     "facts": [
+      "ul-faser",
+      "ul-okkontor"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Bli egen kommune og del flere oppgaver",
+     "gives": "Ulstein styrer selv og kan bygge på avtaler som finnes.",
+     "costs": "Rapporten mener det er begrenset hva mer samarbeid kan gi.",
+     "facts": [
+      "ul-samarb"
+     ]
+    },
+    {
+     "field": "Innbyggere",
+     "title": "Bruk svarene fra folk og næringsliv til å sette krav",
+     "gives": "Dere ser hva folk er redde for å miste.",
+     "costs": "Næringslivet har frist 22. januar, så det blir kort tid.",
+     "facts": [
+      "ul-nering",
+      "ul-feb"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får dere nok folk til omsorgen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2040} i 2040. Kommunen skriver selv at den går tom for folk før den går tom for penger.",
+    "facts": [
+     "pop:80+:2026",
+     "pop:80+:2040",
+     "ul-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Vurder å samle små bofellesskap i Skollebakken",
+     "gives": "Lettere å ha nok fagfolk på vakt.",
+     "costs": "Beboere må flytte, og hver av dem må få et minst like godt tilbud.",
+     "facts": [
+      "ul-petter"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi folk utenfor arbeidslivet en vei inn i omsorgen",
+     "gives": "Flere kan få jobb der de bor.",
+     "costs": "De som er på jobb, må bruke tid på opplæring.",
+     "facts": [
+      "ul-utenfor",
+      "ul-folk"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Velg journalsystem som passer med sensorer og KI",
+     "gives": "Kan gi mindre skriving og færre unødige turer.",
+     "costs": "Et bytte tar tid, og ansatte må sjekke det KI skriver.",
+     "facts": [
+      "ul-epj"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva gjør dere med rådhuset?",
+   "when": "Før planen for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen mener det koster omtrent like mye å kjøpe, bygge eller pusse opp. Nytt rådhus og ny kirke utfordrer kommunens egen regel for investeringer.",
+    "facts": [
+     "ul-radhuspris",
+     "ul-radhus"
+    ]
+   },
+   "options": [
+    {
+     "field": "Tid",
+     "title": "Vent med å velge løsning til kommunevalget er avklart",
+     "gives": "Dere slipper å tegne et bygg som ikke passer.",
+     "costs": "Det gamle rådhuset må holdes i stand lenger.",
+     "facts": [
+      "ul-faser",
+      "ul-radhuspris"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Se først etter ledig plass i bygg dere eier",
+     "gives": "Kan bli rimeligere enn et nytt bygg.",
+     "costs": "Ansatte kan bli spredt på flere steder.",
+     "facts": [
+      "ul-ledig"
+     ]
+    },
+    {
+     "field": "Arbeidsform",
+     "title": "Regn på delte plasser og mer digital hjelp",
+     "gives": "Mindre areal å bygge, varme og vaske.",
+     "costs": "Noen trenger fast plass og et sted å møte innbyggere.",
+     "facts": [
+      "ul-radhuspris",
+      "ul-ledig"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunestyret skulle vedta budsjettet 10. desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på kommunedirektørens forslag.",
+  "Teksten om rådhuset sier bygging i 2028, mens tabellen har oppstart i 2030 og mer i 2031. Vi har brukt tabellen.",
+  "Avtalen om økonomikontoret har vi lest i vedtaket fra Sande, ikke fra Ulstein."
+ ],
+ "own_facts": {
+  "ul-fond": {
+   "source": "ul-status",
+   "statement": "Kommunen skriver at det som er satt av i planen, i utgangspunktet ikke er nok til å nå måltallet for disposisjonsfondet ved utgangen av 2030.",
+   "quotes": [
+    "I utgangspunktet er det likevel ikkje nok til at kommunen når måltalet for fondets størrelse ved utgangen av økonomiplanperioden."
+   ]
+  },
+  "ul-prognose": {
+   "source": "ul-status",
+   "statement": "Kommunen ventet at disposisjonsfondet ville bli styrket med om lag femten millioner kroner i 2026.",
+   "quotes": [
+    "Det er venta at disposisjonsfondet vil bli styrka med om lag 15 mill.kr. i 2026"
+   ]
+  },
+  "ul-rente": {
+   "source": "ul-status",
+   "statement": "Store deler av gjelden er rentesikret lenger enn økonomiplanen varer.",
+   "quotes": [
+    "Dette gjer at store deler av gjelda er rentesikra godt ut over økonomiplanperioden."
+   ]
+  },
+  "ul-barn": {
+   "source": "ul-status",
+   "statement": "Det var flere barn i barnehagealder i juli 2026 enn på samme tid året før.",
+   "quotes": [
+    "det per 1.7.2026 er 28 fleire barn i barnehagealder enn på same tidspunkt i fjor"
+   ]
+  },
+  "ul-skatt": {
+   "source": "ul-esk",
+   "statement": "Administrasjonen foreslo uendret sats for eiendomsskatt i 2027 og en høyere sats fra 2028 til 2030.",
+   "quotes": [
+    "Sats | 1,5 ‰ | 1,75 ‰ | 1,75 ‰ | 1,75 ‰"
+   ]
+  },
+  "ul-skattinn": {
+   "source": "ul-bud",
+   "statement": "Inntekten fra eiendomsskatt øker fra 2028 i tabellene i forslaget.",
+   "quotes": [
+    "Eigedomsskatt | -12 567 | -13 100 | -13 550 | -15 650 | -15 650 | -15 650"
+   ]
+  },
+  "ul-vert": {
+   "source": "ul-bud",
+   "statement": "Forslaget oppretter et eget område i budsjettet for samarbeid der Ulstein er vertskommune.",
+   "quotes": [
+    "godkjenner oppretting av kommunalområdet «Vertskommunesamarbeid» for interkommunale samarbeid der Ulstein kommune er vertskommune"
+   ]
+  },
+  "ul-bhg": {
+   "source": "ul-inv",
+   "statement": "Sundgotmarka barnehage skal erstatte Hasund barnehage. Kommunen har vedtatt en kostnadsramme, og venter å ta bygget i bruk i andre kvartal 2028.",
+   "quotes": [
+    "som erstattar dagens Hasund barnehage",
+    "med planlagd kontrahering rundt januar 2027",
+    "barnehagen er venta å kunne takast i bruk i andre kvartal 2028",
+    "Vedteken kostnadsramme er 70 mill. kroner inkl. mva."
+   ]
+  },
+  "ul-bhgtab": {
+   "source": "ul-inv",
+   "statement": "Nye Sundgotmarka barnehage har det største beløpet av enkeltprosjektene i planen for 2027 til 2030.",
+   "quotes": [
+    "Eigedom - Nye sundgotmarka barnehageLenke åpnes i Sprettoppvindu | 34 000 | 10 000 | 0 | 0 | 44 000"
+   ]
+  },
+  "ul-bhgstart": {
+   "source": "ul-spade",
+   "statement": "Grunnarbeidet for barnehagen startet i september 2026.",
+   "quotes": [
+    "Denne dagen markerer starten på grunnarbeidet"
+   ]
+  },
+  "ul-radhus": {
+   "source": "ul-kort",
+   "statement": "I slutten av planen ligger mulig oppstart av ny kirke og nytt rådhus. Kommunen skriver at de klart utfordrer handlingsregelen for investeringer.",
+   "quotes": [
+    "I slutten av økonomiplanperioden er det lagt inn mogleg oppstart av to større prosjekt, Ulstein nye kyrkje og nytt rådhus.",
+    "Prosjekta vil utfordre klart handlingsregelen vi har kring investeringar."
+   ]
+  },
+  "ul-radhuspris": {
+   "source": "ul-inv",
+   "statement": "Et prosjekt ser på nye lokaler for administrasjonen. Kommunen vurderer at det koster omtrent like mye å kjøpe, bygge eller renovere.",
+   "quotes": [
+    "Vurderingane er at kostnaden for å kjøpe, bygge eller renovere vil ha omtrent like store kostnadar."
+   ]
+  },
+  "ul-ledig": {
+   "source": "ul-kort",
+   "statement": "Kommunen vil bruke ledig plass i bygg den har, før den bygger nytt.",
+   "quotes": [
+    "Vi skal ta i bruk ledig kapasitet i eksisterande bygg før vi bygg nytt."
+   ]
+  },
+  "ul-bolig": {
+   "source": "ul-helse",
+   "statement": "Kommunen skriver at bemannede omsorgsboliger veier opp for få sykehjemsplasser, og at det krever nok fagfolk, fast bemanning og god teknologi.",
+   "quotes": [
+    "kompenserer for lav dekningsgrad i institusjon",
+    "krevst det forsvarleg kompetansedekking, fast bemanning, og gode teknologiske løysingar"
+   ]
+  },
+  "ul-folk": {
+   "source": "ul-helse",
+   "statement": "Kommunen skriver at den vil gå tom for folk før den går tom for penger.",
+   "quotes": [
+    "Vi vil gå tomt for folk, før vi går tomt for pengar."
+   ]
+  },
+  "ul-petter": {
+   "source": "ul-helse",
+   "statement": "Kommunen nevner som et mulig grep å avvikle små bofellesskap i Petterbakken og tilby beboerne plass i Skollebakken. Det forutsetter et tilbud som er likeverdig eller bedre.",
+   "quotes": [
+    "er eit slikt mogleg grep å avvikle mindre bufellesskap i Petterbakken, og tilby bebuarane nytt butilbod i Skollebakken",
+    "er at det nye bu og tenestetilbodet er likeverdig eller betre"
+   ]
+  },
+  "ul-epj": {
+   "source": "ul-helse",
+   "statement": "Kommunen bør i 2027 starte et mer målrettet arbeid med å velge retning for journalsystemet i helse og omsorg.",
+   "quotes": [
+    "I 2027 bør kommunen starte eit meir målretta arbeid med å avklare kva retning vi skal velje for framtidas journalløysing."
+   ]
+  },
+  "ul-utenfor": {
+   "source": "ul-pol",
+   "statement": "Forslaget har penger hvert år til å ansette og gi arbeidserfaring til noen som står utenfor arbeidslivet.",
+   "quotes": [
+    "som skal gi høve til å rekruttere og å gi arbeidserfaring til nokre av dei som står utanfor arbeidslivet i dag"
+   ]
+  },
+  "ul-okkontor": {
+   "source": "ul-sande",
+   "statement": "Felles økonomiarbeid starter 1. januar 2027 med Herøy, Sande og Ulstein og med Ulstein som vertskommune. Hareid skal bli med fra 2028. Avtalen må godkjennes av alle fire.",
+   "quotes": [
+    "med Ulstein som vertskommune",
+    "Iverksetting av avtalen føreset at avtalen er godkjent av alle dei fire samarbeidskommunane.",
+    "Samarbeidet startar 1. januar 2027 med Herøy, Sande og Ulstein som deltakarar, og vert utvida med Hareid frå 1. januar 2028."
+   ]
+  },
+  "ul-feb": {
+   "source": "ul-ner",
+   "statement": "Kommunestyrene skal 11. februar 2027 ta stilling til om de vil forhandle om en avtale for en mulig ny kommune.",
+   "quotes": [
+    "Den 11. februar 2027 skal kommunestyra ta stilling til om dei ønskjer å gå vidare til forhandlingar om ein intensjonsavtale for ein mogleg ny kommune."
+   ]
+  },
+  "ul-nering": {
+   "source": "ul-ner",
+   "statement": "Næringslivet kan svare på spørsmål om en mulig sammenslåing fram til 22. januar 2027.",
+   "quotes": [
+    "Svarfrist: 22. Januar 2027"
+   ]
+  },
+  "ul-faser": {
+   "source": "ul-fase2",
+   "statement": "Den foreløpige planen er forhandlinger i mars 2027 og folkeavstemning og endelig politisk behandling fra april til juni 2027.",
+   "quotes": [
+    "Fase 3: Forhandling av intensjonsavtale. Mars 2027.",
+    "Fase 4: Folkerøysting, innbyggarmedverknad og endeleg politisk handsaming. April – juni 2027."
+   ]
+  },
+  "ul-konkl": {
+   "source": "ul-hist",
+   "statement": "Telemarksforsking la fram fordeler og ulemper med dagens kommuner uten å komme med noen konklusjon.",
+   "quotes": [
+    "utan at Telemarkforsking kjem med nokon konklusjon"
+   ]
+  },
+  "ul-tilskudd": {
+   "source": "ul-tf",
+   "statement": "En ny kommune får et eget tilskudd som veier opp for tapte inntekter, fullt ut i femten år og så trappet ned over fem år.",
+   "quotes": [
+    "gitt fullt ut i 15 år og deretter trappa ned over fem år."
+   ]
+  },
+  "ul-gjeldny": {
+   "source": "ul-tf",
+   "statement": "En ny kommune overtar forpliktelsene, gjelden og investeringsbehovene i de tre kommunene.",
+   "quotes": [
+    "kommune overta dei økonomiske forpliktingane, gjelda og investeringsbehova i dei tre kommunane."
+   ]
+  },
+  "ul-samarb": {
+   "source": "ul-tf",
+   "statement": "Rapporten mener det er begrenset hva enda mer samarbeid kan gi, fordi mye alt er på plass.",
+   "quotes": [
+    "etablert, er potensialet for ytterlegare gevinstar gjennom samarbeid avgrensa."
+   ]
+  }
+ },
+ "own_sources": {
+  "ul-status": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Status og rammevilkår",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/generic/summary/f9a81af0-7538-48af-b4d5-2e83c20d9ed7-cn",
+   "read_on": "2026-12-24"
+  },
+  "ul-esk": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Eigedomsskatt",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/generic/summary/8cc7b9be-eb68-43be-8b02-ecd8c8594a68-cn",
+   "read_on": "2026-12-24"
+  },
+  "ul-bud": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "ul-inv": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Investeringar i økonomiplanen",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "ul-kort": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Budsjettet i korte trekk",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/generic/summary/introduction/47457325-d264-4891-906f-3e9701c48323-cn",
+   "read_on": "2026-12-24"
+  },
+  "ul-helse": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/budsa/orgstructuremain/3",
+   "read_on": "2026-12-24"
+  },
+  "ul-pol": {
+   "publisher": "Ulstein kommune",
+   "title": "Forslag til budsjett 2027 og økonomiplan 2027–2030: Politisk og administrasjon",
+   "url": "https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030#/budsa/orgstructuremain/1",
+   "read_on": "2026-12-24"
+  },
+  "ul-spade": {
+   "publisher": "Ulstein kommune",
+   "title": "Første spadetak for ny Sundgotmarka barnehage",
+   "url": "https://www.ulstein.kommune.no/aktuelt/forste-spadetak-for-ny-sundgotmarka-barnehage.204055.aspx",
+   "read_on": "2026-12-24"
+  },
+  "ul-ner": {
+   "publisher": "Ulstein kommune",
+   "title": "Kva meiner det lokale næringslivet om ei kommunesamanslåing?",
+   "url": "https://www.ulstein.kommune.no/aktuelt/kva-meiner-det-lokale-naringslivet-om-ei-kommunesamanslaing.206976.aspx",
+   "read_on": "2026-12-24"
+  },
+  "ul-fase2": {
+   "publisher": "Ulstein kommune",
+   "title": "Vidare inn i fase 2",
+   "url": "https://www.ulstein.kommune.no/aktuelt/vidare-inn-i-fase-2.205876.aspx",
+   "read_on": "2026-12-24"
+  },
+  "ul-hist": {
+   "publisher": "Ulstein kommune",
+   "title": "Historisk møte",
+   "url": "https://www.ulstein.kommune.no/aktuelt/historisk-mote.204111.aspx",
+   "read_on": "2026-12-24"
+  },
+  "ul-sande": {
+   "publisher": "Sande kommune",
+   "title": "Kva bestemte kommunestyret 8. desember 2026",
+   "url": "https://www.sande.kommune.no/aktuelt/kva-bestemte-kommunestyret-8-desember.206914.aspx",
+   "read_on": "2026-12-24"
+  },
+  "ul-tf": {
+   "publisher": "Telemarksforsking",
+   "title": "Kunnskapsgrunnlag om kommunestruktur for Herøy, Sande og Ulstein",
+   "url": "https://www.sande.kommune.no/_f/p37/i5bddaa3b-b678-4808-9566-6aadbe5abee8/ferdig-rapport-sande-heroy-ulstein_tf.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}

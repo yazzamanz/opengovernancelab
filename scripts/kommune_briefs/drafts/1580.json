@@ -1,0 +1,539 @@
+{
+ "state": "unread",
+ "rests_on": "older",
+ "council_unread": {
+  "read": "økonomiplanen for 2027 til 2030 fra juni",
+  "dated": "2026-06-18"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Overskuddet i 2027 hviler på børsen, og sparepengene er for små til et dårlig år.",
+  "facts": [
+   "f-avkast",
+   "f-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Planen for 2027 til 2030 har overskudd hvert år, og sparepengene skal vokse. Men regnskapet for 2025 gikk i minus, og driften kostet fortsatt for mye våren 2026.",
+   "facts": [
+    "f-plan",
+    "f-2025",
+    "f-drift"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen regner med stor gevinst på plasserte penger hvert år. Etter vår utregning tilsvarer gevinsten det meste av overskuddet i 2027.",
+   "facts": [
+    "f-avkast"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Lånegjelden er langt over kommunens eget mål. To nye skoler har økt den kraftig, og planen holder derfor nye lån nede.",
+   "facts": [
+    "f-gjeld",
+    "f-skolelan",
+    "f-laan"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må særlig avgjøre hvor helse- og legetjenester skal ligge, og hva dere gjør med skoler som er bygget for flere elever enn de har.",
+   "facts": [
+    "f-sted",
+    "f-elever"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Tennfjord barnehage bygges ut",
+   "when": "Planlagt ferdig i desember 2027",
+   "status": "pågår",
+   "until": "2027-12-31",
+   "fact": {
+    "kind": "fakta",
+    "text": "Kontrakten er signert. Barnehagen får et tilbygg og bedre lokaler, og plass til om lag hundre barn. Kommunen sier det trengs flere plasser i Vatne og Tennfjord.",
+    "facts": [
+     "f-tennfjord"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen skriver også at flere områder har for mange plasser. Følg tallene for hvert område, så dere ikke bygger ett sted og har tomme rom et annet.",
+    "facts": [
+     "f-ledig",
+     "f-tennfjord"
+    ]
+   }
+  },
+  {
+   "title": "Nytt badeanlegg er tatt ut av planen",
+   "when": "2027 til 2030",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Brattvåg får ikke nytt badeanlegg i perioden. Planen har penger til å planlegge et anlegg og til å utbedre det gamle bassenget, som nettopp er pusset opp.",
+    "facts": [
+     "f-bad",
+     "f-basseng"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det sparer dere for et stort lån nå. Men bassenget er over 50 år. Avgjør hvor lenge det skal vare, og hva som skjer hvis det svikter.",
+    "facts": [
+     "f-basseng",
+     "f-laan"
+    ]
+   }
+  },
+  {
+   "title": "Betaling for trygghetsalarm er satt på pause",
+   "when": "Fra 1. august 2026",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Statsforvalteren har presisert reglene. Er alarmen nødvendig for tilsyn, trygghet eller helsehjelp, skal den ikke koste noe. Det gjelder de fleste som har alarm.",
+    "facts": [
+     "f-alarm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere mister en inntekt, men alarmen kan hjelpe flere å bo hjemme. Lag klare regler for hvem som får den.",
+    "facts": [
+     "f-alarm"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Nye skoler, store lån og færre elever",
+   "kind": "analyse",
+   "text": "Alle skolene har plass til flere elever enn de har. SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} i 2026 til {pop:6-15:2030} i 2030. Lånene må betales uansett hvor mange som fyller klasserommene.",
+   "facts": [
+    "f-elever",
+    "f-skolelan",
+    "pop:6-15:2026",
+    "pop:6-15:2030"
+   ]
+  },
+  {
+   "title": "Legekontorene presser resten av helsearbeidet",
+   "kind": "analyse",
+   "text": "Livsløp, som har legene, brukte mye mer enn budsjettet i 2024 og 2025. Rammen øker, men ikke nok til dagens drift. Tre små legekontor er dyre å drive. Samtidig går tallet på innbyggere på 80 år og eldre fra {pop:80+:2026} i 2026 til {pop:80+:2030} i 2030.",
+   "facts": [
+    "f-livslop",
+    "f-ikkenok",
+    "f-lege",
+    "pop:80+:2026",
+    "pop:80+:2030"
+   ]
+  },
+  {
+   "title": "Teknologi og nattevakter henger sammen",
+   "kind": "analyse",
+   "text": "Planen kjøper digitalt tilsyn for å klare seg med to færre nattevakter. Tallet på folk i arbeid er ventet å falle fram mot 2050. Det gjør verktøyet nyttig, men også sårbart: Noen må rykke ut når det varsler eller svikter.",
+   "facts": [
+    "f-natt",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan tåler dere et dårlig år på børsen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Sparepengene var ved utgangen av 2025 langt under kommunens eget mål. Rentene er høye, og budsjettet har liten margin.",
+    "facts": [
+     "f-fond",
+     "f-margin"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Budsjetter med lavere gevinst, og spar det som kommer over",
+     "gives": "Et dårlig år rammer ikke tjenestene med en gang.",
+     "costs": "Dere må finne innsparinger allerede nå.",
+     "facts": [
+      "f-avkast",
+      "f-fond"
+     ]
+    },
+    {
+     "field": "Finans",
+     "title": "Bruk en del av de plasserte pengene til å betale ned lån",
+     "gives": "Mindre renteutgifter og mindre sving.",
+     "costs": "Dere mister gevinsten hvis børsen går godt.",
+     "facts": [
+      "f-gjeld",
+      "f-risiko"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Selg eller gi ny bruk til bygg dere ikke trenger",
+     "gives": "Mindre vedlikehold på et stort etterslep.",
+     "costs": "Tar tid, og noen bygg betyr mye for bygda.",
+     "facts": [
+      "f-vatne",
+      "f-etterslep"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor skal helse- og legetjenestene ligge?",
+   "when": "Innen utgangen av 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skal kartlegge plasseringen av helse og omsorg innen da. Å gå fra tre til to legekontor ble vurdert og lagt bort, fordi effekten var usikker.",
+    "facts": [
+     "f-sted",
+     "f-kontor"
+    ]
+   },
+   "options": [
+    {
+     "field": "Helse",
+     "title": "Behold tre legekontor, men la dem dele leger, vakter og utstyr",
+     "gives": "Kort vei for folk, og mindre sårbart ved fravær.",
+     "costs": "Sparer trolig mindre enn å samle dem.",
+     "facts": [
+      "f-lege"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Lag boliger for eldre til leie og eie nær tjenestene på Vatne",
+     "gives": "Kortere vei til hjelp og flere naboer.",
+     "costs": "Krever tilskudd og penger til ombygging.",
+     "facts": [
+      "f-bolig"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Tilby legetime på video, med hjelp fra hjemmetjenesten",
+     "gives": "Færre reiser for dem som bor langt unna.",
+     "costs": "Passer ikke for alle, og krever godt nett.",
+     "facts": [
+      "f-lege",
+      "tf"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre med ledig plass i skolene?",
+   "when": "2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver at framtidig størrelse og struktur må vurderes, etter to år med store endringer.",
+    "facts": [
+     "f-elever",
+     "f-struktur"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Flytt andre tilbud inn i ledige rom",
+     "gives": "Bygget brukes hele dagen, og andre lokaler kan avvikles.",
+     "costs": "Barna må ha trygge og egne områder.",
+     "facts": [
+      "f-elever",
+      "f-etterslep"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Se på skolekretsene før dere ser på skolene",
+     "gives": "Jevnere fordeling uten å legge ned.",
+     "costs": "Noen barn får ny skole eller lengre vei.",
+     "facts": [
+      "f-struktur"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Årsbudsjettet for 2027 skulle vedtas i desember 2026. Vi har ikke funnet vedtaket. Teksten bygger på planen fra juni, og rammene kan være endret.",
+  "Gevinsten på plasserte penger og inntekten fra Havbruksfondet er anslag. Begge kan bli lavere.",
+  "Vi vet ikke hvilke skoler eller tjenestesteder en ny vurdering vil gjelde."
+ ],
+ "own_facts": {
+  "f-plan": {
+   "source": "f-utv",
+   "statement": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, er i planen positivt hvert år. Disposisjonsfondet, kommunens sparepenger, vokser fra 2027 til 2030.",
+   "quotes": [
+    "Netto driftsresultat i % av brutto driftsinntekter | 1,8 % | 1,8 % | 2,4 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 5,0 % | 11,2 %"
+   ]
+  },
+  "f-2025": {
+   "source": "f-hov",
+   "statement": "Regnskapet for 2025 endte med negativt netto driftsresultat. Om lag halvparten skyldtes oppgjøret med Ålesund, men driften brukte også mye mer enn budsjettet.",
+   "quotes": [
+    "Rekneskapen for 2025 er gjort opp med eit negativt netto driftsresultat på -19,3 mnok (-1,8%). Om lag halvparten, 8,48 mil. kr, skuldast oppgjeret med Ålesund."
+   ]
+  },
+  "f-drift": {
+   "source": "f-innl",
+   "statement": "Status etter de første fire månedene av 2026 viste at kommunen fortsatt hadde for høyt driftsnivå.",
+   "quotes": [
+    "Status etter første tertial i 2026 viser at kommunen framleis har for høgt driftsnivå."
+   ]
+  },
+  "f-avkast": {
+   "source": "f-vedtak",
+   "statement": "Planen fører opp gevinst på finansielle plasseringer hvert år. I 2027 er den litt lavere enn hele netto driftsresultatet.",
+   "quotes": [
+    "Gevinstar og tap på finansielle omløpsmiddel | -20 000 | -16 000 | -16 000 | -16 000 | -16 000",
+    "Netto driftsresultat | -19 353 | -18 833 | -31 318 | -22 835 | -29 016"
+   ]
+  },
+  "f-risiko": {
+   "source": "f-hov",
+   "statement": "Avkastningen kommunen regner med, forutsetter en vesentlig del aksjer og risiko for svingninger.",
+   "quotes": [
+    "Ei slik avkastning forutsett ein vesentleg del aksjar og risiko for svingingar."
+   ]
+  },
+  "f-fond": {
+   "source": "f-hov",
+   "statement": "Ved utgangen av 2025 var disposisjonsfondet under halvparten av kommunens eget mål. Kommunen skriver at det ikke tåler særlige svingninger i finansmarkedet.",
+   "quotes": [
+    "Per 31.12.25 er det bokførte disposisjonsfondet til Haram på 18,26 mnok",
+    "Dei vedtekne måltala (5% av driftsinntektene) tilseier at fondet skal minst vere på 50 mill.kr"
+   ]
+  },
+  "f-margin": {
+   "source": "f-hov",
+   "statement": "Det er ikke lagt inn noen vesentlig sikkerhetsmargin i anslaget for renteutgiftene.",
+   "quotes": [
+    "Det er ikkje lagt inn noko vesentleg sikkerheitsmargin og ein bør derfor ha buffer i tilstrekkeleg avsetning til disposisjonsfond."
+   ]
+  },
+  "f-gjeld": {
+   "source": "f-utv",
+   "statement": "Netto lånegjeld er i planen langt over kommunens eget mål i 2027. Den går noe ned, men er fortsatt over målet i 2030.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 90,0 % | 124,3 % | 114,6 %"
+   ]
+  },
+  "f-skolelan": {
+   "source": "f-hov",
+   "statement": "De to store investeringene i nye Haramsøy skole og nye Eidet skole har økt gjelden kraftig.",
+   "quotes": [
+    "Spesielt dei to store investeringane i nye Haramsøy skule og nye Eidet skule, som no endeleg er ferdig, har auka gjelda kraftig (40%)."
+   ]
+  },
+  "f-laan": {
+   "source": "f-innl",
+   "statement": "Kommunedirektøren skrev at kommunen ikke bør ta opp store nye lån i perioden, og foreslo derfor å ta nytt svømmeanlegg ut av planen.",
+   "quotes": [
+    "er det viktig at kommunen ikkje gjer nye store låneopptak i økonomiplanperioden. Eg foreslår derfor å ta nytt svømmeanlegg ut av økonomiplanen"
+   ]
+  },
+  "f-ikkenok": {
+   "source": "f-innl",
+   "statement": "Kommunedirektøren skrev at de nye pengene til Livsløp ikke er nok til å videreføre dagens drift.",
+   "quotes": [
+    "Dei nye midlane er ikkje nok til å framføre dagens driftskostnader."
+   ]
+  },
+  "f-sted": {
+   "source": "f-ho",
+   "statement": "Helse og omsorg skal kartlegge hvor i kommunen enhetene bør ligge. Fristen er 31. desember 2027.",
+   "quotes": [
+    "Kartleggje den mest formålstenlege geografiske plasseringa av dei utførande einingane i kommunen. | 31.12.2027"
+   ]
+  },
+  "f-natt": {
+   "source": "f-ho",
+   "statement": "Planen kjøper utstyr som gir digitalt tilsyn. Kommunen skriver at det er nødvendig for å redusere bemanningen med to nattevakter.",
+   "quotes": [
+    "Somnofy gir digitalt tilsyn og er nødvendig for å redusere nattbemanning med to nattevakter."
+   ]
+  },
+  "f-elever": {
+   "source": "f-skule",
+   "statement": "Alle skolene er bygget for flere elever enn de har i dag, og kommunen venter en videre nedgang fram mot 2029.",
+   "quotes": [
+    "Alle skulane er dimensjonerte for fleire elevar enn dei har i dag, og det er venta ein vidare nedgang på om lag 80 elevar fram mot 2029."
+   ]
+  },
+  "f-struktur": {
+   "source": "f-skule",
+   "statement": "Kommunen skriver at framtidig størrelse og struktur i skolen må vurderes, sammen med blant annet kretsgrenser og geografi. Skolene har vært gjennom strukturendringer de to siste årene.",
+   "quotes": [
+    "Grunnskulen har dei to siste åra vore gjennom strukturendringar",
+    "For å sikre kvalitet og effektiv ressursbruk er det behov for planlegging og vurdering av framtidig dimensjonering/struktur.",
+    "krinsgrenser og geografi, samt konkurransesituasjonen i dei områda som har størst elevtalsnedgang."
+   ]
+  },
+  "f-ledig": {
+   "source": "f-skule",
+   "statement": "Barnehagene har for mange plasser i flere opptaksområder. Små enheter gjør driften mer sårbar.",
+   "quotes": [
+    "Dagens barnehagestruktur, med overkapasitet i fleire opptaksområde, gir føresette stor grad av valfridom."
+   ]
+  },
+  "f-tennfjord": {
+   "source": "f-tnytt",
+   "statement": "Kontrakten for utbygging av Tennfjord barnehage er signert. Barnehagen får plass til om lag hundre barn, og skal etter planen være ferdig i desember 2027.",
+   "quotes": [
+    "Når arbeidet er ferdigstilt, skal Tennfjord barnehage ha kapasitet til om lag 100 barn",
+    "Utvidinga skal bidra til å møte behovet for fleire barnehageplassar i Vatne-Tennfjord-området",
+    "Planlagt ferdigstilling er desember 2027"
+   ]
+  },
+  "f-bad": {
+   "source": "f-pelt",
+   "statement": "Nytt badeanlegg i Brattvåg er tatt ut av økonomiplanen. Pengene som står igjen, er til planlegging av nytt anlegg og eventuell oppgradering av bassenget.",
+   "quotes": [
+    "Nytt badeanlegg i Brattvåg er tatt ut av økonomiplanen for perioden 2027-2030. Midlane som er foreslått avsett er knytt til planlegging av nytt anlegg, og eventuelle oppgraderingstiltak på eksisterande svømmebasseng."
+   ]
+  },
+  "f-basseng": {
+   "source": "f-bnytt",
+   "statement": "Bassenget ved Brattvåg ungdomsskole er over 50 år gammelt. Det fylles med vann igjen etter en rehabilitering som ble større enn planlagt.",
+   "quotes": [
+    "bassenget ved Brattvåg ungdomsskule er over 50 år gammalt og må behandlast med varsemd. Undervegs har vi avdekt fleire forhold som har gjort det nødvendig å utvide omfanget av rehabiliteringa."
+   ]
+  },
+  "f-alarm": {
+   "source": "f-anytt",
+   "statement": "Haram satte betaling for trygghetsalarm på pause fra 1. august 2026, etter et brev fra Statsforvalteren. De fleste med alarm skal ikke betale.",
+   "quotes": [
+    "Når tryggleiksalarmen er nødvendig for å sikre nødvendig tilsyn, tryggleik eller helse- og omsorgstenester, skal det ikkje krevjast betaling. Dette vil gjelde dei fleste som har tryggleiksalarm frå kommunen.",
+    "set Haram kommune vidare fakturering for tryggleiksalarm på pause, med verknad frå 1. august 2026."
+   ]
+  },
+  "f-livslop": {
+   "source": "f-liv",
+   "statement": "Kommunalområdet Livsløp brukte langt mer enn budsjettet i både 2024 og 2025, og får høyere ramme i planen.",
+   "quotes": [
+    "I 2024 gjekk kommunalområdet med eit meirforbruk på 24 millionar kroner, og i 2025 på 16 millionar kroner.",
+    "Justere ramme livsløp Lenke åpnes i sprettoppvindu | 8 000 | 8 000 | 8 000 | 8 000"
+   ]
+  },
+  "f-lege": {
+   "source": "f-liv",
+   "statement": "Kommunen skriver at tre små legekontor er krevende å drive effektivt, og at legetjenesten er en vesentlig kostnadsdriver.",
+   "quotes": [
+    "der drift av tre mindre kontor gjer det vanskeleg å hente ut stordriftsfordelar",
+    "Legetenesta er ein vesentleg kostnadsdrivar i kommunalområdet"
+   ]
+  },
+  "f-kontor": {
+   "source": "f-innl",
+   "statement": "Å gå fra tre til to legekontor er vurdert, men lagt bort, fordi det er usikkert hva det vil gi.",
+   "quotes": [
+    "er å redusere antal legekontor i kommunen frå tre til to då det er usikkert kva, og kor mykje, eit slikt tiltak vil gi av økonomisk konsekvens."
+   ]
+  },
+  "f-bolig": {
+   "source": "f-pelt",
+   "statement": "Kommunen ser på å gjøre om et bygg i Vatnevegen til boliger for eldre, til leie og eie.",
+   "quotes": [
+    "der kommunen ser moglegheiter for transformasjon av eksisterande bygningsmasse til samlokaliserte bustader for leige og eige."
+   ]
+  },
+  "f-etterslep": {
+   "source": "f-pelt",
+   "statement": "Kommunen har mange bygg med stort behov for oppgradering, og etterslepet på vedlikehold øker.",
+   "quotes": [
+    "Kommunen har ein omfattande bygningsmasse med stort oppgraderingsbehov og aukande vedlikehaldsetterslep."
+   ]
+  },
+  "f-vatne": {
+   "source": "f-pelt",
+   "statement": "Kommunen vil se på ny bruk av Vatne barneskole.",
+   "quotes": [
+    "Eit konkret døme er Vatne barneskule, der kommunen vil sjå på mogleg transformasjon og ny bruk av eigedommen."
+   ]
+  }
+ },
+ "own_sources": {
+  "f-vedtak": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Økonomiplanvedtak",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "f-utv": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "f-hov": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Hovedtall",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "f-innl": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/generic/summary/introduction/fb5a7d67-3647-412d-8e25-a25c5e708796-cn",
+   "read_on": "2026-12-24"
+  },
+  "f-liv": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Livsløp",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "f-ho": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "f-skule": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Barnehage og skole",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  },
+  "f-pelt": {
+   "publisher": "Haram kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 18. juni 2026: Plan, eiendom, landbruk og teknisk",
+   "url": "https://pub.framsikt.net/2027/haram/bm-2027-handlings-_og_okonomiplan_2027-2030#/budsa/orgstructuremain/50",
+   "read_on": "2026-12-24"
+  },
+  "f-tnytt": {
+   "publisher": "Haram kommune",
+   "title": "Kontrakten er signert: Tennfjord barnehage skal bygges ut",
+   "url": "https://haram.kommune.no/aktuelt/siste-nytt/kontrakten-er-signert-tennfjord-barnehage-skal-byggast-ut.23223.aspx",
+   "read_on": "2026-12-24"
+  },
+  "f-bnytt": {
+   "publisher": "Haram kommune",
+   "title": "Endelig fyller vi vann i bassenget ved Brattvåg ungdomsskole",
+   "url": "https://haram.kommune.no/aktuelt/siste-nytt/endeleg-fyller-vi-vatn-i-bassenget-ved-brattvag-ungdomsskule.23251.aspx",
+   "read_on": "2026-12-24"
+  },
+  "f-anytt": {
+   "publisher": "Haram kommune",
+   "title": "Haram kommune setter betaling for trygghetsalarm på pause",
+   "url": "https://haram.kommune.no/aktuelt/siste-nytt/haram-kommune-set-betaling-for-tryggleiksalarm-pa-pause.23010.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

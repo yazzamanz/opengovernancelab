@@ -10,12 +10,12 @@ import pytest
 
 from ogl_ontology import groups
 from ogl_ontology.groups import users as user_layer
-from ssb_pxweb import users
+from ssb_pxweb import production, topics, users
 from ssb_pxweb.__main__ import USERS_FILE, USERS_MANIFEST, run_service_users
 
 KOMMUNER = [{"code": "0301", "name": "Oslo - Oslove", "valid_from": "2026-01-01"},
             {"code": "3101", "name": "Halden", "valid_from": "2024-01-01"}]
-REGIONS = ["0301", "3101", "0101", "EAK"]
+REGIONS = ["0301", "3101", "0101", "EAK", "EAKUO"]
 WITHHELD = ("12003", "3101", "KOKalder0000=F067-079")  # one cell SSB gives no figure for
 
 
@@ -36,10 +36,11 @@ class FakeSsb:
                                "validToInRequestedRange": "2026-01-02"} for k in KOMMUNER]}
         table = parsed.path.split("/tables/")[1].split("/")[0]
         query = {k[len("valueCodes["):-1]: v[0] for k, v in parse_qs(parsed.query).items() if k.startswith("valueCodes[")}
-        assert query["Tid"] == ("top(5)" if table == "12143" else "top(1)") and query[users.REGION] == "*"
+        five = table in ("12143", "12051", "11906", *topics.TABLES)
+        assert query["Tid"] in (("top(5)",) if five and table not in {*users.TABLES, *production.COUNTS} else ("top(5)", "top(1)") if five else ("top(1)",)) and query[users.REGION] == "*"
         other_names = [n for n in query if n not in (users.REGION, "ContentsCode", "Tid")]
-        dims = {users.REGION: self.regions, **{n: query[n].split(",") for n in other_names},
-                "ContentsCode": query["ContentsCode"].split(","), "Tid": ["2024", "2025"] if table == "12143" else ["2025"]}
+        dims = {users.REGION: self.regions, **{n: ["202", "373", "FGK9"] if query[n] == "*" else query[n].split(",") for n in other_names},
+                "ContentsCode": query["ContentsCode"].split(","), "Tid": ["2024", "2025"] if query["Tid"] == "top(5)" else ["2025"]}
         names = list(dims)
         values, status = [], {}
         for position, key in enumerate(product(*dims.values())):

@@ -52,7 +52,7 @@ def count_key(table: str, contents: str, select: Mapping[str, str]) -> str:
 def build(kommuner: Sequence[Mapping[str, str]], get=get_json, retrieved_at: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """One record per kommune, and facts about the tables read."""
     records = {k["code"]: {
-        "type": RECORD_TYPE, "id": f"ssb:{RECORD_TYPE}:{k['code']}", "region_klass": 131, "region_code": k["code"], "region_name": k["name"], "region_valid_from": k["valid_from"],
+        "type": RECORD_TYPE, "id": f"ssb:{RECORD_TYPE}:{k['code']}", "table": None, "region_klass": 131, "region_code": k["code"], "region_name": k["name"], "region_valid_from": k["valid_from"],
         "year": None, "unit": "1000 NOK", "amounts": {}, "counts": {}, "count_years": {}, "marks": {}, "sources": [],
         "provenance": {"source": "ssb", "licence": LICENCE["claimed"], "licence_verified": LICENCE["verified"], "attribution": LICENCE["attribution"], "retrieved_at": retrieved_at},
     } for k in kommuner}

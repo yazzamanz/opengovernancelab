@@ -190,6 +190,16 @@ def test_the_pages_reader_gives_what_the_api_gives(built):
             assert answer["body"][field] == expected[field], (path, field)
 
 
+@needs_node
+def test_one_file_holds_the_kommuner_of_a_fylke_and_a_number_that_is_not_there_is_said(built):
+    """A file for each kommune would take the folder over the number of files it may hold."""
+    _, folder, _ = built
+    files = {p.name: json.loads(p.read_text("utf-8")) for p in (folder / "data" / "service_production").iterdir()}
+    assert {"03.json", "18.json"} <= set(files) and all(code[:2] + ".json" == name for name, those in files.items() for code in those)
+    answers, _ = run_reader(folder, [("/service-production/1899", {}), ("/service-production/5599", {})])
+    assert all("Vi har ingen tall for hva tjenestene koster" in json.dumps(a, ensure_ascii=False) and "body" not in a for a in answers)
+
+
 def test_the_plain_pages_have_the_figures(built):
     _, folder, _ = built
     country, kommune = ((folder / "les" / p).read_text("utf-8") for p in ("drift.html", "kommune/1820.html"))

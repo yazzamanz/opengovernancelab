@@ -276,7 +276,7 @@ def test_a_choice_a_model_made_is_read_only_once_and_with_its_marks(tmp_path, ki
 
 def test_no_file_of_choices_a_model_made_is_left_in_the_package():
     folder = ROOT / "core" / "ontology" / "ogl_ontology" / "services" / "data"
-    assert sorted(p.name for p in folder.glob("*.json")) == ["service_type_reviews.json", "solutions.json"]   # the first is for people's decisions; the second names its model
+    assert sorted(p.name for p in folder.glob("*.json")) == ["service_type_reviews.json"]   # for people's decisions
 
 
 @pytest.mark.parametrize("change", [

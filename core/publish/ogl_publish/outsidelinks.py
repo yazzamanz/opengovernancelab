@@ -5,6 +5,9 @@ that is live and needs no build. Nothing is asked for here.
 
 **Lovdata's addresses are not in it.** They are never asked (AGENTS.md rule 2), and nearly every section has one: with them the
 list was 31.5 MB, more than a host takes of one file, and no build could be put on the site.
+
+**An address with a slot for the kommune** ("{code}", which the page fills in as it draws) is listed for one kommune. As it stands
+it opens for nobody, and one kommune tells whether the address works (issue #767).
 """
 
 from __future__ import annotations
@@ -40,6 +43,8 @@ def is_lovdata(url: str) -> bool:
 
 _ADDRESS = re.compile(r"https?://\S+", re.IGNORECASE)
 _IN_PAGE = re.compile(r"""["'`(](https?://[^\s"'`()<>\\]+)["'`)]""")
+_STATBANK = re.compile(r'href="(https://www\.ssb\.no/statbank/table/\d{5})"')
+_ANY_KOMMUNE, _ONE_KOMMUNE = "{code}", "0301"
 _NAMES_ONLY = ("http://www.w3.org/",)  # the names of XML namespaces, which are not links
 # The page of the portal that shows a row, by the file the row stands in.
 _PAGES = {"data/forms.json": "#form/", "data/service_types.json": "#service-type/", "data/law_decisions.json": "#law-decision/"}
@@ -75,6 +80,7 @@ def collect(dist: Path) -> dict[str, Link]:
     def add(url: str, file: str, name: str | None, row: str | None, page: str | None) -> Link | None:
         if is_lovdata(url):
             return None
+        url = url.replace(_ANY_KOMMUNE, _ONE_KOMMUNE)
         link = links.setdefault(url, Link(url))
         link.places += 1
         place = {"file": file, "field": name, "id": row, "page": page}
@@ -95,10 +101,14 @@ def collect(dist: Path) -> dict[str, Link]:
             link = add(url, file, name or None, row, page)
             if link and file == "data/forms.json" and name == "web_address" and owner:
                 link.forms.append((owner.get("number"), owner.get("title")))
-    for path in sorted(p for p in dist.iterdir() if p.suffix in (".html", ".js", ".txt")):
+    for path in sorted(p for p in (*dist.iterdir(), *dist.glob("demo/*/*")) if p.suffix in (".html", ".js", ".txt")):  # the portal's own files, and the demos beside it
         for url in _IN_PAGE.findall(path.read_text("utf-8")):
             if "${" not in url and not url.startswith(_NAMES_ONLY):
-                add(html.unescape(url), path.name, None, None, None)
+                add(html.unescape(url), path.relative_to(dist).as_posix(), None, None, None)
+    # The SSB tables a source line names by number become links on the page. The plain pages hold them as links already (issue #767).
+    for path in sorted((dist / "les").rglob("*.html")):
+        for url in dict.fromkeys(_STATBANK.findall(path.read_text("utf-8"))):
+            add(url, path.relative_to(dist).as_posix(), None, None, None)
     return links
 
 

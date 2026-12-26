@@ -83,8 +83,8 @@ Open any summary or proposal text. Pass: it says it was made by AI and has not b
 `scripts/persona_tasks.mjs` walks P-1 to P-5 in a browser and judges each against its pass mark (issue #405):
 
 ```
-node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app            # the live site
-node scripts/persona_tasks.mjs https://forvaltningstvilling.netlify.app --page site/portal   # this checkout's page over the live data
+node scripts/persona_tasks.mjs https://forvaltningstvilling.no            # the live site
+node scripts/persona_tasks.mjs https://forvaltningstvilling.no --page site/portal   # this checkout's page over the live data
 ```
 
 Each task is a few checks. A check is `ok`, `FAIL` or `not judged` (the program could not get far enough to look), and says what it saw. A task passes only when every check is ok; "not judged" is never a pass. The script only reads: it sends no form, and a request to any other host is stopped, so the link to Lovdata is read and never followed. It needs Playwright where it is run.
@@ -131,5 +131,7 @@ Unlike the battery above, it clicks, types and reads the clipboard. It sends not
 **The skjemaeier's two cases**, 23 Dec 2026, on the same build (`bba9e229a13abef0f`) with the page of the pull request that built them: both passed on the forms of Registerenheten i Brønnøysund (10 of its 20 forms state a basis that is not in the data). Eight cases of the other four personas are not built.
 
 **The utreder's two cases**, 24 Dec 2026, on a full build of the same day (`b3ab00f15ba2696d1`): both passed on helse- og omsorgstjenesteloven § 3-2 (16 regulations issued under it, 27 places that refer to it, 11 services tied to it by AI, 4 lines of cost). The page was also opened for 105 other sections, among them the most referred to, repealed ones and ones without a number, and each text held its labels and sources. All 11 cases of the four built workbenches passed; 6 cases of the other three personas are not built. Five more faults were put into the page, one at a time, and each was found.
+
+**The kommuneleder's sixth case, other ways to give a service**, 24 Dec 2026, on a full build of the same day (`bc5f305771fbce497`): WB-K6 passed, and so did the other 11 cases that are built. All 23 ideas, the six rewritten summaries and the six decision sheets went through the build's own gates. The page behind each example was fetched and read for what the idea says of it. Four pages named by the research did not let a program in, and nothing is told from them. Three more faults were put into the page, one at a time, and each was found. The accessibility battery was run on the two kommune routes only (12 views, no faults), so the recorded run of all routes is the one before this.
 
 **The text pasted into a word processor**, 22 Dec 2026. The kommuneleder's text (Fyresdal, one duty ticked) was copied with the page's own button in Chromium and pasted into LibreOffice Writer through the system clipboard, once with formatting and once without. Each was saved as a Word file (.docx) and read back. Both held every word of the text: labels, source numbers, addresses and dates. With formatting, the headings became Word headings and the addresses links. It has not been tried in Microsoft Word itself or in a kommune's case system.
