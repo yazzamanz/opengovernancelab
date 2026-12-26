@@ -11,7 +11,7 @@ import pytest
 from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.country import country_of, size_of
-from ogl_publish.countrybrief import CountryFigures
+from ogl_publish.countrybrief import CountryFigures, as_read
 from ogl_publish.kommunebrief import CARE, KEY, Figure, check, fact_ids, marking_faults
 from ogl_publish.steps import countrybrief as step
 from ogl_publish.steps import modeltext
@@ -122,7 +122,7 @@ def test_a_service_is_counted_once_however_many_sections_require_it():
 
 
 def test_a_figure_for_the_country_opens_on_ssbs_own_figure_and_a_count_of_ours_has_no_such_address():
-    figures = CountryFigures({"rules": {"total": {"duty_sections_law": 1, "duty_sections_regulation": 1}, "laws_with_duties": 1, "regulations_with_duties": 1, "ministries": []}, "services": None, "economy": {
+    figures = CountryFigures({"rules": {"total": {"duty_sections_law": 1, "duty_sections_regulation": 1}, "laws_with_duties": 1, "regulations_with_duties": 1, "ministries": [], "circulars": None}, "services": None, "economy": {
         "now": "2026", "year": "2025", "key_figures": [{"figure": "free_reserve", "year": "2025", "country": 11.3, "below_zero": 0, "kommuner": 2}],
         "residents": [{"group_id": "group:age:80+", "year": y, "series": s, "residents": n, "kommuner": 2} for y, s, n in (("2026", "registered", 284939), ("2040", "MMMM", 462112))],
         "lines": [{"cost_id": i, "group_id": "group:age:80+", "functions": [f], "residents_year": "2026", "year": "2025", "net": n, "ahead": [{"alternative": "MMMM", "year": "2040", "net_change": 5}]}
@@ -247,6 +247,33 @@ def test_the_answer_has_the_summary_and_the_sums_and_a_build_without_the_summary
     assert len(body["caveats_nb"]) == len(body["caveats"]) == len(body["caveats_nb_short"]) and "law_graph" in [p["input"] for p in body["provenance"]]
     plain = built(tmp_path / "without")
     assert get(Api(load(plain.write(tmp_path / "builds2"), tmp_path / "served2")), "/v1/country")["data"]["brief"] is None
+
+
+@pytest.mark.parametrize("name, was, now, same", [("rules:duty_sections", 3068, 3099, True), ("rules:duty_sections", 3068, 3100, False), ("rules:circular_requirements", 1005, 1850, False),
+                                                  ("rules:laws_with_duties", 145, 149, True), ("rules:circulars", 22, 24, True), ("rules:circulars", 22, 30, False), ("rules:circulars", 0, 9, True),
+                                                  ("pop:80+:2040", 462112, 462113, False), ("services:share", 88, 89, False)])
+def test_our_own_counts_are_held_to_their_first_digits_and_ssbs_figures_exactly(name: str, was: float, now: float, same: bool):
+    assert (as_read(name, was) == as_read(name, now)) is same
+
+
+def test_the_text_keeps_the_exact_count_when_a_small_change_leaves_the_summary_in():
+    figures = CountryFigures(country())
+    figures.rules["duty_sections"] = 11
+    brief = held(figures)
+    figures.rules["duty_sections"] = 19
+    row, reasons = check(brief, figures)
+    assert reasons == [] and row["summary"][0]["text"].startswith("19 paragrafer")
+    figures.rules["duty_sections"] = 20
+    assert check(brief, figures)[1][0].startswith("figures_changed")
+
+
+def test_the_answer_says_that_the_summary_is_left_out_and_the_note_has_its_figures(tmp_path: Path):
+    lost = built(tmp_path / "lost", {"figures_sha256": "1" * 64})
+    data = get(Api(load(lost.write(tmp_path / "builds"), tmp_path / "served")), "/v1/country")["data"]
+    assert data["brief"] is None and data["brief_left_out"] is True
+    assert set(lost.notes["country_brief"]["figures"]) == {"rules:duty_sections"} and lost.notes["country_brief"]["figures"]["rules:duty_sections"] > 0
+    for name, changed in (("shown", ({},)), ("none", ())):
+        assert get(Api(load(built(tmp_path / name, *changed).write(tmp_path / (name + "b")), tmp_path / (name + "s"))), "/v1/country")["data"]["brief_left_out"] is False
 
 
 def test_a_summary_whose_figures_changed_goes_out_and_one_without_its_mark_stops_the_build(tmp_path: Path):

@@ -29,9 +29,20 @@ RULES: dict[str, tuple[str, str, str]] = {
     "regulations_with_duties": ("Forskrifter med minst én slik paragraf", "Regler på kommunene, etter departement", "#landet/regler"),
     "ministries": ("Departementer som har lover eller forskrifter med noe som kan gjelde kommunene", "Regler på kommunene, etter departement", "#landet/regler"),
     "reporting_sections": (f"Paragrafer som kan pålegge {_BOTH} å rapportere", "Regler på kommunene, etter departement", "#landet/regler"),
+    "circulars": ("Rundskriv og veiledere der KI har lett etter krav til kommunen", "Krav i rundskriv", "#landet/rundskriv"),
     "circular_requirements": ("Krav til kommunen som KI har funnet i de rundskrivene som er med her", "Krav i rundskriv", "#landet/rundskriv"),
     "circular_beyond_law": ("Krav i de samme rundskrivene som KI mener går lenger enn lovens ord, eller som KI ikke fant i loven", "Krav i rundskriv", "#landet/rundskriv"),
 }
+
+
+def as_read(name: str, value: float) -> float:
+    """What the summary's checksum holds of a figure. SSB's figures are held exactly. Our own counts of rules move with every new edition
+    of Lovdata's packs and every circular read, and the build writes the number into the text itself, so only a change a reader would
+    notice asks for a new reading: the count is held to its two first digits, and to whole tens under a hundred."""
+    if not name.startswith("rules:"):
+        return value
+    step = max(10, 10 ** (len(str(int(value))) - 2))
+    return int(value) // step * step
 
 
 class CountryFigures:
@@ -42,7 +53,8 @@ class CountryFigures:
         total = rules["total"]
         both = (total["duty_sections_law"], total["duty_sections_regulation"])
         self.rules = {**total, "duty_sections": None if None in both else sum(both), "laws_with_duties": rules["laws_with_duties"],
-                      "regulations_with_duties": rules["regulations_with_duties"], "ministries": len(rules["ministries"])}
+                      "regulations_with_duties": rules["regulations_with_duties"], "ministries": len(rules["ministries"]),
+                      "circulars": None if rules["circulars"] is None else len(rules["circulars"])}
         self.now = economy.get("now")
         self.people = {(r["group_id"].removeprefix("group:age:"), r["year"]): r for r in economy.get("residents", ()) if r["series"] in ("registered", "MMMM")}
         self.key = {(r["figure"], r["year"]): r for r in economy.get("key_figures", ())}
@@ -56,6 +68,8 @@ class CountryFigures:
         spent = ssbexact.spending(ssbexact.COUNTRY_OF_KOMMUNER, [f for r in rows for f in r["functions"] or ()], "net", rows[0]["year"], net)
         parts = [p for r in rows if r["group_id"] for p in at_ssb(r["group_id"].removeprefix("group:age:"), r["residents_year"], year)]
         return tuple({p["url"]: p for p in ([spent] if spent else []) + parts}.values())
+
+    as_read = staticmethod(as_read)
 
     def of(self, name: str, code: str = CODE) -> Figure | None:
         """The figure ``name``, or None when the build does not hold it. There is one country, so any other code has none."""
@@ -126,6 +140,6 @@ class CountryFigures:
                           "Det er hele tjenestens kostnad, ikke det reglene koster. Koblingen er ikke validert.", "services", "Hva tjenestene kommunene må ha, koster", publisher=OWN, url="#landet/tjenestene")
         if kind == "rules" and (value := self.rules[parts[1]]) is not None:
             words, title, url = RULES[parts[1]]
-            checked = "" if parts[1] in ("ministries",) else " Funnet av et program eller KI, og ikke validert."
+            checked = "" if parts[1] in ("ministries", "circulars") else " Funnet av et program eller KI, og ikke validert."
             return Figure(value, number(value), f"{words}: {number(value)}.{checked}", "rules", title, publisher=OWN, url=url)
         return None

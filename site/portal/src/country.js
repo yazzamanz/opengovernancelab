@@ -206,7 +206,7 @@ function kommunerPart(e, s) {
 
 const unknown = () => el("section", {}, el("h2", {}, "Dette vet vi ikke"), el("ul", {}, [
   "Hva hvert krav koster. Vi kan vise hva tjenestene koster, men ikke hvor mye av det som skyldes reglene.", "Om listen over plikter er riktig og fullstendig. Ingen jurist har gått gjennom den.",
-  "Hva de fleste rundskrivene krever. Vi har bare gått gjennom noen få.", "Hvor god kvaliteten på tjenestene er. Tallene viser penger og folk, ikke resultatet for innbyggerne."].map(t => el("li", {}, t))));
+  "Hva de fleste rundskrivene krever. Vi har bare gått gjennom noen av dem.", "Hvor god kvaliteten på tjenestene er. Tallene viser penger og folk, ikke resultatet for innbyggerne."].map(t => el("li", {}, t))));
 
 async function open(place) {
   const body = await api("/country"), d = body.data, e = d.economy;
@@ -214,7 +214,8 @@ async function open(place) {
   const parts = [["regler", "Kravene"], d.rules.circulars && d.rules.circulars.length ? ["rundskriv", "Rundskriv"] : null, e ? ["okonomi", "Økonomien"] : null, e && d.robek ? ["robek", "ROBEK"] : null, d.services ? ["tjenestene", "Hva tjenestene koster"] : null, e && e.years.length ? ["framover", "Framover"] : null, e ? ["nytt-krav", "Prøv et nytt krav"] : null, e ? ["kommunene", "Alle kommuner"] : null].filter(Boolean);
   show(trailBar(), el("div", { class: "landet" }, el("p", { class: "overline" }, "For Stortinget"), el("h1", { class: "small" }, "Kravene til kommunene og økonomien deres, for hele landet"),
     el("p", { class: "lead" }, "Her er det som gjelder hver kommune, lagt sammen. Du kan gå fra hvert tall til departementet, loven eller kommunen bak."),
-    d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." }) : null,
+    d.brief ? brief.draw(d.brief, "hele landet", null, null, [], { build: "tall fra denne siden eller SSB", figures: "Andre tall enn SSBs og våre egne tellinger er fortalt med ord her og står hos kilden." })
+      : d.brief_left_out ? el("p", { class: "caveat" }, "Oppsummeringen fra KI er ikke her nå. Den er tatt bort fordi noe den bygger på, har endret seg, og kommer tilbake når den er lest på nytt. Tallene under er oppdatert.") : null,
     el("nav", { class: "l-jump", "aria-label": "På denne siden" }, el("ul", {}, parts.map(([id, words]) => el("li", {}, link("landet/" + id, words))))), caveats(body),
     rulesPart(d.rules), circularsPart(d.rules), e ? [economyPart(e), robekOfCountry(e, d.robek), servicesPart(d.services), aheadPart(e), requirementPart(e), kommunerPart(e, d.services)] : el("p", {}, "Tallene om økonomi og innbyggere finnes ikke i dataene våre akkurat nå."), unknown(),
     el("section", {}, el("h2", {}, "Gå videre"), el("ul", {}, el("li", {}, link("horinger", "Høringer med åpen frist")), el("li", {}, link("law-decisions", "Lovvedtak i Stortinget, nyeste først")), el("li", {}, link("service-areas", "Hva tjenestene koster, for landet og hver kommune")), el("li", {}, link("lab", "Se hva som henger på en paragraf før den endres")))), reviewIt()));
