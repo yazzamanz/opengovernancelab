@@ -6,6 +6,7 @@ It is only there so that a reader finds the way. It is thinned to ``TOLERANCE`` 
 from __future__ import annotations
 
 import io
+import json
 import math
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -28,13 +29,15 @@ def counties(get: Callable[[str], Any] = web.fetch_json) -> list[str]:
     return sorted(a["code"] for a in get(ORDER) if a["type"] == "fylke")
 
 
-def fetch_county(code: str, cache: Path | None) -> bytes:
-    order = {"orderLines": [{"metadataUuid": DATASET, "areas": [{"code": code, "type": "fylke"}], "formats": [{"name": "GML"}], "projections": [{"code": "25833"}]}]}
-    import json
+def file_name(dataset: str, code: str, fetch: Callable[..., bytes] = web.fetch) -> str:
+    """What Geonorge calls the file with this dataset for one county."""
+    order = {"orderLines": [{"metadataUuid": dataset, "areas": [{"code": code, "type": "fylke"}], "formats": [{"name": "GML"}], "projections": [{"code": "25833"}]}]}
+    return json.loads(fetch("https://nedlasting.geonorge.no/api/order", json.dumps(order).encode(), {"Content-Type": "application/json"}))["files"][0]["name"]
 
+
+def fetch_county(code: str, cache: Path | None) -> bytes:
     def get() -> bytes:
-        answer = json.loads(web.fetch("https://nedlasting.geonorge.no/api/order", json.dumps(order).encode(), {"Content-Type": "application/json"}))
-        return web.fetch(FILE.format(name=answer["files"][0]["name"]), timeout=300)
+        return web.fetch(FILE.format(name=file_name(DATASET, code)), timeout=300)
     return web.kept(cache, f"n250-{code}.zip", get)
 
 

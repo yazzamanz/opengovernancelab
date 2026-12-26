@@ -9,13 +9,15 @@ from __future__ import annotations
 import functools
 import gzip
 import html
+import io
 import json
 import os
 import re
 import subprocess
 import threading
 import urllib.error
-import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -236,40 +238,47 @@ def test_a_piece_of_railway_belongs_to_its_line():
     assert [infrastructure.rail_name(n) for n in ("Rørosbanen spor mot Solørbanen", "Østfoldbanen vestre linje spor mot østre linje", "Flåmsbana", "Oslo S mot Follobanen", None)] == ["Rørosbanen", "Østfoldbanen vestre linje", "Flåmsbana", "Spor ved Oslo S og Alnabru", "Andre spor"]
 
 
-def surge_answer(address: str, *sides: float) -> bytes:
-    name = urllib.parse.parse_qs(address.split("?")[1])["typeNames"][0].removeprefix("app:")
-    areas = "".join(f'<wfs:member><app:{name} xmlns:app="x"><app:lokalId>{i}</app:lokalId><gml:posList>0 -1 {side} -1 {side} 1 0 1 0 -1</gml:posList></app:{name}></wfs:member>' for i, side in enumerate(sides))
-    return f'<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">{areas}</wfs:FeatureCollection>'.encode()
+def surge_file(*areas: tuple[str, str, float], end: str = "</gml:FeatureCollection>") -> bytes:
+    """A file as Kartverket makes them: level, id and how far east the area goes."""
+    return ("<gml:FeatureCollection>" + "".join(f'\n<gml:featureMember>\n<app:{layer} gml:id="id{name}">\n<app:lokalId>{name}</app:lokalId><gml:posList srsDimension="2">0 -1 {side} -1 {side} 1 0 1 0 -1</gml:posList></app:{layer}>\n</gml:featureMember>'
+                                                      for layer, name, side in areas) + "\n" + end).encode()
 
 
-def test_only_places_in_the_rarest_storm_surge_are_asked_for_in_the_more_frequent_one():
-    asked = []
+def test_only_the_storm_surge_areas_that_hold_a_place_are_kept_and_the_levels_not_used_are_passed_over():
+    now, later = zones.SURGE_LAYERS["200"], zones.SURGE_LAYERS["1000k"]
+    whole = surge_file((now, "a", 2), (now, "b", 0.2), ("Stormflo20År_KlimaÅrNå", "c", 9), (later, "d", 5), ("Dekningsområde", "e", 9))
 
-    def fetch(address: str) -> bytes:
-        asked.append((re.search(r"Stormflo(\d+)", address)[1], address.count("gml%3APoint+")))
-        return surge_answer(address, 2.5)
-    found = zones.read_surge([(i + 0.5, 0.0) for i in range(12)], fetch, 1)
-    assert asked == [("1000", 12), ("200", 2)] * 2 and all(len(rows) == 1 for rows in found.values())
+    class Drip(io.BytesIO):   # what comes from the zip file is cut anywhere, also in the middle of a mark
+        def read(self, size: int = -1) -> bytes:
+            return super().read(7)
+    for stream in (io.BytesIO(whole), Drip(whole)):
+        found = zones.surge_in(stream, [(1.0, 0.0), (4.0, 0.0), (30.0, 0.0)])
+        assert {level: list(rows) for level, rows in found.items()} == {"200": ["a"], "200k": [], "1000": [], "1000k": ["d"]}
+        assert found["200"]["a"] == [[(0.0, -1.0), (2.0, -1.0), (2.0, 1.0), (0.0, 1.0), (0.0, -1.0)]]
 
 
-def test_a_storm_surge_service_that_stops_is_given_time_and_a_question_too_large_for_it_is_asked_in_halves():
-    asked, waited = [], []
+def test_a_storm_surge_file_that_is_cut_short_or_made_in_another_way_is_an_error():
+    layer = zones.SURGE_LAYERS["200"]
+    for broken in (surge_file((layer, "a", 2), end=""), b"<html></html>", surge_file((layer, "a", 2)).replace(b"lokalId", b"id"), surge_file((layer, "a", 2)).replace(b"posList", b"pos")):
+        with pytest.raises(web.SourceError):
+            zones.surge_in(io.BytesIO(broken), [(1.0, 0.0)])
 
-    def fetch(address: str, why: str) -> bytes:
-        asked.append(address.count("gml%3APoint+"))
-        if asked[-1] > 5:
-            raise web.SourceError(why)
-        return surge_answer(address)
-    places = [(float(i), 0.0) for i in range(12)]
-    assert zones.read_surge(places, lambda a: fetch(a, "timed out"), 1, waited.append) == {level: [] for level in zones.SURGE_LAYERS}
-    assert asked.count(12) == 3 * 2 and asked.count(3) == 4 * 2 and waited[:2] == [60, 180]
-    asked.clear()
-    with pytest.raises(web.SourceError):   # a service that refuses is not asked more questions than before
-        zones.read_surge(places, lambda a: fetch(a, "Connection refused"), 1, waited.append)
-    assert asked == [12, 12, 12]
-    times = iter([0.0, 100.0, 2401.0])
-    with pytest.raises(web.SourceError, match="not answered everything after 40 minutes"):
-        zones.read_surge(places, lambda a: fetch(a, "timed out"), 1, waited.append, clock=lambda: next(times))
+
+def test_an_area_in_two_counties_keeps_both_parts_and_a_level_without_any_place_stops_the_run():
+    part = {level: {"a": [square(0, 0, 5)[0]]} for level in zones.SURGE_LAYERS}
+    found = zones.read_surge([(0.0, 0.0)], ["31", "32"], lambda job: part, ThreadPoolExecutor)
+    assert all(len(rows) == 2 for rows in found.values())
+    with pytest.raises(web.SourceError, match="200k"):
+        zones.read_surge([(0.0, 0.0)], ["31"], lambda job: {**part, "200k": {}}, ThreadPoolExecutor)
+
+
+def test_a_large_file_that_breaks_off_is_fetched_again(tmp_path: Path, monkeypatch):
+    class Answer(io.BytesIO):
+        headers = {"Content-Length": "10"}
+    answers = [Answer(b"12345"), Answer(b"1234567890")]
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_, **__: answers.pop(0))
+    web.save("https://example.org/file", tmp_path / "file", sleep=lambda _: None)
+    assert (tmp_path / "file").read_bytes() == b"1234567890" and not answers
 
 
 def test_what_must_work_in_a_crisis_is_held_against_the_rarer_flood_and_a_town_hall_is_an_office():

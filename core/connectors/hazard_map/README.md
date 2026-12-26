@@ -14,7 +14,7 @@ Give `hazard_map.jsonl.gz` (not committed) to `python -m ogl_publish export … 
 | --- | --- |
 | NVE, `kart.nve.no` (`Flomsoner2`, `Skredfaresoner3`, `SkredKvikkleire2`) | The zones somebody has worked out, and which areas have been mapped. Read whole. |
 | NVE, `kart.nve.no` (five `aktsomhet` maps) | Coarse maps made by a computer for the whole country. Asked for one place at a time. |
-| Kartverket, `wfs.stormflo_havniva` | Storm surge for the whole coast. Only the areas that hold a building are fetched; the whole is 4 GB. |
+| Kartverket, `Stormflo og havnivå` from Geonorge | Storm surge for the whole coast, one file for each county (4 GB, some 40 GB unpacked). Read as it comes; only the areas that hold a building are kept. The map service `wfs.stormflo_havniva` has the same areas, but stops answering when it is asked for every place. |
 | Kartverket, `wfs.matrikkelen-bygningspunkt` | The buildings the cadastre has as a school, nursing home, hospital, police station, fire station or terminal. |
 | Kartverket, N250 | The map behind: sea, lakes, built-up areas, roads, names and the kommune borders. |
 | Kartverket, `ws.geonorge.no/adresser` | Where an address is. |
