@@ -94,12 +94,21 @@ def key_figure(region: str, figure: str, year: str, value: float) -> dict[str, A
             "value": value, "rows": 1}
 
 
-def topic_figure(region: str, table: str, contents: str, choice: str | None, years: Iterable[str]) -> dict[str, Any]:
+def topic_country(contents: str) -> str:
+    """SSB's code for the whole country in the table of a topic's figure. KOSTRA's codes for figures start with KOS, and no others do."""
+    return COUNTRY_OF_KOMMUNER if contents.startswith("KOS") else "0"
+
+
+def topic_figure(region: str, table: str, contents: str, choice: Mapping[str, Sequence[str]], years: Iterable[str]) -> dict[str, Any]:
     """One key figure of a topic for the last five of ``years``, the years SSB has it for: SSB answers 400 to a year the table does not have (issue #801).
-    ``choice`` is the value of the key figure table's own variable. No value is given: the reader sees several years."""
+    ``choice`` is the values of the table's own variables. A share has two rows a year, the part and the whole. No value is given: the reader sees several years."""
     asked = sorted(years)[-5:]
-    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked),
-            "url": _address(table, [("valueCodes[KOKkommuneregion0000]", region), *([("valueCodes[KOKartkap0000]", choice)] if choice else []), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
+    where = "KOKkommuneregion0000" if topic_country(contents) == COUNTRY_OF_KOMMUNER else "Region"
+    cells = len(contents.split(","))
+    for values in choice.values():
+        cells *= len(values)
+    return {"label": f"Tallet de siste årene, til {asked[-1]}" if len(asked) > 1 else f"Tallet for {asked[-1]}", "value": None, "rows": len(asked) * cells,
+            "url": _address(table, [(f"valueCodes[{where}]", region), *((f"valueCodes[{name}]", ",".join(values)) for name, values in choice.items()), ("valueCodes[ContentsCode]", contents), ("valueCodes[Tid]", ",".join(asked))])}
 
 
 def maintenance(region: str, year: str, value: float) -> dict[str, Any]:
