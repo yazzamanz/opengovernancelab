@@ -5,7 +5,7 @@
 const PRIVACY = { written: "2026-12-26", model: "Claude Opus 5.6" };
 const KEPT = [   // [the names in the browser's storage, without "lovgraf." in front; what the reader is told]
   [["tema"], "om du har valgt dag- eller nattvisning"],
-  [["rolle"], "rollen du har valgt under «Vis som»"],
+  [["rolle"], "rollen du har valgt under «Rolle»"],
   [["kommune", "kommune-navn", "lagret", "fant"], "kommunen du har valgt"],
   [["folger"], "tjenesteområdene du følger"],
   [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
@@ -35,7 +35,7 @@ function forgetButton() {   // asked twice, since a draft in a workbench is gone
   no.addEventListener("click", () => open(false));
   sure.addEventListener("click", () => {
     forgetAll(); trail = []; for (const key of Object.keys(kept)) delete kept[key];   // also what the page itself remembers during the visit
-    document.getElementById("vis-som").value = ""; delete document.documentElement.dataset.theme; theme.paint(document.getElementById("tema"));
+    showRole(""); delete document.documentElement.dataset.theme; theme.paint(document.getElementById("tema"));
     open(false); says.textContent = "Alt er slettet fra denne nettleseren.";
   });
   return el("div", {}, el("p", {}, first), ask, says);
