@@ -149,6 +149,15 @@ def test_what_no_longer_adds_up_is_left_out_and_does_not_stop_the_build(tmp_path
     assert not [r for r in build.rows(table) if split == "area" or (r["split"], r["function"]) == (split, left_out.split()[1])]
 
 
+@pytest.mark.parametrize("code", ["170", "FGK1c"])
+def test_pension_entries_are_no_spending_on_a_service_and_get_no_page(tmp_path, monkeypatch, code):
+    monkeypatch.setitem(LABELS, code, "Pensjon")
+    use = {**USE, code: {"AGD10": -900, "AGD4": -900, "AG16": -900}}
+    build = build_of(tmp_path, spending(use, {**NET, code: -900}) + parts(use))
+    assert code in {r["code"] for r in build.rows("kostra_function")}
+    assert {r["function"] for r in build.rows("kostra_function_part")} == set(USE)
+
+
 def test_an_older_copy_of_the_figures_gives_no_such_tables(tmp_path):
     build = build_of(tmp_path, spending())
     assert "kostra_function" in build.tables and not {t.name for t in kostraparts.TABLES} & set(build.tables)

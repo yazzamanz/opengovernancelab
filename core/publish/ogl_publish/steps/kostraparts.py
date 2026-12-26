@@ -14,7 +14,7 @@ A KOSTRA function is the smallest service the accounts have. This step takes it 
 **What does not add up is left out, not shown.** SSB corrects its figures through the year. An area, a split or a building whose parts no longer
 come to SSB's own sum is left out of the tables and named in the build's note, so that a correction does not stop the build.
 
-The pension functions (170 to 173) only move costs between years and are left out.
+The pension functions (170 to 173) and SSB's group of them (FGK1c) only move costs between years and are left out.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ BREAKDOWN = "function_breakdown"   # the type of the connector's records this st
 GUIDE = "kostra_guide"
 GUIDE_FILE = Path(__file__).resolve().parents[2] / "sources" / "kostra_guide.json"
 GUIDE_ATTRIBUTION = "Kilde: Kommunal- og distriktsdepartementet, Veileder til kontoplanen i KOSTRA."
-PENSION = frozenset({"170", "171", "172", "173"})
+PENSION = frozenset({"170", "171", "172", "173", "FGK1c"})
 LARGEST_REST, LARGEST_REST_SHARE = 50_000, 0.03   # 1000 kroner, and the share of the gross spending: a larger rest means a part is missing
 SLACK = 1_000   # 1000 kroner: SSB's own sums differ by less than this from the parts of a building
 
