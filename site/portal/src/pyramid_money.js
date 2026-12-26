@@ -70,37 +70,40 @@ const pyramidMoney = (() => {
   const SOURCES = () => el("p", { class: "xnote" }, "Kilder: ", outside("https://statsregnskapet.dfo.no/", "DFØ, bevilgninger"), " og ", outside("https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/", "Stortingets budsjettvedtak"), ". Vi har lagt sammen tallene og regnet ut endring og andel.");
   const NOT_MORE = "Beløpene er vedtatt i desember før året begynte, og er ikke justert for prisstigning. Oppgaver kan ha flyttet mellom departementer. En endring betyr derfor ikke alltid mer eller mindre til tjenestene.";
   const off = () => (paid.balance || []).filter(b => Math.abs(b.left_over) > 1e6 || Math.abs(b.petroleum_left_over) > 1e6);
-  // The first thing the panel shows while the money is on. `sides`: the ministries of the pyramid with their amounts.
-  function overview(sides) {
+  // The first thing the panel shows while the budget is on. A budget is spending and income (the owner, 26 December 2026), and each has its own part here,
+  // shown while its button is on. `sides`: the ministries of the pyramid with their amounts.
+  const overview = (sides, spent, came) => [el("h3", { id: "xp-pname", tabindex: "-1" }, `Budsjettet: ${paid.year_before} og ${paid.year}`),
+    blobs.length && !off().length ? el("p", {}, "Statsbudsjettet har to deler: utgifter og inntekter. De er like store når pengene fra oljefondet er med, og statens egne investeringer i olje og gass er holdt utenfor.") : null,
+    spent ? spendingWords(sides) : null, came ? incomeWords() : null, SOURCES()];
+  function spendingWords(sides) {
     const held = sides.filter(s => s.amount !== null && before(s.i) !== null), all = held.reduce((n, s) => n + s.amount, 0), was = held.reduce((n, s) => n + before(s.i), 0), most = held.reduce((a, b) => Math.abs(b.amount - before(b.i)) > Math.abs(a.amount - before(a.i)) ? b : a), step = most.amount - before(most.i);
-    return [el("h3", { id: "xp-pname", tabindex: "-1" }, `Pengene: ${paid.year_before} og ${paid.year}`),
-      el("p", {}, `Stortinget har vedtatt å bruke ${kr(all)} i ${paid.year}. I ${paid.year_before} var budsjettet ${kr(was)}. Endringen er ${change(all, was)}.`),
+    return [el("h2", {}, "Utgifter"), el("p", {}, `Stortinget har vedtatt å bruke ${kr(all)} i ${paid.year}. I ${paid.year_before} var utgiftene ${kr(was)}. Endringen er ${change(all, was)}.`),
       el("p", {}, `Den største endringen i kroner er hos ${most.whole}: ${kr(Math.abs(step))} ${step < 0 ? "mindre" : "mer"} enn i ${paid.year_before}.`),
       el("p", {}, `Den fargede kanten nederst på pyramiden viser endringen for hvert departement. Jo bredere kanten er, jo større er endringen i prosent. Stripet kant betyr mindre enn i ${paid.year_before}.`),
-      el("h2", {}, "Hva pengene går til"), el("p", { class: "xnote" }, `Milliarder kroner. Andel er delen av hele budsjettet for ${paid.year}.`),
-      table("Departement", [...held].sort((a, b) => b.amount - a.amount).map(s => [el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), before(s.i), s.amount, part(s.amount, all)]), [["Hele budsjettet", was, all, "100\u00a0%"]]),
-      el("p", { class: "xnote" }, NOT_MORE + " Lån og overføringen til oljefondet er ikke med. Størrelsen sier ikke hvor viktig et departement er."), incomeWords(), SOURCES()];
+      el("p", { class: "xnote" }, `Milliarder kroner. Andel er delen av alle utgiftene i ${paid.year}.`),
+      table("Departement", [...held].sort((a, b) => b.amount - a.amount).map(s => [el("button", { type: "button", class: "lnk", "data-ps": s.i }, s.name), before(s.i), s.amount, part(s.amount, all)]), [["Alle utgifter", was, all, "100\u00a0%"]]),
+      el("p", { class: "xnote" }, NOT_MORE + " Lån og overføringen til oljefondet er ikke med. Størrelsen sier ikke hvor viktig et departement er.")];
   }
   function incomeWords() {
     if (!blobs.length) return el("p", { class: "xnote" }, "Vi fikk ikke hentet inntektene.");
     const own = counted(), all = sum(own, "now"), was = sum(own, "before"), fund = blobs.find(b => b.id === "fund"), oil = blobs.find(b => b.id === "petroleum"), field = (paid.balance || []).find(b => b.year === paid.year);
     const line = (b, share) => [el("button", { type: "button", class: "lnk", "data-pi": b.i }, b.title), b.before, b.now, share];
-    return [el("h2", {}, "Hvor pengene kommer fra"), el("p", {}, `Oljefondet dekker ${part(fund.now, all)} i ${paid.year}. Resten er skatter, avgifter og andre inntekter.`), el("p", { class: "xnote" }, `Milliarder kroner. Boblene under pyramiden viser det samme: en dobbelt så stor flate er et dobbelt så stort beløp, og den stiplede linjen er størrelsen i ${paid.year_before}. Velg en kilde for å se hva den består av.`),
-      table("Kilde", own.map(b => line(b, part(b.now, all))), [["Til sammen", was, all, "100\u00a0%"]]), own.map(b => noted(b, false)),
+    return [el("h2", {}, "Inntekter"), el("p", {}, `Oljefondet dekker ${part(fund.now, all)} i ${paid.year}. Resten er skatter, avgifter og andre inntekter.`), el("p", { class: "xnote" }, `Milliarder kroner. Boblene under pyramiden viser det samme: en dobbelt så stor flate er et dobbelt så stort beløp, og den stiplede linjen er størrelsen i ${paid.year_before}. Velg en kilde for å se hva den består av.`),
+      table("Kilde", own.map(b => line(b, part(b.now, all))), [["Alle inntekter", was, all, "100\u00a0%"]]), own.map(b => noted(b, false)),
       el("p", {}, `Inntektene fra olje og gass er ikke med i summen, fordi de går inn i oljefondet: `, el("button", { type: "button", class: "lnk", "data-pi": oil.i }, kr(oil.now)), ` i ${paid.year}, mot ${kr(oil.before)} i ${paid.year_before}.`),
-      el("p", { class: "xnote" }, `${field && field.petroleum_spending ? `Summen er ${kr(field.petroleum_spending)} lavere enn hele budsjettet. Det er statens egne investeringer i olje og gass, og de betales av oljeinntektene. ` : ""}Vi har sortert inntektene i grupper etter kapittel og post i budsjettet. Lån er ikke med.`),
+      el("p", { class: "xnote" }, `${field && field.petroleum_spending ? `Summen er ${kr(field.petroleum_spending)} lavere enn utgiftene. Forskjellen er statens egne investeringer i olje og gass, som betales av oljeinntektene. ` : ""}Vi har sortert inntektene i grupper etter kapittel og post i budsjettet. Lån er ikke med.`),
       off().map(b => el("p", { class: "xnote" }, `Tallene for ${b.year} går ikke opp: inntekter og utgifter skulle vært like store. Noe mangler i det vi har hentet.`))];
   }
   // What has to be known to read a change right, with the decisions it is taken from.
-  const noted = (b, alone) => b.note ? el("p", { class: "xnote" }, alone ? null : el("b", {}, b.title + ": "), b.note.text, " ", b.note.links.map((l, k) => [k ? " · " : "", outside(l.url, l.words)])) : null;
+  const noted = (b, alone) => b.note ? el("p", { class: "xnote" }, alone ? null : el("b", {}, b.title + ": "), b.note.text, " ", b.note.links.map((l, k) => [k ? " · " : "", outside(l.url, l.words)]), ` Skrevet av KI (${b.note.generated_by.model} ${b.note.generated_by.version}, ${b.note.written_on.split("-").reverse().join(".")}). Ikke validert.`) : null;
   // The parts of one source, asked for the first time a reader opens one.
   function parts(b) {
     const inside = el("div", {}, el("p", { class: "xnote", role: "status" }, "Henter …"));
     const fill = () => { asked = asked || api("/state-budget"); asked.then(answer => {
       const own = answer.data.income_lines.filter(l => l.income_group === b.id), whole = own.length > 14, held = new Map();
-      for (const l of own) { const at = whole ? l.chapter : l.chapter + "." + l.post, o = held.get(at) || { words: whole ? l.chapter_title : own.filter(k => k.chapter === l.chapter).length > 1 ? l.post_title : l.chapter_title, url: l.source_url, before: 0, now: 0 }; o.before += l.before; o.now += l.now; held.set(at, o); }
-      const rows = [...held.values()].sort((x, y) => y.now - x.now || y.before - x.before), item = r => el("li", {}, outside(r.url, r.words), el("small", {}, `${paid.year_before}: ${kr(r.before)} · ${paid.year}: ${kr(r.now)}`)), ul = el("ul", { class: "psources" }, rows.slice(0, 10).map(item)), more = el("button", { type: "button", class: "btn" }, "Vis alle " + rows.length);
-      more.addEventListener("click", () => { ul.append(...rows.slice(10).map(item)); more.remove(); ul.children[10].querySelector("a").focus(); });
+      for (const l of own) { const at = whole ? l.chapter : l.chapter + "." + l.post, o = held.get(at) || { words: whole ? l.chapter_title : own.filter(k => k.chapter === l.chapter).length > 1 ? l.post_title : l.chapter_title, url: null, was: null, before: 0, now: 0 }; o.url = o.url || (l.now ? l.source_url : null); o.was = o.was || l.source_url_before; o.before += l.before; o.now += l.now; held.set(at, o); }
+      const rows = [...held.values()].sort((x, y) => y.now - x.now || y.before - x.before), from = (url, words) => url ? outside(url, words) : words, item = r => el("li", {}, r.words, el("small", {}, from(r.was, `${paid.year_before}: ${kr(r.before)}`), " · ", from(r.url, `${paid.year}: ${kr(r.now)}`))), ul = el("ul", { class: "psources" }, rows.slice(0, 10).map(item)), more = el("button", { type: "button", class: "btn" }, "Vis alle " + rows.length);
+      more.addEventListener("click", () => { ul.append(...rows.slice(10).map(item)); more.remove(); (ul.children[10].querySelector("a") || ul).focus(); });
       inside.replaceChildren(ul, ...(rows.length > 10 ? [more] : []));
     }).catch(() => { asked = null; inside.replaceChildren(notFetched("postene i budsjettet", fill)); }); };
     fill(); return inside;
@@ -110,7 +113,7 @@ const pyramidMoney = (() => {
     return [el("h3", { id: "xp-pname", tabindex: "-1" }, b.title), el("p", { class: "kind" }, "Inntekt i statsbudsjettet"), el("p", {}, b.what),
       el("p", {}, `${kr(b.now)} i ${paid.year}. I ${paid.year_before} var det ${kr(b.before)}. Endringen er ${change(b.now, b.before)}.`), noted(b, true),
       el("p", {}, b.counted ? `Det er ${part(b.now, all)} av pengene staten bruker i ${paid.year}, når investeringene i olje og gass er holdt utenfor.` : "Pengene er ikke med i summen av inntektene. De går inn i oljefondet, og staten henter ut en egen sum derfra."),
-      el("h2", {}, "Hva den består av"), parts(b), el("p", { class: "xnote" }, "Lenkene går til vedtaket eller datasettet tallet er hentet fra. Tallene er det Stortinget regnet med da budsjettet ble vedtatt, ikke det som faktisk kom inn."), SOURCES()];
+      el("h2", {}, "Hva den består av"), parts(b), el("p", { class: "xnote" }, "Lenken på hvert beløp går til vedtaket eller datasettet det er hentet fra. Tallene er det Stortinget regnet med da budsjettet ble vedtatt, ikke det som faktisk kom inn."), SOURCES()];
   }
   // What one ministry got this year, for the panel of its side.
   const wasWords = (i, now) => paid && before(i) !== null && now !== null ? `I ${paid.year_before} var det ${kr(before(i))}. Endringen er ${change(now, before(i))}. ` : "";

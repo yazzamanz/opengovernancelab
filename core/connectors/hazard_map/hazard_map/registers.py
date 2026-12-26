@@ -28,9 +28,11 @@ NURSING_CODE = "87.102"  # Sykehjemstjenester in the standard for industries tha
 NOT_A_HOME = re.compile(r"kjøkken|vaskeri|kontor|administrasjon|stabsfun", re.IGNORECASE)
 SCHOOL_CATEGORIES = ("1", "2")  # primary and lower secondary, and upper secondary
 # The cadastre's building types. The first list is used when a place has one near; the second only when it has none of the first.
-TYPES = {"school": (("613", "614", "615", "616"), ("619",)), "nursing_home": (("721",), ("722", "729"))}
+TYPES = {"school": (("613", "614", "615", "616"), ("619",)), "nursing_home": (("721",), ("722", "729")), "hospital": (("719",), ()), "police": (("821",), ()), "fire_station": (("822",), ()),
+         "airport": (("411",), ())}
 STANDING = {"TB", "FA", "MB"}  # in use, finished, or allowed in use before it is finished; the others are only planned or being built
 REACH = 300.0
+AIRPORT_REACH = 1700.0  # an airport's own place is the middle of the runway, and its terminal and tower can stand far from it
 SAME_PLACE = 30.0
 AT_ONCE = 4
 
@@ -77,7 +79,7 @@ def schools(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[
         if at.get("Breddegrad") and at.get("Lengdegrad"):
             return utm33(at["Breddegrad"], at["Lengdegrad"])
         address = e.get("Beliggenhetsadresse") or {}
-        return at_address(get, _street([address.get("Adresse") or ""]), e["Kommune"]["Kommunenummer"]) if address.get("Land") in (None, "Norge") else None
+        return at_address(get, street([address.get("Adresse") or ""]), e["Kommune"]["Kommunenummer"]) if address.get("Land") in (None, "Norge") else None
     with ThreadPoolExecutor(AT_ONCE) as pool:
         places = list(pool.map(locate, whole))
     out: list[dict[str, Any]] = []
@@ -91,7 +93,7 @@ def schools(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[
     return out, without
 
 
-def _street(lines: Sequence[str]) -> str | None:
+def street(lines: Sequence[str]) -> str | None:
     return next((line.strip() for line in lines if re.search(r"\d", line) and not re.match(r"(?i)\s*(postboks|pb\b)", line)), None)
 
 
@@ -100,17 +102,22 @@ def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list
 
     A unit whose name says kitchen, laundry or office is left out. Several units at one address (wards) are one place on the map, with the count of the others.
     """
+    return units_at("nursing_home", NURSING_CODE, lambda name: not NOT_A_HOME.search(name), get)
+
+
+def units_at(kind: str, code: str, keep: Callable[[str], bool], get: Get = web.fetch_json, same_place: float = SAME_PLACE) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The units registered under one code whose name is kept, one row for each place, and those whose address could not be placed."""
     units, page = [], 0
     while True:
-        answer = get(f"{UNITS}?{urlencode({'naeringskode': NURSING_CODE, 'size': 500, 'page': page})}")
-        units += [u for u in answer.get("_embedded", {}).get("underenheter", []) if not u.get("nedleggelsesdato") and u["naeringskode1"]["kode"] == NURSING_CODE and not NOT_A_HOME.search(u["navn"])]
+        answer = get(f"{UNITS}?{urlencode({'naeringskode': code, 'size': 500, 'page': page})}")
+        units += [u for u in answer.get("_embedded", {}).get("underenheter", []) if not u.get("nedleggelsesdato") and u["naeringskode1"]["kode"] == code and keep(u["navn"])]
         page += 1
         if page >= answer["page"]["totalPages"]:
             break
 
     def locate(unit: Mapping[str, Any]) -> geo.Point | None:
         address = unit.get("beliggenhetsadresse") or {}
-        return at_address(get, _street(address.get("adresse") or []), address.get("kommunenummer"))
+        return at_address(get, street(address.get("adresse") or []), address.get("kommunenummer"))
 
     units.sort(key=lambda u: u["organisasjonsnummer"])
     with ThreadPoolExecutor(AT_ONCE) as pool:
@@ -120,16 +127,16 @@ def nursing_homes(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list
         if place is None:
             continue
         kommune = unit["beliggenhetsadresse"]["kommunenummer"]
-        same = next((h for h in out if h["kommune"] == kommune and math.dist(h["place"], place) <= SAME_PLACE), None)
+        same = next((h for h in out if h["kommune"] == kommune and math.dist(h["place"], place) <= same_place), None)
         if same:
             same["others"] += 1
         else:
-            out.append({"id": unit["organisasjonsnummer"], "kind": "nursing_home", "name": plain_name(unit["navn"]), "kommune": kommune, "place": place, "others": 0, "pupils": None})
-    return out, [{"kind": "nursing_home", "name": plain_name(u["navn"]), "kommune": (u.get("beliggenhetsadresse") or {}).get("kommunenummer")} for u, p in zip(units, places) if p is None]
+            out.append({"id": unit["organisasjonsnummer"], "kind": kind, "name": plain_name(unit["navn"]), "kommune": kommune, "place": place, "others": 0, "pupils": None})
+    return out, [{"kind": kind, "name": plain_name(u["navn"]), "kommune": (u.get("beliggenhetsadresse") or {}).get("kommunenummer")} for u, p in zip(units, places) if p is None]
 
 
 SMALL = {"og", "i", "på", "for", "av", "til", "ved"}
-KEPT = {"AS", "SA", "BA", "BHT", "HDO", "KF", "NKS"}
+KEPT = {"AS", "HF", "SA", "BA", "BHT", "HDO", "KF", "NKS"}
 
 
 def plain_name(name: str) -> str:
@@ -137,7 +144,7 @@ def plain_name(name: str) -> str:
     if name != name.upper():
         return name
     general = {"sykehjem", "sjukeheim", "sykeheim", "omsorgssenter", "omsorgsenter", "helsesenter", "bosenter", "aldershjem", "avdeling", "avd", "institusjon", "institusjonstjenester", "bo", "behandlingssenter", "servicesenter",
-               "helse", "omsorg", "senter", "helsetun", "bofellesskap", "aldersheim", "pleie", "rehabilitering", "korttidsavdeling", "kommune", "dag", "døgn", "heim", "hjem", "tjenester", "sykehjemstjenester"}
+               "helse", "omsorg", "senter", "helsetun", "bofellesskap", "aldersheim", "pleie", "rehabilitering", "korttidsavdeling", "kommune", "dag", "døgn", "sykehus", "sykehuset", "sjukehus", "sjukehuset", "hospital", "politistasjon", "politistasjonsdistrikt", "politihus", "lensmannskontor", "lufthavn", "diakonale", "heim", "hjem", "tjenester", "sykehjemstjenester"}
     words = [w if w in KEPT or re.search(r"\d", w) else w.lower() if i and re.sub(r"\W", "", w).lower() in SMALL | general else "-".join(part[:1] + part[1:].lower() for part in w.split("-")) for i, w in enumerate(name.split())]
     return " ".join(words)
 
@@ -164,21 +171,25 @@ def buildings(types: Sequence[str], fetch: Callable[..., bytes] = web.fetch, cac
 
 
 def give_buildings(places: Sequence[dict[str, Any]], stock: Sequence[Mapping[str, Any]]) -> int:
-    """Set ``points`` and ``from_building`` on every place; the number of buildings of the first types that belong to none is returned."""
+    """Set ``points`` and ``from_building`` on every place; the number of school and nursing home buildings that belong to none is returned."""
     grid: dict[tuple[str, int, int], list[dict[str, Any]]] = defaultdict(list)
+    reach = {kind: AIRPORT_REACH if kind == "airport" else REACH for kind in TYPES}
     for p in places:
         p["near"] = [[], []]
-        grid[p["kind"], int(p["place"][0] // REACH), int(p["place"][1] // REACH)].append(p)
+        size = reach.get(p["kind"], REACH)
+        grid[p["kind"], int(p["place"][0] // size), int(p["place"][1] // size)].append(p)
     left = 0
     for b in stock:
         kind, order = next((k, i) for k, lists in TYPES.items() for i, types in enumerate(lists) if b["type"] in types)
-        i, j = int(b["place"][0] // REACH), int(b["place"][1] // REACH)
+        i, j = int(b["place"][0] // reach[kind]), int(b["place"][1] // reach[kind])
         close = [(math.dist(p["place"], b["place"]), p["id"], p) for a in (-1, 0, 1) for c in (-1, 0, 1) for p in grid.get((kind, i + a, j + c), ())]
-        if close and min(close)[0] <= REACH:
+        if close and min(close)[0] <= reach[kind]:
             min(close)[2]["near"][order].append(tuple(b["place"]))
-        elif order == 0:
+        elif order == 0 and kind in ("school", "nursing_home"):
             left += 1
     for p in places:
         first, second = p.pop("near")
         p["points"], p["from_building"] = first or second or [p["place"]], bool(first or second)
+        if p["kind"] == "airport" and first:
+            p["points"] = [p["place"], *first]
     return left

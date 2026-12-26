@@ -431,7 +431,7 @@ async function dutiesDocument(id) {
     el("p", { class: "overline" }, "Paragrafer som kan legge en plikt på kommunen"), el("h1", { class: "small" }, docName(d.title, d.short_title)),
     el("p", { class: "lead" }, number(body.data.length) + " av " + number(d.sections) + " paragrafer er kandidater. Setningen programmet reagerte på, står i hver rad. " + (further ? moreFound(further.data) : "") + "Ingen er validert av en person."),
     el("p", {}, link("document/" + enc(id), d.kind === "law" ? "Åpne loven" : "Åpne forskriften"), " · ", link(DUTY_KIND[kindOfId(id)].address, DUTY_KIND[kindOfId(id)].back)), atLovdata(d),
-    dutyNote(id), dutyServiceLine(meets, id),
+    dutyNote(id), el("p", {}, link("arbeidsbenk/jurist/" + enc(id), "Gå gjennom listen, og merk det som er plikter for dere")), dutyServiceLine(meets, id),
     caveats(body),
     el("p", { class: "soft" }, "Rekkefølgen er din egen: tabellen sorterer på det du velger, og vurderer ingenting. Typen er satt av faste regler over ordene i setningen, ikke av en person."),
     body.data.length ? dutyTable(body.data, docName(d.title, d.short_title)) : el("p", {}, "Det første programmet har ikke funnet noen kandidater her."),

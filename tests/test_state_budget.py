@@ -59,7 +59,8 @@ def test_a_line_joins_on_chapter_and_post_and_names_its_source():
     found = statebudget.of(statebudget.post_rows(OLD, NEW, {"0100": "Kunnskapsdepartementet"}))
     first = found["spending_lines"][0]
     assert first == {"chapter": "0100", "post": 1, "chapter_title": "Kapittel 0100", "post_title": "Post, kan overføres", "ministry": "Kunnskapsdepartementet", "post_group": "operations", "part": "ordinary",
-                     "before": 100, "now": 200, "source": "stortinget", "source_url": "https://www.stortinget.no/vedtak"}
+                     "before": 100, "now": 200, "source": "stortinget", "source_url": "https://www.stortinget.no/vedtak", "source_url_before": statebudget.post_rows(OLD, [])[0]["source_url"]}
+    assert first["source_url_before"] != first["source_url"]
     assert {line["part"] for line in found["income_lines"]} == set(statebudget.PARTS) and all(line["now"] > 0 for line in found["income_lines"])
     assert statebudget.of([]) is None and statebudget._title("Avgifter mv. ...") == "Avgifter mv."
 
@@ -120,3 +121,20 @@ def test_every_part_of_the_picture_can_be_hidden():
 def test_the_notes_are_for_the_year_they_were_written_for():
     for (year, group), note in statebudget.NOTES.items():
         assert group in {key for key, _, _ in statebudget.GROUPS} and str(year) in note["links"][0]["words"] and all(link["url"].startswith("https://www.stortinget.no/") for link in note["links"])
+
+
+def test_a_new_post_has_no_source_for_the_year_before():
+    new = [{**NEW[0], "appropriations": [*NEW[0]["appropriations"], decided("0999", "01", 5)]}]
+    line = next(r for r in statebudget.of(statebudget.post_rows(OLD, new))["spending_lines"] if r["chapter"] == "0999")
+    assert (line["before"], line["source_url_before"]) == (0, None) and line["source_url"]
+
+
+def test_a_note_says_that_ai_wrote_it():
+    group = next(g for g in statebudget.of(statebudget.post_rows(OLD, NEW))["income"] if g["id"] == "tax_people")
+    assert group["note"]["review_status"] == "unreviewed" and group["note"]["generated_by"]["model"] and "Skrevet av KI" in MONEY and "Ikke validert." in MONEY
+
+
+def test_a_budget_is_spending_and_income():
+    """The owner on 26 December 2026: "Change 'penger' to Utgifter. I think a 'budsjett' consist of inntekter and utgifter"."""
+    assert '"Budsjett"), chip({ id: "xp-pmoney" }, "--accent", "Utgifter")' in PYRAMID and '"--money", "Inntekter"' in PYRAMID and '"Penger"' not in PYRAMID
+    assert "Statsbudsjettet har to deler: utgifter og inntekter." in MONEY and "Hele budsjettet" not in MONEY
