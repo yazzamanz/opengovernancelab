@@ -54,9 +54,9 @@ def held() -> dict:
     }
 
 
-def with_briefs(folder: Path, *briefs: dict) -> Build:
+def with_briefs(folder: Path, *briefs: dict, graph: dict | None = None) -> Build:
     """The small build with the briefs let in the way the command does it: as lines of the file of drafts."""
-    build = make_build(folder)
+    build = make_build(folder, graph)
     path = folder / "drafts.jsonl"
     path.write_text("".join(json.dumps(b) + "\n" for b in (AI_DRAFT, *REASONS, *briefs)), "utf-8")   # the drafts the service types of the small build name
     build.inputs.append(Input(name=modeltext.INPUT, path=str(path), source="prøve", licence="Apache-2.0", licence_verified=False, attribution="Prøve"))

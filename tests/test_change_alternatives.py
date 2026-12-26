@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ogl_publish.api import BACKGROUND_QUESTIONS, BACKGROUND_WAYS, CHANGE_ALTERNATIVES, HAZARD_QUESTIONS, HAZARD_WAYS, NOTICE_QUESTIONS, NOTICE_WAYS, NORWEGIAN, NORWEGIAN_SHORT, Api
+from ogl_publish.api import ASSIGNMENT_WAYS, Api, BACKGROUND_QUESTIONS, BACKGROUND_WAYS, CHANGE_ALTERNATIVES, DEMAND_WAYS, HAZARD_QUESTIONS, HAZARD_WAYS, NORWEGIAN, NORWEGIAN_SHORT, NOTICE_QUESTIONS, NOTICE_WAYS
 from ogl_publish.export import export
 from ogl_publish.store import load
 from test_kommune_brief import with_briefs
@@ -31,7 +31,7 @@ def failed(build) -> set[str]:
 
 def test_the_repository_has_both_sides_of_every_alternative_and_no_figure_in_them():
     rows = alternatives()
-    assert {r["id"] for r in rows} == {f"{start}-{kind}-{side}" for start, kinds in (("change-alternative", CHANGE_ALTERNATIVES), ("background-way", BACKGROUND_WAYS), ("notice-way", NOTICE_WAYS), ("hazard-way", HAZARD_WAYS)) for kind in kinds for side in ("for", "against")} | {
+    assert {r["id"] for r in rows} == {f"{start}-{kind}-{side}" for start, kinds in (("change-alternative", CHANGE_ALTERNATIVES), ("background-way", BACKGROUND_WAYS), ("notice-way", NOTICE_WAYS), ("hazard-way", HAZARD_WAYS), ("assignment-way", ASSIGNMENT_WAYS), ("demand-way", DEMAND_WAYS)) for kind in kinds for side in ("for", "against")} | {
         f"background-question-{kind}" for kind in BACKGROUND_QUESTIONS} | {f"notice-question-{kind}" for kind in NOTICE_QUESTIONS} | {f"hazard-question-{kind}" for kind in HAZARD_QUESTIONS}
     assert all(r["review_status"] == "unreviewed" and r["kind"] == "proposal" and not any(ch.isdigit() for c in r["claims"] for ch in c["text"]) for r in rows)
 
@@ -64,6 +64,10 @@ def test_a_draft_no_page_would_find_and_two_marks_on_one_alternative_stop_the_bu
     rows = alternatives()
     assert NAMED in failed(with_briefs(tmp_path / "name", *rows, {**rows[0], "id": "change-alternative-tax-for"}))
     assert NAMED in failed(with_briefs(tmp_path / "kind", {**rows[0], "kind": "summary"}, *rows[1:]))
+    for start in ("background-way-", "notice-way-", "hazard-way-", "assignment-way-", "demand-way-"):   # each workbench's own drafts, by name and by kind
+        first = next(r for r in rows if r["id"].startswith(start))
+        assert NAMED in failed(with_briefs(tmp_path / f"{start}name", *rows, {**first, "id": f"{start}tax-for"})), start
+        assert NAMED in failed(with_briefs(tmp_path / f"{start}kind", *[{**r, "kind": "summary"} if r is first else r for r in rows])), start
     assert ONE_MARK in failed(with_briefs(tmp_path / "day", {**rows[0], "written_on": "2026-12-01"}, *rows[1:]))
 
 
@@ -75,6 +79,8 @@ def test_a_build_without_them_says_so(tmp_path: Path):
     assert status == 404 and "no text for a background note" in body["error"]["message"]
     status, body = Api(database).answer("GET", "/v1/notice-texts", "")
     assert status == 404 and "no text for a notice" in body["error"]["message"]
+    status, body = Api(database).answer("GET", "/v1/ministry-texts", "")
+    assert status == 404 and "no text for a ministry's workbench" in body["error"]["message"]
     export(database, tmp_path / "dist")
     assert not (tmp_path / "dist/data/change_alternatives.json").exists()
 
@@ -116,6 +122,18 @@ def test_the_texts_for_the_hazard_map_are_the_same_in_the_route_and_the_file(tmp
     assert json.loads((tmp_path / "dist/data/hazard_texts.json").read_text("utf-8")) == body["data"] and json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_hazard_texts"] is True
     if NODE is not None:
         (answer,), _ = run_reader(tmp_path / "dist", [("/hazard-texts", {})])
+        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
+
+
+def test_the_texts_for_a_ministry_are_the_same_in_the_route_and_the_file(tmp_path: Path):
+    database = load(with_briefs(tmp_path, *alternatives()).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    body = get(Api(database), "/v1/ministry-texts")
+    assert [r["id"] for r in body["data"]["findings"]] == list(ASSIGNMENT_WAYS) and [r["id"] for r in body["data"]["demands"]] == list(DEMAND_WAYS)
+    assert all(c["sections"] for part in body["data"].values() for r in part for side in ("for", "against") for c in r[side]) and all(c in NORWEGIAN and c in NORWEGIAN_SHORT for c in body["caveats"])
+    assert json.loads((tmp_path / "dist/data/ministry_texts.json").read_text("utf-8")) == body["data"] and json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_ministry_texts"] is True
+    if NODE is not None:
+        (answer,), _ = run_reader(tmp_path / "dist", [("/ministry-texts", {})])
         assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
 
 

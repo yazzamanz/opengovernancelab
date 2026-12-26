@@ -8,7 +8,7 @@
 // from one where the reader has said no on the page "Personvern".
 const NO_COUNT = "ikke-tell", LIVE_SITE = "forvaltningstvilling.no";
 const KOMMUNE_PAGES = ["arbeidsbenk", "farekart", "folkevalgt", "kommune", "krav", "produksjon", "service-area-kommune"];   // those whose address can hold a kommune's number
-const COUNTED_PARTS = { "for": Object.keys(ROLES), arbeidsbenk: ["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist"] };
+const COUNTED_PARTS = { "for": Object.keys(ROLES), arbeidsbenk: ["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist", "departement"] };
 const teller = (() => {
   const told = new Set();   // each page once while the site is open, so that going back and forth is not many views
   let waiting = [], used = false;
@@ -53,7 +53,7 @@ const PAGE_WORDS = {
   "screening-law": "Hva som viser til lover", search: "Søk", section: "En paragraf", "service-area": "Et tjenesteområde", "service-area-kommune": "Et tjenesteområde i én kommune", "service-areas": "Tjenesteområder",
   "service-type": "En tjeneste", "service-types": "Tjenester", "slik-er-det-bygget": "Slik er det bygget", supervision: "Tilsyn", tilgjengelighet: "Tilgjengelighetserklæring", utforsk: "Utforsk",
   "arbeidsbenk/horing": "Arbeidsbenken for høringer", "arbeidsbenk/skjema": "Arbeidsbenken for skjemaer", "arbeidsbenk/paragraf": "Arbeidsbenken for en paragraf", "arbeidsbenk/stortinget": "Arbeidsbenken for Stortinget",
-  "arbeidsbenk/naering": "Arbeidsbenken for næringsrådgivere", "arbeidsbenk/motet": "Arbeidsbenken for folkevalgte", "arbeidsbenk/jurist": "Arbeidsbenken for kommunejurister",
+  "arbeidsbenk/naering": "Arbeidsbenken for næringsrådgivere", "arbeidsbenk/motet": "Arbeidsbenken for folkevalgte", "arbeidsbenk/jurist": "Arbeidsbenken for kommunejurister", "arbeidsbenk/departement": "Arbeidsbenken for departementer",
 };
 const pageWords = page => page.startsWith("for/") && ROLES[page.slice(4)] ? "Startsiden for " + ROLES[page.slice(4)].name.toLowerCase() : PAGE_WORDS[page] || page;
 const weekWords = period => "uke " + Number(period.slice(6)) + " i " + period.slice(0, 4);

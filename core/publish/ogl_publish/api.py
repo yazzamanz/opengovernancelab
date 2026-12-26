@@ -2578,6 +2578,33 @@ def kommune_topics(request: Request) -> Answer:
     return Answer(found[code], topic_tables(request.db), statements=TOPIC_STATEMENTS, caveats=(TOPICS_ARE,))
 
 
+# What one who leads a ministry can do after a finding from Riksrevisjonen, and with what the ministry's laws ask of kommuner (issue #647). Drafts of kind proposal in
+# model_text, as above: assignment-way-<kind>-<for|against> and demand-way-<kind>-<for|against>.
+ASSIGNMENT_WAY_ID, DEMAND_WAY_ID = "assignment-way-", "demand-way-"
+ASSIGNMENT_WAYS = ("keep", "show", "evaluate", "simplify")
+DEMAND_WAYS = ("keep", "reporting", "goals", "supervision")
+MINISTRY_TEXTS_ARE = ("What speaks for and against each way to follow up a finding from Riksrevisjonen, and each way to make the demands on kommuner fewer or simpler, is written by a language model before the "
+                      "build, on the sections they cite, and is not reviewed by anyone. It is the same for every finding, every law and every ministry. No way is ranked or called the best, and none of it says that "
+                      "a law is not needed. People decide.")
+MINISTRY_TEXTS_SAY = CHANGE_ALTERNATIVES_SAY
+
+
+def has_ministry_texts(db: sqlite3.Connection) -> bool:
+    return _has_table(db, "model_text") and any(db.execute('SELECT 1 FROM "model_text" WHERE id LIKE ?', (start + "%",)).fetchone() for start in (ASSIGNMENT_WAY_ID, DEMAND_WAY_ID))
+
+
+def ministry_texts_of(db: sqlite3.Connection) -> dict[str, Any]:
+    """The ways to follow up a finding, and the ways to ask less of kommuner, with both their sides, each in a fixed order that is no ranking."""
+    return {"findings": _two_sided(db, ASSIGNMENT_WAY_ID, ASSIGNMENT_WAYS), "demands": _two_sided(db, DEMAND_WAY_ID, DEMAND_WAYS)}
+
+
+def ministry_texts(request: Request) -> Answer:
+    """What a language model says for and against each way to follow up a finding, and to ask less of kommuner (issue #647)."""
+    if not has_ministry_texts(request.db):
+        raise ApiError(404, "this build has no text for a ministry's workbench")
+    return Answer(ministry_texts_of(request.db), CHANGE_ALTERNATIVE_TABLES, statements=MINISTRY_TEXTS_SAY, caveats=(MINISTRY_TEXTS_ARE,))
+
+
 LINKS_ARE = ("Each row is what one request to an outside address got on the day in checked_on. A link that did not work that day may work today, and "
              "the reverse. That a link is dead does not say that the page, the form or the duty is withdrawn: the address is the one the source gives. "
              "Only an answer of 404 or 410 is called dead. refused means that the site does not let a program look, not that the link is dead. lovdata.no is never asked.")
@@ -3691,6 +3718,9 @@ NORWEGIAN: dict[str, str] = {
                        "Ingen har validert det. Teksten er den samme for alle endringer. Den er ikke med i varselet til kunden og sier ikke hva en kunde må gjøre. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
     HAZARD_TEXTS_ARE: ("Hva som taler for og mot hvert tiltak når en skole, et sykehjem eller et annet viktig sted ligger i en faresone, og spørsmålene kommunen kan stille først, er skrevet av KI før siden ble bygd, ut fra paragrafene det vises til. "
                        "Ingen har validert det. Teksten er den samme for alle kommuner og sier ikke noe om ett bestemt bygg. Rekkefølgen er ikke en rangering. Det er mennesker som bestemmer."),
+    MINISTRY_TEXTS_ARE: ("Hva som taler for og mot hver måte å følge opp et funn fra Riksrevisjonen på, og hver måte å gjøre kravene til kommunene færre eller enklere på, er skrevet av KI før siden ble bygd, "
+                         "ut fra paragrafene det vises til. Ingen har validert det. Teksten er den samme for alle funn, lover og departementer. Rekkefølgen er ikke en rangering, og teksten sier ikke at en lov er "
+                         "unødvendig. Det er mennesker som bestemmer."),
     DECISION_SHEETS_ARE: ("Et beslutningsark er skrevet av en KI før siden ble bygd, og ingen har validert det. For hvert utsagn står det om det er fakta fra en kilde, KI-ens "
                           "analyse eller KI-ens forslag, og hvilke fakta det bygger på. Arket setter «som i dag» og minst to andre valg opp mot de samme punktene. Et tomt "
                           "punkt er ikke vurdert. Ingen valg får poeng, rangeres eller kalles best, og arket sier ikke at et valg er lovlig. Om en paragraf sier skal, kan "
@@ -4193,6 +4223,7 @@ NORWEGIAN_SHORT: dict[str, str] = {
     TOPIC_TEXTS_ARE: "Spørsmålene og hva som taler for og mot, er skrevet av KI for alle kommuner og ikke validert av noen.",
     NOTICE_TEXTS_ARE: "Hva som taler for og mot, og spørsmålene til etaten, er skrevet av KI og ikke validert av noen.",
     HAZARD_TEXTS_ARE: "Hva som taler for og mot tiltakene, og spørsmålene, er skrevet av KI og ikke validert av noen.",
+    MINISTRY_TEXTS_ARE: "Hva som taler for og mot hver handlemåte, er skrevet av KI og ikke validert av noen.",
     DECISION_SHEETS_ARE: "Arket er skrevet av KI og ikke validert; det rangerer ingen valg og sier ikke hva som er lovlig.",
     LINKS_ARE: "Lenkene er sjekket én bestemt dag; en død lenke betyr ikke at siden eller plikten er trukket tilbake.",
     SECTION_SERVICES_ARE: "KI har foreslått tjenestene, mange av dem bare ut fra overskriftene, og ingen person har validert det.",
@@ -4332,6 +4363,8 @@ ROUTES: tuple[Route, ...] = (
           "unreviewed, each with the sections it cites (issue #769)", hazard_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/notice-texts", "What a language model says for and against each way to go when a section a reporting form rests on is changed, and questions to the agency, unreviewed, "
           "each with the sections it cites (issue #163)", notice_texts, (), CHANGE_ALTERNATIVE_TABLES),
+    Route("/v1/ministry-texts", "What a language model says for and against each way to follow up a finding from Riksrevisjonen, and to ask less of kommuner, unreviewed, "
+          "each with the sections it cites (issue #647)", ministry_texts, (), CHANGE_ALTERNATIVE_TABLES),
     Route("/v1/kostra-functions", "What the kommuner in the whole country spent on each KOSTRA function in the latest year, as SSB sums it, with the draft "
           "service types that name each function; SSB's groups apart (issue #191)", kostra_functions, (), ("kostra_function", "service_type")),
     Route("/v1/accuracy", "How often the graph is right: shares counted on a drawn sample, with every row they are counted from; an AI session's count, unreviewed "

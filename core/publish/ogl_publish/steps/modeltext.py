@@ -30,7 +30,7 @@ from ogl_ontology.groups.topics import load_figures, load_topics
 from ogl_ontology.services import REASONING_ID
 
 from .. import countrybrief, decisionsheet, groups, kommunebrief, ministrybrief, perspectives, rolebrief, serviceideas
-from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, HAZARD_QUESTION_ID, HAZARD_QUESTIONS, HAZARD_WAY_ID, HAZARD_WAYS, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS, TOPIC_ASK_ID, TOPIC_DECIDES_ID, TOPIC_ID, TOPIC_SIDES, TOPIC_WAY_ID, TOPIC_WAY_PARTS, TOPIC_WAYS
+from ..api import ASSIGNMENT_WAY_ID, ASSIGNMENT_WAYS, BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, DEMAND_WAY_ID, DEMAND_WAYS, HAZARD_QUESTION_ID, HAZARD_QUESTIONS, HAZARD_WAY_ID, HAZARD_WAYS, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS, TOPIC_ASK_ID, TOPIC_DECIDES_ID, TOPIC_ID, TOPIC_SIDES, TOPIC_WAY_ID, TOPIC_WAY_PARTS, TOPIC_WAYS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
@@ -187,11 +187,11 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
 
     build.check_none("model text: every draft names its model and version, its day and review_status unreviewed", badly_marked)
     build.check_none("model text: no draft is there twice", twice)
-    # The workbenches find these by their id (api.change_alternatives_of, api.background_texts_of, api.notice_texts_of, api.hazard_texts_of): one with another name would be shown nowhere, and nobody would know.
-    two_sided = [f"{start}{kind}" for start, kinds in ((CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES), (BACKGROUND_WAY_ID, BACKGROUND_WAYS), (NOTICE_WAY_ID, NOTICE_WAYS), (HAZARD_WAY_ID, HAZARD_WAYS)) for kind in kinds]
+    # The workbenches find these by their id (api.change_alternatives_of, api.background_texts_of, api.notice_texts_of, api.hazard_texts_of, api.ministry_texts_of): one with another name would be shown nowhere, and nobody would know.
+    two_sided = [f"{start}{kind}" for start, kinds in ((CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES), (BACKGROUND_WAY_ID, BACKGROUND_WAYS), (NOTICE_WAY_ID, NOTICE_WAYS), (HAZARD_WAY_ID, HAZARD_WAYS), (ASSIGNMENT_WAY_ID, ASSIGNMENT_WAYS), (DEMAND_WAY_ID, DEMAND_WAYS)) for kind in kinds]
     named = {f"{name}-{side}" for name in two_sided for side in ("for", "against")} | {start + kind for start, kinds in ((BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS), (NOTICE_QUESTION_ID, NOTICE_QUESTIONS), (HAZARD_QUESTION_ID, HAZARD_QUESTIONS)) for kind in kinds}
     build.check_none("model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal",
-                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith((CHANGE_ALTERNATIVE_ID, "background-", "notice-", "hazard-")) and (d["id"] not in named or d.get("kind") != "proposal")])
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith((CHANGE_ALTERNATIVE_ID, "background-", "notice-", "hazard-", "assignment-", "demand-")) and (d["id"] not in named or d.get("kind") != "proposal")])
     build.check_none("model text: both sides of an alternative have the same model and day, since one mark stands for the two",
                      sorted(name for name in two_sided if len({r["mark"] for r in rows if r["id"] in (f"{name}-for", f"{name}-against")}) > 1))
     build.check_none("model text: a question to the minister or an agency is one question", [r["id"] for r in rows if r["id"].startswith((BACKGROUND_QUESTION_ID, NOTICE_QUESTION_ID, HAZARD_QUESTION_ID)) and (len(r["claims"]) != 1 or not r["claims"][0]["text"].endswith("?"))])

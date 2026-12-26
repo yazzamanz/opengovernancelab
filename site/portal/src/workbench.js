@@ -342,7 +342,7 @@ const workbench = (() => {
     draw(); foot(...o.bodies);
   }
 
-  async function open(code, matter) {
+  async function open(code, matter, part) {
     if (code === "horing") return hearingBench(matter);
     if (code === "skjema") return formBench(matter);
     if (code === "paragraf") return sectionBench(matter);
@@ -350,6 +350,7 @@ const workbench = (() => {
     if (code === "naering") return noticeBench(matter);
     if (code === "motet") return caseBench(matter);
     if (code === "jurist") return dutyBench(matter);
+    if (code === "departement") return ministryBench(matter, part);
     if (!code) { const mine = mineKommune(); if (!mine) { location.replace("#kommune"); return; } history.replaceState(null, "", "#" + address(mine.code)); return listView(mine.code); }
     if (!matter) return listView(code);
     const [whole, all, sheets, others] = await Promise.all([api("/kommuner/" + enc(code)), api("/service-areas"), api("/decision-sheets").catch(notThere), api("/service-ideas").catch(notThere)]);

@@ -24,7 +24,7 @@ export const PAGES = ["front", "accuracy", "arbeidsbenk", "assistant", "bidra", 
   "screening", "screening-doc", "screening-forskrift", "screening-law", "search", "section", "service-area", "service-area-kommune", "service-areas",
   "service-type", "service-types", "slik-er-det-bygget", "supervision", "tilgjengelighet", "utforsk",
   ...["kommuneleder", "folkevalgt", "departement", "utreder", "horingsinstans", "storting", "naering", "jurist", "skjemaeier"].map(role => "for/" + role),
-  ...["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist"].map(bench => "arbeidsbenk/" + bench)];
+  ...["horing", "skjema", "paragraf", "stortinget", "naering", "motet", "jurist", "departement"].map(bench => "arbeidsbenk/" + bench)];
 export const SMALLEST_CELL = 10;   // the contract's smallest count of readers (core/publish/ogl_publish/privacy.py)
 export const WEEKS = 12, MONTHS = 12;   // how many finished periods are shown
 const COUNTRIES = ["NO", "SJ"];
