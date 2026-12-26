@@ -205,6 +205,8 @@ def main(argv: list[str]) -> int:
         whole.append(("/background-texts", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'notice-%'").fetchone():
         whole.append(("/notice-texts", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'hazard-%'").fetchone():
+        whole.append(("/hazard-texts", {}))
     with_links = bool(db.execute("SELECT 1 FROM sqlite_master WHERE name = 'link_status'").fetchone())
     if with_links:
         requests += [("/link-status", {"limit": 200}), ("/link-status", {"verdict": "noted", "limit": 200}), ("/link-status", {"verdict": "refused", "limit": 200})]

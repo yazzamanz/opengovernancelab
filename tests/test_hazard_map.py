@@ -1,0 +1,209 @@
+"""The connector hazard_map: schools and nursing homes held against the zones for flood, landslide, quick clay and storm surge.
+
+Two mistakes would be dangerous and are held here: that a place nobody has mapped is told as safe, and that a source which
+did not answer is told as an answer.
+"""
+
+from __future__ import annotations
+
+import functools
+import gzip
+import html
+import json
+import os
+import re
+import subprocess
+import threading
+import urllib.error
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from hazard_map import geo, registers, web, zones
+from hazard_map.__main__ import FILE, HAZARDS, assemble, checks, judge_all, pack, read, tally, unpack
+from ogl_publish.export import ExportError, _hazard_files, _Writer, export
+from ogl_publish.store import load
+from test_kommune_brief import with_briefs
+from test_persona_workbenches import alternatives
+from test_portal_layout import CHROME, Quiet
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def square(x: float, y: float, side: float) -> list:
+    return [[(x, y), (x + side, y), (x + side, y + side), (x, y + side), (x, y)]]
+
+
+NVE = {
+    "flood": {"20": [(square(0, 0, 100), {})], "200": [(square(0, 0, 200), {})], "200k": [(square(0, 0, 210), {})], "1000": [(square(0, 0, 400), {})], "1000k": [(square(0, 0, 410), {})]},
+    "flood_mapped": [(square(-1000, -1000, 3000), {"levels": {"20", "200", "200k", "1000", "1000k"}, "url": "https://example.no/flom.pdf", "name": "Prøveelva"}), (square(5000, 0, 1000), {"levels": {"20"}, "url": None, "name": "Bekken"})],
+    "slide": {"100": [], "1000": [], "5000": [(square(0, 1500, 100), {})]}, "slide_mapped": [(square(-1000, -1000, 3000), {"levels": {"100", "1000", "5000"}, "url": None})],
+    "clay": [(square(600, 600, 100), {"level": "Høy", "url": None})], "clay_safe": [(square(800, 800, 100), {"url": None})],
+}
+SURGE = {"200": [(square(0, 0, 50), {})], "200k": [], "1000": [], "1000k": []}
+
+
+def place(id: str, *points: tuple[float, float], kind: str = "school") -> dict:
+    return {"id": id, "kind": kind, "name": id, "kommune": "4032", "place": points[0], "points": list(points), "others": 0, "pupils": 10 if kind == "school" else None, "from_building": True}
+
+
+def judged(*places: dict, coarse=lambda address, fields: {"count": 0}) -> tuple[list[dict], dict]:
+    return list(places), judge_all(places, zones.Judge(NVE, SURGE), {}, "2026-12-26", 1, coarse)
+
+
+def test_a_place_is_in_the_zone_its_yardstick_asks_about_and_the_most_frequent_event_is_named():
+    (school, home, inner), _ = judged(place("skole", (300, 300)), place("hjem", (300, 300), kind="nursing_home"), place("flere", (10, 10), (150, 150), (350, 350)))
+    assert school["hazards"]["flood"] == {"state": "beyond", "level": "1000", "points": 1, "url": "https://example.no/flom.pdf"}   # a new school must stand a 200 year flood
+    assert home["hazards"]["flood"]["state"] == "in" and home["hazards"]["flood"]["level"] == "1000"   # and a new nursing home one of 1000 years
+    assert (inner["hazards"]["flood"]["level"], inner["hazards"]["flood"]["points"], inner["hazards"]["surge"]["state"]) == ("20", 2, "in")
+
+
+def test_a_place_just_outside_is_near_and_says_how_far():
+    (p,), _ = judged(place("nær", (440, 100), kind="nursing_home"))
+    assert p["hazards"]["flood"]["state"] == "near" and p["hazards"]["flood"]["metres"] == 30
+
+
+def test_only_a_place_mapped_for_as_rare_an_event_as_asked_is_clear():
+    (mapped, half, never), asked = judged(place("kartlagt", (1000, 1000)), place("halvt", (5500, 500)), place("aldri", (90000, 90000)))
+    assert mapped["hazards"]["flood"]["state"] == mapped["hazards"]["slide"]["state"] == "clear"
+    assert half["hazards"]["flood"] == {"state": "open", "partly": True} and never["hazards"]["flood"]["state"] == never["hazards"]["slide"]["state"] == "open"
+    assert "kartlagt/flom" not in asked and asked["aldri/flom"]["in"] is False   # what is mapped is not asked for in the coarse maps
+
+
+def test_quick_clay_is_never_ruled_out_but_where_nve_has_found_it_safe():
+    (zone, safe, other), _ = judged(place("sone", (650, 650)), place("trygg", (850, 850)), place("annet", (1000, 1000)))
+    assert [p["hazards"]["clay"]["state"] for p in (zone, safe, other)] == ["in", "clear", "open"] and zone["hazards"]["clay"]["level"] == "Høy"
+
+
+def test_the_coarse_maps_say_look_into_and_a_map_that_did_not_answer_is_never_a_no():
+    def answer(address: str, fields: dict) -> dict:
+        if "SnoskredAktsomhet" in address:
+            return {"count": 2}
+        if "Flomaktsomhet" in address:
+            raise web.SourceError("down")
+        return {"count": 0}
+    (p,), kept = judged(place("aldri", (90000, 90000)), coarse=answer)
+    assert p["hazards"]["slide"] == {"state": "coarse", "maps": ["snoskred"]} and p["hazards"]["flood"]["state"] == "unknown" and "aldri/flom" not in kept
+
+
+def test_an_old_answer_is_used_for_the_same_points_only_and_stands_when_the_time_is_up():
+    asked = []
+
+    def answer(address: str, fields: dict) -> dict:
+        asked.append(address)
+        return {"count": 1}
+    old = {"p/flom": {"in": False, "on": "2026-12-20", "points": [[90000, 90000]]}, "p/kvikkleire": {"in": True, "on": "2026-12-20", "points": [[1, 1]]}, "p/snoskred": {"in": True, "on": "2026-01-01", "points": [[90000, 90000]]}}
+    p = place("p", (90000, 90000))
+    known = judge_all([p], zones.Judge(NVE, SURGE), old, "2026-12-26", 1, answer)
+    assert not any("Flomaktsomhet" in a for a in asked) and any("Kvikkleireskred" in a for a in asked) and any("Snoskred" in a for a in asked) and known["p/flom"]["on"] == "2026-12-20"
+    known = judge_all([p], zones.Judge(NVE, SURGE), old, "2026-12-26", 0, answer)
+    assert known["p/snoskred"]["on"] == "2026-01-01" and "p/kvikkleire" not in known and p["hazards"]["clay"]["state"] == "unknown"
+
+
+def test_a_layer_that_comes_back_with_fewer_areas_than_it_has_is_an_error():
+    with pytest.raises(web.SourceError, match="has 2 areas and 1 came"):
+        zones.layer("Flomsoner2", 17, "objectid", lambda address, fields: {"count": 2} if fields.get("returnCountOnly") else {"features": [{"attributes": {}, "geometry": {"rings": []}}]})
+
+
+def test_the_place_is_worked_out_as_kartverket_does_it():
+    # What https://ws.geonorge.no/transformering/v1/transformer answered for this place in Bergen on 26 December 2026.
+    assert registers.utm33(60.39299, 5.32415) == pytest.approx((-31977.5369, 6734371.7982), abs=0.001)
+
+
+def test_an_address_with_two_numbers_or_only_lettered_entrances_is_found():
+    asked = []
+
+    def get(address: str) -> dict:
+        asked.append(address)
+        return {"adresser": [{"representasjonspunkt": {"lat": 60.0, "lon": 15.0}}] if "adressenavn" in address or "Hoveveien%202&" in address else []}
+    assert registers.at_address(get, "Schweigaards gate 34", "0301")[0] == pytest.approx(500000) and len(asked) == 2
+    assert registers.at_address(get, "Hoveveien 2-4", "1108") and registers.at_address(get, None, "0301") is None
+
+
+def test_buildings_go_to_the_nearest_place_of_their_kind_and_without_one_the_address_is_used_and_said():
+    a, b, home = ({**place(name, at, kind=kind), "place": at} for name, at, kind in (("a", (0.0, 0.0), "school"), ("b", (400.0, 0.0), "school"), ("hjem", (0.0, 0.0), "nursing_home")))
+    left = registers.give_buildings([a, b, home], [{"type": "613", "place": (100.0, 0.0)}, {"type": "619", "place": (90.0, 0.0)}, {"type": "613", "place": (5000.0, 0.0)}])
+    assert a["points"] == [(100.0, 0.0)] and a["from_building"] and b["points"] == [(400.0, 0.0)] and not b["from_building"] and not home["from_building"] and left == 1
+
+
+def file_of(places: list[dict]) -> list[dict]:
+    whole = {"kommuner": {"4032": {"name": "Fyresdal", "rings": square(-2000, -2000, 9000)}}, "sea": [], "lakes": [], "built": [], "roads": [], "names": [(10.0, 10.0, 1, "Prøvebygda")]}
+    return assemble(whole, places, NVE, SURGE, {"read_on": "2026-12-26", "sources": [], "near_metres": 50, "without_place": {"school": 0, "nursing_home": 0}})
+
+
+def test_the_file_counts_each_place_once_and_can_be_read_again():
+    places, answers = judged(place("a", (10, 10)), place("b", (1000, 1000)), place("c", (300, 300), kind="nursing_home"))
+    lines = file_of(places)
+    t = lines[0]["tally"]
+    assert (t["school"]["all"], t["school"]["in_any"], t["school"]["pupils_in"], t["nursing_home"]["in_any"]) == (2, 1, 10, 1)
+    assert all(sum(t[k][h].values()) == t[k]["all"] for k in t for h in HAZARDS) and tally(places) == t
+    assert unpack(pack(lines, answers)) == (json.loads(json.dumps(lines)), answers)
+    first = lines[1]["zones"]["flood"][0][0]   # the first point and the steps from it give the ring back
+    assert first[0] + lines[1]["origin"][0] in (0, 100, 200, 210) and len(first) % 2 == 0
+    with pytest.raises(ValueError):
+        unpack(gzip.compress(b'{"read_on": "2026-12-26"}\n'))
+
+
+def test_a_run_that_lost_a_source_is_not_kept():
+    places, _ = judged(place("a", (90000, 90000)))
+    said = "; ".join(checks(file_of(places), {"tally": {k: {"all": 5000, "in_any": 100} for k in ("school", "nursing_home")}}))
+    assert "1 kommuner, not 357" in said and "the zones were not read" in said and "school all: 1, and 5000 last time" in said
+
+
+def test_a_build_leaves_out_what_is_missing_or_too_old_and_stops_on_a_broken_file(tmp_path: Path, capsys):
+    lines, answers = file_of(judged(place("a", (10, 10)))[0]), {}
+    packed = pack(lines, answers)
+    assert read("https://example.no/x", tmp_path, "2026-12-30", lambda a: packed) == 0 and (tmp_path / FILE).read_bytes() == packed
+    assert read("https://example.no/x", tmp_path, "2027-03-01", lambda a: packed) == 0 and not (tmp_path / FILE).exists() and "TOO OLD" in capsys.readouterr().out
+    assert read("https://example.no/x", tmp_path, "2026-12-30", lambda a: packed[:50]) == 1
+
+    def missing(address: str) -> bytes:
+        raise web.SourceError("no") from urllib.error.HTTPError(address, 404, "Not Found", None, None)
+    assert read("https://example.no/x", tmp_path, "2026-12-30", missing) == 0 and "NO HAZARD MAP YET" in capsys.readouterr().out
+
+
+def test_the_export_writes_a_file_for_the_country_and_one_for_each_kommune(tmp_path: Path):
+    lines = file_of(judged(place("a", (10, 10)))[0])
+    (tmp_path / FILE).write_bytes(pack(lines, {"secret of the connector": 1}))
+    _hazard_files(tmp_path / FILE, _Writer(tmp_path / "dist"))
+    country, one = (json.loads((tmp_path / "dist/data" / name).read_text("utf-8")) for name in ("farekart.json", "farekart/4032.json"))
+    assert country["kommuner"][0]["name"] == one["name"] == "Fyresdal" and one["read_on"] == country["read_on"] == "2026-12-26" and "coarse" not in country
+    assert sorted(p.name for p in (tmp_path / "dist/data").rglob("*.json")) == ["4032.json", "farekart.json"]
+    (tmp_path / FILE).write_bytes(pack(lines[:1], {}))
+    with pytest.raises(ExportError):
+        _hazard_files(tmp_path / FILE, _Writer(tmp_path / "other"))
+
+
+def test_a_ring_is_thinned_and_cut_without_losing_what_is_inside():
+    ring = square(0, 0, 100)[0]
+    assert geo.inside((50, 50), [ring]) and not geo.inside((150, 50), [ring])
+    assert geo.area_of(geo.clip_ring(ring, (50.0, 0.0, 200.0, 200.0))) == pytest.approx(5000)
+
+
+@pytest.mark.skipif(CHROME is None and not os.environ.get("CI"), reason="Chrome or Chromium is needed to draw the page")
+def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when_there_is_no_map(tmp_path: Path):
+    lines = file_of(judged(place("Skolen i sonen", (10, 10)), place("Skolen ingen har kartlagt", (3000, 3000)))[0])
+    (tmp_path / FILE).write_bytes(pack(lines, {}))
+    export(load(with_briefs(tmp_path, *alternatives()).write(tmp_path / "builds"), tmp_path / "served"), tmp_path / "dist", ROOT / "site" / "portal", hazard_map=tmp_path / FILE)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp_path / "dist")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def words(address: str) -> str:
+        done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp_path / 'profile'}", "--virtual-time-budget=20000", "--dump-dom",
+                               f"http://127.0.0.1:{server.server_port}/#{address}"], capture_output=True, text=True, timeout=60)
+        main = done.stdout[done.stdout.index('id="view"'):]
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main[:main.index("</main>")])))
+    try:
+        one, country = words("farekart/4032"), words("farekart")
+        for name in ("farekart.json", "farekart/4032.json"):
+            (tmp_path / "dist/data" / name).unlink()
+        without = words("farekart")
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert "1 skole i Fyresdal ligger i en faresone for flom og stormflo." in one and "«Ikke kartlagt» betyr ikke trygt." in one and "«I sone» er ikke et bevis på fare." in one
+    assert "Vi fant ingen fare på kartene (1)" in one and "Det betyr ikke at stedet er trygt." in one
+    assert one.count("Forslag fra KI") >= 2 and "Ikke validert" in one and "Taler for" in one and "Taler mot" in one
+    assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
+    assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without

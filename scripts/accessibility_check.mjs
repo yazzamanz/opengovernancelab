@@ -74,6 +74,8 @@ export const ROUTES = [
   { name: "arbeidsbenk-melding", from: "arbeidsbenk-skjemaer", address: "arbeidsbenk", kind: "arbeidsbenk/skjema" },
   { name: "arbeidsbenk-paragrafer", at: "arbeidsbenk/paragraf" },
   { name: "arbeidsbenk-utredning", from: "arbeidsbenk-paragrafer", address: "arbeidsbenk", kind: "arbeidsbenk/paragraf" },
+  { name: "farekart", at: "farekart" },
+  { name: "farekart-kommune", at: "farekart/4601" },
   { name: "for", at: "for/utreder" },
   { name: "for-skjemaeier", at: "for/skjemaeier" },
   { name: "for-departement", at: "for/departement" },

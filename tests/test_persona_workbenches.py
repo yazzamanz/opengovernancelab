@@ -146,7 +146,7 @@ FAULTS = {
 
 def alternatives() -> list[dict]:
     """The repository's own drafts on the alternatives and for the background note, resting on a section of the small build."""
-    rows = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines() if '"id": "change-alternative-' in line or '"id": "background-' in line or '"id": "notice-' in line]
+    rows = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines() if '"id": "change-alternative-' in line or '"id": "background-' in line or '"id": "notice-' in line or '"id": "hazard-' in line]
     return [{**r, "claims": [{**c, "citations": [{"citation": "Prøveloven § 1"}]} for c in r["claims"]]} for r in rows]
 
 
