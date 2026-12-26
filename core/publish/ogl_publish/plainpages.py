@@ -302,6 +302,16 @@ class _Pages:
             raise PlainPageError(f"{len(lost)} link(s) between the plain pages lead nowhere: " + "; ".join(lost[:10]))
 
 
+def _names_line(pages: Any, document: dict[str, Any], row: dict[str, Any]) -> list[str]:
+    """Where a name is taken out of the text: that it is, why, and where to read the whole, in the words of the portal's own page (issue #546)."""
+    if not row.get("names_left_out"):
+        return []
+    address = row.get("lovdata_url") or document.get("eli")
+    return [p(("Et navn er tatt ut av teksten her, fordi det kan tilhøre en privatperson." if row["names_left_out"] == 1
+               else "Navn er tatt ut av teksten her, fordi de kan tilhøre privatpersoner.") + " Der står det «[navn utelatt]». ",
+              pages.web(address, "Les hele teksten hos Lovdata") if address else "Hele teksten står hos Lovdata.")]
+
+
 def _document_page(document_id: str) -> str:
     return "dokument/" + document_id.replace(":", "-") + ".html"
 
@@ -428,7 +438,7 @@ def _documents(pages: _Pages, documents: list[list[Any]], starts: set[str]) -> d
                 def to_list(list_id: str, here: str = here, spot: dict[str, str] = spot, entry: str = key.replace(":", "-")) -> str:
                     return pages.to(here, f"{here}#{spot.get(list_id, entry)}", "Se listen")
                 words = [x for o in outside for x in ([f"<h3{at.get(o['id'], '')}>{escape(o['title'])}</h3>"] if o["title"] else [])
-                         + _picture_line(pages, whole["document"], o) + _later_lines(o, to_list)
+                         + _picture_line(pages, whole["document"], o) + _names_line(pages, whole["document"], o) + _later_lines(o, to_list)
                          + ([p(WITHHELD, ".")] if o["withheld"] else [p(escape(line)) for line in (said.get(o["id"]) or "").splitlines() if line.strip()])]
             else:
                 words = [p("Teksten er ikke delt i paragrafer" + (" og er for lang for denne siden. Den står i datafilen" if outside_file else "") + "." + (f" Overskriftene: {_headings(outside)}." if any(o["title"] for o in outside) else ""))]

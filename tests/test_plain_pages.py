@@ -42,7 +42,8 @@ def folder(tmp_path_factory) -> Path:
     # issue #544: a list of acts at the top of the letter, and text from one of them under it
     graph["nodes"] += [{**letter, "id": f"outside_text:{LETTER}:kapittel-1", "ordinal": 3, "title": "Konsolidert forordning", "source_anchor": "kapittel-1",
                         "text": "►MX Forordning (EU) 2026/1890 (skal gjelde/må følges i EØS fra 1. januar 2028)\n►MZ Forordning (EU) 2026/196"},
-                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"}]
+                       {**letter, "id": f"outside_text:{LETTER}:kapittel-1-kapittel-1", "ordinal": 4, "title": "Vedlegg I", "source_anchor": "kapittel-1-kapittel-1", "text": "►MZ Furan ◄MZ"},
+                       {**letter, "id": f"outside_text:{LETTER}:vedlegg-2", "ordinal": 5, "title": "Vedlegg 2", "source_anchor": "vedlegg-2", "text": "Anlegg 7 | [navn utelatt]", "names_left_out": 1}]
     export(load(make_build(tmp, graph).write(tmp / "builds"), tmp / "served"), tmp / "dist", SITE, site_url="https://example.org/")
     return tmp / "dist"
 
@@ -255,6 +256,7 @@ def test_documents_without_sections_stand_on_one_page_a_year(folder):
     assert not (folder / "les" / "dokument" / f"{anchor}.html").exists()
     own = text[text.index(f'<h2 id="{LETTER.replace(":", "-")}">'):]
     assert own.count("som ikke vises her") == 1   # not on the text that is held back
+    assert own.count("Et navn er tatt ut av teksten her") == 1 and re.search(r'<h3>Vedlegg 2</h3>\n<p>Et navn er tatt ut .{0,120}<a href="https://lovdata.no/eli/forskrift/2003/04/04/4"[^>]*>Les hele teksten hos Lovdata</a></p>\n<p>Anlegg 7 \| \[navn utelatt\]</p>', own)   # issue #546
     assert "<p>Vi viser til &lt;søknad&gt;.</p>\n<p>Unntak gis.</p>\n<h3>Vedlegg 1</h3>\n<p>Teksten vises ikke, fordi den kan navngi privatpersoner.</p>" in own
     assert f'href="dokument/uten-paragrafer-2003.html#{anchor}"' in (folder / "les" / "forskrifter-2003.html").read_text("utf-8")
 

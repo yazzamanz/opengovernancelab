@@ -69,6 +69,13 @@ function pictureNote(d, row) {
   return el("p", {}, "Her har " + itOf(d)[0] + " " + (one ? "et bilde eller en figur" : number(row.pictures) + " bilder eller figurer") + " som ikke vises her. ",
     at ? outside(at, one ? "Se det hos Lovdata" : "Se dem hos Lovdata") : (one ? "Se det" : "Se dem") + " hos Lovdata.");
 }
+// Where a name is taken out of a text because it may be a private person's: says so, and where the whole text is (issue #546).
+function nameLeftOut(d, t) {
+  if (!t.names_left_out) return null;
+  const { whole, own } = lovdataAddresses(d, t), at = own || whole;
+  return el("p", {}, (t.names_left_out === 1 ? "Et navn er tatt ut av teksten her, fordi det kan tilhøre en privatperson." : "Navn er tatt ut av teksten her, fordi de kan tilhøre privatpersoner.") + " Der står det «[navn utelatt]». ",
+    at ? outside(at, "Les hele teksten hos Lovdata") : "Hele teksten står hos Lovdata.");
+}
 // Where the marks of a consolidated EU act ("►M2 … ◄M2") are taken out of the text (issue #502): says so, with the way to the source.
 function marksTakenOut(d, s, what = "paragrafen") {
   if (!s || !s.eu_markers_removed) return null;
@@ -432,7 +439,7 @@ async function outsideText(id) {
     el("h1", { class: "small" }, outsideName(t)),
     el("p", { class: "soft" }, "Denne teksten står utenfor paragrafene i " + itOf(d)[0] + "."),
     inForceNote(d), d.will_be_repealed_by ? repealNotes(d) : null,
-    t.withheld ? null : pictureNote(d, t),
+    t.withheld ? null : pictureNote(d, t), nameLeftOut(d, t),
     t.withheld ? el("p", {}, "Teksten kan ha navn eller andre opplysninger om privatpersoner. Derfor viser vi den ikke her. Du kan lese den hos Lovdata.")
       : t.text ? [t.tables ? el("p", { class: "soft" }, "Tabeller er skrevet som tekst, med én linje per rad og en strek mellom kolonnene. Celler som går over flere rader, står bare i den første. Hos Lovdata ser du dem som tabeller.") : null,
         laterTextNote(t), el("div", { class: "text" }, t.text), marksTakenOut(d, t, "teksten")]

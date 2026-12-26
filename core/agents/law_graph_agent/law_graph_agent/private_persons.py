@@ -3,7 +3,8 @@
 Laws and regulations are published whole. The text outside their sections can be a list of private persons with birth dates (the
 annex of a sanctions regulation), a picture of a card with a number on it, or the recitals of an EU act that name who applied for
 something. Such a text is held back (issue #515). So is one with anything
-that looks like a name, until someone has read it (``NAMES_READ``). A name of a kind the rule does not know is not found.
+that looks like a name, until someone has read it: one that may be shown is in ``NAMES_READ``; one that may not is in ``NAMES_HELD``,
+and is taken out of the text (issue #546). A name of a kind the rule does not know is not found.
 """
 
 from __future__ import annotations
@@ -27,13 +28,13 @@ _ORG = re.compile(
 _APPLICANT = re.compile(r"\bsøknad(?:en|er|ene)?\s+(?:som\s+(?=[^\n]{0,160}?\bsende\s+inn\b)|fr[aå]\s+)((?:(?:prof|dr|hr|fru|professor)\.?\s+)*[A-ZÆØÅÉÖÄÜ][^\n;]{0,120})")
 
 
-def _applicant_may_be_a_person(text: str) -> bool:
-    """Is an applicant named with two words or more, and nothing in the name that shows an organisation? Then it cannot be told from a person."""
+def _applicants_that_may_be_persons(text: str) -> set[str]:
+    """The applicants named with two words or more, and nothing in the name that shows an organisation: they cannot be told from a person."""
+    out: set[str] = set()
     for found in _APPLICANT.finditer(text):
         who = re.split(r"\s+(?:sende|som|inn\w+|om|i|til|på|send|ble|vart|for|ved|med)\b|, |\(", found[1])[0].strip(" .,")
-        if any(len(one.split()) > 1 and not _ORG.search(one) for one in re.split(r"\s+(?:og|and)\s+", who)):
-            return True
-    return False
+        out |= {one for one in re.split(r"\s+(?:og|and)\s+", who) if len(one.split()) > 1 and not _ORG.search(one)}
+    return out
 
 
 def is_national_id(digits: str) -> bool:
@@ -146,11 +147,30 @@ NAMES_READ: dict[str, tuple[str, str]] = {
     "forskrift:2016-06-07-585:kapittel-1": ("n: a place in Italy", "cf9c3a1e"),
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-1": ("n: a street", "f1e2d552"),
     "forskrift:2017-07-25-1215:kapittel-1-kapittel-3-kapittel-1-kapittel-1-kapittel-2": ("n: a place in the USA", "c9b5857e"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-4-kapittel-1": ("n: a company", "ffed2004"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-7-kapittel-1": ("n: a company", "0a23590c"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-23-kapittel-1": ("n: a company", "4d3accee"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("n: the name of a product, which is a word of a name that is taken out", "a75224dc"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-33-kapittel-1": ("n: a company", "d3ae8efc"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-46-kapittel-1": ("n: a company", "05b0e29f"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-61-kapittel-1": ("n: a company", "28042154"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-62-kapittel-1": ("n: a company", "daab6c60"),
+    "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": ("n: the end of a farm's name, with the country code of the next entry", "fefb6b32"),
 }
-# Texts where a name was read and must not be shown: they stay held back, and the reason is here so that nobody has to read them again.
-NAMES_HELD: dict[str, str] = {
-    "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": "a fish farm in an EU list goes by a person's name with no form of company, so it may be the person",
+# Texts where a name was read and must not be shown: the reason, and a mark of each such name. ``without_held_names`` puts NAME_LEFT_OUT
+# in its place, and the rest of the text is shown (issue #546; QA's ruling of 23 December 2026).
+NAMES_HELD: dict[str, tuple[str, str]] = {
+    "forskrift:2022-04-06-632:kapittel-7-kapittel-5-kapittel-1-kapittel-1": ("a fish farm in an EU list goes by a person's name with no form of company, so it may be the person", "1e14eaa2"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-22-kapittel-1": ("two living persons who applied for a health claim", "a4e1cacd d1b0c0be"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-3-kapittel-1": ("an applicant under a name that no public register has for a company", "f995dd2a"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1": ("an applicant under a name that no public register has for a company", "be8dd808"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-5-kapittel-1-kapittel-1": ("the same applicant, in the table of the annex", "be8dd808"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-29-kapittel-1": ("an applicant under a name that no public register has for a company", "e93beca3"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1": ("an applicant under a name that no public register has for a company", "da622e75"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-37-kapittel-1-kapittel-1": ("the same applicant, in the table of the annex", "da622e75"),
+    "forskrift:2010-02-17-187:kapittel-1-kapittel-64-kapittel-1": ("an applicant under a name that no public register has for a company", "c00a0ff4"),
 }
+NAME_LEFT_OUT = "[navn utelatt]"
 
 
 def names_in(text: str) -> set[str]:
@@ -162,13 +182,54 @@ def mark_of(name: str) -> str:
     return hashlib.sha256(name.encode("utf-8")).hexdigest()[:8]
 
 
+def names_to_read(text: str) -> set[str]:
+    """Every name in the text that someone must read before the text is shown."""
+    return names_in(text) | _applicants_that_may_be_persons(text)
+
+
+def _marks(names: dict[str, tuple[str, str]], text_id: str) -> set[str]:
+    return set(names.get(text_id.removeprefix("outside_text:"), ("", ""))[1].split())
+
+
 def _has_a_name_nobody_read(text: str, text_id: str) -> bool:
-    return not {mark_of(name) for name in names_in(text)} <= set(NAMES_READ.get(text_id.removeprefix("outside_text:"), ("", ""))[1].split())
+    return not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_READ, text_id)
+
+
+def _first_in_cells(text: str) -> set[str]:
+    """What stands before the first comma in each cell of a table, one by one where "og" is between: where an annex names an applicant with
+    an address. The rules above do not read a table's columns (issue #843), so this only finds a name that is in ``NAMES_HELD``."""
+    cells = (cell.strip() for line in text.split("\n") if " | " in line for cell in line.split(" | "))
+    return {one.strip() for cell in cells for one in re.split(r"\s+(?:og|and)\s+", cell.split(", ")[0]) if one.strip()}
+
+
+def names_held_in(text: str, text_id: str) -> set[str]:
+    """The names in the text that are in ``NAMES_HELD``."""
+    held = _marks(NAMES_HELD, text_id)
+    return {name for name in names_to_read(text) | _first_in_cells(text) if mark_of(name) in held} if held else set()
+
+
+def without_held_names(text: str, text_id: str) -> tuple[str, int]:
+    """The text with NAME_LEFT_OUT in the place of each name in ``NAMES_HELD``, and in how many places.
+
+    The text comes back as it was, and is then held back whole by ``is_about_private_persons``, when it also has a name nobody has
+    read, or when the last word of a name that was taken out (a surname) still stands in what is left, unless that word is read too.
+    """
+    taken = sorted(names_held_in(text, text_id), key=len, reverse=True)
+    if not taken or not {mark_of(name) for name in names_to_read(text)} <= _marks(NAMES_HELD, text_id) | _marks(NAMES_READ, text_id):
+        return text, 0
+    out, places = text, 0
+    for name in taken:
+        out, times = re.subn(rf"(?<![\w-]){re.escape(name)}(?![\w-])", NAME_LEFT_OUT, out)
+        places += times
+    left = {name.split()[-1] for name in taken if mark_of(name.split()[-1]) not in _marks(NAMES_READ, text_id)}
+    if any(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", out, re.IGNORECASE) for word in left):
+        return text, 0
+    return out, places
 
 
 def is_about_private_persons(heading: str, text: str, tables: int, text_id: str = "") -> bool:
     """Yes when a birth date, a passport number or a national id stands in the text, when it names an applicant that is not shown to be
-    an organisation, or when the heading says that it lists persons and it holds more than the few lines that say where a list is found.
+    an organisation and nobody has read, or when the heading says that it lists persons and it holds more than the few lines that say where a list is found.
 
     Yes too when something in it looks like a person's name, unless the text (``text_id``) is in ``NAMES_READ``.
 
@@ -176,5 +237,5 @@ def is_about_private_persons(heading: str, text: str, tables: int, text_id: str 
     not what this looks for.
     """
     return (bool(_IDENTITY_RE.search(text)) or any(is_national_id(m) for m in ELEVEN_DIGITS.findall(text))
-            or _applicant_may_be_a_person(text) or _has_a_name_nobody_read(text, text_id)
+            or _has_a_name_nobody_read(text, text_id)
             or bool(_LIST_OF_PERSONS_RE.search(heading) and (tables or len(text) > 1000)))
