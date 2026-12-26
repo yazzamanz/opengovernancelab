@@ -11,6 +11,7 @@ const KEPT = [   // [the names in the browser's storage, without "lovgraf." in f
   [["sist"], "de åtte siste sidene du så på, til listen «Sist sett»"],
   [["endringer-vindu", "siste-lovdag"], "hvor langt tilbake du vil se endringer, og hvor nye lovdataene var sist du så på dem"],
   [["arbeidsbenk.", "arbeidsbenk-etat"], "utkast du skriver i en arbeidsbenk, og etaten du har valgt der"],
+  [["lab."], "forsøkene dine i Lovlab: teksten du prøver, vurderingene dine og svar fra KI du har limt inn"],
   [["beslutning."], "beslutninger du har lagret under en sammenligning, med det du skrev om dem"],
 ];
 const SENT = [   // [the field; what the reader is told]

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>
+// Uses the laboratory the way a reader does, and the way an AI in the reader's browser does, and writes what the page shows.
+const out = {}, frame = document.createElement("iframe"); frame.style.cssText = "width:375px;height:800px";
+const wait = async (test, what) => { for (let i = 0; i < 400; i++) { if (test()) return; await new Promise(r => setTimeout(r, 25)); } throw new Error("waited for " + what); };
+const at = s => frame.contentDocument && frame.contentDocument.querySelector(s), every = s => [...frame.contentDocument.querySelectorAll(s)], words = n => n ? n.textContent.replace(/\s+/g, " ").trim() : null;
+const press = text => { const b = every("#view button").find(x => words(x).startsWith(text)); if (!b) throw new Error("no button " + text); b.click(); };
+const tell = (field, value) => { field.value = value; field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true })); };
+const tools = {}, open = async () => { frame.remove(); await new Promise(r => { frame.onload = r; frame.src = "index.html?" + Math.random() + "#LAB"; document.body.append(frame); frame.contentDocument; }); await wait(() => at(".lab-map .lab-heart"), "the map"); await wait(() => !words(at(".lab-sum")).includes("henter"), "the texts"); };
+const now = () => ({ sum: words(at(".lab-sum")), effects: every(".lab-effects li").map(words), chips: every(".lab-chip").map(b => b.getAttribute("aria-label")), tries: every(".lab-tries button[aria-pressed]").map(words), wide: frame.contentDocument.documentElement.scrollWidth });
+async function run() {
+  localStorage.clear();
+  await open(); out.fresh = now();
+  press("Opphev hele"); out.repealed = now(); out.wording = words(at("#lab-sammen .text"));
+  press("Tilbake"); tell(at("#lab-ledd-0"), "Kommunen kan gjøre noe annet."); out.edited = now(); out.diff = every(".lab-diff del").length;
+  const said = { paragraf: decodeURIComponent("#LAB".split("/")[1]), modell: "<b>Modell</b> 1", funn: [{ kilde: "K1", sitat: "FIRST", virkning: "<img src=x onerror=alert(1)> Noe skjer." }, { kilde: "K1", sitat: "dette står ingen steder", virkning: "Oppdiktet." }], forslag: [{ navn: "Et forslag", ledd: ["Kommunen skal gjøre dette."], kilder: ["K1"] }] };
+  tell(at("#lab-svar"), JSON.stringify(said)); press("Les svaret inn"); out.told = words(at("#lab-ki details")); out.findings = every(".lab-finding").map(words); out.images = every(".lab-finding img").length;
+  press("Prøv denne"); out.tried = now(); out.compare = words(at("#lab-sammen table"));
+  const pick = at(".lab-judge select"); pick.value = "change"; pick.dispatchEvent(new frame.contentWindow.Event("change", { bubbles: true })); out.judged = words(at(".lab-sum"));
+  await open(); out.again = now(); out.judgedAgain = words(at(".lab-sum")); out.kept = Object.keys(localStorage).filter(k => k.startsWith("lovgraf.lab."));
+  const w = frame.contentWindow; w.document.modelContext = { registerTool: t => { tools[t.name] = t; return Promise.resolve(); } };
+  w.location.hash = "lab"; await wait(() => at(".lab-steps"), "the lab's front"); out.home = words(at("#view")); w.location.hash = "#LAB".slice(1); await wait(() => Object.keys(tools).length === 2, "the tools");
+  out.pack = (await tools.lovlab_hent_pakken.execute({ oppgave: "against" })).content[0].text; out.handed = (await tools.lovlab_lever_svar.execute({ svar: { ...said, forslag: [] } })).content[0].text;
+}
+run().catch(e => { out.error = String(e) + " " + words(at("#view")); }).finally(() => { document.getElementById("out").textContent = JSON.stringify(out); });
+</script>

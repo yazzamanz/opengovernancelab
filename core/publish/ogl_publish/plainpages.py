@@ -977,6 +977,9 @@ def _lovlab(pages: _Pages, areas: list[dict[str, Any]], counted: dict[str, dict[
                          "<br>".join(pages.to(here, f"tjenesteomrade/{slug(x['id'])}.html", x["label"]) + "".join(f"<br>{escape(line['label'])}: netto {number(line['net'])} tusen kr i {line['year']}" for line in x["cost_lines"]) for x in on)])
     pages.write(here, "Lovlab: hva berøres hvis en paragraf endres eller oppheves?", [
         p("Lovlab viser det som er koblet til en paragraf i dataene: forskrifter, henvisninger, skjemaer, tjenester, brukere og kostnad. Den regner ikke ut hva en lovendring vil bety, og den foreslår ingen endring. Den viser hva noen må se på."),
+        "<h2>Prøvebenken i portalen</h2>",
+        p("I portalen, i en nettleser, kan leseren skrive en endring i paragrafen, ledd for ledd. Laben viser da hvilke koblinger som ikke stemmer lenger, for eksempel en forskrift som viser til et ledd som er borte eller har fått et nytt nummer, og hvilke noen må lese. "
+          "Leseren vurderer hver av dem, og kan sammenligne flere forsøk. Leseren kan også kopiere en pakke til sin egen KI og lime svaret inn. Laben tar bare inn funn med et sitat som står ord for ord i kilden, og merker dem som ikke validert. Portalen sender ingenting til noen KI."),
         "<h2>Regnestykket</h2>",
         p("I portalen setter leseren inn sin egen prosent. Laben regner bare dette: endring i kroner i året = netto driftsutgifter × prosenten / 100. "
           "Tallet for landet står i tabellen under, og tallet for én kommune på kommunens side. Er netto null eller negativt, regner laben ikke."),
@@ -984,7 +987,7 @@ def _lovlab(pages: _Pages, areas: list[dict[str, Any]], counted: dict[str, dict[
         "<h2>Paragrafene som har regnskapstall</h2>", p(f"Koblingen fra paragraf til tjenesteområde er prosjektets egen. {DRAFT}"),
         table("Det som er koblet til hver paragraf", ["Paragraf", "Forskrifter gitt med hjemmel her", "Bestemmelser som viser hit", "Skjemaer", "Tjenesteområde og hele områdets kostnad for landet"], rows),
         p("For en annen paragraf: finn loven i ", pages.to(here, "lover.html", "listen over lover"), ". Under hver paragraf står det som er koblet til den."),
-        p("Ikke med: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på.")], ["references", "service_areas"], "lab", ["service_areas.json"])
+        p("Ikke med på denne siden: rundskriv, rettsavgjørelser, forarbeider, statens utgifter, og hva endringen selv går ut på.")], ["references", "service_areas"], "lab", ["service_areas.json"])
 
 
 def _storting(pages: _Pages) -> None:
