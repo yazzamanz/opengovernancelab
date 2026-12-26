@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import tarfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -11,7 +12,8 @@ import pytest
 
 from law_graph_agent import parser
 from law_graph_agent.parser import parse_law_html
-from law_graph_agent.private_persons import NAMES_HELD, NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in
+from law_graph_agent.private_persons import (
+    NAME_LEFT_OUT, NAMES_HELD, NAMES_READ, is_about_private_persons, is_national_id, mark_of, names_in, names_to_read, without_held_names)
 from test_corpus_regression import nlod_pack  # noqa: F401 - the fixture
 from test_nested_lists import li, p
 
@@ -149,6 +151,51 @@ def test_a_name_is_held_back_until_someone_has_read_it(monkeypatch):
     assert is_about_private_persons("Vedlegg", text + " Født 1. januar 1900", 0, where)         # the list opens for names and nothing else
 
 
+HELD_IN = "forskrift:2001-01-01-1:vedlegg-1"
+
+
+@pytest.fixture
+def held(monkeypatch):
+    monkeypatch.setitem(NAMES_HELD, HELD_IN, ("a farm that goes by a person's name", f"{mark_of('Kari Prøvesen')} {mark_of('prof. dr. Ola Tenktesen')}"))
+
+
+@pytest.mark.parametrize("text, shown, places", [
+    ("FR 1 CE Kari Prøvesen – Pisciculture\nFR 2 CE Et Selskap SA", "FR 1 CE [navn utelatt] – Pisciculture\nFR 2 CE Et Selskap SA", 1),   # the rest of the entry stays
+    ("Kari Prøvesen, Oslo. Kari Prøvesen, Bergen.", "[navn utelatt], Oslo. [navn utelatt], Bergen.", 2),
+    ("Etter ein søknad som prof. dr. Ola Tenktesen og Kari Prøvesen sende inn i medhald av", "Etter ein søknad som [navn utelatt] og [navn utelatt] sende inn i medhald av", 2),
+    ("Ingen navn her.", "Ingen navn her.", 0),
+])
+def test_a_name_that_was_read_and_may_not_be_shown_is_taken_out(held, text, shown, places):   # issue #546
+    assert without_held_names(text, "outside_text:" + HELD_IN) == (shown, places)
+    assert not is_about_private_persons("Vedlegg", shown, 0, "outside_text:" + HELD_IN)
+    assert places == 0 or is_about_private_persons("Vedlegg", text, 0, "outside_text:" + HELD_IN)   # with the name in it, it may not be shown
+
+
+@pytest.mark.parametrize("text", [
+    "Kari Prøvesen og Ola Prøvemann.",                                   # a name nobody has read
+    "Etter en søknad fra Kari Prøvesen og Etnavn Prøvemann, inngitt",    # an applicant nobody has read, with a given name the rule does not know
+    "Kari Prøvesen. Senere skrev Prøvesen til dem.",                     # the surname stands alone in what is left
+    "Kari Prøvesen, født 1. januar 1900",
+    "Kari Prøvesen. Passport no. A1234567",
+])
+def test_the_whole_text_is_still_held_back_when_more_than_the_name_is_in_it(held, text):
+    shown, _ = without_held_names(text, HELD_IN)
+    assert is_about_private_persons("Vedlegg", shown, 0, HELD_IN)
+    assert is_about_private_persons("Vedlegg", without_held_names(text, HELD_IN + "-1")[0], 0, HELD_IN + "-1")
+
+
+def test_the_name_is_in_no_node_and_the_file_is_compared_with_the_name_in_it(monkeypatch):
+    words = "<p>Anlegget til Kari Prøvesen i Oslo.</p>"
+    before = read(section(1) + part("vedlegg-1", "Vedlegg 1", words))[0]
+    assert [(n["text"], n["withheld"]) for n in before] == [(None, "private_persons")]
+    monkeypatch.setitem(NAMES_HELD, before[0]["id"].removeprefix("outside_text:"), ("a farm that goes by a person's name", mark_of("Kari Prøvesen")))
+    found, meta = read(section(1) + part("vedlegg-1", "Vedlegg 1", words))
+    assert [(n["text"], n["names_left_out"], n.get("withheld")) for n in found] == [(f"Anlegget til {NAME_LEFT_OUT} i Oslo.", 1, None)]
+    assert "Prøvesen" not in str(found) + str(meta) and meta["outside_text_left_out"] is False
+    listed = read(section(1) + part("vedlegg-1", "Vedlegg 1. Liste over fysiske personer", "<table><tr><td>Kari Prøvesen</td></tr></table>"))[0]
+    assert [(n["text"], n["withheld"], n.get("names_left_out")) for n in listed] == [(None, "private_persons", None)]   # a list of persons
+
+
 @pytest.mark.parametrize("words", ["Forskriften gjelder på Jan Mayen.", "Karl Fischer-metoden", "Kongen kan gi forskrift.", "Per time"])
 def test_words_that_only_look_like_a_name_are_let_through(words):
     assert names_in(words) == set()
@@ -168,7 +215,9 @@ def test_a_mark_is_of_the_whole_name():
 
 
 def test_every_line_of_the_list_says_why():
-    assert not set(NAMES_HELD) & set(NAMES_READ) and all(len(why) > 20 for why in NAMES_HELD.values())
+    for key, (why, marks) in NAMES_HELD.items():
+        assert len(why) > 20 and re.fullmatch(r"[0-9a-f]{8}(?: [0-9a-f]{8})*", marks) and key.startswith(("law:", "forskrift:")), key
+        assert not set(marks.split()) & set(NAMES_READ.get(key, ("", ""))[1].split()), key   # a name is shown or it is not
     for key, (why, marks) in NAMES_READ.items():
         assert why[:3] in ("a: ", "b: ", "c: ", "o: ", "n: ") and len(why) > 6 and marks and key.startswith(("law:", "forskrift:")), key
 
@@ -182,19 +231,19 @@ def _held_for_a_name_alone(item: tuple[str, str]) -> list[str]:
     out = []
     for n in found:
         key, words = n["id"].removeprefix("outside_text:"), (n["title"] or "", n["text"], n["tables"])
-        read = " ".join(NAMES_READ.get(key, ("", ""))[1:]).split()
-        new = [mark_of(who) for who in sorted(names_in(n["text"])) if mark_of(who) not in read]
+        read = " ".join(names.get(key, ("", ""))[1] for names in (NAMES_READ, NAMES_HELD)).split()
+        new = [mark_of(who) for who in sorted(names_to_read(n["text"])) if mark_of(who) not in read]
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr("law_graph_agent.private_persons._has_a_name_nobody_read", lambda *_: False)
             other = is_about_private_persons(*words)
-        out += [f"{key}: {' '.join(new)}"] if new and not other and key not in NAMES_HELD else []
+        out += [f"{key}: {' '.join(new)}"] if new and not other else []
     return out
 
 
 @pytest.mark.parametrize("which", ["laws", "regulations"])
 def test_every_name_in_a_shown_text_of_the_packs_has_been_read(which, request):
     """A new pack with a new name fails here. Read the name where it stands. When it may be shown (a private person who lives may not),
-    give the text its line in NAMES_READ with the reason and the marks below; else give it a line in NAMES_HELD, and it stays held back."""
+    give the text its line in NAMES_READ with the reason and the marks below; else give it a line in NAMES_HELD, and the name is taken out."""
     pack = request.getfixturevalue("nlod_pack") if which == "laws" else Path(os.environ.get("NLOD_FORSKRIFT_PACK") or "/tmp/nlod/gjeldende-sentrale-forskrifter.tar.bz2")
     if not pack.exists():
         pytest.skip("Lovdata's pack of regulations is not here")

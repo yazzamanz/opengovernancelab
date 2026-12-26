@@ -73,7 +73,8 @@ node_types:
     # headings_above: the headings it stands under, outermost first. part: 2 and up when a section or a heading divides the text of
     # one heading. text is null for a heading with nothing under it. tables: how many tables the text has, one line per row.
     # withheld: why the text is not carried; private_persons is the only reason so far.
-    optional: [title, headings_above, part, text, tables, pictures, withheld, source_anchor, lovdata_url, lovdata_url_built_by]
+    # names_left_out: in how many places "[navn utelatt]" stands for a name that may be a private person's (issue #546). Absent when none is.
+    optional: [title, headings_above, part, text, tables, pictures, withheld, names_left_out, source_anchor, lovdata_url, lovdata_url_built_by]
     parent_fields: [law_id]
   condition:
     required: [id, type, parent_id, text]
