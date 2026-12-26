@@ -18,7 +18,7 @@ from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.export import export
 from ogl_publish.kommunebrief import Figure, check, fact_ids, marking_faults
 from ogl_publish.ministry import APART, LINES, MINISTRIES, budget_of, budget_rows, landing_of, line_rows, staff_rows
-from ogl_publish.ministrybrief import MORE, MinistryFigures
+from ogl_publish.ministrybrief import MORE, MinistryFigures, grade_faults
 from ogl_publish.steps import ministries, ministrybrief, modeltext
 from ogl_publish.store import load
 
@@ -71,10 +71,10 @@ def ssb_rows() -> list[dict]:
     return rows + ages() + staff + [{**staff[0], "unit_name": "Staten i alt"}]
 
 
-def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None) -> dict:
+def audit(number: int, *of: str, grades: tuple[str, ...] = ("kritikkverdig",), read: bool = True, yearly: bool = False, own: dict[str, list[str]] | None = None, overall: dict | None = None) -> dict:
     """``own`` gives a ministry other grades than the audit as a whole has."""
     return {"id": f"storting:audit:{number}", "number": number, "session": "2025-2026", "title": f"Prøve {number}", "yearly": yearly, "read": read, "ministries": list(of), "ministries_from": "findings" if of else None,
-            "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades)), "sentences": [0] if (own or {}).get(m, grades) else []} for m in of] if read else [],
+            "overall": overall, "grades": list(grades) if read else [], "grades_of": [{"ministry": m, "grades": (own or {}).get(m, list(grades)), "sentences": [0] if (own or {}).get(m, grades) else []} for m in of] if read else [],
             "graded_sentences": [{"text": "Det er slik det er sagt at", "items": ["køen er lang", "ingen har oversikt."]}] if read else [], "conclusions": ["Ventetiden er for lang."] if read else [], "advice": [{"kind": "item", "text": "følge med på ventetiden"}] if read else [],
             "document_url": f"https://www.stortinget.no/dok3-{number}.pdf", "case_url": f"https://www.stortinget.no/sak/{number}", "recommendation_url": f"https://data.stortinget.no/{number}" if read or yearly else None}
 
@@ -206,7 +206,7 @@ def test_the_plain_page_has_the_figures_the_findings_and_a_mark_on_every_line_ai
     page = (served[0] / "les" / plainpages.ministry_file(HOD)).read_text("utf-8")
     own = page[page.index('<h2 id="ki">'):page.index('<h2 id="riksrevisjonen">')]
     assert own.count("[Ikke validert]") == 2 and "[Forslag fra KI] Idé en. KI lager utkast. Gir: Mer tid. Krever: En som kontrollerer. (Kilde: " in own and "Dette må departementet ta stilling til" in own
-    assert "Ventetiden er for lang." in page and "Kritikk: sterkt kritikkverdig." in page and "SSBs framskriving" in page and 'id="budsjett"' in page and 'id="ansatte"' in page
+    assert "Ventetiden er for lang." in page and "Kritikk: " not in page and "SSBs framskriving" in page and 'id="budsjett"' in page and 'id="ansatte"' in page
     # Issue #701: what KI is unsure of says that it has no source, every other line of KI's has one with a link, and the SSB table is a link.
     assert f"<h3>Dette er KI usikker på</h3>\n<p>{plainpages.NOT_FOUND_OUT}</p>" in own and own.count(plainpages.NO_SOURCE) >= 1
     assert ki_lines_without_a_source(own) == [] and len(ki_lines_without_a_source(own.replace(" " + plainpages.NO_SOURCE, ""))) == own.count(plainpages.NO_SOURCE)
@@ -296,16 +296,64 @@ def test_the_summaries_in_the_repository_keep_to_the_rules_that_need_no_figures(
 
 # --- the view ----------------------------------------------------------------------------------------------------
 
+RESPONSIBLE = f"{FIN} har et særlig ansvar for virkemidlene."
+SUMMED_UP = "Samlet sett vurderer Riksrevisjonen dette som ikke tilfredsstillende."
+OF_BOTH = audit(15, FIN, AID, HOD, grades=("ikke tilfredsstillende",), own={FIN: [], AID: [], HOD: []}, overall={"grade": "ikke tilfredsstillende", "sentences": [0], "responsible": [{"ministry": FIN, "sentence": RESPONSIBLE}, {"ministry": HOD, "sentence": f"{HOD} har det overordnede ansvaret."}]})
+OF_BOTH["graded_sentences"] = [{"text": SUMMED_UP, "items": []}]
+
+
 @needs_node
-def test_the_strongest_criticism_stands_first_and_an_audit_says_which_others_it_is_of(served):
+def test_a_grade_belongs_to_the_audit_and_never_to_a_ministry():
+    """Issue #709, the operator's rule: the overall grade stands as Riksrevisjonens samlede vurdering av undersøkelsen, with the sentence that names the ministry responsible."""
+    fin, aid = (landing_of({"ministry_audit": [OF_BOTH]}.get, m)["audits"] for m in (FIN, AID))
+    page = text(render("ministry.auditsPart", {"__args": [FIN, fin]}))
+    assert "Riksrevisjonens samlede vurdering av undersøkelsen: ikke tilfredsstillende" in page and SUMMED_UP in page and RESPONSIBLE in page
+    assert "navngir ikke dette departementet" not in page and "strengest" not in page.lower()
+    without = text(render("ministry.auditsPart", {"__args": [AID, aid]}))
+    assert "tilfredsstillende" not in without and "samlede vurdering" not in without and "Prøve 15" in without
+    for name, audits in ((FIN, fin), (AID, aid)):
+        glance = text(render("ministry.glance", {"__args": [name, {"budget": None, "staff": None, "lines": None, "audits": audits}]}))
+        assert "tilfredsstillende" not in glance and "Strengeste" not in glance and "karakter" not in glance
+    assert not {"own_grades", "grades", "grades_of"} & set(fin[0])
+
+
+def test_the_plain_page_and_the_list_say_it_the_same_way(tmp_path: Path):
+    build = built(tmp_path, audits=[OF_BOTH, audit(7, HOD)])
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist", ROOT / "site" / "portal")
+    pages = {"".join(p.read_text("utf-8").split("<h1>")[1].split("</h1>")[0]): p.read_text("utf-8") for p in (tmp_path / "dist").rglob("*.html") if 'id="riksrevisjonen"' in p.read_text("utf-8")}
+    assert "Riksrevisjonens samlede vurdering av undersøkelsen: ikke tilfredsstillende" in pages[FIN] and RESPONSIBLE in pages[FIN]
+    assert "tilfredsstillende" not in pages[AID] and "Kritikk: " not in pages[FIN] + pages[AID]
+    rows = get(Api(database), "/v1/ministries")["data"]
+    assert next(r for r in rows if r["ministry"] == HOD)["short"]["audits"] == {"read": 2}
+
+
+@pytest.mark.parametrize("words", [f"{HOD} fikk sterk kritikk.", "Departementet har fått karakteren ikke tilfredsstillende.", "Samlet vurdering er at det ikke er tilfredsstillende.",
+                                   "Riksrevisjonen mener samlet sett at det er kritikkverdig.", "Kritikken er den strengeste Riksrevisjonen gir.",
+                                   "Riksrevisjonen mener det er kritikkverdig at sykmeldte får for lite oppfølging.", "Riksrevisjonen kaller økonomistyringen ikke tilfredsstillende."])
+def test_an_ai_brief_gives_no_ministry_a_grade(words: str, tmp_path: Path):
+    figures = figures_of(built(tmp_path))
+    row = brief(figures)
+    row["facts"]["rapport"]["statement"] = words
+    assert any(r.startswith("grade_told_of_ministry") for r in check(row, figures, "ministry", MORE)[1])
+    row["facts"]["rapport"]["statement"] = "Riksrevisjonen fant at departementet ikke får god nok informasjon."
+    assert check(row, figures, "ministry", MORE)[1] == []
+
+
+def test_no_committed_brief_gives_a_ministry_a_grade():
+    briefs = [r for r in map(json.loads, (ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl").read_text("utf-8").splitlines()) if r["kind"] == "ministry_brief"]
+    assert {b["ministry"]: f for b in briefs if (f := grade_faults(b))} == {}
+
+@needs_node
+def test_the_newest_audit_stands_first_and_an_audit_says_which_others_it_is_of(served):
     data = get(served[1], "/v1/ministries/" + quote(HOD))["data"]
-    node = render("ministry.auditsPart", {"__args": [HOD, data["audits"][::-1]]})
+    node = render("ministry.auditsPart", {"__args": [HOD, data["audits"]]})
     assert [text(s).split("Dokument")[0] for s in find(node, "summary")] == ["Prøve 8", "Prøve 7"] and "Rapporten gjelder også " + AID in text(node)
-    assert "sterkt kritikkverdig" in text(node) and "«Det er slik det er sagt at" in text(node) and "ingen har oversikt.»" in text(node) and "ikke navngir dette departementet" not in text(node)
+    assert "Slik gjengir kontrollkomiteen kritikken" in text(node) and "Slik ordlegger" not in text(node) and "«Det er slik det er sagt at" in text(node) and "ingen har oversikt.»" in text(node) and "ikke navngir dette departementet" not in text(node)
     assert "Sitatene er hentet ordrett fra innstillingene" in text(node) and "Riksrevisjonens egne" not in text(node)
     others = render("ministry.auditsPart", {"__args": [AID, landing_of({"ministry_audit": AUDITS}.get, AID)["audits"]]})
-    assert "karakteren navngir ikke dette departementet" in text(others) and "sterkt kritikkverdig" not in text(others)
-    assert "Slik ordlegger" not in text(others) and "Kritikk i rapporten som ikke navngir dette departementet" in text(others) and "«Det er slik det er sagt at" in text(others)
+    assert "karakter" not in text(others) and "sterkt kritikkverdig" not in text(others)
+    assert "Slik gjengir kontrollkomiteen kritikken" not in text(others) and "Kritikk i rapporten som ikke navngir dette departementet" in text(others) and "«Det er slik det er sagt at" in text(others)
     assert "https://data.stortinget.no/8" in [x["attrs"]["href"] for x in find(node, "a")]
     assert "ikke funnet noen rapport" in text(render("ministry.auditsPart", {"__args": [HOD, []]}))
 
@@ -349,10 +397,10 @@ def test_figures_ahead_are_called_arithmetic_and_a_summary_on_the_list_carries_i
     api = served[1]
     said = text(render("ministry.linesPart", {"__args": [get(api, "/v1/ministries/" + quote(HOD))["data"]["lines"]]}))
     assert "Dette er et regnestykke, ikke en prognose." in said and "tabell 14825" in said
-    row = {"ministry": HOD, "own_page": True, "short": {"budget": {"year_before": 2026, "year": 2027, "before": 100, "now": 140}, "fte": 100, "audits": {"read": 2, "sharpest": 1},
+    row = {"ministry": HOD, "own_page": True, "short": {"budget": {"year_before": 2026, "year": 2027, "before": 100, "now": 140}, "fte": 100, "audits": {"read": 2},
                                       "headline": {"kind": "analyse", "text": "Flere eldre", "facts": ["x"], "mark": "Oppsummert av KI (Prøvemodell 1, 24.12.2026). Ikke validert."}}}
     card = text(render("ministry.cards", {"__args": [[row]]}))
-    assert "Analyse fra KI" in card and "Ikke validert." in card and "2 rapporter fra Riksrevisjonen, 1 med strengeste kritikk" in card
+    assert "Analyse fra KI" in card and "Ikke validert." in card and "2 rapporter fra Riksrevisjonen" in card and "strengeste" not in card
 
 
 # --- the hearings a ministry's page shows ------------------------------------------------------------------------
@@ -390,3 +438,26 @@ def test_the_plain_page_of_a_ministry_has_the_hearings_with_a_deadline_from_the_
     assert "Representantforslag om loven" in others and "Fra naboen om loven" in others and "En annen sak" not in words and "[Ikke validert]" in others and "lagret 25.12.2026" in others
     held.pop("hearings.json")
     assert "Vi fikk ikke hentet høringene" in "".join(plainpages._ministry_hearings(pages, HOD))
+
+
+def test_a_brief_changed_after_it_was_written_says_when_in_its_mark(tmp_path: Path):
+    build = built(tmp_path, edited_on="2026-12-26")
+    assert failed(build) == [] and build.notes["ministry_brief"]["shown"] == 1
+    assert build.rows("ministry_brief")[0]["mark"] == "Oppsummert av KI (Prøvemodell 1, 24.12.2026), endret av KI 26.12.2026. Ikke validert."
+    assert marking_faults({**brief(), "edited_on": "i går"}) == ["edited_on"]
+
+
+@needs_node
+def test_the_head_the_copied_text_and_the_plain_page_of_a_changed_brief_say_when_ai_changed_it(tmp_path: Path):
+    """QA on issue #709: the mark stands in four places, and a printed or copied line carries the same words as the foot of the box."""
+    build = built(tmp_path, edited_on="2026-12-26")
+    database = load(build.write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist", ROOT / "site" / "portal")
+    shown = get(Api(database), "/v1/ministries/" + quote(HOD))["data"]["brief"]
+    assert shown["edited_on"] == "2026-12-26"
+    box = render('(b => brief.draw(b, "Prøve", "2026-12-27", null, [], { build: "tall", figures: "" }))', {"__args": [shown]})
+    head = text(next(n for n in find(box, "p") if n["attrs"].get("class") == "ki-head"))
+    assert "24.12.2026, endret av KI 26.12.2026" in head
+    assert box["attrs"]["data-short"].startswith("Oppsummert av KI, Prøvemodell 1, 24.12.2026, endret av KI 26.12.2026. [Ikke validert]")
+    page = (tmp_path / "dist" / "les" / plainpages.ministry_file(HOD)).read_text("utf-8")
+    assert "Skrevet av KI (Prøvemodell 1, 24.12.2026, endret av KI 26.12.2026)" in page

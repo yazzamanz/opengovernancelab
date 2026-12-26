@@ -150,9 +150,16 @@ function drawLand(svg, m, v, W, wide) {
 
 // ---- PARTS ------------------------------------------------------------------------------------------------------------------
 const tip = el("div", { class: "o-tip not-in-note", hidden: "" });
+const hideTip = () => { tip.hidden = true; };
+const hideOnEscape = e => { if (e.key === "Escape") hideTip(); };
 function withTip(node, lines) {   // the same words are always in the text or the table too
-  const show = () => { tip.replaceChildren(...lines().flatMap(([b, t]) => [el("div", {}, el("b", {}, b), " " + t)])); tip.hidden = false; const r = node.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + "px"; };
-  node.addEventListener("pointerenter", show); node.addEventListener("pointerleave", () => { tip.hidden = true; }); return node;
+  const show = () => { tip.replaceChildren(...lines().flatMap(([b, t]) => [el("div", {}, el("b", {}, b), " " + t)])); tip.hidden = false; const r = node.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + "px";
+    addEventListener("scroll", hideTip, { capture: true, passive: true }); addEventListener("pointerdown", hideTip, true); addEventListener("keydown", hideOnEscape); };   // the same listener is only ever added once
+  // A mouse shows it by resting on the picture. A finger never "leaves", so a tap shows it, and a scroll, a tap elsewhere or Escape takes it away.
+  node.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); });
+  node.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") hideTip(); });
+  node.addEventListener("pointerup", e => { if (e.pointerType === "touch") show(); });
+  return node;
 }
 function radios(name, legend, options, value, on) { return el("fieldset", { class: "o-seg not-in-note" }, el("legend", {}, legend), el("div", { class: "opts" }, options.map(([v, words]) => { const i = el("input", { type: "radio", name, value: v, checked: v === value }); i.addEventListener("change", () => on(v)); return el("label", {}, i, words); }))); }
 

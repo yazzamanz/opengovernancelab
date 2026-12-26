@@ -143,3 +143,17 @@ def test_the_words_on_the_hill_have_an_edge_so_that_no_line_runs_through_them():
     source, styles = (ROOT / "site" / "portal" / "src" / "outlook.js").read_text("utf-8"), (ROOT / "site" / "portal" / "src" / "styles.css").read_text("utf-8")
     assert 'class: "halo on-hill" }, "Brattest her")' in source
     assert ".o-land .halo{paint-order:stroke;" in styles and ".o-land .on-hill{stroke:var(--hill-2)}" in styles
+
+
+@needs_chrome
+def test_the_box_with_figures_goes_away_when_the_page_is_scrolled_or_another_place_is_tapped(used: dict):  # noqa: F811
+    tip = used["tip"]
+    assert tip["tapped"] and tip["mouse"], "a tap and a resting mouse both show the figures"
+    assert not tip["scrolled"] and not tip["elsewhere"] and not tip["escaped"] and not tip["left"]
+
+
+@needs_chrome
+def test_the_row_of_ways_is_one_line_high_on_a_phone(used: dict):  # noqa: F811
+    row = used["phoneRow"]
+    assert len(row["heights"]) > 2 and all(44 <= height <= 48 for height in row["heights"]), row
+    assert row["sideways"] <= 0
