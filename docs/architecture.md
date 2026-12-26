@@ -297,4 +297,5 @@ flowchart TB
 | `core/agents/law_graph_agent/` | Foundational Lag 1 structure agent (schema 1.3.0; forskrift ids `forskrift:{lov_id}`) |
 | `Lovgraf_Norge_Digdir_Strategi.pdf` | Proposal to Digdir (not Digdir-issued/endorsed): five layers, pilot, Vedlegg A; stack refined in Decision note above |
 | `Lovgraf_Norge_Digdir_Strategi.NOTE.md` | Ownership note: proposal to Digdir, basis for pilot decision |
-| `Examples/` | Reserved for end-to-end examples (later phases) |
+| `Examples/` | Worked examples. `first-law/` takes an Act from another country to the database |
+| `docs/adopt/` | The guide for starting the project in another country |

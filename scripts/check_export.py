@@ -194,6 +194,9 @@ def main(argv: list[str]) -> int:
         whole.append(("/role-briefs", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'model_text'").fetchone() and db.execute("SELECT 1 FROM \"model_text\" WHERE id LIKE 'meeting-step-%'").fetchone():
         whole.append(("/meeting-steps", {}))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'topic_figure'").fetchone():
+        topic, code = db.execute('SELECT topic_id, region_code FROM "topic_figure_kommune" ORDER BY topic_id, region_code LIMIT 1').fetchone()
+        whole += [("/topics", {}), (f"/topics/{topic}/kommuner", {}), (f"/kommuner/{code}/topics", {})]
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'service_idea'").fetchone():
         whole.append(("/service-ideas", {}))
     if db.execute("SELECT 1 FROM sqlite_master WHERE name = 'checklist_reading'").fetchone():
