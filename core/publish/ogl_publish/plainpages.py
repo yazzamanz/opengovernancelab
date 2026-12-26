@@ -90,6 +90,7 @@ SOURCE_PAGES = [
     ("kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"),
     ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
+    ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
@@ -267,7 +268,7 @@ class _Pages:
         sources = dict.fromkeys(source_line(self, s) for kind in says for s in self.build["provenance"].get(kind, []))
         caveats = dict.fromkeys(c for kind in says for c in self.build["caveats_nb"].get(kind, []))
         top = "../" * (here.count("/") + 1)
-        foot = [p(escape(self.as_of), ". Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
+        foot = [p(escape(self.as_of), ". Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
         if see is not None:
             foot.append(p("I portalen, for en nettleser: ", self.portal(here, see, "åpne visningen"), "."))
         if files:
@@ -280,8 +281,8 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
-            "<nav>" + a(top, "Lovgraf Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
@@ -602,11 +603,25 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
     for m in asked:
         given = m["figures"][-1]
         beside = next((t for t in m["ties"] if given["text"] in t["answers"]), None)
-        said = "" if beside is None else (f" {escape(beside['document_short_title'] or beside['document_title'])} {escape(section_head(beside['section_number']))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
+        said = "" if beside is None else (f" {pages.section(here, beside['section_id'], _basis_name(beside))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
                                           else f' <a href="{escape(beside["url"])}">DSB</a> skriver: «{escape(beside["quote"])}»')
         lines.append(f"{escape(m['label'])}: <strong>{escape(given['text'] or given['mark'])}</strong>." + said)
     return ["<h2>Beredskap</h2>", p(f"Dette svarte {escape(name)} i ", f'<a href="{escape(asked[0]["page"])}">Kommuneundersøkelsen {asked[0]["figures"][-1]["period"]} fra DSB</a>. Svarene er kommunens egne, ikke funn fra tilsyn, og de er ikke bevis på at loven er brutt. '
                                       f"KI har koblet svarene til paragrafene og rådene {DRAFT}."), ul(lines)]
+
+
+def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """The climate the kommune is to plan for, as Norsk klimaservicesenter computes it for high emissions (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "climate"]
+    if not asked:
+        return []
+    read = next((s["retrieved_at"] for s in pages.build["provenance"].get("kommune", []) if s["source"] == "klimaservicesenter" and s.get("retrieved_at")), None)
+    said = lambda m, f: escape(number(f["value"]) + (f" {m['unit']}" if m["unit"] else "") if f["value"] is not None else f["text"] or f["mark"])  # noqa: E731
+    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
+                                "De er ikke målt, og de sier ikke hvordan været blir et bestemt år."),
+            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(f['period'])})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette skal kommunen gjøre med det. KI har valgt ut setningene {DRAFT}."),
+            ul(f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" for m in asked for t in m["ties"])]
 
 
 _MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
@@ -723,6 +738,7 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
+            *_climate(pages, here, whole.get("outlook") or [], names[code]),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
@@ -1152,7 +1168,7 @@ LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <c
 
 def _index(pages: _Pages) -> None:
     here = "index.html"
-    pages.write(here, "Lovgraf Norge som vanlige sider", [
+    pages.write(here, "Forvaltningstvilling Norge som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
@@ -1174,7 +1190,7 @@ def front(page: str) -> str:
     head = (f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n'
             # Hidden from the first moment where scripts run, so that a reader in a browser never sees it flash by; core.js takes it away.
             '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>')
-    main = "\n".join(['<div id="plain-front">', "<h1>Lovgraf Norge</h1>",
+    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>",
                       p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
                       p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),

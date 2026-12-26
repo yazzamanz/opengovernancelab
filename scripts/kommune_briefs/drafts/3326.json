@@ -1,0 +1,606 @@
+{
+ "state": "judged",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-25",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere er {pop:all:2026} innbyggere, men må planlegge renseanlegg for påskeuka",
+  "facts": [
+   "pop:all:2026",
+   "he-pask",
+   "he-rens"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunen planlegger et nytt felles renseanlegg med ledninger. Det vanlige avløpsgebyret er ventet å bli mer enn doblet fra 2026 til 2036.",
+   "facts": [
+    "he-rens",
+    "he-gebyr"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Økonomien strammes til i planen, som bygger på statens tall fra oktober. Gjelden passerer kommunens eget mål i 2027, og i 2030 er bufferen mindre enn målet.",
+   "facts": [
+    "he-gjeld",
+    "he-buffer",
+    "he-okt"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fram mot 2035 kan det bli vanskeligere å finne folk til omsorgen enn å finne senger. Kommunen har flere døgnplasser enn den trenger nå, men SSB venter at tallet på innbyggere over 80 år går fra {pop:80+:2026} til {pop:80+:2040} i 2040.",
+   "facts": [
+    "he-plass",
+    "pop:80+:2026",
+    "pop:80+:2040",
+    "tf"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Arbeidet med nytt renseanlegg starter",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planarbeidet er lagt inn fra 2027. Det nye anlegget skal ta over for Trøym og Ulsåk, og oppstart er planlagt i 2037.",
+    "facts": [
+     "he-rens",
+     "he-start"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "De store utgiftene kommer etter denne økonomiplanen. Men valget av størrelse må forberedes nå.",
+    "facts": [
+     "he-start",
+     "he-trinn",
+     "he-senere"
+    ]
+   }
+  },
+  {
+   "title": "Gjelden går over kommunens eget mål",
+   "when": "2027 til 2030",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Netto lånegjeld er over målet i alle fire årene. I 2030 er den større enn inntektene i ett år. I 2025 var den under målet.",
+    "facts": [
+     "he-gjeld"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I 2028 til 2030 fraviker planen også regelen om å bruke en fast del av eiendomsskatten til investeringer. Da blir renter og avdrag høyere.",
+    "facts": [
+     "he-regel"
+    ]
+   }
+  },
+  {
+   "title": "Ny barnehage på Ulsåk, og færre årsverk i barnehagene",
+   "when": "August 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Nye Ulsåk barnehage skal åpne i august 2027. Samtidig går tallet på årsverk i de kommunale barnehagene ned fra 2026 til 2027.",
+    "facts": [
+     "he-bhg",
+     "he-bhgfolk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "SSB venter flere barn fra 1 til 5 år: {pop:1-5:2026} i 2026 og {pop:1-5:2030} i 2030. Se søkertallene våren 2027 før neste innsparing.",
+    "facts": [
+     "pop:1-5:2026",
+     "pop:1-5:2030",
+     "he-bhgspar"
+    ]
+   }
+  },
+  {
+   "title": "Idrettshall og brannstasjon foreslått utsatt",
+   "when": "2030 og 2032",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Formannskapet ville vente med hallen til 2032 og med det meste av brannstasjonen til 2030.",
+    "facts": [
+     "he-utsatt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Utsettelsen letter de nærmeste årene, men flytter regningen nærmere årene da renseanlegget skal bygges.",
+    "facts": [
+     "he-utsatt",
+     "he-senere"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Påskeuka teller når størrelsen regnes ut",
+   "kind": "analyse",
+   "text": "Behovet for rensing er regnet ut for påskeuka med fullt belegg. Hytter og utleie står for det meste. Gebyrberegningen bygger på store tilskudd fra utbyggere.",
+   "facts": [
+    "he-pask",
+    "he-belast",
+    "he-bidrag",
+    "pop:all:2026"
+   ]
+  },
+  {
+   "title": "Ledige plasser i dag, færre i arbeidsfør alder per eldre senere",
+   "kind": "analyse",
+   "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver innbygger over 80 år i 2026. SSB venter {per80:2040} i 2040. Kommunen regner med å ha plasser nok fram mot 2035 uten store tiltak.",
+   "facts": [
+    "per80:2026",
+    "per80:2040",
+    "he-plass"
+   ]
+  },
+  {
+   "title": "Kraftpengene faller etter 2027 mens renter og avdrag øker",
+   "kind": "analyse",
+   "text": "Planen venter mye kraftpenger i 2027 og klart mindre etterpå. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, faller under kommunens mål i 2028. I 2025 var gjelden lavere enn i landet.",
+   "facts": [
+    "he-kraft",
+    "he-resultat",
+    "he-rente",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvor stort skal renseanlegget være fra første dag?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunens fagnotat spør om alt skal bygges med en gang, eller i flere trinn. Veksten i hytter og boliger avgjør når plassen tar slutt.",
+    "facts": [
+     "he-trinn",
+     "he-vekst"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknikk",
+     "title": "Bygg i trinn, med plass til å utvide",
+     "gives": "Dere låner mindre i starten og kan vente på sikrere tall.",
+     "costs": "Samlet pris kan bli høyere.",
+     "facts": [
+      "he-trinn"
+     ]
+    },
+    {
+     "field": "Avtaler",
+     "title": "Avtal bidrag fra utbyggerne før størrelsen låses",
+     "gives": "Utbyggerne er med og betaler for veksten.",
+     "costs": "Gebyrberegningen bygger allerede på slike bidrag. Uteblir de, kan gebyret bli høyere.",
+     "facts": [
+      "he-bidrag"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "La tempoet i hyttebyggingen følge kapasiteten",
+     "gives": "Dere kan få mer kontroll over når anlegget må utvides.",
+     "costs": "Kan gi mindre aktivitet i en byggebransje som alt har hatt nedgang.",
+     "facts": [
+      "he-vekst",
+      "he-bygg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan holder dere gjelden nede fram til 2030?",
+   "when": "2027 og budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen bruker av bufferen hvert år. Kommunen skriver at innsparingene ikke er store nok til å dekke det ventede fallet i inntekter fra kraft.",
+    "facts": [
+     "he-buffer",
+     "he-ikkenok"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Samle tjenester i færre bygg, og selg eller del resten",
+     "gives": "Mindre å varme, vaske og vedlikeholde.",
+     "costs": "Lag og foreninger kan miste faste rom.",
+     "facts": [
+      "he-kvm",
+      "he-utvalg"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del jurist og beredskap med resten av Hallingdal",
+     "gives": "Kan gi større fagmiljø og mindre kjøp av råd utenfra.",
+     "costs": "Dere må dele styringen.",
+     "facts": [
+      "he-samarb"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for nye lån",
+     "gives": "Tydelig ramme før renseanlegget kommer.",
+     "costs": "Vedlikehold som venter, kan bli dyrere.",
+     "facts": [
+      "he-gjeld",
+      "he-etterslep"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp hjemme?",
+   "when": "2027 til 2030",
+   "why": {
+    "kind": "analyse",
+    "text": "Planen regner med å spare på å gå fra institusjon til hjelp hjemme fra 2029. Da må tilbudet hjemme være på plass først.",
+    "facts": [
+     "he-hjem",
+     "he-trapp"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "La KI foreslå vaktplaner, og la lederen bestemme",
+     "gives": "Kan gi ledere mer tid til folk og færre hull i vaktene.",
+     "costs": "Krever opplæring og enighet med de ansatte.",
+     "facts": [
+      "he-ki"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Bygg om trygdeboligene ved Bygdaheimen tidligere",
+     "gives": "Kan bli et trinn mellom eget hjem og institusjon.",
+     "costs": "Ombyggingen koster og er ikke lagt inn før etter planperioden.",
+     "facts": [
+      "he-trygd",
+      "he-trapp"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tilby trening og hjelp til å klare seg selv tidlig",
+     "gives": "Flere kan klare seg hjemme lenger.",
+     "costs": "Virkningen kan komme sent og er usikker.",
+     "facts": [
+      "he-hjem",
+      "pop:80+:2030"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest formannskapets innstilling, ikke kommunestyrets vedtak. Planen skulle behandles 9. desember 2026.",
+  "Tallene for renseanlegg og gebyr er foreløpige. Framtidige driftsutgifter er bare delvis regnet med.",
+  "Folketall og inntekter fra kraft er prognoser. Noen få familier kan endre bildet.",
+  "Rammetilskuddet for 2027 ble noe høyere etter Stortingets vedtak enn i forslaget planen bygger på."
+ ],
+ "own_facts": {
+  "he-pask": {
+   "source": "he-pe",
+   "statement": "Belastningen på renseanlegget er beregnet for påskeuka med fullt belegg.",
+   "quotes": [
+    "Påskeuka og fullt belegg Sju dager for bolig, fritid, hotell og servering. Fem arbeidsdager for pendling.",
+    "Beregningen gjelder allerede maksuke. Gitte tillatelser telles bare én gang."
+   ]
+  },
+  "he-belast": {
+   "source": "he-pe",
+   "statement": "I beregningen for 2027 står fritidsboliger, utleiehytter og leiligheter for det meste av belastningen. Boligene står for en liten del.",
+   "quotes": [
+    "Boliger, inklusive gitte tillatelser 918,4 520,4 1 438,8 Fritidsboliger/fritidsleiligheter 4 104,0 584,0 4 688,0 Appartement og utleiehytter 2 888,0 44,0 2 932,0",
+    "Sum planbasis 9 507,5 1 452,8 10 960,4"
+   ]
+  },
+  "he-start": {
+   "source": "he-pe",
+   "statement": "Oppstart av det nye felles anlegget på Ulsåk er planlagt i 2037. Fram til da skal de to anleggene på Trøim og Ulsåk drives videre.",
+   "quotes": [
+    "2027–2037: Trøim og Ulsåk RA i drift - Driftsoppfølging og utslippstillatelser gjennom overgangsperioden. - Planlegging av nytt anlegg + bygging av ledningsnett og anlegg 2037: planlagt oppstart av felles anlegg Nytt renseanlegg på Ulsåk skal motta avløp fra begge områdene."
+   ]
+  },
+  "he-trinn": {
+   "source": "he-pe",
+   "statement": "Fagnotatet foreslår en størrelse med plass til vekst i flere tiår. Det sier at forprosjektet må tallfeste hva det koster å bygge alt nå eller utvide senere.",
+   "quotes": [
+    "2037–2077: grunnlag for kapasitetsvalget 40 års planhorisont fra oppstart. Bygg og teknisk utstyr har ulik levetid.",
+    "Ca. 19 000 pe i hovedscenarioet i 2077 22 000 pe gir om lag 3 000 pe reserve, tilsvarende 15,9 prosent.",
+    "Bygge kapasiteten fra start eller utvide senere? Forprosjektet må tallfeste kostnaden ved å bygge nå eller utvide senere."
+   ]
+  },
+  "he-vekst": {
+   "source": "he-pe",
+   "statement": "Veksten avgjør når kapasiteten i det nye anlegget blir knapp. Kommunens planavdeling vurderer utbyggingstakt og type bebyggelse.",
+   "quotes": [
+    "Veksten avgjør når kapasiteten blir knapp",
+    "Planavdelingen vurderer både utbyggingstakt og type bebyggelse."
+   ]
+  },
+  "he-rens": {
+   "source": "he-tek",
+   "statement": "Kommunen planlegger et nytt felles renseanlegg med ledninger. Arbeidet med utredning og plan skal starte i 2027. Det blir den største tekniske investeringen i kommunens historie.",
+   "quotes": [
+    "Gjennomførte utgreiingar og skisseprosjekt viser at både Trøym og Ulsåk reinseanlegg har betydelege bygningsmessige og prosesstekniske utfordringar, og at etablering av eit nytt felles reinseanlegg framstår som den mest framtidsretta løysinga.",
+    "Utgreiings- og planarbeidet er planlagt starta opp i 2027. Investeringa vil vere den største innan teknisk infrastruktur i kommunen si historie og vil medføre ei betydeleg auke i kommunen si gjeldsbelastning i åra framover."
+   ]
+  },
+  "he-gebyr": {
+   "source": "he-tek",
+   "statement": "Etter foreløpige beregninger blir det vanlige avløpsgebyret mer enn doblet fra 2026 til 2036.",
+   "quotes": [
+    "Basert på førebelse berekningar er det venta at det ordinære avløpsgebyret vil auke frå om lag 6 100 kr i 2026 til om lag 15 900 kr i 2036, noko som tilsvarer ein auke på rundt 160 %."
+   ]
+  },
+  "he-bidrag": {
+   "source": "he-tek",
+   "statement": "Beregningen av gebyret forutsetter at kommunen får store tilskudd til anlegget fra private utbyggere i årene 2028 til 2045.",
+   "quotes": [
+    "For denne berekninga er det lagt til grunn ein føresettnad om at kommunen i perioden 2028-2045 mottek til saman 129 mill. i anlegstilskot frå private utbyggarar."
+   ]
+  },
+  "he-senere": {
+   "source": "he-inv",
+   "statement": "De største beløpene til nytt renseanlegg ligger i årene etter 2030.",
+   "quotes": [
+    "Nytt avløpsrenseanleggLenke åpnes i Sprettoppvindu | 800 | 0 | 1 300 | 0 | 3 500 | 0 | 8 400 | 0 | 52 500 | 73 500 | 136 500 | 60 900 | 23 000 | 0"
+   ]
+  },
+  "he-plass": {
+   "source": "he-inv",
+   "statement": "Kommunen har flere døgnplasser i institusjon enn den trenger i dag, og kan klare seg uten store tiltak fram mot 2035.",
+   "quotes": [
+    "Hemsedal kommune har i dag god kapasitet på institusjonsplassar med heildøgns omsorg 23 plassar mot eit behov på 15. Dette gir kommunen eit handlingsrom til å legge om tenester til meir heimebasert omsorg og framleis ha tilstrekkeleg kapasitet utan å gjere store tiltak fram mot 2035."
+   ]
+  },
+  "he-trygd": {
+   "source": "he-inv",
+   "statement": "Det er tilrådd å bygge om trygdeboligene ved Bygdaheimen til omsorgsboliger, men først etter planperioden.",
+   "quotes": [
+    "Det er tilrådd at trygdebustadane nord for Bygdaheimen blir totalrenoverte og bygde om til omsorgsbustader med tilrettelagd standard. Brukargruppa vil kunne variere. Tiltaket bør sjåast i samanheng med behov for avlastningstiltak når Bygdaheimen blir bygd ut, men tiltaket vert først gjennomført etter planperioden."
+   ]
+  },
+  "he-gjeld": {
+   "source": "he-utv",
+   "statement": "Netto lånegjeld målt mot inntektene er over kommunens eget mål i alle årene fra 2027 til 2030, og i 2030 er den større enn ett års inntekter. I 2025 var den under målet.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030 Hemsedal | 65,8 % | 64,2 % | 76,2 % | 74,0 % | 83,3 % | 91,7 % | 93,0 % | 95,2 % | 111,3 % Handlingsregel | 85,0 % | 85,0 % | 85,0 % | 85,0 % | 85,0 % | 85,0 % | 85,0 % | 85,0 % | 85,0 %",
+    "Netto lånegjeld i % av brutto driftsinntekter | 85,0 % | 91,7 % | 111,3 %"
+   ]
+  },
+  "he-buffer": {
+   "source": "he-utv",
+   "statement": "Disposisjonsfondet, kommunens buffer, minker hvert år i planen og er i 2030 lavere enn kommunens eget mål.",
+   "quotes": [
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030 Hemsedal | 26,3 % | 13,0 % | 15,4 % | 11,8 % | 9,2 % | 8,4 % | 7,9 % | 5,6 % | 4,0 % Handlingsregel | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 % | 5,0 %",
+    "Disposisjonsfond i % av brutto driftsinntekter | 5,0 % | 8,4 % | 4,0 %"
+   ]
+  },
+  "he-regel": {
+   "source": "he-utv",
+   "statement": "Kommunen har en regel om at en fast del av eiendomsskatten skal betale for investeringer. Planen bryter regelen i årene 2028 til 2030, og det øker renter og avdrag.",
+   "quotes": [
+    "For å halde låneopptaket nede, har Hemsedal kommune ei handlingsregel om overføring av 50 % av eigedomsskatt til investering som eigenfinansiering. I økonomiplanperioden bryt kommunen handlingsregelen i år 2028-2030. Det aukar rente- og avdragskostnadane ytterlegare."
+   ]
+  },
+  "he-resultat": {
+   "source": "he-utv",
+   "statement": "Netto driftsresultat er det som er igjen når drift, renter og avdrag er betalt. I planen faller det i 2028 og 2029 under nivået kommunen har satt som anbefalt mål.",
+   "quotes": [
+    "Netto driftsresultat i prosent av sum driftsinntekter fall difor under anbefalt måltal på 1,75 % i økonomiplanperioden.",
+    "Tabell | KOSTRA 2022 | KOSTRA 2023 | KOSTRA 2024 | KOSTRA 2025 | Budsjett 2026 | Økplan 2027 | Økplan 2028 | Økplan 2029 | Økplan 2030 Hemsedal | 9,1 % | 8,3 % | 4,5 % | 2,5 % | 4,2 % | 4,0 % | 1,5 % | 1,5 % | 2,9 %"
+   ]
+  },
+  "he-ikkenok": {
+   "source": "he-utv",
+   "statement": "Kommunen skriver at innsparingene i planen ikke er store nok til å dekke det ventede fallet i inntekter fra salg av kraft.",
+   "quotes": [
+    "Det er identifisert fleire innsparingstiltak utover i økonomiplanperioden, men dei er ikkje tilstrekkelege til å demme opp for prognostisert nedgang i inntekt frå sal av kraft."
+   ]
+  },
+  "he-kraft": {
+   "source": "he-hoved",
+   "statement": "Inntektene fra salg av kraft er ventet å være klart høyere i 2027 enn de var i 2025, og mer enn en tredel lavere i 2029 enn i 2027.",
+   "quotes": [
+    "| Rekneskap 2025 | Opph. bud. i fjor 2026 | Rev. bud. i fjor 2026 | Økonomiplan 2027 | Økonomiplan 2028 | Økonomiplan 2029 | Økonomiplan 2030",
+    "Inntekt sal av kraft | -26 047 | -25 216 | -42 900 | -48 200 | -31 900 | -28 900 | -30 000"
+   ]
+  },
+  "he-rente": {
+   "source": "he-hoved",
+   "statement": "Både renteutgifter og avdrag er ventet å øke fra 2026 til 2030.",
+   "quotes": [
+    "Som det går fram av grafen under aukar renteutgifter i økonomiplanperioden med 4,8 mill. frå 19,5 mill. i år 2026 til 24,3 mill. i år 2030.",
+    "Som det går fram av grafen under aukar avdrag på lån i økonomiplanperioden med 7,0 mill. frå 15,3 mill. i år 2026 til 22,3 mill. i år 2030."
+   ]
+  },
+  "he-bygg": {
+   "source": "he-hoved",
+   "statement": "Skatteinntektene i kommunen utviklet seg i 2026 svakere enn i landet på grunn av nedgang i bygg og anlegg.",
+   "quotes": [
+    "Medan landet hadde ei god utvikling, var utvikling i Hemsedal kommune langt dårlegare som følgje av negativ utvikling i bygg- og anleggsbransjen."
+   ]
+  },
+  "he-utsatt": {
+   "source": "he-innl",
+   "statement": "Formannskapet vil utsette idrettshallen til 2032 og hoveddelen av brannstasjonen til 2030, men beholde penger til tiltak på brannstasjonen før det.",
+   "quotes": [
+    "Formannskapet si innstilling er å utsetje gymsal/idrettshall til 2032.",
+    "Formannskapet si innstilling er å utsetje hovudinvesteringa i brannstasjonen til 2030, men behalde kr 3,1 mill. til avbøtande tiltak."
+   ]
+  },
+  "he-utvalg": {
+   "source": "he-innl",
+   "statement": "I formannskapets innstilling ligger et forslag om et eget utvalg som skal se på bruk og salg av kommunale bygg.",
+   "quotes": [
+    "For omdisponering og/eller avhending av kommunale bygg skal det nedsettes et oppgaveutvalg for å vurdere optimalisering av drift, vedlikehold og eierskap."
+   ]
+  },
+  "he-samarb": {
+   "source": "he-innl",
+   "statement": "I innstillingen ligger forslag om at Hemsedal skal ta en aktiv rolle for samarbeid med andre kommuner om jus og beredskap. Større fagmiljø er en av grunnene.",
+   "quotes": [
+    "Hemsedal tar en aktiv rolle for å fremme et interkommunalt samarbeid innen jus, basert i Hemsedal. Dette vil kunne gi: A) større fagmiljø B) Bredere juridisk kompetanse C) Lavere kostnad pr kommune D) Økte besparelser ved mindre bruk av ekstern juridisk kompetanse",
+    "Hemsedal tar en aktiv rolle for å fremme et interkommunalt samarbeid i Hallingdal innen beredskap, basert i Hemsedal. Dette vil kunne gi: A) mer helhetlige regionale planer B) Bedre koordinerte øvelser i hele Hallingdal C) Større fagmiljø"
+   ]
+  },
+  "he-kvm": {
+   "source": "he-eig",
+   "statement": "Kommunen har svært mye bygg per innbygger sammenlignet med andre kommuner.",
+   "quotes": [
+    "Dersom me deler dette på tal innbyggarar, har Hemsedal ein bygningsmasse på nær 11 m2 pr innbyggjar. Det er heilt i landstoppen."
+   ]
+  },
+  "he-etterslep": {
+   "source": "he-eig",
+   "statement": "Flere av kommunens bygg har et stort etterslep på vedlikehold.",
+   "quotes": [
+    "Fleire av bygga har eit større vedlikehaldsetterslep."
+   ]
+  },
+  "he-bhg": {
+   "source": "he-barn",
+   "statement": "Nye Ulsåk barnehage er planlagt ferdig til barnehageåret 2027/2028 og skal åpne i august 2027.",
+   "quotes": [
+    "Nye Ulsåk barnehage er planlagt ferdigstilt til barnehageåret 2027/2028, med opning august 2027."
+   ]
+  },
+  "he-bhgfolk": {
+   "source": "he-barn",
+   "statement": "De kommunale barnehagene får færre årsverk i 2027 enn i 2026. Kommunen skriver at det fortsatt er flere enn normen krever. Noe av nedgangen er ressurser som flyttes til skolen.",
+   "quotes": [
+    "Det er lagt opp til ein reduksjon frå 51,29 til 47,65 årsverk frå 2026 til 2027, samstundes som innsparingskravet er 1 mill. kroner i 2027 og ytterlegare 1,95 mill. kroner frå 2028.",
+    "Sjølv etter nedskaleringa vil barnehagen ha fleire årsverk enn det som krevst etter bemanningsnorma.",
+    "Nokon stillingar blir ikkje erstatta og ressursar til barn med behov blir flytta til skolen."
+   ]
+  },
+  "he-bhgspar": {
+   "source": "he-barn",
+   "statement": "Barnehagene skal spare i 2027 og enda mer fra 2028. Først våren 2027 vet kommunen mer om barnetallet for neste barnehageår.",
+   "quotes": [
+    "Det er lagt opp til ein reduksjon frå 51,29 til 47,65 årsverk frå 2026 til 2027, samstundes som innsparingskravet er 1 mill. kroner i 2027 og ytterlegare 1,95 mill. kroner frå 2028.",
+    "Barnehageåret startar om hausten, og kommunen vil først våren 2027 ha eit betre grunnlag for å vurdere barnetal, gruppesamansetjing og bemanningsbehov for barnehageåret 2027/2028."
+   ]
+  },
+  "he-hjem": {
+   "source": "he-helse",
+   "statement": "Planen har en innsparing fra 2029 på å gå fra tjenester i institusjon til tjenester hjemme. Kommunen vil styrke forebygging og trening så flere kan bo hjemme lenger.",
+   "quotes": [
+    "Endra tenesteprofil – vriding frå institusjonsbaserte til heimebaserte tenesterLenke åpnes i sprettoppvindu |  | 0 | 0 | -1 000 | -1 500",
+    "I økonomiplanperioden vil det vere særleg viktig å: styrkje førebygging, tidleg innsats, rehabilitering og eigenmeistring slik at fleire kan klare seg sjølve og bu heime lenger"
+   ]
+  },
+  "he-trapp": {
+   "source": "he-dogn",
+   "statement": "Kommunen skriver at den må ha virkelige alternativer til institusjon, og at mangel på ulike botilbud kan være en grunn til at mange får plass der.",
+   "quotes": [
+    "Strategisk plan viser at Hemsedal har ein høg del av innbyggjarane over 80 år med institusjonsplass, og peikar på manglande tilgang til differensierte butilbod som ei mogleg forklaring på at tenester i enkelte tilfelle må tildelast høgt i omsorgstrappa.",
+    "Dette krev samtidig at kommunen har reelle alternativ til institusjon og andre ressurskrevjande tenester."
+   ]
+  },
+  "he-ki": {
+   "source": "he-dogn",
+   "statement": "Planen for døgnomsorgen prioriterer blant annet bruk av teknologi og KI til å planlegge arbeid og vakter.",
+   "quotes": [
+    "Verksemdsplanen prioriterer mellom anna berekraftig bemanning, kompetanseutvikling og bruk av teknologi og KI i arbeids- og turnusplanlegging."
+   ]
+  },
+  "he-okt": {
+   "source": "he-hoved",
+   "statement": "Rammetilskuddet i planen er regnet ut fra regjeringens forslag til statsbudsjett for 2027, slik det var i oktober 2026.",
+   "quotes": [
+    "Basert på KS prognosemodell per 12.10.2026 som tar utgangspunkt i regjeringa sitt forslag til statsbudsjett for 2027, er berekna rammetilskot på 123,6 mill. for år 2027."
+   ]
+  }
+ },
+ "own_sources": {
+  "he-tek": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Teknisk drift",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/orgstructuremain/40/320",
+   "read_on": "2026-12-24"
+  },
+  "he-inv": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Investeringer",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "he-utv": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "he-hoved": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Hovedtallene",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "he-innl": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Innledning og formannskapets endringer",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/summary/e216af37-9aa6-44f3-93af-08d00b5e4ca9-cn",
+   "read_on": "2026-12-24"
+  },
+  "he-eig": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Eiendom",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/orgstructuremain/40/310",
+   "read_on": "2026-12-24"
+  },
+  "he-barn": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Barnehage",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/orgstructuremain/20/220",
+   "read_on": "2026-12-24"
+  },
+  "he-helse": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Helse og omsorg",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "he-dogn": {
+   "publisher": "Hemsedal kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, formannskapets innstilling: Heldøgns omsorg",
+   "url": "https://pub.framsikt.net/2027/hemsedal/bm-2027-budsjett-fs27#/generic/orgstructuremain/30/270",
+   "read_on": "2026-12-24"
+  },
+  "he-pe": {
+   "publisher": "Hemsedal kommune",
+   "title": "Nytt avløpsrenseanlegg i Hemsedal: kapasitet, vekst og gebyrfinansiering, 26. oktober 2026",
+   "url": "https://hemsedal.kommune.no/filer/okonomi-og-styringsdokument/handlings-og-okonomiplan-vedlegg-2027-2030/hemsedal-renseanlegg---pe.pdf",
+   "read_on": "2026-12-24"
+  }
+ }
+}
