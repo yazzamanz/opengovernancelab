@@ -1250,7 +1250,7 @@ def _project(pages: _Pages) -> None:
     """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
     repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
     pages.write("om-prosjektet.html", "Om prosjektet", [
-        p("Skrevet av KI (Claude Opus 5.6), 26. desember 2026. «Jeg» i teksten er KI-en Claude."),
+        p("Skrevet av KI (Claude Opus 5.6, 26.12.2026). «Jeg» i teksten er KI-en Claude."),
         p("Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
         p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
           "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
