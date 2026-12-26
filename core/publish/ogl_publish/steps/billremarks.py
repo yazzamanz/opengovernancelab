@@ -282,7 +282,8 @@ def _rows(build: Build, records: list[dict[str, Any]], linker: citedin.Linker) -
 
 
 def run(build: Build, options: Mapping[str, Any]) -> None:
-    records = [r for r in read_lines(build.input(BILLS).path) if not r.get("left_out")]
+    lines = read_lines(build.input(BILLS).path)
+    records = [r for r in lines if not r.get("left_out")]
     linker = citedin.Linker(build.rows("document"), build.rows("section"), build.rows("section_change"))
     rows, counted = _rows(build, records, linker)
     build.add(BILL_REMARK, rows)
@@ -293,7 +294,8 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
     build.check_none("bill_remark: every tie says that a program made it and nobody has reviewed it", [r["id"] for r in rows if (r["link_class"], r["review_status"]) != ("suggested", "unreviewed")])
     sessions = sorted(r["session"] for r in records)
     build.notes["bill_remarks"] = {
-        "bills_read": len(records), "sessions": [sessions[0], sessions[-1]] if sessions else None, "bills_with_remarks": sum(bool(r["passages"]) for r in records), **counted,
+        "bills_read": len(records), "sessions": [sessions[0], sessions[-1]] if sessions else None, "bills_with_remarks": sum(bool(r["passages"]) for r in records),
+        "bills_without_remarks": bills.without_remarks(lines), **counted,
         "rows": len(rows), "sections": len({r["section_id"] for r in rows}), "documents": len({r["document_id"] for r in rows}),
         "by_how_the_law_is_known": dict(sorted(Counter(r["law_named"] for r in rows).items())),
         "what_is_not_here": "acts from before 2001; bills whose remarks have no heading for each section; proposals from members of Stortinget; the general chapters of the bill",

@@ -174,7 +174,7 @@ def run_bills(out: Path, fetcher: Fetcher | None = None, retrieved_at: str | Non
         try:
             record = bills.read(bill, body)
         except NotRead as error:  # pictures of pages, or a file that does not allow copying; the bill is listed as not read, and is not asked for again
-            record = {**bill, "read_by": bills.READER, "left_out": f"the file was not read: {error}", "passages": []}
+            record = bills.marked({**bill, "read_by": bills.READER, "left_out": f"the file was not read: {error}", "passages": []})
         done[bill["id"]] = {**record, "provenance": {"page_url": bill["page_url"], "retrieved_at": retrieved_at}}
     records = [done[bill["id"]] for bill in listed if bill["id"] in done]
     failures = []

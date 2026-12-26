@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import re
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from typing import Any
 
@@ -26,6 +27,8 @@ FIRST_SESSION = "1999"  # acts announced from 2001 on, whose bills are from this
 NORWEGIAN = ("nb", "nn", "no")
 # Raised when the reader finds something else in the same file. Bills read by an older one are read again, after those never read.
 READER = 1
+# Why a record has no remark, the first that holds. "No section headings" says what the reader found, not what the bill has.
+NO_REMARKS = ("file_not_read", "headings_name_a_person", "section_headings_elsewhere", "no_section_headings")
 
 _TITLE = re.compile(r"^\s*(Ot\.\s?prp\.|Prop\.?)\s*(?:nr\.?\s*)?(\d+)\s*(LS|L)?(?![A-Z])[^(]*\((\d{4})\s*[-–—]\s*(\d{2,4})\)")
 _FILE = re.compile(rf"^{re.escape(SITE)}/dokument/[0-9a-f-]{{36}}/filer/[0-9a-f-]{{36}}\.pdf$")
@@ -70,14 +73,31 @@ def _kept(found: Mapping[str, Any]) -> dict[str, Any]:
     return {"heading": found["heading"], "under": found["under"], "page": found["page"], "text": "\n\n".join(text), "paragraphs_left_out": len(found["text"]) - len(text)}
 
 
+def why_empty(record: Mapping[str, Any]) -> str | None:
+    """Why a record has no remark, one of ``NO_REMARKS``; None when it has one. A record of an earlier run that does not say is told from what it holds."""
+    if record.get("left_out"):
+        return NO_REMARKS[0]
+    if record["passages"]:
+        return None
+    if record.get("headings_that_name_a_person"):
+        return NO_REMARKS[1]
+    return NO_REMARKS[2] if record.get("headings_elsewhere") else NO_REMARKS[3]
+
+
+def marked(record: Mapping[str, Any]) -> dict[str, Any]:
+    """The record, with ``no_remarks`` when it has none."""
+    why = why_empty(record)
+    return {**{k: v for k, v in record.items() if k != "no_remarks"}, **({"no_remarks": why} if why else {})}
+
+
 def read(bill: Mapping[str, Any], body: bytes) -> dict[str, Any]:
     """The bill with the ministry's remarks to each section. Raises ``pdf.NotRead`` when the file gives no text."""
     page = lines(body)
     found = remarks.remarks(page)
     kept = [_kept(r) for r in found if remarks.is_remark(r)]
     passages = [k for k in kept if not people.names_a_person(k["heading"])]
-    return {**bill, "read_by": READER, "pages": page[-1].page, "proposed": remarks.proposed(page), "passages": passages, "headings_that_name_a_person": len(kept) - len(passages),
-            "headings_elsewhere": len(found) - len(kept), "file_sha256": hashlib.sha256(body).hexdigest()}
+    return marked({**bill, "read_by": READER, "pages": page[-1].page, "proposed": remarks.proposed(page), "passages": passages, "headings_that_name_a_person": len(kept) - len(passages),
+                   "headings_elsewhere": len(found) - len(kept), "file_sha256": hashlib.sha256(body).hexdigest()})
 
 
 def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
@@ -87,7 +107,7 @@ def cleaned(record: Mapping[str, Any]) -> dict[str, Any]:
         kept = _kept({**old, "text": old["text"].split("\n\n") if old["text"] else []})
         passages.append({**kept, "paragraphs_left_out": kept["paragraphs_left_out"] + old["paragraphs_left_out"]})
     named = [p for p in passages if people.names_a_person(p["heading"])]
-    return {**record, "passages": [p for p in passages if p not in named]} | ({"headings_that_name_a_person": record["headings_that_name_a_person"] + len(named)} if named else {})
+    return marked({**record, "passages": [p for p in passages if p not in named]} | ({"headings_that_name_a_person": record["headings_that_name_a_person"] + len(named)} if named else {}))
 
 
 def same(old: Mapping[str, Any], bill: Mapping[str, Any]) -> bool:
@@ -95,8 +115,15 @@ def same(old: Mapping[str, Any], bill: Mapping[str, Any]) -> bool:
     return old["document_url"] == bill["document_url"]
 
 
-def counted(records: Iterable[Mapping[str, Any]]) -> dict[str, int]:
+def without_remarks(records: Iterable[Mapping[str, Any]]) -> dict[str, int]:
+    """How many records have no remark, by why."""
+    return dict(sorted(Counter(why for r in records if (why := why_empty(r))).items()))
+
+
+def counted(records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+    records = list(records)
     whole = [r for r in records if not r.get("left_out")]
     passages = [p for r in whole for p in r["passages"]]
     return {"read": len(whole), "with_remarks": sum(bool(r["passages"]) for r in whole), "remarks": len(passages), "remarks_without_text": sum(not p["text"] for p in passages),
-            "paragraphs_left_out": sum(p["paragraphs_left_out"] for p in passages), "headings_that_name_a_person": sum(r["headings_that_name_a_person"] for r in whole)}
+            "paragraphs_left_out": sum(p["paragraphs_left_out"] for p in passages), "headings_that_name_a_person": sum(r["headings_that_name_a_person"] for r in whole),
+            "without_remarks": without_remarks(records)}
