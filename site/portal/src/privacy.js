@@ -49,10 +49,11 @@ async function privacyView() {
   const mail = part("Hvis du ber om varsel på e-post",
     el("p", {}, "Da lagrer vi e-postadressen din, nummeret på saken og om du har sagt ja til spørsmål. Vi bruker det bare til å varsle deg om saken. Adressen vises ikke i den offentlige saken."),
     items(["Du må bekrefte adressen først. Gjør du ikke det, slettes den etter sju dager.",
-      "Ellers slettes den når saken er ferdig eller når du stopper varslene, og senest etter ett år. Alle e-postene om saken har en lenke for å stoppe.",
+      "Ellers slettes den når saken er ferdig eller når du stopper varslene, og senest etter ett år. Alle e-postene om saken har en lenke for å stoppe, unntatt den siste, for da slettes adressen uansett.",
       "Den lagres hos Netlify i Frankfurt. E-posten sendes fra Danielsen Digital gjennom Gmail, som er levert av Google.",
       "E-postene vi har sendt deg, kan bli liggende i postkassen de ble sendt fra, også etter at adressen er slettet hos Netlify. Be oss slette dem hvis du vil.",
-      "Svarer du på et spørsmål, blir svaret offentlig i saken."]));
+      "En kode laget av adressen lagres i omtrent et døgn, så ingen kan bruke skjemaet til å sende deg mange e-poster.",
+      "Sier du ja til spørsmål, får den offentlige saken en etikett som viser det. Svarer du på et spørsmål, blir svaret offentlig i saken."]));
   mail.hidden = true;
   // Shown only where the form offers it (issue #609): the form has the choice, and the host says that it can send mail.
   if (document.getElementById("feedback-notice")) fetch("/api/varsel").then(r => r.ok ? r.json() : null).then(said => { mail.hidden = !(said && said.on === true); }).catch(() => { /* no answer: it stays hidden */ });

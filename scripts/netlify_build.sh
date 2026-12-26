@@ -605,6 +605,10 @@ step "the page's own reader, run over the folder, against the database (stops he
 # its own, since it is about the build and not the law: every other file is the same with a store and without (issue #432).
 printf '{"found":%s,"reused":%s,"steps":%s}\n' "$store_found" "$reused" "$steps" > dist/data/store.json
 
+# The commit this folder is built from, so that a person who asked for it can be told when a change is live (issue #609).
+# Netlify gives it as COMMIT_REF; elsewhere there is no such file.
+if [ -n "${COMMIT_REF:-}" ]; then printf '{"commit":"%s"}\n' "$COMMIT_REF" > dist/data/deployed.json; fi
+
 # What "Dette arbeider vi med" says (issue #645): the issues with the label portal, and how far each has come, from GitHub's open
 # API. A file of its own like store.json, since it is about the work and not the law. When GitHub does not answer, the list on
 # the live site is kept with its date, and with none the page links to the issues. It never stops the build.

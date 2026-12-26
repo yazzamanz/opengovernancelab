@@ -178,7 +178,7 @@
     .tools #tema, .about-row nav { display: none; } .top.open .tools #tema { display: inline-flex; } .top.open .about-row nav { display: revert; }
     .about-row { flex-basis: 100%; } .status { font-size: .74rem; padding: 1px 8px; }
   }
-  input[type=text], input[type=url], input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
+  input[type=text], input[type=url], input[type=email], input[type=search], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 11px 12px; min-height: 48px; }
   select { max-width: 100%; }
   button { font: inherit; font-weight: 500; min-height: 48px; padding: 11px 18px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   button:hover { border-color: var(--soft); }
@@ -315,6 +315,7 @@
   #feedback textarea { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback select { display: block; max-width: 100%; margin: 6px 0 12px; }
   #feedback .proof { border-left: 3px solid var(--accent); padding-left: 16px; margin: 4px 0 20px; } #feedback .proof p { margin: 0 0 12px; }
+  #feedback input[type=email] { display: block; width: 100%; margin: 6px 0 12px; }
   #feedback .proof input[type=url] { display: block; width: 100%; margin: 6px 0; }
   #feedback-form #feedback-row-leave { background: var(--panel); border-color: var(--line); color: var(--ink); } #feedback-form #feedback-row-leave:hover { border-color: var(--soft); }
   .trap { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }

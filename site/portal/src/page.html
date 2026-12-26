@@ -73,7 +73,7 @@
 <section id="feedback" aria-labelledby="feedback-title"><div class="wrap">
   <p class="overline">Tilbakemelding</p>
   <h2 id="feedback-title">Si fra om feil, foreslå en forbedring, eller kom med en idé</h2>
-  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger. Du får ikke svar på e-post; saken kan følges på GitHub.</p>
+  <p class="soft">Det du skriver, blir en <strong>offentlig</strong> sak i prosjektets saksliste på GitHub, sammen med hvilken side du sto på. Ikke skriv navn, kontaktopplysninger eller andre personopplysninger i teksten. Saken kan følges på GitHub.</p>
   <form id="feedback-form">
     <div id="feedback-row" class="proof" hidden>
       <p><strong>Du skriver om denne henvisningen:</strong> <span id="feedback-row-words"></span></p>
@@ -133,6 +133,16 @@
       <label><input type="checkbox" name="credit" value="yes"> Ja, nevn meg i endringen på GitHub</label>
       <label><input type="checkbox" name="kudos" value="yes"> Ja, dere kan takke meg offentlig på nett</label>
       <p class="soft" id="feedback-credit-help">Krysser du ikke av, er du anonym. Ikke skriv navnet ditt her. Krysser du av, bekrefter du med GitHub-kontoen din etterpå, slik at ingen kan bruke navnet til en annen. Det som er publisert på GitHub, er offentlig for alle og kan i praksis ikke trekkes helt tilbake.</p>
+    </fieldset>
+    <fieldset id="feedback-notice" hidden disabled>
+      <legend class="soft">Vil du høre hva som skjer?</legend>
+      <label><input type="checkbox" name="notify"> Send meg e-post når saken endrer status, og når endringen er live</label>
+      <div id="feedback-notice-more" hidden>
+        <label for="feedback-email" class="soft">E-postadressen din</label>
+        <input type="email" id="feedback-email" name="email" maxlength="254" autocomplete="email" aria-describedby="feedback-email-help" required disabled>
+        <label><input type="checkbox" name="questions"> Dere kan sende meg oppklarende spørsmål skrevet av KI (høyst tre)</label>
+        <p class="soft" id="feedback-email-help">Du får først en e-post der du må bekrefte. Adressen vises ikke i den offentlige saken og brukes bare til varsel om den. Den lagres i en varslingsliste hos Netlify i EU, og slettes derfra når saken er ferdig eller når du stopper varslene, senest etter ett år. E-posten kommer fra Danielsen Digital. E-poster vi har sendt deg, kan bli liggende i postkassen vår.</p>
+      </div>
     </fieldset>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <button type="submit">Send inn</button>
