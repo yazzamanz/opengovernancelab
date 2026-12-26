@@ -164,3 +164,14 @@ def test_a_summary_no_third_reader_has_seen_is_not_added(monkeypatch, capsys):
 
 def test_a_whole_number_is_the_builds_and_not_the_exports():
     assert repr(brief.as_built(7.0)) == "7" and brief.as_built(3.9) == 3.9 and brief.as_built(None) is None
+
+
+def test_a_pdf_is_kept_as_it_lies_and_column_by_column_so_that_a_quote_from_a_page_in_columns_is_found(monkeypatch, tmp_path):   # issue #779
+    monkeypatch.setattr(brief, "WORK", tmp_path)
+    monkeypatch.setattr(brief.asking, "refusal", lambda url: None)
+    monkeypatch.setattr(brief.asking, "get", lambda url: b"%PDF-1.7")
+    lies, columns = b"Kommunen skal    Andre ord\nspare penger.    her.", "Kommunen skal\nspare penger.\nAndre ord\nher.".encode()
+    monkeypatch.setattr(brief.subprocess, "run", lambda how, **_: type("Ran", (), {"stdout": lies if "-layout" in how else columns})())
+    brief.fetch("4032", "https://example.no/plan.pdf")
+    texts = brief.pages("4032")[brief.address("https://example.no/plan.pdf")]
+    assert len(texts) == 2 and brief.find("Kommunen skal spare penger.", texts) and brief.find("Kommunen skal Andre ord", texts)

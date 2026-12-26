@@ -90,6 +90,9 @@ NAMED: dict[tuple[str, str], str] = {
     ("table kommune_population", "region_name"): _KOMMUNE,
     ("table kommune_buildings", "region_name"): _KOMMUNE,
     ("table robek_kommune", "region_name"): _KOMMUNE,
+    ("table topic_figure_kommune", "region_name"): _KOMMUNE,
+    ("data/topics/*.json", "region_name"): _KOMMUNE,
+    ("data/kommune_topics/*.json", "region_name"): _KOMMUNE,
     ("table state_grant_kommune", "region_name"): _KOMMUNE,
     ("data/kommune/*.json", "region_name"): _KOMMUNE,
     ("data/country.json", "region_name"): _KOMMUNE,
@@ -120,7 +123,7 @@ NAMED: dict[tuple[str, str], str] = {
 }
 # (file, field) whose value is a map from a value of the data to a count, so that its keys are not names of fields: a
 # rundskriv's slug may say "helse". The map's own name is still judged, and so is what stands under each key.
-KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status")}
+KEYED_BY_DATA = {("data/build.json", field) for field in ("by_basis", "by_chain_level", "by_change", "by_kind_of_duty", "by_level", "by_relation", "by_role", "by_rundskriv", "by_status", "by_timing")}
 # Where an e-mail address may stand: the words of an official text, kept as its publisher writes them. Regulations give the
 # mailboxes a report is to be sent to.
 _FORM = "the purpose of a form and what it asks for, as Oppgaveregisteret writes it"
@@ -275,7 +278,7 @@ def table_faults(table: Any, rows: Iterable[Mapping[str, Any]], sources: Iterabl
 
 def place_of(relative: str) -> str:
     """The name one kind of exported file has here: ``data/doc/law-2005-06-17-64.json`` is ``data/doc/*.json``."""
-    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-")):
+    for folder, prefix in (("data/doc/", ""), ("data/kommune/", ""), ("data/kommune_topics/", ""), ("data/outside_text/", ""), ("data/section_versions/", ""), ("data/search/", "w-"), ("data/search/", "s-"), ("data/topics/", "")):
         if relative.startswith(folder + prefix) and relative.endswith(".json"):
             return f"{folder}{prefix}*.json"
     for folder in ("les/dokument/", "les/tjeneste/", "les/skjemaer/"):

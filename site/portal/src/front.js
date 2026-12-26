@@ -94,6 +94,10 @@ const NOW = [
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
     limits: "Bygger på filene fra Lovdata og følger ikke med før et nytt bygg er lagt ut. Listen kan følges som feed." },
+  { thing: "kommune", title: "Hvilke regler endres framover?", roles: ["kommuneleder", "horingsinstans"],
+    text: "Se endringer som er vedtatt og ennå ikke gjelder, etter dato, og hvilke som berører paragrafer som kan gi kommunen en plikt. For flere av dem har KI skrevet hva kommunen bør avklare.",
+    go: ["kommende-endringer", "Se regelendringene"],
+    limits: "Bygger på Lovdatas noter. En endring som er vedtatt uten at Lovdata har skrevet note om den, er ikke med. KI-tekstene er ikke validert." },
   { thing: "lover", title: "Hvilke paragrafer nevner lovens siste endring, og hva hviler på dem?", roles: ["naering", "skjemaeier", "utreder"],
     text: "Se paragrafene der Lovdatas note nevner lovens siste endring, og hvilke skjemaer som oppgir akkurat den paragrafen som lovhjemmel.",
     go: ["changed-sections", "Se paragrafene"],
@@ -253,7 +257,7 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
-    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."), own ? null : el("div", { "data-sources-here": "" }));
+    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), ". Hvem som har laget portalen, og hvorfor, står under ", link("om-prosjektet", "Om prosjektet"), "."), own ? null : el("div", { "data-sources-here": "" }));
   if (role !== "horingsinstans") hearingsNow(answer, FIRST_THING[role] === "kommune").catch(error => { if (!error || !error.failed) throw error; });   // that role's own list holds them; the menu still leads there
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
@@ -311,7 +315,6 @@ async function aboutView() {
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
     el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel. Ferdig versjon er planlagt til andre halvår 2027. Portalen het Lovgraf Norge til desember 2026."),
     el("li", {}, "Forvaltningstvilling Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
-    el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
     const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));

@@ -10,7 +10,7 @@ The drafts can come in several files, which are read as one.
 ``guard`` runs last in every build, with or without drafts: a table that carries ``generated_by`` is text or a value a
 model made, and only ``model_text`` may, so a later step cannot take model text past the gate. The exceptions are named
 one by one in ``NOT_THROUGH_THE_GATE``, each with why, and the contract lists the same tables: the tables of the accuracy
-count (issue #198), the decision sheets (issue #464) the kommuner's briefs and the ideas for services (issue #160), which have gates of their own,
+count (issue #198), the decision sheets (issue #464), the kommuner's briefs and the ideas for services (issue #160) and the texts on coming changes (issue #568), which have gates of their own,
 Regel-IDE's catalogue (issue #209), the build bases and their list of solutions (issue #191), the list of services (issue #495),
 the ties beside a section and those from SSB's counts to services (issue #191), the sections AI found a duty in (issues #327, #375), and what two models read out of
 circulars (issue #152), the readings of DiBK's checklists and the doubts about them (issue #637), the demos (issue #638), and the
@@ -26,14 +26,16 @@ from dataclasses import replace
 from typing import Any
 
 from ogl_ontology.checklists import DOUBT, READING
+from ogl_ontology.groups.topics import load_figures, load_topics
 from ogl_ontology.services import REASONING_ID
 
 from .. import countrybrief, decisionsheet, kommunebrief, ministrybrief, rolebrief, serviceideas
-from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS
+from ..api import BACKGROUND_QUESTION_ID, BACKGROUND_QUESTIONS, BACKGROUND_WAY_ID, BACKGROUND_WAYS, CHANGE_ALTERNATIVE_ID, CHANGE_ALTERNATIVES, MEETING_STEP_ID, MEETING_STEPS, NOTICE_QUESTION_ID, NOTICE_QUESTIONS, NOTICE_WAY_ID, NOTICE_WAYS, TOPIC_ASK_ID, TOPIC_DECIDES_ID, TOPIC_ID, TOPIC_SIDES, TOPIC_WAY_ID, TOPIC_WAY_PARTS, TOPIC_WAYS
 from ..build import Build
 from ..modeltext import OUTCOMES, REVIEW_STATUS, Sources, check_draft, mark, marking_faults
 from ..tables import Column, Table
 from . import accuracy, circularrequirements, dutyservices, moreduties
+from .topics import SPENT
 
 INPUT = "model_drafts"
 # Kinds of line another step takes, each with the table it goes to.
@@ -41,7 +43,7 @@ OTHER_KINDS = {decisionsheet.KIND: decisionsheet.KIND, kommunebrief.KIND: kommun
                moreduties.KIND: "more_duty", dutyservices.KIND: "duty_service", "service_type": "service_type", "service_build_basis": "service_build_basis", "service_solution": "service_solution",
                "service_type_description": "service_type_description", "service_type_catalogue_service": "service_type_catalogue_service",
                "section_service_tie": "section_service_tie", "service_count_tie": "service_count",
-               circularrequirements.KIND: "circular_requirement", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault"}
+               circularrequirements.KIND: "circular_requirement", "change_brief": "change_text", "change_pattern": "change_text", READING: READING, DOUBT: DOUBT, "service_prototype": "service_prototype", "rule_fault": "rule_fault"}
 
 MODEL_TEXT = Table(
     name="model_text", sources=(INPUT, "law_graph"),
@@ -80,6 +82,8 @@ NOT_THROUGH_THE_GATE: dict[str, str] = {
                     "steps/dutyservices.py holds every row unreviewed, with both models, the day and the AI mark.",
     kommunebrief.KIND: "a kommune's brief (issue #160): it rests on figures of the build and on named sources, so it has a gate of its own, "
                        "ogl_publish.kommunebrief. steps/kommunebrief.py holds every row unreviewed, with model, version and the AI mark.",
+    "change_text": "what a coming change means for a kommune (issue #568): it rests on the words of an act that is not in force yet, which the gate would refuse as "
+                   "a source, so it has a gate of its own. steps/changetexts.py holds every row unreviewed, with model, version and the AI mark.",
     countrybrief.KIND: "the summary of the whole country for Stortinget: figures of the build and named sources, as a kommune's brief, and through the same gate "
                        "(ogl_publish.kommunebrief) with the figures of ogl_publish.countrybrief. steps/countrybrief.py holds every row unreviewed, with model, version and the AI mark.",
     ministrybrief.KIND: "the summary of a ministry (issue #634): figures of the build and named sources, as a kommune's brief, and through the same gate "
@@ -123,6 +127,7 @@ MARKS_HELD_BY: dict[str, str] = {
     rolebrief.KIND: "role brief: every row carries generated_by, review_status unreviewed and the AI mark",
     serviceideas.KIND: "service ideas: every row carries generated_by, review_status unreviewed and the AI mark",
     "more_duty": moreduties.MARKING,
+    "change_text": "change texts: every row carries generated_by, review_status unreviewed and the AI mark",
     "duty_service": dutyservices.MARKING,
     "circular_requirement": circularrequirements.MARKING,
     "regelide_service": "regelide: every service is suggested, unreviewed and says what made it",
@@ -186,6 +191,16 @@ def run(build: Build, options: Mapping[str, Any]) -> None:
                      [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(MEETING_STEP_ID)
                       and (d["id"] not in {MEETING_STEP_ID + when for when in MEETING_STEPS} or d.get("kind") != "answer"
                            or not all(c.get("citations") and all(x.get("quote") for x in c["citations"]) for c in d.get("claims") or [] if isinstance(c, dict)))])
+    # The pages for a topic (api.topics_of) find theirs in the same way.
+    topics = [t.id for t in load_topics()]
+    ways = [f"{TOPIC_WAY_ID}{topic}-{kind}" for topic in topics for kind in TOPIC_WAYS]
+    of_topics = {f"{TOPIC_ASK_ID}{figure}-{side}" for figure in [f.id for f in load_figures()] + [SPENT + t for t in topics] for side in TOPIC_SIDES} | {f"{way}-{part}" for way in ways for part in TOPIC_WAY_PARTS} | {TOPIC_DECIDES_ID + t for t in topics}
+    build.check_none("model text: every draft on a topic is for a topic or a figure the pages have, and is marked as a proposal",
+                     [d["id"] for d in drafts if isinstance(d, dict) and str(d.get("id")).startswith(TOPIC_ID) and (d["id"] not in of_topics or d.get("kind") != "proposal")])
+    build.check_none("model text: the three parts of a way to go on a topic have the same model and day, since one mark stands for them",
+                     [way for way in ways if len({r["mark"] for r in rows if r["id"].startswith(way + "-")}) > 1])
+    build.check_none("model text: a question beside a figure is one question, and then what can lie behind the figure",
+                     [r["id"] for r in rows if r["id"].startswith(TOPIC_ASK_ID) and (len(r["claims"]) != 2 or not r["claims"][0]["text"].endswith("?") or r["claims"][1]["text"].endswith("?"))])
     # What was written is read again, apart from the code that let it in.
     build.check_none("model text: every row carries generated_by, review_status unreviewed and the AI mark",
                      [r["id"] for r in rows if not (r["generated_by"].get("model") and r["generated_by"].get("version") and r["review_status"] == REVIEW_STATUS

@@ -15,8 +15,15 @@ const MEASURED_APART = [
   { route: "arbeidsbenk-stortinget", what: "siden der arbeidsbenken for Stortinget finner paragrafen", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 11, left: 0 },
   { route: "arbeidsbenk-varsel", what: "arbeidsbenken for næringsrådgiveren, med ett varsel", day: "2026-12-25", build: "b011b64edff8b72c2", faults: 0, open: 59, left: 0 },
   { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
+  { route: "folkevalgt", what: "siden der en folkevalgt velger kommune og tema", day: "2026-12-26", build: "bacaf7a9a39b5b331", faults: 0, open: 11, left: 4 },
+  { route: "folkevalgt-kommune", what: "siden for folkevalgte om én kommune, tema for tema", day: "2026-12-26", build: "bacaf7a9a39b5b331", faults: 0, open: 7, left: 4 },
+  { route: "folkevalgt-landet", what: "siden for folkevalgte om ett tema i hele landet", day: "2026-12-26", build: "bacaf7a9a39b5b331", faults: 0, open: 9, left: 4 },
+  { route: "folkevalgt-tema", what: "siden for folkevalgte om ett tema i én kommune", day: "2026-12-26", build: "bacaf7a9a39b5b331", faults: 0, open: 9, left: 4 },
+  { route: "kommende-endringer", what: "regelendringer kommunen bør forberede seg på", day: "2026-12-25", build: "b365eb468fc774ddb", faults: 0, open: 11, left: 0 },
+  { route: "kommende-endringer-alle", what: "alle kommende regelendringer", day: "2026-12-25", build: "b365eb468fc774ddb", faults: 0, open: 11, left: 0 },
   { route: "mulige-feil", what: "siden om mulige feil i regelverket", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
   { route: "mulige-feil-hos", what: "de mulige feilene hos én ansvarlig", day: "2026-12-25", build: "bcfbcab7c0cfa587d", faults: 0, open: 11, left: 0 },
+  { route: "om-prosjektet", what: "siden om prosjektet", day: "2026-12-26", build: "b3ef7d17803850643", faults: 0, open: 9, left: 2 },
 ];
 function measured(run, apart) {
   const more = key => apart.reduce((n, a) => n + a[key], 0);

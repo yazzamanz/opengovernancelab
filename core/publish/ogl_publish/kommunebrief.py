@@ -263,6 +263,26 @@ def marking_faults(brief: Mapping[str, Any]) -> list[str]:
     return faults
 
 
+_DECIDED = re.compile(r"(?:\b|budsjett)ved(?:tatt|tak|tok|teke|tekne)\w*", re.I)
+_NOT_DECIDED = re.compile(r"forsl[aå]g|framlegg|innstilling|\binnst\b|tilråding|formannskap|kommunedirektør|rådm[aåe]nn|(?:til|for|før) vedtak|vedtak skjer", re.I)
+_BUDGET_YEAR = re.compile(r"budsjett\w*(?: for)? (20\d\d)", re.I)
+_PLAN_FROM = re.compile(r"(?:økonomiplan|økonomi- og handlingsplan|handlingsprogram)\w*(?: for)? (20\d\d)\s*[-–]", re.I)   # asked only where no budget year stands: a plan can begin the year after its budget
+_MINUTES = re.compile(r"(?:protokoll|møtebok)\b.*(?:kommunestyr|bystyr|heradsstyr).*(?:oktober |november |desember |\b\d\d?\.\s?1[0-2]\.\s?)(20\d\d)", re.I)
+
+
+def names_council_decision(title: str, written_on: str) -> bool:
+    """True when a source's title says that it is the kommunestyre's own decision on the budget that is next, or the one in force.
+
+    The budget for a year is decided in the last months of the year before, so a text written from November on is about next year's.
+    The minutes of a council's meeting in those months count too. The title is all the build has; that the document says so is for
+    the reader of the draft to check."""
+    day = date.fromisoformat(written_on)
+    year = day.year + (day.month >= 11)
+    if (minutes := _MINUTES.search(title)) and int(minutes[1]) == year - 1:
+        return True
+    return str(year) in (_BUDGET_YEAR.findall(title) or _PLAN_FROM.findall(title)) and bool(_DECIDED.search(title)) and not _NOT_DECIDED.search(title)
+
+
 def check(brief: Mapping[str, Any], figures: Any, key: str = "region_code", more: tuple[str, ...] = ()) -> tuple[dict[str, Any] | None, list[str]]:
     """``(row, [])`` for a brief that may be shown, or ``(None, reasons)``. It is taken whole or not at all.
 
@@ -333,6 +353,8 @@ def _check(brief: Mapping[str, Any], figures: Any, key: str, more: tuple[str, ..
             reasons.append("decision_without_alternatives")
     if brief.get(UNREAD) is not None and not _is_basis(brief[UNREAD]):
         reasons.append("council_unread_not_told")
+    if brief["kind"] == KIND and brief.get(UNREAD) is None and not any(names_council_decision(s["title"], brief["written_on"]) for s in sources.values()):
+        reasons.append("council_decision_not_named")   # an old plan or a proposal would stand as the kommune's budget (issue #779)
     if any(c["status"] not in STATUSES for c in brief["changes"]):
         reasons.append("status_not_known")
     if reasons:
