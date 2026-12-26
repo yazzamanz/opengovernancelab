@@ -244,6 +244,7 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
         body = asking.get(url)   # also before a browser draws the page: a redirect to a closed site ends here
     except OSError as error:
         return f"NOT READ: {error}"
+    columns = ""
     if drawn:
         text = subprocess.run(["node", "-e", "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({userAgent:process.argv[2]});const r=await p.goto(process.argv[1],"
                                "{timeout:40000});if(r&&!r.ok()){console.error('HTTP '+r.status());process.exit(1)}await p.waitForTimeout(4000);console.log(await p.innerText('body'));await b.close()})()", url, asking.AGENT],
@@ -252,7 +253,7 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
             return "NOT READ: the page gave no text"
     else:
         if body[:5] == b"%PDF-":
-            text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=body, capture_output=True, check=False).stdout.decode("utf-8", "replace")
+            text, columns = (subprocess.run(["pdftotext", *how, "-", "-"], input=body, capture_output=True, check=False).stdout.decode("utf-8", "replace") for how in (["-layout"], []))
         elif body[:2] == b"PK":
             packed = zipfile.ZipFile(io.BytesIO(body))
             text = html.unescape("\n".join(re.sub(r"<[^>]+>", "", re.sub(r"</(w|a):p>", "\n", packed.read(n).decode("utf-8", "replace")))
@@ -265,6 +266,8 @@ def fetch(code: str, url: str, drawn: bool = False) -> str:
     name = re.sub(r"[^a-z0-9]+", "-", urllib.parse.unquote((parts.path + parts.query).lower().rstrip("/").split("/")[-1]) or "forside")[:60]
     path = out / f"{name}-{hashlib.sha256(url.encode()).hexdigest()[:6]}.txt"
     path.write_text(f"ADRESSE: {url}\n\n{text}\n", "utf-8")
+    if columns:   # tables need the page as it lies, and a page set in columns needs one column at a time: a quote may stand in either
+        path.with_name(path.stem + "-spalter.txt").write_text(f"ADRESSE: {url}\n\n{columns}\n", "utf-8")
     return f"{path}  {len(text)} letters" + ("  (very little text: a scanned PDF, or a page drawn by a script: try --js)" if len(text) < 1500 else "")
 
 
