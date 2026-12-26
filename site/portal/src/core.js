@@ -204,11 +204,14 @@ const SOURCE_PAGES = [
   ["kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"],
   ["dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"],
   ["domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"],
+  ["klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"],
   ["dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"],
   // Several documents from several publishers: a page that shows them names each with its own link (circularsOf in lists.js), and this is where all of them are listed.
   ["circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"],
 ];
 const sourcePage = source => SOURCE_PAGES.find(([key]) => String(source || "").includes(key)) || null;
+// What Statens vegvesen says of its own handbooks: its normals set requirements, its guides help the reader (issue #721). Opened 25 December 2026.
+const NORMALS_PAGE = "https://www.vegvesen.no/fag/publikasjoner/handboker/om-handbokene/";
 const pageOf = p => p.page || sourcePage(p.source);   // a view can name the page of a source itself, when one source has several
 // "tabell 12367, 12364" in SSB's own line: each number opens its table in Statistikkbanken.
 const withTables = text => /^Kilde: Statistisk sentralbyrå/.test(text) ? text.split(/\b(\d{5})\b/).map((part, i) => i % 2 ? outside("https://www.ssb.no/statbank/table/" + part, part) : part) : [text];
@@ -263,7 +266,7 @@ function foot(body, ...others) {
   const place = view.querySelector("[data-sources-here]");   // where the text under the heading is this project's own, the line stands at what does come from there
   if (heading && sources && !view.querySelector(".sources, [data-own-sources]")) { if (place) place.replaceChildren(sources); else heading.after(sources); }
   footer.append(
-    el("p", {}, el("strong", {}, "Betaversjon. Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
+    el("p", {}, el("strong", {}, "Betaversjon. Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en tjeneste fra en offentlig myndighet.")),
     el("p", {}, "Lovdata endret sist lovene ", (dates.laws || "ukjent").slice(0, 10), " og forskriftene ", (dates.regulations || "ukjent").slice(0, 10),
        ". Lovdata endrer filene hver natt; denne siden følger ikke med før et nytt bygg er lagt ut. Bygg ", el("code", {}, body.build.id), "."),
     ...[...new Set([body, ...others.filter(Boolean)].flatMap(b => b.provenance).map(p => JSON.stringify([p.attribution, pageOf(p), termsOf(p)])))]

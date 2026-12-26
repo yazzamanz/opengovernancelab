@@ -31,6 +31,8 @@ API answers from is also written as a folder of JSON files, shaped by what the p
     data/decision_sheets.json  decision sheets a language model wrote, whole and unreviewed; only when the build was given drafts (issue #464)
     data/meeting_steps.json    what a member of a kommunestyre can do before, in and after the meeting, by a language model (unreviewed)
     data/role_briefs.json        what is going on for each role and what it has to decide, by a language model (unreviewed)
+    data/topics.json            the topics a member of a kommunestyre can choose, with SSB's figures for the country and per group of size, and what a language model asks and proposes (unreviewed)
+    data/topics/<id>.json       one topic, kommune by kommune; data/kommune_topics/<code>.json is one kommune, topic by topic
     data/service_ideas.json      ways to give a service to more people, by a language model (unreviewed)
     data/building_checklists.json  DiBK's checklists for building permits, with the places in the law each point names (read by a language model, unreviewed)
     data/service_prototypes.json  demos of services built by a language model; each is a folder under demo/, copied from the site's own files
@@ -441,6 +443,14 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
     has_side_by_side = has_service_areas and api._has_table(db, "kommune_population")
     if has_side_by_side:  # every kommune beside the others, in one file
         writer.write("data/kommuner.json", api.side_by_side_of(db))
+    has_topics = api.has_topics(db)   # what a member of a kommunestyre can choose, with SSB's figures: the topics, each kommune by kommune, and each kommune topic by topic
+    if has_topics:
+        found = api.topics_of(db)
+        writer.write("data/topics.json", found)
+        for topic in found["topics"]:
+            writer.write(f"data/topics/{topic['id']}.json", api.topic_kommuner_of(db, topic["id"]))
+        for code, row in api.kommune_topics_of(db).items():
+            writer.write(f"data/kommune_topics/{code}.json", row)
     kommuner = api.kommuner_of(db)
     for code, whole in kommuner.items():
         writer.write(f"data/kommune/{code}.json", whole)
@@ -640,6 +650,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         **({"service_prototypes": [api.PROTOTYPES_ARE]} if has_prototypes else {}),
         "change_alternatives": ([api.CHANGE_ALTERNATIVES_ARE] if has_alternatives else []),
         "background_texts": ([api.BACKGROUND_TEXTS_ARE] if has_background else []),
+        **({"topics": list(api.topic_caveats(db)), "topic_kommuner": [api.TOPICS_ARE], "kommune_topics": [api.TOPICS_ARE]} if has_topics else {}),
         "notice_texts": ([api.NOTICE_TEXTS_ARE] if has_notice else []),
         "kostra_functions": ([api.KOSTRA_FUNCTIONS_ARE, api.KOSTRA_TIES_ARE] if has_kostra else []),
         "accuracy": ([api.ACCURACY_IS, api.ACCURACY_LIMITS, api.ACCURACY_BASES] if has_accuracy else []),
@@ -668,7 +679,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "forms_outside": [api.FORMS_NOT_IN_PACK, api.FORMS_ARE, api.FORMS_HOURS],
         "form_links": [api.FORMS_ARE, api.FORMS_NOT_IN_PACK, api.FORMS_HOURS],
         "explore": [api.EXPLORE_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
-        "pyramid": [api.PYRAMID_IS, api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
+        "pyramid": [api.PYRAMID_IS, *([api.MINISTRY_BUDGET_IS] if "ministry_budget" in pyramid.tables(db) else []), api.SERVICE_TYPES_ARE, api.CURRENT_LAW_ONLY],
         "section_comments": ([*api.comments_say(db)[1], *comments_not_read] if has_comments else []),
         **({"section_court_decisions": [api.RULINGS_ARE]} if "court_decisions" in legal_sources else {}),
         **({"section_preparatory_works": [api.REMARKS_ARE]} if "preparatory_works" in legal_sources else {}),
@@ -698,6 +709,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        **({"service_prototypes": provenance(*api.PROTOTYPE_TABLES)} if has_prototypes else {}),
                        **({"change_alternatives": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_alternatives else {}),
                        **({"background_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_background else {}),
+                       **({key: provenance(*api.topic_tables(db)) for key in ("topics", "topic_kommuner", "kommune_topics")} if has_topics else {}),
                        **({"notice_texts": provenance(*api.CHANGE_ALTERNATIVE_TABLES)} if has_notice else {}),
                        **({"kostra_functions": provenance(*api.kostra_tables(db))} if has_kostra else {}),
                        **({"link_status": provenance("link_status")} if has_links else {}),
@@ -763,6 +775,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
         "has_change_alternatives": has_alternatives,
         "has_background_texts": has_background,
         "has_notice_texts": has_notice,
+        "has_topics": has_topics,
         "has_kostra_functions": has_kostra,
         "has_link_status": has_links,
         "has_accuracy": has_accuracy,
@@ -781,7 +794,7 @@ def export(database: Path, out: Path, site: Path | None = None, site_url: str | 
                        "build_basis": api.BUILD_BASIS_STATEMENTS, "service_build_basis": api.BUILD_BASIS_STATEMENTS,
                        "catalogue_services": api.CATALOGUE_STATEMENTS, "regelide_services": api.REGELIDE_STATEMENTS, "regelide_section": api.REGELIDE_STATEMENTS, "decision_sheets": api.DECISION_SHEETS_SAY, "meeting_steps": api.MEETING_STEPS_SAY, "document_who_can_change": api.WHO_CAN_CHANGE_SAY, "role_briefs": api.ROLE_BRIEFS_SAY, "service_ideas": api.SERVICE_IDEAS_SAY, "change_alternatives": api.CHANGE_ALTERNATIVES_SAY, "background_texts": api.BACKGROUND_TEXTS_SAY, "notice_texts": api.NOTICE_TEXTS_SAY, "kostra_functions": api.KOSTRA_STATEMENTS, "link_status": api.LINKS_STATEMENTS, "section_kostra_indicators": api.KOSTRA_INDICATOR_STATEMENTS, "changed_sections": api.CHANGED_STATEMENTS, "document_changed_sections": api.CHANGED_STATEMENTS,
                        "accuracy": api.ACCURACY_STATEMENTS, "building_checklists": api.CHECKLIST_STATEMENTS, "section_checklist_points": api.CHECKLIST_STATEMENTS, "service_prototypes": api.PROTOTYPE_STATEMENTS,
-                       "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
+                       "topics": api.TOPIC_STATEMENTS, "topic_kommuner": api.TOPIC_STATEMENTS, "kommune_topics": api.TOPIC_STATEMENTS, "service_area_kommuner": api.COUNTED_FROM_SSB, "service_area_kommune": api.FORECAST_STATEMENTS, "kommune": api.KOMMUNE_STATEMENTS, "kommuner": api.COUNTED_FROM_SSB, "screening": api.COUNTED, "document_screening": api.COUNTED, "forms": api.FORMS_STATEMENTS, "forms_list": api.FORMS_STATEMENTS, "form": api.FORMS_STATEMENTS,
                        "forms_outside": api.FORMS_STATEMENTS, "form_links": api.FORMS_STATEMENTS, "explore": api.EXPLORE_STATEMENTS, "pyramid": api.PYRAMID_STATEMENTS,
                        "ministries": api.MINISTRY_STATEMENTS,
                        "country": api.COUNTRY_STATEMENTS,

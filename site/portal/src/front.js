@@ -89,7 +89,7 @@ const NOW = [
   { thing: "verktoy", title: "Kopier en side som notat, eller til KI-assistenten din",
     text: "Hver side kan kopieres med overskrifter, tabeller, forbehold og kilde, til Word eller saken du arbeider med. Eller som et utdrag med regler og oppgave til Copilot, Gemini, ChatGPT eller en annen assistent.",
     go: ["assistant", "Se hvordan"],
-    limits: "Lovgraf Norge sender ingenting til noen assistent og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden." },
+    limits: "Forvaltningstvilling Norge sender ingenting til noen assistent og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden." },
   { thing: "lover", title: "Hva er endret sist?", roles: ["horingsinstans", "naering", "kommuneleder", "departement"],
     text: "Se hvilke lover og forskrifter som sist ble endret, og hvor mye som viser til hver av dem.",
     go: ["changes", "Se listen over sist endrede dokumenter"],
@@ -239,9 +239,9 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
         own ? roleChoice(role) : el("p", { class: "soft" }, "Rollen setter oppgavene dine først. Alt annet står under, og ingenting er skjult. Valget ligger i din egen nettleser."))) : null,
     own ? own.nodes : null,
     as ? null : el("div", { class: "hero" },
-      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk · beta"),
+      el("p", { class: "overline" }, "Åpen kunnskapsgraf over norsk regelverk"),
       el("h1", {}, "Se hva som er på vei, og hva du må ta stilling til."),
-      el("p", { class: "lead" }, "Lovgraf Norge kobler lover og sentrale forskrifter med tjenester, tall og høringer. KI peker på det viktige og foreslår alternativer. Du ser kildene og bestemmer selv."),
+      el("p", { class: "lead" }, "Forvaltningstvilling Norge kobler lover og sentrale forskrifter med tjenester, tall og høringer. KI peker på det viktige og foreslår alternativer. Du ser kildene og bestemmer selv."),
       mineKommune() && mineKommune().name ? el("p", {}, el("a", { class: "open", href: "#kommune/" + enc(mineKommune().code) }, "Åpne " + mineKommune().name)) : null),
     own ? null : roleChoice(role),   // before the search, so that a phone shows it on the first screen; the header has a search field above it
     startSearch("start-q", EXAMPLES),
@@ -253,7 +253,7 @@ async function home(asked) {   // asked: the role in the address #for/<role>, sh
       el("h2", { id: "bruk-tittel" }, as ? "Alt annet du kan gjøre" : "Dette kan du gjøre nå"),
       as ? null : el("p", { class: "soft" }, "Oppgavene står under det de gjelder. Velger du en rolle over, står oppgavene for den først."),
       taskGroups(rest, FIRST_THING[role])),
-    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), "."), own ? null : el("div", { "data-sources-here": "" }));
+    el("p", { class: "soft" }, "Tallene, kildene og det vi arbeider med, står under ", link("om-dataene", "Om dataene"), ". Hvem som har laget portalen, og hvorfor, står under ", link("om-prosjektet", "Om prosjektet"), "."), own ? null : el("div", { "data-sources-here": "" }));
   if (role !== "horingsinstans") hearingsNow(answer, FIRST_THING[role] === "kommune").catch(error => { if (!error || !error.failed) throw error; });   // that role's own list holds them; the menu still leads there
   let body = null;
   try { body = await api("/build"); } catch (error) { body = null; }
@@ -309,9 +309,8 @@ async function aboutView() {
     el("li", {}, "Bare lover og sentrale forskrifter som gjelder nå, er med. Et dokument som ikke er her, er ikke dermed opphevet."),
     body && (body.data.tables || []).some(t => t.table === "accuracy_figure") ? el("li", {}, link("accuracy", "Hvor godt treffer lovgrafen?"), " Tall fra et lite utvalg, med feilene som ble funnet.") : "",
     el("li", {}, "Dette er data lest av et program. Det er ikke juridisk rådgivning, og det er ikke en uttalelse om hva som er gjeldende rett."),
-    el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel."),
-    el("li", {}, "Lovgraf Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
-    el("li", {}, "Takk til Aker ASA for tokens til å bygge løsningen."),
+    el("li", {}, el("strong", {}, "Dette er en betaversjon. "), "Innholdet kan ha feil og mangler, og sidene endres uten varsel. Ferdig versjon er planlagt til andre halvår 2027. Portalen het Lovgraf Norge til desember 2026."),
+    el("li", {}, "Forvaltningstvilling Norge er utviklet av en privatperson, Jan Eivind Raa Danielsen (", el("a", { href: "https://www.linkedin.com/in/danielsenconsulting", rel: "noopener" }, "LinkedIn"), "), som et personlig initiativ under navnet Open Governance Lab. Det er ikke en tjeneste fra en offentlig myndighet, og ingen myndighet står bak innholdet."),
     el("li", {}, "Alt er åpen kildekode: ", el("a", { href: "https://github.com/yazzamanz/opengovernancelab", rel: "noopener" }, "prosjektet på GitHub"), "."));
   if (body) {
     const rows = Object.fromEntries(body.data.tables.map(t => [t.table, t.rows]));

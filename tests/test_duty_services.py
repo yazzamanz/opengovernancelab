@@ -123,6 +123,10 @@ def test_the_page_says_that_we_found_none_and_never_that_one_is_missing(tmp_path
     assert len(only) == 1 and "plass i lokalet" in text(only[0])
     block = text(render("dutyServiceBlock", {"__args": [{"data": [none], "caveats": []}]}))
     assert "Lest av KI" in block and "Claude Opus 5.6, 24.12.2026" in block and "Det betyr ikke at kommunene lar være å gi den" in block and "«Kommunen tildeler plass»" in block
+    # Rule 4 on the law's own page too (#762): the models and the day beside the mark, for all who read a row of that law.
+    later = {**met, "written_on": "2027-01-05", "generated_by": {**met["generated_by"], "version": "9.9"}}
+    line = text(render("dutyServiceLine", {"__args": [{"data": [none, later], "page": {"duties": 2, "service": 2, "service_not_found": 1}}, "law:x"]}))
+    assert "Claude Opus 5.6 og Claude Fable 5.2, 24.12.2026" in line and "Claude Opus 9.9 og Claude Fable 5.2, 5.1.2027" in line and "Ikke validert" in line
     source = (ROOT / "site/portal/src/dutyservices.js").read_text("utf-8")
     said = source + "".join(api_module.NORWEGIAN[c] for c in api_module.DUTY_SERVICE_CAVEATS)
     assert "mangler" not in said

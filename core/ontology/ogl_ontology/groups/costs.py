@@ -48,6 +48,7 @@ RECORD_TYPE = "kommune_service_costs"
 ACCOUNTS_TABLE = "ssb:table:12367"
 FINANCING_TABLE = "ssb:table:12364"
 FUNCTION_SPENDING = "kommune_function_spending"   # the connector's record with a kommune's net and gross expenditure on every function
+TOPIC_FIGURES = "kommune_topic_figures"   # the connector's record with SSB's key figures for the topics a member of a kommunestyre asks about
 KEY_FIGURES_TABLE = "ssb:table:12143"
 KEY_FIGURES = {  # name -> code in table 12143, in per cent of gross operating income
     "net_operating_result": "AGD23", "free_reserve": "56", "net_loan_debt": "KG31",
@@ -124,6 +125,8 @@ def kommune_costs(
     """One record per kommune. ``profiles`` gives residents per group, ``user_observations`` SSB's user counts."""
     lines = list(lines if lines is not None else load_cost_lines())
     accounts, user_observations = list(accounts), list(user_observations)
+    topics = {r["region_code"]: {"figures": r["figures"], "country": r["country"], "tables_updated": r["tables_updated"], "retrieved_at": r["provenance"]["retrieved_at"]} for r in accounts if r.get("type") == TOPIC_FIGURES}
+    accounts = [r for r in accounts if r.get("type") != TOPIC_FIGURES]
     tables = {d["table"]: d for d in source_details([*accounts, *user_observations])}
     amounts: dict[str, dict[tuple[str, str], Any]] = {}
     financing: dict[str, dict[str, Any]] = {}
@@ -230,6 +233,7 @@ def kommune_costs(
             "buildings": dict(sorted(buildings.get(code, {}).items())),
             "population": populations.get(code),
             "functions": functions.get(code, {}),
+            **({"topics": topics[code]} if code in topics else {}),   # accounts kept from before the connector read them have none
             "lines": out_lines,
             "lines_net_share_of_kommune_net_pct": _pct(sum(covered), total_net) if covered else None,
             "sources": sorted({ACCOUNTS_TABLE, FINANCING_TABLE} | ({KEY_FIGURES_TABLE} if code in key_figures else set()) | (set(BUILDINGS) if code in buildings else set()) | {l["per_user"]["table"] for l in out_lines if l["per_user"]}),
