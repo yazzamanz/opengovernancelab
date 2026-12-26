@@ -67,6 +67,7 @@ def test_what_circulars_ask_is_kept_apart_from_duties_and_says_what_the_law_does
     rules = country()["rules"]
     assert (rules["total"]["circular_requirements"], rules["total"]["circular_beyond_law"]) == (5, 2)
     assert rules["circulars"][0]["requirements"] == 5 and rules["circulars"][0]["sharper"] == 1 and (rules["circulars"][0]["law_changed"], rules["circulars"][0]["document_id"]) == (1, "law:a")
+    assert [(l["document_id"], l["requirements"]) for l in rules["circulars"][0]["laws"]] == [("law:a", 5)]
 
 
 def test_a_change_counts_sections_of_law_with_a_duty_and_each_act_once():
