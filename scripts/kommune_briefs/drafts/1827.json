@@ -1,0 +1,422 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": "2026-11-03"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "De store havbrukspengene kommer først i 2028. Før det er sparepengene nesten brukt opp.",
+  "facts": [
+   "do-hav",
+   "do-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektørens forslag bruker det meste av sparepengene i 2027. Bare noen få millioner kroner er igjen ved årets slutt. Forslaget sier at følgen kan bli ROBEK, statens liste over kommuner i ubalanse.",
+   "facts": [
+    "do-fond"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, var på {key:net_operating_result:2025} prosent av inntektene i 2025. Forslaget gir minus også i 2027 og 2029.",
+   "facts": [
+    "key:net_operating_result:2025",
+    "do-ndr"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Tre ting treffer samtidig: et år med lite havbrukspenger, færre flyktninger å bosette og leiligheter som ikke er solgt.",
+   "facts": [
+    "do-hav",
+    "do-flykt",
+    "do-snekk"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Mye mindre penger til bosetting av flyktninger",
+   "when": "Fra 2027",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Dere er bedt om å bosette langt færre i 2027 enn forrige plan regnet med. Tilskuddet er ventet å bli mer enn halvert fra 2026 til 2030.",
+    "facts": [
+     "do-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det gjelder mer enn flyktningtjenesten. Boliger, skole og voksenopplæring må også tilpasses et lavere antall.",
+    "facts": [
+     "do-flykt",
+     "do-bolig"
+    ]
+   }
+  },
+  {
+   "title": "Et generelt kutt uten adresse",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunedirektøren ba om å få fordele et kutt på flere millioner kroner i forbruksposter mellom alle enheter. Hva det betyr for oppvekst, var ikke klart.",
+    "facts": [
+     "do-kutt",
+     "do-uvisst"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Be om å få se fordelingen tidlig i 2027. Ellers får dere vite hva kuttet betyr først når tjenestene merker det.",
+    "facts": [
+     "do-kutt",
+     "do-uvisst"
+    ]
+   }
+  },
+  {
+   "title": "Forslag: kommunen leier ut i Snekkaråsen",
+   "when": "Fra 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "De fleste av kommunens leiligheter i borettslaget er ikke solgt. Forslaget er å leie ut halvparten og selge resten litt etter litt.",
+    "facts": [
+     "do-snekk"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Utleie gir penger inn, men leilighetene kan bli mindre verdt. Usolgte leiligheter koster dere felleskostnader i et år uten buffer.",
+    "facts": [
+     "do-verdi",
+     "do-snekk",
+     "do-fond"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Omsorgen skal ned mens de eldste blir flere",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere på 80 år og eldre er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040. Fram til 2030 skal driften i helse og mestring etter forslaget ned med rundt ti millioner kroner. Det går bare hvis arbeidet gjøres på en annen måte.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040",
+    "do-omsorg"
+   ]
+  },
+  {
+   "title": "Bufferen krympet på få år",
+   "kind": "analyse",
+   "text": "Sparepengene falt fra {key:free_reserve:2023} prosent av inntektene i 2023 til {key:free_reserve:2025} prosent i 2025. I samme tid var driften i minus hvert år. Planen fyller litt på i 2028 og bruker det meste igjen i 2029.",
+   "facts": [
+    "key:free_reserve:2023",
+    "key:free_reserve:2025",
+    "key:net_operating_result:2023",
+    "key:net_operating_result:2024",
+    "key:net_operating_result:2025",
+    "do-fond",
+    "do-ndr"
+   ]
+  },
+  {
+   "title": "Boliger for en vekst som snur",
+   "kind": "analyse",
+   "text": "Kommunen har satset mye på boliger. Nå faller bosettingen, og SSB venter færre innbyggere fra 19 til 66 år: {pop:19-66:2026} i dag og {pop:19-66:2030} i 2030. Nye minihus og usolgte leiligheter bør vurderes samlet.",
+   "facts": [
+    "do-bolig",
+    "do-flykt",
+    "do-snekk",
+    "pop:19-66:2026",
+    "pop:19-66:2030"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva gjør dere hvis 2027 blir dyrere enn planlagt?",
+   "when": "Tidlig i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er nesten ingen buffer å ta av før de store havbrukspengene ventes i 2028.",
+    "facts": [
+     "do-fond",
+     "do-hav"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta på forhånd hvilke tiltak som settes i gang ved et avvik",
+     "gives": "Dere velger selv, i ro, før det haster.",
+     "costs": "Tiltakene kan skape uro selv om de ikke trengs.",
+     "facts": [
+      "do-fond",
+      "do-kutt"
+     ]
+    },
+    {
+     "field": "Styring",
+     "title": "Få korte tall hver måned på overtid, sykefravær og kuttene",
+     "gives": "Avvik oppdages mens de er små.",
+     "costs": "Tar tid fra ledere som alt har mye å gjøre.",
+     "facts": [
+      "do-fond"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Del flere fagfolk med naboene der dere har få ansatte",
+     "gives": "Mindre sårbart når én blir syk eller slutter.",
+     "costs": "Gir mindre styring lokalt, og gevinsten kommer sent.",
+     "facts": [
+      "do-tek",
+      "do-oyer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal dere gjøre med leilighetene i Snekkaråsen?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen trenger folk i husene, men utleie og salg trekker i hver sin retning.",
+    "facts": [
+     "do-snekk",
+     "do-verdi"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Leie med rett til å kjøpe senere",
+     "gives": "Folk kan prøve å bo på øya før de binder seg.",
+     "costs": "Dere bærer kostnaden og risikoen lenger.",
+     "facts": [
+      "do-snekk"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Tilby leilighetene til bedrifter og kommunen selv som bolig for nye ansatte",
+     "gives": "Kan gjøre det lettere å få fagfolk hit.",
+     "costs": "Ansatte kan bli bundet til jobben for å beholde boligen.",
+     "facts": [
+      "do-snekk",
+      "do-oyer"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Sett ned prisen og selg raskere",
+     "gives": "Dere slipper felleskostnadene tidligere.",
+     "costs": "Et mulig tap må tas mens bufferen er nesten tom.",
+     "facts": [
+      "do-snekk",
+      "do-fond"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan får flere eldre hjelp på tre øyer med mindre penger?",
+   "when": "2027 og neste plan",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen vil gi mer hjelp hjemme, men ser at det kan bli vanskelig å ha heldøgns omsorg på alle øyene.",
+    "facts": [
+     "do-omsorg",
+     "do-oyer",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Teknologi",
+     "title": "Bruk den felles innkjøpte teknologien til tilsyn og medisiner først",
+     "gives": "Færre reiser og mer tid til dem som trenger folk.",
+     "costs": "Krever godt nett, opplæring og noen som rykker ut.",
+     "facts": [
+      "do-tek"
+     ]
+    },
+    {
+     "field": "Forebygging",
+     "title": "Tren folk tidlig i å klare hverdagen selv",
+     "gives": "Flere kan bo hjemme lenger.",
+     "costs": "Virkningen på utgiftene er usikker.",
+     "facts": [
+      "do-omsorg"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Si tidlig hvilken hjelp folk kan få på hver øy",
+     "gives": "De eldste kan planlegge og flytte mens de er friske.",
+     "costs": "Beskjeden kan være tung å få og å gi.",
+     "facts": [
+      "do-oyer"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag fra 3. november 2026. Kommunestyret skulle behandle det 8. desember. Vi har ikke funnet vedtaket, og heller ikke fått lest forslaget fra Ap, SV og Rødt. Kutt kan være endret eller strøket.",
+  "Pengene fra Havbruksfondet er kommunens egne anslag. De kan bli høyere eller lavere.",
+  "Folketallene for 2030 og 2040 er framskrivinger, og noen få familier kan endre bildet."
+ ],
+ "own_facts": {
+  "do-fond": {
+   "source": "sam",
+   "statement": "Forslaget bruker det meste av disposisjonsfondet i 2027. Bare noen få millioner kroner er igjen ved utgangen av 2027 og av 2029. Kommunedirektøren skriver at følgen kan bli at kommunen havner i ROBEK.",
+   "quotes": [
+    "I 2027 er det planlagt å ta disposisjonsfondet ned til 3,1 millioner kroner og i 2029 til 2,8 millioner kroner.",
+    "En konsekvens av dettte kan være at Dønna kommune meldes inn på ROBEK-lista.",
+    "Økonomiplanen legger derfor opp til å bruke 14,6 millioner kroner av disposisjonsfondet i 2027"
+   ]
+  },
+  "do-ndr": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er budsjettert med underskudd i 2027 og 2029 og overskudd i 2028 og 2030. Kommunestyrets mål er et overskudd hvert år.",
+   "quotes": [
+    "Netto resultat i prosent av sum inntekter | 3,6 % | -5,5 % | 2,6 % | -2,6 % | 3,4 %",
+    "netto driftsresultat på 2,0 % av brutto driftsinntekter"
+   ]
+  },
+  "do-hav": {
+   "source": "sam",
+   "statement": "Forslaget regner med mer enn dobbelt så mye fra Havbruksfondet i 2028 som i 2027. I 2029 faller beløpet igjen, og i 2030 stiger det.",
+   "quotes": [
+    "Det er budsjettert med om lag 9,7 millioner kroner i 2027, 26,0 millioner kroner i 2028, 9,5 millioner kroner i 2029 og 24,0 millioner kroner i 2030."
+   ]
+  },
+  "do-flykt": {
+   "source": "sam",
+   "statement": "Dønna er bedt om å bosette langt færre flyktninger i 2027 enn forrige plan regnet med. Integreringstilskuddet er ventet å bli mer enn halvert fra 2026 til 2030.",
+   "quotes": [
+    "Etter flere år med høy bosetting av flyktninger er anmodningen for 2027 redusert til 10 personer. I økonomiplan 2026 - 2029 er det budsjettert med bosetting av 25.",
+    "redusert fra 21,8 millioner kroner i 2026 til 17,2 millioner kroner i 2027 og videre til 9,2 millioner kroner i 2030"
+   ]
+  },
+  "do-kutt": {
+   "source": "ved",
+   "statement": "Kommunedirektøren ba om myndighet til å fordele et generelt kutt på flere millioner kroner i forbruksposter mellom alle enheter.",
+   "quotes": [
+    "Kommunedirektøren gis myndighet til å fordele generelle vedtatte kutt i driftsbudsjettet mellom tjenesteområdene. Dette gjelder kutt av 4,5 mill. kroner i generelt nedtrekk av forbruksposter på alle enheter"
+   ]
+  },
+  "do-uvisst": {
+   "source": "opp",
+   "statement": "Hva det generelle kuttet betyr for oppvekst, blir først klart etter en egen prosess. Kommunen skriver at det vil merkes for både innbyggere og ansatte.",
+   "quotes": [
+    "Hvordan dette eksakt vil slå ut innen oppvekst vil først bli klart etter at nødvendig prosess er gjennomført av kommunedirektøren.",
+    "vil merkes på driften og gi konsekvenser for både innbyggere og ansatte"
+   ]
+  },
+  "do-snekk": {
+   "source": "tek",
+   "statement": "Kommunen har leiligheter til salgs i Snekkaråsen borettslag. Bare en liten del er regnet som solgt i 2026. Forslaget er å leie ut halvparten fra 2027 og selge resten litt etter litt.",
+   "quotes": [
+    "Boliger for salg | 15",
+    "Boliger solgt\n | 1\n | 3\n | 5\n | 7\n | 8",
+    "Boliger til utleie | 0",
+    "Det er ikke ideelt å leie ut borettslagleiligheter for salg.",
+    "er kommunen avhengig av å få folk i husene på en eller annen måte"
+   ]
+  },
+  "do-verdi": {
+   "source": "tek",
+   "statement": "Kommunen skriver at utleie gir et verditap på leilighetene, men at det er bedre å få dekket noe av utgiftene.",
+   "quotes": [
+    "Det vil gi et framtidig verditap på leilighetene som blir brukt.",
+    "Da er det bedre å få dekket noe av de løpende utgiftene."
+   ]
+  },
+  "do-bolig": {
+   "source": "tek",
+   "statement": "Kommunen har de siste årene satset mye på kommunale boliger. Nå må den vurdere hvilke den skal beholde, og hvilke som kan selges. Samtidig ligger det inne nye minihus i 2027.",
+   "quotes": [
+    "Kommunen har de siste årene gjennomført en betydelig satsing på kommunale boliger.",
+    "hvilke boliger kommunen skal beholde, hvilke som kan selges",
+    "slik at kommunen kan forsøke å realisere fire minihus i 2027"
+   ]
+  },
+  "do-omsorg": {
+   "source": "hel",
+   "statement": "Helse og mestring skal ned med rundt ti millioner kroner i løpet av planperioden. Kommunen vil dreie tjenestene mot mer hjelp hjemme.",
+   "quotes": [
+    "må tjenesteområdet Helse og mestring redusere driftsnivået med 10,2 mill. kroner i økonomiplanperioden",
+    "gjør det nødvendig å dreie tjenestene mot mer hjemmebasert oppfølging"
+   ]
+  },
+  "do-oyer": {
+   "source": "hel",
+   "statement": "Omsorgen gis på tre øyer. Kommunen skriver at mangel på fagfolk på sikt kan påvirke muligheten til å tilby heldøgns omsorg på alle øyene.",
+   "quotes": [
+    "Omsorgstjenestene ytes til innbyggere på tre øyer. Tilgang på kvalifisert arbeidskraft er en økende utfordring og kan på sikt påvirke muligheten til å tilby heldøgns omsorg på alle øyene."
+   ]
+  },
+  "do-tek": {
+   "source": "hel",
+   "statement": "Kommunen kjøper velferdsteknologi sammen med flere kommuner, ledet av Rana, og samarbeider om prosjektet Trygt hjem.",
+   "quotes": [
+    "Det er gjort anskaffelse av VT løsninger i samarbeid med flere kommuner ledet av Rana kommune.",
+    "Gjennom prosjektet Trygt hjem samarbeider Helgelandskommunene og Helgelandssykehuset"
+   ]
+  }
+ },
+ "own_sources": {
+  "sam": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Sammendrag",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/generic/summary/ceosum",
+   "read_on": "2026-12-24"
+  },
+  "ved": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Forslag til vedtak",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Oppvekst, kultur og integrering",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "hel": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Helse og mestring",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/budsa/orgstructuremain/31",
+   "read_on": "2026-12-24"
+  },
+  "tek": {
+   "publisher": "Dønna kommune",
+   "title": "Kommunedirektørens forslag til budsjett 2027 og økonomiplan 2027–2030: Samfunn, økonomi og utvikling",
+   "url": "https://pub.framsikt.net/2027/d%C3%B8nna/bm-2027-kdir_forslag#/budsa/orgstructuremain/15",
+   "read_on": "2026-12-24"
+  }
+ }
+}

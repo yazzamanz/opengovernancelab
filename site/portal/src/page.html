@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
+<title>Forvaltningstvilling Norge – se hva en lovbestemmelse henger sammen med</title>
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
 <!-- plain pages: head -->
 <style>
@@ -13,11 +13,12 @@
 </head>
 <body>
 <a class="skip" href="#view">Hopp til hovedinnhold</a>
+<aside class="stage" aria-label="Testversjon"><div class="wrap"><strong>TEST / BETA</strong> <span>Ferdig versjon er planlagt til andre halvår 2027</span></div></aside>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">
-      <span class="mark" aria-hidden="true">L</span>
-      <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
+      <span class="mark" aria-hidden="true">F</span>
+      <span><strong>Forvaltningstvilling Norge</strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
     <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
@@ -28,6 +29,7 @@
         <li><a href="#law-decisions" data-menu="stortinget">Stortinget</a></li>
         <li><a href="#horinger" data-menu="horinger">Høringer</a></li>
         <li><a href="#forms" data-menu="skjemaer">Skjemaer</a></li>
+        <li><a href="#mulige-feil" data-menu="feil">Mulige feil</a></li>
         <li class="tool first"><a href="#utforsk" data-menu="utforsk">Utforsk</a></li>
         <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
       </ul>
@@ -48,6 +50,7 @@
       <div class="about-row">
       <nav aria-label="Om prosjektet" class="second">
         <ul>
+          <li><a href="#om-prosjektet" data-menu="prosjektet">Om prosjektet</a></li>
           <li><a href="#om-dataene" data-menu="om">Om dataene</a></li>
           <li><a href="#feedback">Si fra</a></li>
           <li><a href="#bidra" data-menu="bidra">Bidra</a></li>
@@ -116,13 +119,19 @@
       <p class="soft" id="feedback-says-help">Lim inn setningen eller tallet, og skriv paragraf eller sidetall.</p>
       <p class="soft">Har du bare en PDF-fil eller et skjermbilde? <span id="feedback-file"></span></p>
     </div>
+    <fieldset id="feedback-credit" aria-describedby="feedback-credit-help">
+      <legend class="soft">Vil du bli nevnt hvis vi bruker det du foreslår? (valgfritt)</legend>
+      <label><input type="checkbox" name="credit" value="yes"> Ja, nevn meg i endringen på GitHub</label>
+      <label><input type="checkbox" name="kudos" value="yes"> Ja, dere kan takke meg offentlig på nett</label>
+      <p class="soft" id="feedback-credit-help">Krysser du ikke av, er du anonym. Ikke skriv navnet ditt her. Krysser du av, bekrefter du med GitHub-kontoen din etterpå, slik at ingen kan bruke navnet til en annen. Det som er publisert på GitHub, er offentlig for alle og kan i praksis ikke trekkes helt tilbake.</p>
+    </fieldset>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <button type="submit">Send inn</button>
   </form>
   <p class="soft">Vil du vise det med bilder, ett av hvordan det er i dag og ett av hvordan du ønsker det? Bilder kan ikke legges ved her. <span id="feedback-pictures"></span> <a href="#bidra">Se også hvordan du kan bidra.</a> <a href="#personvern">Hva som skjer med det du sender.</a></p>
   <p id="feedback-result" role="status" aria-live="polite"></p>
 </div></section>
-<footer><div class="wrap soft" id="foot"></div><p class="wrap soft"><a href="#tilgjengelighet">Tilgjengelighetserklæring</a> · <a href="#personvern">Personvern</a></p></footer>
+<footer><div class="wrap soft" id="foot"></div><p class="wrap soft"><a href="#om-prosjektet">Om prosjektet</a> · <a href="#tilgjengelighet">Tilgjengelighetserklæring</a> · <a href="#personvern">Personvern</a></p></footer>
 
 <script src="reader.js"></script>
 <script>
@@ -150,13 +159,17 @@
 <!-- include: hearings.js -->
 <!-- include: outlook.js -->
 <!-- include: brief.js -->
+<!-- include: coming.js -->
 <!-- include: roles.js -->
 <!-- include: decision.js -->
 <!-- include: kept.js -->
 <!-- include: meeting.js -->
 <!-- include: kommune.js -->
 <!-- include: prepared.js -->
+<!-- include: climate.js -->
+<!-- include: health.js -->
 <!-- include: country.js -->
+<!-- include: topics.js -->
 <!-- include: ministry.js -->
 <!-- include: workbench.js -->
 <!-- include: workbench_hearing.js -->
@@ -167,6 +180,7 @@
 <!-- include: lab.js -->
 <!-- include: accessibility.js -->
 <!-- include: privacy.js -->
+<!-- include: about.js -->
 <!-- include: share.js -->
 <!-- include: note.js -->
 </script>

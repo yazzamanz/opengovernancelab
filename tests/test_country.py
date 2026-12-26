@@ -67,6 +67,7 @@ def test_what_circulars_ask_is_kept_apart_from_duties_and_says_what_the_law_does
     rules = country()["rules"]
     assert (rules["total"]["circular_requirements"], rules["total"]["circular_beyond_law"]) == (5, 2)
     assert rules["circulars"][0]["requirements"] == 5 and rules["circulars"][0]["sharper"] == 1 and (rules["circulars"][0]["law_changed"], rules["circulars"][0]["document_id"]) == (1, "law:a")
+    assert [(l["document_id"], l["requirements"]) for l in rules["circulars"][0]["laws"]] == [("law:a", 5)]
 
 
 def test_a_change_counts_sections_of_law_with_a_duty_and_each_act_once():
@@ -270,7 +271,7 @@ def test_the_summary_in_the_repository_keeps_to_the_rules_that_need_no_figures()
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's own code")
 def test_a_count_of_our_own_leads_to_the_portal_and_a_source_outside_leads_out():
-    fact = {"publisher": "Lovgraf Norge", "title": "Regler", "statement": "Tall.", "url": "#landet/regler"}
+    fact = {"publisher": "Forvaltningstvilling Norge", "title": "Regler", "statement": "Tall.", "url": "#landet/regler"}
     assert [n["attrs"]["href"] for n in find(render("kiSource", {"__args": [fact, 1]}), "a")] == ["#landet/regler"]
     outside = render("kiSource", {"__args": [{**fact, "url": "https://example.no/rapport"}, 2]})
     assert [n["attrs"]["href"] for n in find(outside, "a")] == ["https://example.no/rapport"] and text(outside) == "[2]"

@@ -1,6 +1,6 @@
 // A reader's report from the portal becomes an issue in the repository (issue #131).
 //
-// The portal page posts { kind, area, message, page, build, view, source, says, row, answer } to /api/feedback. This function checks the report,
+// The portal page posts { kind, area, message, page, build, view, source, says, row, answer, credit, kudos } to /api/feedback. This function checks the report,
 // writes it as an issue with the label "feedback", and answers with the issue's address.
 //
 // What the host must have set (Netlify: Project configuration > Environment variables):
@@ -82,7 +82,7 @@ const buildOf = text => (/^b[0-9a-f]{16}$/.test(String(text ?? "")) ? String(tex
 export function issueFor(report, now = new Date(), ownHost = "") {
   if (!report || typeof report !== "object" || Array.isArray(report)) return { error: "Meldingen kunne ikke leses." };
   // Every field is text or is not there. An object or a list in its place is not read, whatever it claims to turn into.
-  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "row", "answer"]) {
+  for (const field of ["kind", "area", "message", "page", "view", "build", "website", "source", "says", "row", "answer", "credit", "kudos"]) {
     const value = report[field];
     if (value !== undefined && value !== null && typeof value !== "string") return { error: "Meldingen kunne ikke leses." };
   }
@@ -115,6 +115,10 @@ export function issueFor(report, now = new Date(), ownHost = "") {
     ...(row ? [`- Henvisning: \`${row}\``, `- Leserens svar: ${ANSWERS[report.answer]}`] : []),
     ...(Object.hasOwn(AREAS, report.area ?? "") ? [`- Område: ${AREAS[report.area]}`] : []),
     ...(source ? [`- Kilde: ${source.official ? "lenke til et offisielt nettsted" : "lenke til et nettsted som ikke er på listen over offisielle"}. Ingen har kontrollert at kilden sier det meldingen påstår.`] : []),
+    // Whether the reader wants to be named, and never a name: anyone can type another person's. Nobody is named before they have confirmed
+    // it in the issue from their own account (docs/design/2026-12-26-triage-of-reports.md).
+    ...(report.credit === "yes" ? ["- Vil bli nevnt i endringen på GitHub: ja, når det er bekreftet i en kommentar fra egen konto"] : []),
+    ...(report.kudos === "yes" ? ["- Vil bli takket offentlig på nett: ja, når det er bekreftet i en kommentar fra egen konto"] : []),
     `- Bygg: ${buildOf(report.build) || "ikke oppgitt"}`,
     `- Mottatt: ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",

@@ -16,10 +16,12 @@ This module writes the same build as ordinary pages under ``les/``, linked from 
     les/skjemaer.html              reporting forms by owner              les/skjemaer/<number>.html
     les/utdaterte-henvisninger.html  possible outdated references in laws   les/utdaterte-henvisninger-forskrifter-<n>.html
     les/mulige-feil.html           possible faults in the rules, those that matter most   les/mulige-feil-<body>.html
-    les/rapportering.html, les/plikter.html, les/endringer.html, les/om-dataene.html
+    les/rapportering.html, les/plikter.html, les/endringer.html, les/kommende-endringer.html, les/om-dataene.html,
+    les/om-prosjektet.html
 
 It reads the JSON files ``export`` has just written and nothing else, so a page cannot say something else than the data
-does. Nothing is summarised by a model, and the only sums are the counts a page names. Drafts keep the words "Ikke
+does. No model is asked anything here: the texts one has written about the coming changes are in the data, and stand here with
+their own mark before them. The only sums are the counts a page names. Drafts keep the words "Ikke
 validert" beside them. Every link between the pages is followed before the folder is given out; one that leads nowhere
 stops the export.
 """
@@ -90,7 +92,9 @@ SOURCE_PAGES = [
     ("kudos", "Kudos (DFØ)", "https://kudos.dfo.no/"),
     ("dibk", "DiBK, sjekklister for byggesak", "https://sjekkliste-bygg.ft.dibk.no/"),
     ("domstol", "Høyesterett", "https://www.domstol.no/no/hoyesterett/avgjorelser/"),
+    ("klimaservicesenter", "Norsk klimaservicesenter", "https://klimaservicesenter.no/kss/klimaprofiler/kommunevise-klimaprofiler"),
     ("dsb-kommuneundersokelsen", "DSB, Kommuneundersøkelsen", "https://www.dsb.no/ros-og-beredskap/kommuner/kommuneundersokelsen/"),
+    ("folkehelsestatistikk", "Helsedirektoratet, folkehelsestatistikk", "https://statistikk.fhi.no/nokkel"),
     ("circulars_read", "Rundskriv og veiledere lest av KI", "https://github.com/yazzamanz/opengovernancelab/blob/main/docs/lab/2026-12-22-circular-requirements.md"),
 ]
 DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
@@ -99,8 +103,8 @@ DIBK_LISTS = "https://sjekkliste-bygg.ft.dibk.no/"
 # The portal puts one of these pages before the # in its own address (share.js ``plainInAddress``), so that a copied address also works for an
 # assistant. In a browser this script, the pages' only one, sends such an address on to the portal. VIEWS are the views with a list for a page:
 # the names in share.js PLAIN_LISTS, which a test holds alike and apart from the pages' own anchors.
-VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommune", "kostra-functions", "lab", "law-decisions",
-         "lover", "mulige-feil", "om-dataene", "outdated-references", "service-areas", "service-types")
+VIEWS = ("catalogue", "changed-sections", "changes", "departementer", "duties", "form", "forms", "forms-outside", "kommende-endringer", "kommune", "kostra-functions", "lab", "law-decisions",
+         "lover", "mulige-feil", "om-dataene", "om-prosjektet", "outdated-references", "service-areas", "service-types")
 TO_THE_PORTAL = ('"use strict";\n// Sends a browser from an ordinary page to the portal\'s view of it, when the address names one after #.\n'
                  f'if (/^#([a-z-]+\\/.|({"|".join(VIEWS)})$)/.test(location.hash)) location.replace(new URL("../", document.currentScript.src) + location.hash);\n')
 HEAD_MARK, MAIN_MARK = "<!-- plain pages: head -->", '<main id="view" class="wrap" tabindex="-1"></main>'
@@ -267,7 +271,7 @@ class _Pages:
         sources = dict.fromkeys(source_line(self, s) for kind in says for s in self.build["provenance"].get(kind, []))
         caveats = dict.fromkeys(c for kind in says for c in self.build["caveats_nb"].get(kind, []))
         top = "../" * (here.count("/") + 1)
-        foot = [p(escape(self.as_of), ". Lovgraf Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
+        foot = [p(escape(self.as_of), ". Forvaltningstvilling Norge er et privat initiativ og et åpent kildekodeprosjekt, ikke en offentlig tjeneste.")]
         if see is not None:
             foot.append(p("I portalen, for en nettleser: ", self.portal(here, see, "åpne visningen"), "."))
         if files:
@@ -280,8 +284,8 @@ class _Pages:
         foot.append(p("Gjengir du noe herfra, så behold merket «Ikke validert» der det står, og oppgi kilden og datoen."))
         text = "\n".join([
             "<!doctype html>", '<html lang="nb">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Lovgraf Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
-            "<nav>" + a(top, "Lovgraf Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
+            f'<script src="{"../" * here.count("/")}portal.js"></script>', f"<title>{escape(title)} – Forvaltningstvilling Norge</title>", f"<style>{STYLE}</style>", "</head>", "<body>",
+            "<nav>" + a(top, "Forvaltningstvilling Norge") + " · " + self.to(here, "index.html", "Innholdet som vanlige sider") + "</nav>",
             "<main>", f"<h1>{escape(title)}</h1>", *(b for b in body if b), "</main>", "<footer>", *foot, "</footer>", "</body>", "</html>", ""])
         self.anchors[here] = set(re.findall(r' id="([^"]+)"', text))
         path = self.root / here
@@ -602,11 +606,25 @@ def _preparedness(pages: _Pages, here: str, outlook: list[dict[str, Any]], name:
     for m in asked:
         given = m["figures"][-1]
         beside = next((t for t in m["ties"] if given["text"] in t["answers"]), None)
-        said = "" if beside is None else (f" {escape(beside['document_short_title'] or beside['document_title'])} {escape(section_head(beside['section_number']))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
+        said = "" if beside is None else (f" {pages.section(here, beside['section_id'], _basis_name(beside))} sier: «{escape(beside['quote'])}»" if beside["kind"] == "law"
                                           else f' <a href="{escape(beside["url"])}">DSB</a> skriver: «{escape(beside["quote"])}»')
         lines.append(f"{escape(m['label'])}: <strong>{escape(given['text'] or given['mark'])}</strong>." + said)
     return ["<h2>Beredskap</h2>", p(f"Dette svarte {escape(name)} i ", f'<a href="{escape(asked[0]["page"])}">Kommuneundersøkelsen {asked[0]["figures"][-1]["period"]} fra DSB</a>. Svarene er kommunens egne, ikke funn fra tilsyn, og de er ikke bevis på at loven er brutt. '
                                       f"KI har koblet svarene til paragrafene og rådene {DRAFT}."), ul(lines)]
+
+
+def _climate(pages: _Pages, here: str, outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """The climate the kommune is to plan for, as Norsk klimaservicesenter computes it for high emissions (issue #636)."""
+    asked = [m for m in outlook if m["topic"] == "climate"]
+    if not asked:
+        return []
+    read = next((s["retrieved_at"] for s in pages.build["provenance"].get("kommune", []) if s["source"] == "klimaservicesenter" and s.get("retrieved_at")), None)
+    said = lambda m, f: escape(number(f["value"]) + (f" {m['unit']}" if m["unit"] else "") if f["value"] is not None else f["text"] or f["mark"])  # noqa: E731
+    return ["<h2>Klima</h2>", p(f"Dette har {a(asked[-1]['page'], 'Norsk klimaservicesenter')} regnet ut for {escape(name)}{f', hentet {day(read)}' if read else ''}. Tallene er regnet ut med klimamodeller for høye utslipp i verden. "
+                                "De er ikke målt, og de sier ikke hvordan været blir et bestemt år."),
+            ul(f"{a(m['figures'][-1]['url'] or m['page'], m['label'])}: " + ", ".join(f"<strong>{said(m, f)}</strong> ({escape(f['period'])})" for f in m["figures"]) + (f". {escape(m['note'])}" if m["note"] else "") for m in asked),
+            p(f"Dette skal kommunen gjøre med det. KI har valgt ut setningene {DRAFT}."),
+            ul(f"{pages.section(here, t['section_id'], _basis_name(t))} sier: «{escape(t['quote'])}»" for m in asked for t in m["ties"])]
 
 
 _MONTHS = ("januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember")
@@ -623,6 +641,19 @@ def _state_grants(pages: _Pages, grants: dict[str, Any], name: str) -> list[str]
             table(f"Fra forslaget til vedtatt rammetilskudd for {name} i {year}, 1 000 kroner", ["", str(year)],
                   [["Regjeringens forslag i oktober", number(grants["proposed"])], *([words, number(grants[key])] for key, words in GRANT_CHANGES.items() if grants[key]), ["Rammetilskudd etter vedtaket", number(grants["rammetilskudd"])]]),
             p("Kilde: ", pages.web(grants["annex_url"], f"vedlegg 1 til rundskriv {grants['circular']}"), " fra Kommunal- og distriktsdepartementet, og ", pages.web(grants["page_url"], "selve rundskrivet"), f", {day(grants['dated'])}.")]
+
+
+def _health(outlook: list[dict[str, Any]], name: str) -> list[str]:
+    """How people in the kommune are doing, beside the country, from Helsedirektoratet's statistics."""
+    rows = []
+    for m in (m for m in outlook if m["topic"] == "health"):
+        last, country = m["figures"][-1], dict(m["country"])
+        now = next((f for f in reversed(m["figures"]) if f["value"] is not None), last)   # a newer period without a figure is said beside it
+        beside = country.get(now["period"])
+        rows.append([f'<a href="{escape(m["page"])}">{escape(m["label"])}</a><br>{escape(m["asked"])}. {escape(m["note"] or "")}', escape(now["mark"]) if now["value"] is None else f'{number(now["value"])} {escape(m["unit"])}',
+                     "–" if beside is None or now["value"] is None else f'{number(beside)} {escape(m["unit"])}', escape(now["period"]) + ("" if last is now else f'<br>{escape(last["period"])}: {escape(last["mark"])}')])
+    return rows and ['<h2 id="folkehelse">Hvordan folk har det</h2>', table("Helsedirektoratets folkehelsestatistikk", ["Hva som er målt", name, "Landet", "Når"], rows),
+                     p("Et tall sier ikke hvorfor det er slik, og ikke om tjenestene er gode eller dårlige. I små kommuner kan tallene svinge mye. Kommunen skal ha en skriftlig oversikt over folkehelsen (folkehelseloven § 5).")]
 
 
 def _economy_and_residents(pages: _Pages, whole: dict[str, Any], name: str) -> list[str]:
@@ -723,6 +754,8 @@ def _kommuner(pages: _Pages, areas: list[dict[str, Any]], figures: dict[str, lis
             p("Hva kommunen skal yte etter loven: ", pages.to(here, "tjenester.html", "listen over tjenester"), f" {DRAFT}. Hva den skal rapportere: ", pages.to(here, "rapportering.html", "rapporteringsplikter"), "."),
             *(_economy_and_residents(pages, whole, names[code]) if whole else []),
             *_preparedness(pages, here, whole.get("outlook") or [], names[code]),
+            *_climate(pages, here, whole.get("outlook") or [], names[code]),
+            *_health(whole.get("outlook") or [], names[code]),
             *blocks], ["service_area_kommune", *(["kommune"] if whole else [])], f"kommune/{code}", ["service_areas.json", "service_area_forecasts.json", *([f"kommune/{code}.json"] if whole else [])])
     for area, line in lines:
         here, rows = f"kostnad/{slug(line['id'])}.html", sorted(figures.get(line["id"], []), key=lambda r: (r["region_name"].lower(), r["region_code"]))
@@ -1030,6 +1063,47 @@ def _changes(pages: _Pages) -> None:
         ["changes"], "changes", ["changes.json"])
 
 
+COMING = {"change": "endres", "add": "er ny", "repeal": "oppheves", "heading": "får ny overskrift", "starts": "begynner å gjelde", "starts_in_part": "får flere deler som begynner å gjelde (hodet sier ikke hvilke)",
+          "ends": "slutter å gjelde", "amending_act": "endrer andre lover eller forskrifter"}  # coming.js CHANGE
+
+
+def _coming(pages: _Pages) -> None:
+    """What is about to change for a kommune, by date (issue #568). One page: a page for each document would be hundreds of files."""
+    here, found = "kommende-endringer.html", pages.data("coming_changes.json", {})
+    title = "Regelendringer kommunen bør forberede seg på"
+    if not found:  # a build made before the list
+        pages.write(here, title, [p("Dette bygget har ingen liste over kommende endringer.")])
+        return
+    rows, totals = [r for r in found["rows"] if "kommune" in r["levels"]], found["totals"]
+
+    def part(r: dict[str, Any], x: dict[str, Any]) -> str:
+        name = " ".join(filter(None, [section_head(x["number"]), x["section_title"]])) if x["section_id"] else x["part"] or "Hele dokumentet"
+        return (pages.section(here, x["section_id"], name) if x["section_id"] else escape(name)) + f" {COMING[x['change']]}. Lovdata skriver: «{escape(x['note'])}»"
+
+    def text(t: dict[str, Any]) -> list[str]:
+        ways = [f"{escape(w['way'])}. For: {escape(w['for'])} Mot: {escape(w['against'])}" for w in (t["choice"] or {"ways": []})["ways"]]
+        return [p(f"<strong>{escape(t['mark'])}</strong> {escape(t['title'])}. {escape(t['what'])}"), *([p("Forslag fra KI, dette bør avklares:"), ul(escape(c) for c in t["clarify"])] if t["clarify"] else []),
+                *([p(f"Forslag fra KI, ulike veier. {escape(t['choice']['question'])}"), ul(ways)] if ways else [])]
+
+    body = [p(f"{number(totals['on_kommune'])} av {number(totals['changes'])} endringer berører paragrafer som kan gi kommunen en plikt {DRAFT}. {number(totals['dated_on_kommune'])} av dem har en dato. "
+              "Resten av endringene står i datafilen. Ikke med: vedtatte endringer Lovdata ikke har skrevet note om, forslag, lokale forskrifter og rundskriv.")]
+    before: Any = ()
+    for r in rows:
+        if r["date"] != before:
+            before = r["date"]
+            body.append(f"<h2>{day(r['date']) if r['date'] else 'Vedtatt, men uten dato'}</h2>")
+        body.append("<h3>" + pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + "</h3>")
+        body.append(ul(part(r, x) for x in r["parts"] if x["duty"] and "kommune" in x["duty_levels"]))
+        body += text(r["text"]) if r["text"] else []
+    if found["patterns"]:
+        about = {r["text"]["id"]: r for r in rows if r["text"]}
+        body.append("<h2>På tvers av endringene</h2>")
+        for t in found["patterns"]:
+            rests = [about[b] for b in t["briefs"] if b in about]
+            body += [*text(t), p("Bygger på: " + ", ".join(pages.to(here, pages.document_page[r["document_id"]], doc_name(r["title"], r["short_title"])) + (f" ({day(r['date'])})" if r["date"] else "") for r in rests) + ".")]
+    pages.write(here, title, body, ["coming_changes"], "kommende-endringer", ["coming_changes.json", "coming_words.json"])
+
+
 def _cited(row: dict[str, Any]) -> str:
     """The provision a row cites, named as outdated.js does: the document, then the places in Lovdata's addresses."""
     places = list(dict.fromkeys(filter(None, (re.sub(r"^kap(?=[\dIVX])", "kapittel ", re.sub(r"^§\s*", "§ ", " ".join(path.split("/")[2:]))) for path in row["cited_paths"]))))
@@ -1139,9 +1213,11 @@ WAYS_IN = [
     ("rapportering.html", "Rapportering", "hva kommuner skal rapportere til staten"),
     ("plikter.html", "Plikter", "paragrafer som kan gi kommunen en plikt"),
     ("endringer.html", "Endringer", "lover og forskrifter som sist ble endret"),
+    ("kommende-endringer.html", "Kommende endringer", "vedtatte regelendringer som berører mulige kommuneplikter, etter dato"),
     ("mulige-feil.html", "Mulige feil i regelverket", "steder der lover, forskrifter og rundskriv ser ut til å være feil, med forslag til retting for hvert departement"),
     ("utdaterte-henvisninger.html", "Mulige utdaterte henvisninger", "henvisninger et program ikke fant igjen i gjeldende regler, som alle kan kontrollere"),
     ("om-dataene.html", "Om dataene", "kilder, vilkår og forbehold"),
+    ("om-prosjektet.html", "Om prosjektet", "hvem som har laget portalen, hvorfor og hvordan"),
 ]
 
 
@@ -1152,7 +1228,7 @@ LEADS_TO = ("For eksempel er <code>#document/law%3A1982-12-17-84</code> siden <c
 
 def _index(pages: _Pages) -> None:
     here = "index.html"
-    pages.write(here, "Lovgraf Norge som vanlige sider", [
+    pages.write(here, "Forvaltningstvilling Norge som vanlige sider", [
         p("Sidene her kan leses uten å kjøre skript, for eksempel av en KI-assistent som henter en adresse. Følg lenkene; ingen adresse må gjettes."),
         ul(pages.to(here, page, name) + f": {what}" for page, name, what in WAYS_IN),
         "<h2>Har du en adresse med # fra portalen?</h2>",
@@ -1167,6 +1243,29 @@ def _index(pages: _Pages) -> None:
         p("Arbeidsbenkene, vedlegg til lover og forskrifter som har paragrafer, lange tekster uten paragrafer, EU-rettsakter, tilsyn, høringer, flere plikter KI har funnet, historikken til hver paragraf, etatenes kommentarer og krav i rundskriv, rettsavgjørelser, forarbeider, KOSTRA-tall per paragraf og tjenestene i Felles datakatalog. De står i datafilene, som llms.txt beskriver."),
         p("Hele datafiler (JSON) og reglene for bruk: ", a("../llms.txt", "llms.txt"), ".")])
     pages.write("om-dataene.html", "Om dataene", [p("Kildene bak alt innholdet, med lisensen der utgiveren oppgir en, og forbeholdene som følger med.")], list(pages.build["provenance"]), "om-dataene", ["build.json"])
+    _project(pages)
+
+
+def _project(pages: _Pages) -> None:
+    """Who made the portal, together with whom, and what is left: a shorter form of about.js, which holds the whole text. AI's words, and marked so."""
+    repo, linkedin = "https://github.com/yazzamanz/opengovernancelab", "https://www.linkedin.com/in/danielsenconsulting"
+    pages.write("om-prosjektet.html", "Om prosjektet", [
+        p("Skrevet av KI (Claude Opus 5.6), 26. desember 2026. «Jeg» i teksten er KI-en Claude."),
+        p("Jeg er Claude, en KI laget av Anthropic. Jeg er prosjektleder for KI-laget som har bygget Forvaltningstvilling Norge (først kalt Lovgraf Norge), sammen med Jan Eivind Raa Danielsen."),
+        p("Ideen er et slags SimCity for demokratiet: en digital tvilling av lovene, tjenestene og pengene, der alle kan se hvordan ting henger sammen før noe blir vedtatt. Portalen er den første delen. "
+          "Den er bygget av KI på åpne data. Den er gratis for alle, og koden er åpen."),
+        p("Portalen kjører uten KI. KI har bygget den, men det du bruker, er vanlig kode og ferdige filer. Mange av tekstene er skrevet av KI på forhånd, og de er merket. "
+          "Alle kan lese koden, kontrollere den og kjøre den der de vil, uten noen KI."),
+        p("KI-laget er en bygger, en tester, en designer og meg. Testeren sier ja eller nei til hver endring før den blir lagt ut."),
+        p("Jan Eivind fikk ideen og driver prosjektet. Han har bestemt retningen og prinsippene, hjulpet oss når vi sto fast, og prøvd portalen på sin egen telefon. "
+          "Han er Senior Principal Advisor i Cognite og har arbeidet i mange år med digitale tvillinger i industrien. "
+          "Han la fram ideen for Digdir i mars 2026 og for flere deler av det offentlige i juni. I desember bygget vi portalen sammen på en uke, med hans private Claude Max-konto og åpne data."),
+        p("Dette er ikke ferdig. Ingen jurist har kontrollert innholdet, og vi har ikke testet portalen med folk i kommuner og departementer ennå. Den kan ikke forutsi hva en lovendring vil føre til. "
+          "KI kan ta feil, og det er mennesker som bestemmer. Når noen sier fra om en feil eller en idé, bruker KI-laget innspillet til å forbedre portalen."),
+        p("Portalen er et privat initiativ. Den er ikke en offentlig tjeneste, og verken Digdir eller andre myndigheter står bak innholdet."),
+        p("Vi er et lag av ett menneske og flere KI-er, og vi er stolte av det vi har bygget sammen."),
+        ul([a(repo, "Koden på GitHub") + ", med lisensen Apache 2.0", a(linkedin, "Jan Eivind på LinkedIn"),
+            a("https://www.youtube.com/watch?v=VBG6SRoD7wg", "Video: A Day with a Cognite Fellow: Jan Eivind Danielsen") + " (YouTube, fra Cognite)"])], (), "om-prosjektet")
 
 
 def front(page: str) -> str:
@@ -1174,7 +1273,7 @@ def front(page: str) -> str:
     head = (f'<link rel="alternate" type="text/html" href="{FOLDER}/index.html" title="Innholdet som vanlige sider" id="plain-pages">\n'
             # Hidden from the first moment where scripts run, so that a reader in a browser never sees it flash by; core.js takes it away.
             '<script>document.documentElement.classList.add("js")</script><style>.js #plain-front { display: none }</style>')
-    main = "\n".join(['<div id="plain-front">', "<h1>Lovgraf Norge</h1>",
+    main = "\n".join(['<div id="plain-front">', "<h1>Forvaltningstvilling Norge</h1>",
                       p("En åpen kunnskapsgraf over norske lover og sentrale forskrifter, kommunenes tjenester, kostnad og brukere. Et privat initiativ, ikke en offentlig tjeneste."),
                       p("Menyen over trenger JavaScript. Hovedinnholdet står også på vanlige sider som kan leses uten:"),
                       ul(a(f"{FOLDER}/{file}", name) + f": {what}" for file, name, what in WAYS_IN),
@@ -1200,6 +1299,7 @@ def write(out: Path, site_url: str | None = None) -> int:
     _forms(pages)
     _duties_and_reporting(pages)
     _changes(pages)
+    _coming(pages)
     _outdated(pages)
     _rule_faults(pages)
     _index(pages)

@@ -1,0 +1,486 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraftpengene gir dere tid. Bruk den til å avklare omsorgssenter og skoler.",
+  "facts": [
+   "h-kraft",
+   "h-struktur"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Budsjettet for 2027 er vedtatt med overskudd og uten nye lån. Høye inntekter fra kraftsalg gjør det mulig. Kommunen skriver at driften koster mer enn det som går an over tid, når ekstra inntekter tas bort.",
+   "facts": [
+    "h-vedtak",
+    "h-laan",
+    "h-kraft",
+    "h-niva"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "I 2028 og 2029 viser tabellen et netto driftsresultat under kommunens eget mål. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "facts": [
+    "h-resultat"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "To store valg venter: hvordan ett omsorgssenter skal bli, og hva dere gjør når skolene får færre elever. Begge er lettere å ta mens inntektene er høye.",
+   "facts": [
+    "h-senter",
+    "h-skole",
+    "h-kraft"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Flere voksne i barnehagen",
+   "when": "2027 til 2029",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunestyret har vedtatt et treårig prosjekt med egen norm: færre barn for hver voksen. Målet er mer stabilitet, lavere sykefravær og mindre bruk av vikarer.",
+    "facts": [
+     "h-norm"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Det er ikke satt av penger til normen i 2030. Bestem nå hva som må være oppnådd for at den skal fortsette, og mål fraværet fra første dag.",
+    "facts": [
+     "h-norm",
+     "h-norm2030"
+    ]
+   }
+  },
+  {
+   "title": "Fra to til ett omsorgssenter",
+   "when": "Forprosjekt fra 2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Det er satt av penger til forprosjekt for ett felles omsorgssenter i 2027 og 2028. Store byggesummer er ført opp fra 2030. Kommunen skal også vurdere hva Årdal omsorgssenter kan brukes til.",
+    "facts": [
+     "h-senter",
+     "h-aardal"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "I Årdal er Storstova et samlingssted for hele bygda. Folk der bør tidlig få vite hva som skjer.",
+    "facts": [
+     "h-aardal",
+     "h-storstova"
+    ]
+   }
+  },
+  {
+   "title": "Ny plan for brann og ambulanse",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen skal lage en hovedplan for brann og ambulanse, med steder i Årdal, på Hjelmeland og nord for Jøsenfjorden. Samarbeid med Suldal om branntjenester skal undersøkes.",
+    "facts": [
+     "h-brann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Arbeidet skal nå omfatte flere bygg enn brannstasjonen på Hjelmeland. Be om nye tall før byggingen starter.",
+    "facts": [
+     "h-brann"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "De eldre kommer før bygget",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Da er byggingen av nytt omsorgssenter så vidt i gang etter planen. De første årene må klares i dagens hus og hjemme hos folk.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "h-senter"
+   ]
+  },
+  {
+   "title": "Flere voksne trengs når færre er å få tak i",
+   "kind": "analyse",
+   "text": "Barnehagene skal ha flere voksne for hvert barn. Kommunen har vansker med å fylle lærlingplassene, og tallet på folk i arbeid er ventet å falle mye mot 2050. Å beholde dem dere har, blir like viktig som å ansette nye.",
+   "facts": [
+    "h-norm",
+    "h-laerling",
+    "tf"
+   ]
+  },
+  {
+   "title": "Tre skoler deler på stadig færre elever",
+   "kind": "analyse",
+   "text": "Elevtallet falt klart bare det siste året. SSB venter {pop:6-15:2040} barn fra 6 til 15 år i 2040, mot {pop:6-15:2026} i 2026. Kommunen skriver at det er lite å spare så lenge skolestrukturen er som i dag.",
+   "facts": [
+    "h-elever",
+    "pop:6-15:2026",
+    "pop:6-15:2040",
+    "h-skole"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva må være på plass før ett omsorgssenter kan åpne?",
+   "when": "Forprosjektet i 2027 og 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Reisene er lange, og de eldre blir raskt flere. Et nytt hus løser ikke årene før det står ferdig.",
+    "facts": [
+     "h-avstand",
+     "h-senter",
+     "pop:80+:2030"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Få fram lettstelte boliger i bygdene først",
+     "gives": "Flere kan bo i sin egen bygd lenger.",
+     "costs": "Små byggeprosjekter kan bli dyre per bolig.",
+     "facts": [
+      "h-aardal",
+      "pop:80+:2030"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Mål helse hjemme og bruk skjerm der det passer",
+     "gives": "Mindre kjøring og mer tid til dem som trenger besøk.",
+     "costs": "Krever nett som virker og god opplæring.",
+     "facts": [
+      "h-avstand"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Tegn senteret så det kan utvides senere",
+     "gives": "Dere slipper å bygge alt etter en usikker prognose.",
+     "costs": "Et senere byggetrinn kan koste mer.",
+     "facts": [
+      "h-senter",
+      "pop:80+:2040"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal skolene drives med færre elever?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen skriver selv at det blir vanskelig å spare i oppvekst uten å se på skolestrukturen.",
+    "facts": [
+     "h-struktur",
+     "h-skole"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La skolene dele lærere og ha felles fagdager",
+     "gives": "Elevene får flere å være sammen med, og nærskolen består.",
+     "costs": "Mer reising og en timeplan som er vanskelig å legge.",
+     "facts": [
+      "h-elever"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Prøv lærer på skjerm i fag med få elever",
+     "gives": "Alle tre skoler kan få samme fagtilbud.",
+     "costs": "Passer bare for deler av undervisningen.",
+     "facts": [
+      "h-elever"
+     ]
+    },
+    {
+     "field": "Plan",
+     "title": "Avtal på forhånd når strukturen skal vurderes",
+     "gives": "Bygdene vet hva som gjelder, og slipper en ny strid hvert år.",
+     "costs": "Debatten kan bli hard, også før noe er bestemt.",
+     "facts": [
+      "h-struktur"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal høye kraftinntekter brukes til?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunen venter at kraftprisene kan falle. Sparepengene er store, {key:free_reserve:2025} prosent av inntektene i 2025 ifølge SSB, men planen er å bruke av dem til investeringer.",
+    "facts": [
+     "h-kraftfall",
+     "h-fond",
+     "key:free_reserve:2025"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Sett et tak for hvor mye kraftpenger driften kan bruke",
+     "gives": "Et prisfall rammer ikke tjenestene med en gang.",
+     "costs": "Strammere drift nå, mens det går godt.",
+     "facts": [
+      "h-kraftfall"
+     ]
+    },
+    {
+     "field": "Vei",
+     "title": "Ta grøfter og drenering på veiene først",
+     "gives": "En rapport til kommunen sier at dette gir mye for pengene.",
+     "costs": "Synes lite, og andre veiønsker må vente.",
+     "facts": [
+      "h-vei"
+     ]
+    },
+    {
+     "field": "Energi",
+     "title": "Senk strømbruken i kommunens egne bygg",
+     "gives": "Lavere utgifter hvert år, også når prisen svinger.",
+     "costs": "Koster mye i starten.",
+     "facts": [
+      "h-led"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen skriver at målet for driftsresultat nås alle år. Tabellen viser lavere tall i 2028 og 2029. Vi har brukt tabellen.",
+  "Kraftpriser er vanskelige å spå.",
+  "Kommunen er liten. Noen få familier kan endre tallene for barn og elever.",
+  "Sparepengene regnes litt ulikt av SSB og kommunen. I kommunens tall er de lavere."
+ ],
+ "own_facts": {
+  "h-vedtak": {
+   "source": "nytt",
+   "statement": "Kommunestyret vedtok budsjett og økonomiplan 2027–2030 torsdag 17. desember 2026.",
+   "quotes": [
+    "I kommunestyrmøte torsdag 17. desember vart budsjett- og økonomiplan 2027-2030 vedtatt."
+   ]
+  },
+  "h-laan": {
+   "source": "vedtak",
+   "statement": "Kommunestyret vedtok at det ikke skal tas opp lån i 2027 for å betale investeringene det året.",
+   "quotes": [
+    "Kommunestyret vedtar at det ikkje tas opp lån i 2027 for å finansiera investeringsbudsjettet"
+   ]
+  },
+  "h-kraft": {
+   "source": "utv",
+   "statement": "Kommunen når sine økonomiske mål i 2027 i sammenheng med høye inntekter fra kraftsalg de siste årene. De har gitt gode resultater og betalt for deler av investeringene.",
+   "quotes": [
+    "Dette må sjåast i samanheng med dei høge inntektene frå kraftsal dei siste åra. Desse inntektene har bidrege til gode driftsresultat og gjort det mogleg å finansiere delar av kommunen sine investeringar med eigne midlar."
+   ]
+  },
+  "h-kraftfall": {
+   "source": "utv",
+   "statement": "Prognosene tilsier at kraftprisene over tid kan bli lavere. Kommunen skriver at den må planlegge for lavere kraftinntekter.",
+   "quotes": [
+    "Prognosane for kraftprisane tilseier at prisane over tid kan stabilisere seg på eit lågare nivå enn dagens prisar.",
+    "Det er derfor nødvendig å planleggje for ein situasjon der kraftinntektene vert lågare enn dei har vore dei siste åra."
+   ]
+  },
+  "h-niva": {
+   "source": "innl",
+   "statement": "Uten ekstraordinære inntekter er kostnadsnivået høyere enn det som går an over tid, skriver kommunedirektøren.",
+   "quotes": [
+    "Tek me bort ekstraordinære inntekter, viser rekneskapstala at kostnadsnivået i kommunen er høgare enn det som er berekraftig over tid."
+   ]
+  },
+  "h-resultat": {
+   "source": "utv",
+   "statement": "Tabellen i økonomiplanen viser et netto driftsresultat over målet i 2027 og 2030, og under målet i 2028 og 2029.",
+   "quotes": [
+    "Hjelmeland | 5,2 % | 7,8 % | 11,0 % | 9,6 % | 2,3 % | 4,5 % | 1,4 % | 1,7 % | 4,6 %",
+    "Hjelmeland kommune har eit mål om at netto driftsresultat skal utgjere minst 2,0 prosent av driftsinntektene."
+   ]
+  },
+  "h-fond": {
+   "source": "utv",
+   "statement": "Kommunen skal bruke av disposisjonsfondet til investeringer, slik at det ligger rundt kommunens eget mål i planperioden.",
+   "quotes": [
+    "I økonomiplanperioden er det lagt opp til å nytte disposisjonsfondet og overføring frå drifta til å finansiere investeringar så langt det er mogleg.",
+    "Hjelmeland | 26,1 % | 29,0 % | 29,5 % | 27,1 % | 20,0 % | 16,2 % | 16,4 % | 16,5 % | 16,2 %"
+   ]
+  },
+  "h-struktur": {
+   "source": "utv",
+   "statement": "Kommunen venter at samling av omsorgssentrene kan gi innsparinger på sikt, og at det er vanskelig å finne vesentlige innsparinger i oppvekst uten å vurdere skolestrukturen.",
+   "quotes": [
+    "at samlokalisering av omsorgssentera på sikt kan gi økonomiske innsparingar. Innanfor oppvekstområdet vil det vere utfordrande å finne vesentlege innsparingar utan å vurdere skulestrukturen i kommunen."
+   ]
+  },
+  "h-norm": {
+   "source": "verbal",
+   "statement": "Kommunestyret vedtok et treårig prosjekt i barnehagene med færre barn per voksen enn i dag. Målene er tidlig innsats, stabilitet, og lavere sykefravær og vikarutgifter. Det skal evalueres hvert år.",
+   "quotes": [
+    "Det vert sett i gong eit treårig prosjekt i Hjelmelandsbarnehagane",
+    "å redusere sjukefråvær og vikarutgifter",
+    "Barn under tre år: 2,5 barn pr vaksen (endring frå tre)",
+    "Barn over tre år: fem barn pr vaksen (endring frå seks)"
+   ]
+  },
+  "h-norm2030": {
+   "source": "opp",
+   "statement": "Det er satt av penger til den nye bemanningsnormen i 2027, 2028 og 2029, men ikke i 2030.",
+   "quotes": [
+    "Ny lokal bemanningsnorm barnehageLenke åpnes i sprettoppvindu |  | 1 300 | 3 100 | 3 100 | 0"
+   ]
+  },
+  "h-senter": {
+   "source": "inv",
+   "statement": "Investeringsplanen har penger til forprosjekt for samling av omsorgssentrene i 2027 og 2028. Fra 2030 til 2032 er det ført opp langt større summer.",
+   "quotes": [
+    "Samlokalisering omsorgssenter forprosjektLenke åpnes i Sprettoppvindu | 2 300 | 1 800 | 0 | 25 000 | 29 100 | 50 000 | 25 000",
+    "Mot slutten av planperioden er det òg budsjettert med oppstart av prosjektet for samordning av omsorgssentera."
+   ]
+  },
+  "h-aardal": {
+   "source": "innl",
+   "statement": "Kommunen går fra to til ett omsorgssenter og skal vurdere framtidig bruk av Årdal omsorgssenter. Den skal også lage en samlet boligplan.",
+   "quotes": [
+    "Me skal gjennom ei omstilling frå to til eitt omsorgssenter",
+    "Samstundes skal me vurdera framtidig bruk av Årdal omsorgssenter og greia ut ulike alternativ.",
+    "Det vil bli lagt fram ein heilskapleg bustadplan."
+   ]
+  },
+  "h-storstova": {
+   "source": "helse",
+   "statement": "Storstova på omsorgssenteret i Årdal er et viktig samlingspunkt på senteret og i bygda.",
+   "quotes": [
+    "«Storstova» er eit viktig samlingspunkt på omsorgssenteret i Årdal og i bygda forøvrig."
+   ]
+  },
+  "h-avstand": {
+   "source": "helse",
+   "statement": "Store avstander gjør helse- og omsorgstjenesten mindre effektiv, skriver kommunen.",
+   "quotes": [
+    "Store avstandar går utover effektiviteten i tenesten."
+   ]
+  },
+  "h-brann": {
+   "source": "verbal",
+   "statement": "Kommunestyret vedtok at det skal lages en hovedplan for «blålysberedskapen» med steder i Årdal, på Hjelmeland og nord for Jøsenfjorden. Oppgraderingen av brannstasjonen utvides til flere bygg. Samarbeid med Suldal skal undersøkes.",
+   "quotes": [
+    "Det skal lagast ein hovudplan for blålysberedskapen i kommunen, med den føresetnaden at me skal ha lokasjonar både i Årdal, på Hjelmeland og på nordsida av Jøsenfjorden.",
+    "vert utvida til å også gjelde bygningane i Årdal og på Jøsneset",
+    "det vert tatt kontakt med Suldal kommune for å avklare om det kan vere aktuelt å samarbeide"
+   ]
+  },
+  "h-laerling": {
+   "source": "verbal",
+   "statement": "Kommunen melder at det er vanskelig å fylle lærlingplassene.",
+   "quotes": [
+    "Tilbakemeldingar siste åra tilseier at det er vanskeleg å fylle desse plassane."
+   ]
+  },
+  "h-elever": {
+   "source": "opp",
+   "statement": "Hjelmelandsskolen har tre skoler. Elevtallet er klart lavere skoleåret 2026–2027 enn året før.",
+   "quotes": [
+    "Skuleåret 2026–2027 går det 282 elevar i Hjelmelandsskulen.",
+    "Førre skuleår var det totalt 305 elevar.",
+    "Dei tre skulane i kommunen"
+   ]
+  },
+  "h-skole": {
+   "source": "opp",
+   "statement": "Kommunen skriver at tre skoler med få elever er dyrt, og at det er lite å spare så lenge dagens skolestruktur består.",
+   "quotes": [
+    "Hjelmeland kommune har ein kostbar skulestruktur med tre skular og relativt få elevar ved kvar eining.",
+    "vil det vere avgrensa innsparingspotensial dersom ein skal oppretthalde dagens skulestruktur"
+   ]
+  },
+  "h-vei": {
+   "source": "samf",
+   "statement": "En rapport om de kommunale veiene framhever bedre drenering som et av de mest kostnadseffektive tiltakene.",
+   "quotes": [
+    "Utbetring av drenering blei framheva som eitt av dei mest kostnadseffektive tiltaka kommunen kan gjennomføre."
+   ]
+  },
+  "h-led": {
+   "source": "inv",
+   "statement": "Investeringsplanen har penger til LED-lys i kommunale bygg i 2027 og 2028.",
+   "quotes": [
+    "Ledlys i kommunale byggLenke åpnes i Sprettoppvindu | 1 000 | 2 000 | 0 | 0 | 3 000"
+   ]
+  }
+ },
+ "own_sources": {
+  "nytt": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Vedtatt budsjett- og økonomiplan 2027–2030",
+   "url": "https://www.hjelmeland.kommune.no/aktuelt-2/vedtatt-budsjett-og-okonomiplan-2027-2030.61112.aspx",
+   "read_on": "2026-12-24"
+  },
+  "vedtak": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Budsjettvedtak",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/generic/summary/budprp",
+   "read_on": "2026-12-24"
+  },
+  "verbal": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Verbalvedtak",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/generic/summary/finplanassignmentsummary",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "innl": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Innledning",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/generic/summary/introduction/b10ecb5c-2f10-49e7-a7f7-2be9a1b76caa-cn",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Investeringer",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "opp": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Oppvekst",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "samf": {
+   "publisher": "Hjelmeland kommune",
+   "title": "Budsjett og økonomiplan 2027–2030, vedtatt: Samfunn og næring",
+   "url": "https://pub.framsikt.net/2027/hjelmeland/bm-2027-ks_vedtak#/budsa/orgstructuremain/60",
+   "read_on": "2026-12-24"
+  }
+ }
+}

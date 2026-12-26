@@ -1,0 +1,415 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere får mange flere på 80 år og eldre lenge før det nye sykehjemmet er klart",
+  "facts": [
+   "pop:80+:2026",
+   "pop:80+:2030",
+   "kl-hjem"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Klepp har de laveste driftsinntektene per innbygger i Rogaland, men går med overskudd. Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, ligger over kommunens eget mål i alle år til 2030.",
+   "facts": [
+    "kl-inntekt",
+    "kl-ndr"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto lånegjeld går over kommunens eget mål fra 2028. Etter 2033 kommer den langt over, når et nytt sykehjem skal bygges.",
+   "facts": [
+    "kl-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Sparepengene ser store ut, men nesten alt er alt satt av til bestemte formål. Dere har lite å gå på hvis planene sprekker.",
+   "facts": [
+    "kl-fond"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Ett stort sykehjem i stedet for flere små",
+   "when": "Bygging fra 2033 til 2035",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Kommunen har satt av mye mer penger i planen til ett nytt, stort sykehjem. Å bygge om Kleppheimen blir ifølge kommunen svært dyrt. Hvor bygget skal ligge og hvilken løsning det blir, er ikke vedtatt.",
+    "facts": [
+     "kl-hjem"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dette er det klart største bygget i planen for ti år. Valg av tomt og størrelse styrer hvor mye dere kan låne til annet.",
+    "facts": [
+     "kl-hjem",
+     "kl-gjeld"
+    ]
+   }
+  },
+  {
+   "title": "Mindre statlig tilskudd til flyktninger",
+   "when": "Gradvis fra 2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Mange av flyktningene fra Ukraina har snart vært i Klepp i fem år, og da faller tilskuddet bort. Planen trapper ned de ekstra tiltakene i tjenestene tilsvarende.",
+    "facts": [
+     "kl-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Noen vil fortsatt trenge hjelp etter at pengene er borte. Finn ut i 2027 hvem det gjelder, og hvilken tjeneste som skal følge dem opp.",
+    "facts": [
+     "kl-flykt"
+    ]
+   }
+  },
+  {
+   "title": "Ungdomstrinnet på Orstad flytter til Time",
+   "when": "2027",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Elevene på ungdomstrinnet ved Orstad skole flyttes til Frøyland ungdomsskole i 2027. Klepp betaler husleie og et påslag for administrasjon til Time kommune. Orstad skole skal rehabiliteres for de yngre elevene.",
+    "facts": [
+     "kl-orstad",
+     "kl-orstad2"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere blir avhengige av en skole en annen kommune eier. Avklar tidlig skoleskyss og hvem foreldrene skal ringe.",
+    "facts": [
+     "kl-orstad"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "De eldre kommer før plassene",
+   "kind": "analyse",
+   "text": "Tallet på innbyggere på 80 år og eldre er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Andelen av dem som bor på institusjon, er lavere enn i landet. De nye plassene kommer først flere år senere, så veksten må i hovedsak møtes hjemme.",
+   "facts": [
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "inst",
+    "kl-hjem"
+   ]
+  },
+  {
+   "title": "To prognoser gir to svar om barnehagen",
+   "kind": "analyse",
+   "text": "SSB venter like mange barn fra 1 til 5 år i 2030 som i dag, {pop:1-5:2030}. Kommunen venter flere og har derfor flyttet neste byggetrinn i Markå barnehage ett år fram. Den skriver selv at mange av barna ikke er født ennå.",
+   "facts": [
+    "pop:1-5:2026",
+    "pop:1-5:2030",
+    "kl-barn",
+    "kl-marka"
+   ]
+  },
+  {
+   "title": "Flere i arbeid, men ikke nok",
+   "kind": "analyse",
+   "text": "Tallet på folk i jobb er ventet å vokse, men mindre enn kommunens behov for ansatte. Klepp strever alt med å få tak i folk og har høyt sykefravær. Å beholde ansatte betyr mye.",
+   "facts": [
+    "tf",
+    "kl-folk"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hva skal vente til sykehjemmet er betalt?",
+   "when": "Hver økonomiplan fram mot 2033",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren ber dere holde igjen på nye bygg som ikke er lovpålagte, så det blir rom for å låne til sykehjemsplassene.",
+    "facts": [
+     "kl-rad",
+     "kl-gjeld"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Bruk gode årsresultater til å låne mindre",
+     "gives": "Gjelden er lavere når den store byggingen starter.",
+     "costs": "Ønsker som ikke er lovpålagte, må vente i mange år.",
+     "facts": [
+      "kl-rad",
+      "kl-ndr"
+     ]
+    },
+    {
+     "field": "Eiendom",
+     "title": "Lag en liste over tomter og bygg som kan selges",
+     "gives": "Lånet til sykehjemmet kan bli mindre.",
+     "costs": "Det som er solgt, kan ikke brukes til nye behov senere.",
+     "facts": [
+      "kl-rad"
+     ]
+    },
+    {
+     "field": "Bygg",
+     "title": "Få utredet bygging i to trinn",
+     "gives": "Utgiftene kan spres, og dere kan justere etter behovet.",
+     "costs": "Fordelen med ett stort hjem kommer senere, og samlet pris kan bli høyere.",
+     "facts": [
+      "kl-hjem"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan klarer flere eldre seg hjemme til 2035?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "En mindre del av innbyggerne på 80 år og eldre enn i landet får hjemmetjenester. Det kan bety god helse, men også at noen klarer seg uten hjelp de trenger.",
+    "facts": [
+     "hjemme",
+     "kl-terskel"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Følg opp den gratis boligkartleggingen med praktisk hjelp til å gjøre om boligen",
+     "gives": "Flere kan bli boende trygt i egen bolig.",
+     "costs": "Virkningen kommer sent og er vanskelig å måle.",
+     "facts": [
+      "kl-kart"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk sensorer om natten og medisindispensere der det passer",
+     "gives": "Kan spare kjøring og gi ansatte mer tid til dem som trenger dem mest.",
+     "costs": "Krever opplæring, og noen må svare når alarmen går.",
+     "facts": [
+      "kl-folk",
+      "tf"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "La andre enn helsefolk ta mer av det praktiske arbeidet",
+     "gives": "Fagfolk får mer tid til faglig hjelp.",
+     "costs": "Flere personer å forholde seg til for den som får hjelp.",
+     "facts": [
+      "kl-service"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Når skal dere binde dere til flere barnehageplasser?",
+   "when": "Før byggingen i 2029",
+   "why": {
+    "kind": "analyse",
+    "text": "Markå er planlagt ferdig utbygd i 2030. Behovet hviler på at det fødes flere barn enn før.",
+    "facts": [
+     "kl-marka",
+     "kl-barn"
+    ]
+   },
+   "options": [
+    {
+     "field": "Planlegging",
+     "title": "Sett et fast tidspunkt der nye fødselstall avgjør byggestart",
+     "gives": "Dere bygger når barna faktisk er der.",
+     "costs": "Kommer veksten raskt, kan det bli trangt.",
+     "facts": [
+      "kl-barn",
+      "pop:1-5:2030"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Tegn rommene så de kan brukes til annet senere",
+     "gives": "Bygget er nyttig også hvis barnetallet blir lavere.",
+     "costs": "Kan gjøre bygget dyrere.",
+     "facts": [
+      "kl-marka"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Kommunen og SSB lager hver sin framskriving. Begge kan ta feil, og kommunen skriver selv at tallene er usikre.",
+  "Kommunen måler gjelden uten det andre betaler for. SSBs tall for gjelden er derfor høyere og kan ikke sammenlignes med målet.",
+  "Vi har lest den vedtatte planen, men ikke møteprotokollen."
+ ],
+ "own_facts": {
+  "kl-inntekt": {
+   "source": "utv",
+   "statement": "Klepp har de laveste brutto driftsinntektene per innbygger av kommunene i Rogaland.",
+   "quotes": [
+    "Klepp kommune har dei lågaste brutto driftsinntektene per innbyggjar i Rogaland."
+   ]
+  },
+  "kl-ndr": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er planlagt til om lag tre prosent hvert år fra 2027 til 2030. Kommunens mål er minst en og tre firedels prosent.",
+   "quotes": [
+    "har i alle år etter 2017 vore over den vedtekne målsettinga på 1,75%",
+    "I planperioden legg kommunedirektøren opp til netto driftsresultat på om lag 3 %."
+   ]
+  },
+  "kl-gjeld": {
+   "source": "utv",
+   "statement": "Netto lånegjeld holdes under kommunens mål til og med 2027, litt over målet fra 2028 til 2030 og langt over etter 2033, når nye sykehjemsplasser skal bygges.",
+   "quotes": [
+    "Det vil halda lånegjelda under målet vårt til og med 2027. Lånegjelda vil vera såvidt over målet vårt i 2028-2030 og langt over etter 2033, når Klepp må investera i nye sjukeheimsplassar."
+   ]
+  },
+  "kl-fond": {
+   "source": "utv",
+   "statement": "Bare en liten del av disposisjonsfondene, kommunens sparepenger, er uten et vedtatt formål. Det meste av denne delen er alt planlagt brukt.",
+   "quotes": [
+    "Av disposisjonsfonda på 386 mill. kroner er det berre 45 mill. kroner som er disposisjonsfond heilt utan ein vedteken «merkelapp».",
+    "Etter dette er det berre 7,3 mill. kroner igjen til fri disposisjon."
+   ]
+  },
+  "kl-rad": {
+   "source": "utv",
+   "statement": "Kommunedirektøren rår til å holde igjen på nye investeringer som ikke gjelder lovpålagte tjenester, å bruke gode resultater til lavere låneopptak eller sparing, og vil se på salg av tomter eller bygg.",
+   "quotes": [
+    "Me bør ikkje fylla opp lånekvoten i åra framover med investeringar som ikkje er til lovpålagte tenester",
+    "eventuelle gode resultat i åra framover bør disponerast til å redusera låneopptak",
+    "Det kan vera mogleg å selja tomter eller bygg som kan bidra til å redusera lånebehovet til institusjonsplassane."
+   ]
+  },
+  "kl-hjem": {
+   "source": "inv",
+   "statement": "Rammen for nye institusjonsplasser er utvidet kraftig for ett stort sykehjem i 2033 til 2035. Ombygging av Kleppheimen blir svært kostbart, ifølge kommunens utredning. Sted og løsning er ikke vedtatt.",
+   "quotes": [
+    "Budsjettramma for nye institusjonsplassar er difor utvida med over 800 mill. kroner for ein ny stor sjukeheim i 2033-2035.",
+    "ombygging av Kleppheimen vil bli svært kostbart",
+    "Lokalisering og løysing er ikkje vedtatt"
+   ]
+  },
+  "kl-marka": {
+   "source": "inv",
+   "statement": "Andre byggetrinn av Markå barnehage er flyttet ett år fram, med ferdigstilling i 2030, på grunn av kommunens nye befolkningsprognose.",
+   "quotes": [
+    "Med bakgrunn i oppdatert befolkningsprognose føreslår kommunedirektøren å framskunda byggetrinn 2 av Markå barnehage med eit år, med ferdigstilling i 2030.",
+    "Markå barnehage trinn2Lenke åpnes i Sprettoppvindu | 0 | 0 | 2 000 | 30 000 | 37 000 | 69 000"
+   ]
+  },
+  "kl-orstad2": {
+   "source": "inv",
+   "statement": "Kommunestyret har vedtatt å rehabilitere Orstad skole for første til sjuende trinn og Orstad læringssenter.",
+   "quotes": [
+    "Det vart i kommunestyresak 40/26 vedteke rehabilitering av Orstad skule for 1.-7. trinn og Orstad læringssenter (OLS)."
+   ]
+  },
+  "kl-barn": {
+   "source": "bef",
+   "statement": "Kommunen lager sin egen framskriving og venter flere barn i barnehagealder enn i dag mot slutten av perioden. Den kaller prognosen usikker, fordi en stor del av barna ikke er født ennå.",
+   "quotes": [
+    "Prognosen tyder på at kommunen må utvida kapasiteten i barnehage før 2030.",
+    "Dette er ein usikker prognose siden ein stor del av barna ikkje er fødde enno."
+   ]
+  },
+  "kl-flykt": {
+   "source": "drift",
+   "statement": "Integreringstilskuddet blir vesentlig redusert i planperioden fordi de store gruppene fra Ukraina har vært i Klepp i fem år. De ekstra tildelingene til tjenestene trappes ned tilsvarende.",
+   "quotes": [
+    "Integreringstilskotet vil bli vesentleg redusert i planperioden, sidan dei “store” flyktningekulla frå starten av Ukraina-krigen går ut",
+    "har kommunedirektøren lagt opp til ei tilsvarande nedtrapping av “Ukraina-tildelingane” til tenestene"
+   ]
+  },
+  "kl-orstad": {
+   "source": "prio",
+   "statement": "Ungdomstrinnet ved Orstad skole flyttes til Frøyland ungdomsskole i 2027. Klepp betaler husleie og administrasjonspåslag til Time kommune.",
+   "quotes": [
+    "Ungdomstrinn frå Orstad skule vert flytta til Frøyland ungdomsskule i 2027, og me har innarbeida auka utgifter til husleige og administrasjonspåslag til Time kommune"
+   ]
+  },
+  "kl-folk": {
+   "source": "prio",
+   "statement": "Klepp har alt problemer med å rekruttere og venter at det blir verre. Sykefraværet er høyt, og kommunen har et prosjekt for økt nærvær.",
+   "quotes": [
+    "Klepp har allereie utfordringar med rekruttering av nye tilsette, og me ventar at denne utfordringa vil forsterka seg i framtida.",
+    "Det høge sjukefråværet er og ei utfordring, me er igang med eit nærværsprosjekt"
+   ]
+  },
+  "kl-kart": {
+   "source": "prio",
+   "statement": "Kommunen planlegger gratis boligkartlegging til innbyggere over 65 år.",
+   "quotes": [
+    "tilby gratis bustadkartlegging til innbyggjarar 65+"
+   ]
+  },
+  "kl-terskel": {
+   "source": "helse",
+   "statement": "Andelen over 80 år som får hjemmetjenester, har gått ned. Kommunen skriver at det kan bety at de bor hjemme uten tjenester, og at terskelen for å få lettere hjelp ser ut til å være høyere enn i andre kommuner.",
+   "quotes": [
+    "Det har vore ein nedgang i delen av dei over 80 år som får heimetenester, noko som kan indikera at dei bur heime utan å motta tenester.",
+    "Dette indikerer at me har ein høgare terskel for å tildela slike tenester"
+   ]
+  },
+  "kl-service": {
+   "source": "helse",
+   "statement": "Kommunen har et testprosjekt med servicemedarbeidere eller husassistenter i helse og velferd.",
+   "quotes": [
+    "Utprøving av servicemedarbeider/husassistentar - testprosjekt"
+   ]
+  }
+ },
+ "own_sources": {
+  "utv": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Økonomisk utvikling og handlingsregler",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Investeringsbudsjett",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "bef": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Utvikling i befolkning",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/popstat",
+   "read_on": "2026-12-24"
+  },
+  "drift": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Driftsbudsjett",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "prio": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Hovedprioriteringer",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/generic/summary/eb89096f-2cfd-4f08-b1b4-beaeed86006b-cn",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Klepp kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, vedtatt 14. desember 2026: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/klepp/bm-2027-hop_komstyr_2027-2030#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  }
+ }
+}

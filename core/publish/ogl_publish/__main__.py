@@ -34,6 +34,8 @@ def _build(args: argparse.Namespace) -> int:
         buildbasis,
         changedsections,
         changes,
+        changetexts,
+        comingchanges,
         countrybrief,
         decisionsheet,
         duties,
@@ -70,6 +72,7 @@ def _build(args: argparse.Namespace) -> int:
         services,
         stategrants,
         supervision,
+        topics,
     )
 
     steps = [lawgraph.run, euacts.run, changes.run]
@@ -136,6 +139,7 @@ def _build(args: argparse.Namespace) -> int:
         inputs.append(Input(name=servicecosts.COSTS, path=str(args.kommune_costs), source="ssb-kostra", licence="CC-BY-4.0 (as SSB states it; not marked verified in the contract)",
                             licence_verified=False, attribution=SSB, retrieved_at=servicecosts.read_on(args.kommune_costs), content_sha256=servicecosts.records_sha256(args.kommune_costs), sha256_covers=servicecosts.COVERS))
         steps.append(servicecosts.run)
+        steps.append(topics.run)  # after service costs: it takes residents and spending from its tables
         # The state's register of kommuner with an economy out of balance (ROBEK), kept in the repository with the day of the edition and where it was read.
         inputs.append(Input(name=robek.INPUT, path=str(robek.FILE), source=robek.SOURCE, licence=None, licence_verified=False, reuse_basis=OPEN_DOCUMENTS, attribution=robek.ATTRIBUTION))
         steps.append(robek.run)
@@ -344,6 +348,9 @@ def _build(args: argparse.Namespace) -> int:
                             licence="NLOD-2.0 (not confirmed by the publisher)", licence_verified=False, reuse_basis=OPEN_DOCUMENTS,
                             attribution="Tellingen er prosjektets utkast og er ikke validert. " + LOVDATA + " " + BRREG))
         steps.append(accuracy.run)
+    steps.append(comingchanges.run)  # after both duty steps: it says which changes touch a section with a possible duty
+    if args.model_drafts:
+        steps.append(changetexts.run)  # after the changes it writes about
     steps.append(rulepower.run)  # who the basis of each regulation lets make it
     steps.append(changedsections.run)  # after forms, services and duties: it counts what rests on a changed section
     steps.append(screening.run)  # last: it counts what the steps before it made
@@ -483,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--bufdir-documents", type=Path, help="bufdir_documents.jsonl from python -m bufdir documents")
     build.add_argument("--bufdir-statements", type=Path, help="bufdir_statements.jsonl from the same run of python -m bufdir documents")
     build.add_argument("--model-drafts", type=Path, action="append", help="a file of texts a language model wrote, one JSON object per line; each is checked by ogl_publish.modeltext, a decision sheet by "
-                       "ogl_publish.decisionsheet, a brief of a kommune, of the country or of a ministry by ogl_publish.kommunebrief, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, a section a model found a duty in by ogl_publish.steps.moreduties, and the services that meet a duty by ogl_publish.steps.dutyservices. Can be given more than once")
+                       "ogl_publish.decisionsheet, a brief of a kommune, of the country or of a ministry by ogl_publish.kommunebrief, a text about a coming change by ogl_publish.steps.changetexts, what was read out of circulars by ogl_publish.steps.circularrequirements, a service type and a chapter tied to one by ogl_publish.steps.services, a section a model found a duty in by ogl_publish.steps.moreduties, and the services that meet a duty by ogl_publish.steps.dutyservices. Can be given more than once")
     build.add_argument("--graph-accuracy", type=Path, help="graph_accuracy.json from core/ontology/lab/run_graph_accuracy.py result: how often the graph is right on a drawn sample")
     build.add_argument("--retrieved-at", help="when the packs were fetched")
     build.add_argument("--out", type=Path, required=True, help="the folder that holds builds")

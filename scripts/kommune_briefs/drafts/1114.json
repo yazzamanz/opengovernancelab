@@ -1,0 +1,496 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "kommunedirektørens forslag til budsjett for 2027",
+  "dated": null
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Forslaget bruker sparepenger på lån. Driften går likevel i minus fra 2029.",
+  "facts": [
+   "bj-lan",
+   "bj-minus"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunedirektøren foreslo å ta tretti millioner kroner av sparepengene, disposisjonsfondet, til å betale ned lån i 2027. Da blir renter og avdrag lavere hvert år.",
+   "facts": [
+    "bj-lan"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Netto driftsresultat, det som er igjen når drift, renter og avdrag er betalt, når ikke kommunens eget mål noe år i planen. I 2029 og 2030 er det negativt.",
+   "facts": [
+    "bj-minus"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Fondet er større og gjelden lavere enn i landet. Det gir dere litt tid til å endre driften.",
+   "facts": [
+    "key:free_reserve:2025",
+    "land:free_reserve:2025",
+    "key:net_loan_debt:2025",
+    "land:net_loan_debt:2025"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "To regninger står utenfor planen: oppgradering av vannverket på Vikeså og et svømmebasseng.",
+   "facts": [
+    "bj-vann",
+    "bj-basseng"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Stor nedbetaling av lån",
+   "when": "2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Tretti millioner kroner fra fondet går til lån. Fondet holder seg over målet, og årlige utgifter til lån faller med nær tre millioner kroner.",
+    "facts": [
+     "bj-lan",
+     "bj-fond"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Lettelsen kan fort bli borte i nye utgifter. Kommunedirektøren advarer selv mot det.",
+    "facts": [
+     "bj-lan",
+     "bj-advarsel"
+    ]
+   }
+  },
+  {
+   "title": "Mindre tilskudd til flyktninger",
+   "when": "2027–2030",
+   "status": "ventet",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Integreringstilskuddet er ventet å falle med rundt elleve millioner kroner i planperioden, selv med ti nye bosatte i året.",
+    "facts": [
+     "bj-flykt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Fallet er langt større enn det nedbetalingen sparer dere for i året. Utgifter som tilskuddet dekker, må gå ned i samme takt.",
+    "facts": [
+     "bj-flykt",
+     "bj-lan"
+    ]
+   }
+  },
+  {
+   "title": "Vannverket på Vikeså må fornyes",
+   "when": "Utredes i 2027",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Noen får misfarget vann i perioder, og anlegget mangler rensetrinn. Arbeidet er ikke med i planen til 2030, men skal vurderes i den neste.",
+    "facts": [
+     "bj-vann"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Vanngebyret er lavere enn i landet i dag. En jevn økning fra tidlig av er lettere å bære enn et hopp når anlegget står ferdig.",
+    "facts": [
+     "vanngebyr",
+     "bj-vann"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Mange på institusjon, få med hjelp hjemme",
+   "kind": "analyse",
+   "text": "En større del av dem på 80 år og eldre bor på institusjon enn i landet, og færre får hjemmetjenester. SSB venter at tallet på 80 år og eldre går fra {pop:80+:2026} i 2026 til {pop:80+:2040} i 2040. Med dagens bruk trengs det mange flere plasser.",
+   "facts": [
+    "inst",
+    "hjemme",
+    "pop:80+:2026",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Færre elever, men fortsatt to skoler",
+   "kind": "analyse",
+   "text": "SSB venter at tallet på barn fra 6 til 15 år går fra {pop:6-15:2026} til {pop:6-15:2030} i 2030. Det er ikke plass til alle på én skole nå, så utgiftene følger ikke elevtallet ned av seg selv.",
+   "facts": [
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "bj-skole"
+   ]
+  },
+  {
+   "title": "Helsesenteret er åpnet, men ikke gjort opp",
+   "kind": "analyse",
+   "text": "Entreprenøren krever ti millioner kroner. Kommunen mener den har betalt for mye og krever over tretten tilbake. Kapitlene vi har lest i planen, nevner ikke tvisten. Den bør med når dere vurderer hvor mye av fondet som kan brukes.",
+   "facts": [
+    "bj-tvist",
+    "bj-lan"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan får dere driften ned før 2029?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren skriver at driften må tilpasses inntektene. Gjennomganger i oppvekst og helse skal vise hvor det kan spares.",
+    "facts": [
+     "bj-advarsel",
+     "bj-gjennomgang"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "Vedta at spart rente og avdrag ikke kan brukes til ny drift",
+     "gives": "Lettelsen varer og blir synlig i hvert regnskap.",
+     "costs": "Nye behov må løses innenfor det dere har.",
+     "facts": [
+      "bj-advarsel"
+     ]
+    },
+    {
+     "field": "Organisering",
+     "title": "Lag en plan for tiltak som i dag betales av integreringstilskuddet",
+     "gives": "Nedgangen kommer ikke brått på ansatte og nye innbyggere.",
+     "costs": "Noen midlertidige stillinger må avsluttes.",
+     "facts": [
+      "bj-flykt"
+     ]
+    },
+    {
+     "field": "Samarbeid",
+     "title": "Se etter oppgaver nabokommunene kan løse sammen med dere",
+     "gives": "Små fagmiljøer blir mindre sårbare.",
+     "costs": "Dere bestemmer mindre alene, og det tar tid å avtale.",
+     "facts": [
+      "bj-folk"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere eldre få hjelp når det er få å ansette?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "For hver innbygger på 80 år og eldre er det {per80:2026} fra 19 til 66 år i 2026 og SSB venter {per80:2040} i 2040. Kommunen strever alt med å få tak i sykepleiere og helsefagarbeidere.",
+    "facts": [
+     "per80:2026",
+     "per80:2040",
+     "bj-folk"
+    ]
+   },
+   "options": [
+    {
+     "field": "Forebygging",
+     "title": "Start det planlagte teamet som trener folk hjemme",
+     "gives": "Flere kan klare seg lenger i egen bolig.",
+     "costs": "Tar tid fra fagfolk som alt er opptatt.",
+     "facts": [
+      "bj-team"
+     ]
+    },
+    {
+     "field": "Bolig",
+     "title": "Sett av tomter til lettstelte boliger nær helsesenteret i arealplanen",
+     "gives": "Kortere vei til hjelp, og eldre hus blir ledige for familier.",
+     "costs": "Noen må ville bygge, og det kan ta flere år.",
+     "facts": [
+      "bj-areal",
+      "bj-bolig"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi ufaglærte faste oppgaver og vei til fagbrev",
+     "gives": "Sykepleiere får mer tid til det bare de kan.",
+     "costs": "Krever veiledning og penger til opplæring.",
+     "facts": [
+      "bj-oppgaver"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvilke store planer skal gå først?",
+   "when": "Når planprogrammet vedtas",
+   "why": {
+    "kind": "analyse",
+    "text": "Vindkraft på Moifjellet, ny europavei, arealplanen og sentrumsplan for Vikeså pågår eller skal i gang. Et mulig datasenter kommer i tillegg.",
+    "facts": [
+     "bj-saker",
+     "bj-data"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Ta boligtomter og sentrum i Vikeså først",
+     "gives": "Svarer på at det er lite bolig i kommunen.",
+     "costs": "Andre som venter på plan, må vente lenger.",
+     "facts": [
+      "bj-bolig",
+      "bj-saker"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Still krav om lokale jobber og bruk av spillvarme når datasenteret planlegges videre",
+     "gives": "Mer av gevinsten blir i bygda.",
+     "costs": "Strenge krav kan gjøre avtalen mindre attraktiv.",
+     "facts": [
+      "bj-data"
+     ]
+    },
+    {
+     "field": "Natur",
+     "title": "Kartlegg samlet hva vei, kraftlinje og vindkraft gjør med jord og natur",
+     "gives": "Dere ser helheten før hver sak avgjøres.",
+     "costs": "Koster tid og penger tidlig.",
+     "facts": [
+      "bj-saker",
+      "bj-linje"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Vi har lest kommunedirektørens forslag, ikke vedtaket. Kommunestyret skulle behandle budsjettet 15. desember 2026, men vi har ikke funnet utfallet.",
+  "Rapporten om barnehagene skulle komme i desember 2026. Vi har ikke sett den.",
+  "Mulige inntekter fra vindkraft og datasenter er ikke med i budsjettet. Ingen har bestemt seg for å bygge ennå.",
+  "Bjerkreim er liten. Andelen på institusjon kan svinge mye fra år til år."
+ ],
+ "own_facts": {
+  "bj-lan": {
+   "source": "bj-utv",
+   "statement": "Kommunedirektøren foreslo å bruke tretti millioner kroner av disposisjonsfondet på å betale ned lån i 2027. Det senker årlige finanskostnader med nær tre millioner kroner.",
+   "quotes": [
+    "I 2027 legges det opp til bruk av disposisjonsfond på 30 millioner kroner til nedbetaling av lån.",
+    "Fremtidige finanskostnader reduseres med ca. 2,8 millioner kroner."
+   ]
+  },
+  "bj-minus": {
+   "source": "bj-utv",
+   "statement": "Netto driftsresultat er under kommunens mål alle år i planen, også når nedbetalingen i 2027 holdes utenfor. Det er negativt i 2029 og 2030.",
+   "quotes": [
+    "Bjerkreim | 9,4 % | 6,8 % | 5,5 % | 6,0 % | 2,1 % | -6,4 % | 0,3 % | -0,3 % | -0,6 %",
+    "1,3% av brutto driftsinntekter, fortsatt ikke innenfor vedtatt måltall."
+   ]
+  },
+  "bj-fond": {
+   "source": "bj-utv",
+   "statement": "Disposisjonsfondet er ventet å holde seg godt over kommunens mål ut planperioden.",
+   "quotes": [
+    "Bjerkreim | 29,1 % | 33,5 % | 25,2 % | 25,0 % | 27,3 % | 20,1 % | 20,7 % | 20,5 % | 20,0 %",
+    "Det forventes at måltall for disposisjonsfond overholdes ut planperioden."
+   ]
+  },
+  "bj-advarsel": {
+   "source": "bj-utv",
+   "statement": "Kommunedirektøren skriver at sparte finanskostnader ikke må brukes til å øke driften, og at driften må tilpasses inntektene.",
+   "quotes": [
+    "Samtidig er det viktig at reduksjon i finanskostnader ikke brukes til å øke kommunens driftsnivå.",
+    "helt nødvendig å tilpasse driften til forventede fremtidige inntekter."
+   ]
+  },
+  "bj-gjennomgang": {
+   "source": "bj-utv",
+   "statement": "Det pågår gjennomganger i helse og velferd og i oppvekst og kultur som skal vise hvor det er mulig å spare.",
+   "quotes": [
+    "Det er pågående prosesser innenfor kommunalområdene Helse og Velferd og Oppvekst og Kultur",
+    "som vil avdekke mulig innsparingspotensiale."
+   ]
+  },
+  "bj-flykt": {
+   "source": "bj-hoved",
+   "statement": "Integreringstilskuddet er ventet å falle med rundt elleve millioner kroner i planperioden. Planen regner med ti nye flyktninger i året.",
+   "quotes": [
+    "årlig mottak ut planperioden på 10 personer per år.",
+    "forventes det en nedgang i integreringstilskudd på ca. 10,7 millioner kroner."
+   ]
+  },
+  "bj-vann": {
+   "source": "bj-inv",
+   "statement": "Vannverket på Vikeså trenger en betydelig oppgradering. Noen får misfarget vann i perioder, og anlegget mangler rensetrinn. Arbeidet er ikke med i planen, men skal utredes i 2027. Gebyret må opp hvis det bygges.",
+   "quotes": [
+    "I perioder opplever enkelte abonnenter utfordringer med misfarget vann, delvis fordi dagens anlegg mangler flere av rensetrinnene",
+    "Investeringen er ikke inkludert i HØP 2027-2030, men vil utredes i 2027 og vurderes inn mot HØP 2028-2031.",
+    "vil medføre en økning i kommunale gebyr for vann"
+   ]
+  },
+  "bj-basseng": {
+   "source": "bj-innl",
+   "statement": "Det er ikke satt av penger til svømmebasseng i planen.",
+   "quotes": [
+    "Vi har ikke lagt inn midler for investering i svømmebasseng enda."
+   ]
+  },
+  "bj-skole": {
+   "source": "bj-opp",
+   "statement": "Færre elever gir ikke nødvendigvis tilsvarende lavere utgifter. En sak i 2026 viste at det foreløpig ikke er plass til å samle elevene på én skole.",
+   "quotes": [
+    "Redusert elevtall gir ikke nødvendigvis tilsvarende reduksjon i kostnader",
+    "det foreløpig ikke vil være plass nok til å kunne samle elevene på en skole."
+   ]
+  },
+  "bj-tvist": {
+   "source": "bj-tvist",
+   "statement": "Entreprenøren har stevnet kommunen med krav om ti millioner kroner for helsesenteret. Kommunen krever over tretten millioner tilbake.",
+   "quotes": [
+    "med et krav på 10 millioner, i forbindelse med sluttoppgjøret.",
+    "Derfor fremmer vi motkrav om tilbakebetaling av 13,4 millioner kroner"
+   ]
+  },
+  "bj-folk": {
+   "source": "bj-helse",
+   "statement": "Kommunen har utfordringer med å få tak i og beholde sykepleiere og helsefagarbeidere.",
+   "quotes": [
+    "Utfordringer med å rekruttere og beholde sykepleiere og helsefagarbeidere."
+   ]
+  },
+  "bj-team": {
+   "source": "bj-helse",
+   "statement": "Kommunen vil opprette et team der fysioterapeut og ergoterapeut arbeider sammen med hjemmesykepleien og gir oppfølging i en avgrenset tid.",
+   "quotes": [
+    "Et sentralt tiltak vil være etablering av ambulerende team, der fysioterapeut og ergoterapeut samarbeider med ressurspersoner i somatisk avdeling og hjemmesykepleie."
+   ]
+  },
+  "bj-oppgaver": {
+   "source": "bj-helse",
+   "statement": "Pleie og omsorg er med i et program der oppgaver fordeles på nytt, slik at helsepersonell får brukt utdanningen sin mer.",
+   "quotes": [
+    "På denne måten vil helsepersonell i større grad få brukt sin kompetanse til de oppgavene de er utdannet til."
+   ]
+  },
+  "bj-areal": {
+   "source": "bj-areal",
+   "statement": "Formannskapet satte 26. august 2026 i gang arbeidet med ny arealdel av kommuneplanen. Vekstområder for bolig og utvikling av sentrum i Vikeså er blant temaene.",
+   "quotes": [
+    "vedtok i møtet 26. august å sette i gang arbeidet med rullering av kommuneplanens arealdel",
+    "Mulige vekstområder for bolig, fritidsbolig, næring/industri mm.",
+    "Sentrumsutvikling Vikeså og Bjerkreim"
+   ]
+  },
+  "bj-bolig": {
+   "source": "bj-utvikling",
+   "statement": "Det er lite ledig bolig i kommunen, og boligareal må prioriteres i den nye kommuneplanen.",
+   "quotes": [
+    "Det er liten boligkapasitet i kommunen."
+   ]
+  },
+  "bj-saker": {
+   "source": "bj-teknisk",
+   "statement": "Vindkraft på Moifjellet, arealplanen, sentrumsplan for Vikeså og ny europavei er krevende saker samtidig. Kommunedirektøren foreslo ett årsverk mer til plan og byggesak innenfor egen ramme.",
+   "quotes": [
+    "Ressurskrevende saker: vindkraft på Moifjellet, kommuneplanens arealdel er igangsatt, sentrumsplan for Vikeså igangsettes.",
+    "forslag om å øke med ett årsverk innen plan og byggesak som dekkes innenfor egen ramme."
+   ]
+  },
+  "bj-linje": {
+   "source": "bj-utvikling",
+   "statement": "Statnett planlegger ny høyspentlinje gjennom Bjerkreim, med byggestart tidligst i 2028.",
+   "quotes": [
+    "Store deler av traseen går gjennom Bjerkreim.",
+    "konsesjonsvedtak og byggestart tidligst i 2028"
+   ]
+  },
+  "bj-data": {
+   "source": "bj-data",
+   "statement": "Et selskap har fått rett til å kjøpe et datasenterprosjekt i Hetlandsskogen. Kommunen er medeier i prosjektet. Det krever kraft, nett og en endelig beslutning om å bygge.",
+   "quotes": [
+    "gir Nscale rett til å kjøpe datasenterprosjektet.",
+    "Dalane Energi AS (17 %) og Bjerkreim kommune (17 %).",
+    "tilgang på kraft og nettilknytning fra Statnett, og en endelig investeringsbeslutning."
+   ]
+  }
+ },
+ "own_sources": {
+  "bj-utv": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "bj-hoved": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: hovedtallene",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "bj-inv": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: investeringer",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "bj-innl": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: innledning",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/generic/summary/introduction/6d269a42-27f2-403d-9465-af422874622d-cn",
+   "read_on": "2026-12-24"
+  },
+  "bj-opp": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: oppvekst og kultur",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/budsa/orgstructuremain/20",
+   "read_on": "2026-12-24"
+  },
+  "bj-helse": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: helse og velferd",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "bj-teknisk": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: teknisk, eiendom og landbruk",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  },
+  "bj-utvikling": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Handlings- og økonomiplan 2027–2030, kommunedirektørens forslag: utvikling i kommunen",
+   "url": "https://pub.framsikt.net/2027/bjerkreim/bm-2027-handlingsogokonomiplan2730#/generic/summary/2219dc30-7c1c-4db7-9ecc-1e3acd4a703a-cn",
+   "read_on": "2026-12-24"
+  },
+  "bj-tvist": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Kommunens motkrav etter byggingen av helsesenteret, 19. oktober 2026",
+   "url": "https://www.bjerkreim.kommune.no/aktuelt/bjerkreim-leverer-motkrav-og-vil-ha-13-4-millioner-kroner-tilbakebetalt-av-faber-bygg-as.116275.aspx",
+   "read_on": "2026-12-24"
+  },
+  "bj-areal": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Oppstart av ny arealdel og høring av planprogram, 15. september 2026",
+   "url": "https://www.bjerkreim.kommune.no/aktuelt/varsel-om-oppstart-av-planarbeid-og-horing-av-planprogram-kommuneplanens-arealdel-for-bjerkreim-2026-2038.116199.aspx",
+   "read_on": "2026-12-24"
+  },
+  "bj-data": {
+   "publisher": "Bjerkreim kommune",
+   "title": "Avtale om datasenterprosjekt i Hetlandsskogen, 2. desember 2026",
+   "url": "https://www.bjerkreim.kommune.no/aktuelt/nsep-inngar-avtale-med-nscale-om-datasenterprosjekt-i-hetlandsskogen.116409.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}

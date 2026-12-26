@@ -1,0 +1,557 @@
+{
+ "state": "unread",
+ "rests_on": "council",
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Kraftpengene gir rom til å bygge skoler. Byggene må passe til færre barn.",
+  "facts": [
+   "s-start",
+   "s-bygg",
+   "pop:6-15:2040"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Kommunestyret vedtok budsjettet for 2027 den 10. desember 2026. Netto driftsresultat ligger over kommunens eget mål alle år i planen. Det er det som er igjen når drift, renter og avdrag er betalt.",
+   "facts": [
+    "s-vedtak",
+    "s-resultat"
+   ]
+  },
+  {
+   "kind": "fakta",
+   "text": "Fra 2028 regner planen med langt mindre fra salg av kraft. Samtidig øker lånegjelden fram mot 2030, mest på grunn av nye skoler og barnehager. Den holder seg under deres eget tak.",
+   "facts": [
+    "s-kraft",
+    "s-gjeld"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Det er ikke pengene som haster mest, men valgene: hvor store byggene skal være, hva som skjer på Nesflaten, og hvordan flere på 80 år og eldre skal få hjelp.",
+   "facts": [
+    "s-bygg",
+    "s-nesflaten",
+    "pop:80+:2030",
+    "s-gjeld"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Nye rammer for skolene i bygdene",
+   "when": "Fra skoleåret 2027/2028",
+   "status": "vedtatt",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Mellomtrinnet på Jelsa flytter til Sand fra skoleåret 2028/2029. På Nesflaten skal dere enten drive videre med de minste elevene eller stanse skoledelen en periode.",
+    "facts": [
+     "s-struktur",
+     "s-nesflaten"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Familiene på Nesflaten vet ennå ikke hva som gjelder. Sett en dato for svaret, i god tid før skoleåret 2028/2029.",
+    "facts": [
+     "s-nesflaten"
+    ]
+   }
+  },
+  {
+   "title": "Nytt bofellesskap på Vinjarheim",
+   "when": "Tidlig i 2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Bofellesskapet får åtte nye rom, dagsenter og base for hjemmetjenesten. Det skal etter planen åpne i starten av 2027.",
+    "facts": [
+     "s-vinjar"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Tallet på innbyggere på 80 år og eldre er ventet å gå fra {pop:80+:2026} til {pop:80+:2030} alt i 2030. Planlegg neste steg nå.",
+    "facts": [
+     "s-vinjar",
+     "pop:80+:2026",
+     "pop:80+:2030"
+    ]
+   }
+  },
+  {
+   "title": "Hvem skal ha ansvaret for legevakten?",
+   "when": "Høringsfrist 2. februar 2027",
+   "status": "på høring",
+   "until": "2027-02-02",
+   "fact": {
+    "kind": "fakta",
+    "text": "Et utvalg anbefaler at staten tar over legevakten, i NOU 2026: 12.",
+    "facts": [
+     "nou12",
+     "nou-frist"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Dere skal utrede legevakt og legekontor selv, og har alt ført opp en innsparing fra 2029. Svar på høringen, og la utredningen vise om innsparingen holder.",
+    "facts": [
+     "s-legevakt",
+     "nou12",
+     "nou-frist"
+    ]
+   }
+  },
+  {
+   "title": "Samarbeid med Stavanger om data",
+   "when": "2027",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Suldal, Sauda, Strand og Hjelmeland snakker med Stavanger om et større samarbeid om datatjenester.",
+    "facts": [
+     "s-rits"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Kommunen regner utfallet som svært viktig. Be om pris, svartid og hvem som bestemmer, før dere sier ja.",
+    "facts": [
+     "s-rits"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Det bygges mest mens barnetallet faller",
+   "kind": "analyse",
+   "text": "Byggingen er på topp i 2029. SSB venter {pop:6-15:2030} barn fra 6 til 15 år i 2030 og {pop:6-15:2040} i 2040, mot {pop:6-15:2026} i 2026. Noen rom kan bli stående tomme.",
+   "facts": [
+    "s-bygg",
+    "pop:6-15:2026",
+    "pop:6-15:2030",
+    "pop:6-15:2040"
+   ]
+  },
+  {
+   "title": "To fordeler kan bli mindre samtidig",
+   "kind": "analyse",
+   "text": "Kraftsalget er satt ned fra 2028. Dere betaler også lavere arbeidsgiveravgift enn mange andre, og godkjenningen av den ordningen går ut 31. desember 2027. Regn på et år der begge deler svikter.",
+   "facts": [
+    "s-kraft",
+    "sone",
+    "esa"
+   ]
+  },
+  {
+   "title": "Støtten til jobb stopper før behovet gjør det",
+   "kind": "analyse",
+   "text": "Færre i arbeid er ventet å bo her mot 2050. Tiltaket som skal få flyktninger i jobb, har fått ekstra penger bare i 2027 og 2028. Sosialhjelpen er økt i hele planen.",
+   "facts": [
+    "tf",
+    "s-jobb",
+    "s-sosial"
+   ]
+  },
+  {
+   "title": "Beredskapen har flere løse tråder",
+   "kind": "analyse",
+   "text": "Et felles prosjekt om beredskap med nabokommunene blir utsatt. Dere svarer selv at dere ikke har øvd på å varsle uten telefon og nett. Stedet for ny brannstasjon på Sand er til utredning.",
+   "facts": [
+    "s-beredskap",
+    "dsb",
+    "s-brann"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal de nye oppvekstsentrene bygges?",
+   "when": "Før tegningene låses i 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Hvor det skal bygges, er bestemt. Vedtaket ber om at bygget på Kjølvikstølen kan få annen bruk senere. Det samme kan gjelde de andre.",
+    "facts": [
+     "s-struktur",
+     "s-nokternt"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bygg",
+     "title": "Tegn alle byggene så rom kan få ny bruk",
+     "gives": "Nyttig også med få elever.",
+     "costs": "Kan passe litt dårligere til skole i dag.",
+     "facts": [
+      "s-nokternt",
+      "pop:6-15:2040"
+     ]
+    },
+    {
+     "field": "Nærmiljø",
+     "title": "Planlegg for lag og bygdefolk fra starten",
+     "gives": "Huset blir brukt på kveldstid og i helger.",
+     "costs": "Krever avtaler om drift og renhold.",
+     "facts": [
+      "s-nokternt"
+     ]
+    },
+    {
+     "field": "Plan",
+     "title": "Sjekk nye barnetall før hver byggestart",
+     "gives": "Dere kan justere underveis.",
+     "costs": "Lengre uvisse, og prisene kan stige.",
+     "facts": [
+      "s-bygg",
+      "pop:6-15:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan skal flere på 80 år og eldre få hjelp?",
+   "when": "Før budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "SSB venter {pop:80+:2040} innbyggere på 80 år og eldre i 2040. Kommunestyret la inn penger til dagsenter i andre halvår 2027, men ikke i årene etter.",
+    "facts": [
+     "pop:80+:2040",
+     "s-dagsenter"
+    ]
+   },
+   "options": [
+    {
+     "field": "Bolig",
+     "title": "Avgjør saken om omsorgsboliger på Jelsa",
+     "gives": "Flere kan bo i sin egen bygd.",
+     "costs": "Små steder kan bli dyre å bemanne.",
+     "facts": [
+      "s-jelsabolig"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bruk tilsyn på skjerm når besøk ikke trengs",
+     "gives": "Mindre kjøring og mer tid til dem som trenger besøk.",
+     "costs": "Krever godt nett og trygge brukere.",
+     "facts": [
+      "s-tilsyn"
+     ]
+    },
+    {
+     "field": "Frivillighet",
+     "title": "Gjør avtale med lag om dagsenteret",
+     "gives": "Flere møteplasser og mindre ensomhet.",
+     "costs": "Frivillige trenger støtte og kan ikke erstatte fagfolk.",
+     "facts": [
+      "s-frivillig",
+      "s-dagsenter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvor mye kraftpenger skal driften leve av?",
+   "when": "Budsjettet for 2028",
+   "why": {
+    "kind": "analyse",
+    "text": "Kommunedirektøren foreslo å la driften bruke mer av kraftpengene enn før. Vi ser ingen endring av det i vedtaket. Samtidig ventes prisen på strøm å falle.",
+    "facts": [
+     "s-regel",
+     "s-vedtak",
+     "s-pris"
+    ]
+   },
+   "options": [
+    {
+     "field": "Økonomi",
+     "title": "La beløpet følge strømprisen, med et fast tak",
+     "gives": "Driften tåler et prisfall bedre.",
+     "costs": "Mindre til nye tiltak i gode år.",
+     "facts": [
+      "s-regel",
+      "s-pris"
+     ]
+    },
+    {
+     "field": "Næring",
+     "title": "Bruk mer på tomter og arbeidsplasser",
+     "gives": "Kan gi flere inntekter senere.",
+     "costs": "Usikkert, og virker sent.",
+     "facts": [
+      "s-naering"
+     ]
+    },
+    {
+     "field": "Vedlikehold",
+     "title": "Ta etterslepet på Suldal bad først",
+     "gives": "Mindre fare for skader og stengt bad.",
+     "costs": "Binder penger til ett bygg.",
+     "facts": [
+      "s-bad"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Tekst og tabeller i planen viser ulike tall for nye lån. Vi har brukt tabellene og nevner ikke beløp.",
+  "Strømprisen kan bli både høyere og lavere enn planen regner med.",
+  "Kommunen er liten. Noen få familier kan endre barnetallet i en bygd mye."
+ ],
+ "own_facts": {
+  "s-vedtak": {
+   "source": "vedtak",
+   "statement": "Kommunestyret vedtok den 10. desember 2026 budsjett 2027 og økonomiplan 2027–2030 med endringer i en egen tabell.",
+   "quotes": [
+    "Kommunestyret si behandling av sak 113/2026 i møte den 10.12.2026",
+    "Budsjett 2027 Økonomiplan med handlingsprogram 2027-2030 vert vedteke slik det ligg føre (med følgjande endringar i tabell nedanfor)"
+   ]
+  },
+  "s-start": {
+   "source": "innl",
+   "statement": "Kommunen går inn i 2027 med et godt økonomisk utgangspunkt. Kraftinntektene gir rom til både å investere og å spare.",
+   "quotes": [
+    "Suldal kommune går inn i 2027 med eit godt økonomisk utgangspunkt.",
+    "Dei gir oss moglegheit til å både investera og byggje reserver for framtida."
+   ]
+  },
+  "s-resultat": {
+   "source": "utv",
+   "statement": "Netto driftsresultat er over kommunens mål i alle år fra 2027 til 2030.",
+   "quotes": [
+    "Netto resultat i prosent av sum inntekter | 8,5 % | 9,7 % | 9,1 % | 9,6 % | 9,5 %",
+    "Netto driftsresultat i % av brutto driftsinntekter | 4,5 % | 9,7 % | 9,5 %"
+   ]
+  },
+  "s-gjeld": {
+   "source": "utv",
+   "statement": "Lånegjelden øker som andel av inntektene fra 2027 til 2030, men holder seg under kommunens eget tak. Kommunen forklarer økningen med store investeringer i oppvekst.",
+   "quotes": [
+    "Netto lånegjeld i % av brutto driftsinntekter | 65,0 % | 36,0 % | 53,5 %",
+    "Auke kjem av sterk vekst i investeringar innafor oppvekstsektoren."
+   ]
+  },
+  "s-kraft": {
+   "source": "hoved",
+   "statement": "Inntektene fra salg av konsesjonskraft er ført opp med om lag halvparten i 2028 av det reviderte budsjettet for 2026, og blir der ut planen.",
+   "quotes": [
+    "Sal av konsensjonskraft | -96 912 | -59 001 | -172 401 | -124 410 | -86 800 | -86 800 | -86 800"
+   ]
+  },
+  "s-pris": {
+   "source": "hoved",
+   "statement": "Kommunen skriver at både NVE, Statnett og andre venter lavere strømpris på lang sikt. Statnett viser også at prisen kan svinge mye mellom våte og tørre år.",
+   "quotes": [
+    "På lang sikt så trur både NVE, Statnett og andre analytikarar at straumprisen skal ned.",
+    "(våtår) til 87 øre (tørrår)"
+   ]
+  },
+  "s-regel": {
+   "source": "innl",
+   "statement": "Kommunedirektøren foreslo å øke beløpet driften kan bruke fra salg av konsesjonskraft, i takt med prisene siden 2022.",
+   "quotes": [
+    "Kommunedirektøren foreslår i år å auke handlingsregelen for bruk av inntekter frå sal av konsesjonskraft",
+    "Det tilsvarer konsumprisauka i frå 2022 når handlingsregelen blei innført."
+   ]
+  },
+  "s-bygg": {
+   "source": "inv",
+   "statement": "Investeringene i oppvekst er størst i 2029. De omfatter Stølane, Kjølvikstølen, Sand og Jelsa.",
+   "quotes": [
+    "Sum Oppvekst | 24 000 | 99 300 | 192 300 | 120 300",
+    "Bygging av Stølane oppvekstsenterLenke åpnes i Sprettoppvindu | 1 000 | 16 000 | 81 000 | 49 000",
+    "Rehabiltering Stølane bhg avd JelsaLenke åpnes i Sprettoppvindu"
+   ]
+  },
+  "s-struktur": {
+   "source": "inv",
+   "statement": "Kommunestyret har vedtatt hvor det skal være skole og barnehage, med virkning fra skoleåret 2027/2028. Mellomtrinnet på Jelsa skal flyttes til Sand fra skoleåret 2028/2029.",
+   "quotes": [
+    "Kommunestyrevedtak 044/26",
+    "Frå skuleåret 2027/2028 skal kommunen organisera barnehage-, SFO- og skuletilbodet i tråd med prinsippa i denne strukturen.",
+    "Mellomtrinnet på Jelsa skal frå skuleåret 2028/2029 flyttast til Sand."
+   ]
+  },
+  "s-nokternt": {
+   "source": "inv",
+   "statement": "Vedtaket sier at bygget på Kjølvikstølen skal være nøkternt og kunne brukes til noe annet hvis behovene endrer seg.",
+   "quotes": [
+    "Bygget skal planleggjast og utformast nøkternt, med fleksible løysingar som legg til rette for alternativ bruk dersom behova endrar seg i framtida."
+   ]
+  },
+  "s-nesflaten": {
+   "source": "vedtak",
+   "statement": "Nesflaten oppvekstsenter skal vurderes. Det skal enten føres videre med barnehage, SFO og de minste elevene, eller få skoledelen fryst en periode hvis barnetallet er for lavt.",
+   "quotes": [
+    "Nesflaten Oppvekstsenter skal vurderas. Oppvekstsenteret skal enten vidareføres med barnehage, SFO og",
+    "eller skoledelen frysas i ein periode om ein ikkje har tilstrekkelig barnegrunnlag på oppvekstsenteret",
+    "avdeling skule i 2028/2029"
+   ]
+  },
+  "s-vinjar": {
+   "source": "inv",
+   "statement": "Vinjarheim bokollektiv får åtte nye beboerrom med dagsenter og base for hjemmetjenesten. Åpningen er planlagt til begynnelsen av 2027.",
+   "quotes": [
+    "Bukollektivet skal innehalde åtte nye bebuarrom med tilhøyrande fellesareal, kjøkken, dagsenter og base for heimetenesta.",
+    "Den offisielle opninga er planlagd til byrjinga av 2027."
+   ]
+  },
+  "s-dagsenter": {
+   "source": "helse",
+   "statement": "Kommunestyret la inn penger til dagsenter i 2027, og ikke i årene etter. Vedtaket kaller det finansiering av andre halvår 2027.",
+   "quotes": [
+    "Dagsenter2Lenke åpnes i sprettoppvindu |  | 625 | 0 | 0 | 0"
+   ]
+  },
+  "s-legevakt": {
+   "source": "helse",
+   "statement": "Kommunestyret vedtok en utredning av legevakt og organisering av legekontor. Innsparing er ført opp fra 2029.",
+   "quotes": [
+    "Utgreiing av legevakt og organisering av legekontorLenke åpnes i sprettoppvindu |  | 0 | 0 | -1 000 | -1 000"
+   ]
+  },
+  "s-tilsyn": {
+   "source": "helse",
+   "statement": "Kommunen satser mer på digitalt tilsyn når det ikke er behov for fysisk besøk i hjemmet.",
+   "quotes": [
+    "Satsa på meir på digitalt tilsyn når det ikkje er behov for fysisk besøk i heimen."
+   ]
+  },
+  "s-frivillig": {
+   "source": "vedtak",
+   "statement": "Kommunestyret skriver at kommunen ikke kan regne med at frivillige erstatter ansatte gratis, og bør være forberedt på å kjøpe tjenester av frivilligheten.",
+   "quotes": [
+    "Ein kan ikkje ta utgangspunkt i at frivilligheten skal stille opp gratis for å erstatte personale i kommunen",
+    "Ein bør være forberedt på å kjøpe tenester av frivilligheten"
+   ]
+  },
+  "s-jelsabolig": {
+   "source": "leva",
+   "statement": "Formannskapet har bedt kommunedirektøren gå gjennom saken om omsorgsboliger på Jelsa på nytt.",
+   "quotes": [
+    "Omsorg, bustadar på Jelsa. Formannskapet ber kommunedirektøren gå gjennom saka på nytt"
+   ]
+  },
+  "s-rits": {
+   "source": "saer",
+   "statement": "De fire kommunene i datasamarbeidet i Ryfylke er i samtaler med Stavanger. Kommunen skriver at utfallet kan bli av de viktigste for organisasjonen på lang tid.",
+   "quotes": [
+    "Suldal kommune er ein del av Ryfylke IT-samarbeid (RITS), saman med Sauda, Strand og Hjelmeland.",
+    "Dei fire kommunane er hausten 2026 i sonderingar med Stavanger kommune og utfallet av desse sonderingane og forhandlingane kan bli av dei viktigaste"
+   ]
+  },
+  "s-jobb": {
+   "source": "vedtak",
+   "statement": "Kommunestyret la inn ekstra penger til å videreføre ordningen for å få flest mulig flyktninger i arbeid i 2027 og 2028, men ikke i 2029 og 2030.",
+   "quotes": [
+    "Økonomi og organisasjon | Arbeid og aktivitet | 425\n | 850\n | 0\n | 0\n | Vidareføre ordning for\nå få flest mogleg\nflyktningar i arbeid."
+   ]
+  },
+  "s-sosial": {
+   "source": "saer",
+   "statement": "Budsjettet til sosialhjelp er høyere i alle år i planen, betalt med økt rammetilskudd. Kommunen venter høyere utbetalinger.",
+   "quotes": [
+    "Me har i økonomiplanperioden auka opp sosialhjelpsbudsjettet med 6,996 millionar kr. årleg finansiert med auka rammetilskot"
+   ]
+  },
+  "s-brann": {
+   "source": "inv",
+   "statement": "Kommunestyret har bedt om en utredning av fire steder for ny brannstasjon på Sand. Målet er å vedta investeringen før sommeren 2027.",
+   "quotes": [
+    "greia ut følgjande alternative plasseringar for ny brannstasjon på Sand, med mål om å leggja fram endeleg sak for kommunestyret før jul og fatta investeringsvedtak før sommaren 2027"
+   ]
+  },
+  "s-beredskap": {
+   "source": "org",
+   "statement": "Strand, Hjelmeland, Sauda og Suldal har et felles prosjekt om beredskap. Det blir utsatt til ny kommunedirektør er på plass.",
+   "quotes": [
+    "held på med prosjektet “felles beredskapsressurs”",
+    "Prosjektet vil bli utsett til ny kommunedirektør er på plass."
+   ]
+  },
+  "s-naering": {
+   "source": "vedtak",
+   "statement": "Kommunestyret la inn mer penger til strategisk næringsplan alle år i planen.",
+   "quotes": [
+    "Kultur og samfunn | Strategisk næringsplan | 1,500\n | 1,000\n | 1,000\n | 1,000"
+   ]
+  },
+  "s-bad": {
+   "source": "kultur",
+   "statement": "En rapport viser at vedlikeholdet av Suldal bad ligger klart etter, og peker på tiltak for å hindre skader og stans i driften.",
+   "quotes": [
+    "Suldal bad har eit betydeleg vedlikehaldsetterslep, og at dagens løyvingar til vedlikehald er lågare enn det faktiske behovet.",
+    "redusere risikoen for større skadar og driftsstans"
+   ]
+  }
+ },
+ "own_sources": {
+  "vedtak": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Kommunestyrets vedtak",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/introduction/94df45f6-dcea-4281-99cf-562925bcb750-cn",
+   "read_on": "2026-12-24"
+  },
+  "innl": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Kommunedirektørens innledning",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/introduction/2b1adb56-3f71-4693-a2b0-1dbb675b19d7-cn",
+   "read_on": "2026-12-24"
+  },
+  "utv": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Økonomisk utvikling",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "hoved": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Hovedtall",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/budsum",
+   "read_on": "2026-12-24"
+  },
+  "inv": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Investeringer",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "helse": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Helse og velferd",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/budsa/orgstructuremain/30",
+   "read_on": "2026-12-24"
+  },
+  "leva": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Å leve, bo og trives",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/focusarea/2089",
+   "read_on": "2026-12-24"
+  },
+  "saer": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Særlige tiltak",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/f3b707e6-bce3-4249-a1a0-04fdbee0b336-cn",
+   "read_on": "2026-12-24"
+  },
+  "org": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Organisasjonsutvikling og samfunnssikkerhet",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/generic/summary/2e711d2c-360f-4193-bdb3-ed2c821f2412-cn",
+   "read_on": "2026-12-24"
+  },
+  "kultur": {
+   "publisher": "Suldal kommune",
+   "title": "Økonomiplan med handlingsprogram 2027–2030, vedtatt: Kultur og samfunn",
+   "url": "https://pub.framsikt.net/2027/suldal/bm-2027-kommunestyret_sitt__vedtak#/budsa/orgstructuremain/40",
+   "read_on": "2026-12-24"
+  }
+ }
+}

@@ -1,0 +1,531 @@
+{
+ "state": "unread",
+ "rests_on": "proposal",
+ "council_unread": {
+  "read": "formannskapets innstilling til budsjett for 2027",
+  "dated": "2026-11-17"
+ },
+ "written_on": "2026-12-24",
+ "headline": {
+  "kind": "analyse",
+  "text": "Dere betaler gammelt underskudd og bygger helsehus samtidig, uten sparepenger",
+  "facts": [
+   "sn-inn",
+   "sn-hus",
+   "sn-fond"
+  ]
+ },
+ "summary": [
+  {
+   "kind": "fakta",
+   "text": "Surnadal står i ROBEK, registeret over kommuner i økonomisk ubalanse. Etter formannskapets innstilling skal underskuddene fra 2024 og 2025 være dekket i 2029.",
+   "facts": [
+    "sn-robek",
+    "sn-inn"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Planen har ingen sparepenger i 2027 og 2028. Går noe galt i byggingen eller driften de to årene, må pengene hentes i tjenestene.",
+   "facts": [
+    "sn-fond",
+    "sn-hus"
+   ]
+  },
+  {
+   "kind": "analyse",
+   "text": "Dere må avgjøre hvordan helsehuset skal bemannes, hvordan skolekuttet høsten 2027 tas, og hva et datasenter skal gi tilbake.",
+   "facts": [
+    "sn-rom",
+    "sn-skolekutt",
+    "sn-data"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Skolekuttet kommer tidligere",
+   "when": "Høsten 2027",
+   "status": "foreslått",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Et knapt flertall i formannskapet flyttet kuttet i grunnskolen fra 2028 til høsten 2027. Det fordeles på Surnadal barne- og ungdomsskule og oppvekstsentrene.",
+    "facts": [
+     "sn-skolekutt",
+     "sn-fordel"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Skoleåret planlegges på våren. Skolene bør få vite hva kuttet betyr i god tid før sommeren.",
+    "facts": [
+     "sn-skolekutt",
+     "sn-laerer"
+    ]
+   }
+  },
+  {
+   "title": "Helsehus med mange flere rom",
+   "when": "Tidligst ferdig ved utgangen av 2028",
+   "status": "pågår",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Helsehuset skal få plass til veksten fram til 2035. I november 2026 var byggekontrakten ikke signert, fordi datoen for arkeologiske utgravinger ikke var klar.",
+    "facts": [
+     "sn-rom",
+     "sn-kontrakt"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Statsforvalteren skal godkjenne lånene så lenge dere står i ROBEK. En forsinkelse eller dyrere bygg treffer derfor en plan uten rom for feil.",
+    "facts": [
+     "sn-kontroll",
+     "sn-fond"
+    ]
+   }
+  },
+  {
+   "title": "Én samlet plan erstatter de gamle kuttene",
+   "when": "Skulle til kommunestyret før jul 2026",
+   "status": "uavklart",
+   "until": null,
+   "fact": {
+    "kind": "fakta",
+    "text": "Planen Surnadal inn i framtida skal erstatte tiltakene fra 2024 og 2025. Grupper av ledere og tillitsvalgte har arbeidet med forslagene.",
+    "facts": [
+     "sn-omst",
+     "sn-grupper"
+    ]
+   },
+   "here": {
+    "kind": "analyse",
+    "text": "Når de gamle tiltakene faller bort, må den nye planen vise de samme innsparingene. Ellers mangler budsjettet dekning.",
+    "facts": [
+     "sn-omst",
+     "sn-ramme"
+    ]
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Alt møtes i 2028",
+   "kind": "analyse",
+   "text": "Tilskuddet for flyktninger mer enn halveres fra 2027 til 2028. Samme år kommer det største kuttet i rammene og det største låneopptaket. Det er også det siste året planen er helt uten sparepenger.",
+   "facts": [
+    "sn-flykt",
+    "sn-ramme",
+    "sn-laan",
+    "sn-fond"
+   ]
+  },
+  {
+   "title": "Flere rom, men mindre penger til sykehjemmet",
+   "kind": "analyse",
+   "text": "Dagens sykehjem har langt færre rom enn det nye huset får. Likevel går rammen til sykehjemmet ned i 2028 og står stille til 2030. SSB venter at tallet på innbyggere på 80 år og eldre går fra {pop:80+:2026} til {pop:80+:2030} i 2030 og {pop:80+:2040} i 2040.",
+   "facts": [
+    "sn-rom",
+    "sn-sykehjem",
+    "pop:80+:2026",
+    "pop:80+:2030",
+    "pop:80+:2040"
+   ]
+  },
+  {
+   "title": "Hjemmetjenesten får stadig færre søkere",
+   "kind": "analyse",
+   "text": "Det gjelder også hele, faste stillinger, og sykefraværet er høyt. Telemarksforsking venter færre i arbeid i Surnadal fram mot 2050, mens kommunens behov for ansatte vokser. Det er folk, ikke rom, som kan bli knappest.",
+   "facts": [
+    "sn-sokere",
+    "tf"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Hvordan skal helsehuset bemannes?",
+   "when": "Før bygget åpner",
+   "why": {
+    "kind": "analyse",
+    "text": "Det er {per80:2026} innbyggere fra 19 til 66 år for hver på 80 år og eldre i dag, og SSB venter {per80:2030} i 2030. Rommene må kunne tas i bruk uten like mange nye ansatte.",
+    "facts": [
+     "per80:2026",
+     "per80:2030",
+     "sn-rom"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "Åpne avdelinger trinnvis, etter hvor mange dere kan bemanne",
+     "gives": "Trygg drift og mindre innleie.",
+     "costs": "Rom kan stå tomme mens lånet betales.",
+     "facts": [
+      "sn-rom",
+      "sn-sokere"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Bygg ut de digitale tilsynene sykehjemmet alt bruker",
+     "gives": "De ansatte kjenner løsningen fra før.",
+     "costs": "Krever opplæring og gode rutiner når noe svikter.",
+     "facts": [
+      "sn-digital"
+     ]
+    },
+    {
+     "field": "Arbeid",
+     "title": "Gi flere praktiske oppgaver til folk uten helsefag",
+     "gives": "Dere har gjort det siden 2017 og kan bygge videre.",
+     "costs": "Prosjektet for hjemmetjenesten sliter med å finne nok folk.",
+     "facts": [
+      "sn-service",
+      "sn-sokere"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hvordan tas skolekuttet høsten 2027?",
+   "when": "Våren 2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Den store skolen melder at den ligger tett på kravet til antall lærere. Oppvekstsentrene sier de ikke har noe å gå på ved fravær.",
+    "facts": [
+     "sn-laerer",
+     "sn-sentra"
+    ]
+   },
+   "options": [
+    {
+     "field": "Organisering",
+     "title": "La ansatte dele uka mellom skole, barnehage og SFO",
+     "gives": "Mindre sårbart ved sykdom, og dere er alt blitt én enhet.",
+     "costs": "Mer kjøring og flere voksne for barna å bli kjent med.",
+     "facts": [
+      "sn-sentra"
+     ]
+    },
+    {
+     "field": "Teknologi",
+     "title": "Del lærere på skjerm mellom de små skolene i noen fag",
+     "gives": "Flere fag kan få en lærer med rett utdanning.",
+     "costs": "Passer bare for deler av undervisningen, og minst for de yngste.",
+     "facts": [
+      "sn-sentra"
+     ]
+    },
+    {
+     "field": "Skole",
+     "title": "Gi et tydelig svar om skolestrukturen",
+     "gives": "Familier og ansatte vet hva de har å forholde seg til.",
+     "costs": "Et svar kan bety lengre reisevei for noen barn.",
+     "facts": [
+      "sn-mo",
+      "pop:6-15:2030"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hva skal datasenteret gi tilbake?",
+   "when": "2027",
+   "why": {
+    "kind": "analyse",
+    "text": "Et selskap vil bygge datasenter i Øvre Surnadal, på et område som i dag er satt av til landbruk, natur og friluftsliv. Dere avgjør planen, og kan stille krav nå.",
+    "facts": [
+     "sn-data"
+    ]
+   },
+   "options": [
+    {
+     "field": "Næring",
+     "title": "Be om avtaler om bruk av varmen til nye bedrifter",
+     "gives": "Kan gi arbeidsplasser utenfor selve datasenteret.",
+     "costs": "Ingen bedrifter er sikret, og varme er dyr å flytte.",
+     "facts": [
+      "sn-data"
+     ]
+    },
+    {
+     "field": "Areal",
+     "title": "Krev at natur og landskap er utredet før dere låser området",
+     "gives": "Dere vet hva som går tapt.",
+     "costs": "Planen tar lengre tid.",
+     "facts": [
+      "sn-data"
+     ]
+    },
+    {
+     "field": "Økonomi",
+     "title": "Be om en uavhengig vurdering av inntekter og kraftbehov",
+     "gives": "Et bedre grunnlag for å si ja eller nei.",
+     "costs": "Koster litt nå, og prosjektet står fortsatt i kø for kraft.",
+     "facts": [
+      "sn-kraft"
+     ]
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Ordføreren skriver at budsjettet nylig er vedtatt, men vi har ikke funnet vedtaket fra 17. desember 2026. Teksten bygger på formannskapets innstilling fra 17. november.",
+  "Vi har ikke funnet omstillingsplanen eller hva kommunestyret bestemte om Mo skule etter høringen våren 2026.",
+  "SSB og Telemarksforsking viser framskrivinger, ikke fasit. Noen få familier kan endre bildet."
+ ],
+ "own_facts": {
+  "sn-inn": {
+   "source": "sn-utv",
+   "statement": "Kommunen hadde underskudd som ikke var dekket, i 2024 og 2025. Formannskapet innstilte 17. november 2026 på å dekke dem inn i 2027, 2028 og 2029, med mest i 2027.",
+   "quotes": [
+    "Regnskapet frå 2024 viser eit udekka meirforbruk på kr. 17 761 000, og regnskapet for 2025 viser erit udekka meirforbruk på kr 22 988 000",
+    "Formannskapets vedtak 17.11.26 inneber at kr 19 233 000 dekkast inn i 2027, kr 11 682 000 dekkast inn i 2028 og kr 1 275 000 dekkast inn i 2029."
+   ]
+  },
+  "sn-fond": {
+   "source": "sn-utv",
+   "statement": "Etter kommunedirektørens tall har kommunen ikke noe disposisjonsfond i 2027 og 2028. Fondet begynner å vokse i 2029, men er under kommunens mål i hele perioden.",
+   "quotes": [
+    "0,0% (lite) | 0,0% (lite) | 0,7% (lite) | 2,7% (lite)",
+    "Surnadal kommune | 4,0 % | 1,9 % | 0,0 % | 0,0 % | 0,0 % | 0,0 % | 0,0 % | 1,0 % | 3,0 %"
+   ]
+  },
+  "sn-hus": {
+   "source": "sn-inv",
+   "statement": "Helsehuset er den største investeringen i planen for 2027 til 2030, med mest i 2028.",
+   "quotes": [
+    "| 208 800 | 319 000 | 17 400 | 0 | 545 200",
+    "Totalramme for helsehuset på 580 millionar er vedteke i kommunestyret."
+   ]
+  },
+  "sn-robek": {
+   "source": "sn-nytt",
+   "statement": "Surnadal står i ROBEK. Derfor skal Statsforvalteren kontrollere budsjettet og godkjenne lån.",
+   "quotes": [
+    "Fordi Surnadal er i ROBEK, skal Statsforvaltaren kontrollere budsjettet og godkjenne låneopptaka."
+   ]
+  },
+  "sn-kontroll": {
+   "source": "sn-nytt",
+   "statement": "Statsforvalteren skal godkjenne låneopptakene fordi kommunen er i ROBEK.",
+   "quotes": [
+    "Fordi Surnadal er i ROBEK, skal Statsforvaltaren kontrollere budsjettet og godkjenne låneopptaka."
+   ]
+  },
+  "sn-skolekutt": {
+   "source": "sn-vedtak",
+   "statement": "Formannskapet vedtok med fem mot fire stemmer 17. november 2026 å foreslå at kuttet i grunnskolen flyttes fra 2028 til høsten 2027.",
+   "quotes": [
+    "Planlagt kutt innen grunnskole flyttes fra 2028 til høsten 2027. Halvårseffekt 2,5mill.",
+    "For forslaget stemte 5:",
+    "Imot forslaget stemte 4:"
+   ]
+  },
+  "sn-fordel": {
+   "source": "sn-tall",
+   "statement": "Kuttet i grunnskolen høsten 2027 er fordelt på Surnadal barne- og ungdomsskule og oppvekstsentrene.",
+   "quotes": [
+    "Nedtrekk i ramme på SUBUS med kr 1 652 000, og oppvekstsentra kr 849 000."
+   ]
+  },
+  "sn-rom": {
+   "source": "sn-inv",
+   "statement": "Helsehuset er planlagt ferdig tidligst ved utgangen av 2028. Det får nesten hundre rom og er regnet å dekke behovet fram til 2035.",
+   "quotes": [
+    "Helsehuset er planlagt ferdigstilt tidlegast ved utgongen av 2028.",
+    "Når bygget er ferdig skal vi ha kapasitet på 96 rom og slik vere førebudd på eldrebølgja og dimensjonering fram til 2035."
+   ]
+  },
+  "sn-kontrakt": {
+   "source": "sn-inv",
+   "statement": "Byggekontrakten var ikke signert da planen ble lagt fram, fordi datoen for arkeologiske utgravinger ikke var endelig.",
+   "quotes": [
+    "Byggekontrakt er ikkje signert enno i påvente av endeleg dato for arekologiske utgravingar"
+   ]
+  },
+  "sn-omst": {
+   "source": "sn-utv",
+   "statement": "Den nye omstillingsplanen Surnadal inn i framtida skal erstatte tiltakene kommunestyret vedtok i 2024 og 2025.",
+   "quotes": [
+    "Omstillingsplanen erstattar dei tidlegare vedtekne tiltaka frå 2024 og 2025."
+   ]
+  },
+  "sn-grupper": {
+   "source": "sn-framtid",
+   "statement": "Grupper med ledere og tillitsvalgte arbeider med tiltakene. Resultatet skulle legges fram for kommunestyret før jul i en samlet plan.",
+   "quotes": [
+    "samansette av medlemmar frå mellom anna leiargruppa, einingsleiarar, avdelingleiarar og tillitsvalde",
+    "skal leggast fram i ein samla omstillingsplan for kommunestyret før jul"
+   ]
+  },
+  "sn-ramme": {
+   "source": "sn-utv",
+   "statement": "Rammene til alle enhetene går ned i årene framover, og den største nedgangen kommer i 2028.",
+   "quotes": [
+    "Alle tenesteområda/enhetene får ei reduksjon i ramme i åra framover, og den største reduksjonen kjem i 2028."
+   ]
+  },
+  "sn-flykt": {
+   "source": "sn-utv",
+   "statement": "Tilskuddet for å integrere flyktninger er ventet å falle hvert år, og mest i 2028, da det er mindre enn halvparten av tilskuddet i 2027.",
+   "quotes": [
+    "Den største reduksjonen kjem frå 2028. | 22 400 | 9 900 | 6 900 | 4 900"
+   ]
+  },
+  "sn-laan": {
+   "source": "sn-inv",
+   "statement": "Planen regner med mest bruk av lån til investeringer i 2028.",
+   "quotes": [
+    "Bruk av lån | -144 268 | -186 453 | -21 558 | -660"
+   ]
+  },
+  "sn-sykehjem": {
+   "source": "sn-heim",
+   "statement": "Sykehjemmet har om lag to tredeler så mange rom som helsehuset får. Budsjettrammen går ned fra 2027 til 2028 og er uendret til 2030.",
+   "quotes": [
+    "Sjukeheimen har pr i dag 60 pasientrom",
+    "Ramme 2027-2030 | 69 306 | 67 358 | 67 358 | 67 358"
+   ]
+  },
+  "sn-digital": {
+   "source": "sn-heim",
+   "statement": "Sykehjemmet bruker allerede velferdsteknologi, blant annet digitale tilsyn, og skriver at det har løst noen av utfordringene.",
+   "quotes": [
+    "Satsing på velferdsteknologi, og blant anna digitale tilsyn, har bidrege til å løyse nokre av utfordringane."
+   ]
+  },
+  "sn-service": {
+   "source": "sn-heim",
+   "statement": "Sykehjemmet opprettet en serviceavdeling i 2017. Ansatte der gjør praktiske oppgaver og avlaster helsepersonellet.",
+   "quotes": [
+    "Allereie i 2017 oppretta vi sørvisavdelinga",
+    "Tilsette utfører praktiske arbeidoppgåver og avlastar helsefagleg kompetanse"
+   ]
+  },
+  "sn-sokere": {
+   "source": "sn-hjemme",
+   "statement": "Hjemmetjenesten får stadig færre søkere, også til hele faste stillinger, og har høyt sykefravær. Et prosjekt for å la andre ta oppgaver uten krav om helsefag sliter med å finne folk.",
+   "quotes": [
+    "ein ser stadig færre søkarar på utlyste stillingar, sjølv faste 100% stillingar",
+    "Heimesjukepleien har høgt sjukefråvær",
+    "ein ser at Inkludia også slit med å finne kandidatar"
+   ]
+  },
+  "sn-laerer": {
+   "source": "sn-subus",
+   "statement": "Surnadal barne- og ungdomsskule skriver at den ligger svært tett på lærernormen.",
+   "quotes": [
+    "Skulen ligg svært tett på lærarnormen"
+   ]
+  },
+  "sn-sentra": {
+   "source": "sn-oppv",
+   "statement": "Oppvekstsentrene skriver at de ikke har noe å gå på ved fravær. De er blitt én enhet og ser at de på sikt kan flytte ansatte mellom stedene.",
+   "quotes": [
+    "vi har heller ikkje noko å gå på ved fråvær",
+    "flytte på tilsette etter behovet, også mellom oppvekstsentra, dette gjer oss mindre sårbare"
+   ]
+  },
+  "sn-mo": {
+   "source": "sn-dialog",
+   "statement": "Våren 2026 hørte kommunen innbyggerne om å flytte elevene ved Mo skule til Surnadal barne- og ungdomsskule.",
+   "quotes": [
+    "høyringssaka der ein ser på ei eventuell innfasing av Mo skule i Subus"
+   ]
+  },
+  "sn-data": {
+   "source": "sn-senter",
+   "statement": "Kommunestyret sa 10. september 2026 ja til å starte planarbeid for et datasenter i Øvre Surnadal, på et område satt av til landbruk, natur og friluftsliv. Planen skal utrede natur og landskap, og gi plass til bedrifter som kan bruke varmen. Kommunestyret avgjør planen.",
+   "quotes": [
+    "før Surnadal kommunestyre den 10.09.26 gjorde vedtak om oppstart av planarbeid på et areal som i kommuneplanens arealdel er regulert til LNFR",
+    "Planen skal samtidig tilrettelegge næringstomter for virksomhet som kan utnytte overskuddsvarmen fra datasenter.",
+    "Tema for KU i planprogrammet er naturmangfold, klimagassutslipp, landskap og vannmiljø."
+   ]
+  },
+  "sn-kraft": {
+   "source": "sn-senter",
+   "statement": "Statnett godkjente i mai 2026 at datasenteret kan stå i kø for kraft.",
+   "quotes": [
+    "ble prosjektet formelt kvalifisert av Statnett til å stå i kapasitetskø"
+   ]
+  }
+ },
+ "own_sources": {
+  "sn-utv": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Økonomisk utvikling i planperioden",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/generic/summary/prfrev",
+   "read_on": "2026-12-24"
+  },
+  "sn-tall": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Grunnlagstal budsjett 2027",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/generic/summary/7beeea22-657c-4c43-a693-61808395816c-cn",
+   "read_on": "2026-12-24"
+  },
+  "sn-inv": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Investeringar",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/generic/summary/investmentplan",
+   "read_on": "2026-12-24"
+  },
+  "sn-vedtak": {
+   "publisher": "Surnadal kommune",
+   "title": "Budsjettprosess 2027 og vedtak i formannskapet 17. november 2026",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/generic/summary/cf7cbc95-7416-4a92-b938-4c5a7568c6c3-cn",
+   "read_on": "2026-12-24"
+  },
+  "sn-framtid": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Surnadal inn i framtida",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/generic/summary/e201c66f-8da9-44f3-a7fb-c92330d1c005-cn",
+   "read_on": "2026-12-24"
+  },
+  "sn-heim": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Sjukeheimen",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/budsa/orgstructuremain/330",
+   "read_on": "2026-12-24"
+  },
+  "sn-hjemme": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Heimetenesta",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/budsa/orgstructuremain/350",
+   "read_on": "2026-12-24"
+  },
+  "sn-subus": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Surnadal barne- og ungdomsskule",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/budsa/orgstructuremain/239",
+   "read_on": "2026-12-24"
+  },
+  "sn-oppv": {
+   "publisher": "Surnadal kommune",
+   "title": "Formannskapets innstilling 2027–2030: Oppvekstsentra",
+   "url": "https://pub.framsikt.net/2027/surnadal/bm-2027-okhahoyring2730#/budsa/orgstructuremain/240",
+   "read_on": "2026-12-24"
+  },
+  "sn-nytt": {
+   "publisher": "Surnadal kommune",
+   "title": "Kommunedirektøren har lagt fram forslag til økonomi- og handlingsplan",
+   "url": "https://www.surnadal.kommune.no/aktuelt/kommunedirektoren-har-lagt-fram-forslag-til-okonomi-og-handlingsplan-for-2027-2030.19619.aspx",
+   "read_on": "2026-12-24"
+  },
+  "sn-dialog": {
+   "publisher": "Surnadal kommune",
+   "title": "Invitasjon til dialogforum om framtidig skulestruktur",
+   "url": "https://www.surnadal.kommune.no/aktuelt/invitasjon-til-dialogforum-om-framtidig-skulestruktur-oppdatert-med-ny-dato-ved-subus.17966.aspx",
+   "read_on": "2026-12-24"
+  },
+  "sn-senter": {
+   "publisher": "Surnadal kommune",
+   "title": "Oppstart av reguleringsarbeid og høring av planprogram for Surnadal Datasenter",
+   "url": "https://www.surnadal.kommune.no/kunngjering-hoyring/oppstart-av-reguleringsarbeid-detaljregulering-med-konsekvensutredning-og-horing-av-planprogram-for-surnadal-datasenter.19561.aspx",
+   "read_on": "2026-12-24"
+  }
+ }
+}
