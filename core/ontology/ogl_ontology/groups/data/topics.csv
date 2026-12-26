@@ -1,14 +1,19 @@
 id,label_nb,covers_nb,functions,laws,service_area
+befolkning-og-levekar,Befolkning og levekår,"Flytting, fødsler, inntekt og hvem som bor alene",,law:2011-06-24-29 law:2008-06-27-71,
 skole,Skole og SFO,"Grunnskole, skolelokaler, skoleskyss og SFO",202 215 222 223,law:2023-06-09-30,service_area:grunnskole
 barnehage,Barnehage,"Barnehager, lokaler og ekstra hjelp til barn",201 211 221,law:2005-06-17-64,service_area:barnehage
 omsorg,Eldre og omsorg,"Sykehjem, hjemmetjenester og aktivitet",234 253 257 258 261,law:2011-06-24-30,service_area:omsorgstjenester
 lege-og-forebygging,Helse,"Fastleger, helsestasjon, fysioterapi og forebygging",232 233 241,law:2011-06-24-30 law:2011-06-24-29,
 barnevern,Barnevern,Barneverntjenesten og tiltak for barn og familier,244 251 252,law:2021-06-18-97,
-sosial-og-bolig,Sosialhjelp og bolig,"Sosialhjelp, råd og hjelp til arbeid, og kommunale boliger",242 243 265 275 276 281 283,law:2009-12-18-131 law:2022-12-20-121,
+sosial-og-bolig,Sosialhjelp og bolig,"Sosialhjelp, råd og hjelp til arbeid, og kommunale boliger",242 243 265 276 281 283,law:2009-12-18-131 law:2022-12-20-121,
+integrering,Integrering,"Bosetting av flyktninger, introduksjonsprogram og norskopplæring",275,law:2020-11-06-127,
 plan-og-byggesak,Plan og byggesak,"Arealplaner, byggesøknader, kart og oppmåling",301 302 303,law:2008-06-27-71,
+naering,Næring og arbeid,"Arbeidsplasser, nye bedrifter, næringsarbeid og landbruk",325 329,law:2008-06-27-71 law:1995-05-12-23 law:2016-06-17-73 law:2022-03-04-7,
 vei-og-trafikk,Vei og trafikk,"Kommunale veier og gater, gang- og sykkelveier",330 332,law:1963-06-21-23,
 vann-og-avfall,"Vann, avløp og avfall","Drikkevann, avløp og renovasjon, som betales med gebyrer",340 345 350 353 354 355,law:2025-06-06-26 law:1981-03-13-6,
+klima-og-natur,Klima og natur,"Jordvern, natur, friluftsliv og klima i planene",335 360,law:2008-06-27-71 law:2009-06-19-100 law:1995-05-12-23 law:1957-06-28-16 law:2017-06-16-60,
 kultur-og-fritid,Kultur og fritid,"Bibliotek, kulturskole, idrett, kino, museer og fritidsklubber",231 370 373 375 377 380 381 383 385 386,law:2007-06-29-89 law:1985-12-20-108,
-brann-og-beredskap,Brann og beredskap,"Brannvesen, tilsyn og beredskap",338 339,law:2002-06-14-20 law:2010-06-25-45,
+brann-og-beredskap,Beredskap og brann,"Farer, kriser og klima, beredskapsplaner, brannvesen og tilsyn",338 339,law:2010-06-25-45 law:2002-06-14-20 law:2008-06-27-71,
 bygg-og-energi,Bygg og energi,"Vedlikehold, energibruk og drift av kommunens egne bygg",121 130,,
 okonomi,Økonomi og gjeld,"Driftsresultat, sparepenger, gjeld og renter",,law:2018-06-22-83,
+arbeidsgiver,Kommunen som arbeidsgiver,"Ansatte, fravær og administrasjon",,law:2005-06-17-62 law:2018-06-22-83,
