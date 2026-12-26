@@ -26,10 +26,12 @@ HOSPITAL_CODE, POLICE_CODE = "86.101", "84.240"
 # Both codes also hold offices, purchasing, training and people who work alone under their own name. So a unit is only taken when its name says
 # what is asked for. That also keeps out everyone who is registered under their own name.
 HOSPITAL = re.compile(r"somatikk|sykehus\b|sjukehus\b|hospital\b|\bSNR\b|hospitalet\b", re.IGNORECASE)
-NOT_A_HOSPITAL = re.compile(r"\badm|støtte|stab\b|drift|innkjøp|partner|pasientreiser|hotell|\bikt\b|hemit|bygg|nødnett|\bamk\b|kontor|apotek|kjøkken|vaskeri|ambulanse|legevakt|\blab|habiliter|rehab|stråle|hjelpemid|senter|noklus|privat|militær", re.IGNORECASE)
+NOT_A_HOSPITAL = re.compile(r"\badm|støtte|stab\b|drift|innkjøp|partner|pasientreiser|hotell|\bikt\b|hemit|bygg|nødnett|\bamk\b|kontor|apotek|kjøkken|vaskeri|ambulanse|legevakt|\blab|habiliter|rehab|stråle|hjelpemid|senter|forskningsveien|stadion|sophies minde|brochs gate|noklus|privat|militær", re.IGNORECASE)
 POLICE = re.compile(r"pol[it]+stasjon|politihus|lensmannskontor", re.IGNORECASE)
 NOT_POLICE = re.compile(r"fellestjenester|it-enhet", re.IGNORECASE)
+# Forskningsveien, Ullevål stadion and Sophies Minde are addresses of Oslo universitetssykehus, which stands at some forty and names Ullevål, Rikshospitalet, Aker and Radiumhospitalet; Professor Brochs gate is an address of St. Olavs hospital with "enheter" only.
 ONE_HOSPITAL = 400.0  # metres: units of a hospital stand at several addresses round the same yard
+ONE_STATION = 100.0  # metres: another police district can have a unit at the same station, with a name and an address of its own
 STEP = 10.0  # metres of line that are held against the zones as one
 # How rare an event a road or a railway is held against. The building rules do not cover them, so this is our own choice, and the page says so.
 LINE_LEVELS = {"flood": ("20", "200", "200k"), "slide": ("100", "1000")}
@@ -88,7 +90,7 @@ def hospitals(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dic
 
 
 def police_stations(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    return registers.units_at("police", POLICE_CODE, lambda name: bool(POLICE.search(name)) and not NOT_POLICE.search(name), get)
+    return registers.units_at("police", POLICE_CODE, lambda name: bool(POLICE.search(name)) and not NOT_POLICE.search(name), get, ONE_STATION)
 
 
 def town_halls(get: Get = web.fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:

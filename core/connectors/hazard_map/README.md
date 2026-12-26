@@ -3,7 +3,7 @@
 Package `hazard_map`. It holds every school and nursing home in Norway, and the critical infrastructure whose owner publishes where it is, against the zones for flood, landslide in steep terrain, quick clay and storm surge, and writes one file the portal draws its map from (`#farekart`).
 
 ```bash
-python -m hazard_map make --out data/derived/hazard-map            # asks every source; 40 to 60 minutes the first time
+python -m hazard_map make --out data/derived/hazard-map            # asks every source; an hour or more the first time
 python -m hazard_map make --out … --before …/hazard_map.jsonl.gz   # later: answers from the coarse maps less than 60 days old are used again
 python -m hazard_map read --out …                                  # what a build does: fetch the file that was made last
 ```

@@ -37,6 +37,7 @@ STORED = "https://github.com/yazzamanz/opengovernancelab/releases/download/hazar
 FILE = "hazard_map.jsonl.gz"
 OLD_DAYS = 35
 OLD_COARSE = 60
+COARSE_LEAST = 60  # minutes the coarse maps get, however long the rest took
 MARGIN = 400.0
 DRAWN = 8.0  # metres: how much a zone's line may be moved where it is drawn
 HAZARDS = ("flood", "surge", "slide", "clay")
@@ -230,6 +231,7 @@ def unpack(packed: bytes) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 def make(out: Path, before: Path | None, cache: Path | None, minutes: float, today: str) -> int:
     def say(words: str) -> None:
         print(f"[{time.strftime('%H:%M:%S')}] {words}", file=sys.stderr, flush=True)
+    started = time.monotonic()
     first, answers = (None, {})
     if before and before.is_file():
         lines, answers = unpack(before.read_bytes())
@@ -252,9 +254,10 @@ def make(out: Path, before: Path | None, cache: Path | None, minutes: float, tod
     nve = zones.read_nve(cache=cache)
     surge = zones.read_surge([p for place in places for p in place["points"]])
     say(f"zones read; {sum(map(len, surge.values()))} storm surge areas hold a building")
-    known = judge_all(places, zones.Judge(nve, surge), answers, today, minutes, say=say)
     network = read_network(whole, nve, cache)
     say(f"railway and roads: {len(network['exposed'])} stretches in a zone")
+    # Last, since it is the only step that can stop half way: what is not asked today is asked next week.
+    known = judge_all(places, zones.Judge(nve, surge), answers, today, max(COARSE_LEAST, minutes - (time.monotonic() - started) / 60), say=say)
     meta = {"read_on": today, "made_by": f"hazard_map {__version__}", "sources": SOURCES, "near_metres": zones.NEAR, "reach_metres": registers.REACH, "drawn_metres": DRAWN,
             "buildings_alone": alone}
     lines = assemble(whole, places, nve, surge, meta, [*lost_schools, *lost_homes, *lost_hospitals, *lost_police, *lost_halls], network)
@@ -296,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
     maker.add_argument("--out", type=Path, required=True)
     maker.add_argument("--before", type=Path, help="the file from last time; one that is not there is none")
     maker.add_argument("--cache", type=Path, help="keep the large answers here, for work on the program")
-    maker.add_argument("--minutes", type=float, default=90, help="ask the coarse maps nothing new after this")
+    maker.add_argument("--minutes", type=float, default=90, help="ask the coarse maps nothing new this long after the start; they always get an hour")
     reader = commands.add_parser("read", help="fetch the stored file for a build")
     reader.add_argument("--out", type=Path, required=True)
     reader.add_argument("--address", default=STORED)

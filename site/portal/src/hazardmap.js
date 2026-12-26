@@ -269,25 +269,32 @@ function chooser(country, says) {
   return form;
 }
 // DSB's list, function by function: how much of what is on the map is in a zone. What is kept back or missing stands in the same table.
-function criticalTable(country) {
+const POWER_LAW = ["section:1990-06-29-50:kapittel-10-paragraf-3", "Enhver plikter å hindre at andre enn rettmessige brukere får adgang eller kjennskap til sensitiv informasjon om kraftforsyningen."];
+function criticalTable(country, law) {
   if (!country.network) return null;
   const t = country.tally, inside = lengths(country.network, "any"), whole = lengths(country.network, "metres"), looked = lengths(country.network, "flood_mapped"), p = country.power;
   const cells = parts => parts.map((part, i) => el("div", {}, part));
   const row = ([name, what, why]) => el("tr", {}, el("th", { scope: "row" }, name), what === null ? el("td", { colspan: 2, class: "soft" }, why)
-    : what === "power" ? [el("td", {}, number(p.in_any) + " av " + number(p.all) + " transformatorstasjoner"), el("td", { class: "soft" }, "Vi sier ikke hvilke eller hvor. ", link("section/" + enc("law:1990-06-29-50/9-3"), "Energiloven § 9-3"), " krever at opplysninger om svake punkter i strømforsyningen skjermes.")]
+    : what === "power" ? [el("td", {}, number(p.in_any) + " av " + number(p.all) + " transformatorstasjoner"), el("td", { class: "soft" }, "Vi sier ikke hvilke eller hvor. ", law ? [link("section/" + enc(POWER_LAW[0]), "Energiloven § 9-3"), " sier: «" + POWER_LAW[1] + "»"] : "Grunnen er energiloven § 9-3.")]
     : [el("td", {}, cells(what.map(k => k in NETS ? km(inside[k]) + " av " + km(whole[k]) + " km " + NETS[k].toLowerCase() : number(t[k].in_any) + " av " + several(t[k].all, k)))), el("td", {}, cells(what.map(k => k in NETS ? "Bare " + km(looked[k]) + " km " + (k === "rail" ? "jernbane" : "vei") + " er kartlagt for flom" : t[k].not_surveyed ? number(t[k].not_surveyed) + (what.length > 1 ? " " + KINDS[k][1] : "") + " kan være utsatt, men er ikke kartlagt nøye" : "–")))]);
   return el("section", {}, el("h2", {}, "Viktig infrastruktur i faresoner"),
     el("p", {}, "Listen er DSBs egen. DSB har pekt ut 14 funksjoner som samfunnet ikke klarer seg uten. ", outside(DSB, "Les DSBs rapport om kritiske funksjoner"), ". Skoler står ikke på listen. Dem har vi med fordi mange barn er der samtidig."),
     el("div", { class: "figures-wrap", tabindex: "0", role: "region", "aria-label": "DSBs 14 funksjoner" }, el("table", { class: "figures fk-critical" }, el("thead", {}, el("tr", {}, ["Funksjon", "I en kartlagt faresone", "Det vi ikke vet, eller ikke viser"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, CRITICAL.map(row)))));
 }
-const national = country => !country.network ? null : el("section", {}, el("h2", {}, "Hva de nasjonale risikoanalysene sier"),
-  el("ul", {}, el("li", {}, el("strong", {}, "Stor flom på Østlandet: "), "DSB regner med store ødeleggelser på vei og jernbane, og at de fleste i området mister strømmen i 3 til 7 dager. Viktige veier blir stengt lenge, også for nødetatene. ", outside(CRISES + "#page=45", "DSB 2019, side 44–46"), "."),
-    el("li", {}, el("strong", {}, "Kvikkleireskred i by: "), "Strøm, ekom, vann, vei og jernbane blir helt ødelagt der skredet går. Det tar inntil en måned å få de viktigste funksjonene i gang igjen. ", outside(CRISES + "#page=60", "DSB 2019, side 60–62"), "."),
-    el("li", {}, el("strong", {}, "Ekstremværet Hans i 2023: "), "Dovrebanen ble stengt mellom Hamar og Dombås, E6 gjennom Gudbrandsdalen ble stengt, og jernbanebroen Randklev bru brøt sammen. ", outside(HANS + "#page=21", "DSBs evaluering av Hans, side 21–23"), ".")),
-  el("p", { class: "soft" }, "De to første er tenkte hendelser som DSB har analysert. Hans har skjedd."));
+// DSB's own words, never retold: the page the link opens has each sentence as it stands here (tests/test_hazard_map.py holds that they are shown as quotes).
+const REPORTS = [
+  ["Stor flom på Østlandet, et tenkt tilfelle", [
+    ["Det vil bli store ødeleggelser på vei og jernbane i området, noe som vil ramme både lokaltrafikk og gjennomgangstrafikk. Det antas også at de fleste husstander i området vil miste strømtilførselen for en kortere periode (3–7 dager).", CRISES, 46],
+    ["Ødelagte veier hindrer framkommeligheten blant annet for nødetatene, og viktige veier blir stengt i lang tid på grunn av reparasjoner.", CRISES, 45]]],
+  ["Kvikkleireskred i by, et tenkt tilfelle", [["Lokalt blir kritisk infrastruktur som strøm, ekom, vann, vei og jernbane helt ødelagt, og det vil ta inntil en måned å gjenopprette de viktigste funksjonene.", CRISES, 62]]],
+  ["Ekstremværet Hans i august 2023, som har skjedd", [
+    ["Flere veier ble stengt natt til onsdag, blant annet E6 gjennom Gudbrandsdalen og E16 mellom Aurdal og Bjørgo.", HANS, 23],
+    ["Jernbanebrua Randklev bru over Gudbrandsdalslågen i Ringebu brøt sammen i kjølvannet av ekstremværet Hans og flommen i Lågen.", HANS, 23]]]];
+const national = country => !country.network ? null : el("section", {}, el("h2", {}, "Hva de nasjonale risikoanalysene sier"), el("p", { class: "soft" }, "Dette er DSBs egne ord."),
+  REPORTS.map(([name, quotes]) => [el("h3", {}, name), quotes.map(([words, report, page]) => el("blockquote", { class: "quote" }, el("p", {}, "«" + words + "»"), el("p", { class: "soft" }, outside(report + "#page=" + page, (report === HANS ? "DSBs evaluering av Hans" : "DSBs analyser av krisescenarioer 2019") + ", side " + page))))]));
 
 async function all(says) {
-  const [country, texts, build] = await Promise.all([data("farekart.json"), api("/hazard-texts").catch(notThere), api("/build")]);
+  const [country, texts, build, law] = await Promise.all([data("farekart.json"), api("/hazard-texts").catch(notThere), api("/build"), quotedRule(POWER_LAW, () => "")]);   // no link and no quote when the section is not there, or says something else now
   visit("Farekart");
   if (!country) {
     show(trailBar(), el("p", { class: "overline" }, "Farekart"), el("h1", { class: "small" }, "Skoler og sykehjem i faresoner"), el("p", { class: "soft sources" }, "Kilde: ", outside("https://temakart.nve.no/", "NVE")), el("p", {}, "Farekartet er ikke med på siden akkurat nå. Det blir laget en gang i uken. Du kan se sonene hos NVE så lenge."), el("p", {}, outside("https://temakart.nve.no/", "Åpne NVEs kart")));
@@ -302,7 +309,7 @@ async function all(says) {
     el("p", {}, el("strong", {}, "Dette må hver kommune ta stilling til: "), "Er stedene vurdert, finnes det en plan for å få alle ut, virker beredskapen når veien er stengt, og hva bør kartlegges nøyere?"),
     chooser(country, says), twoTraps(),
     el("section", {}, el("h2", {}, "Hvor de ligger"), el("p", {}, "Et sted kan ligge i flere soner."), el("ul", {}, by), countryMap(country)),
-    criticalTable(country), national(country),
+    criticalTable(country, law), national(country),
     aiPart(texts),
     el("section", {}, el("h2", {}, "Kommune for kommune"), dataTable("Antall skoler og sykehjem i hver kommune. Et høyt antall kan også bety at kommunen er stor eller godt kartlagt.", [
       { head: "Kommune", value: k => k.name, cell: k => link("farekart/" + enc(k.code), k.name) }, { head: "Skoler i sone", number: true, value: k => k.tally.school.in_any }, { head: "Sykehjem i sone", number: true, value: k => k.tally.nursing_home.in_any },

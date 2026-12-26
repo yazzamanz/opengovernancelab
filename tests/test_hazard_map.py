@@ -224,7 +224,7 @@ def test_nothing_about_one_transformer_station_leaves_the_connector(tmp_path: Pa
 
 
 def test_nobody_who_is_registered_under_their_own_name_is_taken_for_a_hospital_or_the_police():
-    names = ["KARI OG OLA NORDMANN", "BYEN SYKEHUS HF SOMATIKK", "BYEN SYKEHUS HF ADMINISTRASJON", "SYKEHUSINNKJØP HF BYEN", "BYEN POLITISTASJON", "POLITIETS FELLESTJENESTER BYEN POLITISTASJON", "NAMSFOGDEN I BYEN"]
+    names = ["KARI OG OLA NORDMANN", "BYEN SYKEHUS HF SOMATIKK", "BYEN SYKEHUS HF ADMINISTRASJON", "OSLO UNIVERSITETSSYKEHUS HF FORSKNINGSVEIEN", "SYKEHUSINNKJØP HF BYEN", "BYEN POLITISTASJON", "POLITIETS FELLESTJENESTER BYEN POLITISTASJON", "NAMSFOGDEN I BYEN"]
 
     def get(url: str) -> dict:
         code = "86.101" if "86.101" in url else "84.240"
@@ -267,11 +267,17 @@ def test_a_storm_surge_service_that_stops_is_given_time_and_a_question_too_large
     with pytest.raises(web.SourceError):   # a service that refuses is not asked more questions than before
         zones.read_surge(places, lambda a: fetch(a, "Connection refused"), 1, waited.append)
     assert asked == [12, 12, 12]
+    times = iter([0.0, 100.0, 2401.0])
+    with pytest.raises(web.SourceError, match="not answered everything after 40 minutes"):
+        zones.read_surge(places, lambda a: fetch(a, "timed out"), 1, waited.append, clock=lambda: next(times))
 
 
 def test_what_must_work_in_a_crisis_is_held_against_the_rarer_flood_and_a_town_hall_is_an_office():
     (fire, hall), _ = judged(place("brann", (300, 300), kind="fire_station"), place("rådhus", (300, 300), kind="town_hall"))
     assert (fire["hazards"]["flood"]["state"], hall["hazards"]["flood"]["state"]) == ("in", "beyond")
+
+
+POWER_LAW = re.search(r'const POWER_LAW = \["([^"]+)", "([^"]+)"\]', (ROOT / "site/portal/src/hazardmap.js").read_text("utf-8")).groups()
 
 
 def test_a_ring_is_thinned_and_cut_without_losing_what_is_inside():
@@ -288,13 +294,19 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(tmp_path / "dist")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    def words(address: str) -> str:
+    def shown(address: str) -> str:
         done = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-proxy-server", f"--user-data-dir={tmp_path / 'profile'}", "--virtual-time-budget=20000", "--dump-dom",
                                f"http://127.0.0.1:{server.server_port}/#{address}"], capture_output=True, text=True, timeout=60)
         main = done.stdout[done.stdout.index('id="view"'):]
-        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main[:main.index("</main>")])))
+        return main[:main.index("</main>")]
+
+    def words(address: str) -> str:
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", shown(address))))
     try:
         one, country = words("farekart/4032"), words("farekart")
+        page = tmp_path / "dist/index.html"
+        page.write_text(page.read_text("utf-8").replace(POWER_LAW[0], "section:2001-01-01-1:paragraf-1").replace(POWER_LAW[1], "Loven skal sikre prøving."), "utf-8")
+        with_law = shown("farekart")
         for name in ("farekart.json", "farekart/4032.json"):   # the file from the last run before the infrastructure was read
             kept = json.loads((tmp_path / "dist/data" / name).read_text("utf-8"))
             (tmp_path / "dist/data" / name).write_text(json.dumps({k: v for k, v in kept.items() if k not in ("network", "exposed", "power")}), "utf-8")
@@ -312,7 +324,11 @@ def test_the_page_never_tells_a_place_nobody_has_mapped_as_safe_and_says_so_when
     assert "1 skole og 0 sykehjem i Norge ligger i en faresone." in country and "«Ikke kartlagt» betyr ikke trygt." in country
     assert "Mangler på kartet" in one and "Hjemmet uten adresse (sykehjem)" in one and "1 skoler og sykehjem og 0 politistasjoner, rådhus og sykehus er ikke med" in country
     assert "Viktig infrastruktur: 1 brannstasjon og 0,2 km jernbane ligger i en kartlagt faresone." in one and "Vei og jernbane i faresoner" in one and "tallene er et minstemål" in one
-    assert "Kraftforsyning 3 av 7 transformatorstasjoner Vi sier ikke hvilke eller hvor." in country and "Elektroniske kommunikasjonsnett og -tjenester Vises ikke." in country and "Hva de nasjonale risikoanalysene sier" in country
+    assert "Kraftforsyning 3 av 7 transformatorstasjoner Vi sier ikke hvilke eller hvor." in country and "Elektroniske kommunikasjonsnett og -tjenester Vises ikke." in country and "Hva de nasjonale risikoanalysene sier Dette er DSBs egne ord." in country
+    assert "Grunnen er energiloven § 9-3." in country and POWER_LAW[1] not in country   # a section the build does not have is neither linked nor quoted
+    assert 'href="#section/section%3A2001-01-01-1%3Aparagraf-1"' in with_law and "sier: «Loven skal sikre prøving.»" in html.unescape(with_law)
+    said = with_law[with_law.index("Hva de nasjonale risikoanalysene sier"):].split("</section>")[0]
+    assert said.count("<blockquote") == 5 == len(re.findall(r'href="https://[^"]*dsb\.no/[^"]*\.pdf#page=\d+"', said)) and re.sub(r"<blockquote.*?</blockquote>|<h3>.*?</h3>|<[^>]+>", "", said) == "Hva de nasjonale risikoanalysene sierDette er DSBs egne ord."
     assert "1 skole i Fyresdal ligger i en faresone" in old and "Viktig infrastruktur" not in old + old_country and "1 skole og 0 sykehjem i Norge" in old_country
     assert "Farekartet er ikke med på siden akkurat nå." in without and "ligger i en faresone" not in without
 

@@ -97,17 +97,21 @@ def link(address: str | None) -> str | None:
     return address if re.fullmatch(r"https?://[^\s<>\"]+", address) else None
 
 
-def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fetch, at_once: int = 2, sleep: Callable[[float], None] = time.sleep) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
+def read_surge(points: Sequence[geo.Point], fetch: Callable[..., bytes] = web.fetch, at_once: int = 2, sleep: Callable[[float], None] = time.sleep,
+               minutes: float = 40, clock: Callable[[], float] = time.monotonic) -> dict[str, list[tuple[list[geo.Ring], dict[str, Any]]]]:
     """The storm surge areas that hold one of the points, for each level. The whole country is four gigabytes, so only these are asked for.
 
     The service stops answering a program that asks for much at once (seen twice on 26 December 2026, after some 1,400 questions). So it is asked by two at a
     time, and not for what is known: a place outside the 1000 year level is outside the 200 year level of the same climate too, and only the others are asked for that.
+    When it has not answered everything in ``minutes``, the run stops: a file without some of the areas would call places clear that are not.
     """
-    batch = 20
+    batch, until = 20, clock() + minutes * 60
 
     def requests(level: str, some: Sequence[geo.Point]) -> list[bytes]:
         """The answer. When there is none, the service is given time; and a question it runs out of time on is then asked in halves."""
         for pause in (60, 180, None):
+            if clock() > until:
+                raise web.SourceError(f"{SURGE} had not answered everything after {minutes:.0f} minutes")
             try:
                 return [request(level, some)]
             except web.SourceError as error:
