@@ -57,7 +57,7 @@ def test_the_list_is_marked_as_an_unreviewed_draft_and_says_that_the_outcomes_ar
 def test_a_workbench_is_called_built_only_when_every_case_of_it_is_walked_and_together_they_prove_every_requirement():
     walked = set(re.findall(r'async "(WB-[A-Z]\d)"', CODE))
     built = [p for p in PERSONAS if p["state"] == "built"]
-    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "skjemaeier"]
+    assert walked == {c["id"] for p in built for c in p["cases"]} and [p["id"] for p in built] == ["kommuneleder", "utreder", "horingsinstans", "stortingsradgiver", "naeringsradgiver", "skjemaeier"]
     assert {w for c in built[0]["cases"] for w in c["proves"]} == {r["id"] for r in LIST["requirements"]}
     for p in PERSONAS:
         assert p["state"] == "built" or (p["state"] == "not built" and {g["step"] for g in p["ground"]} >= {"issue", "analysis", "alternatives"}), p["id"]
@@ -134,6 +134,10 @@ FAULTS = {
     "a question picked beforehand": ('all: false, take: [], ask: []', 'all: false, take: [], ask: ["cost"]', "WB-S2", "W-04 no question"),
     "a question without the reason for it": ('p("Grunnen til å spørre: " + q.text, at);', '', "WB-S2", "a question the reader picks"),
     "a party told what to do": ('p("Rekkefølgen er ikke en rangering." + (m.texts.length ? " " + SAME_FOR_ALL : ""), "alternativer");\n    sectionReport', 'p("Rekkefølgen er ikke en rangering. Venstre bør spørre.", "alternativer");\n    sectionReport', "WB-S2", "W-12 no party is advised"),
+    "the day the act was made told as the day it applies": ('st.date ? el("span", { class: "tag" }, day(st.date)) : null, link(at + enc(r.section_id)', 'st.date ? el("span", { class: "tag" }, day(r.act_href.slice(4, 14))) : null, link(at + enc(r.section_id)', "WB-N1", "a day on the list"),
+    "a notice that says what the client must do": ('p(agency ? "Lovdataene sier ikke hva', 'p("Du må sende inn skjemaet på nytt."); p(agency ? "Lovdataene sier ikke hva', "WB-N2", "nothing but the reader's own words"),
+    "the reader's reasons sent to the client": ('if (filled(s.due)) mine(", når", s.due, "due");', 'if (filled(s.due)) mine(", når", s.due, "due"); mine("", s.why, "due");', "WB-N2", "why the reader chose this"),
+    "a form left out without a word": ('if (m.forms && forms.length && forms.length < m.forms.length)', 'if (false)', "WB-N2", "a form that is taken out"),
     "a view given beforehand": ('view: "", gives', 'view: "for", gives', "WB-H2", "W-04"),
     "the figures lost from an answer": ('if (m.figures.cost) say(m.figures.cost, "kostnad"); else p(m.figures.none, "kostnad"); for (const g of m.figures.people) say(g, "kostnad"); if', 'if', "WB-H2", "the text has the kommune's own figures"),
     "a promise on the receiver's behalf": ('"Selve høringsnotatet er ikke lest', '"Departementet vil lytte. Selve høringsnotatet er ikke lest', "WB-H2", "nothing says what the receiver will do"),
@@ -142,7 +146,7 @@ FAULTS = {
 
 def alternatives() -> list[dict]:
     """The repository's own drafts on the alternatives and for the background note, resting on a section of the small build."""
-    rows = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines() if '"id": "change-alternative-' in line or '"id": "background-' in line]
+    rows = [json.loads(line) for line in (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines() if '"id": "change-alternative-' in line or '"id": "background-' in line or '"id": "notice-' in line]
     return [{**r, "claims": [{**c, "citations": [{"citation": "Prøveloven § 1"}]} for c in r["claims"]]} for r in rows]
 
 
@@ -178,14 +182,14 @@ def runs(tmp_path_factory) -> dict:
 def test_the_cases_of_those_that_are_built_pass_on_the_page_as_it_is(runs: dict):
     code, said, out = runs["as it is"]
     assert code == 0, said
-    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHSF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-S1", "WB-S2", "WB-F1", "WB-F2")}
+    assert {r["id"]: r["verdict"] for r in out["results"] if r["id"][3] in "KUHNSF"} == {case: "ok" for case in ("WB-K1", "WB-K2", "WB-K3", "WB-K4", "WB-K5", "WB-K6", "WB-U1", "WB-U2", "WB-H1", "WB-H2", "WB-N1", "WB-N2", "WB-S1", "WB-S2", "WB-F1", "WB-F2")}
 
 
 @needs_browser
 def test_a_workbench_that_is_not_built_is_never_a_pass(runs: dict):
     _, said, out = runs["as it is"]
-    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHSF"} == {"not built"}
-    assert "14 of 20 cases pass, 0 fail, 0 not judged, 6 not built. A pass means that the task can be done, not that it helps a real reader." in said
+    assert {r["verdict"] for r in out["results"] if r["id"][3] not in "KUHNSF"} == {"not built"}
+    assert "16 of 20 cases pass, 0 fail, 0 not judged, 4 not built. A pass means that the task can be done, not that it helps a real reader." in said
 
 
 @needs_browser
@@ -271,7 +275,7 @@ def test_the_time_a_form_takes_is_told_as_an_estimate_and_only_said_to_be_missin
         return [(b["label"], b["text"]) for b in blocks if b.get("label") and "innsending" in b["text"] or "til sammen" in b["text"]], " ".join(b["text"] for b in blocks)
     timed, text = said({"minutes_electronic": 90, "minutes_paper": 120, "submissions_per_year": 40, "hours_per_year": 60.4})
     assert timed == [("Fakta", "Etaten anslår i registeret at én innsending tar 1 time 30 min elektronisk og 2 timer på papir, og at det er 40 innsendinger i året."),
-                     ("Regnestykke fra Lovgraf Norge", "Det blir omtrent 60 timer i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.")]
+                     ("Regnestykke fra Forvaltningstvilling Norge", "Det blir omtrent 60 timer i året for alle som sender inn, til sammen. Det bygger på anslagene, ikke på målinger.")]
     assert "ikke tall for" not in text and "Om anslagene for tid i registeret stemmer i dag." in text
     assert said({"minutes_electronic": 2, "submissions_per_year": 1, "hours_per_year": 0.0})[0][1][1].startswith("Det blir under 1 time i året")   # rounded to 0 by the connector, but never no time
     timed, text = said({})
@@ -476,3 +480,65 @@ def test_what_the_government_wrote_of_the_section_can_be_taken_into_both_texts()
     assert code.count('"lovforslag", "forarbeider", "dommer"]') == 2 and background("backgroundReport.LAYERS.includes('lovforslag')") is True
     told = [line for line in section_report("said()", bills=[bill]) if "Regjeringen forklarte paragrafen i Prop. 1 L" in line]
     assert len(told) == 1 and "Stortinget kan ha endret det regjeringen foreslo." in told[0]
+
+
+# --- the workbench for one who advises businesses, on the plain functions ------------------------------------------------
+
+def standing(note: str, href: str, today: str = "2026-12-24") -> list:
+    """What the note says of when the act applies: its words, the day, and which group the change belongs to."""
+    return notice(f"(() => {{ const st = clientNotice.standingOf({json.dumps(note)}, {json.dumps(href)}); return [st.words, st.date, clientNotice.groupOf(st, {json.dumps(today)}), clientNotice.whenOf(st, '2026-08-01', []).text]; }})()")
+
+
+def notice(then: str, rows=(), **more):
+    report = re.search(r"const clientNotice = .+?\n}\)\(\);\n", (ROOT / "site/portal/src/workbench_notice.js").read_text("utf-8"), re.S).group(0)
+    words = "\n".join(re.search(rf"^const {name} = .+?;$", (ROOT / "site/portal/src/lists.js").read_text("utf-8"), re.S | re.M).group(0) for name in ("minutesWords", "dayMonth", "timesWords"))
+    d = {"changes": list(rows), "forms": [], "head": None, "isLaw": True, "limits": "", "today": "2026-12-24", "texts": None, **more}
+    return background(f"(() => {{ {words}\nconst linkNote = u => /dead/.test(u) ? {{ words: 'x' }} : null;\n{report}\nconst c = clientNotice.matterOf(m, {json.dumps(d)}), v = clientNotice.empty(), letter = () => clientNotice.textOf(c, v, '2026-12-24').map(b => (b.label ? b.label + ': ' : '') + b.text); return {then}; }})()")
+
+
+def one_form(**more) -> dict:
+    return {"id": "service:brreg:1", "title": "Prøveskjema", "number": "P-1", "owner_name": "PRØVEETATEN", "audience_note": None, "organisation_forms": [], "only_with_employees": False, "industries": [], "occasions": [], "minutes_electronic": None, "minutes_paper": None, "web_address": None, "register_page": None, **more}
+
+
+@needs_node
+def test_the_day_is_the_one_behind_the_act_in_the_note_and_not_the_one_of_the_law_or_of_another_act():
+    note = "Endret ved lov 23 nov 2018 nr. 87 (ikr. 1 apr 2019 iflg. res. 15 feb 2019 nr. 125). Endres ved lov 19 juni 2026 nr. 40 (i kraft 1 jan 2027 iflg. res. 18 des 2026 nr. 2988)."
+    assert standing(note, "lov/2026-06-19-40") == [["i kraft 1 jan 2027 iflg. res. 18 des 2026 nr. 2988"], "2027-01-01", "ahead", "Endringen gjelder fra 1.1.2027. Lovdata skriver: «i kraft 1 jan 2027 iflg. res. 18 des 2026 nr. 2988»."]
+    assert standing(note, "lov/2018-11-23-87")[1:3] == ["2019-04-01", "now"]
+    assert standing(note, "lov/2026-06-19-4")[:2] == [[], None]
+
+
+@needs_node
+def test_no_day_set_no_day_given_and_more_than_one_day_are_three_different_things():
+    assert standing("Endres ved lov 20 juni 2025 nr. 106 (i kraft fra den tid Kongen bestemmer).", "lov/2025-06-20-106")[1:] == [None, "open", "Datoen er ikke satt. Lovdata skriver: «i kraft fra den tid Kongen bestemmer»."]
+    assert standing("Endret ved lov 19 juni 2026 nr. 54.", "lov/2026-06-19-54") == [[], None, "now", "Lovdata oppgir ingen egen dato for denne paragrafen. Lovens siste endring gjelder fra 1.8.2026."]
+    parts = "Endret ved lover 6 des 2019 nr. 77 (ikr. 1 jan 2020), 6 des 2019 nr. 77 (ikr. 1 jan 2021, gjelder annet ledd)."
+    assert standing(parts, "lov/2019-12-06-77")[1:] == [None, "now", "Deler av endringen har ulik dato. Lovdata skriver: «ikr. 1 jan 2020» og «ikr. 1 jan 2021, gjelder annet ledd»."]
+    assert standing(parts, "lov/2019-12-06-77", "2020-06-01")[2] == "ahead"
+
+
+@needs_node
+def test_the_notice_has_the_newest_change_and_the_older_ones_that_are_still_to_come():
+    note = "Endres ved lover 1 mai 2010 nr. 1 (i kraft fra den tid Kongen bestemmer), 2 mai 2010 nr. 2 (i kraft 1 juli 2010), 3 mai 2010 nr. 3 (i kraft 1 juli 2010)."
+    assert notice("c.told.map(x => x.id)", [act(n, note=note) for n in (3, 2, 1)]) == ["law:2010-05-03-3", "law:2010-05-01-1"]
+
+
+@needs_node
+def test_a_long_text_of_the_register_is_not_cut_and_a_dead_page_is_not_sent_to_a_client():
+    told = notice("letter()", [act(1)], forms=[one_form(audience_note="Ord " * 100, web_address="https://dead.no/x")])
+    assert "Fakta: Registeret har en lengre beskrivelse av hvem skjemaet gjelder. Den står i kilden." in told and not any("side hos etaten" in line or "Ord Ord" in line for line in told)
+    told = notice("letter()", [act(1)], forms=[one_form(audience_note="Alle bønder", web_address="https://etat.no/x", only_with_employees=True)])
+    assert "Fakta: Registeret skriver at skjemaet gjelder: «Alle bønder» Det gjelder bare dem som har ansatte." in told and "Fakta: Skjemaet har en side hos etaten." in told
+
+
+@needs_node
+def test_the_choice_decides_which_text_it_is():
+    first = [notice(f"(v.choice = '{way}', letter()[0])", [act(1)], forms=[one_form()]) for way in ("", "warn", "wait", "ask", "simplify")]
+    assert first == ["KUNDEVARSEL (UTKAST)"] * 3 + ["SPØRSMÅL TIL ETATEN (UTKAST)", "FORSLAG TIL ETATEN (UTKAST)"]
+
+
+@needs_node
+def test_missing_forms_and_missing_changes_are_told_as_what_they_are():
+    assert "Vi har ikke data om skjemaene nå." in notice("letter()", [act(1)], forms=None)
+    assert "Ingen skjemaer i Oppgaveregisteret oppgir paragrafen som hjemmel." in notice("letter()", [act(1)])
+    assert "Endringer av paragrafer i forskrifter er ikke med i dataene." in notice("letter()", changes=None, isLaw=False)

@@ -297,4 +297,9 @@ def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figur
     drawn = render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [row]})
     assert [" ".join(text(p).split()) for p in find(drawn, "p") if p["attrs"].get("id") == "k-ki-vedtak"] == [words] and words in drawn["attrs"]["data-short"]
     assert plainpages._council_unread(told) == words
+    class Pages:
+        def web(self, address: str, words: str) -> str:
+            return words
+    body = " ".join(plainpages._brief(Pages(), row, "Prøvestad"))
+    assert body.index("Litt flere eldre, og et bygg som koster mye") < body.index("Vi fikk ikke lest") < body.index("innbyggere over 80 år i dag")   # under the headline, as in the app
     assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))

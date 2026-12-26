@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ogl_publish.api import BACKGROUND_QUESTIONS, BACKGROUND_WAYS, CHANGE_ALTERNATIVES, NORWEGIAN, NORWEGIAN_SHORT, Api
+from ogl_publish.api import BACKGROUND_QUESTIONS, BACKGROUND_WAYS, CHANGE_ALTERNATIVES, NOTICE_QUESTIONS, NOTICE_WAYS, NORWEGIAN, NORWEGIAN_SHORT, Api
 from ogl_publish.export import export
 from ogl_publish.store import load
 from test_kommune_brief import with_briefs
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMED = "model text: every draft on an alternative is for or against one the workbench has, and is marked as a proposal"
 ONE_MARK = "model text: both sides of an alternative have the same model and day, since one mark stands for the two"
 
-ONE_QUESTION = "model text: a question to the minister is one question"
+ONE_QUESTION = "model text: a question to the minister or an agency is one question"
 
 
 def failed(build) -> set[str]:
@@ -31,8 +31,8 @@ def failed(build) -> set[str]:
 
 def test_the_repository_has_both_sides_of_every_alternative_and_no_figure_in_them():
     rows = alternatives()
-    assert {r["id"] for r in rows} == {f"{start}-{kind}-{side}" for start, kinds in (("change-alternative", CHANGE_ALTERNATIVES), ("background-way", BACKGROUND_WAYS)) for kind in kinds for side in ("for", "against")} | {
-        f"background-question-{kind}" for kind in BACKGROUND_QUESTIONS}
+    assert {r["id"] for r in rows} == {f"{start}-{kind}-{side}" for start, kinds in (("change-alternative", CHANGE_ALTERNATIVES), ("background-way", BACKGROUND_WAYS), ("notice-way", NOTICE_WAYS)) for kind in kinds for side in ("for", "against")} | {
+        f"background-question-{kind}" for kind in BACKGROUND_QUESTIONS} | {f"notice-question-{kind}" for kind in NOTICE_QUESTIONS}
     assert all(r["review_status"] == "unreviewed" and r["kind"] == "proposal" and not any(ch.isdigit() for c in r["claims"] for ch in c["text"]) for r in rows)
 
 
@@ -73,6 +73,8 @@ def test_a_build_without_them_says_so(tmp_path: Path):
     assert status == 404 and "no text on alternatives" in body["error"]["message"]
     status, body = Api(database).answer("GET", "/v1/background-texts", "")
     assert status == 404 and "no text for a background note" in body["error"]["message"]
+    status, body = Api(database).answer("GET", "/v1/notice-texts", "")
+    assert status == 404 and "no text for a notice" in body["error"]["message"]
     export(database, tmp_path / "dist")
     assert not (tmp_path / "dist/data/change_alternatives.json").exists()
 
@@ -90,6 +92,18 @@ def test_the_texts_for_the_background_note_are_the_same_in_the_route_and_the_fil
     assert json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_background_texts"] is True
     if NODE is not None:
         (answer,), _ = run_reader(tmp_path / "dist", [("/background-texts", {})])
+        assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
+
+
+def test_the_texts_for_the_notice_are_the_same_in_the_route_and_the_file(tmp_path: Path):
+    database = load(with_briefs(tmp_path, *alternatives()).write(tmp_path / "builds"), tmp_path / "served")
+    export(database, tmp_path / "dist")
+    body = get(Api(database), "/v1/notice-texts")
+    assert [r["id"] for r in body["data"]["ways"]] == list(NOTICE_WAYS) and [r["id"] for r in body["data"]["questions"]] == list(NOTICE_QUESTIONS)
+    assert all(q["text"].endswith("?") and q["sections"] and q["review_status"] == "unreviewed" for q in body["data"]["questions"]) and all(c in NORWEGIAN and c in NORWEGIAN_SHORT for c in body["caveats"])
+    assert json.loads((tmp_path / "dist/data/notice_texts.json").read_text("utf-8")) == body["data"] and json.loads((tmp_path / "dist/data/build.json").read_text("utf-8"))["has_notice_texts"] is True
+    if NODE is not None:
+        (answer,), _ = run_reader(tmp_path / "dist", [("/notice-texts", {})])
         assert answer["ok"] and all(answer["body"][k] == body[k] for k in ("data", "build", "caveats", "caveats_nb", "provenance", "statements"))
 
 

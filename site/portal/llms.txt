@@ -1,4 +1,4 @@
-# Lovgraf Norge
+# Forvaltningstvilling Norge
 
 > An open knowledge graph over Norwegian laws and central regulations, section by section, with what refers to what, change history, decisions in Stortinget, reporting forms, draft lists of the services and duties of kommuner, and cost and users per kommune. A private initiative and an open-source project; not a service from a public body. Language of the content: Norwegian (bokmål).
 

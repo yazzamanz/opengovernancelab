@@ -27,7 +27,7 @@ def test_a_quote_is_found_over_line_breaks_and_not_when_a_word_is_changed():
 
 @needs_node
 @pytest.mark.parametrize("robots, path, may", [
-    ("", "/a", True), ("User-agent: *\nDisallow: /", "/a", False), ("User-agent: *\nDisallow:", "/a", True), ("User-agent: *\nDisallow: /a\nAllow: /a/b", "/a/b/c", True),
+    ("", "/a", True), ("User-agent: *\nDisallow: /", "/a", False), ("\ufeffUser-agent: *\nDisallow: /", "/a", False), ("User-agent: *\nDisallow:", "/a", True), ("User-agent: *\nDisallow: /a\nAllow: /a/b", "/a/b/c", True),
     ("User-agent: other\nDisallow: /", "/a", True), ("User-agent: *\nDisallow: /*.pdf$", "/x/y.pdf", False), ("User-agent: opengovernancelab\nDisallow: /b\n\nUser-agent: *\nDisallow: /", "/a", True)])
 def test_robots_txt_is_obeyed(robots, path, may):
     assert ask(f"m.allowed({json.dumps(robots)}, {json.dumps(path)})") is may

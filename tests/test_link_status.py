@@ -221,6 +221,7 @@ def test_robots_txt_is_read_with_its_stars_and_the_longest_rule_decides(path, al
 
 def test_robots_txt_can_name_this_program_and_more_than_one_at_a_time():
     assert not link_status.Rules(f"User-agent: x\nUser-agent: {link_status.AGENT}\nDisallow: /\n\nUser-agent: *\nAllow: /").allows(A)
+    assert not link_status.Rules("\ufeffUser-agent: *\nDisallow: /").allows(A)   # innsynpluss.onacos.no writes it so (seen 25 December 2026): the mark hid the first rule
     assert link_status.Rules("").allows(A) and link_status.Rules("User-agent: *\nDisallow:").allows(A)
 
 

@@ -91,8 +91,8 @@ function documentHere() {
 }
 function sourceLine() {
   const pill = document.getElementById("status"), plain = plainAddress(location.hash, documentHere());
-  return "Kilde: Lovgraf Norge, " + hereIs() + (plain ? " · vanlig side som en KI-assistent kan åpne: " + plain : "") + " · kopiert " + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? " · " + pill.textContent : "") +
-    ". Lovgraf Norge er et privat initiativ og ikke en offentlig tjeneste. Utdraget viser det som står i åpne kilder og i prosjektets egne utkast. Det som er merket «Ikke validert», har ingen fagperson gått gjennom. Utdraget er ikke en juridisk vurdering.";
+  return "Kilde: Forvaltningstvilling Norge, " + hereIs() + (plain ? " · vanlig side som en KI-assistent kan åpne: " + plain : "") + " · kopiert " + new Date().toLocaleDateString("nb-NO") + (pill && !pill.hidden ? " · " + pill.textContent : "") +
+    ". Forvaltningstvilling Norge er et privat initiativ og ikke en offentlig tjeneste. Utdraget viser det som står i åpne kilder og i prosjektets egne utkast. Det som er merket «Ikke validert», har ingen fagperson gått gjennom. Utdraget er ikke en juridisk vurdering.";
 }
 function noteText() { return asText(view) + "\n\n" + sourceLine() + "\n\nOm dataene:\n" + asText(document.getElementById("foot")); }
 function noteHtml() {
@@ -110,7 +110,7 @@ function noteHtml() {
   return [...copy.childNodes].map(n => writer.serializeToString(n)).join("");
 }
 const ASSISTANT_RULES = [
-  "Du får et utdrag fra Lovgraf Norge, en åpen kunnskapsgraf over norsk regelverk. Følg disse reglene når du bruker det:",
+  "Du får et utdrag fra Forvaltningstvilling Norge, en åpen kunnskapsgraf over norsk regelverk. Følg disse reglene når du bruker det:",
   "1. Bygg på utdraget. Når jeg spør om noe som ikke står der, sier du at det ikke står i utdraget, i stedet for å gjette.",
   "2. Behold merkingen [Ikke validert] når du gjengir noe som har den. Det er utkast som ingen fagperson har gått gjennom.",
   "3. Tall gjelder det utdraget sier at de gjelder, ofte et helt tjenesteområde og ikke en paragraf. Kall ikke et lavere tall en innsparing.",
@@ -159,13 +159,13 @@ function takeAway(name) {
   const brief = el("button", { type: "button", class: "primary" }, "Kopier utdrag og oppgave");
   brief.addEventListener("click", async () => {
     const asked = [task.value, own.value.trim()].filter(Boolean).join(" ") || "Vent på spørsmålet mitt.";
-    const text = ASSISTANT_RULES.join("\n") + "\n\nOppgaven min: " + asked + "\n\n===== UTDRAG FRA LOVGRAF NORGE =====\n\n" + noteText() + "\n\n===== SLUTT PÅ UTDRAGET =====";
+    const text = ASSISTANT_RULES.join("\n") + "\n\nOppgaven min: " + asked + "\n\n===== UTDRAG FRA FORVALTNINGSTVILLING NORGE =====\n\n" + noteText() + "\n\n===== SLUTT PÅ UTDRAGET =====";
     done(await toClipboard(text), text, "Kopiert, " + number(text.length) + " tegn" + (text.length > 30000 ? ". Utdraget er langt, og noen assistenter tar ikke imot så mye om gangen" : "") + ". Lim inn i assistenten du bruker.");
   });
   const panel = el("details", {}, el("summary", {}, "Til KI-assistenten din"),
     el("p", {}, "Du får utdraget fra denne siden med regler for assistenten først, og oppgaven din. Lim det inn i Copilot, Gemini, ChatGPT eller den assistenten virksomheten din har godkjent."),
     el("p", {}, el("label", { for: "assistent-oppgave" }, "Hva vil du ha hjelp til?"), task), el("p", {}, el("label", { for: "assistent-egen" }, "Egne ord"), own), el("p", {}, brief),
-    el("p", { class: "soft" }, "Lovgraf Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
+    el("p", { class: "soft" }, "Forvaltningstvilling Norge sender ingenting til noen assistent, og skriver ingen svar. Det assistenten svarer, må du selv holde opp mot kilden: den kan ta feil. ", link("assistant", "Slik bruker du det")));
   const box = el("section", { class: "takeaway", id: "ta-med", tabindex: "-1", "aria-label": "Ta med videre" }, el("p", { class: "overline" }, "Ta med videre"), el("p", {}, note, " ", all), panel, said, byHand);
   // Last on the page (the owner, 22 Dec 2026: what the reader needs to decide comes first). It stood right under the
   // heading on every page, before the page's own content.
@@ -175,8 +175,8 @@ async function assistantView() {
   const body = await api("/build").catch(() => null);
   visit("KI-assistent");
   const here = FOLDER;
-  show(trailBar(), el("p", { class: "overline" }, "Ta med videre"), el("h1", { class: "small" }, "Bruk Lovgraf Norge sammen med KI-assistenten din"),
-    el("p", { class: "lead" }, "Mange har en KI-assistent på jobben: Copilot, Gemini, ChatGPT eller en annen. Lovgraf Norge skriver ingen svar selv, men hver side kan kopieres som et utdrag assistenten kan bygge på, med kilde, forbehold og merkingen «Ikke validert» i behold."),
+  show(trailBar(), el("p", { class: "overline" }, "Ta med videre"), el("h1", { class: "small" }, "Bruk Forvaltningstvilling Norge sammen med KI-assistenten din"),
+    el("p", { class: "lead" }, "Mange har en KI-assistent på jobben: Copilot, Gemini, ChatGPT eller en annen. Forvaltningstvilling Norge skriver ingen svar selv, men hver side kan kopieres som et utdrag assistenten kan bygge på, med kilde, forbehold og merkingen «Ikke validert» i behold."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Slik gjør du"),
       el("ol", { class: "list" },
         el("li", {}, el("strong", {}, "Finn siden. "), "For eksempel ", link("lab", "lovlaben"), " for en paragraf, eller ", link("kommune", "kommunens oppgaver"), " for din kommune."),
@@ -186,7 +186,7 @@ async function assistantView() {
     el("section", { class: "group" }, el("h2", { class: "small" }, "Reglene assistenten får"), el("ul", { class: "list" }, ASSISTANT_RULES.slice(1).map(r => el("li", {}, r.replace(/^\d+\. /, ""))))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Det du bør vite"),
       el("ul", { class: "list" },
-        el("li", {}, "Lovgraf Norge sender ingenting til noen assistent. Det er du som limer inn, i den assistenten du eller virksomheten din har valgt."),
+        el("li", {}, "Forvaltningstvilling Norge sender ingenting til noen assistent. Det er du som limer inn, i den assistenten du eller virksomheten din har valgt."),
         el("li", {}, "En assistent kan ta feil, også når den har fått utdraget. En assistent som bare henter adresser, får ikke opp en adresse med #, fordi innholdet lages i nettleseren. Gi den adressen til den vanlige siden i stedet: den står i kildelinjen når du kopierer."),
         el("li", {}, "Det du selv skriver til assistenten, følger assistentens egne vilkår. Skriv ikke taushetsbelagte opplysninger i en assistent som ikke er godkjent for det."))),
     el("section", { class: "group" }, el("h2", { class: "small" }, "For assistenter og verktøy som kan hente filer"),
@@ -196,7 +196,7 @@ async function assistantView() {
 }
 // ---- how to contribute (people and their agents): the portal points at the repository, where the instructions live ----
 const AGENT_BRIEF = [
-  "Du skal bidra til det åpne prosjektet Open Governance Lab (portalen Lovgraf Norge), på mine vegne og med min GitHub-konto.",
+  "Du skal bidra til det åpne prosjektet Open Governance Lab (portalen Forvaltningstvilling Norge), på mine vegne og med min GitHub-konto.",
   "1. Les AGENTS.md i " + REPO + " og følg den til punkt og prikke. Reglene i punkt 4 kan ikke fravikes.",
   "2. Velg én åpen sak med merkelappen agent-ready som ingen har tatt, og skriv i saken at du tar den.",
   "   Er jeg ikke logget inn på GitHub: kjør gh auth login --web og vis meg koden jeg skal skrive inn. Har jeg ingen konto, ber du meg lage en på github.com/signup. Du lager den ikke for meg.",
@@ -214,8 +214,8 @@ async function contributeView() {
   text.value = AGENT_BRIEF;
   copy.addEventListener("click", async () => { const ok = await toClipboard(AGENT_BRIEF); said.replaceChildren(ok ? " Kopiert. Lim det inn i kodeagenten din." : " Nettleseren ville ikke kopiere. Merk teksten under og kopier selv."); if (!ok) { text.focus(); text.select(); } });
   const out = (path, words) => el("a", { href: REPO + path, rel: "noopener" }, words);
-  show(trailBar(), el("p", { class: "overline" }, "Åpent prosjekt"), el("h1", { class: "small" }, "Bidra til Lovgraf Norge"),
-    el("p", { class: "lead" }, "Lovgraf Norge er åpen kildekode. Du kan si fra om det som er feil, gå gjennom utkastene hvis du kjenner fagfeltet, eller levere en oppgave fra sakslisten, selv eller med kodeagenten din."),
+  show(trailBar(), el("p", { class: "overline" }, "Åpent prosjekt"), el("h1", { class: "small" }, "Bidra til Forvaltningstvilling Norge"),
+    el("p", { class: "lead" }, "Forvaltningstvilling Norge er åpen kildekode. Du kan si fra om det som er feil, gå gjennom utkastene hvis du kjenner fagfeltet, eller levere en oppgave fra sakslisten, selv eller med kodeagenten din."),
     el("section", { class: "group" }, el("h2", { class: "small" }, "Si fra, med eller uten bilder"),
       el("ul", { class: "list" },
         el("li", {}, el("a", { href: "#feedback" }, "Skjemaet her på siden"), " tar imot en melding uten konto. Velg hvilket område den gjelder. Mener du at noe i innholdet er feil, må du legge ved en lenke til kilden som viser det."),
@@ -255,7 +255,7 @@ function headingText(h) {
 function arrived(name) {
   const h = view.querySelector("h1");
   if (h) { if (!h.id) h.id = "side-tittel"; view.setAttribute("aria-labelledby", h.id); } else view.removeAttribute("aria-labelledby");
-  document.title = name && h && headingText(h) ? headingText(h) + " – Lovgraf Norge" : SITE_TITLE;
+  document.title = name && h && headingText(h) ? headingText(h) + " – Forvaltningstvilling Norge" : SITE_TITLE;
 }
 const ANCHORS = ["bruk"];   // a place on the front page that old links point to
 // The menu names the five things the data holds and the two tools (issue #297). Every address the page knows belongs to
@@ -292,7 +292,7 @@ const MENU_OF = {
   "law-decisions": "stortinget",
   lover: "lover",
   "more-duties": "kommune",
-  "mulige-feil": "lover",
+  "mulige-feil": "feil",
   "om-dataene": "om",
   "om-prosjektet": "prosjektet",
   "outdated-references": "lover",
@@ -360,7 +360,7 @@ function route() {
   const [name, ...rest] = location.hash.replace(/^#/, "").split("/");
   const args = rest.map(decodeURIComponent);
   // A workbench stands under the menu item of what it is about. The feedback form lies under the view that is shown, which keeps its mark.
-  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", paragraf: "lab" }[args[0]] || name : name);
+  if (name !== "feedback") markMenu(name === "arbeidsbenk" ? { skjema: "forms", horing: "horinger", stortinget: "law-decisions", naering: "forms", paragraf: "lab" }[args[0]] || name : name);
   if (name === "utforsk") { exploreView.open(args[0]); return; }  // the full-screen view lies over the page; every other address closes it
   exploreView.close();
   if (name === "feedback") {

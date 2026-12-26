@@ -4,7 +4,7 @@
 // and never says what a change will cost. What AI says for and against each kind of alternative is the same for every section and comes
 // from the build (/v1/change-alternatives); beside it stands what the data holds of this one.
 const sectionReport = (() => {
-  const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Lovgraf Norge", DUTY = "Mulig plikt, ikke validert", READ = "Analyse fra KI", PROPOSAL = "Forslag fra KI", OWN = "Vår tekst";
+  const FACT = "Fakta", FOUND = "Funnet av et program", SUM = "Regnestykke fra Forvaltningstvilling Norge", DUTY = "Mulig plikt, ikke validert", READ = "Analyse fra KI", PROPOSAL = "Forslag fra KI", OWN = "Vår tekst";
   const WAYS = [["same", "Ingen endring"], ["change", "Endre regelen"], ["guidance", "Veiledning"], ["money", "Penger"], ["agreement", "Avtale med kommunene"], ["narrower", "En smalere regel"]];
   const NAMED = 30, MANY = 20;   // so many names in one sentence of the text, and so many kommuner before a spread is worked out
   const SAME_FOR_ALL = "Det KI har skrevet om for og mot, er det samme for alle paragrafer, og er skrevet for regler som gjelder kommuner.";
@@ -62,7 +62,7 @@ const sectionReport = (() => {
       const years = [...new Set(lines.map(l => l.year))], net = lines.reduce((n, l) => n + l.net, 0);
       if (years.length === 1 && lines.every(l => l.net !== null)) short.push(st(SUM, "Kommunene brukte til sammen " + kroner(net) + " netto på " + (areas.length === 1 ? "tjenesteområdet" : "tjenesteområdene") + " paragrafen er koblet til, i " + years[0] + ".", [kostra(lines[0])]));
       return { n: lines.length, lead: short.length ? kroner(net) : "", says, short, rows: areas.map(a => ({ text: a.label, sub: a.cost_lines.length ? "kommune for kommune" : "vi har ikke regnskapstall for området", hash: "service-area/" + enc(a.id) })),
-        note: "Et beløp per innbygger er hele utgiften delt på innbyggerne i aldersgruppen, også når andre bruker tjenesten. Tallene gjelder hele tjenesteområdet i kommunenes regnskap, ikke paragrafen. Lovgraf Norge har koblet området til paragrafen, og ingen fagperson har validert koblingen. Tallene sier ikke hvorfor kommunene er ulike.",
+        note: "Et beløp per innbygger er hele utgiften delt på innbyggerne i aldersgruppen, også når andre bruker tjenesten. Tallene gjelder hele tjenesteområdet i kommunenes regnskap, ikke paragrafen. Forvaltningstvilling Norge har koblet området til paragrafen, og ingen fagperson har validert koblingen. Tallene sier ikke hvorfor kommunene er ulike.",
         none: areas.length ? "Paragrafen er koblet til " + joined(areas.map(a => "«" + a.label + "»")) + ", men vi har ikke regnskapstall for det." : "Paragrafen er ikke koblet til et tjenesteområde med regnskapstall. Vi kan derfor ikke si hva kommunene bruker." }; });
     add("krav", "krav i rundskriv, funnet av KI", d.circulars, rows => { const of = (key, words) => { const n = rows.filter(r => r.stands_in === key).length; return n ? words(number(n)) : null; };
       return { n: rows.length, short: [], rows: rows.map(r => ({ text: r.asks, sub: "«" + r.quote + "»", url: r.read_from })), says: byMaker(rows).map((g, i) => st(READ, "KI har funnet " + number(g.rows.length) + " krav til kommunene i rundskriv som handler om paragrafen." + (i ? "" : " " + [of("law", n => n + " står også i loven"), of("sharper", n => n + " går lenger enn lovens ord"), of("circular", n => n + " fant KI ikke i loven"), of("elsewhere", n => n + " bygger på en annen lov"), of("models_differ", n => n + " er to KI-modeller uenige om")].filter(Boolean).join(", ") + "."),
@@ -214,10 +214,15 @@ function sectionChoice(altsOf, legend, few) {
   }
   return { draw, box, clear: () => { says.textContent = ""; } };
 }
+// What AI says for and against one way, in AI's frame. Nothing where AI has not written it.
+function sectionSides(m, title, text) {
+  const side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
+  return text ? kiBlock("proposal", text, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", text.for), side("Taler mot", text.against)) : null;
+}
 // One kind of alternative: what AI says for and against, then what the data holds of this section, then the reader's own reasons.
 function sectionWay(ui, { m, key, title, text, ground, noGround, own }) {
-  const { field, tick, ownPart, statement } = ui, get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; }, side = (word, claims) => [el("h4", {}, word), el("ul", { class: "wb-claims" }, claims.map(c => el("li", {}, c.text, workbench.sourcesOf(sectionReport.claimRefs(c, m)))))];
-  return el("article", { class: "wb-alt" }, el("h3", {}, title), own, text ? kiBlock("proposal", text, { about: "til hva som taler for og mot: " + lowerFirst(title) }, side("Taler for", text.for), side("Taler mot", text.against)) : null,
+  const { field, tick, ownPart, statement } = ui, get = k => () => ui.s.ways[key][k], set = k => v => { ui.s.ways[key][k] = v; };
+  return el("article", { class: "wb-alt" }, el("h3", {}, title), own, sectionSides(m, title, text),
     el("h4", {}, "Om denne paragrafen"), ground.length ? el("ul", { class: "wb-facts" }, ground.map(f => statement(f))) : el("p", {}, noGround),
     el("details", {}, el("summary", {}, "Skriv hva dere mener taler for og mot"), ownPart(title, field("Hva taler for?", get("gives"), set("gives"), "alt-" + key, 2), field("Hva taler mot?", get("costs"), set("costs"), "alt-" + key, 2))),
     tick("Ta med i teksten", () => !ui.s.out.includes(key), on => { ui.s.out = on ? ui.s.out.filter(x => x !== key) : [...ui.s.out, key]; }, "alternativer", "Ta med i teksten: " + title));
@@ -250,5 +255,5 @@ async function sectionBench(id) {
   return workbench.bench({ key: "paragraf." + id, m, areas: [], first: sectionReport.empty, parts, textOf: sectionReport.textOf, missingOf: sectionReport.missingOf, into: "høringsnotatet eller saksbehandlingssystemet", pick: "",
     nameOf: () => m.title, tidy: s => { s.out = s.out.filter(x => ways.includes(x)); s.skip = s.skip.filter(x => m.layers.some(l => l.id === x)); if (s.choice && !sectionReport.alternativesOf(s).some(a => a.id === s.choice && a.on)) s.choice = ""; },
     redraw: (ui, where) => { if (["alt-own", "alternativer"].includes(where)) drawChoice(ui); }, filled: ui => { choice.clear(); drawChoice(ui); }, visited: "Utredning: " + short(m.name, 24), bodies: found.bodies,
-    heads: () => [el("p", {}, link("arbeidsbenk/paragraf", "Velg en annen paragraf"), " · ", link("section/" + enc(id), "Paragrafen i Lovgraf Norge"), " · ", link("lab/" + enc(id), "Lovlaben")), el("p", { class: "overline" }, "Arbeidsbenk · utredning"), el("h1", { class: "small" }, "Hvem blir berørt, og hva kan dere gjøre i stedet?"), el("p", { class: "lead" }, m.name + (m.own ? ": " + m.own : ""))] });
+    heads: () => [el("p", {}, link("arbeidsbenk/paragraf", "Velg en annen paragraf"), " · ", link("section/" + enc(id), "Paragrafen i Forvaltningstvilling Norge"), " · ", link("lab/" + enc(id), "Lovlaben")), el("p", { class: "overline" }, "Arbeidsbenk · utredning"), el("h1", { class: "small" }, "Hvem blir berørt, og hva kan dere gjøre i stedet?"), el("p", { class: "lead" }, m.name + (m.own ? ": " + m.own : ""))] });
 }
