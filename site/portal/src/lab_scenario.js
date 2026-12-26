@@ -3,7 +3,7 @@
 // number for all terms, or one for each term with "_" between. Lovlab shows the value furthest from today and sends the code on as it came.
 // Which sections a choice touches is an AI model's reading (/scenario-laws), unreviewed. Nothing here says what a choice would cost or lead to.
 const labScenario = (() => {
-  const GROUPS = [["change", "Reglene må endres, slik KI leser dem", "må endres"], ["treaty", "En internasjonal avtale setter grenser", "er bundet av en internasjonal avtale"], ["yearly", "Stortinget bestemmer det hvert år", "følger Stortingets årlige vedtak"], ["today", "Dagens regler åpner for det", "åpner for det i dag"]];
+  const GROUPS = [["change", "Reglene må endres, slik KI leser dem", "må endres"], ["may_change", "Reglene må kanskje endres, slik KI leser dem", "må kanskje endres"], ["treaty", "En internasjonal avtale setter grenser, slik KI leser reglene", "er bundet av en internasjonal avtale"], ["yearly", "Stortinget bestemmer det hvert år, slik KI leser reglene", "følger Stortingets årlige vedtak"], ["today", "Dagens regler åpner for det, slik KI leser dem", "åpner for det i dag"]];
   const GOALS = [["needs", "Grunnleggende behov"], ["resources", "Statens ressurser"], ["environment", "Miljøet"], ["trade", "Verden og handel"], ["value", "Verdiskaping"], ["tools", "Verktøy for alle fem: åpen KI, programvare og roboter"], [null, "Andre valg"]];
   const AMOUNT = /^-?\d+(\.\d+)?$/;
   // The code read: { world, kommune, asked: [{ choice, values }], unread: [what could not be read] }, or null when it is no code at all.
@@ -33,8 +33,12 @@ const labScenario = (() => {
     return { known, unknown };
   }
   const sectionsIn = (rows, group) => new Set(rows.flatMap(c => c.laws).filter(l => l.law_group === group).map(l => l.section_id)).size;
-  const amount = (v, unit) => v.toLocaleString("nb-NO", { maximumFractionDigits: 2 }) + (unit ? " " + unit : "");
-  const valueWords = c => !c.unit ? "" : "I dag: " + amount(c.today, c.unit) + ". I scenarioet: " + (new Set(c.values).size > 1 ? "opptil " + amount(c.value, c.unit) + ", og det skifter fra periode til periode." : amount(c.value, c.unit) + ".");
+  // The simulator's own numbers, and said to be so: where it starts is a premise, not a measured figure. A difference from today has no start to show.
+  function valueWords(c) {
+    if (!c.unit) return "";
+    const difference = c.shown === "from_today", words = v => (difference && v > 0 ? "+" : "") + (c.shown === "percent" ? v * 100 : v).toLocaleString("nb-NO", { maximumFractionDigits: 2 }) + " " + c.unit + (difference ? " sammenlignet med i dag" : "");
+    return (difference ? "" : "Simulatoren starter på " + words(c.today) + ". Det er ikke et målt tall. ") + (new Set(c.values).size > 1 ? "I scenarioet skifter det fra periode til periode, og går lengst til " : "I scenarioet: ") + words(c.value) + ".";
+  }
   const nameOf = l => docName(l.document_title, l.document_short_title) + " " + sectionName(l.section_number);
 
   // One line first: how many sections must change, and what the rest is.
@@ -46,7 +50,7 @@ const labScenario = (() => {
     const own = sectionOwnTitle(l.section_number, l.section_title);
     const tries = (kept.find(k => k.id === l.section_id) || {}).tries;
     return el("li", { class: "lab-effect" + (l.law_group === "change" ? " lab-break" : "") }, el("div", {}, el("strong", {}, link("section/" + enc(l.section_id), nameOf(l))), own ? ": " + own : ""), l.in_force_state === "not_in_force" ? el("p", {}, el("span", { class: "tag strong" }, "Vedtatt, men gjelder ikke ennå")) : null, el("p", {}, (l.document_kind === "law" ? "Loven" : "Forskriften") + " sier: «" + l.quote + "»"), el("p", {}, el("strong", {}, "KI: "), l.why),
-      el("p", { class: "not-in-note" }, link("lab/" + enc(l.section_id), l.law_group === "change" ? "Skriv en ny ordlyd" : "Åpne paragrafen i laben"), tries ? " (du har " + number(tries) + " forsøk)" : ""));
+      el("p", { class: "not-in-note" }, link("lab/" + enc(l.section_id), ["change", "may_change"].includes(l.law_group) ? "Skriv en ny ordlyd" : "Åpne paragrafen i laben"), tries ? " (du har " + number(tries) + " forsøk)" : ""));
   }
   function choiceBox(c, kept) {
     const groups = GROUPS.map(([g, title]) => [title, c.laws.filter(l => l.law_group === g)]).filter(([, laws]) => laws.length);
@@ -59,7 +63,7 @@ const labScenario = (() => {
       ? [["up", "mer", c.most], ["down", "mindre", c.least]].filter(([way]) => c.laws.some(l => l.direction === way)).flatMap(([, words, to], i) => [i ? " · " : "", el("a", { href: "#lab/scenario/" + enc(world + "1:" + c.choice + "=" + to), "aria-label": c.title + ", " + words }, words)])
       : link("lab/scenario/" + enc(world + "1:" + c.choice), "se reglene"))));
     const tied = choices.filter(c => c.laws.length), country = tied.filter(c => c.world === "n"), local = tied.filter(c => c.world === "k");
-    return [el("p", { class: "lead" }, "Velg noe du vil endre. Laben viser hvilke paragrafer som må endres, og hva reglene åpner for allerede i dag."),
+    return [el("p", { class: "lead" }, "Velg noe du vil endre. Da ser du hvilke paragrafer KI mener berøres, og om de må endres. Listen er ikke komplett."),
       el("section", { class: "group" }, el("h2", { class: "small" }, "For landet"), GOALS.map(([goal, title]) => [title, country.filter(c => (c.goal || null) === goal)]).filter(([, rows]) => rows.length).map(([title, rows]) => [el("h3", {}, title), list("n", rows)])),
       local.length ? el("section", { class: "group" }, el("h2", { class: "small" }, "For kommunene"), list("k", local)) : null];
   }
@@ -72,11 +76,11 @@ const labScenario = (() => {
       el("h1", { class: "small" }, "Hvilke regler må endres?"),
       code && !given ? el("p", { class: "error" }, "Vi kunne ikke lese scenarioet i lenken. Velg noe under i stedet.") : null,
       unknown.length ? el("p", { class: "error" }, "Dette i lenken kjenner vi ikke, så det er ikke med: " + unknown.join(", ") + ".") : null,
-      given && known.length ? [el("p", { class: "lead" }, summary(known))] : given && !unknown.length ? el("p", {}, "Scenarioet er likt dagens kurs, så ingen regler må endres.") : null,
-      first ? el("p", { class: "soft" }, "KI har lest hvilke paragrafer valgene berører (" + first.generated_by.model + " " + first.generated_by.version + ", " + day(first.written_on) + "). ", notReviewed(), " Listen er ikke komplett.") : null,
+      given && known.length ? [el("p", { class: "lead" }, summary(known))] : given && !unknown.length ? el("p", {}, "Scenarioet er likt dagens kurs i simulatoren, så det er ingen endring å se på.") : null,
+      first ? el("p", { class: "soft" }, "KI har lest hvilke paragrafer valgene berører (" + first.generated_by.model + " " + first.generated_by.version + ", " + day(first.written_on) + "). ", notReviewed(), " Listen er ikke komplett. Tallene for valgene er simulatorens egne, ikke målte tall.") : null,
       given ? known.map(c => choiceBox(c, kept)) : null,
       given && known.length ? el("p", {}, link("lab/scenario", "Velg noe annet")) : startPage(choices));
     foot(body);
   }
-  return { read, touched, summary, open };
+  return { read, touched, summary, valueWords, open };
 })();

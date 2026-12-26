@@ -4,12 +4,13 @@
    "world": "n",
    "choice": "oil",
    "title": "Olje og gass",
-   "unit": "leting og utbygging, 1 = som ventet",
+   "unit": "% av leting og utbygging som er ventet",
    "goal": "resources",
    "today": 1,
    "least": 0,
    "most": 2,
-   "course": null
+   "course": null,
+   "shown": "percent"
   },
   {
    "world": "n",
@@ -29,7 +30,8 @@
     1.2,
     1.2,
     1.2
-   ]
+   ],
+   "shown": null
   },
   {
    "world": "n",
@@ -49,7 +51,8 @@
     1,
     1,
     1
-   ]
+   ],
+   "shown": null
   },
   {
    "world": "n",
@@ -60,7 +63,8 @@
    "today": 2,
    "least": 0,
    "most": 8,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
@@ -71,7 +75,8 @@
    "today": 0.5,
    "least": -1,
    "most": 3,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
@@ -82,18 +87,20 @@
    "today": 1.5,
    "least": 0,
    "most": 5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
    "choice": "catch",
    "title": "Uttak av villfisk",
-   "unit": "andel av det forskerne anbefaler",
+   "unit": "% av det forskerne anbefaler",
    "goal": "resources",
    "today": 1.05,
    "least": 0.6,
    "most": 1.8,
-   "course": null
+   "course": null,
+   "shown": "percent"
   },
   {
    "world": "n",
@@ -104,7 +111,8 @@
    "today": 0,
    "least": 0,
    "most": 40,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -115,7 +123,8 @@
    "today": 0,
    "least": 0,
    "most": 25,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -126,7 +135,8 @@
    "today": 0,
    "least": 0,
    "most": 25,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -137,18 +147,20 @@
    "today": 0,
    "least": 0,
    "most": 6,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
    "choice": "tax",
    "title": "Skatter",
-   "unit": "% av fastlandsøkonomien, mot i dag",
+   "unit": "% av fastlandsøkonomien",
    "goal": "resources",
    "today": 0,
    "least": -6,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -159,7 +171,8 @@
    "today": 0,
    "least": 0,
    "most": 4,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -170,29 +183,32 @@
    "today": 0.2,
    "least": 0,
    "most": 1.5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
    "choice": "migration",
    "title": "Netto innvandring",
-   "unit": "andel av SSBs hovedalternativ",
+   "unit": "% av SSBs hovedalternativ",
    "goal": "needs",
    "today": 1,
    "least": 0,
    "most": 2,
-   "course": null
+   "course": null,
+   "shown": "percent"
   },
   {
    "world": "n",
    "choice": "robot",
    "title": "Roboter i omsorgen",
-   "unit": "innsats, 0 til 1,5",
+   "unit": "på en skala fra 0 til 1,5",
    "goal": "tools",
    "today": 0,
    "least": 0,
    "most": 1.5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
@@ -203,7 +219,8 @@
    "today": 0,
    "least": 0,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "n",
@@ -214,7 +231,8 @@
    "today": 0,
    "least": 0,
    "most": 3,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
@@ -225,18 +243,20 @@
    "today": 0,
    "least": 0,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
    "choice": "aid",
    "title": "Bistand og samarbeid med andre land",
-   "unit": "andel av dagens",
+   "unit": "% av dagens bistand",
    "goal": "trade",
    "today": 1,
    "least": 0,
    "most": 2,
-   "course": null
+   "course": null,
+   "shown": "percent"
   },
   {
    "world": "n",
@@ -247,7 +267,8 @@
    "today": 0.3,
    "least": 0,
    "most": 5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
@@ -258,40 +279,44 @@
    "today": 0.2,
    "least": 0,
    "most": 1.5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "n",
    "choice": "school",
    "title": "KI som støtte for elever og lærere",
-   "unit": "innsats, 0 til 2",
+   "unit": "på en skala fra 0 til 2",
    "goal": "tools",
    "today": 0,
    "least": 0,
    "most": 2,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
    "choice": "follow",
    "title": "Skoler og barnehager følger barnetallet",
-   "unit": "andel",
+   "unit": "% av endringen i barnetallet",
    "goal": null,
    "today": 0.6,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": "percent"
   },
   {
    "world": "k",
    "choice": "careq",
    "title": "Timer hjelp til hver som trenger omsorg",
-   "unit": "% mot i dag",
+   "unit": "%",
    "goal": null,
    "today": 0,
    "least": -10,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "k",
@@ -302,7 +327,8 @@
    "today": 0,
    "least": 0,
    "most": 40,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -313,7 +339,8 @@
    "today": 0.2,
    "least": 0,
    "most": 1.5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -324,18 +351,20 @@
    "today": 0,
    "least": 0,
    "most": 3000,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "k",
    "choice": "pay",
    "title": "Bedre lønn og heltid i omsorgen",
-   "unit": "% mer",
+   "unit": "%",
    "goal": null,
    "today": 0,
    "least": 0,
    "most": 8,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "k",
@@ -346,29 +375,32 @@
    "today": 0,
    "least": 0,
    "most": 100,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
    "choice": "evd",
    "title": "Veier, kultur og plan",
-   "unit": "% mot i dag",
+   "unit": "%",
    "goal": null,
    "today": 0,
    "least": -20,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "k",
    "choice": "ptax",
    "title": "Eiendomsskatt per innbygger",
-   "unit": "kroner i året mot i dag",
+   "unit": "kroner i året",
    "goal": null,
    "today": 0,
    "least": -6000,
    "most": 6000,
-   "course": null
+   "course": null,
+   "shown": "from_today"
   },
   {
    "world": "k",
@@ -379,18 +411,20 @@
    "today": 100,
    "least": 40,
    "most": 140,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
    "choice": "robot",
    "title": "Roboter i omsorgen",
-   "unit": "innsats, 0 til 1,5",
+   "unit": "på en skala fra 0 til 1,5",
    "goal": null,
    "today": 0,
    "least": 0,
    "most": 1.5,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -401,7 +435,8 @@
    "today": 0,
    "least": 0,
    "most": 3,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -412,7 +447,8 @@
    "today": 0,
    "least": 0,
    "most": 10,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -423,7 +459,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -434,7 +471,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -445,7 +483,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -456,7 +495,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -467,7 +507,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -478,7 +519,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -489,7 +531,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -500,7 +543,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -511,7 +555,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   },
   {
    "world": "k",
@@ -522,7 +567,8 @@
    "today": 0,
    "least": 0,
    "most": 1,
-   "course": null
+   "course": null,
+   "shown": null
   }
  ]
 }

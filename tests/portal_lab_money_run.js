@@ -1,6 +1,6 @@
 // Runs the page's own rules for the money tied to a section, without a page. Prints one JSON object.
 const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", "site", "portal", "src", f), "utf8");
-const labMoney = new Function("el", src("lab_money.js") + "\nreturn labMoney;")(() => null);
+const labMoney = new Function("el", "number", "kroner", "signed", src("lab_money.js") + "\nreturn labMoney;")(() => null, String, k => k / 1000 + " mill. kr", (n, f) => (n < 0 ? "−" : "+") + f(Math.abs(n)));
 const line = (chapter, post, before, now, more = {}) => ({ chapter, post, chapter_title: "C" + chapter, post_title: "P" + post, part: "ordinary", source_url: "https://www.stortinget.no/x", before, now, ...more });
 const budget = { year_before: 2026, year: 2027, total: { before: 900, now: 1000 }, ministries: [{ ministry: "A-departementet", before: 300, now: 400 }, { ministry: "B-departementet", before: 1, now: 2 }],
   income: [{ id: "vat", counted: true, now: 200 }, { id: "fund", counted: true, now: 600 }, { id: "petroleum", counted: false, now: 300 }], income_lines: [line("5521", 70, 180, 200), line("5507", 71, 250, 300, { part: "petroleum" })],
@@ -8,6 +8,7 @@ const budget = { year_before: 2026, year: 2027, total: { before: 900, now: 1000 
 const tie = (id, more) => ({ id, document_id: "law:x", law_chapter: null, section_number: null, side: "spending", budget_chapter: "0100", chapter_title: "C0100", posts: null, why: "w", ...more });
 const ties = [tie("whole"), tie("chapter", { law_chapter: "8", posts: [{ post: 2, title: "P2" }] }), tie("one", { section_number: "8-1", budget_chapter: "0200", posts: [{ post: 1, title: "Tilskudd, kan overføres" }] }), tie("other", { document_id: "law:y" }), tie("vat", { document_id: "law:tax", side: "income", budget_chapter: "5521" }), tie("oil", { document_id: "law:tax", side: "income", budget_chapter: "5507" })];
 const find = number => labMoney.find({ document: "law:x", number, ministries: ["A-departementet"], levels: ["kommune", "kommune", "stat"], ties, budget }), few = f => f.own.map(o => [o.id, o.title, o.place, o.before, o.now]);
-console.log(JSON.stringify({ one: few(find("8-1")), chapter: few(find("8-2")), other: few(find("80-1")), grants: find("1").grants.map(g => [g.place, g.now]), ministries: find("1").ministries.map(m => [m.title, m.now]),
+const marked = { ...find("8-1"), own: find("8-1").own.slice(2).map(o => ({ ...o, tie: { ...o.tie, mark: "Koblet av KI (Prøvemodell 1, 2026-12-26). Ikke validert." } })) };
+console.log(JSON.stringify({ copied: labMoney.copied(marked, [{ label: "SFO", year: 2025, net: 1100 }], budget), one: few(find("8-1")), chapter: few(find("8-2")), other: few(find("80-1")), grants: find("1").grants.map(g => [g.place, g.now]), ministries: find("1").ministries.map(m => [m.title, m.now]),
   income: labMoney.find({ document: "law:tax", number: "1", ministries: [], levels: [], ties, budget }).own.map(o => [o.id, o.side, o.now, o.whole]), spent: find("1").own.map(o => o.whole),
   share: [labMoney.share(50, 1000), labMoney.share(5, 1000), labMoney.share(1, 1e9), labMoney.share(0, 10)], change: [labMoney.change({ before: 40, now: 50 }), labMoney.change({ before: 0, now: 10 })], tried: labMoney.tried(100, 10, 1000) }));

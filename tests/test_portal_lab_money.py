@@ -48,6 +48,12 @@ def test_income_is_shared_out_of_income_and_petroleum_income_has_no_share(told):
     assert told["income"] == [["vat", "income", 200, 800], ["oil", "income", 300, None]] and told["spent"] == [1000]
 
 
+def test_copied_text_keeps_the_marks_the_page_shows(told):
+    pair, service, *rest = told["copied"]
+    assert pair.endswith("w [Koblet av KI (Prøvemodell 1, 2026-12-26). Ikke validert.]") and service == "SFO, kommunenes regnskap 2025: 1.1 mill. kr netto. [Ikke validert]"
+    assert len(rest) == 2 and not any("KI" in line for line in rest) and "plain = copied(found, lines, budget)" in JS
+
+
 def test_the_arithmetic(told):
     assert told["share"] == ["5 %", "0,5 %", "under 0,01 %", "0 %"]
     assert told["change"] == [{"by": 10, "percent": 25}, {"by": 10, "percent": None}]

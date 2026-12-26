@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "site" / "portal" / "src" / "lab_scenario.js").read_text("utf-8")
 CHOICES = json.loads(scenariolaws.FILE.read_text("utf-8"))["choices"]
 TIES = [d for d in map(json.loads, (ROOT / "core/publish/drafts/model_drafts.jsonl").read_text("utf-8").splitlines()) if d["kind"] == scenariolaws.KIND]
-CHOICE = {"world": "n", "choice": "x", "title": "Noe", "unit": "%", "goal": "needs", "today": 1, "least": 0, "most": 2, "course": None}
+CHOICE = {"world": "n", "choice": "x", "title": "Noe", "unit": "%", "goal": "needs", "today": 1, "least": 0, "most": 2, "shown": None, "course": None}
 TIE = {"id": "scenario-law-t", "kind": scenariolaws.KIND, "written_on": "2026-12-26", "generated_by": {"model": "Prøvemodell", "version": "1"}, "review_status": "unreviewed", "world": "n", "choice": "x", "direction": "up", "law_group": "change", "section_id": S1, "why": "Grensen står her."}
 
 
@@ -54,6 +55,21 @@ def test_the_summary_says_that_it_is_the_models_view(told):
     assert told["terms"]["summary"] == "KI mener at 1 paragraf må endres. Av de andre paragrafene KI fant: 1 åpner for det i dag."
 
 
+def test_the_simulators_own_numbers_are_never_said_to_be_measured(told):
+    plain, share, difference, on = told["words"]
+    assert plain == "Simulatoren starter på 2 % i året. Det er ikke et målt tall. I scenarioet: 4 % i året." and share == "Simulatoren starter på 105 % av rådet. Det er ikke et målt tall. I scenarioet: 150 % av rådet."
+    assert difference == "I scenarioet skifter det fra periode til periode, og går lengst til +2 år sammenlignet med i dag." and on == ""
+    assert "I dag: " not in JS and all(c["today"] == 0 for c in CHOICES if c["shown"] == "from_today")
+
+
+def test_every_heading_says_whose_reading_it_is(told):
+    headings = re.findall(r'\["(\w+)", "([^"]+)", "[^"]+"\]', JS.split("const GROUPS")[1].split("\n")[0])
+    assert [g for g, _ in headings] == ["change", "may_change", "treaty", "yearly", "today"] and set(scenariolaws.GROUPS) == {g for g, _ in headings} and all("slik KI leser" in words for _, words in headings)
+    assert told["may"] == "KI fant ingen paragraf som må endres. Av de andre paragrafene KI fant: 1 må kanskje endres."
+    home = (ROOT / "site/portal/src/lab.js").read_text("utf-8")
+    assert "som må endres" not in home and "KI mener berøres" in home and "KI mener berøres" in JS
+
+
 def test_every_tie_in_the_drafts_is_well_made_and_for_one_of_the_choices():
     known = {(c["world"], c["choice"]) for c in CHOICES}
     assert len(TIES) >= 30 and [t["id"] for t in TIES if scenariolaws.made_wrong(t, known)] == [] and all(t["why"].endswith(".") for t in TIES)
@@ -83,7 +99,7 @@ def test_a_tie_whose_section_or_words_are_gone_is_left_out_and_the_answers_are_t
     assert law["section_id"] == S1 and law["section_number"] and law["mark"] == "Lest av KI (Prøvemodell 1, 2026-12-26). Ikke validert." and law["generated_by"]["model"] == "Prøvemodell"
 
 
-@pytest.mark.parametrize("tie, choice", [({"review_status": "reviewed"}, {}), ({"generated_by": None}, {}), ({"choice": "y"}, {}), ({"law_group": "z"}, {}), ({}, {"today": 3})])
+@pytest.mark.parametrize("tie, choice", [({"review_status": "reviewed"}, {}), ({"generated_by": None}, {}), ({"choice": "y"}, {}), ({"law_group": "z"}, {}), ({}, {"today": 3}), ({}, {"shown": "z"})])
 def test_a_missing_mark_an_unknown_choice_and_a_wrong_range_stop_the_build(tmp_path: Path, tie: dict, choice: dict):
     assert any(c["check"].startswith("scenario laws") and not c["passed"] for c in built(tmp_path, {**TIE, **tie}, choice={**CHOICE, **choice}).checks)
 

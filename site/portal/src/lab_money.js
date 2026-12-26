@@ -29,6 +29,9 @@ const labMoney = (() => {
   const money = kr => Math.abs(kr) < 1e6 ? number(Math.round(kr)) + " kr" : kroner(kr / 1000);
   const changeWords = row => { const c = change(row); return !c.by ? "ingen endring" : signed(c.by, money) + (c.percent === null ? "" : row.now ? " (" + signed(c.percent, p => p.toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " %") + ")" : " (borte)"); };
   const said = (row, budget) => row.title + (row.place ? " (" + row.place.toLowerCase() + ")" : "") + ": " + money(row.before) + " i " + budget.year_before + ", " + money(row.now) + " i " + budget.year + ", " + changeWords(row) + ". " + (row.whole ? share(row.now, row.whole) + (row.side === "income" ? " av statens inntekter." : " av statens utgifter.") : "Går til oljefondet.");
+  // The same as text, for the copy and the package to the reader's own AI. Each line keeps the mark it has on the page.
+  const copied = (found, lines, budget) => [...found.own.map(r => said(r, budget) + " " + r.tie.why + " [" + r.tie.mark + "]"), ...lines.map(l => l.label + ", kommunenes regnskap " + l.year + ": " + kroner(l.net) + " netto. [Ikke validert]"),
+    ...found.grants.map(r => said(r, budget)), ...found.ministries.map(r => said(r, budget) + " Det er hele departementet, ikke paragrafen.")];
   const shareWords = row => row.whole ? share(row.now, row.whole) : "går til oljefondet";
 
   function panel({ section, areas, lines }) {
@@ -54,7 +57,7 @@ const labMoney = (() => {
       try { [ties, budget] = (await Promise.all([api("/budget-ties"), api("/state-budget")])).map(b => b.data); }
       catch (error) { fill(box, el("p", { class: error && error.failed ? "error" : "soft" }, error && error.failed ? "Vi fikk ikke hentet statsbudsjettet akkurat nå. Last siden på nytt om litt." : "Dette bygget har ikke statsbudsjettet.")); return; }
       const found = find({ document: d.id, number: section.number || "", ministries: d.ministries, levels: areas.map(a => a.level), ties, budget }), ai = found.own[0] && found.own[0].tie;
-      plain = [...found.own.map(r => said(r, budget) + " " + r.tie.why + " [Koblet av KI, ikke validert]"), ...lines.map(l => l.label + ", kommunenes regnskap " + l.year + ": " + kroner(l.net) + " netto."), ...found.grants.map(r => said(r, budget)), ...found.ministries.map(r => said(r, budget) + " Det er hele departementet, ikke paragrafen.")];
+      plain = copied(found, lines, budget);
       fill(box,
         found.own.length ? [["spending", "Utgiftene som ligger nærmest"], ["income", "Inntektene som ligger nærmest"]].map(([side, title]) => { const rows = found.own.filter(r => r.side === side); return !rows.length ? null : el("div", {}, el("h3", {}, title), table(rows, budget, "Beløpene gjelder hele posten eller kapitlet, ikke bare paragrafen."),
           rows.map(r => el("p", {}, rows.length > 1 ? el("strong", {}, r.title + ": ") : null, r.tie.why)), el("p", { class: "soft" }, "Koblingen mellom paragrafen og budsjettet er laget av KI (" + ai.generated_by.model + " " + ai.generated_by.version + ", " + day(ai.written_on) + "). ", notReviewed()), sourcesOf(rows, budget), tryIt(rows, budget)); })
@@ -67,5 +70,5 @@ const labMoney = (() => {
     }
     return { node, start, said: () => plain };
   }
-  return { find, share, change, tried, covers, panel };
+  return { find, share, change, tried, covers, copied, panel };
 })();
