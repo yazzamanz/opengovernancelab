@@ -20,7 +20,7 @@ from test_publish import get, make_build
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "site" / "portal" / "src" / "lab_money.js").read_text("utf-8")
 SOURCE = json.loads(budgetties.FILE.read_text("utf-8"))
-TIE = {"id": "budget-tie:t", "document_id": "law:2001-01-01-1", "law_chapter": None, "section_number": None, "budget_chapter": "0100", "chapter_title": "Tiltak", "posts": [{"post": 1, "title": "Drift"}], "why": "Begge gjelder tiltak."}
+TIE = {"id": "budget-tie:t", "document_id": "law:2001-01-01-1", "law_chapter": None, "section_number": None, "side": "spending", "budget_chapter": "0100", "chapter_title": "Tiltak", "posts": [{"post": 1, "title": "Drift"}], "why": "Begge gjelder tiltak."}
 
 
 @pytest.fixture(scope="module")
@@ -44,6 +44,10 @@ def test_the_general_grant_is_shown_once_for_a_kommunes_service_and_only_the_law
     assert told["grants"] == [["Kapittel 571", 100]] and told["ministries"] == [["A-departementet", 400]]
 
 
+def test_income_is_shared_out_of_income_and_petroleum_income_has_no_share(told):
+    assert told["income"] == [["vat", "income", 200, 800], ["oil", "income", 300, None]] and told["spent"] == [1000]
+
+
 def test_the_arithmetic(told):
     assert told["share"] == ["5 %", "0,5 %", "under 0,01 %", "0 %"]
     assert told["change"] == [{"by": 10, "percent": 25}, {"by": 10, "percent": None}]
@@ -56,6 +60,7 @@ def test_every_pair_in_the_file_names_its_model_is_unreviewed_and_is_for_a_law_o
     assert all(t["why"].endswith(".") and len(t["budget_chapter"]) == 4 and not (t["law_chapter"] and t["section_number"]) for t in ties)
     assert not any(ch.isdigit() and " kr" in t["why"] for t in ties for ch in t["why"])   # no amount is written into the file: amounts are the budget's
     sfo = next(t for t in ties if t["section_number"] == "4-5")
+    assert {t["side"] for t in ties} == {"spending", "income"}
     assert "betaler ikke de gratis timene" in sfo["why"] and sfo["posts"][0]["title"] == "Tilskudd til SFO i levekårsutsatte områder"
 
 
@@ -100,6 +105,6 @@ def test_the_titles_are_read_from_the_newest_year_only(tmp_path: Path):
 
 
 def test_the_page_says_what_the_money_is_and_marks_the_pairs():
-    assert "Koblingen mellom paragrafen og budsjettet er laget av KI" in JS and "notReviewed()" in JS and "Det er ikke det paragrafen koster." in JS
+    assert "Utgiftene som ligger nærmest" in JS and "Inntektene som ligger nærmest" in JS and "Koblingen mellom paragrafen og budsjettet er laget av KI" in JS and "notReviewed()" in JS and "Det er ikke det paragrafen koster." in JS
     assert "Den vet ikke hva endringen din koster." in JS and "Endringen er ikke justert for priser" in JS and "innsparing" not in JS
     assert "Vi fikk ikke hentet statsbudsjettet akkurat nå" in JS and "fetch(" not in JS

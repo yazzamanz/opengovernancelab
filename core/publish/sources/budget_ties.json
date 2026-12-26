@@ -15,7 +15,8 @@
    "budget_chapter": "2541",
    "chapter_title": "Dagpenger",
    "posts": null,
-   "why": "Kapittel 4 i loven gir rett til dagpenger, og kapitlet i budsjettet betaler dem."
+   "why": "Kapittel 4 i loven gir rett til dagpenger, og kapitlet i budsjettet betaler dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-egenandeler",
@@ -30,7 +31,8 @@
      "title": "Egenandelstak"
     }
    ],
-   "why": "Paragrafen setter et tak for egenandeler, og posten betaler det som går over taket."
+   "why": "Paragrafen setter et tak for egenandeler, og posten betaler det som går over taket.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-lege",
@@ -45,7 +47,8 @@
      "title": "Allmennlegehjelp"
     }
    ],
-   "why": "Paragrafen gir stønad til legehjelp, og posten betaler allmennlegehjelp. Legespesialister står på en annen post."
+   "why": "Paragrafen gir stønad til legehjelp, og posten betaler allmennlegehjelp. Legespesialister står på en annen post.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-rontgen",
@@ -60,7 +63,8 @@
      "title": "Private laboratorier og røntgeninstitutt"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge private laboratorier og røntgeninstitutter."
+   "why": "Paragrafen og posten gjelder begge private laboratorier og røntgeninstitutter.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-tannlege",
@@ -75,7 +79,8 @@
      "title": "Tannbehandling"
     }
    ],
-   "why": "Paragrafen gir stønad til tannlegehjelp, og posten betaler tannbehandling."
+   "why": "Paragrafen gir stønad til tannlegehjelp, og posten betaler tannbehandling.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-psykolog",
@@ -90,7 +95,8 @@
      "title": "Psykologhjelp"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge psykologhjelp."
+   "why": "Paragrafen og posten gjelder begge psykologhjelp.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-fysioterapi",
@@ -109,7 +115,8 @@
      "title": "Fysioterapi, kan nyttes under post 62"
     }
    ],
-   "why": "Paragrafen gir stønad til fysioterapi, og postene betaler den."
+   "why": "Paragrafen gir stønad til fysioterapi, og postene betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-kiropraktor",
@@ -124,7 +131,8 @@
      "title": "Kiropraktorbehandling"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge behandling hos kiropraktor."
+   "why": "Paragrafen og posten gjelder begge behandling hos kiropraktor.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-logoped",
@@ -139,7 +147,8 @@
      "title": "Logopedisk og ortoptisk behandling"
     }
    ],
-   "why": "Paragrafen gjelder logoped og audiopedagog. Posten betaler logopedisk og ortoptisk behandling."
+   "why": "Paragrafen gjelder logoped og audiopedagog. Posten betaler logopedisk og ortoptisk behandling.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-jordmor",
@@ -154,7 +163,8 @@
      "title": "Jordmorhjelp"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge jordmorhjelp."
+   "why": "Paragrafen og posten gjelder begge jordmorhjelp.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-legemidler",
@@ -173,7 +183,8 @@
      "title": "Medisinsk forbruksmateriell"
     }
    ],
-   "why": "Paragrafen gir stønad til viktige legemidler og medisinsk utstyr, og postene betaler legemidler og medisinsk forbruksmateriell."
+   "why": "Paragrafen gir stønad til viktige legemidler og medisinsk utstyr, og postene betaler legemidler og medisinsk forbruksmateriell.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-grunnstonad",
@@ -188,7 +199,8 @@
      "title": "Grunnstønad, overslagsbevilgning"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge grunnstønad."
+   "why": "Paragrafen og posten gjelder begge grunnstønad.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-hjelpestonad",
@@ -203,7 +215,8 @@
      "title": "Hjelpestønad, overslagsbevilgning"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge hjelpestønad."
+   "why": "Paragrafen og posten gjelder begge hjelpestønad.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-forhoyet-hjelpestonad",
@@ -218,7 +231,8 @@
      "title": "Hjelpestønad, overslagsbevilgning"
     }
    ],
-   "why": "Paragrafen gjelder forhøyet hjelpestønad til barn og unge, som er en del av posten."
+   "why": "Paragrafen gjelder forhøyet hjelpestønad til barn og unge, som er en del av posten.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-gravferd",
@@ -228,7 +242,8 @@
    "budget_chapter": "2686",
    "chapter_title": "Stønad ved gravferd",
    "posts": null,
-   "why": "Kapittel 7 i loven gjelder stønad ved gravferd, og kapitlet i budsjettet betaler den."
+   "why": "Kapittel 7 i loven gjelder stønad ved gravferd, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-sykepenger",
@@ -251,7 +266,8 @@
      "title": "Feriepenger av sykepenger, overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 8 i loven gir rett til sykepenger, og postene betaler dem."
+   "why": "Kapittel 8 i loven gir rett til sykepenger, og postene betaler dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-omsorgspenger",
@@ -266,7 +282,8 @@
      "title": "Pleie-, opplærings- og omsorgspenger mv., overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 9 i loven gjelder omsorgspenger, pleiepenger og opplæringspenger, og posten betaler dem."
+   "why": "Kapittel 9 i loven gjelder omsorgspenger, pleiepenger og opplæringspenger, og posten betaler dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-hjelpemidler",
@@ -309,7 +326,8 @@
      "title": "Aktivitetshjelpemidler til personer over 26 år"
     }
    ],
-   "why": "Kapittel 10 i loven gjelder stønad for å bedre funksjonsevnen, og postene betaler hjelpemidler, biler og servicehund."
+   "why": "Kapittel 10 i loven gjelder stønad for å bedre funksjonsevnen, og postene betaler hjelpemidler, biler og servicehund.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-aap",
@@ -324,7 +342,8 @@
      "title": "Arbeidsavklaringspenger, overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 11 i loven gir rett til arbeidsavklaringspenger, og posten betaler dem."
+   "why": "Kapittel 11 i loven gir rett til arbeidsavklaringspenger, og posten betaler dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-ufore",
@@ -339,7 +358,8 @@
      "title": "Uføretrygd, overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 12 i loven gir rett til uføretrygd, og posten betaler den."
+   "why": "Kapittel 12 i loven gir rett til uføretrygd, og posten betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-foreldrepenger",
@@ -349,7 +369,8 @@
    "budget_chapter": "2530",
    "chapter_title": "Foreldrepenger",
    "posts": null,
-   "why": "Kapittel 14 i loven gjelder foreldrepenger og engangsstønad, og kapitlet i budsjettet betaler dem."
+   "why": "Kapittel 14 i loven gjelder foreldrepenger og engangsstønad, og kapitlet i budsjettet betaler dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-enslig-forsorger",
@@ -359,7 +380,8 @@
    "budget_chapter": "2620",
    "chapter_title": "Stønad til enslig mor eller far",
    "posts": null,
-   "why": "Kapittel 15 i loven gjelder stønad til enslig mor eller far, og kapitlet i budsjettet betaler den."
+   "why": "Kapittel 15 i loven gjelder stønad til enslig mor eller far, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-omstilling",
@@ -382,7 +404,8 @@
      "title": "Stønad til barnetilsyn til gjenlevende i arbeid, overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 17 i loven gjelder omstillingsstønad til gjenlevende, og postene betaler den."
+   "why": "Kapittel 17 i loven gjelder omstillingsstønad til gjenlevende, og postene betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-barnepensjon",
@@ -397,7 +420,8 @@
      "title": "Barnepensjon, overslagsbevilgning"
     }
    ],
-   "why": "Kapittel 18 i loven og posten gjelder begge barnepensjon."
+   "why": "Kapittel 18 i loven og posten gjelder begge barnepensjon.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-alder-19",
@@ -407,7 +431,8 @@
    "budget_chapter": "2670",
    "chapter_title": "Alderdom",
    "posts": null,
-   "why": "Kapittel 19 i loven gjelder alderspensjon. Budsjettet skiller ikke mellom kapittel 19 og 20 i loven."
+   "why": "Kapittel 19 i loven gjelder alderspensjon. Budsjettet skiller ikke mellom kapittel 19 og 20 i loven.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-alder-20",
@@ -417,7 +442,8 @@
    "budget_chapter": "2670",
    "chapter_title": "Alderdom",
    "posts": null,
-   "why": "Kapittel 20 i loven gjelder alderspensjon. Budsjettet skiller ikke mellom kapittel 19 og 20 i loven."
+   "why": "Kapittel 20 i loven gjelder alderspensjon. Budsjettet skiller ikke mellom kapittel 19 og 20 i loven.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-fastlonn",
@@ -432,7 +458,8 @@
      "title": "Fastlønnsordning fysioterapeuter, kan nyttes under post 71"
     }
    ],
-   "why": "Paragrafen gir kommunen tilskudd til lønn for fast ansatte fysioterapeuter, og posten betaler det."
+   "why": "Paragrafen gir kommunen tilskudd til lønn for fast ansatte fysioterapeuter, og posten betaler det.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:ftrl-menerstatning",
@@ -447,7 +474,8 @@
      "title": "Menerstatning ved yrkesskade, overslagsbevilgning"
     }
    ],
-   "why": "Paragrafen og posten gjelder begge menerstatning ved yrkesskade."
+   "why": "Paragrafen og posten gjelder begge menerstatning ved yrkesskade.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:sfo-levekar",
@@ -462,7 +490,8 @@
      "title": "Tilskudd til SFO i levekårsutsatte områder"
     }
    ],
-   "why": "Posten går til SFO i områder med levekårsutfordringer. Den betaler ikke de gratis timene i paragrafen. De pengene ligger i rammetilskuddet til kommunene."
+   "why": "Posten går til SFO i områder med levekårsutfordringer. Den betaler ikke de gratis timene i paragrafen. De pengene ligger i rammetilskuddet til kommunene.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:barnetrygd",
@@ -472,7 +501,8 @@
    "budget_chapter": "0845",
    "chapter_title": "Barnetrygd",
    "posts": null,
-   "why": "Loven gir rett til barnetrygd, og kapitlet i budsjettet betaler den."
+   "why": "Loven gir rett til barnetrygd, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:kontantstotte",
@@ -482,7 +512,8 @@
    "budget_chapter": "0844",
    "chapter_title": "Kontantstøtte",
    "posts": null,
-   "why": "Loven gir rett til kontantstøtte, og kapitlet i budsjettet betaler den."
+   "why": "Loven gir rett til kontantstøtte, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:bidragsforskott",
@@ -492,7 +523,8 @@
    "budget_chapter": "2531",
    "chapter_title": "Bidragsforskott",
    "posts": null,
-   "why": "Loven gir rett til bidragsforskott, og kapitlet i budsjettet betaler det."
+   "why": "Loven gir rett til bidragsforskott, og kapitlet i budsjettet betaler det.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:supplerende-stonad",
@@ -502,7 +534,8 @@
    "budget_chapter": "0667",
    "chapter_title": "Supplerende stønad",
    "posts": null,
-   "why": "Loven gir rett til supplerende stønad, og kapitlet i budsjettet betaler den."
+   "why": "Loven gir rett til supplerende stønad, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:afp",
@@ -512,7 +545,8 @@
    "budget_chapter": "0666",
    "chapter_title": "Avtalefestet pensjon (AFP)",
    "posts": null,
-   "why": "Loven gjelder statens tilskudd til AFP i privat sektor, og kapitlet i budsjettet betaler det."
+   "why": "Loven gjelder statens tilskudd til AFP i privat sektor, og kapitlet i budsjettet betaler det.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:lonnsgaranti",
@@ -522,7 +556,8 @@
    "budget_chapter": "2542",
    "chapter_title": "Statsgaranti for lønnskrav ved konkurs mv.",
    "posts": null,
-   "why": "Loven gir statsgaranti for lønn ved konkurs, og kapitlet i budsjettet betaler den."
+   "why": "Loven gir statsgaranti for lønn ved konkurs, og kapitlet i budsjettet betaler den.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:barnevern-stat",
@@ -532,7 +567,8 @@
    "budget_chapter": "0855",
    "chapter_title": "Statlig forvaltning av barnevernet",
    "posts": null,
-   "why": "Kapitlet betaler statens del av barnevernet. Kommunenes barnevern står i kommunenes regnskap."
+   "why": "Kapitlet betaler statens del av barnevernet. Kommunenes barnevern står i kommunenes regnskap.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:barnevern-utvikling",
@@ -547,7 +583,8 @@
      "title": "Utvikling i kommunene, kan nyttes under post 72"
     }
    ],
-   "why": "Posten går til å utvikle barnevernet i kommunene."
+   "why": "Posten går til å utvikle barnevernet i kommunene.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:barnehage",
@@ -557,7 +594,8 @@
    "budget_chapter": "0231",
    "chapter_title": "Barnehager",
    "posts": null,
-   "why": "Kapitlet er statens egne tiltak for barnehager. Driften av barnehagene betales av kommunene."
+   "why": "Kapitlet er statens egne tiltak for barnehager. Driften av barnehagene betales av kommunene.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:familievern",
@@ -567,7 +605,8 @@
    "budget_chapter": "0842",
    "chapter_title": "Familievern og mekling",
    "posts": null,
-   "why": "Loven gjelder familievernkontorene, og kapitlet i budsjettet betaler familievern og mekling."
+   "why": "Loven gjelder familievernkontorene, og kapitlet i budsjettet betaler familievern og mekling.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:pasientskade",
@@ -577,7 +616,8 @@
    "budget_chapter": "0741",
    "chapter_title": "Norsk pasientskadeerstatning",
    "posts": null,
-   "why": "Kapitlet betaler driften av Norsk pasientskadeerstatning, som behandler krav etter loven. Selve erstatningene står ikke her."
+   "why": "Kapitlet betaler driften av Norsk pasientskadeerstatning, som behandler krav etter loven. Selve erstatningene står ikke her.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:spesialisthelse",
@@ -587,7 +627,8 @@
    "budget_chapter": "0732",
    "chapter_title": "Regionale helseforetak",
    "posts": null,
-   "why": "Loven gjelder spesialisthelsetjenesten, og kapitlet i budsjettet er pengene til de regionale helseforetakene."
+   "why": "Loven gjelder spesialisthelsetjenesten, og kapitlet i budsjettet er pengene til de regionale helseforetakene.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:uh",
@@ -597,7 +638,8 @@
    "budget_chapter": "0260",
    "chapter_title": "Universiteter og høyskoler",
    "posts": null,
-   "why": "Loven gjelder universiteter og høyskoler, og kapitlet i budsjettet er pengene til dem."
+   "why": "Loven gjelder universiteter og høyskoler, og kapitlet i budsjettet er pengene til dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:fagskole",
@@ -607,7 +649,8 @@
    "budget_chapter": "0240",
    "chapter_title": "Fagskoler",
    "posts": null,
-   "why": "Loven gjelder fagskolene, og kapitlet i budsjettet er pengene til dem."
+   "why": "Loven gjelder fagskolene, og kapitlet i budsjettet er pengene til dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:folkehogskole",
@@ -617,7 +660,8 @@
    "budget_chapter": "0253",
    "chapter_title": "Folkehøyskoler",
    "posts": null,
-   "why": "Loven gjelder folkehøgskolene, og kapitlet i budsjettet er tilskuddet til dem."
+   "why": "Loven gjelder folkehøgskolene, og kapitlet i budsjettet er tilskuddet til dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:voksenopplaering",
@@ -627,7 +671,8 @@
    "budget_chapter": "0254",
    "chapter_title": "Studieforbund mv.",
    "posts": null,
-   "why": "Loven gjelder blant annet studieforbundene, og kapitlet i budsjettet er tilskuddet til dem."
+   "why": "Loven gjelder blant annet studieforbundene, og kapitlet i budsjettet er tilskuddet til dem.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:privatskole",
@@ -637,7 +682,8 @@
    "budget_chapter": "0228",
    "chapter_title": "Tilskudd til private skoler mv.",
    "posts": null,
-   "why": "Loven gir private skoler rett til statstilskudd, og kapitlet i budsjettet betaler det."
+   "why": "Loven gir private skoler rett til statstilskudd, og kapitlet i budsjettet betaler det.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:utdanningsstotte",
@@ -647,7 +693,8 @@
    "budget_chapter": "2410",
    "chapter_title": "Statens lånekasse for utdanning",
    "posts": null,
-   "why": "Loven gjelder stipend og lån fra Lånekassen. Kapitlet betaler stipend, rentestøtte og drift. Selve utlånet er ikke med."
+   "why": "Loven gjelder stipend og lån fra Lånekassen. Kapitlet betaler stipend, rentestøtte og drift. Selve utlånet er ikke med.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:trossamfunn",
@@ -662,7 +709,8 @@
      "title": "Tilskudd til tros- og livssynssamfunn, overslagsbevilgning"
     }
    ],
-   "why": "Loven gir tros- og livssynssamfunn rett til tilskudd, og posten betaler det."
+   "why": "Loven gir tros- og livssynssamfunn rett til tilskudd, og posten betaler det.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:parti",
@@ -672,7 +720,8 @@
    "budget_chapter": "0577",
    "chapter_title": "Partistøtte",
    "posts": null,
-   "why": "Loven har reglene om statlig støtte til partiene, og kapitlet i budsjettet betaler støtten."
+   "why": "Loven har reglene om statlig støtte til partiene, og kapitlet i budsjettet betaler støtten.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:barneombud",
@@ -682,7 +731,8 @@
    "budget_chapter": "0848",
    "chapter_title": "Barneombudet",
    "posts": null,
-   "why": "Loven gjelder Barneombudet, og kapitlet i budsjettet betaler driften."
+   "why": "Loven gjelder Barneombudet, og kapitlet i budsjettet betaler driften.",
+   "side": "spending"
   },
   {
    "id": "budget-tie:norskopplaering",
@@ -692,7 +742,136 @@
    "budget_chapter": "0672",
    "chapter_title": "Opplæring i norsk og samfunnskunnskap for voksne innvandrere",
    "posts": null,
-   "why": "Kapitlet betaler opplæring i norsk og samfunnskunnskap, som er en del av loven. Introduksjonsprogrammet står ikke her."
+   "why": "Kapitlet betaler opplæring i norsk og samfunnskunnskap, som er en del av loven. Introduksjonsprogrammet står ikke her.",
+   "side": "spending"
+  },
+  {
+   "id": "budget-tie:skatt",
+   "document_id": "law:1999-03-26-14",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5501",
+   "chapter_title": "Skatter på formue og inntekt",
+   "posts": null,
+   "why": "Loven har reglene om skatt på formue og inntekt, og kapitlet er statens del av den skatten.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:mva",
+   "document_id": "law:2009-06-19-58",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5521",
+   "chapter_title": "Merverdiavgift",
+   "posts": null,
+   "why": "Loven har reglene om merverdiavgift, og kapitlet er det avgiften gir staten.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:arbeidsgiveravgift",
+   "document_id": "law:1997-02-28-19",
+   "law_chapter": null,
+   "section_number": "23-2",
+   "budget_chapter": "5700",
+   "chapter_title": "Folketrygdens inntekter",
+   "posts": [
+    {
+     "post": 72,
+     "title": "Arbeidsgiveravgift"
+    }
+   ],
+   "why": "Paragrafen og posten gjelder begge arbeidsgiveravgift.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:trygdeavgift",
+   "document_id": "law:1997-02-28-19",
+   "law_chapter": null,
+   "section_number": "23-3",
+   "budget_chapter": "5700",
+   "chapter_title": "Folketrygdens inntekter",
+   "posts": [
+    {
+     "post": 71,
+     "title": "Trygdeavgift"
+    }
+   ],
+   "why": "Paragrafen og posten gjelder begge trygdeavgift.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:petroleumsskatt",
+   "document_id": "law:1975-06-13-35",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5507",
+   "chapter_title": "Skatt og avgift på utvinning av petroleum",
+   "posts": [
+    {
+     "post": 71,
+     "title": "Ordinær skatt på formue og inntekt"
+    },
+    {
+     "post": 72,
+     "title": "Særskatt på oljeinntekter"
+    }
+   ],
+   "why": "Loven har reglene om skatt på olje- og gassvirksomhet, og postene er det skatten gir staten. Pengene går til oljefondet.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:tollavgift",
+   "document_id": "law:2022-03-11-8",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5511",
+   "chapter_title": "Tollavgiftsinntekter",
+   "posts": [
+    {
+     "post": 70,
+     "title": "Tollavgift"
+    }
+   ],
+   "why": "Loven har reglene om tollavgift, og posten er det avgiften gir staten.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:dokumentavgift",
+   "document_id": "law:1975-12-12-59",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5565",
+   "chapter_title": "Dokumentavgift",
+   "posts": null,
+   "why": "Loven har reglene om dokumentavgift, og kapitlet er det avgiften gir staten.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:motorvogn",
+   "document_id": "law:1959-06-19-2",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5536",
+   "chapter_title": "Avgift på motorvogner mv.",
+   "posts": null,
+   "why": "Loven gjelder avgifter på motorkjøretøy, og kapitlet er det avgiftene gir staten.",
+   "side": "income"
+  },
+  {
+   "id": "budget-tie:landbruksforskning",
+   "document_id": "law:1970-06-26-74",
+   "law_chapter": null,
+   "section_number": null,
+   "budget_chapter": "5576",
+   "chapter_title": "Sektoravgifter under Landbruks- og matdepartementet",
+   "posts": [
+    {
+     "post": 70,
+     "title": "Forskningsavgift på landbruksprodukter"
+    }
+   ],
+   "why": "Loven og posten gjelder begge forskningsavgift på landbruksprodukter.",
+   "side": "income"
   }
  ]
 }
