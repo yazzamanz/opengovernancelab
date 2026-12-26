@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lovgraf Norge – se hva en lovbestemmelse henger sammen med</title>
+<title>Forvaltningstvilling Norge – se hva en lovbestemmelse henger sammen med</title>
 <meta name="description" content="Betaversjon. Et privat initiativ og åpent kildekodeprosjekt, ikke en offentlig tjeneste. Kunnskapsgraf over gjeldende norske lover og sentrale forskrifter: hva som viser til en paragraf, hvilke EU-rettsakter regelverket lenker til, og søk i lovteksten.">
 <!-- plain pages: head -->
 <style>
@@ -13,11 +13,12 @@
 </head>
 <body>
 <a class="skip" href="#view">Hopp til hovedinnhold</a>
+<aside class="stage" aria-label="Testversjon"><div class="wrap"><strong>TEST / BETA</strong> <span>Ferdig versjon er planlagt til andre halvår 2027</span></div></aside>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">
-      <span class="mark" aria-hidden="true">L</span>
-      <span><strong>Lovgraf Norge <span class="beta">Beta</span></strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
+      <span class="mark" aria-hidden="true">F</span>
+      <span><strong>Forvaltningstvilling Norge</strong><span>Privat initiativ · ikke en offentlig tjeneste</span></span>
     </a>
     <button type="button" id="meny-knapp" aria-expanded="false" aria-controls="meny-nav meny-mer">Meny</button>
     <nav aria-label="Hovedmeny" class="fold" id="meny-nav">
@@ -28,6 +29,7 @@
         <li><a href="#law-decisions" data-menu="stortinget">Stortinget</a></li>
         <li><a href="#horinger" data-menu="horinger">Høringer</a></li>
         <li><a href="#forms" data-menu="skjemaer">Skjemaer</a></li>
+        <li><a href="#mulige-feil" data-menu="feil">Mulige feil</a></li>
         <li class="tool first"><a href="#utforsk" data-menu="utforsk">Utforsk</a></li>
         <li class="tool"><a href="#lab" data-menu="lovlab">Lovlab</a></li>
       </ul>
@@ -138,6 +140,7 @@
 <!-- include: faults.js -->
 <!-- include: power.js -->
 <!-- include: explore.js -->
+<!-- include: pyramid_window.js -->
 <!-- include: pyramid.js -->
 <!-- include: services.js -->
 <!-- include: buildbasis.js -->
@@ -155,12 +158,15 @@
 <!-- include: kept.js -->
 <!-- include: meeting.js -->
 <!-- include: kommune.js -->
+<!-- include: prepared.js -->
 <!-- include: country.js -->
 <!-- include: ministry.js -->
 <!-- include: workbench.js -->
 <!-- include: workbench_hearing.js -->
 <!-- include: workbench_form.js -->
 <!-- include: workbench_section.js -->
+<!-- include: workbench_storting.js -->
+<!-- include: workbench_notice.js -->
 <!-- include: lab.js -->
 <!-- include: accessibility.js -->
 <!-- include: privacy.js -->

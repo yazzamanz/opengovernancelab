@@ -76,7 +76,7 @@ Numbers in braces, such as {S1}, point to the source list in section 7. "Judgeme
 | D3 | **Wide: the preview stands to the right and stays in view, with its own scroll.** It moves itself to the part that just changed. | The reader sees what a tick does to the text (judgement, from {S1}). | Preview only at the end: the link between choice and text is lost. A pop-up: covers the facts. |
 | D4 | **Narrow: the preview is step 4, at full height. No sticky copy button.** | A button that is always there invites copying a text nobody has seen, against W-05. It also takes height and can cover the focused field {S4}. | A bar at the bottom with "Kopier". |
 | D5 | **Each kind of statement has its label in words, first in the statement.** On the page: today's `ki-kind` tag with a solid, dashed or dotted border. In the text: the same words, a colon, then the statement. | Same words in both places, so the reader learns them once. A colon survives every paste. Square brackets are kept for source numbers only. | Colour or icons alone. `[Fakta]` in brackets: mixes with `[1]`. Footnotes that explain the labels. |
-| D6 | **Six labels:** "Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Lovgraf Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI". A seventh, "Vår tekst", marks the reader's own. | A fact with `from: "source"` in the brief is an outside page as AI retold it, and CONTRACT.md says the gate does not check that the page says so. Calling it plain "Fakta" promises too much. | Three labels, as in the brief today. |
+| D6 | **Six labels:** "Fakta", "Gjengitt av KI fra kilden", "Regnestykke fra Forvaltningstvilling Norge", "Mulig plikt, ikke validert", "Analyse fra KI", "Forslag fra KI". A seventh, "Vår tekst", marks the reader's own. | A fact with `from: "source"` in the brief is an outside page as AI retold it, and CONTRACT.md says the gate does not check that the page says so. Calling it plain "Fakta" promises too much. | Three labels, as in the brief today. |
 | D7 | **On the page a source is a link in words** ("Kilde: SSB, tabell 14746"). **Numbers exist only in the text,** given in order of first use. | What the reader ticks changes the numbering. Numbers that jump on the page, or gaps in the list, would look like errors (judgement). W-06 wants no unused row. | One fixed numbering for everything on the page. |
 | D8 | **The reader's own thought comes before AI's proposals.** Order: "Fortsette som i dag", "Vårt eget alternativ", then the KI block. AI's proposals are visible, not locked. | People who had to think before or while using AI relied on it less when it was wrong, but liked those designs least {S5}. This is the mild form: order, not a lock. Whether the mild form works is not known. | Locking the proposals until the reader has written something: strongest effect, but one more hurdle for a busy reader and it stops a reader with nothing to add. |
 | D9 | **Nothing is recommended beforehand, and no alternative is singled out.** Same card, same size. "Rekkefølgen er ikke en rangering." No numbers on the alternatives. | Defaults steer choices, more so when seen as advice {S6}. | A "beste valg" mark; the first radio chosen; numbered alternatives. |
@@ -106,7 +106,7 @@ No code in the address: use the reader's own kommune if one is remembered, else 
 
 ### 3.2 The workbench: `#arbeidsbenk/<kommune code>/<matter>`
 
-**A decision sheet as the matter** (issue #584). When `<matter>` is the id of a decision sheet for that kommune, the workbench takes the question, the facts, the alternatives and what nobody has assessed from the sheet, word for word, and links back to the comparison on `#decision/<id>`. That page has "Lag saken", which leads here. Every statement of the sheet is labelled as AI's, also where it retells a source or stands round a figure ("Tall fra SSB, gjengitt av KI", "Regnestykke fra Lovgraf Norge, gjengitt av KI"); on the page those figures stand in AI's own frame. The source's own words follow it where the sheet has them.
+**A decision sheet as the matter** (issue #584). When `<matter>` is the id of a decision sheet for that kommune, the workbench takes the question, the facts, the alternatives and what nobody has assessed from the sheet, word for word, and links back to the comparison on `#decision/<id>`. That page has "Lag saken", which leads here. Every statement of the sheet is labelled as AI's, also where it retells a source or stands round a figure ("Tall fra SSB, gjengitt av KI", "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI"); on the page those figures stand in AI's own frame. The source's own words follow it where the sheet has them.
 
 DOM order is reading order at every width. The grid only places the last section to the right.
 
@@ -138,7 +138,7 @@ The page does not get the "Ta med videre" box: two copy buttons with different c
 
 - `h3` `Tall saken bygger på`: `ul.wb-facts`, the build's own figures and sums named by the `why` and by the proposals, each once. Tag, statement, source link. Over five: the rest in `details.more`.
 - What AI has retold from other pages, in the shared KI block (`kiBlock("summary", …)`) with the head `Oppsummert av KI`, the model, the date and `Ikke validert`. Each statement in it has the label `Gjengitt av KI fra kilden`. It never stands under a heading or a label that begins with `Fakta` (QA's review of PR #475).
-- `h3` `Kostnad og innbyggere`: for the chosen area. One `Fakta` row for net cost with year; one per age group with today and 2040; one `Regnestykke fra Lovgraf Norge` for the change with the same amount per resident, followed by `Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.`
+- `h3` `Kostnad og innbyggere`: for the chosen area. One `Fakta` row for net cost with year; one per age group with today and 2040; one `Regnestykke fra Forvaltningstvilling Norge` for the change with the same amount per resident, followed by `Dette er ikke en budsjettprognose. Priser, lønn og kommunens egne valg er holdt uendret.`
   No area: `Velg et tjenesteområde under «Saken» for å se kostnad, innbyggere og mulige plikter.`
   No figure: `SSB har ikke et samlet tall for {område} i {kommune}.` Never `0` and never a dash alone.
 - With a brief: checkbox `Ta med analysen fra KI i teksten`, ticked. It governs the `why` statement.
@@ -226,7 +226,7 @@ Plain text. Words in braces are filled in; no figure here is real. A line whose 
 ```text
 SAKSFRAMLEGG (UTKAST)
 {Hva skal avgjøres?}
-{Kommune}. Laget {dato} med Lovgraf Norge, et privat initiativ.
+{Kommune}. Laget {dato} med Forvaltningstvilling Norge, et privat initiativ.
 Tekst merket «fra KI» er skrevet av {modell og versjon}, {dato}. Ingen fagperson har validert den. Kontroller kildene før saken sendes videre.
 
 SAKEN GJELDER
@@ -245,7 +245,7 @@ ALTERNATIVER
 Rekkefølgen er ikke en rangering.
 
 Fortsette som i dag
-Regnestykke fra Lovgraf Norge: Med samme beløp per innbygger som i dag endrer utgiften seg med {beløp} fra {år} til 2040. Dette er ikke en budsjettprognose. [4] [5]
+Regnestykke fra Forvaltningstvilling Norge: Med samme beløp per innbygger som i dag endrer utgiften seg med {beløp} fra {år} til 2040. Dette er ikke en budsjettprognose. [4] [5]
 Vår tekst, for: {tekst}
 Vår tekst, mot: {tekst}
 
@@ -302,7 +302,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 |---|---|---|---|---|---|
 | **Utreder** (#161) | The section to change, and `Hva skal endringen føre til?` in the reader's words | Counts first: regulations under it, references, services, cost with spread, forms, EEA law. Each count opens its list; `Ta med` per list | Cards by type: ingen endring, veiledning, penger, avtale, smalere regel | `Konsekvenskapittel` with the six questions of utredningsinstruksen as headings {S12} | Many parts are open on purpose: `Må fylles ut av dere: {hva}`. The no-change card is the baseline the rest is measured against. Built, see 5.2 |
 | **Høringsinstans** (#162) | One consultation: who asks, and the deadline or `Kilden oppgir ikke fristen` | The sections the reader says it concerns, picked with the duty search, and their own kommune's figures | Two questions, not one: `Vil dere svare?` (alone, with others, no) and `Hva mener dere?` (support, support with changes, oppose) | `Høringssvar (utkast)`: own view first, then facts, then changes asked for | Choosing not to answer ends in a short note for the file, not an answer. AI never writes the view |
-| **Stortingsrådgiver** (#163) | One section or law decision and where in Stortinget it stands | A dated timeline, newest first, with the decision behind each change; votes as Stortinget gives them | Ask, ask for an assessment, propose a change, support | `Bakgrunnsnotat` on about one page, with questions | Length is the main limit, so facts are ticked in, not out. No party is named as the one who should act |
+| **Stortingsrådgiver** (#163) | One section or law decision and where in Stortinget it stands | A dated timeline, newest first, with the decision behind each change; votes as Stortinget gives them | Ask, ask for an assessment, propose a change, support | `Bakgrunnsnotat` on about one page, with questions | Length is the main limit, so facts are ticked in, not out. No party is named as the one who should act. Built, see 5.3 |
 | **Næringsrådgiver** (#163) | One changed section that a form rests on, with the date | Forms, who must report as the register says, how often, what changed | Warn now, wait for the date, ask the agency | `Kundevarsel (utkast)`: hva er endret, hvem gjelder det, hva bør du gjøre, kilder | The reader at the other end is a client: short sentences, AI label written out in full. No client list is asked for |
 | **Kommunejurist** (#163) | One law: `{n} av {m} er ikke sett på` | One duty at a time beside the law's own text | Per duty, four radios: `Er en plikt`, `Er ikke en plikt`, `Gjelder ikke oss`, `Må sees nærmere på`. None chosen | `Pliktoversikt` as a table: section, sentence, verdict, date, address; then what is left | **Bends most.** See below |
 | **Skjemaeier** (#163) | One form: `Oppgitt hjemmel finnes ikke i dataene` or `er endret {dato}` | The basis as stated beside what the data holds; other forms on the same section; hours as the source gives them | Correct the basis, ask once with another agency, simplify, end the form | `Endringsmelding` for one form | Built, see 5.1. One form at a time. Never say the form lacks a basis |
@@ -311,7 +311,7 @@ What stays: the decision first, the four steps, the labels, the no-change altern
 
 **The høringsinstans as built** (`site/portal/src/workbench_hearing.js`). It opens from "Lag et svar" on the list of consultations, `#horinger`, which has the deadlines. Two things differ from the table above. The possible duties come from the service area the reader picks and from the laws the consultation names, not from a section search. There is a fourth view, comments without taking a side. No AI text is written: the consultation paper itself is not read, so what speaks for and against is the reader's own to write, and the page says so.
 
-Build order: høringsinstans second, skjemaeier third and utreder fourth (all built), then stortingsrådgiver and næringsrådgiver, and the kommunejurist as a build of its own.
+Build order: høringsinstans second, skjemaeier third, utreder fourth, stortingsrådgiver fifth and næringsrådgiver sixth (all built), and the kommunejurist as a build of its own.
 
 ### 5.1 The skjemaeier's workbench, as built (23 Dec 2026)
 
@@ -321,7 +321,7 @@ Build order: høringsinstans second, skjemaeier third and utreder fourth (all bu
 - **The time the form takes** stands in the matter and beside "Forenkle skjemaet": the body's own estimates as facts, and the hours of a year as the project's sum of them. Where the register has none, the page and the text say so.
 - **2. Analysen** has each basis as stated, what the data holds of each, whether the last change of the law names the section, and other forms with the same basis. Those of another owner are named, since they are the ones to ask with.
 - **3. Alternativene** are the same five for every form, and the reader's own. AI has written nothing, and the page says so. What speaks for and against is the reader's. Under "Rette hjemmelen" the reader finds the law or regulation of today by its name and picks it; the page does not guess which one has taken the place of the old.
-- **An eighth label, `Funnet av et program`,** is for what the program found when it held the register against the law data. It is neither the source's word nor AI's. It has the look of `Regnestykke fra Lovgraf Norge`, the project's other label. It was first called `Kontroll fra Lovgraf Norge`, which could be read as "verified" (QA on PR #555).
+- **An eighth label, `Funnet av et program`,** is for what the program found when it held the register against the law data. It is neither the source's word nor AI's. It has the look of `Regnestykke fra Forvaltningstvilling Norge`, the project's other label. It was first called `Kontroll fra Forvaltningstvilling Norge`, which could be read as "verified" (QA on PR #555).
 - **A basis is looked up by the act the register leads to, never by its name.** The text cites that act ("Registeret viser til lov 3.6.1994 nr. 15"), since an act of today often has the same name as the one it took the place of. Where the register's link has a date and no number, or could not be read, the page says that we do not know whether the basis is in the data.
 - **4. Teksten** is an `ENDRINGSMELDING FOR ET SKJEMA (UTKAST)`. It ends with what only the form's owner can confirm.
 
@@ -347,6 +347,28 @@ Build order: høringsinstans second, skjemaeier third and utreder fourth (all bu
 - **None is in the text beforehand.** There can be many, and the reader takes in those they want to look at. One that is taken in can also be recommended.
 - **Before a service is chosen** the page shows the ideas for the services the case's own figures are about, and says which. Those for the service stand before those every service can use.
 - **The decision sheets:** Ålesund's sheet now asks how the people who give care can reach more, with four ways to do it.
+
+### 5.7 The stortingsrådgiver's workbench, as built (24 Dec 2026)
+
+- **Addresses.** `#arbeidsbenk/stortinget` finds a section by its citation, lists the drafts in the browser, and offers the sections with the newest changes. `#arbeidsbenk/stortinget/<section>` is one section. The role's start on the front page, the section's own page and a law decision's page lead here. The code is `site/portal/src/workbench_storting.js`; what it gathers about the section, and the cards, are those of 5.2.
+- **It starts from a section, not from a law decision.** A decision often changes many laws, and the data does not say what it did to each. The votes and the case behind a change are shown with the section.
+- **2. Analysen** opens with what has changed the section, newest first, each with the proposal, the recommendation and Stortinget's decision, as Lovdata gives them. An act the note names only as a reference or as setting a date is not told as a change. Then come the case and the votes with Stortinget's own counts, for the sessions that are read, and the lists of 5.2.
+- **Length.** The note has the three newest changes and the counts. The page tells how many words it has, about 460 to 640 in the sections we tried, which is a little over one page. `Ta med alt` takes a list in whole.
+- **3. Alternativene** are to ask the minister, ask for an assessment, propose a change, keep the rule, and the reader's own. No party is named.
+- **Spørsmål til statsråden** stand each beside what the data does not say of the section (`Dette sier ikke dataene`). A question about differences between kommuner, duties, regulations or guidance comes only where the section gives ground for it. AI has written the questions; none is picked beforehand, and one that is picked stands in the note with the reason for asking.
+- **4. Teksten** is a `BAKGRUNNSNOTAT (UTKAST)`. It ends with what is not in the data: the whole text of the propositions, votes per party, and whether a proposal lies in Stortinget now.
+
+**Open:** questions and reasons written for the section at hand, or reviewed; what each change did (#151).
+
+### 5.8 The næringsrådgiver's workbench, as built (24 Dec 2026)
+
+- **Addresses.** `#arbeidsbenk/naering` lists the changed sections a reporting form rests on, and finds any other section by its citation. `#arbeidsbenk/naering/<section>` is one of them. The role's start on the front page and the list of changed sections lead here. The code is `site/portal/src/workbench_notice.js`.
+- **The day is the section's own.** The head of a law gives one day for its last change, but parts of an act often take effect on other days. On 24 Dec 2026 the head of finansforetaksloven gave 1 August 2026, while the note under § 3-1 gave 1 January 2027. The page therefore reads the day from the note under the section, quotes the note's words beside it, and keeps apart a day to come, no day set, and a change that applies already. Where the note has no day, the page says so and gives the law's as the law's.
+- **2. Analysen** has the act, and the forms with whom the register says they are for, how often they are sent and what the agency says they take. A long description in the register is not cut; the text says that it stands at the source. The page asks for no client's name.
+- **3. Alternativene** are to warn now, wait, ask the agency first, propose that a form is simplified, and the reader's own. The choice decides the text and which fields are shown. Why the reader chose stays on the page and is not copied, since the text goes to a client.
+- **4. Teksten** is a `KUNDEVARSEL (UTKAST)` of about 200 words for a section with one form. Nothing in it is written by AI. It has the source's facts and the reader's own words on what is changed and what to do, and says that it does not tell what the client's duty is. A reader who chooses to ask or to propose gets a letter to the agency instead, where a question from AI is marked as that.
+
+**Open:** what each change was (#151); regulations, which are often what a form rests on in practice, and proposals that are not decided (#120).
 
 ## 6. Testing the design
 

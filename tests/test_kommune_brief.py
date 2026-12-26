@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from ogl_publish import plainpages
 from ogl_publish.api import Api
 from ogl_publish.build import Build, Input, sha256_of
 from ogl_publish.kommunebrief import NBSP, Figure, Figures, amount, check, fact_ids, fingerprint, loose_digits, marking_faults
@@ -20,6 +21,7 @@ from ogl_publish.steps import modeltext, serviceideas
 from ogl_publish.store import load
 
 from test_publish import AI_DRAFT, REASONS, get, make_build
+from test_rundskriv_comments_portal import find, needs_node, render, text
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "core" / "publish" / "drafts" / "model_drafts.jsonl"
@@ -268,3 +270,36 @@ def test_no_kommunes_summary_tells_a_projection_as_what_will_happen():
     unsaid = [(b["region_code"], s) for b in briefs for s in sentences(b)
               if re.search(r"\b(blir|vil|kommer til å|dobles|faller|vokser)\b", s) and re.search(r"\b20[3-9]\d\b", re.sub(r"\{[^}]*\}", "", s)) and not expected.search(s)]
     assert ahead and not told and not unsaid
+
+
+PROPOSAL = {"read": "formannskapets forslag til budsjett", "dated": "2026-12-03"}
+
+
+def test_a_brief_can_say_that_the_councils_own_decision_could_not_be_read(figures: Figures):   # issue #635
+    assert check(held(), figures)[0]["council_unread"] is None
+    for told in (PROPOSAL, {**PROPOSAL, "dated": None}, {"read": None, "dated": None}):
+        row, reasons = check({**held(), "council_unread": told}, figures)
+        assert reasons == [] and row["council_unread"] == told
+
+
+@pytest.mark.parametrize("told", [True, {}, {"read": "et forslag til budsjett"}, {"read": "", "dated": None}, {**PROPOSAL, "dated": "3. desember"}, {"read": None, "dated": "2026-12-03"},
+                                  {**PROPOSAL, "read": "et forslag med et kutt på 12 millioner"}, {**PROPOSAL, "more": 1}])
+def test_a_brief_that_tells_it_in_another_form_is_refused(figures: Figures, told):
+    assert check({**held(), "council_unread": told}, figures) == (None, ["council_unread_not_told"])
+
+
+@needs_node
+@pytest.mark.parametrize("told, words", [
+    (PROPOSAL, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har i stedet lest formannskapets forslag til budsjett, datert 3.12.2026. Det som står om budsjettet her, er forslag, og kan være endret."),
+    ({"read": None, "dated": None}, "Vi fikk ikke lest kommunestyrets eget vedtak om budsjettet for 2027. KI har heller ikke lest noe forslag til budsjett for 2027.")])
+def test_the_page_says_it_beside_the_text_and_the_plain_page_says_the_same(figures: Figures, told, words):
+    row = check({**held(), "council_unread": told}, figures)[0]
+    drawn = render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [row]})
+    assert [" ".join(text(p).split()) for p in find(drawn, "p") if p["attrs"].get("id") == "k-ki-vedtak"] == [words] and words in drawn["attrs"]["data-short"]
+    assert plainpages._council_unread(told) == words
+    class Pages:
+        def web(self, address: str, words: str) -> str:
+            return words
+    body = " ".join(plainpages._brief(Pages(), row, "Prøvestad"))
+    assert body.index("Litt flere eldre, og et bygg som koster mye") < body.index("Vi fikk ikke lest") < body.index("innbyggere over 80 år i dag")   # under the headline, as in the app
+    assert "kommunestyrets eget vedtak" not in text(render('(b => brief.draw(b, "Prøvestad", "2026-12-26"))', {"__args": [{**row, "council_unread": None}]}))

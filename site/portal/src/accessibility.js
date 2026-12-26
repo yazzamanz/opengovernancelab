@@ -10,6 +10,10 @@ const ACCESSIBILITY_RUN = { day: "2026-12-25", routes: 67, widths: [1920, 2560, 
 //   { route: "landet", what: "siden om hele landet", day: "2026-12-25", build: "b81bee9b29c0af648", faults: 0, open: 61, left: 4 },
 // `open` is what axe could not decide on the page, and `left` what is still undecided.
 const MEASURED_APART = [
+  { route: "arbeidsbenk-bakgrunn", what: "arbeidsbenken for Stortinget, med én paragraf", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 259, left: 0 },
+  { route: "arbeidsbenk-naering", what: "siden der næringsrådgiveren velger endringen det skal varsles om", day: "2026-12-25", build: "b011b64edff8b72c2", faults: 0, open: 11, left: 0 },
+  { route: "arbeidsbenk-stortinget", what: "siden der arbeidsbenken for Stortinget finner paragrafen", day: "2026-12-25", build: "b51d20b7fd41c2188", faults: 0, open: 11, left: 0 },
+  { route: "arbeidsbenk-varsel", what: "arbeidsbenken for næringsrådgiveren, med ett varsel", day: "2026-12-25", build: "b011b64edff8b72c2", faults: 0, open: 59, left: 0 },
   { route: "duty-services", what: "listen over plikter og tjenester", day: "2026-12-24", build: "be7b7f6e49c628507", faults: 0, open: 7, left: 0 },
   { route: "kommende-endringer", what: "regelendringer kommunen bør forberede seg på", day: "2026-12-25", build: "b365eb468fc774ddb", faults: 0, open: 11, left: 0 },
   { route: "kommende-endringer-alle", what: "alle kommende regelendringer", day: "2026-12-25", build: "b365eb468fc774ddb", faults: 0, open: 11, left: 0 },
@@ -26,7 +30,7 @@ async function accessibilityView() {
   const items = (...lines) => el("ul", {}, lines.map(l => el("li", {}, l)));
   const part = (title, ...nodes) => el("section", { class: "group", style: "margin-top:28px" }, el("h2", { class: "small" }, title), nodes);
   show(el("p", { class: "overline" }, "Om nettstedet"), el("h1", { class: "small" }, "Tilgjengelighetserklæring"),
-    el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Lovgraf Norge, hva målingen fant, og hva vi ikke har kontrollert."),
+    el("p", { class: "lead" }, "Her står det hva vi har målt av tilgjengeligheten på Forvaltningstvilling Norge, hva målingen fant, og hva vi ikke har kontrollert."),
     el("div", { class: "note", role: "note" }, el("strong", {}, "Dette er prosjektets egen erklæring, ikke en sertifisering. "),
       "Verken Uutilsynet eller andre utenforstående har kontrollert nettstedet. Et program finner bare en del av feilene, så målingen viser ikke at alle kravene er oppfylt."),
     part("Dette er målt",

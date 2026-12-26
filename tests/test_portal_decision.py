@@ -164,7 +164,7 @@ def test_each_ground_says_in_words_which_of_four_things_it_is():
 def test_words_from_a_table_have_the_plain_sentence_first_and_the_figures_a_press_away():   # issue #727: a run of figures without columns cannot be read
     rows = ["Beløp i 1000 2027 2028", "Renter 26 032 31 026 50 271 60 550"]
     drawn = render("(f => kiProof(f))", {"__args": [{**TOLD, "passages": rows}]})
-    assert text(drawn).startswith("Gjengitt av KI: Kommunen mangler folk.") and "Står i kilden" not in text(drawn) and "Prøveby, Plan" in text(drawn)
+    assert text(drawn).startswith("Gjengitt av KI: Kommunen mangler folk. ") and "Står i kilden" not in text(drawn) and "Prøveby, Plan" in text(drawn)
     fold, = find(drawn, "details")
     assert [text(p) for p in find(fold, "p")] == ["«" + r + "»" for r in rows]   # every word quoted is still there to check
     prose = "Gjeldsgraden synker fra 110,6% i 2026 til 105,6% ved utgangen av 2030."
@@ -252,7 +252,7 @@ def test_every_ground_goes_with_the_text_and_no_word_of_kis_is_called_a_fact():
     s["headline"]["facts"] = ["tall", "lov", "plan", "eget"]
     note = draft_of(s)
     assert "Tall fra SSB, gjengitt av KI: Prøver i dag: 7. [" in note
-    assert "Regnestykke fra Lovgraf Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
+    assert "Regnestykke fra Forvaltningstvilling Norge, gjengitt av KI: 5 millioner kroner mer. [" in note and "Regnestykke: 5" not in note
     assert "Gjengitt av KI fra kilden: Kommunen skal prøve. Loven sier: «… skal prøve …» [" in note and "Gjengitt av KI fra kilden: Kommunen mangler folk. Kilden sier: «Vi mangler folk.» [" in note
     assert "Fakta" not in note
     assert 'm.sheet ? inBox("summary", b, "om tallene saken bygger på"' in BENCH   # on the page they stand in AI's own frame
